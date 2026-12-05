@@ -1,7 +1,7 @@
 import { airaTextCap } from "@airdesign/catalog"
 import { AiraTargetChip } from "@/aira/aira-target-chip"
 import type { AiraTarget } from "@/aira/aira-target"
-import { useRef, type KeyboardEvent, type ReactNode, type RefObject } from "react"
+import { useRef, useState, type KeyboardEvent, type ReactNode, type RefObject } from "react"
 import { Paperclip } from "lucide-react"
 import { PromptInput, PromptInputButton, PromptInputTextarea } from "@/components/ai-elements/prompt-input"
 import { airaCopy } from "@/copy/aira-copy"
@@ -11,8 +11,35 @@ import { cn } from "@/lib/class-names"
 import { composing } from "@/lib/composing"
 import { attachmentAccept, type AttachmentDetails } from "@/aira/aira-attachments"
 import { AiraFileChips } from "@/aira/aira-file-chips"
+import "./aira-composer.css"
 
 const buttonRing = "outline-hidden"
+const sendLook = cn("size-8 place-items-center rounded-full bg-white text-foreground", surfaceShadow, buttonRing)
+
+type Morph = { readonly working: boolean; readonly turn: number; readonly leaving?: "send" | "stop" }
+
+function StopLook() {
+  return (
+    <>
+      <span className="grid size-7 place-items-center rounded-full bg-ink">
+        <span className="aira-morph-mark size-2.5 rounded-xs bg-white" />
+      </span>
+      <span aria-hidden="true" className="aira-orbit pointer-events-none absolute -inset-1" data-aira-orbit>
+        <svg viewBox="0 0 40 40" width={40} height={40} fill="none">
+          <circle
+            cx="20"
+            cy="20"
+            r="18"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            strokeDasharray="22 91"
+          />
+        </svg>
+      </span>
+    </>
+  )
+}
 const fileStatus = "px-3 pt-2 text-xs leading-snug"
 
 export function AiraComposer({
@@ -55,6 +82,8 @@ export function AiraComposer({
   onFocusChange: (focused: boolean) => void
 }) {
   const picker = useRef<HTMLInputElement>(null)
+  const [morph, setMorph] = useState<Morph>({ working, turn: 0 })
+  if (morph.working !== working) setMorph({ working, turn: morph.turn + 1, leaving: morph.working ? "stop" : "send" })
   const waiting = blocked !== undefined
   const hint = blocked ?? (answering ? airaCopy.answerAira : working ? airaCopy.addToRequest : airaCopy.askAira)
   function onKey(event: KeyboardEvent<HTMLTextAreaElement>) {
@@ -140,27 +169,62 @@ export function AiraComposer({
                 <Paperclip size={16} aria-hidden="true" />
               </PromptInputButton>
             )}
-            {!working || answering ? (
+            {working && answering ? (
               <PromptInputButton
                 type="submit"
-                className={cn(
-                  "size-8 rounded-full bg-white text-foreground disabled:cursor-not-allowed disabled:opacity-40",
-                  surfaceShadow,
-                  buttonRing,
-                )}
-                aria-label={answering ? airaCopy.answer : airaCopy.send}
-                disabled={waiting || reading || (draft.trim() === "" && (answering || files.length === 0))}
+                className={cn(sendLook, "disabled:cursor-not-allowed disabled:opacity-40")}
+                aria-label={airaCopy.answer}
+                disabled={waiting || reading || draft.trim() === ""}
               >
                 <EditorIcon name="up" size={16} />
               </PromptInputButton>
             ) : null}
-            {working ? (
-              <PromptInputButton className={cn("size-8 rounded-full", buttonRing)} aria-label="Stop" onClick={onStop}>
-                <span className="grid size-7 place-items-center rounded-full bg-ink">
-                  <span className="size-2.5 rounded-xs bg-white" />
+            <span className="relative grid size-8 shrink-0 place-items-center" data-aira-send-slot>
+              {morph.leaving === undefined ? null : (
+                <span
+                  key={`leaving-${String(morph.turn)}`}
+                  aria-hidden="true"
+                  className="aira-morph-out pointer-events-none absolute inset-0 grid place-items-center"
+                  onAnimationEnd={(event) => {
+                    if (event.target === event.currentTarget) setMorph((now) => ({ ...now, leaving: undefined }))
+                  }}
+                >
+                  {morph.leaving === "stop" ? (
+                    <StopLook />
+                  ) : (
+                    <span className={cn(sendLook, "grid")}>
+                      <EditorIcon name="up" size={16} />
+                    </span>
+                  )}
                 </span>
-              </PromptInputButton>
-            ) : null}
+              )}
+              {working ? (
+                <PromptInputButton
+                  key={`stop-${String(morph.turn)}`}
+                  className={cn("size-8 rounded-full", buttonRing, morph.turn > 0 && "aira-morph-in")}
+                  aria-label="Stop"
+                  onClick={onStop}
+                >
+                  <StopLook />
+                </PromptInputButton>
+              ) : (
+                <PromptInputButton
+                  key={`send-${String(morph.turn)}`}
+                  type="submit"
+                  className={cn(
+                    sendLook,
+                    "disabled:cursor-not-allowed disabled:opacity-40",
+                    morph.turn > 0 && "aira-morph-in",
+                  )}
+                  aria-label={answering ? airaCopy.answer : airaCopy.send}
+                  disabled={waiting || reading || (draft.trim() === "" && (answering || files.length === 0))}
+                >
+                  <span className="aira-morph-mark grid">
+                    <EditorIcon name="up" size={16} />
+                  </span>
+                </PromptInputButton>
+              )}
+            </span>
           </span>
         </div>
       </PromptInput>

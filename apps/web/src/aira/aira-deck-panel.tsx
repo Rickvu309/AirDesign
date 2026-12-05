@@ -68,22 +68,6 @@ export const AiraDeckPanel = memo(function AiraDeckPanel({
     const byId = new Map(slides.map((slide, at) => [String(slide), { slide, number: at + 1 }]))
     return {
       numberOf: (slide) => byId.get(slide)?.number,
-      lineEnd: (node) => {
-        const id = doom.readNodeId(node)
-        if (id === undefined) return {}
-        const view = deck.view()
-        const slide = byId.get(doom.slideOf(view, id) ?? "")?.number
-        const text = doom.propOf(view.nodes.get(id), "text")
-        if (text === undefined) return slide === undefined ? {} : { slide }
-        const { theme } = doom.deckOf(view)
-        const span = text.spans.at(-1)
-        const { family, weight } = doom.paintedFace(
-          span?.font ?? doom.textFont(text, theme),
-          theme.textStyles[text.style].weight,
-          span?.bold,
-        )
-        return { ...(slide === undefined ? {} : { slide }), text: text.chars, face: { family, weight } }
-      },
       paint: (id, width) => {
         const slide = byId.get(id)?.slide
         return slide === undefined ? null : (

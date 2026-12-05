@@ -18,7 +18,6 @@ export const editorRoutes = {
   agentThinking: "/screens/s42-11-editor-agent-thinking",
   agentStreaming: "/screens/s42-12-editor-agent-streaming",
   agentSteps: "/screens/s42-13-editor-agent-steps",
-  agentWordHop: "/screens/s42-14-editor-agent-word-hop",
   designPanel: "/screens/s43-02-editor-tools-design-panel",
   shapes: "/screens/s43-04-editor-tools-shapes",
   shapesExpanded: "/screens/s43-05-editor-tools-shapes-expanded",

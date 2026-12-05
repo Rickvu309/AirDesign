@@ -81,7 +81,8 @@ describe("a dropped reply", () => {
     expect(waiting).toEqual({ phase: "reconnecting" })
     const markup = view(exchange([], "working"), waiting?.phase)
     expect(markup).toContain(airaCopy.reconnecting)
-    expect(markup).toContain("data-aira-plug")
+    expect(markup).toContain('data-aira-mark="unplugged"')
+    expect(markup).toContain("data-aira-spark")
   })
 
   it("clears the reconnecting line as soon as the call answers again", () => {
@@ -92,5 +93,19 @@ describe("a dropped reply", () => {
     })
     expect(airaActivityAfter(waiting, { type: "end", end: "connection-lost" })).toBeUndefined()
     expect(view(exchange([], "working"), "writing")).not.toContain(airaCopy.reconnecting)
+  })
+})
+
+describe("the status mark", () => {
+  it("sweeps the halo leg round the star while Aira thinks, with no circle drawn", () => {
+    const markup = view(exchange([], "working"), "waiting")
+    expect(markup).toContain('data-aira-mark="halo"')
+    expect(markup).toContain("data-aira-halo-leg")
+    expect(markup).not.toContain("<circle")
+    expect(markup).not.toContain("data-compass")
+  })
+
+  it("rolls the phase words in", () => {
+    expect(view(exchange([], "working"), "waiting")).toMatch(/class="aira-phase-roll[^"]*"[^>]*>.*Thinking/u)
   })
 })

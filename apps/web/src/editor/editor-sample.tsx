@@ -23,21 +23,12 @@ const loadUsage = usageReader(usage)
 
 const toolOf = (op: AgentOp) => projectTools(catalog).find((tool) => tool.op === op)?.name ?? op
 
-type ToolStep = Extract<AiraStep, { kind: "tool" }>
-
-const step = (
-  op: AgentOp,
-  at: number,
-  state: "working" | "done",
-  summary?: string,
-  words: Pick<ToolStep, "lone" | "cleared"> = {},
-): ToolStep => ({
+const step = (op: AgentOp, at: number, state: "working" | "done", summary?: string): AiraStep => ({
   kind: "tool",
   id: `sample-${String(at)}`,
   name: toolOf(op),
   state,
   ...(summary === undefined ? {} : { summary }),
-  ...words,
 })
 
 const said: AiraStep = { kind: "text", text: "Seven slides from your notes, numbers first, then the three levers." }
@@ -219,21 +210,6 @@ export const airaSamples = {
       runs: ["sample-run"],
     }),
     activity: { phase: "tool", tool: "sample-9" },
-  },
-  wordHop: {
-    chat: chatOf({
-      steps: [
-        said,
-        ...builtSteps.slice(0, 3).map((summary, at) => step("execute", at + 2, "done", summary)),
-        step("execute", 5, "done", "Build the segments slide", { lone: ["n:43"] }),
-        step("execute", 6, "done", "Tighten the segments title", { cleared: ["n:43"] }),
-        step("execute", 7, "working", "Build the pipeline slide"),
-      ],
-      end: "working",
-      run: progressRun,
-      runs: ["sample-run"],
-    }),
-    activity: { phase: "tool", tool: "sample-7" },
   },
   reconnecting: {
     chat: chatOf({ steps: [said], end: "working", run: progressRun, runs: ["sample-run"] }),

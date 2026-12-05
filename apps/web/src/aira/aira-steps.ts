@@ -2,7 +2,6 @@ import type { AiraRequest } from "@/aira/aira-target"
 import type { AttachmentDetails } from "@/aira/aira-attachments"
 import { catalog, projectTools, type AgentOp } from "@airdesign/catalog"
 import type { AiraExchange, AiraStep, ToolState } from "@/aira/aira-loop"
-import type { WordFix } from "@/aira/aira-word-hops"
 import { airaFontIssue, airaOtherStepWords, airaRedoRunWords, airaRefusalWords, airaStepWords } from "@/copy/aira-copy"
 
 export type StepLine = {
@@ -27,7 +26,6 @@ export type ReplyPiece =
       readonly finished: readonly StepLine[]
       readonly failed: readonly FailedStep[]
       readonly running?: StepLine
-      readonly fixes?: readonly WordFix[]
     }
 
 const opOf: ReadonlyMap<string, AgentOp> = new Map(projectTools(catalog).map((tool) => [tool.name, tool.op]))
@@ -67,23 +65,21 @@ function failedOf(lines: readonly StepLine[]): readonly FailedStep[] {
   return [...found.values()]
 }
 
-function rowsOf(lines: readonly StepLine[], fixes: readonly WordFix[]): readonly ReplyPiece[] {
+function rowsOf(lines: readonly StepLine[]): readonly ReplyPiece[] {
   if (lines.length === 0) return []
   const running = lines.find((line) => line.state === "working")
   const finished = lines.filter((line) => line.state === "done")
-  const fixed = fixes.filter((fix) => finished.some((line) => line.id === fix.step))
   return [
     {
       kind: "steps",
       finished,
       failed: failedOf(lines),
       ...(running === undefined ? {} : { running }),
-      ...(fixed.length === 0 ? {} : { fixes: fixed }),
     },
   ]
 }
 
-export function replyPieces(steps: readonly AiraStep[], fixes: readonly WordFix[] = []): readonly ReplyPiece[] {
+export function replyPieces(steps: readonly AiraStep[]): readonly ReplyPiece[] {
   const pieces: ReplyPiece[] = []
   let group: StepLine[] = []
   for (const step of steps) {
@@ -94,11 +90,11 @@ export function replyPieces(steps: readonly AiraStep[], fixes: readonly WordFix[
         group.push({ id: step.id, text, state: step.state, ...(reason === undefined ? {} : { reason }) })
       continue
     }
-    pieces.push(...rowsOf(group, fixes))
+    pieces.push(...rowsOf(group))
     group = []
     if (step.kind === "text" || step.kind === "question" || step.kind === "review") pieces.push(step)
   }
-  pieces.push(...rowsOf(group, fixes))
+  pieces.push(...rowsOf(group))
   return pieces
 }
 

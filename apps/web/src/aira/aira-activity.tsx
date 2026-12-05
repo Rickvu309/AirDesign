@@ -1,3 +1,4 @@
+import { useState } from "react"
 import { EditorIcon } from "@/components/ui/editor-icons"
 import { airaCopy } from "@/copy/aira-copy"
 import type { AiraEvent } from "@/aira/aira-loop"
@@ -46,7 +47,9 @@ export function airaActivityAfter(before: ReplyActivity | undefined, event: Acti
   }
 }
 
-function CompassMark({ moving }: { readonly moving: boolean }) {
+const star = "M12 1.6c.43 2.37 1.63 3.57 4 4-2.37.43-3.57 1.63-4 4-.43-2.37-1.63-3.57-4-4 2.37-.43 3.57-1.63 4-4z"
+
+function HaloMark({ moving }: { readonly moving: boolean }) {
   return (
     <svg
       viewBox="0 0 24 24"
@@ -54,32 +57,74 @@ function CompassMark({ moving }: { readonly moving: boolean }) {
       height={16}
       className="shrink-0"
       aria-hidden="true"
-      data-compass={moving ? "moving" : "still"}
+      data-aira-mark="halo"
+      data-moving={moving ? "" : undefined}
     >
       <g fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-        <path d="M4.5 20.5 9.4 10.2" />
-        <path data-compass-leg d="M19.5 20.5 14.6 10.2" />
-        <g data-compass-arc>
-          <path d="M4.5 20.5Q12 23.5 19.5 20.5" strokeWidth="1.5" />
-        </g>
+        <path d="M12 12 7.5 19.5" />
+        <path data-aira-halo-leg d="M12 12 16.5 19.5" />
       </g>
-      <path
-        fill="currentColor"
-        d="M12 1.6c.43 2.37 1.63 3.57 4 4-2.37.43-3.57 1.63-4 4-.43-2.37-1.63-3.57-4-4 2.37-.43 3.57-1.63 4-4z"
-      />
+      <path fill="currentColor" transform="translate(12 12) scale(0.7) translate(-12 -5.6)" d={star} />
+    </svg>
+  )
+}
+
+function UnpluggedMark() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      width={16}
+      height={16}
+      overflow="visible"
+      className="shrink-0"
+      aria-hidden="true"
+      data-aira-mark="unplugged"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <g data-aira-plug>
+        <path d="M2 12h3" />
+        <rect x="5" y="8" width="5" height="8" rx="1.5" />
+        <path d="M10 10h2M10 14h2" />
+      </g>
+      <g data-aira-socket>
+        <rect x="13" y="8" width="5" height="8" rx="1.5" />
+        <path d="M18 12h4" />
+      </g>
+      <circle data-aira-spark cx="12.5" cy="12" r="1.6" fill="currentColor" stroke="none" />
     </svg>
   )
 }
 
 function ActivityMark({ phase }: { readonly phase: Activity }) {
   if (phase === "stopped") return <EditorIcon name="x" size={12} />
-  if (phase === "reconnecting")
-    return (
-      <span className="flex" data-aira-plug>
-        <EditorIcon name="plug" size={14} />
+  if (phase === "reconnecting") return <UnpluggedMark />
+  return <HaloMark moving={thinking.has(phase)} />
+}
+
+function PhaseRoll({ text }: { readonly text: string }) {
+  const [shown, setShown] = useState<{ readonly text: string; readonly previous?: string }>({ text })
+  if (shown.text !== text) setShown({ text, previous: shown.text })
+  return (
+    <span className="aira-phase-roll relative flex min-h-6 items-center overflow-hidden">
+      {shown.previous === undefined ? null : (
+        <span
+          key={`out-${shown.previous}-${text}`}
+          aria-hidden="true"
+          className="aira-phase-out absolute inset-y-0 left-0 flex items-center whitespace-nowrap"
+          onAnimationEnd={() => setShown({ text })}
+        >
+          {shown.previous}
+        </span>
+      )}
+      <span key={text} className="aira-phase-in flex min-h-6 items-center">
+        {text}
       </span>
-    )
-  return <CompassMark moving={thinking.has(phase)} />
+    </span>
+  )
 }
 
 export function AiraActivity({ phase, slow }: { readonly phase: Activity; readonly slow: boolean }) {
@@ -95,12 +140,10 @@ export function AiraActivity({ phase, slow }: { readonly phase: Activity; readon
         >
           <ActivityMark phase={phase} />
         </span>
-        <span className="aira-activity-phase flex min-h-6 items-center" key={phase}>
-          {airaActivityCopy[phase]}
-        </span>
+        <PhaseRoll text={airaActivityCopy[phase]} />
       </div>
       {slow && phase !== "stopped" && phase !== "reconnecting" && (
-        <p className="aira-activity-phase pl-8 text-xs leading-relaxed text-quiet" data-aira-slow>
+        <p className="aira-activity-note pl-8 text-xs leading-relaxed text-quiet" data-aira-slow>
           {airaCopy.slow}
         </p>
       )}

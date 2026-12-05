@@ -1,86 +1,170 @@
 @media (prefers-reduced-motion: no-preference) {
-  .aira-activity-phase {
-    animation: aira-phase var(--ease-grid) both;
+  .aira-activity-note {
+    animation: aira-note-rise var(--ease-grid) both;
   }
 
-  [data-compass="moving"] [data-compass-leg] {
+  .aira-phase-in {
+    animation: aira-phase-in 240ms cubic-bezier(0.23, 1, 0.32, 1) both;
+  }
+
+  .aira-phase-out {
+    animation: aira-phase-out 180ms cubic-bezier(0.23, 1, 0.32, 1) both;
+  }
+
+  [data-aira-mark="halo"][data-moving] [data-aira-halo-leg] {
     transform-box: view-box;
-    transform-origin: 12px 5.6px;
-    animation: aira-compass-leg 700ms cubic-bezier(0.77, 0, 0.175, 1) infinite;
-  }
-
-  [data-compass="moving"] [data-compass-arc] {
-    animation: aira-compass-arc 700ms cubic-bezier(0.23, 1, 0.32, 1) infinite;
+    transform-origin: 12px 12px;
+    animation: aira-halo-leg 1400ms cubic-bezier(0.77, 0, 0.175, 1) infinite;
   }
 
   [data-aira-plug] {
-    animation: aira-plug 1200ms cubic-bezier(0.77, 0, 0.175, 1) infinite;
+    animation: aira-plug 1600ms cubic-bezier(0.77, 0, 0.175, 1) infinite;
+  }
+
+  [data-aira-socket] {
+    animation: aira-socket 1600ms cubic-bezier(0.77, 0, 0.175, 1) infinite;
+  }
+
+  [data-aira-spark] {
+    transform-box: fill-box;
+    transform-origin: center;
+    opacity: 0;
+    animation: aira-spark 1600ms cubic-bezier(0.23, 1, 0.32, 1) infinite;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  [data-compass="moving"] [data-compass-arc] {
+  .aira-phase-in {
+    animation: aira-quiet-in 150ms ease both;
+  }
+
+  .aira-phase-out {
+    animation: aira-quiet-out 150ms ease both;
+  }
+
+  [data-aira-mark="halo"][data-moving] [data-aira-halo-leg] {
     animation: aira-quiet-fade 1400ms ease-in-out infinite alternate;
   }
 
+  [data-aira-mark="unplugged"] {
+    animation: aira-quiet-fade 1600ms ease-in-out infinite alternate;
+  }
+
   [data-aira-plug] {
-    animation: aira-quiet-fade 1200ms ease-in-out infinite alternate;
+    transform: translateX(-2px);
+  }
+
+  [data-aira-socket] {
+    transform: translateX(2px);
+  }
+
+  [data-aira-spark] {
+    opacity: 0;
   }
 }
 
-[data-compass="still"] [data-compass-arc] {
-  opacity: 0;
-}
-
-@keyframes aira-phase {
+@keyframes aira-note-rise {
   from {
     opacity: 0;
     transform: translateY(3px);
   }
 }
 
-@keyframes aira-compass-leg {
-  33% {
-    transform: rotate(-14deg);
-  }
-
-  66% {
-    transform: rotate(6deg);
+@keyframes aira-phase-in {
+  from {
+    opacity: 0;
+    filter: blur(2px);
+    transform: translateY(100%);
   }
 }
 
-@keyframes aira-compass-arc {
-  from {
-    clip-path: inset(0 100% 0 0);
-    opacity: 1;
-  }
-
-  50% {
-    clip-path: inset(0 0 0 0);
-    opacity: 1;
-  }
-
+@keyframes aira-phase-out {
   to {
-    clip-path: inset(0 0 0 0);
     opacity: 0;
+    filter: blur(2px);
+    transform: translateY(-100%);
+  }
+}
+
+@keyframes aira-halo-leg {
+  from {
+    transform: rotate(0deg);
+  }
+
+  80%,
+  to {
+    transform: rotate(360deg);
   }
 }
 
 @keyframes aira-plug {
-  25% {
-    transform: translateY(-2px);
+  0%,
+  15% {
+    transform: translateX(-2px);
   }
 
   45% {
-    transform: translateY(-2px) rotate(8deg);
+    transform: translateX(1px);
   }
 
-  65% {
-    transform: translateY(-2px) rotate(-8deg);
+  52% {
+    transform: translateX(0.4px);
   }
 
-  85% {
-    transform: none;
+  80%,
+  100% {
+    transform: translateX(-2px);
+  }
+}
+
+@keyframes aira-socket {
+  0%,
+  15% {
+    transform: translateX(2px);
+  }
+
+  45% {
+    transform: translateX(-1px);
+  }
+
+  52% {
+    transform: translateX(-0.4px);
+  }
+
+  80%,
+  100% {
+    transform: translateX(2px);
+  }
+}
+
+@keyframes aira-spark {
+  0%,
+  44% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+
+  64%,
+  100% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+}
+
+@keyframes aira-quiet-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes aira-quiet-out {
+  to {
+    opacity: 0;
   }
 }
 
