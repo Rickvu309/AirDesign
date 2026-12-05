@@ -10,21 +10,12 @@ type Spoke = Item<"name", "detail">
 const box = (size: `{${string}}`) =>
   ({ x: 0, y: 0, w: size, h: size, rotation: 0, flipH: false, flipV: false }) as const
 
-function anchor(key: string, radius: number, left: boolean, row: number, rows: number): LayoutFrame {
-  const angle = Math.atan((2 * row + 1 - rows) / rows)
-  const x = radius + (left ? -1 : 1) * radius * Math.cos(angle)
-  const y = radius + radius * Math.sin(angle)
-  return {
-    type: "frame",
-    name: `Hub port: ${key}`,
-    props: {
-      absolute: true,
-      box: { x, y, w: 0, h: 0, rotation: 0, flipH: false, flipV: false },
-      sizing: { w: "fixed", h: "fixed" },
-    },
-    children: [],
-  }
-}
+const anchor = (name: string): LayoutFrame => ({
+  type: "frame",
+  name,
+  props: { sizing: { w: "hug", h: "hug" } },
+  children: [],
+})
 
 function spoke(kit: Kit, { name, detail = "" }: Spoke, key: string, rank: number): Child {
   return kit.part(
@@ -75,7 +66,6 @@ export const hubAndSpoke = defineBlock({
     })
     const keys = keysOf(named)
     const left = Math.ceil(given.length / 2)
-    const radius = kit.number("{sizing.hub}") / 2
     const sides = given.map((_, at) => (at < left ? 0 : 2))
     return {
       type: "frame",
@@ -112,11 +102,7 @@ export const hubAndSpoke = defineBlock({
                 graph: { rank: 1 },
                 layout: { mode: "row", gap: 0, padding: { t: 0, r: 0, b: 0, l: 0 }, align: "center-center" },
                 children: [
-                  ...keys.map((key, at) =>
-                    at < left
-                      ? anchor(key, radius, true, at, left)
-                      : anchor(key, radius, false, at - left, given.length - left),
-                  ),
+                  anchor("Hub left"),
                   {
                     type: "frame",
                     name: "Hub words",
@@ -136,6 +122,7 @@ export const hubAndSpoke = defineBlock({
                         : [kit.part("label", { name: "Hub detail", text: detail, size: "caption", align: "center" })]),
                     ],
                   },
+                  anchor("Hub right"),
                 ],
               },
             ),
@@ -144,7 +131,7 @@ export const hubAndSpoke = defineBlock({
               kit.part("connector", {
                 weight: "thin",
                 name: `Spoke: ${keys[at]!}`,
-                from: `Hub port: ${keys[at]!}`,
+                from: sides[at] === 0 ? "Hub left" : "Hub right",
                 to: `Item: ${keys[at]!}`,
                 fromSite: "c",
                 toSite: sides[at] === 0 ? "r" : "l",

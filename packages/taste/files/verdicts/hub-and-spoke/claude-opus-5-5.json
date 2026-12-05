@@ -1,373 +1,56 @@
 {
   "block": "hub-and-spoke",
-  "definition": "sha256:6ab7c2601798d10259172b076f438b029874ad9081b7310ed654b65e270e6ae8",
+  "definition": "sha256:983f9cc2c748ac341ed6faced39112ab17f72da87eded3b7d7c120c6e26f6e30",
   "checklist": "sha256:91e7ff6b52d044b19f1ef6fb5bca741251bf3b749698ae0adcce4d241d63752e",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"
   },
-  "date": "2026-12-05",
+  "date": "2026-12-03",
   "images": {
-    "clinical": "sha256:3efc4eb6b1646f1abdf4a126f9063f7c6d0e1c6b0e9c5c4ce1d676bc519930e8",
-    "consulting": "sha256:b29813156370e985d1f02f76246f2f08937c5b8e3fadcba7a8f726f12f3133b5",
-    "editorial": "sha256:a0d9e93ff3e76f9d610cf680e783d9d5c60812db7047c0a1b60886449325cd9f",
-    "midnight": "sha256:1d5405263db9ee9fe0c37678250e84c2f71aab3387a99cdbb1e51b365cf0b048",
-    "neutral": "sha256:90c7786f620a4ac8251a473e0761ca66a759129c998fae0dc08a160d172dc83e",
-    "technical": "sha256:d23ce67c7457f2984fb65167ebb57ae2a1f7bd9a350f2e10bfbc18186d6b8d1d"
+    "clinical": "sha256:b58a2635e386e3e2b2755620cdd39cf5c27e0ccc817b886f61a44f64cf386608",
+    "consulting": "sha256:a8ebe848d3fa4929e8a129e5107874eb49705202a34b25230a9afe8b668a2346",
+    "editorial": "sha256:6de49526c21efae00068077e9b89574fa8ed39592b25a0211f9f41c0aceb3d20",
+    "midnight": "sha256:832b3e30e8504cc68ef133c1c8018f0240b48b805a0f9c40762303b1f60ced08",
+    "neutral": "sha256:6de8fa60cc863d9097f47e6f58c0a4405d36ee5479b38a088963a2bc4e410426",
+    "technical": "sha256:e1c2404e3584739f15817c3513e932c2534ed96613323ed248e1abc56ed9b01a"
   },
   "answers": {
     "clinical": {
-      "hub-one-hub": {
-        "answer": "yes",
-        "evidence": "One pale-blue circle with a mid-blue outline, about 450 px across, sits in the centre; the six grey boxes are about 230x135 px and each one has a thin slate line to it."
-      },
-      "hub-names-the-subject": {
-        "answer": "yes",
-        "evidence": "The circle reads 'Customer data platform / One record for every customer', the system all six teams draw on, not one of the teams."
-      },
-      "hub-no-sequence": {
-        "answer": "yes",
-        "evidence": "Boxes carry only names such as Marketing and Logistics; there are no numbers or letters, and the six links are plain lines with no arrowheads."
-      },
-      "hub-equal-items": {
-        "answer": "yes",
-        "evidence": "All six boxes are the same light-grey rectangle in two columns of three, with no box highlighted or drawn larger."
-      },
-      "hub-item-count": {
-        "answer": "yes",
-        "evidence": "Six items: Marketing, Sales and Service on the left; Finance, Stores and Logistics on the right."
-      },
-      "hub-direction-explained": {
-        "answer": "n/a",
-        "evidence": "No arrowheads on the links: the six connectors are plain thin slate lines running from the box edges to the circle."
-      },
-      "hub-parallel-names": {
-        "answer": "yes",
-        "evidence": "Each bold name is a business function noun (Marketing, Sales, Service, Finance, Stores, Logistics) and each subline is a present-tense verb phrase such as 'Bills one account each'."
-      },
-      "node-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black bold and regular text sits on very light grey boxes and on the pale-blue circle, a ratio well above 4.5:1."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each bold team name sits at the top of its own box, with its line leading to the hub, so 'Service' clearly names the bottom-left box."
-      },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Labels use everyday words: 'Customer data platform', 'Sales', 'Sees every open quote'; the hub subline repeats 'customer' from the hub name."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars: the exhibit is a central circle with six grey text boxes on spokes."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "The dark labels in the Source Sans-like face on the light grey boxes and the hub's dark navy-black title on pale blue both read with high contrast."
+        "evidence": "Hub label 'Customer data platform' matches its caption 'One record for every customer' on one line inside the light blue circle; the six spoke labels are plain department names (Marketing, Sales, Service, Finance, Stores, Logistics) that match their own descriptions."
       }
     },
     "consulting": {
-      "hub-one-hub": {
-        "answer": "yes",
-        "evidence": "A single periwinkle-filled circle with a bright royal-blue ring is roughly twice the height of each warm-grey box, and all six grey lines end on it."
-      },
-      "hub-names-the-subject": {
-        "answer": "yes",
-        "evidence": "The hub title 'Customer data platform' in large navy bold names the shared record that every team uses; none of the boxes repeats it."
-      },
-      "hub-no-sequence": {
-        "answer": "yes",
-        "evidence": "No numerals, letters or arrows: the boxes show only team names and short duties, joined to the hub by plain grey strokes."
-      },
-      "hub-equal-items": {
-        "answer": "yes",
-        "evidence": "The six boxes share one size and one flat grey fill (#f0f0f0 look), three per side, with none singled out."
-      },
-      "hub-item-count": {
-        "answer": "yes",
-        "evidence": "Exactly six teams are shown around the hub, within the 3 to 8 range."
-      },
-      "hub-direction-explained": {
-        "answer": "n/a",
-        "evidence": "No arrowheads: each spoke is a plain grey line, angled for the corner boxes and straight for Sales and Stores."
-      },
-      "hub-parallel-names": {
-        "answer": "yes",
-        "evidence": "Names are all one-word team nouns and every duty line starts with a verb: 'Targets offers', 'Resolves cases', 'Ships to checked addresses'."
-      },
-      "node-contrast": {
-        "answer": "yes",
-        "evidence": "Navy-black text on the light grey boxes and on the periwinkle hub fill gives far more than 4.5:1."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Every label is inside the box it names; 'Finance' heads the top-right box and the hub label sits centred in the circle."
-      },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Plain terms throughout ('Bills one account each', 'Spots members at the till'), and the hub's 'One record for every customer' uses the same word 'customer' as its title."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bar chart: six boxed items linked by spokes to a periwinkle circle."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "The bold navy team names and regular duty text stand out clearly on the near-white grey boxes."
+        "evidence": "The periwinkle hub reads 'Customer data platform' above 'One record for every customer', using the same word 'customer'; grey spoke boxes keep plain terms, e.g. 'Logistics' with 'Ships to checked addresses', 'Sales' with 'Sees every open quote'."
       }
     },
     "editorial": {
-      "hub-one-hub": {
-        "answer": "yes",
-        "evidence": "On a cream page, one dusty-rose circle with a rust outline dominates the centre, far larger than the six beige boxes, each joined to it by a brown-grey line."
-      },
-      "hub-names-the-subject": {
-        "answer": "yes",
-        "evidence": "The rose hub says 'Customer data platform' with 'One record for every customer' wrapped onto two lines beneath, naming what the teams share."
-      },
-      "hub-no-sequence": {
-        "answer": "yes",
-        "evidence": "Beige boxes hold only names and duties in a grotesque sans; no numbers, letters or arrowheads suggest an order."
-      },
-      "hub-equal-items": {
-        "answer": "yes",
-        "evidence": "All six beige boxes have identical size and fill; no single team box is tinted or enlarged."
-      },
-      "hub-item-count": {
-        "answer": "yes",
-        "evidence": "Six team boxes, three per side, around one hub."
-      },
-      "hub-direction-explained": {
-        "answer": "n/a",
-        "evidence": "No arrowheads on the links: six thin brown-grey lines run from the beige boxes and end flat on the rust ring."
-      },
-      "hub-parallel-names": {
-        "answer": "yes",
-        "evidence": "Item names are parallel team nouns, and every second line is a verb clause ('Sees every open quote', 'Resolves cases faster')."
-      },
-      "node-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black text on the beige boxes and the dusty-rose hub fill reads with strong contrast, well over 4.5:1."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each label is contained in its own beige box, e.g. 'Logistics / Ships to checked addresses' at bottom right, so the target is unambiguous."
-      },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Labels use plain words like 'past buys' and 'the till'; the hub's subtitle reuses 'customer' from the title."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars appear; the layout is a rose hub with beige spoke boxes."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "The dark bold labels on beige and on the rose circle are clearly legible; no light-on-light text."
+        "evidence": "Inside the terracotta circle the bold 'Customer data platform' is followed by 'One record for / every customer' over two lines, the same plain term; cream spoke boxes such as 'Finance — Bills one account each' use everyday words."
       }
     },
     "midnight": {
-      "hub-one-hub": {
-        "answer": "yes",
-        "evidence": "On a near-black navy slide, one slate-blue circle ringed in light cornflower blue is the largest shape, with six pale lines reaching it from the dark boxes."
-      },
-      "hub-names-the-subject": {
-        "answer": "yes",
-        "evidence": "White bold 'Customer data platform' with 'One record for every customer' below names the shared system rather than a team."
-      },
-      "hub-no-sequence": {
-        "answer": "yes",
-        "evidence": "The dark boxes show white team names only; links are pale grey lines with no arrows, numbers or letters."
-      },
-      "hub-equal-items": {
-        "answer": "yes",
-        "evidence": "Six dark-slate boxes of the same size and shade, none brighter or outlined differently."
-      },
-      "hub-item-count": {
-        "answer": "yes",
-        "evidence": "Six items around the hub: Marketing, Sales, Service, Finance, Stores, Logistics."
-      },
-      "hub-direction-explained": {
-        "answer": "n/a",
-        "evidence": "No arrowheads: the six pale grey connectors end flat against the cornflower ring."
-      },
-      "hub-parallel-names": {
-        "answer": "yes",
-        "evidence": "All names are single team nouns; all duty lines are verb phrases, with Logistics wrapping as 'Ships to checked / addresses'."
-      },
-      "node-contrast": {
-        "answer": "yes",
-        "evidence": "White and off-white text on the dark slate boxes and on the slate-blue hub is high contrast, well above 4.5:1."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each white label sits inside its own dark box at the end of a spoke, so 'Stores' plainly names the middle-right item."
-      },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Plain everyday words ('open quote', 'the till', 'checked addresses'); the hub repeats 'customer' in title and subline."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars: the dark slide shows a ringed circle and six boxed teams."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Light labels on dark navy boxes read clearly; the bold white team names are the brightest text on the slide."
+        "evidence": "The navy hub with light blue ring pairs 'Customer data platform' with 'One record for every customer'; spoke labels on dark boxes stay plain, e.g. 'Logistics' with 'Ships to checked / addresses' and 'Service' with 'Resolves cases faster'."
       }
     },
     "neutral": {
-      "hub-one-hub": {
-        "answer": "yes",
-        "evidence": "One lavender-grey circle with a medium-blue outline sits centre on white, much larger than the six cool-grey boxes, each joined to it by a grey line."
-      },
-      "hub-names-the-subject": {
-        "answer": "yes",
-        "evidence": "The hub's black bold 'Customer data platform' plus 'One record for every customer' names the shared platform, not any of the six teams."
-      },
-      "hub-no-sequence": {
-        "answer": "yes",
-        "evidence": "No ordering marks: the cool-grey boxes carry just names and duties, and the spokes are arrowless grey lines."
-      },
-      "hub-equal-items": {
-        "answer": "yes",
-        "evidence": "Six cool-grey rectangles of equal size, laid out three left and three right with no emphasis on one."
-      },
-      "hub-item-count": {
-        "answer": "yes",
-        "evidence": "Six teams, which is within 3 to 8."
-      },
-      "hub-direction-explained": {
-        "answer": "n/a",
-        "evidence": "No arrowheads: thin grey straight lines from each box edge to the blue-outlined hub."
-      },
-      "hub-parallel-names": {
-        "answer": "yes",
-        "evidence": "Names are parallel department nouns, each followed by a verb phrase, e.g. 'Stores / Spots members at the till'."
-      },
-      "node-contrast": {
-        "answer": "yes",
-        "evidence": "Black text on the very light cool-grey boxes and on the lavender hub easily exceeds 4.5:1."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Labels sit inside the box they name; the hub label is centred inside the circle, so each target is clear."
-      },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Terms are plain ('Bills one account each', 'Resolves cases faster') and the hub subtitle uses the title's own word 'customer'."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars; this is a hub circle with six grey spoke boxes on white."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "The black bold names and regular duty lines stand out strongly on the pale cool-grey fill."
+        "evidence": "Light blue hub label 'Customer data platform' and its two-line caption 'One record for every customer' share the term 'customer'; light grey spokes read 'Marketing — Targets offers by past buys' and 'Stores — Spots members at the till' in plain words."
       }
     },
     "technical": {
-      "hub-one-hub": {
-        "answer": "yes",
-        "evidence": "One grey-blue circle with a dark navy outline is centred on an off-white page and is far larger than the six pale blue-grey boxes, each linked by a slate line."
-      },
-      "hub-names-the-subject": {
-        "answer": "yes",
-        "evidence": "The hub reads 'Customer data platform' in dark navy bold with 'One record for every customer' beneath, naming the shared record."
-      },
-      "hub-no-sequence": {
-        "answer": "yes",
-        "evidence": "Boxes show team names in a squarer technical sans with no numbering; slate links have no arrowheads."
-      },
-      "hub-equal-items": {
-        "answer": "yes",
-        "evidence": "All six pale blue-grey boxes are the same size and shade; none is accented."
-      },
-      "hub-item-count": {
-        "answer": "yes",
-        "evidence": "Six team items surround the hub, three per side."
-      },
-      "hub-direction-explained": {
-        "answer": "n/a",
-        "evidence": "No arrowheads: the slate connectors are plain strokes ending on the navy ring."
-      },
-      "hub-parallel-names": {
-        "answer": "yes",
-        "evidence": "Names are parallel team nouns and every duty is a verb phrase; Logistics reads 'Ships to checked / addresses' on two lines."
-      },
-      "node-contrast": {
-        "answer": "yes",
-        "evidence": "Dark navy text on pale blue-grey boxes and on the grey-blue hub fill gives contrast well over 4.5:1."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each bold name heads its own box, e.g. 'Marketing' top left, and the spoke from that box leads to the hub."
-      },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Wording is everyday language ('past buys', 'open quote'), and the hub subline repeats 'customer' from the hub title."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars in this exhibit: it is a navy-ringed hub with six boxed spokes."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark navy labels on the light blue-grey boxes are crisp and clearly readable."
+        "evidence": "Slate-blue hub label 'Customer data platform' sits over 'One record for every customer', the same term; spoke boxes on the pale ground use plain department names and short verbs, e.g. 'Logistics — Ships to checked addresses' wrapped after 'checked'."
       }
     }
-  },
-  "history": [
-    {
-      "definition": "sha256:983f9cc2c748ac341ed6faced39112ab17f72da87eded3b7d7c120c6e26f6e30",
-      "checklist": "sha256:91e7ff6b52d044b19f1ef6fb5bca741251bf3b749698ae0adcce4d241d63752e",
-      "images": {
-        "clinical": "sha256:b58a2635e386e3e2b2755620cdd39cf5c27e0ccc817b886f61a44f64cf386608",
-        "consulting": "sha256:a8ebe848d3fa4929e8a129e5107874eb49705202a34b25230a9afe8b668a2346",
-        "editorial": "sha256:6de49526c21efae00068077e9b89574fa8ed39592b25a0211f9f41c0aceb3d20",
-        "midnight": "sha256:832b3e30e8504cc68ef133c1c8018f0240b48b805a0f9c40762303b1f60ced08",
-        "neutral": "sha256:6de8fa60cc863d9097f47e6f58c0a4405d36ee5479b38a088963a2bc4e410426",
-        "technical": "sha256:e1c2404e3584739f15817c3513e932c2534ed96613323ed248e1abc56ed9b01a"
-      },
-      "date": "2026-12-03",
-      "answers": {
-        "clinical": {
-          "label-plain-terms": {
-            "answer": "yes",
-            "evidence": "Hub label 'Customer data platform' matches its caption 'One record for every customer' on one line inside the light blue circle; the six spoke labels are plain department names (Marketing, Sales, Service, Finance, Stores, Logistics) that match their own descriptions."
-          }
-        },
-        "consulting": {
-          "label-plain-terms": {
-            "answer": "yes",
-            "evidence": "The periwinkle hub reads 'Customer data platform' above 'One record for every customer', using the same word 'customer'; grey spoke boxes keep plain terms, e.g. 'Logistics' with 'Ships to checked addresses', 'Sales' with 'Sees every open quote'."
-          }
-        },
-        "editorial": {
-          "label-plain-terms": {
-            "answer": "yes",
-            "evidence": "Inside the terracotta circle the bold 'Customer data platform' is followed by 'One record for / every customer' over two lines, the same plain term; cream spoke boxes such as 'Finance — Bills one account each' use everyday words."
-          }
-        },
-        "midnight": {
-          "label-plain-terms": {
-            "answer": "yes",
-            "evidence": "The navy hub with light blue ring pairs 'Customer data platform' with 'One record for every customer'; spoke labels on dark boxes stay plain, e.g. 'Logistics' with 'Ships to checked / addresses' and 'Service' with 'Resolves cases faster'."
-          }
-        },
-        "neutral": {
-          "label-plain-terms": {
-            "answer": "yes",
-            "evidence": "Light blue hub label 'Customer data platform' and its two-line caption 'One record for every customer' share the term 'customer'; light grey spokes read 'Marketing — Targets offers by past buys' and 'Stores — Spots members at the till' in plain words."
-          }
-        },
-        "technical": {
-          "label-plain-terms": {
-            "answer": "yes",
-            "evidence": "Slate-blue hub label 'Customer data platform' sits over 'One record for every customer', the same term; spoke boxes on the pale ground use plain department names and short verbs, e.g. 'Logistics — Ships to checked addresses' wrapped after 'checked'."
-          }
-        }
-      }
-    }
-  ]
+  }
 }

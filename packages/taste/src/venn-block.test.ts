@@ -1,7 +1,7 @@
 import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
-import { block, blockOf, formats, problemRules, styles } from "./index.js"
+import { block, formats, problemRules, styles } from "./index.js"
 
 const estimate = doom.measureWith({})
 const { theme } = styles.find(({ id }) => id === "consulting")!
@@ -9,13 +9,8 @@ const { size } = formats[0]!
 
 type Box = { readonly x: number; readonly y: number; readonly w: number; readonly h: number }
 
-function drawn(props: object, w?: number) {
-  const room = w === undefined ? {} : { w }
-  const grown = doom.doomFromTree({
-    theme,
-    size,
-    slides: [{ children: [block("venn", props, { theme, size, room })] }],
-  })
+function drawn(props: object) {
+  const grown = doom.doomFromTree({ theme, size, slides: [{ children: [block("venn", props, { theme, size })] }] })
   const boxes = new Map<string, Box>()
   const nodes = new Map<string, doom.Node>()
   const walk = (resolved: readonly doom.Resolved[], at: { readonly x: number; readonly y: number }) => {
@@ -50,15 +45,6 @@ describe("venn", () => {
     expect(venn.words("Name: Buy online")).toBe("Buy online")
     expect(venn.words("Zone: Buy online + Buy in store")).toBe("41% buy both")
     expect(venn.problems()).toEqual([])
-  })
-
-  it("keeps the two-set diagram in its listed minimum when the wider form has no room", () => {
-    const minimum = blockOf("venn")!.minimum.w
-    const compact = drawn({}, minimum)
-    expect(compact.box("Sets").w).toBeLessThanOrEqual(minimum)
-    expect(compact.box("Sets").w).toBeLessThan(drawn({}).box("Sets").w)
-    expect(compact.words("Zone: Buy online + Buy in store")).toBe("41% buy both")
-    expect(compact.problems()).toEqual([])
   })
 
   it("sets three circles in a triangle, names the zones given in any order and writes None in the rest", () => {
