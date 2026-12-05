@@ -1,28 +1,12 @@
 import { catalog, onceMeta, projectTools } from "@airdesign/catalog"
-import * as doom from "@airdesign/doom"
 import { type DeckHost, type Session } from "@airdesign/agent"
-import { memoryDecks, scriptOf } from "@airdesign/agent/testing/evals"
+import { memoryDecks, scriptOf, started } from "@airdesign/agent/testing/evals"
 import { Client, InMemoryTransport } from "@modelcontextprotocol/client"
 import { describe, expect, it } from "vitest"
 
 import { createServer, serverCard } from "./index.js"
-import { testTheme } from "@airdesign/doom/testing"
 
 const origins = { app: "https://studio.example", site: "https://site.example" }
-
-function started(): doom.Doom {
-  return doom.doomFromTree({
-    theme: testTheme,
-    slides: [
-      {
-        name: "Title",
-        children: [
-          { type: "shape", name: "Title", props: { role: "title", text: doom.textFromMarkdown("Untitled", "title") } },
-        ],
-      },
-    ],
-  }).doom
-}
 
 function sessionFor(): Session {
   let minted = 0

@@ -1,27 +1,11 @@
-import * as doom from "@airdesign/doom"
 import { type DeckHost } from "@airdesign/agent"
-import { memoryDecks, scriptOf } from "@airdesign/agent/testing/evals"
+import { memoryDecks, scriptOf, started } from "@airdesign/agent/testing/evals"
 import { Client, InMemoryTransport } from "@modelcontextprotocol/client"
 import { expect, it } from "vitest"
 
 import { createServer } from "./index.js"
-import { testTheme } from "@airdesign/doom/testing"
 
 const shot = "/9j/AAAA"
-
-function started(): doom.Doom {
-  return doom.doomFromTree({
-    theme: testTheme,
-    slides: [
-      {
-        name: "Title",
-        children: [
-          { type: "shape", name: "Title", props: { role: "title", text: doom.textFromMarkdown("Untitled", "title") } },
-        ],
-      },
-    ],
-  }).doom
-}
 
 async function replies(): Promise<Record<string, string>> {
   let minted = 0

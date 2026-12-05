@@ -1,26 +1,10 @@
-import * as doom from "@airdesign/doom"
 import { style, styles, styleText } from "@airdesign/taste"
 import { describe, expect, it } from "vitest"
 
 import { guide, guides } from "./guides.js"
 import { callTool, type DeckHost, type Session } from "./index.js"
 import { getStyleTool, readSkillTool } from "./skill-tools.js"
-import { memoryDecks } from "./testing/memory-decks.js"
-import { testTheme } from "@airdesign/doom/testing"
-
-function started(): doom.Doom {
-  return doom.doomFromTree({
-    theme: testTheme,
-    slides: [
-      {
-        name: "Title",
-        children: [
-          { type: "shape", name: "Title", props: { role: "title", text: doom.textFromMarkdown("Untitled", "title") } },
-        ],
-      },
-    ],
-  }).doom
-}
+import { memoryDecks, started } from "./testing/memory-decks.js"
 
 function sessionFor(): Session {
   let minted = 0
