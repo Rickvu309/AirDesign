@@ -33,7 +33,8 @@ export const blockDefinitions: ReadonlyMap<string, (typeof definitions)[number]>
   definitions.map((definition) => [definition.name, definition]),
 )
 
-const defaults = resolveVariables([baseVariables]).variables
+let defaultVariables: Variables | undefined
+const defaults = () => (defaultVariables ??= resolveVariables([baseVariables]).variables)
 
 function listed(definition: Definition, variables: Variables, theme: Theme) {
   const { name, need, purpose, layout, fills, forms, props, variants, variantProps } = definition
@@ -60,11 +61,11 @@ function listed(definition: Definition, variables: Variables, theme: Theme) {
   }
 }
 
-export function blocks(variables: Variables = defaults, theme = newDeckTheme) {
+export function blocks(variables: Variables = defaults(), theme = newDeckTheme) {
   return definitions.map((definition) => listed(definition, variables, theme))
 }
 
-export function blockOf(name: string, variables: Variables = defaults, theme = newDeckTheme) {
+export function blockOf(name: string, variables: Variables = defaults(), theme = newDeckTheme) {
   const definition = blockDefinitions.get(name)
   return definition === undefined ? undefined : listed(definition, variables, theme)
 }
@@ -79,7 +80,7 @@ export function blockGuide(name: string) {
   const sizing = typeof rawSizing === "object" ? rawSizing : undefined
   const measure = (value: number | string | undefined) =>
     typeof value === "string" ? `\`${value.slice(1, -1)}\`` : `${String(value ?? 0)} px`
-  const { w: least, h: lowest } = resolvedMinimum(definition.minimumOf(definition.forms.at(-1)!, kit), defaults)
+  const { w: least, h: lowest } = resolvedMinimum(definition.minimumOf(definition.forms.at(-1)!, kit), defaults())
   const minimum = `Width ${String(least)} px${lowest === undefined ? "" : `, height ${String(lowest)} px`}.`
   const width = sizing?.w === "hug" ? "fits the content" : measure(box?.w)
   const height = sizing?.h === "hug" ? "fits the content" : measure(box?.h)

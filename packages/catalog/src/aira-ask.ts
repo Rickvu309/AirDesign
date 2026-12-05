@@ -1,18 +1,20 @@
 import * as z from "zod/v4"
 
+import { modelTool } from "./model-tool.js"
+
 const input = z.strictObject({
   question: z.string().trim().min(1).max(240),
   options: z.array(z.string().trim().min(1).max(80)).min(2).max(4),
 })
 
-const { $schema: _schema, ...inputSchema } = z.toJSONSchema(input, { io: "input" })
-
-export const airaAskTool = {
-  name: "airdesign_ask",
-  description:
-    "Pause and ask the person one consequential question. Give two to four short, distinct answers. The interface also lets the person answer in their own words or delegate the decision to you. Call this tool by itself, at most once per request.",
-  input_schema: inputSchema,
-}
+export const airaAskTool = modelTool(
+  "airdesign_ask",
+  "Pause and ask the person one consequential question. Give two to four short, distinct answers. The interface also lets the person answer in their own words or delegate the decision to you. Call this tool by itself, at most once per request.",
+  () => {
+    const { $schema: _schema, ...inputSchema } = z.toJSONSchema(input, { io: "input" })
+    return inputSchema
+  },
+)
 
 export function readAiraQuestion(raw: unknown) {
   const parsed = input.safeParse(raw)
