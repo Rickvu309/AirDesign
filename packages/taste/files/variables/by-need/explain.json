@@ -103,6 +103,15 @@
     "sizing.causalLoop.width": 1240,
     "sizing.causeAndEffect.minimum.w": 1040,
     "sizing.concentricCircles.minimum.w": 624,
+    "sizing.classDiagram.bay": 96,
+    "sizing.classDiagram.classifier": 420,
+    "sizing.classDiagram.columns": 3,
+    "sizing.classDiagram.keyLine": 56,
+    "sizing.classDiagram.minClassifierHeight": 152,
+    "sizing.classDiagram.minimum.h": 448,
+    "sizing.classDiagram.minimum.w": 1060,
+    "sizing.classDiagram.twoRowsMinimum": 552,
+    "sizing.classDiagram.wideMinimum": 1564,
     "sizing.conceptMap.minimum.h": 640,
     "sizing.conceptMap.minimum.w": 1120,
     "sizing.conceptMap.node": 224,
@@ -212,6 +221,7 @@
   "standard": {
     "layout.region.cycle.w": 960,
     "layout.region.sequenceDiagram.w": 1240,
-    "sizing.business-model-canvas.customer-share": 1.11
+    "sizing.business-model-canvas.customer-share": 1.11,
+    "sizing.classDiagram.columns": 2
   }
 }

@@ -15,6 +15,7 @@ import callout from "../files/variables/by-part/callout.json" with { type: "json
 import card from "../files/variables/by-part/card.json" with { type: "json" }
 import cell from "../files/variables/by-part/cell.json" with { type: "json" }
 import chevron from "../files/variables/by-part/chevron.json" with { type: "json" }
+import classifier from "../files/variables/by-part/classifier.json" with { type: "json" }
 import codeMark from "../files/variables/by-part/code-mark.json" with { type: "json" }
 import codeSnippet from "../files/variables/by-part/code-snippet.json" with { type: "json" }
 import colorScale from "../files/variables/by-part/color-scale.json" with { type: "json" }
@@ -72,6 +73,7 @@ import tile from "../files/variables/by-part/tile.json" with { type: "json" }
 import timeAxis from "../files/variables/by-part/time-axis.json" with { type: "json" }
 import titledBox from "../files/variables/by-part/titled-box.json" with { type: "json" }
 import track from "../files/variables/by-part/track.json" with { type: "json" }
+import umlEnd from "../files/variables/by-part/uml-end.json" with { type: "json" }
 import valueAxis from "../files/variables/by-part/value-axis.json" with { type: "json" }
 import valueLabel from "../files/variables/by-part/value-label.json" with { type: "json" }
 import whisker from "../files/variables/by-part/whisker.json" with { type: "json" }
@@ -92,6 +94,7 @@ export const partVariablesByName: Readonly<Record<string, VariableLayer>> = {
   card,
   cell,
   chevron,
+  classifier,
   "code-mark": codeMark,
   "code-snippet": codeSnippet,
   "color-scale": colorScale,
@@ -149,6 +152,7 @@ export const partVariablesByName: Readonly<Record<string, VariableLayer>> = {
   "time-axis": timeAxis,
   "titled-box": titledBox,
   track,
+  "uml-end": umlEnd,
   "value-axis": valueAxis,
   "value-label": valueLabel,
   whisker,

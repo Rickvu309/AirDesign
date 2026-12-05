@@ -1,0 +1,344 @@
+{
+  "block": "class-diagram",
+  "definition": "sha256:2e865b8420870096dd7c12d7b33a71e1f1d48e0a64084408a54b7de6c57e2bf0",
+  "checklist": "sha256:64080586f132d4dc43a9919ba5fcc41cf8841f7e5c789628a4a3ccfeacc3c28e",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-12-05",
+  "images": {
+    "clinical": "sha256:039be6cbb187025737e01ae662335603315f697a39e5849d8642cb0385a3d5ec",
+    "consulting": "sha256:c179ad3b64691510ff6e0463b5134de49ab9bf8370c75056191e3b8cf400cdc1",
+    "editorial": "sha256:a76bcd9f58c512371caf5cda68048532166e253a0c7c9229e368c5187e3a4c32",
+    "midnight": "sha256:6d4a43df09f4c4aaba4a5cf2f1cb80f6d10898beb2a38265887e56d37668501b",
+    "neutral": "sha256:0822392f4987eb877c1db77036d4431e9f113e48decd42df0843420b89372ba2",
+    "technical": "sha256:cb873d7df7f98e8923836a758d2c8b80038e675ad8ebfae72caa18b340628e40"
+  },
+  "answers": {
+    "clinical": {
+      "class-diagram-scope": {
+        "answer": "no",
+        "evidence": "The headline names session ownership of attempts, but the right column adds a PaymentMethod contract and a CardPayment implementation to explain charging."
+      },
+      "class-diagram-compartments": {
+        "answer": "yes",
+        "evidence": "In the upper-left PaymentSession box, two fine horizontal rules set off the bold name, the -total: Money field, and the +start(): Attempt operation."
+      },
+      "class-diagram-operation-syntax": {
+        "answer": "yes",
+        "evidence": "The session operation reads +start(): Attempt, with public visibility, empty parentheses for zero arguments, and an Attempt result. The charge signature types its sum as Money and returns Receipt."
+      },
+      "class-diagram-typed-relationship": {
+        "answer": "yes",
+        "evidence": "The vertical line above Attempt meets a solid diamond at PaymentSession, matching Composition in the key."
+      },
+      "class-diagram-triangle": {
+        "answer": "yes",
+        "evidence": "The blue-gray dashed connector rises from CardPayment and ends with an open triangle whose tip touches the lower border of PaymentMethod."
+      },
+      "class-diagram-diamond": {
+        "answer": "yes",
+        "evidence": "At PaymentSession, the right edge holds the hollow diamond for the link to PaymentMethod and the bottom edge holds the filled diamond for the link to Attempt."
+      },
+      "class-diagram-notation-key": {
+        "answer": "yes",
+        "evidence": "Below the boxes, the key pairs each blue-gray connector sample with its relationship name. The following line decodes the compartment rows, interface marker, and access signs."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The upper-right rectangle contains «interface» directly over PaymentMethod, so the stereotype clearly qualifies that classifier."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The headline says 'payment sessions' and the upper-left box spells the same words as the code identifier PaymentSession."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are no horizontal bars with category labels. Attempt is the title inside a class rectangle at lower left."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The session box spells out PaymentSession and Money, and the key gives the full meanings of its + and - notation."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The subdued «interface» label and the row key are blue-gray on white at 6.37:1. Operation text uses the darker ink at 14.42:1."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The bold ownership sentence above the PaymentSession box and the bold classifier names use dark charcoal on white at 14.42:1."
+      }
+    },
+    "consulting": {
+      "class-diagram-scope": {
+        "answer": "no",
+        "evidence": "The left-hand composition already shows the ownership claim. The separate CardPayment token and charge rows explain card processing beyond that claim."
+      },
+      "class-diagram-compartments": {
+        "answer": "yes",
+        "evidence": "CardPayment heads the lower-right box, with the token in the middle strip and the charge signature below the second thin gray divider."
+      },
+      "class-diagram-operation-syntax": {
+        "answer": "yes",
+        "evidence": "Both right-hand boxes show +charge(sum: Money): Receipt, including the visibility sign, typed sum parameter inside parentheses, and Receipt return type."
+      },
+      "class-diagram-typed-relationship": {
+        "answer": "yes",
+        "evidence": "The horizontal gray link between the upper boxes starts with the open diamond the legend identifies as Shared aggregation."
+      },
+      "class-diagram-triangle": {
+        "answer": "yes",
+        "evidence": "Gray dashes cross the gap in the right column from the top of CardPayment to the base of a hollow upward triangle at the interface."
+      },
+      "class-diagram-diamond": {
+        "answer": "yes",
+        "evidence": "The connector from Attempt runs upward to a solid gray diamond at its owner. The other connector has an empty diamond beside that same owner's PaymentSession name."
+      },
+      "class-diagram-notation-key": {
+        "answer": "yes",
+        "evidence": "The horizontal gray samples label Shared aggregation, Composition, and Realisation. Beneath them, the key explains the three box rows and how to read «interface», +, and -."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The word Composition sits immediately to the right of the filled-diamond sample, between the shared-aggregation and realisation entries."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The headline's 'each attempt' uses the same word as the bold Attempt label in the lower-left rectangle."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are no category labels beside horizontal bars. The horizontal stroke across the top row joins two labeled boxes with a diamond."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The access note writes out public and private, and the signature +finish(receipt: Receipt) uses the complete word for both the parameter and its type."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The legend entry Shared aggregation uses deep navy on white at 17.37:1, and the gray note defining box rows still measures 5.83:1."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The headline and the classifier names use the same deep navy ink, with 17.37:1 contrast on the white slide and white box interiors."
+      }
+    },
+    "editorial": {
+      "class-diagram-scope": {
+        "answer": "no",
+        "evidence": "The title is about who owns an Attempt, while the right-side interface realisation adds who supplies a charging implementation, a separate structural point."
+      },
+      "class-diagram-compartments": {
+        "answer": "yes",
+        "evidence": "The Attempt card has the class name in bold at the top and -state: Status between horizontal rules, with +finish(receipt: Receipt) in the bottom section."
+      },
+      "class-diagram-operation-syntax": {
+        "answer": "yes",
+        "evidence": "The finish row has a public +, the operation name, and the typed receipt parameter in parentheses. The separate charge rows append the Receipt return type."
+      },
+      "class-diagram-typed-relationship": {
+        "answer": "yes",
+        "evidence": "The dashed upright link between the right-hand boxes carries the hollow triangle shown in the Realisation sample beneath them."
+      },
+      "class-diagram-triangle": {
+        "answer": "yes",
+        "evidence": "CardPayment's dashed line points up to PaymentMethod, with the hollow triangular tip at the interface border and its base facing the implementing class."
+      },
+      "class-diagram-diamond": {
+        "answer": "yes",
+        "evidence": "The warm-gray solid diamond projects below PaymentSession toward Attempt, while the cream-centered diamond projects to its right toward PaymentMethod. Both touch the session box."
+      },
+      "class-diagram-notation-key": {
+        "answer": "yes",
+        "evidence": "The key shows how the filled and open markers differ against the cream ground and names the dashed triangle Realisation. Its box-row note explains what the dividers group and defines the stereotype and signs."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The state and finish lines are enclosed by the same outlined box as the bold Attempt heading, which makes their owner clear."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The prose calls the two participants 'payment sessions' and 'attempt', and the left stack labels them PaymentSession and Attempt."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars have category labels. Beneath the cream class boxes, the three adjacent labels name connector samples."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The relationship key writes Shared aggregation, Composition, and Realisation in full, and the prose below it explains «interface» as a contract."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The brown-gray interface stereotype on the warm cream box measures 5.98:1, and the nearby charge signature in dark ink reaches 15.44:1."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The bold heading over the diagram and the bold names inside the boxes are near-black on warm cream at 15.44:1."
+      }
+    },
+    "midnight": {
+      "class-diagram-scope": {
+        "answer": "no",
+        "evidence": "The composition on the left accounts for the full ownership headline. The right stack repeats +charge(sum: Money): Receipt in two boxes without extending that ownership explanation."
+      },
+      "class-diagram-compartments": {
+        "answer": "yes",
+        "evidence": "Muted dividers leave PaymentSession in the top row, -total: Money in the middle, and +start(): Attempt in a dedicated bottom row. The interface box separates its name and charge operation with a single rule."
+      },
+      "class-diagram-operation-syntax": {
+        "answer": "yes",
+        "evidence": "The bright +start(): Attempt and +charge(sum: Money): Receipt lines both mark public access and show their return types. Charge also names and types its argument within the parentheses."
+      },
+      "class-diagram-typed-relationship": {
+        "answer": "yes",
+        "evidence": "A pale filled diamond directly under the session box leads to Attempt and matches the middle marker in the connector key."
+      },
+      "class-diagram-triangle": {
+        "answer": "yes",
+        "evidence": "The segmented light stroke above CardPayment stops at an open triangle with a navy interior and its apex on PaymentMethod."
+      },
+      "class-diagram-diamond": {
+        "answer": "yes",
+        "evidence": "The top-left box carries both whole-end markers. The Attempt link has a pale solid lozenge on its lower edge, and the PaymentMethod link has an outlined one at its right edge."
+      },
+      "class-diagram-notation-key": {
+        "answer": "yes",
+        "evidence": "The key distinguishes the navy-centered and pale-filled diamonds and includes the pale dashed triangle. The line beneath spells out the box rows, contract stereotype, and two access markers."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The white CardPayment name is inset at the top of the lower-right rectangle, directly over the rule dividing its header from its token member."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The headline uses 'attempt', and the white label at the part end of the composition uses that exact word as the class name Attempt."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "The navy slide uses labeled classifier boxes and no horizontal bars with category labels. CardPayment occupies the lower-right box."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The implementation spells CardPayment, CardToken, and Receipt in full. The only shorthand signs on those rows are + and -, both defined beneath the diagram."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Even the muted blue-gray visibility explanation against midnight navy measures 7.35:1. The bright connector captions measure 16.71:1."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The large near-white ownership title and the smaller bold classifier headings stand against deep navy at 16.71:1."
+      }
+    },
+    "neutral": {
+      "class-diagram-scope": {
+        "answer": "no",
+        "evidence": "The filled-diamond branch ties PaymentSession to Attempt as the title says. The separate hollow-diamond PaymentMethod branch and CardPayment token add details about a second relationship."
+      },
+      "class-diagram-compartments": {
+        "answer": "yes",
+        "evidence": "Horizontal separators put Attempt in the header and state in the attribute strip, then reserve the lowest compartment for the finish signature."
+      },
+      "class-diagram-operation-syntax": {
+        "answer": "yes",
+        "evidence": "The diagram shows public +finish(receipt: Receipt) in Attempt and public +start(): Attempt in its owner. One types its parameter and the other spells out its return type."
+      },
+      "class-diagram-typed-relationship": {
+        "answer": "yes",
+        "evidence": "PaymentSession connects to PaymentMethod by a solid horizontal link with a hollow diamond, the first style pictured in the key."
+      },
+      "class-diagram-triangle": {
+        "answer": "yes",
+        "evidence": "The hollow triangle under the PaymentMethod box aims upward into the interface. A run of gray dashes below it traces the relation back to CardPayment."
+      },
+      "class-diagram-diamond": {
+        "answer": "yes",
+        "evidence": "Following either part link toward PaymentSession lands on the correct marker at the box border: solid for the lower Attempt link and open for the right-hand PaymentMethod link."
+      },
+      "class-diagram-notation-key": {
+        "answer": "yes",
+        "evidence": "The first two legend swatches identify the hollow and solid diamonds individually and the third labels the segmented line with a triangle. The note below assigns meanings to the rows and the symbols used in them."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The part title Attempt appears inside the lower-left box where the vertical composition line ends, distinct from the CardPayment title in the neighboring box."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The owning entity in the sentence above the boxes is 'Payment sessions'. The singular identifier in the box at the filled diamond is PaymentSession."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No categories are labeled beside horizontal bars. The thin horizontal rules here divide the contents of the class rectangles into rows."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The private fields show words and full type names such as state: Status and token: CardToken, with the minus sign defined in the note."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The fine-print note beginning 'Box rows' is gray on white at 5.96:1. The darker operation text on white measures 17.63:1."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The graphite heading above the grid and the bold PaymentMethod name inside it both measure 17.63:1 against white."
+      }
+    },
+    "technical": {
+      "class-diagram-scope": {
+        "answer": "no",
+        "evidence": "The ownership in the headline is legible from the left pair alone. An entire right-hand pair introduces the charging contract and a card-specific implementation with its token."
+      },
+      "class-diagram-compartments": {
+        "answer": "yes",
+        "evidence": "PaymentMethod and its stereotype share the top compartment, with charge below one rule. CardPayment adds a separate token compartment between its bold header and its operation."
+      },
+      "class-diagram-operation-syntax": {
+        "answer": "yes",
+        "evidence": "All operation rows begin with + and use parentheses. Charge lists sum: Money and returns Receipt, start shows an empty parameter list and returns Attempt, and finish lists receipt: Receipt."
+      },
+      "class-diagram-typed-relationship": {
+        "answer": "yes",
+        "evidence": "The dark slate dashed stroke from CardPayment to the interface uses the triangular marker labeled Realisation in the rightmost key entry."
+      },
+      "class-diagram-triangle": {
+        "answer": "yes",
+        "evidence": "At the upper end of the dashed connector in the right column, the pale-filled interior of the outline matches the slide background and the apex points into the PaymentMethod border."
+      },
+      "class-diagram-diamond": {
+        "answer": "yes",
+        "evidence": "The solid slate diamond is anchored to the base of the PaymentSession rectangle and the hollow diamond abuts its right side, placing the markers on the whole for both part links."
+      },
+      "class-diagram-notation-key": {
+        "answer": "yes",
+        "evidence": "The slate samples under Attempt map open diamond, solid diamond, and dashed triangle to their named relationships. The box note gives the order of compartments and defines the interface and visibility notation."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "At the right end of the legend, Realisation immediately follows its dashed stroke and hollow triangle, so it clearly names that sample."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The two bold labels on the composition path read PaymentSession and Attempt, carrying the same nouns as 'Payment sessions own each attempt'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are no category labels beside horizontal bars. The pale blue panel instead presents four header labels inside a two-by-two arrangement of boxes."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Money and Receipt appear as complete type names in the interface operation, and the key spells out each connector and the stereotype."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The slate '«interface» = contract' note has 7.22:1 contrast against pale blue. The dark labels beside the three connector samples have 15.91:1."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The heavy navy title and classifier names against the cool near-white background both measure 15.91:1."
+      }
+    }
+  }
+}

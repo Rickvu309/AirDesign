@@ -17,6 +17,7 @@ import { card } from "./card.js"
 import { callout } from "./callout.js"
 import { cell } from "./cell.js"
 import { chevron } from "./chevron.js"
+import { classifier } from "./classifier.js"
 import { codeMark } from "./code-mark.js"
 import { codeSnippet } from "./code-snippet.js"
 import { colorScale } from "./color-scale.js"
@@ -78,6 +79,7 @@ import { tile } from "./tile.js"
 import { timeAxis } from "./time-axis.js"
 import { titledBox } from "./titled-box.js"
 import { track } from "./track.js"
+import { umlEnd } from "./uml-end.js"
 import { valueAxis } from "./value-axis.js"
 import { valueLabel } from "./value-label.js"
 import { whisker } from "./whisker.js"
@@ -100,6 +102,7 @@ export const parts: readonly Part[] = [
   card,
   cell,
   chevron,
+  classifier,
   codeMark,
   codeSnippet,
   colorScale,
@@ -161,6 +164,7 @@ export const parts: readonly Part[] = [
   timeAxis,
   titledBox,
   track,
+  umlEnd,
   valueAxis,
   valueLabel,
   whisker,

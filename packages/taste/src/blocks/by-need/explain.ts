@@ -2,6 +2,7 @@ import { architecture } from "../architecture.js"
 import { businessModelCanvas } from "../business-model-canvas.js"
 import { causalLoop } from "../causal-loop.js"
 import { causeAndEffect } from "../cause-and-effect.js"
+import { classDiagram } from "../class-diagram.js"
 import { concentricCircles } from "../concentric-circles.js"
 import { conceptMap } from "../concept-map.js"
 import { cycle } from "../cycle.js"
@@ -45,6 +46,7 @@ export const explain = [
   businessModelCanvas,
   causalLoop,
   causeAndEffect,
+  classDiagram,
   concentricCircles,
   conceptMap,
   cycle,
