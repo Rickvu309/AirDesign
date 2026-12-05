@@ -1,5 +1,6 @@
 import { emphasis, emphases, text } from "../block-props.js"
 import { definePart } from "./define-part.js"
+import { originBox } from "../block-tree.js"
 
 export const set = definePart({
   name: "set",
@@ -27,7 +28,7 @@ export const set = definePart({
       type: "frame",
       name,
       props: {
-        box: { x: 0, y: 0, w: size, h: size, rotation: 0, flipH: false, flipV: false },
+        box: originBox(size, size),
         sizing: { w: "fixed", h: "fixed" },
         radius,
         fills: [{ kind: "solid", color: { var: color }, opacity }],

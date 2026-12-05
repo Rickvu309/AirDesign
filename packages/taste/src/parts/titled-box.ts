@@ -2,8 +2,7 @@ import { choice, emphasis, emphases, filled, text } from "../block-props.js"
 import { definePart } from "./define-part.js"
 import { panelLayer } from "./panel.js"
 import { textLayer } from "./text-layer.js"
-
-const flat = { t: 0, r: 0, b: 0, l: 0 } as const
+import { columnFrame, noPadding } from "../block-tree.js"
 
 export const titledBox = definePart({
   name: "titled-box",
@@ -74,15 +73,11 @@ export const titledBox = definePart({
         children: content,
       }
     if (treatment === "ruled")
-      return {
-        type: "frame",
+      return columnFrame(
         name,
-        props: {
-          sizing: { w: "fill", h: "hug" },
-          layout: { mode: "column", gap: ruled.gap, padding: { ...flat, t: ruled.inset }, align: "top-left" },
-        },
-        children: content,
-      }
+        { sizing: { w: "fill", h: "hug" }, gap: ruled.gap, padding: { ...noPadding, t: ruled.inset } },
+        content,
+      )
     const { inset, strip, gap } = spaces[spacing]
     if (treatment === "panel")
       return panelLayer(
@@ -107,7 +102,7 @@ export const titledBox = definePart({
           { kind: "solid", color: spacing === "fields" && emphasis === "default" ? fieldOutline : outlines[emphasis] },
         ],
         stroke: { weight, align: "inside", dash: "solid" },
-        layout: { mode: "column", gap: 0, padding: flat, align: "top-left" },
+        layout: { mode: "column", gap: 0, padding: noPadding, align: "top-left" },
       },
       children: [
         {
@@ -122,20 +117,11 @@ export const titledBox = definePart({
             },
           },
         },
-        {
-          type: "frame",
-          name: `${name} content`,
-          props: {
-            sizing: { w: "fill", h: "hug" },
-            layout: {
-              mode: "column",
-              gap,
-              padding: { t: titleInset, r: inset, b: inset, l: inset },
-              align: "top-left",
-            },
-          },
-          children: content,
-        },
+        columnFrame(
+          `${name} content`,
+          { sizing: { w: "fill", h: "hug" }, gap, padding: { t: titleInset, r: inset, b: inset, l: inset } },
+          content,
+        ),
       ],
     }
   },

@@ -1,7 +1,7 @@
 import { BlockPropertyError, choice, emphasis, emphases, filled, text } from "../block-props.js"
 import { definePart } from "./define-part.js"
+import { columnFrame, noPadding } from "../block-tree.js"
 
-const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const opening = /^["'“‘«]/u
 const named = /^sources?:\s*/iu
 
@@ -39,22 +39,14 @@ export const definition = definePart({
             name: `${name} title`,
             props: {
               sizing: { w: "fill", h: "hug" } as const,
-              layout: { mode: "column", gap: settings.spelled, padding: flat, align: "top-left" } as const,
+              layout: { mode: "column", gap: settings.spelled, padding: noPadding, align: "top-left" } as const,
             },
             children: [termed, kit.part("caption", { name: `${name} spelled`, text: spelled.trim(), emphasis: muted })],
           }
-    return {
-      type: "frame",
-      name,
-      props: {
-        sizing: { w: "fill", h: "hug" },
-        layout: { mode: "column", gap: settings.gap, padding: flat, align: "top-left" },
-      },
-      children: [
-        title,
-        kit.part("label", { name: `${name} meaning`, text: said, emphasis: muted }),
-        ...(borrowed === "" ? [] : [kit.part("source-line", { name: `${name} source`, text: borrowed })]),
-      ],
-    }
+    return columnFrame(name, { sizing: { w: "fill", h: "hug" }, gap: settings.gap }, [
+      title,
+      kit.part("label", { name: `${name} meaning`, text: said, emphasis: muted }),
+      ...(borrowed === "" ? [] : [kit.part("source-line", { name: `${name} source`, text: borrowed })]),
+    ])
   },
 })

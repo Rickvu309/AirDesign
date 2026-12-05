@@ -1,5 +1,6 @@
 import { choice, emphasis, emphases, text } from "../block-props.js"
 import { definePart } from "./define-part.js"
+import { rowFrame } from "../block-tree.js"
 
 export const rangeBar = definePart({
   name: "range-bar",
@@ -31,19 +32,10 @@ export const rangeBar = definePart({
         emphasis,
       })
     if (candle !== "none") return kit.part("bar", { name, treatment: "candle", candle, emphasis })
-    return {
-      type: "frame",
+    return rowFrame(
       name,
-      props: {
-        sizing: { w: "fill", h: "fill" },
-        layout: {
-          mode: "row",
-          gap: 0,
-          padding: { t: gap, r: edges === "flush" ? 0 : gap, b: gap, l: 0 },
-          align: "top-left",
-        },
-      },
-      children: [kit.part("bar", { name: "Fill", treatment: "range", fill, end, emphasis })],
-    }
+      { sizing: { w: "fill", h: "fill" }, padding: { t: gap, r: edges === "flush" ? 0 : gap, b: gap, l: 0 } },
+      [kit.part("bar", { name: "Fill", treatment: "range", fill, end, emphasis })],
+    )
   },
 })

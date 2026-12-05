@@ -1,5 +1,5 @@
 import { choice, emphasis, emphases, text } from "../block-props.js"
-import type { TemplateNode } from "../block-tree.js"
+import { type TemplateNode, noPadding, originBox } from "../block-tree.js"
 import { definePart } from "./define-part.js"
 import { aligns, textAfter, textLayer } from "./text-layer.js"
 import { cardLayer } from "./card.js"
@@ -157,9 +157,9 @@ export const node = definePart({
         props: {
           radius,
           fills: [{ kind: "solid", color: { var: focused ? "accent1" : "background2" } }],
-          box: { x: 0, y: 0, w: 0, h: height, rotation: 0, flipH: false, flipV: false },
+          box: originBox(0, height),
           sizing: { w: "fill", h: "fixed" },
-          layout: { mode: "column", gap: 0, padding: { t: 0, r: 0, b: 0, l: 0 }, align: "center-center" },
+          layout: { mode: "column", gap: 0, padding: noPadding, align: "center-center" },
         },
         children: [
           textLayer(
@@ -254,7 +254,7 @@ function serviceCard(
         props: {
           geometry: { kind: "rect" },
           sizing: { w: "fill", h: "hug" },
-          text: { ...words, alignV: "top", padding: { t: 0, r: 0, b: 0, l: 0 } },
+          text: { ...words, alignV: "top", padding: noPadding },
         },
       },
     ],

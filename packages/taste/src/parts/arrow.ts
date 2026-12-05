@@ -2,6 +2,7 @@ import { choice, emphasis, emphases, text } from "../block-props.js"
 import { fixedFacts } from "../fixed-facts.js"
 import { definePart } from "./define-part.js"
 import { directions, landings, lineEnds, lineLayer } from "./line-layer.js"
+import { originBox } from "../block-tree.js"
 
 const ports = { thirds: fixedFacts.thirdsInWhole }
 
@@ -74,7 +75,7 @@ export const arrow = definePart({
         name: props.name,
         props: {
           geometry: { kind: "path", d },
-          box: { x: 0, y: 0, w: size, h: size, rotation: 0, flipH: false, flipV: false },
+          box: originBox(size, size),
           sizing: { w: "fixed", h: "fixed" },
           fills: [{ kind: "solid", color }],
         },

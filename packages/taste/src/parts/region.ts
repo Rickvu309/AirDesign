@@ -3,6 +3,7 @@ import { isRefusal, props } from "@airdesign/doom"
 import { choice, emphasis, emphases, type Property, text } from "../block-props.js"
 import { fillSettings, rampFills } from "../ramps.js"
 import { definePart } from "./define-part.js"
+import { originBox } from "../block-tree.js"
 
 const swissOutline = "M.7304 .0422L.1797 0 0 .1627 .0058 1 .8522 .741 1 .4398 .7478 .3193 .7217 .3193 .7333 .1928Z"
 const coordinate = "(?:0?(?:\\.\\d+)|0|1(?:\\.0+)?)"
@@ -46,7 +47,7 @@ export const region = definePart({
     name,
     props: {
       geometry: { kind: "path", d: outline },
-      box: { x: 0, y: 0, w: settings.width, h: settings.height, rotation: 0, flipH: false, flipV: false },
+      box: originBox(settings.width, settings.height),
       sizing: { w: "fixed", h: "fixed" },
       fills: [{ kind: "solid", color: settings.fills[fill] }],
       strokes: [

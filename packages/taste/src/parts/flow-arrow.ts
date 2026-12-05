@@ -1,6 +1,7 @@
 import { choice, emphasis, emphases, text } from "../block-props.js"
 import { definePart } from "./define-part.js"
 import { lineEnds, lineLayer } from "./line-layer.js"
+import { originBox } from "../block-tree.js"
 
 const directions = ["right", "left", "up", "down"] as const
 const presets = { right: "rightArrow", left: "leftArrow", up: "upArrow", down: "downArrow" } as const
@@ -40,15 +41,7 @@ export const flowArrow = definePart({
       name,
       props: {
         geometry: { kind: "preset", name: presets[direction] },
-        box: {
-          x: 0,
-          y: 0,
-          w: vertical ? breadth : length,
-          h: vertical ? length : breadth,
-          rotation: 0,
-          flipH: false,
-          flipV: false,
-        },
+        box: originBox(vertical ? breadth : length, vertical ? length : breadth),
         sizing: { w: "fixed", h: "fixed" },
         fills: [{ kind: "solid", color: { var: look.colors[emphasis] } }],
       },

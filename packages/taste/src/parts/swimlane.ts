@@ -1,6 +1,7 @@
 import { choice, emphasis, emphases, filled, text } from "../block-props.js"
 import { definePart } from "./define-part.js"
 import { textLayer } from "./text-layer.js"
+import { columnFrame, originBox } from "../block-tree.js"
 
 export const swimlane = definePart({
   name: "swimlane",
@@ -41,20 +42,16 @@ export const swimlane = definePart({
           ...named,
           props: {
             ...named.props,
-            box: { x: 0, y: 0, w: bands[band], h: 0, rotation: 0, flipH: false, flipV: false },
+            box: originBox(bands[band], 0),
             sizing: { w: "fixed", h: "fill" },
             fills: [{ kind: "solid", color: { var: fills[emphasis] } }],
           },
         },
-        {
-          type: "frame",
-          name: `${name} content`,
-          props: {
-            sizing: { w: "fill", h: "hug" },
-            layout: { mode: "column", gap, padding: { t: inset, r: inset, b: inset, l: inset }, align: "top-left" },
-          },
-          children: content,
-        },
+        columnFrame(
+          `${name} content`,
+          { sizing: { w: "fill", h: "hug" }, gap, padding: { t: inset, r: inset, b: inset, l: inset } },
+          content,
+        ),
       ],
     }
   },

@@ -2,6 +2,7 @@ import { choice, emphasis, emphases, text } from "../block-props.js"
 import { beside } from "./beside.js"
 import { definePart } from "./define-part.js"
 import { textBeside, textLayer } from "./text-layer.js"
+import { noPadding, originBox } from "../block-tree.js"
 
 export const axisSides = ["left", "right", "bottom", "top"] as const
 export const tickSpacing = ["outside", "close", "centered", "inside-edge"] as const
@@ -10,8 +11,6 @@ export const tickMarks = ["none", "short", "long"] as const
 const besideAxis = { left: "left", right: "right", bottom: "below", top: "above" } as const
 const ink = { default: "text", muted: "text2", emphasised: "accent1" } as const
 const hug = { w: "hug", h: "hug" } as const
-const flat = { t: 0, r: 0, b: 0, l: 0 }
-
 export const tick = definePart({
   name: "tick",
   group: "scale",
@@ -53,15 +52,7 @@ export const tick = definePart({
       type: "shape",
       name: long ? `${words.name} mark` : "Mark",
       props: {
-        box: {
-          x: 0,
-          y: 0,
-          w: across ? extent : weight,
-          h: across ? weight : extent,
-          rotation: 0,
-          flipH: false,
-          flipV: false,
-        },
+        box: originBox(across ? extent : weight, across ? weight : extent),
         geometry: { kind: "rect" },
         fills: [{ kind: "solid", color: { var: long ? ink[words.emphasis] : "text2" } }],
       },
@@ -75,7 +66,7 @@ export const tick = definePart({
         layout: {
           mode: across ? "row" : "column",
           gap: space,
-          padding: flat,
+          padding: noPadding,
           align: across ? "center-left" : "top-center",
         },
       },

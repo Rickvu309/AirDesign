@@ -1,5 +1,6 @@
 import { choice, emphasis, emphases, text } from "../block-props.js"
 import { definePart } from "./define-part.js"
+import { originBox } from "../block-tree.js"
 
 export const reached = ["done", "planned"] as const
 export const markerShapes = ["dot", "diamond"] as const
@@ -29,7 +30,7 @@ export const milestone = definePart({
     name,
     props: {
       geometry: geometries[shape],
-      box: { x: 0, y: 0, w: sizes[size], h: sizes[size], rotation: 0, flipH: false, flipV: false },
+      box: originBox(sizes[size], sizes[size]),
       sizing: { w: "fixed", h: "fixed" },
       ...(state === "planned"
         ? {

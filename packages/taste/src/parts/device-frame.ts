@@ -1,7 +1,7 @@
 import type { ColorVar } from "@airdesign/doom"
 
 import { choice, emphasis, text } from "../block-props.js"
-import type { Child, TemplateNode } from "../block-tree.js"
+import { type Child, type TemplateNode, columnFrame, noPadding, rowFrame } from "../block-tree.js"
 import { definePart } from "./define-part.js"
 
 export const devices = ["browser", "laptop", "phone", "none"] as const
@@ -26,8 +26,6 @@ type Settings = {
   readonly corner: Named
   readonly glass: Named
 }
-
-const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const fill = { w: "fill", h: "fill" } as const
 const sized = (w: Named | 0, h: Named) => ({ x: 0, y: 0, w, h, rotation: 0, flipH: false, flipV: false })
 const edged = ({ outline, weight }: Settings) =>
@@ -44,7 +42,7 @@ const screen = (name: string, content: readonly Child[], radius: Named | 0 | rea
     sizing: fill,
     radius,
     clip: true,
-    layout: { mode: "column", gap: 0, padding: flat, align: "top-left" },
+    layout: { mode: "column", gap: 0, padding: noPadding, align: "top-left" },
   },
   children: content,
 })
@@ -111,45 +109,32 @@ function browser(name: string, settings: Settings, content: readonly Child[]): T
 
 function laptop(name: string, settings: Settings, content: readonly Child[]): TemplateNode {
   const { radius, shell, keyboard, bezel, base, overhang } = settings
-  return {
-    type: "frame",
-    name,
-    props: { sizing: fill, layout: { mode: "column", gap: 0, padding: flat, align: "top-center" } },
-    children: [
+  return columnFrame(name, { sizing: fill, align: "top-center" }, [
+    rowFrame(`${name} lid room`, { sizing: fill, padding: { t: 0, r: overhang, b: 0, l: overhang } }, [
       {
         type: "frame",
-        name: `${name} lid room`,
+        name: `${name} lid`,
         props: {
           sizing: fill,
-          layout: { mode: "row", gap: 0, padding: { t: 0, r: overhang, b: 0, l: overhang }, align: "top-left" },
+          radius: [radius, radius, 0, 0],
+          fills: [{ kind: "solid", color: { var: shell } }],
+          layout: { mode: "column", gap: 0, padding: inset(bezel), align: "top-left" },
         },
-        children: [
-          {
-            type: "frame",
-            name: `${name} lid`,
-            props: {
-              sizing: fill,
-              radius: [radius, radius, 0, 0],
-              fills: [{ kind: "solid", color: { var: shell } }],
-              layout: { mode: "column", gap: 0, padding: inset(bezel), align: "top-left" },
-            },
-            children: [screen(name, content, 0)],
-          },
-        ],
+        children: [screen(name, content, 0)],
       },
-      {
-        type: "shape",
-        name: `${name} base`,
-        props: {
-          geometry: { kind: "rect" },
-          box: sized(0, base),
-          sizing: { w: "fill", h: "fixed" },
-          radius: [0, 0, radius, radius],
-          fills: [{ kind: "solid", color: { var: keyboard } }],
-        },
+    ]),
+    {
+      type: "shape",
+      name: `${name} base`,
+      props: {
+        geometry: { kind: "rect" },
+        box: sized(0, base),
+        sizing: { w: "fill", h: "fixed" },
+        radius: [0, 0, radius, radius],
+        fills: [{ kind: "solid", color: { var: keyboard } }],
       },
-    ],
-  }
+    },
+  ])
 }
 
 function phone(name: string, settings: Settings, content: readonly Child[]): TemplateNode {

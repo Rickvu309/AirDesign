@@ -1,6 +1,7 @@
 import { choice, emphasis, emphases, text, whole } from "../block-props.js"
 import { definePart } from "./define-part.js"
 import { textLayer } from "./text-layer.js"
+import { noPadding, originBox } from "../block-tree.js"
 
 export const markerNumber = definePart({
   name: "marker-number",
@@ -57,11 +58,11 @@ export const markerNumber = definePart({
       ...layer,
       props: {
         ...props,
-        box: { x: 0, y: 0, w: side, h: side, rotation: 0, flipH: false, flipV: false },
+        box: originBox(side, side),
         sizing: { w: "fixed", h: "fixed" },
         radius,
         fills: [{ kind: "solid", color: { var: fills[emphasis] } }],
-        text: { ...written, resize: "fixed", wrap: "none", padding: { t: 0, r: 0, b: 0, l: 0 } },
+        text: { ...written, resize: "fixed", wrap: "none", padding: noPadding },
       },
     }
   },

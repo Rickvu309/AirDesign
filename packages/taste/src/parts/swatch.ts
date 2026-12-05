@@ -1,6 +1,7 @@
 import { paletteColorVars } from "@airdesign/doom"
 import { choice, emphasis, emphases, text } from "../block-props.js"
 import { definePart } from "./define-part.js"
+import { originBox } from "../block-tree.js"
 
 export const swatch = definePart({
   name: "swatch",
@@ -26,7 +27,7 @@ export const swatch = definePart({
         type: "shape",
         name,
         props: {
-          box: { x: 0, y: 0, w: size, h: size, rotation: 0, flipH: false, flipV: false },
+          box: originBox(size, size),
           sizing: { w: "fixed", h: "fixed" },
           fills: [{ kind: "solid", color: { var: color } }],
         },

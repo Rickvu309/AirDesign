@@ -1,5 +1,6 @@
 import { choice, emphasis, emphases, text } from "../block-props.js"
 import { definePart } from "./define-part.js"
+import { originBox } from "../block-tree.js"
 
 export const orientation = choice(["horizontal", "vertical"], "horizontal")
 
@@ -61,9 +62,7 @@ export const bar = definePart({
           ...(candle === "rising"
             ? { strokes: [lit], stroke: { weight: look.weight, align: "inside", dash: "solid" } }
             : {}),
-          ...(candle === "flat"
-            ? { box: { x: 0, y: 0, w: look.flatWeight, h: look.flatWeight, rotation: 0, flipH: false, flipV: false } }
-            : {}),
+          ...(candle === "flat" ? { box: originBox(look.flatWeight, look.flatWeight) } : {}),
         },
       }
     }

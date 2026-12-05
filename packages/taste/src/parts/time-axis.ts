@@ -1,5 +1,5 @@
 import { choice, emphasis, emphases, text } from "../block-props.js"
-import { plotPart } from "../block-tree.js"
+import { plotPart, columnFrame, originBox, rowFrame } from "../block-tree.js"
 import { definePart } from "./define-part.js"
 
 export const timeAxis = definePart({
@@ -24,45 +24,31 @@ export const timeAxis = definePart({
   build: ({ name, mode }, { height, weight, color, faded, calendarInset, scheduleGap, scheduleBottom }, content) => {
     if (mode === "plot") return plotPart(name, content)
     return mode !== "rail"
-      ? {
-          type: "frame",
+      ? columnFrame(
           name,
-          props: {
-            layout: {
-              mode: "column",
-              gap: mode === "schedule" ? scheduleGap : 0,
-              padding: {
-                t: 0,
-                r: 0,
-                b: mode === "schedule" ? scheduleBottom : 0,
-                l: mode === "inset-calendar" ? calendarInset : 0,
-              },
-              align: "top-left",
+          {
+            gap: mode === "schedule" ? scheduleGap : 0,
+            padding: {
+              t: 0,
+              r: 0,
+              b: mode === "schedule" ? scheduleBottom : 0,
+              l: mode === "inset-calendar" ? calendarInset : 0,
             },
           },
-          children: content,
-        }
-      : {
-          type: "frame",
-          name,
-          props: {
-            box: { x: 0, y: 0, w: 0, h: height, rotation: 0, flipH: false, flipV: false },
-            sizing: { w: "fill", h: "fixed" },
-            layout: { mode: "row", gap: 0, padding: { t: 0, r: 0, b: 0, l: 0 }, align: "center-left" },
-          },
-          children: [
-            ...content,
-            {
-              type: "shape",
-              name: "Line",
-              props: {
-                geometry: { kind: "rect" },
-                box: { x: 0, y: 0, w: 0, h: weight, rotation: 0, flipH: false, flipV: false },
-                sizing: { w: "fill", h: "fixed" },
-                fills: [{ kind: "solid", color: { var: color }, opacity: faded }],
-              },
+          content,
+        )
+      : rowFrame(name, { box: originBox(0, height), sizing: { w: "fill", h: "fixed" }, align: "center-left" }, [
+          ...content,
+          {
+            type: "shape",
+            name: "Line",
+            props: {
+              geometry: { kind: "rect" },
+              box: originBox(0, weight),
+              sizing: { w: "fill", h: "fixed" },
+              fills: [{ kind: "solid", color: { var: color }, opacity: faded }],
             },
-          ],
-        }
+          },
+        ])
   },
 })

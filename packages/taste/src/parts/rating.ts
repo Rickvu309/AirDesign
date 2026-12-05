@@ -1,5 +1,5 @@
 import { choice, emphasis, emphases, level, text } from "../block-props.js"
-import type { TemplateNode } from "../block-tree.js"
+import { type TemplateNode, gridFrame, originBox } from "../block-tree.js"
 import { definePart } from "./define-part.js"
 
 const quarters = [
@@ -13,7 +13,6 @@ export const ratingLevels = quarters.length
 export const ratingSizes = ["regular", "small"] as const
 
 const whole = { row: 0, col: 0, rowSpan: 2, colSpan: 2 } as const
-const none = { t: 0, r: 0, b: 0, l: 0 } as const
 const half = { fr: 1 }
 
 type RatingLook = {
@@ -59,15 +58,10 @@ export function ratingGlyph(
             stroke: { weight, align: "inside", dash: "solid" },
           },
         }))
-  return {
-    type: "frame",
+  return gridFrame(
     name,
-    props: {
-      box: { x: 0, y: 0, w: side, h: side, rotation: 0, flipH: false, flipV: false },
-      sizing: { w: "fixed", h: "fixed" },
-      layout: { mode: "grid", columns: [half, half], rows: [half, half], gap: 0, padding: none },
-    },
-    children: [
+    { box: originBox(side, side), sizing: { w: "fixed", h: "fixed" }, columns: [half, half], rows: [half, half] },
+    [
       ...filled,
       {
         type: "shape",
@@ -81,7 +75,7 @@ export function ratingGlyph(
         },
       },
     ],
-  }
+  )
 }
 
 export const rating = definePart({

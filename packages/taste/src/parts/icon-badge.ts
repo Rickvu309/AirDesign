@@ -1,5 +1,6 @@
 import { choice, emphasis, emphases, icon, text } from "../block-props.js"
 import { definePart } from "./define-part.js"
+import { originBox } from "../block-tree.js"
 
 export const iconSizes = ["small", "medium", "large"] as const
 
@@ -38,7 +39,7 @@ export const iconBadge = definePart({
       type: "frame",
       name,
       props: {
-        box: { x: 0, y: 0, w: side, h: side, rotation: 0, flipH: false, flipV: false },
+        box: originBox(side, side),
         sizing: { w: "fixed", h: "fixed" },
         radius: radii[shape],
         fills: [{ kind: "solid", color: { var: fills[emphasis] } }],

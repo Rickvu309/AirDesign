@@ -1,5 +1,6 @@
 import { choice, emphasis, emphases, text } from "../block-props.js"
 import { definePart } from "./define-part.js"
+import { originBox } from "../block-tree.js"
 
 export const ends = ["triangle", "filled diamond", "hollow diamond"] as const
 export const tips = ["left", "right", "up", "down"] as const
@@ -31,15 +32,7 @@ export const umlEnd = definePart({
       type: "shape",
       name,
       props: {
-        box: {
-          x: 0,
-          y: 0,
-          w: across ? length : breadth,
-          h: across ? breadth : length,
-          rotation: 0,
-          flipH: false,
-          flipV: false,
-        },
+        box: originBox(across ? length : breadth, across ? breadth : length),
         sizing: { w: "fixed", h: "fixed" },
         geometry: { kind: "path", d: mark === "triangle" ? triangles[tip] : diamond },
         fills: mark === "filled diamond" ? [ink] : [],

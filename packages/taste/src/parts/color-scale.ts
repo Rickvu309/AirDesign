@@ -1,10 +1,7 @@
 import { choice, emphasis, emphases, keysOf, list, text, counts } from "../block-props.js"
 import { rampFill, ramps, rampSteps } from "../ramps.js"
-import type { LayoutFrame } from "../block-tree.js"
+import { type LayoutFrame, columnFrame, gridFrame, rowFrame } from "../block-tree.js"
 import { definePart, type Kit } from "./define-part.js"
-
-const flat = { t: 0, r: 0, b: 0, l: 0 } as const
-
 const limits = counts({ bands: 6 })
 const swatchOutline = "M0 0L1 0 1 1 0 1Z"
 
@@ -59,14 +56,10 @@ export function scaleKey(
   const keys = keysOf(
     entries.map(({ fill }, at) => (keyed && fill === "missing" ? "Missing" : (rangeKeys[at] ?? String(at + 1)))),
   )
-  return {
-    type: "frame",
+  return columnFrame(
     name,
-    props: {
-      sizing: { w: "hug", h: "hug" },
-      layout: { mode: "column", gap: near, padding: flat, align: "top-left" },
-    },
-    children: entries.map(({ fill, words }, at) => {
+    { sizing: { w: "hug", h: "hug" }, gap: near },
+    entries.map(({ fill, words }, at) => {
       const swatch = kit.part(
         "region",
         { name: `${name} swatch ${keys[at]}`, outline: swatchOutline, fill, edge: "map" },
@@ -74,35 +67,22 @@ export function scaleKey(
           ? { sizing: { w: "fill", h: "fill" } }
           : { box: { ...origin, w: height, h: height }, sizing: { w: "fixed", h: "fixed" } },
       )
-      const cell: LayoutFrame = {
-        type: "frame",
-        name: `${name} swatch cell ${keys[at]}`,
-        props: {
-          box: { ...origin, w: keyWidth, h: height },
-          sizing: { w: "fixed", h: "fixed" },
-          layout: { mode: "row", gap: 0, padding: flat, align: "center-left" },
-        },
-        children: [swatch],
-      }
-      return {
-        type: "frame",
-        name: `${name} row ${keys[at]}`,
-        props: {
-          sizing: { w: "hug", h: "hug" },
-          layout: { mode: "row", gap: near, padding: flat, align: "center-left" },
-        },
-        children: [
-          keyed ? cell : swatch,
-          kit.part("label", {
-            name: fill === "missing" ? `${name} coverage` : `${name} range ${keys[at]}`,
-            text: words,
-            size: "caption",
-            fit: "hug",
-          }),
-        ],
-      }
+      const cell: LayoutFrame = rowFrame(
+        `${name} swatch cell ${keys[at]}`,
+        { box: { ...origin, w: keyWidth, h: height }, sizing: { w: "fixed", h: "fixed" }, align: "center-left" },
+        [swatch],
+      )
+      return rowFrame(`${name} row ${keys[at]}`, { sizing: { w: "hug", h: "hug" }, gap: near, align: "center-left" }, [
+        keyed ? cell : swatch,
+        kit.part("label", {
+          name: fill === "missing" ? `${name} coverage` : `${name} range ${keys[at]}`,
+          text: words,
+          size: "caption",
+          fit: "hug",
+        }),
+      ])
     }),
-  }
+  )
 }
 
 export const colorScale = definePart({
@@ -154,21 +134,15 @@ export const colorScale = definePart({
       ...(middle.trim() === "" ? [] : [{ at: "middle", words: middle, align: "center" }]),
       { at: "high", words: high, align: "right" },
     ] as const
-    const words = {
-      type: "frame",
-      name: `${name} ends`,
-      props: {
+    const words = gridFrame(
+      `${name} ends`,
+      {
         box: { ...steps, h: 0 },
         sizing: { w: "fixed", h: "hug" },
-        layout: {
-          mode: "grid",
-          columns: ends.map(({ at }) => (at === "middle" ? "hug" : { fr: 1 })),
-          rows: ["hug"],
-          gap: 0,
-          padding: flat,
-        },
+        columns: ends.map(({ at }) => (at === "middle" ? "hug" : { fr: 1 })),
+        rows: ["hug"],
       },
-      children: ends.map(({ at, words: said, align }) =>
+      ends.map(({ at, words: said, align }) =>
         kit.part("label", {
           name: `${name} ${at}`,
           text: said,
@@ -177,34 +151,26 @@ export const colorScale = definePart({
           emphasis: emphasis === "muted" ? "muted" : "default",
         }),
       ),
-    } satisfies LayoutFrame
-    return {
-      type: "frame",
-      name,
-      props: {
-        sizing: { w: "hug", h: "hug" },
-        layout: { mode: "column", gap: near, padding: flat, align: "top-left" },
-      },
-      children: [
+    ) satisfies LayoutFrame
+    return columnFrame(name, { sizing: { w: "hug", h: "hug" }, gap: near }, [
+      rowFrame(
+        `${name} steps`,
         {
-          type: "frame",
-          name: `${name} steps`,
-          props: {
-            box: labels === "steps" ? { ...steps, ...labelled } : steps,
-            sizing: { w: "fixed", h: "fixed" },
-            layout: { mode: "row", gap, padding: flat, align: "center-left" },
-          },
-          children: rampSteps.map((n) =>
-            kit.part("heat-cell", {
-              name: `${name} step ${String(n)}`,
-              value: labels === "steps" ? (ranges[n - 1] ?? "") : "",
-              fill: rampFill(ramp, n),
-              emphasis,
-            }),
-          ),
+          box: labels === "steps" ? { ...steps, ...labelled } : steps,
+          sizing: { w: "fixed", h: "fixed" },
+          gap,
+          align: "center-left",
         },
-        ...(labels === "ends" ? [words] : []),
-      ],
-    }
+        rampSteps.map((n) =>
+          kit.part("heat-cell", {
+            name: `${name} step ${String(n)}`,
+            value: labels === "steps" ? (ranges[n - 1] ?? "") : "",
+            fill: rampFill(ramp, n),
+            emphasis,
+          }),
+        ),
+      ),
+      ...(labels === "ends" ? [words] : []),
+    ])
   },
 })

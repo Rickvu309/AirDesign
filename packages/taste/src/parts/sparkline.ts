@@ -1,5 +1,6 @@
 import { choice, emphasis, emphases, points, reference, text } from "../block-props.js"
 import { definePart } from "./define-part.js"
+import { plotFrame } from "../block-tree.js"
 
 const up = (down: number) => 1 - down
 
@@ -26,20 +27,15 @@ export const sparkline = definePart({
     const { w, h, sizing } = sizes[size]
     const at = track.findLastIndex((point) => point !== null)
     const latest = at === -1 ? undefined : track[at]!
-    return {
-      type: "frame",
+    return plotFrame(
       name,
-      props: {
+      {
         box: { x: 0, y: 0, w, h, rotation: 0, flipH: false, flipV: false },
         sizing,
-        layout: {
-          mode: "plot",
-          x: { kind: "linear", min: 0, max: 1 },
-          y: { kind: "linear", min: 0, max: 1 },
-          padding: { t: 0, r: 0, b: 0, l: 0 },
-        },
+        x: { kind: "linear", min: 0, max: 1 },
+        y: { kind: "linear", min: 0, max: 1 },
       },
-      children: [
+      [
         ...(reference === null
           ? []
           : [
@@ -60,6 +56,6 @@ export const sparkline = definePart({
               ),
             ]),
       ],
-    }
+    )
   },
 })

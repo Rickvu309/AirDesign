@@ -1,5 +1,5 @@
 import { choice, counts, emphasis, emphases, list, reference, text, type Property } from "../block-props.js"
-import { plotPart } from "../block-tree.js"
+import { plotPart, originBox } from "../block-tree.js"
 import { number } from "../number-property.js"
 import { definePart } from "./define-part.js"
 import { axisSides, tickMarks, tickSpacing } from "./tick.js"
@@ -137,7 +137,7 @@ export const valueAxis = definePart({
             emphasis: baseline,
           },
           {
-            box: { x: 0, y: 0, w: baselineWeight, h: baselineWeight, rotation: 0, flipH: false, flipV: false },
+            box: originBox(baselineWeight, baselineWeight),
             plot: { ...along, ...align, ...(vertical ? { x: cross } : { y: cross }) },
           },
         ),

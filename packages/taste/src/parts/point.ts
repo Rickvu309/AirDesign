@@ -1,5 +1,5 @@
 import type { Color, ColorVar } from "@airdesign/doom"
-import type { TemplateNode } from "../block-tree.js"
+import { type TemplateNode, originBox } from "../block-tree.js"
 import { choice, emphasis, emphases, text } from "../block-props.js"
 import { definePart } from "./define-part.js"
 import { tagBadge } from "./tag.js"
@@ -16,7 +16,7 @@ export function solidPoint(name: string, { size, paint, edge }: PointLook): Temp
     name,
     props: {
       geometry: { kind: "ellipse" },
-      box: { x: 0, y: 0, w: size, h: size, rotation: 0, flipH: false, flipV: false },
+      box: originBox(size, size),
       sizing: { w: "fixed", h: "fixed" },
       fills: [{ kind: "solid", ...paint }],
       strokes: [{ kind: "solid", color: { var: edge.color } }],
@@ -71,7 +71,7 @@ export const point = definePart({
         name,
         props: {
           geometry: { kind: "ellipse" },
-          box: { x: 0, y: 0, w: pin, h: pin, rotation: 0, flipH: false, flipV: false },
+          box: originBox(pin, pin),
           sizing: { w: "fixed", h: "fixed" },
           fills: [{ kind: "solid", color: { var: emphasis === "emphasised" ? "accent1" : "text" } }],
         },
@@ -83,7 +83,7 @@ export const point = definePart({
         name,
         props: {
           geometry: { kind: "preset", name: "diamond" },
-          box: { x: 0, y: 0, w: diamond.inset, h: diamond.inset, rotation: 0, flipH: false, flipV: false },
+          box: originBox(diamond.inset, diamond.inset),
           sizing: { w: "fixed", h: "fixed" },
           fills: [{ kind: "solid", color: diamond.color }],
         },
@@ -100,7 +100,7 @@ export const point = definePart({
       name,
       props: {
         geometry: { kind: "ellipse" },
-        box: { x: 0, y: 0, w: size, h: size, rotation: 0, flipH: false, flipV: false },
+        box: originBox(size, size),
         sizing: { w: "fixed", h: "fixed" },
         fills: [],
         strokes: [{ kind: "solid", ...paint }],

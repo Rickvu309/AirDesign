@@ -1,5 +1,5 @@
 import { choice, level, emphasis, emphases, text } from "../block-props.js"
-import type { TemplateNode } from "../block-tree.js"
+import { type TemplateNode, noPadding, originBox } from "../block-tree.js"
 import { definePart } from "./define-part.js"
 import { ratingGlyph, ratingLevels } from "./rating.js"
 import { textLayer } from "./text-layer.js"
@@ -15,9 +15,6 @@ export const stepInks = {
   later: { default: "text2", emphasised: "text2", muted: "text2" },
   number: { default: "text", emphasised: "text", muted: "text2" },
 } as const
-
-const flat = { t: 0, r: 0, b: 0, l: 0 } as const
-
 type Named = `{${string}}`
 
 const stroke = (name: string, w: Named | number, h: Named | number, ink: Named, round = false): TemplateNode => ({
@@ -126,7 +123,7 @@ export const statusMark = definePart({
             ...sized(number, number),
             radius,
             fills: [ink("done")],
-            layout: { mode: "row", gap: 0, padding: flat, align: "center-center" },
+            layout: { mode: "row", gap: 0, padding: noPadding, align: "center-center" },
           },
           children: [
             {
@@ -165,7 +162,7 @@ export const statusMark = definePart({
             ...(size === "small" ? { fontRole: "body" } : {}),
             resize: "fixed",
             wrap: "none",
-            padding: flat,
+            padding: noPadding,
           },
         },
       }
@@ -190,14 +187,14 @@ export const statusMark = definePart({
       type: "frame",
       name,
       props: {
-        box: { x: 0, y: 0, w: sizes[size], h: sizes[size], rotation: 0, flipH: false, flipV: false },
+        box: originBox(sizes[size], sizes[size]),
         sizing: { w: "fixed", h: "fixed" },
         radius,
         fills: [{ kind: "solid", color: fills[state], ...(emphasis === "muted" ? { opacity: faded } : {}) }],
         layout: {
           mode: "column",
           gap: state === "positive" ? 0 : gap,
-          padding: { t: 0, r: 0, b: 0, l: 0 },
+          padding: noPadding,
           align: "center-center",
         },
       },
