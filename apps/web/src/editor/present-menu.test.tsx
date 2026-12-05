@@ -1,36 +1,30 @@
 import { presentRoutes, shareRoutes } from "@airdesign/catalog"
 import { act } from "react"
-import { afterAll, beforeAll, expect, it, vi } from "vitest"
+import { afterAll, expect, it, vi } from "vitest"
 import { presentCopy } from "@/copy/present-copy"
-
-let window: Window & typeof globalThis
-let createRoot: typeof import("react-dom/client").createRoot
-let menu: typeof import("./present-menu")
 
 type Asked = { readonly path: string; readonly body: Record<string, unknown> }
 let asked: Asked[] = []
 let answers: Record<string, unknown> = {}
 
-beforeAll(async () => {
-  const module = "jsdom"
-  const { JSDOM } = await import(module)
-  window = new JSDOM("<!doctype html><html><body></body></html>", {
-    pretendToBeVisual: true,
-    url: "https://studio.example/s/deck-1",
-  }).window
-  window.Element.prototype.getAnimations = () => []
-  for (const name of ["window", "document", "HTMLElement", "Element", "Node", "MutationObserver", "DOMRect"])
-    vi.stubGlobal(name, name === "window" ? window : Reflect.get(window, name))
-  for (const name of ["getComputedStyle", "requestAnimationFrame", "cancelAnimationFrame"])
-    vi.stubGlobal(name, Reflect.get(window, name).bind(window))
-  vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true)
-  vi.stubGlobal("fetch", async (path: string, init: { body: string }) => {
-    asked.push({ path, body: JSON.parse(init.body) as Record<string, unknown> })
-    return { status: 200, json: async () => answers[path] }
-  })
-  createRoot = (await import("react-dom/client")).createRoot
-  menu = await import("./present-menu")
+const jsdom = "jsdom"
+const { JSDOM } = await import(jsdom)
+const window: Window & typeof globalThis = new JSDOM("<!doctype html><html><body></body></html>", {
+  pretendToBeVisual: true,
+  url: "https://studio.example/s/deck-1",
+}).window
+window.Element.prototype.getAnimations = () => []
+for (const name of ["window", "document", "HTMLElement", "Element", "Node", "MutationObserver", "DOMRect"])
+  vi.stubGlobal(name, name === "window" ? window : Reflect.get(window, name))
+for (const name of ["getComputedStyle", "requestAnimationFrame", "cancelAnimationFrame"])
+  vi.stubGlobal(name, Reflect.get(window, name).bind(window))
+vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true)
+vi.stubGlobal("fetch", async (path: string, init: { body: string }) => {
+  asked.push({ path, body: JSON.parse(init.body) as Record<string, unknown> })
+  return { status: 200, json: async () => answers[path] }
 })
+const { createRoot } = await import("react-dom/client")
+const menu = await import("./present-menu")
 
 afterAll(() => {
   vi.unstubAllGlobals()
