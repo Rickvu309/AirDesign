@@ -1,7 +1,7 @@
 import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 import { block, resolvedTree } from "./blocks/index.js"
-import { stageLayout } from "./blocks/stage-layout.js"
+import { headingIcons, stageLayout } from "./blocks/stage-layout.js"
 import type { ZoneLink } from "./blocks/zone-links.js"
 import { lineProblems } from "./line-problems.js"
 import { kitFor } from "./parts/index.js"
@@ -26,8 +26,8 @@ const refuse = (field: string, note: string): never => {
   throw new Error(`${field}: ${note}`)
 }
 
-function drawing(links: readonly ZoneLink[], elements = parts) {
-  const { child, lanes } = stageLayout({ parts: elements, links, refuse }, kit)
+function drawing(links: readonly ZoneLink[], elements = parts, extra: Partial<Parameters<typeof stageLayout>[0]> = {}) {
+  const { child, lanes } = stageLayout({ parts: elements, links, refuse, ...extra }, kit)
   const tree = resolvedTree("stage-fixture", child, { theme, size })
   const { doom: fold, slides } = doom.doomFromTree({ theme, size, slides: [{ children: [tree] }] })
   const slide = slides[0]!
@@ -36,9 +36,23 @@ function drawing(links: readonly ZoneLink[], elements = parts) {
   expect(lineProblems(fold, layers)).toEqual([])
   expect(doom.slideLayoutProblems(fold, slide, layers, measure, problemRules)).toEqual([])
   const system = layers[0]!
-  const named = (name: string) =>
-    system.children.find((layer) => doom.propOf(fold.nodes.get(doom.readNodeId(layer.id)!), "name") === name)!
-  return { lanes, named }
+  const nameOf = (layer: doom.Resolved) => doom.propOf(fold.nodes.get(doom.readNodeId(layer.id)!), "name")
+  const named = (name: string) => system.children.find((layer) => nameOf(layer) === name)!
+  const within = (
+    layer: doom.Resolved,
+    x: number,
+    y: number,
+  ): readonly (readonly [doom.Resolved, number, number])[] => [
+    [layer, x + layer.box.x, y + layer.box.y],
+    ...layer.children.flatMap((child) => within(child, x + layer.box.x, y + layer.box.y)),
+  ]
+  const placedAt = (name: string) => {
+    const [layer, x, y] = system.children
+      .flatMap((child) => within(child, 0, 0))
+      .find(([each]) => nameOf(each) === name)!
+    return { ...layer.box, x, y }
+  }
+  return { lanes, named, placedAt }
 }
 
 describe("stage columns", () => {
@@ -185,6 +199,46 @@ describe("stage columns", () => {
         }
       }
     }
+  })
+
+  it("joins a link to the middle of a stage frame and returns a loop from the frame's bottom", () => {
+    const oneLane = parts.map((part) => ({ ...part, lane: "" })).filter(({ name }) => name !== "Returns")
+    const { named, placedAt } = drawing(
+      [link("Clean", "Order facts", "Sends rows"), link("Clean", "Orders", "Retries rows")],
+      oneLane,
+    )
+    const clean = placedAt("Clean")
+    const top = placedAt("Check schema")
+    const bottom = placedAt("Check keys")
+    const forward = named("Clean to Order facts")
+    const loop = named("Clean to Orders")
+    if (forward.geometry?.kind !== "line" || loop.geometry?.kind !== "line") throw new Error("Expected lines")
+    const start = forward.geometry.points[0]!
+    expect(forward.box.x + start.x).toBeCloseTo(clean.x + clean.w)
+    expect(forward.box.y + start.y).toBeCloseTo((top.y + bottom.y + bottom.h) / 2, 0)
+    const first = loop.geometry.points[0]!
+    expect(loop.box.y + first.y).toBeCloseTo(clean.y + clean.h)
+  })
+
+  it("writes each stage note above its cards and starts every column's cards on one row", () => {
+    const notes = new Map([["Clean", "Schema checked daily\nKeys checked hourly"]])
+    const { placedAt } = drawing([link("Orders", "Check schema")], parts, { notes })
+    const note = placedAt("Clean note")
+    const card = placedAt("Check schema")
+    expect(note.y + note.h).toBeLessThan(card.y)
+    expect(placedAt("Orders").y).toBe(card.y)
+  })
+
+  it("moves an icon every card in a stage shares into the stage heading", () => {
+    const { parts: carded, icons } = headingIcons([
+      { name: "A", layer: "One", type: "Queue", technology: "SQS", does: "", icon: "aws/sqs" },
+      { name: "B", layer: "One", type: "Queue", technology: "SQS", does: "", icon: "aws/sqs" },
+      { name: "C", layer: "Two", type: "Worker", technology: "Lambda", does: "", icon: "aws/lambda" },
+      { name: "D", layer: "Two", type: "Worker", technology: "ECS", does: "", icon: "aws/ecs" },
+    ])
+    expect(icons.get("One")).toBe("aws/sqs")
+    expect(icons.get("Two")).toBe("")
+    expect(carded.map(({ icon }) => icon)).toEqual(["", "", "aws/lambda", "aws/ecs"])
   })
 
   it("names the link whose label cannot fit in the body", () => {

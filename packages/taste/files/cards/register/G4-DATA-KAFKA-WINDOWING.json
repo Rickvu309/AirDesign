@@ -1,0 +1,7 @@
+{
+  "id": "G4-DATA-KAFKA-WINDOWING",
+  "title": "Apache Kafka 4.3, Kafka Streams Core Concepts, Time and Windowing",
+  "url": "https://kafka.apache.org/43/streams/core-concepts/",
+  "tier": 1,
+  "read": "full"
+}

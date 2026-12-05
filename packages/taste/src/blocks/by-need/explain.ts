@@ -44,11 +44,13 @@ import { participantFlow } from "../participant-flow.js"
 import { pipeline } from "../pipeline.js"
 import { processFlow } from "../process-flow.js"
 import { pyramid } from "../pyramid.js"
+import { queueWorkers } from "../queue-workers.js"
 import { requestPath } from "../request-path.js"
 import { sequenceDiagram } from "../sequence-diagram.js"
 import { stageGate } from "../stage-gate.js"
 import { stakeholderMap } from "../stakeholder-map.js"
 import { stateMachine } from "../state-machine.js"
+import { streamingPipeline } from "../streaming-pipeline.js"
 import { swimlaneFlow } from "../swimlane-flow.js"
 import { swot } from "../swot.js"
 import { systemContext } from "../system-context.js"
@@ -105,11 +107,13 @@ export const explain = [
   pipeline,
   processFlow,
   pyramid,
+  queueWorkers,
   requestPath,
   sequenceDiagram,
   stageGate,
   stakeholderMap,
   stateMachine,
+  streamingPipeline,
   swimlaneFlow,
   swot,
   systemContext,

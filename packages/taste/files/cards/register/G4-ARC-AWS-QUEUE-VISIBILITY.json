@@ -1,0 +1,7 @@
+{
+  "id": "G4-ARC-AWS-QUEUE-VISIBILITY",
+  "title": "Amazon SQS Developer Guide, Amazon SQS visibility timeout",
+  "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html",
+  "tier": 1,
+  "read": "full"
+}
