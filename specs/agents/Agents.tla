@@ -138,4 +138,16 @@ StopsOnlyOwn == ~stoppedOther
 \* Each agent has at most one running run on the deck, so a run an agent left open ends at
 \* its next start. Harm: runs nobody stops stay running for good.
 OneRunEach == \A g \in Agents : Cardinality({r \in Owned(g) : phase[r] = "running"}) <= 1
+\* A refused call changes no run: a stale write, a fenced run or a stop of a run that is not the
+\* agent's own leaves every run where it was. Harm: a refusal ends the agent's turn.
+RefusalKeepsRuns ==
+  [][out' \in {"stale", "run-fenced", "already"} => UNCHANGED <<pa1, pa2, pb1, pb2>>]_vars
+
+\* Only a start or a stop ends a run: a write that names its run, even one sent beside another
+\* call of the same run, never stops a running run. Harm: two calls of one turn cost each other
+\* the run.
+CallsKeepTheirRun ==
+  [][(\A r \in Runs : phase[r] = "idle" => phase'[r] = "idle") /\ out' # "stopped" =>
+       \A r \in Runs : phase[r] = "running" => phase'[r] = "running"]_vars
+
 ====

@@ -4,32 +4,32 @@
     {
       "file": "apps/api/src/mcp/mcp.ts",
       "names": ["serveMcp"],
-      "digest": "7fca4981ad69",
-      "blob": "9015be57b7ea655cb5144f611ebb8e95191478e1"
+      "digest": "cde7a1b650ef",
+      "blob": "db01b2b442b5ed96a0c16d08146b4544c341da72"
     },
     {
       "file": "apps/api/src/oauth/tokens.ts",
       "names": ["bearerPrincipal"],
-      "digest": "b1e9c31497ff",
-      "blob": "21031d261a8d231790c61122bc95a63b40b570e1"
+      "digest": "33ed1a9400cb",
+      "blob": "210a4cb200c6a077101ccac1c8a94168ba3c93d5"
     },
     {
       "file": "apps/api/src/server.ts",
       "names": ["caller", "mcpRoute"],
-      "digest": "16774c2103c2",
-      "blob": "2be23276628345a4ae2667e3d16d025f485a8ac1"
+      "digest": "2a449ad497a2",
+      "blob": "f150b2085d0403a63a7480ef23a13b589579bee9"
     },
     {
       "file": "apps/api/src/doom/agent-host.ts",
       "names": ["agentHost"],
-      "digest": "f0ce238f0549",
-      "blob": "fbbd3893bf02adad48644856dac6e79401bf8a16"
+      "digest": "3d32576ec14e",
+      "blob": "0082e971335338ce84c2c3078813d950deca41a5"
     },
     {
       "file": "apps/api/src/doom/doom-route.ts",
       "names": ["doomViewHost"],
-      "digest": "578c6e880b14",
-      "blob": "98e62271ee6cfc72b98c3ac92ed74e191e688766"
+      "digest": "3817beb3a8b2",
+      "blob": "a162f1a5cad6082bab6624333b0bcb974308e777"
     },
     {
       "file": "apps/api/src/doom/doom-deck.ts",
@@ -44,20 +44,20 @@
         "listSql",
         "spendOnce"
       ],
-      "digest": "0187bd8ae955",
-      "blob": "58dd20510b988b01dd37a7df6b327eda6da1769a"
+      "digest": "faa0195f8e77",
+      "blob": "ca061ed2a52e838ac6edceda5f39c644e5fbd732"
     },
     {
       "file": "apps/api/src/doom/media.ts",
       "names": ["mediaBytes"],
-      "digest": "da9ff83f8907",
-      "blob": "b238fafaddf54868d01d21dd58faa0ae8c7615c7"
+      "digest": "2afd70b657a2",
+      "blob": "295b86b1c3ad85307149d63a8e13bfdd004f3e49"
     },
     {
       "file": "apps/api/src/doom/doom-write.ts",
       "names": ["runUndoRevs"],
-      "digest": "fc4ce01d9ec0",
-      "blob": "e2cfe89dda936211258ff5341afa2c3f28ba7717"
+      "digest": "28eda00f32eb",
+      "blob": "68fc820c9f88d6805139dc39e47f4af765d12655"
     }
   ]
 }
