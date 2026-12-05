@@ -49,6 +49,7 @@ import { swatchSpecimens } from "./judge-swatch-specimens.mjs"
 import { stepLineSpecimens } from "./judge-step-line-specimens.mjs"
 import { sliceSpecimens } from "./judge-slice-specimens.mjs"
 import { rangeBarSpecimens } from "./judge-range-bar-specimens.mjs"
+import { referenceLineSpecimens } from "./judge-reference-line-specimens.mjs"
 import { sparklineSpecimens } from "./judge-sparkline-specimens.mjs"
 import { areaSpecimens } from "./judge-area-specimens.mjs"
 import { targetMarkSpecimens } from "./judge-target-mark-specimens.mjs"
@@ -56,6 +57,8 @@ import { boundarySpecimens } from "./judge-boundary-specimens.mjs"
 import { thresholdLabelSpecimens } from "./judge-threshold-label-specimens.mjs"
 import { segmentSpecimens } from "./judge-segment-specimens.mjs"
 import { timeAxisSpecimens } from "./judge-time-axis-specimens.mjs"
+import { sourceLineSpecimens } from "./judge-source-line-specimens.mjs"
+import { rowSpecimens } from "./judge-row-specimens.mjs"
 
 import {
   arrowSpecimens,
@@ -71,6 +74,7 @@ import {
 export const specimenRegistry = {
   area: areaSpecimens,
   "time-axis": timeAxisSpecimens,
+  "source-line": sourceLineSpecimens,
   arrow: arrowSpecimens,
   axis: axisSpecimens,
   "flow-arrow": flowArrowSpecimens,
@@ -126,7 +130,9 @@ export const specimenRegistry = {
   "step-line": stepLineSpecimens,
   slice: sliceSpecimens,
   "range-bar": rangeBarSpecimens,
+  "reference-line": referenceLineSpecimens,
   segment: segmentSpecimens,
+  row: rowSpecimens,
   sparkline: sparklineSpecimens,
   boundary: boundarySpecimens,
   tier: tierSpecimens,

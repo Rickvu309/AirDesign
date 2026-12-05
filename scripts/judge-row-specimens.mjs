@@ -1,0 +1,71 @@
+const widths = [376, 488, 710]
+const lines = [
+  ["Enterprise", "Europe", "18.6"],
+  ["Mid-market", "Nordics", "12.4"],
+  ["Public sector", "Asia", "9.1"],
+]
+const cases = [
+  { emphasis: "default" },
+  { emphasis: "emphasised", marked: 1 },
+  { emphasis: "muted", marked: 2 },
+  {
+    hard: "Long text",
+    rows: [lines[0], ["Sign two Benelux staffing agencies", "Europe", "15.2"], lines[2]],
+  },
+  {
+    hard: "Number text",
+    rows: [
+      ["Enterprise", "1,248.75", "37.0%"],
+      ["Mid-market", "906.40", "26.9%"],
+      ["Public sector", "1,213.10", "36.1%"],
+    ],
+  },
+]
+
+export function rowSpecimens(kit) {
+  return cases.flatMap(({ emphasis = "default", marked, hard, rows = lines }) =>
+    widths.map((width, column) => {
+      const ruled = rows.map((entries, index) => {
+        const ink = index === marked ? emphasis : "default"
+        return kit.part(
+          "row",
+          { name: `Row ${index + 1}`, emphasis: ink },
+          {
+            sizing: { w: "fill", h: "hug" },
+            layout: {
+              mode: "grid",
+              columns: [{ px: 176 }, { fr: 1 }, { px: 64 }],
+              rows: ["hug"],
+              gap: "{space.150}",
+              padding: { t: "{space.100}", r: 0, b: "{space.100}", l: 0 },
+            },
+            children: entries.map((text, at) =>
+              kit.part("cell", {
+                name: `Row ${index + 1} entry ${at + 1}`,
+                text,
+                role: "compact",
+                emphasis: ink,
+                align: at === 0 || (at === 1 && hard !== "Number text") ? "start" : "end",
+              }),
+            ),
+          },
+        )
+      })
+      return {
+        column,
+        hard,
+        props: { emphasis },
+        node: {
+          type: "frame",
+          name: "Rows",
+          props: {
+            box: { x: 0, y: 0, w: width - 24, h: 0, rotation: 0, flipH: false, flipV: false },
+            sizing: { w: "fixed", h: "hug" },
+            layout: { mode: "column", gap: 0, padding: { t: 0, r: 0, b: 0, l: 0 }, align: "top-left" },
+          },
+          children: ruled,
+        },
+      }
+    }),
+  )
+}
