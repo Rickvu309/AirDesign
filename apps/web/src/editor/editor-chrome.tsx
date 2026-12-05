@@ -1,4 +1,3 @@
-import { Globe, LayoutTemplate, Link2, Lock } from "lucide-react"
 import type { ReactNode } from "react"
 import { AirdesignMark } from "@/components/ui/airdesign-mark"
 import { DeckTitleEdit } from "@/editor/deck-title-edit"
@@ -6,11 +5,11 @@ import { LiveSaveStatus } from "@/editor/save-status"
 import type { SaveSource } from "@/editing/save-shown"
 import { EditorIcon } from "@/components/ui/editor-icons"
 import { productCopy } from "@/copy/product-copy"
-import { templateCopy, type GeneralAccess } from "@/copy/template-copy"
 import { cn } from "@/lib/class-names"
 import { surfaceShadow } from "@/components/ui/shadows"
 import { Button } from "@/components/ui/button"
 import { slideListCopy } from "@/copy/slide-list-copy"
+import { pillClear } from "@/editor/template-pill"
 
 export function DeckTitle({
   title,
@@ -54,8 +53,23 @@ export function PanelHead({ children }: { children: ReactNode }) {
 
 export function Island({ children, className }: { children: ReactNode; className?: string }) {
   return (
-    <div className={cn("flex h-11 items-center gap-1 rounded-xl bg-white px-1.5", surfaceShadow, className)}>
+    <div
+      className={cn("flex h-11 items-center gap-1 rounded-xl bg-white px-1.5", surfaceShadow, className)}
+      {...pillClear}
+    >
       {children}
+    </div>
+  )
+}
+
+export function HeadRule() {
+  return <span aria-hidden="true" className="mx-0.5 block h-5 w-px bg-[var(--field-edge)]" />
+}
+
+export function HeadRow({ children }: { children: ReactNode }) {
+  return (
+    <div className="flex h-14 shrink-0 items-center justify-end pr-2" data-keeps-selection>
+      <Island>{children}</Island>
     </div>
   )
 }
@@ -186,31 +200,6 @@ export function SidebarHead({
         )}
       </div>
       {save === null ? null : <LiveSaveStatus source={save} />}
-    </div>
-  )
-}
-
-export function TemplateModePill({
-  access,
-  onClick,
-}: {
-  readonly access: GeneralAccess
-  readonly onClick: () => void
-}) {
-  const AccessIcon = access === "community" ? Globe : access === "everyone" ? Link2 : Lock
-  return (
-    <div className="pointer-events-none absolute inset-x-0 top-3 z-20 flex justify-center">
-      <Button type="button" variant="template-pill" size="template-pill" data-template-badge={access} onClick={onClick}>
-        <span className="inline-flex items-center gap-1.5 font-medium">
-          <LayoutTemplate className="size-3.5 text-primary-strong" aria-hidden="true" />
-          <span>{templateCopy.templateWord}</span>
-        </span>
-        <span aria-hidden="true" className="h-3.5 w-px bg-line" />
-        <span className="inline-flex items-center gap-1 text-[length:var(--type-caption)] text-muted-foreground">
-          <AccessIcon className="size-3" aria-hidden="true" />
-          <span>{templateCopy.templateStatus[access]}</span>
-        </span>
-      </Button>
     </div>
   )
 }

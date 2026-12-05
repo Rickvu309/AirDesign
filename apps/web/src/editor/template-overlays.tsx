@@ -2,7 +2,7 @@ import { useState } from "react"
 import type { GeneralAccess } from "@/copy/template-copy"
 import { useDeckTemplate, useMakeTemplate } from "@/decks/deck-template"
 import type { EditorStart } from "@/editor/editor-start"
-import { TemplateModePill } from "@/editor/editor-chrome"
+import { TemplateModePill, type PillLine } from "@/editor/template-pill"
 import { PostExportNotice } from "@/editor/post-export-notice"
 import type { ExportFlow } from "@/export/export-flow"
 import { useViewWhile } from "@/lib/doom-slice"
@@ -40,13 +40,18 @@ export function useTemplateStart(deck: string | null, start: EditorStart, reques
   return { ...asked, ...useDeckTemplate(deck, start.templateAccess) }
 }
 
+export function templatePills(mode: TemplateMode, exporting: ExportFlow) {
+  return (line: PillLine) =>
+    mode.access === undefined ? null : (
+      <TemplateModePill access={mode.access} line={line} onClick={() => exporting.control.openDialog()} />
+    )
+}
+
 export function TemplateOverlays({ mode, exporting }: { readonly mode: TemplateMode; readonly exporting: ExportFlow }) {
   const [shown, setShown] = useState(mode.postExport)
   const noticed = mode.access === undefined && mode.canMake && (exporting.exported || shown)
   const view = useViewWhile(exporting.control.target.live, noticed)
-  if (mode.access !== undefined)
-    return <TemplateModePill access={mode.access} onClick={() => exporting.control.openDialog()} />
-  if (!mode.canMake || (!exporting.exported && !shown)) return null
+  if (mode.access !== undefined || !mode.canMake || (!exporting.exported && !shown)) return null
   const { slides } = exporting.control.target
   return (
     <PostExportNotice

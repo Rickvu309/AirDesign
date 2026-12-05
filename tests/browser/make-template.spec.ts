@@ -1,5 +1,7 @@
 import { expect, type Page } from "@playwright/test"
+import { editorCopy } from "../../apps/web/src/copy/editor-copy"
 import { exportCopy } from "../../apps/web/src/copy/export-copy"
+import { slideListCopy } from "../../apps/web/src/copy/slide-list-copy"
 import { templateCopy } from "../../apps/web/src/copy/template-copy"
 import { signInBrowser, test, type Stack } from "./api-stack"
 import { openEditor, type Opened } from "./editor-deck"
@@ -88,4 +90,50 @@ test("someone the deck is shared with can edit it but is not offered Make templa
   await page.keyboard.press("Escape")
   await exportPdf(page)
   await expect(notice(page)).toHaveCount(0)
+})
+
+test("a template's pill sits on the head controls' line with the panel open, hidden and in grid view", async ({
+  page,
+  context,
+  stack,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  const opened = await openEditor(page, context, stack)
+  const menu = page.locator("[data-editor-sidebar]").getByRole("button", { name: / actions$/ })
+  await menu.click()
+  await page.getByRole("menuitem", { name: templateCopy.makeTemplate }).click()
+  await landedInTemplate(page, stack, opened)
+  const middle = async (shown: ReturnType<Page["locator"]>) => {
+    const box = await shown.boundingBox()
+    return box === null ? null : Math.round(box.y + box.height / 2)
+  }
+  const share = page.getByRole("button", { name: templateCopy.share, exact: true }).locator("visible=true")
+  const pill = page.locator("[data-template-badge]")
+  const onLine = async () => {
+    await expect(pill).toBeVisible()
+    await expect
+      .poll(async () => {
+        const [badge, button] = [await middle(pill), await middle(share)]
+        return badge === null || button === null ? null : badge - button
+      })
+      .toBe(0)
+  }
+  const panel = (open: boolean) =>
+    page
+      .getByRole("button", { name: editorCopy.sidePanel })
+      .locator("visible=true")
+      .first()
+      .evaluate((toggle, want) => {
+        if ((toggle.getAttribute("aria-expanded") === "true") !== want) (toggle as HTMLElement).click()
+      }, open)
+  await panel(true)
+  await onLine()
+  await panel(false)
+  await onLine()
+  await page.getByRole("button", { name: slideListCopy.gridView }).first().click()
+  await page.locator("[data-editor-grid]").waitFor()
+  await panel(false)
+  await onLine()
+  await panel(true)
+  await onLine()
 })
