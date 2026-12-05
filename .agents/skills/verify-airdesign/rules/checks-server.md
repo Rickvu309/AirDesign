@@ -1,4 +1,4 @@
-# Checks on agents, Aira stop, the Aira loop, usage and OAuth
+# Checks on agents, Aira stop, the Aira loop, usage, OAuth and layer removal
 
 ## agents
 
@@ -24,3 +24,14 @@ A hold exists exactly while a turn is open, and spend plus hold never passes the
 ## oauth
 
 A code works once, a rotated refresh token and its access token work for 60 s more (`rotationGrace`), a reuse after that or of an older token revokes the grant, and a Gemini grant keeps one refresh token. The 60 s trade: a stolen previous refresh token used inside the window is not caught at once, only at the next refresh of either holder. The trade: reuse detection cannot catch a stolen kept refresh token, but revoke, disconnect and account deletion still end it. With no forward secret set, `apps/api/src/platform/forward-secret.ts` trusts visitor headers from anyone.
+
+## layer-removal
+
+Run `pnpm check:specs layer-removal`.
+
+The hourly removal of deleted layers older than 7 days never leaves an undo bringing back a frame without the layers inside it, even when it runs between the undo's read and its write or the device clock is wrong.
+
+- `NeverHollow`: no layer shows without its row, and a stored frame keeps the rows of the layers inside it.
+- `OnlyOldUndoIsRefused`: an undo refused for a missing row is the undo of a step older than 7 days.
+
+Leaves out: an edit that names a layer without writing it, connector ends, redo, and agent runs (doom-runs holds their 7-day refusal).
