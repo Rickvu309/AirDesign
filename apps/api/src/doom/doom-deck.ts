@@ -309,18 +309,27 @@ export async function doomRev(db: Sql, deck: DeckId, email: string) {
 
 const listSql = `
 select id, name, rev from deck.doom
-where owner = $1 and trashed is null
-  and ($2::text is null or (edited, id) < (select edited, id from deck.doom where id = $2 and owner = $1))
-order by edited desc, id desc
+where owner = $1 and trashed is null and ($2::text is null or id < $2)
+order by id desc
 limit $3`
 
 export async function listDoom(
   db: Sql,
   email: string,
-  after: string | undefined,
+  after: DeckId | undefined,
   limit: number,
-): Promise<readonly { readonly id: string; readonly name: string; readonly rev: number }[]> {
-  return (await db.query<{ id: string; name: string; rev: number }>(listSql, [email, after ?? null, limit])).rows
+): Promise<{
+  readonly decks: readonly { readonly deck: DeckId; readonly name: string; readonly rev: number }[]
+  readonly next?: DeckId
+}> {
+  const found = (await db.query<{ id: string; name: string; rev: number }>(listSql, [email, after ?? null, limit + 1]))
+    .rows
+  const decks = found.slice(0, limit).flatMap((row) => {
+    const id = readDeckId(row.id)
+    return id.ok ? [{ deck: id.deck, name: row.name, rev: row.rev }] : []
+  })
+  const last = decks.at(-1)
+  return { decks, ...(found.length > limit && last !== undefined ? { next: last.deck } : {}) }
 }
 
 const onceRunSql = `
