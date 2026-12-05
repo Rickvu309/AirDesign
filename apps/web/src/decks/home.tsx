@@ -128,6 +128,7 @@ export function Home({
   const [said, setSaid] = useState("")
   const result = useRef("")
   const listFailed = useRef(false)
+  const asked = useRef(0)
   const [query, setQuery] = useState(() => addressRead(window.location.search).query)
   const [typed, setTyped] = useState<string | null>(() => (query.trim() === "" ? null : query))
   const listView = !mobile && addressRead(window.location.search).list
@@ -143,8 +144,10 @@ export function Home({
   }, [query, listView, section])
 
   async function refresh(shiftAt?: string) {
+    const ask = ++asked.current
     try {
       const result = await post(deckRoutes.list.path, {})
+      if (ask !== asked.current) return
       if (result.ok) {
         const noted = openingDeck()
         if (!mobile && noted !== undefined) await discardOpening(noted)
@@ -157,6 +160,7 @@ export function Home({
                 trash: result.trash.filter((deck: Deck) => deck.deck !== noted),
               }
         const next = mobile ? visible : await withDevice(visible)
+        if (ask !== asked.current) return
         const change = () => setListing(next)
         if (shiftAt === window.location.href && (!listView || trash)) gridShift(() => grid.current, change)
         else {
@@ -166,7 +170,7 @@ export function Home({
         setUnavailable(false)
       } else if (result.refusal !== "session") setUnavailable(true)
     } catch {
-      setUnavailable(true)
+      if (ask === asked.current) setUnavailable(true)
     }
   }
   useEffect(() => {
