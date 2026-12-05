@@ -32,7 +32,7 @@ const fitSpecimens = (slide, { specimens, part }) => {
     const top = Math.min(...ink.map(({ top }) => top))
     const width = Math.max(...ink.map(({ right }) => right)) - left
     const height = Math.max(...ink.map(({ bottom }) => bottom)) - top
-    const specimenScale = part === "tag" ? [0.75, 1, 1.35][column] : part === "avatar" ? 0.75 : 1
+    const specimenScale = part === "tag" || part === "operator" ? [0.75, 1, 1.35][column] : part === "avatar" ? 0.75 : 1
     const scale = Math.min(specimenScale, (viewport.width - 12) / width, (viewport.height - 12) / height)
     const leftAligned = part === "quote" || part === "key-value"
     const x = (leftAligned ? 12 : (viewport.width - width * scale) / 2) - (left - origin.left) * scale

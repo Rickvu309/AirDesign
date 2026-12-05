@@ -426,7 +426,9 @@ export function partPage(catalog, name) {
   let y = 127
   for (const [row, { title: caption, examples }] of rows.entries()) {
     const rowCaption =
-      caption === "Empty text" ? ({ quote: "Empty name", "key-value": "No key role" }[name] ?? caption) : caption
+      caption === "Empty text"
+        ? ({ operator: "Figures only", quote: "Empty name", "key-value": "No key role" }[name] ?? caption)
+        : caption
     children.push(label(rowCaption, 72, y + 16, 158, "label"))
     children.push({
       type: "shape",

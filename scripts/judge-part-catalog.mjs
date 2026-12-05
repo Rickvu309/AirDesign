@@ -27,6 +27,7 @@ import { quoteSpecimens } from "./judge-quote-specimens.mjs"
 import { tierSpecimens } from "./judge-tier-specimens.mjs"
 import { heatCellSpecimens } from "./judge-heat-cell-specimens.mjs"
 import { setSpecimens } from "./judge-set-specimens.mjs"
+import { operatorSpecimens } from "./judge-operator-specimens.mjs"
 import { trackSpecimens } from "./judge-track-specimens.mjs"
 import { codeMarkSpecimens, codeSnippetSpecimens } from "./judge-code-specimens.mjs"
 import { keyValueSpecimens } from "./judge-key-value-specimens.mjs"
@@ -392,6 +393,9 @@ export async function partCatalog(repo, wanted = []) {
   }
   if (specimens.has("heat-cell")) {
     specimens.set("heat-cell", heatCellSpecimens(kitFor({ name: "part page" }, { theme, variables })))
+  }
+  if (specimens.has("operator")) {
+    specimens.set("operator", operatorSpecimens(kitFor({ name: "part page" }, { theme, variables })))
   }
   if (specimens.has("quote")) {
     specimens.set("quote", quoteSpecimens(kitFor({ name: "part page" }, { theme, variables })))
