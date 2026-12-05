@@ -139,8 +139,8 @@ export function NewSlideMenu({
       if (menu.style.top !== top) menu.style.top = top
       if (menu.style.left !== left) menu.style.left = left
     }
-    place()
     const observer = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(place)
+    if (observer === null) place()
     observer?.observe(trigger)
     window.addEventListener("resize", place)
     return () => {

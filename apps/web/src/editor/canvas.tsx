@@ -29,6 +29,7 @@ import { kept, type Rect, type Selection } from "./selection"
 import { aroundPlaced, apply, geometryOf, invert, type Point, type SlideGeometry } from "@/editing/slide-geometry"
 import { linkedWords, type LinkedWords } from "./text-edit"
 import { useTextSession } from "./use-text-session"
+import type { Watched } from "./watched"
 import { propOf } from "@airdesign/doom"
 import { useCanvasKeys } from "./use-canvas-keys"
 import { unpanned, useCanvasPan } from "./use-canvas-pan"
@@ -90,7 +91,7 @@ export type CanvasProps = {
   readonly slideNumber: number
   readonly onZoom: (zoom: Zoom) => void
   readonly onCommands: (commands: CanvasCommands | null) => void
-  readonly toolbarHost: HTMLElement | null
+  readonly toolbarHost: Watched<HTMLElement | null> | null
   readonly actionsOpen: boolean
   readonly onActionsOpen: (open: boolean) => void
   readonly editing?: doom.NodeId

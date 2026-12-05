@@ -1,6 +1,6 @@
 import * as doom from "@airdesign/doom"
 import { SlidePaint } from "@airdesign/render"
-import { useMemo, type DragEvent, type MouseEvent, type PointerEvent, type RefObject } from "react"
+import { useMemo, type DragEvent, type MouseEvent, type PointerEvent, type ReactNode, type RefObject } from "react"
 import { createPortal } from "react-dom"
 import { slideTop, type Zoom } from "@/editing/canvas-zoom"
 import { editorCopy } from "@/copy/editor-copy"
@@ -24,6 +24,7 @@ import type { EditorClient } from "./use-deck"
 import type { EditingRuns } from "./use-editing-now"
 import type { Tool } from "./use-canvas-pointer"
 import type { useTextSession } from "./use-text-session"
+import { useWatchedValue, type Watched } from "./watched"
 
 type TextApi = ReturnType<typeof useTextSession>
 
@@ -138,7 +139,7 @@ export function CanvasStage({
   readonly textRefused: boolean
   readonly notice: ThinNotice | null
   readonly onTryAgain: (notice: ThinNotice) => void
-  readonly toolbarHost: HTMLElement | null
+  readonly toolbarHost: Watched<HTMLElement | null> | null
   readonly tool: Tool
   readonly onTool: (tool: Tool) => void
   readonly actionsOpen: boolean
@@ -294,25 +295,29 @@ export function CanvasStage({
         </div>
       </div>
       <ThinNoticeView notice={pictureNotice ?? (textRefused ? "text-refused" : notice)} onTryAgain={onTryAgain} />
-      {toolbarHost === null
-        ? null
-        : createPortal(
-            <EditorToolbar
-              deck={deck}
-              tool={tool}
-              onTool={onTool}
-              actionsOpen={actionsOpen}
-              onActionsOpen={onActionsOpen}
-              run={run}
-              panel={panel}
-              onPanel={onPanel}
-              {...(shapes === undefined ? {} : { shapes })}
-              {...(finger
-                ? { onHistory: (kind: "undo" | "redo") => (session === null ? client[kind]() : text.step(kind)) }
-                : {})}
-            />,
-            toolbarHost,
-          )}
+      {toolbarHost === null ? null : (
+        <Portaled host={toolbarHost}>
+          <EditorToolbar
+            deck={deck}
+            tool={tool}
+            onTool={onTool}
+            actionsOpen={actionsOpen}
+            onActionsOpen={onActionsOpen}
+            run={run}
+            panel={panel}
+            onPanel={onPanel}
+            {...(shapes === undefined ? {} : { shapes })}
+            {...(finger
+              ? { onHistory: (kind: "undo" | "redo") => (session === null ? client[kind]() : text.step(kind)) }
+              : {})}
+          />
+        </Portaled>
+      )}
     </>
   )
+}
+
+function Portaled({ host, children }: { readonly host: Watched<HTMLElement | null>; readonly children: ReactNode }) {
+  const shown = useWatchedValue(host)
+  return shown === null ? null : createPortal(children, shown)
 }
