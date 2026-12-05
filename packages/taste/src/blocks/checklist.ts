@@ -1,5 +1,5 @@
 import { BlockPropertyError, type Item, items, keysOf, counts } from "../block-props.js"
-import type { Child, LayoutFrame } from "../block-tree.js"
+import { type Child, type LayoutFrame, columnFrame, originBox, rowFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { answers } from "../parts/tick-box.js"
 import { defineBlock } from "./define-block.js"
@@ -7,43 +7,26 @@ import { defineBlock } from "./define-block.js"
 type Check = Item<"group" | "check" | "state">
 
 const rules = counts({ mostPerGroup: 7 })
-const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const quoted = (said: string) => JSON.stringify(said)
 const wording = answers.map(quoted).join(", ")
 const isAnswer = (state: string): state is (typeof answers)[number] => answers.some((each) => each === state)
 
 function checkRow({ check, state }: Check, key: string, kit: Kit): LayoutFrame {
   const open = state === "to do"
-  return {
-    type: "frame",
-    name: `Check: ${key}`,
-    props: {
-      sizing: { w: "fill", h: "hug" },
-      layout: { mode: "row", gap: "{space.250}", padding: flat, align: "top-left" },
-    },
-    children: [
-      kit.part("tick-box", { name: "Mark", state }),
-      {
-        type: "frame",
-        name: "Item",
-        props: {
-          sizing: { w: "fill", h: "hug" },
-          layout: { mode: "column", gap: "{space.050}", padding: flat, align: "top-left" },
-        },
-        children: [
-          kit.part("list-item", {
-            name: "Check",
-            text: check,
-            presentation: "plain",
-            emphasis: open ? "default" : "muted",
-          }),
-          ...(state === "not applicable"
-            ? [kit.part("label", { name: "Answer", text: "Not applicable", size: "small", emphasis: "muted" })]
-            : []),
-        ],
-      },
-    ],
-  }
+  return rowFrame(`Check: ${key}`, { sizing: { w: "fill", h: "hug" }, gap: "{space.250}" }, [
+    kit.part("tick-box", { name: "Mark", state }),
+    columnFrame("Item", { sizing: { w: "fill", h: "hug" }, gap: "{space.050}" }, [
+      kit.part("list-item", {
+        name: "Check",
+        text: check,
+        presentation: "plain",
+        emphasis: open ? "default" : "muted",
+      }),
+      ...(state === "not applicable"
+        ? [kit.part("label", { name: "Answer", text: "Not applicable", size: "small", emphasis: "muted" })]
+        : []),
+    ]),
+  ])
 }
 
 function groupsOf(given: readonly Check[]) {
@@ -112,27 +95,17 @@ export const checklist = defineBlock({
     const stageKeys = keysOf(stages.map(({ name }) => name))
     const groups = stages.map((group, index): Child => {
       const rows = group.checks.map((check) => checkRow(check, keys[at++]!, kit))
-      return {
-        type: "frame",
-        name: `Group: ${stageKeys[index]!}`,
-        props: {
-          sizing: { w: "fill", h: "hug" },
-          layout: { mode: "column", gap: "{gap.related}", padding: flat, align: "top-left" },
-        },
-        children:
-          group.name === "" ? rows : [kit.part("header", { name: "Stage", text: group.name, size: "small" }), ...rows],
-      }
+      return columnFrame(
+        `Group: ${stageKeys[index]!}`,
+        { sizing: { w: "fill", h: "hug" }, gap: "{gap.related}" },
+        group.name === "" ? rows : [kit.part("header", { name: "Stage", text: group.name, size: "small" }), ...rows],
+      )
     })
-    return {
-      type: "frame",
-      name: "Checklist",
-      props: {
-        box: { x: 0, y: 0, w: "{layout.region.checklist.w}", h: 0, rotation: 0, flipH: false, flipV: false },
-        sizing: { w: "fixed", h: "hug" },
-        layout: { mode: "column", gap: "{gap.section}", padding: flat, align: "top-left" },
-      },
-      children: groups,
-    }
+    return columnFrame(
+      "Checklist",
+      { box: originBox("{layout.region.checklist.w}", 0), sizing: { w: "fixed", h: "hug" }, gap: "{gap.section}" },
+      groups,
+    )
   },
   advice: "Keep the checks this slide is about and put the rest on a slide of their own, a stage to a slide.",
 })
