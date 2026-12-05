@@ -184,11 +184,12 @@ export function rows(fallback: readonly Row[]): Property<readonly Row[]> {
 
 const isFilled = (value: unknown): value is string => text("").accepts(value) && value.trim() !== ""
 const finite = (value: unknown): value is number => typeof value === "number" && Number.isFinite(value)
-const between = (list: readonly unknown[], { min, max }: Count) => list.length >= min && list.length <= max
+const between = (list: readonly unknown[], { min, max, deferMax }: Count) =>
+  list.length >= min && (deferMax === true || list.length <= max)
 const distinct = (list: readonly string[]) => new Set(list).size === list.length
 const counted = ({ min, max }: Count) => (min === max ? String(min) : `${String(min)} to ${String(max)}`)
 
-type Count = { readonly min: number; readonly max: number }
+type Count = { readonly min: number; readonly max: number; readonly deferMax?: true }
 
 export function row(fallback: readonly [name: string, value: number]): Property<readonly [string, number]> {
   return {
@@ -375,7 +376,7 @@ export function items<const F extends string, const O extends string = never>(
     type: `a list of ${counted(count)} items, each { ${named.join(", ")} } in text${advice === "" ? "" : `. ${advice}`}`,
     default: fallback,
     accepts: (value): value is readonly Item<F, O>[] =>
-      Array.isArray(value) && value.length >= count.min && value.length <= count.max && value.every(isItem),
+      Array.isArray(value) && between(value, count) && value.every(isItem),
   }
 }
 

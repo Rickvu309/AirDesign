@@ -48,6 +48,7 @@ export function defineBlock<const S extends Schema, const F extends string = "de
   readonly variants: readonly string[]
   readonly variantDefaults?: Readonly<Partial<Record<string, Partial<Values<S>>>>>
   readonly forms?: readonly [F, ...F[]]
+  readonly formOf?: (props: Values<S>) => string | undefined
   readonly build: (props: Values<S>, kit: Kit, form: F) => LayoutFrame | PartNode
   readonly advice?: string
   readonly bodyWidthAdvice?: { readonly field: keyof S & string; readonly note: string }
@@ -100,7 +101,7 @@ export function defineBlock<const S extends Schema, const F extends string = "de
       const { w, h } = minimumFor(form, props, kit)
       const least = { minW: sizing.minW ?? w, ...(h === undefined ? {} : { minH: h }) }
       const frame: TemplateNode = { ...drawn, props: { ...placed, sizing: { ...sizing, ...least } } }
-      return { frame, props }
+      return { frame, props, chosenForm: definition.formOf?.(props) }
     },
   }
 }

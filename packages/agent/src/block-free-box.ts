@@ -22,9 +22,14 @@ export function blockFreeBox(
   name: string,
   drawn: doom.TreeNode,
 ): Placed | Answer {
-  const { box, sizing } = drawn.props as Partial<doom.Props>
+  const { box, sizing, origin } = drawn.props as Partial<doom.Props>
   const { theme, size } = doom.deckOf(view)
   const listed = blockOf(name, variablesOf(theme, size), theme)
+  if (origin?.form === "poster" && box !== undefined) {
+    const placed = wholeSlide(view, parent, name)
+    if (!("box" in placed)) return placed
+    return { box: { x: (size.w - box.w) / 2, y: (size.h - box.h) / 2 } }
+  }
   if (listed?.fills === "slide") return wholeSlide(view, parent, name)
   const least = listed?.forms.length === 1 ? { w: sizing?.minW ?? 0, h: sizing?.minH } : (listed?.minimum ?? { w: 0 })
   const area = doom.contentAreaOf(view, parent, placementRules)

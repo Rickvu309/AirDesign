@@ -3,13 +3,14 @@ import { type Child, type LayoutFrame, type Place } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { bandsOf, bandFrames, columnOrder, stackRows, type StackRows, verticalLinks } from "./zone-bands.js"
 import { type Member, roomFor, type Row, type Sides, zoneBottoms } from "./zone-column-room.js"
+import { posterLayout } from "./zone-poster.js"
 import { type Channel, connect, type Gutter, linkRoom, zoneArrows, type ZoneLink } from "./zone-links.js"
 
 export type ZonePart = Item<"name" | "layer" | "type" | "technology" | "does", "icon" | "zone">
 export type Zone = Item<"name" | "icon", "within">
 
 export type Refuse = (field: string, note: string) => never
-type LayerLimits = { readonly most: number; readonly across: number }
+export type LayerLimits = { readonly most: number; readonly across: number }
 type KeyFor = (name: string) => string
 
 const flat = { t: 0, r: 0, b: 0, l: 0 }
@@ -44,11 +45,13 @@ export function checkLinks(
     zoned,
     neighboursOnly,
     next,
+    sameLayer = false,
     refuse,
   }: {
     readonly zoned: boolean
     readonly neighboursOnly: boolean
     readonly next?: ReadonlyMap<string, string>
+    readonly sameLayer?: boolean
     readonly refuse: Refuse
   },
 ): void {
@@ -64,8 +67,11 @@ export function checkLinks(
   for (const { from, to, says = "", over } of links) {
     const start = rankOf.get(from) ?? refuse("links", `${from} is no part: add it to elements, or fix its spelling`)
     const end = rankOf.get(to) ?? refuse("links", `${to} is no part: add it to elements, or fix its spelling`)
-    const beside = start === end ? next?.get(from) === to || next?.get(to) === from : Math.abs(start - end) === 1
-    if (!beside && (start === end || neighboursOnly))
+    const beside =
+      start === end
+        ? next?.get(from) === to || next?.get(to) === from || (sameLayer && !neighboursOnly)
+        : !neighboursOnly || Math.abs(start - end) === 1
+    if (!beside)
       refuse("links", `${from} to ${to} must join neighbouring layers: move a part to the layer next to the other`)
     if ((!zoned || says.trim() !== "") && says.trim().split(/\s+/).length < 2)
       refuse("links", `${from} to ${to}: say what the link does in two words or more, such as "Places orders"`)
@@ -329,6 +335,7 @@ export function zoneLayout(
     growth,
     neighboursOnly = false,
     routing = "automatic",
+    form = "slide",
     refuse,
   }: {
     readonly parts: readonly ZonePart[]
@@ -339,6 +346,7 @@ export function zoneLayout(
     readonly growth: number
     readonly neighboursOnly?: boolean
     readonly routing?: "automatic" | "lanes"
+    readonly form?: "slide" | "poster"
     readonly refuse: Refuse
   },
   kit: Kit,
@@ -353,7 +361,7 @@ export function zoneLayout(
   const next = new Map(
     ordered.flatMap((column) => column.slice(1).map((name, index) => [column[index]!, name] as const)),
   )
-  checkLinks(links, rankOf, { zoned: true, neighboursOnly, next, refuse })
+  checkLinks(links, rankOf, { zoned: true, neighboursOnly, next, sameLayer: form === "poster", refuse })
   checkPath(path, links, refuse)
   const zoned = zonesOf(
     columnZones,
@@ -372,6 +380,11 @@ export function zoneLayout(
       )
   }
   const keyFor = keysFor(parts, layers, zones)
+  if (form === "poster") {
+    if (bands.length > 0)
+      refuse("elements", "the poster form draws column zones only: leave each element's zone empty, or use the slide form")
+    return posterLayout({ members: membersOf(zoned, zones, layers), parts, links, path, keyFor, refuse }, kit)
+  }
   const fixed = routing === "lanes"
   const step = kit.number("{space.100}")
   const cables = connect(links, rankOf)
