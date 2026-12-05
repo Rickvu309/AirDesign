@@ -1,0 +1,464 @@
+{
+  "block": "progress-bars",
+  "definition": "sha256:d5159c0e6bd6fddd7d2904f01741f2d81cbee3c7ab399fef62ec43c0331b6320",
+  "checklist": "sha256:88c78d66d632c7b3c0610b700ccecb0550f7a294278b17290ecae4f1493ca193",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-05",
+  "images": {
+    "clinical": "sha256:2e14bd2ca36398f9872f0b6d0d78ac4558b5acc132aeffda440d16afbe3e6e3d",
+    "consulting": "sha256:cad8f094c92df1c4d740c5e754fd49236c7a8d477ef1799683df55021d86c506",
+    "editorial": "sha256:a74de6b56a7bfbccdc0e9a5f920ef557afe5e38b29fba697f3f3ad4512898f9d",
+    "midnight": "sha256:e884076c368313d25760f6fcf7e0114d28f93e58f1815d8453794010953832d7",
+    "neutral": "sha256:0fcff698729cbf58795a62ae5d1357d0c3d16c0685a510023c716009eb68edf5",
+    "technical": "sha256:088ec24ccb2019ff54f8e4f1ecd4c97cedbe912517975e171dddf3748ea41609"
+  },
+  "answers": {
+    "clinical": {
+      "prog-track-whole": {
+        "answer": "yes",
+        "evidence": "Pale grey tracks under 'Share of target' run x≈944-1398; the clinical blue materials fill stops near 1050, about 23% of the track, matching 14% of a 60% target, and each fill starts at the left end."
+      },
+      "prog-label-near": {
+        "answer": "yes",
+        "evidence": "Names such as 'Packaging reusable or recyclable' end about 28px left of their own track on the same baseline, while the next row sits about 74px away."
+      },
+      "prog-value": {
+        "answer": "yes",
+        "evidence": "Right of each track a bold current value (14%, 68%, 41%, 72%) sits over a grey target line such as '95% target by 2030'."
+      },
+      "prog-one-scale": {
+        "answer": "yes",
+        "evidence": "All four clinical tracks share the same left and right ends and all measure share of target, so 72% of 90% and 14% of 60% are read on one scale."
+      },
+      "prog-straight": {
+        "answer": "yes",
+        "evidence": "Each measure is a flat horizontal blue bar on a light grey track; there is no ring, dial or gauge."
+      },
+      "prog-status-text": {
+        "answer": "yes",
+        "evidence": "Clinical blue is used for every fill alike, so colour never codes status; the headline words 'close to target' and 'far behind' carry the status in text."
+      },
+      "prog-goal-named": {
+        "answer": "yes",
+        "evidence": "Each row names its goal ('Suppliers audited on labour standards') and the deadline in its target line, '100% target by 2028'."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each row label sits on the same line as one blue bar and its value pair, so 'Own operations on renewable power' clearly names the 72% bar."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The headline's 'Renewable power' and 'materials' reuse the row names 'Own operations on renewable power' and 'Sustainable materials in net merchandise value'."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Row names, the 'Share of target' column head and the value/target pairs are all set horizontally in the clinical sans."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the longest, 'Sustainable materials in net merchandise value', fits on one line right-aligned at x≈915 with room to spare."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The four row names are right-aligned to a shared edge at x≈915, just before the tracks begin at x≈944."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Row names are near-black on white and the grey target lines are a mid slate that still reads clearly on the white page."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title 'Renewable power is close to target; materials are far behind' sits top-left at y≈300."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The title states the finding the bars show: renewable power fills most of its track while sustainable materials fills under a quarter."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle 'Progress against the group's published targets, group-wide, end of FY26' gives measure, coverage (group-wide) and period (end of FY26)."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The title is bold near-black on white and the slate-grey subtitle is dark enough to read easily against the white background."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black values like '41%' and slate-grey target lines like '90% target by 2027' both stand out clearly on white."
+      }
+    },
+    "consulting": {
+      "prog-track-whole": {
+        "answer": "yes",
+        "evidence": "The bright royal-blue suppliers fill runs from the left end to about x≈1253, roughly 68% of the grey track, matching 68% of a 100% target."
+      },
+      "prog-label-near": {
+        "answer": "yes",
+        "evidence": "'Suppliers audited on labour standards' ends just left of its bright blue bar on the same row, much closer than the rows above and below."
+      },
+      "prog-value": {
+        "answer": "yes",
+        "evidence": "Each bar has a bold current figure and a grey target line beside it, e.g. '68%' over '100% target by 2028'."
+      },
+      "prog-one-scale": {
+        "answer": "yes",
+        "evidence": "The four light grey tracks are identical in length, all scaled to share of target, so the 41% packaging fill and 72% power fill compare directly."
+      },
+      "prog-straight": {
+        "answer": "yes",
+        "evidence": "Progress is drawn as straight saturated blue bars inside flat grey tracks, with no circular gauges."
+      },
+      "prog-status-text": {
+        "answer": "yes",
+        "evidence": "All four fills use the same saturated consulting blue, so no status rides on colour; status is put into words by the headline 'close to target... far behind'."
+      },
+      "prog-goal-named": {
+        "answer": "yes",
+        "evidence": "The packaging row reads 'Packaging reusable or recyclable' with '95% target by 2030', giving goal and deadline without the header."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each name is level with exactly one blue bar, e.g. 'Packaging reusable or recyclable' aligns with the 41% bar."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Title terms 'Renewable power' and 'materials' match the row names for own-operations power and sustainable materials."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All labels, including the bold 'Share of target' head above the tracks, read left to right horizontally."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: 'Sustainable materials in net merchandise value' is the longest and sits whole on one line beside its bar."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "Category names share a right edge at x≈915 in front of the tracks."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Row names are dark navy-black on white, a high contrast pair."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A heavier, larger bold title spans to x≈1066 at the top-left: 'Renewable power is close to target; materials are far behind'."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline matches the exhibit: the power bar is longest at 72% and the materials bar shortest at 14%."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle names the measure (progress against published targets), scope (group-wide) and time (end of FY26)."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Very dark bold title and mid-grey subtitle on plain white are both easily legible."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Values like '72%' are bold dark navy on white and target lines '90% target by 2027' are mid-grey on white, clearly readable."
+      }
+    },
+    "editorial": {
+      "prog-track-whole": {
+        "answer": "yes",
+        "evidence": "Beige tracks on the cream page stand for the target; the rust packaging fill reaches about 43% of its track (41% of 95%) from the left end."
+      },
+      "prog-label-near": {
+        "answer": "yes",
+        "evidence": "The editorial row names sit directly left of their rust bars, about 28px from the track and vertically centred on it."
+      },
+      "prog-value": {
+        "answer": "yes",
+        "evidence": "Text right of each bar gives the value and target, e.g. bold '14%' over '60% target by 2030'."
+      },
+      "prog-one-scale": {
+        "answer": "yes",
+        "evidence": "All beige tracks start at x≈944 and end at x≈1398, one share-of-target scale for the four goals."
+      },
+      "prog-straight": {
+        "answer": "yes",
+        "evidence": "Rust-coloured straight bars on beige tracks; no dial or ring."
+      },
+      "prog-status-text": {
+        "answer": "yes",
+        "evidence": "Every fill is the same rust tone, so status is not colour-coded; the headline states who is close and who is behind in words."
+      },
+      "prog-goal-named": {
+        "answer": "yes",
+        "evidence": "'Own operations on renewable power' pairs with '90% target by 2027', so goal and deadline are in the row."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each label lines up with a single rust bar; the 68% bar is unambiguously 'Suppliers audited on labour standards'."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The title uses 'Renewable power' and 'materials', the same words as the row names on the cream slide."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Every label, including the letter-spaced 'Share of target' head, is horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the longest row name starts at x≈347 and fits on one line, nothing needing shortening."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The four editorial row names are right-aligned flush at x≈915."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Row names are near-black on the warm cream background, well above AA."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title on cream at top-left: 'Renewable power is close to target; materials are far behind'."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The title's finding matches the long 72% power bar and the short 14% materials bar."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Warm grey subtitle gives measure, 'group-wide' coverage and 'end of FY26' period."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Black bold title and a warm brown-grey subtitle on cream; the subtitle is muted but still clearly readable."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Bold black values and warm grey target lines such as '100% target by 2028' read clearly against cream."
+      }
+    },
+    "midnight": {
+      "prog-track-whole": {
+        "answer": "yes",
+        "evidence": "Dark slate tracks on the navy slide mark the target; the periwinkle power fill runs from the left to about 80% of the track (72% of 90%)."
+      },
+      "prog-label-near": {
+        "answer": "yes",
+        "evidence": "White row names end just left of their periwinkle bars on the same line, far closer than the neighbouring rows."
+      },
+      "prog-value": {
+        "answer": "yes",
+        "evidence": "White bold values such as '41%' sit above grey-blue lines such as '95% target by 2030' right of each track."
+      },
+      "prog-one-scale": {
+        "answer": "yes",
+        "evidence": "Four dark tracks of equal length on navy, all measuring share of target on one scale."
+      },
+      "prog-straight": {
+        "answer": "yes",
+        "evidence": "Straight horizontal periwinkle bars in dark tracks; no gauges or rings on the navy slide."
+      },
+      "prog-status-text": {
+        "answer": "yes",
+        "evidence": "All fills are the same light periwinkle, so status is not shown by colour; the white headline states close-to-target and far-behind."
+      },
+      "prog-goal-named": {
+        "answer": "yes",
+        "evidence": "'Sustainable materials in net merchandise value' sits with '60% target by 2030', naming the goal and deadline per row."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each white name sits level with one bar, e.g. 'Own operations on renewable power' with the longest 72% fill."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Title words 'Renewable power' and 'materials' echo the white row names."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text on the navy slide, from row names to the 'Share of target' head, is horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: 'Sustainable materials in net merchandise value' fits on one white line beside its bar."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "White row names share a right edge at x≈915 before the dark tracks."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Row names are white on deep navy, very high contrast."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "White bold title at top-left of the navy slide states the finding."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "'Renewable power is close to target; materials are far behind' matches the long 72% and short 14% periwinkle fills."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The grey-blue subtitle names measure, group-wide coverage and end of FY26."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White title and a light grey-blue subtitle on deep navy both read clearly."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "White bold values and light grey-blue target lines like '100% target by 2028' are clearly legible on navy."
+      }
+    },
+    "neutral": {
+      "prog-track-whole": {
+        "answer": "yes",
+        "evidence": "Very light grey tracks stand for the target; the medium-blue materials fill covers about 23% from the left end, matching 14 of 60."
+      },
+      "prog-label-near": {
+        "answer": "yes",
+        "evidence": "Each neutral-style row name ends about 28px before its blue track on the same row, nearer it than any other bar."
+      },
+      "prog-value": {
+        "answer": "yes",
+        "evidence": "Bold black current values with grey target-and-year lines, e.g. '72%' over '90% target by 2027'."
+      },
+      "prog-one-scale": {
+        "answer": "yes",
+        "evidence": "Equal-length light grey tracks for all four goals, one share-of-target scale."
+      },
+      "prog-straight": {
+        "answer": "yes",
+        "evidence": "Flat medium-blue bars in straight grey tracks; nothing circular."
+      },
+      "prog-status-text": {
+        "answer": "yes",
+        "evidence": "One medium blue fills every bar, so colour encodes no status; the title text gives status in words."
+      },
+      "prog-goal-named": {
+        "answer": "yes",
+        "evidence": "The suppliers row carries '100% target by 2028' beside its name, naming target and deadline."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Row names align one-to-one with bars; 'Packaging reusable or recyclable' clearly owns the 41% fill."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Headline 'Renewable power'/'materials' reuses the row labels' wording."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All labels are horizontal in the neutral grotesque face."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the longest label fits on one line starting x≈347 left of its bar."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "Labels are right-aligned on a shared edge at x≈915."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Row names are black on white, high contrast."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold black title at top-left of the white slide."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Title states power is close and materials far behind, which the 72% and 14% bars show."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Grey subtitle: 'Progress against the group's published targets, group-wide, end of FY26' gives measure, scope and period."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Black title and medium-grey subtitle on white are both clearly legible."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Black bold '68%' and grey '100% target by 2028' read clearly on white."
+      }
+    },
+    "technical": {
+      "prog-track-whole": {
+        "answer": "yes",
+        "evidence": "Pale blue-grey tracks represent the target; the dark navy suppliers fill reaches about 68% of its track from the left, matching 68 of 100."
+      },
+      "prog-label-near": {
+        "answer": "yes",
+        "evidence": "Rows are tighter here (pitch about 72px) but each name still sits only about 28px left of its own navy bar."
+      },
+      "prog-value": {
+        "answer": "yes",
+        "evidence": "Bold value plus slate target line right of each track, e.g. '41%' over '95% target by 2030'."
+      },
+      "prog-one-scale": {
+        "answer": "yes",
+        "evidence": "The four pale tracks share the same start and end, one share-of-target scale."
+      },
+      "prog-straight": {
+        "answer": "yes",
+        "evidence": "Straight dark navy bars in pale tracks on the blue-white slide; no ring or dial."
+      },
+      "prog-status-text": {
+        "answer": "yes",
+        "evidence": "All fills share one dark navy, so status is never colour-coded; the headline words give it."
+      },
+      "prog-goal-named": {
+        "answer": "yes",
+        "evidence": "'Own operations on renewable power' sits with '90% target by 2027', so each row states goal and deadline."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each label is on the line of one navy bar; 'Sustainable materials in net merchandise value' clearly owns the 14% bar."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The title's 'Renewable power' and 'materials' match the row names' words."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text in the technical style, including the slate 'Share of target' head, runs horizontally."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the longest label, starting at x≈315 in the wider technical face, still fits on one line."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "Row names right-align together at x≈915, a common right edge before the tracks."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black row names on the pale blue-white background, high contrast."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold dark navy title at top-left, y≈299."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The title's 'close to target' and 'far behind' match the 72% and 14% navy fills."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Slate subtitle gives measure, group-wide coverage and end of FY26 period."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy title and slate-blue subtitle read clearly on the pale blue-white page."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Bold dark values and slate target lines such as '60% target by 2030' read clearly on the pale background."
+      }
+    }
+  }
+}

@@ -1,6 +1,6 @@
-import { BlockPropertyError, filled, type Item, items, keysOf, counts } from "../block-props.js"
+import { BlockPropertyError, filled, type Item, items, keysOf, counts, text } from "../block-props.js"
 import { fixedFacts } from "../fixed-facts.js"
-import { type Child, type LayoutFrame, columnFrame, gridFrame, rowFrame } from "../block-tree.js"
+import { type Child, type LayoutFrame, columnFrame, gridFrame, noPadding, rowFrame } from "../block-tree.js"
 import type { states } from "../parts/status-mark.js"
 import { defineBlock } from "./define-block.js"
 import { type Grid, ruledRows, stacked, underRule } from "./table.js"
@@ -120,6 +120,7 @@ export const goalsAndMeasures = defineBlock({
   layout: "grid",
   minimum: { w: "{sizing.goalsAndMeasures.minimum.w}" },
   props: {
+    title: text("", "the finding above the table, or leave empty to summarize the status of the measures"),
     by: filled("2027", "the year or date every target is due by, such as 2027 or Q4 2026"),
     measures: items(
       ["goal", "measure", "baseline", "target", "progress", "status"],
@@ -169,7 +170,7 @@ export const goalsAndMeasures = defineBlock({
     ),
   },
   variants: [],
-  build: ({ by, measures }, kit) => {
+  build: ({ title, by, measures }, kit) => {
     const goals = goalsOf(measures)
     const reported = measures.some(({ progress, status }) => progress.trim() !== "" || status.trim() !== "")
     const shares: Readonly<Partial<Record<Column, `{${string}}`>>> = reported ? reporting : setting
@@ -276,21 +277,35 @@ export const goalsAndMeasures = defineBlock({
         padding: underRule(kind),
       },
     })
+    const attention = measures.filter((measure) => {
+      const status = statusOf(measure)
+      return status === "At risk" || status === "Behind"
+    }).length
+    const headline =
+      title.trim() ||
+      (attention === 0
+        ? `Goals and measures for ${by.trim()}`
+        : `${String(attention)} of ${String(measures.length)} ${attention === 1 ? "measures needs" : "measures need"} attention`)
     const root: LayoutFrame = {
       type: "frame",
       name: "Goals",
       props: { box: bodyBox, sizing: { w: "fixed", h: "hug" }, layout: stacked },
-      children: ruledRows(kit, {
-        header: columns.map((column) =>
-          holder(column, 0, "head", [
-            kit.part("cell", { name: "Name", text: heads[column], role: "head", align: alignOf(column) }),
-          ]),
-        ),
-        body: goals.map(rowOf),
-        rowNames: keysOf(goals.map(({ goal }) => goal)).map((key) => `Goal: ${key}`),
-        total: false,
-        grid,
-      }),
+      children: [
+        columnFrame("Headline", { sizing: { w: "fill", h: "hug" }, padding: { ...noPadding, b: "{space.250}" } }, [
+          kit.part("header", { name: "Title", text: headline, size: "small" }),
+        ]),
+        ...ruledRows(kit, {
+          header: columns.map((column) =>
+            holder(column, 0, "head", [
+              kit.part("cell", { name: "Name", text: heads[column], role: "head", align: alignOf(column) }),
+            ]),
+          ),
+          body: goals.map(rowOf),
+          rowNames: keysOf(goals.map(({ goal }) => goal)).map((key) => `Goal: ${key}`),
+          total: false,
+          grid,
+        }),
+      ],
     }
     return root
   },

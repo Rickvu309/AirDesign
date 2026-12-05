@@ -1,21 +1,38 @@
 {
   "block": "progress-bars",
-  "definition": "sha256:9a1f79dad720dbe853188d3e9bb7a6db245dde28724a0dea47c5a9e0fca3d12b",
-  "checklist": "sha256:991492ca8b4a0e0967d4083693fa47541c78602699c1180b8b93797e0d34daaa",
+  "definition": "sha256:d5159c0e6bd6fddd7d2904f01741f2d81cbee3c7ab399fef62ec43c0331b6320",
+  "checklist": "sha256:88c78d66d632c7b3c0610b700ccecb0550f7a294278b17290ecae4f1493ca193",
   "judge": {
     "vendor": "google",
     "model": "gemini-4-hydrogen-high"
   },
-  "date": "2026-12-03",
-  "images": {
-    "neutral": "sha256:4d85ebf017191fe0ebe203906cd3f22334d5d28974d1a559a0db933f1d96ced8"
-  },
-  "answers": {
-    "neutral": {
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All four metric names on the left (such as 'Sustainable materials in net merchandise value') and all percentage/target labels on the right are horizontal."
-      }
+  "date": "2026-12-05",
+  "images": {},
+  "answers": {},
+  "history": [
+    {
+      "definition": "sha256:9a1f79dad720dbe853188d3e9bb7a6db245dde28724a0dea47c5a9e0fca3d12b",
+      "checklist": "sha256:991492ca8b4a0e0967d4083693fa47541c78602699c1180b8b93797e0d34daaa",
+      "images": {
+        "neutral": "sha256:4d85ebf017191fe0ebe203906cd3f22334d5d28974d1a559a0db933f1d96ced8"
+      },
+      "date": "2026-12-05",
+      "answers": {
+        "neutral": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All four metric names on the left (such as 'Sustainable materials in net merchandise value') and all percentage/target labels on the right are horizontal."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "neutral",
+          "rule": "label-horizontal",
+          "reasons": ["progress-bar polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        }
+      ]
     }
-  }
+  ]
 }

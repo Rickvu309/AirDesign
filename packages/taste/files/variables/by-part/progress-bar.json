@@ -1,5 +1,5 @@
 {
-  "part.progress-bar.height": "{sizing.progress}",
-  "part.progress-bar.height.small": "{space.600}",
+  "part.progress-bar.height": "{space.500}",
+  "part.progress-bar.height.small": "{space.300}",
   "part.progress-bar.height.thin": "{space.150}"
 }
