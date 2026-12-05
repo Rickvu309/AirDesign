@@ -10,6 +10,7 @@ import {
   nodeSpecimens,
   pointSpecimens,
   ruleSpecimens,
+  statusMarkSpecimens,
   tableSpecimens,
   textCases,
   tickSpecimens,
@@ -351,6 +352,9 @@ export async function partCatalog(repo, wanted = []) {
       "avatar",
       avatarSpecimens(kitFor({ name: "part page" }, { theme, variables }), sampleOf("customer-quote")),
     )
+  }
+  if (specimens.has("status-mark")) {
+    specimens.set("status-mark", statusMarkSpecimens(kitFor({ name: "part page" }, { theme, variables })))
   }
   for (const name of ["header-row", "cell"]) {
     if (specimens.has(name))

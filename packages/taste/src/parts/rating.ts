@@ -17,7 +17,6 @@ const none = { t: 0, r: 0, b: 0, l: 0 } as const
 const half = { fr: 1 }
 
 type RatingLook = {
-  readonly sizes: Readonly<Record<(typeof ratingSizes)[number], `{${string}}`>>
   readonly weight: `{${string}}`
   readonly ink: `{${string}}`
   readonly faded: `{${string}}`
@@ -27,12 +26,11 @@ export function ratingGlyph(
   {
     name,
     level,
-    size,
+    side,
     emphasis,
-  }: { name: string; level: number; size: (typeof ratingSizes)[number]; emphasis: "default" | "emphasised" | "muted" },
-  { sizes, weight, ink, faded }: RatingLook,
+  }: { name: string; level: number; side: `{${string}}` | number; emphasis: "default" | "emphasised" | "muted" },
+  { weight, ink, faded }: RatingLook,
 ): TemplateNode {
-  const side = sizes[size]
   const paint = { kind: "solid", color: ink, ...(emphasis === "muted" ? { opacity: faded } : {}) } as const
   const filled: readonly TemplateNode[] =
     level === ratingLevels
@@ -103,5 +101,5 @@ export const rating = definePart({
     ink: "{part.rating.ink}",
     faded: "{part.rating.faded}",
   },
-  build: ratingGlyph,
+  build: ({ size, ...mark }, settings) => ratingGlyph({ ...mark, side: settings.sizes[size] }, settings),
 })

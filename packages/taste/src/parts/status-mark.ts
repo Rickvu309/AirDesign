@@ -1,7 +1,7 @@
 import { choice, level, emphasis, emphases, text } from "../block-props.js"
 import type { TemplateNode } from "../block-tree.js"
 import { definePart } from "./define-part.js"
-import { ratingGlyph, ratingLevels, ratingSizes } from "./rating.js"
+import { ratingGlyph, ratingLevels } from "./rating.js"
 import { textLayer } from "./text-layer.js"
 import { tickPath } from "./tick-box.js"
 
@@ -20,7 +20,7 @@ const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 
 type Named = `{${string}}`
 
-const stroke = (name: string, w: Named, h: Named, ink: Named, round = false): TemplateNode => ({
+const stroke = (name: string, w: Named | number, h: Named | number, ink: Named, round = false): TemplateNode => ({
   type: "shape",
   name,
   props: {
@@ -59,10 +59,13 @@ export const statusMark = definePart({
     sizes: {
       regular: "{part.status-mark.size}",
       large: "{part.status-mark.size.large}",
-      small: "{part.status-mark.size}",
+      small: "{part.status-mark.rating.small}",
     },
     rating: {
-      sizes: { regular: "{part.status-mark.rating.regular}", small: "{part.status-mark.rating.small}" },
+      sizes: {
+        small: "{part.status-mark.rating.small}",
+        regular: "{part.status-mark.rating.regular}",
+      },
       weight: "{part.status-mark.rating.weight}",
       ink: "{part.status-mark.rating.ink}",
       faded: "{part.status-mark.rating.faded}",
@@ -84,18 +87,17 @@ export const statusMark = definePart({
     },
     faded: "{part.status-mark.faded}",
   },
-  build: ({ name, state, size, emphasis, treatment, stepState, step }, settings) => {
+  build: ({ name, state, size, emphasis, treatment, stepState, step }, settings, _content, kit) => {
     if (treatment === "rating-glyph") {
       const { rating, ratingValues, unknown } = settings
-      return state === "neutral"
-        ? textLayer({ name, text: unknown.text, emphasis, align: "center" }, unknown.look)
-        : ratingGlyph(
-            { name, level: ratingValues[state], size: size === ratingSizes[1] ? "small" : "regular", emphasis },
-            rating,
-          )
+      if (state === "neutral") return textLayer({ name, text: unknown.text, emphasis, align: "center" }, unknown.look)
+      const side =
+        size === "large" ? 2 * kit.number(rating.sizes.regular) - kit.number(rating.sizes.small) : rating.sizes[size]
+      return ratingGlyph({ name, level: ratingValues[state], side, emphasis }, rating)
     }
     if (treatment === "step-number" || treatment === "step-dot") {
-      const { dot, current, number, tick, weight, radius, words, onInk } = settings.step
+      const { dot, current, tick, weight, radius, words, onInk } = settings.step
+      const number = size === "regular" ? settings.step.number : settings.sizes[size]
       const sized = (w: Named, h: Named) => ({
         box: { x: 0, y: 0, w, h, rotation: 0, flipH: false, flipV: false },
         sizing: { w: "fixed", h: "fixed" } as const,
@@ -141,10 +143,11 @@ export const statusMark = definePart({
       const figure = textLayer(
         { name, text: String(step), emphasis: "default", align: "center" },
         {
-          style: words,
+          style: size === "small" ? "bigNumber" : words,
           figures: "tabular",
           alignV: "center",
           color: { var: stepState === "current" ? onInk : stepInks.number[emphasis] },
+          ...(size === "small" ? { size: number } : {}),
           ...(stepState === "current" ? { bold: true } : {}),
         },
       )
@@ -157,11 +160,22 @@ export const statusMark = definePart({
           ...sized(number, number),
           radius,
           ...(stepState === "current" ? { fills: [ink("current")] } : outline),
-          text: { ...written, resize: "fixed", wrap: "none", padding: flat },
+          text: {
+            ...written,
+            ...(size === "small" ? { fontRole: "body" } : {}),
+            resize: "fixed",
+            wrap: "none",
+            padding: flat,
+          },
         },
       }
     }
-    const { sizes, length, weight, arm, tall, gap, radius, ink, fills, faded } = settings
+    const { sizes, weight, gap, radius, ink, fills, faded } = settings
+    const scale = size === "small" ? kit.number(sizes.small) / kit.number(sizes.regular) : 1
+    const scaled = (value: Named) => (scale === 1 ? value : kit.number(value) * scale)
+    const length = scaled(settings.length)
+    const arm = scaled(settings.arm)
+    const tall = scaled(settings.tall)
     const glyphs = {
       positive: [
         stroke("Top", weight, arm, ink),

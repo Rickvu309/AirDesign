@@ -428,3 +428,89 @@ export function avatarSpecimens(kit, { person, picture }) {
     }),
   )
 }
+
+export function statusMarkSpecimens(kit) {
+  const signals = [
+    ["positive", "On track"],
+    ["caution", "At risk"],
+    ["negative", "Behind"],
+    ["neutral", "Pending"],
+  ]
+  const answers = [
+    ["positive", "Yes"],
+    ["caution", "Partly"],
+    ["negative", "No"],
+    ["neutral", ""],
+  ]
+  const steps = [
+    ["done", "Done"],
+    ["current", "Current"],
+    ["later", "Next"],
+  ]
+  const cases = [
+    ...["default", "emphasised", "muted"].map((emphasis) => ({ emphasis, treatment: "signal", entries: signals })),
+    { hard: "Long text", treatment: "signal", entries: [["caution", "Orders awaiting a manual address check"]] },
+    { hard: "Empty text", treatment: "rating-glyph", entries: answers },
+    { hard: "Number text", treatment: "step-number", entries: steps },
+  ]
+  const padding = { t: 0, r: 0, b: 0, l: 0 }
+  return cases.flatMap(({ hard, emphasis = "default", treatment, entries }) =>
+    ["small", "regular", "large"].map((size) => {
+      const long = hard === "Long text"
+      const props = { emphasis, treatment, size }
+      const children = entries.flatMap(([state, words], column) => {
+        const name = words || "No answer provided"
+        const mark = kit.part("status-mark", {
+          ...props,
+          name: `${name} mark`,
+          ...(treatment === "step-number" ? { stepState: state, step: column + 2 } : { state }),
+        })
+        const label = words
+          ? [
+              kit.part(
+                "label",
+                {
+                  name: `${name} label`,
+                  text: words,
+                  size: "small",
+                  align: long ? "left" : "center",
+                },
+                long ? undefined : { cell: { row: 1, col: column } },
+              ),
+            ]
+          : []
+        if (long) return [mark, ...label]
+        return [
+          {
+            type: "frame",
+            name,
+            props: {
+              cell: { row: 0, col: column },
+              sizing: { w: "fill", h: "fill" },
+              layout: { mode: "row", gap: 0, padding, align: "center-center" },
+            },
+            children: [mark],
+          },
+          ...label,
+        ]
+      })
+      return {
+        hard,
+        props,
+        empty: hard === "Empty text",
+        node: {
+          type: "frame",
+          name: "Status examples",
+          props: {
+            box: { x: 0, y: 0, w: 432, h: 0, rotation: 0, flipH: false, flipV: false },
+            sizing: { w: "fixed", h: "hug" },
+            layout: long
+              ? { mode: "row", gap: 12, padding, align: "center-left" }
+              : { mode: "grid", columns: entries.map(() => ({ fr: 1 })), rows: ["hug", "hug"], gap: 8, padding },
+          },
+          children,
+        },
+      }
+    }),
+  )
+}
