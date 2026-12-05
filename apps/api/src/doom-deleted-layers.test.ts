@@ -1,5 +1,5 @@
 import { randomBytes } from "node:crypto"
-import { doomRoutes, mcpRoutes } from "@airdesign/catalog"
+import { type DeckId, doomRoutes, mcpRoutes } from "@airdesign/catalog"
 import { orderKeyBetween } from "@airdesign/doom"
 import * as doom from "@airdesign/doom"
 import { Client as McpClient, StreamableHTTPClientTransport } from "@modelcontextprotocol/client"
@@ -8,7 +8,7 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest"
 
 import { ask, postgresInfo, serve, signInByCode } from "./testing/harness.js"
 import { DeckListen, openPool, type Mail } from "./index.js"
-import { removeDeletedLayers } from "./doom/doom-deck.js"
+import { editDoom, removeDeletedLayers } from "./doom/doom-deck.js"
 import { startIds } from "./doom/doom-start.js"
 import { scriptOf } from "@airdesign/agent/testing/evals"
 import type { Sql } from "./platform/pool.js"
@@ -175,5 +175,45 @@ describe("removing deleted layers no undo can reach", () => {
     expect(before.filter((id) => !after.includes(id))).toEqual([frame, inside])
     expect(after).toContain(named)
     expect((await opened(deck)).nodes.has(named)).toBe(true)
+  })
+  it("refuses a restore that removal overtakes between its read and its write, never bringing a frame back empty", async () => {
+    const deck = `aged${randomBytes(6).toString("hex")}`
+    await post(doomRoutes.create.path, { deck })
+    const [frame, inside] = [doom.nodeId("p:1"), doom.nodeId("p:2")]
+    const send = async (once: string, writes: readonly doom.Write[]) =>
+      expect((await post(doomRoutes.edit.path, { deck, edit: { once, author: person, writes } })).ok).toBe(true)
+    await send("add", [
+      { node: frame, prop: "type", value: "frame" },
+      { node: frame, prop: "parent", value: at(startIds.slide) },
+      { node: inside, prop: "type", value: "shape" },
+      { node: inside, prop: "parent", value: at(frame) },
+    ])
+    await send("delete", [{ node: frame, prop: "parent", value: null }])
+    await age(deck, 8, "$3::text is null", null)
+    let overtaken = false
+    const racing = {
+      query: async (text: string, values?: unknown[]) => {
+        if (!overtaken && text.includes("update deck.doom\n")) {
+          overtaken = true
+          expect(await removedEverywhere()).toBeGreaterThanOrEqual(2)
+        }
+        return decks.query(text, values)
+      },
+    } as unknown as Sql
+    const restored = await editDoom(
+      racing,
+      {
+        deck: deck as DeckId,
+        edit: { once: "restore", author: person, writes: [{ node: frame, prop: "parent", value: at(startIds.slide) }] },
+      },
+      owner.email,
+    )
+    expect(overtaken).toBe(true)
+    const left = await rows(deck)
+    expect({ ok: restored.ok, frame: left.includes(frame), inside: left.includes(inside) }).toEqual({
+      ok: false,
+      frame: false,
+      inside: false,
+    })
   })
 })
