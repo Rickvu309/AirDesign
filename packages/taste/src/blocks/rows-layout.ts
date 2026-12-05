@@ -11,10 +11,12 @@ const fixed = { w: "fixed", h: "fixed" } as const
 const origin = { x: 0, y: 0 }
 const place = (box: Rect): Place => ({ box: { ...box, rotation: 0, flipH: false, flipV: false }, sizing: fixed })
 
+export type RowsLink = ZoneLink & { readonly dashed?: boolean }
+
 export type RowsInput = {
   readonly parts: readonly ZonePart[]
   readonly zones: readonly Zone[]
-  readonly links: readonly ZoneLink[]
+  readonly links: readonly RowsLink[]
   readonly limits: { readonly across: number; readonly cardWidth?: number }
   readonly gap: {
     readonly column: number
@@ -23,7 +25,14 @@ export type RowsInput = {
     readonly people: number
     readonly side: number
     readonly label?: number
+    readonly pad?: number
+    readonly between?: number
+    readonly labelRoom?: number
+    readonly threeLineLabels?: boolean
+    readonly wideLabel?: number
+    readonly spine?: number
   }
+  readonly spines?: { readonly top?: string; readonly bottom?: string }
   readonly refuse: (field: string, note: string) => never
 }
 
@@ -63,7 +72,7 @@ function cardHeight(part: ZonePart, width: number, kit: Kit) {
 }
 
 export function rowsLayout(
-  { parts, zones, links, limits, gap, refuse }: RowsInput,
+  { parts, zones, links, limits, gap, spines = {}, refuse }: RowsInput,
   kit: Kit,
 ): {
   readonly child: LayoutFrame
@@ -75,7 +84,13 @@ export function rowsLayout(
   const showIcons = kit.number("{sizing.rows.icons}") > 0
   const drawnParts = showIcons ? parts : parts.map((part) => ({ ...part, icon: "" }))
   const drawnZones = showIcons ? zones : zones.map((zone) => ({ ...zone, icon: "" }))
-  const { enclosed, people, side } = bands(drawnParts, drawnZones, refuse)
+  const { enclosed, people, side: outside } = bands(drawnParts, drawnZones, refuse)
+  const spineOf = (name = "") => outside.find((part) => name.trim() !== "" && part.name.trim() === name.trim())
+  const topSpine = spineOf(spines.top)
+  const bottomSpine = spineOf(spines.bottom)
+  const side = outside.filter((part) => part !== topSpine && part !== bottomSpine)
+  const pad = gap.pad ?? 0
+  const between = gap.between ?? gap.column
   const width = limits.cardWidth ?? kit.number("{sizing.serviceCard.w}")
   const inset = kit.number("{part.boundary.zone.inset}")
   const boundaryStroke = kit.number("{part.boundary.weight}")
@@ -94,11 +109,14 @@ export function rowsLayout(
   const gutters: Gutter[] = []
   const personWords = width - badge - iconGap - cardInset
   const peopleHeight = Math.max(badge + 2 * cardInset, ...people.map((part) => cardHeight(part, personWords, kit)))
-  const top = people.length === 0 ? 0 : peopleHeight + gap.people
+  const peopleBand = people.length === 0 ? 0 : peopleHeight + gap.people
   const space = (count: number) => count * width + Math.max(0, count - 1) * gap.column
   const columns = enclosed.map(({ members }) => Math.min(members.length, limits.across))
-  const span = (count: number) => space(count) + 2 * inset
-  const boundariesWidth = columns.reduce((total, count) => total + span(count), 0) + gap.column * (zones.length - 1)
+  const span = (count: number) => space(count) + 2 * (inset + pad)
+  const boundariesWidth = columns.reduce((total, count) => total + span(count), 0) + between * (zones.length - 1)
+  const spineHeight = (part?: ZonePart) => (part === undefined ? 0 : cardHeight(part, boundariesWidth, kit))
+  const spineGap = gap.spine ?? gap.row
+  const top = peopleBand + (topSpine === undefined ? 0 : spineHeight(topSpine) + spineGap)
   const peopleWidth = space(people.length)
   const zoneX = Math.max(0, (peopleWidth - boundariesWidth) / 2)
   const externalColumn = gap.externalColumn ?? gap.column
@@ -165,7 +183,7 @@ export function rowsLayout(
     const outerWidth = span(count)
     if (headingWidth > outerWidth - 2 * inset)
       refuse("zones", `give "${zone.name}" a shorter display name for the boundary`)
-    const area = { x: left + inset, y: top + inset + headingHeight + zoneGap }
+    const area = { x: left + inset + pad, y: top + inset + headingHeight + zoneGap }
     obstacles.push({ x: area.x, y: top + inset, w: headingWidth, h: headingHeight })
     for (let column = 1; column < count; column += 1) {
       const next = area.x + column * (width + gap.column)
@@ -180,7 +198,9 @@ export function rowsLayout(
       if (index === enclosed.length - 1) rowCentres.push(area.y + y + h / 2)
       if (at > 0) gutters.push({ axis: "y", low: area.y + y - gap.row, high: area.y + y })
       for (const [column, part] of row.entries())
-        cards.push(card(part, { x: column * (width + gap.column), y, w: width, h }, area, true))
+        cards.push(
+          card(part, { x: pad + column * (width + gap.column), y, w: width, h }, { ...area, x: area.x - pad }, true),
+        )
       y += h + gap.row
     }
     const contents = y - gap.row
@@ -199,7 +219,7 @@ export function rowsLayout(
             {
               type: "frame",
               name: `${key(zone.name)} rows`,
-              props: { ...place({ x: 0, y: 0, w: space(count), h: contents }), layout: { mode: "none" } },
+              props: { ...place({ x: 0, y: 0, w: space(count) + 2 * pad, h: contents }), layout: { mode: "none" } },
               children: cards,
             },
           ],
@@ -210,7 +230,7 @@ export function rowsLayout(
     bottom = Math.max(bottom, top + outerHeight)
     const hasNextZone = index + 1 < enclosed.length
     if (hasNextZone || side.length > 0) {
-      const columnGap = hasNextZone ? gap.column : externalColumn
+      const columnGap = hasNextZone ? between : externalColumn
       gutters.push({ axis: "x", low: left, high: left + columnGap })
       left += columnGap
     }
@@ -231,13 +251,14 @@ export function rowsLayout(
       x: (alignPeople ? personTargets[index] : undefined) ?? peopleX + index * (width + gap.column),
     }))
     .sort((one, two) => one.x - two.x)
-  if (people.length > 0) gutters.push({ axis: "y", low: peopleHeight, high: top })
+  if (people.length > 0) gutters.push({ axis: "y", low: peopleHeight, high: peopleBand })
   for (const [index, { part, x }] of personSlots.entries()) {
     child.push(...personCard(part, { x, y: 0, w: width, h: peopleHeight }))
     const prior = personSlots[index - 1]
     if (prior !== undefined) gutters.push({ axis: "x", low: prior.x + width, high: x })
   }
 
+  const zonesBottom = bottom
   let sideY = top
   for (const [index, part] of side.entries()) {
     const h = cardHeight(part, width, kit)
@@ -249,6 +270,19 @@ export function rowsLayout(
     sideY = y + h + gap.side
   }
 
+  if (topSpine !== undefined) {
+    const h = spineHeight(topSpine)
+    child.push(card(topSpine, { x: zoneX, y: peopleBand, w: boundariesWidth, h }, origin, false))
+    gutters.push({ axis: "y", low: peopleBand + h, high: top })
+  }
+  if (bottomSpine !== undefined) {
+    const y = zonesBottom + spineGap
+    const h = spineHeight(bottomSpine)
+    child.push(card(bottomSpine, { x: zoneX, y, w: boundariesWidth, h }, origin, false))
+    gutters.push({ axis: "y", low: zonesBottom, high: y })
+    bottom = Math.max(bottom, y + h)
+  }
+
   const { arrows, lanes } = rowsLanes(
     {
       links: keyedLinks,
@@ -257,7 +291,9 @@ export function rowsLayout(
       borders,
       gutters,
       key,
-      labelWidth: gap.column,
+      labelWidth: gap.labelRoom ?? gap.column,
+      threeLines: gap.threeLineLabels === true,
+      wideLabel: gap.wideLabel,
       padding: gap.label ?? kit.number("{space.150}"),
       refuse,
     },

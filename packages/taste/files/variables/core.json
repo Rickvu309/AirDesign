@@ -33,6 +33,7 @@
   "color.ramp.empty": "text+35",
   "sizing.zonePoster.w": 1760,
   "sizing.zonePoster.h": 880,
+  "sizing.rowsPoster.h": 1020,
   "sizing.zonePoster.card.w": 224,
   "sizing.zonePoster.card.h": 78,
   "sizing.zonePoster.steps.w": 324,

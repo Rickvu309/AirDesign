@@ -1,0 +1,7 @@
+{
+  "id": "G4-ESTATE-AZURE-DOMAINS",
+  "title": "Azure Architecture Center: Use domain analysis to model microservices",
+  "url": "https://learn.microsoft.com/en-us/azure/architecture/microservices/model/domain-analysis",
+  "tier": 1,
+  "read": "summary"
+}
