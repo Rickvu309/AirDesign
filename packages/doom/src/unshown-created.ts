@@ -20,8 +20,6 @@ function namedBy(work: Made, writes: readonly Write[]): ReadonlyMap<NodeId, read
     const node = work.nodes.get(id)
     const line = propOf(node, "geometry")
     if (line?.kind === "line") for (const end of [line.start, line.end]) if ("node" in end) name(end.node, id)
-    const link = propOf(node, "link")
-    if (link !== undefined) name(link as NodeId, id)
   }
   return named
 }
