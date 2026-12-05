@@ -48,8 +48,8 @@ function checked(given: readonly Stage[]): readonly Stage[] {
 function lane(kit: Kit, key: string, at: number, count: number, words: string, form: Form): LayoutFrame {
   const step = (1 - kit.number("{layout.region.funnel.neckShare}")) / (count - 1)
   const top = 1 - at * step
-  const neck = at === count - 1
-  const bottom = neck ? top : top - step
+  const neckTaper = form === "beside" ? top * step : 0
+  const bottom = top - (at === count - 1 ? neckTaper : step)
   const outside = (1 - top) / 2
   const slant = (top - bottom) / 2
   const tracks = [outside, slant, bottom, slant, outside]
@@ -210,7 +210,7 @@ export const funnel = defineBlock({
             layout: {
               mode: "column",
               gap: 0,
-              padding: none,
+              padding: form === "beside" ? { ...none, r: "{space.100}" } : none,
               align: form === "beside" ? "center-right" : "center-left",
             },
           },
@@ -223,7 +223,22 @@ export const funnel = defineBlock({
           ],
         }
         const words = !counted ? "" : typeof count === "number" ? grouped.format(count) : notMeasured
-        return [stage, lane(kit, key, at, given.length, words, form), ...dropped]
+        return [
+          stage,
+          lane(kit, key, at, given.length, words, form),
+          ...dropped,
+          ...(form === "beside"
+            ? [
+                kit.part("leader-line", {
+                  name: `Stage guide: ${key}`,
+                  from: `Stage: ${key}`,
+                  fromSite: "r",
+                  to: `Tier: ${key}`,
+                  toSite: "l",
+                }),
+              ]
+            : []),
+        ]
       }),
     }
   },

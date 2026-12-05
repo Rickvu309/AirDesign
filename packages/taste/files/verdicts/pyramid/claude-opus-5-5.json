@@ -1,72 +1,485 @@
 {
   "block": "pyramid",
-  "definition": "sha256:6abbba1867fc8fc7014606ea8f3a8d4c057fa447e31272c3dcc7300488311127",
+  "definition": "sha256:215401be9a39b42cdf0323f117883009b7b26c5f8a5a414c37ea5f34ab1dd23f",
   "checklist": "sha256:2dae6d27cd239c1e25309cb1a830d1cbc90de4f168d890b2c5097fad8310eba4",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"
   },
-  "date": "2026-12-03",
+  "date": "2026-12-05",
   "images": {
-    "clinical": "sha256:7e4566088bfd5019a17cbe413ed392880f4cc5776bdbc5ba2b0a84f304e23aad",
-    "consulting": "sha256:134f3e5b8a582b195e9de5a0e429a08efce4b0443a66b594fe37e753cf5e57a2",
-    "midnight": "sha256:4129581be8ee6038b40da08ea16a88d490c244144ea05d69483dc8080f7bb858",
-    "technical": "sha256:acd099f2bfcf5d86d56aebc8b19cb158dd50954a88b2eab5e9c7577498e73275",
-    "editorial": "sha256:25958eaf740312d1ef179b98cd4fa77d72d2672a0658a51baceb886345beff0f",
-    "neutral": "sha256:3ec81ec09c65ba94526917e1f42f7fecea043b953a0374f4879310f1c6053747"
+    "clinical": "sha256:f21c468070c533c5a23923f8ffabdf9712f851378f8f45d326fc38118f2a176b",
+    "consulting": "sha256:582efa675d4324b4ced712c0346770af606025ef37397965337f55bd9f739244",
+    "editorial": "sha256:e4d21df90a13a52d5ef9403a6bc2ae7e047cf169cd2105b6cdab415f95be6854",
+    "midnight": "sha256:cd676b0044a370217a18a204f953dc44602973225840859645b72fd1ee3eea2c",
+    "neutral": "sha256:aad4a5f11acd298b5e179f4efa9b2f821390b54cbbecdc96c3684641bd515e1b",
+    "technical": "sha256:9687533f054d1d89a0ec8677ff85dee2cac0a480954f126b410c0c397ee262a6"
   },
   "answers": {
     "clinical": {
+      "pyramid-one-ordered-scale": {
+        "answer": "yes",
+        "evidence": "Tiers rise from Everyday (under $25k invested) to Affluent ($25k–$100k), Premier ($100k–$1M) and Private ($1M or more): one scale of assets invested."
+      },
+      "pyramid-order-explained": {
+        "answer": "yes",
+        "evidence": "A vertical arrow on the left is labelled 'Assets per client rise to the top'."
+      },
+      "pyramid-width-is-shape": {
+        "answer": "yes",
+        "evidence": "Client counts (2,100 to 1.4M) are written on the right; tier widths narrow at an even slope rather than in proportion."
+      },
+      "pyramid-tier-count": {
+        "answer": "yes",
+        "evidence": "Four tiers: Private, Premier, Affluent and Everyday clients."
+      },
+      "pyramid-equal-depth": {
+        "answer": "yes",
+        "evidence": "Each of the four blue tiers is about 155 px tall; the flat-topped Private tier matches the base tier."
+      },
+      "pyramid-names-same-size": {
+        "answer": "yes",
+        "evidence": "All four names are centred inside their tiers in the same white size; 'Private clients' fits the narrow top without shrinking."
+      },
+      "pyramid-parallel-names": {
+        "answer": "yes",
+        "evidence": "Every name is an adjective plus 'clients': Private, Premier, Affluent, Everyday clients."
+      },
+      "axis-same-scale": {
+        "answer": "n/a",
+        "evidence": "No comparable panels: a single pyramid with one arrow and right-hand detail labels."
+      },
+      "axis-round-ticks": {
+        "answer": "n/a",
+        "evidence": "No linear numeric scale: the left arrow is an unticked direction cue, and the dollar bands are text labels."
+      },
+      "axis-time-direction": {
+        "answer": "n/a",
+        "evidence": "No time axis: the only axis is a vertical arrow for assets per client."
+      },
+      "axis-horizontal": {
+        "answer": "n/a",
+        "evidence": "No tick labels: the arrow carries just one caption at its top, 'Assets per client rise to the top'."
+      },
+      "axis-contrast": {
+        "answer": "yes",
+        "evidence": "The arrow caption is bold dark slate grey on white, well above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Leader lines run from each tier's right edge to its detail, e.g. Premier clients to '$100k to $1M invested · 38,000 clients'."
+      },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Tier labels 'Private/Premier/Affluent/Everyday clients' use the same word 'clients' as the side notes ('2,100 clients', '1.4M clients'), and the arrow caption also says 'per client'."
+        "evidence": "The caption's 'assets per client' and the labels' 'invested' and 'clients' describe the same money in plain words."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: names sit centred inside the trapezoid tiers, details left-aligned at x≈1170."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White names on the deep blue tiers and dark grey detail text on white are high contrast."
       }
     },
     "consulting": {
+      "pyramid-one-ordered-scale": {
+        "answer": "yes",
+        "evidence": "Each tier is one investment band; moving up goes from under $25k to $1M or more, always more assets."
+      },
+      "pyramid-order-explained": {
+        "answer": "yes",
+        "evidence": "The grey arrow up the left side carries 'Assets per client rise to the top' above the Private tier."
+      },
+      "pyramid-width-is-shape": {
+        "answer": "yes",
+        "evidence": "The base is about 980 px and the top about 295 px, nothing like 1.4M vs 2,100 clients; the counts are given as text on the right."
+      },
+      "pyramid-tier-count": {
+        "answer": "yes",
+        "evidence": "There are 4 bright blue tiers."
+      },
+      "pyramid-equal-depth": {
+        "answer": "yes",
+        "evidence": "White gaps fall at even intervals (about y=475, 638, 800) so each tier has equal height."
+      },
+      "pyramid-names-same-size": {
+        "answer": "yes",
+        "evidence": "'Everyday clients' at the base and 'Private clients' at the top are the same white type size, both fully inside their tiers."
+      },
+      "pyramid-parallel-names": {
+        "answer": "yes",
+        "evidence": "Names follow one pattern, '<descriptor> clients', each naming a client segment."
+      },
+      "axis-same-scale": {
+        "answer": "n/a",
+        "evidence": "No comparable panels: one pyramid of four electric blue tiers."
+      },
+      "axis-round-ticks": {
+        "answer": "n/a",
+        "evidence": "No linear numeric scale: the left axis has an arrowhead and caption but no numeric ticks."
+      },
       "axis-time-direction": {
         "answer": "n/a",
-        "evidence": "No time axis: the only axis is a vertical arrow for assets per client beside four bright-blue tiers; nothing is dated or sequenced in time."
+        "evidence": "No time axis: the vertical grey arrow shows assets per client rising toward the Private clients tier."
+      },
+      "axis-horizontal": {
+        "answer": "n/a",
+        "evidence": "No tick labels: only the horizontal caption at the arrow's head."
+      },
+      "axis-contrast": {
+        "answer": "yes",
+        "evidence": "The arrow caption is bold mid-dark grey on the white page and reads clearly."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each right-side label sits level with its tier and connects by a rule; the 1.4M clients label sits beside Everyday clients."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Terms stay plain and consistent: 'clients' in names, labels and caption; amounts written as '$25k to $100k invested'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: tier names are inside bright blue trapezoids, not set beside bars."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White on the saturated blue (about 5.7:1) and grey detail text on white both pass AA."
       }
     },
     "editorial": {
+      "pyramid-one-ordered-scale": {
+        "answer": "yes",
+        "evidence": "The rust tiers are levels of invested assets: Everyday under $25k at the base up to Private at $1M or more."
+      },
+      "pyramid-order-explained": {
+        "answer": "yes",
+        "evidence": "A thin brown arrow with the caption 'Assets per client rise to the top' explains the direction."
+      },
+      "pyramid-width-is-shape": {
+        "answer": "yes",
+        "evidence": "Widths decline at a steady slope; '210,000 clients' and '38,000 clients' are stated in the labels instead."
+      },
+      "pyramid-tier-count": {
+        "answer": "yes",
+        "evidence": "Four rust-coloured tiers are stacked."
+      },
+      "pyramid-equal-depth": {
+        "answer": "yes",
+        "evidence": "All four tiers have equal height; the narrow Private top is as deep as Everyday at the base."
+      },
+      "pyramid-names-same-size": {
+        "answer": "yes",
+        "evidence": "Names in a light geometric sans are one size in every tier; 'Premier clients' and 'Private clients' are not reduced."
+      },
+      "pyramid-parallel-names": {
+        "answer": "yes",
+        "evidence": "'Private clients', 'Premier clients', 'Affluent clients', 'Everyday clients' are parallel noun phrases."
+      },
       "axis-same-scale": {
         "answer": "n/a",
-        "evidence": "No comparable panels: one rust pyramid of four client tiers, with a single unscaled arrow captioned 'Assets per client rise to the top' and text values such as '$1M or more invested · 2,100 clients'."
+        "evidence": "No comparable panels: a single rust pyramid on cream."
+      },
+      "axis-round-ticks": {
+        "answer": "n/a",
+        "evidence": "No linear numeric scale: the vertical arrow is a plain line with a head and a caption, no ticks."
+      },
+      "axis-time-direction": {
+        "answer": "n/a",
+        "evidence": "No time axis: the axis shows asset level, not time."
+      },
+      "axis-horizontal": {
+        "answer": "n/a",
+        "evidence": "No tick labels: the one caption on the axis is set horizontally at its head."
+      },
+      "axis-contrast": {
+        "answer": "yes",
+        "evidence": "The bold warm-grey caption on the cream ground is dark enough to read easily."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Dark rules from the tier edges lead to each detail; '$25k to $100k invested · 210,000 clients' is level with Affluent clients."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Detail labels use 'invested' and 'clients', matching the caption's assets per client in plain wording."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: the four names are centred inside the rust trapezoids."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White names on rust and warm grey details on cream both look above AA."
       }
     },
     "midnight": {
-      "label-plain-terms": {
+      "pyramid-one-ordered-scale": {
         "answer": "yes",
-        "evidence": "Dark text inside the light-blue bands ('Affluent clients', 'Premier clients') matches the grey notes on the right that count 'clients' and say 'invested', with no jargon swap."
+        "evidence": "On the navy slide, tiers go up in invested assets from under $25k to $1M or more."
       },
-      "axis-round-ticks": {
-        "answer": "n/a",
-        "evidence": "No linear numeric scale on the dark slide: the grey arrow at left only has the caption, and the light-blue tiers are described by range text such as '$25k to $100k invested'."
+      "pyramid-order-explained": {
+        "answer": "yes",
+        "evidence": "A light grey arrow on the left with 'Assets per client rise to the top' states the order."
+      },
+      "pyramid-width-is-shape": {
+        "answer": "yes",
+        "evidence": "The periwinkle tiers taper evenly; client counts appear only as light grey text on the right."
+      },
+      "pyramid-tier-count": {
+        "answer": "yes",
+        "evidence": "Four light-blue tiers separated by dark gaps."
+      },
+      "pyramid-equal-depth": {
+        "answer": "yes",
+        "evidence": "The four tiers are the same height; the top trapezoid is not squashed."
+      },
+      "pyramid-names-same-size": {
+        "answer": "yes",
+        "evidence": "Dark navy names are one size in all tiers; 'Private clients' sits comfortably in the narrow top."
+      },
+      "pyramid-parallel-names": {
+        "answer": "yes",
+        "evidence": "All tier names are segment names ending in 'clients' with a single descriptor."
       },
       "axis-same-scale": {
         "answer": "n/a",
-        "evidence": "No comparable panels: a single light blue pyramid on navy, with a bare up-arrow on the left that has no ticks or bounds, and grey value notes on the right."
+        "evidence": "No comparable panels: one light-blue pyramid on a dark slide."
+      },
+      "axis-round-ticks": {
+        "answer": "n/a",
+        "evidence": "No linear numeric scale: a thin light-grey arrow climbs the left edge with only its caption, while dollar bands appear as text beside the tiers."
+      },
+      "axis-time-direction": {
+        "answer": "n/a",
+        "evidence": "No time axis: the arrow stands for assets per client."
+      },
+      "axis-horizontal": {
+        "answer": "n/a",
+        "evidence": "No tick labels: just the caption beside the arrowhead."
+      },
+      "axis-contrast": {
+        "answer": "yes",
+        "evidence": "The caption is light grey bold on near-black navy, clearly above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Light rules from each tier lead to its detail text, so '$1M or more invested · 2,100 clients' plainly belongs to Private clients."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain consistent terms: 'clients' and 'invested' in labels, 'assets per client' in the caption."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: dark names are centred inside the periwinkle tiers."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy names on light periwinkle and light grey details on navy both have strong contrast."
       }
     },
     "neutral": {
+      "pyramid-one-ordered-scale": {
+        "answer": "yes",
+        "evidence": "One ordered scale of assets invested: Premier ($100k–$1M) sits above Affluent ($25k–$100k) and below Private ($1M+)."
+      },
+      "pyramid-order-explained": {
+        "answer": "yes",
+        "evidence": "The dark grey arrow with caption 'Assets per client rise to the top' runs the full height on the left."
+      },
+      "pyramid-width-is-shape": {
+        "answer": "yes",
+        "evidence": "Royal blue tiers narrow by equal steps; the 38,000 vs 210,000 client counts are given in words, not widths."
+      },
+      "pyramid-tier-count": {
+        "answer": "yes",
+        "evidence": "The pyramid has four tiers."
+      },
+      "pyramid-equal-depth": {
+        "answer": "yes",
+        "evidence": "Tiers are equal bands of about 155 px; the Private top is a full-height trapezoid, not a squeezed triangle."
+      },
+      "pyramid-names-same-size": {
+        "answer": "yes",
+        "evidence": "White names in a rounded sans keep one size from 'Everyday clients' to 'Private clients'."
+      },
+      "pyramid-parallel-names": {
+        "answer": "yes",
+        "evidence": "Four parallel '<adjective> clients' names, each naming a segment."
+      },
       "axis-same-scale": {
         "answer": "n/a",
-        "evidence": "No comparable panels: one medium blue four-layer pyramid from 'Everyday clients' up to 'Private clients', with the only axis being a tickless direction arrow."
-      }
-    },
-    "technical": {
-      "axis-horizontal": {
-        "answer": "n/a",
-        "evidence": "No tick labels: the left vertical arrow carries only the caption 'Assets per client rise to the top'; tier values ($1M or more invested, etc.) sit as notes to the right of the pyramid."
+        "evidence": "No comparable panels: a single royal blue pyramid."
       },
       "axis-round-ticks": {
         "answer": "n/a",
-        "evidence": "No linear numeric scale: the arrow is unscaled and the four tiers carry banded ranges (Under $25k, $25k to $100k, $100k to $1M, $1M or more) as text, not ticks."
+        "evidence": "No linear numeric scale: the left side shows a dark grey arrow captioned 'Assets per client rise to the top', and amounts are written as bands like '$100k to $1M invested'."
+      },
+      "axis-time-direction": {
+        "answer": "n/a",
+        "evidence": "No time axis: the only axis is the upward arrow for asset level beside the four royal blue client tiers."
+      },
+      "axis-horizontal": {
+        "answer": "n/a",
+        "evidence": "No tick labels: the arrow's only text is its horizontal caption."
+      },
+      "axis-contrast": {
+        "answer": "yes",
+        "evidence": "Caption in bold dark grey on white is high contrast."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Rules link tiers to the detail column; the short dash at the base still sits level with Everyday clients and 'Under $25k invested · 1.4M clients'."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Wording is plain and consistent across caption and labels: clients, invested, $ bands."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: names are inside the royal blue tiers; details form a left-aligned column."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White on royal blue and grey on white are clearly readable."
+      }
+    },
+    "technical": {
+      "pyramid-one-ordered-scale": {
+        "answer": "yes",
+        "evidence": "Steel-blue tiers form one scale of invested assets, rising from the under-$25k Everyday base to the $1M+ Private top."
+      },
+      "pyramid-order-explained": {
+        "answer": "yes",
+        "evidence": "Slate arrow on the left with the bold caption 'Assets per client rise to the top'."
+      },
+      "pyramid-width-is-shape": {
+        "answer": "yes",
+        "evidence": "Tier widths follow a fixed slope; quantities like '2,100 clients' are written in the wide grotesque labels at right."
+      },
+      "pyramid-tier-count": {
+        "answer": "yes",
+        "evidence": "Four tiers in deep steel blue."
+      },
+      "pyramid-equal-depth": {
+        "answer": "yes",
+        "evidence": "The four tiers share one height; gaps at regular intervals down the pyramid."
+      },
+      "pyramid-names-same-size": {
+        "answer": "yes",
+        "evidence": "Names are a smaller white sans but identical in every tier, with 'Private clients' unclipped at the top."
+      },
+      "pyramid-parallel-names": {
+        "answer": "yes",
+        "evidence": "Private, Premier, Affluent, Everyday — each followed by 'clients', the same grammatical form."
       },
       "axis-same-scale": {
         "answer": "n/a",
-        "evidence": "No comparable panels: a single navy pyramid with one set of right-side figures, from 'Under $25k invested · 1.4M clients' up to '$1M or more invested · 2,100 clients', and no second chart to compare."
+        "evidence": "No comparable panels: one steel-blue pyramid on a pale ground."
+      },
+      "axis-round-ticks": {
+        "answer": "n/a",
+        "evidence": "No linear numeric scale: a slate arrow with a single caption marks direction, and the values are text such as 'Under $25k invested · 1.4M clients'."
+      },
+      "axis-time-direction": {
+        "answer": "n/a",
+        "evidence": "No time axis: the arrow indicates rising assets."
+      },
+      "axis-horizontal": {
+        "answer": "n/a",
+        "evidence": "No tick labels: one horizontal caption at the top of the arrow."
+      },
+      "axis-contrast": {
+        "answer": "yes",
+        "evidence": "Bold slate caption on the pale blue-white page is dark and legible."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Thin slate leaders tie each tier to its right-hand detail, e.g. Affluent clients to 210,000 clients."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Caption and labels agree in plain words: assets per client, invested, clients."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: names sit centred inside the steel-blue tiers."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White names on deep steel blue and dark slate details on the pale ground both pass AA."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:6abbba1867fc8fc7014606ea8f3a8d4c057fa447e31272c3dcc7300488311127",
+      "checklist": "sha256:2dae6d27cd239c1e25309cb1a830d1cbc90de4f168d890b2c5097fad8310eba4",
+      "images": {
+        "clinical": "sha256:7e4566088bfd5019a17cbe413ed392880f4cc5776bdbc5ba2b0a84f304e23aad",
+        "consulting": "sha256:134f3e5b8a582b195e9de5a0e429a08efce4b0443a66b594fe37e753cf5e57a2",
+        "midnight": "sha256:4129581be8ee6038b40da08ea16a88d490c244144ea05d69483dc8080f7bb858",
+        "technical": "sha256:acd099f2bfcf5d86d56aebc8b19cb158dd50954a88b2eab5e9c7577498e73275",
+        "editorial": "sha256:25958eaf740312d1ef179b98cd4fa77d72d2672a0658a51baceb886345beff0f",
+        "neutral": "sha256:3ec81ec09c65ba94526917e1f42f7fecea043b953a0374f4879310f1c6053747"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Tier labels 'Private/Premier/Affluent/Everyday clients' use the same word 'clients' as the side notes ('2,100 clients', '1.4M clients'), and the arrow caption also says 'per client'."
+          }
+        },
+        "consulting": {
+          "axis-time-direction": {
+            "answer": "n/a",
+            "evidence": "No time axis: the only axis is a vertical arrow for assets per client beside four bright-blue tiers; nothing is dated or sequenced in time."
+          }
+        },
+        "editorial": {
+          "axis-same-scale": {
+            "answer": "n/a",
+            "evidence": "No comparable panels: one rust pyramid of four client tiers, with a single unscaled arrow captioned 'Assets per client rise to the top' and text values such as '$1M or more invested · 2,100 clients'."
+          }
+        },
+        "midnight": {
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Dark text inside the light-blue bands ('Affluent clients', 'Premier clients') matches the grey notes on the right that count 'clients' and say 'invested', with no jargon swap."
+          },
+          "axis-round-ticks": {
+            "answer": "n/a",
+            "evidence": "No linear numeric scale on the dark slide: the grey arrow at left only has the caption, and the light-blue tiers are described by range text such as '$25k to $100k invested'."
+          },
+          "axis-same-scale": {
+            "answer": "n/a",
+            "evidence": "No comparable panels: a single light blue pyramid on navy, with a bare up-arrow on the left that has no ticks or bounds, and grey value notes on the right."
+          }
+        },
+        "neutral": {
+          "axis-same-scale": {
+            "answer": "n/a",
+            "evidence": "No comparable panels: one medium blue four-layer pyramid from 'Everyday clients' up to 'Private clients', with the only axis being a tickless direction arrow."
+          }
+        },
+        "technical": {
+          "axis-horizontal": {
+            "answer": "n/a",
+            "evidence": "No tick labels: the left vertical arrow carries only the caption 'Assets per client rise to the top'; tier values ($1M or more invested, etc.) sit as notes to the right of the pyramid."
+          },
+          "axis-round-ticks": {
+            "answer": "n/a",
+            "evidence": "No linear numeric scale: the arrow is unscaled and the four tiers carry banded ranges (Under $25k, $25k to $100k, $100k to $1M, $1M or more) as text, not ticks."
+          },
+          "axis-same-scale": {
+            "answer": "n/a",
+            "evidence": "No comparable panels: a single navy pyramid with one set of right-side figures, from 'Under $25k invested · 1.4M clients' up to '$1M or more invested · 2,100 clients', and no second chart to compare."
+          }
+        }
+      }
+    }
+  ]
 }

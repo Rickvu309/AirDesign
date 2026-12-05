@@ -24,6 +24,7 @@ import { calloutSpecimens } from "./judge-callout-specimens.mjs"
 import { chevronSpecimens } from "./judge-chevron-specimens.mjs"
 import { deltaSpecimens } from "./judge-delta-specimens.mjs"
 import { quoteSpecimens } from "./judge-quote-specimens.mjs"
+import { tierSpecimens } from "./judge-tier-specimens.mjs"
 import { heatCellSpecimens } from "./judge-heat-cell-specimens.mjs"
 import { setSpecimens } from "./judge-set-specimens.mjs"
 import { trackSpecimens } from "./judge-track-specimens.mjs"
@@ -403,6 +404,9 @@ export async function partCatalog(repo, wanted = []) {
   }
   if (specimens.has("key-value")) {
     specimens.set("key-value", keyValueSpecimens(kitFor({ name: "part page" }, { theme, variables })))
+  }
+  if (specimens.has("tier")) {
+    specimens.set("tier", tierSpecimens(kitFor({ name: "part page" }, { theme, variables })))
   }
   for (const name of ["header-row", "cell"]) {
     if (specimens.has(name))

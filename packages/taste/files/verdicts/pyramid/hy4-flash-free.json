@@ -1,346 +1,14 @@
 {
   "block": "pyramid",
-  "definition": "sha256:6abbba1867fc8fc7014606ea8f3a8d4c057fa447e31272c3dcc7300488311127",
+  "definition": "sha256:215401be9a39b42cdf0323f117883009b7b26c5f8a5a414c37ea5f34ab1dd23f",
   "checklist": "sha256:2dae6d27cd239c1e25309cb1a830d1cbc90de4f168d890b2c5097fad8310eba4",
   "judge": {
     "vendor": "tencent",
     "model": "hy4-flash-free"
   },
-  "date": "2026-11-30",
-  "answers": {
-    "clinical": {
-      "pyramid-one-ordered-scale": {
-        "answer": "yes",
-        "evidence": "The four tiers run from Everyday to Private through ascending invested-asset bands, one consistent measure."
-      },
-      "pyramid-order-explained": {
-        "answer": "yes",
-        "evidence": "An up arrow beside the tiers is labelled 'Assets per client rise to the top'."
-      },
-      "pyramid-width-is-shape": {
-        "answer": "yes",
-        "evidence": "The tier widths step evenly as a plain pyramid silhouette while the invested bands and client counts are written as right-side labels."
-      },
-      "pyramid-tier-count": {
-        "answer": "yes",
-        "evidence": "Four tiers are drawn: Everyday, Affluent, Premier and Private."
-      },
-      "pyramid-equal-depth": {
-        "answer": "yes",
-        "evidence": "All four blue tiers have nearly the same vertical depth; the narrow top tier is not squeezed."
-      },
-      "pyramid-names-same-size": {
-        "answer": "yes",
-        "evidence": "All four tier names are the same size and centred inside their tiers, with 'Private clients' fully visible."
-      },
-      "pyramid-parallel-names": {
-        "answer": "yes",
-        "evidence": "Every name is an adjective plus 'clients': Everyday, Affluent, Premier and Private clients."
-      },
-      "axis-contrast": {
-        "answer": "yes",
-        "evidence": "White tier names on the solid blue and the dark grey labels on white are both clearly readable."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each right-side text line names its tier's invested band and client count at that tier's height."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "The dark grey labels on the white background and white text on blue are both legible."
-      }
-    },
-    "consulting": {
-      "pyramid-one-ordered-scale": {
-        "answer": "yes",
-        "evidence": "Tiers ascend from under $25k invested at the base to $1M or more at the top, the same measure throughout."
-      },
-      "pyramid-order-explained": {
-        "answer": "yes",
-        "evidence": "The arrow at the left reads 'Assets per client rise to the top'."
-      },
-      "pyramid-width-is-shape": {
-        "answer": "yes",
-        "evidence": "Widths form a regular pyramid outline and the invested bands and client counts are spelled out as right-side labels."
-      },
-      "pyramid-tier-count": {
-        "answer": "yes",
-        "evidence": "There are four tiers, between three and seven."
-      },
-      "pyramid-equal-depth": {
-        "answer": "yes",
-        "evidence": "Each bright blue tier has roughly the same height, including the narrow top tier."
-      },
-      "pyramid-names-same-size": {
-        "answer": "yes",
-        "evidence": "All four tier names are set at one size inside their tiers and the top name is not clipped."
-      },
-      "pyramid-parallel-names": {
-        "answer": "yes",
-        "evidence": "The names share the pattern adjective plus 'clients'."
-      },
-      "axis-time-direction": {
-        "answer": "yes",
-        "evidence": "Nothing in the image is a time axis."
-      },
-      "axis-contrast": {
-        "answer": "yes",
-        "evidence": "White names on the saturated blue tiers and dark grey labels on white are easily read."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each right-side label lines up with and describes the tier beside it."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Plain terms 'clients' and 'invested' are used consistently with the tier names."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Grey labels against white and white text against blue both read clearly."
-      }
-    },
-    "editorial": {
-      "pyramid-one-ordered-scale": {
-        "answer": "yes",
-        "evidence": "Every tier is a client band ordered by invested assets, rising from Everyday to Private."
-      },
-      "pyramid-order-explained": {
-        "answer": "yes",
-        "evidence": "The vertical arrow is captioned 'Assets per client rise to the top'."
-      },
-      "pyramid-width-is-shape": {
-        "answer": "yes",
-        "evidence": "The brown tiers narrow regularly as pyramid shape while the invested bands and counts are given as side labels."
-      },
-      "pyramid-tier-count": {
-        "answer": "yes",
-        "evidence": "Four tiers are visible."
-      },
-      "pyramid-equal-depth": {
-        "answer": "yes",
-        "evidence": "The four brown tiers each occupy about the same vertical band."
-      },
-      "pyramid-names-same-size": {
-        "answer": "yes",
-        "evidence": "All four white names are one size and fit inside their tiers, including the top one."
-      },
-      "pyramid-parallel-names": {
-        "answer": "yes",
-        "evidence": "Each tier name is an adjective followed by 'clients'."
-      },
-      "axis-contrast": {
-        "answer": "yes",
-        "evidence": "White tier text on the brown fill and dark text on the cream background are comfortably legible."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each side label names the invested band and client count of its corresponding tier."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The labels use the same plain client and investment language as the tiers."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark grey labels on cream and white tier names on brown meet AA contrast."
-      }
-    },
-    "midnight": {
-      "pyramid-one-ordered-scale": {
-        "answer": "yes",
-        "evidence": "The tiers order clients by invested assets, from under $25k at the base to $1M or more at the top."
-      },
-      "pyramid-order-explained": {
-        "answer": "yes",
-        "evidence": "The left arrow says 'Assets per client rise to the top'."
-      },
-      "pyramid-width-is-shape": {
-        "answer": "yes",
-        "evidence": "Widths simply form the dark-mode pyramid silhouette while all amounts and counts are written as side labels."
-      },
-      "pyramid-tier-count": {
-        "answer": "yes",
-        "evidence": "Four tiers are drawn."
-      },
-      "pyramid-equal-depth": {
-        "answer": "yes",
-        "evidence": "Every light-blue tier has the same depth, and the top tier is not compressed."
-      },
-      "pyramid-names-same-size": {
-        "answer": "yes",
-        "evidence": "The four names share one size and fit inside their tiers without clipping."
-      },
-      "pyramid-parallel-names": {
-        "answer": "yes",
-        "evidence": "All names follow the same adjective-plus-clients form."
-      },
-      "axis-round-ticks": {
-        "answer": "yes",
-        "evidence": "No tick marks or labelled increments are shown."
-      },
-      "axis-contrast": {
-        "answer": "yes",
-        "evidence": "Dark names on the light-blue tiers and light labels on the navy background are readable."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each side label identifies the invested band and client count of the tier beside it."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Light grey labels on navy and dark text on light blue both have strong contrast."
-      }
-    },
-    "neutral": {
-      "pyramid-one-ordered-scale": {
-        "answer": "yes",
-        "evidence": "Moving up the neutral-blue tiers always means a higher invested-asset band."
-      },
-      "pyramid-order-explained": {
-        "answer": "yes",
-        "evidence": "An arrow beside the tiers is labelled 'Assets per client rise to the top'."
-      },
-      "pyramid-width-is-shape": {
-        "answer": "yes",
-        "evidence": "The tier widths make a simple pyramid shape and the quantities appear as right-side labels."
-      },
-      "pyramid-tier-count": {
-        "answer": "yes",
-        "evidence": "There are four tiers, which is within the allowed range."
-      },
-      "pyramid-equal-depth": {
-        "answer": "yes",
-        "evidence": "All four tiers have about equal vertical depth, including the narrow top."
-      },
-      "pyramid-names-same-size": {
-        "answer": "yes",
-        "evidence": "Every tier name is the same size and fully visible inside its tier."
-      },
-      "pyramid-parallel-names": {
-        "answer": "yes",
-        "evidence": "The names are all adjective-plus-clients phrases."
-      },
-      "axis-contrast": {
-        "answer": "yes",
-        "evidence": "White names on blue and grey labels on white read clearly."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each right-side label matches the tier at its level."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The labels use the same plain terms as the tier names."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "The grey side labels and white tier names are both clearly legible."
-      }
-    },
-    "technical": {
-      "pyramid-one-ordered-scale": {
-        "answer": "yes",
-        "evidence": "Each higher tier is a higher band of invested assets, from under $25k to $1M or more."
-      },
-      "pyramid-order-explained": {
-        "answer": "yes",
-        "evidence": "The arrow caption 'Assets per client rise to the top' states what the order means."
-      },
-      "pyramid-width-is-shape": {
-        "answer": "yes",
-        "evidence": "Widths form only the stepped pyramid outline; invested bands and client counts are written as labels."
-      },
-      "pyramid-tier-count": {
-        "answer": "yes",
-        "evidence": "Four tiers are shown."
-      },
-      "pyramid-equal-depth": {
-        "answer": "yes",
-        "evidence": "The tiers are all about the same depth, with no squeeze at the top."
-      },
-      "pyramid-names-same-size": {
-        "answer": "yes",
-        "evidence": "All tier names share one size and sit inside their tiers without clipping."
-      },
-      "pyramid-parallel-names": {
-        "answer": "yes",
-        "evidence": "Every tier name is an adjective followed by 'clients'."
-      },
-      "axis-round-ticks": {
-        "answer": "yes",
-        "evidence": "No labelled tick increments are drawn."
-      },
-      "axis-contrast": {
-        "answer": "yes",
-        "evidence": "White names on the muted blue and dark grey labels on white are legible."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each side label is positioned beside and names its tier."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Plain client and investment terms are used throughout."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Grey side text on white and white tier text on blue are both readable."
-      }
-    }
-  },
-  "images": {
-    "clinical": "sha256:7e4566088bfd5019a17cbe413ed392880f4cc5776bdbc5ba2b0a84f304e23aad",
-    "consulting": "sha256:134f3e5b8a582b195e9de5a0e429a08efce4b0443a66b594fe37e753cf5e57a2",
-    "editorial": "sha256:25958eaf740312d1ef179b98cd4fa77d72d2672a0658a51baceb886345beff0f",
-    "midnight": "sha256:4129581be8ee6038b40da08ea16a88d490c244144ea05d69483dc8080f7bb858",
-    "neutral": "sha256:3ec81ec09c65ba94526917e1f42f7fecea043b953a0374f4879310f1c6053747",
-    "technical": "sha256:acd099f2bfcf5d86d56aebc8b19cb158dd50954a88b2eab5e9c7577498e73275"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:7e4566088bfd5019a17cbe413ed392880f4cc5776bdbc5ba2b0a84f304e23aad",
-      "freshHash": "sha256:7e4566088bfd5019a17cbe413ed392880f4cc5776bdbc5ba2b0a84f304e23aad",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:134f3e5b8a582b195e9de5a0e429a08efce4b0443a66b594fe37e753cf5e57a2",
-      "freshHash": "sha256:134f3e5b8a582b195e9de5a0e429a08efce4b0443a66b594fe37e753cf5e57a2",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:02ac2f787a07060ebf79f7e32181682e1840c58e2ebe58ee9e5d18e21536bf4a",
-      "freshHash": "sha256:25958eaf740312d1ef179b98cd4fa77d72d2672a0658a51baceb886345beff0f",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 6
-    },
-    "midnight": {
-      "judgedHash": "sha256:43d0e5725583caf6e83ca00623e9fcd070c24f9de5df5b0c2b36f7339c47d18f",
-      "freshHash": "sha256:4129581be8ee6038b40da08ea16a88d490c244144ea05d69483dc8080f7bb858",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 4
-    },
-    "neutral": {
-      "judgedHash": "sha256:33eb413c580327ca034647a932dc473d45b752bdc9b749aa3c85c5f7365f3912",
-      "freshHash": "sha256:3ec81ec09c65ba94526917e1f42f7fecea043b953a0374f4879310f1c6053747",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 5
-    },
-    "technical": {
-      "judgedHash": "sha256:af39ee5324bb0739807461dff63f14b58b800f7a2739dd6417b4ae8b16ab0799",
-      "freshHash": "sha256:acd099f2bfcf5d86d56aebc8b19cb158dd50954a88b2eab5e9c7577498e73275",
-      "channelDelta": 8,
-      "percentOverDelta": 0.00014467592592592592,
-      "maxChannelDelta": 23
-    }
-  },
+  "date": "2026-12-05",
+  "images": {},
+  "answers": {},
   "history": [
     {
       "definition": "sha256:6abbba1867fc8fc7014606ea8f3a8d4c057fa447e31272c3dcc7300488311127",
@@ -890,6 +558,749 @@
           "rule": "label-plain-terms",
           "reasons": ["absence-evidence"],
           "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:6abbba1867fc8fc7014606ea8f3a8d4c057fa447e31272c3dcc7300488311127",
+      "checklist": "sha256:2dae6d27cd239c1e25309cb1a830d1cbc90de4f168d890b2c5097fad8310eba4",
+      "images": {
+        "clinical": "sha256:7e4566088bfd5019a17cbe413ed392880f4cc5776bdbc5ba2b0a84f304e23aad",
+        "consulting": "sha256:134f3e5b8a582b195e9de5a0e429a08efce4b0443a66b594fe37e753cf5e57a2",
+        "editorial": "sha256:25958eaf740312d1ef179b98cd4fa77d72d2672a0658a51baceb886345beff0f",
+        "midnight": "sha256:4129581be8ee6038b40da08ea16a88d490c244144ea05d69483dc8080f7bb858",
+        "neutral": "sha256:3ec81ec09c65ba94526917e1f42f7fecea043b953a0374f4879310f1c6053747",
+        "technical": "sha256:acd099f2bfcf5d86d56aebc8b19cb158dd50954a88b2eab5e9c7577498e73275"
+      },
+      "imageDiffs": {
+        "clinical": {
+          "judgedHash": "sha256:7e4566088bfd5019a17cbe413ed392880f4cc5776bdbc5ba2b0a84f304e23aad",
+          "freshHash": "sha256:7e4566088bfd5019a17cbe413ed392880f4cc5776bdbc5ba2b0a84f304e23aad",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "consulting": {
+          "judgedHash": "sha256:134f3e5b8a582b195e9de5a0e429a08efce4b0443a66b594fe37e753cf5e57a2",
+          "freshHash": "sha256:134f3e5b8a582b195e9de5a0e429a08efce4b0443a66b594fe37e753cf5e57a2",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "editorial": {
+          "judgedHash": "sha256:02ac2f787a07060ebf79f7e32181682e1840c58e2ebe58ee9e5d18e21536bf4a",
+          "freshHash": "sha256:25958eaf740312d1ef179b98cd4fa77d72d2672a0658a51baceb886345beff0f",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 6
+        },
+        "midnight": {
+          "judgedHash": "sha256:43d0e5725583caf6e83ca00623e9fcd070c24f9de5df5b0c2b36f7339c47d18f",
+          "freshHash": "sha256:4129581be8ee6038b40da08ea16a88d490c244144ea05d69483dc8080f7bb858",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 4
+        },
+        "neutral": {
+          "judgedHash": "sha256:33eb413c580327ca034647a932dc473d45b752bdc9b749aa3c85c5f7365f3912",
+          "freshHash": "sha256:3ec81ec09c65ba94526917e1f42f7fecea043b953a0374f4879310f1c6053747",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 5
+        },
+        "technical": {
+          "judgedHash": "sha256:af39ee5324bb0739807461dff63f14b58b800f7a2739dd6417b4ae8b16ab0799",
+          "freshHash": "sha256:acd099f2bfcf5d86d56aebc8b19cb158dd50954a88b2eab5e9c7577498e73275",
+          "channelDelta": 8,
+          "percentOverDelta": 0.00014467592592592592,
+          "maxChannelDelta": 23
+        }
+      },
+      "date": "2026-12-05",
+      "answers": {
+        "clinical": {
+          "pyramid-one-ordered-scale": {
+            "answer": "yes",
+            "evidence": "The four tiers run from Everyday to Private through ascending invested-asset bands, one consistent measure."
+          },
+          "pyramid-order-explained": {
+            "answer": "yes",
+            "evidence": "An up arrow beside the tiers is labelled 'Assets per client rise to the top'."
+          },
+          "pyramid-width-is-shape": {
+            "answer": "yes",
+            "evidence": "The tier widths step evenly as a plain pyramid silhouette while the invested bands and client counts are written as right-side labels."
+          },
+          "pyramid-tier-count": {
+            "answer": "yes",
+            "evidence": "Four tiers are drawn: Everyday, Affluent, Premier and Private."
+          },
+          "pyramid-equal-depth": {
+            "answer": "yes",
+            "evidence": "All four blue tiers have nearly the same vertical depth; the narrow top tier is not squeezed."
+          },
+          "pyramid-names-same-size": {
+            "answer": "yes",
+            "evidence": "All four tier names are the same size and centred inside their tiers, with 'Private clients' fully visible."
+          },
+          "pyramid-parallel-names": {
+            "answer": "yes",
+            "evidence": "Every name is an adjective plus 'clients': Everyday, Affluent, Premier and Private clients."
+          },
+          "axis-contrast": {
+            "answer": "yes",
+            "evidence": "White tier names on the solid blue and the dark grey labels on white are both clearly readable."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each right-side text line names its tier's invested band and client count at that tier's height."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The dark grey labels on the white background and white text on blue are both legible."
+          }
+        },
+        "consulting": {
+          "pyramid-one-ordered-scale": {
+            "answer": "yes",
+            "evidence": "Tiers ascend from under $25k invested at the base to $1M or more at the top, the same measure throughout."
+          },
+          "pyramid-order-explained": {
+            "answer": "yes",
+            "evidence": "The arrow at the left reads 'Assets per client rise to the top'."
+          },
+          "pyramid-width-is-shape": {
+            "answer": "yes",
+            "evidence": "Widths form a regular pyramid outline and the invested bands and client counts are spelled out as right-side labels."
+          },
+          "pyramid-tier-count": {
+            "answer": "yes",
+            "evidence": "There are four tiers, between three and seven."
+          },
+          "pyramid-equal-depth": {
+            "answer": "yes",
+            "evidence": "Each bright blue tier has roughly the same height, including the narrow top tier."
+          },
+          "pyramid-names-same-size": {
+            "answer": "yes",
+            "evidence": "All four tier names are set at one size inside their tiers and the top name is not clipped."
+          },
+          "pyramid-parallel-names": {
+            "answer": "yes",
+            "evidence": "The names share the pattern adjective plus 'clients'."
+          },
+          "axis-time-direction": {
+            "answer": "yes",
+            "evidence": "Nothing in the image is a time axis."
+          },
+          "axis-contrast": {
+            "answer": "yes",
+            "evidence": "White names on the saturated blue tiers and dark grey labels on white are easily read."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each right-side label lines up with and describes the tier beside it."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Plain terms 'clients' and 'invested' are used consistently with the tier names."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Grey labels against white and white text against blue both read clearly."
+          }
+        },
+        "editorial": {
+          "pyramid-one-ordered-scale": {
+            "answer": "yes",
+            "evidence": "Every tier is a client band ordered by invested assets, rising from Everyday to Private."
+          },
+          "pyramid-order-explained": {
+            "answer": "yes",
+            "evidence": "The vertical arrow is captioned 'Assets per client rise to the top'."
+          },
+          "pyramid-width-is-shape": {
+            "answer": "yes",
+            "evidence": "The brown tiers narrow regularly as pyramid shape while the invested bands and counts are given as side labels."
+          },
+          "pyramid-tier-count": {
+            "answer": "yes",
+            "evidence": "Four tiers are visible."
+          },
+          "pyramid-equal-depth": {
+            "answer": "yes",
+            "evidence": "The four brown tiers each occupy about the same vertical band."
+          },
+          "pyramid-names-same-size": {
+            "answer": "yes",
+            "evidence": "All four white names are one size and fit inside their tiers, including the top one."
+          },
+          "pyramid-parallel-names": {
+            "answer": "yes",
+            "evidence": "Each tier name is an adjective followed by 'clients'."
+          },
+          "axis-contrast": {
+            "answer": "yes",
+            "evidence": "White tier text on the brown fill and dark text on the cream background are comfortably legible."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each side label names the invested band and client count of its corresponding tier."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The labels use the same plain client and investment language as the tiers."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark grey labels on cream and white tier names on brown meet AA contrast."
+          }
+        },
+        "midnight": {
+          "pyramid-one-ordered-scale": {
+            "answer": "yes",
+            "evidence": "The tiers order clients by invested assets, from under $25k at the base to $1M or more at the top."
+          },
+          "pyramid-order-explained": {
+            "answer": "yes",
+            "evidence": "The left arrow says 'Assets per client rise to the top'."
+          },
+          "pyramid-width-is-shape": {
+            "answer": "yes",
+            "evidence": "Widths simply form the dark-mode pyramid silhouette while all amounts and counts are written as side labels."
+          },
+          "pyramid-tier-count": {
+            "answer": "yes",
+            "evidence": "Four tiers are drawn."
+          },
+          "pyramid-equal-depth": {
+            "answer": "yes",
+            "evidence": "Every light-blue tier has the same depth, and the top tier is not compressed."
+          },
+          "pyramid-names-same-size": {
+            "answer": "yes",
+            "evidence": "The four names share one size and fit inside their tiers without clipping."
+          },
+          "pyramid-parallel-names": {
+            "answer": "yes",
+            "evidence": "All names follow the same adjective-plus-clients form."
+          },
+          "axis-round-ticks": {
+            "answer": "yes",
+            "evidence": "No tick marks or labelled increments are shown."
+          },
+          "axis-contrast": {
+            "answer": "yes",
+            "evidence": "Dark names on the light-blue tiers and light labels on the navy background are readable."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each side label identifies the invested band and client count of the tier beside it."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Light grey labels on navy and dark text on light blue both have strong contrast."
+          }
+        },
+        "neutral": {
+          "pyramid-one-ordered-scale": {
+            "answer": "yes",
+            "evidence": "Moving up the neutral-blue tiers always means a higher invested-asset band."
+          },
+          "pyramid-order-explained": {
+            "answer": "yes",
+            "evidence": "An arrow beside the tiers is labelled 'Assets per client rise to the top'."
+          },
+          "pyramid-width-is-shape": {
+            "answer": "yes",
+            "evidence": "The tier widths make a simple pyramid shape and the quantities appear as right-side labels."
+          },
+          "pyramid-tier-count": {
+            "answer": "yes",
+            "evidence": "There are four tiers, which is within the allowed range."
+          },
+          "pyramid-equal-depth": {
+            "answer": "yes",
+            "evidence": "All four tiers have about equal vertical depth, including the narrow top."
+          },
+          "pyramid-names-same-size": {
+            "answer": "yes",
+            "evidence": "Every tier name is the same size and fully visible inside its tier."
+          },
+          "pyramid-parallel-names": {
+            "answer": "yes",
+            "evidence": "The names are all adjective-plus-clients phrases."
+          },
+          "axis-contrast": {
+            "answer": "yes",
+            "evidence": "White names on blue and grey labels on white read clearly."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each right-side label matches the tier at its level."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The labels use the same plain terms as the tier names."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The grey side labels and white tier names are both clearly legible."
+          }
+        },
+        "technical": {
+          "pyramid-one-ordered-scale": {
+            "answer": "yes",
+            "evidence": "Each higher tier is a higher band of invested assets, from under $25k to $1M or more."
+          },
+          "pyramid-order-explained": {
+            "answer": "yes",
+            "evidence": "The arrow caption 'Assets per client rise to the top' states what the order means."
+          },
+          "pyramid-width-is-shape": {
+            "answer": "yes",
+            "evidence": "Widths form only the stepped pyramid outline; invested bands and client counts are written as labels."
+          },
+          "pyramid-tier-count": {
+            "answer": "yes",
+            "evidence": "Four tiers are shown."
+          },
+          "pyramid-equal-depth": {
+            "answer": "yes",
+            "evidence": "The tiers are all about the same depth, with no squeeze at the top."
+          },
+          "pyramid-names-same-size": {
+            "answer": "yes",
+            "evidence": "All tier names share one size and sit inside their tiers without clipping."
+          },
+          "pyramid-parallel-names": {
+            "answer": "yes",
+            "evidence": "Every tier name is an adjective followed by 'clients'."
+          },
+          "axis-round-ticks": {
+            "answer": "yes",
+            "evidence": "No labelled tick increments are drawn."
+          },
+          "axis-contrast": {
+            "answer": "yes",
+            "evidence": "White names on the muted blue and dark grey labels on white are legible."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each side label is positioned beside and names its tier."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Plain client and investment terms are used throughout."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Grey side text on white and white tier text on blue are both readable."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "pyramid-one-ordered-scale",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "pyramid-order-explained",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "pyramid-width-is-shape",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "pyramid-tier-count",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "pyramid-equal-depth",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "pyramid-names-same-size",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "pyramid-parallel-names",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "axis-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-identifies-target",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "pyramid-one-ordered-scale",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "pyramid-order-explained",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "pyramid-width-is-shape",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "pyramid-tier-count",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "pyramid-equal-depth",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "pyramid-names-same-size",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "pyramid-parallel-names",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "axis-time-direction",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "axis-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-identifies-target",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-plain-terms",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "pyramid-one-ordered-scale",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "pyramid-order-explained",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "pyramid-width-is-shape",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "pyramid-tier-count",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "pyramid-equal-depth",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "pyramid-names-same-size",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "pyramid-parallel-names",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "axis-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-identifies-target",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-plain-terms",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "pyramid-one-ordered-scale",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "pyramid-order-explained",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "pyramid-width-is-shape",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "pyramid-tier-count",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "pyramid-equal-depth",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "pyramid-names-same-size",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "pyramid-parallel-names",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "axis-round-ticks",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "axis-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-identifies-target",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "pyramid-one-ordered-scale",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "pyramid-order-explained",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "pyramid-width-is-shape",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "pyramid-tier-count",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "pyramid-equal-depth",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "pyramid-names-same-size",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "pyramid-parallel-names",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "axis-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-identifies-target",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-plain-terms",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "pyramid-one-ordered-scale",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "pyramid-order-explained",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "pyramid-width-is-shape",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "pyramid-tier-count",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "pyramid-equal-depth",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "pyramid-names-same-size",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "pyramid-parallel-names",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "axis-round-ticks",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "axis-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-identifies-target",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-plain-terms",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
         }
       ]
     }
