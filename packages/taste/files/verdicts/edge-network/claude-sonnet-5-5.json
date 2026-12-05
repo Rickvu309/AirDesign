@@ -1,0 +1,416 @@
+{
+  "block": "edge-network",
+  "definition": "sha256:4abcd24f544e1307b44be8079d1ee813e192e386eedbf29602d0c544cc6b3dff",
+  "checklist": "sha256:4968b0744ccf7446248a05fffa617d9a49d92e0bd4df4a99ef82f4e720edac1b",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-05",
+  "images": {
+    "clinical": "sha256:357cc4f4c5b328a42729da30e4e7e93c5879994c372a98bde2d610ecedd42624",
+    "consulting": "sha256:4de47506eb810a2c0f5ec1e42f8999c38d651c30e1f5be3e2512089d44cb3187",
+    "editorial": "sha256:ad38702316a3f4161309f4a21f1560803934cfb8720c39717bfc8d3e4b176c61",
+    "midnight": "sha256:64d7af187905589e4a7b0a383cef5b5336a5a91d5f64522d3c0953a83f9feb51",
+    "neutral": "sha256:de6f35b00e14b541f9527f3c0a58f903bd94d4b6b831c759b9baafe724bb7823",
+    "technical": "sha256:e16e97aae6f0a432f3d68651eaf4a20778a7e5400870e78d52a1b25ee514333e"
+  },
+  "answers": {
+    "clinical": {
+      "edge-network-map-with-route": {
+        "answer": "yes",
+        "evidence": "Grey Europe basemap with a solid navy arrow from the Warsaw pin to the Berlin ring and dashed slate legs from Berlin and Madrid to the Frankfurt square and on to the Dublin diamond."
+      },
+      "edge-network-typed-endpoints": {
+        "answer": "yes",
+        "evidence": "Teardrop pins at Warsaw and Lisbon are viewers, open rings at Berlin and Madrid are points of presence, filled diamond at Dublin is the origin, and the key names each mark."
+      },
+      "edge-network-serving-path": {
+        "answer": "yes",
+        "evidence": "Warsaw pin reaches the Berlin ring and Lisbon pin reaches the Madrid ring, then dashed cache-miss legs run through Frankfurt to the Dublin S3 origin."
+      },
+      "edge-network-path-direction": {
+        "answer": "yes",
+        "evidence": "Filled arrowheads point from each pin into its ring, open arrowheads point toward Frankfurt and Dublin, and the key lists a solid Viewer request arrow and a dashed Cache-miss fetch arrow."
+      },
+      "edge-network-role-key": {
+        "answer": "yes",
+        "evidence": "Key lists the pin, ring, square, diamond, solid arrow, dashed arrow and the purple CloudFront and green S3 icons used on the map, and does not repeat the in-place city or HTTPS labels."
+      },
+      "edge-network-regional-cache": {
+        "answer": "yes",
+        "evidence": "Dark square at Frankfurt sits on both dashed legs: Berlin and Madrid rings feed into it and one dashed leg continues from it to the Dublin diamond."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "City names sit in white boxes beside their marks (Warsaw under its pin, Lisbon beside its pin, Dublin by the diamond, Frankfurt under the square) and Berlin and Madrid carry a CloudFront icon, though the Berlin box sits above an HTTPS box."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Map labels use city names and HTTPS, matching the title's Madrid, Berlin and Frankfurt and the subtitle's CloudFront, HTTPS and Dublin wording."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: this is a Europe map with pins, rings and route arrows and the labels are city names beside map marks."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only HTTPS and the S3 and CloudFront product names appear, all spelled out or named in the subtitle, and no new short forms are invented."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Black bold city names and HTTPS text sit on white label boxes over the light grey map, well above 4.5:1."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack: the key beside the map is a list of marks and line styles for a route map, with no stacked segments."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Key entries sit directly on the white slide right of the map with no border or filled panel around them."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Entries differ by shape (pin, ring, square, diamond) and by line style (solid versus dashed arrow), and the same shapes appear on the map next to city names."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Dark slate key text on the plain white slide, clearly above 4.5:1."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black bold title and a mid slate-grey subtitle on white, both comfortably above the AA threshold."
+      }
+    },
+    "consulting": {
+      "edge-network-map-with-route": {
+        "answer": "yes",
+        "evidence": "Light grey Europe map carries a bright blue solid arrow Warsaw to Berlin and Lisbon to Madrid, plus grey dashed legs into the black Frankfurt square and out to the Dublin diamond."
+      },
+      "edge-network-typed-endpoints": {
+        "answer": "yes",
+        "evidence": "Bright blue pins at Warsaw and Lisbon, open blue rings at Berlin and Madrid, blue diamond at Dublin, and a key that names Viewer, Point of presence and Origin."
+      },
+      "edge-network-serving-path": {
+        "answer": "yes",
+        "evidence": "Each viewer pin has a blue arrow into a nearby ring, and the dashed grey legs continue from the rings via Frankfurt to the Dublin origin."
+      },
+      "edge-network-path-direction": {
+        "answer": "yes",
+        "evidence": "Arrowheads sit at the ring ends of the blue legs and at Dublin and Frankfurt on the dashed legs, and the key shows a solid Viewer request arrow and a dashed Cache-miss fetch arrow."
+      },
+      "edge-network-role-key": {
+        "answer": "yes",
+        "evidence": "Key has exactly six entries (pin, ring, square, diamond, solid arrow, dashed arrow) matching every mark on the map, with no product icons drawn and none keyed, and no repeat of city or HTTPS labels."
+      },
+      "edge-network-regional-cache": {
+        "answer": "yes",
+        "evidence": "Navy-black square at Frankfurt receives the dashed legs from Berlin and Madrid and a dashed leg runs on from it to Dublin."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "White boxes name Dublin above its diamond, Warsaw under its pin, Lisbon beside its pin and Frankfurt under the square, with Berlin and Madrid boxes close to their rings."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "City labels and HTTPS tags agree with the title's Madrid, Berlin and Frankfurt and the subtitle's HTTPS and Dublin."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the exhibit is a route map with blue pins, rings and arrows over grey Europe."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only HTTPS appears as an abbreviation on the map and it is already in the subtitle; city names are written out in full."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Black text on white label boxes over the light grey map, high contrast."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stacked chart: the key at the right is a short list of route-map marks and two line styles."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The key floats on the white slide right of the map with no frame or tinted background."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Key entries are told apart by shape (pin, ring, square, diamond) and solid versus dashed arrows, which also appear next to the city labels on the map."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on the white background, far above 4.5:1."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Very dark navy bold headline and a grey subtitle on white, above AA for both."
+      }
+    },
+    "editorial": {
+      "edge-network-map-with-route": {
+        "answer": "yes",
+        "evidence": "Taupe-grey Europe map on a cream slide, with rust-red solid arrows from Warsaw and Lisbon to the Berlin and Madrid rings and brown dashed legs via Frankfurt to the Dublin diamond."
+      },
+      "edge-network-typed-endpoints": {
+        "answer": "yes",
+        "evidence": "Rust pins for viewers at Warsaw and Lisbon, hollow rust rings for points of presence at Berlin and Madrid, rust diamond origin at Dublin, each named in the key."
+      },
+      "edge-network-serving-path": {
+        "answer": "yes",
+        "evidence": "A rust arrow runs from each viewer pin to a ring, then dashed legs continue through the Frankfurt square to the Dublin origin."
+      },
+      "edge-network-path-direction": {
+        "answer": "yes",
+        "evidence": "Arrowheads mark the viewer-to-ring legs and the dashed legs into Frankfurt and Dublin, and the key shows a solid rust Viewer request arrow and a dashed Cache-miss fetch arrow."
+      },
+      "edge-network-role-key": {
+        "answer": "yes",
+        "evidence": "Six key entries cover the pin, ring, square, diamond and both arrow styles; the map has no service icons, so none is needed, and city and HTTPS labels are not repeated."
+      },
+      "edge-network-regional-cache": {
+        "answer": "yes",
+        "evidence": "Black Frankfurt square sits between the dashed legs from the Berlin and Madrid rings and the dashed leg onward to Dublin."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Berlin's box sits just below-left of the Warsaw label, close to the Berlin ring, and Warsaw's box is directly under its pin, so each name still reads against its own mark."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Labels are the same city names and HTTPS used by the title and subtitle."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the picture is a cream-toned map with rust route arrows and city boxes."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "HTTPS is the only short form on the map and the subtitle already uses it; no invented abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Black city names and HTTPS on white boxes, strong contrast over the taupe map."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack: the key lists map symbols and two route line styles in rust and brown on cream."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Key text and symbols sit straight on the cream slide with no enclosing rectangle."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Pin, ring, square and diamond shapes plus solid versus dashed arrows distinguish the entries, not just rust colour, and the same shapes sit beside labels on the map."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Dark brown-black key text on the pale cream slide, well over 4.5:1."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black headline and a warm mid-grey subtitle on cream, enough contrast for AA."
+      }
+    },
+    "midnight": {
+      "edge-network-map-with-route": {
+        "answer": "yes",
+        "evidence": "Dark slate Europe map on a navy slide, with periwinkle solid arrows Warsaw to Berlin and Lisbon to Madrid and pale dashed legs through the white Frankfurt square to Dublin."
+      },
+      "edge-network-typed-endpoints": {
+        "answer": "yes",
+        "evidence": "Periwinkle pins at Warsaw and Lisbon, hollow rings at Berlin and Madrid, a diamond at Dublin, and a key naming Viewer, Point of presence and Origin."
+      },
+      "edge-network-serving-path": {
+        "answer": "yes",
+        "evidence": "Viewer pins connect by arrow to the Berlin and Madrid rings, then pale dashed fetch legs lead via Frankfurt to the S3 diamond in Dublin."
+      },
+      "edge-network-path-direction": {
+        "answer": "yes",
+        "evidence": "Arrowheads show direction on every leg and the key pairs a solid Viewer request arrow with a dashed Cache-miss fetch arrow."
+      },
+      "edge-network-role-key": {
+        "answer": "yes",
+        "evidence": "Key covers pin, ring, white square, diamond, solid and dashed arrows plus the purple CloudFront and green S3 icons drawn beside Berlin, Madrid and Dublin, with no repeat of in-place labels."
+      },
+      "edge-network-regional-cache": {
+        "answer": "yes",
+        "evidence": "White square at Frankfurt takes both dashed legs from the rings and a dashed leg runs from it to Dublin."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Berlin's label has a CloudFront icon and sits right under the ring, Warsaw's label sits to the right of its pin, and Dublin, Lisbon and Frankfurt labels are beside their marks."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "City names and HTTPS match the wording in the title and subtitle for Madrid, Berlin, Frankfurt, Dublin and HTTPS."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the exhibit is a dark map with periwinkle route arrows and label boxes."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only HTTPS is abbreviated and it already appears in the subtitle; city names are in full."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White bold city names and HTTPS on near-black label boxes, very high contrast."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stacked bar: the key is a list of map marks and arrow styles in light text on navy."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The key sits directly on the navy slide with no panel or outline around it."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Shapes (pin, ring, square, diamond), solid versus dashed arrows and product icons distinguish the entries beyond the periwinkle colour."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Off-white key text on the dark navy background, far above 4.5:1."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White headline and light grey-blue subtitle on navy, both above AA."
+      }
+    },
+    "neutral": {
+      "edge-network-map-with-route": {
+        "answer": "yes",
+        "evidence": "Light grey Europe map with royal blue solid arrows from Warsaw and Lisbon into rings and grey dashed legs via Frankfurt to the Dublin diamond."
+      },
+      "edge-network-typed-endpoints": {
+        "answer": "yes",
+        "evidence": "Blue pins (Warsaw, Lisbon), open blue rings (Berlin, Madrid), blue diamond with S3 icon (Dublin), and the key spells out Viewer, Point of presence and Origin."
+      },
+      "edge-network-serving-path": {
+        "answer": "yes",
+        "evidence": "Both viewers have a blue arrow to a ring, and dashed grey legs continue from the rings through Frankfurt to the Dublin S3 origin."
+      },
+      "edge-network-path-direction": {
+        "answer": "yes",
+        "evidence": "Arrowheads on every leg and a key with a solid Viewer request arrow and a dashed Cache-miss fetch arrow make the direction clear."
+      },
+      "edge-network-role-key": {
+        "answer": "yes",
+        "evidence": "Key lists pin, ring, black square, diamond, both arrows and the CloudFront and S3 icons that appear on the map, with no duplicate of city or HTTPS labels."
+      },
+      "edge-network-regional-cache": {
+        "answer": "yes",
+        "evidence": "Black Frankfurt square is where the dashed legs from Berlin and Madrid meet, with a further dashed leg going on to Dublin."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Boxed names sit by their marks: Dublin beside the S3 icon and diamond, Warsaw under the pin, Lisbon by the pin, Frankfurt under the square, and Berlin and Madrid carry CloudFront icons."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The map uses the same city names and HTTPS as the title and subtitle."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: it is a map with blue pins, rings and arrows over grey land."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "HTTPS is the single abbreviation on the map and the subtitle already uses it."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Black text on white label boxes over the light grey map."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stacked series: the key lists symbols and two arrow styles for the route map."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Key items float on the white slide to the right of the map with no enclosing box."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Different shapes (pin, ring, square, diamond), solid versus dashed arrows and the two product icons separate the entries without relying on colour."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black key text on white, high contrast."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Black bold title and dark grey subtitle on white, clearing AA easily."
+      }
+    },
+    "technical": {
+      "edge-network-map-with-route": {
+        "answer": "yes",
+        "evidence": "Cool grey Europe map on a very pale blue slide, with navy solid arrows from Warsaw and Lisbon to rings and dark slate dashed legs through Frankfurt to the Dublin diamond."
+      },
+      "edge-network-typed-endpoints": {
+        "answer": "yes",
+        "evidence": "Navy pins at Warsaw and Lisbon, hollow navy rings at Berlin and Madrid, navy diamond at Dublin, each named in the key as Viewer, Point of presence and Origin."
+      },
+      "edge-network-serving-path": {
+        "answer": "yes",
+        "evidence": "Each viewer pin leads by arrow to its ring, and dashed legs run from both rings via the Frankfurt square to the Dublin S3 origin."
+      },
+      "edge-network-path-direction": {
+        "answer": "yes",
+        "evidence": "Arrowheads on the solid and dashed legs plus key rows for a solid Viewer request arrow and a dashed Cache-miss fetch arrow show the flow."
+      },
+      "edge-network-role-key": {
+        "answer": "yes",
+        "evidence": "Key has the four endpoint marks, both line styles and the CloudFront and S3 icons shown beside Berlin, Madrid and Dublin, with no repetition of in-place labels."
+      },
+      "edge-network-regional-cache": {
+        "answer": "yes",
+        "evidence": "Dark navy square at Frankfurt receives the dashed legs from the Berlin and Madrid rings and a dashed leg leaves it for Dublin."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Names sit in white boxes by their marks, Warsaw under the pin, Dublin beside the diamond with the S3 icon, Frankfurt under the square, and Berlin and Madrid beside CloudFront icons."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Map labels repeat the city names and HTTPS wording from the title and subtitle."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the exhibit is a route map with navy pins, rings and arrows."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "HTTPS is already in the subtitle and is the only abbreviation; no invented short forms."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Black label text on white boxes against the pale grey map, strong contrast."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack: the key at right lists route-map marks and arrow styles in dark text on pale blue."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Key entries sit directly on the pale slide beside the map with no frame."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Marks differ by shape and line pattern (pin, ring, square, diamond, solid versus dashed) and carry icons for the services, so colour is not the only cue."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Very dark navy key text on the near-white slide, well above 4.5:1."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black bold headline and slate-grey subtitle on the near-white background, passing AA."
+      }
+    }
+  }
+}
