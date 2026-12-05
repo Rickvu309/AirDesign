@@ -1,0 +1,182 @@
+{
+  "name": "container-view",
+  "kind": "block",
+  "exhibits": ["architecture-diagram", "c4", "technical-figure"],
+  "layout": "graph",
+  "job": "Use this C4 level 2 view to show one software system’s deployable applications and data stores, their technologies and how they communicate with people and external systems. Use component-view to open one container. Use architecture for running parts arranged in layers without a C4 system boundary.",
+  "references": [
+    {
+      "title": "Simon Brown, Internet Banking System: Container View",
+      "url": "https://c4model.com/diagrams/container",
+      "what was measured": "2471 × 2339 PNG × 0.462. Static Content name ink. UI bottom to Backend top (vertical) ≈ 97 px. Left system border to Static Content body ≈ 23 px. Five internal containers, one person, two external systems and one system boundary. The companion key is a separate illustration.",
+      "measurements at 1920x1080 px": {
+        "element name ink height": 12,
+        "clear gap between parts": 97,
+        "zone inset": 23
+      },
+      "licence": "CC BY 4.0"
+    },
+    {
+      "title": "Simon Brown, Spring PetClinic: Container diagram",
+      "url": "https://c4model.com/diagrams/notation",
+      "what was measured": "2480 × 1748 PNG × 0.618. Web Application name ink. Web Application to Database (vertical) ≈ 271 px, left system border to Web Application ≈ 12 px. Two internal containers and one outside person.",
+      "measurements at 1920x1080 px": {
+        "element name ink height": 21,
+        "clear gap between parts": 271,
+        "zone inset": 12
+      },
+      "licence": "CC BY 4.0"
+    },
+    {
+      "title": "Jeff Bailey, Structurizr Examples: Bookstore container view",
+      "url": "https://jeffbailey.us/blog/2021/03/13/learn-structurizr/#structurizr-example-2-a-container-view",
+      "what was measured": "1200 × 1159 PNG × 0.932. Web App name ink. Web App to API (vertical) ≈ 77 px, left system border to Web App ≈ 25 px. Three containers, two people and two external systems.",
+      "measurements at 1920x1080 px": {
+        "element name ink height": 15,
+        "clear gap between parts": 77,
+        "zone inset": 25
+      }
+    },
+    {
+      "title": "Simon Brown, Microservices stage 2: Software system X, seven-container exhibit",
+      "url": "https://c4model.com/abstractions/microservices#stage-2---microservices-architectural-style",
+      "what was measured": "Stage 2, seven-container PNG (images/microservices/4.png), 3090 × 2374 × 0.455. Service A API name ink ≈ 12 px. API right tip x≈975 to schema left edge x≈1149 gives 174 px horizontally. Web app left x≈390 to boundary x≈381 gives 9 px. Seven containers, a person and one system boundary. Technology text such as Spring Boot is about 7 px of ink at this fit.",
+      "measurements at 1920x1080 px": {
+        "element name ink height": 12,
+        "clear gap between parts": 174,
+        "zone inset": 9
+      },
+      "licence": "CC BY 4.0"
+    }
+  ],
+  "rules": [
+    {
+      "id": "container-view-one-system",
+      "rule": "Does one named software-system boundary enclose the containers that make up the system in scope?",
+      "source": {
+        "id": "G4-ESTATE-C4-CONTAINER",
+        "section": "Opening paragraphs, Scope and Primary elements"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "container-view-container-level",
+      "rule": "Are the parts in that boundary shown as running applications or data stores with opaque interiors?",
+      "source": {
+        "id": "G4-ESTATE-C4-CONTAINER",
+        "section": "Opening paragraphs, Primary elements and Notes: logical containers with deployment details in deployment diagrams"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "container-view-external-context",
+      "rule": "Are people and external software systems shown outside the system boundary and tied to containers they directly use or support?",
+      "source": {
+        "id": "G4-ESTATE-C4-CONTAINER",
+        "section": "Supporting elements: people and external systems directly connected to the containers"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "container-view-technology",
+      "rule": "Does every enclosed container visibly state the technology it uses?",
+      "source": {
+        "id": "C4N",
+        "section": "Elements: explicitly state a technology for each container and component"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "container-view-protocol",
+      "rule": "Does each relationship between two containers name the technology or protocol it uses, such as JSON/HTTPS or SQL/TCP?",
+      "source": {
+        "id": "C4N",
+        "section": "Relationships: relationships between containers (typically these represent inter-process communication) should have a technology/protocol explicitly labelled"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "container-view-no-layers",
+      "rule": "Do the rows position individual containers without using separate architecture-layer bands?",
+      "source": {
+        "id": "G4-ESTATE-C4-CONTAINER",
+        "section": "Scope, Primary elements and the banking exhibit. No layers is the AirDesign A1 layout convention."
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "container-view-scope-title",
+      "rule": "Does the title identify the view as a container diagram and name the software system in scope?",
+      "source": {
+        "id": "C4N",
+        "section": "Diagrams: title describing diagram type and scope"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "container-view-type-and-role",
+      "rule": "Can the reader tell each element’s C4 type and its role in this view from the drawing?",
+      "source": {
+        "id": "C4N",
+        "section": "Elements: explicit type and a short description of responsibility"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "container-view-key",
+      "rule": "Does the key explain every line style, border and mark the diagram uses, and repeat nothing already labelled in place? An icon inside a card that names its service is labelled by that card.",
+      "source": {
+        "id": "C4C",
+        "section": "General, Elements and Relationships: legend, visual encodings and line styles"
+      },
+      "basis": "standard"
+    }
+  ],
+  "range": [
+    {
+      "case": "Smallest box, 1220 × 640 px (estimate)",
+      "expected": "One application and one store side by side in the named boundary, a person in a rank above it and one external system to the right. Containers are 248 px cards (sizing.serviceCard.w). A relationship label such as “Sends e-mail using [SMTP]” is 300 px at 24 px Geist, so every channel that carries one is 220 px and the label wraps to two lines: 16 + 248 + 220 + 248 + 16 + 220 + 248 = 1216 px. A container card holds a two-line 28 px name (“Customer Notifications” is 319 px semibold), a 24 px technology line and a two-line description: 16 + 68 + 30 + 60 + 16 ≈ 190 px. The person rank (190), a 100 px labelled channel, the 44 px boundary heading, 32 px of insets, the container row (190), a 24 px gap and a 56 px key come to 636 px. The draft’s 128 px and 144 px channels could not hold a relationship label with its protocol. Refuse a smaller box and name the minimum."
+    },
+    {
+      "case": "Two containers",
+      "expected": "Draw one application and one store in the named boundary. Add a relevant actor or external system outside it when the source material has one."
+    },
+    {
+      "case": "Most parts on a slide",
+      "expected": "16:9: up to six containers in two rows of three inside the boundary, with up to three collaborators in a side column. 16 + 3 × 248 + 2 × 216 + 16 + 216 + 248 ≈ 1680 px wide; 44 + 2 × 190 + 100 + 32 + 56 = 612 px of the 680 px body. 4:3: two containers per row, four in all, with three collaborators (1216 px). When the label or key needs an extra rank, reduce the count or split the view by subsystem (estimate)."
+    },
+    {
+      "case": "Poster at 1920 × 1080 (24 px floor, G4-7)",
+      "expected": "Up to nine containers in three rows of three inside one boundary, plus three collaborators in a side column, with every text at 24 px or more (estimate). The poster body is taken as 1760 × 880 px (40 px margins less than the slide, a 120 px title band; an estimate until layout.region.poster.* exists). Width 248 + 220 + 16 + 3 × 248 + 2 × 220 + 16 = 1684 px; height 44 + 3 × 182 + 2 × 100 + 32 + 56 = 878 px, with 182 px cards at 24 px names. Evidence: Brown’s Software system X exhibit shows seven containers and a person at about 12 px name ink (≈ 16.7 px nominal by ink ÷ 0.72) and 7 px technology ink (≈ 9.7 px nominal). Scaled to 24 px by area ((9.7/24)² × page-area ratio 1.02), it holds about one part, fewer than the slide does, so the exhibit is sparse rather than dense and does not bind; the limit is the grid above. Beyond it, split by subsystem."
+    },
+    {
+      "case": "Long names",
+      "expected": "Wrap names at word boundaries to two lines and keep technology in its own line. Offer a larger box or a clear shorter display name for unbreakable text."
+    },
+    {
+      "case": "Missing technology or too many parts",
+      "expected": "Ask for the missing technology or an explicit “Technology undecided”. Use component-view for the inside of a container and architecture for a layered view. Split an oversized system view into named subsystem views."
+    }
+  ],
+  "measures": [
+    {
+      "id": "container-view-part-gap",
+      "what": "Clear gap between the indicated parts",
+      "how": "Measure the nearest clear distance between the sampled facing box or icon edges along their shared axis after fitting the figure. The references name the sampled parts and axis.",
+      "min": 77,
+      "max": 271,
+      "unit": "px",
+      "basis": "Measured, no published source. Approximate observations in reference order, omitting inapplicable specimens: 97, 271, 77, 174. These ranges describe the sampled figures. Slide and poster fit limits are stated in the range cases."
+    },
+    {
+      "id": "container-view-zone-inset",
+      "what": "Clear inset from a zone to a contained part",
+      "how": "Measure a single side-to-side inset from the named zone border to the nearest edge of the sampled child on the indicated side after fitting the figure.",
+      "min": 9,
+      "max": 25,
+      "unit": "px",
+      "basis": "Measured, no published source. Approximate observations in reference order, omitting inapplicable specimens: 23, 12, 25, 9. These ranges describe the sampled figures. Slide and poster fit limits are stated in the range cases."
+    }
+  ],
+  "evidence limitations": "The wide C4 stage-2 exhibit measures poster density, but carries one external actor and no separately embedded key. The compact slide counts are fit estimates. The element-name ink measure was dropped: its maximum is under the 24-25 px ink of a 28 px Geist name with descenders, so our own drawing could never meet it. The ink figures stay in the references. The part-gap (77-271 px) and zone-inset (9-25 px) ranges hold our geometry: 100 px and 220 px channels and the 16 px zone inset."
+}

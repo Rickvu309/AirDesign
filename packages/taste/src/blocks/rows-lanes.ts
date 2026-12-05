@@ -1,0 +1,320 @@
+import type { Box, Geometry, Point } from "@airdesign/doom"
+import { type Child, drawBlock } from "../block-tree.js"
+import { fixedFacts } from "../fixed-facts.js"
+import type { Kit } from "../parts/define-part.js"
+import type { RowsInput } from "./rows-layout.js"
+
+type Line = Extract<Geometry, { kind: "line" }>
+export type Channel = NonNullable<Line["channels"]>[number]
+type Rect = Pick<Box, "x" | "y" | "w" | "h">
+type Direction = "right" | "right-right" | "left" | "left-left" | "down" | "down-down" | "up" | "up-up"
+type Segment = { readonly from: Point; readonly to: Point; readonly axis: Channel["axis"]; readonly length: number }
+type Route = {
+  readonly channel: Channel
+  readonly direction: Direction
+  readonly departure: number
+  readonly landing: number
+  readonly segments: readonly Segment[]
+  readonly label: string
+  readonly labelAt: number
+  readonly plate: Rect
+}
+
+export type Gutter = { readonly axis: Channel["axis"]; readonly low: number; readonly high: number }
+
+const thirds = fixedFacts.thirdsInWhole
+const ports = [fixedFacts.half, 1 / thirds, 1 - 1 / thirds]
+
+const across = (axis: Channel["axis"]) => (axis === "x" ? "y" : "x")
+const sideSize = (box: Rect, axis: Channel["axis"]) => (axis === "x" ? box.w : box.h)
+const anchor = (box: Rect, axis: Channel["axis"], far: boolean, port: number): Point => ({
+  ...box,
+  [axis]: box[axis] + (far ? sideSize(box, axis) : 0),
+  [across(axis)]: box[across(axis)] + sideSize(box, across(axis)) * port,
+})
+
+function touches(segment: Segment, box: Rect) {
+  const { from, to, axis } = segment
+  const other = across(axis)
+  return (
+    Math.max(from[axis], to[axis]) >= box[axis] &&
+    Math.min(from[axis], to[axis]) <= box[axis] + sideSize(box, axis) &&
+    from[other] >= box[other] &&
+    from[other] <= box[other] + sideSize(box, other)
+  )
+}
+
+function stripe({ from, to }: Segment): Rect {
+  return {
+    x: Math.min(from.x, to.x),
+    y: Math.min(from.y, to.y),
+    w: Math.abs(from.x - to.x),
+    h: Math.abs(from.y - to.y),
+  }
+}
+
+function overlaps(a: Rect, b: Rect) {
+  return a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h
+}
+
+function segmentsOf(points: readonly Point[]): Segment[] {
+  const segments: Segment[] = []
+  for (const [index, to] of points.slice(1).entries()) {
+    const from = points[index]!
+    const axis = Math.abs(from.x - to.x) < fixedFacts.connectorTolerance ? "y" : "x"
+    const length = Math.abs(to[axis] - from[axis])
+    if (length < fixedFacts.connectorTolerance) continue
+    const prior = segments.at(-1)
+    if (prior?.axis === axis) segments.pop()
+    segments.push({
+      from: prior?.axis === axis ? prior.from : from,
+      to,
+      axis,
+      length: (prior?.axis === axis ? prior.length : 0) + length,
+    })
+  }
+  return segments
+}
+
+function labelOf(words: string, protocol: string, width: number, kit: Kit) {
+  const label = `${words} [${protocol}]`
+  if (kit.labelSize(label).w <= width) return label
+  if (kit.labelSize(words).w <= width) return `${words}\n[${protocol}]`
+  const action = words.split(/\s+/u)
+  return (
+    action
+      .map((_, index) => [
+        action.slice(0, index + 1).join(" "),
+        [...action.slice(index + 1), `[${protocol}]`].join(" "),
+      ])
+      .map((lines) => ({ label: lines.join("\n"), width: Math.max(...lines.map((line) => kit.labelSize(line).w)) }))
+      .sort((a, b) => a.width - b.width)[0]?.label ?? label
+  )
+}
+
+function labelSpots(segments: readonly Segment[], words: Pick<Rect, "w" | "h">, padding: number, step: number) {
+  const total = segments.reduce((sum, segment) => sum + segment.length, 0)
+  let walked = 0
+  return segments.flatMap(({ from, to, length, axis }) => {
+    const offset = walked
+    walked += length
+    const w = words.w + padding * 2
+    const h = words.h + padding * 2
+    const half = (axis === "x" ? w : h) / 2
+    if (length < 2 * half) return []
+    const edge = padding / 2
+    const positions = [
+      length / 2,
+      half + step,
+      length - half - step,
+      half,
+      length - half,
+      half + edge,
+      length - half - edge,
+    ]
+    return positions
+      .filter((at) => at >= half && at <= length - half)
+      .map((at) => {
+        const share = at / length
+        const x = from.x + (to.x - from.x) * share
+        const y = from.y + (to.y - from.y) * share
+        return { labelAt: (offset + at) / total, plate: { x: x - w / 2, y: y - h / 2, w, h } }
+      })
+  })
+}
+
+function gutterLanes({ low, high, axis }: Gutter, step: number): Channel[] {
+  const middle = (low + high) / 2
+  const lanes: Channel[] = []
+  for (let offset = 0; offset < (high - low) / 2; offset += step)
+    for (const at of offset === 0 ? [middle] : [middle - offset, middle + offset]) {
+      lanes.push({ axis, at })
+    }
+  return lanes
+}
+
+function endpoints(from: Rect, to: Rect, axis: Channel["axis"], step: number) {
+  const cross = across(axis)
+  const fromSize = sideSize(from, cross)
+  const toSize = sideSize(to, cross)
+  const low = Math.max(from[cross], to[cross]) + step
+  const high = Math.min(from[cross] + fromSize, to[cross] + toSize) - step
+  const middle = (low + high) / 2
+  const aligned = [middle, middle - step, middle + step]
+    .filter((at) => at >= low && at <= high)
+    .map((at) => [(at - from[cross]) / fromSize, (at - to[cross]) / toSize] as const)
+  return [...aligned, ...ports.flatMap((from) => ports.map((to) => [from, to] as const))]
+}
+
+function sidesOf({ axis, at }: Channel, from: Rect, to: Rect) {
+  const far = (box: Rect) => at > box[axis] + sideSize(box, axis)
+  const near = (box: Rect) => at < box[axis]
+  const forward = far(from)
+  const back = far(to)
+  if ((!forward && !near(from)) || (!back && !near(to))) return undefined
+  const direction =
+    axis === "x"
+      ? forward
+        ? back
+          ? "right-right"
+          : "right"
+        : back
+          ? "left"
+          : "left-left"
+      : forward
+        ? back
+          ? "down-down"
+          : "down"
+        : back
+          ? "up"
+          : "up-up"
+  return { forward, back, direction } as const
+}
+
+function findLane({
+  from,
+  to,
+  label,
+  gutters,
+  obstacles,
+  boxes,
+  used,
+  step,
+  padding,
+  kit,
+}: {
+  readonly from: Rect
+  readonly to: Rect
+  readonly label: string
+  readonly gutters: readonly Gutter[]
+  readonly obstacles: readonly Rect[]
+  readonly boxes: readonly Rect[]
+  readonly used: readonly Route[]
+  readonly step: number
+  readonly padding: number
+  readonly kit: Kit
+}): Route | undefined {
+  const words = kit.labelSize(label)
+  const choices = gutters
+    .flatMap((gutter) => gutterLanes(gutter, step))
+    .flatMap((channel) => {
+      const ends = sidesOf(channel, from, to)
+      return ends === undefined ? [] : [{ channel, ...ends }]
+    })
+  choices.sort((one, two) => Number(one.forward === one.back) - Number(two.forward === two.back))
+  for (const { channel, forward, back, direction } of choices) {
+    const { axis } = channel
+    for (const [departure, landing] of endpoints(from, to, axis, step)) {
+      const a = anchor(from, axis, forward, departure)
+      const b = anchor(to, axis, back, landing)
+      const cross = across(axis)
+      if (forward === back && Math.abs(a[cross] - b[cross]) < fixedFacts.connectorTolerance) continue
+      const segments = segmentsOf([a, { ...a, [axis]: channel.at }, { ...b, [axis]: channel.at }, b])
+      if (segments.some((segment) => obstacles.some((box) => touches(segment, box)))) continue
+      if (
+        used.some(({ segments: other, plate }) =>
+          segments.some((segment) => touches(segment, plate) || other.some((bar) => touches(segment, stripe(bar)))),
+        )
+      )
+        continue
+      const spot = labelSpots(segments, words, padding, step).find(
+        ({ plate }) =>
+          boxes.every((box) => !overlaps(box, plate)) &&
+          used.every((route) => !overlaps(route.plate, plate) && route.segments.every((bar) => !touches(bar, plate))),
+      )
+      if (spot !== undefined) return { channel, direction, departure, landing, segments, label, ...spot }
+    }
+  }
+}
+
+function laneArrow(name: string, from: string, to: string, route: Route, kit: Kit) {
+  const { direction, label, departure, landing, channel, labelAt, segments } = route
+  const arrow = kit.part("arrow", {
+    name,
+    from,
+    to,
+    direction,
+    label,
+    route: segments.length === 1 ? "straight" : "elbow",
+  })
+  const geometry = arrow.props?.geometry
+  if (
+    typeof geometry !== "object" ||
+    geometry.kind !== "line" ||
+    !("start" in geometry) ||
+    typeof geometry.start !== "object" ||
+    !("node" in geometry.start) ||
+    typeof geometry.end !== "object" ||
+    !("node" in geometry.end)
+  )
+    throw new Error("A row link needs line geometry with two attached ends")
+  return drawBlock({
+    type: arrow.type,
+    name,
+    props: {
+      ...arrow.props,
+      geometry: {
+        ...geometry,
+        start: { ...geometry.start, along: departure },
+        end: { ...geometry.end, along: landing },
+        channels: [channel],
+        labelAt,
+      },
+    },
+  })
+}
+
+export function rowsLanes(
+  {
+    links,
+    cardBoxes,
+    obstacles,
+    borders,
+    gutters,
+    key,
+    labelWidth,
+    padding,
+    refuse,
+  }: Pick<RowsInput, "links" | "refuse"> & {
+    readonly borders: readonly Rect[]
+    readonly cardBoxes: ReadonlyMap<string, Rect>
+    readonly obstacles: readonly Rect[]
+    readonly gutters: readonly Gutter[]
+    readonly key: (name: string) => string
+    readonly labelWidth: number
+    readonly padding: number
+  },
+  kit: Kit,
+): { readonly arrows: readonly Child[]; readonly lanes: ReadonlyMap<string, readonly Channel[]> } {
+  const step = kit.number("{space.200}")
+  const boxes = [...cardBoxes.values(), ...obstacles]
+  const used: Route[] = []
+  const lanes = new Map<string, readonly Channel[]>()
+  const arrows = links.map(({ from: start, to: end, says = "", over }) => {
+    const from = cardBoxes.get(start)!
+    const to = cardBoxes.get(end)!
+    const label = labelOf(says.trim(), over.trim(), labelWidth - padding * 2, kit)
+    const route =
+      findLane({
+        from,
+        to,
+        label,
+        gutters,
+        boxes: [...boxes, ...borders],
+        used,
+        step,
+        padding,
+        kit,
+        obstacles: boxes.filter((box) => box !== from && box !== to),
+      }) ??
+      refuse(
+        "links",
+        `there is no clear gutter for "${start} to ${end}". Put the linked containers closer or split the view`,
+      )
+    used.push(route)
+    const name = `${key(start)} to ${key(end)}`
+    lanes.set(name, [route.channel])
+    return laneArrow(name, key(start), key(end), route, kit)
+  })
+  return { arrows, lanes }
+}

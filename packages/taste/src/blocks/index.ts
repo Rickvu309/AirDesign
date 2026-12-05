@@ -251,12 +251,13 @@ export function linkedTree(
   { frame, props, chosenForm }: ReturnType<Definition["build"]>,
   form: string,
   variables: Variables,
+  placementVariables: Variables = variables,
 ): TreeNode {
   const advice = definition.bodyWidthAdvice
   const tree = resolvedWith(definition.name, frame, variables)
   const sizing = (tree.props as Settable).sizing
   if (advice !== undefined && sizing?.minW !== undefined) {
-    const width = numberVariable(variables, "layout.region.body.w")
+    const width = numberVariable(placementVariables, "layout.region.body.w")
     if (sizing.minW > width) throw new BlockPropertyError(advice.field, `${definition.name}: ${advice.note}`)
   }
   const picked = chosenForm ?? form
