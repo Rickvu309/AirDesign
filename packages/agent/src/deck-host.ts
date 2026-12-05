@@ -20,7 +20,7 @@ export type Opened = { readonly ok: true; readonly deck: DeckId; readonly rev: n
 export type Listed = {
   readonly ok: true
   readonly decks: readonly DeckSummary[]
-  readonly next?: DeckId
+  readonly next?: string
 }
 export type Landed = { readonly ok: true; readonly deck: DeckId; readonly rev: number }
 
@@ -76,7 +76,7 @@ export type DeckHost = {
     readonly byPerson: (deck: DeckId, revs: readonly doom.Rev[]) => Promise<ReadonlySet<doom.Rev>>
   }
   readonly withUndo: <T>(deck: DeckId, undo: (host: UndoHost) => Promise<T>) => Promise<T | DoomRefusal>
-  readonly list: (cursor: DeckId | undefined, limit: number) => Promise<Listed | DoomRefusal>
+  readonly list: (cursor: string | undefined, limit: number) => Promise<Listed | DoomRefusal>
   readonly openTab?: () => OpenTab | undefined
   readonly create: (
     name: string | undefined,

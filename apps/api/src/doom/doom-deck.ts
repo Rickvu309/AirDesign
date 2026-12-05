@@ -311,28 +311,38 @@ export async function doomRev(db: Sql, deck: DeckId, email: string) {
 }
 
 const listSql = `
-select id, name, rev from deck.doom
-where owner = $1 and trashed is null and ($2::text is null or id < $2)
-order by id desc
-limit $3`
+select id, name, rev, (extract(epoch from created) * 1000000)::bigint::text as made from deck.doom
+where owner = $1 and trashed is null
+  and ($2::bigint is null or ((extract(epoch from created) * 1000000)::bigint, id) < ($2::bigint, $3::text))
+order by created desc, id desc
+limit $4`
+
+const cursorShape = /^(\d{1,16})_([A-Za-z0-9_-]{1,64})$/
 
 export async function listDoom(
   db: Sql,
   email: string,
-  after: DeckId | undefined,
+  after: string | undefined,
   limit: number,
-): Promise<{
-  readonly decks: readonly { readonly deck: DeckId; readonly name: string; readonly rev: number }[]
-  readonly next?: DeckId
-}> {
-  const found = (await db.query<{ id: string; name: string; rev: number }>(listSql, [email, after ?? null, limit + 1]))
-    .rows
+): Promise<
+  | {
+      readonly ok: true
+      readonly decks: readonly { readonly deck: DeckId; readonly name: string; readonly rev: number }[]
+      readonly next?: string
+    }
+  | DoomRefusal
+> {
+  const cursor = after === undefined ? [null, null] : cursorShape.exec(after)?.slice(1)
+  if (cursor === undefined) return refusal("cursor")
+  const found = (
+    await db.query<{ id: string; name: string; rev: number; made: string }>(listSql, [email, ...cursor, limit + 1])
+  ).rows
   const decks = found.slice(0, limit).flatMap((row) => {
     const id = readDeckId(row.id)
     return id.ok ? [{ deck: id.deck, name: row.name, rev: row.rev }] : []
   })
-  const last = decks.at(-1)
-  return { decks, ...(found.length > limit && last !== undefined ? { next: last.deck } : {}) }
+  const last = found.length > limit ? found[limit - 1] : undefined
+  return { ok: true, decks, ...(last === undefined ? {} : { next: `${last.made}_${last.id}` }) }
 }
 
 const onceRunSql = `
