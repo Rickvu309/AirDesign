@@ -1,5 +1,5 @@
 import type { Run, RunRow, RunRowState } from "@airdesign/catalog"
-import { useCallback, useState, type CSSProperties, type ReactNode } from "react"
+import { useCallback, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from "react"
 import { airaCopy } from "@/copy/aira-copy"
 import { checkedCount } from "@/aira/aira-run"
 import { Button } from "@/components/ui/button"
@@ -18,6 +18,13 @@ export type RunSlides = {
   readonly paint: (slide: string, width: number) => ReactNode
   readonly select: (slide: string) => void
   readonly changed: (runs: readonly string[]) => readonly string[]
+  readonly subscribe?: (changed: () => void) => () => void
+}
+
+const unwatched = () => () => undefined
+
+export function useWatched(subscribe: RunSlides["subscribe"], read: () => string): void {
+  useSyncExternalStore(subscribe ?? unwatched, read, read)
 }
 
 const planLimit = 6
@@ -247,6 +254,7 @@ function ReceiptSlides({
   readonly changed: readonly string[]
 }) {
   const { grid, cardWidth } = useCardWidth()
+  useWatched(slides?.subscribe, () => slides?.changed(changed).join(" ") ?? "")
   if (slides === undefined) return null
   const titles = new Map(run.rows.flatMap(({ slide, title }) => (slide === undefined ? [] : [[slide, title]])))
   const dealt = slides

@@ -51,11 +51,26 @@ const replied = (asked: string) => ({
   end: "done" as const,
   runs: [],
 })
-const chat = { ...airaChat(deck), exchanges: [replied("Tighten the title"), replied("Add a chart")] }
+const slideIds = doom.slidesOf(grown.doom).map(({ id }) => id)
+const row = (at: number) => ({
+  key: `row-${String(at)}`,
+  job: "results",
+  title: `Slide ${String(at + 1)}`,
+  state: "done" as const,
+  slide: slideIds[at],
+  attempts: 1,
+  looked: true,
+})
+const planned = {
+  ...replied("Plan two slides"),
+  run: { brief: { audience: "Board", answer: "Growth", style: "Quiet" }, rows: [row(5), row(9)] },
+}
+const chat = { ...airaChat(deck), exchanges: [replied("Tighten the title"), replied("Add a chart"), planned] }
 
 type Fiber = {
   readonly tag: number
   readonly type: unknown
+  readonly memoizedProps: { readonly slide?: unknown } | null
   readonly flags: number
   readonly child: Fiber | null
   readonly sibling: Fiber | null
@@ -72,9 +87,15 @@ const watched = new Set([
   "SlideNotes",
   "DesignPanel",
   "AiraDeckPanel",
+  "AiraPanel",
+  "ExchangeView",
   "MessageResponse",
   "MenuRoot",
   "PopoverRoot",
+])
+const runCards = new Map([
+  [slideIds[5], "Thumb slide 6"],
+  [slideIds[9], "Thumb slide 10"],
 ])
 const watchedHooks = ["useSlideStrip", "useSlideViews", "useAgentSlide"]
 const gridWatched = new Set(["GridCard"])
@@ -86,7 +107,10 @@ function counted(fiber: Fiber, counts: Map<string, number>): void {
       ? fiber.type.name
       : ""
   const rendered = fiber.alternate === null || (fiber.flags & performedWork) !== 0
-  if (watching.has(name) && rendered) counts.set(name, (counts.get(name) ?? 0) + 1)
+  const card =
+    name === "Thumb" && watching === watched ? runCards.get(fiber.memoizedProps?.slide as doom.NodeId) : undefined
+  const key = card ?? name
+  if ((watching.has(name) || card !== undefined) && rendered) counts.set(key, (counts.get(key) ?? 0) + 1)
   if (fiber.alternate !== null && fiber.child === fiber.alternate.child) return
   for (let child = fiber.child; child !== null; child = child.sibling) counted(child, counts)
 }
@@ -115,7 +139,7 @@ async function rendersOf(event: () => unknown) {
   })
   await settle()
   return Object.fromEntries([
-    ...[...watching].map((name) => [name, counts.get(name) ?? 0]),
+    ...[...watching, ...(watching === watched ? runCards.values() : [])].map((name) => [name, counts.get(name) ?? 0]),
     ...(watching === watched ? watchedHooks.map((name) => [name, hooks.calls.get(name) ?? 0]) : []),
   ])
 }
@@ -216,6 +240,7 @@ it("renders only what a selection, an agent write, a nudge or a resize changes o
   )
   expect(host.querySelectorAll("[data-slide-item]")).toHaveLength(40)
   expect(host.querySelectorAll(".message-response")).toHaveLength(2)
+  expect(host.querySelectorAll("[data-aira-plan-rows] [data-aira-slide]")).toHaveLength(2)
 
   expect(await rendersOf(() => press("a", { code: "KeyA", ctrlKey: true }))).toEqual({
     Editing: 1,
@@ -224,9 +249,13 @@ it("renders only what a selection, an agent write, a nudge or a resize changes o
     SlideNotes: 0,
     DesignPanel: 1,
     AiraDeckPanel: 1,
+    AiraPanel: 1,
+    ExchangeView: 3,
     MessageResponse: 0,
     MenuRoot: 6,
     PopoverRoot: 4,
+    "Thumb slide 6": 1,
+    "Thumb slide 10": 1,
     useSlideStrip: 1,
     useSlideViews: 1,
     useAgentSlide: 1,
@@ -251,10 +280,14 @@ it("renders only what a selection, an agent write, a nudge or a resize changes o
     SlideItem: 1,
     SlideNotes: 0,
     DesignPanel: 0,
-    AiraDeckPanel: 1,
+    AiraDeckPanel: 0,
+    AiraPanel: 0,
+    ExchangeView: 0,
     MessageResponse: 0,
-    MenuRoot: 1,
+    MenuRoot: 0,
     PopoverRoot: 0,
+    "Thumb slide 6": 1,
+    "Thumb slide 10": 0,
     useSlideStrip: 0,
     useSlideViews: 1,
     useAgentSlide: 0,
@@ -266,10 +299,14 @@ it("renders only what a selection, an agent write, a nudge or a resize changes o
     SlideItem: 1,
     SlideNotes: 0,
     DesignPanel: 1,
-    AiraDeckPanel: 1,
+    AiraDeckPanel: 0,
+    AiraPanel: 0,
+    ExchangeView: 0,
     MessageResponse: 0,
-    MenuRoot: 3,
+    MenuRoot: 2,
     PopoverRoot: 2,
+    "Thumb slide 6": 0,
+    "Thumb slide 10": 0,
     useSlideStrip: 0,
     useSlideViews: 1,
     useAgentSlide: 0,
@@ -283,9 +320,13 @@ it("renders only what a selection, an agent write, a nudge or a resize changes o
     SlideNotes: 0,
     DesignPanel: 0,
     AiraDeckPanel: 0,
+    AiraPanel: 0,
+    ExchangeView: 0,
     MessageResponse: 0,
     MenuRoot: 4,
     PopoverRoot: 2,
+    "Thumb slide 6": 0,
+    "Thumb slide 10": 0,
     useSlideStrip: 2,
     useSlideViews: 1,
     useAgentSlide: 2,
