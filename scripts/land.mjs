@@ -44,31 +44,36 @@ export const usage = [
   "       pnpm land --help",
 ]
 
-const unknownIn = (argv) => {
+const wordsOf = (argv) => {
+  const switched = new Set()
+  const values = new Map()
   const unknown = []
   for (let at = 0; at < argv.length; at += 1) {
-    if (valueFlags.includes(argv[at])) at += 1
-    else if (!switchFlags.includes(argv[at])) unknown.push(argv[at])
+    const word = argv[at]
+    if (valueFlags.includes(word)) {
+      if (!values.has(word)) values.set(word, argv[at + 1])
+      at += 1
+    } else if (switchFlags.includes(word)) switched.add(word)
+    else unknown.push(word)
   }
-  return unknown
+  return { switched, values, unknown }
 }
 
-const flagValue = (argv, name) => {
-  const at = argv.indexOf(name)
-  return at === -1 ? undefined : argv[at + 1]
+export const parseArgs = (argv) => {
+  const { switched, values, unknown } = wordsOf(argv)
+  const pr = values.get("--pr")
+  return {
+    help: switched.has("--help") || switched.has("-h"),
+    unknown,
+    status: switched.has("--status"),
+    watch: switched.has("--watch"),
+    checkOnly: switched.has("--check"),
+    follow: !switched.has("--no-follow"),
+    pr: pr === undefined ? undefined : Number(pr),
+    title: values.get("--title"),
+    bodyFile: values.get("--body-file"),
+  }
 }
-
-export const parseArgs = (argv) => ({
-  help: argv.includes("--help") || argv.includes("-h"),
-  unknown: unknownIn(argv),
-  status: argv.includes("--status"),
-  watch: argv.includes("--watch"),
-  checkOnly: argv.includes("--check"),
-  follow: !argv.includes("--no-follow"),
-  pr: flagValue(argv, "--pr") === undefined ? undefined : Number(flagValue(argv, "--pr")),
-  title: flagValue(argv, "--title"),
-  bodyFile: flagValue(argv, "--body-file"),
-})
 
 const jsonAt = (git, revision) => {
   const shown = git(["show", `${revision}:${recordFile}`])
