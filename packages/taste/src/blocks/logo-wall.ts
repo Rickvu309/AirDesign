@@ -9,7 +9,7 @@ import {
   text,
   counts,
 } from "../block-props.js"
-import type { Child, LayoutFrame } from "../block-tree.js"
+import { rowFrame, type Child, type LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
@@ -49,24 +49,21 @@ function marksOf(logos: readonly Entry[]): readonly Mark[] {
 function rowsOf(kit: Kit, marks: readonly Mark[], keys: readonly string[], most: number): readonly LayoutFrame[] {
   const rows = Math.ceil(marks.length / most)
   const perRow = Math.ceil(marks.length / rows)
-  return Array.from({ length: rows }, (_, row) => ({
-    type: "frame",
-    name: `Row ${String(row + 1)}`,
-    props: {
-      sizing: { w: "hug", h: "hug" },
-      layout: { mode: "row", gap: "{gap.related}", padding: flat, align: "center-center" },
-    },
-    children: marks.slice(row * perRow, (row + 1) * perRow).map(({ company, picture, ratio }, at): Child =>
-      kit.part("logo", {
-        name: `Logo: ${keys[row * perRow + at]!}`,
-        company,
-        picture,
-        ratio,
-        size: "large",
-        padding: "regular",
-      }),
+  return Array.from({ length: rows }, (_, row) =>
+    rowFrame(
+      `Row ${String(row + 1)}`,
+      { sizing: { w: "hug", h: "hug" }, gap: "{gap.related}", align: "center-center" },
+      marks.slice(row * perRow, (row + 1) * perRow).map(({ company, picture, ratio }, at): Child =>
+        kit.part("logo", {
+          name: `Logo: ${keys[row * perRow + at]!}`,
+          company,
+          picture,
+          ratio,
+          padding: "regular",
+        }),
+      ),
     ),
-  }))
+  )
 }
 
 export const logoWall = defineBlock({
@@ -76,6 +73,10 @@ export const logoWall = defineBlock({
   guidance: `Give four to ${String(logoWallRules.most)} logos, each with the company name and a whole, unaltered mark on a transparent background. Every logo gets the same area, so a wide wordmark and a round badge weigh the same, at most five to a row. A logo without a picture shows the company's name. Give the version of each logo made for a light background. On a dark style every logo sits on its own light tile. Name the relationship in the title, such as customers, partners or investors. If the wall needs more than ten new pictures, insert the first ten and add up to ten per execute call. On each update keep the existing logos with their stored picture hashes from \`origin.props.logos\`. For more than thirty, keep the ones that matter or split them into labelled walls.`,
   layout: "grid",
   minimum: { w: "{sizing.logoWall.minimum.w}" },
+  partBindings: {
+    "part.logo.width": "part.logo.large.w",
+    "part.logo.size": "part.logo.large.h",
+  },
   props: {
     title: text("AirDesign is built with these thirteen tools and standards", titleMeaning),
     logos: {

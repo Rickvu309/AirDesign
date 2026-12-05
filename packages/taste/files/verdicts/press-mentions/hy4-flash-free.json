@@ -1,314 +1,14 @@
 {
   "block": "press-mentions",
-  "definition": "sha256:06a0431a5a2e177879cd4d4b433b93c8069be36867522a9f16f28feebd785be9",
+  "definition": "sha256:c3e577775162c414659e547b26d1ac4b1844a1f7d085a8a48059223ffb896ff1",
   "checklist": "sha256:196f4b7266154ebf15c5a6e3a4c7df48ada09ee055e0d0b8da35738bdf648755",
   "judge": {
     "vendor": "tencent",
     "model": "hy4-flash-free"
   },
-  "date": "2026-12-01",
-  "answers": {
-    "clinical": {
-      "press-mentions-attributed": {
-        "answer": "yes",
-        "evidence": "All seven outlets are named in bold in the same position to the left of each quoted line."
-      },
-      "press-mentions-exact": {
-        "answer": "yes",
-        "evidence": "Every line is enclosed in quotation marks as the outlet's own headline, with no unmarked paraphrase."
-      },
-      "press-mentions-on-point": {
-        "answer": "yes",
-        "evidence": "Each quoted headline refers to the historic distance record or firsts of the Artemis II mission claimed in the header."
-      },
-      "press-mentions-equal-marks": {
-        "answer": "yes",
-        "evidence": "All outlet names use the same bold size and weight, so none suggests a larger endorsement."
-      },
-      "press-mentions-brief": {
-        "answer": "yes",
-        "evidence": "Each item is a single headline-like sentence that can be read at a glance."
-      },
-      "press-mentions-one-style": {
-        "answer": "yes",
-        "evidence": "Every item follows name then quoted line, aligned across two even columns in one text style."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Dark navy text on white has ample contrast."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each bold outlet name clearly identifies which publication the adjacent quote belongs to."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The outlet names are used directly and match the names quoted in the exhibit."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Names and quoted lines are dark against white with strong contrast."
-      }
-    },
-    "consulting": {
-      "press-mentions-attributed": {
-        "answer": "yes",
-        "evidence": "Every one of the seven quotes has its outlet named in bold at the same left-side position."
-      },
-      "press-mentions-exact": {
-        "answer": "yes",
-        "evidence": "Each item is a quoted headline, not a paraphrase presented as the outlet's words."
-      },
-      "press-mentions-on-point": {
-        "answer": "yes",
-        "evidence": "All seven quotes describe the mission as historic, a distance record or a first, matching the header."
-      },
-      "press-mentions-equal-marks": {
-        "answer": "yes",
-        "evidence": "Outlet names are uniformly bold and the same size, with no enlarged mark."
-      },
-      "press-mentions-brief": {
-        "answer": "yes",
-        "evidence": "Each quote is one concise sentence or headline."
-      },
-      "press-mentions-one-style": {
-        "answer": "yes",
-        "evidence": "The same mark-then-line arrangement and type style is repeated on a tidy two-column grid."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Dark text on the white slide has high contrast."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each outlet name unmistakably labels the quote next to it."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The labels use the plain publication names also present in the quotes' context."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Label and quote text are dark on white with ample contrast."
-      }
-    },
-    "editorial": {
-      "press-mentions-attributed": {
-        "answer": "yes",
-        "evidence": "All seven outlet names appear in the same bold left-hand slot beside their lines."
-      },
-      "press-mentions-exact": {
-        "answer": "yes",
-        "evidence": "Every line is shown in quotation marks as the publication's headline, with no paraphrase attributed to it."
-      },
-      "press-mentions-on-point": {
-        "answer": "yes",
-        "evidence": "Each quote supports the header, from the historic flyby to distance records and a first astronaut milestone."
-      },
-      "press-mentions-equal-marks": {
-        "answer": "yes",
-        "evidence": "The outlet names share one bold size; even the two-word names are not visually enlarged."
-      },
-      "press-mentions-brief": {
-        "answer": "yes",
-        "evidence": "Every item is a single short headline sentence."
-      },
-      "press-mentions-one-style": {
-        "answer": "yes",
-        "evidence": "The layout is one mark followed by one quoted line for all items, aligned on two columns."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black text on the pale cream background has strong contrast."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each publication name identifies the source of the quote beside it."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark labels and quotes on cream are comfortably above the contrast threshold."
-      }
-    },
-    "midnight": {
-      "press-mentions-attributed": {
-        "answer": "yes",
-        "evidence": "Each of the seven quotes is attributed to a named outlet in the same position, inside its white card."
-      },
-      "press-mentions-exact": {
-        "answer": "yes",
-        "evidence": "All lines are quoted headlines presented as the outlets' own words."
-      },
-      "press-mentions-on-point": {
-        "answer": "yes",
-        "evidence": "Every quote concerns the historic or record-setting Artemis II mission described in the headline."
-      },
-      "press-mentions-equal-marks": {
-        "answer": "yes",
-        "evidence": "Outlet marks are the same bold size in identical white cards, with none made larger."
-      },
-      "press-mentions-brief": {
-        "answer": "yes",
-        "evidence": "Each item is one short headline sentence."
-      },
-      "press-mentions-one-style": {
-        "answer": "yes",
-        "evidence": "All items use the same white-card mark followed by a quote, aligned on two columns."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "White headline on the dark navy field has strong contrast."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each outlet name on its white card identifies the quote immediately to its right."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Labels use the plain outlet names consistent with the exhibit."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark names on white cards and light quotes on navy both have good contrast."
-      }
-    },
-    "neutral": {
-      "press-mentions-attributed": {
-        "answer": "yes",
-        "evidence": "Every quote is paired with its outlet's bold name in the same left-hand position."
-      },
-      "press-mentions-exact": {
-        "answer": "yes",
-        "evidence": "Each line appears as a quoted headline, never as an unquoted paraphrase."
-      },
-      "press-mentions-on-point": {
-        "answer": "yes",
-        "evidence": "The quotes all back the header's historic and record-breaking characterization of the flight."
-      },
-      "press-mentions-equal-marks": {
-        "answer": "yes",
-        "evidence": "Outlet names are uniformly bold and similarly sized, with no mark dominating."
-      },
-      "press-mentions-brief": {
-        "answer": "yes",
-        "evidence": "Each item is a single glanceable headline sentence."
-      },
-      "press-mentions-one-style": {
-        "answer": "yes",
-        "evidence": "A consistent name-then-quote structure is used across the two aligned columns."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Dark text on the white background has ample contrast."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each bold name tells the reader which outlet supplied the adjacent quote."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Labels use the outlets' plain names, matching the surrounding text."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark labels and quotes on white have strong contrast."
-      }
-    },
-    "technical": {
-      "press-mentions-attributed": {
-        "answer": "yes",
-        "evidence": "All seven outlets are named in bold in the same place before their quoted lines."
-      },
-      "press-mentions-exact": {
-        "answer": "yes",
-        "evidence": "Every line is a headline in quotation marks, not a paraphrase presented as the outlet's words."
-      },
-      "press-mentions-on-point": {
-        "answer": "yes",
-        "evidence": "Each quote supports the header, citing historic flybys, distance records or a first aboard the mission."
-      },
-      "press-mentions-equal-marks": {
-        "answer": "yes",
-        "evidence": "The outlet marks are all the same bold weight and size, none emphasised."
-      },
-      "press-mentions-brief": {
-        "answer": "yes",
-        "evidence": "Each item is one compact headline sentence."
-      },
-      "press-mentions-one-style": {
-        "answer": "yes",
-        "evidence": "All items share one layout of mark then quoted line on a regular two-column grid."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Navy text on the very pale background has high contrast."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each outlet name clearly labels the quote that follows it."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The labels are the plain publication names used in the exhibit."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Labels and quotes are dark on a light background with ample contrast."
-      }
-    }
-  },
-  "images": {
-    "clinical": "sha256:e8119ed800204542cecfc1d6f94480e6591d117e26f805542784a2435bd7002b",
-    "consulting": "sha256:a74a7533903de845c1e1028d54d5efdd21bb5171a72c9237c932531c4ef7cba6",
-    "editorial": "sha256:3e581946c04b6d74578f929afc87af7dcaad93a01af446b4b9c3e617f796f7ad",
-    "midnight": "sha256:25d63d9d143750482c21c83513e8798e1996e957fde892419a4a6a237b4c146e",
-    "neutral": "sha256:7f572c2a03daeb0bae6d8b307ec196ff1818f31f4fac93f369c5e27de4d10bfe",
-    "technical": "sha256:fefc036f3df90c004eb9b1060c72a28fbacc1399bc175d7b538d821dd69f22ee"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:e8119ed800204542cecfc1d6f94480e6591d117e26f805542784a2435bd7002b",
-      "freshHash": "sha256:e8119ed800204542cecfc1d6f94480e6591d117e26f805542784a2435bd7002b",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:a74a7533903de845c1e1028d54d5efdd21bb5171a72c9237c932531c4ef7cba6",
-      "freshHash": "sha256:a74a7533903de845c1e1028d54d5efdd21bb5171a72c9237c932531c4ef7cba6",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:3e581946c04b6d74578f929afc87af7dcaad93a01af446b4b9c3e617f796f7ad",
-      "freshHash": "sha256:3e581946c04b6d74578f929afc87af7dcaad93a01af446b4b9c3e617f796f7ad",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:25d63d9d143750482c21c83513e8798e1996e957fde892419a4a6a237b4c146e",
-      "freshHash": "sha256:25d63d9d143750482c21c83513e8798e1996e957fde892419a4a6a237b4c146e",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "neutral": {
-      "judgedHash": "sha256:7f572c2a03daeb0bae6d8b307ec196ff1818f31f4fac93f369c5e27de4d10bfe",
-      "freshHash": "sha256:7f572c2a03daeb0bae6d8b307ec196ff1818f31f4fac93f369c5e27de4d10bfe",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:fefc036f3df90c004eb9b1060c72a28fbacc1399bc175d7b538d821dd69f22ee",
-      "freshHash": "sha256:fefc036f3df90c004eb9b1060c72a28fbacc1399bc175d7b538d821dd69f22ee",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    }
-  },
+  "date": "2026-12-05",
+  "images": {},
+  "answers": {},
   "history": [
     {
       "definition": "sha256:06a0431a5a2e177879cd4d4b433b93c8069be36867522a9f16f28feebd785be9",
@@ -708,6 +408,669 @@
           "rule": "label-plain-terms",
           "reasons": ["absence-evidence"],
           "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh", "gpt-6.2-sol"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:06a0431a5a2e177879cd4d4b433b93c8069be36867522a9f16f28feebd785be9",
+      "checklist": "sha256:196f4b7266154ebf15c5a6e3a4c7df48ada09ee055e0d0b8da35738bdf648755",
+      "images": {
+        "clinical": "sha256:e8119ed800204542cecfc1d6f94480e6591d117e26f805542784a2435bd7002b",
+        "consulting": "sha256:a74a7533903de845c1e1028d54d5efdd21bb5171a72c9237c932531c4ef7cba6",
+        "editorial": "sha256:3e581946c04b6d74578f929afc87af7dcaad93a01af446b4b9c3e617f796f7ad",
+        "midnight": "sha256:25d63d9d143750482c21c83513e8798e1996e957fde892419a4a6a237b4c146e",
+        "neutral": "sha256:7f572c2a03daeb0bae6d8b307ec196ff1818f31f4fac93f369c5e27de4d10bfe",
+        "technical": "sha256:fefc036f3df90c004eb9b1060c72a28fbacc1399bc175d7b538d821dd69f22ee"
+      },
+      "imageDiffs": {
+        "clinical": {
+          "judgedHash": "sha256:e8119ed800204542cecfc1d6f94480e6591d117e26f805542784a2435bd7002b",
+          "freshHash": "sha256:e8119ed800204542cecfc1d6f94480e6591d117e26f805542784a2435bd7002b",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "consulting": {
+          "judgedHash": "sha256:a74a7533903de845c1e1028d54d5efdd21bb5171a72c9237c932531c4ef7cba6",
+          "freshHash": "sha256:a74a7533903de845c1e1028d54d5efdd21bb5171a72c9237c932531c4ef7cba6",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "editorial": {
+          "judgedHash": "sha256:3e581946c04b6d74578f929afc87af7dcaad93a01af446b4b9c3e617f796f7ad",
+          "freshHash": "sha256:3e581946c04b6d74578f929afc87af7dcaad93a01af446b4b9c3e617f796f7ad",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "midnight": {
+          "judgedHash": "sha256:25d63d9d143750482c21c83513e8798e1996e957fde892419a4a6a237b4c146e",
+          "freshHash": "sha256:25d63d9d143750482c21c83513e8798e1996e957fde892419a4a6a237b4c146e",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "neutral": {
+          "judgedHash": "sha256:7f572c2a03daeb0bae6d8b307ec196ff1818f31f4fac93f369c5e27de4d10bfe",
+          "freshHash": "sha256:7f572c2a03daeb0bae6d8b307ec196ff1818f31f4fac93f369c5e27de4d10bfe",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "technical": {
+          "judgedHash": "sha256:fefc036f3df90c004eb9b1060c72a28fbacc1399bc175d7b538d821dd69f22ee",
+          "freshHash": "sha256:fefc036f3df90c004eb9b1060c72a28fbacc1399bc175d7b538d821dd69f22ee",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        }
+      },
+      "date": "2026-12-05",
+      "answers": {
+        "clinical": {
+          "press-mentions-attributed": {
+            "answer": "yes",
+            "evidence": "All seven outlets are named in bold in the same position to the left of each quoted line."
+          },
+          "press-mentions-exact": {
+            "answer": "yes",
+            "evidence": "Every line is enclosed in quotation marks as the outlet's own headline, with no unmarked paraphrase."
+          },
+          "press-mentions-on-point": {
+            "answer": "yes",
+            "evidence": "Each quoted headline refers to the historic distance record or firsts of the Artemis II mission claimed in the header."
+          },
+          "press-mentions-equal-marks": {
+            "answer": "yes",
+            "evidence": "All outlet names use the same bold size and weight, so none suggests a larger endorsement."
+          },
+          "press-mentions-brief": {
+            "answer": "yes",
+            "evidence": "Each item is a single headline-like sentence that can be read at a glance."
+          },
+          "press-mentions-one-style": {
+            "answer": "yes",
+            "evidence": "Every item follows name then quoted line, aligned across two even columns in one text style."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy text on white has ample contrast."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each bold outlet name clearly identifies which publication the adjacent quote belongs to."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The outlet names are used directly and match the names quoted in the exhibit."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Names and quoted lines are dark against white with strong contrast."
+          }
+        },
+        "consulting": {
+          "press-mentions-attributed": {
+            "answer": "yes",
+            "evidence": "Every one of the seven quotes has its outlet named in bold at the same left-side position."
+          },
+          "press-mentions-exact": {
+            "answer": "yes",
+            "evidence": "Each item is a quoted headline, not a paraphrase presented as the outlet's words."
+          },
+          "press-mentions-on-point": {
+            "answer": "yes",
+            "evidence": "All seven quotes describe the mission as historic, a distance record or a first, matching the header."
+          },
+          "press-mentions-equal-marks": {
+            "answer": "yes",
+            "evidence": "Outlet names are uniformly bold and the same size, with no enlarged mark."
+          },
+          "press-mentions-brief": {
+            "answer": "yes",
+            "evidence": "Each quote is one concise sentence or headline."
+          },
+          "press-mentions-one-style": {
+            "answer": "yes",
+            "evidence": "The same mark-then-line arrangement and type style is repeated on a tidy two-column grid."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text on the white slide has high contrast."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each outlet name unmistakably labels the quote next to it."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The labels use the plain publication names also present in the quotes' context."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Label and quote text are dark on white with ample contrast."
+          }
+        },
+        "editorial": {
+          "press-mentions-attributed": {
+            "answer": "yes",
+            "evidence": "All seven outlet names appear in the same bold left-hand slot beside their lines."
+          },
+          "press-mentions-exact": {
+            "answer": "yes",
+            "evidence": "Every line is shown in quotation marks as the publication's headline, with no paraphrase attributed to it."
+          },
+          "press-mentions-on-point": {
+            "answer": "yes",
+            "evidence": "Each quote supports the header, from the historic flyby to distance records and a first astronaut milestone."
+          },
+          "press-mentions-equal-marks": {
+            "answer": "yes",
+            "evidence": "The outlet names share one bold size; even the two-word names are not visually enlarged."
+          },
+          "press-mentions-brief": {
+            "answer": "yes",
+            "evidence": "Every item is a single short headline sentence."
+          },
+          "press-mentions-one-style": {
+            "answer": "yes",
+            "evidence": "The layout is one mark followed by one quoted line for all items, aligned on two columns."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black text on the pale cream background has strong contrast."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each publication name identifies the source of the quote beside it."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark labels and quotes on cream are comfortably above the contrast threshold."
+          }
+        },
+        "midnight": {
+          "press-mentions-attributed": {
+            "answer": "yes",
+            "evidence": "Each of the seven quotes is attributed to a named outlet in the same position, inside its white card."
+          },
+          "press-mentions-exact": {
+            "answer": "yes",
+            "evidence": "All lines are quoted headlines presented as the outlets' own words."
+          },
+          "press-mentions-on-point": {
+            "answer": "yes",
+            "evidence": "Every quote concerns the historic or record-setting Artemis II mission described in the headline."
+          },
+          "press-mentions-equal-marks": {
+            "answer": "yes",
+            "evidence": "Outlet marks are the same bold size in identical white cards, with none made larger."
+          },
+          "press-mentions-brief": {
+            "answer": "yes",
+            "evidence": "Each item is one short headline sentence."
+          },
+          "press-mentions-one-style": {
+            "answer": "yes",
+            "evidence": "All items use the same white-card mark followed by a quote, aligned on two columns."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "White headline on the dark navy field has strong contrast."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each outlet name on its white card identifies the quote immediately to its right."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Labels use the plain outlet names consistent with the exhibit."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark names on white cards and light quotes on navy both have good contrast."
+          }
+        },
+        "neutral": {
+          "press-mentions-attributed": {
+            "answer": "yes",
+            "evidence": "Every quote is paired with its outlet's bold name in the same left-hand position."
+          },
+          "press-mentions-exact": {
+            "answer": "yes",
+            "evidence": "Each line appears as a quoted headline, never as an unquoted paraphrase."
+          },
+          "press-mentions-on-point": {
+            "answer": "yes",
+            "evidence": "The quotes all back the header's historic and record-breaking characterization of the flight."
+          },
+          "press-mentions-equal-marks": {
+            "answer": "yes",
+            "evidence": "Outlet names are uniformly bold and similarly sized, with no mark dominating."
+          },
+          "press-mentions-brief": {
+            "answer": "yes",
+            "evidence": "Each item is a single glanceable headline sentence."
+          },
+          "press-mentions-one-style": {
+            "answer": "yes",
+            "evidence": "A consistent name-then-quote structure is used across the two aligned columns."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text on the white background has ample contrast."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each bold name tells the reader which outlet supplied the adjacent quote."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Labels use the outlets' plain names, matching the surrounding text."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark labels and quotes on white have strong contrast."
+          }
+        },
+        "technical": {
+          "press-mentions-attributed": {
+            "answer": "yes",
+            "evidence": "All seven outlets are named in bold in the same place before their quoted lines."
+          },
+          "press-mentions-exact": {
+            "answer": "yes",
+            "evidence": "Every line is a headline in quotation marks, not a paraphrase presented as the outlet's words."
+          },
+          "press-mentions-on-point": {
+            "answer": "yes",
+            "evidence": "Each quote supports the header, citing historic flybys, distance records or a first aboard the mission."
+          },
+          "press-mentions-equal-marks": {
+            "answer": "yes",
+            "evidence": "The outlet marks are all the same bold weight and size, none emphasised."
+          },
+          "press-mentions-brief": {
+            "answer": "yes",
+            "evidence": "Each item is one compact headline sentence."
+          },
+          "press-mentions-one-style": {
+            "answer": "yes",
+            "evidence": "All items share one layout of mark then quoted line on a regular two-column grid."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Navy text on the very pale background has high contrast."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each outlet name clearly labels the quote that follows it."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The labels are the plain publication names used in the exhibit."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Labels and quotes are dark on a light background with ample contrast."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "press-mentions-attributed",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "press-mentions-exact",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "press-mentions-on-point",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "press-mentions-equal-marks",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "press-mentions-brief",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "press-mentions-one-style",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-identifies-target",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-plain-terms",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "press-mentions-attributed",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "press-mentions-exact",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "press-mentions-on-point",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "press-mentions-equal-marks",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "press-mentions-brief",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "press-mentions-one-style",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-identifies-target",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-plain-terms",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "press-mentions-attributed",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "press-mentions-exact",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "press-mentions-on-point",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "press-mentions-equal-marks",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "press-mentions-brief",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "press-mentions-one-style",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-identifies-target",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "press-mentions-attributed",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "press-mentions-exact",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "press-mentions-on-point",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "press-mentions-equal-marks",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "press-mentions-brief",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "press-mentions-one-style",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-identifies-target",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-plain-terms",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "press-mentions-attributed",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "press-mentions-exact",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "press-mentions-on-point",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "press-mentions-equal-marks",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "press-mentions-brief",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "press-mentions-one-style",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-identifies-target",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-plain-terms",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "press-mentions-attributed",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "press-mentions-exact",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "press-mentions-on-point",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "press-mentions-equal-marks",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "press-mentions-brief",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "press-mentions-one-style",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-identifies-target",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-plain-terms",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
         }
       ]
     }
