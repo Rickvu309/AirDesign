@@ -1,6 +1,6 @@
 const hidden = () => document.visibilityState === "hidden"
 
-function nextTask(): Promise<void> {
+export function nextTask(): Promise<void> {
   return new Promise((resolve) => {
     const channel = new MessageChannel()
     channel.port1.onmessage = () => {
