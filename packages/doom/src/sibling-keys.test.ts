@@ -103,4 +103,25 @@ describe("sibling keys", () => {
       { numRuns: 300 },
     )
   })
+
+  it("lands two tabs' placements in the same order and keys whichever lands first, ties included", () => {
+    fc.assert(
+      fc.property(
+        fc.array(fc.integer({ min: 0, max: 2 }), { minLength: 1, maxLength: 6 }),
+        fc.nat(6),
+        fc.nat(6),
+        (picks, leftAt, rightAt) => {
+          const pool = [a, b, orderKeyBetween(b, null)]
+          const doom = rowsAt(picks.map((pick) => pool[pick]!).toSorted())
+          const size = picks.length + 1
+          const left = insertion(doom, leftAt % size, [nodeId("l:1")])
+          const right = insertion(doom, rightAt % size, [nodeId("m:1")])
+          const keysOf = (each: Doom) =>
+            childrenOf(each, parent).map((node) => `${node.id as string}@${parentOf(node)!.at}`)
+          expect(keysOf(land(land(doom, right), left))).toEqual(keysOf(land(land(doom, left), right)))
+        },
+      ),
+      { numRuns: 300 },
+    )
+  })
 })
