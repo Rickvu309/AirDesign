@@ -41,6 +41,15 @@ export type DoomRemote = {
   }): Promise<DoomScreenshotsKept>
 }
 
+export class FailedAnswer extends TypeError {
+  readonly status: number
+
+  constructor(message: string, status: number) {
+    super(message)
+    this.status = status
+  }
+}
+
 export async function post(path: string, body: unknown, signal?: AbortSignal): Promise<unknown> {
   const response = await fetch(path, {
     method: "POST",
@@ -50,10 +59,11 @@ export async function post(path: string, body: unknown, signal?: AbortSignal): P
     ...(signal === undefined ? {} : { signal }),
   })
   if (response.status === 401) return { ok: false, refusal: "session" }
-  if (response.status >= 500) throw new TypeError(`AirDesign did not answer: ${String(response.status)}`)
+  if (response.status >= 500)
+    throw new FailedAnswer(`AirDesign did not answer: ${String(response.status)}`, response.status)
   const answer: unknown = await response.json().catch(() => undefined)
   if (answer !== undefined) return answer
-  throw new TypeError(`AirDesign's answer was unreadable: ${String(response.status)}`)
+  throw new FailedAnswer(`AirDesign's answer was unreadable: ${String(response.status)}`, response.status)
 }
 
 export function httpDoomRemote(): DoomRemote {

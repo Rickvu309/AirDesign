@@ -12,6 +12,7 @@ type Following = {
   readonly apply: (edits: readonly unknown[]) => boolean
   readonly tell: () => void
   readonly send?: () => void
+  readonly failing?: () => boolean
   readonly role?: () => "owner" | "can-edit" | "can-view" | undefined
   readonly pause?: ((ms: number, signal?: AbortSignal) => Promise<void>) | undefined
 }
@@ -41,6 +42,7 @@ export function followDoom({
   apply,
   tell,
   send,
+  failing = () => false,
   role = () => undefined,
   pause = waitFor,
 }: Following) {
@@ -92,7 +94,7 @@ export function followDoom({
           await backoff()
           continue
         }
-        retry = retryMilliseconds
+        if (!failing()) retry = retryMilliseconds
         if (!wait) caught = doom.rev(Math.max(revision(), answer.rev))
         wait = true
         if (answer.screenshots === true) {

@@ -4,16 +4,18 @@ export type DeckStatus =
   | { readonly kind: "saved" }
   | { readonly kind: "saving" }
   | { readonly kind: "offline" }
+  | { readonly kind: "failing" }
   | { readonly kind: "blocked" }
   | { readonly kind: "storage-failed" }
   | { readonly kind: "set-aside"; readonly edits: number; readonly tooLarge: boolean }
 
-export type Reach = "reached" | "offline" | "blocked"
+export type Reach = "reached" | "offline" | "failing" | "blocked"
 
 const plain = {
   saved: { kind: "saved" },
   saving: { kind: "saving" },
   offline: { kind: "offline" },
+  failing: { kind: "failing" },
   blocked: { kind: "blocked" },
   storageFailed: { kind: "storage-failed" },
 } as const satisfies Record<string, DeckStatus>
