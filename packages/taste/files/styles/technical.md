@@ -29,7 +29,7 @@ Cool off-white, Geist, strict grid. Give engineers exact labels, numbers and mec
 
 ## Decoration
 
-- Allowed: `stroke.thin` strokes, `radius.card` boxes, dashed optional or async paths, Lucide icons inside boxes (database, server, queue), one set across slides.
+- Allowed: `stroke.thin` strokes, `radius.card` boxes, dashed optional or async paths, Lucide or cloud icons (`icons`) in boxes, one set per diagram.
 - Not allowed: shadows or `effect`, gradients, filled whole-section blocks, decorative icons, illustrations, `accent3` (violet) highlights.
 
 ## Hierarchy

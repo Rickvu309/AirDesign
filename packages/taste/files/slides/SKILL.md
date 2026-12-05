@@ -7,7 +7,7 @@ description: "Turn a brief into an outline of claims and evidence, then choose a
 
 ## 1. Brief
 
-Write down who will read the deck, what they should decide or understand, whether they'll read it alone or hear it presented, and what sources you have. Choose one playbook for that purpose.
+Write down who will read the deck, what they should decide or understand, whether they'll read it alone or hear it presented, and what sources you have. List the assets the person gave or named: photos, screenshots, logos, a template, an existing deck. Choose one playbook for that purpose.
 
 - `playbooks/decision-deck` for an executive decision.
 - `playbooks/diagnosis-review` for what happened and why.
@@ -19,7 +19,7 @@ Choose the mode. A live deck has a speaker, so it gets short titles, few words a
 
 Make 5 to 8 slides, the cover included, unless the person asks for more. Say the recommendation once, up front. The last slide is the ask or the next steps with owners and dates, never a recap.
 
-When the person names a template or asks to reuse one, start from it with `createDeck({ template })` and keep its style; read the `execute` guide for `templates()` and `template()`. Otherwise choose a style for the audience. Use consulting for executive decisions and reviews, technical for engineering, neutral for team readouts, and midnight or editorial for a live pitch. Keep the existing style in a redesign when it fits. Read `airdesign_get_style {name: <style>}` for the style and its parameters.
+Choose the look. A template the person names keeps its own theme and size: open it by the id in its `/t/<id>` link or find it with `templates({ query })`, read its outline with `template({ id })`, and start from it with `createDeck({ template })`. A redesign keeps the deck's style when it fits. For a new deck, choose a style for the audience: consulting for executive decisions and reviews, technical for engineering, clinical for health and care, neutral for team readouts, midnight or editorial for a live pitch. Read `airdesign_get_style {name: <style>}` for its look and variants.
 
 ## 2. Outline
 
@@ -33,7 +33,9 @@ Read the titles in order. The sequence should tell the deck's story on its own. 
 
 ## 3. Build
 
-Apply the chosen style with `variables({ style, variant })` in `airdesign_execute`. For each slide, read `airdesign_read_skill({ name: "kit/jobs/<job>" })` and choose a block that fits the evidence and label lengths. Read the block's guide, then place it with the planned claim and evidence. Use the block's title field when it serves as the slide title. When the kit has no suitable block, build with editable layers.
+For a new deck, apply the style with `variables({ style, variant })` in `airdesign_execute`; a client's colour comes from its logo with `colors: { accent1: "brand:<domain>" }`. For each slide, take the block the playbook names for that evidence, or read `airdesign_read_skill({ name: "kit/jobs/<job>" })`, which lists every block for the job by the evidence it shows. Read the block's guide, `kit/<block>`, then place it with `insert({ kind: "block", ... })` and the planned claim and evidence. Use the block's title field when it serves as the slide title. When no block fits, build with editable layers and the `kit` pieces.
+
+Show the real thing when the material has it: a photo or screenshot by its https address, a company logo as `brand:<domain>`, a service icon from `icons({ query })`. Logos, customers, quotes and screens appear only when the material names them.
 
 After each slide, run `get({ target: slide })` and fix the reported problems. Review each slide with `screenshot({ target: slide })` when a painter is open. Check that the evidence earns the title, the main point draws the eye, and the slides read in sequence.
 

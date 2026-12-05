@@ -104,6 +104,25 @@ describe("guides", () => {
       expect(markdown).toContain(`- \`${key}\` (${type}). Default \`${JSON.stringify(value)}\`.`)
   })
 
+  it("serves each kit piece as its line from the kit guide, with the copy call that places it", () => {
+    const kit = guide("kit")?.markdown ?? ""
+    for (const name of [
+      "cover",
+      "logo-cover",
+      "co-brand-header",
+      "partner-wall",
+      "logo-strip",
+      "cloud-zone",
+      "service-card",
+    ]) {
+      const page = guide(`kit/${name}`)?.markdown ?? ""
+      const line = kit.split("\n").find((each) => each.startsWith(`- \`kit/${name}\` (`))
+      expect(line, name).toBeDefined()
+      expect(page, name).toContain(line!.slice(2))
+      expect(page, name).toContain(`copy({ from: "kit/${name}", parent: slide })`)
+    }
+  })
+
   it("shows the bar's box bindings and refuses an inexact path", () => {
     expect(guide("kit/bar")?.markdown).toContain("Width `layout.region.bar.w`, height `layout.region.body.h`")
     expect(guide("kit/../bar")).toBeUndefined()

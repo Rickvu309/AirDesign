@@ -227,7 +227,7 @@ export const locationMap = defineBlock({
   name: "location-map",
   need: "show",
   purpose: "Show where named offices, sites or customers are.",
-  guidance: `Give [name, longitude, latitude] in WGS84, most important first. Supply the outline codes framing the sites. Use null for an unknown coordinate. Give insetRegions and insetTitle for a distant or crowded area; list names in insetSites to move sites that also lie in the main view into the inset. ${guidance}`,
+  guidance: `Give [name, longitude, latitude] in WGS84, most important first. Frame the sites with Natural Earth \`ADM0_A3\` country codes such as \`GBR\` or ONS \`ITL125CD\` UK region codes such as \`TLI\`. Use null for an unknown coordinate. If a site falls outside the main view, include it in a view defined by \`insetRegions\` and give that view an \`insetTitle\`. List names in \`insetSites\` to move sites inside both views into the inset. ${guidance}`,
   layout: "plot",
   minimum: {
     default: { w: "{sizing.locationMap.minimum.w}", h: "{sizing.locationMap.minimum.h}" },

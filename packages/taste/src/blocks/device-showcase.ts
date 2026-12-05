@@ -31,11 +31,14 @@ export const deviceShowcase = defineBlock({
   minimum: { w: "{sizing.deviceShowcase.minimum.w}", h: "{sizing.deviceShowcase.minimum.h}" },
   props: {
     device: choice(desktops, "browser"),
-    screens: records(
-      { picture: picture(), label: filled("Open the deck") },
-      [{ label: "Find the deck" }, { label: "Edit the slides" }, { label: "Present the deck" }],
-      { min: 1, max: deviceShowcaseRules.listed },
-    ),
+    screens: {
+      ...records(
+        { picture: picture(), label: filled("Open the deck") },
+        [{ label: "Find the deck" }, { label: "Edit the slides" }, { label: "Present the deck" }],
+        { min: 1, max: deviceShowcaseRules.listed },
+      ),
+      type: `${String(deviceShowcaseRules.fewest)} to ${String(deviceShowcaseRules.most)} screen records. Give each a picture as an HTTPS address or deck asset hash and a short one-line label. Use screenshot for one view or picture-grid for a larger set`,
+    },
   },
   variants: [],
   build: ({ device, screens }, kit) => {

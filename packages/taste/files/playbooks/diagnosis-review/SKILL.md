@@ -11,15 +11,16 @@ Work freely. At each pause point, stop and confirm every item. Fix what fails be
 
 ## Pieces that fit this job
 
-Options, chosen by what the slide must prove. Copy them from `kit`; each recipe is a script you run.
+Options, chosen by what the slide must prove. Read a block's guide with `kit/<block>` and place it with `insert({ kind: "block", ... })`; copy a `kit/<piece>` with `copy`. `kit/jobs/<job>` lists every other block for a job.
 
-- Results against target: the `kpi` block from the kit skill, the target beside each actual.
-- A result over periods: the `column` block from the kit skill. A change in mix under a flat total: the `stacked-column` block from the kit skill, the breaking period boxed and annotated.
-- What moved a number from one period to the next: the `waterfall` block from the kit skill.
-- Cause and effect: the `line` block from the kit skill, the treated group in the accent against a matched control in gray, the intervention marked.
-- Causes laid out: the `issue-tree` block from the kit skill, left to right, the path pursued in the accent and the rest in gray. Causes still open, with the analysis that will test each and its owner: the `plan-table` block with the columns Question, Hypothesis, Analysis, Source and Owner.
-- Segments ranked: the `bar` block from the kit skill. Entities with their metrics: the `table` block, grouped by segment, the row the title names as its `focus`.
-- Use `callout-box` for a takeaway beside an exhibit. Credit the dataset in the exhibit’s `source` property when available.
+- Results against target: `kpi`, the target beside each actual, `target-against-actual` item by item against plan, `kpi-dashboard` for one area's status at a glance, `kpi-with-trend` for a level with its history.
+- A result over periods: `column`. Many measures, each with its trend: `sparkline-table`. A change in mix under a flat total: `stacked-column` with the part that moved as its `focus` and the breaking period named in the title.
+- Beats and misses against plan, budget or last period: `variance-chart`. Signal against routine noise: `control-chart`, the points outside its limits named.
+- What moved a number from one period to the next: `waterfall`.
+- Cause and effect: `line`, the treated group in the accent against a matched control in gray, the intervention marked, or `test-result` for two arms with the effect and its interval.
+- Causes laid out: `issue-tree` for competing hypotheses, each leaf marked proven, disproven or open with its evidence in the leaf; `fishbone` to sort possible causes; `pareto` for how much of the total the leading causes explain. Causes still open, with the analysis that will test each and its owner: `plan-table` with the columns Question, Hypothesis, Analysis, Source and Owner.
+- Segments ranked: `bar`. Entities with their metrics: `table`, grouped by segment, the row the title names as its `focus`. Retention by starting cohort: `cohort-table`. Survey answers from disagree to agree: `diverging-bar`. A rate that varies by region: `value-map`.
+- Takeaways: `callout-box` beside an exhibit, `findings-and-implications` to turn several findings into what each means. Credit the dataset in the exhibit's `source` property when available.
 
 ## Pause 1: Setup
 
@@ -50,7 +51,7 @@ Options, chosen by what the slide must prove. Copy them from `kit`; each recipe 
 
 ## Pause 4: Visuals
 
-- [ ] A test-versus-control result is a `line` block with the intervention marked. It replaces a table of the same numbers.
+- [ ] A test-versus-control result is a `line` block with the intervention marked, or `test-result` for two arms with the effect and its interval. It replaces a table of the same numbers.
 - [ ] Every colored hit or miss shows its target beside it. Green means progress, amber short of goal, red risk.
 - [ ] One element per exhibit carries the accent, and it is the one the title names.
 - [ ] Each exhibit proves its own title, and each slide with outside or derived numbers has a source line.

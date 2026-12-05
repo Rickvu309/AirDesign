@@ -5,21 +5,22 @@ description: "Read when the person hands you an existing deck to fix, tidy, shor
 
 # Redesign deck
 
-The person's content is the material: their numbers, names and claims stay exactly as given. What changes is the order, the titles and the form. Read the whole deck with `get()` before you touch a slide.
+The person's content is the material: their numbers, names and claims stay exactly as given. What changes is the order, the titles and the form. Read the whole deck before you touch a slide: return `get().slides` for the slide ids, then read each with `get({ target: slide })`, returning `nodes` in parts when an answer is cut.
 
 Work freely. At each pause point, stop and confirm every item. Fix what fails before you go on.
 
 ## Pieces that fit this job
 
-Options, chosen by the form each old slide should take. Copy them from `kit`; each recipe is a script you run.
+Options, chosen by the form each old slide should take. Read a block's guide with `kit/<block>` and place it with `insert({ kind: "block", ... })`; copy a `kit/<piece>` with `copy`. `kit/jobs/<job>` lists every other block for a job.
 
-- Put titles in the slide title placeholder.
-- A pie, a donut or nested circles becomes sorted bars: the `bar` block from the kit skill, or one share bar: the `share-box` block from the kit skill.
-- A gridded or banded table becomes a minimal one: the `table` block.
-- Periods: the `column` or `line` block from the kit skill.
+- Each title sits in the slide's title layer: edit that layer by its id, or insert text with `textStyle: "title"` when the slide has none.
+- A block already on the deck keeps its link: change its data with `update({ target, props })` after reading `get({ target }).origin`.
+- A pie, a donut or nested circles becomes sorted bars: `bar`, one share bar: `share-box`, or the parts of one total: `composition-bar`.
+- A gridded or banded table becomes a minimal one: `table`, or `benchmark-table` when each measure has one standard, or `sparkline-table` when each measure has its history.
+- Periods: `column` or `line`. Many trends at once: `small-multiples`.
 - Use `callout-box` for one takeaway beside the exhibit.
-- Boxes and arrows drawn by hand become the `process-flow` or `architecture` block from the kit skill.
-- Set an exhibit’s `source` property when the block accepts it.
+- Boxes and arrows drawn by hand become `process-flow`, `flowchart` when they branch, `architecture` for running parts, or `sequence-diagram` for messages in time order. A picture with labels drawn over it becomes `annotated-picture`.
+- Set an exhibit's `source` property when the block accepts it.
 
 ## Pause 1: Setup
 

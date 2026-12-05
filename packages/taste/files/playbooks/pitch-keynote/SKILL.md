@@ -11,18 +11,19 @@ Work freely. At each pause point, stop and confirm every item. Fix what fails be
 
 ## Pieces that fit this job
 
-Options, chosen by the moment in the talk. Copy them from `kit`; each recipe is a script you run.
+Options, chosen by the moment in the talk. Read a block's guide with `kit/<block>` and place it with `insert({ kind: "block", ... })`; copy a `kit/<piece>` with `copy`. `kit/jobs/<job>` lists every other block for a job.
 
-- The opening: `kit/cover`. One line the room must keep: the `statement` block from the kit skill.
-- One number the room remembers: the `kpi` block from the kit skill or a lone `bigNumber`, with what it compares to.
-- A share of a market or a whole: the `share-box` block from the kit skill, one bar in place of a pie.
-- Growth over time: the `column` or `line` block from the kit skill. Ranked items: the `bar` block from the kit skill.
-- What comes next: the `timeline` block from the kit skill.
-- Two ways compared, ours and theirs: the `comparison` block from the kit skill.
+- The opening: copy `kit/cover`, or `kit/logo-cover` for a deck to one client. A real photograph that carries the story: `hero-picture`. One line the room must keep: `statement`. The problem the talk solves: `problem-and-solution`.
+- One number the room remembers: `kpi` or a lone `bigNumber`, with what it compares to, or `number-with-picture` when a person or a place makes the scale felt.
+- A share of a market or a whole: `share-box`, one bar in place of a pie, or `composition-bar` for the parts of one whole.
+- Growth over time: `column` or `line`, or `kpi-with-trend` for today's level with its history. Ranked items: `bar`.
+- Proof from outside: `customer-quote` for a named customer in their own words, `case-card` for a client's measured result, `logo-wall` for confirmed customers, partners or investors, `press-mentions` for lines as published. The product itself: `screenshot`, or `device-showcase` for two or three screens of one flow.
+- Ours against theirs: `comparison`, `head-to-head` for two rivals on the same measures, `feature-matrix` for who has which feature.
+- The people: `team-grid`. What comes next: `milestones`, or `now-next-later` without exact dates. The close: `the-ask`, with `use-of-funds` for a raise.
 
 ## Pause 1: Setup
 
-- [ ] The mode is `live`. Builds are fine when the speaker controls the flow and the room does not interrupt.
+- [ ] The mode is `live`. A staged reveal is a run of slides, each adding one claim or exhibit.
 - [ ] The tone (confident, or optimistic with named dependencies) and the angle for this audience are chosen.
 - [ ] The talk has three pillars of equal rank, previewed early.
 - [ ] The plan is 5 to 8 slides with the cover, with no divider or recap slide unless the person asked for a longer talk. Each claim keeps the slide that proves it.
