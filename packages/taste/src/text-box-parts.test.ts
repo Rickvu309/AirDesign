@@ -109,16 +109,17 @@ describe("the delta", () => {
 
 describe("the key-value pair", () => {
   for (const look of looks)
-    it(`sets a name and its value on one line in every emphasis alone in ${look.label} with no problems`, () => {
+    it(`sets the label over its value in every emphasis alone in ${look.label} with no problems`, () => {
       for (const emphasis of emphases) {
         const drawn = drawnPart((kit) => kit.part("key-value", { name: "Founded", emphasis }), look)
         expect(drawn.problems, emphasis).toEqual([])
-        const { stored, resolved } = drawn.layer("Founded")
-        expect(textOf(stored).chars).toBe("Founded: 2019")
-        expect(resolved.text!.lines).toHaveLength(1)
-        expect(spansOf(stored).map(({ end, color }) => ({ end, color }))).toEqual([
-          { end: 8, color: { var: "text2" } },
-          { end: 13, color: { var: emphasis === "emphasised" ? "accent1" : emphasis === "muted" ? "text2" : "text" } },
+        const label = drawn.layer("Key: Founded")
+        const value = drawn.layer("Founded")
+        expect([textOf(label.stored).chars, textOf(value.stored).chars]).toEqual(["Founded", "2019"])
+        expect(label.resolved.box.y).toBeLessThan(value.resolved.box.y)
+        expect(spansOf(label.stored)).toMatchObject([{ end: 7, color: { var: "text2" } }])
+        expect(spansOf(value.stored)).toMatchObject([
+          { end: 4, color: { var: emphasis === "emphasised" ? "accent1" : emphasis === "muted" ? "text2" : "text" } },
         ])
       }
     })
