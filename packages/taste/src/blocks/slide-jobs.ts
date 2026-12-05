@@ -185,7 +185,7 @@ export const jobEvidence: Readonly<Record<SlideJob, readonly EvidenceGroup[]>> =
     },
     {
       evidence: "Data entities, how their records relate or how they are partitioned",
-      blocks: ["entity-relationship", "data-partitioning"],
+      blocks: ["entity-relationship", "data-partitioning", "data-flow"],
     },
     { evidence: "Code classes and how they relate", blocks: ["class-diagram"] },
     { evidence: "One object's states and the events that change them", blocks: ["state-machine"] },
