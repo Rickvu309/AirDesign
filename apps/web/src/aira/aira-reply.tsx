@@ -44,6 +44,7 @@ function PieceView({
   nib,
   onAnswer,
   lineEnd,
+  watch,
   hopsAtOpen,
 }: {
   piece: ReplyPiece
@@ -52,11 +53,12 @@ function PieceView({
   nib: boolean
   onAnswer: ((id: string, text: string) => void) | undefined
   lineEnd: RunSlides["lineEnd"]
+  watch: RunSlides["subscribe"]
   hopsAtOpen: readonly string[]
 }) {
   if (piece.kind === "question") return <AiraQuestionCard step={piece} onAnswer={onAnswer} />
   if (piece.kind === "steps")
-    return <StepsRow row={piece} activeTool={activeTool} lineEnd={lineEnd} hopsAtOpen={hopsAtOpen} />
+    return <StepsRow row={piece} activeTool={activeTool} lineEnd={lineEnd} watch={watch} hopsAtOpen={hopsAtOpen} />
   if (piece.kind === "review") return <AiraReviewLine piece={piece} status={statusOf[piece.state]} />
   return (
     <MessageResponse inking={inking} nib={nib}>
@@ -501,6 +503,7 @@ export function ExchangeView({
                   }
                   onAnswer={onAnswer}
                   lineEnd={runSlides?.lineEnd}
+                  watch={runSlides?.subscribe}
                   hopsAtOpen={hopsAtOpen}
                 />
               </Fragment>

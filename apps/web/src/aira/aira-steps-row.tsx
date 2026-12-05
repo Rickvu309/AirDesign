@@ -11,7 +11,7 @@ import {
 } from "@/components/ai-elements/chain-of-thought"
 import { airaCopy } from "@/copy/aira-copy"
 import { reducedMotion } from "@/editing/trace-spark"
-import type { LineEnd, LineFace } from "@/aira/aira-run-views"
+import { useWatched, type LineEnd, type LineFace, type RunSlides } from "@/aira/aira-run-views"
 import type { ReplyPiece } from "@/aira/aira-steps"
 import { cutMark, hoppedWord, type WordFix } from "@/aira/aira-word-hops"
 import { cn } from "@/lib/class-names"
@@ -243,11 +243,13 @@ export function StepsRow({
   row,
   activeTool,
   lineEnd,
+  watch,
   hopsAtOpen = [],
 }: {
   readonly row: StepsPiece
   readonly activeTool: string | undefined
   readonly lineEnd?: ((node: string) => LineEnd) | undefined
+  readonly watch?: RunSlides["subscribe"]
   readonly hopsAtOpen?: readonly string[]
 }) {
   const running = row.running
@@ -255,6 +257,7 @@ export function StepsRow({
   const [folded, setFolded] = useState(
     () => new Set(row.fixes?.flatMap(({ node }) => (hopsAtOpen.includes(node) ? [] : [node]))),
   )
+  useWatched(watch, () => JSON.stringify(fixLines(row.fixes ?? [], lineEnd)))
   const fixes = fixLines(row.fixes ?? [], lineEnd)
   const hopping = fixes.filter(({ node }) => !folded.has(node))
   return (

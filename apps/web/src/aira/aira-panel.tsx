@@ -10,7 +10,7 @@ import { airaChat, askAira, retryAira, settledByRuns, type AiraChat, type AskOpt
 import { resumeAira } from "@/aira/aira-resume"
 import { type UndoRun, undoExchange } from "@/aira/aira-undo"
 import { airaActivityAfter, airaActivityCopy, type ReplyActivity } from "@/aira/aira-activity"
-import type { RunSlides } from "@/aira/aira-run-views"
+import { useWatched, type RunSlides } from "@/aira/aira-run-views"
 import { AiraPlanDock } from "@/aira/aira-plan-dock"
 import { AiraComposer } from "@/aira/aira-composer"
 import { AiraQueue, type QueuedRequest } from "@/aira/aira-queue"
@@ -114,6 +114,9 @@ export function AiraPanel({
   const inComposer = useRef(false)
   const returnToComposer = useRef(false)
   const sentOnce = useRef(false)
+  useWatched(runSlides?.subscribe, () =>
+    chat.exchanges.flatMap(({ runs }) => runs.map((run) => String(undoneRun(run)))).join(" "),
+  )
   const last = chat.exchanges.at(-1)
   const working = last?.end === "working"
   const busy = working || settling || undoing

@@ -1,6 +1,7 @@
 import { act } from "react"
 import type { Root } from "react-dom/client"
 import { afterAll, beforeAll, expect, it, vi } from "vitest"
+import { airaChat } from "@/aira/aira-loop"
 import { AiraPanel } from "@/aira/aira-panel"
 
 let createRoot: typeof import("react-dom/client").createRoot
@@ -98,4 +99,45 @@ it("keeps the words typed to Aira when the layout changes and the panel mounts a
     again.root.unmount()
     other.root.unmount()
   })
+})
+
+it("marks a reply undone when its run is undone elsewhere, with no view of its own", async () => {
+  const listeners = new Set<() => void>()
+  let undone = false
+  const host = document.createElement("div")
+  document.body.append(host)
+  const root = createRoot(host)
+  await act(async () => {
+    root.render(
+      <AiraPanel
+        deck="deck-undone"
+        hidden={false}
+        undo={async () => "refused"}
+        undoneRun={() => undone}
+        runSlides={{
+          numberOf: () => undefined,
+          paint: () => null,
+          select: () => undefined,
+          changed: () => [],
+          subscribe: (changed) => {
+            listeners.add(changed)
+            return () => listeners.delete(changed)
+          },
+        }}
+        start={{
+          chat: {
+            ...airaChat("deck-undone"),
+            exchanges: [{ asked: "Shorten the title", steps: [], end: "done", runs: ["r1"] }],
+          },
+        }}
+      />,
+    )
+  })
+  expect(host.querySelector("[data-aira-undone]")).toBeNull()
+  await act(async () => {
+    undone = true
+    listeners.forEach((changed) => changed())
+  })
+  expect(host.querySelector("[data-aira-undone]")).not.toBeNull()
+  await act(async () => root.unmount())
 })
