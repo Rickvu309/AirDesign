@@ -1,0 +1,158 @@
+{
+  "name": "event-driven",
+  "kind": "block",
+  "exhibits": ["architecture-diagram", "technical-figure"],
+  "layout": "graph",
+  "job": "Use event-driven to show named event types published on broker topics and routed through named subscriptions to independent consumers in stage columns. Use queue-workers for one queue with a competing worker pool, a retry and a dead-letter exit. Use hub-and-spoke for a generic hub with spokes.",
+  "references": [
+    {
+      "title": "Google Cloud, Pub/Sub components, Figure 1",
+      "url": "https://docs.cloud.google.com/pubsub/docs/pubsub-basics",
+      "asset": "https://docs.cloud.google.com/static/pubsub/images/pubsub-components.png",
+      "what was measured": "1122 × 629 PNG fitted ×1.71123 to 1920 × 1076. Element-name ink height 25 px (Publisher 1, y=363–387). Clear gap 240 px (Topic right x≈755 to Subscription 1 left x≈995). Zone padding 57 px (Google Cloud boundary left x≈393 to Topic left x≈450). Two subscriptions receive the same published messages. Two workers share one subscription."
+    },
+    {
+      "title": "Microsoft Azure Architecture Center, Event-driven architecture style",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/event-driven",
+      "asset": "https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/images/event-driven.svg",
+      "what was measured": "SVG art fitted to 1920 × 740. Element-name ink height 44 px (Event ingestion, y=345–388, about 45.6 px em). Clear gap 160 px (Producer right x≈587 to Ingestion left x≈747). Zone padding n/a (the three roles use standalone boxes). The architecture style figure shows the three roles and a three-way fan-out."
+    },
+    {
+      "title": "AWS Compute Blog, Transactional outbox with EventBridge Pipes, architecture overview",
+      "url": "https://aws.amazon.com/blogs/compute/implementing-the-transactional-outbox-pattern-with-amazon-eventbridge-pipes/",
+      "asset": "https://d2908q01vomqb2.cloudfront.net/1b6453892473a467d07372d45eb05abc2031647a/2023/08/14/sqs3.png",
+      "what was measured": "1209 × 629 PNG fitted ×1.58809 to 1920 × 999. Element-name ink height 26 px (Amazon EventBridge, y=503–528). Clear gap 203 px (DynamoDB stream symbol right x≈504 to Pipes icon left x≈707). Zone padding 10 px (multiple-consumers group left x≈1472 to first consumer subgroup left x≈1482). Shows a business-event filter and independent queue-to-Lambda branches."
+    },
+    {
+      "title": "Google Cloud, Eventarc Advanced overview",
+      "url": "https://docs.cloud.google.com/eventarc/docs/overview#eventarc-advanced",
+      "asset": "https://docs.cloud.google.com/static/eventarc/images/eventarc-advanced-b440603249-sans-numbers.svg",
+      "what was measured": "SVG art fitted to 1920 × 954. Element-name ink height 14 px (first Cloud Run label, y=149–162). Clear gap 24 px (Bus right x≈689 to Enrollment left x≈713). Zone padding 39 px (Destinations left x≈1608 to first target left x≈1647). Poster analogue. Six possible destination types. The event format captions reach 11 px ink."
+    }
+  ],
+  "rules": [
+    {
+      "id": "event-driven-titled-path",
+      "rule": "Does the title name the business event or event family the reader is following?",
+      "source": {
+        "id": "C4N",
+        "section": "Diagrams / Title describing diagram type and scope"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "event-driven-broker-fan-out",
+      "rule": "Can the reader follow a publisher into a broker topic and from there to at least two independent consumers?",
+      "source": {
+        "id": "G4-DATA-AZ-EVENT-STYLE",
+        "section": "Architecture diagram and opening text; Publish-subscribe messaging"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "event-driven-topic-event-types",
+      "rule": "Are named event types attached to the broker topics that carry them, and kept distinct from the topic names?",
+      "source": {
+        "id": "G4-DATA-AZ-EVENT-STYLE",
+        "section": "Maintenance of the appropriate number of events distinguishes business event types. Printing event types on topics is the AirDesign convention."
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "event-driven-subscription-identity",
+      "rule": "Does each independent subscriber have its own named subscription linked to its topic, with workers that share a subscription recognisable as one logical subscriber?",
+      "source": {
+        "id": "G4-DATA-GCP-PUBSUB",
+        "section": "Components of the Pub/Sub service; Publisher-subscriber relationships / Load balanced and Fan out"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "event-driven-flow-order",
+      "rule": "Do publisher, broker topic, subscription and consumer appear in the order the event is handed off?",
+      "source": {
+        "id": "G4-DATA-GCP-PUBSUB",
+        "section": "Life of a message. The use of stage columns is the AirDesign layout."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "event-driven-scenario-focus",
+      "rule": "Can the reader trace the title’s event to its relevant consumers while adjacent brokers or service internals stay outside the focal path?",
+      "source": {
+        "id": "FIELD-azure-well-architected-architecture-design-diagrams",
+        "section": "Diagramming practices / Layer, don't overload"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "event-driven-notation-key",
+      "rule": "Does the key explain every line style, border and mark the diagram uses, and repeat nothing already labelled in place? An icon inside a card that names its service is labelled by that card.",
+      "source": {
+        "id": "C4C",
+        "section": "General / Key; Elements / Meaning of shapes, colours and borders; Relationships / Meaning of arrowheads and line styles"
+      },
+      "basis": "standard"
+    }
+  ],
+  "range": [
+    {
+      "case": "Smallest box, 1352 × 416 px",
+      "expected": "Estimate, not rendered. Parts are cards 248 px wide and 88 px tall: a bold 24 px name of up to 224 px and one 24 px detail line at 1.3 leading, with 12 px insets. A name that wraps adds 32 px. The draft's 190 px columns could not hold one. Four 248 px columns, three 104 px gutters and 48 px of side room make 1352 px. Two 100 px rows, a 48 px gap and 168 px for stage headings, event annotation, routing and key make 416 px. OrdersFulfilled is 181 px at 24 px bold. Refuse a smaller box and name the minimum."
+    },
+    {
+      "case": "Two consumers",
+      "expected": "Show one named event, its topic and two named subscriptions. Each subscription terminates at its own consumer or consumer group."
+    },
+    {
+      "case": "Most parts on a slide",
+      "expected": "Allow up to 3 producers, 3 topics, 4 subscriptions and 4 consumers. Four 96 px rows, three 32 px gaps and 168 px of other space use 648 px, and the four 248 px columns 1352 px."
+    },
+    {
+      "case": "Long event or subscription names",
+      "expected": "Keep each name unique. Wrap names where words or namespaces split, or use a keyed alias that preserves the full identifier."
+    },
+    {
+      "case": "Missing event type or subscription name",
+      "expected": "Ask for the missing type or identity. If the subject is one queue with a competing worker pool, use queue-workers. For plain spokes use hub-and-spoke."
+    },
+    {
+      "case": "Poster on a 1920 × 1080 page",
+      "expected": "Up to sixteen parts in five zones, estimate, recomputed for 24 px text. Eventarc Advanced has sixteen parts and five zones with names at 14 px ink, about 19.4 px em (ink / 0.72); the area ratio (19.4 / 24)² = 0.65 gives ten parts and three zones, fewer than the fourteen-part slide case. So the poster keeps Eventarc's sixteen parts, which fit as four rows in the four 248 px role columns plus a fifth 248 px column for filters or a second hop at 80 px gutters (1608 px). Its 11 px event-format captions are recorded only: no text is under 24 px. Beyond this, refuse with “split it” (G4-7: no larger page). Split the fan-out by event family."
+    },
+    {
+      "case": "Beyond the range",
+      "expected": "Split by event family or target and repeat topic and subscription identities across the companion views. Refuse if an overview cannot preserve the independent branches."
+    }
+  ],
+  "measures": [
+    {
+      "id": "event-driven-element-name-size",
+      "what": "Visible ink height of the sampled element name",
+      "how": "Fit the reference artwork without stretching into a 1920 × 1080 canvas. Isolate one sampled line of element-name text. Count rows from first to last pixel with a colour-channel difference greater than 91/255 from the local background. This is drawn text height, and a font em size can be larger.",
+      "min": 14,
+      "max": 44,
+      "unit": "px",
+      "basis": "Observed rounded range from 4 published figures. Each reference names the sampled geometry. The range describes the reference drawings."
+    },
+    {
+      "id": "event-driven-peer-gap",
+      "what": "Clear gap between peer objects on a route or in repeated lanes",
+      "how": "At the fitted size, subtract the facing outline or footprint coordinates along the axis separating the sampled peer parts, stage groups or lanes. Use a stage gap only when the reference sample names two stages.",
+      "min": 24,
+      "max": 240,
+      "unit": "px",
+      "basis": "Observed rounded range from 4 published figures. Each reference names the sampled geometry. The range describes the reference drawings."
+    },
+    {
+      "id": "event-driven-zone-padding",
+      "what": "Clear inset from a zone to one of its immediate children",
+      "how": "At the fitted size, subtract the sampled inner zone boundary and outer child footprint coordinates on the named side. A figure without a framed zone contributes no padding sample.",
+      "min": 10,
+      "max": 57,
+      "unit": "px",
+      "basis": "Observed rounded range from 3 published figures. Each reference names the sampled geometry. The range describes the reference drawings."
+    }
+  ],
+  "instead": ["legend-only-if-needed"]
+}

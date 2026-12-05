@@ -21,6 +21,7 @@ import { driverEquation } from "../driver-equation.js"
 import { dynamicView } from "../dynamic-view.js"
 import { edgeNetwork } from "../edge-network.js"
 import { entityRelationship } from "../entity-relationship.js"
+import { eventDriven } from "../event-driven.js"
 import { fishbone } from "../fishbone.js"
 import { fiveForces } from "../five-forces.js"
 import { flowchart } from "../flowchart.js"
@@ -41,6 +42,7 @@ import { landingZone } from "../landing-zone.js"
 import { layers } from "../layers.js"
 import { logicModel } from "../logic-model.js"
 import { maturityLadder } from "../maturity-ladder.js"
+import { observabilityPipeline } from "../observability-pipeline.js"
 import { orgChart } from "../org-chart.js"
 import { participantFlow } from "../participant-flow.js"
 import { pipeline } from "../pipeline.js"
@@ -84,6 +86,7 @@ export const explain = [
   dynamicView,
   edgeNetwork,
   entityRelationship,
+  eventDriven,
   fishbone,
   fiveForces,
   flowchart,
@@ -104,6 +107,7 @@ export const explain = [
   layers,
   logicModel,
   maturityLadder,
+  observabilityPipeline,
   orgChart,
   participantFlow,
   pipeline,

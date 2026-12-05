@@ -17,6 +17,10 @@ export type StageLayoutInput = {
   readonly width?: number
   readonly limits?: Parameters<typeof layersOf>[1]
   readonly cardStyle?: (part: ZonePart) => CardStyle
+  readonly gutterLimit?: number
+  readonly inset?: number
+  readonly cardFloor?: number
+  readonly rowGap?: number
 }
 
 export type StageLayout = {
@@ -295,9 +299,16 @@ export function stageLayout(
     width: available,
     limits = { most: source.length, across: source.length },
     cardStyle = () => ({}),
+    ...sizes
   }: StageLayoutInput,
   kit: Kit,
 ): StageLayout {
+  const {
+    gutterLimit = kit.number("{sizing.stageLayout.gutter.max}"),
+    inset = kit.number("{sizing.stageLayout.inset}"),
+    cardFloor = kit.number("{sizing.serviceCard.w}"),
+    rowGap: gap = kit.number("{sizing.stageLayout.rowGap}"),
+  } = sizes
   const width = available ?? kit.number("{layout.region.body.w}")
   const { parts, stages, rows, namedRows, rowNames, keyFor, cells, edges } = stageGrid(
     { parts: source, links, refuse, limits },
@@ -307,15 +318,12 @@ export function stageLayout(
     .slice(1)
     .map((_, rank) => edges.filter(({ from, to }) => from.stage === rank && to.stage > rank))
   const loops = edges.filter(({ from, to }) => from.stage > to.stage)
-  const inset = kit.number("{sizing.stageLayout.inset}")
   const ownInset = kit.number("{part.boundary.zone.inset}")
   const extra = inset - ownInset
-  const gap = kit.number("{sizing.stageLayout.rowGap}")
   const gutterFloor = kit.number("{sizing.stageLayout.gutter}")
-  const gutterLimit = kit.number("{sizing.stageLayout.gutter.max}")
   const laneStep = kit.number("{sizing.stageLayout.laneStep}")
   const clearance = kit.number("{sizing.stageLayout.labelClearance}")
-  const floor = kit.number("{sizing.serviceCard.w}")
+  const floor = cardFloor
   const growth = kit.number("{sizing.stageLayout.growth}")
   const rowHeading = namedRows
     ? Math.ceil(Math.max(...rowNames.map((name) => kit.labelSize(name, "label").w))) + gap

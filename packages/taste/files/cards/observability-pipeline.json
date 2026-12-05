@@ -1,0 +1,158 @@
+{
+  "name": "observability-pipeline",
+  "kind": "block",
+  "exhibits": ["architecture-diagram", "technical-figure"],
+  "layout": "graph",
+  "job": "Use observability-pipeline to trace logs, metrics and traces through collectors to their storage and backends, show dashboard reads, and identify an alert rule and destination on a separate branch. Use data-pipeline for a single undifferentiated collection-and-storage chain.",
+  "references": [
+    {
+      "title": "Microsoft Azure Monitor overview",
+      "url": "https://learn.microsoft.com/en-us/azure/azure-monitor/fundamentals/overview",
+      "asset": "https://learn.microsoft.com/en-us/azure/azure-monitor/fundamentals/media/overview/overview.svg",
+      "what was measured": "SVG art fitted to 1920 × 911. Element-name ink height 15 px (Metrics, y=335–349, about 19.8 px em). Clear gap 84 px (signal-store panel right x≈548 to Visualize panel left x≈632). Zone padding 39 px (Azure Monitor boundary left x≈355 to signal-store panel left x≈394). Stores and response surfaces are separated. An explicit collector stage is outside this figure’s scope."
+    },
+    {
+      "title": "OpenTelemetry, Collector overview",
+      "url": "https://opentelemetry.io/docs/collector/",
+      "asset": "https://opentelemetry.io/docs/collector/img/otel-collector.svg",
+      "what was measured": "SVG art fitted to 1772 × 1080. Element-name ink height 18 px (Prometheus, y=796–813). Clear gap 29 px (Receivers panel right x≈525 to first processor left x≈554). Zone padding 90 px (Collector boundary left x=108 to receiver card left x=198). Shows how a single collector can host parallel processor pipelines."
+    },
+    {
+      "title": "AWS, Observability with Logs, Traces, and Metrics",
+      "url": "https://docs.aws.amazon.com/reference-architecture-diagrams/latest/observability-logs-traces-metrics/observability-logs-traces-metrics.html",
+      "asset": "https://docs.aws.amazon.com/images/reference-architecture-diagrams/latest/observability-logs-traces-metrics/images/observability-logs-traces-metrics.png",
+      "what was measured": "960 × 529 PNG fitted ×2 to 1920 × 1058. Element-name ink height 29 px (OpenTelemetry, y=660–688). Clear gap 237 px (OpenTelemetry icon right x≈575 to managed Prometheus icon left x≈812). Zone padding 80 px (Signal producers boundary left x≈6 to apps/agents icon left x≈86). The signal routes end in dashboards. Alerting is outside this figure’s scope."
+    },
+    {
+      "title": "AWS, Operational analytics pipeline",
+      "url": "https://docs.aws.amazon.com/reference-architecture-diagrams/latest/data-analytics/operational-analytics-pipeline.html",
+      "asset": "https://docs.aws.amazon.com/images/reference-architecture-diagrams/latest/data-analytics/images/build-operational-analytics-pipeline-on-AWS-modern-data-architecture.png",
+      "what was measured": "1004 × 419 PNG fitted ×1.91235 to 1920 × 801. Element-name ink height 21 px (Amazon S3, y=666–686). Clear gap 36 px (Collection right x≈933 to Batch Analysis left x≈969). Zone padding 8 px (Collection left x≈33 to Sources left x≈41). Poster analogue for density and branching. Alert delivery has email and SMS destinations and visualization occupies its own zone."
+    }
+  ],
+  "rules": [
+    {
+      "id": "observability-pipeline-titled-path",
+      "rule": "Does the title name the monitored workload or the operational question the telemetry serves?",
+      "source": {
+        "id": "C4N",
+        "section": "Diagrams / Title describing diagram type and scope"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "observability-pipeline-signal-lanes",
+      "rule": "Can the reader follow separately named Logs, Metrics and Traces lanes from sources to the first collector or collector input?",
+      "source": {
+        "id": "G4-DATA-OTEL-COLLECTOR",
+        "section": "Pipelines / Three telemetry types; separate visible lanes are the AirDesign convention."
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "observability-pipeline-typed-collection",
+      "rule": "Can the reader tell how each signal goes through collection and which storage or backend accepts it, including when collectors or backends are shared?",
+      "source": {
+        "id": "G4-DATA-OTEL-COLLECTOR",
+        "section": "Architecture; Pipelines; Receivers; Exporters"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "observability-pipeline-dashboard-path",
+      "rule": "Does at least one named dashboard or visualization identify the backend it reads?",
+      "source": {
+        "id": "G4-DATA-AWS-SIGNALS",
+        "section": "Observability with Logs, Traces, and Metrics / Steps 4–5"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "observability-pipeline-alert-branch",
+      "rule": "Does a distinct alert branch show the signal or backend evaluated, the named alert rule and its destination?",
+      "source": {
+        "id": "G4-DATA-PROM-RULES",
+        "section": "Defining alerting rules / Alert name and expression; Sending alert notifications. G4-DATA-PROM-ALERTING gives example destination types."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "observability-pipeline-scope",
+      "rule": "Do the boxes stay at the service and operational-surface level and follow the workload in the title from telemetry source through response?",
+      "source": {
+        "id": "FIELD-azure-well-architected-architecture-design-diagrams",
+        "section": "Diagramming practices / Layer, don't overload"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "observability-pipeline-notation-key",
+      "rule": "Does the key explain every line style, border and mark the diagram uses, and repeat nothing already labelled in place? An icon inside a card that names its service is labelled by that card.",
+      "source": {
+        "id": "C4C",
+        "section": "General / Key; Elements / Meaning of shapes, colours and borders; Relationships / Meaning of arrowheads and line styles"
+      },
+      "basis": "standard"
+    }
+  ],
+  "range": [
+    {
+      "case": "Smallest box, 1280 × 584 px",
+      "expected": "Estimate, not rendered. Parts are cards 248 px wide and 88 px tall: a bold 24 px name of up to 224 px and one 24 px detail line at 1.3 leading, with 12 px insets. A name that wraps adds 32 px. The draft's 192–216 px columns could not hold one. Four 248 px columns, three 80 px gutters and 48 px of side room make 1280 px. Three 100 px lane slots, two 24 px gaps, 100 px for the alert branch and 136 px for stage headings, routing and key make 584 px. Prometheus is 145 px at 24 px bold. Refuse a smaller box and name the minimum."
+    },
+    {
+      "case": "Two telemetry producers",
+      "expected": "Show their named signal outputs on the three lanes. A collector can be shared if its signal-specific handoffs remain traceable. Keep a dashboard route and the alert rule and destination."
+    },
+    {
+      "case": "Most parts on a slide",
+      "expected": "Keep three lanes, at most one part per lane in the Source, Collect and Store or Backend stages, one shared dashboard, one alert rule and one destination. That is up to 12 distinct parts in the 584 px height budget."
+    },
+    {
+      "case": "Long backend or alert rule name",
+      "expected": "Wrap by words, keeping the alert rule paired with its source signal and destination. Use a short display name with the full identifier in the key when needed."
+    },
+    {
+      "case": "Missing signal or alert destination",
+      "expected": "Ask for the missing signal, rule or receiver. A single undifferentiated collection path goes to data-pipeline."
+    },
+    {
+      "case": "Poster on a 1920 × 1080 page",
+      "expected": "Up to fourteen parts and seven zones. AWS Operational Analytics has fourteen parts and seven zones with its smallest service name (Amazon S3) at 21 px ink, about 29 px em, above the 24 px floor, so no area scaling applies. The source is logs-only; the three-signal version fits as three lanes plus the alert branch in four 248 px columns (1280 × 584 px, estimate). No text on the poster is under 24 px. Beyond this, refuse with “split it” (G4-7: no larger page). Split by workload or alert group."
+    },
+    {
+      "case": "Beyond the range",
+      "expected": "Split by workload or by alert group with the same signal and backend names. Refuse an overcrowded box and name the required size or missing branch."
+    }
+  ],
+  "measures": [
+    {
+      "id": "observability-pipeline-element-name-size",
+      "what": "Visible ink height of the sampled element name",
+      "how": "Fit the reference artwork without stretching into a 1920 × 1080 canvas. Isolate one sampled line of element-name text. Count rows from first to last pixel with a colour-channel difference greater than 91/255 from the local background. This is drawn text height, and a font em size can be larger.",
+      "min": 15,
+      "max": 29,
+      "unit": "px",
+      "basis": "Observed rounded range from 4 published figures. Each reference names the sampled geometry. The range describes the reference drawings."
+    },
+    {
+      "id": "observability-pipeline-peer-gap",
+      "what": "Clear gap between peer objects on a route or in repeated lanes",
+      "how": "At the fitted size, subtract the facing outline or footprint coordinates along the axis separating the sampled peer parts, stage groups or lanes. Use a stage gap only when the reference sample names two stages.",
+      "min": 29,
+      "max": 237,
+      "unit": "px",
+      "basis": "Observed rounded range from 4 published figures. Each reference names the sampled geometry. The range describes the reference drawings."
+    },
+    {
+      "id": "observability-pipeline-zone-padding",
+      "what": "Clear inset from a zone to one of its immediate children",
+      "how": "At the fitted size, subtract the sampled inner zone boundary and outer child footprint coordinates on the named side. A figure without a framed zone contributes no padding sample.",
+      "min": 8,
+      "max": 90,
+      "unit": "px",
+      "basis": "Observed rounded range from 4 published figures. Each reference names the sampled geometry. The range describes the reference drawings."
+    }
+  ],
+  "instead": ["legend-only-if-needed"]
+}

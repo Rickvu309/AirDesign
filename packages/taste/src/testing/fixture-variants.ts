@@ -1,4 +1,6 @@
 import { dataPipelinePoster } from "./data-pipeline-poster-sample.js"
+import { eventDrivenPoster } from "./event-driven-poster-sample.js"
+import { observabilityPoster } from "./observability-poster-sample.js"
 
 export type Sample = Readonly<Record<string, unknown>>
 
@@ -33,6 +35,8 @@ export const fixtureVariants: Readonly<Record<string, Readonly<Record<string, Sa
     },
   },
   "data-pipeline": { poster: dataPipelinePoster },
+  "event-driven": { poster: eventDrivenPoster },
+  "observability-pipeline": { poster: observabilityPoster },
   radar: {
     legend: {
       title: "North and South scored within four points on every measure",

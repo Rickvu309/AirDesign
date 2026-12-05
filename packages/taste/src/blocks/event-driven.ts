@@ -1,0 +1,187 @@
+import { BlockPropertyError, counts, filled, items } from "../block-props.js"
+import { defineBlock } from "./define-block.js"
+import { buildStageBlock, stageFormOf, stageSize, type StageBlock, type StageInput } from "./stage-block.js"
+import type { ZonePart } from "./zone-layout.js"
+import type { ZoneLink } from "./zone-links.js"
+
+const parts = [
+  {
+    name: "Checkout",
+    layer: "Publishers",
+    type: "",
+    technology: "Cloud Run",
+    does: "Takes orders",
+    icon: "gcp/cloud-run",
+  },
+  {
+    name: "Payments",
+    layer: "Publishers",
+    type: "",
+    technology: "Cloud Run",
+    does: "Charges cards",
+    icon: "gcp/cloud-run",
+  },
+  {
+    name: "orders",
+    layer: "Topic",
+    type: "Topic",
+    technology: "Pub/Sub",
+    does: "Order placed, Order paid",
+    icon: "gcp/pubsub",
+  },
+  {
+    name: "shipping-sub",
+    layer: "Subscriptions",
+    type: "Subscription",
+    technology: "",
+    does: "Keeps 7 days",
+    icon: "gcp/pubsub",
+  },
+  {
+    name: "email-sub",
+    layer: "Subscriptions",
+    type: "Subscription",
+    technology: "",
+    does: "Retries 5 times",
+    icon: "gcp/pubsub",
+  },
+  {
+    name: "Shipping",
+    layer: "Consumers",
+    type: "",
+    technology: "GKE",
+    does: "Books couriers",
+    icon: "gcp/gke",
+  },
+  {
+    name: "Email",
+    layer: "Consumers",
+    type: "",
+    technology: "Cloud Run",
+    does: "Sends receipts",
+    icon: "gcp/cloud-run",
+  },
+] satisfies readonly ZonePart[]
+
+const links = [
+  { from: "Checkout", to: "orders", says: "Order placed", over: "gRPC" },
+  { from: "Payments", to: "orders", says: "Order paid", over: "gRPC" },
+  { from: "orders", to: "shipping-sub", says: "Order events", over: "copy" },
+  { from: "orders", to: "email-sub", says: "Order events", over: "copy" },
+  { from: "shipping-sub", to: "Shipping", says: "Order events", over: "pull" },
+  { from: "email-sub", to: "Email", says: "Order events", over: "push" },
+] satisfies readonly ZoneLink[]
+
+const refuse = (field: string, note: string): never => {
+  throw new BlockPropertyError(field, `event-driven: ${note}`)
+}
+
+const elsewhere =
+  "For one queue with a competing worker pool, use queue-workers. For a generic hub with spokes, use hub-and-spoke"
+const topic = (part: ZonePart) => /\btopic\b/i.test(part.type)
+const subscription = (part: ZonePart) => /\bsubscription\b/i.test(part.type)
+
+function eventFlow(elements: readonly ZonePart[], flows: readonly ZoneLink[]) {
+  const named = new Map(elements.map((part) => [part.name.trim(), part]))
+  const into = (part: ZonePart) => flows.filter(({ to }) => to.trim() === part.name.trim())
+  const out = (part: ZonePart) => flows.filter(({ from }) => from.trim() === part.name.trim())
+  const topics = elements.filter(topic)
+  const subscriptions = elements.filter(subscription)
+  if (topics.length === 0 || subscriptions.length < 2)
+    refuse(
+      "elements",
+      `name each broker topic with type Topic and each subscription with type Subscription, two subscriptions or more. ${elsewhere}`,
+    )
+  for (const each of topics) {
+    const events = each.does.trim()
+    if (events === "" || events.toLowerCase() === each.name.trim().toLowerCase())
+      refuse(
+        "elements",
+        `list the event types ${each.name} carries in its does, apart from the topic name, such as "OrderPlaced, OrderCancelled"`,
+      )
+    if (into(each).length === 0) refuse("links", `link a publisher to ${each.name}`)
+  }
+  for (const each of subscriptions) {
+    const sources = into(each).filter(({ from }) => topic(named.get(from.trim()) ?? each))
+    if (sources.length !== 1 || into(each).length !== 1)
+      refuse("links", `link ${each.name} from the one topic it subscribes to`)
+    if (out(each).length === 0) refuse("links", `link ${each.name} to the consumer it delivers to`)
+  }
+  for (const { from, to } of flows) {
+    const source = named.get(from.trim())
+    const target = named.get(to.trim())
+    if (source !== undefined && target !== undefined && topic(source) && !subscription(target))
+      refuse("links", `give ${to} its own named subscription to ${from}`)
+  }
+  const fans = topics.some((each) => {
+    const consumers = new Set(
+      out(each).flatMap(({ to }) => {
+        const held = named.get(to.trim())
+        return held === undefined ? [] : out(held).map(({ to: next }) => next.trim())
+      }),
+    )
+    return consumers.size >= 2
+  })
+  if (!fans) refuse("links", `fan one topic out through two subscriptions to two independent consumers. ${elsewhere}`)
+}
+
+const slide = counts({ stages: 4, across: 2, elements: 8, links: 12 })
+const poster = counts({ stages: 5, across: 3, elements: 16, links: 24, zones: 5 })
+
+const spec: StageBlock = {
+  frame: "Event-driven system",
+  refuse,
+  slide,
+  poster,
+  splitBy: () => "To fit it, split it by event family or by target, repeating the topic and subscription names",
+  cardStyle: (part) => (topic(part) ? { tone: "light", emphasis: "emphasised" } : { tone: "quiet" }),
+  key: [
+    { part: "swatch", props: { mark: "group" }, words: "Stage" },
+    { part: "arrow", words: "Hand-off: events [delivery]" },
+  ],
+  posterKey: [
+    { part: "swatch", props: { mark: "group" }, words: "Stage" },
+    { part: "arrow", words: "Event hand-off, numbered as in Steps" },
+  ],
+  minimum: { w: "{sizing.eventDriven.minimum.w}", h: "{sizing.eventDriven.minimum.h}" },
+  sizes: (kit) => ({
+    gutterLimit: kit.number("{sizing.eventDriven.gutter}"),
+    inset: kit.number("{sizing.eventDriven.inset}"),
+    cardFloor: kit.number("{sizing.eventDriven.card}"),
+    rowGap: kit.number("{sizing.eventDriven.rowGap}"),
+  }),
+  icons: "{sizing.eventDriven.icons}",
+}
+
+const formOf = stageFormOf(slide)
+
+export const eventDriven = defineBlock({
+  name: "event-driven",
+  need: "explain",
+  family: "architecture-diagrams",
+  checkLines: true,
+  purpose: "Show event types on broker topics fanning out through named subscriptions.",
+  guidance:
+    "Use to show how a broker decouples publishers from independent consumers. Put the stages in hand-off order through elements.layer: publishers, topics, subscriptions, consumers. Set type to Topic for each broker topic and list the event types it carries in its does, apart from the topic name. Set type to Subscription for each subscription and give every independent consumer its own; workers that share one subscription are one consumer. Fan at least one topic out to two consumers. Use two words or more in says to name the events, and use over for how they are delivered. Links join neighbouring stages. Size auto turns a larger system, up to five stages and 16 parts, into a poster on a wide slide that numbers each link and lists its says in Steps. Split a larger one by event family. For one queue with a competing worker pool, use queue-workers; for a generic hub with spokes, use hub-and-spoke. Write the finding the fan-out explains in title.",
+  layout: "graph",
+  fitWidth: true,
+  formOf,
+  minimum: { w: "{sizing.eventDriven.minimum.w}", h: "{sizing.eventDriven.minimum.h}" },
+  props: {
+    size: stageSize,
+    title: filled("Order events fan out to separate subscriptions"),
+    elements: items(
+      ["name", "layer", "type", "technology", "does"],
+      parts,
+      { min: 4, max: poster.elements, deferMax: true },
+      ["icon", "lane"],
+    ),
+    links: items(["from", "to", "says", "over"], links, { min: 3, max: poster.links, deferMax: true }),
+  },
+  variants: [],
+  advice: "Shorten a link label or split the system by event family.",
+  build: (input, kit, _form, width) => {
+    eventFlow(input.elements, input.links)
+    return buildStageBlock(spec, input as StageInput, kit, width)
+  },
+})

@@ -1,0 +1,7 @@
+{
+  "id": "G4-DATA-PROM-RULES",
+  "title": "Prometheus, Alerting rules",
+  "url": "https://prometheus.io/docs/prometheus/latest/configuration/alerting_rules/",
+  "tier": 1,
+  "read": "full"
+}

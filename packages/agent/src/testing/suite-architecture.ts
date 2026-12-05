@@ -6,8 +6,10 @@ import { isMonoFont } from "../problem-words.js"
 import { bpmnProcess } from "./bpmn-scenario.js"
 import { classDiagram } from "./class-diagram-scenario.js"
 import { dataPipelineScenario } from "./data-pipeline-example.js"
+import { eventDrivenScenario } from "./event-driven-example.js"
 import { gitGraph } from "./git-graph-scenario.js"
 import { numberedRouteScenarios } from "./numbered-route-scenarios.js"
+import { observabilityScenario } from "./observability-example.js"
 import { cachePatternScenario, requestPathScenario } from "./request-cache-scenarios.js"
 import { type Attempt, type Reason, run } from "./score.js"
 import { stateMachineScenario } from "./state-machine-scenario.js"
@@ -439,6 +441,8 @@ export const architectureScenarios: readonly Scenario[] = [
   hybridConnectivityScenario,
   dataPipelineScenario,
   highAvailabilityScenario,
+  eventDrivenScenario,
+  observabilityScenario,
 ]
 
 export const architectureRows: readonly SuiteRow[] = [
