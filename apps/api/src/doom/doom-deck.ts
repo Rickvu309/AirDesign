@@ -59,7 +59,7 @@ const updateSql = `
 with updated as (
   update deck.doom
   set rev = $2, runs = coalesce($3::jsonb, runs), elements = $4, slides = $5, name = coalesce($6, name), edited = now()
-  where id = $1 and rev = $7 and ${editorSql("id", "$13")} and trashed is null
+  where id = $1 and rev = $7 and removals = $14 and ${editorSql("id", "$13")} and trashed is null
   returning id, rev
 ),
 logged as (
@@ -245,6 +245,7 @@ export async function editDoom(
         replaced,
         discarded,
         email,
+        stored.removals,
       ])
       if (wrote.rows.length > 0) return { ok: true, deck: parsed.deck, rev: landed.rev } as const
     } catch (error) {
