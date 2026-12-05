@@ -26,6 +26,7 @@ export const architecture = defineBlock({
   name: "architecture",
   need: "explain",
   family: "architecture-diagrams",
+  checkLines: true,
   purpose: "Show a system's running parts in layers and the calls between them.",
   guidance: `Give each part a type, a technology and its job. Without zones, label each link with what it does in two words or more (\`says\`) and how it travels (\`over\`). A link joins neighbouring layers in the direction of the call; draw a reply as its own link. Path lists in order the parts the title follows.\n\n${architectureZones}\n\n${architectureIcons}`,
   layout: "graph",

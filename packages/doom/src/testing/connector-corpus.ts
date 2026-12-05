@@ -53,7 +53,7 @@ type Link = {
   readonly along?: readonly [number, number]
 }
 
-export const linkName = ({ from, to, says }: Link) => `${from} to ${to}: ${says}`
+export const linkName = ({ from, to, says }: Link): string => `${from} to ${to}: ${says}`
 
 export function link(each: Link): TreeNode {
   const [startSite, endSite] = each.sites ?? ["r", "l"]

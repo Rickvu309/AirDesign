@@ -1,0 +1,220 @@
+import {
+  type Doom,
+  type End,
+  type Matrix,
+  type NodeId,
+  type Point,
+  type Resolved,
+  applyMatrix,
+  artMatrix,
+  identityMatrix,
+  invertMatrix,
+  parentOf,
+  propOf,
+  readNodeId,
+  routeSpots,
+} from "@airdesign/doom"
+
+import { fixedFacts } from "./fixed-facts.js"
+
+export type LineProblem =
+  | { readonly code: "line-behind-box"; readonly node: NodeId; readonly with: NodeId }
+  | { readonly code: "line-corner"; readonly node: NodeId; readonly with: NodeId }
+  | { readonly code: "line-crossing"; readonly node: NodeId; readonly with: NodeId; readonly count: number }
+  | { readonly code: "line-bends"; readonly node: NodeId; readonly count: number }
+
+type Segment = readonly [Point, Point]
+type Connector = {
+  readonly id: NodeId
+  readonly ends: readonly [End, End]
+  readonly points: readonly Point[]
+  readonly gapped: boolean
+  readonly elbow: boolean
+}
+type Box = { readonly id: NodeId; readonly w: number; readonly h: number; readonly local: Matrix }
+
+const allowedCrossings = { slide: 0 }
+const tolerance = fixedFacts.connectorTolerance
+const near = (a: number, b: number) => Math.abs(a - b) <= tolerance
+const same = (a: Point, b: Point) => near(a.x, b.x) && near(a.y, b.y)
+const vector = (from: Point, to: Point): Point => ({ x: to.x - from.x, y: to.y - from.y })
+const cross = (a: Point, b: Point) => a.x * b.y - a.y * b.x
+const segmentsOf = (points: readonly Point[]): readonly Segment[] =>
+  points.slice(1).map((to, index) => [points[index]!, to])
+
+function geometryOf(doom: Doom, layers: readonly Resolved[]) {
+  const boxes = new Map<NodeId, Box>()
+  const obstacles: Box[] = []
+  const lines: Connector[] = []
+  const walk = (nested: readonly Resolved[], parent: Matrix) => {
+    for (const layer of nested) {
+      const id = readNodeId(layer.id)
+      if (id === undefined || layer.opacity <= 0) continue
+      const { box, geometry } = layer
+      const frame = artMatrix(parent, { ...box, flipH: false, flipV: false })
+      const visibleStroke =
+        layer.stroke !== null && layer.stroke.weight > 0 && layer.strokes.some(({ opacity }) => opacity > 0)
+      if (geometry?.kind === "line" && visibleStroke) {
+        const source = propOf(doom.nodes.get(id), "geometry")
+        if (
+          source?.kind === "line" &&
+          ("node" in source.start || "node" in source.end || geometry.arrows.some((arrow) => arrow !== "none"))
+        ) {
+          const art = box.flipH || box.flipV ? artMatrix(parent, box) : frame
+          const points = routeSpots(geometry.points, geometry.route === "curve").map((point) => applyMatrix(art, point))
+          lines.push({
+            id,
+            ends: [source.start, source.end],
+            points: points.filter((point, index) => index === 0 || !same(point, points[index - 1]!)),
+            gapped: (source.gap ?? 0) > 0,
+            elbow: geometry.route === "elbow",
+          })
+        }
+      } else if ((geometry === null || geometry.kind === "rect") && box.w > 0 && box.h > 0 && !layer.mask) {
+        const rect = { id, w: box.w, h: box.h, local: invertMatrix(frame) }
+        boxes.set(id, rect)
+        if (visibleStroke || layer.fills.some(({ opacity }) => opacity > 0)) obstacles.push(rect)
+      }
+      if (layer.children.length === 0) continue
+      const origin = box.fit?.origin
+      const at = origin === undefined ? undefined : applyMatrix(frame, { x: -origin.x, y: -origin.y })
+      const [a, b, c, d] = frame
+      walk(layer.children, at === undefined ? frame : [a, b, c, d, at.x, at.y])
+    }
+  }
+  walk(layers, identityMatrix)
+  return { boxes, obstacles, lines }
+}
+
+function throughBox([from, to]: Segment, { local, w, h }: Box): boolean {
+  const a = applyMatrix(local, from)
+  const b = applyMatrix(local, to)
+  let enter = 0
+  let leave = 1
+  for (const [start, end, size] of [
+    [a.x, b.x, w],
+    [a.y, b.y, h],
+  ] as const) {
+    const span = end - start
+    if (near(span, 0)) {
+      if (start <= tolerance || start >= size - tolerance) return false
+      continue
+    }
+    const nearEdge = -start / span
+    const farEdge = (size - start) / span
+    enter = Math.max(enter, Math.min(nearEdge, farEdge))
+    leave = Math.min(leave, Math.max(nearEdge, farEdge))
+    if (enter >= leave) return false
+  }
+  return (leave - enter) * Math.hypot(b.x - a.x, b.y - a.y) > tolerance
+}
+
+function attached(doom: Doom, ends: readonly End[]): ReadonlySet<NodeId> {
+  const exempt = new Set<NodeId>()
+  for (const end of ends) {
+    if (!("node" in end)) continue
+    for (
+      let at: NodeId | undefined = end.node;
+      at !== undefined && !exempt.has(at);
+      at = parentOf(doom.nodes.get(at))?.id
+    )
+      exempt.add(at)
+  }
+  return exempt
+}
+
+function atCorner(point: Point, box: Box): boolean {
+  const { x, y } = applyMatrix(box.local, point)
+  return (near(x, 0) || near(x, box.w)) && (near(y, 0) || near(y, box.h))
+}
+
+function bendsOf(segments: readonly Segment[]): number {
+  let bends = 0
+  for (let index = 1; index < segments.length; index += 1) {
+    const a = vector(...segments[index - 1]!)
+    const b = vector(...segments[index]!)
+    if (!near(cross(a, b), 0) || a.x * b.x + a.y * b.y < 0) bends += 1
+  }
+  return bends
+}
+
+function raysAt(points: readonly Point[], index: number, share: number, at: Point): Segment | undefined {
+  const before = points[near(share, 0) ? index - 1 : index]
+  const after = points[near(share, 1) ? index + 2 : index + 1]
+  return before === undefined || after === undefined ? undefined : [vector(at, before), vector(at, after)]
+}
+
+function alternate(a: Segment, b: Segment): boolean {
+  const angle = ({ x, y }: Point) => Math.atan2(y, x)
+  const rays = [
+    ...a.map((point) => ({ angle: angle(point), line: 0 })),
+    ...b.map((point) => ({ angle: angle(point), line: 1 })),
+  ].sort((left, right) => left.angle - right.angle)
+  return rays.every((ray, index) => {
+    const next = rays[(index + 1) % rays.length]!
+    return (
+      ray.line !== next.line && !near(ray.angle, next.angle) && !near(Math.abs(ray.angle - next.angle), 2 * Math.PI)
+    )
+  })
+}
+
+type Route = { readonly points: readonly Point[]; readonly segments: readonly Segment[] }
+
+function crossingsOf(a: Route, b: Route): number {
+  const found: Point[] = []
+  for (const [i, [from, to]] of a.segments.entries()) {
+    const span = vector(from, to)
+    for (const [j, [start, end]] of b.segments.entries()) {
+      const other = vector(start, end)
+      const divisor = cross(span, other)
+      if (near(divisor, 0)) continue
+      const offset = vector(from, start)
+      const t = cross(offset, other) / divisor
+      const u = cross(offset, span) / divisor
+      if (t < -tolerance || t > 1 + tolerance || u < -tolerance || u > 1 + tolerance) continue
+      const at = { x: from.x + t * span.x, y: from.y + t * span.y }
+      if (found.some((prior) => same(prior, at))) continue
+      const along = raysAt(a.points, i, t, at)
+      const across = raysAt(b.points, j, u, at)
+      if (along !== undefined && across !== undefined && alternate(along, across)) found.push(at)
+    }
+  }
+  return found.length
+}
+
+export function lineProblems(
+  doom: Doom,
+  layers: readonly Resolved[],
+  form: keyof typeof allowedCrossings = "slide",
+): readonly LineProblem[] {
+  const { boxes, obstacles, lines } = geometryOf(doom, layers)
+  const problems: LineProblem[] = []
+  const crossings: Extract<LineProblem, { code: "line-crossing" }>[] = []
+  const routes = lines.map((line) => ({ ...line, segments: segmentsOf(line.points) }))
+  for (const [index, line] of routes.entries()) {
+    const { id: node, ends, points, segments } = line
+    if (segments.length === 0) continue
+    const exempt = attached(doom, ends)
+    for (const box of obstacles)
+      if (!exempt.has(box.id) && segments.some((segment) => throughBox(segment, box)))
+        problems.push({ code: "line-behind-box", node, with: box.id })
+    if (line.elbow) {
+      const count = bendsOf(segments)
+      if (count > 2) problems.push({ code: "line-bends", node, count })
+    }
+    for (const [index, end] of ends.entries()) {
+      if (!("node" in end)) continue
+      const box = boxes.get(end.node)
+      const point = index === 0 ? points[0]! : points.at(-1)!
+      if (box !== undefined && (atCorner(point, box) || (line.gapped && (end.along === 0 || end.along === 1))))
+        problems.push({ code: "line-corner", node, with: box.id })
+    }
+    for (const other of routes.slice(index + 1)) {
+      const count = crossingsOf(line, other)
+      if (count > 0) crossings.push({ code: "line-crossing", node, with: other.id, count })
+    }
+  }
+  const total = crossings.reduce((count, pair) => count + pair.count, 0)
+  if (total > allowedCrossings[form]) problems.push(...crossings)
+  return problems
+}

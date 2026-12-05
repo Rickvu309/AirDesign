@@ -1,5 +1,5 @@
 import * as doom from "@airdesign/doom"
-import { type IconProblem, variablesOf } from "@airdesign/taste"
+import { type IconProblem, type LineProblem, variablesOf } from "@airdesign/taste"
 
 type DroppedEdits = {
   readonly code: "block-edits-dropped"
@@ -7,7 +7,13 @@ type DroppedEdits = {
   readonly layers: readonly doom.NodeId[]
 }
 
-export type Finding = doom.LayoutProblem | doom.PictureProblem | doom.ThemeProblem | IconProblem | DroppedEdits
+export type Finding =
+  | doom.LayoutProblem
+  | doom.PictureProblem
+  | doom.ThemeProblem
+  | IconProblem
+  | LineProblem
+  | DroppedEdits
 export type Problem = Finding & { readonly note: string }
 
 function named(fold: doom.Doom, id: doom.NodeId): string {
@@ -50,6 +56,14 @@ export function problemNote(fold: doom.Doom, problem: Finding): string {
       return `Move ${named(fold, problem.with)} so it no longer crosses ${named(fold, node)}.`
     case "rule-crosses-text":
       return `${named(fold, node)}: the thin rule ${named(fold, problem.with)} runs through its words; use fewer words or a wider box so they clear the rule.`
+    case "line-behind-box":
+      return `${named(fold, node)} runs through ${named(fold, problem.with)}. Route the line around that box or move the box clear.`
+    case "line-crossing":
+      return `${named(fold, node)} crosses ${named(fold, problem.with)} ${problem.count === 1 ? "once" : `${String(problem.count)} times`}. Reroute one line or reorder the boxes so the lines clear each other.`
+    case "line-bends":
+      return `${named(fold, node)} bends ${String(problem.count)} times. Move the boxes or reroute the line so it bends at most twice.`
+    case "line-corner":
+      return `${named(fold, node)} joins ${named(fold, problem.with)} at a corner. Move the end along the side of the box.`
     case "low-contrast":
       return `${node}: its words reach ${String(problem.ratio)}:1 contrast with what lies behind them, under the ${String(problem.min)}:1 a room can read; set them in the theme colour farthest from that fill, or change the fill.`
     case "off-slide":

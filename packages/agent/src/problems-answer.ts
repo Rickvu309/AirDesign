@@ -1,5 +1,5 @@
 import * as doom from "@airdesign/doom"
-import { iconProblems, problemRules } from "@airdesign/taste"
+import { iconProblems, problemRules, slideLineProblems } from "@airdesign/taste"
 
 import { namedIds, shownProblems } from "./budget.js"
 import type { DeckId } from "@airdesign/catalog"
@@ -24,6 +24,10 @@ const layoutCodes: ReadonlySet<string> = new Set([
   "lone-word",
   "broken-word",
   "line-crosses-text",
+  "line-behind-box",
+  "line-crossing",
+  "line-bends",
+  "line-corner",
   "rule-crosses-text",
   "low-contrast",
 ])
@@ -99,7 +103,14 @@ export async function layoutOf(
     const boxes = new Map(slides.flatMap((slide) => [...doom.solveLayout(fold, slide, measure)]))
     const unread = doom.unmeasuredTexts(fold, slides, missing)
     const pictures = await pictureSizes(host, deck, fold, slides)
-    const laidOut = doom.layoutProblems(fold, slides, measure, problemRules, missing)
+    const laidOut = slides.flatMap((slide) => {
+      if (fold.nodes.get(slide)?.type !== "slide") return []
+      const layers = doom.resolveSlide(fold, slide, measure)
+      return [
+        ...doom.slideLayoutProblems(fold, slide, layers, measure, problemRules, missing),
+        ...slideLineProblems(fold, layers),
+      ]
+    })
     const pictured = doom.pictureProblems(fold, slides, measure, pictures, problemRules)
     return {
       problems: [...worded(fold, [...laidOut, ...pictured]), ...offStyle],
