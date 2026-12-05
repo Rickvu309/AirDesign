@@ -1,5 +1,5 @@
 import { BlockPropertyError, filled, focusIn, type Emphasis, type Item, items, text, keysOf } from "../block-props.js"
-import type { LayoutFrame } from "../block-tree.js"
+import { type LayoutFrame, columnFrame, originBox, rowFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
 
@@ -9,7 +9,6 @@ type Topic = Item<"topic", (typeof slots)[number]>
 const unconfirmed = "To be confirmed"
 const betweenSlots = " · "
 const grouping = "Group the topics into three to five sections and list the sub-topics on each section divider."
-const flat = { t: 0, r: 0, b: 0, l: 0 }
 const topicLine = filled("")
 const detailText = text("")
 
@@ -38,31 +37,15 @@ function agendaItem(
   if (!topicLine.accepts(topic)) throw new BlockPropertyError("topic", `agenda-item: topic must be ${topicLine.type}`)
   if (!detailText.accepts(detail))
     throw new BlockPropertyError("detail", `agenda-item: detail must be ${detailText.type}`)
-  return {
-    type: "frame",
-    name,
-    props: {
-      sizing: { w: "fill", h: "hug" },
-      layout: { mode: "row", gap: "{part.agenda-item.gap}", padding: flat, align: "top-left" },
-    },
-    children: [
-      kit.part("marker-number", { name: "Number", number, emphasis }),
-      {
-        type: "frame",
-        name: "Words",
-        props: {
-          sizing: { w: "fill", h: "hug" },
-          layout: { mode: "column", gap: 0, padding: flat, align: "top-left" },
-        },
-        children: [
-          kit.part("label", { name: "Topic", text: topic, emphasis }),
-          ...(detail.trim() === ""
-            ? []
-            : [kit.part("label", { name: "Detail", text: detail, size: "caption", emphasis: "muted" })]),
-        ],
-      },
-    ],
-  }
+  return rowFrame(name, { sizing: { w: "fill", h: "hug" }, gap: "{part.agenda-item.gap}" }, [
+    kit.part("marker-number", { name: "Number", number, emphasis }),
+    columnFrame("Words", { sizing: { w: "fill", h: "hug" } }, [
+      kit.part("label", { name: "Topic", text: topic, emphasis }),
+      ...(detail.trim() === ""
+        ? []
+        : [kit.part("label", { name: "Detail", text: detail, size: "caption", emphasis: "muted" })]),
+    ]),
+  ])
 }
 
 export const agenda = defineBlock({
@@ -97,15 +80,10 @@ export const agenda = defineBlock({
     )
     const meeting = isMeeting(topics)
     const keys = keysOf(topics.map(({ topic }) => topic))
-    return {
-      type: "frame",
-      name: "Agenda",
-      props: {
-        box: { x: 0, y: 0, w: "{layout.region.body.w}", h: 0, rotation: 0, flipH: false, flipV: false },
-        sizing: { w: "fixed", h: "hug" },
-        layout: { mode: "column", gap: "{gap.group}", padding: { t: 0, r: 0, b: 0, l: 0 }, align: "top-left" },
-      },
-      children: topics.map((item, at) =>
+    return columnFrame(
+      "Agenda",
+      { box: originBox("{layout.region.body.w}", 0), sizing: { w: "fixed", h: "hug" }, gap: "{gap.group}" },
+      topics.map((item, at) =>
         agendaItem(kit, {
           name: `Item: ${keys[at]!}`,
           number: at + 1,
@@ -114,6 +92,6 @@ export const agenda = defineBlock({
           emphasis: lit === "" ? "default" : item.topic === lit ? "emphasised" : "muted",
         }),
       ),
-    }
+    )
   },
 })

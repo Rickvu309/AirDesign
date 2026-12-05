@@ -25,6 +25,17 @@ const drawingCode = (value: unknown) => typeof value === "function" || definitio
 
 type Source = ReturnType<typeof sourcesIn>[number]
 
+const layoutBuilders: ReadonlySet<string> = new Set([
+  "checkLayout",
+  "drawBlock",
+  "columnFrame",
+  "rowFrame",
+  "gridFrame",
+  "plotFrame",
+  "noPadding",
+  "originBox",
+])
+
 function parseSource({ file, source }: Source): Program {
   const { program, errors } = parseSync(file, source)
   if (errors.length > 0) throw new Error(`${file}: ${errors.map(({ message }) => message).join("\n")}`)
@@ -103,7 +114,7 @@ async function blockDrawingOffenders({ file, source }: Source) {
   }).visit(program)
   return reached.concat(
     await importedOffenders(program, file, (target, name, value) => {
-      if (target === "block-tree.js") return name !== "checkLayout" && name !== "drawBlock"
+      if (target === "block-tree.js") return !layoutBuilders.has(name)
       if (
         local.length > 0 &&
         ((target === "parts/text-layer.js" && ["textLayer", "textBeside"].includes(name)) ||
