@@ -40,6 +40,9 @@ async function fourSlides(): Promise<string> {
   const deck = await stack.deckOf(owner)
   const landed = await stack.edit(owner, deck, [
     { node: startIds.slide, prop: "notes", value: words("Only the presenter reads this") },
+    { node: "b:1", prop: "type", value: "frame" },
+    { node: "b:1", prop: "parent", value: { id: startIds.slide, at: keys[1] } },
+    { node: "b:1", prop: "origin", value: { block: "kpi", props: { value: "$47.3M ACQUISITION PRICE" } } },
     { node: "h:1", prop: "type", value: "shape" },
     { node: "h:1", prop: "parent", value: { id: startIds.slide, at: orderKeyBetween(null, null) } },
     { node: "h:1", prop: "hidden", value: true },
@@ -83,6 +86,8 @@ describe("a present link", () => {
     for (const gone of ["h:1", "k:1", "k:2"]) expect(nodes).not.toContain(gone)
     expect(shown.text).not.toContain("Only the presenter reads this")
     expect(shown.text).not.toContain('"notes"')
+    expect(shown.text).not.toContain("$47.3M ACQUISITION PRICE")
+    expect(shown.text).not.toContain('"origin"')
     expect(answer.fold).toMatchObject({ revs: {}, onces: {}, runs: {} })
   })
 
@@ -114,12 +119,22 @@ describe("a present link", () => {
     expect(await link("nosuchdeck", true)).toEqual({ ok: false, refusal: "deck" })
   })
 
-  it("serves only its own deck's pictures, unlisted", async () => {
-    const deck = await stack.deckOf(owner)
+  it("serves only the pictures its shown slides paint, unlisted", async () => {
+    const deck = await fourSlides()
     const sha = await stack.upload(owner, deck, square(3))
+    const hiddenSha = await stack.upload(owner, deck, square(4))
+    const unplacedSha = await stack.upload(owner, deck, square(6))
+    const fill = (asset: string) => [{ kind: "image", asset, fit: "fill" }]
+    const placed = await stack.edit(owner, deck, [
+      { node: "b:1", prop: "fills", value: fill(sha) },
+      { node: "h:1", prop: "fills", value: fill(hiddenSha) },
+    ] as never)
+    expect(placed.ok).toBe(true)
     const other = await stack.deckOf(owner)
     const otherSha = await stack.upload(owner, other, square(5))
     const token = await tokenOf(deck)
+    expect((await picture(token, hiddenSha)).status).toBe(404)
+    expect((await picture(token, unplacedSha)).status).toBe(404)
     const own = await picture(token, sha)
     expect(own.status).toBe(200)
     expect(own.headers["content-type"]).toBe("image/svg+xml")

@@ -50,8 +50,8 @@ export function usePresentLink(deck: string | null) {
   const asked = useRef<string | null>(null)
   useEffect(() => () => window.clearTimeout(timer.current), [])
 
-  const load = () => {
-    if (deck === null || asked.current === deck) return
+  const load = (again = false) => {
+    if (deck === null || (asked.current === deck && !again)) return
     asked.current = deck
     void peopleOf(deck).then((found) => {
       if (found === undefined) asked.current = null
@@ -61,8 +61,7 @@ export function usePresentLink(deck: string | null) {
 
   const copy = () => {
     if (deck === null) return
-    const known = state?.token ?? null
-    const minted = known === null ? turned(deck, true) : Promise.resolve(known)
+    const minted = turned(deck, true)
     writeLater(minted.then((token) => (typeof token === "string" ? presentUrl(token) : undefined)))
     void minted.then((token) => {
       if (typeof token !== "string") {

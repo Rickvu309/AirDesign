@@ -47,13 +47,13 @@ export function PresentSplit({
   return (
     <span className="flex items-center" data-present-split>
       <PresentButton {...(ref === undefined ? {} : { ref })} className="rounded-r-none" onClick={() => start(at)} />
-      <DropdownMenu modal={false} onOpenChange={(open) => open && link.load()}>
+      <DropdownMenu modal={false} onOpenChange={(open) => open && link.load(true)}>
         <DropdownMenuTrigger
           variant="split-end"
           aria-label={presentCopy.options}
           data-present-options
-          onPointerEnter={link.load}
-          onFocus={link.load}
+          onPointerEnter={() => link.load()}
+          onFocus={() => link.load()}
         >
           <EditorIcon name="chev" size={12} tone="faint" />
         </DropdownMenuTrigger>

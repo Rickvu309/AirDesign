@@ -19,6 +19,11 @@ for (const name of ["window", "document", "HTMLElement", "Element", "Node", "Mut
 for (const name of ["getComputedStyle", "requestAnimationFrame", "cancelAnimationFrame"])
   vi.stubGlobal(name, Reflect.get(window, name).bind(window))
 vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true)
+const written: string[] = []
+Object.defineProperty(window.navigator, "clipboard", {
+  value: { writeText: async (text: string) => void written.push(text) },
+})
+vi.stubGlobal("navigator", window.navigator)
 vi.stubGlobal("fetch", async (path: string, init: { body: string }) => {
   asked.push({ path, body: JSON.parse(init.body) as Record<string, unknown> })
   return { status: 200, json: async () => answers[path] }
@@ -91,6 +96,35 @@ it("copies by minting the link, says Copied in place, then offers to turn it off
     await act(async () => shown.item(presentCopy.linkOff).click())
     await act(async () => await new Promise((done) => setTimeout(done, 0)))
     expect(asked.at(-1)).toEqual({ path: presentRoutes.link.path, body: { deck: "deck-1", on: false } })
+  } finally {
+    await shown.close()
+  }
+})
+
+it("copies the link the server holds now, not the one it had when the menu first opened", async () => {
+  const shown = await opened("owner", token)
+  try {
+    const fresh = "C".repeat(22)
+    answers[presentRoutes.link.path] = { ok: true, deck: "deck-1", token: fresh }
+    await act(async () => shown.item(presentCopy.copyLink).click())
+    await act(async () => await new Promise((done) => setTimeout(done, 0)))
+    expect(asked.at(-1)).toEqual({ path: presentRoutes.link.path, body: { deck: "deck-1", on: true } })
+    expect(written.at(-1)).toBe(`https://studio.example/p/${fresh}`)
+  } finally {
+    await shown.close()
+  }
+})
+
+it("reads the link state again each time the menu opens", async () => {
+  const shown = await opened("owner", token)
+  try {
+    expect(shown.items()).toContain(presentCopy.linkOff)
+    await act(async () => window.document.dispatchEvent(new window.KeyboardEvent("keydown", { key: "Escape" })))
+    answers[shareRoutes.people.path] = people("owner", null)
+    await act(async () => (shown.host.querySelector("[data-present-options]") as HTMLElement).click())
+    await act(async () => await new Promise((done) => setTimeout(done, 0)))
+    expect(asked.filter((each) => each.path === shareRoutes.people.path)).toHaveLength(2)
+    expect(shown.items()).not.toContain(presentCopy.linkOff)
   } finally {
     await shown.close()
   }
