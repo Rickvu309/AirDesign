@@ -1,0 +1,121 @@
+{
+  "name": "mlops-lifecycle",
+  "kind": "block",
+  "exhibits": ["architecture-diagram", "technical-figure"],
+  "layout": "graph",
+  "job": "Use mlops-lifecycle to follow a dataset and model by version through training, a named registry and production serving, with a production signal that triggers retraining. Use ci-cd-pipeline for a one-way build and release, and cycle for a loop of stages without system parts.",
+  "references": [
+    {
+      "title": "Google Cloud Architecture Center, Figure 3, ML pipeline automation for continuous training",
+      "url": "https://docs.cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning",
+      "asset": "https://docs.cloud.google.com/static/architecture/images/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning-3-ml-automation-ct.svg",
+      "what was measured": "Artwork fitted proportionally to 1558 × 1080 px within 1920 × 1080. Element-name ink height 14 px (Model training, first line, y=228–241). Clear gap 29 px (Data preparation right x≈570 to Model training left x≈599). Zone padding 30 px (Orchestrated experiment left x≈268 to Data validation left x≈298). Model registry and performance monitoring appear on the automated path, with a feedback trigger."
+    },
+    {
+      "title": "Google Cloud Architecture Center, Figure 4, CI/CD and automated ML pipeline",
+      "url": "https://docs.cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning",
+      "asset": "https://docs.cloud.google.com/static/architecture/images/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning-4-ml-automation-ci-cd.svg",
+      "what was measured": "Artwork fitted proportionally to 1701 × 1080 px within 1920 × 1080. Element-name ink height 18 px (Model serving, second line, y=643–660). Clear gap 32 px (Data extraction right x≈493 to Data validation left x≈525). Zone padding 33 px (Automated pipeline left x≈319 to Data extraction left x≈352). The automated training and monitoring cycle sits below a separate development and release path."
+    },
+    {
+      "title": "Azure Architecture Center, MLOps v2 classical machine learning architecture",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/machine-learning-operations-v2",
+      "asset": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/_images/classical-ml-architecture.png",
+      "what was measured": "Artwork fitted proportionally to 1620 × 1080 px within 1920 × 1080. Element-name ink height 9 px (Train, y=359–367). Clear gap 14 px (Model box right x≈507 to Train box left x≈521). Zone padding 11 px (Model development zone left x≈153 to Tabular data left x≈164). The stages call out registry, production, monitoring and automated retraining."
+    }
+  ],
+  "rules": [
+    {
+      "id": "mlops-lifecycle-model-path",
+      "rule": "Can the reader follow training through model registration to the production prediction endpoint?",
+      "source": {
+        "id": "G4-AI-AZ-MLOPS",
+        "section": "Workflow for the classical machine learning architecture / Model development (\"registers a model for production use\"), Machine Learning registries and Production deployment (\"a managed batch endpoint … or either a managed online endpoint\")"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "mlops-lifecycle-version-lineage",
+      "rule": "Are a dataset version at training and the corresponding model version at registry and serving shown so the reader can trace one release?",
+      "source": {
+        "id": "G4-AI-AZ-DATA-VERSIONS",
+        "section": "Data assets help with Versioning, Reproducibility (\"Once you create a data asset version, it is immutable\") and Lineage (\"you can view which jobs or pipelines consume the data\"). Google MLOps / Metadata management covers model-version pointers. Printing the IDs along the path is the A1 convention."
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "mlops-lifecycle-registry-location",
+      "rule": "Can the reader identify the actual registry or workspace where the trained model is registered before serving?",
+      "source": {
+        "id": "G4-AI-AZ-MLOPS",
+        "section": "Workflow for the classical machine learning architecture / Machine Learning registries (\"they register the model in the Machine Learning workspace registry\")"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "mlops-lifecycle-retrain-signal",
+      "rule": "Can the reader follow a named production-monitoring signal through the retraining trigger and back to training?",
+      "source": {
+        "id": "G4-AI-GCP-MLOPS",
+        "section": "ML pipeline triggers (\"On model performance degradation\"; \"On significant changes in the data distributions\"). Azure MLOps v2, Data and model monitoring: events and actions, agrees (\"a trigger might retrain a model\")."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "mlops-lifecycle-focus",
+      "rule": "Does the main path stay at dataset, training, registry, serving and monitoring level, with infrastructure or pipeline build internals kept out of the lifecycle path?",
+      "source": {
+        "id": "FIELD-azure-well-architected-architecture-design-diagrams",
+        "section": "Diagramming practices / Layer, don’t overload"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "mlops-lifecycle-notation-key",
+      "rule": "Does the key explain every line style, border and mark the diagram uses, and repeat nothing already labelled in place? An icon inside a card that names its service is labelled by that card.",
+      "source": {
+        "id": "C4C",
+        "section": "General / Key, Elements / Meaning of shapes, colours and borders, Relationships / Meaning of arrowheads and line styles"
+      },
+      "basis": "standard"
+    }
+  ],
+  "range": [
+    {
+      "case": "Smallest box, 1160 × 650 px (estimate)",
+      "expected": "Estimate for the loop in two phase zones: a development row (dataset, training, registry) above a production row (endpoint, monitor), with the retraining link running up from the monitor to training. Three 248 px columns with two 160 px gutters hold \"registers v8\" (133 px at 24 px), inside 24 px zone insets and 48 px of margin: 1160 px. At 28 px semibold, \"Training pipeline\" (225 px) wraps in the 216 px text area, and \"Forecast model v8\" is 207 px at 24 px as a version line. The development zone is 40 + 24 + 130 + 24 = 218 px, a 104 px gap holds the \"deploys v8\" and \"drift > 0.2\" labels, and the production zone is 184 px. With a 24 px gap, a 64 px key and 48 px of margin that is 642 px. Refuse a smaller box and give the minimum."
+    },
+    {
+      "case": "Two model versions",
+      "expected": "Show the version currently served and the candidate in the registry, with the dataset versions attached to their training runs. Use names or markers to make the two release states clear."
+    },
+    {
+      "case": "Most parts on a slide",
+      "expected": "Up to 8 parts on 16:9 (estimate): two phase rows of up to four 248 px columns with 160 px gutters (1520 px), and one retraining route in focus. A phase row holds one row of cards: 218 + 104 + 184 + 88 = 594 px of the 680 px body."
+    },
+    {
+      "case": "Long version IDs, registry locations or signal names",
+      "expected": "Show a stable short ID in the part or edge and expand it in the key. Keep two releases and their training inputs distinguishable."
+    },
+    {
+      "case": "Missing version, registry or retraining signal",
+      "expected": "Ask for the missing dataset or model version, registry location, or monitored condition that triggers training. Use ci-cd-pipeline for a one-way build and release, or cycle for stages without system parts."
+    },
+    {
+      "case": "Beyond the range",
+      "expected": "Split by model family or retraining trigger, and repeat the dataset and model version identities across views."
+    }
+  ],
+  "measures": [
+    {
+      "id": "mlops-lifecycle-zone-padding",
+      "what": "Inset from a sampled zone boundary to a child",
+      "how": "At the fitted size, measure perpendicularly from the sampled zone edge to its named child’s facing outline or footprint. Unframed figures contribute no sample.",
+      "min": 11,
+      "max": 33,
+      "unit": "px",
+      "basis": "Observed min–max of the pixel-rounded samples in 3 published figures. These bounds describe reference artwork at the fitted size. Our phase zones use 24 px insets, inside the range."
+    }
+  ],
+  "instead": ["legend-only-if-needed"]
+}

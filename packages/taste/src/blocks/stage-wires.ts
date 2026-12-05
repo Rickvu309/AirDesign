@@ -71,14 +71,22 @@ export function spread({
   return { cardWidth: Math.floor(card * lower), gaps: gutters.map((gap) => Math.floor(gapAt(gap, lower))) }
 }
 
+export const level = (from: Cell, to: Cell) =>
+  to.stage === from.stage - 1 && to.row === from.row && to.slot === from.slot
+
 export function forwardWires(links: readonly Link[], y: (cell: Cell) => number): readonly Wire[] {
-  const port = (link: Link, side: "from" | "to", other: "from" | "to") => {
-    const sharing = links.filter((each) => each[side] === link[side]).sort((a, b) => y(a[other]) - y(b[other]))
+  const sides = (link: Link) => (link.from.stage > link.to.stage ? [link.to, link.from] : [link.from, link.to])
+  const port = (link: Link, side: 0 | 1) => {
+    const other = side === 0 ? 1 : 0
+    const sharing = links
+      .filter((each) => sides(each)[side] === sides(link)[side])
+      .sort((a, b) => y(sides(a)[other]!) - y(sides(b)[other]!))
     return sharing.length === 1 ? undefined : (sharing.indexOf(link) + 1 / 2) / sharing.length
   }
   return links.map((link) => {
-    const start = port(link, "from", "to")
-    const end = port(link, "to", "from")
+    const back = link.from.stage > link.to.stage
+    const start = port(link, back ? 1 : 0)
+    const end = port(link, back ? 0 : 1)
     const straight = y(link.from) === y(link.to)
     return {
       ...link,
@@ -135,11 +143,12 @@ export function drawWire(
   labelAt: number,
   kit: Kit,
 ) {
+  const across = wire.from.stage > wire.to.stage ? "left" : "right"
   const arrow = kit.part("arrow", {
     name: wire.name,
     from: keyFor(wire.from.part.name),
     to: keyFor(wire.to.part.name),
-    direction: channels[0]?.axis === "y" ? "down-down" : "right",
+    direction: channels[0]?.axis === "y" ? "down-down" : across,
     label,
   })
   return laneArrow(arrow, channels, { from: wire.start, to: wire.end, labelAt })

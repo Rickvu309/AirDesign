@@ -139,7 +139,8 @@ export function stepsPanel(
     h: room,
     columns = 1,
     heading = width,
-  }: Rect & { readonly columns?: number; readonly heading?: number },
+    firstLine = false,
+  }: Rect & { readonly columns?: number; readonly heading?: number; readonly firstLine?: boolean },
   kit: Kit,
   refuse: Refuse,
   sizes: PosterSizes,
@@ -148,6 +149,7 @@ export function stepsPanel(
   const columnWidth = (width - (columns - 1) * gap) / columns
   const perColumn = Math.ceil(steps.length / columns)
   const ends: number[] = []
+  const lift = (badgeSide - kit.labelSize("1", "caption").h) / 2
   let y = stepGutter
   const rows = steps.flatMap((step, index): readonly Child[] => {
     const column = Math.floor(index / perColumn)
@@ -163,7 +165,14 @@ export function stepsPanel(
     y += Math.max(badgeSide, h) + stepGap
     return [
       badge(`Step ${String(index + 1)}`, index + 1, { x: left, y: at, w: badgeSide, h: badgeSide }, badgeColors),
-      posterText(`Step ${String(index + 1)} description`, words, { x: left + stepGutter, y: at, w, h }),
+      firstLine
+        ? posterText(
+            `Step ${String(index + 1)} description`,
+            words,
+            { x: left + stepGutter, y: at + lift, w, h },
+            { top: true },
+          )
+        : posterText(`Step ${String(index + 1)} description`, words, { x: left + stepGutter, y: at, w, h }),
     ]
   })
   const height = Math.max(y, ...ends)

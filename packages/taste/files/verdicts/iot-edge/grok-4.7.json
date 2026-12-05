@@ -1,0 +1,464 @@
+{
+  "block": "iot-edge",
+  "definition": "sha256:217936cb4b839d27376493bc6b252aa2e754a5c31021022f0283b4442fd7cadf",
+  "checklist": "sha256:be536982cea0689df677df8f92eafdcba8a3e3a53ca51e69ef2c129ab0a4e62e",
+  "judge": {
+    "vendor": "xai",
+    "model": "grok-4.7"
+  },
+  "date": "2026-12-06",
+  "images": {
+    "clinical": "sha256:2e7771e1c97c834d96127ce08660afe804f4053ccc080903841e9174514cdbd1",
+    "consulting": "sha256:534af5d7ca3698943bcfbf711a26a9f82e10a1790367d900be5dd354e3377357",
+    "editorial": "sha256:45c9baed767bd417b039cf927ba6ceb645105de1eaab9905ed38b817f4847c5c",
+    "midnight": "sha256:904bcc4c0d3358deb95ffd2ed00f27985033565cc44fe5051f722888d6c05db9",
+    "neutral": "sha256:99ec07eb0fdd5be3bd9f65be7a284e85a1bead9fad4d200ec883a9b00a26c10c",
+    "technical": "sha256:0286e922f9cd7f606a3f93daf95ab16b8db9e50fb2f9fcb27b3d190d87d0203c"
+  },
+  "answers": {
+    "clinical": {
+      "iot-edge-device-fan-in": {
+        "answer": "yes",
+        "evidence": "Vibration sensors on 12 pumps and temperature sensors on 8 motors each send an arrow into the one Line 3 gateway card."
+      },
+      "iot-edge-edge-cloud-zones": {
+        "answer": "yes",
+        "evidence": "Dashed stages read Devices, Plant edge, and AWS Cloud from left to right, with the gateway inside Plant edge and AWS IoT Core inside AWS Cloud."
+      },
+      "iot-edge-buffer-location": {
+        "answer": "yes",
+        "evidence": "The Line 3 gateway card, still left of the MQTT arrow, reads Buffers 24 hours of readings."
+      },
+      "iot-edge-link-protocol-roles": {
+        "answer": "yes",
+        "evidence": "Both device arrows are tagged Modbus, and the arrow leaving the gateway is tagged Reading batches MQTT, under the subtitle that names the uplink MQTT."
+      },
+      "iot-edge-focus": {
+        "answer": "yes",
+        "evidence": "The title is the 24-hour buffer before AWS IoT Core, and the drawn path is vibration and temperature readings into that buffer, then reading batches onward."
+      },
+      "iot-edge-notation-key": {
+        "answer": "yes",
+        "evidence": "The open key shows a heavy-outline swatch, a part chip, a dashed stage, and an arrow glossed as what moves and how; a cloud glyph sits inside the named AWS IoT Core card, and gateway type measures 7.37:1."
+      },
+      "iot-edge-step-order": {
+        "answer": "n/a",
+        "evidence": "Numbered steps do not appear. A straight Modbus arrow leaves the vibration card for 12 pumps, enters Line 3 gateway where the lines measure 7.37:1, and a cloud glyph sits above Routes to Timestream."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Cards read Vibration sensors, Temperature sensors, Line 3 gateway, and AWS IoT Core, and the frames read Devices, Plant edge, and AWS Cloud."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Title ink measures 14.06:1 on the field, device-card type 13.11:1 on the pale card fill, and the three gateway lines 7.37:1 on the gateway fill."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Vibration readings Modbus sits on the arrow out of the vibration card, and Buffers 24 hours of readings sits inside the Line 3 gateway card."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The title says Line 3 gateway buffers 24 hours before AWS IoT Core, and the card uses Line 3 gateway, Buffers 24 hours of readings, and AWS IoT Core."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Horizontal bars are not drawn. Two device cards, vibration on 12 pumps and temperature on 8 motors, sit in the Devices frame beside Line 3 gateway, whose type measures 7.37:1."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The subtitle spells MQTT as a lightweight publish-and-subscribe protocol, and the link tags reuse that MQTT next to the protocol name Modbus."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The stage name Devices and the Modbus tags measure 6.21:1, and the gateway lines including Buffers 24 hours of readings measure 7.37:1 on the gateway fill."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No separate stack is drawn. The key is one row of a heavy-outline swatch, a part chip, a dashed stage, and an arrow, under a gateway whose type measures 7.37:1."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Edge gateway, Part, Stage, and the link arrow sit in an open row on the field, with the swatches touching the page rather than a framed legend panel."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "The stage sample is a dashed rectangle, the link sample is an arrow, and the gateway sample is a thick outline, so the match is by shape; stage type measures 6.21:1."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Key words Edge gateway, Part, Stage, and Link use the title ink at 14.04:1 on the field."
+      }
+    },
+    "consulting": {
+      "iot-edge-device-fan-in": {
+        "answer": "yes",
+        "evidence": "The pump vibration card and the motor temperature card both arrow into the single Line 3 gateway, whose top edge sits lower than on the other wide sheets."
+      },
+      "iot-edge-edge-cloud-zones": {
+        "answer": "yes",
+        "evidence": "Devices, Plant edge, and AWS Cloud stay in that left-to-right order, the buffer card inside Plant edge and the ingestion card inside AWS Cloud."
+      },
+      "iot-edge-buffer-location": {
+        "answer": "yes",
+        "evidence": "Buffers 24 hours of readings is printed in the Line 3 gateway card, upstream of the Reading batches MQTT arrow."
+      },
+      "iot-edge-link-protocol-roles": {
+        "answer": "yes",
+        "evidence": "Device links read Vibration readings Modbus and Temperature readings Modbus, while the gateway-to-cloud link reads Reading batches MQTT."
+      },
+      "iot-edge-focus": {
+        "answer": "yes",
+        "evidence": "The path that the title names is the readings into the 24-hour buffer and onward to AWS IoT Core, with the Timestream route named on that ingestion card."
+      },
+      "iot-edge-notation-key": {
+        "answer": "yes",
+        "evidence": "The key row explains the heavy outline, the part fill, the dashed stage, and the arrow for what moves and how; the ingestion card is words only, AWS IoT Core, Ingestion, Routes to Timestream, and gateway type measures 9.25:1."
+      },
+      "iot-edge-step-order": {
+        "answer": "n/a",
+        "evidence": "Numbered steps do not appear. Temperature readings Modbus elbow into the lower side of Line 3 gateway, gateway type measures 9.25:1, and the ingestion card is words only."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Every card carries Vibration sensors, Temperature sensors, Line 3 gateway, or AWS IoT Core, and each dashed frame is captioned Devices, Plant edge, or AWS Cloud."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "The title measures 16.93:1, the device cards 15.79:1 on their fill, and Line 3 gateway lines 9.25:1 on the gateway fill."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Reading batches MQTT is placed on the shaft that leaves Line 3 gateway and points at AWS IoT Core."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Title and card share Line 3 gateway, 24 hours, and AWS IoT Core, and the subtitle and the outbound arrow both say MQTT."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Horizontal bars are not drawn. The lower-set flow is two sensor cards, a Line 3 gateway at 9.25:1, and a words-only AWS IoT Core card."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "MQTT is expanded in the subtitle as a lightweight publish-and-subscribe protocol before the outbound tag repeats MQTT."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Stage captions measure 5.68:1 and the gateway lines, including the Greengrass role and the 24-hour buffer, measure 9.25:1."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No separate stack is drawn. One key row holds the heavy-outline swatch, part chip, dashed stage, and arrow, beneath a gateway at 9.25:1."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The key samples and their captions sit loose along the bottom, on the same open field as the title."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "A dashed box marks Stage, an arrow marks the link, and a thick border marks the gateway, which is shape rather than hue alone; stage captions measure 5.68:1."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Legend captions use the title ink at 16.93:1 against the field."
+      }
+    },
+    "editorial": {
+      "iot-edge-device-fan-in": {
+        "answer": "yes",
+        "evidence": "Arrows from Vibration sensors on 12 pumps and Temperature sensors on 8 motors meet at Line 3 gateway."
+      },
+      "iot-edge-edge-cloud-zones": {
+        "answer": "yes",
+        "evidence": "The paper page holds Devices, then Plant edge, then AWS Cloud, and the heavy-outline gateway stays inside the Plant edge frame."
+      },
+      "iot-edge-buffer-location": {
+        "answer": "yes",
+        "evidence": "Buffers 24 hours of readings is the third line of the Line 3 gateway card, before Reading batches MQTT leaves for AWS IoT Core."
+      },
+      "iot-edge-link-protocol-roles": {
+        "answer": "yes",
+        "evidence": "Inbound tags say Modbus on both sensor arrows, and the only outbound tag says MQTT on Reading batches."
+      },
+      "iot-edge-focus": {
+        "answer": "yes",
+        "evidence": "The sheet follows the titled readings path: sensors, 24-hour buffer, then AWS IoT Core routing to Timestream."
+      },
+      "iot-edge-notation-key": {
+        "answer": "yes",
+        "evidence": "On the paper page the key defines the heavy outline, the part chip, the dashed stage, and the arrow notation; the ingestion card has type only, and gateway lines measure 8.65:1."
+      },
+      "iot-edge-step-order": {
+        "answer": "n/a",
+        "evidence": "Numbered steps do not appear. On the paper page the Modbus temperature elbow rises into Line 3 gateway, whose lines measure 8.65:1, then MQTT batches continue right."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Named cards are Vibration sensors, Temperature sensors, Line 3 gateway, and AWS IoT Core inside named frames Devices, Plant edge, and AWS Cloud."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Title type measures 15.86:1, sensor-card type 13.70:1, and the gateway lines 8.65:1 on the gateway fill."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Temperature readings Modbus labels the elbow that leaves the lower sensor card and enters the gateway."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The title's Line 3 gateway, 24 hours, and AWS IoT Core are the same words used on the gateway card and the ingestion card."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Horizontal bars are not drawn. The paper page shows sensor cards for 12 pumps and 8 motors feeding a gateway whose lines measure 8.65:1."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The subtitle establishes MQTT as a lightweight publish-and-subscribe protocol, matching the MQTT tag on the outbound arrow."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Stage captions on the paper page measure 6.15:1, and the buffer line inside the gateway measures 8.65:1."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No separate stack is drawn. The paper-page key is a single row of outline, part, dashed stage, and arrow, with gateway type at 8.65:1."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The key rests on the open paper page under the frames, samples in a row rather than inside a legend rectangle."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Stage is shown as a dashed outline, the link as an arrow, and the gateway as a heavy border, three different shapes; stage captions measure 6.15:1."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Key captions on the paper page measure 15.86:1, the same ink as the title."
+      }
+    },
+    "midnight": {
+      "iot-edge-device-fan-in": {
+        "answer": "yes",
+        "evidence": "On the night field, vibration on 12 pumps and temperature on 8 motors both arrow into Line 3 gateway."
+      },
+      "iot-edge-edge-cloud-zones": {
+        "answer": "yes",
+        "evidence": "Night-field frames are captioned Devices, Plant edge, and AWS Cloud in stage order, gateway on the plant side and AWS IoT Core on the cloud side."
+      },
+      "iot-edge-buffer-location": {
+        "answer": "yes",
+        "evidence": "The night-field gateway card says Buffers 24 hours of readings before the MQTT arrow crosses toward AWS IoT Core."
+      },
+      "iot-edge-link-protocol-roles": {
+        "answer": "yes",
+        "evidence": "Modbus tags the two sensor arrows on the night field, and MQTT tags Reading batches on the arrow into AWS IoT Core."
+      },
+      "iot-edge-focus": {
+        "answer": "yes",
+        "evidence": "The night-field path matches the title: sensor readings, the 24-hour buffer, then batches into AWS IoT Core."
+      },
+      "iot-edge-notation-key": {
+        "answer": "yes",
+        "evidence": "On the night field the key shows the heavy outline, a part chip, a dashed stage, and an arrow for what moves and how; a cloud glyph sits in the named AWS IoT Core card, and gateway type measures 7.86:1."
+      },
+      "iot-edge-step-order": {
+        "answer": "n/a",
+        "evidence": "Numbered steps do not appear. On the night field Modbus arrows enter Line 3 gateway, type there measures 7.86:1, and a cloud glyph crowns AWS IoT Core."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Night-field cards are named Vibration sensors, Temperature sensors, Line 3 gateway, and AWS IoT Core."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Night-field title measures 17.01:1, device-card type 14.20:1, and gateway lines 7.86:1 on the gateway fill."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "On the night field, Vibration readings Modbus is written on the upper arrow into the gateway, not on the sensor card."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Night-field title and gateway card both say Line 3 gateway and 24 hours, and both the subtitle and the outbound arrow say MQTT."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Horizontal bars are not drawn. The night field shows two sensor cards feeding Line 3 gateway, whose lines measure 7.86:1."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The night-field subtitle glosses MQTT as a lightweight publish-and-subscribe protocol, and the outbound tag uses that same MQTT."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Night-field stage captions measure 7.48:1 and the Modbus link tags measure 7.48:1, with gateway lines at 7.86:1."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No separate stack is drawn. The night-field key is one row, heavy outline, part chip, dashed stage, and arrow, under gateway type at 7.86:1."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "On the night field the key samples sit in an open bottom row, sharing the page with the frames rather than a boxed legend."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Night-field key marks differ by shape: dashed stage, arrow link, and thick gateway outline, while stage captions measure 7.48:1."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Night-field key captions measure 17.01:1 against the field, matching the title."
+      }
+    },
+    "neutral": {
+      "iot-edge-device-fan-in": {
+        "answer": "yes",
+        "evidence": "Vibration sensors on 12 pumps and temperature sensors on 8 motors converge on Line 3 gateway."
+      },
+      "iot-edge-edge-cloud-zones": {
+        "answer": "yes",
+        "evidence": "Named dashed stages run Devices, Plant edge, AWS Cloud, separating the gateway from AWS IoT Core."
+      },
+      "iot-edge-buffer-location": {
+        "answer": "yes",
+        "evidence": "Buffers 24 hours of readings is inside Line 3 gateway, to the left of Reading batches MQTT."
+      },
+      "iot-edge-link-protocol-roles": {
+        "answer": "yes",
+        "evidence": "Sensor arrows carry Modbus, and the single arrow from the gateway to AWS IoT Core carries MQTT."
+      },
+      "iot-edge-focus": {
+        "answer": "yes",
+        "evidence": "The main arrows carry the titled telemetry: readings into the 24-hour buffer, then batches to AWS IoT Core."
+      },
+      "iot-edge-notation-key": {
+        "answer": "yes",
+        "evidence": "The key explains heavy outline, part fill, dashed stage, and the arrow pattern; a cloud glyph remains inside the named AWS IoT Core card, and gateway type measures 9.37:1."
+      },
+      "iot-edge-step-order": {
+        "answer": "n/a",
+        "evidence": "Numbered steps do not appear. Modbus tags sit on the sensor arrows into Line 3 gateway, whose lines measure 9.37:1, beside a cloud glyph on AWS IoT Core."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Visible names are Vibration sensors, Temperature sensors, Line 3 gateway, and AWS IoT Core, plus the three stage captions."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Title measures 17.19:1, device cards 16.03:1, and gateway lines 9.37:1 on the gateway fill."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The Modbus tag for temperature readings sits on the elbow between the motor card and the gateway."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Card text Buffers 24 hours of readings uses the title's gateway, 24 hours, and the readings the arrows already name."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Horizontal bars are not drawn. Sensor cards for 12 pumps and 8 motors feed a gateway whose lines measure 9.37:1."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "MQTT is introduced in the subtitle as a lightweight publish-and-subscribe protocol and then reused on the outbound arrow."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Stage caption Devices measures 5.81:1, and the gateway buffer line measures 9.37:1 against the gateway fill."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No separate stack is drawn. The key remains a flat row of outline, part, dashed stage, and arrow, with gateway type at 9.37:1."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Key swatches and captions form an unframed strip along the bottom margin."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Readers match Stage by the dashed sample, the link by the arrow sample, and the gateway by the thick outline; stage captions measure 5.81:1."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Key captions measure 17.19:1 on the field, the same figure as the title."
+      }
+    },
+    "technical": {
+      "iot-edge-device-fan-in": {
+        "answer": "yes",
+        "evidence": "Two device groups, vibration on 12 pumps and temperature on 8 motors, feed one Line 3 gateway."
+      },
+      "iot-edge-edge-cloud-zones": {
+        "answer": "yes",
+        "evidence": "On the cool page, Devices, Plant edge, and AWS Cloud are separate dashed stages, edge work left of cloud work."
+      },
+      "iot-edge-buffer-location": {
+        "answer": "yes",
+        "evidence": "The gateway card on the cool page states Buffers 24 hours of readings before the MQTT uplink."
+      },
+      "iot-edge-link-protocol-roles": {
+        "answer": "yes",
+        "evidence": "Cool-page device links are marked Modbus and the gateway uplink is marked Reading batches MQTT."
+      },
+      "iot-edge-focus": {
+        "answer": "yes",
+        "evidence": "Cool-page arrows follow the title from sensor readings through the 24-hour buffer to AWS IoT Core."
+      },
+      "iot-edge-notation-key": {
+        "answer": "yes",
+        "evidence": "The cool-page key covers the heavy outline, part fill, dashed stage, and arrow gloss; a cloud glyph sits in the named AWS IoT Core card, and gateway type measures 8.02:1."
+      },
+      "iot-edge-step-order": {
+        "answer": "n/a",
+        "evidence": "Numbered steps do not appear. On the cool page the Modbus arrows reach Line 3 gateway at 8.02:1, then MQTT batches cross into AWS IoT Core under a cloud glyph."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Cool-page nodes are named Vibration sensors, Temperature sensors, Line 3 gateway, and AWS IoT Core."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Cool-page title measures 16.20:1, device cards 14.97:1 on their fill, and gateway lines 8.02:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "On the cool page, Reading batches MQTT labels the arrow whose head meets AWS IoT Core."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Cool-page title, subtitle, and cards share Line 3 gateway, 24 hours, AWS IoT Core, and MQTT."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Horizontal bars are not drawn. The cool page places 12-pump and 8-motor cards beside a gateway whose lines measure 8.02:1."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Cool-page subtitle expands MQTT as a lightweight publish-and-subscribe protocol, so the outbound MQTT tag is already named."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Cool-page stage captions measure 7.35:1 and gateway labels measure 8.02:1 on the gateway fill."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No separate stack is drawn. The cool-page key is a single unstacked row of outline, part, stage, and arrow, near gateway type at 8.02:1."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Cool-page key items lie on the open page under the diagram, samples and words in one loose row."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Cool-page key uses a dashed stage sample, an arrow, and a heavy gateway outline as shape cues; stage captions measure 7.35:1."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Cool-page key captions measure 16.20:1, matching the title ink on the field."
+      }
+    }
+  }
+}

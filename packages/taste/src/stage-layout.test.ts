@@ -242,6 +242,49 @@ describe("stage columns", () => {
     expect(carded.map(({ icon }) => icon)).toEqual(["", "", "aws/lambda", "aws/ecs"])
   })
 
+  const loop = [
+    { name: "Data v12", layer: "Collect", lane: "Build" },
+    { name: "Trainer", layer: "Train", lane: "Build" },
+    { name: "Monitor", layer: "Train", lane: "Run" },
+    { name: "Registry", layer: "Ship", lane: "Build" },
+    { name: "Endpoint", layer: "Ship", lane: "Run" },
+  ].map((part) => ({ ...part, type: "Service", technology: "", does: "Checks rows" }))
+  const loopLinks = [
+    link("Data v12", "Trainer"),
+    link("Trainer", "Registry"),
+    link("Registry", "Endpoint", "Model v8"),
+    link("Endpoint", "Monitor", "Logs rows"),
+    link("Monitor", "Trainer", "Drift alert"),
+  ]
+
+  it("turns down and up inside a stage, and runs back level across a gutter, when turns are on", () => {
+    const { lanes, named } = drawing(loopLinks, loop, { turns: true })
+    const line = (name: string) => {
+      const { geometry, box } = named(name)
+      if (geometry?.kind !== "line" || geometry.label === undefined) throw new Error(`Expected a labelled ${name}`)
+      return { points: geometry.points.map(({ x, y }) => ({ x: x + box.x, y: y + box.y })), label: geometry.label }
+    }
+    for (const name of ["Registry to Endpoint", "Monitor to Trainer"]) {
+      const { points } = line(name)
+      expect(new Set(points.map(({ x }) => Math.round(x))).size, name).toBe(1)
+      expect(lanes.get(name), name).toEqual([])
+    }
+    const down = line("Registry to Endpoint").points
+    expect(down.at(-1)!.y).toBeGreaterThan(down[0]!.y)
+    const up = line("Monitor to Trainer").points
+    expect(up.at(-1)!.y).toBeLessThan(up[0]!.y)
+    const back = line("Endpoint to Monitor").points
+    expect(new Set(back.map(({ y }) => Math.round(y))).size).toBe(1)
+    expect(back.at(-1)!.x).toBeLessThan(back[0]!.x)
+  })
+
+  it("keeps the turn and level-return rules for layouts without turns", () => {
+    expect(() => drawing(loopLinks, loop)).toThrow(/Registry to Endpoint.*neighbouring stages/)
+    expect(() => drawing([link("Endpoint", "Trainer", "Drift alert")], loop, { turns: true })).toThrow(
+      /move Trainer.*bottom/,
+    )
+  })
+
   it("names the link whose label cannot fit in the body", () => {
     const says =
       "Reads the entire international transactions stream and reconciles each payment line against the invoice dataset ".repeat(

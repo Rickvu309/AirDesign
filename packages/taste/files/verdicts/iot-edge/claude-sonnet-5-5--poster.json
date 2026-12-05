@@ -1,0 +1,417 @@
+{
+  "block": "iot-edge",
+  "variant": "poster",
+  "definition": "sha256:0f5bf617d2a0f7c4065787915ae6c0212d7670a80c571ff128a3423f189845de",
+  "checklist": "sha256:42351193325f6f1bae1c6e90572b56bfa504034f1f6162443d4bf810b3d8c836",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-06",
+  "images": {
+    "clinical": "sha256:98d7b417b3e77f74cdb76537bcfb94a232e1cc2957bee14129c83e53897c3ad6",
+    "consulting": "sha256:6557709026ab818aadf1b8c9f3df05ff33683ebd573729cd0551a9ca385a2332",
+    "editorial": "sha256:27ae8f1c159b4771c8e10ca99f1ad5508886cdc9ea0a13133ac41f2c62f1d9c5",
+    "midnight": "sha256:155dcf4fc9aad02daf4d5fabb98d2bb05661e8643ba939700372f2cf61d5eebf",
+    "neutral": "sha256:5572387dd587a141c438a630654a48f959031ad844d8244c652b5679f67968de",
+    "technical": "sha256:fd67f18ebf23a48e7545349ced1f61528d00858c2854b23a27ef76a6d517ce95"
+  },
+  "answers": {
+    "clinical": {
+      "iot-edge-device-fan-in": {
+        "answer": "yes",
+        "evidence": "Vibration, Temperature and Pressure sensor cards (pumps, motors, valves) send arrows 1, 2 and 3 into the light-blue Line 3 gateway."
+      },
+      "iot-edge-edge-cloud-zones": {
+        "answer": "yes",
+        "evidence": "Four dashed stages in order: Devices, Plant edge, Cloud ingestion, Cloud destinations; edge work is in the second, cloud work in the last two."
+      },
+      "iot-edge-buffer-location": {
+        "answer": "yes",
+        "evidence": "The gateway card in Plant edge reads '24-hour reading buffer' and sits before arrow 4 to AWS IoT Core."
+      },
+      "iot-edge-link-protocol-roles": {
+        "answer": "yes",
+        "evidence": "Steps 1 to 3 say 'over Modbus' and step 4 says 'Uploads batches over MQTT (publish and subscribe)'."
+      },
+      "iot-edge-focus": {
+        "answer": "yes",
+        "evidence": "Title names the buffer and three destinations; the numbered path runs sensors to gateway to IoT Core to Timestream, Redshift and Lambda, with no control traffic."
+      },
+      "iot-edge-notation-key": {
+        "answer": "yes",
+        "evidence": "Key row covers the blue heavy-outline gateway, Part, dashed Stage and numbered link arrow, while the Steps list explains badges 1-7; service icons are named by their cards."
+      },
+      "iot-edge-step-order": {
+        "answer": "yes",
+        "evidence": "Badges 1-3 on device arrows, 4 on the gateway-to-IoT Core arrow, 5-7 on the three destination arrows, so numbers follow the flow."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each dark circular badge sits on its own arrow and matches a Steps line, e.g. 6 'Loads shift totals' to Redshift."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Steps text 'Sends vibration readings' and 'Writes recent readings' reuse the card words 'readings' and 'Last 30 days'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: four dashed stage columns hold cards and numbered arrows."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Step 4 expands MQTT inline as 'publish and subscribe'; Modbus, Lambda and Greengrass are product names."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark slate text on pale grey cards and white badges numerals on near-black circles are highly legible."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stacked chart: the key is a row of four swatches beside a Steps list."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Key and Steps list sit open on the white page below the stages with no frame."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Key marks differ by outline weight, dashes and arrow shape, and badges are matched by their numerals rather than colour."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Dark slate key and step text on white."
+      }
+    },
+    "consulting": {
+      "iot-edge-device-fan-in": {
+        "answer": "yes",
+        "evidence": "Three grey device cards (Vibration, Temperature, Pressure sensors) feed grey arrows into the periwinkle gateway card."
+      },
+      "iot-edge-edge-cloud-zones": {
+        "answer": "yes",
+        "evidence": "Dashed boxes read Devices, Plant edge, Cloud ingestion, Cloud destinations; the gateway is alone in Plant edge, with ingestion and three sinks to its right."
+      },
+      "iot-edge-buffer-location": {
+        "answer": "yes",
+        "evidence": "Blue-outlined gateway card lists '24-hour reading buffer' inside Plant edge, before link 4."
+      },
+      "iot-edge-link-protocol-roles": {
+        "answer": "yes",
+        "evidence": "Steps text names Modbus for the three sensor feeds and 'Uploads batches over MQTT (publish and subscribe)' for the uplink."
+      },
+      "iot-edge-focus": {
+        "answer": "yes",
+        "evidence": "Serif title matches the numbered telemetry flow to three destinations; every drawn link is part of that flow."
+      },
+      "iot-edge-notation-key": {
+        "answer": "yes",
+        "evidence": "Key row shows periwinkle heavy-outline gateway, grey Part, dashed Stage and numbered link arrow with a Steps list for badges; no icons exist to explain."
+      },
+      "iot-edge-step-order": {
+        "answer": "yes",
+        "evidence": "1, 2, 3 label sensor feeds, 4 the uplink, then 5, 6, 7 the Timestream, Redshift and Lambda branches in descending order down the right."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Black numbered circles sit beside their arrows, with badge 7 on the long vertical-to-Spike-alarm route matching 'Passes motor readings'."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Steps 'Sends pressure readings' and 'Loads shift totals' use the same nouns as card text 'Shift reports' and 'readings'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars here: stage boxes with grey cards and numbered arrows."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Step 4 reads 'Uploads batches over MQTT (publish and subscribe)', which establishes MQTT; other terms are full words like Timestream and Redshift."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Black text on light grey cards and white numerals on dark circles pass well."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack: a four-swatch key row and a four-column Steps list."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Key is placed open on the white page, no panel around it."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Swatches differ by thick border, plain fill, dashed outline and arrow, and badges are identified by numerals."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Dark key text on white background, large and clear."
+      }
+    },
+    "editorial": {
+      "iot-edge-device-fan-in": {
+        "answer": "yes",
+        "evidence": "Beige Vibration, Temperature and Pressure sensor cards route brown arrows into the terracotta Line 3 gateway."
+      },
+      "iot-edge-edge-cloud-zones": {
+        "answer": "yes",
+        "evidence": "Cream page with four dashed zones in order, Devices, Plant edge, Cloud ingestion, Cloud destinations, edge and cloud work kept apart."
+      },
+      "iot-edge-buffer-location": {
+        "answer": "yes",
+        "evidence": "The terracotta gateway card carries '24-hour reading buffer' in Plant edge, upstream of arrow 4."
+      },
+      "iot-edge-link-protocol-roles": {
+        "answer": "yes",
+        "evidence": "Steps 1-3 end with 'over Modbus'; step 4 says 'Uploads batches over MQTT (publish and subscribe)'."
+      },
+      "iot-edge-focus": {
+        "answer": "yes",
+        "evidence": "Headline and arrows follow readings through the buffer to three destinations; nothing else is drawn."
+      },
+      "iot-edge-notation-key": {
+        "answer": "yes",
+        "evidence": "Key row defines terracotta heavy outline, beige Part, dashed Stage and numbered link arrow; Steps list covers the badges, and no icon needs a legend."
+      },
+      "iot-edge-step-order": {
+        "answer": "yes",
+        "evidence": "Badge 1 to 3 sit on sensor arrows, 4 on the uplink, 5 to 7 on the destinations, running down the right column in order."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Badge 6 sits on the zone boundary just below the Redshift arrow and badge 2 just under arrow 1, close enough to read as their arrows' numbers, matching Steps 2 and 6."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Sends temperatures over Modbus' and 'Writes recent readings' align with card text 'Last 30 days' and 'On 8 motors'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the cream poster shows four dashed stage boxes with beige cards and seven numbered brown links."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Step 4 gives MQTT its meaning in brackets, so the abbreviation is established."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark brown-black text on cream and beige and white numerals on black circles."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack: the legend is a flat row of swatches beside a numbered Steps list."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Key and Steps sit unframed on the cream background."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Entries vary by border weight, dashes and arrow shape; badges carry numerals, so colour is not the sole cue."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Brown-black 'Edge gateway, heavy outline' and 'Link step' captions on the cream page are well above 4.5:1."
+      }
+    },
+    "midnight": {
+      "iot-edge-device-fan-in": {
+        "answer": "yes",
+        "evidence": "Three dark device cards (pumps, motors, valves) send light arrows 1, 2, 3 into the steel-blue Line 3 gateway."
+      },
+      "iot-edge-edge-cloud-zones": {
+        "answer": "yes",
+        "evidence": "Dashed zones on navy read Devices, Plant edge, Cloud ingestion, Cloud destinations in that order, edge and cloud separated."
+      },
+      "iot-edge-buffer-location": {
+        "answer": "yes",
+        "evidence": "The cornflower-outlined gateway card says '24-hour reading buffer' in Plant edge, before link 4."
+      },
+      "iot-edge-link-protocol-roles": {
+        "answer": "yes",
+        "evidence": "Steps read 'over Modbus' for 1-3 and 'Uploads batches over MQTT (publish and subscribe)' for 4."
+      },
+      "iot-edge-focus": {
+        "answer": "yes",
+        "evidence": "All seven numbered links are readings flowing from sensors via the buffer to Timestream, Redshift and Lambda, as the title says."
+      },
+      "iot-edge-notation-key": {
+        "answer": "yes",
+        "evidence": "Key shows the blue heavy-outline swatch, dark Part tile, dashed Stage and numbered arrow; Steps explain white badges, and card icons are named by their cards."
+      },
+      "iot-edge-step-order": {
+        "answer": "yes",
+        "evidence": "White badges number 1-3 on device links, 4 on the IoT Core link, 5-7 on the three destination links."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Badge 6 rests on the stage border just below the Redshift arrow and 2 beside arrow 1; still readable against Steps 2 and 6."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Steps wording 'Passes motor readings' and 'Loads shift totals' echoes card text 'Flags hot motors' and 'Shift reports'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars: dark stage columns with cards and arrows."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "MQTT is explained in step 4's own text; nothing else is shortened."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Off-white text on dark navy cards; dark numerals on white badge circles."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack: the key is four swatches in a row, with Steps listed below."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The key and Steps float directly on the navy page with no container."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Swatches differ in outline weight, dashed edge and arrow glyph, and badges use numerals."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Pale 'Part' and 'Stage' captions and Steps lines read strongly against the dark navy poster."
+      }
+    },
+    "neutral": {
+      "iot-edge-device-fan-in": {
+        "answer": "yes",
+        "evidence": "Vibration, Temperature and Pressure sensor cards on pale lavender-grey fills converge via grey arrows on the lavender-blue gateway."
+      },
+      "iot-edge-edge-cloud-zones": {
+        "answer": "yes",
+        "evidence": "Four dashed stage columns on white: Devices, Plant edge, Cloud ingestion, Cloud destinations, placed left to right."
+      },
+      "iot-edge-buffer-location": {
+        "answer": "yes",
+        "evidence": "The blue-outlined gateway card shows '24-hour reading buffer' in the Plant edge column ahead of the cloud hop."
+      },
+      "iot-edge-link-protocol-roles": {
+        "answer": "yes",
+        "evidence": "Steps text: Modbus for sensors 1-3, 'Uploads batches over MQTT (publish and subscribe)' for 4."
+      },
+      "iot-edge-focus": {
+        "answer": "yes",
+        "evidence": "The title and numbered arrows all describe one telemetry route ending at three cloud destinations."
+      },
+      "iot-edge-notation-key": {
+        "answer": "yes",
+        "evidence": "Key row lists lavender heavy-outline gateway, Part, dashed Stage, and numbered link arrow; Steps cover the black badges, and the AWS icons are named by cards."
+      },
+      "iot-edge-step-order": {
+        "answer": "yes",
+        "evidence": "Black circular numbers 1-3 sit on device arrows, 4 on the uplink, 5-7 on the three outputs."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each badge sits on its arrow, e.g. 5 above the Timestream arrow matching 'Writes recent readings'."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Sends vibration readings' and 'Writes recent readings' use the same nouns as card lines 'On 12 pumps' and 'Last 30 days'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars, just stage columns containing cards."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "MQTT is spelled out in step 4 as publish and subscribe, so it is established."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Black text on pale lavender cards and white numerals on black circles."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack: a swatch row plus a four-column numbered list."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Key and Steps sit on the white page, no enclosing border."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Key marks differ by heavy outline, dashed stroke and arrow, and the badges rely on numerals."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Black key captions and Steps lines on the white poster give near-maximum contrast."
+      }
+    },
+    "technical": {
+      "iot-edge-device-fan-in": {
+        "answer": "yes",
+        "evidence": "Three pale blue-grey sensor cards send navy arrows 1, 2, 3 into the steel-blue Line 3 gateway."
+      },
+      "iot-edge-edge-cloud-zones": {
+        "answer": "yes",
+        "evidence": "On the near-white page, dashed zones Devices, Plant edge, Cloud ingestion and Cloud destinations are in left-to-right order with the gateway alone in the edge zone."
+      },
+      "iot-edge-buffer-location": {
+        "answer": "yes",
+        "evidence": "The navy-outlined gateway card says '24-hour reading buffer' in Plant edge before link 4."
+      },
+      "iot-edge-link-protocol-roles": {
+        "answer": "yes",
+        "evidence": "Steps 1-3 end 'over Modbus' and step 4 reads 'Uploads batches over MQTT (publish and subscribe)'."
+      },
+      "iot-edge-focus": {
+        "answer": "yes",
+        "evidence": "Title and drawn links stick to the buffered readings and their three cloud destinations; no management route appears."
+      },
+      "iot-edge-notation-key": {
+        "answer": "yes",
+        "evidence": "Key covers navy heavy-outline gateway, Part, dashed Stage and numbered link arrow, with Steps for the black badges; icons are named by their cards."
+      },
+      "iot-edge-step-order": {
+        "answer": "yes",
+        "evidence": "Numbers rise 1-3 from the sensors, 4 at the IoT Core link, 5-7 across Timestream, Redshift and Lambda."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Badge 7 sits on the long route into Spike alarm and matches 'Passes motor readings'; each other badge sits on its arrow."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Loads shift totals' and 'Sends temperatures' reuse card vocabulary like 'Shift reports' and 'On 8 motors'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the near-white poster shows four dashed columns with blue-grey cards and navy numbered arrows."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "MQTT is glossed in step 4's parentheses; no coined abbreviations appear."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy text on pale blue-grey cards and white numerals on near-black circles."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack: four swatches in a key row and a plain numbered Steps list."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Key row and Steps have no box around them on the pale background."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Swatches differ by border weight, dashed edge and arrow shape; badges are told apart by digits."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Navy captions such as 'Link step, numbered as in Steps' on the pale blue-white poster clear 4.5:1 comfortably."
+      }
+    }
+  }
+}

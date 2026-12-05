@@ -1,0 +1,7 @@
+{
+  "id": "G4-AI-AWS-IOT-BUFFER",
+  "title": "AWS Prescriptive Guidance, Ingest IoT data into Amazon S3 with AWS IoT Greengrass",
+  "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/patterns/cost-effectively-ingest-iot-data-directly-into-amazon-s3-using-aws-iot-greengrass.html",
+  "tier": 1,
+  "read": "summary"
+}

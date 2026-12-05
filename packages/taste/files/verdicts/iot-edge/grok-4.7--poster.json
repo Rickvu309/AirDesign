@@ -1,0 +1,417 @@
+{
+  "block": "iot-edge",
+  "variant": "poster",
+  "definition": "sha256:0f5bf617d2a0f7c4065787915ae6c0212d7670a80c571ff128a3423f189845de",
+  "checklist": "sha256:42351193325f6f1bae1c6e90572b56bfa504034f1f6162443d4bf810b3d8c836",
+  "judge": {
+    "vendor": "xai",
+    "model": "grok-4.7"
+  },
+  "date": "2026-12-06",
+  "images": {
+    "clinical": "sha256:98d7b417b3e77f74cdb76537bcfb94a232e1cc2957bee14129c83e53897c3ad6",
+    "consulting": "sha256:6557709026ab818aadf1b8c9f3df05ff33683ebd573729cd0551a9ca385a2332",
+    "editorial": "sha256:27ae8f1c159b4771c8e10ca99f1ad5508886cdc9ea0a13133ac41f2c62f1d9c5",
+    "midnight": "sha256:155dcf4fc9aad02daf4d5fabb98d2bb05661e8643ba939700372f2cf61d5eebf",
+    "neutral": "sha256:5572387dd587a141c438a630654a48f959031ad844d8244c652b5679f67968de",
+    "technical": "sha256:fd67f18ebf23a48e7545349ced1f61528d00858c2854b23a27ef76a6d517ce95"
+  },
+  "answers": {
+    "clinical": {
+      "iot-edge-device-fan-in": {
+        "answer": "yes",
+        "evidence": "Vibration sensors on 12 pumps, temperature sensors on 8 motors, and pressure sensors on 6 valves all arrow into Line 3 gateway."
+      },
+      "iot-edge-edge-cloud-zones": {
+        "answer": "yes",
+        "evidence": "Dashed stages run Devices, Plant edge, Cloud ingestion, and Cloud destinations, with the gateway left of AWS IoT Core."
+      },
+      "iot-edge-buffer-location": {
+        "answer": "yes",
+        "evidence": "The gateway card reads 24-hour reading buffer, and disc 4, the MQTT upload, leaves that card toward AWS IoT Core."
+      },
+      "iot-edge-link-protocol-roles": {
+        "answer": "yes",
+        "evidence": "Steps 1 to 3 say Modbus from the three sensor cards, and step 4 says uploads batches over MQTT into cloud ingestion."
+      },
+      "iot-edge-focus": {
+        "answer": "yes",
+        "evidence": "The title's readings path is discs 1 to 3 into the buffer, disc 4 to AWS IoT Core, then discs 5 to 7 to the three destinations."
+      },
+      "iot-edge-notation-key": {
+        "answer": "yes",
+        "evidence": "The Steps key explains the heavy outline, part chip, dashed stage, and numbered link arrow, then lists discs 1 to 7; service glyphs sit inside the named IoT Core, Redshift, and Spike alarm cards, and gateway type measures 7.37:1."
+      },
+      "iot-edge-step-order": {
+        "answer": "yes",
+        "evidence": "Discs run 1 vibration, 2 temperature, and 3 pressure into the gateway, 4 across to AWS IoT Core, then 5 Timestream, 6 Redshift, and 7 Spike alarm."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Disc 3 sits on the pressure arrow, and the Steps line for 3 reads Sends pressure readings over Modbus."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The title's 24 hours of readings matches the card line 24-hour reading buffer, and Cloud destinations matches the three named outlets."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Horizontal bars are not drawn. Pressure sensors on 6 valves join the pump and motor cards, and disc 4 carries the MQTT upload off the 24-hour reading buffer."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Step 4 writes MQTT publish and subscribe in parentheses, and Modbus is the protocol name on steps 1 to 3 rather than a shortened label."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Step sentences under the diagram measure 14.06:1, and the 24-hour reading buffer line on the gateway measures 7.37:1."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No separate stack is drawn. Steps 1 to 7 are a numbered list beside outline, part, stage, and arrow samples, with the buffer line at 7.37:1."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Steps and the four samples sit on the open field under the four stage frames, with disc sentences in columns rather than a legend box."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Each step repeats the same numbered disc used on the arrows, and the stage sample is dashed while the gateway sample is a heavy outline; step text measures 14.06:1."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "The Steps heading and the seven sentences measure 14.06:1 on the field, the same ink as the poster title."
+      }
+    },
+    "consulting": {
+      "iot-edge-device-fan-in": {
+        "answer": "yes",
+        "evidence": "Three cards, 12 pumps, 8 motors, and 6 valves, send discs 1, 2, and 3 into one Line 3 gateway."
+      },
+      "iot-edge-edge-cloud-zones": {
+        "answer": "yes",
+        "evidence": "Plant edge stops before Cloud ingestion, and Cloud destinations is a fourth named frame farther right."
+      },
+      "iot-edge-buffer-location": {
+        "answer": "yes",
+        "evidence": "24-hour reading buffer is printed on Line 3 gateway, and the MQTT sentence is step 4, the first arrow that leaves that card."
+      },
+      "iot-edge-link-protocol-roles": {
+        "answer": "yes",
+        "evidence": "The Steps column says Modbus for vibration, temperatures, and pressure, and MQTT publish and subscribe for the upload into AWS IoT Core."
+      },
+      "iot-edge-focus": {
+        "answer": "yes",
+        "evidence": "Discs follow readings into the buffer and then to Timestream, Redshift, and Spike alarm, the three destinations named by the title."
+      },
+      "iot-edge-notation-key": {
+        "answer": "yes",
+        "evidence": "The key row plus the Steps list cover outline, part, dashed stage, and numbered arrows; Amazon Redshift is words only, Warehouse and Shift reports, and gateway type measures 9.25:1."
+      },
+      "iot-edge-step-order": {
+        "answer": "yes",
+        "evidence": "Numbers climb from the three Modbus device arrows through the MQTT upload, then to writes, shift totals, and motor readings."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Disc 6 sits on the branch into Amazon Redshift, whose card reads Warehouse and Shift reports, matching Loads shift totals."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Title wording 24 hours of readings reappears as 24-hour reading buffer on the gateway card."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Horizontal bars are not drawn. A words-only Redshift card, Warehouse and Shift reports, sits under Timestream while gateway type measures 9.25:1."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "MQTT is expanded in step 4 as publish and subscribe, beside the Modbus sentences for the three device sends."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Step text measures 16.93:1 on the field, and the gateway lines including 24-hour reading buffer measure 9.25:1."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No separate stack is drawn. Seven step sentences sit in columns under a flat sample row, near a gateway at 9.25:1."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The Steps block and sample row lie on the open page, columns of disc sentences with nothing enclosing them."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Numbered discs in the Steps list match the discs on the arrows, and Stage is a dashed sample rather than a hue; step text measures 16.93:1."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Steps captions measure 16.93:1, the same as this poster's title."
+      }
+    },
+    "editorial": {
+      "iot-edge-device-fan-in": {
+        "answer": "yes",
+        "evidence": "On the paper page, pump, motor, and valve cards, 12, 8, and 6, all point at Line 3 gateway."
+      },
+      "iot-edge-edge-cloud-zones": {
+        "answer": "yes",
+        "evidence": "Paper-page captions read Devices, Plant edge, Cloud ingestion, and Cloud destinations across four dashed frames."
+      },
+      "iot-edge-buffer-location": {
+        "answer": "yes",
+        "evidence": "The paper-page gateway says 24-hour reading buffer, and disc 4 is the arrow that leaves it for AWS IoT Core."
+      },
+      "iot-edge-link-protocol-roles": {
+        "answer": "yes",
+        "evidence": "Paper-page steps 1, 2, and 3 name Modbus, and step 4 names MQTT publish and subscribe on the upload."
+      },
+      "iot-edge-focus": {
+        "answer": "yes",
+        "evidence": "The paper-page flow is the titled readings: three Modbus sends, the buffer, then three cloud outlets."
+      },
+      "iot-edge-notation-key": {
+        "answer": "yes",
+        "evidence": "On the paper page the key explains heavy outline, part, dashed stage, and numbered link steps; Spike alarm is words only, Function Lambda and Flags hot motors, and gateway type measures 8.65:1."
+      },
+      "iot-edge-step-order": {
+        "answer": "yes",
+        "evidence": "On the paper page, discs 1 to 3 reach the gateway before disc 4 enters Cloud ingestion and discs 5 to 7 reach the destinations."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Disc 7 points at Spike alarm, and step 7 reads Passes motor readings, beside Flags hot motors on that card."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Paper-page title and gateway both speak of 24 hours and readings, and the stage caption says Cloud destinations."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Horizontal bars are not drawn. The paper page shows Spike alarm as Function Lambda, Flags hot motors, with gateway lines at 8.65:1."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Paper-page step 4 glosses MQTT as publish and subscribe while the device steps keep the name Modbus."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Paper-page step sentences measure 15.86:1, and the reading-buffer line measures 8.65:1 on the gateway fill."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No separate stack is drawn. Paper-page Steps are a flat numbered list under outline, part, stage, and arrow samples, gateway type 8.65:1."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Paper-page Steps and samples sit directly on the page under the frames, in open columns."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Paper-page discs carry numerals that match the arrow discs, and the stage sample is dashed; step text measures 15.86:1."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Paper-page Steps text measures 15.86:1 against the page, matching the title."
+      }
+    },
+    "midnight": {
+      "iot-edge-device-fan-in": {
+        "answer": "yes",
+        "evidence": "On the night field, discs 1, 2, and 3 bring pumps, motors, and valves into the one gateway card."
+      },
+      "iot-edge-edge-cloud-zones": {
+        "answer": "yes",
+        "evidence": "Night-field frames are labeled Devices, Plant edge, Cloud ingestion, and Cloud destinations from left to right."
+      },
+      "iot-edge-buffer-location": {
+        "answer": "yes",
+        "evidence": "Night-field gateway text says 24-hour reading buffer, placed before disc 4, the MQTT upload."
+      },
+      "iot-edge-link-protocol-roles": {
+        "answer": "yes",
+        "evidence": "Night-field steps 1 to 3 say over Modbus, and step 4 says uploads batches over MQTT into ingestion."
+      },
+      "iot-edge-focus": {
+        "answer": "yes",
+        "evidence": "Night-field discs follow sensor readings into the buffer and on to the three destinations the title names."
+      },
+      "iot-edge-notation-key": {
+        "answer": "yes",
+        "evidence": "The night-field key explains outline, part, dashed stage, and numbered links, and lists the seven steps; glyphs sit inside the named IoT Core, Redshift, and Spike alarm cards, gateway type 7.86:1."
+      },
+      "iot-edge-step-order": {
+        "answer": "yes",
+        "evidence": "Night-field numbers go device Modbus sends, then the MQTT upload at disc 4, then Timestream, Redshift, and the alarm."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "On the night field, disc 5 sits on the arrow into Amazon Timestream, whose card reads Store and Last 30 days."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Night-field title holds 24 hours of readings, and the gateway card says 24-hour reading buffer."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Horizontal bars are not drawn. The night field shows disc 5 entering Timestream, Store, Last 30 days, while gateway type measures 7.86:1."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Night-field step 4 expands MQTT as publish and subscribe, and the Modbus lines name that protocol in full."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Night-field step sentences measure 17.01:1, and the buffer line on the gateway measures 7.86:1."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No separate stack is drawn. Night-field Steps are seven numbered lines under a flat sample row, with gateway type at 7.86:1."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Night-field Steps and the sample row sit on the open field, discs and sentences unenclosed."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Night-field step discs repeat the arrow discs by numeral and circle, and Stage is drawn dashed; step text measures 17.01:1."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Night-field Steps captions measure 17.01:1 on the field, same as the title."
+      }
+    },
+    "neutral": {
+      "iot-edge-device-fan-in": {
+        "answer": "yes",
+        "evidence": "Pump, motor, and valve groups, counted 12, 8, and 6, feed Line 3 gateway through discs 1, 2, and 3."
+      },
+      "iot-edge-edge-cloud-zones": {
+        "answer": "yes",
+        "evidence": "Four captioned frames separate Devices and Plant edge from Cloud ingestion and Cloud destinations."
+      },
+      "iot-edge-buffer-location": {
+        "answer": "yes",
+        "evidence": "24-hour reading buffer is on the gateway card, and the next numbered arrow is disc 4 toward AWS IoT Core."
+      },
+      "iot-edge-link-protocol-roles": {
+        "answer": "yes",
+        "evidence": "Steps name Modbus on the three device sends and MQTT publish and subscribe on the upload at disc 4."
+      },
+      "iot-edge-focus": {
+        "answer": "yes",
+        "evidence": "The numbered path is the title's readings held at the gateway, then routed to three destinations."
+      },
+      "iot-edge-notation-key": {
+        "answer": "yes",
+        "evidence": "The key covers heavy outline, part, dashed stage, and numbered arrows, with steps written out; a glyph sits on the named Timestream neighbor cards for IoT Core, Redshift, and the alarm, and gateway type measures 9.37:1."
+      },
+      "iot-edge-step-order": {
+        "answer": "yes",
+        "evidence": "Order is Modbus from vibration, temperature, then pressure, MQTT upload next, and the three destination writes after that."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Disc 2 is on the short arrow from Temperature sensors, and step 2 reads Sends temperatures over Modbus."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The gateway line 24-hour reading buffer uses the title's hours and readings, and AWS IoT Core is named in both."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Horizontal bars are not drawn. Disc 2 leaves Temperature sensors on 8 motors, and the gateway lines measure 9.37:1."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Step 4's MQTT is glossed publish and subscribe, while device steps keep Modbus as the protocol name."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Step sentences measure 17.19:1 on the field, and gateway lines measure 9.37:1 on the gateway fill."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No separate stack is drawn. The Steps list is unstacked columns of discs 1 to 7, and gateway type measures 9.37:1."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Sample chips and the Steps columns rest on the open margin under the frames."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Discs in the key carry the same numerals as the arrow discs, and the stage sample is a dashed box; step text measures 17.19:1."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Steps text measures 17.19:1, identical to this poster's title contrast."
+      }
+    },
+    "technical": {
+      "iot-edge-device-fan-in": {
+        "answer": "yes",
+        "evidence": "On the cool page, vibration, temperature, and pressure cards arrow into the shared Line 3 gateway."
+      },
+      "iot-edge-edge-cloud-zones": {
+        "answer": "yes",
+        "evidence": "Cool-page stages are captioned Devices, Plant edge, Cloud ingestion, and Cloud destinations in that order."
+      },
+      "iot-edge-buffer-location": {
+        "answer": "yes",
+        "evidence": "Cool-page gateway says 24-hour reading buffer, upstream of disc 4, the MQTT batch upload."
+      },
+      "iot-edge-link-protocol-roles": {
+        "answer": "yes",
+        "evidence": "Cool-page steps 1 to 3 specify Modbus, and step 4 specifies MQTT publish and subscribe for the uplink."
+      },
+      "iot-edge-focus": {
+        "answer": "yes",
+        "evidence": "Cool-page discs trace the titled readings from the three device groups through the buffer to three destinations."
+      },
+      "iot-edge-notation-key": {
+        "answer": "yes",
+        "evidence": "The cool-page key explains the heavy outline, part chip, dashed stage, and numbered link, then spells discs 1 to 7; glyphs sit in the named ingestion and destination cards, and gateway type measures 8.02:1."
+      },
+      "iot-edge-step-order": {
+        "answer": "yes",
+        "evidence": "Cool-page numbering puts the three device sends first, the upload to ingestion fourth, and the destination hops at 5, 6, and 7."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "On the cool page, disc 7 meets Spike alarm, and step 7 reads Passes motor readings."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Cool-page title and the gateway card both use 24 hours and readings for the hold before AWS IoT Core."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Horizontal bars are not drawn. The cool page ends at disc 7 into Spike alarm, Flags hot motors, with gateway lines at 8.02:1."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Cool-page step 4 expands MQTT to publish and subscribe, and the Modbus steps use that protocol name in full."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Cool-page step text measures 16.20:1, and the 24-hour reading buffer measures 8.02:1 on the gateway fill."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No separate stack is drawn. Cool-page Steps are a flat seven-line key under the sample row, gateway type 8.02:1."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Cool-page samples and step columns sit on the open page beneath the dashed frames."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Cool-page key discs match arrow discs by number, the link sample is an arrow, and Stage is dashed; step text measures 16.20:1."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Cool-page Steps captions measure 16.20:1 on the field, the same as the title."
+      }
+    }
+  }
+}
