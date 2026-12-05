@@ -1,0 +1,85 @@
+import {
+  avatarSpecimens,
+  branchSpecimens,
+  cardSpecimens,
+  leaderLineSpecimens,
+  bigNumberSpecimens,
+  flowArrowSpecimens,
+  lineSpecimens,
+  milestoneSpecimens,
+  nodeSpecimens,
+  pointSpecimens,
+  ruleSpecimens,
+  statusMarkSpecimens,
+  tableSpecimens,
+  tickSpecimens,
+  titledBoxSpecimens,
+} from "./judge-part-specimens.mjs"
+import { tileSpecimens } from "./judge-tile-specimens.mjs"
+
+import { calloutSpecimens } from "./judge-callout-specimens.mjs"
+import { chevronSpecimens } from "./judge-chevron-specimens.mjs"
+import { cycleArcSpecimens } from "./judge-cycle-arc-specimens.mjs"
+import { deltaSpecimens } from "./judge-delta-specimens.mjs"
+import { quoteSpecimens } from "./judge-quote-specimens.mjs"
+import { tierSpecimens } from "./judge-tier-specimens.mjs"
+import { kickerSpecimens } from "./judge-kicker-specimens.mjs"
+import { heatCellSpecimens } from "./judge-heat-cell-specimens.mjs"
+import { setSpecimens } from "./judge-set-specimens.mjs"
+import { operatorSpecimens } from "./judge-operator-specimens.mjs"
+import { trackSpecimens } from "./judge-track-specimens.mjs"
+import { codeMarkSpecimens, codeSnippetSpecimens } from "./judge-code-specimens.mjs"
+import { keyValueSpecimens } from "./judge-key-value-specimens.mjs"
+
+import {
+  arrowSpecimens,
+  barSpecimens,
+  captionSpecimens,
+  valueLabelSpecimens,
+  listItemSpecimens,
+  noteSpecimens,
+  markerNumberSpecimens,
+  tagSpecimens,
+} from "./judge-basic-specimens.mjs"
+
+export const specimenRegistry = {
+  arrow: arrowSpecimens,
+  "flow-arrow": flowArrowSpecimens,
+  chevron: chevronSpecimens,
+  "cycle-arc": cycleArcSpecimens,
+  bar: barSpecimens,
+  line: lineSpecimens,
+  "leader-line": leaderLineSpecimens,
+  milestone: milestoneSpecimens,
+  branch: branchSpecimens,
+  caption: captionSpecimens,
+  kicker: kickerSpecimens,
+  "value-label": valueLabelSpecimens,
+  "list-item": listItemSpecimens,
+  note: noteSpecimens,
+  point: pointSpecimens,
+  "big-number": bigNumberSpecimens,
+  "marker-number": markerNumberSpecimens,
+  tick: tickSpecimens,
+  "titled-box": titledBoxSpecimens,
+  tag: tagSpecimens,
+  node: nodeSpecimens,
+  card: (kit, { collected }) => [...collected, ...cardSpecimens(kit)],
+  rule: ruleSpecimens,
+  avatar: (kit, { sampleOf }) => avatarSpecimens(kit, sampleOf("customer-quote")),
+  "status-mark": statusMarkSpecimens,
+  delta: deltaSpecimens,
+  track: trackSpecimens,
+  callout: calloutSpecimens,
+  "heat-cell": heatCellSpecimens,
+  operator: operatorSpecimens,
+  quote: quoteSpecimens,
+  "code-mark": codeMarkSpecimens,
+  "code-snippet": codeSnippetSpecimens,
+  "key-value": keyValueSpecimens,
+  tier: tierSpecimens,
+  "header-row": (kit) => tableSpecimens(kit, "header-row"),
+  cell: (kit) => tableSpecimens(kit, "cell"),
+  tile: tileSpecimens,
+  set: setSpecimens,
+}

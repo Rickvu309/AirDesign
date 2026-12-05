@@ -1,40 +1,10 @@
 import { packageBuild } from "./package-build.mjs"
 import { panelSpecimenAtBaseWidth } from "./judge-panel-specimens.mjs"
-import {
-  avatarSpecimens,
-  branchSpecimens,
-  cardSpecimens,
-  leaderLineSpecimens,
-  bigNumberSpecimens,
-  flowArrowSpecimens,
-  lineSpecimens,
-  milestoneSpecimens,
-  nodeSpecimens,
-  pointSpecimens,
-  ruleSpecimens,
-  statusMarkSpecimens,
-  tableSpecimens,
-  textCases,
-  tickSpecimens,
-  titledBoxSpecimens,
-} from "./judge-part-specimens.mjs"
-import { tileSpecimens } from "./judge-tile-specimens.mjs"
+import { specimenRegistry } from "./judge-part-registry.mjs"
+import { textCases } from "./judge-part-specimens.mjs"
+import { widths } from "./judge-part-layouts.mjs"
 
-import { calloutSpecimens } from "./judge-callout-specimens.mjs"
-import { chevronSpecimens } from "./judge-chevron-specimens.mjs"
-import { cycleArcSpecimens } from "./judge-cycle-arc-specimens.mjs"
-import { deltaSpecimens } from "./judge-delta-specimens.mjs"
-import { quoteSpecimens } from "./judge-quote-specimens.mjs"
-import { tierSpecimens } from "./judge-tier-specimens.mjs"
-import { kickerSpecimens } from "./judge-kicker-specimens.mjs"
-import { heatCellSpecimens } from "./judge-heat-cell-specimens.mjs"
-import { setSpecimens } from "./judge-set-specimens.mjs"
-import { operatorSpecimens } from "./judge-operator-specimens.mjs"
-import { trackSpecimens } from "./judge-track-specimens.mjs"
-import { codeMarkSpecimens, codeSnippetSpecimens } from "./judge-code-specimens.mjs"
-import { keyValueSpecimens } from "./judge-key-value-specimens.mjs"
-
-export { textCases }
+export { textCases, widths }
 
 export async function partCatalog(repo, wanted = []) {
   const { style, formats, variablesOf } = await packageBuild(repo, "@airdesign/taste")
@@ -209,226 +179,10 @@ export async function partCatalog(repo, wanted = []) {
   const usage = [...usedBy]
     .map(([name, users]) => ({ name, count: users.size, blocks: [...users] }))
     .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name))
-  if (specimens.has("arrow")) {
+  for (const [name, build] of Object.entries(specimenRegistry)) {
+    if (!specimens.has(name)) continue
     const kit = kitFor({ name: "part page" }, { theme, variables })
-    const cases = [
-      ...["default", "emphasised", "muted"].map((emphasis) => ({ emphasis, label: "Routes to" })),
-      { hard: "Long text", label: "Reads and writes orders [SQL]" },
-      { hard: "Empty text", label: "" },
-      { hard: "Number text", label: "1,248.75" },
-    ]
-    specimens.set(
-      "arrow",
-      cases.map(({ hard, label, emphasis = "default" }) => {
-        const props = { from: "Source", to: "Target", label, emphasis, route: "straight" }
-        return { hard, props, node: kit.part("arrow", props), empty: label === "" }
-      }),
-    )
-  }
-  if (specimens.has("flow-arrow")) {
-    specimens.set("flow-arrow", flowArrowSpecimens(kitFor({ name: "part page" }, { theme, variables })))
-  }
-  if (specimens.has("chevron")) {
-    specimens.set("chevron", chevronSpecimens(kitFor({ name: "part page" }, { theme, variables })))
-  }
-  if (specimens.has("cycle-arc")) {
-    specimens.set("cycle-arc", cycleArcSpecimens(kitFor({ name: "part page" }, { theme, variables })))
-  }
-  if (specimens.has("bar")) {
-    const kit = kitFor({ name: "part page" }, { theme, variables })
-    specimens.set(
-      "bar",
-      ["default", "emphasised", "muted"].map((emphasis) => {
-        const props = { emphasis }
-        return { props, node: kit.part("bar", props) }
-      }),
-    )
-  }
-  if (specimens.has("line")) {
-    specimens.set("line", lineSpecimens(kitFor({ name: "part page" }, { theme, variables })))
-  }
-  if (specimens.has("leader-line")) {
-    specimens.set("leader-line", leaderLineSpecimens(kitFor({ name: "part page" }, { theme, variables })))
-  }
-  if (specimens.has("milestone")) {
-    specimens.set("milestone", milestoneSpecimens(kitFor({ name: "part page" }, { theme, variables })))
-  }
-  if (specimens.has("branch")) {
-    specimens.set("branch", branchSpecimens(kitFor({ name: "part page" }, { theme, variables })))
-  }
-  if (specimens.has("caption")) {
-    const kit = kitFor({ name: "part page" }, { theme, variables })
-    const samples = [
-      ...["default", "emphasised", "muted"].map((emphasis) => ({ text: "Volume by region", emphasis })),
-      ...textCases.map(([hard, text]) => ({ hard, text })),
-    ]
-    specimens.set(
-      "caption",
-      samples.flatMap(({ hard, ...sample }) =>
-        ["compact", "regular", "body"].map((size) => {
-          const props = { ...sample, size }
-          return { props, hard, node: kit.part("caption", props) }
-        }),
-      ),
-    )
-  }
-  if (specimens.has("kicker")) {
-    specimens.set("kicker", kickerSpecimens(kitFor({ name: "part page" }, { theme, variables })))
-  }
-  if (specimens.has("value-label")) {
-    const kit = kitFor({ name: "part page" }, { theme, variables })
-    const cases = [
-      ...["default", "emphasised", "muted"].map((emphasis) => ({ text: "+12.4 pts", emphasis })),
-      { hard: "Long text", text: "£1,248.75 per household per year" },
-      { hard: "Empty text", text: "" },
-      { hard: "Number text", text: "1,248.75" },
-    ]
-    specimens.set(
-      "value-label",
-      cases.flatMap(({ hard, ...sample }) =>
-        ["regular", "large", "headline"].map((size) => {
-          const props = { ...sample, size, side: "none", align: "center", ink: "accent", figures: "tabular" }
-          return { props, hard, node: kit.part("value-label", props) }
-        }),
-      ),
-    )
-  }
-  if (specimens.has("list-item")) {
-    const kit = kitFor({ name: "part page" }, { theme, variables })
-    const samples = [
-      ...["default", "emphasised", "muted"].map((emphasis) => ({ text: "Card payments\nEmail receipts", emphasis })),
-      ...textCases.map(([hard, text]) => ({ hard, text, ...(hard === "Number text" ? { marker: "number" } : {}) })),
-    ]
-    specimens.set(
-      "list-item",
-      samples.flatMap(({ hard, ...sample }) =>
-        ["caption", "small", "regular"].map((size) => {
-          const props = { ...sample, size }
-          return { props, hard, node: kit.part("list-item", props) }
-        }),
-      ),
-    )
-  }
-  if (specimens.has("note")) {
-    const kit = kitFor({ name: "part page" }, { theme, variables })
-    const samples = [
-      ...["default", "emphasised", "muted"].map((emphasis) => ({ text: "Priorities and pilot agreed", emphasis })),
-      ...textCases.map(([hard, text]) => ({ hard, text })),
-    ]
-    specimens.set(
-      "note",
-      samples.flatMap(({ hard, ...sample }) =>
-        ["small", "regular"].map((size) => {
-          const props = { ...sample, size }
-          return { props, hard, node: kit.part("note", props) }
-        }),
-      ),
-    )
-  }
-  if (specimens.has("point")) {
-    specimens.set("point", pointSpecimens(kitFor({ name: "part page" }, { theme, variables })))
-  }
-  if (specimens.has("big-number")) {
-    specimens.set("big-number", bigNumberSpecimens(kitFor({ name: "part page" }, { theme, variables })))
-  }
-  if (specimens.has("marker-number")) {
-    const kit = kitFor({ name: "part page" }, { theme, variables })
-    const cases = [
-      ...["default", "emphasised", "muted"].map((emphasis) => ({ number: 7, emphasis })),
-      { hard: "Number text", number: 99, emphasis: "muted" },
-    ]
-    const treatments = [
-      { treatment: "axis", size: "regular" },
-      { treatment: "badge", size: "regular" },
-      { treatment: "badge", size: "large" },
-    ]
-    specimens.set(
-      "marker-number",
-      cases.flatMap(({ hard, ...sample }) =>
-        treatments.map((treatment) => {
-          const props = { ...sample, ...treatment }
-          return { hard, props, node: kit.part("marker-number", props) }
-        }),
-      ),
-    )
-  }
-  if (specimens.has("tick")) {
-    specimens.set("tick", tickSpecimens(kitFor({ name: "part page" }, { theme, variables })))
-  }
-  if (specimens.has("titled-box")) {
-    specimens.set("titled-box", titledBoxSpecimens(kitFor({ name: "part page" }, { theme, variables })))
-  }
-  if (specimens.has("tag")) {
-    const kit = kitFor({ name: "part page" }, { theme, variables })
-    const samples = [
-      { text: "Commercial" },
-      { text: "Recommended", emphasis: "emphasised" },
-      { text: "25% likely", emphasis: "muted" },
-      { hard: "Long text", text: "Commercial operations review" },
-      { hard: "Empty text", text: "" },
-      { hard: "Number text", text: "1,248.75", emphasis: "emphasised" },
-    ]
-    specimens.set(
-      "tag",
-      samples.map(({ hard, ...props }) => ({ props, hard, node: kit.part("tag", props) })),
-    )
-  }
-  if (specimens.has("node")) {
-    specimens.set("node", nodeSpecimens(kitFor({ name: "part page" }, { theme, variables })))
-  }
-  if (specimens.has("card"))
-    specimens.get("card").push(...cardSpecimens(kitFor({ name: "part page" }, { theme, variables })))
-  if (specimens.has("rule")) {
-    specimens.set("rule", ruleSpecimens(kitFor({ name: "part page" }, { theme, variables })))
-  }
-  if (specimens.has("avatar")) {
-    specimens.set(
-      "avatar",
-      avatarSpecimens(kitFor({ name: "part page" }, { theme, variables }), sampleOf("customer-quote")),
-    )
-  }
-  if (specimens.has("status-mark")) {
-    specimens.set("status-mark", statusMarkSpecimens(kitFor({ name: "part page" }, { theme, variables })))
-  }
-  if (specimens.has("delta")) {
-    specimens.set("delta", deltaSpecimens(kitFor({ name: "part page" }, { theme, variables })))
-  }
-  if (specimens.has("track")) {
-    specimens.set("track", trackSpecimens(kitFor({ name: "part page" }, { theme, variables })))
-  }
-  if (specimens.has("callout")) {
-    specimens.set("callout", calloutSpecimens(kitFor({ name: "part page" }, { theme, variables })))
-  }
-  if (specimens.has("heat-cell")) {
-    specimens.set("heat-cell", heatCellSpecimens(kitFor({ name: "part page" }, { theme, variables })))
-  }
-  if (specimens.has("operator")) {
-    specimens.set("operator", operatorSpecimens(kitFor({ name: "part page" }, { theme, variables })))
-  }
-  if (specimens.has("quote")) {
-    specimens.set("quote", quoteSpecimens(kitFor({ name: "part page" }, { theme, variables })))
-  }
-  for (const [name, examples] of [
-    ["code-mark", codeMarkSpecimens],
-    ["code-snippet", codeSnippetSpecimens],
-  ]) {
-    if (specimens.has(name)) specimens.set(name, examples(kitFor({ name: "part page" }, { theme, variables })))
-  }
-  if (specimens.has("key-value")) {
-    specimens.set("key-value", keyValueSpecimens(kitFor({ name: "part page" }, { theme, variables })))
-  }
-  if (specimens.has("tier")) {
-    specimens.set("tier", tierSpecimens(kitFor({ name: "part page" }, { theme, variables })))
-  }
-  for (const name of ["header-row", "cell"]) {
-    if (specimens.has(name))
-      specimens.set(name, tableSpecimens(kitFor({ name: "part page" }, { theme, variables }), name))
-  }
-  if (specimens.has("tile")) {
-    specimens.set("tile", tileSpecimens(kitFor({ name: "part page" }, { theme, variables })))
-  }
-  if (specimens.has("set")) {
-    specimens.set("set", setSpecimens(kitFor({ name: "part page" }, { theme, variables })))
+    specimens.set(name, build(kit, { sampleOf, collected: specimens.get(name) }))
   }
   return {
     usage,
@@ -445,7 +199,6 @@ export async function partCatalog(repo, wanted = []) {
   }
 }
 
-export const widths = [376, 488, 710]
 export function specimenWidth(natural, minimum, available, column) {
   const smallest = Math.min(natural, minimum ?? natural)
   const largest = Math.max(natural, Math.min(natural * 1.25, available))

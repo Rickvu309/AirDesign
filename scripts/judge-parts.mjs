@@ -1,102 +1,17 @@
-import { numberText, textCases, widths } from "./judge-part-catalog.mjs"
+import { hasPaint, nested, partCases, titleOf } from "./judge-part-cases.mjs"
+import { layoutFor, widths } from "./judge-part-layouts.mjs"
 
 export { partCatalog, specimenWidth } from "./judge-part-catalog.mjs"
+export { partCases }
 
 const sizes = ["Small", "Default", "Large"]
-const bigNumberSizes = ["small", "medium", "regular"]
 const columns = [234, 627, 1132]
-const padding = (t, r = t, b = t, l = r) => ({ t, r, b, l })
 const box = (x, y, w, h) => ({ x, y, w, h, rotation: 0, flipH: false, flipV: false })
 const fixed = { w: "fixed", h: "fixed" }
 const absolute = (x, y, w, h) => ({ absolute: true, box: box(x, y, w, h), sizing: fixed })
 const frame = (name, props, children) => ({ type: "frame", name, props, children })
-const titleOf = (name) => name[0].toUpperCase() + name.slice(1).replaceAll("-", " ")
-const nested = function* (node) {
-  yield node
-  for (const child of node.children ?? []) yield* nested(child)
-}
-const wordsOf = (node) => [...nested(node)].flatMap(({ props }) => props?.text?.chars ?? [])
-const picturesOf = (node) =>
-  [...nested(node)].filter(({ props }) => props?.fills?.some(({ kind }) => kind === "image")).length
-const hasPaint = (node) =>
-  [...nested(node)].some(
-    ({ props }) =>
-      props?.fills?.length || props?.strokes?.length || props?.text?.chars?.trim() || props?.geometry?.kind === "icon",
-  )
-const letterCount = (text) => text.trim().length
 const lineEnds = (props) =>
   props?.geometry?.kind === "line" ? [props.geometry.start, props.geometry.end].filter((end) => end.node) : []
-
-function canShowOnPage({ props }) {
-  const spans = props?.text?.spans
-  return !spans?.length || props.fills?.length > 0 || spans.some(({ color }) => color?.var !== "background")
-}
-
-export function partCases(part, specimens) {
-  const samples = specimens
-    .filter(({ node }) => canShowOnPage(node))
-    .map((sample) => {
-      const words = wordsOf(sample.node)
-      const longest = Math.max(0, ...words.map(letterCount))
-      const prose = Math.max(0, ...words.map((text) => (text.match(/\p{L}/gu) ?? []).length))
-      const emphasis = sample.props.emphasis ?? "default"
-      const digits = Math.max(0, ...words.filter((text) => numberText.test(text.trim())).map(letterCount))
-      const empty = sample.empty ?? (words.some((text) => text.trim() === "") || sample.props.ticks?.length === 0)
-      return { ...sample, words, longest, prose, emphasis, digits, empty, pictures: picturesOf(sample.node) }
-    })
-  const ordinary = samples.filter(({ hard, node }) => hard === undefined && hasPaint(node))
-  const curated = ["code-mark", "code-snippet"].includes(part.name)
-  const hard = (title, matches) =>
-    samples.filter((sample) =>
-      curated ? sample.hard === title : (sample.hard === undefined || sample.hard === title) && matches(sample),
-    )
-  const isAxis = part.name === "value-axis"
-  const definitions = [
-    ...[...new Set(["default", ...part.variants])].map((emphasis) => [
-      titleOf(emphasis),
-      ordinary.filter((sample) => sample.emphasis === emphasis),
-    ]),
-    ["Long text", hard("Long text", ({ longest, digits }) => longest >= 28 || digits >= (isAxis ? 10 : 12))],
-    ["Empty text", hard("Empty text", ({ empty }) => empty)],
-    [
-      "Number text",
-      hard("Number text", (sample) =>
-        part.name === "quote"
-          ? sample.hard === "Number text"
-          : sample.digits > 0 && (!isAxis || sample.props.side === undefined),
-      ),
-    ],
-  ]
-  return definitions.flatMap(([title, candidates]) => {
-    const hardAxis = isAxis && textCases.some(([kind]) => kind === title)
-    const cardExamples = part.name === "card" ? candidates.filter((sample) => sample.root === undefined) : []
-    const preferred = cardExamples.length
-      ? cardExamples
-      : candidates.filter((sample) => !hardAxis || sample.hard === title)
-    const emphasisRow = !textCases.some(([kind]) => kind === title)
-    const content = (sample) =>
-      (sample.words.length || isAxis || part.group === "container") && title !== "Empty text" && sample.longest === 0
-        ? 2
-        : part.group === "text" && emphasisRow && sample.digits
-          ? 1
-          : 0
-    const rank = (sample) => [
-      content(sample),
-      isAxis && title === "Default" && (sample.block !== "pareto" || sample.props.side !== undefined) ? 1 : 0,
-      -sample.pictures,
-      title === "Number text" ? -Math.min(sample.digits, 12) : sample.words.length,
-      title === "Long text" && !isAxis ? -Math.min(sample.prose, 35) : 0,
-      Math.abs(sample.longest - (title === "Long text" ? 42 : 12)),
-    ]
-    const ranked = preferred.toSorted((a, b) => {
-      const left = rank(a)
-      const right = rank(b)
-      const index = left.findIndex((score, index) => score !== right[index])
-      return index < 0 ? 0 : left[index] - right[index]
-    })
-    return ranked.length ? [{ title, samples: ranked }] : []
-  })
-}
 
 function scoped(sample, prefix) {
   const geometry = sample.props?.geometry
@@ -194,9 +109,10 @@ function pointOnGuide(node, diameter, width, height) {
 
 function contents(name, sample, catalog, column, width, height, checkFit = true) {
   const { node, plot, root } = sample
-  const columnLayout = { mode: "column", gap: 0, align: "center-center", padding: padding(0, 12) }
-  if ((name === "arrow" || name === "flow-arrow") && root === undefined) {
-    const span = [332, 392, 560][column]
+  const columnLayout = { mode: "column", gap: 0, align: "center-center", padding: { t: 0, r: 12, b: 0, l: 12 } }
+  const { arrowSpans, dimensions, pointScales, content, standaloneContent, plotAxis } = layoutFor(name)
+  if (arrowSpans && root === undefined) {
+    const span = arrowSpans[column]
     const center = (height - 24) / 2
     const offset = sample.props.route === "elbow" ? 24 : 0
     const end = (name, x, y) => ({
@@ -218,59 +134,27 @@ function contents(name, sample, catalog, column, width, height, checkFit = true)
       ],
     }
   }
-  if (name === "bar" || name === "line") {
-    const dimensions =
-      name === "bar"
-        ? [
-            [168, 16],
-            [252, 24],
-            [360, 32],
-          ]
-        : [
-            [240, 80],
-            [336, 112],
-            [504, 168],
-          ]
+  if (dimensions) {
     const [w, h] = dimensions[column]
     const x = (width - w) / 2
     const y = (height - h) / 2
     return { width, height, children: [placed(node, box(x, y, w, h))] }
   }
-  if (name === "point" && sample.diameter !== undefined)
-    return pointOnGuide(node, sample.diameter * [0.75, 1, 1.5][column], width, height)
-  if (name === "source-line")
-    return { width, height, layout: { ...columnLayout, padding: padding(0) }, children: [node] }
-  if (name === "cell") return { width, height, layout: { ...columnLayout, padding: padding(0, 32) }, children: [node] }
-  if (name === "rule" && root === undefined)
-    return {
-      width,
-      height,
-      layout: { ...columnLayout, padding: padding(28, 12), align: "top-left" },
-      children: [node],
-    }
-  if (name === "quote")
-    return { width, height, layout: { ...columnLayout, padding: padding(10, 16), align: "top-left" }, children: [node] }
-  if (name === "key-value")
-    return { width, height, layout: { ...columnLayout, align: "center-left" }, children: [node] }
-  if (name === "kicker")
-    return {
-      width,
-      height,
-      layout: { ...columnLayout, padding: padding(6, 12, 0), align: "top-left" },
-      children: [node],
-    }
-  if (root === undefined) return { width, height, layout: columnLayout, children: [node] }
+  if (pointScales && sample.diameter !== undefined)
+    return pointOnGuide(node, sample.diameter * pointScales[column], width, height)
+  const overrides = content ?? (root === undefined ? standaloneContent : undefined)
+  if (overrides || root === undefined)
+    return { width, height, layout: { ...columnLayout, ...overrides }, children: [node] }
   const boxes = roomFor(sample, (checkFit && catalog.fit) || catalog.measure, column)
   if (!boxes) return undefined
   const drawn = boxes.get(node)
-  if (plot && (drawn === undefined || name === "value-axis")) {
+  if (plot && (drawn === undefined || plotAxis)) {
     const containsBars = plot.children.some((child) => catalog.partNamesOf(child).includes("bar"))
     const marks = new Set(containsBars ? ["bar", "whisker"] : ["area", "line", "range-bar", "whisker", "point"])
-    const children =
-      name === "value-axis"
-        ? plot.children.filter((child) => child === node || catalog.partNamesOf(child).some((part) => marks.has(part)))
-        : [node]
-    const plotWidth = name === "value-axis" ? width : (boxes.get(plot)?.w ?? width)
+    const children = plotAxis
+      ? plot.children.filter((child) => child === node || catalog.partNamesOf(child).some((part) => marks.has(part)))
+      : [node]
+    const plotWidth = plotAxis ? width : (boxes.get(plot)?.w ?? width)
     return { width: plotWidth, height, layout: plot.props.layout, children }
   }
   const family = [...nested(node)]
@@ -297,7 +181,7 @@ function contents(name, sample, catalog, column, width, height, checkFit = true)
 
 function sampleFor(part, catalog, samples, height) {
   const [first] = samples
-  if (!first.root || part.name === "value-axis" || (first.node.type !== "frame" && part.group !== "connector"))
+  if (!first.root || layoutFor(part.name).plotAxis || (first.node.type !== "frame" && part.group !== "connector"))
     return first
   const scale = (sample) => {
     const drawing = contents(part.name, sample, catalog, 0, widths[0], height, false)
@@ -320,43 +204,18 @@ function sampleFor(part, catalog, samples, height) {
 }
 
 const treatmentFor = ({ name, props }, samples, base, column) => {
-  if (name === "big-number") return samples.find((sample) => sample.props.size === bigNumberSizes[column]) ?? base
-  if (
-    [
-      "callout",
-      "chevron",
-      "code-snippet",
-      "cycle-arc",
-      "delta",
-      "heat-cell",
-      "kicker",
-      "milestone",
-      "set",
-      "tier",
-      "tile",
-      "track",
-    ].includes(name)
-  )
-    return samples.find((sample) => sample.column === column) ?? base
-  if (name === "marker-number") {
-    const treatment = column === 0 ? "axis" : "badge"
-    const size = column === 2 ? "large" : "regular"
-    return samples.find((sample) => sample.props.treatment === treatment && sample.props.size === size) ?? base
+  const { matchColumn, matchProps, sampleSizes, requiredSize } = layoutFor(name)
+  if (matchColumn) return samples.find((sample) => sample.column === column) ?? base
+  if (matchProps) {
+    const entries = Object.entries(matchProps[column])
+    return samples.find((sample) => entries.every(([prop, value]) => sample.props[prop] === value)) ?? base
   }
   const size = props?.size
   if (!size?.options) return base
   const treatments =
-    name === "caption"
-      ? [["compact"], ["regular"], ["body"]][column]
-      : name === "node"
-        ? [["detail"], ["small"], ["regular"]][column]
-        : name === "list-item" || name === "titled-box"
-          ? [["caption"], ["small"], ["regular"]][column]
-          : name === "note"
-            ? [["small"], ["regular"], ["regular"]][column]
-            : name === "value-label" && size.options.includes("headline")
-              ? [["regular"], ["large"], ["headline"]][column]
-              : [["small", "caption", "minor"], [size.default], ["large", "heading", "display"]][column]
+    sampleSizes && (requiredSize === undefined || size.options.includes(requiredSize))
+      ? [sampleSizes[column]]
+      : [["small", "caption", "minor"], [size.default], ["large", "heading", "display"]][column]
   const available = samples.filter((sample) => sample.pictures === base.pictures && sample.emphasis === base.emphasis)
   for (const treatment of treatments) {
     if (!size.options.includes(treatment)) continue
@@ -381,24 +240,17 @@ export function partPage(catalog, name) {
   if (!part) throw new Error(`Unknown part ${name}.`)
   const title = titleOf(name)
   const cases = partCases(part, specimens.get(name) ?? [])
-  const pageSizes =
-    name === "list-item" || name === "titled-box"
-      ? ["Caption", "Small", "Regular"]
-      : name === "delta" || name === "note"
-        ? ["Small", "Regular", "Regular (wide)"]
-        : name === "marker-number"
-          ? ["Plain number", "Regular badge", "Large badge"]
-          : name === "big-number"
-            ? bigNumberSizes.map(titleOf)
-            : name === "key-value"
-              ? ["Narrow", "Default", "Wide"]
-              : name === "kicker"
-                ? ["Small headline", "Section headline", "Display headline"]
-                : sizes
-  const equalColumns = ["caption", "tag", "milestone", "status-mark", "heat-cell"].includes(name)
-  const pageColumns = equalColumns ? [234, 772, 1310] : columns
-  const pageWidths = equalColumns ? [488, 488, 488] : name === "note" ? [320, 416, 620] : widths
-  const leftHeadings = name === "key-value" || name === "kicker"
+  const {
+    sizes: pageSizes = sizes,
+    columns: pageColumns = columns,
+    widths: pageWidths = widths,
+    headingAlign = "center",
+    headingInset = 0,
+    headingWidthInset = 0,
+    emptyHeight,
+    rowExtras = {},
+    emptyTitle,
+  } = layoutFor(name)
   if (!cases.length) throw new Error(`No block samples for ${name}.`)
   const label = (text, x, y, w, style, align = "left") => {
     const words = textFromMarkdown(text, style)
@@ -417,22 +269,22 @@ export function partPage(catalog, name) {
     ...pageSizes.map((caption, index) => ({
       ...label(
         caption,
-        pageColumns[index] + (leftHeadings ? 12 : 0),
+        pageColumns[index] + headingInset,
         97,
-        pageWidths[index] - (name === "kicker" ? 12 : 0),
+        pageWidths[index] - headingWidthInset,
         "label",
-        leftHeadings ? "left" : "center",
+        headingAlign,
       ),
       name: `${caption} size`,
     })),
   ]
-  const compactEmptyRow = name === "big-number" && cases.length > 1 && cases.some(({ title }) => title === "Empty text")
-  const emptyHeight = 64
-  const longExtra = name === "quote" ? 56 : 0
+  const compactEmptyRow =
+    emptyHeight !== undefined && cases.length > 1 && cases.some(({ title }) => title === "Empty text")
+  const rowSpace = size.h - 150 - Object.values(rowExtras).reduce((sum, height) => sum + height, 0)
   const heightFor = (count, caption) => {
-    if (compactEmptyRow)
-      return caption === "Empty text" ? emptyHeight : Math.floor((size.h - 150 - emptyHeight) / (count - 1))
-    return Math.floor((size.h - 150 - longExtra) / count) + (caption === "Long text" ? longExtra : 0)
+    if (compactEmptyRow && caption === "Empty text") return emptyHeight
+    const shared = compactEmptyRow ? (rowSpace - emptyHeight) / (count - 1) : rowSpace / count
+    return Math.floor(shared) + (rowExtras[caption] ?? 0)
   }
   const rows = cases.flatMap(({ title, samples }) => {
     const allowance = heightFor(cases.length, title) - 17
@@ -445,10 +297,7 @@ export function partPage(catalog, name) {
   if (!rows.length) throw new Error(`No block samples fit for ${name}.`)
   let y = 127
   for (const [row, { title: caption, examples }] of rows.entries()) {
-    const rowCaption =
-      caption === "Empty text"
-        ? ({ operator: "Figures only", quote: "Empty name", "key-value": "No key role" }[name] ?? caption)
-        : caption
+    const rowCaption = caption === "Empty text" ? (emptyTitle ?? caption) : caption
     children.push(label(rowCaption, 72, y + 16, 158, "label"))
     children.push({
       type: "shape",
