@@ -9,6 +9,7 @@ import { openPool } from "./platform/pool.js"
 import { createApi } from "./server.js"
 import { readStartSettings } from "./platform/start-settings.js"
 import { drainOriginals } from "./doom/original.js"
+import { removeDeletedLayers } from "./doom/doom-deck.js"
 import { endIdleRuns, runIdle } from "./doom/idle-runs.js"
 import { R2OriginalStore } from "./platform/r2-original-store.js"
 import { createSignals, exitOnCrash } from "./signals/signals.js"
@@ -89,6 +90,9 @@ server.on("connection", (socket) => {
 
 function drain(): void {
   void drainOriginals(deck, originals, { batch: 1000 })
+  removeDeletedLayers(deck).catch(() => {
+    process.stderr.write("api deleted layers failed\n")
+  })
 }
 
 drain()

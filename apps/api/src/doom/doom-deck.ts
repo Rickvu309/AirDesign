@@ -366,3 +366,11 @@ export async function personRevs(db: Sql, deck: DeckId, revs: readonly doom.Rev[
   )
   return new Set(rows.map(({ rev }) => doom.rev(rev)))
 }
+
+export async function removeDeletedLayers(db: Sql, batch = 1000): Promise<number> {
+  const { rows } = await db.query<{ removed: number }>("select deck.remove_deleted_layers($1, $2) as removed", [
+    limits.undoDays,
+    batch,
+  ])
+  return rows[0]?.removed ?? 0
+}
