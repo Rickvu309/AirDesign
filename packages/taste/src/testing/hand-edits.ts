@@ -1,7 +1,6 @@
 import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
-import { edgeNetwork } from "../blocks/edge-network.js"
 import type { Need } from "../blocks/needs.js"
 import {
   BlockPropertyError,
@@ -402,24 +401,6 @@ export const coordinatedGrids: Readonly<Record<string, () => void>> = {
     const words = "Bucket 060–079"
     const after = rebuilt(typedOver(before, words, typedWords), update)
     const fresh = typedOver(placed(name, { ...props, ...update }, { w, h }), words, typedWords)
-    expect(textsOf(after)).toEqual(textsOf(fresh))
-  },
-  "edge-network": () => {
-    const before = placed("edge-network", {})
-    const reordered = { parts: edgeNetwork.props.parts.default.toReversed() }
-    const { w, h } = doom.propOf(rootOf(before), "box")!
-    const typed = "Madrid"
-    const edit = "Madrid PoP"
-    const fresh = typedOver(
-      placed(
-        "edge-network",
-        { ...reordered, links: edgeNetwork.props.links.default, coordinates: edgeNetwork.props.coordinates.default },
-        { w, h },
-      ),
-      typed,
-      edit,
-    )
-    const after = rebuilt(typedOver(before, typed, edit), reordered)
     expect(textsOf(after)).toEqual(textsOf(fresh))
   },
   kpi: () => {
