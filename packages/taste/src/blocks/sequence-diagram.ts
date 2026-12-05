@@ -86,6 +86,7 @@ function lifeline(name: string) {
 export const sequenceDiagram = defineBlock({
   name: "sequence-diagram",
   need: "explain",
+  family: "architecture-diagrams",
   purpose: "Explain the messages exchanged in one scenario, in time order.",
   guidance:
     'List two to five participant names in left-to-right order. List up to ten messages in top-to-bottom order, each with from, to and a short label. Use kind "call" for a synchronous call (the default), "signal" for an asynchronous message, or "reply" for a return. Use "external" for a lost or found message. Put known durations in the label. Show one path through the interaction and include replies only when supplied.',

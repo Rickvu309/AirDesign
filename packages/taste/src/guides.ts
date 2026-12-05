@@ -1,4 +1,5 @@
-import { blockGuide, needGuide, needMap } from "./blocks/index.js"
+import { familyGuide, needGuide, needMap } from "./blocks/catalog-guides.js"
+import { blockGuide } from "./blocks/index.js"
 import { jobGuide } from "./job-guides.js"
 import { jobMap } from "./blocks/slide-jobs.js"
 import { filesDir, fs, nodePath } from "./package-files.js"
@@ -76,7 +77,9 @@ export function guides(root = filesDir()): readonly Guide[] {
 export function guide(name: string): Guide | undefined {
   if (!name.startsWith("kit/")) return guides().find((candidate) => candidate.name === name)
   const page = name.slice("kit/".length)
-  const detail = page.startsWith("jobs/") ? jobGuide(page.slice("jobs/".length)) : (needGuide(page) ?? blockGuide(page))
+  const detail = page.startsWith("jobs/")
+    ? jobGuide(page.slice("jobs/".length))
+    : (needGuide(page) ?? blockGuide(page) ?? familyGuide(page))
   if (detail === undefined) return undefined
   const { description, markdown } = detail
   const text = `---\nname: ${page.slice(page.lastIndexOf("/") + 1)}\ndescription: ${JSON.stringify(description)}\n---\n\n${markdown}\n`

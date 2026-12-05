@@ -19,6 +19,7 @@ const cardinalities = new Map([
 export const entityRelationship = defineBlock({
   name: "entity-relationship",
   need: "explain",
+  family: "architecture-diagrams",
   purpose: "Show the data entities relevant to one question and how their records relate.",
   guidance:
     'Give each entity a name with fields on separate lines. Append PK (primary), FK (foreign) or UK (unique) to key fields, with comma-separated roles for a shared key. Keep identifiers whole, using display aliases in the box and explaining them in the note. Order up to six entities along two rows in a snake: left to right, then right to left. Link adjacent boxes only, with a verb and a known multiplicity at each end (0..1, 1..1, 0..*, or 1..*). Set identity to "identifying" if the parent key forms part of the child primary key, or "non-identifying" otherwise.',

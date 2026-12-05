@@ -2,6 +2,7 @@ import type { Doom, Props, Resolved, Variables } from "@airdesign/doom"
 import { type Schema, type Values, readProps } from "../block-props.js"
 import { checkLayout, type LayoutFrame, type PartNode, type TemplateNode } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
+import type { Family } from "./families.js"
 import type { Need } from "./needs.js"
 
 type Measure = `{${string}}`
@@ -34,6 +35,7 @@ function withDefaults(
 export function defineBlock<const S extends Schema, const F extends string = "default">(definition: {
   readonly name: string
   readonly need: Need
+  readonly family?: Family
   readonly purpose: string
   readonly guidance?: string
   readonly layout: "plot" | "grid" | "graph" | "sequence"

@@ -2,7 +2,7 @@ import { readdirSync } from "node:fs"
 
 import { callTool, guides, type Answer, type Session } from "@airdesign/agent"
 import { evalDeckId, memoryDecks, suite } from "@airdesign/agent/testing/evals"
-import { blocks, type Need, needs, styles } from "@airdesign/taste"
+import { blocks, type Need, styles } from "@airdesign/taste"
 import { expect, it } from "vitest"
 
 import { encode } from "./encode.js"
@@ -11,7 +11,7 @@ const sizeOf = (answer: Answer) => Buffer.byteLength(JSON.stringify(encode(answe
 
 type SkillDetail = { readonly name: string; readonly ok: boolean }
 
-async function largestAnswers(): Promise<{
+async function largestAnswers(kitPageNames: Iterable<string>): Promise<{
   readonly largest: Readonly<Record<string, number>>
   readonly largestCalls: Readonly<Record<string, unknown>>
   readonly styleSizes: Readonly<Record<string, number>>
@@ -53,11 +53,7 @@ async function largestAnswers(): Promise<{
   for (const { name } of guides()) await call(decks, "airdesign_read_skill", { name })
   const library = blocks()
   const jobs = [...new Set(library.flatMap((block) => block.jobs))]
-  for (const name of [
-    ...Object.keys(needs),
-    ...library.map((each) => each.name),
-    ...jobs.map((job) => `jobs/${job}`),
-  ]) {
+  for (const name of [...kitPageNames, ...library.map((each) => each.name), ...jobs.map((job) => `jobs/${job}`)]) {
     const detail = await call(decks, "airdesign_read_skill", { name: `kit/${name}` })
     skillDetails.push({ name, ok: detail.ok })
   }
@@ -87,17 +83,19 @@ const answerSources = [
   new URL("../../taste/src/", import.meta.url),
 ]
 
-const plannedBlocks = { prove: 55, explain: 40, compare: 28, plan: 25, show: 28, state: 24 } satisfies Record<
+const plannedNeeds = { prove: 55, explain: 40, compare: 38, plan: 35, show: 28, state: 24 } satisfies Record<
   Need,
   number
 >
+const plannedBlocks = new Map(Object.entries({ ...plannedNeeds, "architecture-diagrams": 54 }))
 const withExtras = (planned: number) => Math.ceil(planned * 1.2)
 const projectedShare = 0.7
-const isEntry = (line: string) => /^- `[^/`]+` \((plot|grid|graph|sequence)\)/.test(line)
+const entry = /^- `([^/`]+)` \((plot|grid|graph|sequence)\)/
+const familyLink = /^- .+ \((\d+) blocks?\)\. Read `kit\/([a-z0-9-]+)`\.$/
 
 type KitPage = { readonly answer: Answer; readonly lines: readonly string[] }
 
-async function kitPages(): Promise<{ readonly map: KitPage; readonly pages: readonly KitPage[] }> {
+async function kitPages() {
   const decks = memoryDecks(() => suite[0]!.task.deck())
   const session: Session = { agent: "eval", mint: () => "kit-index" }
   const read = async (name: string): Promise<KitPage> => {
@@ -105,9 +103,18 @@ async function kitPages(): Promise<{ readonly map: KitPage; readonly pages: read
     if (typeof answer.fields.text !== "string") throw new Error(`${name} must answer with its guide.`)
     return { answer, lines: answer.fields.text.split("\n") }
   }
-  const map = await read("kit")
-  const pages = await Promise.all(Object.keys(plannedBlocks).map((need) => read(`kit/${need}`)))
-  return { map, pages }
+  const readPage = async (name: string): Promise<[string, KitPage]> => [name, await read(`kit/${name}`)]
+  const [map, needs] = await Promise.all([read("kit"), Promise.all(Object.keys(plannedNeeds).map(readPage))])
+  const familyCounts = new Map<string, number>()
+  for (const [, { lines }] of needs) {
+    for (const line of lines) {
+      const [, count, name] = familyLink.exec(line) ?? []
+      if (name === undefined) continue
+      familyCounts.set(name, Number(count) + (familyCounts.get(name) ?? 0))
+    }
+  }
+  const families = await Promise.all([...familyCounts.keys()].map(readPage))
+  return { map, pages: new Map([...needs, ...families]), familyCounts }
 }
 
 async function executeFieldBytes(): Promise<readonly number[]> {
@@ -125,7 +132,8 @@ async function executeFieldBytes(): Promise<readonly number[]> {
   return sizes
 }
 
-const [measured, kit, executeSizes] = await Promise.all([largestAnswers(), kitPages(), executeFieldBytes()])
+const kit = await kitPages()
+const [measured, executeSizes] = await Promise.all([largestAnswers(kit.pages.keys()), executeFieldBytes()])
 
 it("keeps the largest answer of each tool on the eval decks under its stated size", () => {
   expect(JSON.stringify(encode(measured.skillIndex))).not.toContain("principles/")
@@ -157,22 +165,32 @@ it("builds its answers from the guide and taste folders, so a change there runs 
   for (const folder of answerSources) expect(readdirSync(folder), folder.pathname).not.toEqual([])
 })
 
-it("fits each need's planned blocks and a fifth more at the longest entry in 70% of a kit answer", () => {
-  const { map, pages } = kit
-  const entries = pages.flatMap(({ lines }) => lines.filter(isEntry))
-  expect(map.lines.filter(isEntry)).toEqual([])
-  expect(sizeOf(map.answer)).toBeLessThanOrEqual(statedBytes.airdesign_read_skill * projectedShare)
-  expect(entries).toHaveLength(blocks().length)
+it("fits each need and family's planned blocks and a fifth more at the longest entry in 70% of a kit answer", () => {
+  const { map, pages, familyCounts } = kit
+  const entries = [...pages.values()].flatMap(({ lines }) => lines.filter((line) => entry.test(line)))
+  const limit = statedBytes.airdesign_read_skill * projectedShare
+  expect(map.lines.filter((line) => entry.test(line))).toEqual([])
+  expect(sizeOf(map.answer)).toBeLessThanOrEqual(limit)
+  expect(entries.map((line) => entry.exec(line)?.[1]).sort()).toEqual(
+    blocks()
+      .map(({ name }) => name)
+      .sort(),
+  )
+  for (const name of plannedBlocks.keys()) expect(pages.has(name), name).toBe(true)
   const longest = entries.reduce((most, line) => (Buffer.byteLength(line) > Buffer.byteLength(most) ? line : most))
-  const sizes = Object.entries(plannedBlocks).map(([need, planned], at) => {
-    const { answer, lines } = pages[at]!
-    const projected = [...lines.filter((line) => !isEntry(line)), ...Array<string>(withExtras(planned)).fill(longest)]
+  const sizes = [...pages].map(([name, { answer, lines }]) => {
+    const headings = lines.filter((line) => !entry.test(line))
+    const count = lines.length - headings.length
+    const listed = familyCounts.get(name)
+    if (listed !== undefined) expect(count, name).toBe(listed)
+    const planned = Math.max(count, plannedBlocks.get(name) ?? 0)
+    const projected = [...headings, ...Array<string>(withExtras(planned)).fill(longest)]
     const size = sizeOf({ ...answer, fields: { ...answer.fields, text: projected.join("\n") } })
-    expect(size, need).toBeLessThanOrEqual(statedBytes.airdesign_read_skill * projectedShare)
-    return `${need} ${String(size)}`
+    expect(size, name).toBeLessThanOrEqual(limit)
+    return `${name} (${String(planned)}) ${String(size)}`
   })
   console.log(
-    `kit map ${String(sizeOf(map.answer))} bytes; need pages with ${String(Buffer.byteLength(longest))}-byte entries: ${sizes.join(", ")}`,
+    `kit map ${String(sizeOf(map.answer))} bytes; kit pages with ${String(Buffer.byteLength(longest))}-byte entries: ${sizes.join(", ")}`,
   )
 })
 

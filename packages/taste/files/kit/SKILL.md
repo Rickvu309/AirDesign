@@ -13,7 +13,7 @@ Read `airdesign_read_skill({ name: "kit/jobs/<job>" })` for two layouts and a fi
 
 ## Browse all blocks
 
-Read `airdesign_read_skill({ name: "kit/<need>" })` for the full list for a need, then `airdesign_read_skill({ name: "kit/<block>" })` for a block's properties. In `airdesign_execute`, place it with `insert({ kind: "block", block, parent, box?, ...props })`. Use the returned layer id in `update({ target, props })` to change its data, or in `get({ target }).origin` to read its saved properties. Text props accept Markdown. Structural edits inside the block detach it.
+Read `airdesign_read_skill({ name: "kit/<need>" })` to browse a need. Follow family links for related blocks. Read `airdesign_read_skill({ name: "kit/<block>" })` for a block's properties. In `airdesign_execute`, place it with `insert({ kind: "block", block, parent, box?, ...props })`. Use the returned layer id in `update({ target, props })` to change its data, or in `get({ target }).origin` to read its saved properties. Text props accept Markdown. Structural edits inside the block detach it.
 
 A legend pairs sample marks with labels when a block needs a separate key. A swatch is the small square of colour that keys a series.
 

@@ -5,11 +5,14 @@ import { fileURLToPath } from "node:url"
 import { describe, expect, it } from "vitest"
 
 import { blocks, guide, guides, needs } from "./index.js"
+import { definitions } from "./blocks/block-list.js"
+import { families } from "./blocks/families.js"
 import { jobMap } from "./blocks/slide-jobs.js"
 
 const filesDir = fileURLToPath(new URL("../files", import.meta.url))
 const blockCases = blocks()
 const casesByNeed = new Map(Object.keys(needs).map((need) => [need, blockCases.filter((block) => block.need === need)]))
+const blockLine = ({ name, layout, purpose }: (typeof definitions)[number]) => `- \`${name}\` (${layout}). ${purpose}`
 
 function guideFoldersIn(dir: string, prefix = ""): string[] {
   const found: string[] = []
@@ -61,13 +64,24 @@ describe("guides", () => {
     expect(kit?.markdown).not.toContain(`\`${name}\``)
   })
 
-  it.each(Object.entries(needs))("lists %s blocks on their own page, one line each", (need, when) => {
+  it.each(Object.entries(needs))("lists ungrouped %s blocks on their need page, one line each", (need, when) => {
     expect(listed).not.toContain(`kit/${need}`)
     const page = guide(`kit/${need}`)
     expect(page?.description).toBe(when)
     const lines = page?.markdown.split("\n").filter((line) => line.startsWith("- `")) ?? []
-    const held = casesByNeed.get(need) ?? []
-    expect(lines).toEqual(held.map(({ name, layout, purpose }) => `- \`${name}\` (${layout}). ${purpose}`))
+    expect(lines).toEqual(
+      definitions.filter((block) => block.need === need && block.family === undefined).map(blockLine),
+    )
+  })
+
+  it.each(Object.entries(families))("lists the %s family members on their own page", (family, { description }) => {
+    expect(Object.keys(needs)).not.toContain(family)
+    expect(blockCases.map(({ name }) => name)).not.toContain(family)
+    expect(listed).not.toContain(`kit/${family}`)
+    const page = guide(`kit/${family}`)
+    expect(page?.description).toBe(description)
+    const lines = page?.markdown.split("\n").filter((line) => line.startsWith("- `")) ?? []
+    expect(lines).toEqual(definitions.filter((block) => block.family === family).map(blockLine))
   })
 
   it("lists the bar and options table on their needs' pages", () => {

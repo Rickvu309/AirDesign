@@ -123,6 +123,27 @@ describe("airdesign_read_skill and airdesign_get_style", () => {
     expect(missing.fields).toMatchObject({ ok: false, refusal: "field", field: "name" })
   })
 
+  it("finds architecture blocks through the family linked from the explain need", async () => {
+    const session = sessionFor()
+    const host = memoryDecks(started)
+    const read = (name: string) => callTool("airdesign_read_skill", { name }, session, host)
+    const need = await read("kit/explain")
+    const family = await read("kit/architecture-diagrams")
+
+    expect(need.ok).toBe(true)
+    expect(need.fields.text).toMatch(
+      /^- Architecture and system diagrams \(\d+ blocks\)\. Read `kit\/architecture-diagrams`\.$/m,
+    )
+    expect(need.fields.text).toContain("- `decision-tree` (graph).")
+    expect(family.ok).toBe(true)
+    for (const block of ["architecture", "entity-relationship", "sequence-diagram", "system-context"]) {
+      expect(need.fields.text).not.toContain(`- \`${block}\` (`)
+      expect(family.fields.text).toContain(`- \`${block}\` (`)
+      expect((await read(`kit/${block}`)).fields.text).toContain(`# ${block}\n`)
+    }
+    expect(family.fields.text).not.toContain("- `decision-tree` (")
+  })
+
   it("serves one style for every library theme, each naming only that theme's colours and text styles", async () => {
     const themeIds = styles.map(({ id }) => id).sort()
     const sections = ["Identity", "Layout", "Token map", "Decoration", "Hierarchy", "Typography", "Parameters"]
