@@ -15,9 +15,9 @@ const refuse = (field: string, note: string): never => {
 
 function keyOf(kit: Kit, path: boolean, zoned: boolean): Child {
   const entries = [
-    { part: "arrow", words: zoned ? "Call or data flow: how it travels" : "Call or data flow: what [how]" },
+    { part: "arrow", words: "Call or data flow: what [how]" },
     ...(path ? [{ part: "swatch", props: { mark: "path" }, words: "Highlighted path" }] : []),
-    ...(zoned ? [] : [{ part: "swatch", props: { mark: "group" }, words: "Layer" }]),
+    { part: "swatch", props: { mark: "group" }, words: zoned ? "Where parts run (cloud, network or subnet)" : "Layer" },
   ]
   return kit.part("legend", { name: "Key", entries, sampleSize: "diagram" }, { sizing: { w: "fill", h: "hug" } })
 }
@@ -72,7 +72,7 @@ export const architecture = defineBlock({
       ],
       { min: 1, max: rules.links },
       ["says"],
-      "Give says without zones; leave it out with zones",
+      "Give says to name what the link does. With zones, says is optional.",
     ),
     path: names(["Mobile app", "Orders API", "Ledger"], { min: 0, max: rules.path }),
     zones: items(["name", "icon"], [], { min: 0, max: rules.zones }, ["within"]),
@@ -90,6 +90,7 @@ export const architecture = defineBlock({
           limits: { most: rules.zoned, across: rules.across },
           growth: kit.number("{sizing.architecture.growth}"),
           neighboursOnly: true,
+          routing: "lanes",
           refuse,
         },
         kit,

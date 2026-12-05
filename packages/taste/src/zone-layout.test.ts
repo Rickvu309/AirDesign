@@ -1,9 +1,11 @@
 import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 import { checkLayout } from "./block-tree.js"
-import { resolvedTree } from "./blocks/index.js"
+import { block, resolvedTree } from "./blocks/index.js"
 import { zoneLayout } from "./blocks/zone-layout.js"
+import { lineProblems } from "./line-problems.js"
 import { kitFor } from "./parts/index.js"
+import { sampleOf } from "./testing/samples.js"
 import { formats, variablesOf } from "./variables.js"
 import { styles } from "./styles.js"
 
@@ -71,7 +73,7 @@ function drawing(
       const content = { x: at.x - (box.fit?.origin.x ?? 0), y: at.y - (box.fit?.origin.y ?? 0) }
       return [{ name, box: { ...box, ...at }, content, geometry: node.geometry }, ...visit(node.children, content)]
     })
-  return { layers: visit(layers, { x: 0, y: 0 }), lanes }
+  return { layers: visit(layers, { x: 0, y: 0 }), lanes, problems: lineProblems(grown.doom, layers) }
 }
 
 type Layer = {
@@ -111,20 +113,24 @@ function behindBox(layers: readonly Layer[]) {
 
 describe("nested zone links", () => {
   it("reproduces a card crossing with automatic routing", () => {
-    const { layers, lanes } = drawing("automatic")
+    const { layers, lanes, problems } = drawing("automatic")
     expect(lanes.size).toBe(0)
     expect(behindBox(layers)).toEqual(["Client to Store crosses Gateway"])
+    expect(problems.map(({ code }) => code)).toContain("line-behind-box")
   })
 
   it.each(formats.flatMap(({ name, size }) => styles.map(({ id, theme }) => [`${name}/${id}`, size, theme] as const)))(
     "keeps every lane in its resolved gutter on %s",
     (_, size, theme) => {
       for (const measureText of [measure, wider]) {
-        const { layers, lanes } = drawing("lanes", theme, size, measureText)
+        const { layers, lanes, problems } = drawing("lanes", theme, size, measureText)
         expect(behindBox(layers)).toEqual([])
+        expect(problems.map(({ code }) => code)).not.toContain("line-behind-box")
         const layer = (name: string) => layers.find((each) => each.name === name)!
         const { content } = layer("System")
         const outer = [layer("Edge column").box.x + layer("Edge column").box.w, layer("Region").box.x] as const
+        expect(layer(network).box.w).toBe(layer("Data").box.w)
+        expect(layer(network).box.y).toBe(layer("Data").box.y)
         const inner = [layer(network).box.x + layer(network).box.w, layer("Data").box.x] as const
         const top = [content.y, Math.min(layer("Edge column").box.y, layer("Region").box.y)] as const
         const occupied = new Set<number>()
@@ -140,7 +146,13 @@ describe("nested zone links", () => {
             expect(position).toBeGreaterThan(low)
             expect(position).toBeLessThan(high)
             expect(
-              geometry.points.some((point) => Math.abs(box[axis] + point[axis] - position) < 1e-6),
+              geometry.points.some((point, index, points) => {
+                const next = points[index + 1] ?? point
+                return (
+                  position >= box[axis] + Math.min(point[axis], next[axis]) - 1e-6 &&
+                  position <= box[axis] + Math.max(point[axis], next[axis]) + 1e-6
+                )
+              }),
               `${name} ${axis} at ${String(position)} against ${JSON.stringify({ box, points: geometry.points })}`,
             ).toBe(true)
             if (axis === "x" && index === 0) occupied.add(at)
@@ -148,6 +160,34 @@ describe("nested zone links", () => {
         }
         expect(occupied.size).toBe(3)
       }
+    },
+  )
+})
+
+describe("labelled architecture zones", () => {
+  it.each(formats.flatMap(({ name, size }) => styles.map(({ id, theme }) => [`${name}/${id}`, size, theme] as const)))(
+    "fits the relationship label entirely between the sibling zones on %s",
+    (_, size, theme) => {
+      const tree = block("architecture", sampleOf("architecture", "zoned"), { theme, size })
+      const grown = doom.doomFromTree({ theme, size, slides: [{ children: [tree] }] })
+      const layers = doom.resolveSlide(grown.doom, grown.slides[0]!, measure)
+      expect(lineProblems(grown.doom, layers)).toEqual([])
+      const system = layers[0]!.children[0]!
+      const region = system.children[0]!
+      const contents = region.children[1]!
+      const [left, right] = contents.children[0]!.children
+      if (left === undefined || right === undefined) throw new Error("Expected two sibling zones")
+      const line = system.children[1]!
+      expect(left.box.w).toBe(right.box.w)
+      expect(left.box.y).toBe(right.box.y)
+      const props = grown.doom.nodes.get(doom.readNodeId(line.id)!)
+      expect(doom.propOf(props, "text")?.chars).toBe("Gets ID [TLS]")
+      const geometry = line.geometry
+      if (geometry?.kind !== "line" || geometry.label === undefined) throw new Error("Expected a label plate")
+      const start = left.box.x + left.box.w + contents.box.x + region.box.x
+      const end = right.box.x + contents.box.x + region.box.x
+      expect(line.box.x + geometry.label.x).toBeGreaterThan(start)
+      expect(line.box.x + geometry.label.x + geometry.label.w).toBeLessThan(end)
     },
   )
 })

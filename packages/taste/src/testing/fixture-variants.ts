@@ -1,6 +1,35 @@
 export type Sample = Readonly<Record<string, unknown>>
 
 export const fixtureVariants: Readonly<Record<string, Readonly<Record<string, Sample>>>> = {
+  architecture: {
+    zoned: {
+      elements: [
+        {
+          name: "Front end",
+          layer: "Public subnet",
+          type: "Web app",
+          technology: "React",
+          does: "Shows orders by ID",
+          icon: "globe",
+        },
+        {
+          name: "Orders API",
+          layer: "Private subnet",
+          type: "API",
+          technology: "Go",
+          does: "Returns order IDs",
+          icon: "aws/ecs",
+        },
+      ],
+      zones: [
+        { name: "Order network", icon: "aws/vpc-group" },
+        { name: "Public subnet", icon: "aws/public-subnet", within: "Order network" },
+        { name: "Private subnet", icon: "aws/private-subnet", within: "Order network" },
+      ],
+      links: [{ from: "Front end", to: "Orders API", says: "Gets ID", over: "TLS" }],
+      path: ["Front end", "Orders API"],
+    },
+  },
   radar: {
     legend: {
       title: "North and South scored within four points on every measure",

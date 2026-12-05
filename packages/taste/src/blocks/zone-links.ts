@@ -1,0 +1,164 @@
+import type { Geometry } from "@airdesign/doom"
+import type { Item } from "../block-props.js"
+import { type Child, drawBlock } from "../block-tree.js"
+import { fixedFacts } from "../fixed-facts.js"
+import type { Kit } from "../parts/define-part.js"
+
+export type ZoneLink = Item<"from" | "to" | "over", "says">
+export type Channel = NonNullable<Extract<Geometry, { kind: "line" }>["channels"]>[number]
+export type Gutter = { readonly left: number; readonly right: number }
+
+export function connect(links: readonly ZoneLink[], rankOf: ReadonlyMap<string, number>) {
+  return links.map(({ from, to, over, says }) => ({
+    from,
+    to,
+    label: says?.trim() ? `${says.trim()} [${over.trim()}]` : over.trim(),
+    start: rankOf.get(from)!,
+    end: rankOf.get(to)!,
+  }))
+}
+
+type Cable = ReturnType<typeof connect>[number]
+
+export function linkRoom(cables: readonly Cable[], step: number, kit: Kit) {
+  let long = 0
+  const labels = new Map<number, number>()
+  for (const { start, end, label } of cables) {
+    if (Math.abs(start - end) !== 1) {
+      long += 1
+      continue
+    }
+    const rank = Math.min(start, end)
+    const width = Math.ceil(kit.labelSize(label, "caption").w) + step
+    labels.set(rank, Math.max(width, labels.get(rank) ?? 0))
+  }
+  return { labels, top: long === 0 ? 0 : step * (long + 1) }
+}
+
+function gutterLanes(
+  ranks: readonly (readonly [number, number])[],
+  gutters: ReadonlyMap<number, Gutter>,
+  step: number,
+) {
+  const taken = new Map<number, number[]>()
+  const each = ranks.map(([from, to], index) => {
+    const first = from < to ? from : from - 1
+    const last = from < to ? to - 1 : to
+    const ends = first === last ? [first] : [first, last]
+    for (const gutter of ends) {
+      const users = taken.get(gutter) ?? []
+      users.push(index)
+      taken.set(gutter, users)
+    }
+    return ends
+  })
+  let rows = 0
+  return each.map((ends, index): readonly Channel[] => {
+    const lane = (rank: number): Channel => {
+      const { left, right } = gutters.get(rank)!
+      const users = taken.get(rank)!
+      return { axis: "x", at: left + ((right - left) * (users.indexOf(index) + 1)) / (users.length + 1) }
+    }
+    const [first, last] = ends
+    if (last === undefined) return [lane(first!)]
+    rows += 1
+    return [lane(first!), { axis: "y", at: step * rows }, lane(last)]
+  })
+}
+
+export function zoneArrows(
+  {
+    cables,
+    parts,
+    layers,
+    keyFor,
+    fixed,
+    gutters,
+    columns,
+    step,
+  }: {
+    readonly cables: readonly Cable[]
+    readonly parts: readonly { readonly name: string; readonly layer: string }[]
+    readonly layers: readonly string[]
+    readonly keyFor: (name: string) => string
+    readonly fixed: boolean
+    readonly gutters: ReadonlyMap<number, Gutter>
+    readonly columns: ReadonlyMap<number, Gutter>
+    readonly step: number
+  },
+  kit: Kit,
+): { readonly lines: readonly Child[]; readonly lanes: ReadonlyMap<string, readonly Channel[]> } {
+  const ranks = cables.map(({ start, end }) => [start, end] as const)
+  const rows = new Map(
+    layers.flatMap((layer) =>
+      parts.filter((part) => part.layer.trim() === layer).map(({ name }, row) => [name, row] as const),
+    ),
+  )
+  const ports = new Map<string, { readonly index: number; readonly other: number }[]>()
+  const order = new Map(parts.map(({ name }, index) => [name, index]))
+  const portKey = (card: string, own: number, other: number) => `${card}:${other > own ? "right" : "left"}`
+  for (const [index, { from, to, start, end }] of cables.entries()) {
+    for (const [card, rank, target, opposite] of [
+      [from, start, to, end],
+      [to, end, from, start],
+    ] as const) {
+      const key = portKey(card, rank, opposite)
+      const used = ports.get(key) ?? []
+      used.push({ index, other: order.get(target)! })
+      ports.set(key, used)
+    }
+  }
+  for (const used of ports.values()) used.sort((a, b) => a.other - b.other)
+  const along = (card: string, own: number, other: number, index: number) => {
+    const used = ports.get(portKey(card, own, other))!
+    return used.length === 1 ? undefined : (used.findIndex((port) => port.index === index) + 1) / (used.length + 1)
+  }
+  const routed = fixed ? gutterLanes(ranks, gutters, step) : undefined
+  const lanes = new Map<string, readonly Channel[]>()
+  const lines = cables.map(({ from, to, label, start, end }, index) => {
+    const name = `${keyFor(from)} to ${keyFor(to)}`
+    const direction = start < end ? "right" : "left"
+    const arrow = kit.part("arrow", { name, from: keyFor(from), to: keyFor(to), label, direction })
+    const channels = routed?.[index]
+    if (channels === undefined) return arrow
+    const geometry = arrow.props?.geometry
+    if (
+      typeof geometry !== "object" ||
+      geometry.kind !== "line" ||
+      !("start" in geometry) ||
+      typeof geometry.start !== "object" ||
+      !("node" in geometry.start) ||
+      typeof geometry.end !== "object" ||
+      !("node" in geometry.end)
+    )
+      throw new Error("A zone link needs attached line geometry")
+    const fromAlong = along(from, start, end, index)
+    const toAlong = along(to, end, start, index)
+    const sameRow = Math.abs(start - end) === 1 && rows.get(from) === rows.get(to)
+    const departure = fromAlong ?? (sameRow ? toAlong : undefined) ?? fixedFacts.half
+    const landing = toAlong ?? (sameRow ? fromAlong : undefined) ?? fixedFacts.half
+    let labelAt: number | undefined
+    if (sameRow && departure === landing) {
+      const gutter = gutters.get(Math.min(start, end))!
+      const fromX = columns.get(start)![direction === "right" ? "right" : "left"]
+      const toX = columns.get(end)![direction === "right" ? "left" : "right"]
+      labelAt = ((gutter.left + gutter.right) / 2 - fromX) / (toX - fromX)
+    }
+    lanes.set(name, channels)
+    return drawBlock({
+      type: arrow.type,
+      name,
+      props: {
+        ...arrow.props,
+        geometry: {
+          ...geometry,
+          start: { ...geometry.start, along: departure },
+          end: { ...geometry.end, along: landing },
+          ...(labelAt === undefined ? {} : { labelAt }),
+          channels,
+        },
+      },
+    })
+  })
+  return { lines, lanes }
+}

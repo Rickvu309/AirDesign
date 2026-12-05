@@ -151,7 +151,7 @@
     {
       "id": "architecture-link-gap",
       "what": "Smallest gap between two linked elements, in units of the element name size",
-      "how": "For each pair of elements joined by a line, take the clear distance between their boxes along the line's axis. Divide the smallest such distance by the element name font size.",
+      "how": "For each pair of elements joined by a line, take the clear distance between their boxes along the line's axis. For a horizontal link across separate zones, measure the gutter between zone boundaries. Divide the smallest such distance by the element name font size.",
       "min": 1.69,
       "max": 7.73,
       "unit": "em",
