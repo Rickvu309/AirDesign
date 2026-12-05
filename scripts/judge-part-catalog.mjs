@@ -4,6 +4,7 @@ import {
   leaderLineSpecimens,
   bigNumberSpecimens,
   lineSpecimens,
+  milestoneSpecimens,
   nodeSpecimens,
   pointSpecimens,
   ruleSpecimens,
@@ -214,6 +215,9 @@ export async function partCatalog(repo, wanted = []) {
   }
   if (specimens.has("leader-line")) {
     specimens.set("leader-line", leaderLineSpecimens(kitFor({ name: "part page" }, { theme, variables })))
+  }
+  if (specimens.has("milestone")) {
+    specimens.set("milestone", milestoneSpecimens(kitFor({ name: "part page" }, { theme, variables })))
   }
   if (specimens.has("caption")) {
     const kit = kitFor({ name: "part page" }, { theme, variables })
