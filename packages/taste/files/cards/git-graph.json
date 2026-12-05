@@ -1,0 +1,148 @@
+{
+  "name": "git-graph",
+  "kind": "block",
+  "exhibits": ["technical-figure"],
+  "layout": "graph",
+  "job": "Show how Git branches and releases diverge and merge using commit IDs, ordered parents, persistent named tracks and branch tips pointing to commits. Use timeline for dated events on one axis.",
+  "references": [
+    {
+      "title": "Scott Chacon and Ben Straub, Pro Git, Basic Branching and Merging",
+      "url": "https://git-scm.com/book/en/v2/Git-Branching-Basic-Branching-and-Merging",
+      "what was measured": "Figure 25, A merge commit. PNG 763 × 295, fit 2.516×. Commit C0 ink 9 → 22.6 px, adjacent C0/C1 pill gap x101–139 → 95.6 px, and main and issue track pitches y147–205 → 145.9 px. Shows individually named commits, branch pointers and parent-directed arrows. The tracks have no enclosing zones, so zone padding is unmeasured.",
+      "licence": "CC BY-NC-SA 3.0 (Pro Git)"
+    },
+    {
+      "title": "Azure Repos, Git branching guidance",
+      "url": "https://learn.microsoft.com/en-us/azure/devops/repos/git/git-branching-guidance?view=azure-devops",
+      "what was measured": "Manage releases / Use release branches, first release-branch workflow. PNG 371 × 220, fit 4.909×. The main track heading ink is 12 → 58.9 px. Two bugfix commit circles at x108 and x172 have about 7.5 px radius, giving a 49 px edge gap → 240.5 px. Main and release centre lines y145.5–95.5 give 245.5 px track pitch. It shows persistent tracks with joins. Names belong to branches and individual commits have no IDs. No enclosing zones."
+    },
+    {
+      "title": "Vincent Driessen, A successful Git branching model, author’s full-page diagram",
+      "url": "https://nvie.com/files/Git-branching-model.pdf",
+      "page": 1,
+      "what was measured": "PDF p. 1, 595.2 × 841.8 pt, fit 1.283 px/pt. Develop track heading is 10 pt nominal and about 12.2 px ink on the fitted page. On the 566 × 800 equivalent, fit 1.35×: two early develop commit circles y151.5 and y186.5 with 7.5 px radii leave 20 grid px → 27.0 px. Develop to release tracks x215–288 → 98.6 px pitch. Release tags have 12 pt numerals, 15.4 px nominal. Tracks are unframed and most commits have no printed ID.",
+      "licence": "CC BY-SA (licence printed on PDF)"
+    }
+  ],
+  "rules": [
+    {
+      "id": "git-graph-commit-identities",
+      "rule": "Does every depicted commit have a distinct ID that identifies the commit at a glance?",
+      "source": {
+        "id": "G4-DELIVERY-GIT-REVISIONS",
+        "section": "Specifying revisions / <sha1> (“the full SHA-1 object name … or a leading substring that is unique within the repository”). Pro Git, Basic Branching and Merging, Figure 25, shows schematic IDs."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "git-graph-branch-tips",
+      "rule": "Are branch tips visible at their exact commits, including when multiple branches share a tip?",
+      "source": {
+        "id": "G4-DELIVERY-GIT-PRO-BRANCH",
+        "section": "Branches in a Nutshell (“A branch in Git is simply a lightweight movable pointer to one of these commits”), Figure 11, and Figure 12, two branches pointing at the same commit."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "git-graph-forks-and-merges",
+      "rule": "Can you see the shared ancestor at the fork and the merge commit where lineages rejoin, with the merge’s distinct parents identifiable?",
+      "source": {
+        "id": "G4-DELIVERY-GIT-PRO-MERGE",
+        "section": "Basic Merging, Figures 24–25 (“using the two snapshots pointed to by the branch tips and the common ancestor of the two”; a merge commit “has more than one parent”), and the fast-forward example before it, which moves a pointer."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "git-graph-parent-order",
+      "rule": "Can you identify the ordered parent references at a multi-parent commit, such as first parent and second parent?",
+      "source": {
+        "id": "G4-DELIVERY-GIT-REVISIONS",
+        "section": "Specifying revisions / <rev>^[<n>] and <rev>~[<n>], which distinguish ordered parents. Exposing those numbers in the drawing is the A1 convention."
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "git-graph-persistent-tracks",
+      "rule": "Can you follow each named branch in a persistent track from its fork to its shown tip or merge, with each step representing commit ancestry?",
+      "source": {
+        "id": "G4-DELIVERY-GIT-AZURE",
+        "section": "Manage releases / Use release branches, figure with main, release/20, bugfix and hotfix tracks. Persistent, named track placement is the A1 convention."
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "git-graph-release-tag",
+      "rule": "If release tags appear, are they attached to the commits they mark and visibly distinguished from movable branch tips?",
+      "source": {
+        "id": "G4-DELIVERY-GIT-PRO-TAGGING",
+        "section": "Tagging, opening paragraph (“tag specific points in a repository’s history as being important”) and Creating Tags (“A lightweight tag is very much like a branch that doesn’t change — it’s just a pointer to a specific commit”). Azure Repos, Why not use tags for releases?, agrees that tags mark a specific commit."
+      },
+      "basis": "standard",
+      "when": "Release tags are shown."
+    },
+    {
+      "id": "git-graph-notation-key",
+      "rule": "Does the key explain every line style, border and mark the diagram uses, and repeat nothing already labelled in place?",
+      "source": {
+        "id": "C4C",
+        "section": "General, Elements and Relationships, adapted to a Git commit graph as an AirDesign convention."
+      },
+      "basis": "convention"
+    }
+  ],
+  "range": [
+    {
+      "case": "Smallest box, 1160 × 368 px (estimate)",
+      "expected": "Estimate with Geist, not rendered. Commit IDs are Geist Mono at 0.6 em per character (GeistMono[wght].ttf advance): “a8c1b26” is about 118 px at 28 px, so a commit pill with 16 px insets needs a 152 px slot (the draft's 132 px could not hold it). A 240 px track-heading area (“release/2026.12” is 192 px at 24 px semibold), four 152 px slots, three 72 px gaps (inside the measured 27–241 px) and two 48 px insets use 1160 px. Height: a 52 px pill under a 40 px tip badge with an 8 px gap makes a 100 px track. The second track sits at a 120 px pitch (inside the measured 98–246 px). A 48 px heading, the two tracks (220 px), a 24 px gap, a 48 px key and 28 px of margins come to 368 px. Refuse a smaller box and give the minimum."
+    },
+    {
+      "case": "Two branch tracks",
+      "expected": "Use a shared ancestor, one commit on each path and one two-parent merge. Draw the two branch tips at their referenced commits and mark the merge's parent order. Parent links stay unlabelled, as in Git's own figures (G4-12): only the merge's parents carry an order mark."
+    },
+    {
+      "case": "Largest slide case",
+      "expected": "Up to 12 commits across up to seven ancestry columns and four named tracks, estimate. A 224 px heading area, seven 152 px slots, six 48 px gaps and 96 px of insets use 1672 of 1680 px. Eight columns do not fit. Height: four tracks at a 120 px pitch (460 px), a 48 px heading, a 24 px gap, a 64 px key and 48 px of margins use 644 of 680 px. A fifth track needs 764 px. Labels stay at 24 px or above."
+    },
+    {
+      "case": "Long branch names or full object IDs",
+      "expected": "Wrap branch names at existing separators or assign a short display label with the full ref in the key. Abbreviate a full ID only to a unique prefix. Give the complete parent order when a merge has more than two parents."
+    },
+    {
+      "case": "Missing commit ID, parent order or branch tip",
+      "expected": "Refuse an ambiguous history and identify the missing fact. When an excerpt starts mid-history, mark the omitted predecessor as outside the excerpt. If the input is dated events only, use timeline."
+    },
+    {
+      "case": "Outside the range",
+      "expected": "Split history into excerpts sharing named boundary commits. Keep the merge and its relevant parents in one excerpt. When part of the shown history fast-forwards, show the tip move on its existing ancestry."
+    }
+  ],
+  "measures": [
+    {
+      "id": "git-graph-name-ink",
+      "what": "Sampled commit ID or track heading ink height",
+      "how": "Fit the original figure artboard, or the indicated full PDF page, uniformly within 1920 × 1080 px. Measure the height of visible ink in the named single line of text, excluding the icon, rather than treating ink as nominal font size.",
+      "min": 12,
+      "max": 59,
+      "unit": "px",
+      "basis": "Measured, no published source. Pro Git includes a commit ID, 22.6 px. Azure and Driessen have track headings instead, approximately 58.9 and 12.2 px. They are comparison evidence for label readability only. These observed ink heights describe the source art. Use a 24 px nominal minimum for AirDesign text."
+    },
+    {
+      "id": "git-graph-same-track-gap",
+      "what": "Clear edge gap between adjacent commits on one track",
+      "how": "Fit the source artboard or indicated full PDF page uniformly within 1920 × 1080 px, then measure the stated clear edge-to-edge distance along its axis.",
+      "min": 27,
+      "max": 241,
+      "unit": "px",
+      "basis": "Measured, no published source. Sampled examples across three references measure about 95.6, 240.5 and 27.0 px."
+    },
+    {
+      "id": "git-graph-track-pitch",
+      "what": "Perpendicular distance between adjacent track centrelines",
+      "how": "Fit the source artboard or indicated full PDF page uniformly within 1920 × 1080 px, then measure the stated clear edge-to-edge distance along its axis. Measure between track centrelines through their commit marks. Git examples use unframed tracks.",
+      "min": 98,
+      "max": 246,
+      "unit": "px",
+      "basis": "Measured, no published source. The three examples measure approximately 145.9, 245.5 and 98.6 px."
+    }
+  ]
+}

@@ -93,7 +93,7 @@ export function problemNote(fold: doom.Doom, problem: Finding): string {
   }
 }
 
-function isMonoFont(fold: doom.Doom, font: string): boolean {
+export function isMonoFont(fold: doom.Doom, font: string): boolean {
   const { theme, size } = doom.deckOf(fold)
   return doom.familyOf(font) === variablesOf(theme, size)["font.mono"]
 }

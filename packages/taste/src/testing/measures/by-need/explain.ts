@@ -26,6 +26,7 @@ import { flowchart } from "../flowchart.js"
 import { formulaBreakdown } from "../formula-breakdown.js"
 import { framework } from "../framework.js"
 import { funnel } from "../funnel.js"
+import { gitGraph } from "../git-graph.js"
 import { goalTree } from "../goal-tree.js"
 import { historyTimeline } from "../history-timeline.js"
 import { howItWorks } from "../how-it-works.js"
@@ -84,6 +85,7 @@ export const explain = {
   "formula-breakdown": formulaBreakdown,
   framework,
   funnel,
+  "git-graph": gitGraph,
   "goal-tree": goalTree,
   "history-timeline": historyTimeline,
   "how-it-works": howItWorks,

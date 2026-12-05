@@ -192,6 +192,7 @@ export const jobEvidence: Readonly<Record<SlideJob, readonly EvidenceGroup[]>> =
       blocks: ["entity-relationship", "data-partitioning", "data-flow"],
     },
     { evidence: "Code classes and how they relate", blocks: ["class-diagram"] },
+    { evidence: "Git branches, merges and release tags", blocks: ["git-graph"] },
     { evidence: "One object's states and the events that change them", blocks: ["state-machine"] },
     { evidence: "Dependencies or feedback between factors", blocks: ["dependency-map", "causal-loop"] },
     {

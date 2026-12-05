@@ -1,0 +1,488 @@
+{
+  "block": "git-graph",
+  "definition": "sha256:4e3cf5c2936a0e9994be9b6dbb316ab86ec459f2d8d3956c4535e46c5845cbc3",
+  "checklist": "sha256:f4719542ec5df90304308470c3ad234e8f073d1638a022dddf30aea0ae285aef",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-05",
+  "images": {
+    "clinical": "sha256:7d50718cf14cfa63bd268670d1c0be84572e19844fbc03a3fd0d8db5d24935aa",
+    "consulting": "sha256:c892fb3eaff6333914ea055f3595b828a94d5256051699dd211bd5545d9ce3ac",
+    "editorial": "sha256:39054a95bb4e4ef7e4d8262e164303c928cd3499fd8c53a2f76cc3f5564a29cb",
+    "midnight": "sha256:8635830669afd96b745b4b707fca356f9194891680fa70cf8e1198af0298e0a0",
+    "neutral": "sha256:f1330f4a2ae3b73c9f830f08d5fa05efef1edbb8e802907311a549e1eaa86268",
+    "technical": "sha256:82a45e012c2c920c69084286bba9fdb84dbda81867906ea9bcd8d84d8f2b63de"
+  },
+  "answers": {
+    "clinical": {
+      "git-graph-commit-identities": {
+        "answer": "yes",
+        "evidence": "Clinical white slide: all 12 rounded boxes carry unique monospace short IDs such as 3f9a2c1, 6e4d0b9, c41e9b0, none repeated."
+      },
+      "git-graph-branch-tips": {
+        "answer": "yes",
+        "evidence": "Solid blue branch chips sit directly above 7c18e05 (feature/carts), 9b3d6f2 (main), e2b7a19 (release/26.12) and c41e9b0 (hotfix/refunds); no shared tip."
+      },
+      "git-graph-forks-and-merges": {
+        "answer": "yes",
+        "evidence": "Right-angle line drops from a8c1b26 to release row and from 3f9a2c1 up to feature row; 9b3d6f2 receives ^1 from 8d2e5a7 and ^2 from e2b7a19, and e2b7a19 gets ^1 b7f3c92 and ^2 c41e9b0."
+      },
+      "git-graph-parent-order": {
+        "answer": "yes",
+        "evidence": "Small grey ^1 and ^2 marks beside the lines entering 9b3d6f2 and e2b7a19, explained in the key as first and second parent."
+      },
+      "git-graph-persistent-tracks": {
+        "answer": "yes",
+        "evidence": "Four horizontal rows (feature/carts, main, release/26.12, hotfix/refunds), each row named at left, with commits chained by thin slate lines from the fork elbow to the tip or merge."
+      },
+      "git-graph-release-tag": {
+        "answer": "yes",
+        "evidence": "Outlined white pentagon tags v26.12.0 above 5d07e44 and v26.12.1 above e2b7a19 differ from the filled blue branch chips; v26.12.1 is stacked over the release chip but still in the e2b7a19 column."
+      },
+      "git-graph-notation-key": {
+        "answer": "yes",
+        "evidence": "Key shows the branch chip, tag shape, and a grey line covering rounded box, row, parent line and ^1/^2; it does not restate the in-place labels."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Branch names sit left of each row and again as chips on the tip commit; tag labels sit adjacent to their commits, so each names its target."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Headline says hotfix/refunds, v26.12.1, feature/carts, main and the diagram labels use exactly those names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars; the slide shows commit pills joined by thin lines in four branch rows."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only 'short ID' and ^1/^2 appear and both are defined in the key; branch and tag names are standard."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White bold text on deep blue chips and dark navy text on white are well above 4.5:1; grey key text on white is about 6:1."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "Tag texts v26.12.0 and v26.12.1 are 8 characters each."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "Both pentagon tags and all four chips render on a single line."
+      },
+      "tag-status-phrase": {
+        "answer": "n/a",
+        "evidence": "No status tags: the tags are version names (v26.12.0, v26.12.1) and blue chips are branch names."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "Meaning comes from the text (v26.12.1, hotfix/refunds) and shape; the key labels tag and branch in words, not only colour."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "No repeated status tag: each blue chip names a different branch and the two tags have different versions, both white with dark outline."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "White on strong blue chips about 6.5:1 and dark text on white tag pentagons above 10:1."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black headline on white background, well above 4.5:1."
+      }
+    },
+    "consulting": {
+      "git-graph-commit-identities": {
+        "answer": "yes",
+        "evidence": "Consulting slide shows 12 outlined pills each with its own hex ID (0f2a7d3, 1c6b8f4, 8d2e5a7, b7f3c92 and others), all different."
+      },
+      "git-graph-branch-tips": {
+        "answer": "yes",
+        "evidence": "Bright royal-blue chips feature/carts, main, release/26.12 and hotfix/refunds each sit directly over their tip pill (7c18e05, 9b3d6f2, e2b7a19, c41e9b0)."
+      },
+      "git-graph-forks-and-merges": {
+        "answer": "yes",
+        "evidence": "Elbows from 3f9a2c1 up to 6e4d0b9 and from a8c1b26 down to 5d07e44 show the fork points; 9b3d6f2 and e2b7a19 each receive two lines marked ^1 and ^2."
+      },
+      "git-graph-parent-order": {
+        "answer": "yes",
+        "evidence": "^1 sits under the line from 8d2e5a7 into 9b3d6f2 and ^2 under the vertical from e2b7a19; likewise ^1 and ^2 at e2b7a19; key explains them."
+      },
+      "git-graph-persistent-tracks": {
+        "answer": "yes",
+        "evidence": "Each of four named rows runs left to right with grey connectors between consecutive commits, branching from the parent row by an elbow and rejoining at the merge."
+      },
+      "git-graph-release-tag": {
+        "answer": "yes",
+        "evidence": "White outlined arrow tags v26.12.0 over 5d07e44 and v26.12.1 over e2b7a19 contrast with the solid blue branch chips; v26.12.1 sits slightly above the release chip."
+      },
+      "git-graph-notation-key": {
+        "answer": "yes",
+        "evidence": "Bottom key lists blue branch chip, arrow tag, rounded box, row, line and ^1/^2 in one grey sentence, with no repeat of the per-row names."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Row names at left and chips above tips make clear which branch each is; arrow tags hover above the specific commit."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The title names hotfix/refunds, v26.12.1, feature/carts and main, matching the chip and row labels exactly."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars here; rows are chains of rounded commit pills with branch names left of each row."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only the key-defined 'short ID' and ^1/^2 appear; no invented abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White on saturated blue (about 6:1), near-black on white, and mid-grey key text about 5.5:1 on white."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "v26.12.0 and v26.12.1 are 8 characters; chips are single words or short paths."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "Every chip and arrow tag, including release/26.12, is a single line."
+      },
+      "tag-status-phrase": {
+        "answer": "n/a",
+        "evidence": "No status tags: arrow tags are version numbers and chips are branch names."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "Tag meaning is carried by words and the arrow outline versus filled rectangle, spelled out in key as branch and tag."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "No repeated status tag; the four blue chips each carry a different branch name, and both version tags are white outlined."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "White text on vivid blue chips is above 4.5:1 and dark text in the white tags is far above."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black bold headline on white, strongly above 4.5:1."
+      }
+    },
+    "editorial": {
+      "git-graph-commit-identities": {
+        "answer": "yes",
+        "evidence": "Editorial cream slide: each of the 12 monospace pills has a distinct short hash, for example 6e4d0b9, 5d07e44, 9b3d6f2, c41e9b0."
+      },
+      "git-graph-branch-tips": {
+        "answer": "yes",
+        "evidence": "Rust-brown chips sit squarely over the tip commits 7c18e05, 9b3d6f2, e2b7a19 and c41e9b0; each branch has a single tip."
+      },
+      "git-graph-forks-and-merges": {
+        "answer": "yes",
+        "evidence": "Brown-grey elbows show the forks from 3f9a2c1 and a8c1b26; 9b3d6f2 takes two lines labelled ^1 (from 8d2e5a7) and ^2 (from e2b7a19), and e2b7a19 takes b7f3c92 and c41e9b0."
+      },
+      "git-graph-parent-order": {
+        "answer": "yes",
+        "evidence": "^1 and ^2 numerals in grey sit beside the incoming lines at both merges, with the key defining them as first and second parent."
+      },
+      "git-graph-persistent-tracks": {
+        "answer": "yes",
+        "evidence": "Four rows each with a row label at left; commits chained left to right by thin brown-grey lines, hotfix row climbing back into e2b7a19."
+      },
+      "git-graph-release-tag": {
+        "answer": "yes",
+        "evidence": "Outlined pentagon tags v26.12.0 and v26.12.1 are visibly different from the filled rust branch chips; v26.12.1 stacks above the release chip over e2b7a19."
+      },
+      "git-graph-notation-key": {
+        "answer": "yes",
+        "evidence": "Key shows rust branch chip, outlined tag, then a grey line explaining box, row, line and ^1/^2; nothing labelled in place is repeated."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Serif-less bold row names at left and chips at tips unambiguously name their branch; tags sit over their commits."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Headline terms hotfix/refunds, v26.12.1, feature/carts match the chips and row labels character for character."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars in this graph; rounded commit pills sit on four thin-line rows on a cream background."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No invented abbreviations; 'short ID' and ^1/^2 are defined in the key."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White on rust-brown chips is about 5.5:1, dark brown-black on cream high, and grey key text on cream about 5:1."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "Tags v26.12.0 and v26.12.1 are 8 characters; chips are short names."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "All tags and chips are one line; no wrapping even in hotfix/refunds."
+      },
+      "tag-status-phrase": {
+        "answer": "n/a",
+        "evidence": "No status tags; only version tags and rust-coloured branch chips are drawn."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "Words give meaning (branch name or version) and form differs: filled rectangle vs outlined arrow, labelled in the key."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "No repeated status tag: four rust chips carry four different names and two outlined tags carry different versions."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "White text on rust chips and dark text in cream-filled tags both clear 4.5:1."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold dark charcoal headline on cream is very high contrast."
+      }
+    },
+    "midnight": {
+      "git-graph-commit-identities": {
+        "answer": "yes",
+        "evidence": "Midnight dark navy slide: each of the 12 light-outlined pills has a distinct hex short ID (3f9a2c1 through c41e9b0)."
+      },
+      "git-graph-branch-tips": {
+        "answer": "yes",
+        "evidence": "Periwinkle pill chips feature/carts, main, release/26.12 and hotfix/refunds sit directly above 7c18e05, 9b3d6f2, e2b7a19 and c41e9b0."
+      },
+      "git-graph-forks-and-merges": {
+        "answer": "yes",
+        "evidence": "Pale grey elbows leave 3f9a2c1 and a8c1b26 at the forks; 9b3d6f2 and e2b7a19 each have two incoming lines with ^1/^2 marks."
+      },
+      "git-graph-parent-order": {
+        "answer": "yes",
+        "evidence": "Grey ^1 and ^2 sit by the two incoming lines at 9b3d6f2 and at e2b7a19; key wraps onto a second line to say first and second parent."
+      },
+      "git-graph-persistent-tracks": {
+        "answer": "yes",
+        "evidence": "Four labelled rows with light connectors between consecutive pills, each starting at an elbow from its parent and ending at tip or merge."
+      },
+      "git-graph-release-tag": {
+        "answer": "yes",
+        "evidence": "Outlined arrow tags v26.12.0 and v26.12.1 on dark fill differ from the rounded filled periwinkle branch pills; v26.12.1 sits above the release chip over e2b7a19."
+      },
+      "git-graph-notation-key": {
+        "answer": "yes",
+        "evidence": "Key shows branch pill, tag arrow and a grey sentence (wrapped to two lines) covering box, row, line and ^1/^2; no duplication of in-place labels."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "White row names at left and chips on each tip show which branch is which; tags hover over their commits."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Headline and graph both say hotfix/refunds, v26.12.1, feature/carts and main."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars; the image shows commit pills on four rows over dark navy."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No new abbreviations; 'short ID' and ^1/^2 are explained in the key."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy text on light periwinkle chips and light grey/white text on near-black navy both exceed 4.5:1."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "v26.12.0 and v26.12.1 are 8 characters; chip names under 20."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "Every chip and tag is on one line; only the key sentence wraps."
+      },
+      "tag-status-phrase": {
+        "answer": "n/a",
+        "evidence": "No status tags; only version tags and periwinkle branch pills appear on this dark slide."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "Text names each branch or version and the shape differs (pill vs arrow outline); key labels both in words."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "No repeated status tag: four periwinkle pills carry different names, and tags are outlined with different versions."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy on periwinkle pills is roughly 6:1 and white text in outlined tags on navy is above 12:1."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White bold headline on near-black navy gives very high contrast."
+      }
+    },
+    "neutral": {
+      "git-graph-commit-identities": {
+        "answer": "yes",
+        "evidence": "Neutral white slide: all 12 commit pills show different monospace IDs, e.g. 8d2e5a7, 1c6b8f4, b7f3c92."
+      },
+      "git-graph-branch-tips": {
+        "answer": "yes",
+        "evidence": "Rounded cobalt chips sit above 7c18e05 (feature/carts), 9b3d6f2 (main), e2b7a19 (release/26.12) and c41e9b0 (hotfix/refunds), each at its own tip."
+      },
+      "git-graph-forks-and-merges": {
+        "answer": "yes",
+        "evidence": "Grey elbows show the forks at 3f9a2c1 and a8c1b26, and the two incoming lines at 9b3d6f2 and e2b7a19 carry ^1 and ^2 for distinct parents."
+      },
+      "git-graph-parent-order": {
+        "answer": "yes",
+        "evidence": "^1 under the horizontal line and ^2 under the vertical line at each merge, with key text 'a merge's first and second parent'."
+      },
+      "git-graph-persistent-tracks": {
+        "answer": "yes",
+        "evidence": "Named rows with connectors in thin grey follow each branch from its elbow to its tip, hotfix/refunds joining e2b7a19 by the right-hand vertical."
+      },
+      "git-graph-release-tag": {
+        "answer": "yes",
+        "evidence": "White arrow-shaped tags v26.12.0 and v26.12.1 with dark outline contrast with the filled cobalt rounded chips; v26.12.1 is above the release chip at e2b7a19."
+      },
+      "git-graph-notation-key": {
+        "answer": "yes",
+        "evidence": "Key presents a cobalt branch chip, an arrow tag, and a grey line defining box, row, line and ^1/^2; nothing duplicates in-place labels."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Bold row labels at left and chips at tips make each branch's identity clear; tags sit on the commits they mark."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Title and diagram labels share exact names: hotfix/refunds, v26.12.1, feature/carts, main."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars; the image is a commit graph with pills joined by thin grey lines."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No coined abbreviations; 'short ID' and ^1/^2 are defined in the key."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White on cobalt chips about 7:1, near-black on white, and grey key text about 5.5:1."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "Version tags are 8 characters; chips are single short names."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "All chips and tags render on one line; the key fits in one line too."
+      },
+      "tag-status-phrase": {
+        "answer": "n/a",
+        "evidence": "No status tags: only version-number arrow tags and cobalt branch-name chips."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "Each cobalt chip spells its branch (feature/carts, main, release/26.12, hotfix/refunds) and each white arrow spells its version (v26.12.0, v26.12.1), so the text alone says what it is, and the key words 'branch' and 'tag' repeat the split."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "No repeated status tag: the four cobalt chips are different branches and the two arrow tags are different versions."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "White on cobalt chips and dark on white tags both clear 4.5:1."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black headline on white; very high contrast."
+      }
+    },
+    "technical": {
+      "git-graph-commit-identities": {
+        "answer": "yes",
+        "evidence": "Technical slide on pale lavender-white: 12 pills each carry a distinct short hash such as 0f2a7d3, 5d07e44, c41e9b0."
+      },
+      "git-graph-branch-tips": {
+        "answer": "yes",
+        "evidence": "Navy filled chips for feature/carts, main, release/26.12 and hotfix/refunds each sit right above their own tip pill."
+      },
+      "git-graph-forks-and-merges": {
+        "answer": "yes",
+        "evidence": "Slate elbows leave 3f9a2c1 and a8c1b26 for the fork rows; 9b3d6f2 receives ^1 from 8d2e5a7 and ^2 from e2b7a19, e2b7a19 receives b7f3c92 and c41e9b0."
+      },
+      "git-graph-parent-order": {
+        "answer": "yes",
+        "evidence": "Small ^1 and ^2 numerals beside the two lines into 9b3d6f2 and e2b7a19, defined in the two-line key."
+      },
+      "git-graph-persistent-tracks": {
+        "answer": "yes",
+        "evidence": "Each of four named rows is a continuous chain of pills joined by slate lines from the fork elbow to tip or merge."
+      },
+      "git-graph-release-tag": {
+        "answer": "yes",
+        "evidence": "Outlined white arrow tags v26.12.0 and v26.12.1 differ from solid navy branch chips; v26.12.1 is stacked above release/26.12 in the e2b7a19 column."
+      },
+      "git-graph-notation-key": {
+        "answer": "yes",
+        "evidence": "Key shows a navy branch chip, an arrow tag and a wrapped grey sentence covering box, row, line, ^1/^2; no repeat of in-place names."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Row names left of each track and the chips above tip commits make each label's target clear."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Headline uses hotfix/refunds, v26.12.1, feature/carts and the same strings label the chips and rows."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars; the exhibit is a commit graph of pills and thin lines on four rows."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No new abbreviations beyond key-defined 'short ID' and ^1/^2."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White on dark navy chips is about 9:1, dark text on pale background high, grey key text about 5.5:1."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "v26.12.0 and v26.12.1 are 8 characters; chips are brief."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "All chips and arrow tags are single-line; only the key sentence wraps."
+      },
+      "tag-status-phrase": {
+        "answer": "n/a",
+        "evidence": "No status tags exist; navy chips are branch names and outlined arrows are release versions."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "Names carry meaning in text and shapes differ (filled rectangle vs outlined arrow), also explained in the key."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "No repeated status tag: four navy chips show four different branch names and two white arrow tags show different versions."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "White on navy chips and near-black on white arrow tags are both far above 4.5:1."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black headline on pale background; very high contrast."
+      }
+    }
+  }
+}
