@@ -2,6 +2,7 @@ const facts = <const T extends Readonly<Record<string, number>>>(values: T): T =
 
 export const fixedFacts = facts({
   half: 0.5,
+  bandWideningPasses: 3,
   shareTotalTolerance: 1,
   chartAxisLimit: 1e15,
   chartPrecisionFloor: 1e-12,
