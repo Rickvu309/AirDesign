@@ -3,7 +3,7 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs"
 import os from "node:os"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
-import { runCheck, stepRunner, stepsOf } from "./check.mjs"
+import { localRefusal, runCheck, stepRunner, stepsOf } from "./check.mjs"
 import {
   browserShares,
   changesFrom,
@@ -380,7 +380,12 @@ writeFileSync(
 )
 const slowReader = await new Promise((resolve) => {
   const child = spawn(process.execPath, [fileURLToPath(new URL("./check.mjs", import.meta.url))], {
-    env: { ...process.env, CI: "false", PATH: `${fakeBin}${path.delimiter}${process.env.PATH}` },
+    env: {
+      ...process.env,
+      CI: "false",
+      AIRDESIGN_UNIT_TESTS: "[]",
+      PATH: `${fakeBin}${path.delimiter}${process.env.PATH}`,
+    },
   })
   let stderr = ""
   child.stderr.pause()
@@ -395,3 +400,14 @@ if (!slowReader.stderr.includes("end of pnpm exec oxfmt --check"))
 const lastLine = slowReader.stderr.trimEnd().split("\n").at(-1)
 if (!lastLine.startsWith("failed: ") || !lastLine.includes("format"))
   throw new Error("check must end with the failed steps when its reader is slow")
+
+const refusal = "pnpm check runs every unit test, which only ci does. Run pnpm gate here."
+for (const part of ["all", "source"]) {
+  if (localRefusal(stagesFor(part, false), false) !== refusal)
+    throw new Error(`local pnpm check --part=${part} must refuse before it runs a step`)
+  if (localRefusal(stagesFor(part, true), true) !== undefined) throw new Error(`ci runs pnpm check --part=${part}`)
+}
+if (localRefusal(stagesFor("scripts", false), false) !== undefined)
+  throw new Error("a local part without unit tests still runs")
+if (localRefusal(stagesFor("all", false, undefined, changesFrom({ AIRDESIGN_UNIT_TESTS: "[]" })), false) !== undefined)
+  throw new Error("a local check that selects no unit test still runs")

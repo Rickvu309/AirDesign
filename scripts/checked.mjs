@@ -6,8 +6,9 @@ import path from "node:path"
 const git = (root, args, env = process.env) =>
   execFileSync("git", args, { cwd: root, encoding: "utf8", env, stdio: ["ignore", "pipe", "ignore"] }).trim()
 
-const stampFolder = (root) =>
-  path.join(path.resolve(root, git(root, ["rev-parse", "--git-common-dir"])), "airdesign-checked")
+const commonDir = (root) => path.resolve(root, git(root, ["rev-parse", "--git-common-dir"]))
+
+const stampFolder = (root) => path.join(commonDir(root), "airdesign-checked")
 
 export const seedIndex = (root, index, env) => {
   const own = path.resolve(root, git(root, ["rev-parse", "--git-path", "index"]))
@@ -41,19 +42,30 @@ export const isChecked = (root, commit) => fs.existsSync(path.join(stampFolder(r
 
 export const fetchMainMilliseconds = 10_000
 
-export const knowsMain = (root, timeout = fetchMainMilliseconds) => {
+const mainFetched = "AIRDESIGN_MAIN_FETCHED"
+
+const fetchMain = (root, timeout) =>
   spawnSync("git", ["fetch", "--quiet", "--no-tags", "--no-write-fetch-head", "origin", "main"], {
     cwd: root,
     stdio: "ignore",
     timeout,
     env: { ...process.env, GIT_TERMINAL_PROMPT: "0" },
   })
+
+export const knowsMain = (root, timeout = fetchMainMilliseconds, env = process.env) => {
+  if (env[mainFetched] !== commonDir(root)) fetchMain(root, timeout)
   try {
     git(root, ["rev-parse", "--verify", "--quiet", "refs/remotes/origin/main"])
     return true
   } catch {
     return false
   }
+}
+
+export const fetchMainOnce = (root, env = process.env) => {
+  const known = knowsMain(root, fetchMainMilliseconds, {})
+  env[mainFetched] = commonDir(root)
+  return known
 }
 
 export const pushedRefs = (pushed) =>

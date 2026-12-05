@@ -3,7 +3,15 @@ import fs from "node:fs"
 import os from "node:os"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
-import { isChecked, knowsMain, seedIndex, stampChecked, uncheckedPushes, workingTree } from "./checked.mjs"
+import {
+  fetchMainOnce,
+  isChecked,
+  knowsMain,
+  seedIndex,
+  stampChecked,
+  uncheckedPushes,
+  workingTree,
+} from "./checked.mjs"
 import { runGate } from "./gate.mjs"
 import { installHooks } from "./install-hooks.mjs"
 
@@ -130,5 +138,20 @@ git(offline, "remote", "set-url", "origin", "ext::sleep 5")
 const started = Date.now()
 same("a fetch that hangs stops at its timeout and falls back too", knowsMain(offline, 500), true)
 same("within the timeout, not the hang", Date.now() - started < 3000, true)
+
+const fetches = path.join(folder, "fetches")
+const countingUploadPack = path.join(folder, "counting-upload-pack")
+fs.writeFileSync(countingUploadPack, `#!/bin/sh\necho fetch >> "${fetches}"\nexec git-upload-pack "$@"\n`, {
+  mode: 0o755,
+})
+git(offline, "remote", "set-url", "origin", remote)
+git(offline, "config", "remote.origin.uploadpack", countingUploadPack)
+const fetched = () => (fs.existsSync(fetches) ? fs.readFileSync(fetches, "utf8").trim().split("\n").length : 0)
+const gateEnv = { ...process.env }
+fetchMainOnce(offline, gateEnv)
+for (let step = 0; step < 5; step += 1) knowsMain(offline, undefined, gateEnv)
+same("five steps after the gate fetched main fetch it no more", fetched(), 1)
+knowsMain(offline)
+same("a step run outside the gate still fetches", fetched(), 2)
 
 console.log("checked tests passed")
