@@ -14,7 +14,27 @@ export function isUniqueViolation(error: unknown): boolean {
   return typeof error === "object" && error !== null && "code" in error && error.code === "23505"
 }
 
+const open = new WeakSet<object>()
+
+export function inOpenTransaction(db: Sql): boolean {
+  return open.has(db)
+}
+
+async function inSavepoint<T>(client: Sql, run: (client: Sql) => Promise<T>): Promise<T> {
+  await client.query("savepoint nested")
+  try {
+    const value = await run(client)
+    await client.query("release savepoint nested")
+    return value
+  } catch (error) {
+    await client.query("rollback to savepoint nested")
+    await client.query("release savepoint nested")
+    throw error
+  }
+}
+
 export async function inTransaction<T>(db: Sql, run: (client: Sql) => Promise<T>): Promise<T> {
+  if (open.has(db)) return inSavepoint(db, run)
   const owned = db instanceof Pool ? await db.connect() : undefined
   const client = owned ?? db
   let broken: Error | undefined
@@ -24,6 +44,7 @@ export async function inTransaction<T>(db: Sql, run: (client: Sql) => Promise<T>
   owned?.on("error", noteBroken)
   try {
     await client.query("begin")
+    open.add(client)
     const value = await run(client)
     await client.query("commit")
     return value
@@ -31,6 +52,7 @@ export async function inTransaction<T>(db: Sql, run: (client: Sql) => Promise<T>
     await client.query("rollback").catch(noteBroken)
     throw error
   } finally {
+    open.delete(client)
     owned?.off("error", noteBroken)
     owned?.release(broken)
   }
