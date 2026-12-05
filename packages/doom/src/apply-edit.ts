@@ -112,6 +112,11 @@ function removeChild(work: Working, parent: NodeId, node: NodeId): void {
   if (index >= 0) list.splice(index, 1)
 }
 
+function holdsAny(work: Working, frame: NodeId, layers: ReadonlySet<NodeId>): boolean {
+  for (const layer of layers) if (layer !== frame && reaches(work, layer, frame)) return true
+  return false
+}
+
 function reaches(work: Working, from: NodeId, target: NodeId): boolean {
   for (const at of upFrom(work.nodes, from)) if (at.id === target) return true
   return false
@@ -192,11 +197,10 @@ function write(work: Working, doom: Doom, landed: Landed, raw: Write, known: Kno
   if (work.keptDeleted.has(id)) return undefined
   const node = work.nodes.get(id)!
   if (key !== "parent" && parentOf(node) === null) return refuse("missing", id, key)
-  const undoingOwn =
-    landed.author.kind === "agent" && landed.runUndo !== undefined && landed.author.run === landed.runUndo.run
-  if (landed.author.kind === "agent" && !undoingOwn) {
-    const run = work.runs.get(landed.author.run ?? "")
-    if (!work.created.has(id) && run?.guarded.has(id)) return refuse("person", id, key)
+  if (landed.author.kind === "agent" && !work.created.has(id)) {
+    const guarded = work.runs.get(landed.author.run ?? "")?.guarded
+    if (guarded?.has(id) || (key === "parent" && guarded !== undefined && holdsAny(work, id, guarded)))
+      return refuse("person", id, key)
   }
   const was = doom.revs.get(id)?.get(key)
   if (was !== undefined) {
