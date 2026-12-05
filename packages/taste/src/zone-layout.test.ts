@@ -265,7 +265,7 @@ const bottom = ({ y, h }: doom.Box) => y + h
 const center = ({ y, h }: doom.Box) => y + h / 2
 
 describe("stacked zones", () => {
-  it.each([1144, 1680, 2520])("aligns availability zones in %i pixels of room", (width) => {
+  it.each([1148, 1680, 2520])("aligns availability zones in %i pixels of room", (width) => {
     const size = { ...formats[0]!.size, w: Math.max(formats[0]!.size.w, width) }
     const { layers, problems, layoutProblems } = drawing("lanes", undefined, size, measure, availability, width)
     expect(problems).toEqual([])
@@ -312,6 +312,50 @@ describe("stacked zones", () => {
     expect(box("West B").y).toBeGreaterThan(bottom(box("West A")))
     expect(box("East B").y).toBeGreaterThan(bottom(box("East A")))
     expect(center(box("Hub router"))).toBeCloseTo((box("West A").y + bottom(box("West B"))) / 2)
+  })
+
+  it.each(
+    styles.flatMap(({ id, theme }) => formats.map(({ name, size }) => [`${id} / ${name}`, theme, size] as const)),
+  )("keeps fan-out lanes and labels a zone inset clear of band frames in %s", (_, theme, size) => {
+    const input = {
+      ...availability,
+      links: availability.links.map((link) => (link.over === "TLS" ? { ...link, over: "HTTPS" } : link)),
+    }
+    const { layers, problems, layoutProblems } = drawing("lanes", theme, size, measure, input)
+    expect(problems).toEqual([])
+    expect(layoutProblems).toEqual([])
+    const box = (name: string) => layers.find((each) => each.name === name)!.box
+    const inset = doom.numberVariable(variablesOf(theme, size), "part.boundary.zone.inset")
+    const bands = ["Zone A", "Zone B"].map(box)
+    const clearance = (plate: doom.Box, band: doom.Box) => {
+      const outside = Math.max(
+        band.x - right(plate),
+        plate.x - right(band),
+        band.y - bottom(plate),
+        plate.y - bottom(band),
+      )
+      const inside = Math.min(
+        plate.x - band.x,
+        right(band) - right(plate),
+        plate.y - band.y,
+        bottom(band) - bottom(plate),
+      )
+      return Math.max(outside, inside)
+    }
+    for (const to of ["Web a", "Web b"]) {
+      const line = layers.find((each) => each.name === `Load balancer to ${to}`)!
+      if (line.geometry?.kind !== "line" || line.geometry.label === undefined) throw new Error(`${to} has no label`)
+      const points = line.geometry.points.map(({ x, y }) => ({ x: line.box.x + x, y: line.box.y + y }))
+      const lanes = points.slice(1).flatMap((point, index) => (point.x === points[index]!.x ? [point.x] : []))
+      const { label } = line.geometry
+      const plate = { x: line.box.x + label.x, y: line.box.y + label.y, w: label.w, h: label.h } as doom.Box
+      for (const band of bands) {
+        for (const lane of lanes)
+          for (const edge of [band.x, right(band)])
+            expect(Math.abs(lane - edge), `${to} lane at ${String(lane)}`).toBeGreaterThanOrEqual(inset)
+        expect(clearance(plate, band), `${to} label against a band frame`).toBeGreaterThanOrEqual(inset)
+      }
+    }
   })
 
   it("allows a band inside a column zone that holds every crossed column", () => {

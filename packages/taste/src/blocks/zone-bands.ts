@@ -215,6 +215,28 @@ const at = (x: number, y: number, w: number, h: number): Place => ({
   absolute: true,
 })
 
+export type BandRect = { readonly x: number; readonly y: number; readonly w: number; readonly h: number }
+
+export function bandRects(
+  bands: readonly BandFrame[],
+  columns: ReadonlyMap<number, Gutter>,
+  zoneSides: ReadonlyMap<string, Gutter>,
+  ancestors: BandAncestors,
+  kit: Kit,
+): readonly BandRect[] {
+  const inset = kit.number("{part.boundary.zone.inset}")
+  return bands.map(({ name, low, high, y, h }) => {
+    const around = ancestors.get(name)
+    const sides = [...zoneSides].flatMap(([zone, { left, right }]) => (around?.has(zone) ? [] : [left, right]))
+    const x = -beyond(
+      -columns.get(low)!.left + inset,
+      sides.map((edge) => -edge),
+      inset,
+    )
+    return { x, y, w: beyond(columns.get(high)!.right + inset, sides, inset) - x, h }
+  })
+}
+
 export function bandFrames(
   bands: readonly BandFrame[],
   columns: ReadonlyMap<number, Gutter>,
@@ -224,18 +246,10 @@ export function bandFrames(
   keyFor: (name: string) => string,
   kit: Kit,
 ): readonly Child[] {
-  const inset = kit.number("{part.boundary.zone.inset}")
-  const overhang = kit.number("{space.100}")
-  return bands.flatMap(({ name, icon, low, high, y, h }) => {
+  const rects = bandRects(bands, columns, zoneSides, ancestors, kit)
+  return bands.flatMap(({ name, icon, y, h }, index) => {
     const key = keyFor(name)
-    const around = ancestors.get(name)
-    const sides = [...zoneSides].flatMap(([zone, { left, right }]) => (around?.has(zone) ? [] : [left, right]))
-    const x = -beyond(
-      -columns.get(low)!.left + overhang,
-      sides.map((edge) => -edge),
-      inset,
-    )
-    const w = beyond(columns.get(high)!.right + overhang, sides, inset) - x
+    const { x, w } = rects[index]!
     const frame = kit.part("boundary", { name: key, outline: "zone", icon }, at(x, y + top, w, h))
     const { strokes, stroke, ...props } = frame.props ?? {}
     const edges = [
@@ -288,4 +302,19 @@ export function verticalLinks(
       ),
     ]
   })
+}
+
+export function bandGutters(gutters: ReadonlyMap<number, Gutter>, inset: number): ReadonlyMap<number, Gutter> {
+  return new Map([...gutters].map(([rank, { left, right }]) => [rank, { left: left + inset, right: right - inset }]))
+}
+
+export function widerRoom(
+  room: ReadonlyMap<number, number>,
+  short: ReadonlyMap<number, number>,
+  across: readonly { readonly start: number; readonly end: number }[],
+): ReadonlyMap<number, number> {
+  const shares = (rank: number) => across.filter(({ start, end }) => Math.min(start, end) === rank).length + 1
+  const wider = new Map(room)
+  for (const [rank, missing] of short) wider.set(rank, (wider.get(rank) ?? 0) + Math.ceil(missing * shares(rank)))
+  return wider
 }

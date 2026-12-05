@@ -122,10 +122,22 @@ export function zoneArrows(
     readonly gutters: ReadonlyMap<number, Gutter>
     readonly columns: ReadonlyMap<number, Gutter>
     readonly step: number
-    readonly stacked?: { readonly rows: ReadonlyMap<string, number>; readonly cardHeight: number } | undefined
+    readonly stacked?:
+      | {
+          readonly rows: ReadonlyMap<string, number>
+          readonly cardHeight: number
+          readonly bands?: readonly { readonly x: number; readonly y: number; readonly w: number; readonly h: number }[]
+          readonly inset?: number
+        }
+      | undefined
   },
   kit: Kit,
-): { readonly lines: readonly Child[]; readonly lanes: ReadonlyMap<string, readonly Channel[]> } {
+): {
+  readonly lines: readonly Child[]
+  readonly lanes: ReadonlyMap<string, readonly Channel[]>
+  readonly short: ReadonlyMap<number, number>
+} {
+  const short = new Map<number, number>()
   const ranks = cables.map(({ start, end }) => [start, end] as const)
   const rows =
     stacked?.rows ??
@@ -183,15 +195,27 @@ export function zoneArrows(
         const words = kit.labelSize(label, "caption")
         const clear = 2 * step
         const head = kit.number("{space.300}")
-        if (rise >= words.h + clear) labelAt = (first + rise * fixedFacts.half) / length
-        else if (first >= words.w + clear) labelAt = (first * fixedFacts.half) / length
+        const platePad = kit.number("{space.050}")
+        const plate = { w: words.w + 2 * platePad, h: words.h + 2 * platePad }
+        const bands = stacked.bands ?? []
+        const inset = stacked.inset ?? 0
+        const departing = rows.get(from)! + departure * stacked.cardHeight
+        const arriving = rows.get(to)! + landing * stacked.cardHeight
+        const along = clearOfBands({ lane, from: departing, to: arriving, plate, bands, inset, step })
+        if (along !== undefined) labelAt = (first + along) / length
+        else if (rise >= words.h + clear) {
+          labelAt = (first + rise * fixedFacts.half) / length
+          const missing = bandShortfall({ lane, at: (departing + arriving) * fixedFacts.half, plate, bands, inset })
+          const rank = Math.min(start, end)
+          if (missing > 0) short.set(rank, Math.max(short.get(rank) ?? 0, missing))
+        } else if (first >= words.w + clear) labelAt = (first * fixedFacts.half) / length
         else labelAt = (length - (last + head) * fixedFacts.half) / length
       }
     }
     lanes.set(name, channels)
     return laneArrow(arrow, channels, { from: departure, to: landing, labelAt })
   })
-  return { lines, lanes }
+  return { lines, lanes, short }
 }
 
 export type LaneAnchor = Gutter & { readonly y: number; readonly lower: boolean }
@@ -338,4 +362,63 @@ export function lineInLanes(
       ...(dashed ? { stroke: { ...stroke, dash: "dash" } } : {}),
     },
   })
+}
+
+type Rect = { readonly x: number; readonly y: number; readonly w: number; readonly h: number }
+
+export function clearOfBands({
+  lane,
+  from,
+  to,
+  plate,
+  bands,
+  inset,
+  step,
+}: {
+  readonly lane: number
+  readonly from: number
+  readonly to: number
+  readonly plate: { readonly w: number; readonly h: number }
+  readonly bands: readonly Rect[]
+  readonly inset: number
+  readonly step: number
+}): number | undefined {
+  if (bands.length === 0) return undefined
+  const low = Math.min(from, to) + plate.h / 2 + step
+  const high = Math.max(from, to) - plate.h / 2 - step
+  if (low > high) return undefined
+  const blocked = bands
+    .filter(({ x, w }) => x - inset < lane + plate.w / 2 && lane - plate.w / 2 < x + w + inset)
+    .map(
+      ({ y, h }) => [y - inset - plate.h / 2 - fixedFacts.half, y + h + inset + plate.h / 2 + fixedFacts.half] as const,
+    )
+  const free = (y: number) => blocked.every(([top, bottom]) => y <= top || y >= bottom)
+  const middle = (low + high) / 2
+  const spots = [middle, ...blocked.flat()].filter((y) => y >= low && y <= high && free(y))
+  if (spots.length === 0) return undefined
+  const best = spots.reduce((a, b) => (Math.abs(b - middle) < Math.abs(a - middle) ? b : a))
+  return Math.abs(best - from)
+}
+
+export function bandShortfall({
+  lane,
+  at,
+  plate,
+  bands,
+  inset,
+}: {
+  readonly lane: number
+  readonly at: number
+  readonly plate: { readonly w: number; readonly h: number }
+  readonly bands: readonly Rect[]
+  readonly inset: number
+}): number {
+  const top = at - plate.h / 2
+  const bottom = at + plate.h / 2
+  return Math.max(
+    0,
+    ...bands
+      .filter(({ y, h }) => y - inset < bottom && top < y + h + inset)
+      .map(({ x, w }) => inset - Math.max(x - (lane + plate.w / 2), lane - plate.w / 2 - (x + w))),
+  )
 }
