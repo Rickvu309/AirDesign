@@ -36,6 +36,15 @@ const layouts = new Map([
   ["code-mark", { explicitHardCases: true }],
   ["code-snippet", { ...byColumn, explicitHardCases: true }],
   ["cycle-arc", byColumn],
+  [
+    "definition",
+    {
+      explicitHardCases: true,
+      content: { padding: padding(10, 12, 0), align: "top-left" },
+      emptyHeight: 80,
+      rowExtras: { Default: 40 },
+    },
+  ],
   ["delta", { ...byColumn, ...wideRegular }],
   ["flow-arrow", arrow],
   ["heat-cell", { ...byColumn, ...equalColumns }],
