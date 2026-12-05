@@ -11,6 +11,21 @@ type Band = {
   readonly high: number
 }
 
+export type ColumnZone = {
+  readonly name: string
+  readonly low: number
+  readonly high: number
+  readonly bottomInset: number
+}
+
+type BandAncestors = ReadonlyMap<string, ReadonlySet<string>>
+
+function beyond(at: number, edges: readonly number[], inset: number): number {
+  return edges
+    .toSorted((a, b) => a - b)
+    .reduce((edge, other) => (other - inset <= edge && edge < other + inset ? other + inset : edge), at)
+}
+
 type BandFrame = Band & { readonly y: number; readonly h: number }
 type LinkLabel = Cable & {
   readonly down: boolean
@@ -88,6 +103,8 @@ export function columnOrder(parts: readonly ZonePart[], layers: readonly string[
 type StackInput = {
   readonly parts: readonly ZonePart[]
   readonly bands: readonly Band[]
+  readonly columnZones: readonly ColumnZone[]
+  readonly ancestors: BandAncestors
   readonly ordered: readonly (readonly string[])[]
   readonly next: ReadonlyMap<string, string>
   readonly vertical: readonly Cable[]
@@ -95,7 +112,10 @@ type StackInput = {
   readonly height: number
 }
 
-export function stackRows({ parts, bands, ordered, next, vertical, card, height }: StackInput, kit: Kit): StackRows {
+export function stackRows(
+  { parts, bands, columnZones, ancestors, ordered, next, vertical, card, height }: StackInput,
+  kit: Kit,
+): StackRows {
   const inset = kit.number("{part.boundary.zone.inset}")
   const icon = kit.number("{part.boundary.zone.icon}")
   const headingGap = kit.number("{part.boundary.zone.gap}")
@@ -165,14 +185,27 @@ export function stackRows({ parts, bands, ordered, next, vertical, card, height 
   const middle = Math.max(bandHeight, ...columnEnds.filter((_, rank) => !ends.has(rank))) / 2
   const bandOffset = bands.length === 0 ? 0 : middle - bandHeight / 2
   const shift = columnEnds.map((end, rank) => (bands.length === 0 ? 0 : ends.has(rank) ? bandOffset : middle - end / 2))
-  const aligned = new Map(
-    ordered.flatMap((column, rank) => column.map((name) => [name, cards.get(name)! + shift[rank]!] as const)),
+  const frameHeight = Math.max(bandHeight + bandOffset, ...columnEnds.map((end, rank) => end + shift[rank]!))
+  const frames = placed.map((band) => {
+    const y = band.y + bandOffset
+    const bottom = y + band.h
+    const around = ancestors.get(band.name)
+    const bottoms = columnZones.flatMap(({ name, low, high, bottomInset }) =>
+      low <= band.high && band.low <= high && !around?.has(name) ? [frameHeight + bottomInset] : [],
+    )
+    return { ...band, y, h: beyond(bottom, bottoms, inset) - y }
+  })
+  const extension = Math.max(0, ...frames.map(({ y, h }) => y + h - bandHeight - bandOffset))
+  const offsets = shift.map((y, rank) =>
+    ends.has(rank) ? y : y + Math.min(extension / 2, frameHeight - (columnEnds[rank]! + y)),
   )
   return {
-    height: Math.max(bandHeight + bandOffset, ...columnEnds.map((end, rank) => end + shift[rank]!)),
-    cards: aligned,
-    bands: placed.map((band) => ({ ...band, y: band.y + bandOffset })),
-    links: labels.map((link) => ({ ...link, y: link.y + shift[link.start]! })),
+    height: frameHeight,
+    cards: new Map(
+      ordered.flatMap((column, rank) => column.map((name) => [name, cards.get(name)! + offsets[rank]!] as const)),
+    ),
+    bands: frames,
+    links: labels.map((link) => ({ ...link, y: link.y + offsets[link.start]! })),
   }
 }
 
@@ -185,15 +218,24 @@ const at = (x: number, y: number, w: number, h: number): Place => ({
 export function bandFrames(
   bands: readonly BandFrame[],
   columns: ReadonlyMap<number, Gutter>,
+  zoneSides: ReadonlyMap<string, Gutter>,
+  ancestors: BandAncestors,
   top: number,
   keyFor: (name: string) => string,
   kit: Kit,
 ): readonly Child[] {
+  const inset = kit.number("{part.boundary.zone.inset}")
   const overhang = kit.number("{space.100}")
   return bands.flatMap(({ name, icon, low, high, y, h }) => {
     const key = keyFor(name)
-    const x = columns.get(low)!.left - overhang
-    const w = columns.get(high)!.right + overhang - x
+    const around = ancestors.get(name)
+    const sides = [...zoneSides].flatMap(([zone, { left, right }]) => (around?.has(zone) ? [] : [left, right]))
+    const x = -beyond(
+      -columns.get(low)!.left + overhang,
+      sides.map((edge) => -edge),
+      inset,
+    )
+    const w = beyond(columns.get(high)!.right + overhang, sides, inset) - x
     const frame = kit.part("boundary", { name: key, outline: "zone", icon }, at(x, y + top, w, h))
     const { strokes, stroke, ...props } = frame.props ?? {}
     const edges = [

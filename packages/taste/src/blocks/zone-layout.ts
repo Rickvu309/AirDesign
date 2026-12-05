@@ -2,6 +2,7 @@ import { type Item, keysOf } from "../block-props.js"
 import { type Child, type LayoutFrame, type Place } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { bandsOf, bandFrames, columnOrder, stackRows, type StackRows, verticalLinks } from "./zone-bands.js"
+import { type Member, roomFor, type Row, type Sides, zoneBottoms } from "./zone-column-room.js"
 import { type Channel, connect, type Gutter, linkRoom, zoneArrows, type ZoneLink } from "./zone-links.js"
 
 export type ZonePart = Item<"name" | "layer" | "type" | "technology" | "does", "icon" | "zone">
@@ -178,23 +179,6 @@ function zonesOf(zones: readonly Zone[], layers: readonly string[], parts: reado
 
 const hugging = { w: "hug", h: "hug" } as const
 
-type Member =
-  | { readonly kind: "layer"; readonly name: string; readonly low: number; readonly high: number }
-  | {
-      readonly kind: "zone"
-      readonly name: string
-      readonly icon: string
-      readonly low: number
-      readonly high: number
-      readonly children: readonly Member[]
-    }
-type Sized = { readonly member: Member; readonly width: number; readonly inner: Row }
-type Row = {
-  readonly members: readonly Sized[]
-  readonly gaps: readonly number[]
-  readonly width: number
-}
-
 const box = (w: number, h = 0) => ({ x: 0, y: 0, w, h, rotation: 0, flipH: false, flipV: false })
 const fixedWidth = (width: number): Place => ({ box: box(width), sizing: { w: "fixed", h: "hug" } })
 
@@ -221,56 +205,12 @@ function membersOf({ within, ranks }: Zoned, zones: readonly Zone[], layers: rea
   return held("")
 }
 
-function roomFor(
-  members: readonly Member[],
-  labels: ReadonlyMap<number, number>,
-  growth: number,
-  keyFor: KeyFor,
-  kit: Kit,
-  bands: boolean,
-) {
-  const minimumCard = kit.number("{sizing.serviceCard.w}")
-  const minimumGap = kit.number(bands ? "{space.600}" : "{space.1600}")
-  const inset = kit.number("{part.boundary.zone.inset}")
-  const icon = kit.number("{part.boundary.zone.icon}") + kit.number("{part.boundary.zone.iconGap}")
-  const heading = (name: string) => Math.ceil(kit.labelSize(keyFor(name), "label").w)
-  const size = (scale: number) => {
-    const card = Math.floor(minimumCard * scale)
-    const lay = (members: readonly Member[], outer: boolean): Row => {
-      const sized = members.map((member): Sized => {
-        if (member.kind === "layer") {
-          const width = outer ? Math.max(card, heading(member.name)) : card
-          return { member, width, inner: { members: [], gaps: [], width: card } }
-        }
-        const inner = lay(member.children, false)
-        const named = heading(member.name) + (member.icon === "" ? 0 : icon)
-        return { member, width: 2 * inset + Math.max(inner.width, named), inner }
-      })
-      const zoneWidth = Math.max(0, ...sized.flatMap(({ member, width }) => (member.kind === "zone" ? [width] : [])))
-      const even = sized.map((entry) => (entry.member.kind === "zone" ? { ...entry, width: zoneWidth } : entry))
-      const gaps = even.slice(0, -1).map(({ member }) => Math.max(minimumGap, labels.get(member.high) ?? 0))
-      return { members: even, gaps, width: [...even.map(({ width }) => width), ...gaps].reduce((a, b) => a + b, 0) }
-    }
-    return { card, row: lay(members, true) }
-  }
-  const room = kit.number("{layout.region.body.w}") - (bands ? inset : 0)
-  const compact = kit.number(bands ? "{space.600}" : "{space.200}") / minimumCard
-  let low = size(1).row.width <= room ? 1 : 1 - compact
-  let high = growth
-  if (size(high).row.width <= room) return size(high)
-  while ((high - low) * minimumCard > 1) {
-    const middle = (low + high) / 2
-    if (size(middle).row.width <= room) low = middle
-    else high = middle
-  }
-  return size(low)
-}
-
 function zonedSystem(
   row: Row,
   cardsIn: (layer: string, offset?: number) => readonly Child[],
   keyFor: KeyFor,
   top: number,
+  side: Sides,
   kit: Kit,
   stacks?: StackRows,
 ) {
@@ -282,9 +222,10 @@ function zonedSystem(
   const cardTop = Math.max(heading, deepest * (inset + heading))
   const gutters = new Map<number, Gutter>()
   const columns = new Map<number, Gutter>()
+  const zoneSides = new Map<string, Gutter>()
   const lay = (name: string, row: Row, depth: number, x: number, padding: typeof flat): LayoutFrame => {
     let left = x + padding.l
-    const children = row.members.map(({ member, width, inner }, index) => {
+    const children = row.members.map(({ member, width, inner, bandInset }, index) => {
       const key = keyFor(member.name)
       const cell = { row: 0, col: index * 2 }
       const at = left
@@ -296,13 +237,16 @@ function zonedSystem(
       }
       if (member.kind === "zone") {
         const tucked = Math.floor((width - inner.width - 2 * inset) / 2)
+        zoneSides.set(member.name, { left: at, right: at + width })
         return kit.part(
           "boundary",
           { name: key, outline: "zone", icon: member.icon },
           {
             ...fixedWidth(width),
             cell,
-            children: [lay(`${key} holds`, inner, depth + 1, at + inset, { ...flat, l: tucked, r: tucked })],
+            children: [
+              lay(`${key} holds`, inner, depth + 1, at + inset, { ...flat, l: tucked, r: tucked, b: bandInset }),
+            ],
           },
         )
       }
@@ -366,11 +310,11 @@ function zonedSystem(
       children,
     }
   }
-  const side = stacks?.bands.length ? kit.number("{space.100}") : 0
   return {
-    child: lay(side > 0 ? "System columns" : "System", row, 0, 0, { ...flat, t: top, l: side, r: side }),
+    child: lay(stacks?.bands.length ? "System columns" : "System", row, 0, 0, { ...flat, ...side, t: top }),
     gutters,
     columns,
+    zoneSides,
     cardTop: top + cardTop,
   }
 }
@@ -438,9 +382,34 @@ export function zoneLayout(
     bands.length === 0
       ? labels
       : new Map([...labels].map(([rank, width]) => [rank, width + kit.number("{space.600}")] as const))
-  const { card, row } = roomFor(membersOf(zoned, columnZones, layers), roomy, growth, keyFor, kit, bands.length > 0)
+  const ancestors = new Map(
+    bands.map((band) => {
+      const parents = new Set<string>()
+      for (let at = band.within; at !== ""; at = zoned.within.get(at)!) parents.add(at)
+      return [band.name, parents] as const
+    }),
+  )
+  const bandParents = new Set([...ancestors.values()].flatMap((parents) => [...parents]))
+  const inset = kit.number("{part.boundary.zone.inset}")
+  const marginAt = (rank: number) => {
+    if (!bands.some(({ low, high }) => low <= rank && rank <= high)) return 0
+    return columnZones.some(({ name }) => zoned.ranks(name.trim()).includes(rank)) ? inset : step
+  }
+  const side = { l: marginAt(0), r: marginAt(layers.length - 1) }
+  const { card, row } = roomFor(membersOf(zoned, columnZones, layers), roomy, growth, keyFor, kit, {
+    bands: bands.length > 0,
+    side,
+    bandParents,
+    inset,
+    icon: kit.number("{part.boundary.zone.icon}") + kit.number("{part.boundary.zone.iconGap}"),
+  })
   const height = cardHeightOf(parts, card, kit, !stacked)
-  const stacks = stacked ? stackRows({ parts, bands, ordered, next, vertical, card, height }, kit) : undefined
+  const stacks = stacked
+    ? stackRows(
+        { parts, bands, columnZones: zoneBottoms(row, inset), ancestors, ordered, next, vertical, card, height },
+        kit,
+      )
+    : undefined
   const cardsIn = cardsFor(
     parts,
     path,
@@ -454,7 +423,15 @@ export function zoneLayout(
         }),
     kit,
   )
-  const { child, gutters, columns, cardTop } = zonedSystem(row, cardsIn, keyFor, fixed ? top : 0, kit, stacks)
+  const { child, gutters, columns, zoneSides, cardTop } = zonedSystem(
+    row,
+    cardsIn,
+    keyFor,
+    fixed ? top : 0,
+    side,
+    kit,
+    stacks,
+  )
   const { lines, lanes } = zoneArrows(
     {
       cables: across,
@@ -469,7 +446,8 @@ export function zoneLayout(
     },
     kit,
   )
-  const frames = stacks === undefined ? [] : bandFrames(stacks.bands, columns, cardTop, keyFor, kit)
+  const frames =
+    stacks === undefined ? [] : bandFrames(stacks.bands, columns, zoneSides, ancestors, cardTop, keyFor, kit)
   const upright = stacks === undefined ? [] : verticalLinks(stacks.links, columns, cardTop, keyFor, kit)
   const drawing: LayoutFrame =
     bands.length === 0
