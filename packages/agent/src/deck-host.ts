@@ -106,6 +106,7 @@ export type DeckHost = {
     folds: readonly doom.Doom[],
     layers?: readonly doom.NodeId[],
     extraTexts?: readonly string[],
+    scope?: readonly doom.NodeId[],
   ) => Promise<Measured | Unmeasured>
   readonly screenshots?: (
     deck: DeckId,

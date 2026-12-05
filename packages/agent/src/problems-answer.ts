@@ -175,7 +175,12 @@ export async function layoutOf(
     }
     const fresh = slides.filter((slide) => !found.has(slide))
     if (fresh.length > 0) {
-      const measured = await host.measure([fold])
+      const measured = await host.measure(
+        [fold],
+        undefined,
+        undefined,
+        fresh.flatMap((slide) => [slide, ...doom.descendantsOf(fold, slide).map(({ id }) => id)]),
+      )
       if (typeof measured === "string") return { problems: offStyle, layout: measured }
       const { measure, missing } = measured
       const pictures = await pictureSizes(host, deck, fold, fresh)

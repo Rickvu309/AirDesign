@@ -174,7 +174,8 @@ export function agentHost(deps: AgentHostDeps): Omit<DeckHost, "admit" | "sendFe
       }
     }
   const on = (client: Sql, decks?: DeckCache): UndoHost => ({
-    measure: (folds, layers, extraTexts) => servedFontMetrics(fonts).measure(folds, measureBudget, layers, extraTexts),
+    measure: (folds, layers, extraTexts, scope) =>
+      servedFontMetrics(fonts).measure(folds, measureBudget, layers, extraTexts, scope),
     open: guarded(async (deck) =>
       decks === undefined
         ? opened(deck, await openDoom(client, { deck, onces: [] }, email))

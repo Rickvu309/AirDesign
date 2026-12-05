@@ -311,11 +311,13 @@ export class FontMetrics {
     budget = Number.POSITIVE_INFINITY,
     layers?: readonly doom.NodeId[],
     extraTexts: readonly string[] = [],
+    scope?: readonly doom.NodeId[],
   ): Promise<Measured | Unmeasured> {
+    const sampled = layers ?? scope
     const used = new Map<string, Set<string>>()
     for (const fold of folds) {
       const { theme } = doom.deckOf(fold)
-      const nodes = layers === undefined ? fold.nodes.values() : layers.map((id) => fold.nodes.get(id))
+      const nodes = sampled === undefined ? fold.nodes.values() : sampled.map((id) => fold.nodes.get(id))
       for (const node of nodes)
         if (node?.type === "shape" && node.text !== undefined)
           for (const [face, chars] of doom.charsByFace(node.text, theme)) {
@@ -324,7 +326,7 @@ export class FontMetrics {
             for (const char of chars) held.add(char)
           }
     }
-    const each = folds.map((fold) => doom.doomFaces(fold, layers))
+    const each = folds.map((fold) => doom.doomFaces(fold, sampled))
     const faces = new Map(
       each.flatMap((needs) => needs.faces).map((face) => [doom.fontFace(face.font, face.bold, face.italic), face]),
     )
