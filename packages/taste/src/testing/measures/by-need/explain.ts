@@ -34,6 +34,7 @@ import { highAvailability } from "../high-availability.js"
 import { historyTimeline } from "../history-timeline.js"
 import { howItWorks } from "../how-it-works.js"
 import { hubAndSpoke } from "../hub-and-spoke.js"
+import { hubAndSpokeNetwork } from "../hub-and-spoke-network.js"
 import { hybridConnectivity } from "../hybrid-connectivity.js"
 import { issueTree } from "../issue-tree.js"
 import { journeyMap } from "../journey-map.js"
@@ -101,6 +102,7 @@ export const explain = {
   "history-timeline": historyTimeline,
   "how-it-works": howItWorks,
   "hub-and-spoke": hubAndSpoke,
+  "hub-and-spoke-network": hubAndSpokeNetwork,
   "hybrid-connectivity": hybridConnectivity,
   "issue-tree": issueTree,
   "journey-map": journeyMap,

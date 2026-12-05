@@ -186,6 +186,7 @@ export const jobEvidence: Readonly<Record<SlideJob, readonly EvidenceGroup[]>> =
         "hybrid-connectivity",
         "high-availability",
         "multi-region-failover",
+        "hub-and-spoke-network",
       ],
     },
     { evidence: "Named datasets and the jobs that transform them by stage", blocks: ["data-pipeline"] },

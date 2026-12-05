@@ -1,0 +1,464 @@
+{
+  "block": "hub-and-spoke-network",
+  "definition": "sha256:80903b6feb19dde1690a218f0e2b66493ac0701cf494bcf73860624f68b0a541",
+  "checklist": "sha256:ff3d0469b4e1708da5a9840fa8b5615b56ee517eb34a27529e9083f41c3a912d",
+  "judge": {
+    "vendor": "xai",
+    "model": "grok-4.7"
+  },
+  "date": "2026-12-05",
+  "images": {
+    "clinical": "sha256:8ae59bd4c527f22b7ccd041bda63024e89828d871c35d4b4deed3b78a64dd50c",
+    "consulting": "sha256:c105f6a806316c74bb14c229cf2aca172358c9ef149711c423f1a1526341645c",
+    "editorial": "sha256:8fd8d18415e6dda512282f3bdedf5c9d40dabc044900681770d8c7fbd08cef7a",
+    "midnight": "sha256:bd1f5d1dcbe550b0475260e82a5b86e763647c29f6f18ba30c62598e57c8482c",
+    "neutral": "sha256:53a5c80314d301e144c0deb1b5482e6f26ab2e646ff34a11cc314779beb8e010",
+    "technical": "sha256:cd45c1938055c61ce8b96bc4dfb715475e98dec416699b9cec60a107da1d1089"
+  },
+  "answers": {
+    "clinical": {
+      "hub-and-spoke-network-peer-networks": {
+        "answer": "yes",
+        "evidence": "Web 10.1.0.0/16 and Admin 10.3.0.0/16 are separate dashed spokes into the named Hub 10.0.0.0/16; the Web connector is a thick blue arrow captioned VNet peering and the Admin connector is a thin elbow also captioned VNet peering."
+      },
+      "hub-and-spoke-network-transit-policy": {
+        "answer": "yes",
+        "evidence": "The line under the title reads Route table of Web 10.1.0.0/16: 10.2.0.0/16 via Azure Firewall, so the Shop prefix is the destination and Azure Firewall is the next hop."
+      },
+      "hub-and-spoke-network-traced-path": {
+        "answer": "yes",
+        "evidence": "The title names Web reaching Shop through Azure Firewall, and a thick blue arrow runs from the Web app card into the blue-outlined Azure Firewall and onward into the blue-outlined Shop API."
+      },
+      "hub-and-spoke-network-data-versus-attachment": {
+        "answer": "yes",
+        "evidence": "Only Web app, Azure Firewall, and Shop API wear the blue outline; Admin portal and Azure SQL stay plain gray cards on thin gray hub links, so the thick blue stroke is the packet route and Azure Firewall is the hub box that forwards it."
+      },
+      "hub-and-spoke-network-steps": {
+        "answer": "n/a",
+        "evidence": "No numbered hops: the Web-to-Shop passage is an unnumbered pair of thick blue arrows with Azure Firewall between Web app and Shop API."
+      },
+      "hub-and-spoke-network-key": {
+        "answer": "yes",
+        "evidence": "The footer defines the thin arrow as Hub link, the thick blue arrow as the route, the blue square as Part on the route, and the dashed square as Virtual network (VNet), and those four phrases are not printed again on the cards."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "The service cards read Web app, Admin portal, Azure Firewall, Shop API, and Azure SQL, each with a bracketed role such as [Firewall] or [Database]."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Web app and its [App service] line are blue-black on the pale card fill near 240,244,245, and Azure SQL uses that same dark ink on its gray fill."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The bold title Web reaches Shop only through Azure Firewall in the hub and the route-table line beneath it are blue-black on the white page."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Front end sits over the Web and Admin dashed groups, Hub sits over Hub 10.0.0.0/16, and each VNet peering caption is placed on the stroke it describes."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The title words Web, Shop, Azure Firewall, and hub reappear as Web 10.1.0.0/16, Shop 10.2.0.0/16, the Azure Firewall card, and the Hub heading."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: Admin portal is a gray card under Web, joined by a thin peering elbow, not a bar chart."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The key spells Virtual network (VNet) beside the dashed swatch, and the cards write Azure Firewall, Kubernetes, and App service in full."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The slate Front end heading and the Web 10.1.0.0/16 caption sit on white at about 6:1, and the VNet peering words beside the thick arrow are blue-black."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stacked series with a separate key: the footer explains arrows and borders, and Shop API is one outlined card rather than a stacked segment."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Hub link, Thick line: the route, Part on the route, and Virtual network (VNet) sit in an open row on the white page, with no frame around that key."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "The route swatch is a thick blue arrow and the hub link is a thin gray arrow, while route parts use a solid blue border and the networks use a dashed border."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "The four footer phrases are blue-black on the white page, the same dark ink as the title."
+      }
+    },
+    "consulting": {
+      "hub-and-spoke-network-peer-networks": {
+        "answer": "yes",
+        "evidence": "Admin 10.3.0.0/16 and Data 10.4.0.0/16 join Hub 10.0.0.0/16 on thin strokes captioned VNet peering, while Web 10.1.0.0/16 and Shop 10.2.0.0/16 use heavier bright-blue VNet peering arrows into and out of that same hub."
+      },
+      "hub-and-spoke-network-transit-policy": {
+        "answer": "yes",
+        "evidence": "The second heading line is a route-table statement for Web 10.1.0.0/16, sending 10.2.0.0/16 via Azure Firewall."
+      },
+      "hub-and-spoke-network-traced-path": {
+        "answer": "yes",
+        "evidence": "Shop API, outlined in the same bright blue as the incoming arrow, ends the east-west stroke that starts at Web app and passes through Azure Firewall [Firewall]."
+      },
+      "hub-and-spoke-network-data-versus-attachment": {
+        "answer": "yes",
+        "evidence": "Only Web app, Azure Firewall, and Shop API wear the bright blue outline from the Part on the route swatch; Admin portal and Azure SQL stay unoutlined gray cards on the thin hub links."
+      },
+      "hub-and-spoke-network-steps": {
+        "answer": "n/a",
+        "evidence": "No numbered hops: nothing like a 1 or 2 sits on the bright blue arrows; the path is the route-table sentence plus the two thick arrows around Azure Firewall."
+      },
+      "hub-and-spoke-network-key": {
+        "answer": "yes",
+        "evidence": "Footer swatches name four treatments that are not repeated as captions on the nodes: a thin arrow for Hub link, a saturated blue arrow for the route, a blue outline for a part on the route, and a dashed box for a virtual network."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Hub 10.0.0.0/16 contains a card reading Azure Firewall [Firewall]; the spokes read Web app [App service], Admin portal [App service], Shop API [Kubernetes], and Azure SQL [Database]."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Azure Firewall's name is near-black, about 5,28,44, on the gray card, and Admin portal uses that same dark type on its gray fill."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Both heading lines, the bold Web reaches Shop title and the smaller route-table sentence, are near-black on the white slide."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Back end is centered above the Shop and Data dashed boxes, and the lower VNet peering caption sits on the thin elbow that leaves Admin portal toward the firewall."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The route sentence's destination prefix 10.2.0.0/16 is the prefix printed on the Shop network, and via Azure Firewall matches the card title inside the hub."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: Data 10.4.0.0/16 is a dashed box under Shop, with Azure SQL inside, not a bar."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The peering captions say VNet, and the key expands that to Virtual network (VNet); the card roles say App service, Firewall, Kubernetes, and Database without coined short forms."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Front end, Hub, and Back end are medium gray, about 101,101,101, on white, still above 4.5:1, and the peering captions are near-black."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stacked series with a separate key: the key's four entries are line and border samples, while Azure SQL is a single gray database card."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The key is a loose horizontal line of swatches under the diagram, not wrapped in a legend box."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "The route arrow is visibly heavier than the hub-link arrow, and the on-route cards have a continuous blue stroke against the dashed VNet frames."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Key text such as Thick line: the route is the same near-black as the title, on the white background."
+      }
+    },
+    "editorial": {
+      "hub-and-spoke-network-peer-networks": {
+        "answer": "yes",
+        "evidence": "On the warm paper, Web 10.1.0.0/16 and Shop 10.2.0.0/16 each show a rust VNet peering arrow at Hub 10.0.0.0/16, and Admin 10.3.0.0/16 adds another spoke with its own thin VNet peering join into the firewall."
+      },
+      "hub-and-spoke-network-transit-policy": {
+        "answer": "yes",
+        "evidence": "The subtitle states the policy in one clause, destination 10.2.0.0/16 via Azure Firewall, for the route table of Web 10.1.0.0/16."
+      },
+      "hub-and-spoke-network-traced-path": {
+        "answer": "yes",
+        "evidence": "The rust arrow leaves Web app, enters the rust-outlined Azure Firewall, and the matching rust arrow arrives at Shop API [Kubernetes] inside Shop 10.2.0.0/16."
+      },
+      "hub-and-spoke-network-data-versus-attachment": {
+        "answer": "yes",
+        "evidence": "Every connector is captioned VNet peering, but the selected packets are the rust thick arrows only; the thin elbow from Admin and the thin arrow into Azure SQL are hub links, and the forwarder is the Azure Firewall card."
+      },
+      "hub-and-spoke-network-steps": {
+        "answer": "n/a",
+        "evidence": "No numbered hops: the rust route has no hop numerals, only the unnumbered arrows into and out of Azure Firewall."
+      },
+      "hub-and-spoke-network-key": {
+        "answer": "yes",
+        "evidence": "The cream footer explains the thin arrow, the rust thick arrow, the rust-edged square, and the dashed square with the phrases Hub link, Thick line: the route, Part on the route, and Virtual network (VNet)."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Names sit inside each service card: Web app, Admin portal, Azure Firewall, Shop API, and Azure SQL, with [App service], [Firewall], [Kubernetes], and [Database] underneath."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Shop API is warm black on the beige card, about 239,232,221, and Azure SQL uses that same dark type on its beige fill."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The title and the route-table subtitle are warm black on the cream page, about 251,248,243."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Hub 10.0.0.0/16 is printed in the top of the center dashed frame, and the rust VNet peering label is on the arrow that hits the left edge of Azure Firewall."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The heading says the flow is through Azure Firewall in the hub, and the center card is titled Azure Firewall under the heading Hub."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: Web app is a beige rectangle with a rust outline, tied to the hub by an arrow, not a bar length."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Virtual network is written out beside the dashed swatch as Virtual network (VNet), so the VNet peering labels use a glossed short form, and Firewall and Kubernetes are not shortened."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The warm-gray CIDR Shop 10.2.0.0/16 and the Back end heading are about 6:1 on the cream ground, and the peering labels are warm black."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stacked series with a separate key: nothing is stacked; the rust key samples a route arrow and a border, and Data is one Azure SQL card."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Those four swatches lie directly on the cream background with open space around them and no enclosing legend panel."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "The rust route is a heavy arrow, the hub link is a hairline arrow, and virtual networks are dashed while route parts are solid rust rectangles."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Footer words including Part on the route are warm black on cream, the same pairing as the title."
+      }
+    },
+    "midnight": {
+      "hub-and-spoke-network-peer-networks": {
+        "answer": "yes",
+        "evidence": "Against the navy page, Web 10.1.0.0/16 and Shop 10.2.0.0/16 peer to Hub 10.0.0.0/16 with light-blue VNet peering arrows, and Admin 10.3.0.0/16 peers in on a pale thin arrow also labelled VNet peering."
+      },
+      "hub-and-spoke-network-transit-policy": {
+        "answer": "yes",
+        "evidence": "Light text under the white title reads Route table of Web 10.1.0.0/16: 10.2.0.0/16 via Azure Firewall, naming the Shop prefix and the firewall next hop."
+      },
+      "hub-and-spoke-network-traced-path": {
+        "answer": "yes",
+        "evidence": "The light-blue arrow can be followed from Web app's blue frame, across Azure Firewall's blue frame, to Shop API's blue frame on the right."
+      },
+      "hub-and-spoke-network-data-versus-attachment": {
+        "answer": "yes",
+        "evidence": "On the dark cards, the packet route is the pair of light-blue thick arrows and the blue outlines; the pale thin arrows from Admin into the firewall and onward toward Azure SQL are the other peerings, so Azure Firewall is the forwarding box."
+      },
+      "hub-and-spoke-network-steps": {
+        "answer": "n/a",
+        "evidence": "No numbered hops: a light arrow leaves Web app, crosses the firewall card, then enters Shop API."
+      },
+      "hub-and-spoke-network-key": {
+        "answer": "yes",
+        "evidence": "On the navy footer, a pale thin arrow is Hub link, a light-blue thick arrow is the route, a blue outline on a dark square is Part on the route, and a dashed pale square is Virtual network (VNet)."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "White names read Web app, Admin portal, Azure Firewall, Shop API, and Azure SQL inside the dark cards, with the bracketed roles still visible."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Web app is near-white, about 244,246,250, on the dark card about 26,36,56, and Admin portal uses that same light type on its dark fill."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The title is white on navy, about 14,22,38, and the route-table line under it is the same light ink."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Data 10.4.0.0/16 labels the lower-right dashed network, and the thin VNet peering caption is beside the stroke that drops from the firewall toward Azure SQL."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Shop in the title and 10.2.0.0/16 in the route sentence are the same names printed on the right-hand network that holds Shop API."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: Azure SQL is a dark card inside a dashed Data network, with a thin arrow entering its left side."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The dashed-swatch caption writes Virtual network (VNet) in full beside the abbreviation, and the firewall card spells Azure Firewall rather than a coined short label."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Front end and the CIDR lines are blue-gray, about 154,166,186, on navy, around 7.5:1, and the white VNet peering captions are far above 4.5:1."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stacked series with a separate key: the footer samples strokes and boxes, and the hub holds one Azure Firewall card rather than stacked bands."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The four key items sit in open navy space under the diagram, with no rectangle drawn around the key."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Line weight separates the light-blue route arrow from the pale hub-link arrow, and a solid blue card outline differs from the dashed network frame."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Key labels are white on the navy page, including Virtual network (VNet)."
+      }
+    },
+    "neutral": {
+      "hub-and-spoke-network-peer-networks": {
+        "answer": "yes",
+        "evidence": "Admin 10.3.0.0/16 reaches the hub by a thin VNet peering elbow, and Data 10.4.0.0/16 is reached from the hub by another thin VNet peering arrow, besides the blue Web and Shop arrows into Hub 10.0.0.0/16."
+      },
+      "hub-and-spoke-network-transit-policy": {
+        "answer": "yes",
+        "evidence": "The policy line names both ends of the spoke path: source route table Web 10.1.0.0/16, destination 10.2.0.0/16, next hop Azure Firewall."
+      },
+      "hub-and-spoke-network-traced-path": {
+        "answer": "yes",
+        "evidence": "From the left, the blue arrow exits Web app, crosses into Azure Firewall under the Hub label, and continues as a blue arrow into Shop API."
+      },
+      "hub-and-spoke-network-data-versus-attachment": {
+        "answer": "yes",
+        "evidence": "The key calls the heavy blue stroke the route and the thin stroke a hub link; only the firewall, not Admin portal or Azure SQL, sits on the heavy stroke, so the firewall is the component that forwards."
+      },
+      "hub-and-spoke-network-steps": {
+        "answer": "n/a",
+        "evidence": "No numbered hops: the blue arrows between Web app, Azure Firewall, and Shop API are not marked 1, 2, or 3."
+      },
+      "hub-and-spoke-network-key": {
+        "answer": "yes",
+        "evidence": "An unboxed footer lists a thin arrow, a blue thick arrow, a blue-outlined square, and a dashed square, captioned Hub link, Thick line: the route, Part on the route, and Virtual network (VNet)."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "The five service nodes show their names in the cards: Web app, Admin portal, Azure Firewall, Shop API, and Azure SQL."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Admin portal is near-black on the cool gray card, about 242,244,247, and Shop API uses that same dark type inside its blue outline."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The black title and the black route-table subtitle both sit on the white slide."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The word Hub is centered on the middle column, directly above the dashed box whose inner title is Hub 10.0.0.0/16."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "via Azure Firewall in the route sentence uses the same product name as the hub card, and Web in the title matches the Web 10.1.0.0/16 network label."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: the left column is two dashed networks, Web above Admin, not a bar chart with category names."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "VNet peering is the short form, and the key's last entry spells Virtual network (VNet); App service and Database are not abbreviated to fit."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Back end and Admin 10.3.0.0/16 are cool gray, about 95,100,107, on white, still over 4.5:1, while the card names are near-black."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stacked series with a separate key: there is no stack order to check; the key describes a route arrow and a dashed network around Azure SQL."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The key row has no surrounding box; each swatch and its words sit straight on the white background."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "The route is a thicker arrow against a thinner hub link, and route membership is a solid outline rather than the dashed network border."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Legend phrases are near-black on white, including Hub link and Thick line: the route."
+      }
+    },
+    "technical": {
+      "hub-and-spoke-network-peer-networks": {
+        "answer": "yes",
+        "evidence": "On the pale blue page, Web 10.1.0.0/16 and Admin 10.3.0.0/16 are distinct dashed spokes, both captioned VNet peering where they meet Hub 10.0.0.0/16, one with a deep-blue thick arrow and one with a thin stroke."
+      },
+      "hub-and-spoke-network-transit-policy": {
+        "answer": "yes",
+        "evidence": "The line beneath the title is the route policy: Web 10.1.0.0/16's route table sends 10.2.0.0/16 via Azure Firewall."
+      },
+      "hub-and-spoke-network-traced-path": {
+        "answer": "yes",
+        "evidence": "Deep-blue arrows mark the named flow from Web app, through the deep-blue frame of Azure Firewall, to Shop API in Shop 10.2.0.0/16."
+      },
+      "hub-and-spoke-network-data-versus-attachment": {
+        "answer": "yes",
+        "evidence": "The card fill barely leaves the pale page, so the deep-blue outline, not the fill, marks who is on the route; the thin hub links to Admin portal and Azure SQL stay outside that outline, leaving Azure Firewall as the forwarding hop."
+      },
+      "hub-and-spoke-network-steps": {
+        "answer": "n/a",
+        "evidence": "No numbered hops: deep arrows run from the Web app card into the firewall, then onward to Shop API."
+      },
+      "hub-and-spoke-network-key": {
+        "answer": "yes",
+        "evidence": "The pale footer defines every stroke in use: a thin arrow as Hub link, a deep-blue thick arrow as the route, a deep-blue square as Part on the route, and a dashed square as Virtual network (VNet)."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Each node carries a name on its face: Web app [App service], Admin portal [App service], Azure Firewall [Firewall], Shop API [Kubernetes], and Azure SQL [Database]."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Azure Firewall's name is dark navy, about 21,30,50, on the faint blue card about 238,242,248, and Web app uses that same pairing."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The title and the route-table subtitle are dark navy on the pale blue page, about 248,250,255."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Shop 10.2.0.0/16 is inside the upper-right dashed frame that contains Shop API, and Front end names the column that holds Web and Admin."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The title's Shop and the route sentence's 10.2.0.0/16 are the label on the destination network, and Azure Firewall is the same string on the hub card."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: Shop API is an outlined service card on the right, with a deep-blue arrow entering it."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The key writes Virtual network (VNet) rather than leaving VNet unexplained, and the roles Kubernetes, Firewall, and Database are spelled out."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Section labels such as Hub are blue-gray, about 70,85,110, on the pale page, about 7:1, and the peering captions are dark navy."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stacked series with a separate key: the diagram has no stacked bar, and the key is a row of arrow and border samples under the Azure SQL card."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The key is not boxed; the four samples rest on the pale blue page with only whitespace between them."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "A thick deep-blue arrow versus a thin arrow, and a solid deep-blue card border versus a dashed network border, give shape cues past color."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "The key's words are dark navy on the pale blue footer, including Part on the route."
+      }
+    }
+  }
+}

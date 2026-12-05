@@ -1,0 +1,140 @@
+{
+  "name": "hub-and-spoke-network",
+  "kind": "block",
+  "exhibits": ["architecture-diagram", "technical-figure"],
+  "layout": "graph",
+  "job": "Use hub-and-spoke-network for peered or attached spokes whose named east–west path traverses a hub firewall or transit gateway, with the governing route policy visible. Use hub-and-spoke for a generic hub and satellites or hybrid-connectivity for circuits and tunnels between an on-premises estate and cloud.",
+  "references": [
+    {
+      "title": "Azure Architecture Center, Hub-spoke network topology in Azure",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/networking/architecture/hub-spoke",
+      "what was measured": "Main hub-spoke topology figure. SVG artboard 1194.8 × 768, fit 1.406×. Element name Virtual machine and Azure Firewall (effective 14.67 SVG px): 20.6 px. Gap firewall subnet boundary to Azure Monitor container, horizontal projection: about 138 px. Zone padding hub VNet left to firewall subnet left: about 44 px."
+    },
+    {
+      "title": "Azure Architecture Center, Hub-spoke network topology in Azure",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/networking/architecture/hub-spoke",
+      "what was measured": "Communication through an NVA, spoke-to-spoke routing figure. SVG artboard 1161.8 × 264.2, fit 1.653×. Element name Azure Firewall (effective 13.33 SVG px): 22.0 px. Gap spoke boundary to hub boundary at the peering, horizontal: about 210 px. Zone padding hub VNet left to firewall subnet left: about 28 px."
+    },
+    {
+      "title": "Google Cloud Architecture Center, Hub-and-spoke network architecture",
+      "url": "https://docs.cloud.google.com/architecture/deploy-hub-spoke-vpc-network-topology",
+      "what was measured": "Architecture using NCC, star diagram. SVG artboard 773.9 × 832.5, fit 1.297×. Element name VM role heading (12 SVG px): 15.6 px. Gap hub VPC to NCC hub card, vertical: about 18 px. Zone padding hub VPC left to subnet left: about 12 px. The NCC star figure illustrates the control plane. The Azure NVA and AWS East/West figures supply the evidence for in-hub forwarding."
+    },
+    {
+      "title": "AWS Reference Architecture Diagrams, Gateway Load Balancer Inspection Architectures",
+      "url": "https://docs.aws.amazon.com/pdfs/reference-architecture-diagrams/latest/gwlb-east-west-inspection/gwlb-east-west-inspection.pdf",
+      "page": 4,
+      "what was measured": "Gateway Load Balancer East/West Inspection; physical p. 4. Embedded raster 1204 × 584, fit 1.595×. Element name Transit Gateway (16.0 px ink): 22.2 px. Gap transit gateway to first inspection VPC attachment ENI, horizontal projection: about 358 px. Zone padding security VPC left to upper transit subnet left: about 32 px. 12 topology parts, 18 named groups and seven route tables. Small route-row “local” has 9.6 px of ink, nominally 13.3 px."
+    },
+    {
+      "title": "AWS re:Invent 2022 SEC317-R, Implementing traffic inspection capabilities at scale on AWS",
+      "url": "https://d1.awsstatic.com/events/Summits/reinvent2022/SEC317-R_Implementing-traffic-inspection-capabilities-at-scale-on-AWS.pdf",
+      "page": 14,
+      "what was measured": "Centralized: East-West, physical p. 14. Source page 960 × 540 pt, fit 2 px/pt. Network Firewall is 13.32 pt, fitted to 26.6 px. Gap 270 px from Transit Gateway right edge at x≈405 pt to firewall endpoint left edge at x≈540 pt. Padding about 42 px from VPC 1 left edge at x≈166 pt to its instance icon at x≈187 pt. Sparse diagram for hub control and attachments, with route-table detail in the AWS reference architecture."
+    }
+  ],
+  "rules": [
+    {
+      "id": "hub-and-spoke-network-peer-networks",
+      "rule": "Are at least two separate spoke networks shown with the actual type of peering or transit attachment they use to reach the named hub?",
+      "source": {
+        "id": "G4-NET-AZ-HUB",
+        "section": "Virtual network peering, and Communication through an NVA"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "hub-and-spoke-network-transit-policy",
+      "rule": "Does a visible route policy identify the relevant destination and the hub firewall or gateway it uses as the next hop for the named spoke-to-spoke path?",
+      "source": {
+        "id": "G4-NET-AZ-HUB",
+        "section": "Communication through an NVA (configure routes from spoke to firewall or NVA to second spoke, and accept forwarded traffic)"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "hub-and-spoke-network-traced-path",
+      "rule": "Can the reader follow one explicitly named east–west flow from its source spoke through the in-hub forwarding or inspection control to its destination spoke?",
+      "source": {
+        "id": "G4-NET-AZ-HUB",
+        "section": "Communication through an NVA figure and surrounding route description; AWS East/West Inspection steps 1–10"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "hub-and-spoke-network-data-versus-attachment",
+      "rule": "Can the reader distinguish the selected packet route from the peering or attachment relationships and tell which hub component actually forwards the packets?",
+      "source": {
+        "id": "G4-NET-GCP-HUB",
+        "section": "Summary of options / Peering transitivity; Architecture using NCC / control-plane hub versus data-plane network; explicit visual differentiation is the A1 convention"
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "hub-and-spoke-network-steps",
+      "rule": "If the highlighted path numbers its hops, do the numbers follow the packet’s passage through the hub from source to destination?",
+      "when": "numbered hops",
+      "source": {
+        "id": "G4-NET-AWS-ICONS",
+        "section": "Light background toolkit, slide 18, Numbered Callouts (linear ordering); AWS East/West Inspection provides a worked packet walk"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "hub-and-spoke-network-key",
+      "rule": "Does the key explain every line style, border and mark the diagram uses, and repeat nothing already labelled in place? An icon inside a card that names its service is labelled by that card.",
+      "source": {
+        "id": "C4C",
+        "section": "Elements and Relationships (meaning of visual encodings), and Notation / Diagrams (key or legend) in C4N"
+      },
+      "basis": "standard"
+    }
+  ],
+  "range": [
+    {
+      "case": "Smallest box, 1248 × 680 px (4:3), 1432 × 680 px (16:9)",
+      "expected": "Measured with the test text estimate. Three columns of 232–262 px network frames (card plus 2 × 16 px inset) and two lane gutters sized by the attachment label, plus heading, route policy line and key, fill 1246–1248 px at 4:3 and 1428–1432 px at 16:9 in all six styles. The 680 px body holds two stacked spoke rows (471–478 px drawing). Refuse a smaller box and state the minimum."
+    },
+    {
+      "case": "Two spokes and one transit control",
+      "expected": "Connect the two named spoke networks via the hub’s firewall or gateway. Identify the attachments and show one route decision and the resulting east–west route."
+    },
+    {
+      "case": "Largest slide case",
+      "expected": "Use one hub and up to four spokes in five network frames, six topology parts and the one highlighted spoke-to-spoke path. Place the spokes as two stacked pairs either side of the hub, with the hub frame level with the first pair so the highlighted path runs straight. State the route policy once, under the title, naming the source spoke's route table, the destination and the next hop."
+    },
+    {
+      "case": "Poster range",
+      "expected": "Three to fifteen named frames and up to ten topology parts, recomputed for 24 px text. The AWS East/West Inspection PDF p. 4 has twelve parts and eighteen frames (three VPCs, six availability zones, eight subnets and an Auto Scaling group) with element names at about 22.2 px nominal; the area ratio (22.2 / 24)² = 0.86 gives ten parts and fifteen frames. Its seven route tables use rows of about 13.3 px nominal and do not fit beside the topology at 24 px: keep one route rule per highlighted path on the poster and put the route tables in a second view. Beyond this, refuse with “split it” (G4-7: no larger page)."
+    },
+    {
+      "case": "Long spoke names or CIDR and next-hop labels",
+      "expected": "Wrap network names inside their frames. Keep CIDRs intact next to the network name and summarize the route rule next to the control, using the path name to connect the two."
+    },
+    {
+      "case": "Missing forwarding policy or second spoke",
+      "expected": "Refuse the through-hub claim and identify which endpoint or policy is absent. Use hub-and-spoke for a generic hub or hybrid-connectivity for on-premises links."
+    }
+  ],
+  "measures": [
+    {
+      "id": "hub-and-spoke-network-link-gap",
+      "what": "Clear span sampled between linked elements",
+      "how": "After the same fit, measure the facing bounds of the named linked shapes on the sampled axis. Use icon outlines when the reference has no element boxes. For a routed path, use the straight projection on the stated axis.",
+      "min": 18,
+      "max": 358,
+      "unit": "px",
+      "basis": "Observed min–max from 5 of 5 references, rounded outward. The bounds describe the sampled spans."
+    },
+    {
+      "id": "hub-and-spoke-network-zone-padding",
+      "what": "Inside inset of the sampled zone",
+      "how": "After the same fit, measure from the named zone boundary to the nearest edge of the named interior shape along the stated side. Skip figures that have no zone boundary.",
+      "min": 12,
+      "max": 44,
+      "unit": "px",
+      "basis": "Observed min–max from 5 of 5 references, rounded outward. The bounds describe the sampled spans."
+    }
+  ],
+  "instead": ["legend-only-if-needed"]
+}
