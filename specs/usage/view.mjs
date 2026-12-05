@@ -10,6 +10,7 @@ const steps = {
   ReserveUsRefused: "refuse a US-only reserve",
   SettleHalf: "settle a half charge",
   SettleAll: "settle the whole allowance",
+  SettleOver: "settle a turn that cost more than its reserve, charged up to the allowance",
   SettleAgain: "settle the same turn again",
   SettleOther: "settle another turn",
   SettleSearch: "settle half plus one search",
