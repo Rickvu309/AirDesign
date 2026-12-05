@@ -1,298 +1,14 @@
 {
   "block": "progress-tracker",
-  "definition": "sha256:c9c587e6f112d32cc943e7d9b6711501accbe9ae80cd326848aaa14daa6b0bac",
+  "definition": "sha256:ab6816294501d57b6b13ccfa9b1da68961f3e1b7ec18790f2adb28192de53c00",
   "checklist": "sha256:02a911d389dc89ad2d4250ccbb78efacaa3e7c84d6a140e0ea704627f4145b21",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-03",
-  "images": {
-    "clinical": "sha256:ece2b62b562532e91476973e9f1ac76a847aba20c9d94662aa01032b09876d4e",
-    "consulting": "sha256:610f2c52ba507026aa0b02f11df6139f76a3afaa893554504cac1ac37aed714d",
-    "editorial": "sha256:6f9ea7c7072f287cd9e993bc6ba6e9b7405cfc0d7dc2122890985c4b8cadceb3",
-    "midnight": "sha256:4ca1dfd101bed6a514ddde5f4484010bda852d0523fbccef8e574bc510d197a4",
-    "neutral": "sha256:b9766005da548d65e64ef84bf5f449be9b64516760120370f8ce41d60a6aa716",
-    "technical": "sha256:27383b97240b7e182c815059e1e0a548f9284ff620ff03ad040a5d308944cce4"
-  },
-  "answers": {
-    "clinical": {
-      "progress-tracker-fixed-order": {
-        "answer": "yes",
-        "evidence": "Four steps Diagnose, Design, Build, Roll out sit on one left-to-right track joined by lines."
-      },
-      "progress-tracker-count": {
-        "answer": "yes",
-        "evidence": "Four steps, within 3 to 7."
-      },
-      "progress-tracker-current": {
-        "answer": "yes",
-        "evidence": "Build has a filled blue disc and bold name; done steps carry dark ticks; Roll out is an outlined disc with readable dark text, not greyed."
-      },
-      "progress-tracker-done-mark": {
-        "answer": "yes",
-        "evidence": "Diagnose and Design have tick discs and the word Done."
-      },
-      "progress-tracker-step-names": {
-        "answer": "yes",
-        "evidence": "Names are one or two words, verb-led: Diagnose, Design, Build, Roll out."
-      },
-      "progress-tracker-position-in-words": {
-        "answer": "yes",
-        "evidence": "Text Step 3 of 4 sits above the track."
-      },
-      "progress-tracker-status-only": {
-        "answer": "yes",
-        "evidence": "Each step shows only name and status word, no activity lists, dates or percentages."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Name and status sit directly under each marker."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Status words Done, In progress, Not started are plain and consistent."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark names and slate status text on white above 4.5:1."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Four-step stepper of circles on a line (Diagnose, Design, Build, Roll out) with status text below; no horizontal bars."
-      }
-    },
-    "consulting": {
-      "progress-tracker-fixed-order": {
-        "answer": "yes",
-        "evidence": "Four steps on one left-to-right track."
-      },
-      "progress-tracker-count": {
-        "answer": "yes",
-        "evidence": "Four steps."
-      },
-      "progress-tracker-current": {
-        "answer": "yes",
-        "evidence": "Build has a bright blue disc and bold name; later step outlined but readable."
-      },
-      "progress-tracker-done-mark": {
-        "answer": "yes",
-        "evidence": "Tick discs plus the word Done."
-      },
-      "progress-tracker-step-names": {
-        "answer": "yes",
-        "evidence": "Diagnose, Design, Build, Roll out."
-      },
-      "progress-tracker-position-in-words": {
-        "answer": "yes",
-        "evidence": "Step 3 of 4 above the track."
-      },
-      "progress-tracker-status-only": {
-        "answer": "yes",
-        "evidence": "Only name and status per step."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Name and status under each marker."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Plain status words."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black names and grey status text about 5.3:1 on white."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Stepper with a bright blue current step 3 and a thin line; labels sit under circles, not beside bars."
-      }
-    },
-    "editorial": {
-      "progress-tracker-fixed-order": {
-        "answer": "yes",
-        "evidence": "Four steps on one left-to-right track."
-      },
-      "progress-tracker-count": {
-        "answer": "yes",
-        "evidence": "Four steps."
-      },
-      "progress-tracker-current": {
-        "answer": "yes",
-        "evidence": "Build has a rust disc and bold name; later step outlined but readable."
-      },
-      "progress-tracker-done-mark": {
-        "answer": "yes",
-        "evidence": "Tick discs plus the word Done."
-      },
-      "progress-tracker-step-names": {
-        "answer": "yes",
-        "evidence": "Diagnose, Design, Build, Roll out."
-      },
-      "progress-tracker-position-in-words": {
-        "answer": "yes",
-        "evidence": "Step 3 of 4 above the track."
-      },
-      "progress-tracker-status-only": {
-        "answer": "yes",
-        "evidence": "Only name and status per step."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Name and status under each marker."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Plain status words."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark names and brown-grey status on cream above 4.5:1."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Cream stepper with a terracotta step 3 circle; no horizontal bars."
-      }
-    },
-    "midnight": {
-      "progress-tracker-fixed-order": {
-        "answer": "yes",
-        "evidence": "Four steps on one left-to-right track."
-      },
-      "progress-tracker-count": {
-        "answer": "yes",
-        "evidence": "Four steps."
-      },
-      "progress-tracker-current": {
-        "answer": "yes",
-        "evidence": "Build has a light blue disc and bold white name; later step outlined and still readable."
-      },
-      "progress-tracker-done-mark": {
-        "answer": "yes",
-        "evidence": "White tick discs plus the word Done."
-      },
-      "progress-tracker-step-names": {
-        "answer": "yes",
-        "evidence": "Diagnose, Design, Build, Roll out."
-      },
-      "progress-tracker-position-in-words": {
-        "answer": "yes",
-        "evidence": "Step 3 of 4 above the track."
-      },
-      "progress-tracker-status-only": {
-        "answer": "yes",
-        "evidence": "Only name and status per step."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Name and status under each marker."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Plain status words."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "White names and grey-blue status on navy above 4.5:1."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Step tracker with four circles joined by a thin line (Diagnose, Design, Build, Roll out) and status text beneath; no horizontal bars with category labels."
-      }
-    },
-    "neutral": {
-      "progress-tracker-fixed-order": {
-        "answer": "yes",
-        "evidence": "Four steps on one left-to-right track."
-      },
-      "progress-tracker-count": {
-        "answer": "yes",
-        "evidence": "Four steps."
-      },
-      "progress-tracker-current": {
-        "answer": "yes",
-        "evidence": "Build has a blue disc and bold name; later step outlined but readable."
-      },
-      "progress-tracker-done-mark": {
-        "answer": "yes",
-        "evidence": "Tick discs plus the word Done."
-      },
-      "progress-tracker-step-names": {
-        "answer": "yes",
-        "evidence": "Diagnose, Design, Build, Roll out."
-      },
-      "progress-tracker-position-in-words": {
-        "answer": "yes",
-        "evidence": "Step 3 of 4 above the track."
-      },
-      "progress-tracker-status-only": {
-        "answer": "yes",
-        "evidence": "Only name and status per step."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Name and status under each marker."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Plain status words."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark names and grey status about 5.7:1 on white."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "White stepper with a blue step 3 marker and Done/In progress/Not started text; no bars."
-      }
-    },
-    "technical": {
-      "progress-tracker-fixed-order": {
-        "answer": "yes",
-        "evidence": "Four steps on one left-to-right track."
-      },
-      "progress-tracker-count": {
-        "answer": "yes",
-        "evidence": "Four steps."
-      },
-      "progress-tracker-current": {
-        "answer": "yes",
-        "evidence": "Build has a blue disc and bold name; later step outlined but readable."
-      },
-      "progress-tracker-done-mark": {
-        "answer": "yes",
-        "evidence": "Tick discs plus the word Done."
-      },
-      "progress-tracker-step-names": {
-        "answer": "yes",
-        "evidence": "Diagnose, Design, Build, Roll out."
-      },
-      "progress-tracker-position-in-words": {
-        "answer": "yes",
-        "evidence": "Step 3 of 4 above the track."
-      },
-      "progress-tracker-status-only": {
-        "answer": "yes",
-        "evidence": "Only name and status per step."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Name and status under each marker."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Plain status words."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark names and slate status on near-white above 4.5:1."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Four-step circle-and-line stepper on pale background with Done, In progress, Not started text; no bars."
-      }
-    }
-  },
+  "date": "2026-12-05",
+  "images": {},
+  "answers": {},
   "history": [
     {
       "definition": "sha256:c9c587e6f112d32cc943e7d9b6711501accbe9ae80cd326848aaa14daa6b0bac",
@@ -474,50 +190,739 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:c9c587e6f112d32cc943e7d9b6711501accbe9ae80cd326848aaa14daa6b0bac",
+      "checklist": "sha256:02a911d389dc89ad2d4250ccbb78efacaa3e7c84d6a140e0ea704627f4145b21",
+      "images": {
+        "clinical": "sha256:ece2b62b562532e91476973e9f1ac76a847aba20c9d94662aa01032b09876d4e",
+        "consulting": "sha256:610f2c52ba507026aa0b02f11df6139f76a3afaa893554504cac1ac37aed714d",
+        "editorial": "sha256:6f9ea7c7072f287cd9e993bc6ba6e9b7405cfc0d7dc2122890985c4b8cadceb3",
+        "midnight": "sha256:4ca1dfd101bed6a514ddde5f4484010bda852d0523fbccef8e574bc510d197a4",
+        "neutral": "sha256:b9766005da548d65e64ef84bf5f449be9b64516760120370f8ce41d60a6aa716",
+        "technical": "sha256:27383b97240b7e182c815059e1e0a548f9284ff620ff03ad040a5d308944cce4"
+      },
+      "imageDiffs": {
+        "clinical": {
+          "judgedHash": "sha256:ece2b62b562532e91476973e9f1ac76a847aba20c9d94662aa01032b09876d4e",
+          "freshHash": "sha256:ece2b62b562532e91476973e9f1ac76a847aba20c9d94662aa01032b09876d4e",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "consulting": {
+          "judgedHash": "sha256:610f2c52ba507026aa0b02f11df6139f76a3afaa893554504cac1ac37aed714d",
+          "freshHash": "sha256:610f2c52ba507026aa0b02f11df6139f76a3afaa893554504cac1ac37aed714d",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "editorial": {
+          "judgedHash": "sha256:b5352c1f4b0eccd3f459675164229a26e0f28d0d4158019c43d688745bd1d01e",
+          "freshHash": "sha256:6f9ea7c7072f287cd9e993bc6ba6e9b7405cfc0d7dc2122890985c4b8cadceb3",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 7
+        },
+        "midnight": {
+          "judgedHash": "sha256:19ab885d247dd9c21441ffb164f648e08a70e9993e4a3abeacaa3033c4b1ec37",
+          "freshHash": "sha256:4ca1dfd101bed6a514ddde5f4484010bda852d0523fbccef8e574bc510d197a4",
+          "channelDelta": 8,
+          "percentOverDelta": 0.000048225308641975306,
+          "maxChannelDelta": 13
+        },
+        "neutral": {
+          "judgedHash": "sha256:57425b0a5304ec8286c94b44d1a277892128cdf4d17318c4be5144ea2adcd144",
+          "freshHash": "sha256:b9766005da548d65e64ef84bf5f449be9b64516760120370f8ce41d60a6aa716",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 8
+        },
+        "technical": {
+          "judgedHash": "sha256:27383b97240b7e182c815059e1e0a548f9284ff620ff03ad040a5d308944cce4",
+          "freshHash": "sha256:27383b97240b7e182c815059e1e0a548f9284ff620ff03ad040a5d308944cce4",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        }
+      },
+      "date": "2026-12-05",
+      "answers": {
+        "clinical": {
+          "progress-tracker-fixed-order": {
+            "answer": "yes",
+            "evidence": "Four steps Diagnose, Design, Build, Roll out sit on one left-to-right track joined by lines."
+          },
+          "progress-tracker-count": {
+            "answer": "yes",
+            "evidence": "Four steps, within 3 to 7."
+          },
+          "progress-tracker-current": {
+            "answer": "yes",
+            "evidence": "Build has a filled blue disc and bold name; done steps carry dark ticks; Roll out is an outlined disc with readable dark text, not greyed."
+          },
+          "progress-tracker-done-mark": {
+            "answer": "yes",
+            "evidence": "Diagnose and Design have tick discs and the word Done."
+          },
+          "progress-tracker-step-names": {
+            "answer": "yes",
+            "evidence": "Names are one or two words, verb-led: Diagnose, Design, Build, Roll out."
+          },
+          "progress-tracker-position-in-words": {
+            "answer": "yes",
+            "evidence": "Text Step 3 of 4 sits above the track."
+          },
+          "progress-tracker-status-only": {
+            "answer": "yes",
+            "evidence": "Each step shows only name and status word, no activity lists, dates or percentages."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Name and status sit directly under each marker."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Status words Done, In progress, Not started are plain and consistent."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark names and slate status text on white above 4.5:1."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Four-step stepper of circles on a line (Diagnose, Design, Build, Roll out) with status text below; no horizontal bars."
+          }
+        },
+        "consulting": {
+          "progress-tracker-fixed-order": {
+            "answer": "yes",
+            "evidence": "Four steps on one left-to-right track."
+          },
+          "progress-tracker-count": {
+            "answer": "yes",
+            "evidence": "Four steps."
+          },
+          "progress-tracker-current": {
+            "answer": "yes",
+            "evidence": "Build has a bright blue disc and bold name; later step outlined but readable."
+          },
+          "progress-tracker-done-mark": {
+            "answer": "yes",
+            "evidence": "Tick discs plus the word Done."
+          },
+          "progress-tracker-step-names": {
+            "answer": "yes",
+            "evidence": "Diagnose, Design, Build, Roll out."
+          },
+          "progress-tracker-position-in-words": {
+            "answer": "yes",
+            "evidence": "Step 3 of 4 above the track."
+          },
+          "progress-tracker-status-only": {
+            "answer": "yes",
+            "evidence": "Only name and status per step."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Name and status under each marker."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Plain status words."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black names and grey status text about 5.3:1 on white."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Stepper with a bright blue current step 3 and a thin line; labels sit under circles, not beside bars."
+          }
+        },
+        "editorial": {
+          "progress-tracker-fixed-order": {
+            "answer": "yes",
+            "evidence": "Four steps on one left-to-right track."
+          },
+          "progress-tracker-count": {
+            "answer": "yes",
+            "evidence": "Four steps."
+          },
+          "progress-tracker-current": {
+            "answer": "yes",
+            "evidence": "Build has a rust disc and bold name; later step outlined but readable."
+          },
+          "progress-tracker-done-mark": {
+            "answer": "yes",
+            "evidence": "Tick discs plus the word Done."
+          },
+          "progress-tracker-step-names": {
+            "answer": "yes",
+            "evidence": "Diagnose, Design, Build, Roll out."
+          },
+          "progress-tracker-position-in-words": {
+            "answer": "yes",
+            "evidence": "Step 3 of 4 above the track."
+          },
+          "progress-tracker-status-only": {
+            "answer": "yes",
+            "evidence": "Only name and status per step."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Name and status under each marker."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Plain status words."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark names and brown-grey status on cream above 4.5:1."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Cream stepper with a terracotta step 3 circle; no horizontal bars."
+          }
+        },
+        "midnight": {
+          "progress-tracker-fixed-order": {
+            "answer": "yes",
+            "evidence": "Four steps on one left-to-right track."
+          },
+          "progress-tracker-count": {
+            "answer": "yes",
+            "evidence": "Four steps."
+          },
+          "progress-tracker-current": {
+            "answer": "yes",
+            "evidence": "Build has a light blue disc and bold white name; later step outlined and still readable."
+          },
+          "progress-tracker-done-mark": {
+            "answer": "yes",
+            "evidence": "White tick discs plus the word Done."
+          },
+          "progress-tracker-step-names": {
+            "answer": "yes",
+            "evidence": "Diagnose, Design, Build, Roll out."
+          },
+          "progress-tracker-position-in-words": {
+            "answer": "yes",
+            "evidence": "Step 3 of 4 above the track."
+          },
+          "progress-tracker-status-only": {
+            "answer": "yes",
+            "evidence": "Only name and status per step."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Name and status under each marker."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Plain status words."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "White names and grey-blue status on navy above 4.5:1."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Step tracker with four circles joined by a thin line (Diagnose, Design, Build, Roll out) and status text beneath; no horizontal bars with category labels."
+          }
+        },
+        "neutral": {
+          "progress-tracker-fixed-order": {
+            "answer": "yes",
+            "evidence": "Four steps on one left-to-right track."
+          },
+          "progress-tracker-count": {
+            "answer": "yes",
+            "evidence": "Four steps."
+          },
+          "progress-tracker-current": {
+            "answer": "yes",
+            "evidence": "Build has a blue disc and bold name; later step outlined but readable."
+          },
+          "progress-tracker-done-mark": {
+            "answer": "yes",
+            "evidence": "Tick discs plus the word Done."
+          },
+          "progress-tracker-step-names": {
+            "answer": "yes",
+            "evidence": "Diagnose, Design, Build, Roll out."
+          },
+          "progress-tracker-position-in-words": {
+            "answer": "yes",
+            "evidence": "Step 3 of 4 above the track."
+          },
+          "progress-tracker-status-only": {
+            "answer": "yes",
+            "evidence": "Only name and status per step."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Name and status under each marker."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Plain status words."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark names and grey status about 5.7:1 on white."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "White stepper with a blue step 3 marker and Done/In progress/Not started text; no bars."
+          }
+        },
+        "technical": {
+          "progress-tracker-fixed-order": {
+            "answer": "yes",
+            "evidence": "Four steps on one left-to-right track."
+          },
+          "progress-tracker-count": {
+            "answer": "yes",
+            "evidence": "Four steps."
+          },
+          "progress-tracker-current": {
+            "answer": "yes",
+            "evidence": "Build has a blue disc and bold name; later step outlined but readable."
+          },
+          "progress-tracker-done-mark": {
+            "answer": "yes",
+            "evidence": "Tick discs plus the word Done."
+          },
+          "progress-tracker-step-names": {
+            "answer": "yes",
+            "evidence": "Diagnose, Design, Build, Roll out."
+          },
+          "progress-tracker-position-in-words": {
+            "answer": "yes",
+            "evidence": "Step 3 of 4 above the track."
+          },
+          "progress-tracker-status-only": {
+            "answer": "yes",
+            "evidence": "Only name and status per step."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Name and status under each marker."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Plain status words."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark names and slate status on near-white above 4.5:1."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Four-step circle-and-line stepper on pale background with Done, In progress, Not started text; no bars."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "progress-tracker-fixed-order",
+          "reasons": ["track polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "progress-tracker-count",
+          "reasons": ["track polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "progress-tracker-current",
+          "reasons": ["track polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "progress-tracker-done-mark",
+          "reasons": ["track polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "progress-tracker-step-names",
+          "reasons": ["track polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "progress-tracker-position-in-words",
+          "reasons": ["track polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "progress-tracker-status-only",
+          "reasons": ["track polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-identifies-target",
+          "reasons": ["track polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-plain-terms",
+          "reasons": ["track polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-contrast",
+          "reasons": ["track polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["track polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "progress-tracker-fixed-order",
+          "reasons": ["track polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "progress-tracker-count",
+          "reasons": ["track polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "progress-tracker-current",
+          "reasons": ["track polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "progress-tracker-done-mark",
+          "reasons": ["track polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "progress-tracker-step-names",
+          "reasons": ["track polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "progress-tracker-position-in-words",
+          "reasons": ["track polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "progress-tracker-status-only",
+          "reasons": ["track polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-identifies-target",
+          "reasons": ["track polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-plain-terms",
+          "reasons": ["track polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-contrast",
+          "reasons": ["track polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["track polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "progress-tracker-fixed-order",
+          "reasons": ["track polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "progress-tracker-count",
+          "reasons": ["track polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "progress-tracker-current",
+          "reasons": ["track polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "progress-tracker-done-mark",
+          "reasons": ["track polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "progress-tracker-step-names",
+          "reasons": ["track polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "progress-tracker-position-in-words",
+          "reasons": ["track polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "progress-tracker-status-only",
+          "reasons": ["track polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-identifies-target",
+          "reasons": ["track polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-plain-terms",
+          "reasons": ["track polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-contrast",
+          "reasons": ["track polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["track polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "progress-tracker-fixed-order",
+          "reasons": ["track polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "progress-tracker-count",
+          "reasons": ["track polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "progress-tracker-current",
+          "reasons": ["track polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "progress-tracker-done-mark",
+          "reasons": ["track polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "progress-tracker-step-names",
+          "reasons": ["track polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "progress-tracker-position-in-words",
+          "reasons": ["track polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "progress-tracker-status-only",
+          "reasons": ["track polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-identifies-target",
+          "reasons": ["track polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-plain-terms",
+          "reasons": ["track polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-contrast",
+          "reasons": ["track polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["track polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "progress-tracker-fixed-order",
+          "reasons": ["track polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "progress-tracker-count",
+          "reasons": ["track polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "progress-tracker-current",
+          "reasons": ["track polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "progress-tracker-done-mark",
+          "reasons": ["track polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "progress-tracker-step-names",
+          "reasons": ["track polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "progress-tracker-position-in-words",
+          "reasons": ["track polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "progress-tracker-status-only",
+          "reasons": ["track polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-identifies-target",
+          "reasons": ["track polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-plain-terms",
+          "reasons": ["track polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-contrast",
+          "reasons": ["track polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["track polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "progress-tracker-fixed-order",
+          "reasons": ["track polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "progress-tracker-count",
+          "reasons": ["track polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "progress-tracker-current",
+          "reasons": ["track polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "progress-tracker-done-mark",
+          "reasons": ["track polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "progress-tracker-step-names",
+          "reasons": ["track polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "progress-tracker-position-in-words",
+          "reasons": ["track polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "progress-tracker-status-only",
+          "reasons": ["track polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-identifies-target",
+          "reasons": ["track polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-plain-terms",
+          "reasons": ["track polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-contrast",
+          "reasons": ["track polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["track polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        }
+      ]
     }
-  ],
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:ece2b62b562532e91476973e9f1ac76a847aba20c9d94662aa01032b09876d4e",
-      "freshHash": "sha256:ece2b62b562532e91476973e9f1ac76a847aba20c9d94662aa01032b09876d4e",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:610f2c52ba507026aa0b02f11df6139f76a3afaa893554504cac1ac37aed714d",
-      "freshHash": "sha256:610f2c52ba507026aa0b02f11df6139f76a3afaa893554504cac1ac37aed714d",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:b5352c1f4b0eccd3f459675164229a26e0f28d0d4158019c43d688745bd1d01e",
-      "freshHash": "sha256:6f9ea7c7072f287cd9e993bc6ba6e9b7405cfc0d7dc2122890985c4b8cadceb3",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 7
-    },
-    "midnight": {
-      "judgedHash": "sha256:19ab885d247dd9c21441ffb164f648e08a70e9993e4a3abeacaa3033c4b1ec37",
-      "freshHash": "sha256:4ca1dfd101bed6a514ddde5f4484010bda852d0523fbccef8e574bc510d197a4",
-      "channelDelta": 8,
-      "percentOverDelta": 0.000048225308641975306,
-      "maxChannelDelta": 13
-    },
-    "neutral": {
-      "judgedHash": "sha256:57425b0a5304ec8286c94b44d1a277892128cdf4d17318c4be5144ea2adcd144",
-      "freshHash": "sha256:b9766005da548d65e64ef84bf5f449be9b64516760120370f8ce41d60a6aa716",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 8
-    },
-    "technical": {
-      "judgedHash": "sha256:27383b97240b7e182c815059e1e0a548f9284ff620ff03ad040a5d308944cce4",
-      "freshHash": "sha256:27383b97240b7e182c815059e1e0a548f9284ff620ff03ad040a5d308944cce4",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    }
-  }
+  ]
 }

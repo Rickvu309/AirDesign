@@ -1,250 +1,14 @@
 {
   "block": "peer-strip",
-  "definition": "sha256:9a27f027f9c5f57ea84e0b9c223904a05e1e0296037b5351bfc94f0bc3f020ee",
+  "definition": "sha256:76a409ff7ccf6a9552a15adc6cc41714ccac6d0cd296017662d63229b1061046",
   "checklist": "sha256:c55b22c4934ad2f94837e9d3b14560f4ff8ea6bb2f8a9cae06da476df1ee790c",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-03",
-  "images": {
-    "clinical": "sha256:411a8c8aa48895adfeb444a4c25e25e70ee1566ff28f0ac4f57d7ece7a983fcc",
-    "consulting": "sha256:37cf7761702a0f4dc766729cf7ff30ac39dba849230d1b04765be269bdefb56d",
-    "editorial": "sha256:c438a04cba7e5eaf6ae0f7ade42853174a6c43503b072f3e81cdbddaf56a992c",
-    "midnight": "sha256:c1bd4f0883d1265e5de915366a9b1c41fa9d438b4af3b3f31004e7b59877b53d",
-    "neutral": "sha256:cf2aebce3645c2ee8600024243f9d7ff690b3d1ba575e823f0848b19be750d05",
-    "technical": "sha256:bbad3a0eadbd9c3200fb9eacb6bed4543d09f828f2dcf44dfb538d2c0a3c5bef"
-  },
-  "answers": {
-    "clinical": {
-      "peer-strip-01": {
-        "answer": "yes",
-        "evidence": "North hub is a large saturated blue dot with blue 'North hub · 96' label and blue headline; West, South and East are small pale grey dots with grey labels."
-      },
-      "peer-strip-02": {
-        "answer": "yes",
-        "evidence": "Every dot has its own text label (West hub, South hub, East hub, North hub) directly above or below it."
-      },
-      "peer-strip-03": {
-        "answer": "yes",
-        "evidence": "Subtitle 'On-time dispatch (%) · Q3 2026' covers one metric, unit and period for all four hubs, and each label carries a plain percent-style number."
-      },
-      "peer-strip-05": {
-        "answer": "yes",
-        "evidence": "Service target is a thin vertical tick on the track in dark text labelled 'Service target · 92', visibly different from the round peer dots."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each label sits directly above or below the dot it names, so the hub-to-dot link is clear."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Labels say 'hub' and 'Service target' and the headline and subtitle use the same 'hub' and 'on-time dispatch' wording."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Mid-grey peer labels and dark target label on white are comfortably readable; blue North hub label on white is strong."
-      },
-      "peer-strip-04": {
-        "answer": "yes",
-        "evidence": "No two hubs tie here (West 81, South 87, East 90, target 92, North 96), and the dots sit at evenly proportional positions (about 65 px per point from x=186 to x=1169), with labels alternating above and below the track."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "One thin track with grey dots and a large blue North hub dot; labels sit above or below points, not beside bars."
-      }
-    },
-    "consulting": {
-      "peer-strip-01": {
-        "answer": "yes",
-        "evidence": "North hub is a big bright blue dot with a blue label and blue headline while the other three are small light grey dots with grey text."
-      },
-      "peer-strip-02": {
-        "answer": "yes",
-        "evidence": "West, South, East and North hub each have a name label tied to their dot by position."
-      },
-      "peer-strip-03": {
-        "answer": "yes",
-        "evidence": "One subtitle 'On-time dispatch (%) · Q3 2026' frames all values; the numbers 81, 87, 90, 96 share the unit."
-      },
-      "peer-strip-05": {
-        "answer": "yes",
-        "evidence": "The 92 benchmark is a thin vertical tick with a darker 'Service target · 92' label, distinct from the round peer dots."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each label is placed right next to its dot or tick, so what it names is clear."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The same words 'hub' and 'on-time dispatch' appear in the headline, subtitle and labels."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Grey peer labels on white are about mid-dark grey and legible; the blue and near-black labels have strong contrast."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Single dot strip with a bright blue North hub marker and a target tick; no horizontal bars."
-      },
-      "peer-strip-04": {
-        "answer": "n/a",
-        "evidence": "West 81, South 87, East 90 and North 96 plus a 92 target tick each sit at a distinct position on the strip; no values tie."
-      }
-    },
-    "editorial": {
-      "peer-strip-01": {
-        "answer": "yes",
-        "evidence": "North hub is a large rust-orange dot with orange label and headline; the other hubs are small taupe-grey dots with grey labels."
-      },
-      "peer-strip-02": {
-        "answer": "yes",
-        "evidence": "Each of the four hub dots has its name label directly above or below."
-      },
-      "peer-strip-03": {
-        "answer": "yes",
-        "evidence": "Subtitle gives On-time dispatch (%) · Q3 2026 once for all hubs, and all labels show plain numbers on that scale."
-      },
-      "peer-strip-04": {
-        "answer": "yes",
-        "evidence": "Values 81, 87, 90, 96 are all distinct; labels alternate above and below, each centred on its own dot."
-      },
-      "peer-strip-05": {
-        "answer": "yes",
-        "evidence": "Service target is a thin vertical tick labelled in darker text 'Service target · 92', separate from the round peer dots."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Labels sit adjacent to their dots or the tick, so each names an obvious target."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Headline, subtitle and labels all use 'hub' and 'on-time dispatch' consistently."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Warm grey peer labels on cream background are readable, and orange and near-black labels are darker still."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "A single terracotta-dotted strip with hub labels above and below the points; no horizontal bars with side labels."
-      }
-    },
-    "midnight": {
-      "peer-strip-01": {
-        "answer": "yes",
-        "evidence": "North hub is a large bright blue dot with blue label and headline on the dark background; peers are small dim grey dots with grey labels."
-      },
-      "peer-strip-02": {
-        "answer": "yes",
-        "evidence": "West, South, East and North hub each have a label beside their dot."
-      },
-      "peer-strip-03": {
-        "answer": "yes",
-        "evidence": "Subtitle 'On-time dispatch (%) · Q3 2026' applies to every hub; all values share the same unit."
-      },
-      "peer-strip-05": {
-        "answer": "yes",
-        "evidence": "Service target is a thin tick with a brighter white 'Service target · 92' label, clearly separate from the grey peer dots."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each label hugs the dot or tick it names."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "'Hub', 'on-time dispatch' and 'Service target' wording matches across headline, subtitle and labels."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Light grey peer labels on the near-black navy are clearly legible; blue and white labels are brighter still."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Dark single-track strip with muted dots and a light-blue North hub dot; no horizontal bars."
-      },
-      "peer-strip-04": {
-        "answer": "n/a",
-        "evidence": "On the dark strip each hub (81, 87, 90, 96) and the 92 target tick land at different positions; there are no tied values."
-      }
-    },
-    "neutral": {
-      "peer-strip-01": {
-        "answer": "yes",
-        "evidence": "North hub is a large royal blue dot with blue label and blue headline; other hubs are small light grey dots with grey labels."
-      },
-      "peer-strip-02": {
-        "answer": "yes",
-        "evidence": "All four hub dots have a name label directly above or below."
-      },
-      "peer-strip-03": {
-        "answer": "yes",
-        "evidence": "One subtitle 'On-time dispatch (%) · Q3 2026' covers all hubs, and all values are plain percentages."
-      },
-      "peer-strip-04": {
-        "answer": "yes",
-        "evidence": "All values differ (81, 87, 90, 96); labels alternate above and below and stay centred on their dots."
-      },
-      "peer-strip-05": {
-        "answer": "yes",
-        "evidence": "Service target 92 is drawn as a vertical tick with a darker label 'Service target · 92', different from the peer dots."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each label is next to the mark it names."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "'Hub' and 'on-time dispatch' wording is repeated across headline, subtitle and labels."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Mid-grey labels on white and blue label on white are readable."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "One thin strip with four grey dots, a target tick and a blue lead dot; no bars."
-      }
-    },
-    "technical": {
-      "peer-strip-01": {
-        "answer": "yes",
-        "evidence": "North hub is a large deep-blue dot with blue label and headline; peers are small pale grey dots with slate grey labels."
-      },
-      "peer-strip-02": {
-        "answer": "yes",
-        "evidence": "West hub, South hub, East hub and North hub are each labelled next to their dot."
-      },
-      "peer-strip-03": {
-        "answer": "yes",
-        "evidence": "The subtitle 'On-time dispatch (%) · Q3 2026' sets one metric, unit and period for all hubs."
-      },
-      "peer-strip-05": {
-        "answer": "yes",
-        "evidence": "Service target is a thin tick labelled in darker text 'Service target · 92', distinct from the circular peer marks."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Every label sits right by the dot or tick it names."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Headline, subtitle and labels all say 'hub' and 'on-time dispatch' consistently."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Slate grey and dark navy labels on the near-white background are clearly readable."
-      },
-      "peer-strip-04": {
-        "answer": "n/a",
-        "evidence": "The five points (West 81, South 87, East 90, North 96, target 92) all have distinct values on the strip; no two share a value."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "A single dot-on-line strip with labels above and below the dots; no horizontal bars with side labels."
-      }
-    }
-  },
+  "date": "2026-12-05",
+  "images": {},
+  "answers": {},
   "history": [
     {
       "definition": "sha256:9a27f027f9c5f57ea84e0b9c223904a05e1e0296037b5351bfc94f0bc3f020ee",
@@ -463,50 +227,619 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:9a27f027f9c5f57ea84e0b9c223904a05e1e0296037b5351bfc94f0bc3f020ee",
+      "checklist": "sha256:c55b22c4934ad2f94837e9d3b14560f4ff8ea6bb2f8a9cae06da476df1ee790c",
+      "images": {
+        "clinical": "sha256:411a8c8aa48895adfeb444a4c25e25e70ee1566ff28f0ac4f57d7ece7a983fcc",
+        "consulting": "sha256:37cf7761702a0f4dc766729cf7ff30ac39dba849230d1b04765be269bdefb56d",
+        "editorial": "sha256:c438a04cba7e5eaf6ae0f7ade42853174a6c43503b072f3e81cdbddaf56a992c",
+        "midnight": "sha256:c1bd4f0883d1265e5de915366a9b1c41fa9d438b4af3b3f31004e7b59877b53d",
+        "neutral": "sha256:cf2aebce3645c2ee8600024243f9d7ff690b3d1ba575e823f0848b19be750d05",
+        "technical": "sha256:bbad3a0eadbd9c3200fb9eacb6bed4543d09f828f2dcf44dfb538d2c0a3c5bef"
+      },
+      "imageDiffs": {
+        "clinical": {
+          "judgedHash": "sha256:411a8c8aa48895adfeb444a4c25e25e70ee1566ff28f0ac4f57d7ece7a983fcc",
+          "freshHash": "sha256:411a8c8aa48895adfeb444a4c25e25e70ee1566ff28f0ac4f57d7ece7a983fcc",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "consulting": {
+          "judgedHash": "sha256:37cf7761702a0f4dc766729cf7ff30ac39dba849230d1b04765be269bdefb56d",
+          "freshHash": "sha256:37cf7761702a0f4dc766729cf7ff30ac39dba849230d1b04765be269bdefb56d",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "editorial": {
+          "judgedHash": "sha256:c438a04cba7e5eaf6ae0f7ade42853174a6c43503b072f3e81cdbddaf56a992c",
+          "freshHash": "sha256:c438a04cba7e5eaf6ae0f7ade42853174a6c43503b072f3e81cdbddaf56a992c",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "midnight": {
+          "judgedHash": "sha256:c1bd4f0883d1265e5de915366a9b1c41fa9d438b4af3b3f31004e7b59877b53d",
+          "freshHash": "sha256:c1bd4f0883d1265e5de915366a9b1c41fa9d438b4af3b3f31004e7b59877b53d",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "neutral": {
+          "judgedHash": "sha256:cf2aebce3645c2ee8600024243f9d7ff690b3d1ba575e823f0848b19be750d05",
+          "freshHash": "sha256:cf2aebce3645c2ee8600024243f9d7ff690b3d1ba575e823f0848b19be750d05",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "technical": {
+          "judgedHash": "sha256:bbad3a0eadbd9c3200fb9eacb6bed4543d09f828f2dcf44dfb538d2c0a3c5bef",
+          "freshHash": "sha256:bbad3a0eadbd9c3200fb9eacb6bed4543d09f828f2dcf44dfb538d2c0a3c5bef",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        }
+      },
+      "date": "2026-12-05",
+      "answers": {
+        "clinical": {
+          "peer-strip-01": {
+            "answer": "yes",
+            "evidence": "North hub is a large saturated blue dot with blue 'North hub · 96' label and blue headline; West, South and East are small pale grey dots with grey labels."
+          },
+          "peer-strip-02": {
+            "answer": "yes",
+            "evidence": "Every dot has its own text label (West hub, South hub, East hub, North hub) directly above or below it."
+          },
+          "peer-strip-03": {
+            "answer": "yes",
+            "evidence": "Subtitle 'On-time dispatch (%) · Q3 2026' covers one metric, unit and period for all four hubs, and each label carries a plain percent-style number."
+          },
+          "peer-strip-05": {
+            "answer": "yes",
+            "evidence": "Service target is a thin vertical tick on the track in dark text labelled 'Service target · 92', visibly different from the round peer dots."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each label sits directly above or below the dot it names, so the hub-to-dot link is clear."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Labels say 'hub' and 'Service target' and the headline and subtitle use the same 'hub' and 'on-time dispatch' wording."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Mid-grey peer labels and dark target label on white are comfortably readable; blue North hub label on white is strong."
+          },
+          "peer-strip-04": {
+            "answer": "yes",
+            "evidence": "No two hubs tie here (West 81, South 87, East 90, target 92, North 96), and the dots sit at evenly proportional positions (about 65 px per point from x=186 to x=1169), with labels alternating above and below the track."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "One thin track with grey dots and a large blue North hub dot; labels sit above or below points, not beside bars."
+          }
+        },
+        "consulting": {
+          "peer-strip-01": {
+            "answer": "yes",
+            "evidence": "North hub is a big bright blue dot with a blue label and blue headline while the other three are small light grey dots with grey text."
+          },
+          "peer-strip-02": {
+            "answer": "yes",
+            "evidence": "West, South, East and North hub each have a name label tied to their dot by position."
+          },
+          "peer-strip-03": {
+            "answer": "yes",
+            "evidence": "One subtitle 'On-time dispatch (%) · Q3 2026' frames all values; the numbers 81, 87, 90, 96 share the unit."
+          },
+          "peer-strip-05": {
+            "answer": "yes",
+            "evidence": "The 92 benchmark is a thin vertical tick with a darker 'Service target · 92' label, distinct from the round peer dots."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each label is placed right next to its dot or tick, so what it names is clear."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The same words 'hub' and 'on-time dispatch' appear in the headline, subtitle and labels."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Grey peer labels on white are about mid-dark grey and legible; the blue and near-black labels have strong contrast."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Single dot strip with a bright blue North hub marker and a target tick; no horizontal bars."
+          },
+          "peer-strip-04": {
+            "answer": "n/a",
+            "evidence": "West 81, South 87, East 90 and North 96 plus a 92 target tick each sit at a distinct position on the strip; no values tie."
+          }
+        },
+        "editorial": {
+          "peer-strip-01": {
+            "answer": "yes",
+            "evidence": "North hub is a large rust-orange dot with orange label and headline; the other hubs are small taupe-grey dots with grey labels."
+          },
+          "peer-strip-02": {
+            "answer": "yes",
+            "evidence": "Each of the four hub dots has its name label directly above or below."
+          },
+          "peer-strip-03": {
+            "answer": "yes",
+            "evidence": "Subtitle gives On-time dispatch (%) · Q3 2026 once for all hubs, and all labels show plain numbers on that scale."
+          },
+          "peer-strip-04": {
+            "answer": "yes",
+            "evidence": "Values 81, 87, 90, 96 are all distinct; labels alternate above and below, each centred on its own dot."
+          },
+          "peer-strip-05": {
+            "answer": "yes",
+            "evidence": "Service target is a thin vertical tick labelled in darker text 'Service target · 92', separate from the round peer dots."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Labels sit adjacent to their dots or the tick, so each names an obvious target."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Headline, subtitle and labels all use 'hub' and 'on-time dispatch' consistently."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Warm grey peer labels on cream background are readable, and orange and near-black labels are darker still."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "A single terracotta-dotted strip with hub labels above and below the points; no horizontal bars with side labels."
+          }
+        },
+        "midnight": {
+          "peer-strip-01": {
+            "answer": "yes",
+            "evidence": "North hub is a large bright blue dot with blue label and headline on the dark background; peers are small dim grey dots with grey labels."
+          },
+          "peer-strip-02": {
+            "answer": "yes",
+            "evidence": "West, South, East and North hub each have a label beside their dot."
+          },
+          "peer-strip-03": {
+            "answer": "yes",
+            "evidence": "Subtitle 'On-time dispatch (%) · Q3 2026' applies to every hub; all values share the same unit."
+          },
+          "peer-strip-05": {
+            "answer": "yes",
+            "evidence": "Service target is a thin tick with a brighter white 'Service target · 92' label, clearly separate from the grey peer dots."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each label hugs the dot or tick it names."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "'Hub', 'on-time dispatch' and 'Service target' wording matches across headline, subtitle and labels."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Light grey peer labels on the near-black navy are clearly legible; blue and white labels are brighter still."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Dark single-track strip with muted dots and a light-blue North hub dot; no horizontal bars."
+          },
+          "peer-strip-04": {
+            "answer": "n/a",
+            "evidence": "On the dark strip each hub (81, 87, 90, 96) and the 92 target tick land at different positions; there are no tied values."
+          }
+        },
+        "neutral": {
+          "peer-strip-01": {
+            "answer": "yes",
+            "evidence": "North hub is a large royal blue dot with blue label and blue headline; other hubs are small light grey dots with grey labels."
+          },
+          "peer-strip-02": {
+            "answer": "yes",
+            "evidence": "All four hub dots have a name label directly above or below."
+          },
+          "peer-strip-03": {
+            "answer": "yes",
+            "evidence": "One subtitle 'On-time dispatch (%) · Q3 2026' covers all hubs, and all values are plain percentages."
+          },
+          "peer-strip-04": {
+            "answer": "yes",
+            "evidence": "All values differ (81, 87, 90, 96); labels alternate above and below and stay centred on their dots."
+          },
+          "peer-strip-05": {
+            "answer": "yes",
+            "evidence": "Service target 92 is drawn as a vertical tick with a darker label 'Service target · 92', different from the peer dots."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each label is next to the mark it names."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "'Hub' and 'on-time dispatch' wording is repeated across headline, subtitle and labels."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Mid-grey labels on white and blue label on white are readable."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "One thin strip with four grey dots, a target tick and a blue lead dot; no bars."
+          }
+        },
+        "technical": {
+          "peer-strip-01": {
+            "answer": "yes",
+            "evidence": "North hub is a large deep-blue dot with blue label and headline; peers are small pale grey dots with slate grey labels."
+          },
+          "peer-strip-02": {
+            "answer": "yes",
+            "evidence": "West hub, South hub, East hub and North hub are each labelled next to their dot."
+          },
+          "peer-strip-03": {
+            "answer": "yes",
+            "evidence": "The subtitle 'On-time dispatch (%) · Q3 2026' sets one metric, unit and period for all hubs."
+          },
+          "peer-strip-05": {
+            "answer": "yes",
+            "evidence": "Service target is a thin tick labelled in darker text 'Service target · 92', distinct from the circular peer marks."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Every label sits right by the dot or tick it names."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Headline, subtitle and labels all say 'hub' and 'on-time dispatch' consistently."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Slate grey and dark navy labels on the near-white background are clearly readable."
+          },
+          "peer-strip-04": {
+            "answer": "n/a",
+            "evidence": "The five points (West 81, South 87, East 90, North 96, target 92) all have distinct values on the strip; no two share a value."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "A single dot-on-line strip with labels above and below the dots; no horizontal bars with side labels."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "peer-strip-01",
+          "reasons": ["track polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "peer-strip-02",
+          "reasons": ["track polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "peer-strip-03",
+          "reasons": ["track polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "peer-strip-05",
+          "reasons": ["track polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-identifies-target",
+          "reasons": ["track polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-plain-terms",
+          "reasons": ["track polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-contrast",
+          "reasons": ["track polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "peer-strip-04",
+          "reasons": ["track polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["track polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "peer-strip-01",
+          "reasons": ["track polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "peer-strip-02",
+          "reasons": ["track polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "peer-strip-03",
+          "reasons": ["track polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "peer-strip-05",
+          "reasons": ["track polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-identifies-target",
+          "reasons": ["track polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-plain-terms",
+          "reasons": ["track polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-contrast",
+          "reasons": ["track polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["track polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "peer-strip-04",
+          "reasons": ["track polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "peer-strip-01",
+          "reasons": ["track polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "peer-strip-02",
+          "reasons": ["track polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "peer-strip-03",
+          "reasons": ["track polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "peer-strip-04",
+          "reasons": ["track polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "peer-strip-05",
+          "reasons": ["track polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-identifies-target",
+          "reasons": ["track polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-plain-terms",
+          "reasons": ["track polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-contrast",
+          "reasons": ["track polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["track polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "peer-strip-01",
+          "reasons": ["track polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "peer-strip-02",
+          "reasons": ["track polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "peer-strip-03",
+          "reasons": ["track polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "peer-strip-05",
+          "reasons": ["track polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-identifies-target",
+          "reasons": ["track polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-plain-terms",
+          "reasons": ["track polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-contrast",
+          "reasons": ["track polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["track polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "peer-strip-04",
+          "reasons": ["track polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "peer-strip-01",
+          "reasons": ["track polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "peer-strip-02",
+          "reasons": ["track polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "peer-strip-03",
+          "reasons": ["track polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "peer-strip-04",
+          "reasons": ["track polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "peer-strip-05",
+          "reasons": ["track polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-identifies-target",
+          "reasons": ["track polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-plain-terms",
+          "reasons": ["track polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-contrast",
+          "reasons": ["track polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["track polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "peer-strip-01",
+          "reasons": ["track polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "peer-strip-02",
+          "reasons": ["track polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "peer-strip-03",
+          "reasons": ["track polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "peer-strip-05",
+          "reasons": ["track polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-identifies-target",
+          "reasons": ["track polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-plain-terms",
+          "reasons": ["track polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-contrast",
+          "reasons": ["track polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "peer-strip-04",
+          "reasons": ["track polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["track polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        }
+      ]
     }
-  ],
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:411a8c8aa48895adfeb444a4c25e25e70ee1566ff28f0ac4f57d7ece7a983fcc",
-      "freshHash": "sha256:411a8c8aa48895adfeb444a4c25e25e70ee1566ff28f0ac4f57d7ece7a983fcc",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:37cf7761702a0f4dc766729cf7ff30ac39dba849230d1b04765be269bdefb56d",
-      "freshHash": "sha256:37cf7761702a0f4dc766729cf7ff30ac39dba849230d1b04765be269bdefb56d",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:c438a04cba7e5eaf6ae0f7ade42853174a6c43503b072f3e81cdbddaf56a992c",
-      "freshHash": "sha256:c438a04cba7e5eaf6ae0f7ade42853174a6c43503b072f3e81cdbddaf56a992c",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:c1bd4f0883d1265e5de915366a9b1c41fa9d438b4af3b3f31004e7b59877b53d",
-      "freshHash": "sha256:c1bd4f0883d1265e5de915366a9b1c41fa9d438b4af3b3f31004e7b59877b53d",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "neutral": {
-      "judgedHash": "sha256:cf2aebce3645c2ee8600024243f9d7ff690b3d1ba575e823f0848b19be750d05",
-      "freshHash": "sha256:cf2aebce3645c2ee8600024243f9d7ff690b3d1ba575e823f0848b19be750d05",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:bbad3a0eadbd9c3200fb9eacb6bed4543d09f828f2dcf44dfb538d2c0a3c5bef",
-      "freshHash": "sha256:bbad3a0eadbd9c3200fb9eacb6bed4543d09f828f2dcf44dfb538d2c0a3c5bef",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    }
-  }
+  ]
 }

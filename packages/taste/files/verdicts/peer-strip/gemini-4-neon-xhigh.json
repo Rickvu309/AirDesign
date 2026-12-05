@@ -1,35 +1,64 @@
 {
   "block": "peer-strip",
-  "definition": "sha256:9a27f027f9c5f57ea84e0b9c223904a05e1e0296037b5351bfc94f0bc3f020ee",
+  "definition": "sha256:76a409ff7ccf6a9552a15adc6cc41714ccac6d0cd296017662d63229b1061046",
   "checklist": "sha256:c55b22c4934ad2f94837e9d3b14560f4ff8ea6bb2f8a9cae06da476df1ee790c",
   "judge": {
     "vendor": "google",
     "model": "gemini-4-neon-xhigh"
   },
-  "date": "2026-12-03",
-  "images": {
-    "consulting": "sha256:37cf7761702a0f4dc766729cf7ff30ac39dba849230d1b04765be269bdefb56d",
-    "midnight": "sha256:c1bd4f0883d1265e5de915366a9b1c41fa9d438b4af3b3f31004e7b59877b53d",
-    "editorial": "sha256:c438a04cba7e5eaf6ae0f7ade42853174a6c43503b072f3e81cdbddaf56a992c"
-  },
-  "answers": {
-    "consulting": {
-      "peer-strip-04": {
-        "answer": "n/a",
-        "evidence": "No tied values: the four hubs sit at distinct points along the Q3 2026 on-time dispatch track (West 81, South 87, East 90, and a large blue North marker at 96) with a separate vertical tick for Service target at 92."
-      }
-    },
-    "editorial": {
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars: the graphic is a single horizontal dot-strip line on cream with circular hub markers (81 to 96, terracotta dot leading at North hub) and staggered labels placed above and below the line."
-      }
-    },
-    "midnight": {
-      "peer-strip-04": {
-        "answer": "n/a",
-        "evidence": "Absent value ties: every plotted hub carries a unique percentage—81, 87, 90 as small gray dots and 96 as an enlarged periwinkle circle—spaced cleanly apart across the dark-slate line alongside the 92 target tick."
-      }
+  "date": "2026-12-05",
+  "images": {},
+  "answers": {},
+  "history": [
+    {
+      "definition": "sha256:9a27f027f9c5f57ea84e0b9c223904a05e1e0296037b5351bfc94f0bc3f020ee",
+      "checklist": "sha256:c55b22c4934ad2f94837e9d3b14560f4ff8ea6bb2f8a9cae06da476df1ee790c",
+      "images": {
+        "consulting": "sha256:37cf7761702a0f4dc766729cf7ff30ac39dba849230d1b04765be269bdefb56d",
+        "midnight": "sha256:c1bd4f0883d1265e5de915366a9b1c41fa9d438b4af3b3f31004e7b59877b53d",
+        "editorial": "sha256:c438a04cba7e5eaf6ae0f7ade42853174a6c43503b072f3e81cdbddaf56a992c"
+      },
+      "date": "2026-12-05",
+      "answers": {
+        "consulting": {
+          "peer-strip-04": {
+            "answer": "n/a",
+            "evidence": "No tied values: the four hubs sit at distinct points along the Q3 2026 on-time dispatch track (West 81, South 87, East 90, and a large blue North marker at 96) with a separate vertical tick for Service target at 92."
+          }
+        },
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: the graphic is a single horizontal dot-strip line on cream with circular hub markers (81 to 96, terracotta dot leading at North hub) and staggered labels placed above and below the line."
+          }
+        },
+        "midnight": {
+          "peer-strip-04": {
+            "answer": "n/a",
+            "evidence": "Absent value ties: every plotted hub carries a unique percentage—81, 87, 90 as small gray dots and 96 as an enlarged periwinkle circle—spaced cleanly apart across the dark-slate line alongside the 92 target tick."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "consulting",
+          "rule": "peer-strip-04",
+          "reasons": ["track polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["track polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "peer-strip-04",
+          "reasons": ["track polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        }
+      ]
     }
-  }
+  ]
 }
