@@ -28,8 +28,8 @@
     {
       "file": "apps/api/src/doom/doom-deck.ts",
       "names": ["spendOnce", "editDoom"],
-      "digest": "bc74529656ac",
-      "blob": "ca061ed2a52e838ac6edceda5f39c644e5fbd732"
+      "digest": "dccbbc68b951",
+      "blob": "66deb09e19fa0e922b54ba76f59c71c6bb710259"
     },
     {
       "file": "apps/api/src/mcp/mcp.ts",

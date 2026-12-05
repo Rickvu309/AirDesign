@@ -16,14 +16,14 @@
     {
       "file": "apps/api/src/server.ts",
       "names": ["caller", "mcpRoute"],
-      "digest": "2a449ad497a2",
-      "blob": "f150b2085d0403a63a7480ef23a13b589579bee9"
+      "digest": "832931923ded",
+      "blob": "a4bb6c838656f3c55a9c7a5ebf7d67910528a6df"
     },
     {
       "file": "apps/api/src/doom/agent-host.ts",
       "names": ["agentHost"],
-      "digest": "3d32576ec14e",
-      "blob": "0082e971335338ce84c2c3078813d950deca41a5"
+      "digest": "08ce26ce3a32",
+      "blob": "0c2872a2ea7be51d983e5069b492057f4f57c35b"
     },
     {
       "file": "apps/api/src/doom/doom-route.ts",
@@ -44,14 +44,14 @@
         "listSql",
         "spendOnce"
       ],
-      "digest": "faa0195f8e77",
-      "blob": "ca061ed2a52e838ac6edceda5f39c644e5fbd732"
+      "digest": "d325c6a743c0",
+      "blob": "66deb09e19fa0e922b54ba76f59c71c6bb710259"
     },
     {
       "file": "apps/api/src/doom/media.ts",
       "names": ["mediaBytes"],
       "digest": "2afd70b657a2",
-      "blob": "295b86b1c3ad85307149d63a8e13bfdd004f3e49"
+      "blob": "b96d37855b18e3847e91c9b2f4848cf1b386c1a7"
     },
     {
       "file": "apps/api/src/doom/doom-write.ts",
