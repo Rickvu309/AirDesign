@@ -317,6 +317,9 @@ function cardOf(
   return null
 }
 
+const undoOffered = (exchange: AiraExchange) =>
+  exchange.runs.length > 0 && exchange.undoFailed !== "size" && exchange.undoFailed !== "expired"
+
 function undoNoteOf(exchange: AiraExchange): ReactNode | null {
   if (exchange.undoRefused === true) return <UndoRefused />
   if (exchange.undoFailed !== undefined) return <UndoFailed reason={exchange.undoFailed} />
@@ -335,7 +338,7 @@ function endingOf(
   reply: string | undefined,
   dealt: boolean,
 ): ReactNode | null {
-  const undoable = exchange.runs.length > 0
+  const undoable = undoOffered(exchange)
   const undoOffer = undoable ? onUndo : undefined
   const note = undoNoteOf(exchange)
   if (exchange.end === "undone") return <Undone stays={staysOf(exchange)} />
@@ -378,7 +381,7 @@ function endingOf(
       </div>
     )
   }
-  return null
+  return note
 }
 
 function closingText(steps: readonly AiraStep[]): number {
@@ -449,7 +452,7 @@ export function ExchangeView({
       <ContinueCard
         progress={airaCopy.rowsLeft(resume.left, resume.run.rows.length)}
         onResume={onResume}
-        undo={exchange.runs.length === 0 || onUndo === undefined ? null : <UndoLink onUndo={onUndo} />}
+        undo={!undoOffered(exchange) || onUndo === undefined ? null : <UndoLink onUndo={onUndo} />}
       />
     ),
     runSlides,
