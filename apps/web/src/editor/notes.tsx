@@ -1,7 +1,8 @@
 import * as doom from "@airdesign/doom"
-import { memo, useEffect, useRef, useState } from "react"
+import { memo, useCallback, useEffect, useRef, useState } from "react"
 import { NotesBar } from "@/editor/notes-bar"
 import { intentWrites } from "./editor-intents"
+import { useDoomSlice } from "@/lib/doom-slice"
 import type { EditorClient } from "./use-deck"
 
 const idle = 600
@@ -16,18 +17,18 @@ type Draft = { readonly slide: doom.NodeId; readonly text: string }
 
 export function DoomNotes(props: {
   readonly client: EditorClient
-  readonly view: doom.Doom
+  readonly notes: string
   readonly slide: doom.NodeId
   readonly readOnly?: boolean
 }) {
-  const { client, view, slide } = props
+  const { client, notes, slide } = props
   const [draft, setDraft] = useState<Draft | null>(null)
   const held = useRef<Draft | null>(null)
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null)
   const step = useRef<string | null>(null)
-  const latest = useRef({ client, view })
+  const latest = useRef(client)
   useEffect(() => {
-    latest.current = { client, view }
+    latest.current = client
   })
 
   function commit() {
@@ -36,7 +37,8 @@ export function DoomNotes(props: {
     const pending = held.current
     held.current = null
     if (pending === null) return
-    const { view: now, client: deck } = latest.current
+    const deck = latest.current
+    const now = deck.view()
     const changed = now.nodes.get(pending.slide)?.type === "slide" && pending.text !== notesOf(now, pending.slide)
     const made = changed ? intentWrites(now, [{ op: "update", target: pending.slide, notes: pending.text }]) : null
     if (made !== null) deck.push(made.writes, step.current === null ? {} : { step: step.current })
@@ -62,7 +64,7 @@ export function DoomNotes(props: {
   return (
     <div onBlur={leave}>
       <NotesBar
-        text={draft !== null && draft.slide === slide ? draft.text : notesOf(view, slide)}
+        text={draft !== null && draft.slide === slide ? draft.text : notes}
         {...(props.readOnly === true ? {} : { onEdit: edit })}
       />
     </div>
@@ -71,17 +73,20 @@ export function DoomNotes(props: {
 
 export const SlideNotes = memo(function SlideNotes(props: {
   readonly client: EditorClient
-  readonly view: doom.Doom
   readonly slide: doom.NodeId
   readonly readOnly: boolean
   readonly width: number
 }) {
-  const { client, view, slide, readOnly, width } = props
-  if (readOnly && notesOf(view, slide).trim() === "") return null
+  const { client, slide, readOnly, width } = props
+  const notes = useDoomSlice(
+    client,
+    useCallback((view: doom.Doom) => notesOf(view, slide), [slide]),
+  )
+  if (readOnly && notes.trim() === "") return null
   return (
     <>
       <div data-notes-width style={{ width }}>
-        <DoomNotes client={client} view={view} slide={slide} readOnly={readOnly} />
+        <DoomNotes client={client} notes={notes} slide={slide} readOnly={readOnly} />
       </div>
       <span className="block h-3" />
     </>

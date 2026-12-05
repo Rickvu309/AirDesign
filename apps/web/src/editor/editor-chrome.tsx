@@ -2,8 +2,8 @@ import { Globe, LayoutTemplate, Link2, Lock } from "lucide-react"
 import type { ReactNode } from "react"
 import { AirdesignMark } from "@/components/ui/airdesign-mark"
 import { DeckTitleEdit } from "@/editor/deck-title-edit"
-import { SaveStatusLine } from "@/editor/save-status"
-import type { SaveStatus } from "@/editing/save-shown"
+import { LiveSaveStatus } from "@/editor/save-status"
+import type { SaveSource } from "@/editing/save-shown"
 import { EditorIcon } from "@/components/ui/editor-icons"
 import { productCopy } from "@/copy/product-copy"
 import { templateCopy, type GeneralAccess } from "@/copy/template-copy"
@@ -62,7 +62,7 @@ export function Island({ children, className }: { children: ReactNode; className
 
 export type GridHeadProps = {
   title: string
-  save: SaveStatus | null
+  save: SaveSource | null
   canAdd: boolean
   onAdd: () => void
   onSlides: () => void
@@ -87,7 +87,7 @@ export function GridHead({ title, save, canAdd, onAdd, onSlides, onRename, onTra
         {...(onRename === undefined ? {} : { onRename })}
         {...(onTrash === undefined ? {} : { onTrash })}
       />
-      {save === null ? null : <SaveStatusLine status={save} />}
+      {save === null ? null : <LiveSaveStatus source={save} />}
       <Button
         type="button"
         variant="ghost"
@@ -145,7 +145,7 @@ export function SidebarHead({
   onTrash?: () => void
   onRename?: (name: string) => void
   homeHref?: string
-  save?: SaveStatus | null
+  save?: SaveSource | null
   onGrid?: () => void
 }) {
   return (
@@ -185,7 +185,7 @@ export function SidebarHead({
           </Button>
         )}
       </div>
-      {save === null ? null : <SaveStatusLine status={save} />}
+      {save === null ? null : <LiveSaveStatus source={save} />}
     </div>
   )
 }

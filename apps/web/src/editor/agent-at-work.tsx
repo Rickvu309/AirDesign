@@ -1,5 +1,8 @@
 import * as doom from "@airdesign/doom"
+import { useSyncExternalStore } from "react"
 import { agentEditingMark, agentShownName } from "@/copy/agent-runs-copy"
+import { sameIds, useDoomSlice, type LiveView } from "@/lib/doom-slice"
+import type { EditingRuns } from "./use-editing-now"
 
 export function LiveDot() {
   return <span aria-hidden="true" className="size-1.5 shrink-0 rounded-full bg-primary motion-safe:animate-pulse" />
@@ -38,4 +41,25 @@ export function AgentAtWork({
       <span className="truncate">{agentEditingMark(names, at)}</span>
     </button>
   )
+}
+
+const runsShown = (view: doom.Doom) => [
+  ...doom.liveRuns(view).map((run) => `${run.id} ${run.name} ${run.slide ?? ""}`),
+  ...doom.slidesOf(view).map((each) => each.id),
+]
+
+export function LiveAgentAtWork({
+  client,
+  editingRuns,
+  slide,
+  onOpen,
+}: {
+  readonly client: LiveView
+  readonly editingRuns: EditingRuns
+  readonly slide: doom.NodeId
+  readonly onOpen: () => void
+}) {
+  useDoomSlice(client, runsShown, sameIds)
+  const editing = useSyncExternalStore(editingRuns.subscribe, editingRuns.runs)
+  return <AgentAtWork view={client.view()} editing={editing} slide={slide} onOpen={onOpen} />
 }

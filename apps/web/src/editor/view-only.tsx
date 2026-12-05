@@ -8,7 +8,7 @@ import { cn } from "@/lib/class-names"
 import { SlideSidebar, type SlideStrip } from "./slide-sidebar"
 import { slideFrame } from "./slide-frame"
 import { Thumb } from "./thumb"
-import type { EditorClient } from "./use-deck"
+import { useSlideLive, type EditorClient } from "./use-deck"
 
 export function useViewOnly(client: Pick<EditorClient, "role" | "lost" | "subscribe">, forced?: boolean) {
   const role = useSyncExternalStore(client.subscribe, client.role)
@@ -46,7 +46,7 @@ export function ViewedSidebar({
     const slide = slides[index]
     if (slide !== undefined) onSlide(slide)
   }
-  const { count, slideIds, current, skipped, thumbHeight, slideViews, thumb, say } = strip
+  const { count, slideIds, current, skipped, thumbHeight, live, thumb, say } = strip
   return (
     <SlideSidebar
       title={title}
@@ -56,7 +56,7 @@ export function ViewedSidebar({
         current,
         onSelect,
         thumbHeight,
-        slideViews,
+        live,
         thumb,
         ...(skipped === undefined ? {} : { skipped }),
         ...(say === undefined ? {} : { say }),
@@ -66,20 +66,21 @@ export function ViewedSidebar({
 }
 
 export function ViewedSlide({
-  view,
+  client,
   slide,
   slideNumber,
   room,
   canvas,
   assetUrl,
 }: {
-  readonly view: doom.Doom
+  readonly client: EditorClient
   readonly slide: doom.NodeId
   readonly slideNumber: number
   readonly room: SlideSize
   readonly canvas: SlideSize & { readonly overlay: number }
   readonly assetUrl: (asset: string) => string | undefined
 }) {
+  const view = useSlideLive(client, slide)
   const { size } = doom.deckOf(view)
   const width = fitWidth(room, { width: size.w, height: size.h })
   const height = (width * size.h) / size.w

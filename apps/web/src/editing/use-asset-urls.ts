@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 
 const sha = /^[0-9a-f]{64}$/
 
-function assetsIn(view: doom.Doom): readonly string[] {
+export function assetsIn(view: doom.Doom): readonly string[] {
   const found = new Set<string>()
   for (const node of view.nodes.values()) {
     const fills = (node as { readonly fills?: readonly doom.Paint[] }).fills ?? []

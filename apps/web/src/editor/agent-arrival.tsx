@@ -168,22 +168,25 @@ function AgentCursor({ cursor }: { readonly cursor: RefObject<HTMLDivElement | n
 }
 
 export type StripArrival = {
-  readonly view: doom.Doom
   readonly caught: () => doom.Rev
   readonly still: string
 }
 
-export function useThumbArrival(list: RefObject<HTMLDivElement | null>, arrival: StripArrival | undefined) {
+export function useThumbArrival(
+  list: RefObject<HTMLDivElement | null>,
+  view: doom.Doom,
+  arrival: StripArrival | undefined,
+) {
   const seen = useRef<doom.Doom | null>(null)
   const playing = useRef(new Map<doom.NodeId, { readonly host: HTMLElement; readonly play: Playing }>())
 
   useLayoutEffect(() => {
     if (arrival === undefined) return
     const before = seen.current
-    seen.current = arrival.view
+    seen.current = view
     const hostList = list.current
     if (before === null || hostList === null) return
-    const made = agentSlides(before, arrival.view, arrival.caught())
+    const made = agentSlides(before, view, arrival.caught())
     for (const [id, each] of playing.current)
       if (made.has(id) || !each.host.isConnected || each.host.dataset.thumbArrival !== id) {
         each.play.stop()
@@ -208,7 +211,7 @@ export function useThumbArrival(list: RefObject<HTMLDivElement | null>, arrival:
         if (playing.current.get(id) === entry) playing.current.delete(id)
       })
     }
-  }, [list, arrival?.view, arrival?.caught])
+  }, [list, view, arrival?.caught])
 
   useLayoutEffect(() => {
     const running = playing.current

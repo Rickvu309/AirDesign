@@ -38,6 +38,34 @@ function watchNetwork(change: () => void): () => void {
 
 const browserOnline = () => navigator.onLine !== false
 
+export type SaveSource = {
+  readonly client: Pick<DoomDeck, "status" | "subscribe">
+  readonly sample?: Saving | undefined
+}
+
+function useSaveRead<T>({ client, sample }: SaveSource, read: (shown: SaveShown) => T): T {
+  const online = useSyncExternalStore(watchNetwork, browserOnline)
+  return useSyncExternalStore(client.subscribe, () => read(saveShown(sample ?? { status: client.status(), online })))
+}
+
+export function useSaveStatus(source: SaveSource): SaveStatus {
+  return useSaveRead(source, (shown) => shown.save)
+}
+
+export function useSaveNotice(client: Pick<DoomDeck, "status" | "subscribe" | "clearNotices">, sample?: Saving) {
+  const notice = useSaveRead({ client, sample }, (shown) => shown.notice)
+  const aside = useSyncExternalStore(client.subscribe, () => {
+    const status = client.status()
+    return sample === undefined && status.kind === "set-aside" ? status : null
+  })
+  useEffect(() => {
+    if (aside === null) return
+    const clear = window.setTimeout(() => client.clearNotices(), setAsideMilliseconds)
+    return () => window.clearTimeout(clear)
+  }, [aside, client])
+  return notice
+}
+
 export function useSaveShown(
   client: Pick<DoomDeck, "status" | "subscribe" | "clearNotices">,
   sample?: Saving,

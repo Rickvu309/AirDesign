@@ -1,5 +1,4 @@
 import * as doom from "@airdesign/doom"
-import { useDoomMeasure } from "@airdesign/render"
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type RefObject } from "react"
 import { peekFirstRequest } from "@/lib/first-request"
 import { replaceDeckAddress } from "@/lib/slide-address"
@@ -42,7 +41,8 @@ import { Thumb } from "./thumb"
 import { typingPreview } from "./typing-preview"
 import { noSelection, type Selection } from "./selection"
 import { useCurrentSlide } from "./use-current-slide"
-import { useAssetUrls } from "@/editing/use-asset-urls"
+import { useDoomSlice } from "@/lib/doom-slice"
+import { useDeckAssetUrls, useDeckMeasure } from "./deck-slices"
 import { useSlideStepKeys } from "./use-slide-step-keys"
 import { useAgentSlide } from "./use-agent-slide"
 import { useLatestCallback } from "./use-latest-callback"
@@ -51,8 +51,8 @@ import { useMediaFlush } from "./use-media-flush"
 import { useGridHistoryKeys } from "./use-grid-history-keys"
 import { addAfterKey, useSlideStrip } from "./use-slide-strip"
 import type { Tool } from "./use-canvas-pointer"
-import { useDoomDeck, useDoomView, type EditorClient, type OpenOptions } from "./use-deck"
-import { useSaveShown } from "@/editing/save-shown"
+import { useDeckSize, useDoomDeck, type EditorClient, type OpenOptions } from "./use-deck"
+import { useSaveNotice } from "@/editing/save-shown"
 import { noticeShown } from "./notice-shown"
 import { useRebuildNotice } from "./use-rebuild-notice"
 import { useEditingNow } from "./use-editing-now"
@@ -73,18 +73,18 @@ function Editing({
   readonly measuring: RefObject<doom.Measure | null>
   readonly shareLive: boolean
 }) {
-  const view = useDoomView(client)
   const { viewOnly, viewer } = useViewOnly(client, start.viewOnly)
-  const saved = useSaveShown(client, start.save)
-  const editingRuns = useEditingNow(view, Date.now, client.caught)
-  const slides = useSlideIds(view)
+  const saveNotice = useSaveNotice(client, start.save)
+  const save = useMemo(() => ({ client, sample: start.save }), [client, start.save])
+  const editingRuns = useEditingNow(client, Date.now)
+  const slides = useSlideIds(client)
   const [slide, showSlide] = useCurrentSlide(slides)
-  const measure = useDoomMeasure(view)
+  const measure = useDeckMeasure(client)
   useLayoutEffect(() => {
     measuring.current = measure
   })
   const rename = (name: string) => {
-    const made = intentWrites(view, [{ op: "variables", name }])
+    const made = intentWrites(client.view(), [{ op: "variables", name }])
     if (made !== null) client.push(made.writes)
   }
   const [selection, setSelection] = useState<Selection>(noSelection)
@@ -94,7 +94,7 @@ function Editing({
   const [zoom, setZoom] = useState<Zoom>("fit")
   const [gridAsked, setGrid] = useState(start.grid !== undefined)
   const grid = gridAsked && !viewOnly
-  const aira = useAiraTarget({ view, slides, slide, grid, layers: selection.ids })
+  const aira = useAiraTarget({ client, slides, slide, grid, layers: selection.ids })
   useEffect(() => {
     client.reportSelection(grid || slide === undefined ? undefined : { slide, ids: selection.ids })
   }, [client, grid, slide, selection.ids])
@@ -146,7 +146,7 @@ function Editing({
   const [words, setWords] = useState<CaretWords | null>(null)
   const presentButton = useRef<HTMLButtonElement>(null)
   const canvas = useCanvasRoom()
-  const { size } = doom.deckOf(view)
+  const size = useDeckSize(client)
   const room = canvas.room ?? slideRoom(800)
   const fit = { w: room.width, h: room.height }
   const scale = scaleOf(zoom, fit, size)
@@ -158,10 +158,10 @@ function Editing({
     }
     showSlide(next)
   }
-  const assets = useAssetUrls(id, view)
+  const assets = useDeckAssetUrls(id, client)
   const typing = useMemo(typingPreview, [])
   const [textingOn, setTextingOn] = useState<doom.NodeId>()
-  useAgentSlide(view, client.caught, grid || textingOn === slide || cropping !== null, choose)
+  useAgentSlide(client, grid || textingOn === slide || cropping !== null, choose)
   const onTyping = useCallback(
     (writes: readonly doom.Write[], on: doom.NodeId | undefined) => {
       typing.set(writes, on)
@@ -170,7 +170,6 @@ function Editing({
     [typing],
   )
   const strip = useSlideStrip({
-    view,
     typing,
     measure,
     client,
@@ -179,7 +178,7 @@ function Editing({
     onCurrent: choose,
     assetUrl: assets.assetUrl,
   })
-  const present = useDeckPresent(view, slides, strip.current, (at) => {
+  const present = useDeckPresent(client, slides, strip.current, (at) => {
     const landed = slides[at]
     if (landed !== undefined) choose(landed)
     setTimeout(() => presentButton.current?.focus({ preventScroll: true }))
@@ -196,12 +195,12 @@ function Editing({
     if (grid) closeGrid()
   })
   const onLinkWords = useCallback((link: string | null) => commands.current.linkWords(link), [])
-  const title = deckName(view)
+  const title = useDoomSlice(client, deckName)
   const finishAiraAway = useAiraTabTitle(title)
   const exporting = useExport(
     {
       name: title,
-      view,
+      live: client,
       slides,
       current: strip.current,
       skipped: strip.skipped,
@@ -213,7 +212,7 @@ function Editing({
   const mode = useTemplateMode(id, start)
   const pictureRefused = useMediaFlush(id)
   const rebuild = useRebuildNotice(client)
-  const notice = noticeShown(saved.notice, exporting.failed) ?? rebuild.notice ?? pictureRefused
+  const notice = noticeShown(saveNotice, exporting.failed) ?? rebuild.notice ?? pictureRefused
   const tryAgain = (failed: ThinNotice) => {
     if (failed === "block-edits-dropped") rebuild.dismiss()
     if (failed === "export-capacity") exporting.control.openDialog("export")
@@ -257,7 +256,6 @@ function Editing({
     deck: id,
     assets,
     client,
-    view,
     measure,
     editingRuns,
     selection,
@@ -285,7 +283,6 @@ function Editing({
         <>
           <EditorGrid
             deck={id}
-            view={view}
             strip={strip}
             onSlidePicks={aira.onGridPicks}
             onOpen={(index) => {
@@ -297,7 +294,7 @@ function Editing({
             onHand={(hand) => setTool(hand ? "hand" : "move")}
             head={{
               title,
-              save: saved.save,
+              save,
               canAdd: slides.length > 0,
               onAdd: () => strip.onAdd(),
               onSlides: closeGrid,
@@ -363,11 +360,11 @@ function Editing({
                   },
                   onSelection: aira.onStripPicks,
                 }}
-                save={saved.save}
+                save={save}
                 onRename={rename}
                 onMakeTemplate={mode.offer}
                 arrived={leftGrid}
-                arrival={{ view, caught: client.caught, still: `${slide ?? ""} ${String(scale)}` }}
+                arrival={{ caught: client.caught, still: `${slide ?? ""} ${String(scale)}` }}
                 onGrid={() => {
                   if (!returnLive.current) setSelection(noSelection)
                   setGrid(true)
@@ -389,7 +386,7 @@ function Editing({
               <TemplateOverlays mode={mode} exporting={exporting} />
               {slide === undefined ? null : viewOnly ? (
                 <ViewedSlide
-                  view={view}
+                  client={client}
                   slide={slide}
                   slideNumber={slideNumber(strip.current)}
                   room={room}
@@ -420,7 +417,6 @@ function Editing({
                 {slide === undefined ? null : (
                   <SlideNotes
                     client={client}
-                    view={view}
                     slide={slide}
                     readOnly={viewOnly}
                     width={notesWidth(room, { width: size.w * scale, height: size.h * scale })}
@@ -442,7 +438,6 @@ function Editing({
             <div className={cn("flex min-h-0 flex-1 flex-col", panel === "agent" ? null : "hidden")}>
               <AiraDeckPanel
                 deck={client}
-                view={view}
                 Slide={Thumb}
                 target={aira.target}
                 hasSlides={aira.hasSlides}
@@ -458,7 +453,6 @@ function Editing({
               <DesignPanel
                 deck={id}
                 client={client}
-                view={view}
                 slide={slide}
                 slideNumber={slideNumber(strip.current)}
                 selection={selection}
@@ -474,7 +468,7 @@ function Editing({
       <DeckPresentLayer
         present={present}
         title={title}
-        view={view}
+        client={client}
         slides={slides}
         size={size}
         assetUrl={assets.assetUrl}

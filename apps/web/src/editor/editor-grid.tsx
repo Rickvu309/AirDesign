@@ -46,6 +46,7 @@ import { gridGripsShown, gridPaintMargin, gridShown, type GridView } from "@/edi
 import { GridSlideMenu } from "@/editor/grid-slide-menu"
 import { useSlideSay } from "@/editor/slide-sidebar"
 import type { EditorStrip } from "@/editor/use-slide-strip"
+import { useDoomView } from "@/editor/use-deck"
 import { useGridCamera } from "@/editor/use-grid-camera"
 import { useGridCarry } from "@/editor/use-grid-carry"
 import { useGridDrag } from "@/editor/use-grid-drag"
@@ -82,7 +83,6 @@ function entryOf(target: EventTarget | null): number | null {
 
 export function EditorGrid({
   deck,
-  view,
   strip,
   onOpen,
   hand,
@@ -103,7 +103,6 @@ export function EditorGrid({
   start = {},
 }: {
   readonly deck: string
-  readonly view: doom.Doom
   readonly strip: EditorStrip
   readonly onOpen: (index: number) => void
   readonly hand: boolean
@@ -124,6 +123,7 @@ export function EditorGrid({
   readonly start?: GridStart
 }) {
   const { current } = strip
+  const view = useDoomView(strip.live)
   const { size } = doom.deckOf(view)
   const slideGroups = doom.slideGroups(view)
   const shape = slideGroups.map((group) => `${group.group}:${group.slides.join(",")}`).join("|")

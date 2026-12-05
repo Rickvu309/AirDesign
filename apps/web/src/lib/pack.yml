@@ -2,6 +2,7 @@ layer: platform
 public:
   - class-names.ts
   - composing.ts
+  - doom-slice.ts
   - first-request.ts
   - fields-of.ts
   - gestures.ts

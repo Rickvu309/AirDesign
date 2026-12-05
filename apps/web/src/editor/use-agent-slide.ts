@@ -1,10 +1,10 @@
 import type * as doom from "@airdesign/doom"
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useRef } from "react"
 import { agentSlide } from "@/editing/agent-arrivals"
+import type { EditorClient } from "./use-deck"
 
 export function useAgentSlide(
-  view: doom.Doom,
-  caught: () => doom.Rev,
+  client: Pick<EditorClient, "view" | "subscribe" | "caught">,
   held: boolean,
   show: (slide: doom.NodeId) => void,
 ) {
@@ -28,9 +28,20 @@ export function useAgentSlide(
       window.removeEventListener("blur", clear)
     }
   }, [])
-  const [seen, setSeen] = useState(view)
-  if (seen === view) return
-  setSeen(view)
-  const made = held || pressed.current.size > 0 ? undefined : agentSlide(seen, view, caught())
-  if (made !== undefined) show(made)
+  const latest = useRef({ held, show })
+  useEffect(() => {
+    latest.current = { held, show }
+  })
+  useEffect(() => {
+    let seen = client.view()
+    return client.subscribe(() => {
+      const view = client.view()
+      if (view === seen) return
+      const before = seen
+      seen = view
+      const made =
+        latest.current.held || pressed.current.size > 0 ? undefined : agentSlide(before, view, client.caught())
+      if (made !== undefined) latest.current.show(made)
+    })
+  }, [client])
 }

@@ -103,6 +103,13 @@ function keptView(held: HeldView | null | undefined, value: doom.Doom, slide: do
   return held
 }
 
+export function sameSlideView(held: doom.Doom, next: doom.Doom, slide: doom.NodeId): boolean {
+  if (held === next) return true
+  const before = slideSignature(held, slide)
+  const after = slideSignature(next, slide)
+  return before.length === after.length && before.every((each, at) => each === after[at])
+}
+
 function useSlideView(value: doom.Doom, slide: doom.NodeId): doom.Doom {
   const held = useRef<HeldView | null>(null)
   held.current = keptView(held.current, value, slide)

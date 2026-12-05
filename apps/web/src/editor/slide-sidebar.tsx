@@ -1,5 +1,5 @@
 import { SlideItem } from "@/editor/slide-list-item"
-import { Filmstrip } from "@airdesign/render"
+import { Filmstrip, useSlideViews } from "@airdesign/render"
 import { gestureFor } from "@/lib/gestures"
 import { slideNumber } from "@/lib/slide-numbering"
 import type { Doom, NodeId } from "@airdesign/doom"
@@ -22,7 +22,7 @@ import { EditorIcon } from "@/components/ui/editor-icons"
 import { hairlineShadow, surfaceShadow } from "@/components/ui/shadows"
 import { SidebarHead } from "@/editor/editor-chrome"
 import { slideKey, type SlideKey } from "@/editor/slide-keys"
-import type { SaveStatus } from "@/editing/save-shown"
+import type { SaveSource } from "@/editing/save-shown"
 import { slideChangeAllowed } from "@/editor/slide-menu"
 import { NewSlideMenu } from "@/editor/new-slide-menu"
 import type { LayoutChoice } from "@/editing/slide-layout"
@@ -35,6 +35,8 @@ import { useCompactEditor } from "@/editor/screen-fit"
 import type { SlidePress } from "@/editor/slide-list-pick"
 import type { SlideMenuSet } from "@/editor/slide-menu"
 import { useLatestCallback } from "@/editor/use-latest-callback"
+import { useDoomView } from "@/editor/use-deck"
+import type { LiveView } from "@/lib/doom-slice"
 
 export const slideThumbWidth = 197
 const compactThumbWidth = 86
@@ -74,7 +76,7 @@ export type SlideStrip = {
   readonly onMove?: (from: number, to: number) => void
   readonly say?: { current: (text: string) => void }
   readonly thumbHeight: number
-  readonly slideViews: readonly Doom[]
+  readonly live: LiveView
   readonly thumb: (slide: NodeId, view: Doom, width: number) => ReactNode
 }
 
@@ -102,7 +104,7 @@ export function SlideSidebar({
   strip: SlideStrip
   onMakeTemplate?: (() => void) | undefined
   onRename?: (name: string) => void
-  save?: SaveStatus | null
+  save?: SaveSource | null
   arrived?: boolean
   arrival?: StripArrival
   onGrid?: () => void
@@ -165,7 +167,9 @@ function DeckStrip({
 }) {
   const list = useRef<HTMLDivElement>(null)
   const thumb = thumbSize(useCompactEditor(), strip.thumbHeight)
-  useThumbArrival(list, arrival)
+  const view = useDoomView(strip.live)
+  const slideViews = useSlideViews(view, strip.slideIds)
+  useThumbArrival(list, view, arrival)
   useLayoutEffect(() => {
     if (!arrived || (document.activeElement !== null && document.activeElement !== document.body)) return
     list.current?.querySelector<HTMLElement>('[data-slide-entry][aria-current="true"]')?.focus()
@@ -227,8 +231,8 @@ function DeckStrip({
   const chooses = changesSlides(strip)
   const item = (index: number) => {
     const id = strip.slideIds[index]
-    const view = strip.slideViews[index]
-    return id === undefined || view === undefined ? null : (
+    const shown = slideViews[index]
+    return id === undefined || shown === undefined ? null : (
       <SlideRow
         key={id}
         id={id}
@@ -239,7 +243,7 @@ function DeckStrip({
         menuSet={inSet(index) ? menuSet : undefined}
         skipped={strip.skipped?.[index] === true}
         reachable={reachable === `slide:${String(index)}`}
-        view={view}
+        view={shown}
         thumb={strip.thumb}
         width={thumb.width}
         height={thumb.height}

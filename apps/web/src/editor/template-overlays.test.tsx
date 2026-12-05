@@ -8,7 +8,10 @@ vi.mock("@airdesign/render", () => ({ DoomSlide: () => <i /> }))
 const exporting = {
   exported: true,
   dismissExported: () => undefined,
-  control: { openDialog: () => undefined, target: { view: {}, slides: ["s:1"] } },
+  control: {
+    openDialog: () => undefined,
+    target: { live: { view: () => ({}), subscribe: () => () => undefined }, slides: ["s:1"] },
+  },
 } as unknown as ExportFlow
 
 const mode = (more: Partial<TemplateMode>): TemplateMode => ({

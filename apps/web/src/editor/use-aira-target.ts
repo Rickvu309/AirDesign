@@ -1,19 +1,27 @@
 import type { Doom, NodeId } from "@airdesign/doom"
 import { useCallback, useMemo, useState } from "react"
+import type { AiraTarget } from "@/aira/aira-target"
+import { sameIds, useDoomSlice, type LiveView } from "@/lib/doom-slice"
 import { hasSlideContent, resolveAiraTarget } from "./aira-target"
 
-function sameSlides(left: readonly NodeId[], right: readonly NodeId[]): boolean {
-  return left.length === right.length && left.every((id, index) => id === right[index])
-}
+const sameSlides = sameIds<NodeId>
+
+const sameTarget = (held: AiraTarget | undefined, next: AiraTarget | undefined) =>
+  held === next ||
+  (held !== undefined &&
+    next !== undefined &&
+    held.label === next.label &&
+    sameIds(held.slides, next.slides) &&
+    sameIds(held.layers, next.layers))
 
 export function useAiraTarget({
-  view,
+  client,
   slides,
   slide,
   grid,
   layers,
 }: {
-  view: Doom
+  client: LiveView
   slides: readonly NodeId[]
   slide: NodeId | undefined
   grid: boolean
@@ -32,8 +40,8 @@ export function useAiraTarget({
   const reportGridPicks = useCallback((ids: readonly NodeId[]) => {
     setGridPicks((held) => (sameSlides(held, ids) ? held : ids))
   }, [])
-  const target = useMemo(() => {
-    const targetSlides =
+  const targetSlides = useMemo(
+    () =>
       layers.length > 0
         ? slide === undefined
           ? []
@@ -44,9 +52,15 @@ export function useAiraTarget({
             ? stripPicks
             : pickedSlide === undefined
               ? []
-              : [pickedSlide]
-    return resolveAiraTarget(view, slides, targetSlides, layers)
-  }, [view, slides, layers, slide, grid, gridPicks, stripPicks, pickedSlide])
-  const hasSlides = useMemo(() => hasSlideContent(view, slides), [view, slides])
+              : [pickedSlide],
+    [layers.length, slide, grid, gridPicks, stripPicks, pickedSlide],
+  )
+  const targetOf = useCallback(
+    (view: Doom) => resolveAiraTarget(view, slides, targetSlides, layers),
+    [slides, targetSlides, layers],
+  )
+  const target = useDoomSlice(client, targetOf, sameTarget)
+  const contentOf = useCallback((view: Doom) => hasSlideContent(view, slides), [slides])
+  const hasSlides = useDoomSlice(client, contentOf)
   return { target, hasSlides, pickSlide, onGridPicks: reportGridPicks, onStripPicks: reportStripPicks }
 }

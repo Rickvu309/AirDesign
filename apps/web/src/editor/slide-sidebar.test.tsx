@@ -2,7 +2,8 @@ import { renderToStaticMarkup } from "react-dom/server"
 import { describe, expect, it } from "vitest"
 import { slideChangeAllowed } from "@/editor/slide-menu"
 import { SlideSidebar, thumbSize, type SlideStrip } from "@/editor/slide-sidebar"
-import { emptyDoom, nodeId } from "@airdesign/doom"
+import { nodeId } from "@airdesign/doom"
+import { stillDeck } from "./testing/doom-fixtures"
 
 const strip: SlideStrip = {
   count: 4,
@@ -10,7 +11,7 @@ const strip: SlideStrip = {
   current: 2,
   onSelect: () => undefined,
   thumbHeight: 101,
-  slideViews: Array.from({ length: 4 }, () => emptyDoom),
+  live: stillDeck,
   thumb: () => null,
 }
 

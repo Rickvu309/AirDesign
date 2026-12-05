@@ -1,3 +1,4 @@
+import { emptyDoom } from "@airdesign/doom"
 import { act } from "react"
 import { createRoot, type Root } from "react-dom/client"
 import { afterAll, beforeAll, expect, it, vi } from "vitest"
@@ -9,7 +10,7 @@ let flow: ExportFlow
 
 const target: ExportTarget = {
   name: "Plan",
-  view: {} as ExportTarget["view"],
+  live: { view: () => emptyDoom, subscribe: () => () => undefined },
   slides: ["s:1", "s:2", "s:3"] as unknown as ExportTarget["slides"],
   current: 0,
   skipped: [false, false, false],

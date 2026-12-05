@@ -1,4 +1,5 @@
 import type * as doom from "@airdesign/doom"
+import { useViewWhile, type LiveView } from "@/lib/doom-slice"
 import { morphPairs } from "@/present/morph-pairs"
 import { PresentLayer } from "@/present/present-layer"
 import { showsOf } from "@/present/slide-arrival"
@@ -8,7 +9,7 @@ import { Thumb } from "./thumb"
 import { notesOf } from "./notes"
 
 export function useDeckPresent(
-  view: doom.Doom,
+  client: LiveView,
   slides: readonly doom.NodeId[],
   current: number,
   onLand: (at: number) => void,
@@ -16,8 +17,8 @@ export function useDeckPresent(
   return usePresent({
     count: slides.length,
     current,
-    shows: () => showsOf(view, slides),
-    morphOf: (from, to) => morphPairs(view, slides[from], slides[to]),
+    shows: () => showsOf(client.view(), slides),
+    morphOf: (from, to) => morphPairs(client.view(), slides[from], slides[to]),
     onLand,
   })
 }
@@ -25,18 +26,19 @@ export function useDeckPresent(
 export function DeckPresentLayer({
   present,
   title,
-  view,
+  client,
   slides,
   size,
   assetUrl,
 }: {
   readonly present: ReturnType<typeof usePresent>
   readonly title: string
-  readonly view: doom.Doom
+  readonly client: LiveView
   readonly slides: readonly doom.NodeId[]
   readonly size: { readonly w: number; readonly h: number }
   readonly assetUrl: (asset: string) => string | undefined
 }) {
+  const view = useViewWhile(client, present.show !== null)
   return (
     <PresentLayer
       present={present}

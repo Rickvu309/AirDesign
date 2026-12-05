@@ -10,10 +10,11 @@ import { useSlideStrip } from "./use-slide-strip"
 
 const agentPaint = [{ kind: "solid", color: { var: "accent2" } }] as const
 
-function stripOn(rendered: doom.Doom, now: doom.Doom, slides: readonly doom.NodeId[]) {
+function stripOn(now: doom.Doom, slides: readonly doom.NodeId[]) {
   const pushed: (readonly doom.Write[])[] = []
   const client = {
     view: () => now,
+    subscribe: () => () => undefined,
     mint: minter("copy"),
     push: (writes: readonly doom.Write[]) => {
       pushed.push(writes)
@@ -23,7 +24,6 @@ function stripOn(rendered: doom.Doom, now: doom.Doom, slides: readonly doom.Node
   let strip: SlideStrip | undefined
   function Probe() {
     strip = useSlideStrip({
-      view: rendered,
       typing: typingPreview(),
       client,
       slides,
@@ -38,11 +38,11 @@ function stripOn(rendered: doom.Doom, now: doom.Doom, slides: readonly doom.Node
   return { strip: strip!, pushed }
 }
 
-describe("filmstrip actions after an agent edit the render has not shown yet", () => {
+describe("filmstrip actions after an agent edit", () => {
   it("duplicates the slide as it is now, with the agent's edit", () => {
     const { view, ids, slides } = grow([{ type: "shape", name: "a", props: { box: spot(0, 0, 10, 10), fills: paint } }])
     const now = landed(view, [{ node: ids.a!, prop: "fills", value: agentPaint }])
-    const { strip, pushed } = stripOn(view, now, slides)
+    const { strip, pushed } = stripOn(now, slides)
     strip.onClone?.(0)
     const copied = pushed.flat().filter((write) => write.prop === "fills" && write.node !== ids.a)
     expect(copied.map((write) => write.value)).toEqual([agentPaint])

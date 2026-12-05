@@ -6,6 +6,30 @@ import { createRoot, type Root } from "react-dom/client"
 import { afterAll, beforeAll, expect, it, vi } from "vitest"
 import { airaChat } from "@/aira/aira-loop"
 
+const hooks = vi.hoisted(() => {
+  const calls = new Map<string, number>()
+  const counted =
+    <A extends unknown[], R>(name: string, hook: (...args: A) => R) =>
+    (...args: A): R => {
+      calls.set(name, (calls.get(name) ?? 0) + 1)
+      return hook(...args)
+    }
+  return { calls, counted }
+})
+
+vi.mock("@airdesign/render", async (actual) => {
+  const real = await actual<typeof import("@airdesign/render")>()
+  return { ...real, useSlideViews: hooks.counted("useSlideViews", real.useSlideViews) }
+})
+vi.mock("./use-slide-strip", async (actual) => {
+  const real = await actual<typeof import("./use-slide-strip")>()
+  return { ...real, useSlideStrip: hooks.counted("useSlideStrip", real.useSlideStrip) }
+})
+vi.mock("./use-agent-slide", async (actual) => {
+  const real = await actual<typeof import("./use-agent-slide")>()
+  return { ...real, useAgentSlide: hooks.counted("useAgentSlide", real.useAgentSlide) }
+})
+
 const deck = "renders"
 const box = (x: number) => ({ x, y: 40, w: 200, h: 120, rotation: 0, flipH: false, flipV: false })
 const shape = (x: number) =>
@@ -41,7 +65,18 @@ type Fiber = {
 const functionTag = 0
 const simpleMemoTag = 15
 const performedWork = 1
-const watched = new Set(["SlideItem", "SlideNotes", "AiraDeckPanel", "DesignPanel", "MessageResponse"])
+const watched = new Set([
+  "Editing",
+  "DoomCanvas",
+  "SlideItem",
+  "SlideNotes",
+  "DesignPanel",
+  "AiraDeckPanel",
+  "MessageResponse",
+  "MenuRoot",
+  "PopoverRoot",
+])
+const watchedHooks = ["useSlideStrip", "useSlideViews", "useAgentSlide"]
 const gridWatched = new Set(["GridCard"])
 let watching = watched
 
@@ -74,11 +109,15 @@ async function settle() {
 
 async function rendersOf(event: () => unknown) {
   counts = new Map()
+  hooks.calls.clear()
   await act(async () => {
     await event()
   })
   await settle()
-  return Object.fromEntries([...watching].map((name) => [name, counts.get(name) ?? 0]))
+  return Object.fromEntries([
+    ...[...watching].map((name) => [name, counts.get(name) ?? 0]),
+    ...(watching === watched ? watchedHooks.map((name) => [name, hooks.calls.get(name) ?? 0]) : []),
+  ])
 }
 
 function press(key: string, options: KeyboardEventInit = {}) {
@@ -160,7 +199,7 @@ afterAll(async () => {
   browser.close()
 })
 
-it("renders only the rows and panels a selection, an agent write, a nudge or a resize changes on 40 slides", async () => {
+it("renders only what a selection, an agent write, a nudge or a resize changes on 40 slides", async () => {
   const remote = memoryDoomRemote(grown.edit)
   expect((await remote.create({ deck })).ok).toBe(true)
   const { Editor } = await import("./editor")
@@ -179,11 +218,18 @@ it("renders only the rows and panels a selection, an agent write, a nudge or a r
   expect(host.querySelectorAll(".message-response")).toHaveLength(2)
 
   expect(await rendersOf(() => press("a", { code: "KeyA", ctrlKey: true }))).toEqual({
+    Editing: 1,
+    DoomCanvas: 1,
     SlideItem: 0,
     SlideNotes: 0,
-    AiraDeckPanel: 1,
     DesignPanel: 1,
+    AiraDeckPanel: 1,
     MessageResponse: 0,
+    MenuRoot: 6,
+    PopoverRoot: 4,
+    useSlideStrip: 1,
+    useSlideViews: 1,
+    useAgentSlide: 1,
   })
 
   const [, sixth] = doom.slidesOf(grown.doom).slice(4)
@@ -199,23 +245,50 @@ it("renders only the rows and panels a selection, an agent write, a nudge or a r
       },
     }),
   )
-  expect(agentWrite).toMatchObject({ SlideItem: 1, MessageResponse: 0 })
+  expect(agentWrite).toEqual({
+    Editing: 0,
+    DoomCanvas: 0,
+    SlideItem: 1,
+    SlideNotes: 0,
+    DesignPanel: 0,
+    AiraDeckPanel: 1,
+    MessageResponse: 0,
+    MenuRoot: 1,
+    PopoverRoot: 0,
+    useSlideStrip: 0,
+    useSlideViews: 1,
+    useAgentSlide: 0,
+  })
 
   expect(await rendersOf(() => press("ArrowRight"))).toEqual({
+    Editing: 0,
+    DoomCanvas: 1,
     SlideItem: 1,
-    SlideNotes: 1,
-    AiraDeckPanel: 1,
+    SlideNotes: 0,
     DesignPanel: 1,
+    AiraDeckPanel: 1,
     MessageResponse: 0,
+    MenuRoot: 3,
+    PopoverRoot: 2,
+    useSlideStrip: 0,
+    useSlideViews: 1,
+    useAgentSlide: 0,
   })
 
   canvasWidth = 700
   expect(await rendersOf(() => resized.forEach((changed) => changed()))).toEqual({
+    Editing: 1,
+    DoomCanvas: 1,
     SlideItem: 0,
     SlideNotes: 0,
-    AiraDeckPanel: 0,
     DesignPanel: 0,
+    AiraDeckPanel: 0,
     MessageResponse: 0,
+    MenuRoot: 4,
+    PopoverRoot: 2,
+    useSlideStrip: 2,
+    useSlideViews: 1,
+    useAgentSlide: 2,
   })
 }, 60_000)
 

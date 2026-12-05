@@ -1,5 +1,5 @@
 import * as doom from "@airdesign/doom"
-import { act, createElement } from "react"
+import { act, createElement, useSyncExternalStore } from "react"
 import { afterAll, beforeAll, expect, it, vi } from "vitest"
 import { useEditingNow } from "./use-editing-now"
 import { testTheme } from "@airdesign/doom/testing"
@@ -49,16 +49,30 @@ function written(fold: doom.Doom, value: string, phase?: "start"): doom.Doom {
 it("shows an agent's write as editing in the render that paints it, without a second render", async () => {
   const { createRoot } = await import("react-dom/client")
   const seen: (readonly string[])[] = []
-  function Probe({ view }: { readonly view: doom.Doom }) {
-    seen.push([...useEditingNow(view, now, () => grown.doom.rev)])
+  let shown = written(grown.doom, "A", "start")
+  const listeners = new Set<() => void>()
+  const client = {
+    view: () => shown,
+    subscribe: (changed: () => void) => {
+      listeners.add(changed)
+      return () => listeners.delete(changed)
+    },
+    caught: () => grown.doom.rev,
+  }
+  function Probe() {
+    useSyncExternalStore(client.subscribe, client.view)
+    const editing = useEditingNow(client, now)
+    seen.push([...useSyncExternalStore(editing.subscribe, editing.runs)])
     return null
   }
   const root = createRoot(window.document.createElement("div"))
-  const started = written(grown.doom, "A", "start")
-  await act(async () => root.render(createElement(Probe, { view: started })))
+  await act(async () => root.render(createElement(Probe)))
   seen.length = 0
 
-  await act(async () => root.render(createElement(Probe, { view: written(started, "B") })))
+  await act(async () => {
+    shown = written(shown, "B")
+    for (const changed of listeners) changed()
+  })
   expect(seen).toEqual([["c1"]])
 
   await act(async () => root.unmount())

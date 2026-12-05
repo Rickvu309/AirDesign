@@ -5,6 +5,7 @@ import type { EditorStart } from "@/editor/editor-start"
 import { TemplateModePill } from "@/editor/editor-chrome"
 import { PostExportNotice } from "@/editor/post-export-notice"
 import type { ExportFlow } from "@/export/export-flow"
+import { useViewWhile } from "@/lib/doom-slice"
 
 export type TemplateMode = {
   readonly access: GeneralAccess | undefined
@@ -41,10 +42,12 @@ export function useTemplateStart(deck: string | null, start: EditorStart, reques
 
 export function TemplateOverlays({ mode, exporting }: { readonly mode: TemplateMode; readonly exporting: ExportFlow }) {
   const [shown, setShown] = useState(mode.postExport)
+  const noticed = mode.access === undefined && mode.canMake && (exporting.exported || shown)
+  const view = useViewWhile(exporting.control.target.live, noticed)
   if (mode.access !== undefined)
     return <TemplateModePill access={mode.access} onClick={() => exporting.control.openDialog()} />
   if (!mode.canMake || (!exporting.exported && !shown)) return null
-  const { view, slides } = exporting.control.target
+  const { slides } = exporting.control.target
   return (
     <PostExportNotice
       view={view}
