@@ -11,9 +11,9 @@ import {
   ruleSpecimens,
   statusMarkSpecimens,
   tableSpecimens,
-  tickSpecimens,
   titledBoxSpecimens,
 } from "./judge-part-specimens.mjs"
+import { tickSpecimens } from "./judge-tick-specimens.mjs"
 import { nodeSpecimens } from "./judge-node-specimens.mjs"
 import { tileSpecimens } from "./judge-tile-specimens.mjs"
 import { axisSpecimens } from "./judge-axis-specimens.mjs"

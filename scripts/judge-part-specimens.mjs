@@ -136,52 +136,6 @@ export function tableSpecimens(kit, name) {
   })
 }
 
-export function tickSpecimens(kit) {
-  const positions = [0, 25, 50, 75, 100]
-  const percent = positions.map((at) => `${at}%`)
-  const cases = [
-    ...["default", "emphasised", "muted"].map((emphasis) => ({ emphasis, labels: percent })),
-    { hard: "Long text", labels: ["", "", "1,248,750,001.75", "", ""] },
-    { hard: "Empty text", labels: ["0%", "25%", "", "75%", "100%"] },
-    { hard: "Number text", labels: ["0", "625", "1,250", "1,875", "2,500"] },
-  ]
-  return cases.map(({ hard, emphasis = "default", labels }) => ({
-    hard,
-    props: { emphasis },
-    node: {
-      type: "frame",
-      name: "Tick scale",
-      props: {
-        box: { x: 0, y: 0, w: 580, h: 84, rotation: 0, flipH: false, flipV: false },
-        sizing: { w: "fixed", h: "fixed" },
-        layout: {
-          mode: "plot",
-          x: { kind: "linear", min: 0, max: 100 },
-          y: { kind: "linear", min: 0, max: 1 },
-          padding: { t: 0, r: 24, b: 0, l: 24 },
-        },
-      },
-      children: [
-        kit.part("value-axis", { side: "bottom", at: 0, baseline: "default", ticks: [] }),
-        ...positions.map((at, index) =>
-          kit.part(
-            "tick",
-            {
-              name: `Tick ${at}`,
-              text: labels[index],
-              side: "bottom",
-              spacing: "close",
-              mark: "long",
-              emphasis: emphasis === "emphasised" && at !== 50 ? "muted" : emphasis,
-            },
-            { plot: { x: at, y: 0 } },
-          ),
-        ),
-      ],
-    },
-  }))
-}
-
 export function lineSpecimens(kit) {
   const points = [
     [0, 0.82],

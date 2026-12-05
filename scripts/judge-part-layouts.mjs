@@ -185,6 +185,7 @@ const layouts = new Map([
   ],
   ["step-line", { ...equalColumns, ...byColumn, explicitHardCases: true, emptyTitle: "No labels" }],
   ["tag", equalColumns],
+  ["tick", { ...byColumn, explicitHardCases: true }],
   ["tick-box", { ...equalColumns, ...byColumn, explicitHardCases: true, content: { align: "center-left" } }],
   ["target-mark", { ...byColumn, ...equalColumns, explicitHardCases: true, emptyTitle: "No label" }],
   [
