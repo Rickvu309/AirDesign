@@ -572,7 +572,12 @@
     "sizing.sharedResponsibility.pad": "{part.node.inset.compact}",
     "sizing.rack.face.least": 232,
     "sizing.rack.side.narrow": 360,
-    "sizing.rack.callout.narrow": 420
+    "sizing.rack.callout.narrow": 420,
+    "sizing.containerView.poster.columnGap": 216,
+    "sizing.containerView.poster.rowGap": 78,
+    "sizing.containerView.poster.peopleGap": "{space.800}",
+    "sizing.containerView.poster.sideGap": 80,
+    "sizing.containerView.poster.wideLabel": 360
   },
   "wide": {
     "sizing.edgeNetwork.default.w": 1680,

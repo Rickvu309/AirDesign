@@ -1,0 +1,52 @@
+const inside = (name: string, type: string, technology: string, does: string) => ({
+  name,
+  layer: "Harbourline",
+  type,
+  technology,
+  does,
+})
+
+export const containerPoster = {
+  size: "poster",
+  finding: "Only the booking service writes tickets",
+  zones: [{ name: "Harbourline", icon: "" }],
+  elements: [
+    inside("Crew tablet app", "Mobile app", "Kotlin", "Scans tickets"),
+    inside("Passenger web app", "Web app", "React", "Books tickets"),
+    inside("Offer service", "Service", "Node.js", "Lists offers"),
+    inside("Boarding service", "Service", "Go", "Checks tickets"),
+    inside("Booking service", "Service", "Java", "Writes tickets"),
+    inside("Payment service", "Service", "Java", "Charges cards"),
+    inside("Scan log", "Database", "MySQL", "Holds scans"),
+    inside("Ticket store", "Database", "Oracle", "Holds tickets"),
+    inside("Payment ledger", "Database", "MySQL", "Holds charges"),
+    { name: "Crew member", layer: "", type: "Person", technology: "", does: "Staffs ferries" },
+    { name: "Passenger", layer: "", type: "Person", technology: "", does: "Travels by ferry" },
+    { name: "Card provider", layer: "", type: "Software System", technology: "", does: "Charges cards" },
+  ],
+  links: [
+    { from: "Crew member", to: "Crew tablet app", says: "Scans tickets", over: "HTTPS", protocolMeaning: "secure web" },
+    { from: "Passenger", to: "Passenger web app", says: "Books tickets", over: "HTTPS" },
+    { from: "Passenger web app", to: "Offer service", says: "Reads offers", over: "HTTPS" },
+    { from: "Passenger web app", to: "Booking service", says: "Books tickets", over: "HTTPS" },
+    {
+      from: "Crew tablet app",
+      to: "Boarding service",
+      says: "Checks tickets",
+      over: "gRPC",
+      protocolMeaning: "remote procedure calls",
+    },
+    { from: "Boarding service", to: "Booking service", says: "Reads tickets", over: "gRPC" },
+    {
+      from: "Boarding service",
+      to: "Scan log",
+      says: "Writes scans",
+      over: "SQL",
+      protocolMeaning: "database queries",
+    },
+    { from: "Booking service", to: "Ticket store", says: "Writes tickets", over: "SQL" },
+    { from: "Booking service", to: "Payment service", says: "Charges cards", over: "gRPC" },
+    { from: "Payment service", to: "Payment ledger", says: "Writes charges", over: "SQL" },
+    { from: "Payment service", to: "Card provider", says: "Charges cards", over: "HTTPS" },
+  ],
+}
