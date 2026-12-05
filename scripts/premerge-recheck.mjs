@@ -32,7 +32,10 @@ const testedBase = ({ gh, git, repository, head, main }) => {
 }
 
 const commitsBetween = (git, from, to) =>
-  succeeds(git(["log", "--format=%x01%H%x00%s", "--name-only", `${from}..${to}`]), `could not list ${from}..${to}`)
+  succeeds(
+    git(["log", "--format=%x01%H%x00%s", "--name-only", "--no-renames", `${from}..${to}`]),
+    `could not list ${from}..${to}`,
+  )
     .split("\u0001")
     .filter((block) => block.trim() !== "")
     .map((block) => {

@@ -39,7 +39,7 @@ const snapshotLines = ({ repository, run, git, gh, files }) => {
       "main has not moved since this run started. A rerun would test the same snapshot: fix the test or the code.",
     ]
   const changed = new Set(
-    git(["diff", "--name-only", then, "origin/main"])
+    git(["diff", "--name-only", "--no-renames", then, "origin/main"])
       .stdout.split("\n")
       .filter((line) => line !== ""),
   )
