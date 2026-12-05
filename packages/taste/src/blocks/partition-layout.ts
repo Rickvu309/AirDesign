@@ -1,7 +1,5 @@
-import { drawBlock, type LayoutFrame, type Place } from "../block-tree.js"
+import { drawBlock, type LayoutFrame, type Place, columnFrame, gridFrame, noPadding, rowFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
-
-const flat = { t: 0, r: 0, b: 0, l: 0 }
 const rect = (h: number) => ({ x: 0, y: 0, w: 0, h, rotation: 0, flipH: false, flipV: false })
 const flow = { w: "fill", h: "hug" } as const
 const band = (h: number): Place => ({ box: rect(h), sizing: { w: "fill", h: "fixed" } })
@@ -90,7 +88,12 @@ function shard({ name, key, icon, rows, load }: Shard, right: number, kit: Kit) 
             props: {
               ...child.props,
               sizing: flow,
-              layout: { mode: "column" as const, gap: 0, padding: { ...flat, r: right }, align: "top-left" as const },
+              layout: {
+                mode: "column" as const,
+                gap: 0,
+                padding: { ...noPadding, r: right },
+                align: "top-left" as const,
+              },
             },
           }
         : child,
@@ -144,27 +147,17 @@ export function partitionLayout(
   const inset = kit.number("{space.100}")
   const endpointRoom = cellW / 2 - 2 * inset
 
-  const keySpace: LayoutFrame = {
-    type: "frame",
-    name: "Key space",
-    props: {
-      sizing: flow,
-      layout: {
-        mode: "grid",
-        columns: [{ fr: 1 }],
-        rows: [{ px: cellH }, { px: bandH }, "hug"],
-        gap: 0,
-        padding: flat,
-      },
-    },
-    children: [
+  const keySpace: LayoutFrame = gridFrame(
+    "Key space",
+    { sizing: flow, columns: [{ fr: 1 }], rows: [{ px: cellH }, { px: bandH }, "hug"] },
+    [
       {
         type: "frame",
         name: "Bucket strip",
         props: {
           ...band(cellH),
           cell: { row: 0, col: 0 },
-          layout: { mode: "row", gap: divider, padding: flat, align: "center-center" },
+          layout: { mode: "row", gap: divider, padding: noPadding, align: "center-center" },
         },
         children: axis.map(({ label, key, load }) =>
           kit.part(
@@ -172,7 +165,7 @@ export function partitionLayout(
             { name: `Range: ${key}`, treatment: "card", emphasis: load === "" ? "default" : "emphasised" },
             {
               ...band(cellH),
-              layout: { mode: "column", gap: 0, padding: { ...flat, l: inset, r: inset }, align: "center-center" },
+              layout: { mode: "column", gap: 0, padding: { ...noPadding, l: inset, r: inset }, align: "center-center" },
               children: [
                 kit.part(
                   "label",
@@ -196,7 +189,7 @@ export function partitionLayout(
         props: {
           ...band(captionH),
           cell: { row: 1, col: 0 },
-          layout: { mode: "row", gap: 0, padding: flat, align: "top-left" },
+          layout: { mode: "row", gap: 0, padding: noPadding, align: "top-left" },
         },
         children: [
           kit.part(
@@ -222,16 +215,11 @@ export function partitionLayout(
           ),
         ],
       },
-      {
-        type: "frame",
-        name: "Shards",
-        props: {
-          sizing: flow,
-          cell: { row: 2, col: 0 },
-          layout: { mode: "row", gap, padding: flat, align: "top-center" },
-        },
-        children: groups.map((group) => shard(group, right, kit)),
-      },
+      rowFrame(
+        "Shards",
+        { sizing: flow, cell: { row: 2, col: 0 }, gap, align: "top-center" },
+        groups.map((group) => shard(group, right, kit)),
+      ),
       ...axis.map((cell, index) => {
         const peers = axis.filter(({ group }) => group === cell.group)
         const port = (peers.indexOf(cell) + 1) / (peers.length + 1)
@@ -247,45 +235,36 @@ export function partitionLayout(
         })
       }),
     ],
-  }
-  return {
-    type: "frame",
-    name: "Data partitioning",
-    props: {
+  )
+  return columnFrame(
+    "Data partitioning",
+    {
       box: { ...rect(0), w: "{layout.region.body.w}", h: "{layout.region.body.h}" },
       sizing: { w: "fixed", h: "fixed" },
-      layout: {
-        mode: "column",
-        gap: "{gap.related}",
-        align: "center-center",
-        padding: { ...flat, l: side, r: side },
-      },
+      gap: "{gap.related}",
+      align: "center-center",
+      padding: { ...noPadding, l: side, r: side },
     },
-    children: [
-      {
-        type: "frame",
-        name: "Heading",
-        props: { sizing: flow, layout: { mode: "column", gap: 0, padding: flat, align: "top-center" } },
-        children: [
-          ...(title === ""
-            ? []
-            : [kit.part("label", { name: "Finding", text: title, size: "heading", align: "center" }, band(titleH))]),
-          ...(scope === ""
-            ? []
-            : [
-                kit.part(
-                  "label",
-                  { name: "Scope", text: scope, size: "caption", align: "center", emphasis: "muted" },
-                  band(captionH),
-                ),
-              ]),
-          kit.part(
-            "label",
-            { name: "Partition key and strategy", text: keyWords, size: "caption", align: "center" },
-            band(Math.max(captionH, kit.labelSize(keyWords, "caption", width).h)),
-          ),
-        ],
-      },
+    [
+      columnFrame("Heading", { sizing: flow, align: "top-center" }, [
+        ...(title === ""
+          ? []
+          : [kit.part("label", { name: "Finding", text: title, size: "heading", align: "center" }, band(titleH))]),
+        ...(scope === ""
+          ? []
+          : [
+              kit.part(
+                "label",
+                { name: "Scope", text: scope, size: "caption", align: "center", emphasis: "muted" },
+                band(captionH),
+              ),
+            ]),
+        kit.part(
+          "label",
+          { name: "Partition key and strategy", text: keyWords, size: "caption", align: "center" },
+          band(Math.max(captionH, kit.labelSize(keyWords, "caption", width).h)),
+        ),
+      ]),
       keySpace,
       kit.part(
         "legend",
@@ -301,5 +280,5 @@ export function partitionLayout(
         band(captionH),
       ),
     ],
-  }
+  )
 }

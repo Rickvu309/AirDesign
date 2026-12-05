@@ -1,5 +1,5 @@
 import { counts, filled, items, type Item } from "../block-props.js"
-import type { Child, LayoutFrame } from "../block-tree.js"
+import { type Child, type LayoutFrame, columnFrame, originBox } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
 import { flat, networkRules } from "./network.js"
@@ -402,28 +402,16 @@ export const useCase = defineBlock({
     const guide = "**Key** · Subject rectangle · Actor figure · Goal ellipse · Solid association"
     const dashed = "Open dashed arrow  ·  «include» required  ·  «extend» optional"
     const conditions = hasCondition ? "\nFolded note with dashed stem marks an extension condition" : ""
-    return {
-      type: "frame",
-      name: "Use-case diagram",
-      props: {
-        box: {
-          x: 0,
-          y: 0,
-          w: "{layout.region.body.w}",
-          h: minimumHeight(rows, hasCondition),
-          rotation: 0,
-          flipH: false,
-          flipV: false,
-        },
+    return columnFrame(
+      "Use-case diagram",
+      {
+        box: originBox("{layout.region.body.w}", minimumHeight(rows, hasCondition)),
         sizing: { w: "fixed", h: "hug" },
-        layout: {
-          mode: "column",
-          gap: kit.number(rows === slide.shortRows ? "{sizing.useCase.blockCompactGap}" : "{sizing.useCase.blockGap}"),
-          padding: flat,
-          align: "top-center",
-        },
+        gap: kit.number(rows === slide.shortRows ? "{sizing.useCase.blockCompactGap}" : "{sizing.useCase.blockGap}"),
+        padding: flat,
+        align: "top-center",
       },
-      children: [
+      [
         kit.part(
           "header",
           { name: "Heading", text: heading.trim(), size: rows === slide.shortRows ? "smaller" : "small" },
@@ -436,6 +424,6 @@ export const useCase = defineBlock({
           { sizing: { w: "fixed", h: "hug" }, box: box(0, 0, width, 0) },
         ),
       ],
-    }
+    )
   },
 })

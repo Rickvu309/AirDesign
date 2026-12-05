@@ -1,4 +1,4 @@
-import type { Child, LayoutFrame, Place } from "../block-tree.js"
+import { type Child, type LayoutFrame, type Place, columnFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { eventOf } from "../bpmn-kinds.js"
 import { processProps, readProcess, type Process, type ProcessStep } from "./bpmn-collaboration.js"
@@ -298,20 +298,16 @@ export const bpmnProcess = defineBlock({
       props: { ...at(0, 0, width, height), layout: { mode: "none" } },
       children: [...poolLayers, ...messages],
     }
-    return {
-      type: "frame",
-      name: "BPMN process",
-      props: {
+    return columnFrame(
+      "BPMN process",
+      {
         box: { ...box(0, 0, width, 0), w: width === fullWidth ? widest : width, h: least.h },
         sizing: hug,
-        layout: {
-          mode: "column",
-          gap: kit.number(compact ? "{sizing.bpmnProcess.compact.blockGap}" : "{sizing.bpmnProcess.blockGap}"),
-          padding: flat,
-          align: "top-center",
-        },
+        gap: kit.number(compact ? "{sizing.bpmnProcess.compact.blockGap}" : "{sizing.bpmnProcess.blockGap}"),
+        padding: flat,
+        align: "top-center",
       },
-      children: [
+      [
         kit.part(
           "header",
           { name: "Heading", text: input.heading.trim(), size: "smaller" },
@@ -320,6 +316,6 @@ export const bpmnProcess = defineBlock({
         diagram,
         notationKey(kit, process, width),
       ],
-    }
+    )
   },
 })

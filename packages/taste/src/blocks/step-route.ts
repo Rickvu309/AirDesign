@@ -1,5 +1,5 @@
 import { BlockPropertyError, keysOf } from "../block-props.js"
-import type { Child, LayoutFrame } from "../block-tree.js"
+import { type Child, type LayoutFrame, columnFrame, gridFrame, rowFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { stepZoneLayout } from "./step-zone-layout.js"
 import { keysFor, type Zone, type ZoneLink, type ZonePart, type ZoneStep } from "./zone-layout.js"
@@ -11,8 +11,6 @@ type System = {
   readonly links: readonly ZoneLink[]
 }
 type Step = ZoneStep & { readonly label?: string }
-
-const flat = { t: 0, r: 0, b: 0, l: 0 }
 const box = (w: number, h: number, x = 0, y = 0) => ({ x, y, w, h, rotation: 0, flipH: false, flipV: false })
 const fixed = { w: "fixed", h: "fixed" } as const
 const linkKey = (from: string, to: string) => JSON.stringify([from, to])
@@ -59,16 +57,11 @@ function badges(kit: Kit, numbers: readonly number[], width: number, x = 0, y = 
   const across = Math.max(1, Math.min(numbers.length, Math.floor((width + gap) / (side + gap))))
   const rows = Math.ceil(numbers.length / across)
   const h = rows * side + (rows - 1) * gap
-  return {
-    type: "frame",
-    name: `Route marks ${String(numbers[0])}`,
-    props: {
-      box: box(width, h, x, y),
-      sizing: fixed,
-      layout: { mode: "row", wrap: true, gap, padding: flat, align: "top-center" },
-    },
-    children: numbers.map((number) => badge(kit, number)),
-  }
+  return rowFrame(
+    `Route marks ${String(numbers[0])}`,
+    { box: box(width, h, x, y), sizing: fixed, wrap: true, gap, align: "top-center" },
+    numbers.map((number) => badge(kit, number)),
+  )
 }
 
 function routeKey(kit: Kit, boundary: string, background: boolean, local: boolean) {
@@ -159,24 +152,20 @@ export function stepRoute(
   const word = (name: string, text: string) => kit.part("label", { name, text, size: "caption" })
   const compact = steps.length >= kit.number("{sizing.stepRoute.compactSteps}")
   const columnCount = kit.number(compact ? "{sizing.stepRoute.compactColumns}" : "{sizing.stepRoute.columns}")
-  const grid = (name: string, columns: number, children: readonly Child[]): LayoutFrame => ({
-    type: "frame",
-    name,
-    props: {
-      sizing: { w: "fill", h: "hug" },
-      layout: {
-        mode: "grid",
+  const grid = (name: string, columns: number, children: readonly Child[]): LayoutFrame =>
+    gridFrame(
+      name,
+      {
+        sizing: { w: "fill", h: "hug" },
         columns: Array.from({ length: columns }, () => ({ fr: 1 })),
         rows: Array.from({ length: Math.ceil(children.length / columns) }, () => "hug"),
         gap: compact ? "{space.100}" : "{space.150}",
-        padding: flat,
       },
-    },
-    children: children.map((child, at) => ({
-      ...child,
-      props: { ...child.props, cell: { col: at % columns, row: Math.floor(at / columns) } },
-    })),
-  })
+      children.map((child, at) => ({
+        ...child,
+        props: { ...child.props, cell: { col: at % columns, row: Math.floor(at / columns) } },
+      })),
+    )
   const stepKeys = keysOf(steps.map(({ from, to, does, label }) => JSON.stringify([from, to, does, label])))
   const stepWords = steps.map(({ does, label }, at) => {
     const name = `Step ${String(at + 1)}`
@@ -185,20 +174,15 @@ export function stepRoute(
   })
   const keyWords = tokenKey.map((text, at) => word(`Credential ${String(at + 1)}`, text))
   const readingWidth = Math.max(width, kit.number("{sizing.stepRoute.readingWidth}"))
-  const display: LayoutFrame = {
-    type: "frame",
-    name: "Scenario",
-    props: {
+  const display: LayoutFrame = columnFrame(
+    "Scenario",
+    {
       box: box(readingWidth, 0),
       sizing: { w: "fixed", h: "hug" },
-      layout: {
-        mode: "column",
-        gap: compact ? "{space.025}" : "{space.050}",
-        padding: flat,
-        align: "top-center",
-      },
+      gap: compact ? "{space.025}" : "{space.050}",
+      align: "top-center",
     },
-    children: [
+    [
       kit.part("header", { name: "Finding", text: title, size: "smaller" }),
       word("Scope", caption),
       { ...child, children: [...child.children, ...marks] },
@@ -208,15 +192,14 @@ export function stepRoute(
         : [grid("Token key", Math.min(keyWords.length, kit.number("{sizing.stepRoute.columns}")), keyWords)]),
       routeKey(kit, boundary, numbers.size < links.length, local.size > 0),
     ],
-  }
-  return {
-    type: "frame",
-    name: "Numbered topology",
-    props: {
+  )
+  return columnFrame(
+    "Numbered topology",
+    {
       box: { ...box(0, 0), w: "{layout.region.body.w}", h: "{layout.region.body.h}" },
       sizing: { ...fixed, minW: readingWidth },
-      layout: { mode: "column", gap: 0, padding: flat, align: "center-center" },
+      align: "center-center",
     },
-    children: [display],
-  }
+    [display],
+  )
 }

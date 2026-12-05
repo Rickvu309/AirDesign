@@ -1,6 +1,6 @@
 import { textFromMarkdown } from "@airdesign/doom"
 import { counts } from "../block-props.js"
-import { drawBlock, type Child, type LayoutFrame, type Place, type TemplateNode } from "../block-tree.js"
+import { drawBlock, type Child, type LayoutFrame, type Place, type TemplateNode, noPadding } from "../block-tree.js"
 import { joinLastWords } from "../last-words.js"
 import type { Kit } from "../parts/define-part.js"
 import { posterRouter, type Rect } from "./poster-routes.js"
@@ -31,7 +31,6 @@ const routeLimit = counts({ attempts: 3 })
 const black = "{color.zonePoster.badge}"
 const white = "{color.zonePoster.badgeText}"
 const fixed = { w: "fixed", h: "fixed" } as const
-const padding = { t: 0, r: 0, b: 0, l: 0 }
 const none = { mode: "none" } as const
 
 type KeyFor = (name: string) => string
@@ -65,7 +64,7 @@ function text(
       geometry: { kind: "rect" },
       text: {
         ...value,
-        padding,
+        padding: noPadding,
         resize: "fixed",
         alignV: "center",
         spans: spans.map((span) => ({ ...span, size: "{size.24}", color })),

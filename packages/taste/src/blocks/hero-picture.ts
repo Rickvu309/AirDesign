@@ -1,5 +1,6 @@
 import { choice, filled, picture, text } from "../block-props.js"
 import { defineBlock } from "./define-block.js"
+import { originBox } from "../block-tree.js"
 
 export const heroPicture = defineBlock({
   name: "hero-picture",
@@ -22,7 +23,7 @@ export const heroPicture = defineBlock({
       "picture-mask",
       { name: "Hero", picture, treatment: "backdrop" },
       {
-        box: { x: 0, y: 0, w: "{layout.slide.w}", h: "{layout.slide.h}", rotation: 0, flipH: false, flipV: false },
+        box: originBox("{layout.slide.w}", "{layout.slide.h}"),
         sizing: { w: "fixed", h: "fixed" },
         layout: {
           mode: "column",
@@ -40,7 +41,7 @@ export const heroPicture = defineBlock({
             "card",
             { name: "Band" },
             {
-              box: { x: 0, y: 0, w: "{layout.region.hero.w}", h: 0, rotation: 0, flipH: false, flipV: false },
+              box: originBox("{layout.region.hero.w}", 0),
               sizing: { w: "fixed", h: "hug" },
               layout: {
                 mode: "column",

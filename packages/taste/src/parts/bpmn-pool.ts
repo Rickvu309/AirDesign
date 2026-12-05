@@ -1,6 +1,7 @@
 import { emphasis, emphases, text } from "../block-props.js"
 import { definePart } from "./define-part.js"
 import { textLayer } from "./text-layer.js"
+import { noPadding, originBox } from "../block-tree.js"
 
 export const bpmnPool = definePart({
   name: "bpmn-pool",
@@ -26,14 +27,14 @@ export const bpmnPool = definePart({
       props: {
         strokes: paint,
         stroke: { weight, align: "inside", dash: "solid" },
-        layout: { mode: "column", gap: 0, padding: { t: 0, r: 0, b: 0, l: 0 }, align: "top-left" },
+        layout: { mode: "column", gap: 0, padding: noPadding, align: "top-left" },
       },
       children: [
         {
           ...label,
           props: {
             ...label.props,
-            box: { x: 0, y: 0, w: band, h: 0, rotation: 0, flipH: false, flipV: false },
+            box: originBox(band, 0),
             sizing: { w: "fixed", h: "fill" },
             fills: [{ kind: "solid", color: { var: "background2" } }],
             strokes: paint,

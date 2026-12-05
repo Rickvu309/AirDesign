@@ -1,5 +1,5 @@
 import { filled, items, text, counts } from "../block-props.js"
-import type { LayoutFrame } from "../block-tree.js"
+import { type LayoutFrame, gridFrame, originBox, rowFrame } from "../block-tree.js"
 import { equationTerms } from "../parts/equation.js"
 import { defineBlock } from "./define-block.js"
 import { flat, networkRules } from "./network.js"
@@ -80,39 +80,24 @@ export const formulaBreakdown = defineBlock({
     const basis = equationUnits.trim()
     if (basis !== "" && !filled("").accepts(basis)) refuse("equationUnits", "state the required units on one line")
     const columns = symbols.length <= limits.twoColumns ? 2 : limits.wideColumns
-    const rows = Array.from({ length: Math.ceil(symbols.length / columns) }, (_, row): LayoutFrame => ({
-      type: "frame",
-      name: `Definition row ${String(row + 1)}`,
-      props: {
-        sizing: hug,
-        layout: {
-          mode: "grid",
+    const rows = Array.from({ length: Math.ceil(symbols.length / columns) }, (_, row): LayoutFrame =>
+      gridFrame(
+        `Definition row ${String(row + 1)}`,
+        {
+          sizing: hug,
           columns: Array.from({ length: columns }, () => ({ fr: 1 })),
           rows: ["hug"],
           gap: "{gap.group}",
           padding: flat,
         },
-      },
-      children: symbols.slice(row * columns, (row + 1) * columns).map((symbol): LayoutFrame => {
-        const definition = bySymbol.get(symbol)
-        return {
-          type: "frame",
-          name: `Definition: ${symbol}`,
-          props: { sizing: hug, layout: { mode: "row", gap: "{gap.related}", padding: flat, align: "top-left" } },
-          children: [
+        symbols.slice(row * columns, (row + 1) * columns).map((symbol): LayoutFrame => {
+          const definition = bySymbol.get(symbol)
+          return rowFrame(`Definition: ${symbol}`, { sizing: hug, gap: "{gap.related}", padding: flat }, [
             kit.part(
               "header",
               { name: "Symbol", text: `*${symbol}*`, size: "smaller" },
               {
-                box: {
-                  x: 0,
-                  y: 0,
-                  w: "{sizing.formulaBreakdown.symbol}",
-                  h: 0,
-                  rotation: 0,
-                  flipH: false,
-                  flipV: false,
-                },
+                box: originBox("{sizing.formulaBreakdown.symbol}", 0),
                 sizing: { w: "fixed", h: "hug" },
               },
             ),
@@ -134,23 +119,15 @@ export const formulaBreakdown = defineBlock({
                 }),
               ],
             },
-          ],
-        }
-      }),
-    }))
+          ])
+        }),
+      ),
+    )
     return {
       type: "frame",
       name: "Formula breakdown",
       props: {
-        box: {
-          x: 0,
-          y: 0,
-          w: "{layout.region.formulaBreakdown.w}",
-          h: "{layout.region.formulaBreakdown.h}",
-          rotation: 0,
-          flipH: false,
-          flipV: false,
-        },
+        box: originBox("{layout.region.formulaBreakdown.w}", "{layout.region.formulaBreakdown.h}"),
         sizing: { w: "fixed", h: "hug" },
         layout: { ...column, gap: "{gap.group}" },
       },

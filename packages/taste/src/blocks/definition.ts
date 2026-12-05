@@ -1,5 +1,6 @@
 import { BlockPropertyError, filled, text, counts } from "../block-props.js"
 import { defineBlock } from "./define-block.js"
+import { columnFrame, originBox } from "../block-tree.js"
 
 const rules = counts({ words: 42 })
 const sentence = /^["'“‘«]?\p{Lu}[\s\S]*[.!]["'”’»]?$/u
@@ -39,20 +40,15 @@ export const definition = defineBlock({
         "meaning",
         "definition: cut the meaning to about forty words: what kind of thing it is and what sets it apart. Move examples to the speaker notes or the next slide.",
       )
-    return {
-      type: "frame",
-      name: "Definition",
-      props: {
-        box: { x: 0, y: 0, w: "{layout.region.reading.w}", h: 0, rotation: 0, flipH: false, flipV: false },
-        sizing: { w: "fixed", h: "hug" },
-        layout: { mode: "column", gap: "{space.200}", padding: { t: 0, r: 0, b: 0, l: 0 }, align: "top-left" },
-      },
-      children: [
+    return columnFrame(
+      "Definition",
+      { box: originBox("{layout.region.reading.w}", 0), sizing: { w: "fixed", h: "hug" }, gap: "{space.200}" },
+      [
         kit.part("definition", { name: "Defined", term, spelled, meaning: said, source }),
         ...(source.trim() === ""
           ? [kit.part("label", { name: "Working", text: "Our working definition", size: "caption", emphasis: "muted" })]
           : []),
       ],
-    }
+    )
   },
 })

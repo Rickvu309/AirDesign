@@ -9,15 +9,13 @@ import {
   keysOf,
   counts,
 } from "../block-props.js"
-import type { Child, LayoutFrame } from "../block-tree.js"
+import { type Child, type LayoutFrame, columnFrame, originBox, rowFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
 
 const rules = counts({ rows: 5, points: 7, actions: 3 })
 
 type Pair = Item<"problem" | "solution">
-
-const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const gutters = { arrow: "{space.1600}", none: "{gap.section}" } as const
 const connectors = ["arrow", "none"] as const
 
@@ -81,15 +79,8 @@ function pointOf(
   )
 }
 
-const rowFrame = (name: string, gap: `{${string}}`, children: readonly Child[]): LayoutFrame => ({
-  type: "frame",
-  name,
-  props: {
-    sizing: { w: "fill", h: "hug" },
-    layout: { mode: "row", gap, padding: flat, align: "top-left" },
-  },
-  children,
-})
+const pairRow = (name: string, gap: `{${string}}`, children: readonly Child[]): LayoutFrame =>
+  rowFrame(name, { sizing: { w: "fill", h: "hug" }, gap }, children)
 
 export const problemAndSolution = defineBlock({
   name: "problem-and-solution",
@@ -128,16 +119,11 @@ export const problemAndSolution = defineBlock({
     const rows = checkPairs(pairs)
     const gutter = gutters[connector]
     const keys = keysOf(pairs.map(({ problem }) => problem))
-    return {
-      type: "frame",
-      name: "Problem and solution",
-      props: {
-        box: { x: 0, y: 0, w: "{layout.region.body.w}", h: 0, rotation: 0, flipH: false, flipV: false },
-        sizing: { w: "fixed", h: "hug" },
-        layout: { mode: "column", gap: "{gap.group}", padding: flat, align: "top-left" },
-      },
-      children: [
-        rowFrame("Headings", gutter, [
+    return columnFrame(
+      "Problem and solution",
+      { box: originBox("{layout.region.body.w}", 0), sizing: { w: "fixed", h: "hug" }, gap: "{gap.group}" },
+      [
+        pairRow("Headings", gutter, [
           kit.part("header", { name: "Problem heading", text: problem }),
           kit.part("header", { name: "Solution heading", text: solution }),
         ]),
@@ -145,13 +131,13 @@ export const problemAndSolution = defineBlock({
           const key = keys[at]!
           const from = `Problem: ${key}`
           const to = `Solution: ${key}`
-          return rowFrame(`Pair: ${key}`, gutter, [
+          return pairRow(`Pair: ${key}`, gutter, [
             pointOf(kit, from, row.problem, "default", marker),
             pointOf(kit, to, row.solution, "emphasised", marker),
             ...(connector === "arrow" ? [kit.part("arrow", { name: `Arrow: ${key}`, from, to })] : []),
           ])
         }),
       ],
-    }
+    )
   },
 })
