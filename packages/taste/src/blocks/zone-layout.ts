@@ -1,9 +1,7 @@
 import type { Geometry } from "@airdesign/doom"
 import { type Item, keysOf } from "../block-props.js"
 import { type Child, drawBlock, type LayoutFrame, type Place } from "../block-tree.js"
-import { arrow } from "../parts/arrow.js"
 import type { Kit } from "../parts/define-part.js"
-import { lineLayer } from "../parts/line-layer.js"
 
 export type ZonePart = Item<"name" | "layer" | "type" | "technology" | "does", "icon">
 export type ZoneLink = Item<"from" | "to" | "over", "says">
@@ -352,13 +350,6 @@ function gutterLanes(
   return { channels, top: rows === 0 ? 0 : step * (rows + 1) }
 }
 
-function laneArrow(props: Omit<Parameters<typeof lineLayer>[0], "emphasis">, channels: readonly Channel[]): Child {
-  const shape = lineLayer({ ...props, emphasis: "default" }, arrow.settings)
-  const geometry = shape.props?.geometry
-  if (typeof geometry !== "object" || geometry.kind !== "line") throw new Error("A zone link needs line geometry")
-  return drawBlock({ ...shape, props: { ...shape.props, geometry: { ...geometry, channels } } })
-}
-
 export function zoneLayout(
   {
     parts,
@@ -409,14 +400,13 @@ export function zoneLayout(
     const name = `${keyFor(from)} to ${keyFor(to)}`
     const [start, end] = ranks[index]!
     const direction = start < end ? "right" : "left"
-    const props = { name, from: keyFor(from), to: keyFor(to), label: over.trim(), direction } satisfies Omit<
-      Parameters<typeof lineLayer>[0],
-      "emphasis"
-    >
+    const arrow = kit.part("arrow", { name, from: keyFor(from), to: keyFor(to), label: over.trim(), direction })
     const channels = routed?.channels[index]
-    if (channels === undefined) return kit.part("arrow", props)
+    if (channels === undefined) return arrow
+    const geometry = arrow.props?.geometry
+    if (typeof geometry !== "object" || geometry.kind !== "line") throw new Error("A zone link needs line geometry")
     lanes.set(name, channels)
-    return laneArrow(props, channels)
+    return drawBlock({ type: arrow.type, name, props: { ...arrow.props, geometry: { ...geometry, channels } } })
   })
   return {
     child: {
