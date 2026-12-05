@@ -83,7 +83,14 @@ export const heatCell = definePart({
       return { type: "shape", name, props: { geometry: { kind: "rect" }, sizing: { w: "fill", h: "fill" }, ...paint } }
     const words = textLayer(
       { name, text: written, emphasis: ramp === undefined ? "muted" : "default", align: "center" },
-      { style: styles[size], alignV: "center", fill: true, figures: "tabular", ...(strong ? { color: onStrong } : {}) },
+      {
+        style: styles[size],
+        alignV: "center",
+        fill: true,
+        figures: "tabular",
+        bold: emphasis === "emphasised",
+        ...(strong ? { color: onStrong } : {}),
+      },
     )
     const said = words.props?.text
     return {

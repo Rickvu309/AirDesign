@@ -28,6 +28,7 @@ export function heatReading(
           treatment: "heat",
           align: "center",
           figures: "tabular",
+          weight: emphasis === "emphasised" ? "bold" : "regular",
           emphasis: fill === "missing" ? "muted" : "default",
           on: fill !== "missing" && isStrong(fill) ? "accent" : "page",
         },

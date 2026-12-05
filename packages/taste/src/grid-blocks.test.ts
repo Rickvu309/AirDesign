@@ -61,6 +61,10 @@ describe("scenario, classification and teaching grids", () => {
     expect(rule.box.x).toBe(predicted.box.x)
     expect(rule.box.w).toBe(predicted.box.w)
     expect(layers.find(({ name }) => name === "Count: Billing / Shipping")?.chars).toBe("0")
+    const focused = layers.filter(({ name, stroke }) => name === "Fill" && stroke !== undefined)
+    expect(focused.map(({ parent }) => layers.find(({ id }) => id === parent)?.name)).toEqual([
+      "Heat: Count: Shipping / Returns",
+    ])
     expect(() =>
       block(
         "confusion-matrix",

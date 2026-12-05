@@ -1,35 +1,64 @@
 {
   "block": "confusion-matrix",
-  "definition": "sha256:2b210571c0e2191c4a80da0b0f00fd57bd9a5041aca2b448c4897b26e821b530",
+  "definition": "sha256:91eaf3655a9fd76d8c614feb46454f9ae0f275c67a83a4e356914c48f3bf9627",
   "checklist": "sha256:77a9b85923c7754839c00d9517fac506415c80200d6ff051fd8a35c3aae40230",
   "judge": {
     "vendor": "google",
     "model": "gemini-4-neon-xhigh"
   },
-  "date": "2026-12-03",
-  "images": {
-    "clinical": "sha256:517799e479506805e2b35cba437b378388b6e2bafe3a8d88c2afdbf7da440d08",
-    "midnight": "sha256:07632a6e901a09832597ccff1aa80250c12583300b8c68541f75a493899f0d52",
-    "technical": "sha256:a705e529552300f8c7ad3e87036492464bb050233fffdccead0440a163cd3272"
-  },
-  "answers": {
-    "clinical": {
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No category labels beside horizontal bars: the exhibit is a 3x3 shaded confusion matrix placing left-aligned Actual class rows (Billing, Returns, Shipping) next to nine square count tiles and a four-bin Count legend."
-      }
-    },
-    "midnight": {
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars: on the dark navy backdrop, Actual-versus-Predicted support ticket outcomes form a square classification grid with periwinkle diagonal tiles (780, 720, 650) and dark slate off-diagonal tiles."
-      }
-    },
-    "technical": {
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bar-side category labels: the cool-tinted slide renders a 3x3 ticket-classification table of 2,400 held-out cases, pairing left-aligned row names with bordered steel-blue matrix cells rather than horizontal bars."
-      }
+  "date": "2026-12-05",
+  "images": {},
+  "answers": {},
+  "history": [
+    {
+      "definition": "sha256:2b210571c0e2191c4a80da0b0f00fd57bd9a5041aca2b448c4897b26e821b530",
+      "checklist": "sha256:77a9b85923c7754839c00d9517fac506415c80200d6ff051fd8a35c3aae40230",
+      "images": {
+        "clinical": "sha256:517799e479506805e2b35cba437b378388b6e2bafe3a8d88c2afdbf7da440d08",
+        "midnight": "sha256:07632a6e901a09832597ccff1aa80250c12583300b8c68541f75a493899f0d52",
+        "technical": "sha256:a705e529552300f8c7ad3e87036492464bb050233fffdccead0440a163cd3272"
+      },
+      "date": "2026-12-05",
+      "answers": {
+        "clinical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category labels beside horizontal bars: the exhibit is a 3x3 shaded confusion matrix placing left-aligned Actual class rows (Billing, Returns, Shipping) next to nine square count tiles and a four-bin Count legend."
+          }
+        },
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: on the dark navy backdrop, Actual-versus-Predicted support ticket outcomes form a square classification grid with periwinkle diagonal tiles (780, 720, 650) and dark slate off-diagonal tiles."
+          }
+        },
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bar-side category labels: the cool-tinted slide renders a 3x3 ticket-classification table of 2,400 held-out cases, pairing left-aligned row names with bordered steel-blue matrix cells rather than horizontal bars."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["heat-cell polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["heat-cell polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["heat-cell polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        }
+      ]
     }
-  }
+  ]
 }

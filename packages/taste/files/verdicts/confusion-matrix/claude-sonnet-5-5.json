@@ -1,298 +1,14 @@
 {
   "block": "confusion-matrix",
-  "definition": "sha256:2b210571c0e2191c4a80da0b0f00fd57bd9a5041aca2b448c4897b26e821b530",
+  "definition": "sha256:91eaf3655a9fd76d8c614feb46454f9ae0f275c67a83a4e356914c48f3bf9627",
   "checklist": "sha256:77a9b85923c7754839c00d9517fac506415c80200d6ff051fd8a35c3aae40230",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-03",
-  "images": {
-    "clinical": "sha256:517799e479506805e2b35cba437b378388b6e2bafe3a8d88c2afdbf7da440d08",
-    "consulting": "sha256:082943de5a7da59ebec69ab4de5977523778344e40f6cf5be35babcfb7cd4007",
-    "editorial": "sha256:03867926c8ec8bc8a03bbbe5c219b0c8e3f4b1b4e3f574595f41179ec65d80e3",
-    "midnight": "sha256:07632a6e901a09832597ccff1aa80250c12583300b8c68541f75a493899f0d52",
-    "neutral": "sha256:fe323c7f30ee2a1b7176bc0046567010b34fd192c99d4a745fb4a4bd605b2342",
-    "technical": "sha256:a705e529552300f8c7ad3e87036492464bb050233fffdccead0440a163cd3272"
-  },
-  "answers": {
-    "clinical": {
-      "confusion-matrix-axes": {
-        "answer": "yes",
-        "evidence": "Rows are headed 'Actual class' and columns are headed 'Predicted class', each on its own axis."
-      },
-      "confusion-matrix-matched-order": {
-        "answer": "yes",
-        "evidence": "Billing, Returns, Shipping appear in the same order on both axes, so the correct counts 780/720/650 form the main diagonal."
-      },
-      "confusion-matrix-counts": {
-        "answer": "yes",
-        "evidence": "All nine cells print counts including the real zero (Billing predicted Shipping = 0); each row sums to 800 and the total is 2,400."
-      },
-      "confusion-matrix-scope": {
-        "answer": "yes",
-        "evidence": "Subtitle 'US support test set · 2,400 held-out tickets, 2025' names the evaluation split."
-      },
-      "confusion-matrix-single-scale": {
-        "answer": "yes",
-        "evidence": "One 'Count' key with four bands (0-199 to 600-780) colours the whole matrix; e.g. 12, 20, 68 and 141 share the same pale blue."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Class names Billing/Returns/Shipping on both axes and 'Count' key title are clear."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "'Actual class', 'Predicted class' and 'Count' match the title's 'misread' and subtitle's 'tickets'."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark class labels on white."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "White counts on dark blue cells (about 6:1) and dark counts on pale blue cells."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black title and slate subtitle on white."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "3x3 blue matrix with Billing/Returns/Shipping row labels beside cells (780, 20, 0...); cells, not horizontal bars."
-      }
-    },
-    "consulting": {
-      "confusion-matrix-axes": {
-        "answer": "yes",
-        "evidence": "'Actual class' rows and 'Predicted class' columns each labelled."
-      },
-      "confusion-matrix-matched-order": {
-        "answer": "yes",
-        "evidence": "Same Billing, Returns, Shipping order on both axes; diagonal 780/720/650."
-      },
-      "confusion-matrix-counts": {
-        "answer": "yes",
-        "evidence": "All nine cells show counts including the 0; rows sum to 800."
-      },
-      "confusion-matrix-scope": {
-        "answer": "yes",
-        "evidence": "Subtitle gives US support test set, 2,400 held-out tickets, 2025."
-      },
-      "confusion-matrix-single-scale": {
-        "answer": "yes",
-        "evidence": "One four-band 'Count' key colours every cell."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Class names and 'Count' key title are clear."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "'Actual class', 'Predicted class', 'Count' are plain and consistent."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark class labels on white."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "White counts on bright blue cells about 5.7:1; dark counts on pale blue."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black title, grey subtitle on white."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars: a 3x3 grid of blue count cells with row names Billing, Returns, Shipping left-aligned at the grid's left edge."
-      }
-    },
-    "editorial": {
-      "confusion-matrix-axes": {
-        "answer": "yes",
-        "evidence": "'Actual class' rows and 'Predicted class' columns each labelled."
-      },
-      "confusion-matrix-matched-order": {
-        "answer": "yes",
-        "evidence": "Same Billing, Returns, Shipping order on both axes; diagonal 780/720/650."
-      },
-      "confusion-matrix-counts": {
-        "answer": "yes",
-        "evidence": "All nine cells show counts including the 0; rows sum to 800."
-      },
-      "confusion-matrix-scope": {
-        "answer": "yes",
-        "evidence": "Subtitle gives US support test set, 2,400 held-out tickets, 2025."
-      },
-      "confusion-matrix-single-scale": {
-        "answer": "yes",
-        "evidence": "One four-band 'Count' key colours every cell in rust tints."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Class names and 'Count' key title are clear."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "'Actual class', 'Predicted class', 'Count' are plain and consistent."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black class labels on cream."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "White counts on dark rust cells about 5.7:1; dark counts on pale tan."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black title, warm grey subtitle on cream."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Terracotta confusion matrix; row labels sit beside square cells, no horizontal bars."
-      }
-    },
-    "midnight": {
-      "confusion-matrix-axes": {
-        "answer": "yes",
-        "evidence": "'Actual class' rows and 'Predicted class' columns each labelled."
-      },
-      "confusion-matrix-matched-order": {
-        "answer": "yes",
-        "evidence": "Same Billing, Returns, Shipping order on both axes; diagonal 780/720/650."
-      },
-      "confusion-matrix-counts": {
-        "answer": "yes",
-        "evidence": "All nine cells show counts including the 0; rows sum to 800."
-      },
-      "confusion-matrix-scope": {
-        "answer": "yes",
-        "evidence": "Subtitle gives US support test set, 2,400 held-out tickets, 2025."
-      },
-      "confusion-matrix-single-scale": {
-        "answer": "yes",
-        "evidence": "One four-band 'Count' key colours every cell, dark for low and bright blue for high."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Class names and 'Count' key title are clear."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "'Actual class', 'Predicted class', 'Count' are plain and consistent."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "White class labels on dark navy."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Light counts on dark navy cells and dark counts on bright blue cells, both above 4.5:1."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "White title, light grey-blue subtitle on dark navy."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Dark matrix with Actual class rows and Predicted class columns; there are no horizontal bars."
-      }
-    },
-    "neutral": {
-      "confusion-matrix-axes": {
-        "answer": "yes",
-        "evidence": "'Actual class' rows and 'Predicted class' columns each labelled."
-      },
-      "confusion-matrix-matched-order": {
-        "answer": "yes",
-        "evidence": "Same Billing, Returns, Shipping order on both axes; diagonal 780/720/650."
-      },
-      "confusion-matrix-counts": {
-        "answer": "yes",
-        "evidence": "All nine cells show counts including the 0; rows sum to 800."
-      },
-      "confusion-matrix-scope": {
-        "answer": "yes",
-        "evidence": "Subtitle gives US support test set, 2,400 held-out tickets, 2025."
-      },
-      "confusion-matrix-single-scale": {
-        "answer": "yes",
-        "evidence": "One four-band 'Count' key colours every cell."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Class names and 'Count' key title are clear."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "'Actual class', 'Predicted class', 'Count' are plain and consistent."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark class labels on white."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "White counts on royal blue cells about 6:1; dark counts on pale blue."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black title, grey subtitle on white."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars: a 3x3 matrix of bordered blue cells (780, 720, 650 on the diagonal) with row names in a left column, not beside bars."
-      }
-    },
-    "technical": {
-      "confusion-matrix-axes": {
-        "answer": "yes",
-        "evidence": "'Actual class' rows and 'Predicted class' columns each labelled."
-      },
-      "confusion-matrix-matched-order": {
-        "answer": "yes",
-        "evidence": "Same Billing, Returns, Shipping order on both axes; diagonal 780/720/650."
-      },
-      "confusion-matrix-counts": {
-        "answer": "yes",
-        "evidence": "All nine cells show counts including the 0; rows sum to 800."
-      },
-      "confusion-matrix-scope": {
-        "answer": "yes",
-        "evidence": "Subtitle gives US support test set, 2,400 held-out tickets, 2025."
-      },
-      "confusion-matrix-single-scale": {
-        "answer": "yes",
-        "evidence": "One four-band 'Count' key colours every cell."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Class names and 'Count' key title are clear."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "'Actual class', 'Predicted class', 'Count' are plain and consistent."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark class labels on near-white."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "White counts on navy cells about 8:1; dark counts on pale blue."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Navy title, slate subtitle on near-white."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Count matrix with 780/720/650 diagonal cells and a four-step key; no horizontal bars."
-      }
-    }
-  },
+  "date": "2026-12-05",
+  "images": {},
+  "answers": {},
   "history": [
     {
       "definition": "sha256:2b210571c0e2191c4a80da0b0f00fd57bd9a5041aca2b448c4897b26e821b530",
@@ -359,50 +75,739 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:2b210571c0e2191c4a80da0b0f00fd57bd9a5041aca2b448c4897b26e821b530",
+      "checklist": "sha256:77a9b85923c7754839c00d9517fac506415c80200d6ff051fd8a35c3aae40230",
+      "images": {
+        "clinical": "sha256:517799e479506805e2b35cba437b378388b6e2bafe3a8d88c2afdbf7da440d08",
+        "consulting": "sha256:082943de5a7da59ebec69ab4de5977523778344e40f6cf5be35babcfb7cd4007",
+        "editorial": "sha256:03867926c8ec8bc8a03bbbe5c219b0c8e3f4b1b4e3f574595f41179ec65d80e3",
+        "midnight": "sha256:07632a6e901a09832597ccff1aa80250c12583300b8c68541f75a493899f0d52",
+        "neutral": "sha256:fe323c7f30ee2a1b7176bc0046567010b34fd192c99d4a745fb4a4bd605b2342",
+        "technical": "sha256:a705e529552300f8c7ad3e87036492464bb050233fffdccead0440a163cd3272"
+      },
+      "imageDiffs": {
+        "clinical": {
+          "judgedHash": "sha256:517799e479506805e2b35cba437b378388b6e2bafe3a8d88c2afdbf7da440d08",
+          "freshHash": "sha256:517799e479506805e2b35cba437b378388b6e2bafe3a8d88c2afdbf7da440d08",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "consulting": {
+          "judgedHash": "sha256:082943de5a7da59ebec69ab4de5977523778344e40f6cf5be35babcfb7cd4007",
+          "freshHash": "sha256:082943de5a7da59ebec69ab4de5977523778344e40f6cf5be35babcfb7cd4007",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "editorial": {
+          "judgedHash": "sha256:03867926c8ec8bc8a03bbbe5c219b0c8e3f4b1b4e3f574595f41179ec65d80e3",
+          "freshHash": "sha256:03867926c8ec8bc8a03bbbe5c219b0c8e3f4b1b4e3f574595f41179ec65d80e3",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "midnight": {
+          "judgedHash": "sha256:07632a6e901a09832597ccff1aa80250c12583300b8c68541f75a493899f0d52",
+          "freshHash": "sha256:07632a6e901a09832597ccff1aa80250c12583300b8c68541f75a493899f0d52",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "neutral": {
+          "judgedHash": "sha256:fe323c7f30ee2a1b7176bc0046567010b34fd192c99d4a745fb4a4bd605b2342",
+          "freshHash": "sha256:fe323c7f30ee2a1b7176bc0046567010b34fd192c99d4a745fb4a4bd605b2342",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "technical": {
+          "judgedHash": "sha256:a705e529552300f8c7ad3e87036492464bb050233fffdccead0440a163cd3272",
+          "freshHash": "sha256:a705e529552300f8c7ad3e87036492464bb050233fffdccead0440a163cd3272",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        }
+      },
+      "date": "2026-12-05",
+      "answers": {
+        "clinical": {
+          "confusion-matrix-axes": {
+            "answer": "yes",
+            "evidence": "Rows are headed 'Actual class' and columns are headed 'Predicted class', each on its own axis."
+          },
+          "confusion-matrix-matched-order": {
+            "answer": "yes",
+            "evidence": "Billing, Returns, Shipping appear in the same order on both axes, so the correct counts 780/720/650 form the main diagonal."
+          },
+          "confusion-matrix-counts": {
+            "answer": "yes",
+            "evidence": "All nine cells print counts including the real zero (Billing predicted Shipping = 0); each row sums to 800 and the total is 2,400."
+          },
+          "confusion-matrix-scope": {
+            "answer": "yes",
+            "evidence": "Subtitle 'US support test set · 2,400 held-out tickets, 2025' names the evaluation split."
+          },
+          "confusion-matrix-single-scale": {
+            "answer": "yes",
+            "evidence": "One 'Count' key with four bands (0-199 to 600-780) colours the whole matrix; e.g. 12, 20, 68 and 141 share the same pale blue."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Class names Billing/Returns/Shipping on both axes and 'Count' key title are clear."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "'Actual class', 'Predicted class' and 'Count' match the title's 'misread' and subtitle's 'tickets'."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark class labels on white."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "White counts on dark blue cells (about 6:1) and dark counts on pale blue cells."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black title and slate subtitle on white."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "3x3 blue matrix with Billing/Returns/Shipping row labels beside cells (780, 20, 0...); cells, not horizontal bars."
+          }
+        },
+        "consulting": {
+          "confusion-matrix-axes": {
+            "answer": "yes",
+            "evidence": "'Actual class' rows and 'Predicted class' columns each labelled."
+          },
+          "confusion-matrix-matched-order": {
+            "answer": "yes",
+            "evidence": "Same Billing, Returns, Shipping order on both axes; diagonal 780/720/650."
+          },
+          "confusion-matrix-counts": {
+            "answer": "yes",
+            "evidence": "All nine cells show counts including the 0; rows sum to 800."
+          },
+          "confusion-matrix-scope": {
+            "answer": "yes",
+            "evidence": "Subtitle gives US support test set, 2,400 held-out tickets, 2025."
+          },
+          "confusion-matrix-single-scale": {
+            "answer": "yes",
+            "evidence": "One four-band 'Count' key colours every cell."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Class names and 'Count' key title are clear."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "'Actual class', 'Predicted class', 'Count' are plain and consistent."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark class labels on white."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "White counts on bright blue cells about 5.7:1; dark counts on pale blue."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black title, grey subtitle on white."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: a 3x3 grid of blue count cells with row names Billing, Returns, Shipping left-aligned at the grid's left edge."
+          }
+        },
+        "editorial": {
+          "confusion-matrix-axes": {
+            "answer": "yes",
+            "evidence": "'Actual class' rows and 'Predicted class' columns each labelled."
+          },
+          "confusion-matrix-matched-order": {
+            "answer": "yes",
+            "evidence": "Same Billing, Returns, Shipping order on both axes; diagonal 780/720/650."
+          },
+          "confusion-matrix-counts": {
+            "answer": "yes",
+            "evidence": "All nine cells show counts including the 0; rows sum to 800."
+          },
+          "confusion-matrix-scope": {
+            "answer": "yes",
+            "evidence": "Subtitle gives US support test set, 2,400 held-out tickets, 2025."
+          },
+          "confusion-matrix-single-scale": {
+            "answer": "yes",
+            "evidence": "One four-band 'Count' key colours every cell in rust tints."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Class names and 'Count' key title are clear."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "'Actual class', 'Predicted class', 'Count' are plain and consistent."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black class labels on cream."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "White counts on dark rust cells about 5.7:1; dark counts on pale tan."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black title, warm grey subtitle on cream."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Terracotta confusion matrix; row labels sit beside square cells, no horizontal bars."
+          }
+        },
+        "midnight": {
+          "confusion-matrix-axes": {
+            "answer": "yes",
+            "evidence": "'Actual class' rows and 'Predicted class' columns each labelled."
+          },
+          "confusion-matrix-matched-order": {
+            "answer": "yes",
+            "evidence": "Same Billing, Returns, Shipping order on both axes; diagonal 780/720/650."
+          },
+          "confusion-matrix-counts": {
+            "answer": "yes",
+            "evidence": "All nine cells show counts including the 0; rows sum to 800."
+          },
+          "confusion-matrix-scope": {
+            "answer": "yes",
+            "evidence": "Subtitle gives US support test set, 2,400 held-out tickets, 2025."
+          },
+          "confusion-matrix-single-scale": {
+            "answer": "yes",
+            "evidence": "One four-band 'Count' key colours every cell, dark for low and bright blue for high."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Class names and 'Count' key title are clear."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "'Actual class', 'Predicted class', 'Count' are plain and consistent."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "White class labels on dark navy."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Light counts on dark navy cells and dark counts on bright blue cells, both above 4.5:1."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "White title, light grey-blue subtitle on dark navy."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Dark matrix with Actual class rows and Predicted class columns; there are no horizontal bars."
+          }
+        },
+        "neutral": {
+          "confusion-matrix-axes": {
+            "answer": "yes",
+            "evidence": "'Actual class' rows and 'Predicted class' columns each labelled."
+          },
+          "confusion-matrix-matched-order": {
+            "answer": "yes",
+            "evidence": "Same Billing, Returns, Shipping order on both axes; diagonal 780/720/650."
+          },
+          "confusion-matrix-counts": {
+            "answer": "yes",
+            "evidence": "All nine cells show counts including the 0; rows sum to 800."
+          },
+          "confusion-matrix-scope": {
+            "answer": "yes",
+            "evidence": "Subtitle gives US support test set, 2,400 held-out tickets, 2025."
+          },
+          "confusion-matrix-single-scale": {
+            "answer": "yes",
+            "evidence": "One four-band 'Count' key colours every cell."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Class names and 'Count' key title are clear."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "'Actual class', 'Predicted class', 'Count' are plain and consistent."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark class labels on white."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "White counts on royal blue cells about 6:1; dark counts on pale blue."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black title, grey subtitle on white."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: a 3x3 matrix of bordered blue cells (780, 720, 650 on the diagonal) with row names in a left column, not beside bars."
+          }
+        },
+        "technical": {
+          "confusion-matrix-axes": {
+            "answer": "yes",
+            "evidence": "'Actual class' rows and 'Predicted class' columns each labelled."
+          },
+          "confusion-matrix-matched-order": {
+            "answer": "yes",
+            "evidence": "Same Billing, Returns, Shipping order on both axes; diagonal 780/720/650."
+          },
+          "confusion-matrix-counts": {
+            "answer": "yes",
+            "evidence": "All nine cells show counts including the 0; rows sum to 800."
+          },
+          "confusion-matrix-scope": {
+            "answer": "yes",
+            "evidence": "Subtitle gives US support test set, 2,400 held-out tickets, 2025."
+          },
+          "confusion-matrix-single-scale": {
+            "answer": "yes",
+            "evidence": "One four-band 'Count' key colours every cell."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Class names and 'Count' key title are clear."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "'Actual class', 'Predicted class', 'Count' are plain and consistent."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark class labels on near-white."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "White counts on navy cells about 8:1; dark counts on pale blue."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Navy title, slate subtitle on near-white."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Count matrix with 780/720/650 diagonal cells and a four-step key; no horizontal bars."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "confusion-matrix-axes",
+          "reasons": ["heat-cell polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "confusion-matrix-matched-order",
+          "reasons": ["heat-cell polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "confusion-matrix-counts",
+          "reasons": ["heat-cell polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "confusion-matrix-scope",
+          "reasons": ["heat-cell polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "confusion-matrix-single-scale",
+          "reasons": ["heat-cell polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-identifies-target",
+          "reasons": ["heat-cell polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-plain-terms",
+          "reasons": ["heat-cell polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-contrast",
+          "reasons": ["heat-cell polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-contrast",
+          "reasons": ["heat-cell polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-contrast",
+          "reasons": ["heat-cell polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["heat-cell polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "confusion-matrix-axes",
+          "reasons": ["heat-cell polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "confusion-matrix-matched-order",
+          "reasons": ["heat-cell polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "confusion-matrix-counts",
+          "reasons": ["heat-cell polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "confusion-matrix-scope",
+          "reasons": ["heat-cell polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "confusion-matrix-single-scale",
+          "reasons": ["heat-cell polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-identifies-target",
+          "reasons": ["heat-cell polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-plain-terms",
+          "reasons": ["heat-cell polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-contrast",
+          "reasons": ["heat-cell polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-contrast",
+          "reasons": ["heat-cell polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-contrast",
+          "reasons": ["heat-cell polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["heat-cell polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "confusion-matrix-axes",
+          "reasons": ["heat-cell polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "confusion-matrix-matched-order",
+          "reasons": ["heat-cell polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "confusion-matrix-counts",
+          "reasons": ["heat-cell polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "confusion-matrix-scope",
+          "reasons": ["heat-cell polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "confusion-matrix-single-scale",
+          "reasons": ["heat-cell polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-identifies-target",
+          "reasons": ["heat-cell polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-plain-terms",
+          "reasons": ["heat-cell polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-contrast",
+          "reasons": ["heat-cell polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-contrast",
+          "reasons": ["heat-cell polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-contrast",
+          "reasons": ["heat-cell polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["heat-cell polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "confusion-matrix-axes",
+          "reasons": ["heat-cell polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "confusion-matrix-matched-order",
+          "reasons": ["heat-cell polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "confusion-matrix-counts",
+          "reasons": ["heat-cell polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "confusion-matrix-scope",
+          "reasons": ["heat-cell polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "confusion-matrix-single-scale",
+          "reasons": ["heat-cell polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-identifies-target",
+          "reasons": ["heat-cell polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-plain-terms",
+          "reasons": ["heat-cell polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-contrast",
+          "reasons": ["heat-cell polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-contrast",
+          "reasons": ["heat-cell polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-contrast",
+          "reasons": ["heat-cell polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["heat-cell polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "confusion-matrix-axes",
+          "reasons": ["heat-cell polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "confusion-matrix-matched-order",
+          "reasons": ["heat-cell polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "confusion-matrix-counts",
+          "reasons": ["heat-cell polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "confusion-matrix-scope",
+          "reasons": ["heat-cell polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "confusion-matrix-single-scale",
+          "reasons": ["heat-cell polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-identifies-target",
+          "reasons": ["heat-cell polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-plain-terms",
+          "reasons": ["heat-cell polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-contrast",
+          "reasons": ["heat-cell polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-contrast",
+          "reasons": ["heat-cell polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-contrast",
+          "reasons": ["heat-cell polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["heat-cell polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "confusion-matrix-axes",
+          "reasons": ["heat-cell polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "confusion-matrix-matched-order",
+          "reasons": ["heat-cell polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "confusion-matrix-counts",
+          "reasons": ["heat-cell polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "confusion-matrix-scope",
+          "reasons": ["heat-cell polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "confusion-matrix-single-scale",
+          "reasons": ["heat-cell polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-identifies-target",
+          "reasons": ["heat-cell polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-plain-terms",
+          "reasons": ["heat-cell polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-contrast",
+          "reasons": ["heat-cell polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-contrast",
+          "reasons": ["heat-cell polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-contrast",
+          "reasons": ["heat-cell polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["heat-cell polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        }
+      ]
     }
-  ],
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:517799e479506805e2b35cba437b378388b6e2bafe3a8d88c2afdbf7da440d08",
-      "freshHash": "sha256:517799e479506805e2b35cba437b378388b6e2bafe3a8d88c2afdbf7da440d08",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:082943de5a7da59ebec69ab4de5977523778344e40f6cf5be35babcfb7cd4007",
-      "freshHash": "sha256:082943de5a7da59ebec69ab4de5977523778344e40f6cf5be35babcfb7cd4007",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:03867926c8ec8bc8a03bbbe5c219b0c8e3f4b1b4e3f574595f41179ec65d80e3",
-      "freshHash": "sha256:03867926c8ec8bc8a03bbbe5c219b0c8e3f4b1b4e3f574595f41179ec65d80e3",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:07632a6e901a09832597ccff1aa80250c12583300b8c68541f75a493899f0d52",
-      "freshHash": "sha256:07632a6e901a09832597ccff1aa80250c12583300b8c68541f75a493899f0d52",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "neutral": {
-      "judgedHash": "sha256:fe323c7f30ee2a1b7176bc0046567010b34fd192c99d4a745fb4a4bd605b2342",
-      "freshHash": "sha256:fe323c7f30ee2a1b7176bc0046567010b34fd192c99d4a745fb4a4bd605b2342",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:a705e529552300f8c7ad3e87036492464bb050233fffdccead0440a163cd3272",
-      "freshHash": "sha256:a705e529552300f8c7ad3e87036492464bb050233fffdccead0440a163cd3272",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    }
-  }
+  ]
 }
