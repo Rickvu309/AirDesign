@@ -159,7 +159,11 @@
   "overrides": [
     {
       "files": ["src/**/*.ts", "src/**/*.tsx"],
-      "excludeFiles": ["src/components/ui/toast.tsx", "src/components/ui/toast.test.tsx"],
+      "excludeFiles": [
+        "src/components/ui/toast.tsx",
+        "src/components/ui/toast.test.tsx",
+        "src/components/ui/toast.property.test.ts"
+      ],
       "rules": {
         "no-restricted-imports": [
           "error",
