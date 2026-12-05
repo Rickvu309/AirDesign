@@ -1,4 +1,5 @@
-import { isSlideJob, type SlideJob, slideJobDescriptions } from "./blocks/slide-jobs.js"
+import { blockDefinitions } from "./blocks/index.js"
+import { isSlideJob, jobEvidence, type SlideJob, slideJobDescriptions } from "./blocks/slide-jobs.js"
 
 type Example = {
   readonly block: string
@@ -207,11 +208,11 @@ const jobExamples = {
       props: {
         steps: [
           { name: "Receive the referral", how: "Record all requests in one queue" },
-          { name: "Check documents and eligibility", how: "Return only incomplete requests" },
+          { name: "Check referrals", how: "Return only incomplete requests" },
           { name: "Assign the clinical team", how: "Route by region and specialty" },
           { name: "Confirm the handoff", how: "Notify the referrer within two days" },
         ],
-        focus: "Check documents and eligibility",
+        focus: "Check referrals",
       },
     },
     {
@@ -232,7 +233,7 @@ const jobExamples = {
       use: "Put a few named events and decision dates on one track.",
       props: {
         milestones: [
-          { date: "2026-11", label: "Regional pilot completed", state: "done" },
+          { date: "2026-11", label: "Pilot complete", state: "done" },
           { date: "2027-01", label: "North desk starts shared triage", state: "planned" },
           { date: "2027-03", label: "Review service targets and staffing", state: "planned" },
           { date: "2027-06", label: "Decide on wider rollout", state: "planned" },
@@ -273,12 +274,12 @@ const jobExamples = {
       props: {
         title: "Staff wanted fewer handoffs between queues",
         quotes: [
-          { words: "I copied the same form into two systems for every referral.", role: "North desk intake reviewer" },
+          { words: "I copied the same form into two systems for every referral.", role: "North reviewer" },
           {
             words: "We only found out an item was urgent after a clinic called.",
-            role: "West desk clinical coordinator",
+            role: "Central lead",
           },
-          { words: "A single queue would let us spot requests waiting since Friday.", role: "Central desk shift lead" },
+          { words: "A single queue would let us spot requests waiting since Friday.", role: "West trainer" },
         ],
         source: "Nine service desk interviews, November 2026",
       },
@@ -367,10 +368,24 @@ export function jobGuide(name: string) {
       "",
       description,
       "",
-      'Read the chosen block’s guide for sizing and properties. Replace the example’s content with your evidence and pass its fields to `insert({ kind: "block", parent: slide, ...example })` in `airdesign_execute`.',
+      "## Choose by your evidence",
+      ...jobEvidence[name].flatMap(({ evidence, blocks }) => [
+        "",
+        `**${evidence}**`,
+        "",
+        ...blocks.map((block) => {
+          const definition = blockDefinitions.get(block)
+          if (definition === undefined) throw new Error(`Unregistered block "${block}" in the "${name}" slide job.`)
+          return `- \`${block}\`: ${definition.purpose}`
+        }),
+      ]),
+      "",
+      'Open `kit/<block>` for its properties and fit, then place it with `insert({ kind: "block", parent: slide, block, ...props })`.',
+      "",
+      "## Examples",
       ...jobExamples[name].flatMap(({ block, use, props }) => [
         "",
-        `## ${block}`,
+        `### ${block}`,
         "",
         use,
         "",
