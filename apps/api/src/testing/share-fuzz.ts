@@ -12,6 +12,7 @@ export function shareFuzzGood(deck: string) {
     "POST /decks/share/remove": answered({ deck, email: "friend@example.com" }),
     "POST /decks/share/link": answered({ deck, access: "restricted", role: "can-view" }),
     "POST /decks/shared": answered({}),
+    "GET /decks/share/gate": [{ shape: "query" as const, answers: 200, says: '"ok":', fields: { deck } }],
     "POST /templates/get": answered({ template }, missing),
     "POST /templates/of-deck": answered({ deck }, missing),
     "POST /templates/make": answered({ deck, keepImages: false }),
