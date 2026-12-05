@@ -1,5 +1,5 @@
 import { filled, items, text, counts } from "../block-props.js"
-import type { LayoutFrame } from "../block-tree.js"
+import { type LayoutFrame, columnFrame, gridFrame, originBox, rowFrame } from "../block-tree.js"
 import { defineBlock } from "./define-block.js"
 import { flat, gridTrack, networkRules } from "./network.js"
 
@@ -137,15 +137,16 @@ export const entityRelationship = defineBlock({
       if (horizontal) return [line]
       return [
         line,
-        {
-          type: "frame",
-          name: `Verb placement: ${name}`,
-          props: {
+        rowFrame(
+          `Verb placement: ${name}`,
+          {
             cell: { row: (start.row + end.row) / 2, col: start.col },
             sizing: { w: "fill", h: "fill" },
-            layout: { mode: "row", gap: "{space.400}", padding: flat, align: "center-left" },
+            gap: "{space.400}",
+            padding: flat,
+            align: "center-left",
           },
-          children: [
+          [
             kit.part("label", { name: `Verb: ${name}`, text: verb, size: "caption", align: "right" }),
             {
               type: "frame",
@@ -154,42 +155,29 @@ export const entityRelationship = defineBlock({
               children: [],
             },
           ],
-        } satisfies LayoutFrame,
+        ) satisfies LayoutFrame,
       ]
     })
     const cols = entities.length === 2 ? limits.twoEntityTracks : limits.threeEntityTracks
-    return {
-      type: "frame",
-      name: "Entity relationship",
-      props: {
-        box: {
-          x: 0,
-          y: 0,
-          w: "{layout.region.entityRelationship.w}",
-          h: "{layout.region.entityRelationship.h}",
-          rotation: 0,
-          flipH: false,
-          flipV: false,
-        },
+    return columnFrame(
+      "Entity relationship",
+      {
+        box: originBox("{layout.region.entityRelationship.w}", "{layout.region.entityRelationship.h}"),
         sizing: { w: "fixed", h: "hug" },
-        layout: { mode: "column", gap: "{space.050}", padding: flat, align: "top-left" },
+        gap: "{space.050}",
+        padding: flat,
       },
-      children: [
+      [
         kit.part("header", { name: "Heading", text: heading, size: "small" }),
-        {
-          type: "frame",
-          name: "Entities",
-          props: {
+        gridFrame(
+          "Entities",
+          {
             sizing: { w: "fill", h: "hug" },
-            layout: {
-              mode: "grid",
-              gap: 0,
-              padding: flat,
-              columns: Array.from({ length: cols }, (_, col) => (col % 2 ? "hug" : { fr: 1 })),
-              rows: entities.length > limits.across ? ["hug", "hug", "hug"] : ["hug"],
-            },
+            padding: flat,
+            columns: Array.from({ length: cols }, (_, col) => (col % 2 ? "hug" : { fr: 1 })),
+            rows: entities.length > limits.across ? ["hug", "hug", "hug"] : ["hug"],
           },
-          children: [
+          [
             ...Array.from({ length: (cols - 1) / 2 }, (_, at) =>
               gridTrack(
                 `Channel ${String(at + 1)}`,
@@ -203,13 +191,13 @@ export const entityRelationship = defineBlock({
             ...boxes,
             ...relationships,
           ],
-        },
+        ),
         kit.part("label", {
           name: "Key",
           size: "caption",
           text: `**Key** · Inner mark (fewest) circle 0, bar 1 · Outer mark (most) bar 1, fork many\nSolid identifying · Dashed non-identifying · PK primary key · FK foreign key · UK unique key${note.trim() ? ` · ${note.trim()}` : ""}`,
         }),
       ],
-    }
+    )
   },
 })

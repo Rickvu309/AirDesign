@@ -1,5 +1,5 @@
 import { BlockPropertyError, type Item, items, keysOf, text, counts } from "../block-props.js"
-import type { Child, LayoutFrame } from "../block-tree.js"
+import { type Child, type LayoutFrame, columnFrame, noPadding, originBox, rowFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
 
@@ -77,15 +77,10 @@ export const hubAndSpoke = defineBlock({
     const left = Math.ceil(given.length / 2)
     const radius = kit.number("{sizing.hub}") / 2
     const sides = given.map((_, at) => (at < left ? 0 : 2))
-    return {
-      type: "frame",
-      name: "Hub and spoke",
-      props: {
-        box: { x: 0, y: 0, w: "{layout.region.body.w}", h: 0, rotation: 0, flipH: false, flipV: false },
-        sizing: { w: "fixed", h: "hug" },
-        layout: { mode: "row", gap: 0, padding: { t: 0, r: 0, b: 0, l: 0 }, align: "center-center" },
-      },
-      children: [
+    return rowFrame(
+      "Hub and spoke",
+      { box: originBox("{layout.region.body.w}", 0), sizing: { w: "fixed", h: "hug" }, align: "center-center" },
+      [
         {
           type: "frame",
           name: "Spokes",
@@ -98,7 +93,7 @@ export const hubAndSpoke = defineBlock({
               ranks: ["hug", "hug", "hug"],
               rankGap: "{space.600}",
               gap: "{gap.group}",
-              padding: { t: 0, r: 0, b: 0, l: 0 },
+              padding: noPadding,
             },
           },
           children: [
@@ -110,32 +105,28 @@ export const hubAndSpoke = defineBlock({
                 box: box("{sizing.hub}"),
                 sizing: { w: "fixed", h: "fixed" },
                 graph: { rank: 1 },
-                layout: { mode: "row", gap: 0, padding: { t: 0, r: 0, b: 0, l: 0 }, align: "center-center" },
+                layout: { mode: "row", gap: 0, padding: noPadding, align: "center-center" },
                 children: [
                   ...keys.map((key, at) =>
                     at < left
                       ? anchor(key, radius, true, at, left)
                       : anchor(key, radius, false, at - left, given.length - left),
                   ),
-                  {
-                    type: "frame",
-                    name: "Hub words",
-                    props: {
+                  columnFrame(
+                    "Hub words",
+                    {
                       sizing: { w: "fill", h: "hug" },
-                      layout: {
-                        mode: "column",
-                        gap: "{space.100}",
-                        padding: { t: 0, r: "{space.900}", b: 0, l: "{space.900}" },
-                        align: "center-center",
-                      },
+                      gap: "{space.100}",
+                      padding: { t: 0, r: "{space.900}", b: 0, l: "{space.900}" },
+                      align: "center-center",
                     },
-                    children: [
+                    [
                       kit.part("label", { name: "Hub name", text: `**${hub.trim()}**`, align: "center" }),
                       ...(detail.trim() === ""
                         ? []
                         : [kit.part("label", { name: "Hub detail", text: detail, size: "caption", align: "center" })]),
                     ],
-                  },
+                  ),
                 ],
               },
             ),
@@ -153,6 +144,6 @@ export const hubAndSpoke = defineBlock({
           ],
         },
       ],
-    }
+    )
   },
 })
