@@ -37,14 +37,21 @@ async function shownDeck(db: Sql, token: string): Promise<DeckId | undefined> {
   return (await db.query<{ id: DeckId }>(shownSql, [token])).rows[0]?.id
 }
 
-export async function presentShow(db: Sql, parsed: { readonly token: string }) {
-  const deck = await shownDeck(db, parsed.token)
-  if (deck === undefined) return refused("missing")
+type Shown = { readonly deck: DeckId; readonly name: string; readonly fold: doom.Doom }
+
+async function shownFold(db: Sql, token: string): Promise<Shown | undefined> {
+  const deck = await shownDeck(db, token)
+  if (deck === undefined) return undefined
   const opened = (await db.query<{ name: string; trashed: boolean; fold: unknown }>(openSql, [deck])).rows[0]
   const source = opened === undefined || opened.trashed ? undefined : doom.readFold(opened.fold)
-  const shown = source === undefined ? undefined : presentFold(source)
-  if (opened === undefined || shown === undefined) return refused("missing")
-  return { ok: true, name: opened.name, rev: Number(shown.rev), fold: doom.foldToJson(shown) } as const
+  const fold = source === undefined ? undefined : presentFold(source)
+  return opened === undefined || fold === undefined ? undefined : { deck, name: opened.name, fold }
+}
+
+export async function presentShow(db: Sql, parsed: { readonly token: string }) {
+  const shown = await shownFold(db, parsed.token)
+  if (shown === undefined) return refused("missing")
+  return { ok: true, name: shown.name, rev: Number(shown.fold.rev), fold: doom.foldToJson(shown.fold) } as const
 }
 
 export async function presentMedia(
@@ -52,6 +59,7 @@ export async function presentMedia(
   parsed: { readonly token: string; readonly sha256: string },
   store: OriginalStore | undefined,
 ): Promise<Uint8Array | undefined> {
-  const deck = await shownDeck(db, parsed.token)
-  return deck === undefined ? undefined : storedMedia(db, deck, parsed.sha256, store)
+  const shown = await shownFold(db, parsed.token)
+  if (shown === undefined || !doom.imageAssets(shown.fold).has(parsed.sha256)) return undefined
+  return storedMedia(db, shown.deck, parsed.sha256, store)
 }

@@ -4,6 +4,7 @@ import { expect, it } from "vitest"
 import { startEdit, startIds } from "./doom-start.js"
 import { presentFold } from "./present-fold.js"
 
+const secret = "$47.3M ACQUISITION PRICE"
 const first = doom.orderKeyBetween(null, null)
 const later = (at: doom.OrderKey) => doom.orderKeyBetween(at, null)
 const notes = {
@@ -40,6 +41,9 @@ function deck(): doom.Doom {
   }
   return landed(started, [
     { node: startIds.slide, prop: "notes", value: notes },
+    { node: node("b:1"), prop: "type", value: "frame" },
+    { node: node("b:1"), prop: "parent", value: { id: startIds.slide, at: later(first) } },
+    { node: node("b:1"), prop: "origin", value: { block: "kpi", props: { value: secret } } },
     { node: node("h:1"), prop: "type", value: "shape" },
     { node: node("h:1"), prop: "parent", value: { id: startIds.slide, at: first } },
     { node: node("h:1"), prop: "hidden", value: true },
@@ -55,7 +59,7 @@ function deck(): doom.Doom {
   ])
 }
 
-it("keeps the shown slides and what paints them, nothing a presenter alone sees", () => {
+it("keeps the shown slides and what paints them, nothing a presenter alone sees or a block was made from", () => {
   const source = deck()
   const shown = presentFold(source)!
   expect(doom.slidesOf(shown).map((slide) => slide.id)).toEqual([startIds.slide, "k:3"])
@@ -64,10 +68,13 @@ it("keeps the shown slides and what paints them, nothing a presenter alone sees"
     expect(shown.nodes.has(gone as never)).toBe(false)
   expect(doom.propOf(shown.nodes.get(startIds.slide), "notes")).toBeUndefined()
   expect(JSON.stringify(doom.foldToJson(shown))).not.toContain(notes.chars)
+  expect(JSON.stringify(doom.foldToJson(shown))).not.toContain(secret)
+  expect(JSON.stringify(doom.foldToJson(shown))).not.toContain('"origin"')
   expect(shown.revs.size).toBe(0)
   expect(shown.onces.size).toBe(0)
   expect(shown.runs.size).toBe(0)
   expect(shown.nodes.get(startIds.title)).toEqual(source.nodes.get(startIds.title))
+  expect(shown.nodes.has(doom.nodeId("b:1"))).toBe(true)
 })
 
 it("answers nothing for a fold with no deck", () => {
