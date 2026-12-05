@@ -35,7 +35,7 @@ describe("the page a signed-out guest sees", () => {
   it("shows a Can view deck with who shared it and the same button, and no line when the owner is unnamed", () => {
     const named = page(shared("can-view"))
     expect(named).toContain(sharedDeckCopy.sharedBy("Ada Lindqvist"))
-    expect(named).not.toContain("Sign up to edit")
+    expect(named).not.toContain(sharedDeckCopy.sharedToEdit("Ada Lindqvist"))
     expect(named).toContain(`>${sharedDeckCopy.signIn}</a>`)
     expect(page(shared("can-view", null))).not.toMatch(/<\/h1><p/)
     expect(page(shared("can-edit", null))).toContain(sharedDeckCopy.sharedToEdit(null))
@@ -45,7 +45,7 @@ describe("the page a signed-out guest sees", () => {
     const html = page({ ok: false })
     expect(html).toContain('data-guest-page="closed"')
     expect(html).toContain(sharedDeckCopy.closedTitle)
-    expect(html).toMatch(new RegExp(`href="${signIn.replace("?", "\\?")}"[^>]*>${sharedDeckCopy.closedSignIn}</a>`))
+    expect(html).toMatch(new RegExp(`href="${signIn.replace("?", "\\?")}"[^>]*>${sharedDeckCopy.signIn}</a>`))
     expect(html).not.toContain("Q3 board review")
   })
 
