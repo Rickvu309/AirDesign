@@ -1,10 +1,5 @@
 import { testsFor } from "./gate.mjs"
-
-const same = (what, actual, expected) => {
-  if (JSON.stringify(actual) !== JSON.stringify(expected)) {
-    throw new Error(`${what}\n${JSON.stringify(actual)}\n${JSON.stringify(expected)}`)
-  }
-}
+import { same } from "./same.mjs"
 
 const document = Array.from({ length: 300 }, (_, at) => `packages/document/src/t${String(at).padStart(3, "0")}.test.ts`)
 const inventory = [...document, "packages/oauth/src/grant.test.ts"]

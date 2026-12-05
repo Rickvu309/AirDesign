@@ -1,10 +1,5 @@
 import { judge, markers, startProbe, withRow } from "./host-probe.mjs"
-
-const same = (name, actual, expected) => {
-  if (JSON.stringify(actual) !== JSON.stringify(expected)) {
-    throw new Error(`${name}\n${JSON.stringify(actual)}\n${JSON.stringify(expected)}`)
-  }
-}
+import { same } from "./same.mjs"
 
 const probe = await startProbe(0)
 const url = `http://127.0.0.1:${String(probe.address().port)}/mcp`

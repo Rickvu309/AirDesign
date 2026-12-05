@@ -4,14 +4,9 @@ import { fileURLToPath } from "node:url"
 import { parse } from "yaml"
 import { stepsOf } from "./check.mjs"
 import { checkSteps } from "./check-steps.mjs"
+import { same } from "./same.mjs"
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
-
-const same = (name, actual, expected) => {
-  if (JSON.stringify(actual) !== JSON.stringify(expected)) {
-    throw new Error(`${name}\n${JSON.stringify(actual)}\n${JSON.stringify(expected)}`)
-  }
-}
 
 const folder = path.join(root, ".github/workflows")
 const workflows = fs

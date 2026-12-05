@@ -1,10 +1,5 @@
 import { titleAdvice, titleFaults, titleLimit, titleVerdict } from "./title.mjs"
-
-const same = (name, actual, expected) => {
-  if (JSON.stringify(actual) !== JSON.stringify(expected)) {
-    throw new Error(`${name}\n${JSON.stringify(actual)}\n${JSON.stringify(expected)}`)
-  }
-}
+import { same } from "./same.mjs"
 
 same("the limit is 72", titleLimit, 72)
 same("a short imperative title passes", titleFaults("Keep an unsaved Aira chat when the page closes"), [])

@@ -1,11 +1,6 @@
 import { connectorLabelFaults, fontsOf, infoOf, inkReach, logoFaults, pdfFaults, tintFaults } from "./pdf-check.mjs"
 import { tintColors } from "./pdf-tint-art.mjs"
-
-const same = (name, actual, expected) => {
-  if (JSON.stringify(actual) !== JSON.stringify(expected)) {
-    throw new Error(`${name}\n${JSON.stringify(actual)}\n${JSON.stringify(expected)}`)
-  }
-}
+import { same } from "./same.mjs"
 
 const info = infoOf("Title:           Annual strategy review\nPages:           7\nPage size:       960 x 540 pts\n")
 const fonts = fontsOf(

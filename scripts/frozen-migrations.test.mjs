@@ -5,14 +5,9 @@ import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { defaultFrozenMigrationsFile, readFrozenMigrations } from "../apps/api/src/platform/frozen-migrations.ts"
 import { migrations, runFrozenMigrations } from "./frozen-migrations.mjs"
+import { same } from "./same.mjs"
 
 const scriptPath = fileURLToPath(new URL("./frozen-migrations.mjs", import.meta.url))
-
-const same = (name, actual, expected) => {
-  if (JSON.stringify(actual) !== JSON.stringify(expected)) {
-    throw new Error(`${name}\n${JSON.stringify(actual)}\n${JSON.stringify(expected)}`)
-  }
-}
 
 const throws = (name, fn, pattern) => {
   let caught

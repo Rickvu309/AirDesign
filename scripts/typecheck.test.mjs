@@ -4,12 +4,7 @@ import os from "node:os"
 import path from "node:path"
 import { worktreeFiles } from "./git-files.mjs"
 import { leftOut, typecheckProjects } from "./typecheck.mjs"
-
-const same = (name, actual, expected) => {
-  if (JSON.stringify(actual) !== JSON.stringify(expected)) {
-    throw new Error(`${name}\n${JSON.stringify(actual)}\n${JSON.stringify(expected)}`)
-  }
-}
+import { same } from "./same.mjs"
 
 const root = fs.mkdtempSync(path.join(os.tmpdir(), "airdesign-typecheck-"))
 execFileSync("git", ["init", "-q"], { cwd: root })

@@ -13,17 +13,13 @@ import {
   repoIndex,
 } from "./cited-paths.mjs"
 import { drifted } from "./spec-sync.mjs"
+import { same } from "./same.mjs"
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
 const tracked = execFileSync("git", ["-C", root, "ls-files"], { encoding: "utf8" }).split("\n").filter(Boolean)
 const index = repoIndex(tracked)
 const read = (file) => (fs.existsSync(path.join(root, file)) ? fs.readFileSync(path.join(root, file), "utf8") : null)
 
-const same = (name, actual, expected) => {
-  if (JSON.stringify(actual) !== JSON.stringify(expected)) {
-    throw new Error(`${name}\n${JSON.stringify(actual)}\n${JSON.stringify(expected)}`)
-  }
-}
 const cited = (faults) => faults.map((fault) => /`([^`]+)`/.exec(fault)?.[1])
 
 same(

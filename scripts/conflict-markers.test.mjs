@@ -3,12 +3,7 @@ import fs from "node:fs"
 import os from "node:os"
 import path from "node:path"
 import { filesWithMarkers, hasMarkers } from "./conflict-markers.mjs"
-
-const same = (what, actual, expected) => {
-  if (JSON.stringify(actual) !== JSON.stringify(expected)) {
-    throw new Error(`${what}\n${JSON.stringify(actual)}\n${JSON.stringify(expected)}`)
-  }
-}
+import { same } from "./same.mjs"
 
 const mine = "<".repeat(7)
 const theirs = ">".repeat(7)

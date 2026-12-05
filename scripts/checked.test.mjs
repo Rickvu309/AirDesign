@@ -14,12 +14,7 @@ import {
 } from "./checked.mjs"
 import { runGate } from "./gate.mjs"
 import { installHooks } from "./install-hooks.mjs"
-
-const same = (name, actual, expected) => {
-  if (JSON.stringify(actual) !== JSON.stringify(expected)) {
-    throw new Error(`${name}\n${JSON.stringify(actual)}\n${JSON.stringify(expected)}`)
-  }
-}
+import { same } from "./same.mjs"
 
 const folder = fs.mkdtempSync(path.join(os.tmpdir(), "checked-"))
 process.on("exit", () => fs.rmSync(folder, { recursive: true, force: true }))

@@ -1,10 +1,5 @@
 import { chooseDeploy, greenPushArgs, latestConclusions, pushGreen, versionLive, versionOf } from "./deploy-commit.mjs"
-
-const same = (name, actual, expected) => {
-  if (JSON.stringify(actual) !== JSON.stringify(expected)) {
-    throw new Error(`${name}\n${JSON.stringify(actual)}\n${JSON.stringify(expected)}`)
-  }
-}
+import { same } from "./same.mjs"
 
 const live = "aafecf80470182f85f59b888576180f6d8986cb8"
 const older = "15a9fb350106d53f74039511ef491e1a76e7c4b2"

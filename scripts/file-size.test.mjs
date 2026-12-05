@@ -3,12 +3,7 @@ import fs from "node:fs"
 import os from "node:os"
 import path from "node:path"
 import { authored, grownFiles, sizeFault, specifierBytes, tokenLimit, tokensOf } from "./file-size.mjs"
-
-const same = (name, actual, expected) => {
-  if (JSON.stringify(actual) !== JSON.stringify(expected)) {
-    throw new Error(`${name}\n${JSON.stringify(actual)}\n${JSON.stringify(expected)}`)
-  }
-}
+import { same } from "./same.mjs"
 
 same("the limit is five thousand tokens", tokenLimit, 5000)
 same("four bytes make one token", [tokensOf(0), tokensOf(4), tokensOf(5), tokensOf(20000)], [0, 1, 2, 5000])

@@ -4,12 +4,7 @@ import os from "node:os"
 import path from "node:path"
 import { runner } from "./land-git.mjs"
 import { absent, putBack, revertsNamed, staleFiles, staleFault } from "./stale-tree.mjs"
-
-const same = (what, actual, expected) => {
-  if (JSON.stringify(actual) !== JSON.stringify(expected)) {
-    throw new Error(`${what}\n${JSON.stringify(actual)}\n${JSON.stringify(expected)}`)
-  }
-}
+import { same } from "./same.mjs"
 
 const history = [
   { commit: "c3", subject: "Add the shape menu", entries: [{ path: "menu.ts", before: absent, after: "m1" }] },

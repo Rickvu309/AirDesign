@@ -2,14 +2,9 @@ import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { changeMap, readChangeGraph } from "./change-map.mjs"
 import { unreplayed } from "./spec-replays.mjs"
+import { same } from "./same.mjs"
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
-
-const same = (name, actual, expected) => {
-  if (JSON.stringify(actual) !== JSON.stringify(expected)) {
-    throw new Error(`${name}\n${JSON.stringify(actual)}\n${JSON.stringify(expected)}`)
-  }
-}
 
 const toy = {
   packages: [

@@ -1,10 +1,5 @@
 import { baseFault } from "./pull-base.mjs"
-
-const same = (what, actual, expected) => {
-  if (JSON.stringify(actual) !== JSON.stringify(expected)) {
-    throw new Error(`${what}\n${JSON.stringify(actual)}\n${JSON.stringify(expected)}`)
-  }
-}
+import { same } from "./same.mjs"
 
 same("a pull request against main is fine", baseFault(406, "main"), undefined)
 same(
