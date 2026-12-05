@@ -9,6 +9,7 @@ dependencies:
 public:
   - agent-host.ts
   - brand-logo.ts
+  - deck-cache.ts
   - deck-followers.ts
   - deck-list.ts
   - deck-screenshots.ts

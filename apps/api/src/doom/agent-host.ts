@@ -11,6 +11,7 @@ import { inkColor } from "../platform/picture-ink.js"
 import type { PinnedNet } from "../platform/pinned-net.js"
 import type { OriginalStore } from "../platform/original-store.js"
 import type { Sql } from "../platform/pool.js"
+import type { DeckCache } from "./deck-cache.js"
 import { viewOpening, type DeckScreenshots } from "./deck-screenshots.js"
 import {
   createDoom,
@@ -151,6 +152,7 @@ export type AgentHostDeps = {
   readonly logos?: LogoFinder
   readonly screenshots?: DeckScreenshots
   readonly screenshotWait?: number | undefined
+  readonly decks?: DeckCache
   readonly deckCreated?: () => void
 }
 
@@ -171,9 +173,13 @@ export function agentHost(deps: AgentHostDeps): Omit<DeckHost, "admit" | "sendFe
         return refusal("server")
       }
     }
-  const on = (client: Sql): UndoHost => ({
+  const on = (client: Sql, decks?: DeckCache): UndoHost => ({
     measure: (folds, layers, extraTexts) => servedFontMetrics(fonts).measure(folds, measureBudget, layers, extraTexts),
-    open: guarded(async (deck) => opened(deck, await openDoom(client, { deck, onces: [] }, email))),
+    open: guarded(async (deck) =>
+      decks === undefined
+        ? opened(deck, await openDoom(client, { deck, onces: [] }, email))
+        : decks.open(client, deck, email),
+    ),
     edit: guarded(async (deck, edit) => {
       const landed = await editDoom(client, { deck, edit: edit as unknown as Readonly<Record<string, unknown>> }, email)
       return decoded(landed) ?? (landed.ok ? ({ ok: true, deck, rev: landed.rev } as const) : refusal("server"))
@@ -294,7 +300,7 @@ export function agentHost(deps: AgentHostDeps): Omit<DeckHost, "admit" | "sendFe
               shots.showsViews(email) ? viewOpening : 0,
             ),
         }),
-    ...on(db),
+    ...on(db, deps.decks),
     withUndo: (deck, undo) => guarded(() => withDoomWrite(db, deck, email, (client) => undo(on(client))))(),
   }
 }

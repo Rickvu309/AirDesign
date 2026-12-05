@@ -36,6 +36,7 @@ import { readRegistration, registerClient } from "./oauth/clients.js"
 import { ClientDocuments } from "./oauth/cimd.js"
 import { oauthConsentRoutes } from "./oauth-consent-routes.js"
 import { agentHost } from "./doom/agent-host.js"
+import { DeckCache } from "./doom/deck-cache.js"
 import { DeckScreenshots } from "./doom/deck-screenshots.js"
 import { DeckFollowers } from "./doom/deck-followers.js"
 import type { Accepted, PostRoute, SignedJson } from "./platform/json-route.js"
@@ -68,6 +69,7 @@ type ServedOptions = ApiOptions & {
   readonly closing: Closing
   readonly followers: DeckFollowers
   readonly screenshots: DeckScreenshots
+  readonly decks: DeckCache
   readonly track: Track
   readonly crash: ReportCrash
 }
@@ -377,6 +379,7 @@ async function mcpRoute(visit: Visit): Promise<void> {
         ...(options.imageNet === undefined ? {} : { imageNet: options.imageNet }),
         logos: logoFinder(options),
         screenshots: options.screenshots,
+        decks: options.decks,
         screenshotWait: options.screenshotWait,
         deckCreated: () =>
           options.track(called.email, { event: "deck_created", properties: { source: called.source } }),
@@ -515,6 +518,7 @@ export function createApi(given: ApiOptions): Server {
     closing: given.closing ?? new Closing({ db: given.session, listen: given.listen }),
     followers: new DeckFollowers(given.now ?? Date.now),
     screenshots: new DeckScreenshots(),
+    decks: new DeckCache(),
     track,
     crash: given.crash ?? (() => undefined),
   }
