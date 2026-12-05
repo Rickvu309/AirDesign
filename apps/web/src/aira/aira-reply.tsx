@@ -1,4 +1,5 @@
 import { undoStaysNote } from "@airdesign/catalog"
+import { limits } from "@airdesign/doom"
 import { agentRunsCopy } from "@/copy/agent-runs-copy"
 import { cn } from "@/lib/class-names"
 import { Fragment, type ReactNode } from "react"
@@ -105,7 +106,11 @@ function Undone({ stays }: { readonly stays: string }) {
 function UndoFailed({ reason }: { readonly reason: NonNullable<AiraExchange["undoFailed"]> }) {
   return (
     <p className="flex min-h-6 items-center text-xs text-muted-foreground" data-undo-failed>
-      {reason === "size" ? agentRunsCopy.undoTooLarge : airaCopy.undoFailed}
+      {reason === "size"
+        ? agentRunsCopy.undoTooLarge
+        : reason === "expired"
+          ? agentRunsCopy.undoTooOld(limits.undoDays)
+          : airaCopy.undoFailed}
     </p>
   )
 }

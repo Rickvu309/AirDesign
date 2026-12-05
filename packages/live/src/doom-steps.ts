@@ -7,6 +7,7 @@ export type Step = {
   readonly key?: string
   readonly guarded?: true
   readonly run?: string
+  readonly made: number
 }
 
 type Laid = Pick<Step, "before" | "writes">
@@ -25,6 +26,11 @@ export function relaySteps(steps: readonly Step[], laid: ReadonlyMap<string, Lai
     const changed = name === undefined ? undefined : laid.get(name)
     return changed === undefined ? step : { ...step, ...changed }
   })
+}
+
+export function keepRecentSteps(steps: Step[], since: number): void {
+  const kept = steps.filter((step) => step.made >= since)
+  steps.splice(0, steps.length, ...kept)
 }
 
 export function recordStep(steps: Step[], step: Step, canJoin: boolean) {

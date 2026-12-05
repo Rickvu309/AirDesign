@@ -134,6 +134,39 @@ describe("a run's edits and the values each one replaced", () => {
     })
   })
 
+  it.each([
+    [6, { ok: true }],
+    [8, { ok: false, refusal: "expired" }],
+  ])("answers a run whose first edit landed %i days ago with %o", async (days, answer) => {
+    const deck = await deckWithRun()
+    await admin.query(
+      "update deck.doom_edit set landed = now() - make_interval(days => $2) where deck = $1 and once = 'a1'",
+      [deck, days],
+    )
+    expect(await post(doomRoutes.run.path, { deck, run: "run-1" })).toMatchObject(answer)
+  })
+
+  it("refuses an agent's undo of a run older than 7 days with the reason", async () => {
+    const { client, call } = await connectAgent()
+    try {
+      const { deck } = await call("execute", { script: 'createDeck({ name: "Aged" })' })
+      const added = await call("execute", { deck, script: 'insert({ kind: "slide" })' })
+      await admin.query("update deck.doom_edit set landed = now() - interval '8 days' where deck = $1", [deck])
+      const { structuredContent: answer } = await client.callTool({
+        name: "airdesign_undo_run",
+        arguments: { deck, runId: added.runId },
+      })
+      expect(answer).toMatchObject({
+        ok: false,
+        reason: "failed",
+        refusal: "expired",
+        note: "Unable to undo. This run is more than 7 days old, and undo reaches back 7 days.",
+      })
+    } finally {
+      await client.close()
+    }
+  })
+
   it("is the owner's alone, and refuses a deck that is not there", async () => {
     const deck = await deckWithRun()
     expect(await post(doomRoutes.run.path, { deck, run: "run-1" }, stranger)).toEqual({ ok: false, refusal: "owner" })

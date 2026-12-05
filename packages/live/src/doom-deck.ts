@@ -30,7 +30,7 @@ import type {
 } from "./doom-deck-types.js"
 import { catchDoom, foldCaught, followDoom } from "./doom-follow.js"
 import { dropNotices } from "./doom-set-aside.js"
-import { forgetSteps, recordStep, relaySteps, type Step } from "./doom-steps.js"
+import { forgetSteps, keepRecentSteps, recordStep, relaySteps, type Step } from "./doom-steps.js"
 import { statusOf, type DeckStatus, type Reach } from "./doom-status.js"
 import { deviceStorage, keepDoom, type DoomStorage } from "./doom-storage.js"
 import { openAsk } from "./open-ask.js"
@@ -90,6 +90,8 @@ function connected(
   firstRole: DeckRole | undefined,
 ): DoomDeck {
   const measure = () => options.measure?.() ?? estimate
+  const clock = options.now ?? Date.now
+  const undoReach = () => clock() - doom.limits.undoDays * 86_400_000
   const nextOnce = (options.once ?? crypto.randomUUID).bind(crypto)
   const client = options.client ?? nextOnce().replaceAll("-", "").slice(0, 10)
   const author: doom.Author = { kind: "person", id: client }
@@ -105,7 +107,7 @@ function connected(
   let link: Reach = "reached"
   let kept = true
   let shownStatus: DeckStatus = { kind: "saved" }
-  const watched = watchedRunsOf()
+  const watched = watchedRunsOf(clock)
   const projection = queueProjection()
   let running: Promise<Synced> | undefined
   let wanted = false
@@ -386,6 +388,8 @@ function connected(
   }
 
   function turn(from: Step[], to: Step[]): Turned {
+    keepRecentSteps(undoSteps, undoReach())
+    keepRecentSteps(redoSteps, undoReach())
     const step = from.at(-1)
     const last = step?.onces.at(-1)
     if (step === undefined || last === undefined) return { ok: false, reason: "nothing" }
@@ -420,6 +424,7 @@ function connected(
       writes: pushed.writes,
       ...(step.run === undefined ? {} : { run: step.run }),
       ...(guarded ? { guarded: true } : {}),
+      made: clock(),
     })
     remember(turned, pushed.once, pressedOn(server, now, pushed.writes, step.onces, undoable))
     return { ok: true, once: pushed.once, saved: pushed.saved }
@@ -430,12 +435,14 @@ function connected(
     let started
     try {
       if (!(await catchUp()).ok) return { ok: false, reason: "offline" }
-      started = watched.get(run)?.started
-      edits = watched.get(run)?.edits ?? (await runInLog(remote, deck, view, run, resync))
+      const seen = watched.get(run)
+      const recent = seen !== undefined && seen.seen >= undoReach() ? seen : undefined
+      started = recent?.started
+      edits = recent?.edits ?? (await runInLog(remote, deck, view, run, resync))
     } catch {
       return { ok: false, reason: "offline" }
     }
-    if (edits === "size") return { ok: false, reason: "size" }
+    if (edits === "size" || edits === "expired") return { ok: false, reason: edits }
     if (edits === undefined || edits.length === 0 || view().runs.get(run)?.undone === true)
       return { ok: false, reason: "nothing" }
     const now = view()
@@ -461,6 +468,7 @@ function connected(
       before: now,
       writes: pushed.writes,
       run,
+      made: clock(),
     })
     remember(turned, pushed.once, pressedOn(server, now, pushed.writes, [], undoable))
     return { ok: true, once: pushed.once, saved: pushed.saved, ...stays }
@@ -505,6 +513,7 @@ function connected(
         writes,
         ...(pushing?.step === undefined ? {} : { key: pushing.step }),
         ...(read === undefined ? {} : { guarded: true }),
+        made: clock(),
       },
       read === undefined && redoSteps.length === 0,
     )

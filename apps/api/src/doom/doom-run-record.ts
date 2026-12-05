@@ -3,7 +3,7 @@ import * as doom from "@airdesign/doom"
 import type { Sql } from "../platform/pool.js"
 
 const runSql = `
-select rev, edit, replaced
+select rev, edit, replaced, landed < now() - make_interval(days => $4) as expired
 from deck.doom_edit
 where deck = $1 and edit -> 'author' ->> 'run' = $2
   and edit -> 'runUndo' ->> 'undone' is distinct from 'true'
@@ -20,6 +20,7 @@ type RunRow = {
   readonly rev: number
   readonly edit: doom.Edit
   readonly replaced: readonly doom.Replaced[] | null
+  readonly expired: boolean
 }
 
 function replacedValues(cells: readonly doom.Replaced[]): readonly doom.Replaced[] {
@@ -28,9 +29,10 @@ function replacedValues(cells: readonly doom.Replaced[]): readonly doom.Replaced
 }
 
 export async function readRunRecord(db: Sql, deck: DeckId, run: string) {
-  const result = await db.query<RunRow>(runSql, [deck, run, runEdits + 1])
+  const result = await db.query<RunRow>(runSql, [deck, run, runEdits + 1, doom.limits.undoDays])
+  if (result.rows.some(({ expired }) => expired)) return { ok: false, refusal: "expired" } as const
   if (result.rows.length > runEdits) return { ok: false, refusal: "size" } as const
-  const rows = result.rows.map((row) => ({
+  const rows = result.rows.map(({ expired: _, ...row }) => ({
     ...row,
     replaced: Array.isArray(row.replaced) ? replacedValues(row.replaced) : null,
   }))

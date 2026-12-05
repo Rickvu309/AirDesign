@@ -16,7 +16,7 @@ export function undoAgentRun(client: Pick<DoomDeck, "undoRun" | "view">): UndoRu
         waiting: named(turned.waiting),
         undone: turned.ok,
       }
-    if (turned.reason === "size") return "size"
+    if (turned.reason === "size" || turned.reason === "expired") return turned.reason
     return turned.reason === "offline" ? "failed" : "refused"
   }
 }

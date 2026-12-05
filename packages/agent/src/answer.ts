@@ -53,6 +53,7 @@ const hostCodes = {
   size: "payload",
   stale: "stale",
   server: "store",
+  expired: "run-fenced",
 } as const satisfies Record<Exclude<DoomRefusal["refusal"], "edit">, Refused>
 
 export function told(ok: boolean, fields: Readonly<Record<string, unknown>>): Answer {

@@ -2,9 +2,9 @@ import * as doom from "@airdesign/doom"
 
 const watchedRuns = 20
 
-export type WatchedRun = { readonly started: doom.Doom; readonly edits: doom.RunEdit[] }
+export type WatchedRun = { readonly started: doom.Doom; readonly edits: doom.RunEdit[]; readonly seen: number }
 
-export function watchedRunsOf() {
+export function watchedRunsOf(now: () => number) {
   const watched = new Map<string, WatchedRun>()
   return {
     get: (run: string) => watched.get(run),
@@ -13,7 +13,7 @@ export function watchedRunsOf() {
       if (run === undefined) return
       if (read.phase === "start") {
         watched.delete(run)
-        watched.set(run, { started: before, edits: [] })
+        watched.set(run, { started: before, edits: [], seen: now() })
         const oldest = watched.keys().next().value
         if (watched.size > watchedRuns && oldest !== undefined) watched.delete(oldest)
       }
