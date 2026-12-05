@@ -1,250 +1,14 @@
 {
   "block": "cycle",
-  "definition": "sha256:df552b91604f9405f3f357b034c36546673c4f59e3bf15fc4ba526f3417fa3c0",
+  "definition": "sha256:6e0960e495403f492e5e53b23b6972e595d546f3d1d149d501a0f4e58ca121d3",
   "checklist": "sha256:0c13e9f0f8bec7957b7ded0b5fe479c4fa9c9bcb02409b7eaef7feb2725c5656",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-03",
-  "images": {
-    "clinical": "sha256:776a0adfcdbb50638d517d2e1318c8c13fdf6f1a07ea00a2dc2239e592b841a5",
-    "consulting": "sha256:4140daf83f92418ccb27c8ad84de6005a335b968cccd410f335150a7f5d0b498",
-    "editorial": "sha256:dcd9d485eb2240b93d96184fb4309b994d9d7caf8aaf6f07af7e1e77663de0ea",
-    "midnight": "sha256:cc06dd522672237bc884474af5369a2f53c6b529082f60ffa169bf05b11e425d",
-    "neutral": "sha256:bab6fb1c982878994dfedfccbe9f0cbe0f8e26b8c3920551e9c5b253720d4f86",
-    "technical": "sha256:002b6d2f2acbd0c4dce080b1b5fb558b7569c581a51b931177240b6e6659ad6f"
-  },
-  "answers": {
-    "clinical": {
-      "cycle-closed-loop": {
-        "answer": "yes",
-        "evidence": "Four arcs link More sellers join, Choice widens, More buyers come, Sales per seller rise and back to More sellers join; no free end."
-      },
-      "cycle-really-repeats": {
-        "answer": "yes",
-        "evidence": "A growth flywheel, named in the hub, restarts after sales per seller rise."
-      },
-      "cycle-step-count": {
-        "answer": "yes",
-        "evidence": "Four steps around the hub, within 3 to 10."
-      },
-      "cycle-parallel-names": {
-        "answer": "yes",
-        "evidence": "Each step is a short subject-plus-verb clause: 'More sellers join', 'Choice widens', 'More buyers come', 'Sales per seller rise'."
-      },
-      "cycle-one-direction": {
-        "answer": "yes",
-        "evidence": "All four arrowheads run clockwise (top, right, bottom, left)."
-      },
-      "cycle-equal-steps": {
-        "answer": "yes",
-        "evidence": "The four step boxes are the same size, fill and type weight."
-      },
-      "cycle-hub-names-the-loop": {
-        "answer": "yes",
-        "evidence": "Centre box reads 'Growth flywheel', naming the loop, not a step."
-      },
-      "node-contrast": {
-        "answer": "yes",
-        "evidence": "Dark text on pale grey steps and on the light blue hub, well above 4.5:1."
-      },
-      "cycle-colour-key": {
-        "answer": "no",
-        "evidence": "Centre box Growth flywheel is filled strong light blue with a blue border while the four step boxes are pale grey, and there is no key on the slide saying what the highlight means."
-      }
-    },
-    "consulting": {
-      "cycle-closed-loop": {
-        "answer": "yes",
-        "evidence": "Four arcs close the ring from Sales per seller rise back to More sellers join."
-      },
-      "cycle-really-repeats": {
-        "answer": "yes",
-        "evidence": "Hub says 'Growth flywheel', a loop that keeps turning."
-      },
-      "cycle-step-count": {
-        "answer": "yes",
-        "evidence": "Four steps."
-      },
-      "cycle-parallel-names": {
-        "answer": "yes",
-        "evidence": "All four are subject-plus-verb clauses."
-      },
-      "cycle-one-direction": {
-        "answer": "yes",
-        "evidence": "All arrowheads run clockwise."
-      },
-      "cycle-equal-steps": {
-        "answer": "yes",
-        "evidence": "Four equal grey boxes."
-      },
-      "cycle-hub-names-the-loop": {
-        "answer": "yes",
-        "evidence": "Hub 'Growth flywheel' names the loop."
-      },
-      "node-contrast": {
-        "answer": "yes",
-        "evidence": "Dark navy text on light grey and periwinkle fills."
-      },
-      "cycle-colour-key": {
-        "answer": "no",
-        "evidence": "Growth flywheel centre box is a saturated periwinkle fill with bright blue outline against four light grey step boxes; no key or note explains the colour difference."
-      }
-    },
-    "editorial": {
-      "cycle-closed-loop": {
-        "answer": "yes",
-        "evidence": "Four brown arcs close the ring back to More sellers join."
-      },
-      "cycle-really-repeats": {
-        "answer": "yes",
-        "evidence": "Hub 'Growth flywheel' signals a repeating loop."
-      },
-      "cycle-step-count": {
-        "answer": "yes",
-        "evidence": "Four steps."
-      },
-      "cycle-parallel-names": {
-        "answer": "yes",
-        "evidence": "All four are subject-plus-verb clauses."
-      },
-      "cycle-one-direction": {
-        "answer": "yes",
-        "evidence": "All arrowheads run clockwise."
-      },
-      "cycle-equal-steps": {
-        "answer": "yes",
-        "evidence": "Four equal beige boxes."
-      },
-      "cycle-hub-names-the-loop": {
-        "answer": "yes",
-        "evidence": "Hub 'Growth flywheel' names the loop."
-      },
-      "node-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black text on beige and terracotta fills."
-      },
-      "cycle-colour-key": {
-        "answer": "no",
-        "evidence": "Centre Growth flywheel box is a terracotta fill with rust border while the four steps are beige; the slide carries no key for that difference."
-      }
-    },
-    "midnight": {
-      "cycle-closed-loop": {
-        "answer": "yes",
-        "evidence": "Four light arcs close the ring back to More sellers join."
-      },
-      "cycle-really-repeats": {
-        "answer": "yes",
-        "evidence": "Hub 'Growth flywheel' signals a repeating loop."
-      },
-      "cycle-step-count": {
-        "answer": "yes",
-        "evidence": "Four steps."
-      },
-      "cycle-parallel-names": {
-        "answer": "yes",
-        "evidence": "All four are subject-plus-verb clauses."
-      },
-      "cycle-one-direction": {
-        "answer": "yes",
-        "evidence": "All arrowheads run clockwise."
-      },
-      "cycle-equal-steps": {
-        "answer": "yes",
-        "evidence": "Four equal dark panels."
-      },
-      "cycle-hub-names-the-loop": {
-        "answer": "yes",
-        "evidence": "Hub 'Growth flywheel' names the loop."
-      },
-      "node-contrast": {
-        "answer": "yes",
-        "evidence": "White text on dark navy and on mid-blue hub, well above 4.5:1."
-      },
-      "cycle-colour-key": {
-        "answer": "no",
-        "evidence": "Centre Growth flywheel box is a brighter mid-blue with a light blue outline against four dark navy step boxes, and nothing on the slide explains the distinction."
-      }
-    },
-    "neutral": {
-      "cycle-closed-loop": {
-        "answer": "yes",
-        "evidence": "Four grey arcs close the ring back to More sellers join."
-      },
-      "cycle-really-repeats": {
-        "answer": "yes",
-        "evidence": "Hub 'Growth flywheel' signals a repeating loop."
-      },
-      "cycle-step-count": {
-        "answer": "yes",
-        "evidence": "Four steps."
-      },
-      "cycle-parallel-names": {
-        "answer": "yes",
-        "evidence": "All four are subject-plus-verb clauses."
-      },
-      "cycle-one-direction": {
-        "answer": "yes",
-        "evidence": "All arrowheads run clockwise."
-      },
-      "cycle-equal-steps": {
-        "answer": "yes",
-        "evidence": "Four equal pale boxes."
-      },
-      "cycle-hub-names-the-loop": {
-        "answer": "yes",
-        "evidence": "Hub 'Growth flywheel' names the loop."
-      },
-      "node-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black text on pale grey and periwinkle fills."
-      },
-      "cycle-colour-key": {
-        "answer": "no",
-        "evidence": "Growth flywheel centre is filled periwinkle with a blue border while the other four steps are pale grey; no legend or note explains why."
-      }
-    },
-    "technical": {
-      "cycle-closed-loop": {
-        "answer": "yes",
-        "evidence": "Four navy arcs close the ring back to More sellers join."
-      },
-      "cycle-really-repeats": {
-        "answer": "yes",
-        "evidence": "Hub 'Growth flywheel' signals a repeating loop."
-      },
-      "cycle-step-count": {
-        "answer": "yes",
-        "evidence": "Four steps."
-      },
-      "cycle-parallel-names": {
-        "answer": "yes",
-        "evidence": "All four are subject-plus-verb clauses; 'Sales per seller rise' wraps to two lines but keeps the same form."
-      },
-      "cycle-one-direction": {
-        "answer": "yes",
-        "evidence": "All arrowheads run clockwise."
-      },
-      "cycle-equal-steps": {
-        "answer": "yes",
-        "evidence": "Four equal pale boxes of the same weight."
-      },
-      "cycle-hub-names-the-loop": {
-        "answer": "yes",
-        "evidence": "Hub 'Growth flywheel' names the loop."
-      },
-      "node-contrast": {
-        "answer": "yes",
-        "evidence": "Dark navy text on pale and mid-blue fills."
-      },
-      "cycle-colour-key": {
-        "answer": "no",
-        "evidence": "Centre Growth flywheel box is a darker steel-blue fill with navy border against four pale blue-grey step boxes; there is no key stating what the centre fill means."
-      }
-    }
-  },
+  "date": "2026-12-05",
+  "images": {},
+  "answers": {},
   "history": [
     {
       "definition": "sha256:df552b91604f9405f3f357b034c36546673c4f59e3bf15fc4ba526f3417fa3c0",
@@ -713,50 +477,619 @@
           "settledBy": ["gemini-4-hydrogen-high", "gpt-6.2-sol"]
         }
       ]
+    },
+    {
+      "definition": "sha256:df552b91604f9405f3f357b034c36546673c4f59e3bf15fc4ba526f3417fa3c0",
+      "checklist": "sha256:0c13e9f0f8bec7957b7ded0b5fe479c4fa9c9bcb02409b7eaef7feb2725c5656",
+      "images": {
+        "clinical": "sha256:776a0adfcdbb50638d517d2e1318c8c13fdf6f1a07ea00a2dc2239e592b841a5",
+        "consulting": "sha256:4140daf83f92418ccb27c8ad84de6005a335b968cccd410f335150a7f5d0b498",
+        "editorial": "sha256:dcd9d485eb2240b93d96184fb4309b994d9d7caf8aaf6f07af7e1e77663de0ea",
+        "midnight": "sha256:cc06dd522672237bc884474af5369a2f53c6b529082f60ffa169bf05b11e425d",
+        "neutral": "sha256:bab6fb1c982878994dfedfccbe9f0cbe0f8e26b8c3920551e9c5b253720d4f86",
+        "technical": "sha256:002b6d2f2acbd0c4dce080b1b5fb558b7569c581a51b931177240b6e6659ad6f"
+      },
+      "imageDiffs": {
+        "clinical": {
+          "judgedHash": "sha256:776a0adfcdbb50638d517d2e1318c8c13fdf6f1a07ea00a2dc2239e592b841a5",
+          "freshHash": "sha256:776a0adfcdbb50638d517d2e1318c8c13fdf6f1a07ea00a2dc2239e592b841a5",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "consulting": {
+          "judgedHash": "sha256:4140daf83f92418ccb27c8ad84de6005a335b968cccd410f335150a7f5d0b498",
+          "freshHash": "sha256:4140daf83f92418ccb27c8ad84de6005a335b968cccd410f335150a7f5d0b498",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "editorial": {
+          "judgedHash": "sha256:dcd9d485eb2240b93d96184fb4309b994d9d7caf8aaf6f07af7e1e77663de0ea",
+          "freshHash": "sha256:dcd9d485eb2240b93d96184fb4309b994d9d7caf8aaf6f07af7e1e77663de0ea",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "midnight": {
+          "judgedHash": "sha256:cc06dd522672237bc884474af5369a2f53c6b529082f60ffa169bf05b11e425d",
+          "freshHash": "sha256:cc06dd522672237bc884474af5369a2f53c6b529082f60ffa169bf05b11e425d",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "neutral": {
+          "judgedHash": "sha256:bab6fb1c982878994dfedfccbe9f0cbe0f8e26b8c3920551e9c5b253720d4f86",
+          "freshHash": "sha256:bab6fb1c982878994dfedfccbe9f0cbe0f8e26b8c3920551e9c5b253720d4f86",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "technical": {
+          "judgedHash": "sha256:002b6d2f2acbd0c4dce080b1b5fb558b7569c581a51b931177240b6e6659ad6f",
+          "freshHash": "sha256:002b6d2f2acbd0c4dce080b1b5fb558b7569c581a51b931177240b6e6659ad6f",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        }
+      },
+      "date": "2026-12-05",
+      "answers": {
+        "clinical": {
+          "cycle-closed-loop": {
+            "answer": "yes",
+            "evidence": "Four arcs link More sellers join, Choice widens, More buyers come, Sales per seller rise and back to More sellers join; no free end."
+          },
+          "cycle-really-repeats": {
+            "answer": "yes",
+            "evidence": "A growth flywheel, named in the hub, restarts after sales per seller rise."
+          },
+          "cycle-step-count": {
+            "answer": "yes",
+            "evidence": "Four steps around the hub, within 3 to 10."
+          },
+          "cycle-parallel-names": {
+            "answer": "yes",
+            "evidence": "Each step is a short subject-plus-verb clause: 'More sellers join', 'Choice widens', 'More buyers come', 'Sales per seller rise'."
+          },
+          "cycle-one-direction": {
+            "answer": "yes",
+            "evidence": "All four arrowheads run clockwise (top, right, bottom, left)."
+          },
+          "cycle-equal-steps": {
+            "answer": "yes",
+            "evidence": "The four step boxes are the same size, fill and type weight."
+          },
+          "cycle-hub-names-the-loop": {
+            "answer": "yes",
+            "evidence": "Centre box reads 'Growth flywheel', naming the loop, not a step."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text on pale grey steps and on the light blue hub, well above 4.5:1."
+          },
+          "cycle-colour-key": {
+            "answer": "no",
+            "evidence": "Centre box Growth flywheel is filled strong light blue with a blue border while the four step boxes are pale grey, and there is no key on the slide saying what the highlight means."
+          }
+        },
+        "consulting": {
+          "cycle-closed-loop": {
+            "answer": "yes",
+            "evidence": "Four arcs close the ring from Sales per seller rise back to More sellers join."
+          },
+          "cycle-really-repeats": {
+            "answer": "yes",
+            "evidence": "Hub says 'Growth flywheel', a loop that keeps turning."
+          },
+          "cycle-step-count": {
+            "answer": "yes",
+            "evidence": "Four steps."
+          },
+          "cycle-parallel-names": {
+            "answer": "yes",
+            "evidence": "All four are subject-plus-verb clauses."
+          },
+          "cycle-one-direction": {
+            "answer": "yes",
+            "evidence": "All arrowheads run clockwise."
+          },
+          "cycle-equal-steps": {
+            "answer": "yes",
+            "evidence": "Four equal grey boxes."
+          },
+          "cycle-hub-names-the-loop": {
+            "answer": "yes",
+            "evidence": "Hub 'Growth flywheel' names the loop."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy text on light grey and periwinkle fills."
+          },
+          "cycle-colour-key": {
+            "answer": "no",
+            "evidence": "Growth flywheel centre box is a saturated periwinkle fill with bright blue outline against four light grey step boxes; no key or note explains the colour difference."
+          }
+        },
+        "editorial": {
+          "cycle-closed-loop": {
+            "answer": "yes",
+            "evidence": "Four brown arcs close the ring back to More sellers join."
+          },
+          "cycle-really-repeats": {
+            "answer": "yes",
+            "evidence": "Hub 'Growth flywheel' signals a repeating loop."
+          },
+          "cycle-step-count": {
+            "answer": "yes",
+            "evidence": "Four steps."
+          },
+          "cycle-parallel-names": {
+            "answer": "yes",
+            "evidence": "All four are subject-plus-verb clauses."
+          },
+          "cycle-one-direction": {
+            "answer": "yes",
+            "evidence": "All arrowheads run clockwise."
+          },
+          "cycle-equal-steps": {
+            "answer": "yes",
+            "evidence": "Four equal beige boxes."
+          },
+          "cycle-hub-names-the-loop": {
+            "answer": "yes",
+            "evidence": "Hub 'Growth flywheel' names the loop."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black text on beige and terracotta fills."
+          },
+          "cycle-colour-key": {
+            "answer": "no",
+            "evidence": "Centre Growth flywheel box is a terracotta fill with rust border while the four steps are beige; the slide carries no key for that difference."
+          }
+        },
+        "midnight": {
+          "cycle-closed-loop": {
+            "answer": "yes",
+            "evidence": "Four light arcs close the ring back to More sellers join."
+          },
+          "cycle-really-repeats": {
+            "answer": "yes",
+            "evidence": "Hub 'Growth flywheel' signals a repeating loop."
+          },
+          "cycle-step-count": {
+            "answer": "yes",
+            "evidence": "Four steps."
+          },
+          "cycle-parallel-names": {
+            "answer": "yes",
+            "evidence": "All four are subject-plus-verb clauses."
+          },
+          "cycle-one-direction": {
+            "answer": "yes",
+            "evidence": "All arrowheads run clockwise."
+          },
+          "cycle-equal-steps": {
+            "answer": "yes",
+            "evidence": "Four equal dark panels."
+          },
+          "cycle-hub-names-the-loop": {
+            "answer": "yes",
+            "evidence": "Hub 'Growth flywheel' names the loop."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "White text on dark navy and on mid-blue hub, well above 4.5:1."
+          },
+          "cycle-colour-key": {
+            "answer": "no",
+            "evidence": "Centre Growth flywheel box is a brighter mid-blue with a light blue outline against four dark navy step boxes, and nothing on the slide explains the distinction."
+          }
+        },
+        "neutral": {
+          "cycle-closed-loop": {
+            "answer": "yes",
+            "evidence": "Four grey arcs close the ring back to More sellers join."
+          },
+          "cycle-really-repeats": {
+            "answer": "yes",
+            "evidence": "Hub 'Growth flywheel' signals a repeating loop."
+          },
+          "cycle-step-count": {
+            "answer": "yes",
+            "evidence": "Four steps."
+          },
+          "cycle-parallel-names": {
+            "answer": "yes",
+            "evidence": "All four are subject-plus-verb clauses."
+          },
+          "cycle-one-direction": {
+            "answer": "yes",
+            "evidence": "All arrowheads run clockwise."
+          },
+          "cycle-equal-steps": {
+            "answer": "yes",
+            "evidence": "Four equal pale boxes."
+          },
+          "cycle-hub-names-the-loop": {
+            "answer": "yes",
+            "evidence": "Hub 'Growth flywheel' names the loop."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black text on pale grey and periwinkle fills."
+          },
+          "cycle-colour-key": {
+            "answer": "no",
+            "evidence": "Growth flywheel centre is filled periwinkle with a blue border while the other four steps are pale grey; no legend or note explains why."
+          }
+        },
+        "technical": {
+          "cycle-closed-loop": {
+            "answer": "yes",
+            "evidence": "Four navy arcs close the ring back to More sellers join."
+          },
+          "cycle-really-repeats": {
+            "answer": "yes",
+            "evidence": "Hub 'Growth flywheel' signals a repeating loop."
+          },
+          "cycle-step-count": {
+            "answer": "yes",
+            "evidence": "Four steps."
+          },
+          "cycle-parallel-names": {
+            "answer": "yes",
+            "evidence": "All four are subject-plus-verb clauses; 'Sales per seller rise' wraps to two lines but keeps the same form."
+          },
+          "cycle-one-direction": {
+            "answer": "yes",
+            "evidence": "All arrowheads run clockwise."
+          },
+          "cycle-equal-steps": {
+            "answer": "yes",
+            "evidence": "Four equal pale boxes of the same weight."
+          },
+          "cycle-hub-names-the-loop": {
+            "answer": "yes",
+            "evidence": "Hub 'Growth flywheel' names the loop."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy text on pale and mid-blue fills."
+          },
+          "cycle-colour-key": {
+            "answer": "no",
+            "evidence": "Centre Growth flywheel box is a darker steel-blue fill with navy border against four pale blue-grey step boxes; there is no key stating what the centre fill means."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "cycle-closed-loop",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "cycle-really-repeats",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "cycle-step-count",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "cycle-parallel-names",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "cycle-one-direction",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "cycle-equal-steps",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "cycle-hub-names-the-loop",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "node-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "cycle-colour-key",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "cycle-closed-loop",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "cycle-really-repeats",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "cycle-step-count",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "cycle-parallel-names",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "cycle-one-direction",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "cycle-equal-steps",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "cycle-hub-names-the-loop",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "node-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "cycle-colour-key",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "cycle-closed-loop",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "cycle-really-repeats",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "cycle-step-count",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "cycle-parallel-names",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "cycle-one-direction",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "cycle-equal-steps",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "cycle-hub-names-the-loop",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "node-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "cycle-colour-key",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "cycle-closed-loop",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "cycle-really-repeats",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "cycle-step-count",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "cycle-parallel-names",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "cycle-one-direction",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "cycle-equal-steps",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "cycle-hub-names-the-loop",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "node-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "cycle-colour-key",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "cycle-closed-loop",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "cycle-really-repeats",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "cycle-step-count",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "cycle-parallel-names",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "cycle-one-direction",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "cycle-equal-steps",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "cycle-hub-names-the-loop",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "node-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "cycle-colour-key",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "cycle-closed-loop",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "cycle-really-repeats",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "cycle-step-count",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "cycle-parallel-names",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "cycle-one-direction",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "cycle-equal-steps",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "cycle-hub-names-the-loop",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "node-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "cycle-colour-key",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        }
+      ]
     }
-  ],
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:776a0adfcdbb50638d517d2e1318c8c13fdf6f1a07ea00a2dc2239e592b841a5",
-      "freshHash": "sha256:776a0adfcdbb50638d517d2e1318c8c13fdf6f1a07ea00a2dc2239e592b841a5",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:4140daf83f92418ccb27c8ad84de6005a335b968cccd410f335150a7f5d0b498",
-      "freshHash": "sha256:4140daf83f92418ccb27c8ad84de6005a335b968cccd410f335150a7f5d0b498",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:dcd9d485eb2240b93d96184fb4309b994d9d7caf8aaf6f07af7e1e77663de0ea",
-      "freshHash": "sha256:dcd9d485eb2240b93d96184fb4309b994d9d7caf8aaf6f07af7e1e77663de0ea",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:cc06dd522672237bc884474af5369a2f53c6b529082f60ffa169bf05b11e425d",
-      "freshHash": "sha256:cc06dd522672237bc884474af5369a2f53c6b529082f60ffa169bf05b11e425d",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "neutral": {
-      "judgedHash": "sha256:bab6fb1c982878994dfedfccbe9f0cbe0f8e26b8c3920551e9c5b253720d4f86",
-      "freshHash": "sha256:bab6fb1c982878994dfedfccbe9f0cbe0f8e26b8c3920551e9c5b253720d4f86",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:002b6d2f2acbd0c4dce080b1b5fb558b7569c581a51b931177240b6e6659ad6f",
-      "freshHash": "sha256:002b6d2f2acbd0c4dce080b1b5fb558b7569c581a51b931177240b6e6659ad6f",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    }
-  }
+  ]
 }

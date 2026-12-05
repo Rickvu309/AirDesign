@@ -1,4 +1,5 @@
 import { BlockPropertyError, keysOf, names, text, counts } from "../block-props.js"
+import type { LayoutFrame } from "../block-tree.js"
 import { defineBlock } from "./define-block.js"
 
 const rules = counts({ fewest: 3, most: 10, listed: 12, smallRing: 8, columns: 3, wideColumns: 4 })
@@ -73,13 +74,12 @@ export const cycle = defineBlock({
     if (named.includes(hub.trim())) refuse("the hub names the loop, so it cannot repeat a step")
     const keys = keysOf(named, (at) => `Step ${String(at + 1)}`, ["Hub"])
     const { columns, slots } = ringOf(named.length)
-    const sized = { w: "fill", h: "fill", minH: "{sizing.step}" } as const
-    return {
+    const sized = { w: "fill", h: "fill", minH: "{sizing.cycle.step.h}" } as const
+    const ring: LayoutFrame = {
       type: "frame",
       name: "Cycle",
       props: {
-        box: { x: 0, y: 0, w: "{layout.region.cycle.w}", h: 0, rotation: 0, flipH: false, flipV: false },
-        sizing: { w: "fixed", h: "hug" },
+        sizing: { w: "fill", h: "hug", maxW: "{layout.region.cycle.ring.w}" },
         layout: {
           mode: "grid",
           columns: Array.from({ length: columns }, () => ({ fr: 1 })),
@@ -122,6 +122,16 @@ export const cycle = defineBlock({
           })
         }),
       ],
+    }
+    return {
+      type: "frame",
+      name: "Cycle layout",
+      props: {
+        box: { x: 0, y: 0, w: "{layout.region.cycle.w}", h: 0, rotation: 0, flipH: false, flipV: false },
+        sizing: { w: "fixed", h: "hug" },
+        layout: { mode: "column", align: "top-center", gap: "{space.0}", padding: flat },
+      },
+      children: [ring],
     }
   },
 })

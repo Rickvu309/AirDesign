@@ -107,7 +107,7 @@
     "sizing.causalLoop.minimum.w": 1040,
     "sizing.causalLoop.ring": 448,
     "sizing.causalLoop.variable": 224,
-    "sizing.causalLoop.width": 1240,
+    "sizing.causalLoop.width": 1360,
     "sizing.causeAndEffect.minimum.w": 1040,
     "sizing.concentricCircles.minimum.w": 624,
     "sizing.classDiagram.bay": 96,
@@ -124,6 +124,7 @@
     "sizing.conceptMap.node": 224,
     "sizing.conceptMap.width": 1120,
     "sizing.cycle.minimum.w": 720,
+    "sizing.cycle.step.h": 136,
     "sizing.dataPartitioning.caption.h": "{space.500}",
     "sizing.dataPartitioning.mapping.h": "{space.1400}",
     "sizing.dataPartitioning.mapping.laneStart": "{space.600}",
@@ -257,14 +258,17 @@
     "sizing.workedExample.minimum.w": 931
   },
   "wide": {
-    "layout.region.cycle.w": 960,
+    "layout.region.cycle.ring.w": 1320,
+    "layout.region.cycle.w": "{layout.region.body.w}",
     "layout.region.participantFlow.w": 1320,
     "layout.region.systemContext.w": 1380,
     "sizing.businessModelCanvas.regularMinimum.w": 1280,
+    "sizing.cycle.step.h": 92,
     "sizing.systemContext.rankGap": 78,
     "sizing.useCase.wideActors": 1
   },
   "standard": {
+    "layout.region.cycle.ring.w": 960,
     "layout.region.cycle.w": 960,
     "layout.region.sequenceDiagram.w": 1240,
     "sizing.business-model-canvas.customer-share": 1.11,
