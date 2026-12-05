@@ -81,16 +81,7 @@ const fresh = [
   { __typename: "CheckRun", databaseId: 2, name: "changes", conclusion: null, status: "QUEUED", checkSuite: suite(78) },
 ]
 const passed = [{ ...failed[0], databaseId: 3, conclusion: "SUCCESS", checkSuite: suite(78) }]
-const pullAnswer = ({
-  contexts = failed,
-  state = "OPEN",
-  merged = false,
-  armed = true,
-  entry = null,
-  removal,
-  queue = true,
-  prHead = head,
-} = {}) =>
+const pullAnswer = ({ contexts = failed, state = "OPEN", merged = false, armed = false, prHead = head } = {}) =>
   JSON.stringify({
     data: {
       repository: {
@@ -101,26 +92,16 @@ const pullAnswer = ({
           headRefOid: prHead,
           mergeable: "MERGEABLE",
           mergeStateStatus: "CLEAN",
-          isInMergeQueue: entry !== null,
-          mergeQueueEntry: entry,
           autoMergeRequest: armed ? { enabledAt: "x", mergeMethod: "REBASE" } : null,
           commits: { nodes: [{ commit: { statusCheckRollup: { state: "FAILURE", contexts: { nodes: contexts } } } }] },
-          timelineItems: {
-            nodes:
-              removal === undefined
-                ? []
-                : [{ __typename: "RemovedFromMergeQueueEvent", reason: removal, createdAt: "t" }],
-          },
         },
-        mergeQueue: queue ? { entries: { nodes: [] } } : null,
-        ref: mainRules(queue),
+        ref: mainRules(),
       },
     },
   })
 
 const prRun = { id: 77, event: "pull_request", branch: "fix", head, attempt: 1, conclusion: "failure", createdAt: "t" }
 const freshRun = { ...prRun, id: 78, conclusion: "success" }
-const queueRun = { ...prRun, id: 78, event: "merge_group", branch: `gh-readonly-queue/main/pr-394-${"b".repeat(40)}` }
 
 const afterReopen = (after, before) => (asked) => (asked.some((call) => call.startsWith("pr reopen")) ? after : before)
 
@@ -194,7 +175,6 @@ const follow = async ({
     now: () => clock,
     say: (line) => said.push(line),
     interval: 30000,
-    graceMs: 120000,
     limitMs: 3600000,
     merge: () => 0,
   })
@@ -204,11 +184,7 @@ const follow = async ({
   return { code, said, asked, posted, raised }
 }
 
-const reopened = [
-  pullAnswer({ queue: false, armed: false }),
-  pullAnswer({ queue: false, armed: false, contexts: [...failed, ...fresh] }),
-  pullAnswer({ queue: false, armed: false, contexts: passed }),
-]
+const reopened = [pullAnswer(), pullAnswer({ contexts: [...failed, ...fresh] }), pullAnswer({ contexts: passed })]
 const taken = await follow({ reads: reopened, files: appFile, runs: [freshRun, prRun] })
 same("an app-code pull request takes a fresh run for the untouched browser test and merges", taken.code, 0)
 same("one comment is posted", taken.posted.length, 1)
@@ -285,8 +261,6 @@ const failedAgain = await follow({
   reads: [
     ...reopened.slice(0, 2),
     pullAnswer({
-      queue: false,
-      armed: false,
       contexts: [{ ...failed[0], databaseId: 3, checkSuite: suite(78) }],
     }),
   ],
@@ -332,48 +306,6 @@ const running = await follow({
 })
 same("a failed check waits for the rest of the run before it judges", [running.code, running.posted.length], [0, 0])
 
-const queued = { position: 1, state: "QUEUED" }
-const requeued = await follow({
-  reads: [
-    pullAnswer({ entry: queued, contexts: [] }),
-    pullAnswer({ armed: false, contexts: [], removal: "failed_checks" }),
-    pullAnswer({ armed: false, contexts: [], removal: "failed_checks" }),
-    pullAnswer({ entry: queued, contexts: [] }),
-    pullAnswer({ merged: true }),
-  ],
-  runs: [queueRun],
-})
-same("a queue drop outside the diff is queued once more and merges", requeued.code, 0)
-same(
-  "with one comment, and no close",
-  [requeued.posted.length, requeued.asked.some((call) => call.startsWith("pr close"))],
-  [1, false],
-)
-
-const conflicted = await follow({
-  reads: [
-    pullAnswer({ entry: queued, contexts: [] }),
-    pullAnswer({ armed: false, contexts: [], removal: "merge_conflict" }),
-    pullAnswer({ armed: false, contexts: [], removal: "merge_conflict" }),
-  ],
-  runs: [queueRun],
-})
-same("a queue drop for another reason is not queued again", [conflicted.code, conflicted.posted.length], [1, 0])
-
-const unqueued = await follow({
-  reads: [
-    pullAnswer({ queue: false, armed: false }),
-    pullAnswer({ queue: false, armed: false, contexts: [...failed, ...fresh] }),
-    pullAnswer({ queue: false, merged: true }),
-  ],
-})
-same("with no merge queue, a failure outside the diff still takes its fresh run", unqueued.code, 0)
-same(
-  "the pull request is closed and reopened, and auto-merge is not armed, since with no queue it would merge without the recheck",
-  unqueued.asked.filter((call) => /^pr (close|reopen|merge)|^run rerun|\/rerun/.test(call)),
-  ["pr close 394", "pr reopen 394"],
-)
-
 const agentRead = "bb45f06d944ab3f17c42637b701939415b73a561"
 const brokenRun = { ...prRun, id: 44895953428, head: agentRead }
 const repeatedRun = { ...brokenRun, id: brokenRun.id + 1 }
@@ -386,7 +318,7 @@ same(
   ],
   [6, true],
 )
-const agentReadPull = (contexts) => pullAnswer({ contexts, queue: false, armed: false, prHead: agentRead })
+const agentReadPull = (contexts) => pullAnswer({ contexts, prHead: agentRead })
 const brokenChecks = { ...failed[0], checkSuite: suite(brokenRun.id) }
 const agentReadRun = await follow({
   number: 1219,

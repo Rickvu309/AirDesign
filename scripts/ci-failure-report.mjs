@@ -117,7 +117,7 @@ export const report = (ranked, repository) => [
       `| ${row.minutes.toFixed(1)} | ${row.count} | ${row.name} | https://github.com/${repository}/actions/runs/${row.runId} | ${correct} |`,
   ),
   "",
-  "Minutes lost add each failed run to the wait until that pull request's next push or re-queue. Take the top class. Find the mistake behind it, and change the repo so it cannot repeat: code first, a check second, a line in AGENTS.md last.",
+  "Minutes lost add each failed run to the wait until that pull request's next push. Take the top class. Find the mistake behind it, and change the repo so it cannot repeat: code first, a check second, a line in AGENTS.md last.",
 ]
 
 const failedConclusions = new Set(["failure", "timed_out", "startup_failure"])
@@ -134,38 +134,19 @@ const stoppedRuns = (runs) => {
   )
 }
 
-const headMovedAfter = (runs, queueRun) => {
-  const ordered = [...runs].sort((left, right) => left.id - right.id)
-  const head = ordered.filter((run) => run.id < queueRun.id).at(-1)
-  return ordered.some((run) => run.id > queueRun.id && run.sha !== head?.sha)
-}
-
-const droppedRuns = ({ runs, queueRuns = [] }) =>
-  queueRuns.filter((run) => failedConclusions.has(run.conclusion) && !headMovedAfter(runs, run))
-
-export const queueNumber = (branch) => Number(/^gh-readonly-queue\/main\/pr-(\d+)-/.exec(branch)?.[1])
-
 export const falseStops = (pulls) => {
   const read = lastMerged(pulls)
   const stops = read
     .map((pull) => {
       const stopped = stoppedRuns(pull.runs)
-      const dropped = droppedRuns(pull)
-      return { number: pull.number, stopped, dropped, runs: [...stopped, ...dropped] }
+      return { number: pull.number, stopped }
     })
-    .filter((stop) => stop.runs.length > 0)
+    .filter((stop) => stop.stopped.length > 0)
   return { read: read.length, count: stops.length, stops }
 }
 
-export const stopLine = ({ number, stopped, dropped }) => {
-  const parts = [
-    ...(stopped.length > 0 ? [`${stopped.length} failed on ${stopped[0].sha.slice(0, 7)}, then passed`] : []),
-    ...(dropped.length > 0
-      ? [`${dropped.length} dropped from the queue by run ${dropped[0].id}, then merged on the same head`]
-      : []),
-  ]
-  return `- #${number}: ${parts.join("; ")}`
-}
+export const stopLine = ({ number, stopped }) =>
+  `- #${number}: ${stopped.length} failed on ${stopped[0].sha.slice(0, 7)}, then passed`
 
 export const repeatRebases = (pulls) => {
   const read = lastMerged(pulls)
@@ -199,7 +180,7 @@ export const alarmAction = (count, open) => {
 
 export const attemptId = (run) => `${run.id}/attempts/${run.attempt}`
 
-const responses = new Set(["head_ref_force_pushed", "committed", "added_to_merge_queue"])
+const responses = new Set(["head_ref_force_pushed", "committed"])
 
 const minutesFrom = (start, end) => {
   const span = Date.parse(end) - Date.parse(start)
@@ -219,30 +200,6 @@ export const lostMinutes = (run, events) => {
   const duration = held(minutesFrom(run.startedAt ?? run.createdAt, run.updatedAt))
   const next = run.updatedAt === undefined ? undefined : responseAt(events, run.updatedAt)
   return duration + (next === undefined ? 0 : held(minutesFrom(run.updatedAt, next)))
-}
-
-export const noticeSamples = (events, queueRuns) => {
-  const failed = (queueRuns ?? [])
-    .filter((run) => failedConclusions.has(run.conclusion) && run.updatedAt)
-    .sort((left, right) => left.updatedAt.localeCompare(right.updatedAt))
-  const removals = events
-    .filter((event) => event.event === "removed_from_merge_queue" && event.at)
-    .sort((left, right) => left.at.localeCompare(right.at))
-  const used = new Set()
-  const waits = []
-  for (const run of failed) {
-    const removal = removals.find((event) => {
-      if (used.has(event)) return false
-      const delta = minutesFrom(run.updatedAt, event.at)
-      return delta !== undefined && delta >= 0 && delta <= 15
-    })
-    if (removal === undefined) continue
-    used.add(removal)
-    const next = responseAt(events, removal.at)
-    if (next === undefined) continue
-    waits.push(held(minutesFrom(removal.at, next)))
-  }
-  return waits
 }
 
 export const mergeMinutes = (pulls) =>
@@ -312,17 +269,6 @@ if (process.argv[1] && path.resolve(process.argv[1]) === self) {
     ]),
   )
   const read = lastMerged(merged)
-  const oldest = read.at(-1).createdAt
-  const queueRuns = gh([
-    "api",
-    `repos/${repository}/actions/workflows/ci.yml/runs?event=merge_group&per_page=100&created=${encodeURIComponent(`>=${oldest}`)}`,
-    "--paginate",
-    "--jq",
-    `.workflow_runs[] | ${fields}`,
-  ])
-    .split("\n")
-    .filter(Boolean)
-    .map((text) => JSON.parse(text))
   const timelineOf = (pull) =>
     gh([
       "api",
@@ -339,14 +285,6 @@ if (process.argv[1] && path.resolve(process.argv[1]) === self) {
     return {
       ...pull,
       runs: runsOf(pull),
-      queueRuns: queueRuns
-        .filter(
-          (run) =>
-            queueNumber(run.branch) === pull.number &&
-            run.createdAt >= pull.createdAt &&
-            run.createdAt <= pull.mergedAt,
-        )
-        .flatMap((run) => [...earlierAttempts(run), run]),
       timeline,
       events: timeline.map((event) => event.event),
     }
@@ -357,7 +295,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === self) {
     return { status: done.status ?? 1, stdout: done.stdout ?? "", stderr: done.stderr ?? "" }
   }
   const losses = pulls.flatMap((pull) =>
-    [...pull.runs, ...pull.queueRuns]
+    pull.runs
       .filter((run) => failedConclusions.has(run.conclusion))
       .flatMap((run) => {
         const { names, warnings } = runClasses({ repository, run, gh: jobs })
@@ -367,19 +305,12 @@ if (process.argv[1] && path.resolve(process.argv[1]) === self) {
   )
   const limits = JSON.parse(fs.readFileSync(path.join(path.dirname(self), "..", "metrics.json"), "utf8"))
   const merge = formatMetric("time-to-merge", median(mergeMinutes(pulls)), limits["time-to-merge"].limit)
-  const notice = formatMetric(
-    "time-to-notice",
-    median(pulls.flatMap((pull) => noticeSamples(pull.timeline, pull.queueRuns))),
-    limits["time-to-notice"].limit,
-  )
   const line = falseStopLine(result)
   const lines = [
     ...report(rankLosses(losses), repository),
     "",
     merge.line,
     ...(merge.over === undefined ? [] : [merge.over]),
-    notice.line,
-    ...(notice.over === undefined ? [] : [notice.over]),
     "",
     line,
     "",
@@ -387,9 +318,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === self) {
     "",
     ...repeatRebaseLines(repeatRebases(pulls)),
   ]
-  for (const metric of [merge, notice]) {
-    if (metric.over !== undefined) console.log(`::warning title=${metric.name}::${metric.over}`)
-  }
+  if (merge.over !== undefined) console.log(`::warning title=${merge.name}::${merge.over}`)
   for (const each of lines) console.log(each)
   if (process.argv[3] === "--issue") {
     const [found] = JSON.parse(

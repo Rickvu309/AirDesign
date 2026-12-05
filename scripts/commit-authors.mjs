@@ -15,7 +15,7 @@ const attributionBot = /factory-droid/i
 const agentLine = /^[^\w\n]*(?:\u{1F916}|\*\*)[^\w\n]*(?:[\w.-]+ ){1,4}responding on behalf of\b/iu
 const reviewLine = /^[^\w\n]*reviewed with sol-loop\b/i
 const largeOutput = 64 * 1024 * 1024
-const eventsThatAddCommits = new Set(["pull_request", "merge_group"])
+const eventsThatAddCommits = new Set(["pull_request"])
 
 export const attributionLine = (text) =>
   text

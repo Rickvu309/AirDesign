@@ -1,8 +1,8 @@
 import { behindMain, conflictsWithMain } from "./land-git.mjs"
 import { failedRunFor } from "./land-follow.mjs"
+import { queueLine } from "./land-pull.mjs"
 import { ciFailureLines } from "./land-report.mjs"
 import { baseFault } from "./pull-base.mjs"
-import { queueLine, removalLine } from "./merge-queue.mjs"
 
 const checksLine = ({ passed, running, failed }) =>
   `${passed.length} passed, ${running.length} running, ${failed.length} failed`
@@ -28,8 +28,7 @@ export const statusLines = ({ number, branch, repository, pull, git, gh, ref = "
   lines.push(`checks      required: ${checksLine(pull.required)}${unfinishedLine(pull.required)}`)
   lines.push(`            not required: ${checksLine(pull.advisory)}${unfinishedLine(pull.advisory)}`)
   lines.push(`queue       ${queueLine(pull)}`)
-  if (removalLine(pull) !== undefined) lines.push(`removed     ${removalLine(pull)}`)
-  const failed = failedRunFor({ gh, repository, branch, head: pull.head, number, event: "pull_request" })
+  const failed = failedRunFor({ gh, repository, branch, head: pull.head })
   lines.push(
     failed === undefined
       ? "last failure none on this head"

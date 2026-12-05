@@ -326,8 +326,8 @@ await runCheck({
 if (allEvents.join() !== "format,lock,unit-tests,release")
   throw new Error("--all must finish checks after preflight fails")
 
-for (const eventName of [undefined, "", "pull_request", "push", "merge_group"]) {
-  const afterPullRequest = eventName === "merge_group" || eventName === "push"
+for (const eventName of [undefined, "", "pull_request", "push"]) {
+  const afterPullRequest = eventName === "push"
   for (const name of everyStep) {
     const shouldWarn = warningSteps.includes(name) || (name === "file-growth" && afterPullRequest)
     const result = await runCheck({
@@ -352,9 +352,7 @@ for (const eventName of [undefined, "", "pull_request", "push", "merge_group"]) 
   if (!printed.join("").includes(`deck.ts is over the limit\n${status} file-growth `))
     throw new Error(`file-growth must print its diagnostic and ${status} on ${eventName}`)
   if (stampable(result.failed, result.ranSteps) !== (status === "warn"))
-    throw new Error(
-      `file-growth must allow check to finish only after the pull request, in the merge queue or on the push to main`,
-    )
+    throw new Error(`file-growth must allow check to finish only after the pull request, on the push to main`)
 }
 
 const collected = new Set()

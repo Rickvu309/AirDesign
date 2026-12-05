@@ -83,8 +83,7 @@ same("and names its subject", merges[0].subject, "Merge origin/main into work")
 const fault = linearFault({ merges })
 for (const [what, part] of [
   ["names the merge commit", merges[0].hash.slice(0, 8)],
-  ["says the queue drops it", "merge_conflict"],
-  ["says the queue rebases commit by commit", "commit by commit"],
+  ["says the rebase replays commit by commit", "commit by commit"],
   ["prints the rebuild command", rebuildCommand],
   ["says pnpm land does it", "pnpm land"],
 ])

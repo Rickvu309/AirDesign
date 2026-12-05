@@ -23,12 +23,11 @@ assert.equal(planted.stepLimit("planted", true), 1200)
 assert.equal(planted.mayPush(["planted"], true), false)
 assert.equal(planted.stampable(["planted"], true), false)
 assert.equal(planted.rerunsAlone("planted"), false)
-for (const event of ["", "pull_request", "merge_group", "push"]) assert.equal(planted.warns("planted", event), false)
+for (const event of ["", "pull_request", "push"]) assert.equal(planted.warns("planted", event), false)
 const afterPr = defineCheckSteps([{ ...row, verdict: "warn-after-pr" }])
 for (const [event, warns] of [
   ["", false],
   ["pull_request", false],
-  ["merge_group", true],
   ["push", true],
 ])
   assert.equal(afterPr.warns("planted", event), warns, `warn-after-pr on ${event || "this machine"}`)
@@ -105,7 +104,6 @@ assert.throws(
 
 const read = (file) => fs.readFileSync(new URL(`../${file}`, import.meta.url), "utf8")
 const workflow = parse(read(".github/workflows/ci.yml"))
-const question = parse(read(".github/actions/queued/action.yml")).runs.steps[0]
 const checkJobsFile = workflow.jobs.changes.steps.find((step) => step.id === "map").with["check-jobs-file"]
 const checkJobs = JSON.parse(read(checkJobsFile))
 const matrixParts = [...new Set(checkJobs.map(({ part }) => part))]
@@ -115,15 +113,6 @@ const calledParts = fs
   .map(([, part]) => part)
 const ranParts = [...matrixParts, ...calledParts]
 assert.deepEqual(ranParts.toSorted(), [...checkSteps.parts(), "pdf"].toSorted(), "ci.yml parts")
-const queueScript = question.run
-const queueCase = queueScript.match(/case "\$PART" in([\s\S]*?)^\s*esac/m)?.[1] ?? ""
-const queueParts = [
-  ...Array.from(queueScript.matchAll(/\[ "\$PART" (?:=|!=) ([\w-]+) \]/g), ([, part]) => part),
-  ...Array.from(queueCase.matchAll(/^\s*([\w-]+(?:\s*\|\s*[\w-]+)*)\)/gm), ([, parts]) =>
-    parts.split(/\s*\|\s*/),
-  ).flat(),
-]
-assert.deepEqual([...new Set(queueParts)].toSorted(), matrixParts.toSorted(), "queued/action.yml parts")
 
 const ciParts = [...JSON.stringify(workflow).matchAll(/matrix\.part\s*[!=]=\s*'([\w-]+)'|--part=([\w-]+)/g)].map(
   ([, comparison, flag]) => comparison ?? flag,

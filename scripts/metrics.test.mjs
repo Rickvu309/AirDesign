@@ -44,7 +44,6 @@ const record = (faults, tests = 2) => {
       "gate-duration": { limit: 60 },
       "ci-duration": { limit: 40 },
       "time-to-merge": { limit: 45 },
-      "time-to-notice": { limit: 15 },
       "drag-frame": { limit: 20 },
       "drag-delay": { limit: 50 },
     }),
@@ -73,12 +72,9 @@ if (steady.rows.find((row) => row.name === "check-duration")?.limit !== 40)
 if (timedMetrics["check-duration"] !== "scripts/check.mjs" || "ci-duration" in timedMetrics)
   throw new Error("check-duration is the local check's seconds, timed by scripts/check.mjs")
 if (timedOnCi["ci-duration"] !== ".github/workflows/ci.yml" || "check-duration" in timedOnCi)
-  throw new Error("ci-duration is the merge queue's minutes, timed by the ci workflow")
-if (
-  reportedMetrics["time-to-merge"] !== "scripts/ci-failure-report.mjs" ||
-  reportedMetrics["time-to-notice"] !== "scripts/ci-failure-report.mjs"
-)
-  throw new Error("time-to-merge and time-to-notice are medians the failure report prints")
+  throw new Error("ci-duration is the push run's minutes on main, timed by the ci workflow")
+if (reportedMetrics["time-to-merge"] !== "scripts/ci-failure-report.mjs")
+  throw new Error("time-to-merge is a median the failure report prints")
 if (
   reportedMetrics["drag-frame"] !== "tests/browser/editor-speed.spec.ts" ||
   reportedMetrics["drag-delay"] !== "tests/browser/editor-speed.spec.ts"

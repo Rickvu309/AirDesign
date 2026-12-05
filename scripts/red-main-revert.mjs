@@ -312,7 +312,7 @@ const followFailedRevert = ({ repository, io, event, target, number, head }) => 
   const { tests } = verdict
   const races = recordRaces({ gh: io.gh, repository, run: event, head, tests, jobs })
   if (races.why !== undefined) return stop(races.why)
-  const body = freshRunComment({ repository, run: event, head, tests, queue: false, races: races.urls, byMap: true })
+  const body = freshRunComment({ repository, run: event, head, tests, races: races.urls, byMap: true })
   const fault =
     postFreshRun({ gh: io.gh, repository, number, body }) ?? reopenPull({ gh: io.owner, repository, number })
   if (fault !== undefined) return stop(fault)
