@@ -1,14 +1,11 @@
 import { BlockPropertyError, type Item, items, keysOf, text, counts } from "../block-props.js"
-import type { Child, LayoutFrame } from "../block-tree.js"
+import { type Child, type LayoutFrame, columnFrame, gridFrame, noPadding, originBox } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
 
 const rules = counts({ fewest: 3, most: 7 })
 
 type Tier = Item<"name" | "caption">
-
-const none = { t: 0, r: 0, b: 0, l: 0 } as const
-
 const refuse = (field: string, note: string): never => {
   throw new BlockPropertyError(field, `pyramid: ${note}`)
 }
@@ -54,60 +51,47 @@ function lane(kit: Kit, name: string, key: string, at: number, count: number): L
   const first = kept.findIndex(({ role }) => role === "slant")
   const last = kept.findLastIndex(({ role }) => role === "slant")
   const inside = kept.findIndex(({ role }) => role === "top")
-  return {
-    type: "frame",
-    name: `Lane: ${key}`,
-    props: {
+  return gridFrame(
+    `Lane: ${key}`,
+    {
       sizing: { w: "fill", h: "fill" },
       cell: { row: at + 1, col: 1 },
-      layout: {
-        mode: "grid",
-        columns: kept.map(({ share }) => ({ fr: share })),
-        rows: [{ fr: 1 }],
-        gap: 0,
-        padding: none,
-      },
+      columns: kept.map(({ share }) => ({ fr: share })),
+      rows: [{ fr: 1 }],
     },
-    children: [
+    [
       kit.part(
         "tier",
         { name: `Tier: ${key}`, taper: slant / (top + step), narrows: "up" },
         { cell: { row: 0, col: first, colSpan: last - first + 1 } },
       ),
-      {
-        type: "frame",
-        name: `Inside: ${key}`,
-        props: {
+      columnFrame(
+        `Inside: ${key}`,
+        {
           sizing: { w: "fill", h: "fill" },
           cell: { row: 0, col: inside },
-          layout: {
-            mode: "column",
-            gap: 0,
-            padding: { ...none, r: "{space.100}", l: "{space.100}" },
-            align: "center-center",
-          },
+          padding: { ...noPadding, r: "{space.100}", l: "{space.100}" },
+          align: "center-center",
         },
-        children: [
-          kit.part("label", { name: `Name: ${key}`, text: name, size: "minor", align: "center", on: "accent" }),
-        ],
-      },
+        [kit.part("label", { name: `Name: ${key}`, text: name, size: "minor", align: "center", on: "accent" })],
+      ),
     ],
-  }
+  )
 }
 
 function note(kit: Kit, caption: string, key: string, at: number): readonly Child[] {
   if (caption.trim() === "") return []
   return [
-    {
-      type: "frame",
-      name: `Note: ${key}`,
-      props: {
+    columnFrame(
+      `Note: ${key}`,
+      {
         sizing: { w: "fill", h: "fill" },
         cell: { row: at + 1, col: 2 },
-        layout: { mode: "column", gap: 0, padding: { ...none, l: "{gap.group}" }, align: "center-left" },
+        padding: { ...noPadding, l: "{gap.group}" },
+        align: "center-left",
       },
-      children: [kit.part("caption", { name: `Caption: ${key}`, text: caption })],
-    },
+      [kit.part("caption", { name: `Caption: ${key}`, text: caption })],
+    ),
     kit.part("leader-line", {
       name: `Tier guide: ${key}`,
       from: `Tier: ${key}`,
@@ -145,39 +129,25 @@ export const pyramid = defineBlock({
   build: ({ tiers: raw, order }, kit) => {
     const tiers = checked(raw, order)
     const keys = keysOf(tiers.map(({ name }) => name))
-    return {
-      type: "frame",
-      name: "Pyramid",
-      props: {
-        box: {
-          x: 0,
-          y: 0,
-          w: "{layout.region.body.w}",
-          h: "{layout.region.body.h}",
-          rotation: 0,
-          flipH: false,
-          flipV: false,
-        },
+    return gridFrame(
+      "Pyramid",
+      {
+        box: originBox("{layout.region.body.w}", "{layout.region.body.h}"),
         sizing: { w: "fixed", h: "fixed" },
-        layout: {
-          mode: "grid",
-          columns: ["hug", { fr: "{layout.region.pyramid.pyramidShare}" }, { fr: "{layout.region.pyramid.noteShare}" }],
-          rows: ["hug", ...tiers.map(() => ({ fr: 1 }))],
-          gap: "{space.100}",
-          padding: none,
-        },
+        columns: ["hug", { fr: "{layout.region.pyramid.pyramidShare}" }, { fr: "{layout.region.pyramid.noteShare}" }],
+        rows: ["hug", ...tiers.map(() => ({ fr: 1 }))],
+        gap: "{space.100}",
       },
-      children: [
-        {
-          type: "frame",
-          name: "Order",
-          props: {
+      [
+        columnFrame(
+          "Order",
+          {
             sizing: { w: "hug", h: "fill" },
             cell: { row: 0, col: 0, rowSpan: tiers.length + 1 },
-            layout: { mode: "column", gap: 0, padding: { ...none, r: "{gap.related}" }, align: "top-left" },
+            padding: { ...noPadding, r: "{gap.related}" },
           },
-          children: [kit.part("axis", { name: "Order axis", direction: "up" })],
-        },
+          [kit.part("axis", { name: "Order axis", direction: "up" })],
+        ),
         kit.part(
           "label",
           { name: "Order name", text: order, size: "small", emphasis: "muted" },
@@ -188,6 +158,6 @@ export const pyramid = defineBlock({
           ...note(kit, caption, keys[at]!, at),
         ]),
       ],
-    }
+    )
   },
 })

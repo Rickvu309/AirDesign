@@ -1,8 +1,8 @@
 import { BlockPropertyError, keysOf, list, text, whole, counts } from "../block-props.js"
 import { defineBlock } from "./define-block.js"
+import { columnFrame, originBox, rowFrame } from "../block-tree.js"
 
 const limits = counts({ entries: 12, wrapped: 7, lines: 2, lastNumber: 99 })
-const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const split = "Continue numbering in a references block on the next slide."
 
 export const references = defineBlock({
@@ -49,79 +49,45 @@ export const references = defineBlock({
     if (entries.length > limits.entries || startAt + entries.length - 1 > limits.lastNumber)
       throw new BlockPropertyError("entries", `references: use up to 12 citations numbered within 1–99. ${split}`)
     const keys = keysOf(entries)
-    return {
-      type: "frame",
-      name: "References",
-      props: {
-        box: {
-          x: 0,
-          y: 0,
-          w: "{layout.region.references.w}",
-          h: "{layout.region.references.h}",
-          rotation: 0,
-          flipH: false,
-          flipV: false,
-        },
+    return columnFrame(
+      "References",
+      {
+        box: originBox("{layout.region.references.w}", "{layout.region.references.h}"),
         sizing: { w: "fixed", h: "hug" },
-        layout: { mode: "column", gap: 0, padding: flat, align: "top-left" },
       },
-      children: [
-        {
-          type: "frame",
-          name: "Bibliography",
-          props: {
-            sizing: { w: "fill", h: "hug", maxW: "{sizing.references.column}" },
-            layout: { mode: "column", gap: "{space.350}", padding: flat, align: "top-left" },
-          },
-          children: [
+      [
+        columnFrame(
+          "Bibliography",
+          { sizing: { w: "fill", h: "hug", maxW: "{sizing.references.column}" }, gap: "{space.350}" },
+          [
             kit.part("label", { name: "Bibliography heading", text: "References", size: "small" }),
-            {
-              type: "frame",
-              name: "Citations",
-              props: {
-                sizing: { w: "fill", h: "hug" },
-                layout: { mode: "column", gap: "{gap.related}", padding: flat, align: "top-left" },
-              },
-              children: entries.map((entry, index) => {
+            columnFrame(
+              "Citations",
+              { sizing: { w: "fill", h: "hug" }, gap: "{gap.related}" },
+              entries.map((entry, index) => {
                 const number = startAt + index
                 const key = keys[index]!
-                return {
-                  type: "frame",
-                  name: `Citation: ${key}`,
-                  props: {
-                    sizing: { w: "fill", h: "hug" },
-                    layout: { mode: "row", gap: 0, padding: flat, align: "top-left" },
-                  },
-                  children: [
-                    kit.part(
-                      "marker-number",
-                      { name: `Citation number: ${key}`, number, emphasis: "muted", treatment: "citation" },
-                      {
-                        box: {
-                          x: 0,
-                          y: 0,
-                          w: "{sizing.references.indent}",
-                          h: 0,
-                          rotation: 0,
-                          flipH: false,
-                          flipV: false,
-                        },
-                        sizing: { w: "fixed", h: "hug" },
-                      },
-                    ),
-                    kit.part("list-item", {
-                      name: `Citation text: ${key}`,
-                      presentation: "plain",
-                      size: "note",
-                      text: entry.trim() === "" ? "Citation to confirm" : entry,
-                    }),
-                  ],
-                }
+                return rowFrame(`Citation: ${key}`, { sizing: { w: "fill", h: "hug" } }, [
+                  kit.part(
+                    "marker-number",
+                    { name: `Citation number: ${key}`, number, emphasis: "muted", treatment: "citation" },
+                    {
+                      box: originBox("{sizing.references.indent}", 0),
+                      sizing: { w: "fixed", h: "hug" },
+                    },
+                  ),
+                  kit.part("list-item", {
+                    name: `Citation text: ${key}`,
+                    presentation: "plain",
+                    size: "note",
+                    text: entry.trim() === "" ? "Citation to confirm" : entry,
+                  }),
+                ])
               }),
-            },
+            ),
           ],
-        },
+        ),
       ],
-    }
+    )
   },
 })

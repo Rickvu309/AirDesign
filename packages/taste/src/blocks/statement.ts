@@ -1,5 +1,6 @@
 import { text } from "../block-props.js"
 import { defineBlock } from "./define-block.js"
+import { columnFrame, originBox } from "../block-tree.js"
 
 export const statement = defineBlock({
   name: "statement",
@@ -14,18 +15,14 @@ export const statement = defineBlock({
     support: text("Payback in 26 months at today's Nordic store margins"),
   },
   variants: [],
-  build: ({ kicker, statement, support }, kit) => ({
-    type: "frame",
-    name: "Statement",
-    props: {
-      box: { x: 0, y: 0, w: "{layout.region.statement.w}", h: 0, rotation: 0, flipH: false, flipV: false },
-      sizing: { w: "fixed", h: "hug" },
-      layout: { mode: "column", gap: "{space.350}", padding: { t: 0, r: 0, b: 0, l: 0 }, align: "top-left" },
-    },
-    children: [
-      ...(kicker === "" ? [] : [kit.part("kicker", { name: "Kicker", text: kicker, emphasis: "emphasised" })]),
-      kit.part("header", { name: "Statement", text: statement, size: "large" }),
-      ...(support === "" ? [] : [kit.part("caption", { name: "Support", text: support, size: "body" })]),
-    ],
-  }),
+  build: ({ kicker, statement, support }, kit) =>
+    columnFrame(
+      "Statement",
+      { box: originBox("{layout.region.statement.w}", 0), sizing: { w: "fixed", h: "hug" }, gap: "{space.350}" },
+      [
+        ...(kicker === "" ? [] : [kit.part("kicker", { name: "Kicker", text: kicker, emphasis: "emphasised" })]),
+        kit.part("header", { name: "Statement", text: statement, size: "large" }),
+        ...(support === "" ? [] : [kit.part("caption", { name: "Support", text: support, size: "body" })]),
+      ],
+    ),
 })

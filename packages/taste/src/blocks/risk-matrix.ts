@@ -1,6 +1,6 @@
 import { BlockPropertyError, choice, filled, keysOf, text, counts } from "../block-props.js"
 import { fixedFacts } from "../fixed-facts.js"
-import type { Child, LayoutFrame } from "../block-tree.js"
+import { type Child, type LayoutFrame, columnFrame, originBox, rowFrame } from "../block-tree.js"
 import { plotted } from "../plotted-property.js"
 import { rampFill, rampSteps } from "../ramps.js"
 import { chartFrame, subtitleMeaning, titleMeaning } from "./chart.js"
@@ -125,24 +125,16 @@ export const riskMatrix = defineBlock({
             ),
           )
         return [
-          {
-            type: "frame",
-            name: `Impact band: ${String(impact)}`,
-            props: {
+          rowFrame(
+            `Impact band: ${String(impact)}`,
+            {
               cell: { row, col: 0 },
-              box: {
-                x: 0,
-                y: 0,
-                w: "{layout.region.riskMatrix.impact.w}",
-                h: 0,
-                rotation: 0,
-                flipH: false,
-                flipV: false,
-              },
+              box: originBox("{layout.region.riskMatrix.impact.w}", 0),
               sizing: { w: "fixed", h: "fill" },
-              layout: { mode: "row", gap: 0, padding: { ...flat, r: "{space.100}" }, align: "center-right" },
+              padding: { ...flat, r: "{space.100}" },
+              align: "center-right",
             },
-            children: [
+            [
               kit.part("axis", {
                 treatment: "ordinal",
                 name: `Impact: ${String(impact)}`,
@@ -151,7 +143,7 @@ export const riskMatrix = defineBlock({
                 fit: "hug",
               }),
             ],
-          } satisfies LayoutFrame,
+          ) satisfies LayoutFrame,
           ...rampSteps.map((likelihood) => {
             const at = `${String(likelihood)} / ${String(impact)}`
             const priority = likelihood * impact
@@ -188,86 +180,54 @@ export const riskMatrix = defineBlock({
       "Risk matrix",
       "{layout.region.riskMatrix.w}",
       { title, subtitle: context },
-      {
-        type: "frame",
-        name: "Matrix and risk key",
-        props: {
-          sizing: { w: "fill", h: "fill" },
-          layout: { mode: "row", gap: "{gap.group}", padding: flat, align: "top-left" },
-        },
-        children: [
+      rowFrame("Matrix and risk key", { sizing: { w: "fill", h: "fill" }, gap: "{gap.group}", padding: flat }, [
+        columnFrame(
+          "Matrix",
           {
-            type: "frame",
-            name: "Matrix",
-            props: {
-              box: {
-                x: 0,
-                y: 0,
-                w: "{layout.region.riskMatrix.grid.w}",
-                h: 0,
-                rotation: 0,
-                flipH: false,
-                flipV: false,
-              },
-              sizing: { w: "fixed", h: "fill" },
-              layout: { mode: "column", gap: "{space.050}", padding: flat, align: "top-left" },
-            },
-            children: [
-              kit.part("label", {
-                name: "Impact axis",
-                text: "Impact (1 lowest, 5 highest)",
-                size: "caption",
-                weight: "bold",
-              }),
-              grid,
-            ],
+            box: originBox("{layout.region.riskMatrix.grid.w}", 0),
+            sizing: { w: "fixed", h: "fill" },
+            gap: "{space.050}",
+            padding: flat,
           },
-          {
-            type: "frame",
-            name: "Risk key",
-            props: {
-              sizing: { w: "fill", h: "hug" },
-              layout: { mode: "column", gap: 0, padding: flat, align: "top-left" },
-            },
-            children: [
-              kit.part("label", { name: "Key heading", text: "**Risks**", size: "caption" }),
-              ...key,
-              ...(method === "none"
-                ? []
-                : [
+          [
+            kit.part("label", {
+              name: "Impact axis",
+              text: "Impact (1 lowest, 5 highest)",
+              size: "caption",
+              weight: "bold",
+            }),
+            grid,
+          ],
+        ),
+        columnFrame("Risk key", { sizing: { w: "fill", h: "hug" }, padding: flat }, [
+          kit.part("label", { name: "Key heading", text: "**Risks**", size: "caption" }),
+          ...key,
+          ...(method === "none"
+            ? []
+            : [
+                columnFrame("Priority", { sizing: { w: "fill", h: "hug" }, padding: { ...flat, t: "{gap.related}" } }, [
+                  kit.part("label", {
+                    name: "Priority heading",
+                    text: "**Priority by likelihood × impact**",
+                    size: "caption",
+                  }),
+                  kit.part(
+                    "legend",
                     {
-                      type: "frame",
-                      name: "Priority",
-                      props: {
-                        sizing: { w: "fill", h: "hug" },
-                        layout: { mode: "column", gap: 0, padding: { ...flat, t: "{gap.related}" }, align: "top-left" },
-                      },
-                      children: [
-                        kit.part("label", {
-                          name: "Priority heading",
-                          text: "**Priority by likelihood × impact**",
-                          size: "caption",
-                        }),
-                        kit.part(
-                          "legend",
-                          {
-                            name: "Priority key",
-                            flow: "column",
-                            entries: zones.map((zone) => ({
-                              part: "heat-cell",
-                              words: zone === "Monitor" ? "Monitor <8" : zone === "Review" ? "Review 8–14" : "Act ≥15",
-                              props: { fill: rampFill("sequential", zoneSteps[zone]) },
-                            })),
-                          },
-                          { sizing: { w: "fill", h: "hug" } },
-                        ),
-                      ],
-                    } satisfies LayoutFrame,
-                  ]),
-            ],
-          },
-        ],
-      },
+                      name: "Priority key",
+                      flow: "column",
+                      entries: zones.map((zone) => ({
+                        part: "heat-cell",
+                        words: zone === "Monitor" ? "Monitor <8" : zone === "Review" ? "Review 8–14" : "Act ≥15",
+                        props: { fill: rampFill("sequential", zoneSteps[zone]) },
+                      })),
+                    },
+                    { sizing: { w: "fill", h: "hug" } },
+                  ),
+                ]) satisfies LayoutFrame,
+              ]),
+        ]),
+      ]),
       kit,
     )
   },

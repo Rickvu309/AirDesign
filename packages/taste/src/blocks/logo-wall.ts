@@ -9,16 +9,13 @@ import {
   text,
   counts,
 } from "../block-props.js"
-import { rowFrame, type Child, type LayoutFrame } from "../block-tree.js"
+import { rowFrame, type Child, type LayoutFrame, columnFrame, originBox } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 
 const logoWallRules = counts({ fewest: 4, most: 30, inRow: 5, listed: 40 })
 const pictureRatio = aspect(1)
-
-const flat = { t: 0, r: 0, b: 0, l: 0 } as const
-
 type Mark = { readonly company: string; readonly picture: string; readonly ratio: number }
 
 const refuse = (field: string, note: string): never => {
@@ -106,27 +103,18 @@ export const logoWall = defineBlock({
   build: ({ title, logos }, kit) => {
     const marks = marksOf(logos)
     const keys = keysOf(marks.map(({ company }) => company))
-    return {
-      type: "frame",
-      name: "Logo wall",
-      props: {
-        box: { x: 0, y: 0, w: "{layout.region.body.w}", h: 0, rotation: 0, flipH: false, flipV: false },
-        sizing: { w: "fixed", h: "hug" },
-        layout: { mode: "column", gap: "{gap.section}", padding: flat, align: "top-left" },
-      },
-      children: [
+    return columnFrame(
+      "Logo wall",
+      { box: originBox("{layout.region.body.w}", 0), sizing: { w: "fixed", h: "hug" }, gap: "{gap.section}" },
+      [
         ...(title.trim() === "" ? [] : [kit.part("header", { name: "Title", text: title, size: "small" })]),
-        {
-          type: "frame",
-          name: "Logos",
-          props: {
-            sizing: { w: "fill", h: "hug" },
-            layout: { mode: "column", gap: "{gap.related}", padding: flat, align: "top-center" },
-          },
-          children: rowsOf(kit, marks, keys, logoWallRules.inRow),
-        },
+        columnFrame(
+          "Logos",
+          { sizing: { w: "fill", h: "hug" }, gap: "{gap.related}", align: "top-center" },
+          rowsOf(kit, marks, keys, logoWallRules.inRow),
+        ),
       ],
-    }
+    )
   },
   advice: "Show fewer logos, or use a wider box.",
 })

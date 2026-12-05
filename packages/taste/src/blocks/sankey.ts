@@ -1,7 +1,7 @@
 import { BlockPropertyError, filled, items, keysOf, names, text, type Item, counts } from "../block-props.js"
 import { fixedFacts } from "../fixed-facts.js"
 import { flowTones } from "../parts/node.js"
-import { drawBlock, type Child } from "../block-tree.js"
+import { drawBlock, type Child, plotFrame } from "../block-tree.js"
 import { chartFrame, countValue, subtitleMeaning, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 import { sourceProperty } from "./source-line.js"
@@ -42,7 +42,6 @@ function ribbon(
 }
 
 const rules = counts({ stages: 4, smallNodes: 4, nodes: 6, links: 16 })
-const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const unit = { kind: "linear", min: 0, max: 1 } as const
 const split = "Reorder the nodes or split the network."
 const alternate = "Use a stock-and-flow diagram for feedback, or split the network."
@@ -252,39 +251,29 @@ export const sankey = defineBlock({
         source,
         subtitle: [subtitle, measureUnit].filter(Boolean).join(", "),
       },
-      {
-        type: "frame",
-        name: "Exhibit",
-        props: { sizing: { w: "fill", h: "fill" }, layout: { mode: "plot", x: unit, y: unit, padding: flat } },
-        children: [
-          {
-            type: "frame",
-            name: "Flows",
-            props: { sizing: { w: "fill", h: "fill" }, layout: { mode: "plot", x: unit, y: unit, padding: flat } },
-            children: ribbons,
-          },
-          ...marks,
-          ...stages.map((stage, at) =>
-            kit.part(
-              "label",
-              {
-                name: `Stage: ${stage}`,
-                text: `**${stage}**`,
-                size: "caption",
-                emphasis: "muted",
-                fit: "hug",
+      plotFrame("Exhibit", { sizing: { w: "fill", h: "fill" }, x: unit, y: unit }, [
+        plotFrame("Flows", { sizing: { w: "fill", h: "fill" }, x: unit, y: unit }, ribbons),
+        ...marks,
+        ...stages.map((stage, at) =>
+          kit.part(
+            "label",
+            {
+              name: `Stage: ${stage}`,
+              text: `**${stage}**`,
+              size: "caption",
+              emphasis: "muted",
+              fit: "hug",
+            },
+            {
+              plot: {
+                x: stageLeft(at) + (at === 0 ? bar + labelInset : at === stages.length - 1 ? -labelInset : bar / 2),
+                y: 1,
+                align: at === 0 ? "top-left" : at === stages.length - 1 ? "top-right" : "top-center",
               },
-              {
-                plot: {
-                  x: stageLeft(at) + (at === 0 ? bar + labelInset : at === stages.length - 1 ? -labelInset : bar / 2),
-                  y: 1,
-                  align: at === 0 ? "top-left" : at === stages.length - 1 ? "top-right" : "top-center",
-                },
-              },
-            ),
+            },
           ),
-        ],
-      },
+        ),
+      ]),
       kit,
     )
   },

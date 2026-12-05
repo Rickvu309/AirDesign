@@ -1,12 +1,9 @@
 import { BlockPropertyError, choice, filled, type Item, items, keysOf, picture, text, counts } from "../block-props.js"
-import type { Child } from "../block-tree.js"
+import { type Child, columnFrame, gridFrame, originBox, rowFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
 
 export const profileRules = counts({ fewest: 3, oneColumn: 6, most: 9 })
-
-const flat = { t: 0, r: 0, b: 0, l: 0 } as const
-
 type Fact = Item<"label" | "value">
 
 const refuse = (note: string): never => {
@@ -31,18 +28,13 @@ function pictureOf(kit: Kit, kind: "person" | "organisation", subject: string, s
 }
 
 function columnOf(kit: Kit, facts: readonly Fact[], keys: readonly string[], first: number, at: number): Child {
-  return {
-    type: "frame",
-    name: `Facts ${String(at + 1)}`,
-    props: {
-      cell: { row: 0, col: at },
-      sizing: { w: "fill", h: "hug" },
-      layout: { mode: "column", gap: "{gap.related}", padding: flat, align: "top-left" },
-    },
-    children: facts.map(({ label, value }, at) =>
+  return columnFrame(
+    `Facts ${String(at + 1)}`,
+    { cell: { row: 0, col: at }, sizing: { w: "fill", h: "hug" }, gap: "{gap.related}" },
+    facts.map(({ label, value }, at) =>
       kit.part("key-value", { name: `Fact: ${keys[first + at]!}`, key: label, value, treatment: "inline" }),
     ),
-  }
+  )
 }
 
 export const profile = defineBlock({
@@ -76,55 +68,34 @@ export const profile = defineBlock({
     const keys = keysOf(listed.map(({ label }) => label))
     const split = listed.length > profileRules.oneColumn ? Math.ceil(listed.length / 2) : listed.length
     const columns = [listed.slice(0, split), listed.slice(split)].filter((part) => part.length > 0)
-    return {
-      type: "frame",
-      name: "Profile",
-      props: {
-        box: { x: 0, y: 0, w: "{layout.region.statement.w}", h: 0, rotation: 0, flipH: false, flipV: false },
+    return rowFrame(
+      "Profile",
+      {
+        box: originBox("{layout.region.statement.w}", 0),
         sizing: { w: "fixed", h: "hug" },
-        layout: { mode: "row", gap: "{gap.section}", padding: flat, align: "top-left", wrap: true },
+        gap: "{gap.section}",
+        wrap: true,
       },
-      children: [
+      [
         pictureOf(kit, subjectKind, subject, shown),
-        {
-          type: "frame",
-          name: "About",
-          props: {
-            sizing: { w: "fill", h: "hug" },
-            layout: { mode: "column", gap: "{gap.group}", padding: flat, align: "top-left" },
-          },
-          children: [
+        columnFrame("About", { sizing: { w: "fill", h: "hug" }, gap: "{gap.group}" }, [
+          columnFrame("Who", { sizing: { w: "fill", h: "hug" }, gap: "{space.100}" }, [
+            kit.part("header", { name: "Name", text: subject }),
+            ...(role.trim() === "" ? [] : [kit.part("label", { name: "Role", text: role, emphasis: "muted" })]),
+          ]),
+          gridFrame(
+            "Facts",
             {
-              type: "frame",
-              name: "Who",
-              props: {
-                sizing: { w: "fill", h: "hug" },
-                layout: { mode: "column", gap: "{space.100}", padding: flat, align: "top-left" },
-              },
-              children: [
-                kit.part("header", { name: "Name", text: subject }),
-                ...(role.trim() === "" ? [] : [kit.part("label", { name: "Role", text: role, emphasis: "muted" })]),
-              ],
+              sizing: { w: "fill", h: "hug" },
+              columns: columns.map(() => ({ fr: 1 })),
+              rows: ["hug"],
+              gap: "{gap.section}",
             },
-            {
-              type: "frame",
-              name: "Facts",
-              props: {
-                sizing: { w: "fill", h: "hug" },
-                layout: {
-                  mode: "grid",
-                  columns: columns.map(() => ({ fr: 1 })),
-                  rows: ["hug"],
-                  gap: "{gap.section}",
-                  padding: flat,
-                },
-              },
-              children: columns.map((part, at) => columnOf(kit, part, keys, at * split, at)),
-            },
-          ],
-        },
+            columns.map((part, at) => columnOf(kit, part, keys, at * split, at)),
+          ),
+        ]),
       ],
-    }
+    )
   },
   advice: "Keep fewer facts, or shorten their values.",
 })

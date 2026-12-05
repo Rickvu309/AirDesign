@@ -1,4 +1,4 @@
-import { drawBlock } from "../block-tree.js"
+import { drawBlock, columnFrame, gridFrame, originBox, rowFrame } from "../block-tree.js"
 import { propOf, readNodeId } from "@airdesign/doom"
 import { filled, items, keysOf, names, text, counts } from "../block-props.js"
 import type { LayoutFrame, LayoutProps } from "../block-tree.js"
@@ -16,26 +16,17 @@ const namesOfKinds = { call: "Synchronous call", signal: "Asynchronous message",
 const fill = { w: "fill", h: "fill" } as const
 
 function point(name: string, cell: NonNullable<LayoutProps["cell"]>, at: "left" | "right"): LayoutFrame {
-  return {
-    type: "frame",
-    name: `${name} placement`,
-    props: {
-      cell,
-      sizing: fill,
-      layout: { mode: "column", gap: 0, padding: flat, align: `top-${at}` },
-    },
-    children: [
-      {
-        type: "frame",
-        name,
-        props: {
-          box: { x: 0, y: 0, w: 0, h: 0, rotation: 0, flipH: false, flipV: false },
-          sizing: { w: "fixed", h: "fixed" },
-        },
-        children: [],
+  return columnFrame(`${name} placement`, { cell, sizing: fill, padding: flat, align: `top-${at}` }, [
+    {
+      type: "frame",
+      name,
+      props: {
+        box: originBox(0, 0),
+        sizing: { w: "fixed", h: "fixed" },
       },
-    ],
-  }
+      children: [],
+    },
+  ])
 }
 
 function keyOf(kit: Kit, kinds: ReadonlySet<(typeof messageKinds)[number]>) {
@@ -75,7 +66,7 @@ function lifeline(name: string) {
     name,
     props: {
       geometry: { kind: "path", d: "M0.5 0L0.5 1" },
-      box: { x: 0, y: 0, w: weight, h: "{part.lifeline.length}", rotation: 0, flipH: false, flipV: false },
+      box: originBox(weight, "{part.lifeline.length}"),
       sizing: { w: "fixed", h: "fill", minH: 0 },
       strokes: [{ kind: "solid", color: { var: "text2" } }],
       stroke: { weight, align: "center", dash: "dash" },
@@ -153,23 +144,16 @@ export const sequenceDiagram = defineBlock({
       const endpoint = (name: string, x: number) =>
         point(name, { row: row + 1, col: Math.min(x, columns - 1) }, x === columns ? "right" : "left")
       return [
-        {
-          type: "frame",
-          name: `Message band: ${key}`,
-          props: {
+        columnFrame(
+          `Message band: ${key}`,
+          {
             cell: { row, col: labelCol, colSpan: edgeGap ? 1 : 2 },
             sizing: fill,
-            layout: {
-              mode: "column",
-              gap: 0,
-              padding: { ...flat, b: "{space.075}" },
-              align: "bottom-left",
-            },
+            padding: { ...flat, b: "{space.075}" },
+            align: "bottom-left",
           },
-          children: [
-            kit.part("label", { name: `Message label: ${key}`, text: label, size: "caption", align: "center" }),
-          ],
-        } satisfies LayoutFrame,
+          [kit.part("label", { name: `Message label: ${key}`, text: label, size: "caption", align: "center" })],
+        ) satisfies LayoutFrame,
         endpoint(send, startX),
         endpoint(receive, endX),
         kit.part("arrow", {
@@ -192,61 +176,40 @@ export const sequenceDiagram = defineBlock({
       ...messages.flatMap(() => ["{sizing.sequenceDiagram.labelBand}", arrowBand] as const),
       "{sizing.sequenceDiagram.tail}",
     ] as const
-    return {
-      type: "frame",
-      name: "Sequence diagram",
-      props: {
-        box: {
-          x: 0,
-          y: 0,
-          w: "{layout.region.sequenceDiagram.w}",
-          h: "{layout.region.sequenceDiagram.h}",
-          rotation: 0,
-          flipH: false,
-          flipV: false,
-        },
+    return columnFrame(
+      "Sequence diagram",
+      {
+        box: originBox("{layout.region.sequenceDiagram.w}", "{layout.region.sequenceDiagram.h}"),
         sizing: { w: "fixed", h: "hug" },
-        layout: { mode: "column", gap: "{space.100}", padding: flat, align: "top-left" },
+        gap: "{space.100}",
+        padding: flat,
       },
-      children: [
-        {
-          type: "frame",
-          name: "Sequence heading",
-          props: {
-            sizing: { w: "fill", h: "hug" },
-            layout: { mode: "column", gap: "{space.050}", padding: flat, align: "top-left" },
-          },
-          children: [
-            kit.part("header", { name: "Heading", text: heading, size: "small" }),
-            ...(subtitle.trim() === ""
-              ? []
-              : [kit.part("label", { name: "Subtitle", text: subtitle, size: "caption", emphasis: "muted" })]),
-          ],
-        },
-        {
-          type: "frame",
-          name: "Interaction",
-          props: {
+      [
+        columnFrame("Sequence heading", { sizing: { w: "fill", h: "hug" }, gap: "{space.050}", padding: flat }, [
+          kit.part("header", { name: "Heading", text: heading, size: "small" }),
+          ...(subtitle.trim() === ""
+            ? []
+            : [kit.part("label", { name: "Subtitle", text: subtitle, size: "caption", emphasis: "muted" })]),
+        ]),
+        gridFrame(
+          "Interaction",
+          {
             sizing: { w: "fill", h: "hug", maxW: "{layout.region.sequenceDiagram.w}" },
-            layout: {
-              mode: "grid",
-              gap: 0,
-              padding: { ...flat, l: "{space.150}", r: "{space.150}" },
-              columns: Array.from({ length: columns }, () => ({ fr: 1 })),
-              rows: rows.map(() => "hug"),
-            },
+            padding: { ...flat, l: "{space.150}", r: "{space.150}" },
+            columns: Array.from({ length: columns }, () => ({ fr: 1 })),
+            rows: rows.map(() => "hug"),
           },
-          children: [
+          [
             ...[...actors.values()].flatMap(({ col, name, key }): LayoutFrame[] => [
-              {
-                type: "frame",
-                name: `Participant: ${key}`,
-                props: {
+              columnFrame(
+                `Participant: ${key}`,
+                {
                   cell: { row: 0, col, colSpan: 2 },
                   sizing: { w: "fill", h: "hug" },
-                  layout: { mode: "column", gap: 0, padding: flat, align: "top-center" },
+                  padding: flat,
+                  align: "top-center",
                 },
-                children: [
+                [
                   kit.part(
                     "node",
                     { name: `Lifeline: ${key} head`, text: name, size: "participant" },
@@ -255,17 +218,17 @@ export const sequenceDiagram = defineBlock({
                     },
                   ),
                 ],
-              },
-              {
-                type: "frame",
-                name: `Lifeline placement: ${key}`,
-                props: {
+              ),
+              rowFrame(
+                `Lifeline placement: ${key}`,
+                {
                   cell: { row: 1, col, colSpan: 2, rowSpan: rows.length - 1 },
                   sizing: fill,
-                  layout: { mode: "row", gap: 0, padding: flat, align: "top-center" },
+                  padding: flat,
+                  align: "top-center",
                 },
-                children: [lifeline(`Lifeline: ${key} stem`)],
-              },
+                [lifeline(`Lifeline: ${key} stem`)],
+              ),
             ]),
             ...rows.map((h, row): LayoutFrame => ({
               type: "frame",
@@ -279,9 +242,9 @@ export const sequenceDiagram = defineBlock({
             })),
             ...laid,
           ],
-        },
+        ),
         ...(kinds.size > 1 ? [keyOf(kit, kinds)] : []),
       ],
-    }
+    )
   },
 })
