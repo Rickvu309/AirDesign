@@ -1,0 +1,80 @@
+import * as doom from "@airdesign/doom"
+import { testTheme } from "@airdesign/doom/testing"
+import { renderToStaticMarkup } from "react-dom/server"
+import { describe, expect, it } from "vitest"
+import { sharedDeckCopy } from "@/copy/shared-deck-copy"
+import { readGuestDeck, type GuestDeck } from "./guest-deck"
+import { GuestView } from "./guest-page"
+
+const view = doom.doomFromTree({ theme: testTheme, slides: [{ name: "One", children: [] }] }).doom
+const fold = doom.foldToJson(view)
+const signIn = "/sign-in?next=%2Fs%2Fdeck1"
+const shared = (role: "can-view" | "can-edit", owner: string | null = "Ada Lindqvist"): GuestDeck => ({
+  ok: true,
+  name: "Q3 board review",
+  owner,
+  role,
+  view,
+})
+const page = (guest: GuestDeck | "loading") =>
+  renderToStaticMarkup(<GuestView id="deck1" guest={guest} signIn={signIn} />)
+const answering =
+  (status: number, body: unknown): typeof fetch =>
+  async () =>
+    new Response(JSON.stringify(body), { status })
+
+describe("the page a signed-out guest sees", () => {
+  it("shows a Can edit deck with who shared it, the sign-up line and the sign-in button", () => {
+    const html = page(shared("can-edit"))
+    expect(html).toMatch(/<h1[^>]*>Q3 board review<\/h1>/)
+    expect(html).toContain(sharedDeckCopy.sharedToEdit("Ada Lindqvist"))
+    expect(html).toContain(`href="${signIn}"`)
+    expect(html).toContain(`>${sharedDeckCopy.signIn}</a>`)
+  })
+
+  it("shows a Can view deck with who shared it and the same button, and no line when the owner is unnamed", () => {
+    const named = page(shared("can-view"))
+    expect(named).toContain(sharedDeckCopy.sharedBy("Ada Lindqvist"))
+    expect(named).not.toContain("Sign up to edit")
+    expect(named).toContain(`>${sharedDeckCopy.signIn}</a>`)
+    expect(page(shared("can-view", null))).not.toMatch(/<\/h1><p/)
+    expect(page(shared("can-edit", null))).toContain(sharedDeckCopy.sharedToEdit(null))
+  })
+
+  it("asks to sign in, with no deck details, when the deck is not shared by link", () => {
+    const html = page({ ok: false })
+    expect(html).toContain('data-guest-page="closed"')
+    expect(html).toContain(sharedDeckCopy.closedTitle)
+    expect(html).toMatch(new RegExp(`href="${signIn.replace("?", "\\?")}"[^>]*>${sharedDeckCopy.closedSignIn}</a>`))
+    expect(html).not.toContain("Q3 board review")
+  })
+
+  it("shows a blank busy page while it loads", () => {
+    expect(page("loading")).toContain('aria-busy="true"')
+  })
+})
+
+describe("reading a guest deck", () => {
+  it("reads a shared deck, a refusal, and treats anything else as a failed request", async () => {
+    const ok = { ok: true, name: "Pitch", owner: null, role: "can-edit", rev: 1, fold }
+    const read = await readGuestDeck("deck1", answering(200, ok))
+    expect(read).toMatchObject({ ok: true, name: "Pitch", owner: null, role: "can-edit" })
+    expect(await readGuestDeck("deck1", answering(404, { ok: false, refusal: "deck" }))).toEqual({ ok: false })
+    expect(await readGuestDeck("deck1", answering(500, { ok: false, refusal: "internal" }))).toBeUndefined()
+    expect(await readGuestDeck("deck1", answering(200, { ok: true, name: "Pitch" }))).toBeUndefined()
+    expect(
+      await readGuestDeck("deck1", async () => {
+        throw new TypeError("offline")
+      }),
+    ).toBeUndefined()
+  })
+
+  it("asks for the deck by id on the guest route", async () => {
+    const asked: string[] = []
+    await readGuestDeck("deck1", async (path) => {
+      asked.push(String(path))
+      return new Response("{}", { status: 404 })
+    })
+    expect(asked).toEqual(["/decks/guest/fold?deck=deck1"])
+  })
+})

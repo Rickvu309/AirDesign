@@ -128,6 +128,9 @@ export {
 
 export {
   creatorRoutes,
+  guestFoldPath,
+  guestMediaPath,
+  guestRoutes,
   presentFoldPath,
   presentMediaPath,
   presentPagePath,

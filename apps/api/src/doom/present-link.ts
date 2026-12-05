@@ -37,19 +37,30 @@ async function shownDeck(db: Sql, token: string): Promise<DeckId | undefined> {
   return (await db.query<{ id: DeckId }>(shownSql, [token])).rows[0]?.id
 }
 
-type Shown = { readonly deck: DeckId; readonly name: string; readonly fold: doom.Doom }
+export type Shown = { readonly deck: DeckId; readonly name: string; readonly owner: string; readonly fold: doom.Doom }
 
-async function shownFold(db: Sql, token: string): Promise<Shown | undefined> {
-  const deck = await shownDeck(db, token)
+type Opened = { name: string; owner: string; trashed: boolean; fold: unknown }
+
+export async function shownFold(db: Sql, deck: DeckId | undefined): Promise<Shown | undefined> {
   if (deck === undefined) return undefined
-  const opened = (await db.query<{ name: string; trashed: boolean; fold: unknown }>(openSql, [deck])).rows[0]
+  const opened = (await db.query<Opened>(openSql, [deck])).rows[0]
   const source = opened === undefined || opened.trashed ? undefined : doom.readFold(opened.fold)
   const fold = source === undefined ? undefined : presentFold(source)
-  return opened === undefined || fold === undefined ? undefined : { deck, name: opened.name, fold }
+  return opened === undefined || fold === undefined ? undefined : { deck, name: opened.name, owner: opened.owner, fold }
+}
+
+export async function paintedMedia(
+  db: Sql,
+  shown: Shown | undefined,
+  sha256: string,
+  store: OriginalStore | undefined,
+): Promise<Uint8Array | undefined> {
+  if (shown === undefined || !doom.imageAssets(shown.fold).has(sha256)) return undefined
+  return storedMedia(db, shown.deck, sha256, store)
 }
 
 export async function presentShow(db: Sql, parsed: { readonly token: string }) {
-  const shown = await shownFold(db, parsed.token)
+  const shown = await shownFold(db, await shownDeck(db, parsed.token))
   if (shown === undefined) return refused("missing")
   return { ok: true, name: shown.name, rev: Number(shown.fold.rev), fold: doom.foldToJson(shown.fold) } as const
 }
@@ -59,7 +70,5 @@ export async function presentMedia(
   parsed: { readonly token: string; readonly sha256: string },
   store: OriginalStore | undefined,
 ): Promise<Uint8Array | undefined> {
-  const shown = await shownFold(db, parsed.token)
-  if (shown === undefined || !doom.imageAssets(shown.fold).has(parsed.sha256)) return undefined
-  return storedMedia(db, shown.deck, parsed.sha256, store)
+  return paintedMedia(db, await shownFold(db, await shownDeck(db, parsed.token)), parsed.sha256, store)
 }

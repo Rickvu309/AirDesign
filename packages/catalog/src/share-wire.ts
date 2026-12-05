@@ -207,6 +207,22 @@ export function presentMediaPath(token: string, sha256: string): string {
   return `${presentRoutes.media.path}?token=${encodeURIComponent(token)}&sha256=${encodeURIComponent(sha256)}`
 }
 
+const readGuestMedia = readInput(z.strictObject({ deck: deckInput, sha256: presentSha }), inputRefusal)
+const guestShow = presentShow.extend({ owner: z.string().nullable(), role: z.enum(deckRoles) })
+
+export const guestRoutes = {
+  fold: { path: "/decks/guest/fold", read: readDeck, result: decodeAnswer(guestShow) },
+  media: { path: "/decks/guest/media", read: readGuestMedia },
+} as const
+
+export function guestFoldPath(deck: string): string {
+  return `${guestRoutes.fold.path}?deck=${encodeURIComponent(deck)}`
+}
+
+export function guestMediaPath(deck: string, sha256: string): string {
+  return `${guestRoutes.media.path}?deck=${encodeURIComponent(deck)}&sha256=${encodeURIComponent(sha256)}`
+}
+
 export const templateRoutes = {
   get: { path: "/templates/get", read: readTemplate, result: decodeAnswer(templateOne) },
   ofDeck: { path: "/templates/of-deck", read: readDeck, result: decodeAnswer(templateOne) },
@@ -242,5 +258,6 @@ export const sharePaths: readonly string[] = [
   ...Object.values(templateRoutes),
   ...Object.values(creatorRoutes),
   ...Object.values(presentRoutes),
+  ...Object.values(guestRoutes),
   templateMediaRoute,
 ].map((route) => route.path)

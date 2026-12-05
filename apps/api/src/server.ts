@@ -465,7 +465,7 @@ export const routes: readonly Route[] = [
         mint: visit.mint,
       }),
   }),
-  ...presentRouteList(http),
+  ...presentRouteList({ ...http, people: (visit: Visit) => (emails) => accountPeople(visit.options.session, emails) }),
   ...accountRouteList(http),
 ]
 

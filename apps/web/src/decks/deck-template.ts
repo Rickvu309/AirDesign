@@ -2,7 +2,7 @@ import { shareRoutes, templateRoutes } from "@airdesign/catalog"
 import { useEffect, useState } from "react"
 import { toast } from "@/components/ui/toast"
 import { templateCopy, type GeneralAccess } from "@/copy/template-copy"
-import { post } from "@/decks/deck-request"
+import { post, postSignedOutQuiet } from "@/decks/deck-request"
 
 async function madeTemplateDeck(deck: string, keepImages: boolean): Promise<string | undefined> {
   try {
@@ -39,7 +39,10 @@ export function useDeckTemplate(deck: string | null, known?: GeneralAccess): Dec
   useEffect(() => {
     if (deck === null) return
     let current = true
-    void Promise.all([post(shareRoutes.people.path, { deck }), post(templateRoutes.ofDeck.path, { deck })])
+    void Promise.all([
+      postSignedOutQuiet(shareRoutes.people.path, { deck }),
+      postSignedOutQuiet(templateRoutes.ofDeck.path, { deck }),
+    ])
       .then(([people, template]) => {
         const role = shareRoutes.people.result(people)
         const of = templateRoutes.ofDeck.result(template)

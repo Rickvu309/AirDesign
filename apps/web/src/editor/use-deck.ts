@@ -40,6 +40,7 @@ export type EditorClient = Pick<
 export type Opening =
   | { readonly status: "loading" }
   | { readonly status: "missing" }
+  | { readonly status: "signed-out" }
   | { readonly status: "ready"; readonly deck: DoomDeck; readonly id: string }
 
 export type OpenOptions = {
@@ -79,7 +80,7 @@ export function useDoomDeck(id: string | null, options: OpenOptions = {}): Openi
         return
       }
       if (!opened.ok) {
-        setOpening({ status: "missing" })
+        setOpening({ status: opened.refusal === "session" ? "signed-out" : "missing" })
         return
       }
       if (fresh) {

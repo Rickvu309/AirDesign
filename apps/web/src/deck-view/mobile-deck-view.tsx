@@ -28,6 +28,7 @@ import { slideAddressOf, slideAddressRead } from "@/lib/slide-address"
 import { canEditSideways } from "@/lib/screen-layout"
 import { slideNumber } from "@/lib/slide-numbering"
 import { DeckSaveLine } from "./deck-save-line"
+import { GuestPage } from "@/editor/guest-page"
 import { PhoneSlideGrid } from "./phone-slide-grid"
 import { roundButton, SlidePager } from "./slide-pager"
 import { useSlideArrival } from "./use-slide-arrival"
@@ -269,13 +270,13 @@ function OpenDeck({
   const retry = useRef<HTMLButtonElement>(null)
   const missing = useRef<HTMLHeadingElement>(null)
   useEffect(() => {
-    if (opening.status === "signed-out") onSignIn()
     if (opening.status === "unavailable" && retried) retry.current?.focus({ preventScroll: true })
     if (opening.status === "missing" && retried) missing.current?.focus({ preventScroll: true })
-  }, [opening.status, retried, onSignIn])
+  }, [opening.status, retried])
   if (opening.status === "ready")
     return <AiraLayout client={opening.deck} focusOnOpen={retried} chosen={chosen} onChoose={onChoose} />
-  if (opening.status === "loading" || opening.status === "signed-out")
+  if (opening.status === "signed-out") return <GuestPage id={id} onFailed={onSignIn} />
+  if (opening.status === "loading")
     return (
       <>
         <Header />
