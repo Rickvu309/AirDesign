@@ -1,0 +1,176 @@
+{
+  "block": "code-block",
+  "definition": "sha256:71b799a4726580b4c22b6e4bdfead6fa98dc49c86576342534bda930e71d750d",
+  "checklist": "sha256:4f201df206fe383ca4fdbd91c8cabdcc3b8f8e7a459a69f08ff3e923b8c8689e",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-05",
+  "images": {
+    "clinical": "sha256:969dce2516d74bdff713cbbf4031fc08288f98741da148fc915c3b4f6c7a858c",
+    "consulting": "sha256:71e24bb8a2f1a2d4efc8b0c08948bcc4587603ffdab3bc7883516b1530b67035",
+    "editorial": "sha256:46610c34cbc5309336539180f9f21bdfdb9d47fb0c0af9484b218a44865dcb1d",
+    "midnight": "sha256:a92b543765e004c5651af89f911d16ede4a601e0e0c75a63bed9e6a34a06f25a",
+    "neutral": "sha256:915af28afb469a2cd4c10ba24201a27a9740d15b9cc12df581daabcc8d20ae88",
+    "technical": "sha256:15eb0546b89ed5e747d8d6bde3e57f20424352f6da45cfff2494c55e31790051"
+  },
+  "answers": {
+    "clinical": {
+      "code-block-01": {
+        "answer": "yes",
+        "evidence": "Nesting is kept: the filter and sort lines are indented 2 spaces inside the function and the return lines 4 spaces, e.g. line 3 under line 2."
+      },
+      "code-block-02": {
+        "answer": "yes",
+        "evidence": "The skipped part is marked on line 5 as '// Input validation omitted.', a JavaScript comment, not a bare '...'."
+      },
+      "code-block-03": {
+        "answer": "yes",
+        "evidence": "The bold lead sentence above the panel says 'In queue.js, the function returns ready jobs in ascending priority order.'"
+      },
+      "code-block-04": {
+        "answer": "yes",
+        "evidence": "Lines 3 and 8 are highlighted in deep blue, and grey notes tagged '[3] Keep ready jobs.' and '[8] Low numbers first.' sit level with them."
+      },
+      "code-block-05": {
+        "answer": "yes",
+        "evidence": "The highlighted lines are the filter test 'job.status === \"ready\"' and the comparator 'a.priority - b.priority', the code behind both claims."
+      },
+      "code-block-line-length": {
+        "answer": "yes",
+        "evidence": "The longest line, '  const ready = queue.filter(job => {', is about 37 characters, and no line wraps."
+      }
+    },
+    "consulting": {
+      "code-block-01": {
+        "answer": "yes",
+        "evidence": "The two-level indentation shows: line 3 'return job.status...' sits deeper than line 2, and the closing '});' lines step back out."
+      },
+      "code-block-02": {
+        "answer": "yes",
+        "evidence": "The omission is a JS line comment, '// Input validation omitted.', on line 5."
+      },
+      "code-block-03": {
+        "answer": "yes",
+        "evidence": "A bold navy sentence before the code says the function in queue.js returns ready jobs in ascending priority order."
+      },
+      "code-block-04": {
+        "answer": "yes",
+        "evidence": "Bright royal-blue bars mark lines 3 and 8, each with a bracketed note '[3]' or '[8]' on the same row to its right."
+      },
+      "code-block-05": {
+        "answer": "yes",
+        "evidence": "The focus covers the status filter on line 3 and the priority subtraction on line 8, enough to see both filtering and order."
+      },
+      "code-block-line-length": {
+        "answer": "yes",
+        "evidence": "All ten lines are short (under 40 characters) and none breaks mid-token."
+      }
+    },
+    "editorial": {
+      "code-block-01": {
+        "answer": "yes",
+        "evidence": "Indentation is preserved on the beige panel: the body is indented under 'function readyJobs(queue) {' and the callbacks one level deeper."
+      },
+      "code-block-02": {
+        "answer": "yes",
+        "evidence": "Line 5 uses '// Input validation omitted.' in JavaScript comment syntax to mark the gap."
+      },
+      "code-block-03": {
+        "answer": "yes",
+        "evidence": "The lead sentence over the panel states what to look for: ready jobs returned in ascending priority order."
+      },
+      "code-block-04": {
+        "answer": "yes",
+        "evidence": "Terracotta bars highlight lines 3 and 8, and the brown-grey notes '[3] Keep ready jobs.' and '[8] Low numbers first.' sit on those rows."
+      },
+      "code-block-05": {
+        "answer": "yes",
+        "evidence": "The terracotta-highlighted lines hold the exact filter and sort comparator needed to verify the sentence."
+      },
+      "code-block-line-length": {
+        "answer": "yes",
+        "evidence": "Every line fits in the panel well under 80 characters; the widest is the queue.filter line at about 37."
+      }
+    },
+    "midnight": {
+      "code-block-01": {
+        "answer": "yes",
+        "evidence": "On the dark card, nested lines keep their indent: lines 3 and 8 are indented further than lines 2 and 7."
+      },
+      "code-block-02": {
+        "answer": "yes",
+        "evidence": "The gap is shown as '// Input validation omitted.' on line 5, a native JS comment."
+      },
+      "code-block-03": {
+        "answer": "yes",
+        "evidence": "A white bold sentence above the card says the queue.js function returns ready jobs in ascending priority order."
+      },
+      "code-block-04": {
+        "answer": "yes",
+        "evidence": "Light cornflower bars highlight lines 3 and 8 with dark text, and grey notes '[3]' and '[8]' sit on the same rows."
+      },
+      "code-block-05": {
+        "answer": "yes",
+        "evidence": "The highlighted lines contain the status === \"ready\" filter and the a.priority - b.priority sort, the two points made."
+      },
+      "code-block-line-length": {
+        "answer": "yes",
+        "evidence": "Each line ends on its own row inside the dark card; the longest, line 2's queue.filter call, is about 37 characters."
+      }
+    },
+    "neutral": {
+      "code-block-01": {
+        "answer": "yes",
+        "evidence": "The rounded pale-grey card keeps 2- and 4-space indents showing the filter and sort callbacks nested in the function."
+      },
+      "code-block-02": {
+        "answer": "yes",
+        "evidence": "Skipped validation is noted as '// Input validation omitted.' on line 5."
+      },
+      "code-block-03": {
+        "answer": "yes",
+        "evidence": "The black bold lead sentence tells the reader to look for ready jobs sorted in ascending priority."
+      },
+      "code-block-04": {
+        "answer": "yes",
+        "evidence": "Cobalt highlight bars on lines 3 and 8 pair with grey notes '[3] Keep ready jobs.' and '[8] Low numbers first.' on the same rows."
+      },
+      "code-block-05": {
+        "answer": "yes",
+        "evidence": "The two cobalt lines carry the filter condition and the ascending comparator that explain the claim."
+      },
+      "code-block-line-length": {
+        "answer": "yes",
+        "evidence": "All lines stay under 40 characters inside the card and none is soft-wrapped."
+      }
+    },
+    "technical": {
+      "code-block-01": {
+        "answer": "yes",
+        "evidence": "Indent levels are kept: line 2 is one step in from line 1, and line 3 one more step in, on the pale blue-grey panel."
+      },
+      "code-block-02": {
+        "answer": "yes",
+        "evidence": "The gap is the JS comment '// Input validation omitted.' on line 5, not an ellipsis."
+      },
+      "code-block-03": {
+        "answer": "yes",
+        "evidence": "The navy lead sentence above the panel says what to look for: ready jobs in ascending priority order."
+      },
+      "code-block-04": {
+        "answer": "yes",
+        "evidence": "Navy bars highlight lines 3 and 8, with slate notes '[3] Keep ready jobs.' and '[8] Low numbers first.' level with each."
+      },
+      "code-block-05": {
+        "answer": "yes",
+        "evidence": "The navy-highlighted lines show exactly the ready filter and the priority subtraction needed for the point."
+      },
+      "code-block-line-length": {
+        "answer": "yes",
+        "evidence": "The widest code line is about 37 characters, well within 80, with no wrapping."
+      }
+    }
+  }
+}

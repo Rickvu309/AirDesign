@@ -1,346 +1,14 @@
 {
   "block": "participant-flow",
-  "definition": "sha256:bddf02afda7166ce9035301b69142e899af5dd0b11cc67445956136996a93f56",
+  "definition": "sha256:407cbb91e2d9f12bb4d75929dbad4f6fdeadce5bf84a67d4a8305f801fbb5030",
   "checklist": "sha256:8b606a8f3774f5f7c58f15aabe23c200be06f3588edd6bd43b52b6f5ea09cdb1",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-03",
-  "images": {
-    "clinical": "sha256:007e1104760bf87da34fa7b0d37e574380fb6e136e1b2764d24515ff3a78a701",
-    "consulting": "sha256:273da8f834471cd5e0691483cd801f098096a0f1c898bfeabd6cb07c1d320212",
-    "editorial": "sha256:1d3df78f458e97adfa36477b0c5915dab73866f49106fa99d9c8a420b1c81583",
-    "midnight": "sha256:cba0750c485088e301734847d74ce91d75010003d37aca36e6cdee90e404b78e",
-    "neutral": "sha256:2b6cc2dd75f09a6a77f230ecce7ef24ae1ceb44e0a8bd9459a8e2542f6f34fd4",
-    "technical": "sha256:fecdbe950612c23bfa628bf9fc3ff5950c1ccfa8f4c04b33cfc6ab2381e52646"
-  },
-  "answers": {
-    "clinical": {
-      "participant-flow-entry": {
-        "answer": "yes",
-        "evidence": "Assessed for eligibility n=128, Excluded n=20 with Ineligible 12, Declined 6, Schedule conflict 2, before Randomised n=108"
-      },
-      "participant-flow-allocation": {
-        "answer": "yes",
-        "evidence": "Allocation row shows Text reminders allocated n=54 and Usual care allocated n=54"
-      },
-      "participant-flow-intervention": {
-        "answer": "yes",
-        "evidence": "Each arm shows Received (52 and 54), Did not receive (2 and 0) and Completed treatment (51 and 54)"
-      },
-      "participant-flow-follow-up": {
-        "answer": "yes",
-        "evidence": "Each arm shows Completed follow-up (51 and 53) and Lost to follow-up (3 and 1) with reasons"
-      },
-      "participant-flow-analysis": {
-        "answer": "yes",
-        "evidence": "Analysed n=51 and n=53, with Excluded n=3 and n=1 and the specific reason No visit record"
-      },
-      "participant-flow-trace": {
-        "answer": "yes",
-        "evidence": "Two columns run top to bottom under phase labels Enrolment, Allocation, Follow-up, Primary analysis with losses at their phase"
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each count label sits in the box of its group and phase"
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Terms such as Randomised, Allocated and Analysed repeat consistently with the title and subtitle"
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark text on pale grey and light blue boxes"
-      },
-      "node-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black text on pale blue and pale grey fills, above 4.5:1"
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black title and subtitle on white"
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Count text is dark on light fills"
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Blue-shaded CONSORT-style flow with stage names at the left (Enrolment, Allocation, Follow-up, Primary analysis) beside text boxes of counts; the boxes are text, not bars sized to values."
-      }
-    },
-    "consulting": {
-      "participant-flow-entry": {
-        "answer": "yes",
-        "evidence": "Assessed n=128 then Excluded n=20 listing Ineligible 12, Declined 6, Schedule conflict 2, then Randomised n=108"
-      },
-      "participant-flow-allocation": {
-        "answer": "yes",
-        "evidence": "Text reminders n=54 and Usual care n=54 shown on the Allocation row"
-      },
-      "participant-flow-intervention": {
-        "answer": "yes",
-        "evidence": "Received 52/54, Did not receive 2/0 and Completed treatment 51/54 per arm"
-      },
-      "participant-flow-follow-up": {
-        "answer": "yes",
-        "evidence": "Completed follow-up 51/53 and Lost to follow-up 3/1 with Unreachable and Moved away"
-      },
-      "participant-flow-analysis": {
-        "answer": "yes",
-        "evidence": "Analysed 51/53 and Excluded 3/1 with reason No visit record"
-      },
-      "participant-flow-trace": {
-        "answer": "yes",
-        "evidence": "Left phase labels with two arm columns; each loss is in its arm at its phase"
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Labels sit inside their own boxes"
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Same plain terms across title, subtitle and boxes"
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark text on light grey and periwinkle fills"
-      },
-      "node-contrast": {
-        "answer": "yes",
-        "evidence": "Black text on light periwinkle and grey, high contrast"
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Dark title and subtitle on white"
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark counts on light fills"
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Periwinkle and grey count boxes in two arms, labelled by a left column of stage names; none is a horizontal bar chart."
-      }
-    },
-    "editorial": {
-      "participant-flow-entry": {
-        "answer": "yes",
-        "evidence": "Assessed n=128, Excluded n=20 with Ineligible 12, Declined 6, Schedule conflict 2, Randomised n=108"
-      },
-      "participant-flow-allocation": {
-        "answer": "yes",
-        "evidence": "Text reminders allocated n=54 and Usual care allocated n=54 in salmon boxes"
-      },
-      "participant-flow-intervention": {
-        "answer": "yes",
-        "evidence": "Received 52/54, Did not receive 2/0, Completed treatment 51/54"
-      },
-      "participant-flow-follow-up": {
-        "answer": "yes",
-        "evidence": "Completed follow-up 51/53 and Lost to follow-up 3/1 with reasons"
-      },
-      "participant-flow-analysis": {
-        "answer": "yes",
-        "evidence": "Analysed 51/53, Excluded 3/1 with specific reason No visit record"
-      },
-      "participant-flow-trace": {
-        "answer": "yes",
-        "evidence": "Phase labels at left and two arm columns keep each group's path and losses separate"
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each label is inside its box"
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Consistent plain terms across title and boxes"
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark text on beige and salmon fills"
-      },
-      "node-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black text on salmon and beige, well above 4.5:1"
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Dark title on cream"
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark counts on light fills"
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Cream CONSORT-style flow with stage names (Enrolment, Allocation, Follow-up, Primary analysis) in a left column beside count boxes of text; the boxes hold counts as text rather than bars drawn to length."
-      }
-    },
-    "midnight": {
-      "participant-flow-entry": {
-        "answer": "yes",
-        "evidence": "Assessed n=128, Excluded n=20 with Ineligible 12, Declined 6, Schedule conflict 2, Randomised n=108"
-      },
-      "participant-flow-allocation": {
-        "answer": "yes",
-        "evidence": "Text reminders n=54 and Usual care n=54 allocated"
-      },
-      "participant-flow-intervention": {
-        "answer": "yes",
-        "evidence": "Received 52/54, Did not receive 2/0, Completed treatment 51/54"
-      },
-      "participant-flow-follow-up": {
-        "answer": "yes",
-        "evidence": "Completed follow-up 51/53 and Lost to follow-up 3/1 with Unreachable and Moved away"
-      },
-      "participant-flow-analysis": {
-        "answer": "yes",
-        "evidence": "Analysed 51/53, Excluded 3/1 for No visit record"
-      },
-      "participant-flow-trace": {
-        "answer": "yes",
-        "evidence": "Phase labels at left and two separate arm columns trace each group"
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Labels sit in their own boxes"
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Consistent plain terms"
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "White text on navy and dark blue boxes"
-      },
-      "node-contrast": {
-        "answer": "yes",
-        "evidence": "White text on dark navy and mid-blue fills, high contrast"
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "White title on near-black navy"
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "White counts on dark fills"
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Dark participant flow whose left-hand stage labels sit beside text boxes with n values; boxes are not data bars."
-      }
-    },
-    "neutral": {
-      "participant-flow-entry": {
-        "answer": "yes",
-        "evidence": "Assessed n=128; Excluded n=20 with Ineligible 12, Declined 6, Schedule conflict 2; Randomised n=108"
-      },
-      "participant-flow-allocation": {
-        "answer": "yes",
-        "evidence": "Text reminders n=54 and Usual care n=54 allocated"
-      },
-      "participant-flow-intervention": {
-        "answer": "yes",
-        "evidence": "Received 52/54, Did not receive 2/0, Completed treatment 51/54"
-      },
-      "participant-flow-follow-up": {
-        "answer": "yes",
-        "evidence": "Completed follow-up 51/53, Lost to follow-up 3/1 with reasons"
-      },
-      "participant-flow-analysis": {
-        "answer": "yes",
-        "evidence": "Analysed 51/53, Excluded 3/1 for No visit record"
-      },
-      "participant-flow-trace": {
-        "answer": "yes",
-        "evidence": "Each arm is its own column under left phase labels, losses shown at the phase they occur"
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Labels are inside their boxes"
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Consistent plain terms"
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark text on light grey and lavender fills"
-      },
-      "node-contrast": {
-        "answer": "yes",
-        "evidence": "Black text on light fills"
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black title on white"
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark counts on light fills"
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Periwinkle-shaded flow boxes with the n counts written inside; there are no horizontal bars sized to values."
-      }
-    },
-    "technical": {
-      "participant-flow-entry": {
-        "answer": "yes",
-        "evidence": "Assessed n=128 and Excluded n=20 (Ineligible 12, Declined 6, Schedule conflict 2) before Randomised n=108"
-      },
-      "participant-flow-allocation": {
-        "answer": "yes",
-        "evidence": "Text reminders n=54 and Usual care n=54 on the Allocation row"
-      },
-      "participant-flow-intervention": {
-        "answer": "yes",
-        "evidence": "Received 52/54, Did not receive 2/0, Completed treatment 51/54"
-      },
-      "participant-flow-follow-up": {
-        "answer": "yes",
-        "evidence": "Completed follow-up 51/53, Lost to follow-up 3/1 with Unreachable and Moved away"
-      },
-      "participant-flow-analysis": {
-        "answer": "yes",
-        "evidence": "Analysed 51/53, Excluded 3/1 with reason No visit record"
-      },
-      "participant-flow-trace": {
-        "answer": "yes",
-        "evidence": "Phase labels at left and two arm columns give each group a separate path"
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Labels sit inside their boxes"
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Consistent plain terms"
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark navy text on pale blue-grey and steel-blue fills"
-      },
-      "node-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black text on steel-blue and pale fills, above 4.5:1"
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Dark navy title on off-white"
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark counts on light fills"
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Flow diagram with stage labels at left and fixed-width boxes with arrows; no bar chart."
-      }
-    }
-  },
+  "date": "2026-12-05",
+  "images": {},
+  "answers": {},
   "history": [
     {
       "definition": "sha256:bddf02afda7166ce9035301b69142e899af5dd0b11cc67445956136996a93f56",
@@ -1002,50 +670,859 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:bddf02afda7166ce9035301b69142e899af5dd0b11cc67445956136996a93f56",
+      "checklist": "sha256:8b606a8f3774f5f7c58f15aabe23c200be06f3588edd6bd43b52b6f5ea09cdb1",
+      "images": {
+        "clinical": "sha256:007e1104760bf87da34fa7b0d37e574380fb6e136e1b2764d24515ff3a78a701",
+        "consulting": "sha256:273da8f834471cd5e0691483cd801f098096a0f1c898bfeabd6cb07c1d320212",
+        "editorial": "sha256:1d3df78f458e97adfa36477b0c5915dab73866f49106fa99d9c8a420b1c81583",
+        "midnight": "sha256:cba0750c485088e301734847d74ce91d75010003d37aca36e6cdee90e404b78e",
+        "neutral": "sha256:2b6cc2dd75f09a6a77f230ecce7ef24ae1ceb44e0a8bd9459a8e2542f6f34fd4",
+        "technical": "sha256:fecdbe950612c23bfa628bf9fc3ff5950c1ccfa8f4c04b33cfc6ab2381e52646"
+      },
+      "imageDiffs": {
+        "clinical": {
+          "judgedHash": "sha256:007e1104760bf87da34fa7b0d37e574380fb6e136e1b2764d24515ff3a78a701",
+          "freshHash": "sha256:007e1104760bf87da34fa7b0d37e574380fb6e136e1b2764d24515ff3a78a701",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "consulting": {
+          "judgedHash": "sha256:273da8f834471cd5e0691483cd801f098096a0f1c898bfeabd6cb07c1d320212",
+          "freshHash": "sha256:273da8f834471cd5e0691483cd801f098096a0f1c898bfeabd6cb07c1d320212",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "editorial": {
+          "judgedHash": "sha256:18fab42af0c731f07f8201dc833cc2c475db928793b5fc105c1bb6fe3df46b5e",
+          "freshHash": "sha256:1d3df78f458e97adfa36477b0c5915dab73866f49106fa99d9c8a420b1c81583",
+          "channelDelta": 8,
+          "percentOverDelta": 0.000048225308641975306,
+          "maxChannelDelta": 34
+        },
+        "midnight": {
+          "judgedHash": "sha256:e4a5d05b78fd5affbfc9c357657f6e7546b976d409c514e3a7554a3a86845caf",
+          "freshHash": "sha256:cba0750c485088e301734847d74ce91d75010003d37aca36e6cdee90e404b78e",
+          "channelDelta": 8,
+          "percentOverDelta": 0.000048225308641975306,
+          "maxChannelDelta": 39
+        },
+        "neutral": {
+          "judgedHash": "sha256:ef5290470564d30cf7fce4f42125cbb20b863410b78fc04405615129cae37431",
+          "freshHash": "sha256:2b6cc2dd75f09a6a77f230ecce7ef24ae1ceb44e0a8bd9459a8e2542f6f34fd4",
+          "channelDelta": 8,
+          "percentOverDelta": 0.000048225308641975306,
+          "maxChannelDelta": 36
+        },
+        "technical": {
+          "judgedHash": "sha256:cbcc4414cbad4f4ba4087c016716a5316d8f56d8bb1ae2cefc9d83d53dbe512e",
+          "freshHash": "sha256:fecdbe950612c23bfa628bf9fc3ff5950c1ccfa8f4c04b33cfc6ab2381e52646",
+          "channelDelta": 8,
+          "percentOverDelta": 0.00014467592592592592,
+          "maxChannelDelta": 23
+        }
+      },
+      "date": "2026-12-05",
+      "answers": {
+        "clinical": {
+          "participant-flow-entry": {
+            "answer": "yes",
+            "evidence": "Assessed for eligibility n=128, Excluded n=20 with Ineligible 12, Declined 6, Schedule conflict 2, before Randomised n=108"
+          },
+          "participant-flow-allocation": {
+            "answer": "yes",
+            "evidence": "Allocation row shows Text reminders allocated n=54 and Usual care allocated n=54"
+          },
+          "participant-flow-intervention": {
+            "answer": "yes",
+            "evidence": "Each arm shows Received (52 and 54), Did not receive (2 and 0) and Completed treatment (51 and 54)"
+          },
+          "participant-flow-follow-up": {
+            "answer": "yes",
+            "evidence": "Each arm shows Completed follow-up (51 and 53) and Lost to follow-up (3 and 1) with reasons"
+          },
+          "participant-flow-analysis": {
+            "answer": "yes",
+            "evidence": "Analysed n=51 and n=53, with Excluded n=3 and n=1 and the specific reason No visit record"
+          },
+          "participant-flow-trace": {
+            "answer": "yes",
+            "evidence": "Two columns run top to bottom under phase labels Enrolment, Allocation, Follow-up, Primary analysis with losses at their phase"
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each count label sits in the box of its group and phase"
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Terms such as Randomised, Allocated and Analysed repeat consistently with the title and subtitle"
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text on pale grey and light blue boxes"
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black text on pale blue and pale grey fills, above 4.5:1"
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black title and subtitle on white"
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Count text is dark on light fills"
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Blue-shaded CONSORT-style flow with stage names at the left (Enrolment, Allocation, Follow-up, Primary analysis) beside text boxes of counts; the boxes are text, not bars sized to values."
+          }
+        },
+        "consulting": {
+          "participant-flow-entry": {
+            "answer": "yes",
+            "evidence": "Assessed n=128 then Excluded n=20 listing Ineligible 12, Declined 6, Schedule conflict 2, then Randomised n=108"
+          },
+          "participant-flow-allocation": {
+            "answer": "yes",
+            "evidence": "Text reminders n=54 and Usual care n=54 shown on the Allocation row"
+          },
+          "participant-flow-intervention": {
+            "answer": "yes",
+            "evidence": "Received 52/54, Did not receive 2/0 and Completed treatment 51/54 per arm"
+          },
+          "participant-flow-follow-up": {
+            "answer": "yes",
+            "evidence": "Completed follow-up 51/53 and Lost to follow-up 3/1 with Unreachable and Moved away"
+          },
+          "participant-flow-analysis": {
+            "answer": "yes",
+            "evidence": "Analysed 51/53 and Excluded 3/1 with reason No visit record"
+          },
+          "participant-flow-trace": {
+            "answer": "yes",
+            "evidence": "Left phase labels with two arm columns; each loss is in its arm at its phase"
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Labels sit inside their own boxes"
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Same plain terms across title, subtitle and boxes"
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text on light grey and periwinkle fills"
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Black text on light periwinkle and grey, high contrast"
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Dark title and subtitle on white"
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark counts on light fills"
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Periwinkle and grey count boxes in two arms, labelled by a left column of stage names; none is a horizontal bar chart."
+          }
+        },
+        "editorial": {
+          "participant-flow-entry": {
+            "answer": "yes",
+            "evidence": "Assessed n=128, Excluded n=20 with Ineligible 12, Declined 6, Schedule conflict 2, Randomised n=108"
+          },
+          "participant-flow-allocation": {
+            "answer": "yes",
+            "evidence": "Text reminders allocated n=54 and Usual care allocated n=54 in salmon boxes"
+          },
+          "participant-flow-intervention": {
+            "answer": "yes",
+            "evidence": "Received 52/54, Did not receive 2/0, Completed treatment 51/54"
+          },
+          "participant-flow-follow-up": {
+            "answer": "yes",
+            "evidence": "Completed follow-up 51/53 and Lost to follow-up 3/1 with reasons"
+          },
+          "participant-flow-analysis": {
+            "answer": "yes",
+            "evidence": "Analysed 51/53, Excluded 3/1 with specific reason No visit record"
+          },
+          "participant-flow-trace": {
+            "answer": "yes",
+            "evidence": "Phase labels at left and two arm columns keep each group's path and losses separate"
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each label is inside its box"
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Consistent plain terms across title and boxes"
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text on beige and salmon fills"
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black text on salmon and beige, well above 4.5:1"
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Dark title on cream"
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark counts on light fills"
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Cream CONSORT-style flow with stage names (Enrolment, Allocation, Follow-up, Primary analysis) in a left column beside count boxes of text; the boxes hold counts as text rather than bars drawn to length."
+          }
+        },
+        "midnight": {
+          "participant-flow-entry": {
+            "answer": "yes",
+            "evidence": "Assessed n=128, Excluded n=20 with Ineligible 12, Declined 6, Schedule conflict 2, Randomised n=108"
+          },
+          "participant-flow-allocation": {
+            "answer": "yes",
+            "evidence": "Text reminders n=54 and Usual care n=54 allocated"
+          },
+          "participant-flow-intervention": {
+            "answer": "yes",
+            "evidence": "Received 52/54, Did not receive 2/0, Completed treatment 51/54"
+          },
+          "participant-flow-follow-up": {
+            "answer": "yes",
+            "evidence": "Completed follow-up 51/53 and Lost to follow-up 3/1 with Unreachable and Moved away"
+          },
+          "participant-flow-analysis": {
+            "answer": "yes",
+            "evidence": "Analysed 51/53, Excluded 3/1 for No visit record"
+          },
+          "participant-flow-trace": {
+            "answer": "yes",
+            "evidence": "Phase labels at left and two separate arm columns trace each group"
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Labels sit in their own boxes"
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Consistent plain terms"
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "White text on navy and dark blue boxes"
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "White text on dark navy and mid-blue fills, high contrast"
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "White title on near-black navy"
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "White counts on dark fills"
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Dark participant flow whose left-hand stage labels sit beside text boxes with n values; boxes are not data bars."
+          }
+        },
+        "neutral": {
+          "participant-flow-entry": {
+            "answer": "yes",
+            "evidence": "Assessed n=128; Excluded n=20 with Ineligible 12, Declined 6, Schedule conflict 2; Randomised n=108"
+          },
+          "participant-flow-allocation": {
+            "answer": "yes",
+            "evidence": "Text reminders n=54 and Usual care n=54 allocated"
+          },
+          "participant-flow-intervention": {
+            "answer": "yes",
+            "evidence": "Received 52/54, Did not receive 2/0, Completed treatment 51/54"
+          },
+          "participant-flow-follow-up": {
+            "answer": "yes",
+            "evidence": "Completed follow-up 51/53, Lost to follow-up 3/1 with reasons"
+          },
+          "participant-flow-analysis": {
+            "answer": "yes",
+            "evidence": "Analysed 51/53, Excluded 3/1 for No visit record"
+          },
+          "participant-flow-trace": {
+            "answer": "yes",
+            "evidence": "Each arm is its own column under left phase labels, losses shown at the phase they occur"
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Labels are inside their boxes"
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Consistent plain terms"
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text on light grey and lavender fills"
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Black text on light fills"
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black title on white"
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark counts on light fills"
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Periwinkle-shaded flow boxes with the n counts written inside; there are no horizontal bars sized to values."
+          }
+        },
+        "technical": {
+          "participant-flow-entry": {
+            "answer": "yes",
+            "evidence": "Assessed n=128 and Excluded n=20 (Ineligible 12, Declined 6, Schedule conflict 2) before Randomised n=108"
+          },
+          "participant-flow-allocation": {
+            "answer": "yes",
+            "evidence": "Text reminders n=54 and Usual care n=54 on the Allocation row"
+          },
+          "participant-flow-intervention": {
+            "answer": "yes",
+            "evidence": "Received 52/54, Did not receive 2/0, Completed treatment 51/54"
+          },
+          "participant-flow-follow-up": {
+            "answer": "yes",
+            "evidence": "Completed follow-up 51/53, Lost to follow-up 3/1 with Unreachable and Moved away"
+          },
+          "participant-flow-analysis": {
+            "answer": "yes",
+            "evidence": "Analysed 51/53, Excluded 3/1 with reason No visit record"
+          },
+          "participant-flow-trace": {
+            "answer": "yes",
+            "evidence": "Phase labels at left and two arm columns give each group a separate path"
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Labels sit inside their boxes"
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Consistent plain terms"
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy text on pale blue-grey and steel-blue fills"
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black text on steel-blue and pale fills, above 4.5:1"
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy title on off-white"
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark counts on light fills"
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Flow diagram with stage labels at left and fixed-width boxes with arrows; no bar chart."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "participant-flow-entry",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "participant-flow-allocation",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "participant-flow-intervention",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "participant-flow-follow-up",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "participant-flow-analysis",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "participant-flow-trace",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-identifies-target",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-plain-terms",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "node-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "participant-flow-entry",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "participant-flow-allocation",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "participant-flow-intervention",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "participant-flow-follow-up",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "participant-flow-analysis",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "participant-flow-trace",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-identifies-target",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-plain-terms",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "node-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "participant-flow-entry",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "participant-flow-allocation",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "participant-flow-intervention",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "participant-flow-follow-up",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "participant-flow-analysis",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "participant-flow-trace",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-identifies-target",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-plain-terms",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "node-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "participant-flow-entry",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "participant-flow-allocation",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "participant-flow-intervention",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "participant-flow-follow-up",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "participant-flow-analysis",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "participant-flow-trace",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-identifies-target",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-plain-terms",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "node-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "participant-flow-entry",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "participant-flow-allocation",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "participant-flow-intervention",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "participant-flow-follow-up",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "participant-flow-analysis",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "participant-flow-trace",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-identifies-target",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-plain-terms",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "node-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "participant-flow-entry",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "participant-flow-allocation",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "participant-flow-intervention",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "participant-flow-follow-up",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "participant-flow-analysis",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "participant-flow-trace",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-identifies-target",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-plain-terms",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "node-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        }
+      ]
     }
-  ],
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:007e1104760bf87da34fa7b0d37e574380fb6e136e1b2764d24515ff3a78a701",
-      "freshHash": "sha256:007e1104760bf87da34fa7b0d37e574380fb6e136e1b2764d24515ff3a78a701",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:273da8f834471cd5e0691483cd801f098096a0f1c898bfeabd6cb07c1d320212",
-      "freshHash": "sha256:273da8f834471cd5e0691483cd801f098096a0f1c898bfeabd6cb07c1d320212",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:18fab42af0c731f07f8201dc833cc2c475db928793b5fc105c1bb6fe3df46b5e",
-      "freshHash": "sha256:1d3df78f458e97adfa36477b0c5915dab73866f49106fa99d9c8a420b1c81583",
-      "channelDelta": 8,
-      "percentOverDelta": 0.000048225308641975306,
-      "maxChannelDelta": 34
-    },
-    "midnight": {
-      "judgedHash": "sha256:e4a5d05b78fd5affbfc9c357657f6e7546b976d409c514e3a7554a3a86845caf",
-      "freshHash": "sha256:cba0750c485088e301734847d74ce91d75010003d37aca36e6cdee90e404b78e",
-      "channelDelta": 8,
-      "percentOverDelta": 0.000048225308641975306,
-      "maxChannelDelta": 39
-    },
-    "neutral": {
-      "judgedHash": "sha256:ef5290470564d30cf7fce4f42125cbb20b863410b78fc04405615129cae37431",
-      "freshHash": "sha256:2b6cc2dd75f09a6a77f230ecce7ef24ae1ceb44e0a8bd9459a8e2542f6f34fd4",
-      "channelDelta": 8,
-      "percentOverDelta": 0.000048225308641975306,
-      "maxChannelDelta": 36
-    },
-    "technical": {
-      "judgedHash": "sha256:cbcc4414cbad4f4ba4087c016716a5316d8f56d8bb1ae2cefc9d83d53dbe512e",
-      "freshHash": "sha256:fecdbe950612c23bfa628bf9fc3ff5950c1ccfa8f4c04b33cfc6ab2381e52646",
-      "channelDelta": 8,
-      "percentOverDelta": 0.00014467592592592592,
-      "maxChannelDelta": 23
-    }
-  }
+  ]
 }

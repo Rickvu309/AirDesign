@@ -1,56 +1,397 @@
 {
   "block": "api-example",
-  "definition": "sha256:8670c8b90e61d3978bf8b2b0c372b98c19cdb9486a1d10d5f4ee9b624a92653d",
+  "definition": "sha256:94a398979da6118ee1736e26e094360f3d92852a52f9d10cc579b473c386d852",
   "checklist": "sha256:e45666de948d0da0df09b9453a6db1a4d3a5a21ee6c14c296f18ad329c735c6e",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"
   },
-  "date": "2026-12-03",
+  "date": "2026-12-05",
   "images": {
-    "clinical": "sha256:c83dc3918f18e93b8aa4afb0a353da04488b0050aae30db58358c2d015157389",
-    "consulting": "sha256:d21c4097080a47d145b3d3357f7e9e2d4520becbace008d3a26a699f8ee8e81c",
-    "editorial": "sha256:fc2adebc7c5108517307bd620f89f7c28389dd8bd2d8292849c3941b7e7b7a74",
-    "midnight": "sha256:f8cc6d3d76a2f5d174db4a9afed97dd2f20e8ebbd6a9e38ab74b04de6d1b544e",
-    "neutral": "sha256:a5c7e0a3683bce7c97b2548a18a46949104110032749ffcc008612f9ebc42485",
-    "technical": "sha256:0485f6714be0479b9c936acb9302530d2fe950a61e8543d04a940f7d1d2e94b0"
+    "clinical": "sha256:ef5246bc960d83af818146b4fdb9681fda27b9ee5207429b124e5e44e5e7322f",
+    "consulting": "sha256:b3d59be1cc5dffae53160689e68ab2a4b46cefbb84aaa2e2d04bf4537fb028d7",
+    "editorial": "sha256:af7579e74df8bdc5c028da157c5427bf2ecfb658b56cfbaa819d1f8487e4bebf",
+    "midnight": "sha256:26065f9c96ac6967eca29383cff75f00980a5bc8cc406c7b7d33772690758d54",
+    "neutral": "sha256:b7d118b005e56ff3bf372ce410f1d7fb89cbf87c74988d0e2181db617e597ab2",
+    "technical": "sha256:6ca29a38f6d979bf1d10e5a87903c15fd660219d9ae4e4abbc64c4ef5d201cdc"
   },
   "answers": {
     "clinical": {
+      "api-example-one-operation": {
+        "answer": "yes",
+        "evidence": "The left panel header reads 'Request POST /v1/shipping-quotes', one method and one path, and the right panel is its single response."
+      },
+      "api-example-request-input": {
+        "answer": "yes",
+        "evidence": "The request body gives concrete values: \"weightGrams\": 750 and \"service\": \"standard\"."
+      },
+      "api-example-matched-response": {
+        "answer": "yes",
+        "evidence": "The response is JSON like the request and echoes weightGrams 750 and service \"standard\", adding priceCents 650, which matches the title's $6.50."
+      },
+      "api-example-field-context": {
+        "answer": "yes",
+        "evidence": "Slate-grey notes sit beside the fields: 'Optional. Use standard or express. Defaults to standard.' next to service, and 'Counts business days' next to deliveryDays."
+      },
+      "api-example-status": {
+        "answer": "yes",
+        "evidence": "The right panel header reads 'Response 200 OK' in bold monospace."
+      },
       "api-example-error-case": {
         "answer": "n/a",
-        "evidence": "No error response: the right panel reads \"Response 200 OK\" and returns priceCents 650 and deliveryDays 3, annotated \"Counts business days\"."
+        "evidence": "No error response: the only response shown is a 200 OK quote with priceCents 650 and deliveryDays 3."
+      },
+      "api-example-pair-order": {
+        "answer": "yes",
+        "evidence": "Two equal light-grey panels sit side by side under one title, Request on the left and Response on the right."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The title 'A 750 g parcel costs $6.50 to ship' is dark charcoal on white, far above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each note starts on the same line as the field it explains: the service note aligns with the \"service\" line, and 'Counts business days' with deliveryDays."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The title's '750 g' and '$6.50' match the body's weightGrams 750 and priceCents 650, and the note says 'standard or express' like the service value."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the exhibit is two grey code panels of JSON with side notes."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The only short forms are the standard 'g', 'POST', 'OK' and the path's 'v1'; the notes spell out 'business days' and 'Defaults to standard'."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The slate-grey notes (about #4c6272) on the #f0f4f5 panel measure about 5.7:1, and the dark monospace JSON is higher."
       }
     },
     "consulting": {
+      "api-example-one-operation": {
+        "answer": "yes",
+        "evidence": "There is one operation, labelled 'POST /v1/shipping-quotes' in bold monospace after 'Request'."
+      },
+      "api-example-request-input": {
+        "answer": "yes",
+        "evidence": "Example inputs are filled in: weight 750 grams and service \"standard\"."
+      },
+      "api-example-matched-response": {
+        "answer": "yes",
+        "evidence": "The response JSON repeats \"weightGrams\": 750 and \"service\": \"standard\" exactly, then gives priceCents 650 and deliveryDays 3."
+      },
+      "api-example-field-context": {
+        "answer": "yes",
+        "evidence": "Mid-grey side notes explain the optional service field and its default, and that deliveryDays counts business days."
+      },
+      "api-example-status": {
+        "answer": "yes",
+        "evidence": "'Response 200 OK' labels the right panel."
+      },
       "api-example-error-case": {
         "answer": "n/a",
-        "evidence": "No error response: a serif title over two grey panels, a POST /v1/shipping-quotes request and a successful \"200 OK\" response carrying the quoted price."
+        "evidence": "No error response: a single successful 200 OK body with four fields is shown."
+      },
+      "api-example-pair-order": {
+        "answer": "yes",
+        "evidence": "The request panel comes first at left and the response second at right, both flat #f0f0f0 panels grouped under the serif title."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The serif title is near-black navy on white, well above AA."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Side notes are set on the same baseline as their fields, so 'Counts business days' clearly refers to deliveryDays."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The note uses 'standard' and 'express', the same words as the service value, and the title uses grams and dollars that match the JSON numbers."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: two flat #f0f0f0 panels hold the request and response JSON."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No invented short forms: notes are full words, and 'g', 'POST' and '200 OK' are standard terms."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The mid-grey notes (#656565) on the #f0f0f0 panel measure about 5.1:1, above 4.5:1."
       }
     },
     "editorial": {
+      "api-example-one-operation": {
+        "answer": "yes",
+        "evidence": "The beige request panel is headed 'Request POST /v1/shipping-quotes', naming a single method and endpoint."
+      },
+      "api-example-request-input": {
+        "answer": "yes",
+        "evidence": "The request body carries real example values, 750 for weightGrams and \"standard\" for service."
+      },
+      "api-example-matched-response": {
+        "answer": "yes",
+        "evidence": "The beige response panel is JSON with the same 750 and \"standard\" values, plus priceCents 650 that matches '$6.50' in the serif title."
+      },
+      "api-example-field-context": {
+        "answer": "yes",
+        "evidence": "Brown-grey notes explain that service is optional with standard or express, defaulting to standard, and that deliveryDays counts business days."
+      },
+      "api-example-status": {
+        "answer": "yes",
+        "evidence": "The response heading reads 'Response 200 OK'."
+      },
       "api-example-error-case": {
         "answer": "n/a",
-        "evidence": "No error response: the beige response panel shows only the success status \"200 OK\"; its one note explains deliveryDays, and the request note wraps over four lines."
+        "evidence": "No error response: only the 200 OK success body appears on the cream slide."
+      },
+      "api-example-pair-order": {
+        "answer": "yes",
+        "evidence": "Request first (left beige panel) and response second (right beige panel), side by side under one heading."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The serif title in near-black on the cream page has very high contrast."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each brown-grey note begins on the line of the field it explains, right of the value."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Note wording repeats the JSON's own words ('standard', 'express', 'days'), and the title's grams match weightGrams."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars: two beige JSON panels with brown-grey notes on cream."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Labels use only established forms ('g', 'POST', 'OK'); nothing is shortened to fit."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The brown-grey notes (#6b5d52) on the #efe8dd beige panel measure about 5.2:1."
       }
     },
     "midnight": {
+      "api-example-one-operation": {
+        "answer": "yes",
+        "evidence": "The dark request card is headed 'Request POST /v1/shipping-quotes', a single operation."
+      },
+      "api-example-request-input": {
+        "answer": "yes",
+        "evidence": "The request JSON uses example values 750 and \"standard\" for its two fields."
+      },
+      "api-example-matched-response": {
+        "answer": "yes",
+        "evidence": "The response card is JSON with identical weightGrams 750 and service \"standard\", plus priceCents 650 and deliveryDays 3."
+      },
+      "api-example-field-context": {
+        "answer": "yes",
+        "evidence": "Light grey notes beside the pair explain the optional service field with its default, and that deliveryDays counts business days."
+      },
+      "api-example-status": {
+        "answer": "yes",
+        "evidence": "The right card's header says 'Response 200 OK' in white."
+      },
       "api-example-error-case": {
         "answer": "n/a",
-        "evidence": "No error response: the dark rounded response card is headed \"Response 200 OK\" with four returned fields and no 4xx or 5xx case."
+        "evidence": "No error response: the right card shows a 200 OK quote body."
+      },
+      "api-example-pair-order": {
+        "answer": "yes",
+        "evidence": "Two rounded slate cards on the dark slide: Request on the left first, Response on the right second."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The white title on the near-black slide is very high contrast."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Notes sit on the same row as their field, e.g. 'Counts business days' right after \"deliveryDays\": 3."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The notes reuse the JSON's terms 'standard' and 'express', and the title's '$6.50' is the 650 cents in the response."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: two rounded slate code cards with grey notes."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No new abbreviations: the notes are full words, and 'g' and 'POST' are standard."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The light grey notes (#9aa6ba) on the #1a2438 card measure about 6.3:1, and the white code is higher."
       }
     },
     "neutral": {
+      "api-example-one-operation": {
+        "answer": "yes",
+        "evidence": "The left card names the single call 'POST /v1/shipping-quotes'."
+      },
+      "api-example-request-input": {
+        "answer": "yes",
+        "evidence": "The request body has concrete inputs: weightGrams 750, service \"standard\"."
+      },
+      "api-example-matched-response": {
+        "answer": "yes",
+        "evidence": "The response JSON carries the same weightGrams 750 and service value and returns priceCents 650, matching the title's $6.50."
+      },
+      "api-example-field-context": {
+        "answer": "yes",
+        "evidence": "Grey notes beside the code say service is optional (standard or express, default standard) and deliveryDays counts business days."
+      },
+      "api-example-status": {
+        "answer": "yes",
+        "evidence": "The response card is labelled '200 OK' after 'Response'."
+      },
       "api-example-error-case": {
         "answer": "n/a",
-        "evidence": "No error response: the light grey rounded cards pair the request with one success reply, \"200 OK\", ending in deliveryDays 3."
+        "evidence": "No error response: the example shows one 200 OK success with priceCents and deliveryDays."
+      },
+      "api-example-pair-order": {
+        "answer": "yes",
+        "evidence": "Rounded pale-grey Request card first at left, matching Response card second at right, under one black heading."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The black sans title on white gives maximum contrast."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The service note starts on the \"service\" line, and the business-days note sits on the deliveryDays line, so each target is plain."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Notes use the same words as the values ('standard', 'express'), and the title's 750 g matches weightGrams 750."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: two rounded pale-grey cards show the request and response JSON with grey side notes."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only standard forms appear ('g', 'POST', 'OK'); notes are written out in full."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The grey notes (#5f646b) on the #f2f4f7 card measure about 5.4:1."
       }
     },
     "technical": {
+      "api-example-one-operation": {
+        "answer": "yes",
+        "evidence": "'Request POST /v1/shipping-quotes' heads the left panel, one method and path."
+      },
+      "api-example-request-input": {
+        "answer": "yes",
+        "evidence": "Concrete example values are sent: 750 grams and service \"standard\"."
+      },
+      "api-example-matched-response": {
+        "answer": "yes",
+        "evidence": "The response is JSON with the same weightGrams 750 and service \"standard\", plus priceCents 650 and deliveryDays 3."
+      },
+      "api-example-field-context": {
+        "answer": "yes",
+        "evidence": "Slate notes beside the code explain service ('Optional. Use standard or express. Defaults to standard.', wrapped over three lines) and deliveryDays ('Counts business days')."
+      },
+      "api-example-status": {
+        "answer": "yes",
+        "evidence": "The response panel header is 'Response 200 OK'."
+      },
       "api-example-error-case": {
         "answer": "n/a",
-        "evidence": "No error response: the pale blue-grey panels show only the request and its \"200 OK\" response; the \"service\" field is annotated as optional with standard as default."
+        "evidence": "No error response: only a 200 OK success body with four fields."
+      },
+      "api-example-pair-order": {
+        "answer": "yes",
+        "evidence": "Request panel left and Response panel right, both pale blue-grey and grouped under one navy title."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The navy title in a squarer technical sans on the off-white page is far above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The three-line service note starts on the \"service\" line, and 'Counts business days' follows deliveryDays on its row."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The note repeats 'standard' from the value, and the title's $6.50 and 750 g match priceCents 650 and weightGrams 750."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars: two pale blue-grey code panels with slate notes."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No invented abbreviations; 'g', 'POST', 'OK' and 'v1' are established, and notes use full words."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The slate notes (#46556e) on the #eef2f8 panel measure about 6.7:1."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:8670c8b90e61d3978bf8b2b0c372b98c19cdb9486a1d10d5f4ee9b624a92653d",
+      "checklist": "sha256:e45666de948d0da0df09b9453a6db1a4d3a5a21ee6c14c296f18ad329c735c6e",
+      "images": {
+        "clinical": "sha256:c83dc3918f18e93b8aa4afb0a353da04488b0050aae30db58358c2d015157389",
+        "consulting": "sha256:d21c4097080a47d145b3d3357f7e9e2d4520becbace008d3a26a699f8ee8e81c",
+        "editorial": "sha256:fc2adebc7c5108517307bd620f89f7c28389dd8bd2d8292849c3941b7e7b7a74",
+        "midnight": "sha256:f8cc6d3d76a2f5d174db4a9afed97dd2f20e8ebbd6a9e38ab74b04de6d1b544e",
+        "neutral": "sha256:a5c7e0a3683bce7c97b2548a18a46949104110032749ffcc008612f9ebc42485",
+        "technical": "sha256:0485f6714be0479b9c936acb9302530d2fe950a61e8543d04a940f7d1d2e94b0"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "api-example-error-case": {
+            "answer": "n/a",
+            "evidence": "No error response: the right panel reads \"Response 200 OK\" and returns priceCents 650 and deliveryDays 3, annotated \"Counts business days\"."
+          }
+        },
+        "consulting": {
+          "api-example-error-case": {
+            "answer": "n/a",
+            "evidence": "No error response: a serif title over two grey panels, a POST /v1/shipping-quotes request and a successful \"200 OK\" response carrying the quoted price."
+          }
+        },
+        "editorial": {
+          "api-example-error-case": {
+            "answer": "n/a",
+            "evidence": "No error response: the beige response panel shows only the success status \"200 OK\"; its one note explains deliveryDays, and the request note wraps over four lines."
+          }
+        },
+        "midnight": {
+          "api-example-error-case": {
+            "answer": "n/a",
+            "evidence": "No error response: the dark rounded response card is headed \"Response 200 OK\" with four returned fields and no 4xx or 5xx case."
+          }
+        },
+        "neutral": {
+          "api-example-error-case": {
+            "answer": "n/a",
+            "evidence": "No error response: the light grey rounded cards pair the request with one success reply, \"200 OK\", ending in deliveryDays 3."
+          }
+        },
+        "technical": {
+          "api-example-error-case": {
+            "answer": "n/a",
+            "evidence": "No error response: the pale blue-grey panels show only the request and its \"200 OK\" response; the \"service\" field is annotated as optional with standard as default."
+          }
+        }
+      }
+    }
+  ]
 }
