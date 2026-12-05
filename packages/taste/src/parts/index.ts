@@ -31,6 +31,8 @@ import { deviceFrame } from "./device-frame.js"
 import { dfdSymbol } from "./dfd-symbol.js"
 import { equation } from "./equation.js"
 import { flowArrow } from "./flow-arrow.js"
+import { gitCommit } from "./git-commit.js"
+import { gitTag } from "./git-tag.js"
 import { gridline } from "./gridline.js"
 import { growthArrow } from "./growth-arrow.js"
 import { header } from "./header.js"
@@ -126,6 +128,8 @@ export const parts: readonly Part[] = [
   dfdSymbol,
   equation,
   flowArrow,
+  gitCommit,
+  gitTag,
   gridline,
   growthArrow,
   header,

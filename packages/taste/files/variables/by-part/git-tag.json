@@ -1,0 +1,6 @@
+{
+  "part.git-tag.inset.x": "{space.150}",
+  "part.git-tag.inset.y": "{space.050}",
+  "part.git-tag.point": "{space.300}",
+  "part.git-tag.weight": "{stroke.thin}"
+}

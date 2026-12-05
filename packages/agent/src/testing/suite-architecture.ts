@@ -2,8 +2,11 @@ import * as doom from "@airdesign/doom"
 import { themeProblems } from "@airdesign/doom/testing"
 import { iconProblems, lineProblems, problemRules, style } from "@airdesign/taste"
 
+import { isMonoFont } from "../problem-words.js"
 import { bpmnProcess } from "./bpmn-scenario.js"
+import { classDiagram } from "./class-diagram-scenario.js"
 import { dataPipelineScenario } from "./data-pipeline-example.js"
+import { gitGraph } from "./git-graph-scenario.js"
 import { numberedRouteScenarios } from "./numbered-route-scenarios.js"
 import { cachePatternScenario, requestPathScenario } from "./request-cache-scenarios.js"
 import { type Attempt, type Reason, run } from "./score.js"
@@ -59,7 +62,9 @@ export function problemsOf(end: doom.Doom): readonly unknown[] {
         ...lineProblems(end, layers, "all"),
       ]
     }),
-    ...themeProblems(end, painted(end)),
+    ...themeProblems(end, painted(end)).filter(
+      (problem) => problem.code !== "off-font" || !isMonoFont(end, problem.font),
+    ),
     ...iconProblems(end, slides),
   ]
 }
@@ -296,15 +301,6 @@ link(ledger, orders, "VPN")
 link(orders, events, "Kafka")
 link(events, analytics, "gRPC")`
 
-const paymentClasses = [
-  { name: "PaymentMethod", kind: "interface", operations: "+charge(sum: Money): Receipt" },
-  { name: "CardPayment", attributes: "-token: CardToken", operations: "+charge(sum: Money): Receipt" },
-]
-const paymentLinks = [{ from: "CardPayment", to: "PaymentMethod", kind: "realisation" }]
-const classScript = (slide: string, classifiers: typeof paymentClasses) => `
-const v = variables({})
-insert({ kind: "block", block: "class-diagram", parent: "${slide}", box: { x: v["layout.margin.side"], y: v["layout.region.body.y"] }, heading: "Card payments implement the payment contract", classifiers: ${JSON.stringify(classifiers)}, links: ${JSON.stringify(paymentLinks)} })`
-
 const partitionHosts = ["East", "West"]
 const partitionBands = ["00–19", "20–39", "40–59", "60–79", "80–99"]
 const partitionShards = partitionBands.map((_, index) => `Shard ${String(index + 1)}`)
@@ -442,42 +438,12 @@ export const architectureScenarios: readonly Scenario[] = [
   dataPipelineScenario,
 ]
 
-const classDiagram: Scenario = {
-  id: "class-diagram-payment-contract",
-  prompt:
-    "Draw a UML class diagram for our payment module. CardPayment implements the PaymentMethod interface and keeps its CardToken private. Both expose a public charge operation that takes an amount called sum of type Money and returns a Receipt. Show the operation signatures and use UML realisation notation.",
-  theme: "technical",
-  script: (slide) => classScript(slide, paymentClasses),
-  landed: (end) => {
-    const drawn = looksOf(end)
-    return (
-      drawn.filter(({ text }) => text === "+charge(sum: Money): Receipt").length === 2 &&
-      drawn.some(({ text }) => text === "«interface»") &&
-      drawn.some(({ node }) => {
-        const stroke = doom.propOf(node, "stroke")
-        const geometry = doom.propOf(node, "geometry")
-        return (
-          stroke?.dash === "dash" &&
-          geometry?.kind === "line" &&
-          "node" in geometry.end &&
-          doom.propOf(end.nodes.get(geometry.end.node), "geometry")?.kind === "path"
-        )
-      })
-    )
-  },
-  wrong: (slide) =>
-    classScript(
-      slide,
-      paymentClasses.map((item) => ({ ...item, operations: "" })),
-    ),
-  reason: "tool",
-}
-
 export const architectureRows: readonly SuiteRow[] = [
   ...architectureScenarios,
   bpmnProcess,
   classDiagram,
   dataFlow,
+  gitGraph,
   useCase,
 ]
   .toSorted((a, b) => a.id.localeCompare(b.id))

@@ -29,6 +29,8 @@ import deviceFrame from "../files/variables/by-part/device-frame.json" with { ty
 import dfdSymbol from "../files/variables/by-part/dfd-symbol.json" with { type: "json" }
 import equation from "../files/variables/by-part/equation.json" with { type: "json" }
 import flowArrow from "../files/variables/by-part/flow-arrow.json" with { type: "json" }
+import gitCommit from "../files/variables/by-part/git-commit.json" with { type: "json" }
+import gitTag from "../files/variables/by-part/git-tag.json" with { type: "json" }
 import gridline from "../files/variables/by-part/gridline.json" with { type: "json" }
 import growthArrow from "../files/variables/by-part/growth-arrow.json" with { type: "json" }
 import header from "../files/variables/by-part/header.json" with { type: "json" }
@@ -118,6 +120,8 @@ export const partVariablesByName: Readonly<Record<string, VariableLayer>> = {
   "dfd-symbol": dfdSymbol,
   equation,
   "flow-arrow": flowArrow,
+  "git-commit": gitCommit,
+  "git-tag": gitTag,
   gridline,
   "growth-arrow": growthArrow,
   header,
