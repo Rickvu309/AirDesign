@@ -36,7 +36,7 @@ export type TurnedRun =
 
 export type Synced =
   | { readonly ok: true }
-  | { readonly ok: false; readonly reason: "offline" }
+  | { readonly ok: false; readonly reason: "offline" | "failing" }
   | { readonly ok: false; readonly reason: "blocked"; readonly refusal: DoomRefusal["refusal"] }
 
 export type DeckRole = "owner" | "can-edit" | "can-view"

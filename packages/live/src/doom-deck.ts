@@ -29,9 +29,10 @@ import type {
   TurnedRun,
 } from "./doom-deck-types.js"
 import { catchDoom, foldCaught, followDoom } from "./doom-follow.js"
+import { offline, reachOf } from "./doom-reach.js"
 import { dropNotices } from "./doom-set-aside.js"
 import { forgetSteps, keepRecentSteps, recordStep, relaySteps, type Step } from "./doom-steps.js"
-import { statusOf, type DeckStatus, type Reach } from "./doom-status.js"
+import { statusOf, type DeckStatus } from "./doom-status.js"
 import { deviceStorage, keepDoom, type DoomStorage } from "./doom-storage.js"
 import { openAsk } from "./open-ask.js"
 import { runInLog } from "./run-log.js"
@@ -104,14 +105,13 @@ function connected(
   let notices: readonly Notice[] = []
   const lostBlockEdits = (edit: doom.Edit) => edit.writes.some((write) => (write.rebuildDrop?.length ?? 0) > 0)
   let rebuildNotice = firstQueue.findLast(({ edit }) => lostBlockEdits(edit))?.edit.once ?? null
-  let link: Reach = "reached"
+  const link = reachOf()
   let kept = true
   let shownStatus: DeckStatus = { kind: "saved" }
   const watched = watchedRunsOf(clock)
   const projection = queueProjection()
   let running: Promise<Synced> | undefined
   let wanted = false
-  let halted = false
   const listeners = new Set<() => void>()
   let role = firstRole
   let lost = 0
@@ -253,13 +253,10 @@ function connected(
   }
 
   function reached() {
-    if (link === "reached") return
-    link = "reached"
-    tell()
+    if (link.reached()) tell()
   }
 
   async function drain(): Promise<Synced> {
-    const offline = { ok: false, reason: "offline" } as const
     for (;;) {
       const head = queue[0]
       if (head === undefined) return { ok: true }
@@ -278,8 +275,8 @@ function connected(
       let answer
       try {
         answer = await remote.edit({ deck, edit: sendable(head) })
-      } catch {
-        return offline
+      } catch (error) {
+        return link.thrown(once, error)
       }
       if (answer.ok || answer.refusal === "edit" || answer.refusal === "size" || answer.refusal === "field") reached()
       if (answer.ok) {
@@ -314,7 +311,7 @@ function connected(
         })
       } else if (refusal === "size" || refusal === "field") {
         drop(once, { refused: refusal === "size" ? "limit" : "shape" })
-      } else if (refusal === "stale" || refusal === "server") return offline
+      } else if (refusal === "stale" || refusal === "server") return link.failed(once, refusal, true)
       else if (refusal === "owner") {
         const access = await since({ deck, rev: server.rev }).catch(() => undefined)
         if (access?.ok === false && (access.refusal === "owner" || access.refusal === "deck")) {
@@ -341,13 +338,12 @@ function connected(
         while (wanted) {
           wanted = false
           result = await drain()
-          link = result.ok ? "reached" : result.reason
-          halted = !result.ok && result.reason === "blocked" && result.refusal !== "session"
+          link.synced(result)
           if (!result.ok && !wanted) break
         }
       } finally {
         running = undefined
-        if (link === "offline") following.wake()
+        if (link.retrying()) following.wake()
         tell()
       }
       return result
@@ -434,13 +430,13 @@ function connected(
     let edits
     let started
     try {
-      if (!(await catchUp()).ok) return { ok: false, reason: "offline" }
+      if (!(await catchUp()).ok) return offline
       const seen = watched.get(run)
       const recent = seen !== undefined && seen.seen >= undoReach() ? seen : undefined
       started = recent?.started
       edits = recent?.edits ?? (await runInLog(remote, deck, view, run, resync))
     } catch {
-      return { ok: false, reason: "offline" }
+      return offline
     }
     if (edits === "size" || edits === "expired") return { ok: false, reason: edits }
     if (edits === undefined || edits.length === 0 || view().runs.get(run)?.undone === true)
@@ -532,8 +528,9 @@ function connected(
     pause: options.pause,
     role: () => role,
     send: () => {
-      if (queue.length > 0 && !halted) void sync()
+      if (queue.length > 0 && !link.halted()) void sync()
     },
+    failing: link.failing,
   })
 
   return {
@@ -547,7 +544,8 @@ function connected(
       notices = []
       tell()
     },
-    status: () => (shownStatus = statusOf({ unsent: queue.length, reach: link, kept, aside: notices }, shownStatus)),
+    status: () =>
+      (shownStatus = statusOf({ unsent: queue.length, reach: link.link(), kept, aside: notices }, shownStatus)),
     mint,
     push,
     role: () => role,

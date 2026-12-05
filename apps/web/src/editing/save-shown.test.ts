@@ -13,6 +13,10 @@ describe("what the editor shows for a deck's status", () => {
       notice: null,
       save: "unreached",
     })
+    expect(saveShown({ status: { kind: "failing" }, online: true })).toEqual({
+      notice: null,
+      save: "unreached",
+    })
     expect(saveShown({ status: { kind: "blocked" }, online: true })).toEqual({
       notice: null,
       save: "unreached",
