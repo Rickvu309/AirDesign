@@ -5,7 +5,7 @@ import { ratingLevels } from "../parts/rating.js"
 import type { states } from "../parts/status-mark.js"
 import { defineBlock, type Minimum } from "./define-block.js"
 import type { Need } from "./needs.js"
-import { gridOf, readTable, ruledRows, stacked, underRule } from "./table.js"
+import { gridOf, readTable, ruledRows, stacked, underRule, type Column } from "./table.js"
 
 const scorecardRules = counts({ fewest: 3, criteria: 3, ungrouped: 10 })
 const scales = ["balls", "lights"] as const
@@ -116,23 +116,20 @@ function scorecardFrame(block: string, root: string, { rows, scale, key }: Score
       "key",
       `${block}: the ${scale} scale needs ${String(steps)} words in the key, best first, or none for the scale's own words.`,
     )
-  const holder = (column: number, kind: "head" | "body", children: readonly Child[]): Child => ({
-    type: "frame",
-    name: names[column] ?? "",
-    props: {
-      cell: { row: 0, col: column },
-      ...(column === 0
-        ? { sizing: { w: "fill", h: "fill" } }
-        : { box: { ...markBox }, sizing: { w: "fixed", h: "fill" } }),
-      layout: {
-        mode: "row",
-        gap: 0,
+  const fillsBody = kit.number(scorecardBox.w) === kit.number("{layout.region.body.w}")
+  const holder = (column: number, kind: "head" | "body", children: readonly Child[]): Child =>
+    rowFrame(
+      names[column] ?? "",
+      {
+        cell: { row: 0, col: column },
+        ...(column === 0 || fillsBody
+          ? { sizing: { w: "fill", h: "fill" } }
+          : { box: markBox, sizing: { w: "fixed", h: "fill" } }),
         padding: { t: kind === "head" ? 0 : band, r: column === 0 ? gutter : 0, b: band, l: 0 },
         align: column === 0 ? "top-left" : "top-center",
       },
-    },
-    children,
-  })
+      children,
+    )
   const missing = (said: string): Child =>
     kit.part("label", { name: "Rating", text: said, size: "caption", align: "center", emphasis: "muted" })
   const markOf = (cell: string): Child => {
@@ -184,7 +181,9 @@ function scorecardFrame(block: string, root: string, { rows, scale, key }: Score
     },
     { sizing: { w: "fill", h: "hug" } },
   )
-  const grid = gridOf([{ fr: 1 }, ...header.slice(1).map(() => "hug" as const)], 0, underRule)
+  const ratingColumn = fillsBody ? { fr: 1 } : "hug"
+  const nameColumn: Column = { fr: "{layout.region.scorecard.nameShare}" }
+  const grid = gridOf([nameColumn, ...header.slice(1).map(() => ratingColumn)], 0, underRule)
   return {
     type: "frame",
     name: root,

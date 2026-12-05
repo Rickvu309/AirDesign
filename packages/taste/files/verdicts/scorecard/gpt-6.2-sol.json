@@ -1,424 +1,488 @@
 {
   "block": "scorecard",
-  "definition": "sha256:41df5601d6b53c51e26b985e29fe31632e568a32b364e9ffd3eb81e79b500699",
+  "definition": "sha256:f097a52263b212b81a096bfb8574c8913acca6aadf335e4e3eb7fdd3f4d712d5",
   "checklist": "sha256:d4260f2ded5a34b376c62c84db84934c4b3bbd38a0d583f84f80e27f2a8b8b22",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
-  "date": "2026-12-02",
+  "date": "2026-12-05",
+  "images": {
+    "clinical": "sha256:14b93911bf6bf9314951dfbf22cb8c46f51508eafdd9410f1cbf9b479d3c95d0",
+    "consulting": "sha256:c0e3f9383bd58f4435841120c6c1ecc6a3ae957d681cac4b296e90699d54317b",
+    "editorial": "sha256:80a5a1939fd0c1f4d0c8bb1906a4798f06bdb114b55000148b8c350fa5d52989",
+    "midnight": "sha256:e2ecc65e23006bc4cd7d265b87dcd357a89c852ed2627e34f69c11d1f0f35190",
+    "neutral": "sha256:dc79d9e912b41254ca9785dedea32a182e7dd64c231d744c6a51e85f72c9296a",
+    "technical": "sha256:edb41740c92e3aa911c7dba5fee5e212023d20377971924ca14a8c7e3e2a12e4"
+  },
   "answers": {
     "clinical": {
       "scorecard-complete-ratings": {
         "answer": "yes",
-        "evidence": "All rating cells show circles or the explicit Not assessed."
+        "evidence": "Each Value and Ease of delivery cell contains a disc. Strategic fit also has discs down to its last cell, which reads Not assessed."
       },
       "scorecard-rating-not-colour-alone": {
         "answer": "yes",
-        "evidence": "Filled fractions distinguish ratings."
+        "evidence": "Dynamic pricing shows a solid disc for Value and a disc with one blank quadrant for Ease of delivery, distinguishable by area even without blue hue."
       },
       "scorecard-one-scale": {
         "answer": "yes",
-        "evidence": "All three criteria use the same fill steps."
+        "evidence": "The three quarter-full discs across Route optimisation show the same High rating under Value, Ease of delivery and Strategic fit."
       },
       "scorecard-item-order": {
         "answer": "yes",
-        "evidence": "Value descends from full to half circles."
+        "evidence": "The Value column decreases from three full discs at the top to two three-quarter discs and then two half-discs."
       },
       "scorecard-shading-not-the-message": {
         "answer": "n/a",
-        "evidence": "Cell grounds are white with horizontal rules."
+        "evidence": "No rows or cells are shaded. Light horizontal rules separate the seven white rows, and the blue fill is confined to the symbols."
       },
       "scorecard-rating-key": {
         "answer": "yes",
-        "evidence": "The key names Very high through Very low."
+        "evidence": "The single strip above Initiative names five levels, from a solid circle for Very high to an outlined circle for Very low."
       },
       "scorecard-marks-on-one-centre": {
         "answer": "yes",
-        "evidence": "Equal circles centre under each criterion."
+        "evidence": "The full, three-quarter and half discs in Value have equal diameters and all sit vertically under the center of the Value header."
+      },
+      "scorecard-grouped-items": {
+        "answer": "n/a",
+        "evidence": "The table does not exceed ten items. It lists seven initiatives, beginning with Dynamic pricing and ending in Store format trial."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Row and criterion headings identify every mark."
+        "evidence": "Ease of delivery is centered above its own vertical column of circles, and the Route optimisation name starts the corresponding row."
+      },
+      "label-plain-terms": {
+        "answer": "no",
+        "evidence": "The label Ease of delivery is clear on its own, but the only text above it is the rating key, which names levels and supplies no corresponding wording for that criterion."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "The left-hand categories have no horizontal bars beside them. The Dynamic pricing row displays three circular ratings."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark labels sit on white."
+        "evidence": "The dark Initiative heading and darker initiative names, including Warehouse automation, are printed against white."
       },
       "legend-only-if-needed": {
         "answer": "yes",
-        "evidence": "One key decodes the recurring fills."
+        "evidence": "The column header names the criterion but not the rating. The key tells readers that the half-filled Value mark in the Shared service centre row means Moderate."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "There is no stack with a key. The key contains five standalone discs showing different fill levels."
       },
       "legend-unboxed": {
         "answer": "yes",
-        "evidence": "The key sits unboxed above the table."
+        "evidence": "The compact row of small circles and words sits directly on white, with no border around the rating key."
       },
       "legend-second-cue": {
         "answer": "yes",
-        "evidence": "Circles match by filled fraction."
+        "evidence": "The same upper-right filled quadrant appears beside Low and in the last Ease of delivery cell."
       },
       "legend-contrast": {
         "answer": "yes",
-        "evidence": "Dark slate legend text sits on white."
+        "evidence": "The slate text Very high and High sits on the white page to the right of its symbols."
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "Rules separate consecutive data rows."
+        "evidence": "Supplier consolidation and Warehouse automation sit in adjacent rows divided by one hairline, and the rating columns are separated by whitespace without extra columns."
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "Dark names and Not assessed are clear on white."
+        "evidence": "Not assessed is slate on the blank white Strategic fit cell, and the row names use darker text against the same white."
       }
     },
     "consulting": {
       "scorecard-complete-ratings": {
         "answer": "yes",
-        "evidence": "Only the final Strategic fit cell is unrated and says Not assessed."
+        "evidence": "The seven rows each contain three entries. In the final row the two blue symbols are followed by the explicit words Not assessed."
       },
       "scorecard-rating-not-colour-alone": {
         "answer": "yes",
-        "evidence": "The number of sectors filled encodes the rating."
+        "evidence": "Packaging redesign has a three-quarter circle in Value and a half-circle in Ease of delivery, both in the same hue and distinguishable by the amount filled."
       },
       "scorecard-one-scale": {
         "answer": "yes",
-        "evidence": "Every column uses the same blue circle scale."
+        "evidence": "Across Shared service centre, all three criteria use the same right-half-filled Moderate disc, and the fuller marks elsewhere use that same family."
       },
       "scorecard-item-order": {
         "answer": "yes",
-        "evidence": "Very high Value rows precede High and Moderate ones."
+        "evidence": "Warehouse automation is the last of the solid Value marks, Route optimisation starts the three-quarter tier, and Shared service centre starts the half-full tier."
+      },
+      "scorecard-shading-not-the-message": {
+        "answer": "n/a",
+        "evidence": "There are no shaded cells or row bands. The white table uses fine rules between initiatives and saturated discs inside the rating cells."
       },
       "scorecard-rating-key": {
         "answer": "yes",
-        "evidence": "The key pairs five words with five circle fills."
+        "evidence": "Above the headers, the rating strip names High next to the three-quarter disc and runs through all five named fills down to the open Very low ring."
       },
       "scorecard-marks-on-one-centre": {
         "answer": "yes",
-        "evidence": "Equal-size blue circles align under the headers."
+        "evidence": "In Ease of delivery, the disc for Dynamic pricing with three filled quarters and the disc for Store format trial with one filled quarter have matching diameters and sit on one vertical axis."
+      },
+      "scorecard-grouped-items": {
+        "answer": "n/a",
+        "evidence": "There are only seven item rows, so the condition of more than ten items is absent. Supplier consolidation and Warehouse automation are adjacent under the Initiative heading."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each circle has a row label and column header."
+        "evidence": "Strategic fit is directly above the far-right series of discs, including the Not assessed entry aligned with Store format trial."
+      },
+      "label-plain-terms": {
+        "answer": "no",
+        "evidence": "The Strategic fit label has no counterpart in the surrounding exhibit text. The key above it names rating levels only, from Very high to Very low."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels are paired with horizontal bars. Supplier consolidation precedes a solid disc and two discs missing one quadrant."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark text stands out on white."
+        "evidence": "Strategic fit is printed in dark grey on white, and the first-column label Store format trial uses even darker text."
       },
       "legend-only-if-needed": {
         "answer": "yes",
-        "evidence": "The key explains graphic ratings that are not individually named."
+        "evidence": "The assessment cells give fill amounts alone, so the separate strip is needed to read the full Strategic fit disc for Dynamic pricing as Very high."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "The table has no stacked series. Its separate strip decodes the circle in each rating cell independently."
       },
       "legend-unboxed": {
         "answer": "yes",
-        "evidence": "The key has no frame or band."
+        "evidence": "The open Very low ring at the end of the key has no enclosing panel around it or around the preceding entries."
       },
       "legend-second-cue": {
         "answer": "yes",
-        "evidence": "The circles in the key and body match by fraction filled."
+        "evidence": "The missing top-left quadrant in the High sample repeats in the Strategic fit cell for Supplier consolidation."
       },
       "legend-contrast": {
         "answer": "yes",
-        "evidence": "Dark grey key labels sit on white."
+        "evidence": "The muted dark Moderate and Low labels are readable on the white strip between the blue samples."
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "Hairline rules separate uninterrupted populated rows."
+        "evidence": "After Route optimisation, Packaging redesign follows in the very next data row, with no blank row or column in the table grid."
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "Dark text contrasts with white cells."
+        "evidence": "Black initiative names and the grey lower-right Not assessed entry sit on solid white cells, clear of the horizontal rules."
       }
     },
     "editorial": {
       "scorecard-complete-ratings": {
         "answer": "yes",
-        "evidence": "Every rating is a rust circle or Not assessed."
+        "evidence": "The terracotta circles fill all the rated cells, and below the Strategic fit mark for Shared service centre the last cell spells out Not assessed."
       },
       "scorecard-rating-not-colour-alone": {
         "answer": "yes",
-        "evidence": "Fill proportions distinguish ratings without hue."
+        "evidence": "For Store format trial, Value shows a filled semicircle while Ease of delivery has only the upper-right quadrant filled, encoding different levels in the circle geometry."
       },
       "scorecard-one-scale": {
         "answer": "yes",
-        "evidence": "All three rating criteria share one rust circle family."
+        "evidence": "In the packaging row the right-half-filled circles under Ease of delivery and Strategic fit both mean Moderate, while the neighbouring Value circle adds the same High fill used in other columns."
       },
       "scorecard-item-order": {
         "answer": "yes",
-        "evidence": "Full Value circles come first and half circles last."
+        "evidence": "The first rating column steps down at Route optimisation and again at Shared service centre, following descending Value across the seven visible initiatives."
       },
       "scorecard-shading-not-the-message": {
         "answer": "n/a",
-        "evidence": "Rows share the same cream background."
+        "evidence": "There is no shading of rows or cells. The same cream field runs through the entire table, with thin divider strokes between the names."
       },
       "scorecard-rating-key": {
         "answer": "yes",
-        "evidence": "Five rust circles are each named in the key."
+        "evidence": "The scale at top left pairs the semicircle with Moderate and the quarter-filled circle with Low, flanked by the other three labelled levels."
       },
       "scorecard-marks-on-one-centre": {
         "answer": "yes",
-        "evidence": "Rust circles align at equal diameters within their columns."
+        "evidence": "The six scored circles beneath Strategic fit share their size and center, from the solid first disc to the right-half-filled sixth disc."
+      },
+      "scorecard-grouped-items": {
+        "answer": "n/a",
+        "evidence": "There are only seven item rows. Route optimisation appears as the fourth row of a single list, with three rows below it."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Named initiatives and criteria identify each cell."
+        "evidence": "Packaging redesign begins the fifth row and shares its horizontal line with exactly three scores under the named criteria."
+      },
+      "label-plain-terms": {
+        "answer": "no",
+        "evidence": "The Initiative label and the row name Packaging redesign appear only in the table, while the accompanying scale strip gives ratings without any matching item terminology."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No labelled horizontal bars are present. The Packaging redesign row has a name and three terracotta circles between horizontal rules."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark ink sits on cream."
+        "evidence": "The dark brown-grey Value and Ease of delivery headings, and the near-black names below Initiative, contrast with the light cream paper colour."
       },
       "legend-only-if-needed": {
         "answer": "yes",
-        "evidence": "The one key explains fill levels reused throughout the table."
+        "evidence": "The rating strip explains that the quarter-filled disc in the last Ease cell means Low, information the Ease of delivery header alone does not provide."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "The ratings are separate circular glyphs, with no stacked segments for the key to mirror."
       },
       "legend-unboxed": {
         "answer": "yes",
-        "evidence": "Key examples sit in an open line."
+        "evidence": "The five terracotta symbols and adjacent words form a single open strip above the header rule, without a frame or panel."
       },
       "legend-second-cue": {
         "answer": "yes",
-        "evidence": "The circle fill patterns match between key and body."
+        "evidence": "The filled right semicircle beside Moderate matches the right semicircle in the Warehouse automation Ease of delivery cell."
       },
       "legend-contrast": {
         "answer": "yes",
-        "evidence": "Dark brown-grey key captions sit on cream."
+        "evidence": "The dark brown-grey lettering for Moderate and Very low has unobstructed cream directly behind it."
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "Hairlines separate populated rows."
+        "evidence": "The cream gaps between the circles are in-cell padding, and the last two initiative rows are divided only by a thin rule."
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "Dark initiative names and exception text sit on cream."
+        "evidence": "The lower-right unavailable entry uses dark brown-grey on cream, and the nearby Shared service centre row name appears in near-black."
       }
     },
     "midnight": {
       "scorecard-complete-ratings": {
         "answer": "yes",
-        "evidence": "Not assessed fills the only unrated cell."
+        "evidence": "Bright blue circles occupy the rated cells of all seven rows. The last Strategic fit cell uses the visible words Not assessed in place of a circle."
       },
       "scorecard-rating-not-colour-alone": {
         "answer": "yes",
-        "evidence": "Circular wedges, not different hues, show the levels."
+        "evidence": "Supplier consolidation has a solid Value circle but dark upper-left gaps in the Ease of delivery and Strategic fit circles, making the ratings readable from fill shapes."
       },
       "scorecard-one-scale": {
         "answer": "yes",
-        "evidence": "Every column uses the same light blue fill scale."
+        "evidence": "The upper-left opening denotes High in every rating column, visible in all three cells for Route optimisation on the dark canvas."
       },
       "scorecard-item-order": {
         "answer": "yes",
-        "evidence": "Value goes from full at top to half at bottom."
-      },
-      "scorecard-rating-key": {
-        "answer": "yes",
-        "evidence": "Five written level names appear in a key."
-      },
-      "scorecard-marks-on-one-centre": {
-        "answer": "yes",
-        "evidence": "Circles are equal size and centred in their columns."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Initiative and criterion headers locate each mark."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Light slate and white are clear on deep navy."
-      },
-      "legend-only-if-needed": {
-        "answer": "yes",
-        "evidence": "The key interprets the repeated filled sectors."
-      },
-      "legend-unboxed": {
-        "answer": "yes",
-        "evidence": "The key is unboxed on navy."
-      },
-      "legend-second-cue": {
-        "answer": "yes",
-        "evidence": "Blue markers match by the shape of their filled sectors."
-      },
-      "legend-contrast": {
-        "answer": "yes",
-        "evidence": "Pale slate captions sit on navy."
-      },
-      "cell-spacers": {
-        "answer": "yes",
-        "evidence": "Fine lines divide continuous populated rows."
-      },
-      "cell-contrast": {
-        "answer": "yes",
-        "evidence": "White names and pale exception text contrast against navy."
-      }
-    },
-    "neutral": {
-      "scorecard-complete-ratings": {
-        "answer": "yes",
-        "evidence": "Every cell has a rating or says Not assessed."
-      },
-      "scorecard-rating-not-colour-alone": {
-        "answer": "yes",
-        "evidence": "Different filled portions give the ratings."
-      },
-      "scorecard-one-scale": {
-        "answer": "yes",
-        "evidence": "Half circles mean Moderate in any column."
-      },
-      "scorecard-item-order": {
-        "answer": "yes",
-        "evidence": "Value descends from Very high to High to Moderate."
+        "evidence": "The left score column starts with solid blue marks for three items and ends with half fills for the final two, with the High tier between."
       },
       "scorecard-shading-not-the-message": {
         "answer": "n/a",
-        "evidence": "The row and cell grounds are uniformly white."
+        "evidence": "No rows or cells have a shaded band. A continuous navy field runs behind the table, crossed only by thin row rules."
       },
       "scorecard-rating-key": {
         "answer": "yes",
-        "evidence": "One key names all five fills."
+        "evidence": "A single row above the table labels the five blue fill states, beginning at Very high and ending with an empty ring marked Very low."
       },
       "scorecard-marks-on-one-centre": {
         "answer": "yes",
-        "evidence": "Each column's circles share centre and size."
+        "evidence": "The blue discs under Ease of delivery have identical outside circles aligned on one vertical line, including the quarter-fill disc at the bottom."
+      },
+      "scorecard-grouped-items": {
+        "answer": "n/a",
+        "evidence": "The table has seven items, so the condition of more than ten is absent. The first row is Dynamic pricing and the seventh is Store format trial."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Headers give the criterion and name of each rated initiative."
+        "evidence": "The white Warehouse automation label anchors the third row, while the blue-grey Value header is centered above its own set of scores."
+      },
+      "label-plain-terms": {
+        "answer": "no",
+        "evidence": "Warehouse automation is named at the start of its row, and no surrounding exhibit copy uses that name. The visible key text only names rating levels."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are no horizontal bars with category labels. The bright shapes beside Store format trial are circular fills and a text entry."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark labels are distinct on white."
+        "evidence": "White initiative names and the blue-grey Strategic fit heading appear against the flat navy table background."
       },
       "legend-only-if-needed": {
         "answer": "yes",
-        "evidence": "One key translates recurring circle fills."
+        "evidence": "There are no rating words next to most cells. The key supplies Very high for the full blue Strategic fit circle beside Dynamic pricing."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stacked marks sit beside the key. Independent circles of equal diameter occupy the score columns."
       },
       "legend-unboxed": {
         "answer": "yes",
-        "evidence": "Five examples sit in an open row."
+        "evidence": "Low and Very low sit on the open navy page beside their icons, with no border enclosing the full row of five levels."
       },
       "legend-second-cue": {
         "answer": "yes",
-        "evidence": "Distinct sectors match key and table marks."
+        "evidence": "The High icon's upper-left cutout is replicated in the Ease of delivery score for Supplier consolidation, independently of the blue hue."
       },
       "legend-contrast": {
         "answer": "yes",
-        "evidence": "Grey captions sit on white."
+        "evidence": "The light blue-grey Very high through Very low labels remain visible against the solid dark navy strip behind them."
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "Rules and spacing divide the occupied rows."
+        "evidence": "The dark negative space lies inside the seven populated rows, and a thin grey rule directly separates Packaging redesign from Shared service centre."
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "The dark row and exception text stand out on white."
+        "evidence": "The last Strategic fit entry uses light blue-grey lettering on navy, while the named initiatives use white within the same dark field."
+      }
+    },
+    "neutral": {
+      "scorecard-complete-ratings": {
+        "answer": "yes",
+        "evidence": "Every row shows circles under Value and Ease of delivery, and the sole unavailable entry at the bottom right is written as Not assessed."
+      },
+      "scorecard-rating-not-colour-alone": {
+        "answer": "yes",
+        "evidence": "Warehouse automation shows a full disc, a right-half fill, and a three-quarter fill in the three rating columns, distinguishable by silhouette and filled area."
+      },
+      "scorecard-one-scale": {
+        "answer": "yes",
+        "evidence": "A solid disc is used for the top Value and Strategic fit entries, and the row of all half discs for Shared service centre confirms the same mapping across criteria."
+      },
+      "scorecard-item-order": {
+        "answer": "yes",
+        "evidence": "The two High Value initiatives, Route optimisation and Packaging redesign, sit between the three solid Value circles and the two Moderate ones."
+      },
+      "scorecard-shading-not-the-message": {
+        "answer": "n/a",
+        "evidence": "No table row or cell is shaded. Hairlines on a white field separate the seven rows, while the ring interiors show the scores."
+      },
+      "scorecard-rating-key": {
+        "answer": "yes",
+        "evidence": "The unbroken icon strip labels each fill level, including the upper-right quarter as Low and the ring outline as Very low."
+      },
+      "scorecard-marks-on-one-centre": {
+        "answer": "yes",
+        "evidence": "The half-discs in the last two Value cells line up directly beneath the full discs above, with the same diameter around their rims."
+      },
+      "scorecard-grouped-items": {
+        "answer": "n/a",
+        "evidence": "There is no list of more than ten items. There are seven, with Shared service centre immediately above Store format trial in one continuous table."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The leftmost label Supplier consolidation sits between the rules bounding the second rating row, and the heading Value sits above its full disc."
+      },
+      "label-plain-terms": {
+        "answer": "no",
+        "evidence": "Shared service centre is written out in the row, but the accompanying strip describes fill levels and no other text uses that initiative name."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are no horizontally measured bars beside the initiative names. Route optimisation has three identical segmented circles in its row."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The near-black Route optimisation label and the grey-blue Initiative heading both stand clear against the white surface."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "The bare ring and partially filled symbols would have no verbal level in the table cells. The key tells the reader the open ring is Very low and the half fill is Moderate."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "There is no stack with a separate key. The rating scale is drawn with standalone circles above three columns of independent scores."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The scale rests directly above Initiative on the white background with open whitespace around the complete strip."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "A right-half fill is used both by the Moderate sample and by Packaging redesign's Strategic fit mark."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "The grey-blue key text, for example Moderate and Very low, is clearly darker than the plain white background."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "The drop from the header to Dynamic pricing is bounded by one rule, and each row and column position thereafter contains content with spacing inside the cells."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "The store-trial cell text at the far right and the dark names in the first column are set directly on white."
       }
     },
     "technical": {
       "scorecard-complete-ratings": {
         "answer": "yes",
-        "evidence": "Store format trial's Strategic fit explicitly says Not assessed."
+        "evidence": "All 21 rating positions are accounted for, with the bottom-right Strategic fit position spelled out as Not assessed beside the two Store format trial discs."
       },
       "scorecard-rating-not-colour-alone": {
         "answer": "yes",
-        "evidence": "Filled sectors carry the meaning."
+        "evidence": "The final Ease mark is mostly an outline with only one quadrant filled, visibly different from the right-half disc in Value even though both use the same blue."
       },
       "scorecard-one-scale": {
         "answer": "yes",
-        "evidence": "The same circle-fill scale applies to all three criteria."
+        "evidence": "The same three-quarter disc appears in Value for Packaging redesign and in both Ease of delivery and Strategic fit for Supplier consolidation, using the shared High encoding."
       },
       "scorecard-item-order": {
         "answer": "yes",
-        "evidence": "Value is ordered full, three-quarters, then half."
+        "evidence": "The first rating column never increases as the eye moves from Dynamic pricing to Store format trial. It steps from Very high through High to Moderate."
+      },
+      "scorecard-shading-not-the-message": {
+        "answer": "n/a",
+        "evidence": "No specific row or cell is shaded. The pale blue-grey canvas is uniform behind all the names and discs, with rules between rows."
       },
       "scorecard-rating-key": {
         "answer": "yes",
-        "evidence": "The legend names all five levels."
+        "evidence": "The five named states are listed together above Initiative. High shows a missing quarter and Very low shows the hole of an empty ring."
       },
       "scorecard-marks-on-one-centre": {
         "answer": "yes",
-        "evidence": "Same-size circles align on their column centres."
+        "evidence": "Dynamic pricing's full Strategic fit circle and the half-filled circle in the Shared service centre row sit on the same vertical axis at the same size."
+      },
+      "scorecard-grouped-items": {
+        "answer": "n/a",
+        "evidence": "Only seven items appear, below the more-than-ten threshold. One initiative column and three rating columns run down to the last row, Store format trial."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Named row and column positions identify each mark."
+        "evidence": "Ease of delivery sits over the middle score axis, and Store format trial leads the bottom row containing that column's only quarter-filled disc."
+      },
+      "label-plain-terms": {
+        "answer": "no",
+        "evidence": "Value appears in the header row, but there is no accompanying prose naming that criterion. The separate terms above the header apply to the fill levels."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are no horizontal bars to align with category labels. Shared service centre pairs with three same-sized half circles."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy and slate sit on pale grey."
+        "evidence": "The slate-blue column headings and near-black initiative labels are distinct from the pale blue-grey table background."
       },
       "legend-only-if-needed": {
         "answer": "yes",
-        "evidence": "One key explains fill levels that recur in the cells."
+        "evidence": "The key gives High as the reading of the three-quarter symbol where the Route optimisation row provides only circles and the three criterion headings."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "The scale is separate, but no stack is present. The marks beneath Strategic fit are individual discs down one column."
       },
       "legend-unboxed": {
         "answer": "yes",
-        "evidence": "The legend sits directly above the grid without a box."
+        "evidence": "The key ends in Very low and sits in open page space above the column heads, with no perimeter surrounding it."
       },
       "legend-second-cue": {
         "answer": "yes",
-        "evidence": "Matching filled proportions link key and rating."
+        "evidence": "The Low sample and Store format trial's Ease of delivery score fill just the upper-right corner of the circle."
       },
       "legend-contrast": {
         "answer": "yes",
-        "evidence": "Dark slate legend labels sit on pale grey."
+        "evidence": "The slate-blue Very low and Low labels have the same clear pale backdrop as the other key terms."
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "The data rows use thin dividers with no spacer rows."
+        "evidence": "A single fine line separates Warehouse automation from Route optimisation, and the blank areas between the rating discs stay inside the regular column widths."
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "Dark names and Not assessed sit on pale grey."
+        "evidence": "Not assessed uses dark slate directly on pale blue-grey, with the other cell text in darker ink against that same background."
       }
-    }
-  },
-  "images": {
-    "clinical": "sha256:f426efe69ab1893d754835af5406364dd15cdddefa446b54e486c30bb7b5438e",
-    "consulting": "sha256:bb1031165f86a5c889d839ede18f886f601e28ddffe18fcbefb08726442cdeec",
-    "editorial": "sha256:ad4cc63a1d184356b3a8475e6c4ae3eff818dcc3aa0b160156fe2fc3951a000f",
-    "midnight": "sha256:a1e8bbcc200819c1542a959aac28a702e8e76ab23cc8c0412d7351b753fce94d",
-    "neutral": "sha256:7512d65a4936b6eb58de3f2b87eb09c868a0a99929bfd8d6ecb4ec9e71e877aa",
-    "technical": "sha256:9a22ca5cb252aaf962d44033155e556287362272c3c7ef55c3d8477fe107b7a2"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:4948c0cb9a87067a32951cb47a718e6814f43726b86d0e7aaeae3e21764162df",
-      "freshHash": "sha256:f426efe69ab1893d754835af5406364dd15cdddefa446b54e486c30bb7b5438e",
-      "channelDelta": 8,
-      "percentOverDelta": 0.00009645061728395061,
-      "maxChannelDelta": 9
-    },
-    "consulting": {
-      "judgedHash": "sha256:d8e76273529bd140a3d073bf0cac19c58c30ef6bd01da08501c3332efd603d59",
-      "freshHash": "sha256:bb1031165f86a5c889d839ede18f886f601e28ddffe18fcbefb08726442cdeec",
-      "channelDelta": 8,
-      "percentOverDelta": 0.00009645061728395061,
-      "maxChannelDelta": 10
-    },
-    "editorial": {
-      "judgedHash": "sha256:ad4cc63a1d184356b3a8475e6c4ae3eff818dcc3aa0b160156fe2fc3951a000f",
-      "freshHash": "sha256:ad4cc63a1d184356b3a8475e6c4ae3eff818dcc3aa0b160156fe2fc3951a000f",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:a1e8bbcc200819c1542a959aac28a702e8e76ab23cc8c0412d7351b753fce94d",
-      "freshHash": "sha256:a1e8bbcc200819c1542a959aac28a702e8e76ab23cc8c0412d7351b753fce94d",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "neutral": {
-      "judgedHash": "sha256:7512d65a4936b6eb58de3f2b87eb09c868a0a99929bfd8d6ecb4ec9e71e877aa",
-      "freshHash": "sha256:7512d65a4936b6eb58de3f2b87eb09c868a0a99929bfd8d6ecb4ec9e71e877aa",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:9a22ca5cb252aaf962d44033155e556287362272c3c7ef55c3d8477fe107b7a2",
-      "freshHash": "sha256:9a22ca5cb252aaf962d44033155e556287362272c3c7ef55c3d8477fe107b7a2",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
     }
   },
   "history": [
@@ -1111,6 +1175,381 @@
           "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
         }
       ]
+    },
+    {
+      "definition": "sha256:41df5601d6b53c51e26b985e29fe31632e568a32b364e9ffd3eb81e79b500699",
+      "checklist": "sha256:d4260f2ded5a34b376c62c84db84934c4b3bbd38a0d583f84f80e27f2a8b8b22",
+      "images": {
+        "clinical": "sha256:f426efe69ab1893d754835af5406364dd15cdddefa446b54e486c30bb7b5438e",
+        "consulting": "sha256:bb1031165f86a5c889d839ede18f886f601e28ddffe18fcbefb08726442cdeec",
+        "editorial": "sha256:ad4cc63a1d184356b3a8475e6c4ae3eff818dcc3aa0b160156fe2fc3951a000f",
+        "midnight": "sha256:a1e8bbcc200819c1542a959aac28a702e8e76ab23cc8c0412d7351b753fce94d",
+        "neutral": "sha256:7512d65a4936b6eb58de3f2b87eb09c868a0a99929bfd8d6ecb4ec9e71e877aa",
+        "technical": "sha256:9a22ca5cb252aaf962d44033155e556287362272c3c7ef55c3d8477fe107b7a2"
+      },
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "scorecard-complete-ratings": {
+            "answer": "yes",
+            "evidence": "All rating cells show circles or the explicit Not assessed."
+          },
+          "scorecard-rating-not-colour-alone": {
+            "answer": "yes",
+            "evidence": "Filled fractions distinguish ratings."
+          },
+          "scorecard-one-scale": {
+            "answer": "yes",
+            "evidence": "All three criteria use the same fill steps."
+          },
+          "scorecard-item-order": {
+            "answer": "yes",
+            "evidence": "Value descends from full to half circles."
+          },
+          "scorecard-shading-not-the-message": {
+            "answer": "n/a",
+            "evidence": "Cell grounds are white with horizontal rules."
+          },
+          "scorecard-rating-key": {
+            "answer": "yes",
+            "evidence": "The key names Very high through Very low."
+          },
+          "scorecard-marks-on-one-centre": {
+            "answer": "yes",
+            "evidence": "Equal circles centre under each criterion."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Row and criterion headings identify every mark."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark labels sit on white."
+          },
+          "legend-only-if-needed": {
+            "answer": "yes",
+            "evidence": "One key decodes the recurring fills."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The key sits unboxed above the table."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Circles match by filled fraction."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Dark slate legend text sits on white."
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "Rules separate consecutive data rows."
+          },
+          "cell-contrast": {
+            "answer": "yes",
+            "evidence": "Dark names and Not assessed are clear on white."
+          }
+        },
+        "consulting": {
+          "scorecard-complete-ratings": {
+            "answer": "yes",
+            "evidence": "Only the final Strategic fit cell is unrated and says Not assessed."
+          },
+          "scorecard-rating-not-colour-alone": {
+            "answer": "yes",
+            "evidence": "The number of sectors filled encodes the rating."
+          },
+          "scorecard-one-scale": {
+            "answer": "yes",
+            "evidence": "Every column uses the same blue circle scale."
+          },
+          "scorecard-item-order": {
+            "answer": "yes",
+            "evidence": "Very high Value rows precede High and Moderate ones."
+          },
+          "scorecard-rating-key": {
+            "answer": "yes",
+            "evidence": "The key pairs five words with five circle fills."
+          },
+          "scorecard-marks-on-one-centre": {
+            "answer": "yes",
+            "evidence": "Equal-size blue circles align under the headers."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each circle has a row label and column header."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text stands out on white."
+          },
+          "legend-only-if-needed": {
+            "answer": "yes",
+            "evidence": "The key explains graphic ratings that are not individually named."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The key has no frame or band."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "The circles in the key and body match by fraction filled."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Dark grey key labels sit on white."
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "Hairline rules separate uninterrupted populated rows."
+          },
+          "cell-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text contrasts with white cells."
+          }
+        },
+        "editorial": {
+          "scorecard-complete-ratings": {
+            "answer": "yes",
+            "evidence": "Every rating is a rust circle or Not assessed."
+          },
+          "scorecard-rating-not-colour-alone": {
+            "answer": "yes",
+            "evidence": "Fill proportions distinguish ratings without hue."
+          },
+          "scorecard-one-scale": {
+            "answer": "yes",
+            "evidence": "All three rating criteria share one rust circle family."
+          },
+          "scorecard-item-order": {
+            "answer": "yes",
+            "evidence": "Full Value circles come first and half circles last."
+          },
+          "scorecard-shading-not-the-message": {
+            "answer": "n/a",
+            "evidence": "Rows share the same cream background."
+          },
+          "scorecard-rating-key": {
+            "answer": "yes",
+            "evidence": "Five rust circles are each named in the key."
+          },
+          "scorecard-marks-on-one-centre": {
+            "answer": "yes",
+            "evidence": "Rust circles align at equal diameters within their columns."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Named initiatives and criteria identify each cell."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark ink sits on cream."
+          },
+          "legend-only-if-needed": {
+            "answer": "yes",
+            "evidence": "The one key explains fill levels reused throughout the table."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "Key examples sit in an open line."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "The circle fill patterns match between key and body."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Dark brown-grey key captions sit on cream."
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "Hairlines separate populated rows."
+          },
+          "cell-contrast": {
+            "answer": "yes",
+            "evidence": "Dark initiative names and exception text sit on cream."
+          }
+        },
+        "midnight": {
+          "scorecard-complete-ratings": {
+            "answer": "yes",
+            "evidence": "Not assessed fills the only unrated cell."
+          },
+          "scorecard-rating-not-colour-alone": {
+            "answer": "yes",
+            "evidence": "Circular wedges, not different hues, show the levels."
+          },
+          "scorecard-one-scale": {
+            "answer": "yes",
+            "evidence": "Every column uses the same light blue fill scale."
+          },
+          "scorecard-item-order": {
+            "answer": "yes",
+            "evidence": "Value goes from full at top to half at bottom."
+          },
+          "scorecard-rating-key": {
+            "answer": "yes",
+            "evidence": "Five written level names appear in a key."
+          },
+          "scorecard-marks-on-one-centre": {
+            "answer": "yes",
+            "evidence": "Circles are equal size and centred in their columns."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Initiative and criterion headers locate each mark."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Light slate and white are clear on deep navy."
+          },
+          "legend-only-if-needed": {
+            "answer": "yes",
+            "evidence": "The key interprets the repeated filled sectors."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The key is unboxed on navy."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Blue markers match by the shape of their filled sectors."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Pale slate captions sit on navy."
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "Fine lines divide continuous populated rows."
+          },
+          "cell-contrast": {
+            "answer": "yes",
+            "evidence": "White names and pale exception text contrast against navy."
+          }
+        },
+        "neutral": {
+          "scorecard-complete-ratings": {
+            "answer": "yes",
+            "evidence": "Every cell has a rating or says Not assessed."
+          },
+          "scorecard-rating-not-colour-alone": {
+            "answer": "yes",
+            "evidence": "Different filled portions give the ratings."
+          },
+          "scorecard-one-scale": {
+            "answer": "yes",
+            "evidence": "Half circles mean Moderate in any column."
+          },
+          "scorecard-item-order": {
+            "answer": "yes",
+            "evidence": "Value descends from Very high to High to Moderate."
+          },
+          "scorecard-shading-not-the-message": {
+            "answer": "n/a",
+            "evidence": "The row and cell grounds are uniformly white."
+          },
+          "scorecard-rating-key": {
+            "answer": "yes",
+            "evidence": "One key names all five fills."
+          },
+          "scorecard-marks-on-one-centre": {
+            "answer": "yes",
+            "evidence": "Each column's circles share centre and size."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Headers give the criterion and name of each rated initiative."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark labels are distinct on white."
+          },
+          "legend-only-if-needed": {
+            "answer": "yes",
+            "evidence": "One key translates recurring circle fills."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "Five examples sit in an open row."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Distinct sectors match key and table marks."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Grey captions sit on white."
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "Rules and spacing divide the occupied rows."
+          },
+          "cell-contrast": {
+            "answer": "yes",
+            "evidence": "The dark row and exception text stand out on white."
+          }
+        },
+        "technical": {
+          "scorecard-complete-ratings": {
+            "answer": "yes",
+            "evidence": "Store format trial's Strategic fit explicitly says Not assessed."
+          },
+          "scorecard-rating-not-colour-alone": {
+            "answer": "yes",
+            "evidence": "Filled sectors carry the meaning."
+          },
+          "scorecard-one-scale": {
+            "answer": "yes",
+            "evidence": "The same circle-fill scale applies to all three criteria."
+          },
+          "scorecard-item-order": {
+            "answer": "yes",
+            "evidence": "Value is ordered full, three-quarters, then half."
+          },
+          "scorecard-rating-key": {
+            "answer": "yes",
+            "evidence": "The legend names all five levels."
+          },
+          "scorecard-marks-on-one-centre": {
+            "answer": "yes",
+            "evidence": "Same-size circles align on their column centres."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Named row and column positions identify each mark."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy and slate sit on pale grey."
+          },
+          "legend-only-if-needed": {
+            "answer": "yes",
+            "evidence": "One key explains fill levels that recur in the cells."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The legend sits directly above the grid without a box."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Matching filled proportions link key and rating."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Dark slate legend labels sit on pale grey."
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "The data rows use thin dividers with no spacer rows."
+          },
+          "cell-contrast": {
+            "answer": "yes",
+            "evidence": "Dark names and Not assessed sit on pale grey."
+          }
+        }
+      }
     }
   ]
 }

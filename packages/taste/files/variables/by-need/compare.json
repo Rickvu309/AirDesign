@@ -133,7 +133,8 @@
     "layout.region.riskMatrix.grid.w": 736,
     "layout.region.riskMatrix.impact.w": 216,
     "layout.region.riskMatrix.w": 1200,
-    "layout.region.scorecard.w": 1200,
+    "layout.region.scorecard.nameShare": 1.5,
+    "layout.region.scorecard.w": "{layout.region.body.w}",
     "layout.region.vendorShortlist.w": 1344
   },
   "standard": {
@@ -148,6 +149,7 @@
     "layout.region.riskMatrix.grid.w": 736,
     "layout.region.riskMatrix.impact.w": 216,
     "layout.region.riskMatrix.w": 1200,
+    "layout.region.scorecard.nameShare": 1,
     "layout.region.scorecard.w": 1104
   }
 }

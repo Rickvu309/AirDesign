@@ -1,116 +1,253 @@
 {
   "block": "scorecard",
-  "definition": "sha256:41df5601d6b53c51e26b985e29fe31632e568a32b364e9ffd3eb81e79b500699",
+  "definition": "sha256:f097a52263b212b81a096bfb8574c8913acca6aadf335e4e3eb7fdd3f4d712d5",
   "checklist": "sha256:d4260f2ded5a34b376c62c84db84934c4b3bbd38a0d583f84f80e27f2a8b8b22",
   "judge": {
     "vendor": "google",
     "model": "gemini-4-hydrogen-high"
   },
-  "date": "2026-12-03",
-  "images": {
-    "clinical": "sha256:f426efe69ab1893d754835af5406364dd15cdddefa446b54e486c30bb7b5438e",
-    "consulting": "sha256:bb1031165f86a5c889d839ede18f886f601e28ddffe18fcbefb08726442cdeec",
-    "editorial": "sha256:ad4cc63a1d184356b3a8475e6c4ae3eff818dcc3aa0b160156fe2fc3951a000f",
-    "midnight": "sha256:a1e8bbcc200819c1542a959aac28a702e8e76ab23cc8c0412d7351b753fce94d",
-    "neutral": "sha256:7512d65a4936b6eb58de3f2b87eb09c868a0a99929bfd8d6ecb4ec9e71e877aa",
-    "technical": "sha256:9a22ca5cb252aaf962d44033155e556287362272c3c7ef55c3d8477fe107b7a2"
-  },
-  "answers": {
-    "clinical": {
-      "scorecard-grouped-items": {
-        "answer": "n/a",
-        "evidence": "No more than ten items; the clinical scorecard displays 7 initiatives ('Dynamic pricing' through 'Store format trial')."
+  "date": "2026-12-05",
+  "images": {},
+  "answers": {},
+  "history": [
+    {
+      "definition": "sha256:41df5601d6b53c51e26b985e29fe31632e568a32b364e9ffd3eb81e79b500699",
+      "checklist": "sha256:d4260f2ded5a34b376c62c84db84934c4b3bbd38a0d583f84f80e27f2a8b8b22",
+      "images": {
+        "clinical": "sha256:f426efe69ab1893d754835af5406364dd15cdddefa446b54e486c30bb7b5438e",
+        "consulting": "sha256:bb1031165f86a5c889d839ede18f886f601e28ddffe18fcbefb08726442cdeec",
+        "editorial": "sha256:ad4cc63a1d184356b3a8475e6c4ae3eff818dcc3aa0b160156fe2fc3951a000f",
+        "midnight": "sha256:a1e8bbcc200819c1542a959aac28a702e8e76ab23cc8c0412d7351b753fce94d",
+        "neutral": "sha256:7512d65a4936b6eb58de3f2b87eb09c868a0a99929bfd8d6ecb4ec9e71e877aa",
+        "technical": "sha256:9a22ca5cb252aaf962d44033155e556287362272c3c7ef55c3d8477fe107b7a2"
       },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stack with a separate key; the top legend maps 'Very high' through 'Very low' to standalone Harvey-ball circle icons rather than stacked segments."
+      "date": "2026-12-05",
+      "answers": {
+        "clinical": {
+          "scorecard-grouped-items": {
+            "answer": "n/a",
+            "evidence": "No more than ten items; the clinical scorecard displays 7 initiatives ('Dynamic pricing' through 'Store format trial')."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack with a separate key; the top legend maps 'Very high' through 'Very low' to standalone Harvey-ball circle icons rather than stacked segments."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "In the clinical scorecard, column headers ('Initiative', 'Value', 'Ease of delivery', 'Strategic fit'), legend ('Very high' to 'Very low'), and cell note ('Not assessed') use consistent plain terms."
+          }
+        },
+        "consulting": {
+          "scorecard-shading-not-the-message": {
+            "answer": "n/a",
+            "evidence": "No shaded rows or cells; all seven initiative rows ('Dynamic pricing' to 'Store format trial') sit on a uniform white background separated only by thin horizontal rules."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category labels beside horizontal bars; the scorecard presents a seven-row table with Harvey-ball rating circles across three columns."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack with a separate key; the five-item key above the table explains standalone Harvey-ball fill icons ('Very high' to 'Very low'), not segments of a stacked bar."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "In the consulting scorecard, plain-language headers ('Initiative', 'Value', 'Ease of delivery', 'Strategic fit') align cleanly with the Harvey-ball key and 'Not assessed' cell."
+          }
+        },
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category labels beside horizontal bars; the editorial slide displays a seven-row table with terracotta Harvey-ball circles and no horizontal bars."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack with a separate key; the top legend explains five standalone terracotta Harvey-ball ratings ('Very high' to 'Very low'), not stacked bar segments."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "On the editorial cream scorecard, headers, terracotta Harvey-ball key labels ('Very high'–'Very low'), and initiative rows use consistent plain-language terminology."
+          }
+        },
+        "midnight": {
+          "scorecard-shading-not-the-message": {
+            "answer": "n/a",
+            "evidence": "No shaded rows or cells; on the dark navy midnight slide, all seven scorecard rows share the uniform dark background with thin horizontal rules."
+          },
+          "scorecard-grouped-items": {
+            "answer": "n/a",
+            "evidence": "No more than ten items; the midnight scorecard contains 7 initiatives from 'Dynamic pricing' to 'Store format trial'."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "On the dark navy scorecard, column headings, periwinkle Harvey-ball legend labels, and row labels ('Dynamic pricing' through 'Store format trial') use clear plain English."
+          }
+        },
+        "neutral": {
+          "scorecard-grouped-items": {
+            "answer": "n/a",
+            "evidence": "No more than ten items; the neutral scorecard has 7 initiative rows ('Dynamic pricing' to 'Store format trial')."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category labels beside horizontal bars; the neutral slide shows a seven-row scorecard table with cobalt Harvey-ball ratings and no bars."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack with a separate key; the key above the neutral table labels standalone Harvey-ball icons ('Very high' to 'Very low') rather than stacked segments."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "In the neutral scorecard, all table headings, cobalt Harvey-ball legend labels ('Very high' to 'Very low'), and 'Not assessed' text use consistent plain terms."
+          }
+        },
+        "technical": {
+          "scorecard-grouped-items": {
+            "answer": "n/a",
+            "evidence": "No more than ten items; the technical scorecard presents 7 initiative rows ('Dynamic pricing' through 'Store format trial')."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category labels beside horizontal bars; the technical slide renders a seven-row table with dark navy Harvey-ball icons and no horizontal bars."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack with a separate key; the top legend defines five standalone dark-blue Harvey-ball fill levels ('Very high' to 'Very low'), not a stacked chart."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "In the technical scorecard, column headers ('Initiative', 'Value', 'Ease of delivery', 'Strategic fit') and the five-step legend match the table contents in plain language."
+          }
+        }
       },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "In the clinical scorecard, column headers ('Initiative', 'Value', 'Ease of delivery', 'Strategic fit'), legend ('Very high' to 'Very low'), and cell note ('Not assessed') use consistent plain terms."
-      }
-    },
-    "consulting": {
-      "scorecard-shading-not-the-message": {
-        "answer": "n/a",
-        "evidence": "No shaded rows or cells; all seven initiative rows ('Dynamic pricing' to 'Store format trial') sit on a uniform white background separated only by thin horizontal rules."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No category labels beside horizontal bars; the scorecard presents a seven-row table with Harvey-ball rating circles across three columns."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stack with a separate key; the five-item key above the table explains standalone Harvey-ball fill icons ('Very high' to 'Very low'), not segments of a stacked bar."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "In the consulting scorecard, plain-language headers ('Initiative', 'Value', 'Ease of delivery', 'Strategic fit') align cleanly with the Harvey-ball key and 'Not assessed' cell."
-      }
-    },
-    "editorial": {
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No category labels beside horizontal bars; the editorial slide displays a seven-row table with terracotta Harvey-ball circles and no horizontal bars."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stack with a separate key; the top legend explains five standalone terracotta Harvey-ball ratings ('Very high' to 'Very low'), not stacked bar segments."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "On the editorial cream scorecard, headers, terracotta Harvey-ball key labels ('Very high'–'Very low'), and initiative rows use consistent plain-language terminology."
-      }
-    },
-    "midnight": {
-      "scorecard-shading-not-the-message": {
-        "answer": "n/a",
-        "evidence": "No shaded rows or cells; on the dark navy midnight slide, all seven scorecard rows share the uniform dark background with thin horizontal rules."
-      },
-      "scorecard-grouped-items": {
-        "answer": "n/a",
-        "evidence": "No more than ten items; the midnight scorecard contains 7 initiatives from 'Dynamic pricing' to 'Store format trial'."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "On the dark navy scorecard, column headings, periwinkle Harvey-ball legend labels, and row labels ('Dynamic pricing' through 'Store format trial') use clear plain English."
-      }
-    },
-    "neutral": {
-      "scorecard-grouped-items": {
-        "answer": "n/a",
-        "evidence": "No more than ten items; the neutral scorecard has 7 initiative rows ('Dynamic pricing' to 'Store format trial')."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No category labels beside horizontal bars; the neutral slide shows a seven-row scorecard table with cobalt Harvey-ball ratings and no bars."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stack with a separate key; the key above the neutral table labels standalone Harvey-ball icons ('Very high' to 'Very low') rather than stacked segments."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "In the neutral scorecard, all table headings, cobalt Harvey-ball legend labels ('Very high' to 'Very low'), and 'Not assessed' text use consistent plain terms."
-      }
-    },
-    "technical": {
-      "scorecard-grouped-items": {
-        "answer": "n/a",
-        "evidence": "No more than ten items; the technical scorecard presents 7 initiative rows ('Dynamic pricing' through 'Store format trial')."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No category labels beside horizontal bars; the technical slide renders a seven-row table with dark navy Harvey-ball icons and no horizontal bars."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stack with a separate key; the top legend defines five standalone dark-blue Harvey-ball fill levels ('Very high' to 'Very low'), not a stacked chart."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "In the technical scorecard, column headers ('Initiative', 'Value', 'Ease of delivery', 'Strategic fit') and the five-step legend match the table contents in plain language."
-      }
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "scorecard-grouped-items",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "legend-stack-order",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-plain-terms",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "scorecard-shading-not-the-message",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "legend-stack-order",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-plain-terms",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "legend-stack-order",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-plain-terms",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "scorecard-shading-not-the-message",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "scorecard-grouped-items",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-plain-terms",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "scorecard-grouped-items",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "legend-stack-order",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-plain-terms",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "scorecard-grouped-items",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "legend-stack-order",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-plain-terms",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        }
+      ]
     }
-  }
+  ]
 }

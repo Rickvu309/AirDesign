@@ -107,6 +107,7 @@ const layouts = new Map([
       explicitNumberCase: true,
     },
   ],
+  ["rating", { ...byColumn, ...equalColumns }],
   ["rule", { standaloneContent: { padding: padding(28, 12), align: "top-left" } }],
   ["set", byColumn],
   ["source-line", { content: { padding: padding(0) } }],

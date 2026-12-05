@@ -22,6 +22,7 @@ import { chevronSpecimens } from "./judge-chevron-specimens.mjs"
 import { cycleArcSpecimens } from "./judge-cycle-arc-specimens.mjs"
 import { deltaSpecimens } from "./judge-delta-specimens.mjs"
 import { quoteSpecimens } from "./judge-quote-specimens.mjs"
+import { ratingSpecimens } from "./judge-rating-specimens.mjs"
 import { tierSpecimens } from "./judge-tier-specimens.mjs"
 import { kickerSpecimens } from "./judge-kicker-specimens.mjs"
 import { heatCellSpecimens } from "./judge-heat-cell-specimens.mjs"
@@ -73,6 +74,7 @@ export const specimenRegistry = {
   rule: ruleSpecimens,
   avatar: (kit, { sampleOf }) => avatarSpecimens(kit, sampleOf("customer-quote")),
   "status-mark": statusMarkSpecimens,
+  rating: ratingSpecimens,
   delta: deltaSpecimens,
   track: trackSpecimens,
   callout: calloutSpecimens,
