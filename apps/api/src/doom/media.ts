@@ -23,6 +23,8 @@ returning key, bytes`
 
 const heldSql = "select key, bytes from deck.media where deck = $1 and sha256 = $2"
 
+const claimSql = "update deck.media set claims = claims + 1 where deck = $1 and sha256 = $2 returning key, bytes"
+
 async function unowned(db: Sql, deck: DeckId, email: string) {
   return (await canEditDeck(db, email, deck)) ? undefined : refused("owner")
 }
@@ -54,7 +56,7 @@ async function placedMedia(
     client.query<MediaRow>(insertSql, [parsed.deck, email, key, parsed.sha256, parsed.bytes, limits.bytes]),
   )
   const fresh = inserted.rows[0]
-  const row = fresh ?? (await held(db, parsed.deck, parsed.sha256))
+  const row = fresh ?? (await db.query<MediaRow>(claimSql, [parsed.deck, parsed.sha256])).rows[0]
   if (row === undefined) return (await unowned(db, parsed.deck, email)) ?? refused("limit")
   return row.bytes === parsed.bytes ? { ok: true, row, fresh: fresh !== undefined } : refused("present")
 }
@@ -88,7 +90,7 @@ export async function keepMedia(
 
 const dropSql = `
 with dropped as (
-  delete from deck.media where deck = $1 and sha256 = any($2::text[]) returning key
+  delete from deck.media where deck = $1 and sha256 = any($2::text[]) and claims = 1 returning key
 )
 insert into deck.original_delete (key, owner, expires)
 select key, $3, now() from dropped
