@@ -89,7 +89,9 @@ const placing = ({ block, props, whole, companion }) =>
     `const v = variables({})`,
     `const at = ${String(whole)} ? { x: 0, y: 0 } : { x: v["layout.margin.side"], y: v["layout.region.body.y"] }`,
     ...(companion === undefined
-      ? [`insert({ ...${JSON.stringify(props)}, kind: "block", block: ${JSON.stringify(block)}, parent: S, box: at })`]
+      ? [
+          `insert({ ...${JSON.stringify(props)}, kind: "block", block: ${JSON.stringify(block)}, parent: S${props.size === "poster" ? "" : ", box: at"} })`,
+        ]
       : [
           `insert({ ...${JSON.stringify(companion.props)}, kind: "block", block: ${JSON.stringify(companion.block)}, parent: S, box: { ...at, h: ${String(companion.h)} } })`,
           `insert({ ...${JSON.stringify(props)}, kind: "block", block: ${JSON.stringify(block)}, parent: S })`,
