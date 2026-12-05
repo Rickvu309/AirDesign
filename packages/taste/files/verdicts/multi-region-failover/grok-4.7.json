@@ -1,0 +1,488 @@
+{
+  "block": "multi-region-failover",
+  "definition": "sha256:a1824784537e13d40efa53cf40f213f4b6377a7629b9eadcfe91a3905ddef610",
+  "checklist": "sha256:543d22c52132376ed9ffe048f560a670362797fcf78fccc51e18f62f41ffc383",
+  "judge": {
+    "vendor": "xai",
+    "model": "grok-4.7"
+  },
+  "date": "2026-12-05",
+  "images": {
+    "clinical": "sha256:cd71fe6be00cb434822ee8b2f1ca9d1baa0838528bd13a4bd4b8a272a86fff33",
+    "consulting": "sha256:9c30a362c532dfad2d5173f9ab325f632fe2bd5c790b7d0416227bd398141111",
+    "editorial": "sha256:f338f8d4b7a5571f5b220e1751706ddbc6bdf4a0bd82ef6a888efd99ffc62082",
+    "midnight": "sha256:1460f688fcce20085a2a7273f2626e56e610efc75992412748d407615d9fdf8f",
+    "neutral": "sha256:de9632e1d2e56b9e7e77088b0c724de102b0770b91d080ea80b338f5a735b1a6",
+    "technical": "sha256:6116fa30b95101031af9df226614acc4914a06a855e4c438067367c997cd4d50"
+  },
+  "answers": {
+    "clinical": {
+      "multi-region-failover-regional-roles": {
+        "answer": "yes",
+        "evidence": "On the white sheet the upper dashed slate frame is captioned 'East US 2 · active until 3 failed probes' over the two unstroked pale cards, and the lower dashed frame is captioned 'West US 2 · passive standby' over the blue-outlined pair."
+      },
+      "multi-region-failover-replication": {
+        "answer": "yes",
+        "evidence": "A separate vertical arrow drops from under Azure SQL East into the top of Azure SQL West, labeled 'Copies writes [delayed]', and it does not join the Shop traffic or After failover elbows."
+      },
+      "multi-region-failover-trigger": {
+        "answer": "yes",
+        "evidence": "The East frame's own caption names the region and the switch condition together: 'East US 2 · active until 3 failed probes'."
+      },
+      "multi-region-failover-traffic-paths": {
+        "answer": "yes",
+        "evidence": "Shop traffic [HTTPS] elbows into the plain Kubernetes East card, After failover [HTTPS] elbows into the blue-outlined Kubernetes West card, and the bottom key names both 'Plain card: normal route' and the blue outline as 'Failover route'."
+      },
+      "multi-region-failover-objectives": {
+        "answer": "yes",
+        "evidence": "Under the shop-traffic title, the gray line reads 'Recovery time objective (RTO) 5 min · Recovery point objective (RPO) 5 s'."
+      },
+      "multi-region-failover-scope": {
+        "answer": "yes",
+        "evidence": "The sheet stays on one level: Front Door under Global routing, a web-server card and a database card in each region, with the blue failover outline as the emphasis."
+      },
+      "multi-region-failover-key": {
+        "answer": "yes",
+        "evidence": "The unboxed bottom row accounts for the arrow ('Link [how]; what or when'), the unstroked fill ('Plain card: normal route'), the blue outline ('Failover route'), and the dashed frame ('Region'), and it does not reprint Front Door, Kubernetes, or Azure SQL."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Every card carries a name: Front Door, Kubernetes East, Azure SQL East, Kubernetes West, and Azure SQL West."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Card titles are slate (about 32,40,48) on the pale fill (240,244,245), about 13:1, and the [Web server] and [Database] lines are blue-gray (about 72,96,112) at about 5.8:1 on that fill."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Shop traffic [HTTPS] sits on the upper elbow into Kubernetes East, After failover [HTTPS] sits on the lower elbow into Kubernetes West, SQL sits on the short arrows inside each region, and Copies writes [delayed] sits on the vertical drop between the two databases."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The title's words 'Shop traffic', 'East US 2', and 'West US 2' are the same words used on the traffic elbow and on the two region captions."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: routing is a blue-bordered Front Door card splitting into two elbows toward pale Kubernetes cards."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "RTO and RPO are spelled out in the subtitle as recovery time objective and recovery point objective, and the cards say Load balancer, Web server, and Database rather than a coined short form."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Elbow labels and the region captions use the same slate blue-gray (about 72,96,112) on white, about 6.6:1, and the darker link words match the 32,40,48 titles."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The bold title is slate (about 32,40,48) on white, about 15:1, and Global routing, Web tier, and Data tier are the blue-gray (about 72,96,112) at about 6.6:1."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack with a separate key: the bottom row explains an arrow, a plain card, a blue outline, and a dashed region on a routing diagram."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The four key entries sit in an open row on the white page, with no frame around the arrow, the plain-card words, the blue square, or the dashed square."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "The link entry is an arrow, the failover entry is an outline square rather than a filled swatch, the region entry is dashed, and the normal route is named in words as a plain card."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Key words are slate on white, the same ink as the title line (about 32,40,48, well above 4.5:1), with the blue outline swatch beside 'Failover route'."
+      }
+    },
+    "consulting": {
+      "multi-region-failover-regional-roles": {
+        "answer": "yes",
+        "evidence": "Neutral-gray type in the upper dashed frame reads 'East US 2 · active until 3 failed probes' above the two gray unstroked cards, and the lower frame reads 'West US 2 · passive standby' above the electric-blue outlined cards."
+      },
+      "multi-region-failover-replication": {
+        "answer": "yes",
+        "evidence": "Writes leave Azure SQL East on a vertical arrow labeled 'Copies writes [delayed]' and the arrowhead enters Azure SQL West, apart from the two HTTPS elbows out of Front Door."
+      },
+      "multi-region-failover-trigger": {
+        "answer": "yes",
+        "evidence": "The affected region and the probe condition are one caption on the upper frame: 'East US 2 · active until 3 failed probes'."
+      },
+      "multi-region-failover-traffic-paths": {
+        "answer": "yes",
+        "evidence": "The upper elbow is labeled Shop traffic [HTTPS] into the plain gray Kubernetes East card, the lower elbow is labeled After failover [HTTPS] into blue-outlined Kubernetes West, and the key names 'normal route' and 'Failover route'."
+      },
+      "multi-region-failover-objectives": {
+        "answer": "yes",
+        "evidence": "The line under the navy title states both durations: recovery time objective (RTO) 5 min and recovery point objective (RPO) 5 s."
+      },
+      "multi-region-failover-scope": {
+        "answer": "yes",
+        "evidence": "Global routing, Web tier, and Data tier are three column labels over one load-balancer card and two regions of web server plus database, so the failover elbows stay the story."
+      },
+      "multi-region-failover-key": {
+        "answer": "yes",
+        "evidence": "The bottom row pairs a black arrow with 'Link [how]; what or when', the words 'Plain card: normal route', a vivid blue outline square with 'Failover route', and a gray dashed square with 'Region', without repeating the card names."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "The five boxes are named Front Door, Kubernetes East, Azure SQL East, Kubernetes West, and Azure SQL West, each with a role in brackets under the name."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Names inside the gray cards are near-black navy (about 0,24,40) on fill (240,240,240), about 15:1, and the bracketed roles are neutral gray (about 96,96,96) at about 5.2:1 on that fill."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Shop traffic [HTTPS] is printed on the upper branch that ends at Kubernetes East, After failover [HTTPS] on the lower branch that ends at Kubernetes West, and SQL on the connector between each web card and its database."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The headline and the drawing use one phrase for the flow, Shop traffic, and the same region names East US 2 and West US 2."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: a gray Front Door card with a bright blue stroke forks into two elbows, one toward each region."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The subtitle expands RTO and RPO in place, and the bracketed roles stay Load balancer, Web server, and Database instead of initials invented to fit the cards."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Region captions and column labels are neutral gray (about 96,96,96) on white, about 6.3:1, and the elbow words are that same gray or the near-black navy of the title."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The title is near-black navy (about 0,24,40) on white, about 18:1, and Global routing, Web tier, and Data tier are gray (about 96,96,96) at about 6.3:1."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack with a separate key: the footer is a route key whose blue outline means failover and whose dashed square means a region."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Arrow, plain-card phrase, blue square, and dashed square sit loose on the white footer, not inside a legend panel."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Failover is a hollow bright-blue square, the region is a dashed square, the link is an arrow glyph, and the normal route is identified by the words plain card."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Footer words are the near-black navy of the title on white, about 18:1, next to a saturated blue outline swatch."
+      }
+    },
+    "editorial": {
+      "multi-region-failover-regional-roles": {
+        "answer": "yes",
+        "evidence": "Taupe type on the cream page captions the upper dashed frame 'East US 2 · active until 3 failed probes' and the lower dashed frame 'West US 2 · passive standby'."
+      },
+      "multi-region-failover-replication": {
+        "answer": "yes",
+        "evidence": "From the beige Azure SQL East card a vertical arrow labeled 'Copies writes [delayed]' runs down into Azure SQL West, separate from the rust-stroked Front Door's two traffic elbows."
+      },
+      "multi-region-failover-trigger": {
+        "answer": "yes",
+        "evidence": "East US 2 is named in the upper frame with the switch condition in the same caption, 'active until 3 failed probes'."
+      },
+      "multi-region-failover-traffic-paths": {
+        "answer": "yes",
+        "evidence": "Shop traffic [HTTPS] reaches the plain beige Kubernetes East card, After failover [HTTPS] reaches the rust-outlined Kubernetes West card, and the key names plain card as normal route and the rust outline as Failover route."
+      },
+      "multi-region-failover-objectives": {
+        "answer": "yes",
+        "evidence": "On the cream ground under the title, both objectives are written with units: RTO 5 min and RPO 5 s, each spelled as recovery time objective and recovery point objective."
+      },
+      "multi-region-failover-scope": {
+        "answer": "yes",
+        "evidence": "The warm sheet shows only steering (Front Door), two web-server cards, and two database cards inside region frames, with the rust outline marking the failover side."
+      },
+      "multi-region-failover-key": {
+        "answer": "yes",
+        "evidence": "On the cream footer a dark arrow explains the link pattern, the words plain card explain the beige unstroked cards, a rust outline square explains the failover border, and a dashed square explains the region frames, without copying the service names."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Brown-black names read Front Door, Kubernetes East, Azure SQL East, Kubernetes West, and Azure SQL West inside the five cards."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Those names are warm black (about 32,24,24) on the beige card fill (239,232,221), about 14:1, and the bracketed roles are taupe (about 104,88,80) at about 5.3:1 on that beige."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The Shop traffic label rides the upper elbow into the East web card, After failover rides the lower elbow into the West web card, and Copies writes sits beside the drop into Azure SQL West."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Shop traffic, East US 2, and West US 2 appear in the headline and again as the elbow label and the two frame captions, with no second name for those three things."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: the cream diagram uses beige cards and rust elbows, including a rust-bordered Front Door."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Recovery time objective (RTO) and recovery point objective (RPO) are written in full on the subtitle, and no squeezed coinage replaces Kubernetes or Azure SQL."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Frame captions and elbow labels are taupe (about 104,88,80) on the cream page (251,248,243), about 6.4:1."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The title is warm black (about 32,24,24) on cream, about 16:1, and Global routing, Web tier, and Data tier are taupe (about 104,88,80) at about 6.4:1."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack with a separate key: the footer swatches are a link arrow, the words plain card, a rust outline, and a dashed region box."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Those four footer items lie directly on the cream page, with the West region's dashed edge passing above them and no box enclosing the key."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "The rust mark is an empty square, the region mark is dashed, the link mark is an arrow, and normal route is cued by the words plain card rather than by a second hue alone."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Footer type is the same warm black as the title on cream, about 16:1, beside the rust outline swatch."
+      }
+    },
+    "midnight": {
+      "multi-region-failover-regional-roles": {
+        "answer": "yes",
+        "evidence": "Against the navy page, dusty-blue captions read 'East US 2 · active until 3 failed probes' on the upper dashed frame and 'West US 2 · passive standby' on the lower one."
+      },
+      "multi-region-failover-replication": {
+        "answer": "yes",
+        "evidence": "A light arrow labeled 'Copies writes [delayed]' leaves the dark Azure SQL East slab and points down into Azure SQL West, not along either HTTPS branch from Front Door."
+      },
+      "multi-region-failover-trigger": {
+        "answer": "yes",
+        "evidence": "The upper frame states both the region that fails over and the cause: 'East US 2 · active until 3 failed probes'."
+      },
+      "multi-region-failover-traffic-paths": {
+        "answer": "yes",
+        "evidence": "Shop traffic [HTTPS] ends at the plain dark Kubernetes East slab, After failover [HTTPS] ends at the bright-blue-outlined Kubernetes West slab, and the key names normal route and Failover route."
+      },
+      "multi-region-failover-objectives": {
+        "answer": "yes",
+        "evidence": "The light line under the white title gives RTO as 5 min and RPO as 5 s, with both recovery time objective and recovery point objective written out."
+      },
+      "multi-region-failover-scope": {
+        "answer": "yes",
+        "evidence": "On the dark field the only objects are Front Door, two Kubernetes web cards, and two Azure SQL cards inside dashed regions, so the blue failover outline carries the path."
+      },
+      "multi-region-failover-key": {
+        "answer": "yes",
+        "evidence": "The navy footer shows a light arrow for the link pattern, the words plain card for the unoutlined dark slabs, a bright blue outline square for the failover border, and a dashed square for the region, and it leaves the five service names on the cards."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "White names on the dark slabs read Front Door, Kubernetes East, Azure SQL East, Kubernetes West, and Azure SQL West."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Those white names (about 240,240,248) on the lifted navy cards (26,36,56) are about 14:1, and the dusty role lines (about 152,160,184) are about 6.2:1 on the same card."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Shop traffic [HTTPS] is set on the upper light elbow into Kubernetes East, After failover [HTTPS] on the lower elbow into Kubernetes West, and SQL between each web slab and its database."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The white headline and the diagram share Shop traffic, East US 2, and West US 2, rather than a synonym for any of those three."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: the dark diagram is a Front Door slab with a bright blue stroke and two elbows into region frames."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "RTO and RPO are introduced in full in the light subtitle, and the cards spell Load balancer, Web server, and Database."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Region captions and the column labels are dusty blue-gray (about 152,160,184) on the navy page (14,22,38), about 6.9:1."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The title is near-white (about 240,240,248) on navy (14,22,38), about 16:1, and Global routing, Web tier, and Data tier use the dusty blue-gray at about 6.9:1."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack with a separate key: the light footer row keys an arrow, a plain card, a blue outline, and a dashed region on the navy sheet."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The four key items rest on the open navy background, with no panel or rule drawn around them."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "On the dark footer the link is an arrow, failover is a hollow blue square, the region is dashed, and the normal route is the phrase plain card."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Key text is light on navy, in the same near-white and dusty-blue inks as the title and captions, both above 4.5:1."
+      }
+    },
+    "neutral": {
+      "multi-region-failover-regional-roles": {
+        "answer": "yes",
+        "evidence": "Cool-gray captions on white mark the upper dashed frame 'East US 2 · active until 3 failed probes' and the lower dashed frame 'West US 2 · passive standby'."
+      },
+      "multi-region-failover-replication": {
+        "answer": "yes",
+        "evidence": "Azure SQL East sends a downward arrow labeled 'Copies writes [delayed]' into Azure SQL West, while client traffic stays on the two elbows that leave Front Door."
+      },
+      "multi-region-failover-trigger": {
+        "answer": "yes",
+        "evidence": "The East frame caption names East US 2 and shows the switch as 'active until 3 failed probes'."
+      },
+      "multi-region-failover-traffic-paths": {
+        "answer": "yes",
+        "evidence": "Shop traffic [HTTPS] runs to the unstroked Kubernetes East card, After failover [HTTPS] runs to the royal-blue-outlined Kubernetes West card, and the key names both normal route and Failover route."
+      },
+      "multi-region-failover-objectives": {
+        "answer": "yes",
+        "evidence": "A near-black subtitle under the title lists recovery time objective (RTO) 5 min and recovery point objective (RPO) 5 s."
+      },
+      "multi-region-failover-scope": {
+        "answer": "yes",
+        "evidence": "Column labels Global routing, Web tier, and Data tier sit over Front Door plus one web card and one database card per region, with the royal-blue outline reserved for the failover side."
+      },
+      "multi-region-failover-key": {
+        "answer": "yes",
+        "evidence": "The white footer explains the arrow, calls the unstroked fill a plain card and the normal route, shows a royal-blue outline for Failover route, and a dashed square for Region, and it does not restate the five card titles."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Near-black type names the cards Front Door, Kubernetes East, Azure SQL East, Kubernetes West, and Azure SQL West."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Card names are near-black (about 16,24,24) on the pale cool fill (242,244,247), about 16:1, and the bracketed roles are cool gray (about 88,96,104) at about 5.8:1 on that fill."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Shop traffic [HTTPS] labels the branch that enters Kubernetes East, After failover [HTTPS] labels the branch that enters Kubernetes West, and each SQL label sits on the arrow from a web card to its Azure SQL card."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "East US 2, West US 2, and Shop traffic are printed in the black headline and reused unchanged on the frames and the upper elbow."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: the white sheet shows a royal-blue Front Door outline and elbow connectors into pale cards."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The subtitle writes recovery time objective (RTO) and recovery point objective (RPO) before the short forms, and the roles stay full words: Load balancer, Web server, Database."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Frame captions are cool gray (about 88,96,104) on white, about 6.4:1, and the near-black elbow words match the title ink."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The title is near-black (about 16,24,24) on white, about 18:1, and Global routing, Web tier, and Data tier are cool gray (about 88,96,104) at about 6.4:1."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack with a separate key: the footer keys line style and card borders for the failover drawing, not stacked segments."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The arrow, the plain-card words, the royal-blue square, and the dashed square form a bare row on white."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Matching does not depend on blue alone: the link is an arrow, failover is an outline square, the region is dashed, and the normal route is the text 'Plain card'."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Footer lettering is near-black on white, the same ink as the title at about 18:1."
+      }
+    },
+    "technical": {
+      "multi-region-failover-regional-roles": {
+        "answer": "yes",
+        "evidence": "On the pale blue page, blue-slate captions inside the dashed frames read 'East US 2 · active until 3 failed probes' above the plain cards and 'West US 2 · passive standby' above the ink-blue outlined cards."
+      },
+      "multi-region-failover-replication": {
+        "answer": "yes",
+        "evidence": "The state-store copy is its own arrow, 'Copies writes [delayed]', from Azure SQL East down into Azure SQL West, while Shop traffic and After failover stay on the left-hand elbows."
+      },
+      "multi-region-failover-trigger": {
+        "answer": "yes",
+        "evidence": "The upper region's caption names East US 2 and the operator-visible condition '3 failed probes' that ends the active state."
+      },
+      "multi-region-failover-traffic-paths": {
+        "answer": "yes",
+        "evidence": "Shop traffic [HTTPS] points at the plain Kubernetes East card, After failover [HTTPS] points at the ink-blue-outlined Kubernetes West card, and the key names plain card as the normal route and the outline as the Failover route."
+      },
+      "multi-region-failover-objectives": {
+        "answer": "yes",
+        "evidence": "The navy subtitle on the pale blue ground reads recovery time objective (RTO) 5 min and recovery point objective (RPO) 5 s."
+      },
+      "multi-region-failover-scope": {
+        "answer": "yes",
+        "evidence": "The pale blue sheet keeps a single grain: Front Door, Kubernetes web cards, and Azure SQL cards inside two region frames, with the ink-blue border showing which side receives traffic after failover."
+      },
+      "multi-region-failover-key": {
+        "answer": "yes",
+        "evidence": "The footer on the pale blue field explains the arrow as the link pattern, the words plain card as the normal route, an ink-blue outline square as Failover route, and a dashed square as Region, without repeating Kubernetes or Azure SQL."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Navy names on the five cards read Front Door, Kubernetes East, Azure SQL East, Kubernetes West, and Azure SQL West."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Card names are navy (about 16,24,48) on the pale blue card fill (238,242,248), about 15:1, and the role lines are blue-slate (about 64,80,104) at about 7.1:1 on that fill."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Shop traffic [HTTPS] is attached to the elbow that stops at Kubernetes East, After failover [HTTPS] to the elbow that stops at Kubernetes West, and Copies writes [delayed] to the vertical arrow between the databases."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The navy headline's Shop traffic, East US 2, and West US 2 are the labels on the upper elbow and the two dashed frames."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: the pale blue sheet is a card-and-elbow drawing, with Front Door outlined in ink blue."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "RTO and RPO appear only after the words recovery time objective and recovery point objective, and the cards do not invent a shorter token for Front Door or the databases."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Region captions are blue-slate (about 64,80,104) on the pale blue page (248,250,255), about 7.8:1."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The title is navy (about 16,24,48) on the pale blue page, about 16.8:1, and Global routing, Web tier, and Data tier are the darker blue-slate at about 7.8:1."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack with a separate key: the footer is a four-part route key (arrow, plain card, ink-blue outline, dashed region) rather than ordered stack segments."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The key row sits on the pale blue page with no enclosing rectangle around the arrow, the plain-card words, the ink-blue square, or the dashed square."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "The ink-blue failover swatch is an outline, the region swatch is dashed, the link swatch is an arrow, and the normal route is spelled 'Plain card'."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Footer words are navy on the pale blue page, the same ink as the title at about 16.8:1."
+      }
+    }
+  }
+}

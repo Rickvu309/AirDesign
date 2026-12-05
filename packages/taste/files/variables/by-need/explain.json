@@ -312,6 +312,9 @@
     "sizing.logicModel.minimum.w": 1210,
     "sizing.maturityLadder.minimum.h": 640,
     "sizing.maturityLadder.minimum.w": 1016,
+    "sizing.multiRegionFailover.growth": 1.3,
+    "sizing.multiRegionFailover.minimum.h": 680,
+    "sizing.multiRegionFailover.minimum.w": 1248,
     "sizing.node": 440,
     "sizing.orgChart.minimum.w": 1232,
     "sizing.participantFlow.channel": 60,
@@ -481,6 +484,7 @@
     "sizing.gitGraph.room": 1680,
     "sizing.hybridConnectivity.minimum.w": 1560,
     "sizing.highAvailability.minimum.w": 1368,
+    "sizing.multiRegionFailover.minimum.w": 1432,
     "sizing.systemContext.rankGap": 78,
     "sizing.useCase.wideActors": 1
   },

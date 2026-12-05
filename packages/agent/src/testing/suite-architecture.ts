@@ -17,6 +17,7 @@ import { highAvailabilityScenario } from "./suite-high-availability.js"
 import { hybridConnectivityScenario } from "./suite-hybrid-connectivity.js"
 import { threatModel } from "./suite-threat-model.js"
 import type { SuiteRow } from "./suite.js"
+import { multiRegionFailoverScenario } from "./suite-multi-region-failover.js"
 import { useCase } from "./use-case-scenario.js"
 
 const estimate = doom.measureWith({})
@@ -439,6 +440,7 @@ export const architectureScenarios: readonly Scenario[] = [
   hybridConnectivityScenario,
   dataPipelineScenario,
   highAvailabilityScenario,
+  multiRegionFailoverScenario,
 ]
 
 export const architectureRows: readonly SuiteRow[] = [
