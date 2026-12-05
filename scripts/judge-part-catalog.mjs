@@ -22,6 +22,7 @@ import { tileSpecimens } from "./judge-tile-specimens.mjs"
 
 import { calloutSpecimens } from "./judge-callout-specimens.mjs"
 import { chevronSpecimens } from "./judge-chevron-specimens.mjs"
+import { cycleArcSpecimens } from "./judge-cycle-arc-specimens.mjs"
 import { deltaSpecimens } from "./judge-delta-specimens.mjs"
 import { quoteSpecimens } from "./judge-quote-specimens.mjs"
 import { tierSpecimens } from "./judge-tier-specimens.mjs"
@@ -228,6 +229,9 @@ export async function partCatalog(repo, wanted = []) {
   }
   if (specimens.has("chevron")) {
     specimens.set("chevron", chevronSpecimens(kitFor({ name: "part page" }, { theme, variables })))
+  }
+  if (specimens.has("cycle-arc")) {
+    specimens.set("cycle-arc", cycleArcSpecimens(kitFor({ name: "part page" }, { theme, variables })))
   }
   if (specimens.has("bar")) {
     const kit = kitFor({ name: "part page" }, { theme, variables })

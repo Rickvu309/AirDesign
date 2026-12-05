@@ -1,6 +1,6 @@
 {
   "part.cycle-arc.gap": "{space.125}",
-  "part.cycle-arc.label.nearHead": 0.84,
+  "part.cycle-arc.label.nearHead": 0.7,
   "part.cycle-arc.weight.default": "{stroke.regular}",
   "part.cycle-arc.weight.emphasised": "{stroke.heavy}",
   "part.cycle-arc.weight.muted": "{stroke.thin}"

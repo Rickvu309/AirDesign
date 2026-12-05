@@ -315,9 +315,19 @@ function sampleFor(part, catalog, samples, height) {
 const treatmentFor = ({ name, props }, samples, base, column) => {
   if (name === "big-number") return samples.find((sample) => sample.props.size === bigNumberSizes[column]) ?? base
   if (
-    ["callout", "chevron", "code-snippet", "delta", "heat-cell", "milestone", "set", "tier", "tile", "track"].includes(
-      name,
-    )
+    [
+      "callout",
+      "chevron",
+      "code-snippet",
+      "cycle-arc",
+      "delta",
+      "heat-cell",
+      "milestone",
+      "set",
+      "tier",
+      "tile",
+      "track",
+    ].includes(name)
   )
     return samples.find((sample) => sample.column === column) ?? base
   if (name === "marker-number") {

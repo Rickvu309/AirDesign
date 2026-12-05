@@ -1,487 +1,487 @@
 {
   "block": "causal-loop",
-  "definition": "sha256:1cfa4f73ef1c9d800a5e111ca5a8c6504681922979972b36922705d23c638300",
+  "definition": "sha256:fc46ee766494ba63d19397290334e97eee00acd5006400a62a43be279a7e5cca",
   "checklist": "sha256:c37170fd57386944e192f501c2bc8738d52c9d3576ffdd5109df02477043e790",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
-  "date": "2026-12-03",
+  "date": "2026-12-05",
   "images": {
-    "clinical": "sha256:30a1456f3393650650127e953267051be73d4a1c61b46d0bf3236270c36e981c",
-    "consulting": "sha256:af05a86031c20274a4f02f4885a2ce787e67743b55edbba7ef2a9645daa026e1",
-    "editorial": "sha256:cff6da17551da5be14386b2baff86df517a3fe8c5ffefba09fa5b2be2c90e1f5",
-    "midnight": "sha256:30a84f3d0d4ede86e994419b971d19174af25812075999b6e374d1a8566506ac",
-    "neutral": "sha256:c0a4db08241bc0d1536e035e8c06e6ee187b5a601e05c066ca0e03df55fe70fd",
-    "technical": "sha256:3cc3ba794de531168b5de68e0604d66a4a529af64664437f19ef8d6e6a7caed2"
+    "clinical": "sha256:57a89b3b12abbcb3de0d7c385466f3fd1b30f48cf0993a186d2e0654b402c829",
+    "consulting": "sha256:b3123b89adebdff150d533565a7d56f44acb3568e67784834018c1e8e959e9e7",
+    "editorial": "sha256:1d3218fbe7d1b3af2022d1835760ff28d4d14c33c3ba960f73df28ed4c15363b",
+    "midnight": "sha256:8161bb23977820c069804fbfcb45d276df387f255c8f99ac0e954b255d5ff1aa",
+    "neutral": "sha256:4850fea8654ace752cfea1470727776f782e9aaa37449eb467d51bd27e8431d0",
+    "technical": "sha256:b239daa47a8e10bab3fdb349e3f5bbd1dd08625bed5229c8eb061ef7751a846a"
   },
   "answers": {
     "clinical": {
       "causal-loop-variables": {
         "answer": "yes",
-        "evidence": "Status calls and hours on calls can each rise or fall. The arrow from the former to the latter asserts a positive influence, in keeping with the directional reading given in the key."
+        "evidence": "The title says a service backlog can feed itself. The signed arrows claim that a larger Service backlog increases Status calls and that more Staffed hours reduce the backlog."
       },
       "causal-loop-link-polarity": {
         "answer": "yes",
-        "evidence": "The three links around Call spiral all carry plus signs. On the right, the top and delayed side links carry plus signs and the bottom return to Service backlog carries a minus."
+        "evidence": "There is a plus on all three left links and on the two outgoing staffing links. The right-hand return into Service backlog carries a minus, decoded by the key."
       },
       "causal-loop-loop-polarity": {
         "answer": "yes",
-        "evidence": "R1 Call spiral and B1 Staffing sit inside their respective lobes. The key expands R and B, and each lobe can be followed from Service backlog back to that same central variable."
+        "evidence": "R1 Call spiral and B1 Staffing sit inside their paths and the key expands R and B. Both paths close at the central Service backlog label."
       },
       "causal-loop-delays-goals": {
         "answer": "yes",
-        "evidence": "The sloping arrow from Staffing pressure to Staffed hours is annotated '+ delay,' and the B1 text block includes 'Target: <40' beneath its name."
+        "evidence": "The right vertical arrow from Staffing pressure to Staffed hours says + delay. B1 Staffing has Target: <40 directly beneath its name."
       },
       "causal-loop-focus": {
         "answer": "yes",
-        "evidence": "There is one lobe to each side of the center. The blue-gray return arrows arrive at separate points below Service backlog, so neither has to cross the other."
+        "evidence": "The two curved arms of Call spiral stay on the left and the staffing loop stays to the right. The only shared point is the center label, so the paths can be followed without a crossing."
       },
       "causal-loop-notation": {
         "answer": "yes",
-        "evidence": "The centered Service backlog and the four outer variables are bare text. The outward upper arcs and inward lower arcs form two rounded lobes around the loop names."
+        "evidence": "Status calls, Hours on calls and the other variables are bare words on white. Each lobe uses two sweeping arcs joined through a straight outside link."
       },
       "causal-loop-scope": {
         "answer": "yes",
-        "evidence": "There are five changing factors, with backlog shared between the two call factors on the left and the two staffing factors on the right. Call spiral and Staffing tell one feedback story in two loops."
+        "evidence": "Service backlog links two feedback stories labeled R1 and B1, with two outer variables on each side and one shared variable in the middle."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The dark charcoal headline stands on a solid white band well above the diagrams, with clear separation around its heavier letter strokes."
+        "evidence": "The large Why a service backlog can feed itself heading is charcoal on white with no artwork behind its letters."
       },
       "tag-short": {
         "answer": "n/a",
-        "evidence": "No tags are present. R1 and Call spiral are a stacked diagram annotation printed directly within the left loop."
+        "evidence": "There are no tags. Plain R1 and B1 codes head text annotations inside the loops."
       },
       "tag-one-line": {
         "answer": "n/a",
-        "evidence": "There are no tags to wrap. The two lines of Staffing pressure form the upper-right variable name."
+        "evidence": "No tag chip appears. Call spiral is a plain line under R1, and Staffing is a plain line under B1."
       },
       "tag-status-phrase": {
         "answer": "n/a",
-        "evidence": "There is no status tag. 'Status calls' names a variable at the left arrowhead."
+        "evidence": "The exhibit shows no status tags. Target: <40 is written as a goal inside the Staffing loop."
       },
       "tag-visible-meaning": {
         "answer": "n/a",
-        "evidence": "No category or status tags appear. The centered legend spells out reinforcing and balancing beside the letters R and B."
+        "evidence": "There are no colored or outlined tags. The bottom legend in text explains the R and B loop notation."
       },
       "tag-consistent-colour": {
         "answer": "n/a",
-        "evidence": "There is no repeated status tag. The right-hand B1 appears once above its Staffing caption and target."
+        "evidence": "There is no repeated status tag. The centers of the two lobes hold distinct R1 Call spiral and B1 Staffing annotations."
       },
       "tag-contrast": {
         "answer": "n/a",
-        "evidence": "There are no tags with their own background. The small plus and minus signs sit in breaks in the curves on the white slide field."
+        "evidence": "No tags appear. The dark loop IDs are plain text on the same white field as the variable names."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Hours on calls is set at the lower-left junction. The short downward arrow ends above it, and the bottom return arc starts just to its right."
+        "evidence": "The arrow descending from the position of Status calls terminates at Hours on calls. R1 appears inside that closed lobe and B1 appears inside the other."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The headline asks why a 'service backlog' can feed itself, and the single-line label shared by the two loops reads 'Service backlog.'"
+        "evidence": "The center label Service backlog uses the title's own wording. Call spiral uses the same calls vocabulary as the two variables it describes on the left."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "There are no category labels beside horizontal bars. Status calls and Hours on calls are placed at the ends of curved arrows on the left."
+        "evidence": "There are no category labels beside horizontal bars. Bare variable names sit at the ends of curved and vertical causal arrows."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "The legend directly defines the R and B prefixes used by R1 and B1. 'Hours on calls' and 'Staffed hours' are written out in the diagram."
+        "evidence": "The variables are all spelled out, including Hours on calls. The diagram's R and B prefixes are defined in the bottom legend."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The smaller slate legend and the dark text of the five variables remain clearly legible against white, including the small directional signs in the bottom key."
+        "evidence": "The dark weighting of Status calls and Service backlog reads strongly on white, and the smaller slate explanation of the signs is also distinct there."
       }
     },
     "consulting": {
       "causal-loop-variables": {
         "answer": "yes",
-        "evidence": "Service backlog, Staffing pressure, and Staffed hours are named as changeable quantities. The right-hand arrow from staffing pressure to staffed time marks an influence and identifies its lag."
+        "evidence": "Service backlog, staffing pressure and staffed hours are quantities or levels that can vary. The right-side arrow explicitly claims a positive influence from pressure on hours, with a delay."
       },
       "causal-loop-link-polarity": {
         "answer": "yes",
-        "evidence": "A plus appears at each top exit from the backlog and on each outer downward link, with the right downward one also marked delay. The gray inward arcs are marked plus from Hours on calls and minus from Staffed hours."
+        "evidence": "Both upper arcs have plus signs. The two downward arrows are positive, and the lower curves carry plus on the call side and minus on the staffing side."
       },
       "causal-loop-loop-polarity": {
         "answer": "yes",
-        "evidence": "The left loop closes through Status calls and Hours on calls with the interior name R1 Call spiral. B1 Staffing closes through the two right-hand variables, and the legend gives both loop types."
+        "evidence": "Below the dark serif title, the left loop is R1 Call spiral and the right is B1 Staffing. The key decodes the designations and the arrows come back to Service backlog on each side."
       },
       "causal-loop-delays-goals": {
         "answer": "yes",
-        "evidence": "The delay is printed on the outer right connector just above the arrowhead toward Staffed hours. Inside that loop, the numeric target is grouped with B1 Staffing."
+        "evidence": "The delay is written midway along the right vertical arrow just before Staffed hours. The goal under Staffing is shown as a threshold of less than 40."
       },
       "causal-loop-focus": {
         "answer": "yes",
-        "evidence": "The gray arrows run around open interiors that contain their loop names. On the left the path runs from the top Status calls label down to Hours on calls before returning to center, without a crossing."
+        "evidence": "The return from Hours on calls and the return from Staffed hours curve in separately to the left and right of Service backlog, with none of the six arrows crossing."
       },
       "causal-loop-notation": {
         "answer": "yes",
-        "evidence": "Staffing pressure is two lines of free-standing type, while Staffed hours is on one line. Their connecting bend and the sweeping upper and lower gray arcs give the right loop a rounded outline."
+        "evidence": "The dark labels have open white space all around them. The gray upper and lower curves outline two rounded three-link loops around the loop captions."
       },
       "causal-loop-scope": {
         "answer": "yes",
-        "evidence": "The serif headline introduces the backlog story. Four outer factors and one central backlog label support exactly two named feedback paths."
+        "evidence": "The visual is about one shared backlog, with calls and time on calls on one side and the two staffing factors on the other. There are five variable labels and two loop names."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The dark blue serif headline has a high-contrast white background, including around the relatively thin strokes on 'service backlog.'"
+        "evidence": "The centered dark navy serif title stands out from the surrounding white, down to the fine strokes in itself."
       },
       "tag-short": {
         "answer": "n/a",
-        "evidence": "There are no tags to shorten. The compact B1 mark heads the three-line staffing-loop annotation."
+        "evidence": "No tags are shown. The two loop classifications are conveyed by bold plain codes that sit above their names."
       },
       "tag-one-line": {
         "answer": "n/a",
-        "evidence": "No tags appear. 'Call spiral' is an interior loop name beneath R1, set independently of the path."
+        "evidence": "There is no tag to wrap. The right side instead has a three-line note with B1, Staffing and Target: <40."
       },
       "tag-status-phrase": {
         "answer": "n/a",
-        "evidence": "No status tags are shown. The right-side wording describes Staffing pressure and Staffed hours as factors linked by a delayed arrow."
+        "evidence": "No status label is displayed as a tag. Staffing and Call spiral serve as loop names."
       },
       "tag-visible-meaning": {
         "answer": "n/a",
-        "evidence": "There is no tag fill from which to read a category. The gray key explains the loop initials and direction symbols as ordinary text."
+        "evidence": "There are no tags with fills in the diagram. The gray footer spells out reinforcing and balancing for the loop markers."
       },
       "tag-consistent-colour": {
         "answer": "n/a",
-        "evidence": "There is no recurring status tag. The R1 and B1 markings identify two different feedback paths with separate printed names."
+        "evidence": "No repeated status tags are present. One R1 code and one B1 code appear in the diagram, with letter definitions in the footer."
       },
       "tag-contrast": {
         "answer": "n/a",
-        "evidence": "No tag appears. The dark '+ delay' annotation rests directly on white in a gap in the gray right-hand arrow."
+        "evidence": "No tag surface appears. B1 and its staffing goal are written in dark text directly on white."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "At upper right, the horizontal arrowhead points toward Staffing pressure, and that label sits beside the corner where the downward influence begins."
+        "evidence": "Staffing pressure sits by the rightward arrowhead and directly above the next arrow toward Staffed hours, giving both endpoints clear labels."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Between the two arcs, the shared variable reads 'Service backlog,' matching the subject of the serif heading directly above it."
+        "evidence": "Service backlog is repeated from the heading in the diagram center, and Staffing in the B1 note repeats the noun used in Staffing pressure."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No category labels sit beside horizontal bars. The Staffed hours label is beside a curved return link with a minus sign near its centerward tip."
+        "evidence": "No horizontal-bar categories appear. The four outer labels name the factors at the ends of two curved causal paths."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "The bottom key expands the loop notation as 'R reinforcing loop' and 'B balancing loop,' and the delay is written out in full beside the right connector."
+        "evidence": "Staffing pressure and Staffed hours are written in full, and the first footer line expands the letters R and B used for the numbered loops."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The dark navy node and loop text and the charcoal two-line legend stand against clean white. The smaller 'opposite direction' key remains readable."
+        "evidence": "The labels in the diagram are deep navy. The smaller gray polarity key has a white field and remains clearly readable."
       }
     },
     "editorial": {
       "causal-loop-variables": {
         "answer": "yes",
-        "evidence": "The split central name 'Service backlog' denotes a level that can increase, and the returning arrows from time on calls and staffed time show two claimed influences on that level."
+        "evidence": "The title frames the drawing as how a backlog can grow. The left causal chain links more Status calls to more Hours on calls and back to a larger Service backlog."
       },
       "causal-loop-link-polarity": {
         "answer": "yes",
-        "evidence": "The two upper ochre-gray arcs are marked positive, the two descending side arrows are positive, and the lower arrows entering beneath the split backlog label carry opposite signs, plus on the left and minus on the right."
+        "evidence": "The brown curved path toward each top variable includes a plus, and the signs continue on the vertical segments and lower arcs. The Staffed hours return is the one negative link."
       },
       "causal-loop-loop-polarity": {
         "answer": "yes",
-        "evidence": "The left lobe is named Call spiral with R1 and the right lobe is named Staffing with B1. The legend decodes both letters, and the arrowheads close both paths below the two-line backlog label."
+        "evidence": "The cream interiors contain R1 Call spiral and B1 Staffing. The key defines R as reinforcing and B as balancing, and the arrowheads below the shared backlog point back to it."
       },
       "causal-loop-delays-goals": {
         "answer": "yes",
-        "evidence": "B1 Staffing displays 'Target: <40' inside the balancing lobe. The link beside it toward Staffed hours explicitly says '+ delay.'"
+        "evidence": "On B1 the target of less than 40 is on its own line under Staffing. The word delay is printed at the plus in the vertical link down to Staffed hours."
       },
       "causal-loop-focus": {
         "answer": "yes",
-        "evidence": "The split Service backlog label fits in the open center between the two top curves and above the two inward arrowheads. The path on either side can be traced without jumping a line."
+        "evidence": "The left downward segment stays under Status calls and the right one stays under Staffing pressure. The arcs approach the common backlog label from distinct sides without overlap."
       },
       "causal-loop-notation": {
         "answer": "yes",
-        "evidence": "Even the two-line central variable is plain type sitting in open cream space. The curved connectors bow around the Call spiral and Staffing annotations."
+        "evidence": "The variables are bold words on cream with no per-node containers. Each loop is shaped by a bowed outgoing and return link and a straight vertical outer link."
       },
       "causal-loop-scope": {
         "answer": "yes",
-        "evidence": "The two lines 'Service' and 'backlog' form one shared variable, making five in all. The two named loops explain the same service backlog story."
+        "evidence": "The five bold variables are arranged around one service backlog. Two named loops show how calls reinforce it and staffing pushes back."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The deep brown-black serif headline stands on pale ivory, where the thinner serifs on the first and last words are still clear."
+        "evidence": "The near-black serif title has strong contrast on the light cream above the diagram."
       },
       "tag-short": {
         "answer": "n/a",
-        "evidence": "There are no tags, only unboxed diagram text. R1 sits above the two words Call spiral within the left arch."
+        "evidence": "No tags appear. The two-letter-and-number style loop references are plain labels with names underneath."
       },
       "tag-one-line": {
         "answer": "n/a",
-        "evidence": "There is no tag to fit on one line. The visible break between 'Service' and 'backlog' is in the central variable label."
+        "evidence": "There is no tag component. The loop centers use separate text lines for loop code and name, with a third line for the balancing goal."
       },
       "tag-status-phrase": {
         "answer": "n/a",
-        "evidence": "There are no status tags. 'Target: <40' is a quantified goal under the balancing loop name."
+        "evidence": "There are no status tags. The less-than-40 text is an explicit target accompanying the balancing loop name."
       },
       "tag-visible-meaning": {
         "answer": "n/a",
-        "evidence": "No status or category tags carry fill. The brown loop marks are decoded by the plain legend printed on the ivory ground."
+        "evidence": "No tag fills or outlines appear. The loop type comes from the R or B prefix and the matching definitions in the key."
       },
       "tag-consistent-colour": {
         "answer": "n/a",
-        "evidence": "There is no repeated status tag. The left return uses a plus and the right return a minus to express different influences."
+        "evidence": "No status tag repeats. The only in-loop classification markers are the different codes R1 on the left and B1 on the right."
       },
       "tag-contrast": {
         "answer": "n/a",
-        "evidence": "No tags are present. The freestanding 'Staffing' and its numeric target share the cream background inside B1."
+        "evidence": "There are no tags with local backgrounds. Call spiral and Staffing are dark text printed on the cream canvas."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The centered stack 'Service' over 'backlog' sits between both departure arcs and both returning tips, identifying the one variable the two loops share."
+        "evidence": "The lower-left curved arrow starts alongside Hours on calls and ends by Service backlog. The Call spiral text is in the space enclosed by that path."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The two lines 'Service' and 'backlog' still read as the exact phrase 'service backlog' in the heading above."
+        "evidence": "Call spiral is named in the same terms as Status calls and Hours on calls. The title and the center node both call the shared quantity service backlog."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "The exhibit has no horizontal bars or adjacent category labels. Its lower endpoints read Hours on calls and Staffed hours, joined to the shared variable by arcs."
+        "evidence": "There are no horizontal bars with category labels. The brown marks are arrows joined into two loops around labeled variables."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "The variable names are spelled out, including the wrapped central name. The key supplies the meaning of R in R1 and B in B1, as well as of each sign."
+        "evidence": "Variables like Service backlog are unabbreviated. The only compact codes, R1 and B1, use letters defined in the key immediately below."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The bold dark variable names and the smaller brown-gray polarity key remain distinct on the warm ivory field. The right-side delay label is dark and clear."
+        "evidence": "Dark Hours on calls and Staffed hours are easy to read against cream, as is the brown legend under both paths."
       }
     },
     "midnight": {
       "causal-loop-variables": {
         "answer": "yes",
-        "evidence": "The white names describe quantities that can vary, including the amount of time spent on calls and the amount of time staffed. Their arrows point back to backlog with different signs."
+        "evidence": "The nodes name changes in backlog, calls, hours and staffing pressure. The minus on the gray return arrow specifically claims that more Staffed hours bring down Service backlog."
       },
       "causal-loop-link-polarity": {
         "answer": "yes",
-        "evidence": "Five white plus signs appear in the breaks of the pale connectors, including the one beside 'delay.' The sixth link, from Staffed hours back to backlog, has a white minus."
+        "evidence": "Every gray arrow has a visible white sign in a break in the stroke. The minus is on the lower right, and pluses mark the other five, including the delayed staffing link."
       },
       "causal-loop-loop-polarity": {
         "answer": "yes",
-        "evidence": "The pale legend defines R as reinforcing and B as balancing. Within the diagram, R1 Call spiral runs around the left and B1 Staffing around the right, each returning to the white Service backlog label."
+        "evidence": "The left lobe reads R1 Call spiral and the right B1 Staffing, with the pale footer decoding R and B. The return arrow tips both sit directly below Service backlog."
       },
       "causal-loop-delays-goals": {
         "answer": "yes",
-        "evidence": "On the navy field the delay is written in white in the gap of the arrow leading down from Staffing pressure. Directly inside that loop, Staffing sits above its 'Target: <40' line."
+        "evidence": "Target: <40 is visible in the right lobe under Staffing, and + delay labels the downward link from pressure to staffed hours."
       },
       "causal-loop-focus": {
         "answer": "yes",
-        "evidence": "The pale arrows keep Call spiral on one side and Staffing on the other. The two arrowheads beneath the white 'backlog' line remain visibly separate."
+        "evidence": "The light paths are easy to trace as two lobes on navy. Each has its own outer downward arrow and comes back into the middle without crossing the other's path."
       },
       "causal-loop-notation": {
         "answer": "yes",
-        "evidence": "The bright Hours on calls and Staffed hours names anchor the bottoms of two smooth return arcs, with all five names set directly on navy without outlines."
+        "evidence": "The white factors are set directly on the navy slide. Light gray arcs bend out from either side of the backlog and sweep back below the two short loop captions."
       },
       "causal-loop-scope": {
         "answer": "yes",
-        "evidence": "Five bold white variable names make up the diagram. The two smaller interior names identify the two ways those variables feed back to the same backlog."
+        "evidence": "The left call chain and right staffing chain reuse Service backlog at the center. The result is five variables and two named loops about the backlog."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The large white sentence at the top is highly distinct against deep navy and sits entirely within a uniform patch of that background."
+        "evidence": "The bold white headline is cleanly separated from the dark navy canvas across the entire line."
       },
       "tag-short": {
         "answer": "n/a",
-        "evidence": "No tag is shown. The white Staffing name sits between B1 and its target as a three-line loop annotation."
+        "evidence": "There are no tags. R1 is set as plain bold type above Call spiral in the open left lobe."
       },
       "tag-one-line": {
         "answer": "n/a",
-        "evidence": "There are no tags. The upper-right white Staffing pressure text wraps as an endpoint name, with a nearby arrow bend identifying it."
+        "evidence": "No tags are rendered. The B1 marker and its two text lines sit directly on the dark canvas."
       },
       "tag-status-phrase": {
         "answer": "n/a",
-        "evidence": "There is no status tag. The white 'Call spiral' text is a name for the reinforcing path below its R1 marker."
+        "evidence": "The diagram has no status tags. The only numeric threshold is the written goal for the staffing feedback."
       },
       "tag-visible-meaning": {
         "answer": "n/a",
-        "evidence": "No status or category tags are present. The pale gray two-line key gives the path types and the meaning of the signs directly on the slide."
+        "evidence": "No filled tags carry categories. Both loops use light lettering and the key explicitly explains what their different initial letters mean."
       },
       "tag-consistent-colour": {
         "answer": "n/a",
-        "evidence": "No recurring status tag appears. R1 and B1 occur once each as white text within separate paths."
+        "evidence": "There is no repeated status tag. The pale loop annotations describe two different kinds of feedback around the white Service backlog label."
       },
       "tag-contrast": {
         "answer": "n/a",
-        "evidence": "No tag text is set in a fill. The bright '<40' target lettering sits on the navy slide within the balancing loop."
+        "evidence": "No tag backgrounds occur. The light Staffing and Call spiral text sits directly on navy."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The white Staffed hours label sits directly below the right downward arrowhead and just to the right of the starting point of the lower return arc."
+        "evidence": "The white Staffed hours label is below the right vertical arrow and next to the origin of the return with a minus sign. Service backlog is at that return's arrowhead."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The white central label wraps 'Service backlog' over two lines, preserving the words from the large white headline."
+        "evidence": "The title's service backlog reappears as the center label, and the staffing loop name echoes the Staffing pressure and Staffed hours factors."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "There are no horizontal bars with category labels. The diagram shows light curves on navy, including an upward return from Hours on calls."
+        "evidence": "No labels are next to horizontal bars. Light names for varying factors sit in the gaps between the ends of arrow strokes on navy."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "The pale legend explains the R and B used on the two bright loop IDs, while all the names at the arrow endpoints use full words."
+        "evidence": "The legend explains R as reinforcing and B as balancing in full, and the variable names such as Status calls are complete words."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "White labels, including the smaller delay and target annotations, contrast with deep navy. The muted blue-gray legend is also clearly legible on that field."
+        "evidence": "The white variable names and delay note contrast strongly with navy, and the more muted blue-gray legend remains legible below."
       }
     },
     "neutral": {
       "causal-loop-variables": {
         "answer": "yes",
-        "evidence": "The left side names call volume and the hours spent on those calls as changeable factors. Its upper arrow claims that a higher service backlog increases status calls."
+        "evidence": "Status calls and Hours on calls can increase or decrease. Directed links relate them to the backlog, with the title saying it can feed itself."
       },
       "causal-loop-link-polarity": {
         "answer": "yes",
-        "evidence": "Both arcs leading out from above the center carry plus signs, as do the arrows down toward each hours label. The two inward arcs distinguish positive call time from negative staffed time."
+        "evidence": "The call-side triangle of connections is marked plus three times. Across the staffing loop the plus on the outbound arc, + delay on the drop, and minus on the return show the three directions of influence."
       },
       "causal-loop-loop-polarity": {
         "answer": "yes",
-        "evidence": "Following R1 Call spiral leads down the left set of arrows and back up beside the center. B1 Staffing takes the matching route on the right, and the two-line key identifies the types of both loops."
+        "evidence": "The left name Call spiral goes with R1 and the right name Staffing with B1. The footer spells out both polarities and each route meets Service backlog again."
       },
       "causal-loop-delays-goals": {
         "answer": "yes",
-        "evidence": "The balancing path shows its under-40 target inside the loop. A delay annotation occupies the break in the outer slanting arrow before its tip at Staffed hours."
+        "evidence": "The right loop's three-line annotation gives B1, Staffing and Target: <40. A separate + delay is located on the downward arrow into Staffed hours."
       },
       "causal-loop-focus": {
         "answer": "yes",
-        "evidence": "The two outer drops stay well away from the shared center. Inside each lobe the loop name is clear of the gray curves, so the reader can follow each loop by sight."
+        "evidence": "The arrows fan outward from the middle and then turn back on their original side, leaving clear space between the two return arrowheads."
       },
       "causal-loop-notation": {
         "answer": "yes",
-        "evidence": "Unboxed dark names sit by the tips and starts of the rounded paths. On the left, the gray outbound curve and the returning sweep enclose the Call spiral name."
+        "evidence": "Hours on calls and Staffed hours are plain endpoint labels without enclosing shapes. The upper and lower curves make two rounded lobes around the loop names."
       },
       "causal-loop-scope": {
         "answer": "yes",
-        "evidence": "There is one shared backlog and four outer variables. The call-time and staffed-time paths supply two labelled loops for the single backlog mechanism in the headline."
+        "evidence": "Two loops labeled R1 and B1 connect the four peripheral factors to the single Service backlog factor, with no secondary network on the slide."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The wide, heavy sans-serif heading reads as near-black against the plain white field, including the long phrase 'can feed itself.'"
+        "evidence": "The large near-black sans-serif heading reads clearly across the plain white top area."
       },
       "tag-short": {
         "answer": "n/a",
-        "evidence": "There are no tags. The small R1 identifier belongs to the Call spiral title within the left curve."
+        "evidence": "No tags appear. The Call spiral annotation starts with the plain loop identifier R1 in the open diagram."
       },
       "tag-one-line": {
         "answer": "n/a",
-        "evidence": "No tags appear. The key occupies two lines below the diagram, one for loop types and one for arrow signs."
+        "evidence": "No tag is drawn. B1 Staffing is presented as a stacked diagram annotation with the target beneath."
       },
       "tag-status-phrase": {
         "answer": "n/a",
-        "evidence": "No status tag is shown. The word 'delay' explains the timing of a positive influence on the right-hand link."
+        "evidence": "There are no status tags. Wording inside the loops describes their names and the staffing target."
       },
       "tag-visible-meaning": {
         "answer": "n/a",
-        "evidence": "The slide has no category or status tags. A minus at the lower right and the spelled-out 'opposite direction' key convey the negative influence."
+        "evidence": "No tag category is encoded by a fill. A gray footer spells out both loop classifications and both causal-link signs."
       },
       "tag-consistent-colour": {
         "answer": "n/a",
-        "evidence": "No repeated status tag appears. The repeated plus marks belong to different curves and communicate same-direction influence."
+        "evidence": "No repeated status tag is present. The two plain identifiers, R1 and B1, occur once each in the paths they describe."
       },
       "tag-contrast": {
         "answer": "n/a",
-        "evidence": "There are no tag surfaces. The medium-gray direction legend sits on the same white canvas as the unboxed diagram."
+        "evidence": "There are no tag backgrounds. Target: <40 and the other loop text are ink directly on white."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The Status calls label is at the left-facing upper arrowhead, while Hours on calls is below a separate downward arrow, so each names a distinct endpoint."
+        "evidence": "The upper-left arrow points to Status calls and the stroke below that name points to Hours on calls. Their placement makes the source and destination apparent."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The bold center wording names the same 'service backlog' that the wide headline says can feed itself, with the words split across two lines in the diagram."
+        "evidence": "Why a service backlog can feed itself names the issue and the center node repeats Service backlog. The right-side annotation Staffing uses the same term as Staffing pressure."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "There are no categories beside horizontal bars. The bottom two hours labels flank gray curves that bend inward toward backlog."
+        "evidence": "There are no horizontal bars. The placement of Status calls and Staffing pressure follows the endpoints of opposing curved arrows."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "The gray key expands the initials on R1 and B1 in place. The adjacent loop names Call spiral and Staffing both use complete words."
+        "evidence": "The content spells out all five factors. The footer explicitly glosses the two letters used as numeric loop prefixes."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The dark weight of the node names and the clearly darker-than-white gray legend support reading both the endpoints and the sign definitions on the flat white background."
+        "evidence": "The black loop names and factor labels have white space directly behind them. Even the gray same direction and opposite direction key is distinct."
       }
     },
     "technical": {
       "causal-loop-variables": {
         "answer": "yes",
-        "evidence": "Staffing pressure and Staffed hours are named as changing factors. The arrow between them claims a same-direction effect after a lag, and staffed hours has a negative directional influence on backlog."
+        "evidence": "The five names describe variable levels, including the two-line Staffing pressure. Its outgoing signed arrow claims that increased pressure leads, after a delay, to increased Staffed hours."
       },
       "causal-loop-link-polarity": {
         "answer": "yes",
-        "evidence": "Each of the six slate connectors has a sign in its own gap. The sign near the lower-right inward tip is the only minus, with plus signs at both top tips, both outer drops, and the opposite return."
+        "evidence": "The return by Hours on calls is positive, the return by Staffed hours is negative, and each upper and vertical arrow also has its own + marker."
       },
       "causal-loop-loop-polarity": {
         "answer": "yes",
-        "evidence": "R1 Call spiral and B1 Staffing are named within the two arcs above the corresponding bottom hours variables. The legend explains the initials, and the lower tips lead back to the shared starting variable."
+        "evidence": "R1 is labeled Call spiral and B1 is labeled Staffing, and the legend translates the prefixes. On both sides the bottom arrow points back toward the same Service backlog name."
       },
       "causal-loop-delays-goals": {
         "answer": "yes",
-        "evidence": "The gap in the outer right stroke carries '+ delay' just above Staffed hours. The balancing loop title includes its own under-40 target immediately below 'Staffing.'"
+        "evidence": "The arrow descending from the split Staffing pressure label has + delay written in its middle. The B1 caption states the <40 goal."
       },
       "causal-loop-focus": {
         "answer": "yes",
-        "evidence": "The compact diagram keeps all slate connectors outside the open spaces for the labels. Both downward strokes and both separate tips below the center remain easy to follow."
+        "evidence": "The two-line right factor still has a clear incoming arc and a separate vertical arrow below it. The two lobes approach the backlog from separate directions without intersecting."
       },
       "causal-loop-notation": {
         "answer": "yes",
-        "evidence": "Wide labels such as Staffed hours stand alone in the pale background. The raised sides and sweeping lower returns of the connectors make two rounded paths without putting borders around variables."
+        "evidence": "Staffing pressure wraps onto two lines in open space with no box. The main paths curve above and below the R1 and B1 captions before joining the outside vertical arrows."
       },
       "causal-loop-scope": {
         "answer": "yes",
-        "evidence": "The two distinct hours variables, Status calls, Staffing pressure, and the shared backlog total five. Only the two feedback paths are named, both in support of the headline's backlog story."
+        "evidence": "The diagram contains Service backlog, Status calls, Hours on calls, Staffing pressure and Staffed hours. The only labeled loops are Call spiral and Staffing."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The compact bold navy heading is clear from its initial 'Why' to the final 'itself' on the uniform pale blue-gray background."
+        "evidence": "The dark navy heading is prominent against the very light blue-gray slide and sits clear of the arrows."
       },
       "tag-short": {
         "answer": "n/a",
-        "evidence": "No tags appear. The short R1 text is a key reference above its loop name in the open left lobe."
+        "evidence": "No tags are present. The short R1 and B1 identifiers are plain type inside the causal loops."
       },
       "tag-one-line": {
         "answer": "n/a",
-        "evidence": "There are no tags to fit onto one line. The wide 'Hours on calls' is a lower-left variable label printed directly on the pale background."
+        "evidence": "There are no tag lines to check. Staffing pressure wraps as a freestanding variable name and the B1 note sits independently inside its loop."
       },
       "tag-status-phrase": {
         "answer": "n/a",
-        "evidence": "There are no status tags. Staffing pressure names the upper-right variable and the neighboring '+ delay' describes its link."
+        "evidence": "No status tags are shown. The balancing annotation supplies a target threshold and its loop name."
       },
       "tag-visible-meaning": {
         "answer": "n/a",
-        "evidence": "No status or category tag is present. The legend explicitly pairs the two sign symbols with 'same direction' and 'opposite direction.'"
+        "evidence": "There are no colored tags. The dark IDs inside the loops get their meaning from the reinforcing and balancing descriptions below."
       },
       "tag-consistent-colour": {
         "answer": "n/a",
-        "evidence": "The slide shows no repeated status tags. The B1 target is printed once inside the right lobe, and the other lobe has the Call spiral name."
+        "evidence": "No repeated status tag appears. The different loop annotations are both plain text on pale blue-gray."
       },
       "tag-contrast": {
         "answer": "n/a",
-        "evidence": "There is no filled tag background to compare. The abbreviated loop identifiers and the written-out loop names share the pale canvas directly under the top arcs."
+        "evidence": "No tags have an immediate fill to inspect. The dark annotations share the background with the rest of the diagram."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Staffing pressure is next to the top right outward tip, and the Staffed hours label sits under the lower tip of the delayed link so the two targets are distinct."
+        "evidence": "The right arrowhead lands level with the two-line Staffing pressure name, while the downward arrow starts below both lines and points toward Staffed hours."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The compact headline and the central two-line label both use the plain wording 'service backlog' for the factor the call and staffing arrows feed back into."
+        "evidence": "The center repeats the title's Service backlog wording, and the Staffing loop annotation names the subject of the two right-side factors in plain language."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No category labels are positioned beside horizontal bars. The far-right names mark two arrow junctions and align vertically along that side of the diagram."
+        "evidence": "No category labels appear beside bars. The diagram has bold endpoint words near thin arrows that curve or descend."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "At the foot of the compact figure, the key explains the loop initials used in R1 and B1. Terms such as Staffing pressure and Hours on calls are already written in full on their labels."
+        "evidence": "Staffing pressure is wrapped and still written in full. The compact R and B loop notation is explicitly decoded by the footer."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The dark navy variable text and the smaller slate legend are distinct on the pale blue-gray field, including the tightly set positive and negative signs near the lower tips."
+        "evidence": "The two-line Staffing pressure and the smaller + delay lettering are both dark on pale blue-gray. The legend uses a clearly darker slate on that same field."
       }
     }
   },
@@ -3159,6 +3159,489 @@
           "settledBy": []
         }
       ]
+    },
+    {
+      "definition": "sha256:1cfa4f73ef1c9d800a5e111ca5a8c6504681922979972b36922705d23c638300",
+      "checklist": "sha256:c37170fd57386944e192f501c2bc8738d52c9d3576ffdd5109df02477043e790",
+      "images": {
+        "clinical": "sha256:30a1456f3393650650127e953267051be73d4a1c61b46d0bf3236270c36e981c",
+        "consulting": "sha256:af05a86031c20274a4f02f4885a2ce787e67743b55edbba7ef2a9645daa026e1",
+        "editorial": "sha256:cff6da17551da5be14386b2baff86df517a3fe8c5ffefba09fa5b2be2c90e1f5",
+        "midnight": "sha256:30a84f3d0d4ede86e994419b971d19174af25812075999b6e374d1a8566506ac",
+        "neutral": "sha256:c0a4db08241bc0d1536e035e8c06e6ee187b5a601e05c066ca0e03df55fe70fd",
+        "technical": "sha256:3cc3ba794de531168b5de68e0604d66a4a529af64664437f19ef8d6e6a7caed2"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "causal-loop-variables": {
+            "answer": "yes",
+            "evidence": "Status calls and hours on calls can each rise or fall. The arrow from the former to the latter asserts a positive influence, in keeping with the directional reading given in the key."
+          },
+          "causal-loop-link-polarity": {
+            "answer": "yes",
+            "evidence": "The three links around Call spiral all carry plus signs. On the right, the top and delayed side links carry plus signs and the bottom return to Service backlog carries a minus."
+          },
+          "causal-loop-loop-polarity": {
+            "answer": "yes",
+            "evidence": "R1 Call spiral and B1 Staffing sit inside their respective lobes. The key expands R and B, and each lobe can be followed from Service backlog back to that same central variable."
+          },
+          "causal-loop-delays-goals": {
+            "answer": "yes",
+            "evidence": "The sloping arrow from Staffing pressure to Staffed hours is annotated '+ delay,' and the B1 text block includes 'Target: <40' beneath its name."
+          },
+          "causal-loop-focus": {
+            "answer": "yes",
+            "evidence": "There is one lobe to each side of the center. The blue-gray return arrows arrive at separate points below Service backlog, so neither has to cross the other."
+          },
+          "causal-loop-notation": {
+            "answer": "yes",
+            "evidence": "The centered Service backlog and the four outer variables are bare text. The outward upper arcs and inward lower arcs form two rounded lobes around the loop names."
+          },
+          "causal-loop-scope": {
+            "answer": "yes",
+            "evidence": "There are five changing factors, with backlog shared between the two call factors on the left and the two staffing factors on the right. Call spiral and Staffing tell one feedback story in two loops."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The dark charcoal headline stands on a solid white band well above the diagrams, with clear separation around its heavier letter strokes."
+          },
+          "tag-short": {
+            "answer": "n/a",
+            "evidence": "No tags are present. R1 and Call spiral are a stacked diagram annotation printed directly within the left loop."
+          },
+          "tag-one-line": {
+            "answer": "n/a",
+            "evidence": "There are no tags to wrap. The two lines of Staffing pressure form the upper-right variable name."
+          },
+          "tag-status-phrase": {
+            "answer": "n/a",
+            "evidence": "There is no status tag. 'Status calls' names a variable at the left arrowhead."
+          },
+          "tag-visible-meaning": {
+            "answer": "n/a",
+            "evidence": "No category or status tags appear. The centered legend spells out reinforcing and balancing beside the letters R and B."
+          },
+          "tag-consistent-colour": {
+            "answer": "n/a",
+            "evidence": "There is no repeated status tag. The right-hand B1 appears once above its Staffing caption and target."
+          },
+          "tag-contrast": {
+            "answer": "n/a",
+            "evidence": "There are no tags with their own background. The small plus and minus signs sit in breaks in the curves on the white slide field."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Hours on calls is set at the lower-left junction. The short downward arrow ends above it, and the bottom return arc starts just to its right."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The headline asks why a 'service backlog' can feed itself, and the single-line label shared by the two loops reads 'Service backlog.'"
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no category labels beside horizontal bars. Status calls and Hours on calls are placed at the ends of curved arrows on the left."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The legend directly defines the R and B prefixes used by R1 and B1. 'Hours on calls' and 'Staffed hours' are written out in the diagram."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The smaller slate legend and the dark text of the five variables remain clearly legible against white, including the small directional signs in the bottom key."
+          }
+        },
+        "consulting": {
+          "causal-loop-variables": {
+            "answer": "yes",
+            "evidence": "Service backlog, Staffing pressure, and Staffed hours are named as changeable quantities. The right-hand arrow from staffing pressure to staffed time marks an influence and identifies its lag."
+          },
+          "causal-loop-link-polarity": {
+            "answer": "yes",
+            "evidence": "A plus appears at each top exit from the backlog and on each outer downward link, with the right downward one also marked delay. The gray inward arcs are marked plus from Hours on calls and minus from Staffed hours."
+          },
+          "causal-loop-loop-polarity": {
+            "answer": "yes",
+            "evidence": "The left loop closes through Status calls and Hours on calls with the interior name R1 Call spiral. B1 Staffing closes through the two right-hand variables, and the legend gives both loop types."
+          },
+          "causal-loop-delays-goals": {
+            "answer": "yes",
+            "evidence": "The delay is printed on the outer right connector just above the arrowhead toward Staffed hours. Inside that loop, the numeric target is grouped with B1 Staffing."
+          },
+          "causal-loop-focus": {
+            "answer": "yes",
+            "evidence": "The gray arrows run around open interiors that contain their loop names. On the left the path runs from the top Status calls label down to Hours on calls before returning to center, without a crossing."
+          },
+          "causal-loop-notation": {
+            "answer": "yes",
+            "evidence": "Staffing pressure is two lines of free-standing type, while Staffed hours is on one line. Their connecting bend and the sweeping upper and lower gray arcs give the right loop a rounded outline."
+          },
+          "causal-loop-scope": {
+            "answer": "yes",
+            "evidence": "The serif headline introduces the backlog story. Four outer factors and one central backlog label support exactly two named feedback paths."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The dark blue serif headline has a high-contrast white background, including around the relatively thin strokes on 'service backlog.'"
+          },
+          "tag-short": {
+            "answer": "n/a",
+            "evidence": "There are no tags to shorten. The compact B1 mark heads the three-line staffing-loop annotation."
+          },
+          "tag-one-line": {
+            "answer": "n/a",
+            "evidence": "No tags appear. 'Call spiral' is an interior loop name beneath R1, set independently of the path."
+          },
+          "tag-status-phrase": {
+            "answer": "n/a",
+            "evidence": "No status tags are shown. The right-side wording describes Staffing pressure and Staffed hours as factors linked by a delayed arrow."
+          },
+          "tag-visible-meaning": {
+            "answer": "n/a",
+            "evidence": "There is no tag fill from which to read a category. The gray key explains the loop initials and direction symbols as ordinary text."
+          },
+          "tag-consistent-colour": {
+            "answer": "n/a",
+            "evidence": "There is no recurring status tag. The R1 and B1 markings identify two different feedback paths with separate printed names."
+          },
+          "tag-contrast": {
+            "answer": "n/a",
+            "evidence": "No tag appears. The dark '+ delay' annotation rests directly on white in a gap in the gray right-hand arrow."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "At upper right, the horizontal arrowhead points toward Staffing pressure, and that label sits beside the corner where the downward influence begins."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Between the two arcs, the shared variable reads 'Service backlog,' matching the subject of the serif heading directly above it."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category labels sit beside horizontal bars. The Staffed hours label is beside a curved return link with a minus sign near its centerward tip."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The bottom key expands the loop notation as 'R reinforcing loop' and 'B balancing loop,' and the delay is written out in full beside the right connector."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The dark navy node and loop text and the charcoal two-line legend stand against clean white. The smaller 'opposite direction' key remains readable."
+          }
+        },
+        "editorial": {
+          "causal-loop-variables": {
+            "answer": "yes",
+            "evidence": "The split central name 'Service backlog' denotes a level that can increase, and the returning arrows from time on calls and staffed time show two claimed influences on that level."
+          },
+          "causal-loop-link-polarity": {
+            "answer": "yes",
+            "evidence": "The two upper ochre-gray arcs are marked positive, the two descending side arrows are positive, and the lower arrows entering beneath the split backlog label carry opposite signs, plus on the left and minus on the right."
+          },
+          "causal-loop-loop-polarity": {
+            "answer": "yes",
+            "evidence": "The left lobe is named Call spiral with R1 and the right lobe is named Staffing with B1. The legend decodes both letters, and the arrowheads close both paths below the two-line backlog label."
+          },
+          "causal-loop-delays-goals": {
+            "answer": "yes",
+            "evidence": "B1 Staffing displays 'Target: <40' inside the balancing lobe. The link beside it toward Staffed hours explicitly says '+ delay.'"
+          },
+          "causal-loop-focus": {
+            "answer": "yes",
+            "evidence": "The split Service backlog label fits in the open center between the two top curves and above the two inward arrowheads. The path on either side can be traced without jumping a line."
+          },
+          "causal-loop-notation": {
+            "answer": "yes",
+            "evidence": "Even the two-line central variable is plain type sitting in open cream space. The curved connectors bow around the Call spiral and Staffing annotations."
+          },
+          "causal-loop-scope": {
+            "answer": "yes",
+            "evidence": "The two lines 'Service' and 'backlog' form one shared variable, making five in all. The two named loops explain the same service backlog story."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The deep brown-black serif headline stands on pale ivory, where the thinner serifs on the first and last words are still clear."
+          },
+          "tag-short": {
+            "answer": "n/a",
+            "evidence": "There are no tags, only unboxed diagram text. R1 sits above the two words Call spiral within the left arch."
+          },
+          "tag-one-line": {
+            "answer": "n/a",
+            "evidence": "There is no tag to fit on one line. The visible break between 'Service' and 'backlog' is in the central variable label."
+          },
+          "tag-status-phrase": {
+            "answer": "n/a",
+            "evidence": "There are no status tags. 'Target: <40' is a quantified goal under the balancing loop name."
+          },
+          "tag-visible-meaning": {
+            "answer": "n/a",
+            "evidence": "No status or category tags carry fill. The brown loop marks are decoded by the plain legend printed on the ivory ground."
+          },
+          "tag-consistent-colour": {
+            "answer": "n/a",
+            "evidence": "There is no repeated status tag. The left return uses a plus and the right return a minus to express different influences."
+          },
+          "tag-contrast": {
+            "answer": "n/a",
+            "evidence": "No tags are present. The freestanding 'Staffing' and its numeric target share the cream background inside B1."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The centered stack 'Service' over 'backlog' sits between both departure arcs and both returning tips, identifying the one variable the two loops share."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The two lines 'Service' and 'backlog' still read as the exact phrase 'service backlog' in the heading above."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The exhibit has no horizontal bars or adjacent category labels. Its lower endpoints read Hours on calls and Staffed hours, joined to the shared variable by arcs."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The variable names are spelled out, including the wrapped central name. The key supplies the meaning of R in R1 and B in B1, as well as of each sign."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The bold dark variable names and the smaller brown-gray polarity key remain distinct on the warm ivory field. The right-side delay label is dark and clear."
+          }
+        },
+        "midnight": {
+          "causal-loop-variables": {
+            "answer": "yes",
+            "evidence": "The white names describe quantities that can vary, including the amount of time spent on calls and the amount of time staffed. Their arrows point back to backlog with different signs."
+          },
+          "causal-loop-link-polarity": {
+            "answer": "yes",
+            "evidence": "Five white plus signs appear in the breaks of the pale connectors, including the one beside 'delay.' The sixth link, from Staffed hours back to backlog, has a white minus."
+          },
+          "causal-loop-loop-polarity": {
+            "answer": "yes",
+            "evidence": "The pale legend defines R as reinforcing and B as balancing. Within the diagram, R1 Call spiral runs around the left and B1 Staffing around the right, each returning to the white Service backlog label."
+          },
+          "causal-loop-delays-goals": {
+            "answer": "yes",
+            "evidence": "On the navy field the delay is written in white in the gap of the arrow leading down from Staffing pressure. Directly inside that loop, Staffing sits above its 'Target: <40' line."
+          },
+          "causal-loop-focus": {
+            "answer": "yes",
+            "evidence": "The pale arrows keep Call spiral on one side and Staffing on the other. The two arrowheads beneath the white 'backlog' line remain visibly separate."
+          },
+          "causal-loop-notation": {
+            "answer": "yes",
+            "evidence": "The bright Hours on calls and Staffed hours names anchor the bottoms of two smooth return arcs, with all five names set directly on navy without outlines."
+          },
+          "causal-loop-scope": {
+            "answer": "yes",
+            "evidence": "Five bold white variable names make up the diagram. The two smaller interior names identify the two ways those variables feed back to the same backlog."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The large white sentence at the top is highly distinct against deep navy and sits entirely within a uniform patch of that background."
+          },
+          "tag-short": {
+            "answer": "n/a",
+            "evidence": "No tag is shown. The white Staffing name sits between B1 and its target as a three-line loop annotation."
+          },
+          "tag-one-line": {
+            "answer": "n/a",
+            "evidence": "There are no tags. The upper-right white Staffing pressure text wraps as an endpoint name, with a nearby arrow bend identifying it."
+          },
+          "tag-status-phrase": {
+            "answer": "n/a",
+            "evidence": "There is no status tag. The white 'Call spiral' text is a name for the reinforcing path below its R1 marker."
+          },
+          "tag-visible-meaning": {
+            "answer": "n/a",
+            "evidence": "No status or category tags are present. The pale gray two-line key gives the path types and the meaning of the signs directly on the slide."
+          },
+          "tag-consistent-colour": {
+            "answer": "n/a",
+            "evidence": "No recurring status tag appears. R1 and B1 occur once each as white text within separate paths."
+          },
+          "tag-contrast": {
+            "answer": "n/a",
+            "evidence": "No tag text is set in a fill. The bright '<40' target lettering sits on the navy slide within the balancing loop."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The white Staffed hours label sits directly below the right downward arrowhead and just to the right of the starting point of the lower return arc."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The white central label wraps 'Service backlog' over two lines, preserving the words from the large white headline."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no horizontal bars with category labels. The diagram shows light curves on navy, including an upward return from Hours on calls."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The pale legend explains the R and B used on the two bright loop IDs, while all the names at the arrow endpoints use full words."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "White labels, including the smaller delay and target annotations, contrast with deep navy. The muted blue-gray legend is also clearly legible on that field."
+          }
+        },
+        "neutral": {
+          "causal-loop-variables": {
+            "answer": "yes",
+            "evidence": "The left side names call volume and the hours spent on those calls as changeable factors. Its upper arrow claims that a higher service backlog increases status calls."
+          },
+          "causal-loop-link-polarity": {
+            "answer": "yes",
+            "evidence": "Both arcs leading out from above the center carry plus signs, as do the arrows down toward each hours label. The two inward arcs distinguish positive call time from negative staffed time."
+          },
+          "causal-loop-loop-polarity": {
+            "answer": "yes",
+            "evidence": "Following R1 Call spiral leads down the left set of arrows and back up beside the center. B1 Staffing takes the matching route on the right, and the two-line key identifies the types of both loops."
+          },
+          "causal-loop-delays-goals": {
+            "answer": "yes",
+            "evidence": "The balancing path shows its under-40 target inside the loop. A delay annotation occupies the break in the outer slanting arrow before its tip at Staffed hours."
+          },
+          "causal-loop-focus": {
+            "answer": "yes",
+            "evidence": "The two outer drops stay well away from the shared center. Inside each lobe the loop name is clear of the gray curves, so the reader can follow each loop by sight."
+          },
+          "causal-loop-notation": {
+            "answer": "yes",
+            "evidence": "Unboxed dark names sit by the tips and starts of the rounded paths. On the left, the gray outbound curve and the returning sweep enclose the Call spiral name."
+          },
+          "causal-loop-scope": {
+            "answer": "yes",
+            "evidence": "There is one shared backlog and four outer variables. The call-time and staffed-time paths supply two labelled loops for the single backlog mechanism in the headline."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The wide, heavy sans-serif heading reads as near-black against the plain white field, including the long phrase 'can feed itself.'"
+          },
+          "tag-short": {
+            "answer": "n/a",
+            "evidence": "There are no tags. The small R1 identifier belongs to the Call spiral title within the left curve."
+          },
+          "tag-one-line": {
+            "answer": "n/a",
+            "evidence": "No tags appear. The key occupies two lines below the diagram, one for loop types and one for arrow signs."
+          },
+          "tag-status-phrase": {
+            "answer": "n/a",
+            "evidence": "No status tag is shown. The word 'delay' explains the timing of a positive influence on the right-hand link."
+          },
+          "tag-visible-meaning": {
+            "answer": "n/a",
+            "evidence": "The slide has no category or status tags. A minus at the lower right and the spelled-out 'opposite direction' key convey the negative influence."
+          },
+          "tag-consistent-colour": {
+            "answer": "n/a",
+            "evidence": "No repeated status tag appears. The repeated plus marks belong to different curves and communicate same-direction influence."
+          },
+          "tag-contrast": {
+            "answer": "n/a",
+            "evidence": "There are no tag surfaces. The medium-gray direction legend sits on the same white canvas as the unboxed diagram."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The Status calls label is at the left-facing upper arrowhead, while Hours on calls is below a separate downward arrow, so each names a distinct endpoint."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The bold center wording names the same 'service backlog' that the wide headline says can feed itself, with the words split across two lines in the diagram."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no categories beside horizontal bars. The bottom two hours labels flank gray curves that bend inward toward backlog."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The gray key expands the initials on R1 and B1 in place. The adjacent loop names Call spiral and Staffing both use complete words."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The dark weight of the node names and the clearly darker-than-white gray legend support reading both the endpoints and the sign definitions on the flat white background."
+          }
+        },
+        "technical": {
+          "causal-loop-variables": {
+            "answer": "yes",
+            "evidence": "Staffing pressure and Staffed hours are named as changing factors. The arrow between them claims a same-direction effect after a lag, and staffed hours has a negative directional influence on backlog."
+          },
+          "causal-loop-link-polarity": {
+            "answer": "yes",
+            "evidence": "Each of the six slate connectors has a sign in its own gap. The sign near the lower-right inward tip is the only minus, with plus signs at both top tips, both outer drops, and the opposite return."
+          },
+          "causal-loop-loop-polarity": {
+            "answer": "yes",
+            "evidence": "R1 Call spiral and B1 Staffing are named within the two arcs above the corresponding bottom hours variables. The legend explains the initials, and the lower tips lead back to the shared starting variable."
+          },
+          "causal-loop-delays-goals": {
+            "answer": "yes",
+            "evidence": "The gap in the outer right stroke carries '+ delay' just above Staffed hours. The balancing loop title includes its own under-40 target immediately below 'Staffing.'"
+          },
+          "causal-loop-focus": {
+            "answer": "yes",
+            "evidence": "The compact diagram keeps all slate connectors outside the open spaces for the labels. Both downward strokes and both separate tips below the center remain easy to follow."
+          },
+          "causal-loop-notation": {
+            "answer": "yes",
+            "evidence": "Wide labels such as Staffed hours stand alone in the pale background. The raised sides and sweeping lower returns of the connectors make two rounded paths without putting borders around variables."
+          },
+          "causal-loop-scope": {
+            "answer": "yes",
+            "evidence": "The two distinct hours variables, Status calls, Staffing pressure, and the shared backlog total five. Only the two feedback paths are named, both in support of the headline's backlog story."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The compact bold navy heading is clear from its initial 'Why' to the final 'itself' on the uniform pale blue-gray background."
+          },
+          "tag-short": {
+            "answer": "n/a",
+            "evidence": "No tags appear. The short R1 text is a key reference above its loop name in the open left lobe."
+          },
+          "tag-one-line": {
+            "answer": "n/a",
+            "evidence": "There are no tags to fit onto one line. The wide 'Hours on calls' is a lower-left variable label printed directly on the pale background."
+          },
+          "tag-status-phrase": {
+            "answer": "n/a",
+            "evidence": "There are no status tags. Staffing pressure names the upper-right variable and the neighboring '+ delay' describes its link."
+          },
+          "tag-visible-meaning": {
+            "answer": "n/a",
+            "evidence": "No status or category tag is present. The legend explicitly pairs the two sign symbols with 'same direction' and 'opposite direction.'"
+          },
+          "tag-consistent-colour": {
+            "answer": "n/a",
+            "evidence": "The slide shows no repeated status tags. The B1 target is printed once inside the right lobe, and the other lobe has the Call spiral name."
+          },
+          "tag-contrast": {
+            "answer": "n/a",
+            "evidence": "There is no filled tag background to compare. The abbreviated loop identifiers and the written-out loop names share the pale canvas directly under the top arcs."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Staffing pressure is next to the top right outward tip, and the Staffed hours label sits under the lower tip of the delayed link so the two targets are distinct."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The compact headline and the central two-line label both use the plain wording 'service backlog' for the factor the call and staffing arrows feed back into."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category labels are positioned beside horizontal bars. The far-right names mark two arrow junctions and align vertically along that side of the diagram."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "At the foot of the compact figure, the key explains the loop initials used in R1 and B1. Terms such as Staffing pressure and Hours on calls are already written in full on their labels."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The dark navy variable text and the smaller slate legend are distinct on the pale blue-gray field, including the tightly set positive and negative signs near the lower tips."
+          }
+        }
+      }
     }
   ]
 }

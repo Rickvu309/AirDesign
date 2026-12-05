@@ -234,7 +234,7 @@ function sharedRings(kit: Kit, first: Loop, second: Loop, shared: Variable): Lay
       { row: 0, col: 0 },
       { row: 2, col: 0 },
       { row: 1, col: center - 1 },
-      ["up-left", "right-down", "right-up"],
+      ["up-left", "down", "right-up"],
       "first-third",
     ),
     ...half(
@@ -242,7 +242,7 @@ function sharedRings(kit: Kit, first: Loop, second: Loop, shared: Variable): Lay
       { row: 0, col: right },
       { row: 2, col: right },
       { row: 1, col: center + 1 },
-      ["up-right", "left-down", "left-up"],
+      ["up-right", "down", "left-up"],
       "last-third",
     ),
   ])
