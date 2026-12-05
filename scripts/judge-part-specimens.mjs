@@ -514,3 +514,17 @@ export function statusMarkSpecimens(kit) {
     }),
   )
 }
+
+export function flowArrowSpecimens(kit) {
+  const cases = [
+    ...["default", "emphasised", "muted"].map((emphasis) => ({ emphasis, label: "Hands off to" })),
+    { hard: "Long text", label: "Route after the review closes" },
+    { hard: "Empty text", label: "" },
+    { hard: "Number text", label: "1,248.75" },
+  ]
+  return cases.map(({ hard, label, emphasis = "default" }) => {
+    const route = label === "" ? "elbow" : "straight"
+    const props = { from: "Source", to: "Target", route, label, emphasis }
+    return { hard, props, node: kit.part("flow-arrow", props), empty: label === "" }
+  })
+}

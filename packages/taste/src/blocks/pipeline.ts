@@ -131,7 +131,7 @@ export const pipeline = defineBlock({
               direction: "right",
               arrange: "ranks",
               ranks: Array.from({ length: count }, () => ({ fr: 1 })),
-              rankGap: main.length === 2 ? "{space.800}" : "{space.300}",
+              rankGap: main.length === 2 ? "{space.800}" : branch ? "{space.400}" : "{space.300}",
               gap: "{space.900}",
               padding: flat,
             },

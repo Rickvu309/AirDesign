@@ -185,13 +185,15 @@ function pointOnGuide(node, diameter, width, height) {
 function contents(name, sample, catalog, column, width, height, checkFit = true) {
   const { node, plot, root } = sample
   const columnLayout = { mode: "column", gap: 0, align: "center-center", padding: padding(0, 12) }
-  if (name === "arrow" && root === undefined) {
+  if ((name === "arrow" || name === "flow-arrow") && root === undefined) {
     const span = [332, 392, 560][column]
-    const end = (name, x) => ({
+    const center = (height - 24) / 2
+    const offset = sample.props.route === "elbow" ? 24 : 0
+    const end = (name, x, y) => ({
       type: "shape",
       name,
       props: {
-        ...absolute(x, (height - 24) / 2, 16, 24),
+        ...absolute(x, y, 16, 24),
         geometry: { kind: "rect" },
         fills: [{ kind: "solid", color: { var: "background2" } }],
       },
@@ -199,7 +201,11 @@ function contents(name, sample, catalog, column, width, height, checkFit = true)
     return {
       width,
       height,
-      children: [end(sample.props.from, (width - span) / 2 - 16), end(sample.props.to, (width + span) / 2), node],
+      children: [
+        end(sample.props.from, (width - span) / 2 - 16, center + offset),
+        end(sample.props.to, (width + span) / 2, center - offset),
+        node,
+      ],
     }
   }
   if (name === "bar" || name === "line") {
