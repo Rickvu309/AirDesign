@@ -26,7 +26,6 @@ import { baseVariables, variablesOf } from "../variables.js"
 import { definitions } from "./block-list.js"
 import { guideVariantMinimums, resolvedMinimum } from "./block-minimums.js"
 import type { Laid, Room } from "./define-block.js"
-import { type Need, needs } from "./needs.js"
 import { jobsOf } from "./slide-jobs.js"
 import { keepTableSlots } from "./table-rebuild.js"
 
@@ -100,36 +99,6 @@ export function blockGuide(name: string) {
       ...guideVariantMinimums(definition, (theme, variables) => kitFor(definition, { theme, variables })),
     ].join("\n"),
   }
-}
-
-const isNeed = (name: string): name is Need => Object.hasOwn(needs, name)
-
-export function needGuide(name: string) {
-  if (!isNeed(name)) return undefined
-  const held = definitions.filter((definition) => definition.need === name)
-  return {
-    description: needs[name],
-    markdown: [
-      `# ${name[0]!.toUpperCase()}${name.slice(1)}`,
-      "",
-      needs[name],
-      "",
-      'Read a block\'s properties with `airdesign_read_skill({ name: "kit/<block>" })`, then place it with `insert({ kind: "block", block, parent, box?, ...props })`.',
-      "",
-      ...(held.length === 0
-        ? ["No blocks yet."]
-        : held.map(({ name: block, layout, purpose }) => `- \`${block}\` (${layout}). ${purpose}`)),
-    ].join("\n"),
-  }
-}
-
-export function needMap(): string {
-  return Object.entries(needs)
-    .map(([need, when]) => {
-      const count = definitions.filter((definition) => definition.need === need).length
-      return `- \`kit/${need}\` (${String(count)} ${count === 1 ? "block" : "blocks"}). ${when}`
-    })
-    .join("\n")
 }
 
 export function partsOf(

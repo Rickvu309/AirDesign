@@ -205,7 +205,10 @@ describe("the diagram guides", () => {
     expect(names.filter((name) => name.startsWith("diagrams/"))).toEqual([])
     for (const name of ["process-flow", "issue-tree", "architecture"]) {
       expect(names).not.toContain(`diagrams/${name}`)
-      expect(kit).toContain(`\`${name}\``)
     }
+    expect(kit).toContain("`process-flow`")
+    expect(kit).toContain("`issue-tree`")
+    expect(kit).toContain("`kit/architecture-diagrams`")
+    expect(guide("kit/architecture-diagrams")?.markdown).toContain("`architecture`")
   })
 })
