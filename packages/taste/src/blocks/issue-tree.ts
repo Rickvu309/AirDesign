@@ -1,6 +1,6 @@
 import { BlockPropertyError, type Finding, keysOf, text, counts } from "../block-props.js"
 import { type Branch, branches } from "../tree-props.js"
-import type { Child } from "../block-tree.js"
+import { type Child, noPadding, originBox, rowFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
 
@@ -41,20 +41,16 @@ const lit = (branch: Branch): boolean =>
 
 function leafRow(kit: Kit, { branch, depth }: Placed, key: string, levels: number, small: boolean): Child {
   const status = branch.status ?? "open"
-  return {
-    type: "frame",
-    name: `${key} row`,
-    props: {
+  return rowFrame(
+    `${key} row`,
+    {
       sizing: { w: "fill", h: "hug" },
       graph: { rank: depth, span: levels - depth + 1 },
-      layout: {
-        mode: "row",
-        gap: "{gap.group}",
-        padding: { t: "{space.050}", r: 0, b: "{space.050}", l: "{gap.related}" },
-        align: "center-left",
-      },
+      gap: "{gap.group}",
+      padding: { t: "{space.050}", r: 0, b: "{space.050}", l: "{gap.related}" },
+      align: "center-left",
     },
-    children: [
+    [
       status === "proven"
         ? kit.part("highlight", { name: key, text: branch.text, look: "finding", size: small ? "small" : "regular" })
         : kit.part("note", {
@@ -69,7 +65,7 @@ function leafRow(kit: Kit, { branch, depth }: Placed, key: string, levels: numbe
         { sizing: { w: "hug", h: "hug", minW: "{sizing.status}" } },
       ),
     ],
-  }
+  )
 }
 
 export const issueTree = defineBlock({
@@ -158,7 +154,7 @@ export const issueTree = defineBlock({
       type: "frame",
       name: "Issue tree",
       props: {
-        box: { x: 0, y: 0, w: "{layout.region.body.w}", h: 0, rotation: 0, flipH: false, flipV: false },
+        box: originBox("{layout.region.body.w}", 0),
         sizing: { w: "fixed", h: "hug" },
         layout: {
           mode: "graph",
@@ -170,7 +166,7 @@ export const issueTree = defineBlock({
           ],
           rankGap: levels === 2 ? "{space.700}" : "{space.600}",
           gap: "{space.100}",
-          padding: { t: 0, r: 0, b: 0, l: 0 },
+          padding: noPadding,
         },
       },
       children: [...nodes, ...lines],

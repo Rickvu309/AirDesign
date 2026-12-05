@@ -1,10 +1,8 @@
 import { BlockPropertyError, type Emphasis, focusIn, type Item, items, text, keysOf } from "../block-props.js"
-import type { LayoutFrame } from "../block-tree.js"
+import { type LayoutFrame, columnFrame, originBox, rowFrame } from "../block-tree.js"
 import { reached } from "../parts/milestone.js"
 import { defineBlock } from "./define-block.js"
 import { insetOf, monthOrQuarter, roomGrid, roomsOf } from "./time-rooms.js"
-
-const none = { t: 0, r: 0, b: 0, l: 0 } as const
 const unknownDate = "Date to be confirmed"
 
 type Milestone = Item<"date" | "label" | "state">
@@ -151,21 +149,17 @@ export const milestones = defineBlock({
                 emphasis: light === "default" ? "muted" : light,
               }),
             ]
-            return {
-              type: "frame",
-              name: `Words: ${mark.key}`,
-              props: {
+            return columnFrame(
+              `Words: ${mark.key}`,
+              {
                 cell: cell(room.room),
                 sizing: { w: "fill", h: under ? "hug" : "fill" },
-                layout: {
-                  mode: "column",
-                  gap: "{space.050}",
-                  padding: insetOf(room),
-                  align: under ? "top-left" : "bottom-left",
-                },
+                gap: "{space.050}",
+                padding: insetOf(room),
+                align: under ? "top-left" : "bottom-left",
               },
-              children: under ? words.toReversed() : words,
-            }
+              under ? words.toReversed() : words,
+            )
           }),
         ),
       ]
@@ -173,46 +167,31 @@ export const milestones = defineBlock({
 
     const places = roomsOf(marks, span)
     const markers = roomGrid("Markers", places, span, kit, (cell) => [
-      {
-        type: "frame",
-        name: "Rail",
-        props: {
-          cell: cell({ from: 0, to: span }),
-          sizing: { w: "fill", h: "fill" },
-          layout: { mode: "column", gap: 0, padding: none, align: "center-left" },
-        },
-        children: [kit.part("track")],
-      },
+      columnFrame(
+        "Rail",
+        { cell: cell({ from: 0, to: span }), sizing: { w: "fill", h: "fill" }, align: "center-left" },
+        [kit.part("track")],
+      ),
       ...places.map((place, index): LayoutFrame => {
         const mark = marks[index]!
-        return {
-          type: "frame",
-          name: `Point: ${mark.key}`,
-          props: {
-            cell: cell(place.room),
-            sizing: { w: "fill", h: "fill" },
-            layout: { mode: "row", gap: 0, padding: none, align: `center-${place.align}` },
-          },
-          children: [
+        return rowFrame(
+          `Point: ${mark.key}`,
+          { cell: cell(place.room), sizing: { w: "fill", h: "fill" }, align: `center-${place.align}` },
+          [
             kit.part("milestone", {
               name: `Marker: ${mark.key}`,
               state: mixed ? mark.state : reached[0],
               emphasis: lightOf(focus, mark.label),
             }),
           ],
-        }
+        )
       }),
     ])
 
-    return {
-      type: "frame",
-      name: "Milestones",
-      props: {
-        box: { x: 0, y: 0, w: "{layout.region.body.w}", h: 0, rotation: 0, flipH: false, flipV: false },
-        sizing: { w: "fixed", h: "hug" },
-        layout: { mode: "column", gap: "{space.200}", padding: none, align: "top-left" },
-      },
-      children: [...wordsRow("above"), markers, ...wordsRow("below")],
-    }
+    return columnFrame(
+      "Milestones",
+      { box: originBox("{layout.region.body.w}", 0), sizing: { w: "fixed", h: "hug" }, gap: "{space.200}" },
+      [...wordsRow("above"), markers, ...wordsRow("below")],
+    )
   },
 })

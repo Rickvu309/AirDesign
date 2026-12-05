@@ -9,7 +9,7 @@ import {
   picture,
   counts,
 } from "../block-props.js"
-import type { LayoutFrame } from "../block-tree.js"
+import { type LayoutFrame, columnFrame, originBox } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
 import { none } from "./table.js"
@@ -18,27 +18,19 @@ const limit = counts({ most: 3, listed: 16 })
 const split = "Move more needs to a findings-and-implications block."
 const points = (caption: string, words: readonly string[], kit: Kit, marker: ListMarker): LayoutFrame => {
   const keys = keysOf(words)
-  return {
-    type: "frame",
-    name: caption,
-    props: {
-      sizing: { w: "fill", h: "hug" },
-      layout: { mode: "column", gap: "{space.050}", padding: none, align: "top-left" },
-    },
-    children: [
-      kit.part("header", { name: `${caption} heading`, text: caption, size: "smaller" }),
-      ...words.map((text, at) =>
-        kit.part("list-item", {
-          name: `Need: ${keys[at]!}`,
-          text,
-          size: "small",
-          lastWords: "together",
-          marker,
-          startAt: at + 1,
-        }),
-      ),
-    ],
-  }
+  return columnFrame(caption, { sizing: { w: "fill", h: "hug" }, gap: "{space.050}", padding: none }, [
+    kit.part("header", { name: `${caption} heading`, text: caption, size: "smaller" }),
+    ...words.map((text, at) =>
+      kit.part("list-item", {
+        name: `Need: ${keys[at]!}`,
+        text,
+        size: "small",
+        lastWords: "together",
+        marker,
+        startAt: at + 1,
+      }),
+    ),
+  ])
 }
 
 export const persona = defineBlock({
@@ -80,15 +72,7 @@ export const persona = defineBlock({
       "card",
       { name: "Persona", corners: "round" },
       {
-        box: {
-          x: 0,
-          y: 0,
-          w: "{layout.region.persona.w}",
-          h: "{layout.region.persona.h}",
-          rotation: 0,
-          flipH: false,
-          flipV: false,
-        },
+        box: originBox("{layout.region.persona.w}", "{layout.region.persona.h}"),
         sizing: { w: "fixed", h: "hug" },
         layout: {
           mode: "row",
@@ -98,37 +82,21 @@ export const persona = defineBlock({
         },
         children: [
           portrait,
-          {
-            type: "frame",
-            name: "Profile",
-            props: {
-              sizing: { w: "fill", h: "hug" },
-              layout: { mode: "column", gap: "{gap.group}", padding: none, align: "top-left" },
-            },
-            children: [
-              {
-                type: "frame",
-                name: "Identity",
-                props: {
-                  sizing: { w: "fill", h: "hug" },
-                  layout: { mode: "column", gap: "{space.050}", padding: none, align: "top-left" },
-                },
-                children: [
-                  kit.part("tag", {
-                    name: "Status",
-                    text: status === "tentative" ? "Illustrative persona" : "Research-based persona",
-                    appearance: "inline",
-                    emphasis: "muted",
-                  }),
-                  kit.part("header", { name: "Name", text: person, lastWords: "together" }),
-                  kit.part("label", { name: "Role", text: role, size: "small" }),
-                  kit.part("label", { name: "Context", text: context, size: "minor" }),
-                ],
-              },
-              points("Goals", goals, kit, marker),
-              points("Frustrations", frustrations, kit, marker),
-            ],
-          },
+          columnFrame("Profile", { sizing: { w: "fill", h: "hug" }, gap: "{gap.group}", padding: none }, [
+            columnFrame("Identity", { sizing: { w: "fill", h: "hug" }, gap: "{space.050}", padding: none }, [
+              kit.part("tag", {
+                name: "Status",
+                text: status === "tentative" ? "Illustrative persona" : "Research-based persona",
+                appearance: "inline",
+                emphasis: "muted",
+              }),
+              kit.part("header", { name: "Name", text: person, lastWords: "together" }),
+              kit.part("label", { name: "Role", text: role, size: "small" }),
+              kit.part("label", { name: "Context", text: context, size: "minor" }),
+            ]),
+            points("Goals", goals, kit, marker),
+            points("Frustrations", frustrations, kit, marker),
+          ]),
         ],
       },
     )

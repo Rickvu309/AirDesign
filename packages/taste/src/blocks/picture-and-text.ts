@@ -1,7 +1,6 @@
 import { itemOrder, choice, filled, list, picture, text } from "../block-props.js"
 import { defineBlock } from "./define-block.js"
-
-const flat = { t: 0, r: 0, b: 0, l: 0 } as const
+import { columnFrame, originBox, rowFrame } from "../block-tree.js"
 
 export const pictureAndText = defineBlock({
   name: "picture-and-text",
@@ -28,45 +27,22 @@ export const pictureAndText = defineBlock({
   },
   variants: [],
   build: ({ picture, header, points, side, marker }, kit) => {
-    const words = {
-      type: "frame",
-      name: "Points",
-      props: {
-        sizing: { w: "fill", h: "hug" },
-        layout: { mode: "column", gap: "{space.400}", padding: flat, align: "top-left" },
-      },
-      children: [
-        ...(header === "" ? [] : [kit.part("header", { name: "Header", text: header })]),
-        ...(points.length === 0
-          ? []
-          : [kit.part("list-item", { name: "Point list", text: points.join("\n"), marker })]),
-      ],
-    } as const
+    const words = columnFrame("Points", { sizing: { w: "fill", h: "hug" }, gap: "{space.400}" }, [
+      ...(header === "" ? [] : [kit.part("header", { name: "Header", text: header })]),
+      ...(points.length === 0 ? [] : [kit.part("list-item", { name: "Point list", text: points.join("\n"), marker })]),
+    ])
     const shown = kit.part(
       "picture-mask",
       { name: "Picture", picture },
       {
-        box: { x: 0, y: 0, w: 0, h: "{layout.region.pictureText.h}", rotation: 0, flipH: false, flipV: false },
+        box: originBox(0, "{layout.region.pictureText.h}"),
         sizing: { w: "fill", h: "fixed" },
       },
     )
-    return {
-      type: "frame",
-      name: "Picture and text",
-      props: {
-        box: {
-          x: 0,
-          y: 0,
-          w: "{layout.region.body.w}",
-          h: 0,
-          rotation: 0,
-          flipH: false,
-          flipV: false,
-        },
-        sizing: { w: "fixed", h: "hug" },
-        layout: { mode: "row", gap: "{space.1200}", padding: flat, align: "top-left" },
-      },
-      children: side === "right" ? [words, shown] : [shown, words],
-    }
+    return rowFrame(
+      "Picture and text",
+      { box: originBox("{layout.region.body.w}", 0), sizing: { w: "fixed", h: "hug" }, gap: "{space.1200}" },
+      side === "right" ? [words, shown] : [shown, words],
+    )
   },
 })

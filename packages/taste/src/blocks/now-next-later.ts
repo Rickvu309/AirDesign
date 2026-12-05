@@ -8,14 +8,13 @@ import {
   keysOf,
   counts,
 } from "../block-props.js"
-import type { Child, LayoutFrame } from "../block-tree.js"
+import { type Child, type LayoutFrame, columnFrame, originBox, rowFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
 
 type Priority = Item<"horizon" | "outcome" | "team" | "date">
 
 const rules = counts({ mostPerHorizon: 5 })
-const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const datePattern =
   /\b(19|20)\d{2}\b|\b[qh][1-4]\b|\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\b|\bweek\b|\bmonth\b/i
 const quoted = (said: string) => JSON.stringify(said)
@@ -27,36 +26,20 @@ function itemFrame(
   kit: Kit,
   marker: ListMarker,
 ): LayoutFrame {
-  return {
-    type: "frame",
-    name: `Item: ${key}`,
-    props: {
-      sizing: { w: "fill", h: "hug" },
-      layout: { mode: "column", gap: "{space.100}", padding: flat, align: "top-left" },
-    },
-    children: [
-      kit.part("list-item", {
-        name: "Outcome",
-        text: outcome,
-        marker,
-        startAt: number,
-        size: "small",
-        lastWords: "together",
-      }),
-      {
-        type: "frame",
-        name: "Tags",
-        props: {
-          sizing: { w: "fill", h: "hug" },
-          layout: { mode: "row", gap: "{space.100}", padding: flat, align: "center-left", wrap: true },
-        },
-        children: [
-          kit.part("tag", { name: "Team", text: team }),
-          ...(date.trim() === "" ? [] : [kit.part("tag", { name: "Date", text: date, emphasis: "emphasised" })]),
-        ],
-      },
-    ],
-  }
+  return columnFrame(`Item: ${key}`, { sizing: { w: "fill", h: "hug" }, gap: "{space.100}" }, [
+    kit.part("list-item", {
+      name: "Outcome",
+      text: outcome,
+      marker,
+      startAt: number,
+      size: "small",
+      lastWords: "together",
+    }),
+    rowFrame("Tags", { sizing: { w: "fill", h: "hug" }, gap: "{space.100}", align: "center-left", wrap: true }, [
+      kit.part("tag", { name: "Team", text: team }),
+      ...(date.trim() === "" ? [] : [kit.part("tag", { name: "Date", text: date, emphasis: "emphasised" })]),
+    ]),
+  ])
 }
 
 function columnsOf(horizons: readonly string[], given: readonly Priority[]) {
@@ -140,30 +123,15 @@ export const nowNextLater = defineBlock({
         { name: `Horizon: ${horizonKeys[at]!}`, title: horizon },
         {
           sizing: { w: "fill", h: "fill" },
-          children: [
-            {
-              type: "frame",
-              name: "Priorities",
-              props: {
-                sizing: { w: "fill", h: "hug" },
-                layout: { mode: "column", gap: "{gap.group}", padding: flat, align: "top-left" },
-              },
-              children: inside,
-            },
-          ],
+          children: [columnFrame("Priorities", { sizing: { w: "fill", h: "hug" }, gap: "{gap.group}" }, inside)],
         },
       )
     })
-    return {
-      type: "frame",
-      name: "Now next later",
-      props: {
-        box: { x: 0, y: 0, w: "{layout.region.body.w}", h: 0, rotation: 0, flipH: false, flipV: false },
-        sizing: { w: "fixed", h: "hug" },
-        layout: { mode: "row", gap: "{gap.section}", padding: flat, align: "top-left" },
-      },
-      children: columns,
-    }
+    return rowFrame(
+      "Now next later",
+      { box: originBox("{layout.region.body.w}", 0), sizing: { w: "fixed", h: "hug" }, gap: "{gap.section}" },
+      columns,
+    )
   },
   advice: "Group the fullest horizon's items into fewer outcomes.",
 })

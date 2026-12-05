@@ -1,5 +1,5 @@
 import { BlockPropertyError, type Item, items, keysOf, counts } from "../block-props.js"
-import type { Child } from "../block-tree.js"
+import { type Child, originBox, rowFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
 
@@ -7,7 +7,6 @@ type State = Item<"name", "limit">
 type Work = Item<"state" | "name", "owner" | "tag">
 
 const boardRules = counts({ fewest: 3, most: 5, cards: 5 })
-const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const whole = /^\d+$/u
 const quoted = (said: string) => JSON.stringify(said)
 
@@ -29,24 +28,25 @@ function cardFrame(work: Work, key: string, kit: Kit): Child {
     owner === "" && tag === ""
       ? []
       : [
-          {
-            type: "frame",
-            name: "Details",
-            props: {
+          rowFrame(
+            "Details",
+            {
               sizing: {
                 w: "fill",
                 h: "hug",
                 minH: kit.labelSize("Ag", "label").h + 2 * kit.number("{part.tag.inset.y}"),
               },
-              layout: { mode: "row", gap: "{space.150}", padding: flat, align: "center-left", wrap: true },
+              gap: "{space.150}",
+              align: "center-left",
+              wrap: true,
             },
-            children: [
+            [
               ...(owner === ""
                 ? []
                 : [kit.part("label", { name: "Owner", text: owner, size: "caption", fit: "hug", emphasis: "muted" })]),
               ...(tag === "" ? [] : [kit.part("tag", { name: "Tag", text: tag, emphasis: "emphasised" })]),
             ],
-          },
+          ),
         ]
   return kit.part(
     "card",
@@ -137,16 +137,11 @@ export const kanban = defineBlock({
         },
       )
     })
-    return {
-      type: "frame",
-      name: "Kanban",
-      props: {
-        box: { x: 0, y: 0, w: "{layout.region.body.w}", h: 0, rotation: 0, flipH: false, flipV: false },
-        sizing: { w: "fixed", h: "hug" },
-        layout: { mode: "row", gap: "{gap.group}", padding: flat, align: "top-left" },
-      },
-      children: columns,
-    }
+    return rowFrame(
+      "Kanban",
+      { box: originBox("{layout.region.body.w}", 0), sizing: { w: "fixed", h: "hug" }, gap: "{gap.group}" },
+      columns,
+    )
   },
   advice: "Merge states that need no separate decision, or count the cards of the fullest state in its heading.",
 })

@@ -1,9 +1,9 @@
 import { itemOrder, type ListMarker, BlockPropertyError, names, text, counts } from "../block-props.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
+import { columnFrame, gridFrame, originBox } from "../block-tree.js"
 
 const sideRules = counts({ most: 6 })
-const none = { t: 0, r: 0, b: 0, l: 0 } as const
 export const nothingFound = "None identified"
 
 export const pointsOf = (words: string) =>
@@ -68,35 +68,17 @@ export const prosAndCons = defineBlock({
         )
     const [forHeading = "", againstHeading = ""] = headings
     const named = subject.trim()
-    return {
-      type: "frame",
-      name: "Pros and cons",
-      props: {
-        box: { x: 0, y: 0, w: "{layout.region.body.w}", h: 0, rotation: 0, flipH: false, flipV: false },
-        sizing: { w: "fixed", h: "hug" },
-        layout: { mode: "column", gap: "{gap.related}", padding: none, align: "top-left" },
-      },
-      children: [
+    return columnFrame(
+      "Pros and cons",
+      { box: originBox("{layout.region.body.w}", 0), sizing: { w: "fixed", h: "hug" }, gap: "{gap.related}" },
+      [
         ...(named === "" ? [] : [kit.part("header", { name: "Subject", text: named })]),
-        {
-          type: "frame",
-          name: "Sides",
-          props: {
-            sizing: { w: "fill", h: "hug" },
-            layout: {
-              mode: "grid",
-              columns: [{ fr: 1 }, { fr: 1 }],
-              rows: ["hug"],
-              gap: "{space.400}",
-              padding: none,
-            },
-          },
-          children: [
-            side(kit, "For", forHeading, sides.pros, marker),
-            side(kit, "Against", againstHeading, sides.cons, marker),
-          ],
-        },
+        gridFrame(
+          "Sides",
+          { sizing: { w: "fill", h: "hug" }, columns: [{ fr: 1 }, { fr: 1 }], rows: ["hug"], gap: "{space.400}" },
+          [side(kit, "For", forHeading, sides.pros, marker), side(kit, "Against", againstHeading, sides.cons, marker)],
+        ),
       ],
-    }
+    )
   },
 })

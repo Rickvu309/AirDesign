@@ -1,8 +1,8 @@
 import { itemOrder, filled, keysOf, list, text, counts } from "../block-props.js"
 import { defineBlock } from "./define-block.js"
+import { gridFrame, originBox } from "../block-tree.js"
 
 const rules = counts({ entries: 4, assumptionsRow: 3 })
-const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const advice = "Keep one model per programme. Use a pipeline for recurring work stages."
 
 const roles = [
@@ -41,29 +41,16 @@ export const logicModel = defineBlock({
     const active = roles.filter(([key]) => key !== "impact" || props.impact.length > 0)
     const assumptions = props.assumptions.trim()
     const planned = 2
-    return {
-      type: "frame",
-      name: "Logic model",
-      props: {
-        box: {
-          x: 0,
-          y: 0,
-          w: "{layout.region.body.w}",
-          h: "{sizing.logicModel.h}",
-          rotation: 0,
-          flipH: false,
-          flipV: false,
-        },
+    return gridFrame(
+      "Logic model",
+      {
+        box: originBox("{layout.region.body.w}", "{sizing.logicModel.h}"),
         sizing: { w: "fixed", h: "hug" },
-        layout: {
-          mode: "grid",
-          columns: active.map(() => ({ fr: 1 })),
-          rows: assumptions === "" ? ["hug", "hug", "hug"] : ["hug", "hug", "hug", "hug"],
-          gap: "{space.250}",
-          padding: flat,
-        },
+        columns: active.map(() => ({ fr: 1 })),
+        rows: assumptions === "" ? ["hug", "hug", "hug"] : ["hug", "hug", "hug", "hug"],
+        gap: "{space.250}",
       },
-      children: [
+      [
         kit.part(
           "header",
           { name: "Heading", text: props.heading, size: "regular" },
@@ -137,6 +124,6 @@ export const logicModel = defineBlock({
               ),
             ]),
       ],
-    }
+    )
   },
 })

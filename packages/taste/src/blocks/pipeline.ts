@@ -1,8 +1,8 @@
 import { BlockPropertyError, filled, focusIn, items, keysOf, text, counts } from "../block-props.js"
 import { defineBlock } from "./define-block.js"
+import { columnFrame, noPadding, originBox } from "../block-tree.js"
 
 const rules = counts({ fewest: 4, regularStages: 5, stages: 6 })
-const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const advice =
   "Show one route at overview level and expand branches on separate slides. Use a flowchart for nested decisions."
 
@@ -103,23 +103,14 @@ export const pipeline = defineBlock({
       kit.part("flow-arrow", { name: `${from} → ${to}`, from, to, label })
     const mainKeys = keys.slice(0, main.length)
     const otherKeys = branch ? [keys[start]!, ...keys.slice(main.length), keys[join]!] : []
-    return {
-      type: "frame",
-      name: "Pipeline",
-      props: {
-        box: {
-          x: 0,
-          y: 0,
-          w: "{layout.region.body.w}",
-          h: "{sizing.pipeline.h}",
-          rotation: 0,
-          flipH: false,
-          flipV: false,
-        },
+    return columnFrame(
+      "Pipeline",
+      {
+        box: originBox("{layout.region.body.w}", "{sizing.pipeline.h}"),
         sizing: { w: "fixed", h: "fixed" },
-        layout: { mode: "column", gap: "{space.300}", padding: flat, align: "top-left" },
+        gap: "{space.300}",
       },
-      children: [
+      [
         kit.part("header", { name: "Heading", text: heading, size: "regular" }),
         {
           type: "frame",
@@ -133,7 +124,7 @@ export const pipeline = defineBlock({
               ranks: Array.from({ length: count }, () => ({ fr: 1 })),
               rankGap: main.length === 2 ? "{space.800}" : branch ? "{space.400}" : "{space.300}",
               gap: "{space.900}",
-              padding: flat,
+              padding: noPadding,
             },
           },
           children: [
@@ -171,6 +162,6 @@ export const pipeline = defineBlock({
           ],
         },
       ],
-    }
+    )
   },
 })

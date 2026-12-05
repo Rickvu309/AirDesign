@@ -1,16 +1,13 @@
 import { BlockPropertyError, choice, filled, keysOf, counts } from "../block-props.js"
 import { type Post, posts } from "../org-posts.js"
 import { orgChartComparisonSample } from "../org-chart-comparison-sample.js"
-import type { Child, LayoutFrame } from "../block-tree.js"
+import { type Child, type LayoutFrame, columnFrame, noPadding, originBox, rowFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
 
 const rules = counts({ posts: 30, ranks: 5 })
 
 type Placed = { readonly post: Post; readonly rank: number; readonly manager: Post | undefined }
-
-const flat = { t: 0, r: 0, b: 0, l: 0 } as const
-
 const refuse = (note: string): never => {
   throw new BlockPropertyError("posts", `org-chart: ${note}`)
 }
@@ -99,16 +96,11 @@ function box(kit: Kit, post: Post, key: string, place: { readonly rank?: number;
 function slot(kit: Kit, { post, rank }: Placed, keyOf: KeyOf): Child {
   const staff = staffOf(post)
   if (staff === undefined) return box(kit, post, keyOf(post), { rank, h: "fill" })
-  return {
-    type: "frame",
-    name: `${keyOf(post)} and staff`,
-    props: {
-      sizing: { w: "hug", h: "fill" },
-      graph: { rank },
-      layout: { mode: "row", gap: "{space.600}", padding: flat, align: "center-left" },
-    },
-    children: [box(kit, post, keyOf(post), { h: "fill" }), box(kit, staff, keyOf(staff), { h: "hug" })],
-  }
+  return rowFrame(
+    `${keyOf(post)} and staff`,
+    { sizing: { w: "hug", h: "fill" }, graph: { rank }, gap: "{space.600}", align: "center-left" },
+    [box(kit, post, keyOf(post), { h: "fill" }), box(kit, staff, keyOf(staff), { h: "hug" })],
+  )
 }
 
 function reportingTree(kit: Kit, head: Post, structure?: "Current" | "Proposed"): LayoutFrame {
@@ -144,7 +136,7 @@ function reportingTree(kit: Kit, head: Post, structure?: "Current" | "Proposed")
         arrange: "tree",
         rankGap: "{space.600}",
         gap: "{gap.group}",
-        padding: flat,
+        padding: noPadding,
       },
     },
     children: [...slots, ...lines],
@@ -153,14 +145,10 @@ function reportingTree(kit: Kit, head: Post, structure?: "Current" | "Proposed")
 
 function structurePanel(kit: Kit, head: Post, structure: "Current" | "Proposed"): LayoutFrame {
   const heading = `${structure} structure`
-  return {
-    type: "frame",
-    name: `${structure} tree`,
-    props: {
-      sizing: { w: "fill", h: "hug" },
-      layout: { mode: "column", gap: "{space.500}", padding: flat, align: "top-center" },
-    },
-    children: [
+  return columnFrame(
+    `${structure} tree`,
+    { sizing: { w: "fill", h: "hug" }, gap: "{space.500}", align: "top-center" },
+    [
       kit.part(
         "header",
         { name: heading, text: heading, size: "smaller", align: "center" },
@@ -168,7 +156,7 @@ function structurePanel(kit: Kit, head: Post, structure: "Current" | "Proposed")
       ),
       reportingTree(kit, head, structure),
     ],
-  }
+  )
 }
 
 export const orgChart = defineBlock({
@@ -229,24 +217,19 @@ export const orgChart = defineBlock({
     const trees: LayoutFrame =
       proposed === undefined
         ? reportingTree(kit, head!)
-        : {
-            type: "frame",
-            name: "Structure comparison",
-            props: {
-              sizing: { w: "fill", h: "hug" },
-              layout: { mode: "row", gap: "{gap.group}", padding: flat, align: "top-left" },
-            },
-            children: [structurePanel(kit, head!, "Current"), structurePanel(kit, proposed, "Proposed")],
-          }
-    return {
-      type: "frame",
-      name: "Org chart",
-      props: {
-        box: { x: 0, y: 0, w: "{layout.region.body.w}", h: 0, rotation: 0, flipH: false, flipV: false },
+        : rowFrame("Structure comparison", { sizing: { w: "fill", h: "hug" }, gap: "{gap.group}" }, [
+            structurePanel(kit, head!, "Current"),
+            structurePanel(kit, proposed, "Proposed"),
+          ])
+    return columnFrame(
+      "Org chart",
+      {
+        box: originBox("{layout.region.body.w}", 0),
         sizing: { w: "fixed", h: "hug" },
-        layout: { mode: "column", gap: "{space.500}", padding: flat, align: "top-center" },
+        gap: "{space.500}",
+        align: "top-center",
       },
-      children: [
+      [
         kit.part(
           "header",
           { name: "Organisation", text: `${organisation.trim()}, ${date.trim()}`, size: "small" },
@@ -259,6 +242,6 @@ export const orgChart = defineBlock({
           { sizing: { w: "fill", h: "hug" } },
         ),
       ],
-    }
+    )
   },
 })
