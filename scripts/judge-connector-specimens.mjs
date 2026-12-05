@@ -2,7 +2,7 @@ const endpointWidth = 96
 const endpointHeight = 48
 const fixed = { w: "fixed", h: "fixed" }
 const box = (x, y, w, h) => ({ x, y, w, h, rotation: 0, flipH: false, flipV: false })
-const offsets = { straight: 0, elbow: 48, curve: 30 }
+const offsets = { straight: 0, elbow: 70, curve: 30 }
 
 export function connectorSpecimens(kit) {
   const cases = [
@@ -12,7 +12,7 @@ export function connectorSpecimens(kit) {
     { hard: "Number text", label: "£1,248.75" },
   ]
   return cases.flatMap(({ hard, label, emphasis = "default", route = "straight", head = "triangle" }) =>
-    [192, 232, 272].map((span, column) => {
+    [240, 264, 288].map((span, column) => {
       const props = { from: "Board", to: "Council", label, emphasis, route, head }
       const offset = offsets[route]
       const endpoint = (name, x, y) =>

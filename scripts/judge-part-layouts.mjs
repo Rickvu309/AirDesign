@@ -36,9 +36,9 @@ const layouts = new Map([
   ],
   ["cell", { ...byColumn, ...leftHeadings, explicitHardCases: true, ink: { left: 12 } }],
   ["chevron", byColumn],
-  ["code-mark", { explicitHardCases: true }],
+  ["code-mark", { headingInset: 24, headingAlign: "left", explicitHardCases: true, ink: { left: 24 } }],
   ["code-snippet", { ...byColumn, explicitHardCases: true }],
-  ["connector", { ...byColumn, ...equalColumns, explicitHardCases: true, rowExtras: { "Long text": 24 } }],
+  ["connector", { ...byColumn, ...equalColumns, explicitHardCases: true, rowExtras: { "Long text": 84 } }],
   ["color-scale", { ...byColumn, ...equalColumns, explicitHardCases: true }],
   ["cycle-arc", byColumn],
   [
@@ -72,6 +72,7 @@ const layouts = new Map([
       content: { align: "center-left" },
       emptyTitle: "No key role",
       ink: { left: 12, top: 18 },
+      rowExtras: { "Long text": 56 },
     },
   ],
   [
@@ -145,6 +146,8 @@ const layouts = new Map([
   [
     "quote",
     {
+      columns: [234, 661, 1238],
+      widths: [410, 560, 604],
       content: { padding: padding(10, 16), align: "top-left" },
       rowExtras: { "Long text": 56 },
       emptyTitle: "Empty name",
