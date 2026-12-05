@@ -10,14 +10,14 @@
     {
       "file": "packages/doom/src/apply-edit.ts",
       "names": ["discardInsertedBlocks"],
-      "digest": "ba61ccbf1a25",
-      "blob": "13eef53925858d341fa7ff401cabcd51c6e32ec6"
+      "digest": "c0ba6e416590",
+      "blob": "2b8f2222a20c135c7907241a59e82f430420fcdb"
     },
     {
       "file": "packages/doom/src/invert-run.ts",
       "names": ["keptOf"],
       "digest": "7757d8988000",
-      "blob": "765d21293e4c3b29693ccd8b3cb6c5ec5ef2117f"
+      "blob": "035f4c86ed39b8c274022dc995a54be69b3a73f8"
     },
     {
       "file": "packages/doom/src/linked-block.ts",
@@ -28,8 +28,8 @@
     {
       "file": "apps/api/src/doom/doom-run-record.ts",
       "names": ["readRunRecord"],
-      "digest": "dc993b4b64da",
-      "blob": "ccd4fb07ef0aa7fde075a6976498fe94b51c71d7"
+      "digest": "742fb7cbc34b",
+      "blob": "7689af58c9191a97bd6a397a24bf43e6f11366be"
     }
   ]
 }

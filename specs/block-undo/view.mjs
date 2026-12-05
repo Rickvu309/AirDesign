@@ -7,7 +7,8 @@ const undo = {
 
 const edit = { pending: "cell edit waiting", saved: "edited cell saved", refused: "cell edit refused with notice" }
 
-export const state = (v) => `${undo[v.undo]}, ${edit[v.edit]}${v.detached ? ", block detached" : ""}`
+export const state = (v) =>
+  `${undo[v.undo]}, ${edit[v.edit]}${v.detached ? ", block detached" : ""}${v.guarded ? ", run guards the block" : ""}`
 export const step = (action) =>
   ({
     SyncUndo: "the compact undo reaches the server",

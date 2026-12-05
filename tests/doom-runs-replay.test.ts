@@ -22,7 +22,7 @@ type World = {
   readonly wa: Wrote
   readonly wb: Wrote
   readonly ka: "none" | Key
-  readonly ua: "none" | "landed" | "empty"
+  readonly ua: "none" | "landed" | "empty" | "expired"
 }
 type Outcome = { readonly world: World; readonly named?: readonly doom.Write[]; readonly before?: doom.Doom }
 
@@ -242,6 +242,7 @@ function step(world: World, action: string): readonly Outcome[] {
   if (action === "WriteA") return keyNames.map((key) => runWrite(world, "a", key))
   if (action === "WriteB") return [runWrite(world, "b", "T")]
   if (action === "UndoA") return [undoA(world)]
+  if (action === "UndoAExpired") return [{ world: { ...world, ua: "expired" } }]
   throw new Error(`${action} is not connected`)
 }
 
@@ -302,7 +303,7 @@ function replayed(graph: Graph, failures: string[]) {
   if (first === undefined) throw new Error("no initial state")
   const reached = new Map<string, World>([[first[0], opened()]])
   const queued = [first[0]]
-  const seen = { edges: 0, landed: 0, fenced: 0, protected: 0, undone: 0, empty: 0 }
+  const seen = { edges: 0, landed: 0, fenced: 0, protected: 0, undone: 0, empty: 0, expired: 0 }
   while (queued.length > 0) {
     const from = queued.shift() as string
     const world = reached.get(from) as World
@@ -332,6 +333,7 @@ function replayed(graph: Graph, failures: string[]) {
         seen.protected += 1
       if (target.ua !== source.ua && target.ua === "landed") seen.undone += 1
       if (target.ua !== source.ua && target.ua === "empty") seen.empty += 1
+      if (target.ua !== source.ua && target.ua === "expired") seen.expired += 1
       if (!reached.has(edge.to)) {
         reached.set(edge.to, outcome.world)
         queued.push(edge.to)
@@ -360,5 +362,6 @@ describe("doom runs replay", () => {
     expect(seen.protected).toBeGreaterThan(0)
     expect(seen.undone).toBeGreaterThan(0)
     expect(seen.empty).toBeGreaterThan(0)
+    expect(seen.expired).toBeGreaterThan(0)
   }, 60_000)
 })
