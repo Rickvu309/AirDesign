@@ -4,9 +4,11 @@ import os from "node:os"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { failedCauses, failedSteps, failedTests } from "./failed-tests.mjs"
+import { changedNames } from "./git-files.mjs"
 import { runner, succeeds } from "./land-git.mjs"
 import { mainWhenRunStarted } from "./land-report.mjs"
 import { readPull } from "./land-pull.mjs"
+import { readCounts, touchesTaste, verdictFault, verdictRecheckNeeded, verdictTest } from "./verdict-guard.mjs"
 
 const short = (sha) => sha.slice(0, 8)
 const listed = 8
@@ -104,11 +106,37 @@ export const premergeRecheck = async ({ git, gh, repository, head, gate, now = D
     git(["commit-tree", tree, "-p", main, "-m", `Recheck ${head} on ${main}`]),
     "could not write the merged commit",
   ).trim()
+  const changed = succeeds(
+    git([...changedNames, `${main}...${head}`]),
+    `could not list the files ${short(head)} changes`,
+  )
+    .split("\n")
+    .filter((file) => file !== "")
+  const verdicts = verdictRecheckNeeded({ changed, moved })
   const started = now()
-  const ran = await gate({ commit, main })
+  const ran = await gate({ commit, main, verdicts })
   const seconds = `${Math.round((now() - started) / 1000)} s`
   const where = `${short(head)} merged with origin/main ${short(main)}`
-  if (ran.status === 0) return { ok: true, main, lines: [`${where} passes pnpm gate in ${seconds}. ${gained}.`] }
+  if (ran.status === 0 && ran.verdicts !== undefined && ran.verdicts.status !== 0)
+    return {
+      ok: false,
+      main,
+      lines: [
+        `${where} passes pnpm gate but fails the verdict test in ${seconds}. ${gained}.`,
+        verdictFault(ran.verdicts.counts ?? {}),
+        "Main gained these commits that touch packages/taste:",
+        ...firstOf(moved.filter(touchesTaste)),
+        rebaseAdvice,
+      ],
+    }
+  if (ran.status === 0)
+    return {
+      ok: true,
+      main,
+      lines: [
+        `${where} passes pnpm gate${ran.verdicts === undefined ? "" : " and the verdict test"} in ${seconds}. ${gained}.`,
+      ],
+    }
   const steps = failedSteps(ran.output)
   const failure = failureLines(ran.output)
   const paths = [...new Set(failure.join("\n").match(pathPattern) ?? [])]
@@ -127,7 +155,7 @@ export const premergeRecheck = async ({ git, gh, repository, head, gate, now = D
 
 export const scratchGate =
   ({ git, folder = path.join(os.homedir(), "tmp", "recheck") }) =>
-  async ({ commit, main }) => {
+  async ({ commit, main, verdicts = false }) => {
     fs.mkdirSync(folder, { recursive: true })
     const dir = path.join(folder, commit.slice(0, 12))
     const log = `${dir}.log`
@@ -141,19 +169,27 @@ export const scratchGate =
     process.once("SIGINT", onSignal)
     process.once("SIGTERM", onSignal)
     const out = fs.openSync(log, "w")
-    const step = (command, args) =>
+    const step = (command, args, env = process.env) =>
       new Promise((resolve) => {
-        const child = spawn(command, args, { cwd: dir, stdio: ["ignore", out, out] })
+        const child = spawn(command, args, { cwd: dir, env, stdio: ["ignore", out, out] })
         child.on("error", () => resolve(1))
         child.on("close", (status) => resolve(status ?? 1))
       })
+    const countsFile = `${dir}.counts.json`
     try {
       const installed = await step("pnpm", ["install", "--frozen-lockfile", "--prefer-offline"])
       const status =
         installed === 0 ? await step(process.execPath, ["scripts/gate.mjs", "--base", main, "--all"]) : installed
-      return { status, output: fs.readFileSync(log, "utf8"), log }
+      if (status !== 0 || !verdicts) return { status, output: fs.readFileSync(log, "utf8"), log }
+      const judged = await step("pnpm", ["exec", "vitest", "run", verdictTest], {
+        ...process.env,
+        VERDICT_COUNTS_FILE: countsFile,
+      })
+      const counts = readCounts(fs.existsSync(countsFile) ? fs.readFileSync(countsFile, "utf8") : "")
+      return { status, output: fs.readFileSync(log, "utf8"), log, verdicts: { status: judged, counts } }
     } finally {
       fs.closeSync(out)
+      fs.rmSync(countsFile, { force: true })
       process.off("SIGINT", onSignal)
       process.off("SIGTERM", onSignal)
       remove()

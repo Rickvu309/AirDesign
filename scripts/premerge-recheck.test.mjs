@@ -34,6 +34,7 @@ const replay = ({
     },
   ],
   conflicts = "",
+  changed = "apps/web/src/editor/shortcuts-panel.tsx\n",
   gate = { status: 1, output: fixture("recheck-970-gate.log"), log: "/scratch/recheck/77e158c8b01b.log" },
 } = {}) => {
   const log = []
@@ -51,6 +52,7 @@ const replay = ({
         ? ok("mergedtree\n")
         : { status: 1, stdout: `mergedtree\n${conflicts}\n\nCONFLICT\n`, stderr: "" }
     if (name === "commit-tree") return ok("recheck1111\n")
+    if (name === "diff") return ok(changed)
     throw new Error(`unexpected git ${command.join(" ")}`)
   }
   const gh = (command) => {
@@ -79,7 +81,7 @@ const pr970 = replay()
 const caught = await pr970.run()
 same("the replay of pull request 970 on main 2a7448aa0 fails the recheck", caught.ok, false)
 same("the gate runs once, on the merge of the head and the newest main, against that main", pr970.gated, [
-  { commit: "recheck1111", main: shortcuts },
+  { commit: "recheck1111", main: shortcuts, verdicts: false },
 ])
 same(
   "the merge is one commit on main holding the merged tree, so the gate's linear-branch rule judges it as a rebase",
@@ -167,3 +169,55 @@ same(
   true,
 )
 same("and the recheck still runs", unknown.gated.length, 1)
+
+const pinCommit = [
+  `\u0001${shortcuts}\u0000Polish the map pin on the rollout map`,
+  "",
+  "packages/taste/files/variables/by-part/map-pin.json",
+  "",
+].join("\n")
+const tastePull = "packages/taste/src/blocks/edge-network.ts\n"
+const passingGate = { status: 0, output: "ok lint 1s\n", log: "/scratch/recheck/x.log" }
+
+const staled = replay({
+  moved: pinCommit,
+  changed: tastePull,
+  gate: { ...passingGate, verdicts: { status: 1, counts: { failing: 96, ceiling: 0 } } },
+})
+const refused = await staled.run()
+same(
+  "a taste pull request meeting a taste change on main asks the gate for the verdict test",
+  staled.gated[0].verdicts,
+  true,
+)
+same("a failing verdict test refuses although the gate passed", refused.ok, false)
+same(
+  "the refusal names the count, the cause and the test file",
+  refused.lines.some(
+    (line) =>
+      line.includes("96 failing verdict pairs") &&
+      line.includes("main changed taste parts after CI") &&
+      line.includes("packages/taste/src/verdict-ceiling.test.ts"),
+  ),
+  true,
+)
+same(
+  "and names the taste commit main gained",
+  refused.lines.some((line) => line.includes("Polish the map pin")),
+  true,
+)
+
+const settled = replay({
+  moved: pinCommit,
+  changed: tastePull,
+  gate: { ...passingGate, verdicts: { status: 0, counts: { failing: 0, ceiling: 0 } } },
+})
+same("a passing verdict test passes the recheck", (await settled.run()).ok, true)
+
+const elsewhere = replay({ moved: pinCommit, changed: "apps/web/src/a.ts\n", gate: passingGate })
+await elsewhere.run()
+same("a pull request with no taste file does not ask for the verdict test", elsewhere.gated[0].verdicts, false)
+
+const quiet = replay({ moved: shortcutsCommit, changed: tastePull, gate: passingGate })
+await quiet.run()
+same("a taste pull request does not ask for it when main gained no taste change", quiet.gated[0].verdicts, false)
