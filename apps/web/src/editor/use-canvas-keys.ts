@@ -6,6 +6,7 @@ import { editorOwnsKey } from "@/editor/editor-key-ownership"
 import { intentWrites, removeIntents } from "./editor-intents"
 import { moveWrites } from "./move-writes"
 import { arranged, markCopy, pastedLayers } from "./arrange-keys"
+import { rebased } from "./canvas-gesture"
 import { allIn, noSelection, steppedIn, steppedOut, type Selection } from "./selection"
 import type { SlideGeometry } from "@/editing/slide-geometry"
 import type { Tool } from "./use-canvas-pointer"
@@ -50,6 +51,12 @@ export function typing(target: EventTarget | null): boolean {
   )
 }
 
+function live(args: KeyArgs): KeyArgs {
+  const now = args.client.view()
+  if (now === args.view || args.measure === null || !now.nodes.has(args.slide)) return args
+  return { ...args, ...rebased(args, now, args.slide, args.measure) }
+}
+
 export function useCanvasKeys(args: KeyArgs) {
   const latest = useRef(args)
   useEffect(() => {
@@ -58,7 +65,7 @@ export function useCanvasKeys(args: KeyArgs) {
   useEffect(() => {
     function down(event: KeyboardEvent) {
       if (event.isComposing || typing(event.target) || !editorOwnsKey(event)) return
-      const a = latest.current
+      const a = live(latest.current)
       const zoom = zoomKey({
         key: event.key,
         code: event.code,
@@ -155,7 +162,7 @@ export function useCanvasKeys(args: KeyArgs) {
     }
     function pasted(event: ClipboardEvent) {
       if (typing(event.target)) return
-      if (pastedLayers(latest.current, event.clipboardData)) event.preventDefault()
+      if (pastedLayers(live(latest.current), event.clipboardData)) event.preventDefault()
     }
     window.addEventListener("keydown", down)
     window.addEventListener("keyup", up)
