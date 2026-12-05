@@ -32,10 +32,9 @@ it("offers Make template after an export only to the deck's owner", () => {
   expect(html(false)).toBe("")
 })
 
-it("marks a template deck with its pill and never offers to make it again", () => {
+it("leaves a template deck's pill to the editor and never offers to make it again", () => {
   const markup = renderToStaticMarkup(
     <TemplateOverlays mode={mode({ access: "community", canMake: false, postExport: true })} exporting={exporting} />,
   )
-  expect(markup).toContain('data-template-badge="community"')
-  expect(markup).not.toContain("data-post-export-nudge")
+  expect(markup).toBe("")
 })

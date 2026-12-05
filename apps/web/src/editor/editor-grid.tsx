@@ -89,6 +89,7 @@ export function EditorGrid({
   onHand,
   head,
   right,
+  pill,
   bar,
   assetUrl,
   onShown,
@@ -109,6 +110,7 @@ export function EditorGrid({
   readonly onHand: (hand: boolean) => void
   readonly head: Omit<GridHeadProps, "selected">
   readonly right: ReactNode
+  readonly pill?: ReactNode
   readonly bar: ReactNode
   readonly assetUrl: (asset: string) => string | undefined
   readonly onShown: (shown: GridShownZoom) => void
@@ -447,7 +449,7 @@ export function EditorGrid({
   return (
     <div
       ref={root}
-      className="flex h-full min-w-0 flex-1 flex-col overflow-clip bg-canvas"
+      className="relative flex h-full min-w-0 flex-1 flex-col overflow-clip bg-canvas"
       data-editor-grid
       data-grid-view
       onPointerDownCapture={(event) => setTouch(event.pointerType === "touch")}
@@ -460,6 +462,7 @@ export function EditorGrid({
         <GridHead {...head} selected={picked === null ? null : picked.slides.size} />
         {right === undefined ? null : <Island>{right}</Island>}
       </header>
+      {pill}
       <Announcer message={message} />
       <div
         {...camera.handlers}

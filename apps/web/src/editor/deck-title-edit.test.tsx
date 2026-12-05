@@ -57,7 +57,7 @@ it("offers Make template when its handler is available", async () => {
 })
 
 it("marks a template deck with a pill that names its access", async () => {
-  const { TemplateModePill } = await import("./editor-chrome")
+  const { TemplateModePill } = await import("./template-pill")
   const { templateCopy } = await import("@/copy/template-copy")
   for (const access of ["restricted", "everyone", "community"] as const) {
     const markup = renderToStaticMarkup(<TemplateModePill access={access} onClick={() => undefined} />)

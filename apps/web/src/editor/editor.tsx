@@ -2,9 +2,9 @@ import * as doom from "@airdesign/doom"
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type RefObject } from "react"
 import { peekFirstRequest } from "@/lib/first-request"
 import { replaceDeckAddress } from "@/lib/slide-address"
-import { TemplateOverlays, useTemplateMode, useTemplateStart } from "@/editor/template-overlays"
+import { TemplateOverlays, templatePills, useTemplateMode, useTemplateStart } from "@/editor/template-overlays"
 import { zoomRanges } from "@/editing/canvas-zoom"
-import { Island, PanelHead } from "@/editor/editor-chrome"
+import { HeadRow, HeadRule, PanelHead } from "@/editor/editor-chrome"
 import { ExportControl } from "@/export/export-control"
 import { useExport, usePrintKeyHeld } from "@/export/export-flow"
 import { ResizablePanel } from "@/editor/resizable-panel"
@@ -233,7 +233,6 @@ function Editing({
       <ExportControl flow={exporting} deck={id} live={shareLive} start={start} onMakeTemplate={mode.fromShare} />
     </span>
   )
-  const headRule = <span aria-hidden="true" className="mx-0.5 block h-5 w-px bg-[var(--field-edge)]" />
   const gridZoomMenu = (
     <ZoomMenu
       range={zoomRanges.grid}
@@ -243,6 +242,7 @@ function Editing({
       {...(gridShown.selection ? { onSelection: () => gridCommands.current?.zoomSelection() } : {})}
     />
   )
+  const templatePill = templatePills(mode, exporting)
   const canvasProps = {
     deck: id,
     assets,
@@ -291,11 +291,12 @@ function Editing({
               onSlides: closeGrid,
               onRename: rename,
             }}
+            pill={templatePill(panelHidden ? "island" : "head")}
             right={
               panelHidden ? (
                 <>
                   {gridZoomMenu}
-                  {headRule}
+                  <HeadRule />
                   {headActions}
                 </>
               ) : undefined
@@ -367,15 +368,14 @@ function Editing({
               </Roomed>
             )}
           </div>
-          <div className="flex min-w-0 flex-1 flex-col bg-canvas">
+          <div className="relative flex min-w-0 flex-1 flex-col bg-canvas">
+            {templatePill("head")}
             {panelHidden ? (
-              <div className="flex h-14 shrink-0 items-center justify-end pr-2" data-keeps-selection>
-                <Island>
-                  {viewOnly ? null : slidesZoomMenu}
-                  {viewOnly ? null : headRule}
-                  {headActions}
-                </Island>
-              </div>
+              <HeadRow>
+                {viewOnly ? null : slidesZoomMenu}
+                {viewOnly ? null : <HeadRule />}
+                {headActions}
+              </HeadRow>
             ) : null}
             <div ref={canvas.onCanvas} className="@container relative min-h-0 min-w-0 flex-1" data-editor-canvas>
               <TemplateOverlays mode={mode} exporting={exporting} />
