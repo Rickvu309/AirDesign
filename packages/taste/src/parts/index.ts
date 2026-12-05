@@ -10,6 +10,8 @@ import { bar } from "./bar.js"
 import { bigNumber } from "./big-number.js"
 import { boundary } from "./boundary.js"
 import { bubble } from "./bubble.js"
+import { bpmnPool } from "./bpmn-pool.js"
+import { bpmnSymbol } from "./bpmn-symbol.js"
 import { bracket } from "./bracket.js"
 import { branch } from "./branch.js"
 import { caption } from "./caption.js"
@@ -98,6 +100,8 @@ export const parts: readonly Part[] = [
   bar,
   bigNumber,
   boundary,
+  bpmnPool,
+  bpmnSymbol,
   bracket,
   bubble,
   branch,

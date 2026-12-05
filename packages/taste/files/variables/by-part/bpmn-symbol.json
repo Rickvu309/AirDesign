@@ -1,0 +1,11 @@
+{
+  "part.bpmn-symbol.event": 44,
+  "part.bpmn-symbol.gateway": 52,
+  "part.bpmn-symbol.outer": "{stroke.thin}",
+  "part.bpmn-symbol.end": 6,
+  "part.bpmn-symbol.marker": 2.5,
+  "part.bpmn-symbol.ring": 12,
+  "part.bpmn-symbol.radius": 12,
+  "part.bpmn-symbol.padding": 12,
+  "part.bpmn-symbol.insetY": 4
+}
