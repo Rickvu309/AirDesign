@@ -1,53 +1,100 @@
 {
   "block": "scorecard",
-  "definition": "sha256:41df5601d6b53c51e26b985e29fe31632e568a32b364e9ffd3eb81e79b500699",
+  "definition": "sha256:f097a52263b212b81a096bfb8574c8913acca6aadf335e4e3eb7fdd3f4d712d5",
   "checklist": "sha256:d4260f2ded5a34b376c62c84db84934c4b3bbd38a0d583f84f80e27f2a8b8b22",
   "judge": {
     "vendor": "google",
     "model": "gemini-4-neon-xhigh"
   },
-  "date": "2026-12-03",
-  "images": {
-    "clinical": "sha256:f426efe69ab1893d754835af5406364dd15cdddefa446b54e486c30bb7b5438e",
-    "consulting": "sha256:bb1031165f86a5c889d839ede18f886f601e28ddffe18fcbefb08726442cdeec",
-    "editorial": "sha256:ad4cc63a1d184356b3a8475e6c4ae3eff818dcc3aa0b160156fe2fc3951a000f",
-    "technical": "sha256:9a22ca5cb252aaf962d44033155e556287362272c3c7ef55c3d8477fe107b7a2",
-    "midnight": "sha256:a1e8bbcc200819c1542a959aac28a702e8e76ab23cc8c0412d7351b753fce94d"
-  },
-  "answers": {
-    "clinical": {
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No category labels beside horizontal bars: seven initiative rows from Dynamic pricing to Store format trial display blue five-step Harvey balls and one Not assessed cell across three criteria columns."
-      }
-    },
-    "consulting": {
-      "scorecard-grouped-items": {
-        "answer": "n/a",
-        "evidence": "Not more than ten items: the scorecard contains seven initiative rows from Dynamic pricing down to Store format trial, rated with blue Harvey balls across Value, Ease of delivery and Strategic fit (where the last row reads Not assessed)."
-      }
-    },
-    "editorial": {
-      "scorecard-grouped-items": {
-        "answer": "n/a",
-        "evidence": "Not more than ten items: only seven initiatives appear in a single flat list (Dynamic pricing, Supplier consolidation, Warehouse automation, Route optimisation, Packaging redesign, Shared service centre, Store format trial) divided by thin rules under three rating columns."
-      }
-    },
-    "midnight": {
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No category labels beside horizontal bars: the matrix aligns seven initiative names on the left beside three columns of circular blue Harvey balls (Value, Ease of delivery, Strategic fit) and a 'Not assessed' entry, with no bar chart."
+  "date": "2026-12-05",
+  "images": {},
+  "answers": {},
+  "history": [
+    {
+      "definition": "sha256:41df5601d6b53c51e26b985e29fe31632e568a32b364e9ffd3eb81e79b500699",
+      "checklist": "sha256:d4260f2ded5a34b376c62c84db84934c4b3bbd38a0d583f84f80e27f2a8b8b22",
+      "images": {
+        "clinical": "sha256:f426efe69ab1893d754835af5406364dd15cdddefa446b54e486c30bb7b5438e",
+        "consulting": "sha256:bb1031165f86a5c889d839ede18f886f601e28ddffe18fcbefb08726442cdeec",
+        "editorial": "sha256:ad4cc63a1d184356b3a8475e6c4ae3eff818dcc3aa0b160156fe2fc3951a000f",
+        "technical": "sha256:9a22ca5cb252aaf962d44033155e556287362272c3c7ef55c3d8477fe107b7a2",
+        "midnight": "sha256:a1e8bbcc200819c1542a959aac28a702e8e76ab23cc8c0412d7351b753fce94d"
       },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stacked chart or stacked segments are drawn: the top key maps five standalone circular Harvey-ball fill levels (Very high down to Very low) used independently across table cells."
-      }
-    },
-    "technical": {
-      "scorecard-shading-not-the-message": {
-        "answer": "n/a",
-        "evidence": "No shaded rows or cells appear in the scorecard: the header and all seven initiative rows (Dynamic pricing through Store format trial) share the same unshaded background, separated only by thin horizontal hairlines with blue Harvey balls and 'Not assessed' in the last cell."
-      }
+      "date": "2026-12-05",
+      "answers": {
+        "clinical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category labels beside horizontal bars: seven initiative rows from Dynamic pricing to Store format trial display blue five-step Harvey balls and one Not assessed cell across three criteria columns."
+          }
+        },
+        "consulting": {
+          "scorecard-grouped-items": {
+            "answer": "n/a",
+            "evidence": "Not more than ten items: the scorecard contains seven initiative rows from Dynamic pricing down to Store format trial, rated with blue Harvey balls across Value, Ease of delivery and Strategic fit (where the last row reads Not assessed)."
+          }
+        },
+        "editorial": {
+          "scorecard-grouped-items": {
+            "answer": "n/a",
+            "evidence": "Not more than ten items: only seven initiatives appear in a single flat list (Dynamic pricing, Supplier consolidation, Warehouse automation, Route optimisation, Packaging redesign, Shared service centre, Store format trial) divided by thin rules under three rating columns."
+          }
+        },
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category labels beside horizontal bars: the matrix aligns seven initiative names on the left beside three columns of circular blue Harvey balls (Value, Ease of delivery, Strategic fit) and a 'Not assessed' entry, with no bar chart."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stacked chart or stacked segments are drawn: the top key maps five standalone circular Harvey-ball fill levels (Very high down to Very low) used independently across table cells."
+          }
+        },
+        "technical": {
+          "scorecard-shading-not-the-message": {
+            "answer": "n/a",
+            "evidence": "No shaded rows or cells appear in the scorecard: the header and all seven initiative rows (Dynamic pricing through Store format trial) share the same unshaded background, separated only by thin horizontal hairlines with blue Harvey balls and 'Not assessed' in the last cell."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "scorecard-grouped-items",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "scorecard-grouped-items",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "legend-stack-order",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "scorecard-shading-not-the-message",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        }
+      ]
     }
-  }
+  ]
 }
