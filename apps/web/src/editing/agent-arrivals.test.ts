@@ -173,4 +173,49 @@ describe("what an agent just put on the deck", () => {
     if (doom.isRefusal(confirmed)) throw new Error(confirmed.refused)
     expect(agentSlides(first, confirmed, grown.doom.rev)).toEqual(new Set())
   })
+
+  it("reads the revisions of only the layers a new view changed, on a 40-slide deck", () => {
+    const deck = doom.doomFromTree({
+      theme: testTheme,
+      slides: Array.from({ length: 40 }, () => ({
+        children: [
+          { type: "shape" as const, name: "Title" },
+          { type: "frame" as const, name: "Card" },
+        ],
+      })),
+    })
+    const [, sixth] = deck.slides.slice(4)
+    const [, touched] = deck.doom.children.get(sixth!)!
+    const before = landed(deck.doom, { author: agent("start"), phase: "start", writes: [named(touched!, "Started")] })
+    const after = landed(before, { author: agent(), writes: [named(touched!, "Agenda")] })
+    const reads = { count: 0 }
+    const counted = new Map<ReadonlyMap<doom.RevisionKey, doom.Rev>, ReadonlyMap<doom.RevisionKey, doom.Rev>>()
+    const counting = (revs: ReadonlyMap<doom.RevisionKey, doom.Rev>) => {
+      let kept = counted.get(revs)
+      if (kept === undefined) {
+        kept = new (class extends Map<doom.RevisionKey, doom.Rev> {
+          override values() {
+            reads.count += 1
+            return super.values()
+          }
+        })(revs)
+        counted.set(revs, kept)
+      }
+      return kept
+    }
+    const watched = (view: doom.Doom): doom.Doom => ({
+      ...view,
+      revs: new Map([...view.revs].map(([id, revs]) => [id, counting(revs)])),
+    })
+    const [seenBefore, seenAfter] = [watched(before), watched(after)]
+    const readsOf = (read: () => unknown) => {
+      reads.count = 0
+      read()
+      return reads.count
+    }
+
+    expect(arrivalIds(seenBefore, seenAfter, deck.doom.rev)).toEqual({ made: new Set(), changed: new Set([touched]) })
+    expect(readsOf(() => agentArrivals(seenBefore, seenAfter, deck.doom.rev))).toBe(1)
+    expect(readsOf(() => agentSlides(seenBefore, seenAfter, deck.doom.rev))).toBe(1)
+  })
 })

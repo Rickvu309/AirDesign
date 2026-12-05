@@ -36,7 +36,7 @@ export function agentArrivals(
   const written = new Map<doom.NodeId, Arrival>()
   const made = new Set<doom.NodeId>()
   for (const [id, revs] of after.revs) {
-    if (!isLayer(after, id)) continue
+    if (before.revs.get(id) === revs || !isLayer(after, id)) continue
     let latest: ArrivalRun | undefined
     for (const at of revs.values()) {
       const run = fresh.get(at)
@@ -57,7 +57,7 @@ export function agentSlides(before: doom.Doom, after: doom.Doom, caught: doom.Re
   if (fresh.size === 0) return noSlides
   const written = new Set(
     [...after.revs]
-      .filter(([, revs]) => [...revs.values()].some((at) => fresh.has(at)))
+      .filter(([id, revs]) => before.revs.get(id) !== revs && [...revs.values()].some((at) => fresh.has(at)))
       .map(([id]) => (after.nodes.get(id)?.type === "slide" ? id : doom.slideOf(after, id))),
   )
   return new Set(

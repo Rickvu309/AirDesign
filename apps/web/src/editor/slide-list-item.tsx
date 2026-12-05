@@ -49,6 +49,7 @@ export function SlideItem({
 }) {
   const entry = useRef<HTMLButtonElement>(null)
   const [menuOpen, setMenuOpen] = useState(false)
+  const [menuMounted, setMenuMounted] = useState(false)
   const latest = useRef({ onSelect, onChoose, onSkip })
   useLayoutEffect(() => {
     latest.current = { onSelect, onChoose, onSkip }
@@ -73,6 +74,7 @@ export function SlideItem({
   )
   const openMenu = () => {
     onSelect("menu")
+    setMenuMounted(true)
     setMenuOpen(true)
   }
   return (
@@ -113,7 +115,7 @@ export function SlideItem({
         {children}
         {skipped ? <SkippedSlide width={markWidth} /> : null}
       </button>
-      {onChoose === undefined ? null : (
+      {onChoose === undefined || !menuMounted ? null : (
         <SlideMenu
           anchor={entry}
           index={index - 1}
