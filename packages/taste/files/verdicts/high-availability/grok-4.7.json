@@ -1,0 +1,344 @@
+{
+  "block": "high-availability",
+  "definition": "sha256:43e57d30d159d6781857e81e03b261f9af2b4a4404b62c87c26fbca2f8a13303",
+  "checklist": "sha256:15c31bbc29059d8941df321d0613268d4990daa90d6b5b9b2e1e098ab3016655",
+  "judge": {
+    "vendor": "xai",
+    "model": "grok-4.7"
+  },
+  "date": "2026-12-05",
+  "images": {
+    "clinical": "sha256:ae935f2c6f947a93df64ac2d2f011eba2e882f7e3f8c22d98f59d8e034a1b3aa",
+    "consulting": "sha256:e90515e98f0d71fe0ef60e77ad0f95924ac38605f8af1d4cd8eac00c86e15b46",
+    "editorial": "sha256:da3b0e875fb7078d1f3b6f71f5443ddb4d5e91c0e16cde67d0fff2fbff01a8ce",
+    "midnight": "sha256:46c64e11811e647d0a82575dd6e8484a580fb0abdadecdd88761afa809b4e68a",
+    "neutral": "sha256:4f01176df1bb88f8ed75e14ae8fd9bdfdae020487942a70043d744df7f871cbc",
+    "technical": "sha256:a8ccffaf806d73955445b18ddd545e6812512f81a57b20bcf23237e98f99e0b5"
+  },
+  "answers": {
+    "clinical": {
+      "high-availability-one-region": {
+        "answer": "yes",
+        "evidence": "The outer frame is AWS Region eu-west-1 (Ireland), captioned normally both zones serve traffic, and If healthy [HTTPS] enters both eu-west-1a’s EC2 1a and eu-west-1b’s EC2 1b."
+      },
+      "high-availability-mirrored-roles": {
+        "answer": "yes",
+        "evidence": "EC2 1a [Web server] in eu-west-1a pairs with EC2 1b [Web server] in eu-west-1b, and RDS old primary [Database] pairs with RDS new primary [Database] on those same two rows."
+      },
+      "high-availability-shared-group": {
+        "answer": "yes",
+        "evidence": "The dashed Auto Scaling group wraps the eu-west-1a and eu-west-1b web cards, and Checkout ALB stands to their left with a healthy branch into each EC2."
+      },
+      "high-availability-health-and-route": {
+        "answer": "yes",
+        "evidence": "eu-west-1a is marked lost, both elbows say If healthy [HTTPS], and the 0,94,184 outline continues on EC2 1b and RDS new primary."
+      },
+      "high-availability-scoped-path": {
+        "answer": "yes",
+        "evidence": "The drawing stays on Checkout ALB, the two web servers and the two database primaries, and the old-versus-new primary names are the data difference on the surviving row."
+      },
+      "high-availability-key": {
+        "answer": "yes",
+        "evidence": "The bottom row maps the arrow to Link, outline 0,94,184 to Surviving route on Checkout ALB, EC2 1b and RDS new primary, and the dashed swatch to Region, zone or group."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Checkout ALB, EC2 1a, EC2 1b, RDS old primary and RDS new primary are printed on their cards, with role lines Load balancer, Web server and Database."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "EC2 1a reads 50,62,70 on fill 240,244,245 at 9.9:1, and If healthy [HTTPS] reads 33,43,50 on 255,255,255 at 14.4:1."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The title ink 33,43,50 on 255,255,255 measures 14.4:1, and the region caption AWS Region eu-west-1 at 76,98,114 measures 6.4:1."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack with a separate key: Checkout ALB sends If healthy into EC2 1a and the outlined EC2 1b."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Link, Surviving route and Region, zone or group sit in an open row under the Ireland frame, with the page showing between the three swatches."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "The arrow swatch matches the HTTPS elbows by shape, dashed ticks match the eu-west-1a frame, and hollow outline 0,94,184 matches the EC2 1b stroke."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "The legend phrase Link [how]; what or when is 33,43,50 on 255,255,255 at 14.4:1."
+      }
+    },
+    "consulting": {
+      "high-availability-one-region": {
+        "answer": "yes",
+        "evidence": "Under the near-black title, one dashed boundary reads AWS Region eu-west-1 (Ireland) · normally both zones serve traffic, and it holds named zones eu-west-1a and eu-west-1b, each with an If healthy arrow."
+      },
+      "high-availability-mirrored-roles": {
+        "answer": "yes",
+        "evidence": "The web-server role repeats as EC2 1a in the lost zone and EC2 1b in eu-west-1b, and the database role repeats as RDS old primary beside 1a and RDS new primary beside 1b."
+      },
+      "high-availability-shared-group": {
+        "answer": "yes",
+        "evidence": "Auto Scaling group is the dashed box over both zone web cards, while Checkout ALB [Load balancer] is the single node whose two elbows reach EC2 1a and EC2 1b."
+      },
+      "high-availability-health-and-route": {
+        "answer": "yes",
+        "evidence": "The unhealthy zone is named eu-west-1a · lost, the routing condition is If healthy [HTTPS], and outline 34,81,255 stays on the eu-west-1b web card and RDS new primary."
+      },
+      "high-availability-scoped-path": {
+        "answer": "yes",
+        "evidence": "Only the load balancer, the EC2 pair and the RDS pair appear, and the primary’s move is called out by RDS old primary versus RDS new primary on the surviving outline."
+      },
+      "high-availability-key": {
+        "answer": "yes",
+        "evidence": "Outline 34,81,255 is keyed Surviving route, the arrow is keyed Link [how]; what or when, and dashes are keyed Region, zone or group for the Ireland frame, both zones, the scaling group and RDS Multi-AZ."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Each rectangle carries a name: Checkout ALB, EC2 1a, RDS old primary, EC2 1b and RDS new primary."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "EC2 1b reads 37,55,71 on fill 240,240,240 at 10.7:1, and the zone caption eu-west-1a reads 101,101,101 on 255,255,255 at 5.8:1."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Title ink 5,28,44 on 255,255,255 measures 17.4:1, and the Load balancing caption at 101,101,101 measures 5.8:1."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack with a separate key: the notation under the Ireland region is an arrow, a hollow swatch and a dashed swatch."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The three notation items rest on the open page beneath the outer dashes, and nothing draws a container around that row."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Elbows match the arrow swatch, the eu-west-1b dashes match the dashed swatch, and stroke 34,81,255 matches the hollow Surviving route swatch."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "The legend phrase Surviving route is 5,28,44 on 255,255,255 at 17.4:1."
+      }
+    },
+    "editorial": {
+      "high-availability-one-region": {
+        "answer": "yes",
+        "evidence": "On the warm page the outer dashes read AWS Region eu-west-1 (Ireland) · normally both zones serve traffic, enclosing eu-west-1a · lost and eu-west-1b, each fed by If healthy [HTTPS]."
+      },
+      "high-availability-mirrored-roles": {
+        "answer": "yes",
+        "evidence": "A reader can match EC2 1a [Web server] with EC2 1b [Web server] across the two zone captions, and RDS old primary with RDS new primary inside RDS Multi-AZ."
+      },
+      "high-availability-shared-group": {
+        "answer": "yes",
+        "evidence": "Auto Scaling group’s dashed rectangle covers the web card in eu-west-1a and the web card in eu-west-1b, and Checkout ALB is the shared balancer to the left of both."
+      },
+      "high-availability-health-and-route": {
+        "answer": "yes",
+        "evidence": "Zone loss is written eu-west-1a · lost, health is the If healthy label on the elbows, and traffic continues through the rust-outlined EC2 1b and RDS new primary."
+      },
+      "high-availability-scoped-path": {
+        "answer": "yes",
+        "evidence": "Serving stays at Checkout ALB plus the EC2 replicas, and the only data-role split is RDS old primary against RDS new primary on the row that keeps the outline."
+      },
+      "high-availability-key": {
+        "answer": "yes",
+        "evidence": "Outline 167,77,38 keys Surviving route for Checkout ALB, EC2 1b and RDS new primary; the arrow keys the SQL and HTTPS links; dashes key the region, the zones and RDS Multi-AZ."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "The sand and rust cards are named Checkout ALB, EC2 1a, EC2 1b, RDS old primary and RDS new primary."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "EC2 1a reads 48,44,40 on sand 239,232,221 at 11.4:1, and If healthy reads 35,31,28 on 251,248,243 at 15.4:1."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Title ink 35,31,28 on 251,248,243 measures 15.4:1, and RDS Multi-AZ at 107,93,82 measures 6.0:1."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack with a separate key: the sand cards for EC2 1a and RDS old primary sit in the lost zone row."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Under the cream frame the arrow, the rust swatch and the dashed swatch sit on the cream itself, spaced apart as three loose items."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Hollow stroke 167,77,38 matches the surviving cards, the arrow swatch matches the SQL arrowheads, and the dashed swatch matches the Auto Scaling group frame."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "The legend words Region, zone or group are 35,31,28 on 251,248,243 at 15.4:1."
+      }
+    },
+    "midnight": {
+      "high-availability-one-region": {
+        "answer": "yes",
+        "evidence": "A light caption on the navy field names AWS Region eu-west-1 (Ireland) and says normally both zones serve traffic, above zones eu-west-1a and eu-west-1b, each with an If healthy path into its EC2."
+      },
+      "high-availability-mirrored-roles": {
+        "answer": "yes",
+        "evidence": "EC2 1a and EC2 1b are both [Web server] in different zone frames, and RDS old primary and RDS new primary are both [Database] on the matching rows."
+      },
+      "high-availability-shared-group": {
+        "answer": "yes",
+        "evidence": "Auto Scaling group is labelled across the two dark web cards in eu-west-1a and eu-west-1b, and Checkout ALB is the one balancer branching to both."
+      },
+      "high-availability-health-and-route": {
+        "answer": "yes",
+        "evidence": "eu-west-1a · lost names the unhealthy zone, If healthy [HTTPS] is the health condition on the routes, and the 107,155,255 stroke continues through EC2 1b and RDS new primary."
+      },
+      "high-availability-scoped-path": {
+        "answer": "yes",
+        "evidence": "The navy diagram shows the balancer, two web replicas and two database cards, with old primary versus new primary only on the database that the surviving stroke follows."
+      },
+      "high-availability-key": {
+        "answer": "yes",
+        "evidence": "Against page 14,22,38 the hollow swatch 107,155,255 keys Surviving route, the arrow keys Link, and the dashed swatch keys Region, zone or group."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Light titles on the dark cards read Checkout ALB, EC2 1a, EC2 1b, RDS old primary and RDS new primary."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "EC2 1a reads 244,246,250 on fill 26,36,56 at 14.3:1, and the zone line eu-west-1b reads 154,166,186 on 14,22,38 at 7.4:1."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Title ink 244,246,250 on 14,22,38 measures 16.7:1, and Auto Scaling group at 154,166,186 measures 7.4:1."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack with a separate key: five named cards sit in the eu-west-1 frame, with EC2 1b and RDS new primary stroked."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The notation is a single unframed strip low on the field: an arrow, a hollow swatch, then the words Region, zone or group."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Link arrows match the arrow swatch, region dashes match the dashed swatch, and stroke 107,155,255 matches the hollow swatch on RDS new primary."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "The legend word Surviving is 244,246,250 on 14,22,38 at 16.7:1 beside its hollow swatch."
+      }
+    },
+    "neutral": {
+      "high-availability-one-region": {
+        "answer": "yes",
+        "evidence": "The black title sits over one region frame, AWS Region eu-west-1 (Ireland) · normally both zones serve traffic, containing eu-west-1a and eu-west-1b, both reached by If healthy [HTTPS]."
+      },
+      "high-availability-mirrored-roles": {
+        "answer": "yes",
+        "evidence": "Web server is the shared role of EC2 1a and EC2 1b in the two zones, and Database is the shared role of RDS old primary and RDS new primary."
+      },
+      "high-availability-shared-group": {
+        "answer": "yes",
+        "evidence": "A dashed Auto Scaling group contains both zone web servers, and Checkout ALB’s scope is the pair of elbows labelled If healthy [HTTPS]."
+      },
+      "high-availability-health-and-route": {
+        "answer": "yes",
+        "evidence": "The lost zone is eu-west-1a, the health wording is If healthy on both elbows, and outline 47,91,211 marks the continuing path through EC2 1b into RDS new primary."
+      },
+      "high-availability-scoped-path": {
+        "answer": "yes",
+        "evidence": "Nodes stay at the balancer, the web replicas and the database replicas, and the surviving data role is named RDS new primary against RDS old primary."
+      },
+      "high-availability-key": {
+        "answer": "yes",
+        "evidence": "Outline 47,91,211 keys Surviving route on the balancer and the lower pair, the arrow keys every connector including SQL, and dashes key the outer region plus eu-west-1a, eu-west-1b, the scaling group and RDS Multi-AZ."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Bold names on the five cards are Checkout ALB, EC2 1a, RDS old primary, EC2 1b and RDS new primary."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "RDS new primary reads 40,48,64 on fill 242,244,247 at 12.0:1, and eu-west-1a · lost reads 95,100,107 on 255,255,255 at 6.0:1."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Title ink 22,25,29 on 255,255,255 measures 17.6:1, and the Load balancing caption at 95,100,107 measures 6.0:1."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack with a separate key: zone captions eu-west-1a lost and eu-west-1b sit above two web cards."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Surviving route and Region, zone or group follow an arrow along the bottom with white gaps, and no border encloses that trio."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Stroke 47,91,211 on EC2 1b matches the hollow swatch, the SQL arrowheads match the arrow swatch, and the RDS Multi-AZ dashes match the dashed swatch."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "The legend phrase Region, zone or group is 22,25,29 on 255,255,255 at 17.6:1."
+      }
+    },
+    "technical": {
+      "high-availability-one-region": {
+        "answer": "yes",
+        "evidence": "On the mist page one dashed boundary is labelled AWS Region eu-west-1 (Ireland) · normally both zones serve traffic and contains eu-west-1a and eu-west-1b, each accepting an If healthy [HTTPS] arrow."
+      },
+      "high-availability-mirrored-roles": {
+        "answer": "yes",
+        "evidence": "EC2 1a [Web server] lines up with EC2 1b [Web server] in the other zone, and RDS old primary [Database] lines up with RDS new primary [Database]."
+      },
+      "high-availability-shared-group": {
+        "answer": "yes",
+        "evidence": "The Auto Scaling group dashes enclose both EC2 zone boxes, and Checkout ALB is drawn once, left of the region, branching to those two servers."
+      },
+      "high-availability-health-and-route": {
+        "answer": "yes",
+        "evidence": "eu-west-1a · lost identifies the unhealthy zone, If healthy relates the check to each elbow, and stroke 36,79,159 shows service continuing on EC2 1b and RDS new primary."
+      },
+      "high-availability-scoped-path": {
+        "answer": "yes",
+        "evidence": "The mist slide keeps to Checkout ALB, two web replicas and two database cards, calling out old primary versus new primary where the surviving SQL arrow lands."
+      },
+      "high-availability-key": {
+        "answer": "yes",
+        "evidence": "Outline 36,79,159 keys Surviving route, the arrow swatch keys Link [how]; what or when, and the dashed swatch keys Region, zone or group on the 248,250,255 page."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Visible card titles are Checkout ALB, EC2 1a, EC2 1b, RDS old primary and RDS new primary, each inside its own rectangle."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "EC2 1b reads 30,47,79 on fill 238,242,248 at 11.9:1, and If healthy reads 21,30,50 on 248,250,255 at 15.9:1."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Title ink 21,30,50 on 248,250,255 measures 15.9:1, and the RDS Multi-AZ caption at 70,85,110 measures 7.2:1."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack with a separate key: a mist page holds Checkout ALB to the left of two zone rows."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The last row places the arrow, the hollow swatch and the dashed swatch directly on the mist background, separated by mist rather than a frame."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Stroke 36,79,159 on RDS new primary matches the hollow swatch, the zone dashes match the dashed swatch, and the HTTPS elbows match the arrow swatch."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "The legend phrase Link [how]; what or when is 21,30,50 on 248,250,255 at 15.9:1."
+      }
+    }
+  }
+}

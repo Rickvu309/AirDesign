@@ -287,6 +287,9 @@
     "sizing.historyTimeline.minimum.w": 1120,
     "sizing.howItWorks.minimum.across.w": 1200,
     "sizing.howItWorks.minimum.down.w": 624,
+    "sizing.highAvailability.growth": 1.2,
+    "sizing.highAvailability.minimum.h": 680,
+    "sizing.highAvailability.minimum.w": 1248,
     "sizing.hub": 456,
     "sizing.hub.item": 228,
     "sizing.hubAndSpoke.minimum.w": 1104,
@@ -477,6 +480,7 @@
     "sizing.cycle.step.h": 92,
     "sizing.gitGraph.room": 1680,
     "sizing.hybridConnectivity.minimum.w": 1560,
+    "sizing.highAvailability.minimum.w": 1368,
     "sizing.systemContext.rankGap": 78,
     "sizing.useCase.wideActors": 1
   },

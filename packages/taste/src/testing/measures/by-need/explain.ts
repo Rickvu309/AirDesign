@@ -29,6 +29,7 @@ import { framework } from "../framework.js"
 import { funnel } from "../funnel.js"
 import { gitGraph } from "../git-graph.js"
 import { goalTree } from "../goal-tree.js"
+import { highAvailability } from "../high-availability.js"
 import { historyTimeline } from "../history-timeline.js"
 import { howItWorks } from "../how-it-works.js"
 import { hubAndSpoke } from "../hub-and-spoke.js"
@@ -91,6 +92,7 @@ export const explain = {
   funnel,
   "git-graph": gitGraph,
   "goal-tree": goalTree,
+  "high-availability": highAvailability,
   "history-timeline": historyTimeline,
   "how-it-works": howItWorks,
   "hub-and-spoke": hubAndSpoke,

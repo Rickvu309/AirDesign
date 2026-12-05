@@ -1,0 +1,344 @@
+{
+  "block": "high-availability",
+  "definition": "sha256:43e57d30d159d6781857e81e03b261f9af2b4a4404b62c87c26fbca2f8a13303",
+  "checklist": "sha256:15c31bbc29059d8941df321d0613268d4990daa90d6b5b9b2e1e098ab3016655",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-05",
+  "images": {
+    "clinical": "sha256:ae935f2c6f947a93df64ac2d2f011eba2e882f7e3f8c22d98f59d8e034a1b3aa",
+    "consulting": "sha256:e90515e98f0d71fe0ef60e77ad0f95924ac38605f8af1d4cd8eac00c86e15b46",
+    "editorial": "sha256:da3b0e875fb7078d1f3b6f71f5443ddb4d5e91c0e16cde67d0fff2fbff01a8ce",
+    "midnight": "sha256:46c64e11811e647d0a82575dd6e8484a580fb0abdadecdd88761afa809b4e68a",
+    "neutral": "sha256:4f01176df1bb88f8ed75e14ae8fd9bdfdae020487942a70043d744df7f871cbc",
+    "technical": "sha256:a8ccffaf806d73955445b18ddd545e6812512f81a57b20bcf23237e98f99e0b5"
+  },
+  "answers": {
+    "clinical": {
+      "high-availability-one-region": {
+        "answer": "yes",
+        "evidence": "Outer dashed box 'AWS Region eu-west-1 (Ireland) · normally both zones serve traffic' holds zones eu-west-1a and eu-west-1b, and the Checkout ALB has an 'If healthy [HTTPS]' arrow to each zone's EC2."
+      },
+      "high-availability-mirrored-roles": {
+        "answer": "yes",
+        "evidence": "EC2 1a pairs with EC2 1b as web servers, and RDS old primary pairs with RDS new primary as databases, stacked in matching rows across the two zones."
+      },
+      "high-availability-shared-group": {
+        "answer": "yes",
+        "evidence": "A tall dashed 'Auto Scaling group' box crosses both zone boxes around the EC2 cards, and the Checkout ALB sits at region scope on the left with arrows to both zones."
+      },
+      "high-availability-health-and-route": {
+        "answer": "yes",
+        "evidence": "Zone header 'eu-west-1a · lost' marks the failed zone, 'If healthy' labels sit on both ALB arrows, and blue-outlined EC2 1b and RDS new primary show traffic surviving."
+      },
+      "high-availability-scoped-path": {
+        "answer": "yes",
+        "evidence": "Only ALB, EC2 and RDS cards appear; the database difference (old versus new primary) is the only data detail and it explains the surviving route."
+      },
+      "high-availability-key": {
+        "answer": "yes",
+        "evidence": "Key lists the slate arrow, the blue 'Surviving route' outline and the dashed 'Region, zone or group', covering all marks without repeating in-place labels."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Checkout ALB, EC2 1a, EC2 1b, RDS old primary and RDS new primary each show a bold name with a bracketed role."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black bold names on pale grey-blue cards are far above 4.5:1."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black title on white and slate group headers such as 'Load balancing' and 'RDS Multi-AZ' are above 4.5:1."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack with a key: the key describes an arrow, a blue border and a dashed container."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The key row sits below the region box on plain white with no frame of its own."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Entries use distinct shapes with direct text: an arrow glyph, a solid blue-outlined rectangle and a dashed rectangle."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Dark slate key text on white is well above 4.5:1."
+      }
+    },
+    "consulting": {
+      "high-availability-one-region": {
+        "answer": "yes",
+        "evidence": "Grey dashed outline titled 'AWS Region eu-west-1 (Ireland) · normally both zones serve traffic' contains eu-west-1a and eu-west-1b, each fed by an 'If healthy [HTTPS]' line from Checkout ALB."
+      },
+      "high-availability-mirrored-roles": {
+        "answer": "yes",
+        "evidence": "Top and bottom rows mirror each other: EC2 1a over EC2 1b and RDS old primary over RDS new primary, aligned in the same columns."
+      },
+      "high-availability-shared-group": {
+        "answer": "yes",
+        "evidence": "The dashed 'Auto Scaling group' column visibly passes through both zone boxes, while Checkout ALB sits in the region on the left, outside either zone."
+      },
+      "high-availability-health-and-route": {
+        "answer": "yes",
+        "evidence": "'eu-west-1a · lost' names the failed zone, both routes read 'If healthy', and bright-blue outlines on EC2 1b and RDS new primary show the surviving path."
+      },
+      "high-availability-scoped-path": {
+        "answer": "yes",
+        "evidence": "Diagram stays at ALB, EC2 and RDS level; only the old and new primary naming addresses data roles, tied to the surviving route."
+      },
+      "high-availability-key": {
+        "answer": "yes",
+        "evidence": "Three key entries (grey arrow, bright blue 'Surviving route', dashed 'Region, zone or group') cover every line style and border present."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "All five grey cards show a bold name (Checkout ALB, EC2 1a, EC2 1b, RDS old primary, RDS new primary) with a bracketed role."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Black bold text on light grey cards (#f0f0f0-like) is far above 4.5:1."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Black-navy title on white passes, and mid-grey headers such as 'Auto Scaling group' are about 5.7:1."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stacked chart: the key is a row of connector, border and container samples."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Key items run openly across the white page under the region outline, without a box."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Beyond colour, the key shows an arrow, a filled card with blue border and a dashed rectangle, each with direct text."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Black key text on white is highly legible, well above 4.5:1."
+      }
+    },
+    "editorial": {
+      "high-availability-one-region": {
+        "answer": "yes",
+        "evidence": "Brown dashed region box 'AWS Region eu-west-1 (Ireland) · normally both zones serve traffic' encloses eu-west-1a and eu-west-1b, and Checkout ALB routes to both with 'If healthy [HTTPS]'."
+      },
+      "high-availability-mirrored-roles": {
+        "answer": "yes",
+        "evidence": "On cream, EC2 1a and EC2 1b are aligned in a column and RDS old primary and RDS new primary in the next, so each role pairs across zones."
+      },
+      "high-availability-shared-group": {
+        "answer": "yes",
+        "evidence": "The dashed 'Auto Scaling group' frame spans the EC2 cards in both zones, and Checkout ALB is placed at region scope, left of the zones."
+      },
+      "high-availability-health-and-route": {
+        "answer": "yes",
+        "evidence": "Header 'eu-west-1a · lost' flags the failed zone, 'If healthy' labels the ALB routes, and rust-outlined EC2 1b plus RDS new primary carry the surviving traffic."
+      },
+      "high-availability-scoped-path": {
+        "answer": "yes",
+        "evidence": "Only serving cards and one database pair appear, with 'old primary' and 'new primary' as the sole data distinction, relevant to the route that survives."
+      },
+      "high-availability-key": {
+        "answer": "yes",
+        "evidence": "Key shows brown arrow, rust-outlined 'Surviving route' and dashed 'Region, zone or group', explaining every mark used."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Beige cards carry bold names Checkout ALB, EC2 1a, EC2 1b, RDS old primary and RDS new primary plus bracketed roles."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark brown-black bold text on beige cards is well over 4.5:1."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black title on cream passes, and taupe headers like 'RDS Multi-AZ' are about 5:1 or better."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack: key explains an arrow, a rust border and a dashed group outline on a cream slide."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Key sits as an open row on the cream background beneath the region frame, with no enclosure."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Entries use form as well as colour: arrow glyph, rust-outlined rectangle and dashed rectangle with direct text."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Captions 'Surviving route' and 'Region, zone or group' are dark brown-black on the cream slide, about 13:1."
+      }
+    },
+    "midnight": {
+      "high-availability-one-region": {
+        "answer": "yes",
+        "evidence": "Light dashed region outline on navy reads 'AWS Region eu-west-1 (Ireland) · normally both zones serve traffic' and holds eu-west-1a and eu-west-1b, both fed by 'If healthy [HTTPS]' routes."
+      },
+      "high-availability-mirrored-roles": {
+        "answer": "yes",
+        "evidence": "Dark cards for EC2 1a over EC2 1b and RDS old primary over RDS new primary align in rows, so same-role replicas are easy to pair."
+      },
+      "high-availability-shared-group": {
+        "answer": "yes",
+        "evidence": "The dashed 'Auto Scaling group' column runs through both zones around the EC2 cards, and Checkout ALB stands at region level on the left."
+      },
+      "high-availability-health-and-route": {
+        "answer": "yes",
+        "evidence": "'eu-west-1a · lost' marks the failed zone, 'If healthy' labels both ALB lines, and bright-blue borders on EC2 1b and RDS new primary show the surviving route."
+      },
+      "high-availability-scoped-path": {
+        "answer": "yes",
+        "evidence": "Just ALB, two EC2 and two RDS cards, with old/new primary as the only data detail, keep it at serving tier level."
+      },
+      "high-availability-key": {
+        "answer": "yes",
+        "evidence": "Key has a light arrow, bright-blue 'Surviving route' box and dashed 'Region, zone or group' box, matching every mark."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "White bold names on dark navy cards: Checkout ALB, EC2 1a, EC2 1b, RDS old primary, RDS new primary, each with a role in brackets."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "White text on dark navy cards is roughly 14:1."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White title on near-black navy and grey-blue headers such as 'Load balancing' (about 6:1) pass AA."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack: the key is a row of arrow, border and dashed-container samples on the dark slide."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The key sits directly on the navy background below the region box, unframed."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Entries pair colour with shape: arrow glyph, solid bright-blue square and dashed square, each followed by direct text."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Near-white key text on navy is high contrast."
+      }
+    },
+    "neutral": {
+      "high-availability-one-region": {
+        "answer": "yes",
+        "evidence": "Grey dashed region 'AWS Region eu-west-1 (Ireland) · normally both zones serve traffic' contains eu-west-1a and eu-west-1b, with Checkout ALB sending 'If healthy [HTTPS]' to each."
+      },
+      "high-availability-mirrored-roles": {
+        "answer": "yes",
+        "evidence": "Light cards are stacked so EC2 1a sits above EC2 1b and RDS old primary above RDS new primary, making replica pairs obvious."
+      },
+      "high-availability-shared-group": {
+        "answer": "yes",
+        "evidence": "The dashed 'Auto Scaling group' box crosses the zone boundaries around both EC2 cards, and the ALB is placed in the region outside any zone."
+      },
+      "high-availability-health-and-route": {
+        "answer": "yes",
+        "evidence": "Zone header 'eu-west-1a · lost' names the failure, both routes carry 'If healthy', and blue outlines on EC2 1b and RDS new primary show the surviving path."
+      },
+      "high-availability-scoped-path": {
+        "answer": "yes",
+        "evidence": "Only ALB, EC2 and RDS appear; 'old primary' and 'new primary' are the single data-role callout, linked to the surviving route."
+      },
+      "high-availability-key": {
+        "answer": "yes",
+        "evidence": "Key shows grey arrow, blue-outlined 'Surviving route' and dashed 'Region, zone or group', covering all line styles and borders."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Five pale cards show bold names Checkout ALB, EC2 1a, EC2 1b, RDS old primary and RDS new primary with bracketed roles."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black bold text on very light lavender-grey cards is far above 4.5:1."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Black title on white and grey headers such as 'Auto Scaling group' (about 5.7:1) pass AA."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stacked chart; the key is a plain row of line and border samples."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The key row floats on white beneath the region box with no surrounding panel."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Shape and text distinguish entries: arrow, blue-outlined rectangle and dashed rectangle, each with direct labels."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "The three key captions at the bottom are black regular type on the white slide, over 15:1."
+      }
+    },
+    "technical": {
+      "high-availability-one-region": {
+        "answer": "yes",
+        "evidence": "Dashed region 'AWS Region eu-west-1 (Ireland) · normally both zones serve traffic' on the near-white slide holds eu-west-1a and eu-west-1b, each reached by an 'If healthy [HTTPS]' route from Checkout ALB."
+      },
+      "high-availability-mirrored-roles": {
+        "answer": "yes",
+        "evidence": "EC2 1a and EC2 1b share a column, and RDS old primary and RDS new primary share another, so each role pairs with its replica in the other zone."
+      },
+      "high-availability-shared-group": {
+        "answer": "yes",
+        "evidence": "The dashed 'Auto Scaling group' frame spans both zone boxes over the EC2 cards; Checkout ALB sits at region scope to the left of the zones."
+      },
+      "high-availability-health-and-route": {
+        "answer": "yes",
+        "evidence": "'eu-west-1a · lost' identifies the unhealthy zone, 'If healthy' sits on both ALB arrows, and navy-blue outlined EC2 1b and RDS new primary carry the surviving route."
+      },
+      "high-availability-scoped-path": {
+        "answer": "yes",
+        "evidence": "The figure stays at ALB, EC2 and RDS level, with only old/new primary naming the data change that affects the route."
+      },
+      "high-availability-key": {
+        "answer": "yes",
+        "evidence": "Key has navy arrow, blue-outlined 'Surviving route' and dashed 'Region, zone or group', covering every style in the figure."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Every pale blue-grey card shows a bold name (Checkout ALB, EC2 1a, EC2 1b, RDS old primary, RDS new primary) with bracketed role."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy-black text on pale blue-grey cards is far above 4.5:1."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Navy-black title on near-white and slate-blue headers such as 'Load balancing' (about 7:1) pass AA."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack with a separate key: nothing is stacked, and the three entries only show a navy arrow, a blue-outlined card and a dashed container."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The key runs as an open row on the near-white page beneath the region box, unframed."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Marks are told apart by form as well as colour: an arrow glyph, a blue-outlined rectangle and a dashed rectangle, each with direct text."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy key text on near-white is high contrast."
+      }
+    }
+  }
+}
