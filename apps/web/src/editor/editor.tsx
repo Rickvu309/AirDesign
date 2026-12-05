@@ -190,6 +190,7 @@ function Editing({
     aira.pickSlide(id)
   }
   useSlideStepKeys({ slides, current: slide, paused: grid || selection.ids.length > 0, onCurrent: chooseTarget })
+  const startPresent = useLatestCallback(present.start)
   const onAiraSlide = useLatestCallback((next: doom.NodeId) => {
     choose(next)
     if (grid) closeGrid()
@@ -238,7 +239,7 @@ function Editing({
       ) : (
         <PanelToggle open={open} working={airaWorking} onOpen={openPanel} />
       )}
-      <PresentSplit ref={presentButton} deck={id} start={present.start} at={strip.current} />
+      <PresentSplit ref={presentButton} deck={id} start={startPresent} at={strip.current} />
       <ExportControl flow={exporting} deck={id} live={shareLive} start={start} onMakeTemplate={mode.fromShare} />
     </span>
   )

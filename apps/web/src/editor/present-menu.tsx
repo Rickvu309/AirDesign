@@ -1,4 +1,4 @@
-import type { Ref } from "react"
+import { memo, type Ref } from "react"
 import { CopyIconSwap } from "@/components/ui/copy-icon-swap"
 import { DropdownMenu, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 import { EditorIcon } from "@/components/ui/editor-icons"
@@ -32,7 +32,7 @@ export function PresentLinkItems({
   )
 }
 
-export function PresentSplit({
+export const PresentSplit = memo(function PresentSplit({
   deck,
   at,
   start,
@@ -75,4 +75,4 @@ export function PresentSplit({
       </DropdownMenu>
     </span>
   )
-}
+})
