@@ -14,7 +14,6 @@ import { decisionTree } from "../decision-tree.js"
 import { dependencyMap } from "../dependency-map.js"
 import { driverEquation } from "../driver-equation.js"
 import { dynamicView } from "../dynamic-view.js"
-import { edgeNetwork } from "../edge-network.js"
 import { entityRelationship } from "../entity-relationship.js"
 import { fishbone } from "../fishbone.js"
 import { fiveForces } from "../five-forces.js"
@@ -66,7 +65,6 @@ export const explain = {
   "dependency-map": dependencyMap,
   "driver-equation": driverEquation,
   "dynamic-view": dynamicView,
-  "edge-network": edgeNetwork,
   "entity-relationship": entityRelationship,
   fishbone,
   "five-forces": fiveForces,

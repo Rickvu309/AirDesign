@@ -21,7 +21,7 @@ function diagramDeck(theme: string) {
 const paintOf = (paints: readonly doom.Paint[] | undefined) =>
   (paints ?? []).map((paint) => (paint.kind === "solid" ? JSON.stringify(paint.color) : paint.kind)).join(" ")
 
-export function looksOf(end: doom.Doom): readonly Look[] {
+function looksOf(end: doom.Doom): readonly Look[] {
   return [...end.nodes.values()].flatMap((node) => {
     if (!doom.onDeck(end.nodes, node.id) || node.type === "deck" || node.type === "slide") return []
     const geometry = doom.propOf(node, "geometry")
