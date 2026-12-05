@@ -5,7 +5,7 @@ export const statement = defineBlock({
   name: "statement",
   need: "state",
   purpose: "Feature one message.",
-  guidance: "Leave the lead or support empty to drop it.",
+  guidance: 'Set `kicker: ""` or `support: ""` to omit that line.',
   layout: "sequence",
   minimum: { w: "{sizing.statement.minimum.w}" },
   props: {

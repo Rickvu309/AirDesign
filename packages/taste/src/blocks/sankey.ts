@@ -116,7 +116,7 @@ export const sankey = defineBlock({
   need: "prove",
   purpose: "Trace a conserved quantity through stages from source to destination.",
   guidance:
-    "Name two to four stages in process order. List nodes in top-to-bottom order within each stage, and use one unit for every amount. Balance each transfer, name losses as separate destinations, and use three stages at most in 4:3.",
+    "Name two to four stages in process order. List one to six nodes in top-to-bottom order within each stage and link only to the next stage. Reorder nodes or split the exhibit if ribbons cross. Use one unit for every amount. Balance each transfer, name losses as separate destinations, and use three stages at most in 4:3.",
   layout: "graph",
   minimum: ({ stages, nodes }) => ({
     w: stages.length === rules.stages ? "{sizing.sankey.minimum.wide.w}" : "{sizing.sankey.minimum.w}",

@@ -74,12 +74,29 @@ export function guides(root = filesDir()): readonly Guide[] {
     .map((name) => readFolder(root, name))
 }
 
+function pieceGuide(name: string) {
+  const kit = guides().find((each) => each.name === "kit")
+  const line = kit?.markdown.split("\n").find((each) => each.startsWith(`- \`kit/${name}\` (`))
+  if (line === undefined) return undefined
+  const said = line.slice(2)
+  return {
+    description: said.slice(said.indexOf(")") + 2),
+    markdown: [
+      `# ${name}`,
+      "",
+      said,
+      "",
+      `Copy it as editable layers with \`copy({ from: "kit/${name}", parent: slide })\`, adding \`box: { x, y }\` to place it; it returns the new id in a list. Read \`kit\` for the other pieces.`,
+    ].join("\n"),
+  }
+}
+
 export function guide(name: string): Guide | undefined {
   if (!name.startsWith("kit/")) return guides().find((candidate) => candidate.name === name)
   const page = name.slice("kit/".length)
   const detail = page.startsWith("jobs/")
     ? jobGuide(page.slice("jobs/".length))
-    : (needGuide(page) ?? blockGuide(page) ?? familyGuide(page))
+    : (needGuide(page) ?? blockGuide(page) ?? familyGuide(page) ?? pieceGuide(page))
   if (detail === undefined) return undefined
   const { description, markdown } = detail
   const text = `---\nname: ${page.slice(page.lastIndexOf("/") + 1)}\ndescription: ${JSON.stringify(description)}\n---\n\n${markdown}\n`

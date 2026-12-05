@@ -213,7 +213,7 @@ describe("airdesign_read_skill and airdesign_get_style", () => {
       name: "editorial",
       text: styleText("editorial")!.markdown,
       parameters: styleText("editorial")!.parameters,
-      note: "Style editorial. Set its parameters before applying it to a deck.",
+      note: "Style editorial. A variant goes in variables({ style, variant }).",
     })
   })
 

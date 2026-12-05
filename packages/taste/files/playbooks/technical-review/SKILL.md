@@ -11,15 +11,17 @@ Work freely. At each pause point, stop and confirm every item. Fix what fails be
 
 ## Pieces that fit this job
 
-Options, chosen by what the slide must explain. Copy them from `kit`; each recipe is a script you run.
+Options, chosen by what the slide must explain. Read a block's guide with `kit/<block>` and place it with `insert({ kind: "block", ... })`; copy a `kit/<piece>` with `copy`. `kit/jobs/<job>` lists every other block for a job.
 
-- A system's parts and how they connect: the `architecture` block from the kit skill.
-- Steps in order, a request path, a pipeline: the `process-flow` block from the kit skill.
-- Options against criteria: the `table` block, the chosen row as its `focus`, or the `comparison` block from the kit skill for two or three.
-- A canary, rollout or experiment: the `line` block from the kit skill, the changed group in the accent against the unchanged baseline in gray, the change marked.
-- A measurement over versions or time: the `line` or `column` block from the kit skill. Ranked costs or latencies: the `bar` block from the kit skill.
-- Use the `how-it-works` block when numbered steps tie a diagram to its explanation.
-- Milestones: the `timeline` block from the kit skill. Set the exhibit’s `source` to the dataset or benchmark report when the block accepts it.
+- The system at its boundary, its users and the outside systems it talks to: `system-context`.
+- A system's running parts and the calls between them: `architecture`, one link per caller and receiver, each part with its service's own `icon` from `icons({ query, pack })` (AWS, GCP, Azure, Kubernetes, tech), and `zones` for a cloud, VPC, subnet or cluster. For a drawing the block cannot hold, copy `kit/cloud-zone` and `kit/service-card`.
+- Messages and replies in one scenario, in time order: `sequence-diagram`. Records and how they relate: `entity-relationship`.
+- Steps in order: `process-flow`, `flowchart` when steps branch on decisions, `pipeline` for data through each handoff, `swimlane-flow` for who does each step, `how-it-works` when numbered steps tie a diagram to its explanation.
+- Options against criteria: `options-table`, the chosen option named, `comparison` for two or three in words, `weighted-scoring` when the weights are agreed, `table` for exact values.
+- A canary, rollout or experiment: `line`, the changed group in the accent against the unchanged baseline in gray, the change marked, or `test-result` for two arms with the effect and its interval.
+- A measurement over versions or time: `line` or `column`. Ranked costs or latencies: `bar`. The spread of latencies: `box-plot`.
+- The interface itself: `api-example` for a request and its response, `code-block` for an excerpt that shows the mechanism, `terminal-output` for a command and what to check.
+- The plan: `milestones` for key dates on one track, `roadmap` for deliveries by period, `critical-path` when tasks wait on each other. Set the exhibit's `source` to the dataset or benchmark report when the block accepts it.
 
 ## Pause 1: Setup
 
@@ -50,6 +52,6 @@ Options, chosen by what the slide must explain. Copy them from `kit`; each recip
 
 - [ ] Diagrams run left to right or top to bottom, the path under discussion in the accent and the rest in neutral.
 - [ ] Every arrow is attached to its boxes, and every box name matches the words in the body.
-- [ ] A canary or experiment result is a `line` block with the change marked, never a table of the same numbers.
+- [ ] A canary or experiment result is a `line` block with the change marked, or `test-result` for two arms with the effect and its interval, never a table of the same numbers.
 - [ ] Tables carry horizontal rules only, numbers right-aligned.
 - [ ] Every measurement names its setup and its source.

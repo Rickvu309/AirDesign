@@ -95,7 +95,7 @@ export const criticalPath = defineBlock({
   need: "plan",
   purpose: "Show which tasks determine when a scheduled milestone can be reached.",
   guidance:
-    "State what determines the finish in the heading. Give each task an ID, a short action name, a duration in days, and a comma-separated list of predecessor IDs in after. Set after to an empty string for a task that can start immediately. All durations use one calendar and the model assumes finish-to-start links with no lag. Name the finish milestone. Set near to a float threshold in days to mark near-critical links. Use a dependency map while durations or prerequisites are unknown.",
+    "State what determines the finish in the heading. Give each task an ID, a short action name, a duration in days, and a comma-separated list of predecessor IDs in after. Set after to an empty string for a task that can start immediately. Check each predecessor ID and resolve cycles. Use up to six dependency ranks and three tasks per rank. Six ranks need a wide slide. All durations use one calendar and the model assumes finish-to-start links with no lag. Name the finish milestone. Set near to a float threshold in days to mark near-critical links. Use a dependency map while durations or prerequisites are unknown.",
   layout: "graph",
   minimum: ({ tasks }) => {
     const { ranks } = schedule(tasks)

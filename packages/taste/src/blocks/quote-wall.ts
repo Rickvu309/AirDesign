@@ -93,33 +93,36 @@ export const quoteWall = defineBlock({
   minimum: { w: "{sizing.quoteWall.minimum.w}" },
   props: {
     title: text("Drivers lose their time at the gate, not under the cranes", titleMeaning),
-    quotes: records(
-      {
-        words: filled("The queue at the gate decides my whole day."),
-        person: text(""),
-        role: text(""),
-        picture: picture(),
-      },
-      [
+    quotes: {
+      ...records(
         {
-          words: "I can be off the ship in ten minutes, then sit an hour at the gate waiting for papers.",
-          role: "Truck driver for 11 years",
+          words: filled("The queue at the gate decides my whole day."),
+          person: text(""),
+          role: text(""),
+          picture: picture(),
         },
-        {
-          words: "If I miss my gate window, I lose the second load of the day.",
-          role: "Owner-driver, regional haulier",
-        },
-        {
-          words: "Nobody tells us a box is held by customs. We find out at the barrier.",
-          role: "Truck driver, shipping line contract",
-        },
-        {
-          words: "We plan three trips a day per truck and make two, because of the time at the gate.",
-          role: "Dispatcher, haulage firm",
-        },
-      ],
-      { min: 1, max: quoteWallRules.listed },
-    ),
+        [
+          {
+            words: "I can be off the ship in ten minutes, then sit an hour at the gate waiting for papers.",
+            role: "Truck driver for 11 years",
+          },
+          {
+            words: "If I miss my gate window, I lose the second load of the day.",
+            role: "Owner-driver, regional haulier",
+          },
+          {
+            words: "Nobody tells us a box is held by customs. We find out at the barrier.",
+            role: "Truck driver, shipping line contract",
+          },
+          {
+            words: "We plan three trips a day per truck and make two, because of the time at the gate.",
+            role: "Dispatcher, haulage firm",
+          },
+        ],
+        { min: 1, max: quoteWallRules.listed },
+      ),
+      type: `${String(quoteWallRules.fewest)} to ${String(quoteWallRules.most)} quote records. Put up to ${String(quoteWallRules.mostWords)} words in the words field and attribute each quote with person or role. Give a picture and a named person for every quote, or omit all pictures`,
+    },
     source: text("Interviews with 24 truck drivers, dispatchers and gate staff"),
   },
   variants: [],

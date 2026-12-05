@@ -5,22 +5,24 @@ description: "Read when getting a decision from executives is the deck's main jo
 
 # Decision deck
 
-The reader is a decider with little time, and the deck exists to get one yes. Assume the meeting collapses: they arrive late, the slot is cut, they read only the first slide and the titles. The deck still wins on those alone.
+The reader is a decider with little time, and the deck exists to get a yes on each decision it asks for. Assume the meeting collapses: they arrive late, the slot is cut, they read only the first slide and the titles. The deck still wins on those alone.
 
 Work freely. At each pause point, stop and confirm every item. Fix what fails before you go on.
 
 ## Pieces that fit this job
 
-Options, chosen by what the slide must prove. Copy them from `kit`; each recipe is a script you run.
+Options, chosen by what the slide must prove. Read a block's guide with `kit/<block>` and place it with `insert({ kind: "block", ... })`; copy a `kit/<piece>` with `copy`. `kit/jobs/<job>` lists every other block for a job.
 
-- The answer up front: the `statement` block from the kit skill, or a slide title over the evidence.
-- The thesis as a product of its drivers, each with its state and its implication: the `driver-equation` block from the kit skill.
-- A recommendation that holds only under conditions: the `two-by-two` block from the kit skill, quadrants named by the action each implies.
-- Options side by side: the `comparison` block from the kit skill for two or three, the `table` block with the recommended row as its `focus` for more attributes.
-- Money from a start to an end: the `waterfall` block from the kit skill. Ranked items: the `bar` block from the kit skill. Periods: the `column` or `stacked-column` block from the kit skill.
-- Proof that an action caused a result: the `line` block from the kit skill, the treated group in the accent against a matched control in gray, the start marked.
-- The open questions behind the recommendation, each with its hypothesis, the analysis that tests it and its owner: the `plan-table` block with the columns Question, Hypothesis, Analysis, Source and Owner.
-- Headline figures: the `kpi` block from the kit skill. Use `callout-box` for a takeaway beside an exhibit. Credit the dataset in the exhibit’s `source` property when available.
+- The answer up front: `recommendation` for one answer with its reasons, `decisions-needed` when the meeting makes several calls, each with its options and date, or `statement` for one line over the evidence.
+- The thesis as a product of its drivers, each with its state and its implication: `driver-equation`.
+- A recommendation that holds only under conditions: `two-by-two`, quadrants named by the action each implies, or `decision-tree` when the choice follows a path of conditions.
+- Options side by side: `comparison` for two or three in words, `options-table` for a shortlist on the same criteria with doing nothing as one option, `weighted-scoring` when the weights are agreed, `table` with the recommended row as its `focus` for exact values.
+- Money: `waterfall` from a start to an end, `cost-benefit` for cost, return and net, `financial-table` for exact amounts by period. Ranked items: `bar`. Periods: `column` or `stacked-column`.
+- How sure the answer is: `sensitivity-table` for one result across two assumptions, `tornado` for the inputs that move it most, `scenario-comparison` for whole sets of assumptions.
+- Proof that an action caused a result: `line`, the treated group in the accent against a matched control in gray, the start marked, or `test-result` for two arms with the effect and its interval.
+- What the answer rests on: `plan-table` with the columns Question, Hypothesis, Analysis, Source and Owner for open questions, `assumptions` for what must hold, `risk-register` for each risk with its owner and response.
+- Headline figures: `kpi`, or `stat-strip` for several of equal weight. `callout-box` holds a takeaway beside an exhibit. Credit the dataset in the exhibit's `source` property when available.
+- The close: `the-ask` for money, a decision or an action, or `next-steps` with owners and dates.
 
 ## Pause 1: Setup
 

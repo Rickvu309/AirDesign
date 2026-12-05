@@ -79,6 +79,6 @@ export function getStyleTool(raw: unknown): Answer {
     return refused("field", { field: "name", available, note })
   }
   const note =
-    text.parameters.length === 0 ? `Style ${name}.` : `Style ${name}. Set its parameters before applying it to a deck.`
+    text.parameters.length === 0 ? `Style ${name}.` : `Style ${name}. A variant goes in variables({ style, variant }).`
   return answered(note, { ok: true, name, text: text.markdown, parameters: text.parameters })
 }

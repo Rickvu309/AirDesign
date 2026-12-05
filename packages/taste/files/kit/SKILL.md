@@ -7,13 +7,13 @@ description: "Find editable slide blocks by job, with filled examples, cover and
 
 ## Choose by slide job
 
-Read `airdesign_read_skill({ name: "kit/jobs/<job>" })` for two layouts and a filled example for each. Pick the one that fits your evidence and label lengths.
+Read `airdesign_read_skill({ name: "kit/jobs/<job>" })` for every block that does the job, grouped by the evidence each shows, and two filled examples. Pick the block that fits your evidence and label lengths.
 
 {{jobs}}
 
 ## Browse all blocks
 
-Read `airdesign_read_skill({ name: "kit/<need>" })` to browse a need. Follow family links for related blocks. Read `airdesign_read_skill({ name: "kit/<block>" })` for a block's properties. In `airdesign_execute`, place it with `insert({ kind: "block", block, parent, box?, ...props })`. Use the returned layer id in `update({ target, props })` to change its data, or in `get({ target }).origin` to read its saved properties. Text props accept Markdown. Structural edits inside the block detach it.
+Read `airdesign_read_skill({ name: "kit/<need>" })` to browse a need. Follow family links for related blocks. Read `airdesign_read_skill({ name: "kit/<block>" })` for a block's properties. In `airdesign_execute`, place it with `insert({ kind: "block", block, parent, box?, ...props })`. Use the returned layer id in `update({ target, props })` to change its data, or in `get({ target }).origin` to read its saved properties. A `box` you give a block or a piece holds numbers for `x` and `y`, and `w` and `h` when you set its size. Text props accept Markdown. Structural edits inside the block detach it.
 
 A legend pairs sample marks with labels when a block needs a separate key. A swatch is the small square of colour that keys a series.
 
@@ -21,17 +21,17 @@ For an exhibit that accepts `source`, set it to the dataset, publication or anal
 
 {{needs}}
 
-## Slide templates
+## Kit pieces
 
-Use `copy({ from: "kit/<template>", parent, box? })` to place editable layers. The size is in pixels for the neutral theme on a 1920 by 1080 slide. Read the box again with `get` after changing the words.
+Pieces are editable layers, not deck templates: `const [piece] = copy({ from: "kit/<piece>", parent: slide })`, with `box: { x, y }` to place it. For a published deck template, read `execute`. The size is in pixels for the neutral theme on a 1920 by 1080 slide. Read the box again with `get` after changing the words.
 
 - `kit/cover` (1440 by 368). `Title`, `Audience` and `Date` open the deck. Place it at `layout.margin.side` and `layout.region.body.y`.
 - `kit/logo-cover` (1440 by 600). `Logo`, `Title`, `Audience` and `Date` open a deck for one client. Place it at `layout.margin.side` and `layout.region.title.y`.
 - `kit/co-brand-header` (640 by 96). `Logo 1`, `Divider` and `Logo 2`, yours first, above the title.
 - `kit/partner-wall` (1680 by 576). `Logo 1` to `Logo 12` in frames `Cell 1` to `Cell 12`, four to a row; remove the cells you do not fill. Place it at `layout.region.body.y`.
 - `kit/logo-strip` (1680 by 80). `Logo 1` to `Logo 6` along a slide's foot, a `gap.section` above `layout.region.source.y`.
-- `kit/cloud-zone` (296 by 248). A dashed `Zone` around one card that fits what it holds, with `Zone icon` and `Zone name` at its top left, for an AWS Cloud, Region, VPC, subnet or Cluster. Copy cards or smaller zones into its `Contents` with `parent`: they sit in a row, centred; give `Contents` `layout: "column"` to stack them. `get({ target }).nodes` lists `Zone`, `Heading`, `Zone icon`, `Zone name`, `Contents` in that order. When the drawing is done, read the outer zones' boxes with `get` and `move` them together so the free body splits evenly on every side.
-- `kit/service-card` (248 by 152). `Icon`, `Title` and `Spec` on a `Service` card, listed in that order by `get({ target }).nodes`. Join cards with connectors from `side: "right"` to `side: "left"`, with `arrow: true` and `text` naming the protocol.
+- `kit/cloud-zone` (296 by 248). A dashed `Zone` around one card that fits what it holds, with `Zone icon` and `Zone name` at its top left, for an AWS Cloud, Region, VPC, subnet or Cluster. Copy cards or smaller zones into its `Contents` with `parent`: they sit in a row, centred; `update({ target: contents, layout: "column" })` stacks them. `get({ target }).nodes` lists `Zone`, `Heading`, `Zone icon`, `Zone name`, `Contents` in that order. When the drawing is done, read the outer zones' boxes with `get` and `move` them together so the free body splits evenly on every side.
+- `kit/service-card` (248 by 152). `Icon`, `Title` and `Spec` on a `Service` card, listed in that order by `get({ target }).nodes`. Set them with `update`: the icon by its exact name from `icons({ query, pack })`, such as `aws/lambda`, the title and spec by `text`. Join cards with connectors from `side: "right"` to `side: "left"`, with `arrow: true` and `text` naming the protocol.
 
 ## Logos
 
