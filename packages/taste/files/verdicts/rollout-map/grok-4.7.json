@@ -1,0 +1,28 @@
+{
+  "block": "rollout-map",
+  "definition": "sha256:0a786f5bb5dbcb881a5b17f0b049c9a51eb394d28d98314ef9d53944aa506ee7",
+  "checklist": "sha256:9bd99f703df32be445bf379748d6e4cf0aea7731f612f50ee208d88eb9f06916",
+  "judge": {
+    "vendor": "xai",
+    "model": "grok-4.7"
+  },
+  "date": "2026-12-05",
+  "images": {
+    "midnight": "sha256:decf2a7d47ef71f94936716c8599fd8f7db63268cf43a33fa8fdfc74e38601e5"
+  },
+  "answers": {
+    "midnight": {
+      "rollout-map-hierarchy": {
+        "answer": "yes",
+        "evidence": "Shetland remains a separate speck north of Scotland, the unfilled dashed Northern Ireland polygon is still an outline, and the twelve region callouts sit in the margin so the filled Great Britain mass stays the dominant shape."
+      }
+    }
+  },
+  "decisions": {
+    "rollout-map-hierarchy": {
+      "decidedBy": "majority",
+      "judges": ["claude-opus-5-5", "gpt-6.2-sol", "grok-4.7"],
+      "reason": "third judge on a split"
+    }
+  }
+}

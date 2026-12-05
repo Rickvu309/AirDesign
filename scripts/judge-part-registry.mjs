@@ -25,6 +25,7 @@ import { quoteSpecimens } from "./judge-quote-specimens.mjs"
 import { tierSpecimens } from "./judge-tier-specimens.mjs"
 import { kickerSpecimens } from "./judge-kicker-specimens.mjs"
 import { heatCellSpecimens } from "./judge-heat-cell-specimens.mjs"
+import { mapPinSpecimens } from "./judge-map-pin-specimens.mjs"
 import { setSpecimens } from "./judge-set-specimens.mjs"
 import { operatorSpecimens } from "./judge-operator-specimens.mjs"
 import { trackSpecimens } from "./judge-track-specimens.mjs"
@@ -75,6 +76,7 @@ export const specimenRegistry = {
   track: trackSpecimens,
   callout: calloutSpecimens,
   "heat-cell": heatCellSpecimens,
+  "map-pin": mapPinSpecimens,
   operator: operatorSpecimens,
   quote: quoteSpecimens,
   "code-mark": codeMarkSpecimens,

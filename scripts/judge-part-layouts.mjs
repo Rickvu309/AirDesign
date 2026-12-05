@@ -90,6 +90,7 @@ const layouts = new Map([
       ],
     },
   ],
+  ["map-pin", { ...byColumn, ...equalColumns }],
   ["milestone", { ...byColumn, ...equalColumns }],
   ["node", { sampleSizes: ["detail", "small", "regular"] }],
   ["note", { ...wideRegular, widths: [320, 416, 620], sampleSizes: ["small", "regular", "regular"] }],
