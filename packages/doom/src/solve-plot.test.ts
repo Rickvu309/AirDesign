@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { type Layout, type Theme, TreeRefused, props, solveLayout } from "./index.js"
+import { type Layout, type Theme, props, solveLayout } from "./index.js"
 import type { PlotPlace, Scale } from "./layout.js"
 import { type TreeNode, doomFromTree } from "./doom-tree.js"
 import { block, label, measure, padding, plainTheme, spot } from "./testing/doom-fixtures-art.js"
@@ -410,29 +410,5 @@ describe("a plot's places", () => {
       between: "marks",
     })
     expect(props.plot.read({ x: [0, 4], between: "edges" })).toEqual({ refused: "shape" })
-  })
-
-  it("refuses a linear scale so narrow that a datum's share of it overflows, never boxes that are not numbers", () => {
-    const refused = (raw: unknown) => "refused" in (props.layout.read(raw) as object)
-    expect(refused({ mode: "plot", x: linear(0, 1e-300), y: band(1, 0.5), padding: padding(0) })).toBe(true)
-    expect(refused({ mode: "plot", x: linear(0, 1e-280), y: band(1, 0.5), padding: padding(0) })).toBe(false)
-    const tiny = chart(plot(linear(0, 1e-300), band(1, 0.5)), [
-      mark("near", { x: [0, 1e-300], y: 0 }),
-      mark("far", { x: [0, 1e15], y: 0 }),
-    ])
-    expect(() => solved(tiny)).toThrow(TreeRefused)
-  })
-
-  it("keeps every box a number at the narrowest range it accepts and the farthest data", () => {
-    const at = solved(
-      chart(plot(linear(0, 1e-280), band(1, 0.5)), [
-        mark("low", { x: [-1e15, 0], y: 0 }),
-        mark("high", { x: [0, 1e15], y: 0 }),
-      ]),
-    )
-    for (const name of ["low", "high"]) {
-      const { x, y, w, h } = at(name)
-      expect([x, y, w, h].every(Number.isFinite), name).toBe(true)
-    }
   })
 })

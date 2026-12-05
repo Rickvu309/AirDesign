@@ -6,7 +6,7 @@ import { type NodeType, type PropName, holds, props } from "./props.js"
 import { readWriteIn } from "./read-write.js"
 import { type Refusal, isRefusal, refuse } from "./refusal.js"
 import type { Landed, Node, Run, Doom, Write } from "./doom.js"
-import { carryDeck, deckNode, onDeck, parentOf, propOf, siblingOrder, slideOf, upFrom } from "./doom-walk.js"
+import { deckNode, onDeck, parentOf, propOf, siblingOrder, slideOf, upFrom } from "./doom-walk.js"
 import { parentLanding } from "./parent-landing.js"
 import type { End } from "./geometry.js"
 import { freedInFold } from "./lost-ends.js"
@@ -44,10 +44,8 @@ function staysDeleted(doom: Doom, writes: readonly Write[]): Set<NodeId> {
 
 function open(doom: Doom, layered = false): Working {
   const copy = layered ? layeredOver : <K, V>(map: ReadonlyMap<K, V>) => new Map(map)
-  const nodes = copy(doom.nodes)
-  carryDeck(doom, nodes)
   return {
-    nodes,
+    nodes: copy(doom.nodes),
     revs: copy(doom.revs as Map<NodeId, Map<RevisionKey, Rev>>),
     children: copy(doom.children as Map<NodeId, NodeId[]>),
     runs: new Map(doom.runs),
