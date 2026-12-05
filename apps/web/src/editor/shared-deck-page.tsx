@@ -1,11 +1,12 @@
 import * as doom from "@airdesign/doom"
-import { type ReactNode, useEffect, useRef, useState } from "react"
+import { type ReactNode, useEffect, useMemo, useRef, useState } from "react"
 import { AirdesignMark } from "@/components/ui/airdesign-mark"
 import { Button } from "@/components/ui/button"
 import { EditorIcon } from "@/components/ui/editor-icons"
 import { presentCopy } from "@/copy/present-copy"
 import { sharedDeckCopy } from "@/copy/shared-deck-copy"
 import { composing } from "@/lib/composing"
+import type { LiveView } from "@/lib/doom-slice"
 import { DeckPresentLayer, useDeckPresent } from "./deck-present"
 import { Thumb } from "./thumb"
 
@@ -54,7 +55,8 @@ export function SharedDeckPage({
 }) {
   const slides = doom.slidesOf(view).map((slide) => slide.id)
   const [at, setAt] = useState(0)
-  const present = useDeckPresent(view, slides, at, setAt)
+  const client = useMemo<LiveView>(() => ({ view: () => view, subscribe: () => () => undefined }), [view])
+  const present = useDeckPresent(client, slides, at, setAt)
   const size = doom.deckOf(view).size
   const idle = present.show === null
   const last = slides.length - 1
@@ -168,7 +170,14 @@ export function SharedDeckPage({
           </>
         )}
       </div>
-      <DeckPresentLayer present={present} title={name} view={view} slides={slides} size={size} assetUrl={assetUrl} />
+      <DeckPresentLayer
+        present={present}
+        title={name}
+        client={client}
+        slides={slides}
+        size={size}
+        assetUrl={assetUrl}
+      />
     </main>
   )
 }
