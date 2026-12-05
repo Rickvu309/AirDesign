@@ -46,6 +46,7 @@ import { requireDomain, requireOrigin } from "./platform/start-origins.js"
 import { authorizationMetadata, resourceChallenge, resourceMetadata } from "./oauth/discovery.js"
 import { doomRouteList, doomViewHost } from "./doom/doom-route.js"
 import { shareRouteList } from "./doom/share-route.js"
+import { presentRouteList } from "./doom/present-route.js"
 import { templateRedactor } from "./aira/template-redaction.js"
 import { mailTeller } from "./doom/share-mail.js"
 import { logoRoute } from "./doom/logo-route.js"
@@ -362,6 +363,7 @@ async function mcpRoute(visit: Visit): Promise<void> {
         people: (emails) => accountPeople(options.session, emails),
         tell: mailTeller(options.send, options.publicOrigin),
         mint,
+        origin: options.publicOrigin,
         redact: templateRedactor({ db: options.session, now, fonts: options.fonts, aira: options.aira, mint }),
         fonts: options.fonts,
         ...(options.originals === undefined ? {} : { originals: options.originals }),
@@ -463,6 +465,7 @@ export const routes: readonly Route[] = [
         mint: visit.mint,
       }),
   }),
+  ...presentRouteList(http),
   ...accountRouteList(http),
 ]
 

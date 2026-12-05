@@ -106,6 +106,7 @@ const deckPeople = z.object({
   link: z.object({ access: z.enum(linkAccesses), role: z.enum(deckRoles) }),
   people: z.array(deckPerson),
   invite: z.enum(inviteMails).optional(),
+  present: z.string().nullable().optional(),
 })
 const sharedDecks = z.object({
   decks: z.array(z.object({ deck: deckId, name: z.string(), edited: when, role: z.enum(deckRoles) })),
@@ -176,6 +177,36 @@ export const shareRoutes = {
   shared: { path: "/decks/shared", read: readShared, result: decodeAnswer(sharedDecks) },
 } as const
 
+const presentToken = z.string().regex(/^[A-Za-z0-9_-]{22}$/)
+const presentSha = z.string().regex(/^[0-9a-f]{64}$/)
+const readPresentLink = readInput(z.strictObject({ deck: deckInput, on: z.boolean() }), inputRefusal)
+const readPresentToken = readInput(z.strictObject({ token: presentToken }), inputRefusal)
+const readPresentMedia = readInput(z.strictObject({ token: presentToken, sha256: presentSha }), inputRefusal)
+const presentLink = z.object({ deck: deckId, token: presentToken.nullable() })
+const presentShow = z.object({
+  name: z.string(),
+  rev: z.number(),
+  fold: z.unknown().refine((raw) => doom.readFold(raw) !== undefined),
+})
+
+export const presentRoutes = {
+  link: { path: "/decks/share/present", read: readPresentLink, result: decodeAnswer(presentLink) },
+  fold: { path: "/decks/present/fold", read: readPresentToken, result: decodeAnswer(presentShow) },
+  media: { path: "/decks/present/media", read: readPresentMedia },
+} as const
+
+export function presentPagePath(token: string): string {
+  return `/p/${token}`
+}
+
+export function presentFoldPath(token: string): string {
+  return `${presentRoutes.fold.path}?token=${encodeURIComponent(token)}`
+}
+
+export function presentMediaPath(token: string, sha256: string): string {
+  return `${presentRoutes.media.path}?token=${encodeURIComponent(token)}&sha256=${encodeURIComponent(sha256)}`
+}
+
 export const templateRoutes = {
   get: { path: "/templates/get", read: readTemplate, result: decodeAnswer(templateOne) },
   ofDeck: { path: "/templates/of-deck", read: readDeck, result: decodeAnswer(templateOne) },
@@ -210,5 +241,6 @@ export const sharePaths: readonly string[] = [
   ...Object.values(shareRoutes),
   ...Object.values(templateRoutes),
   ...Object.values(creatorRoutes),
+  ...Object.values(presentRoutes),
   templateMediaRoute,
 ].map((route) => route.path)

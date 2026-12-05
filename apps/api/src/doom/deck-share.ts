@@ -37,7 +37,7 @@ type Refused = { readonly ok: false; readonly refusal: "deck" | "owner" | "field
 
 const refused = (refusal: Refused["refusal"]): Refused => ({ ok: false, refusal })
 
-const headSql = "select owner, name, link_access, link_role from deck.doom where id = $1"
+const headSql = "select owner, name, link_access, link_role, present_token from deck.doom where id = $1"
 const sharesSql = "select email, role, invited_at from deck.deck_share where deck_id = $1 order by invited_at, email"
 const shareSql = `
 insert into deck.deck_share (deck_id, email, role)
@@ -59,6 +59,7 @@ type Head = {
   readonly name: string
   readonly link_access: "restricted" | "everyone"
   readonly link_role: Invitee
+  readonly present_token: string | null
 }
 type Share = { readonly email: string; readonly role: Invitee; readonly invited_at: Date }
 
@@ -93,6 +94,7 @@ export async function deckPeople(db: Sql, parsed: { readonly deck: DeckId }, ema
         ...(owner ? { email: share.email, invitedAt: share.invited_at.toISOString() } : {}),
       })),
     ],
+    ...(owner ? { present: head.present_token } : {}),
   } as const
 }
 

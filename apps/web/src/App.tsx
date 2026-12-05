@@ -22,6 +22,7 @@ import { useScreenLayout } from "./lib/screen-layout"
 const ScreenRoute = lazy(() => import("./screen-routes"))
 const MobileDeckView = lazy(() => import("./deck-view/mobile-deck-view"))
 const Editor = lazy(() => import("./editor/editor").then((module) => ({ default: module.Editor })))
+const PresentPage = lazy(() => import("./editor/present-page").then((module) => ({ default: module.PresentPage })))
 
 function signIn() {
   window.location.assign(signInAddress(window.location))
@@ -54,6 +55,13 @@ function AppRoutes() {
     window.history.pushState(null, "", next)
     setRoute({ path: next, layout, fromAira: false })
   }
+  const presented = /^\/p\/([A-Za-z0-9_-]{1,64})$/.exec(path)?.[1]
+  if (presented !== undefined)
+    return (
+      <Suspense>
+        <PresentPage key={presented} token={presented} />
+      </Suspense>
+    )
   if (path === "/" || path === "/all" || path === "/trash")
     return <Home key={layout} mobile={aira} section={homeSection(path)} navigate={navigate} />
   if (path === "/aira") return <AiraPage navigate={navigate} />

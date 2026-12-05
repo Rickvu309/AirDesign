@@ -13,6 +13,7 @@ export const shareVerbs = [
   "templateAccess",
   "publishTemplate",
   "makeTemplate",
+  "presentLink",
 ] as const
 
 export type ShareVerb = (typeof shareVerbs)[number]
@@ -28,6 +29,7 @@ const forms = {
   name: `1 to ${String(templateLimits.name)} characters.`,
   description: `Up to ${String(templateLimits.description)} characters.`,
   tags: `Up to ${String(templateLimits.tags)} tags of 1 to ${String(templateLimits.tag)} characters.`,
+  on: "true answers the deck's present link; false turns it off.",
 } as const
 
 type Field = keyof typeof forms
@@ -59,6 +61,7 @@ const shareAsks = {
   shareLink: z.strictObject({ deck, access: z.enum(linkAccesses), role: z.enum(deckRoles) }),
   templateAccess: z.strictObject({ template: templateIdInput, visibility: z.enum(templateVisibilities) }),
   makeTemplate: z.strictObject({ deck, keepImages: z.boolean().exactOptional() }),
+  presentLink: z.strictObject({ deck, on: z.boolean() }),
   publishTemplate: z.strictObject({
     template: templateIdInput,
     name: text(templateLimits.name)
@@ -81,6 +84,7 @@ const readers: Readonly<Record<ShareVerb, (raw: unknown) => ReturnType<typeof fi
   templateAccess: readInput(shareAsks.templateAccess, fieldOf),
   publishTemplate: readInput(shareAsks.publishTemplate, fieldOf),
   makeTemplate: readInput(shareAsks.makeTemplate, fieldOf),
+  presentLink: readInput(shareAsks.presentLink, fieldOf),
 }
 
 export const shareAskFields: Readonly<Record<ShareVerb, readonly string[]>> = {
@@ -91,6 +95,7 @@ export const shareAskFields: Readonly<Record<ShareVerb, readonly string[]>> = {
   templateAccess: Object.keys(shareAsks.templateAccess.shape),
   publishTemplate: Object.keys(shareAsks.publishTemplate.shape),
   makeTemplate: Object.keys(shareAsks.makeTemplate.shape),
+  presentLink: Object.keys(shareAsks.presentLink.shape),
 }
 
 export type ShareAsk = {

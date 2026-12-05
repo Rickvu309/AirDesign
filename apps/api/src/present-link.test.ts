@@ -1,0 +1,133 @@
+import { deckRoutes, presentFoldPath, presentMediaPath, presentRoutes, shareRoutes } from "@airdesign/catalog"
+import { orderKeyBetween } from "@airdesign/doom"
+import { afterAll, beforeAll, describe, expect, it } from "vitest"
+
+import { startIds } from "./doom/doom-start.js"
+import { ask } from "./testing/harness.js"
+import { type Answer, type Person, type SharingStack, sharingStack, words } from "./testing/sharing-stack.js"
+
+let stack: SharingStack
+let owner: Person
+let editor: Person
+
+beforeAll(async () => {
+  stack = await sharingStack()
+  owner = await stack.person("owner")
+  editor = await stack.person("editor")
+})
+
+afterAll(async () => {
+  await stack.close()
+})
+
+const link = (deck: string, on: boolean, who = owner) => stack.post(presentRoutes.link.path, { deck, on }, who)
+const tokenOf = async (deck: string) => (await link(deck, true)).token as string
+const watch = (token: string) => ask(stack.base, "GET", presentFoldPath(token))
+const picture = (token: string, sha256: string) => ask(stack.base, "GET", presentMediaPath(token, sha256))
+const square = (side: number) =>
+  Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${String(side)}" height="${String(side)}"/>`)
+const people = (deck: string, who: Person) => stack.post(shareRoutes.people.path, { deck }, who)
+
+const keys = [orderKeyBetween(null, null)]
+for (let at = 0; at < 3; at += 1) keys.push(orderKeyBetween(keys.at(-1)!, null))
+const slide = (id: string, at: number, extra: Record<string, unknown> = {}) => [
+  { node: id, prop: "type", value: "slide" },
+  { node: id, prop: "parent", value: { id: startIds.row, at: keys[at] } },
+  ...Object.entries(extra).map(([prop, value]) => ({ node: id, prop, value })),
+]
+
+async function fourSlides(): Promise<string> {
+  const deck = await stack.deckOf(owner)
+  const landed = await stack.edit(owner, deck, [
+    { node: startIds.slide, prop: "notes", value: words("Only the presenter reads this") },
+    { node: "h:1", prop: "type", value: "shape" },
+    { node: "h:1", prop: "parent", value: { id: startIds.slide, at: orderKeyBetween(null, null) } },
+    { node: "h:1", prop: "hidden", value: true },
+    ...slide("k:1", 1, { skipped: true }),
+    ...slide("k:2", 2, { hidden: true }),
+    ...slide("k:3", 3),
+  ] as never)
+  expect(landed.ok).toBe(true)
+  return deck
+}
+
+describe("a present link", () => {
+  it("answers the same token on every copy and a new one after it is turned off", async () => {
+    const deck = await stack.deckOf(owner)
+    const first = await tokenOf(deck)
+    expect(first).toMatch(/^[A-Za-z0-9_-]{22}$/)
+    expect(await tokenOf(deck)).toBe(first)
+    expect(await link(deck, false)).toEqual({ ok: true, deck, token: null })
+    const second = await tokenOf(deck)
+    expect(second).not.toBe(first)
+    expect((await watch(first)).status).toBe(404)
+    expect((await watch(second)).status).toBe(200)
+  })
+
+  it("mints one token when two copies race", async () => {
+    const deck = await stack.deckOf(owner)
+    const tokens = await Promise.all([tokenOf(deck), tokenOf(deck), tokenOf(deck)])
+    expect(new Set(tokens).size).toBe(1)
+  })
+
+  it("plays to anyone without a session, without notes, skipped or hidden slides and history", async () => {
+    const deck = await fourSlides()
+    const shown = await watch(await tokenOf(deck))
+    expect(shown.status).toBe(200)
+    expect(shown.headers["cache-control"]).toBe("no-store")
+    expect(shown.headers["x-robots-tag"]).toBe("noindex, nofollow")
+    const answer = shown.json as Answer
+    expect(answer).toMatchObject({ ok: true, name: expect.any(String), rev: expect.any(Number) })
+    const nodes = Object.keys(answer.fold.nodes)
+    expect(nodes).toEqual(expect.arrayContaining([startIds.slide, "k:3"]))
+    for (const gone of ["h:1", "k:1", "k:2"]) expect(nodes).not.toContain(gone)
+    expect(shown.text).not.toContain("Only the presenter reads this")
+    expect(shown.text).not.toContain('"notes"')
+    expect(answer.fold).toMatchObject({ revs: {}, onces: {}, runs: {} })
+  })
+
+  it("answers missing for a trashed deck, an unknown token and a malformed one", async () => {
+    const deck = await stack.deckOf(owner)
+    const token = await tokenOf(deck)
+    expect(await stack.post(deckRoutes.trash.path, { deck }, owner)).toMatchObject({ ok: true })
+    const trashed = await watch(token)
+    expect(trashed.status).toBe(404)
+    expect(trashed.json).toEqual({ ok: false, refusal: "missing" })
+    expect(trashed.headers["x-robots-tag"]).toBe("noindex, nofollow")
+    expect(await link(deck, true)).toEqual({ ok: false, refusal: "deck" })
+    expect((await watch("A".repeat(22))).status).toBe(404)
+    expect((await watch("short")).status).toBe(404)
+  })
+
+  it("lets only the owner turn it on or off and tells only the owner about it", async () => {
+    const deck = await stack.deckOf(owner)
+    expect((await stack.post(shareRoutes.share.path, { deck, email: editor.email, role: "can-edit" }, owner)).ok).toBe(
+      true,
+    )
+    expect(await link(deck, true, editor)).toEqual({ ok: false, refusal: "owner" })
+    expect((await people(deck, owner)).present).toBeNull()
+    const token = await tokenOf(deck)
+    expect(await link(deck, false, editor)).toEqual({ ok: false, refusal: "owner" })
+    expect((await watch(token)).status).toBe(200)
+    expect((await people(deck, owner)).present).toBe(token)
+    expect(await people(deck, editor)).not.toHaveProperty("present")
+    expect(await link("nosuchdeck", true)).toEqual({ ok: false, refusal: "deck" })
+  })
+
+  it("serves only its own deck's pictures, unlisted", async () => {
+    const deck = await stack.deckOf(owner)
+    const sha = await stack.upload(owner, deck, square(3))
+    const other = await stack.deckOf(owner)
+    const otherSha = await stack.upload(owner, other, square(5))
+    const token = await tokenOf(deck)
+    const own = await picture(token, sha)
+    expect(own.status).toBe(200)
+    expect(own.headers["content-type"]).toBe("image/svg+xml")
+    expect(own.text).toContain('width="3"')
+    expect(own.headers["x-robots-tag"]).toBe("noindex, nofollow")
+    expect(own.headers["x-content-type-options"]).toBe("nosniff")
+    expect((await picture(token, otherSha)).status).toBe(404)
+    await link(deck, false)
+    expect((await picture(token, sha)).status).toBe(404)
+  })
+})

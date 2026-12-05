@@ -17,4 +17,5 @@ public:
   - editor.tsx
   - editor-sample.tsx
   - editor-screens.tsx
+  - present-page.tsx
   - template-mode-screens.tsx
