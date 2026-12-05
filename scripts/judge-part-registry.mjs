@@ -16,9 +16,12 @@ import {
   titledBoxSpecimens,
 } from "./judge-part-specimens.mjs"
 import { tileSpecimens } from "./judge-tile-specimens.mjs"
+import { axisSpecimens } from "./judge-axis-specimens.mjs"
 
+import { bubbleSpecimens } from "./judge-bubble-specimens.mjs"
 import { calloutSpecimens } from "./judge-callout-specimens.mjs"
 import { chevronSpecimens } from "./judge-chevron-specimens.mjs"
+import { connectorSpecimens } from "./judge-connector-specimens.mjs"
 import { cycleArcSpecimens } from "./judge-cycle-arc-specimens.mjs"
 import { deltaSpecimens } from "./judge-delta-specimens.mjs"
 import { quoteSpecimens } from "./judge-quote-specimens.mjs"
@@ -35,7 +38,20 @@ import { keyValueSpecimens } from "./judge-key-value-specimens.mjs"
 import { definitionSpecimens } from "./judge-definition-specimens.mjs"
 import { equationSpecimens } from "./judge-equation-specimens.mjs"
 import { progressBarSpecimens } from "./judge-progress-bar-specimens.mjs"
+import { whiskerSpecimens } from "./judge-whisker-specimens.mjs"
 import { logoSpecimens } from "./judge-logo-specimens.mjs"
+import { iconBadgeSpecimens } from "./judge-icon-badge-specimens.mjs"
+import { tickBoxSpecimens } from "./judge-tick-box-specimens.mjs"
+import { swimlaneSpecimens } from "./judge-swimlane-specimens.mjs"
+import { colorScaleSpecimens } from "./judge-color-scale-specimens.mjs"
+import { swatchSpecimens } from "./judge-swatch-specimens.mjs"
+import { stepLineSpecimens } from "./judge-step-line-specimens.mjs"
+import { sliceSpecimens } from "./judge-slice-specimens.mjs"
+import { rangeBarSpecimens } from "./judge-range-bar-specimens.mjs"
+import { sparklineSpecimens } from "./judge-sparkline-specimens.mjs"
+import { areaSpecimens } from "./judge-area-specimens.mjs"
+import { targetMarkSpecimens } from "./judge-target-mark-specimens.mjs"
+import { boundarySpecimens } from "./judge-boundary-specimens.mjs"
 
 import {
   arrowSpecimens,
@@ -49,11 +65,15 @@ import {
 } from "./judge-basic-specimens.mjs"
 
 export const specimenRegistry = {
+  area: areaSpecimens,
   arrow: arrowSpecimens,
+  axis: axisSpecimens,
   "flow-arrow": flowArrowSpecimens,
   chevron: chevronSpecimens,
+  connector: connectorSpecimens,
   "cycle-arc": cycleArcSpecimens,
   bar: barSpecimens,
+  bubble: bubbleSpecimens,
   line: lineSpecimens,
   "leader-line": leaderLineSpecimens,
   milestone: milestoneSpecimens,
@@ -67,6 +87,7 @@ export const specimenRegistry = {
   "big-number": bigNumberSpecimens,
   "marker-number": markerNumberSpecimens,
   tick: tickSpecimens,
+  "tick-box": tickBoxSpecimens,
   "titled-box": titledBoxSpecimens,
   tag: tagSpecimens,
   node: nodeSpecimens,
@@ -80,6 +101,8 @@ export const specimenRegistry = {
   callout: calloutSpecimens,
   "heat-cell": heatCellSpecimens,
   "map-pin": mapPinSpecimens,
+  "icon-badge": iconBadgeSpecimens,
+  "color-scale": colorScaleSpecimens,
   operator: operatorSpecimens,
   quote: quoteSpecimens,
   "code-mark": codeMarkSpecimens,
@@ -88,7 +111,16 @@ export const specimenRegistry = {
   definition: definitionSpecimens,
   equation: equationSpecimens,
   "progress-bar": progressBarSpecimens,
+  whisker: whiskerSpecimens,
+  "target-mark": targetMarkSpecimens,
   logo: logoSpecimens,
+  swimlane: swimlaneSpecimens,
+  swatch: swatchSpecimens,
+  "step-line": stepLineSpecimens,
+  slice: sliceSpecimens,
+  "range-bar": rangeBarSpecimens,
+  sparkline: sparklineSpecimens,
+  boundary: boundarySpecimens,
   tier: tierSpecimens,
   "header-row": (kit) => tableSpecimens(kit, "header-row"),
   cell: (kit) => tableSpecimens(kit, "cell"),

@@ -1,5 +1,7 @@
 {
   "part.swimlane.band": "{sizing.lane}",
+  "part.swimlane.band.leadIn": "{part.time-axis.calendarInset}",
+  "part.swimlane.band.tint": "{opacity.400}",
   "part.swimlane.band.wide": "{layout.region.laneNames.w}",
   "part.swimlane.inset": "{space.150}",
   "part.swimlane.gap": "{gap.related}",

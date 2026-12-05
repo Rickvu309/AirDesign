@@ -1,6 +1,6 @@
 {
   "block": "logic-model",
-  "definition": "sha256:9f0cca0efec50901fda9e9aaf15d98913c4fe53a33a072b0831d0528b9e22c1a",
+  "definition": "sha256:f3dcfa36096804ae72e4623080bdf46d9914e02d8e3af1ee823d630efaa6e79d",
   "checklist": "sha256:ca9a33d2fbfe460f74b645a538a0a5a751d707ce9fc5dfcd9cd3e8dfec1711c8",
   "judge": {
     "vendor": "google",

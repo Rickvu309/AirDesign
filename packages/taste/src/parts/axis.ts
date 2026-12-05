@@ -29,9 +29,13 @@ export const axis = definePart({
   },
   variants: emphases,
   settings: { arrow: "{part.axis.arrow}", weight: "{part.axis.weight}" },
-  build: ({ name, direction, treatment, text, align, fit }, { arrow, weight }, kit): LayoutFrame | PartNode => {
+  build: (
+    { name, direction, treatment, text, align, fit, emphasis },
+    { arrow, weight },
+    kit,
+  ): LayoutFrame | PartNode => {
     if (treatment === "ordinal")
-      return kit.part("label", { name, text, align, fit, size: "caption", emphasis: "muted" })
+      return kit.part("label", { name, text, align, fit, size: "caption", emphasis, figures: "tabular" })
     if (direction === "up")
       return {
         type: "frame",

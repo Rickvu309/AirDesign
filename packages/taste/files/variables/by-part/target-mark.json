@@ -1,5 +1,5 @@
 {
   "part.target-mark.halo": "{stroke.thin}",
-  "part.target-mark.radial.reach": 0.06,
+  "part.target-mark.radial.reach": 0.025,
   "part.target-mark.weight": "{stroke.heavy}"
 }

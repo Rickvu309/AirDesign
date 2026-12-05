@@ -9,7 +9,9 @@ const wideRegular = { sizes: ["Small", "Regular", "Regular (wide)"] }
 const padding = (t, r = t, b = t, l = r) => ({ t, r, b, l })
 
 const layouts = new Map([
+  ["area", { ...byColumn, explicitHardCases: true, emptyTitle: "Missing interval" }],
   ["arrow", arrow],
+  ["axis", { ...byColumn, ...equalColumns, explicitHardCases: true, sizes: ["Short", "Medium", "Long"] }],
   [
     "bar",
     {
@@ -28,6 +30,8 @@ const layouts = new Map([
       emptyHeight: 64,
     },
   ],
+  ["bubble", { ...byColumn, ...equalColumns, explicitHardCases: true, emptyTitle: "No data" }],
+  ["boundary", { ...equalColumns, ...byColumn, explicitHardCases: true, emptyTitle: "No label", emptyHeight: 120 }],
   ["callout", byColumn],
   ["caption", { ...equalColumns, sampleSizes: ["compact", "regular", "body"] }],
   ["card", { preferStandalone: true }],
@@ -35,6 +39,8 @@ const layouts = new Map([
   ["chevron", byColumn],
   ["code-mark", { explicitHardCases: true }],
   ["code-snippet", { ...byColumn, explicitHardCases: true }],
+  ["connector", { ...byColumn, ...equalColumns, explicitHardCases: true, rowExtras: { "Long text": 24 } }],
+  ["color-scale", { ...byColumn, ...equalColumns, explicitHardCases: true }],
   ["cycle-arc", byColumn],
   [
     "definition",
@@ -49,6 +55,16 @@ const layouts = new Map([
   ["equation", { ...byColumn, ...equalColumns, explicitHardCases: true, sizes: ["Body", "Heading", "Title"] }],
   ["flow-arrow", arrow],
   ["heat-cell", { ...byColumn, ...equalColumns }],
+  [
+    "icon-badge",
+    {
+      ...byColumn,
+      ...equalColumns,
+      explicitHardCases: true,
+      sizes: ["Small", "Medium", "Large"],
+      emptyTitle: "Without label",
+    },
+  ],
   [
     "key-value",
     {
@@ -98,6 +114,7 @@ const layouts = new Map([
   ["operator", { emptyTitle: "Figures only" }],
   ["point", { pointScales: [0.75, 1, 1.5] }],
   ["progress-bar", { ...byColumn, explicitHardCases: true, sizes: ["Thin", "Small", "Regular"] }],
+  ["range-bar", { ...byColumn, ...equalColumns, explicitHardCases: true, rowExtras: { "Long text": 30 } }],
   [
     "quote",
     {
@@ -110,15 +127,38 @@ const layouts = new Map([
   ["rating", { ...byColumn, ...equalColumns }],
   ["rule", { standaloneContent: { padding: padding(28, 12), align: "top-left" } }],
   ["set", byColumn],
+  ["slice", { ...byColumn, ...equalColumns, explicitHardCases: true }],
   ["source-line", { content: { padding: padding(0) } }],
+  [
+    "sparkline",
+    {
+      ...byColumn,
+      ...equalColumns,
+      explicitHardCases: true,
+      explicitNumberCase: true,
+      sizes: ["Word", "Small", "Regular"],
+      emptyHeight: 116,
+      rowExtras: { "Long text": 28 },
+      content: { padding: padding(0, 12), align: "center-left" },
+    },
+  ],
   ["status-mark", equalColumns],
+  ["swimlane", { ...byColumn, ...wideRegular, explicitHardCases: true, emptyTitle: "Empty lane", emptyHeight: 76 }],
+  [
+    "swatch",
+    { ...byColumn, ...equalColumns, ...leftHeadings, explicitHardCases: true, content: { align: "center-left" } },
+  ],
+  ["step-line", { ...equalColumns, ...byColumn, explicitHardCases: true, emptyTitle: "No labels" }],
   ["tag", equalColumns],
+  ["tick-box", { ...equalColumns, ...byColumn, explicitHardCases: true, content: { align: "center-left" } }],
+  ["target-mark", { ...byColumn, ...equalColumns, explicitHardCases: true, emptyTitle: "No label" }],
   ["tier", byColumn],
   ["tile", byColumn],
   ["titled-box", captionSizes],
   ["track", byColumn],
   ["value-axis", { plotAxis: true }],
   ["value-label", { sampleSizes: ["regular", "large", "headline"], requiredSize: "headline" }],
+  ["whisker", { ...byColumn, ...equalColumns, explicitHardCases: true }],
 ])
 
 const defaults = {}

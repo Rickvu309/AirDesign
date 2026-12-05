@@ -46,7 +46,7 @@ export type Part = {
   readonly group: Group
   readonly tier: "simple" | "compound"
   readonly holds?: true
-  readonly build: (props: unknown, kit: Kit, content?: readonly Child[]) => TemplateNode
+  readonly build: (props: unknown, kit: Kit, content?: readonly Child[], owner?: string) => TemplateNode
 }
 
 const isRecord = (value: unknown): value is Readonly<Record<string, unknown>> =>
@@ -109,7 +109,7 @@ export function partKits({
         const placed = { ...at, ...(layout === undefined ? {} : { layout }) }
         checkLayout({ type: "frame", name, props: placed, children: children ?? [] })
         used(name, owner.name, props)
-        const node = part.build(props, kitFor(part, { theme, variables, used }), children)
+        const node = part.build(props, kitFor(part, { theme, variables, used }), children, owner.name)
         if (holds && part.holds === true && node.type !== "frame")
           throw new Error(`${owner.name}: ${name} holds no content in this treatment`)
         if (layout !== undefined && node.props?.layout !== undefined)

@@ -1,10 +1,8 @@
 import { choice, emphasis, emphases, text } from "../block-props.js"
-import type { TemplateNode } from "../block-tree.js"
+import { columnFrame, originBox, type TemplateNode } from "../block-tree.js"
 import { definePart } from "./define-part.js"
 
 export const answers = ["to do", "done", "not applicable"] as const
-
-const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 
 export const tickBox = definePart({
   name: "tick-box",
@@ -17,6 +15,7 @@ export const tickBox = definePart({
     size: "{part.tick-box.size}",
     radius: "{part.tick-box.radius}",
     weight: "{part.tick-box.weight}",
+    notApplicableWeight: "{part.tick-box.notApplicable.weight}",
     lift: "{part.tick-box.lift}",
     glyph: "{part.tick-box.glyph}",
     open: "{part.tick-box.open}",
@@ -25,60 +24,63 @@ export const tickBox = definePart({
   },
   build: (
     { name, state, emphasis },
-    { tickPath, size, radius, weight, lift, glyph, open, marked, lit },
+    { tickPath, size, radius, weight, notApplicableWeight, lift, glyph, open, marked, lit },
   ): TemplateNode => {
     const ink = emphasis === "emphasised" ? lit : emphasis === "muted" || state !== "to do" ? marked : open
-    const at = (w: `{${string}}`, h: `{${string}}`) => ({ x: 0, y: 0, w, h, rotation: 0, flipH: false, flipV: false })
-    const marks = {
+    const marks: Record<(typeof answers)[number], readonly TemplateNode[]> = {
       "to do": [],
       done: [
         {
-          type: "shape" as const,
+          type: "shape",
           name: "Tick",
           props: {
-            geometry: { kind: "path" as const, d: tickPath },
-            box: at(glyph, glyph),
-            sizing: { w: "fixed", h: "fixed" } as const,
-            fills: [{ kind: "solid" as const, color: ink }],
+            geometry: { kind: "path", d: tickPath },
+            box: originBox(glyph, glyph),
+            sizing: { w: "fixed", h: "fixed" },
+            fills: [{ kind: "solid", color: ink }],
           },
         },
       ],
       "not applicable": [
         {
-          type: "shape" as const,
+          type: "shape",
           name: "Dash",
           props: {
-            geometry: { kind: "rect" as const },
-            box: at(glyph, weight),
-            sizing: { w: "fixed", h: "fixed" } as const,
-            fills: [{ kind: "solid" as const, color: ink }],
+            geometry: { kind: "rect" },
+            box: originBox(glyph, weight),
+            sizing: { w: "fixed", h: "fixed" },
+            fills: [{ kind: "solid", color: ink }],
           },
         },
       ],
     }
-    return {
-      type: "frame",
+    const box = columnFrame(
+      "Box",
+      { box: originBox(size, size), sizing: { w: "fixed", h: "fixed" }, align: "center-center" },
+      marks[state],
+    )
+    return columnFrame(
       name,
-      props: {
+      {
         sizing: { w: "hug", h: "hug" },
-        layout: { mode: "column", gap: 0, padding: { t: lift, r: 0, b: 0, l: 0 }, align: "top-left" },
+        padding: { t: lift, r: 0, b: 0, l: 0 },
       },
-      children: [
+      [
         {
-          type: "frame",
-          name: "Box",
+          ...box,
           props: {
-            box: at(size, size),
-            sizing: { w: "fixed", h: "fixed" },
+            ...box.props,
             radius,
             strokes: [{ kind: "solid", color: ink }],
-            stroke: { weight, align: "inside", dash: "solid" },
-            layout: { mode: "column", gap: 0, padding: flat, align: "center-center" },
+            stroke: {
+              weight: state === "not applicable" ? notApplicableWeight : weight,
+              align: "inside",
+              dash: "solid",
+            },
           },
-          children: marks[state],
         },
       ],
-    }
+    )
   },
 })
 

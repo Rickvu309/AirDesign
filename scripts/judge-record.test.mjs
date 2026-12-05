@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url"
 
 import { answerIssues, templatedEvidence } from "../packages/taste/src/testing/verdict-evidence.ts"
 import { assertJudgeVendor } from "./judge-models.mjs"
-import { pngHash, readJson, recordAnswers, renameModel, writeJson } from "./judge-record.mjs"
+import { pngHash, readJson, recordAnswers, renameModel, retireVerdicts, writeJson } from "./judge-record.mjs"
 import { imageOf, requested, sheetName } from "./judge-sheet.mjs"
 
 const root = mkdtempSync(path.join(os.tmpdir(), "judge-record-test-"))
@@ -110,15 +110,43 @@ assert.throws(
   /cycle-standard\.png: cycle\.key: the recorded judges do not disagree, so there is no split to settle/,
 )
 filedBy("sonnet", "anthropic", "no")
+filedBy("claude-opus-5-5", "anthropic", "yes")
+assert.throws(settle, /already judged the whole sheet/)
+const previousFullVerdict = stored("cycle/claude-opus-5-5.json")
+const retiredHistory = [{ date: previousFullVerdict.date, answers: previousFullVerdict.answers }]
+writeJson(path.join(verdicts, "cycle", "claude-opus-5-5.json"), {
+  ...previousFullVerdict,
+  answers: { standard: {} },
+  history: retiredHistory,
+})
 settle()
 const settled = stored("cycle/claude-opus-5-5.json")
 assert.deepEqual(Object.keys(settled.answers.standard), ["cycle.key"])
+assert.deepEqual(settled.history, retiredHistory)
 assert.deepEqual(settled.decisions, {
   "cycle.key": {
     decidedBy: "majority",
     judges: ["gemini", "sonnet", "claude-opus-5-5"],
     reason: "The hub names itself; steps and arcs are uniform.",
   },
+})
+
+await test("a judge can settle a split after their earlier verdict is retired", () => {
+  filedBy("grok-4.7", "xai", "yes")
+  const grok = { model: "grok-4.7", vendor: "xai", dryRun: true }
+  assert.match(settle(grok).problems.join("\n"), /already judged the whole sheet/)
+  retireVerdicts({
+    verdictsDir: verdicts,
+    sheet: "cycle",
+    model: grok.model,
+    reason: "The previous drawing changed",
+    currentSheet: () => cycle,
+  })
+  const retired = stored("cycle/grok-4.7.json")
+  const result = settle(grok)
+  assert.equal(result.asked, 1)
+  assert.deepEqual(result.problems, [])
+  assert.deepEqual(stored("cycle/grok-4.7.json"), retired)
 })
 
 filedBy("codex", "openai", "n/a")

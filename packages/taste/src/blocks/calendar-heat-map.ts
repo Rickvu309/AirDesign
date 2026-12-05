@@ -1,7 +1,7 @@
 import { BlockPropertyError, filled, series, text, counts } from "../block-props.js"
 import { number } from "../number-property.js"
 import { fixedFacts } from "../fixed-facts.js"
-import type { LayoutFrame } from "../block-tree.js"
+import { type LayoutFrame, rowFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { rampFill } from "../ramps.js"
 import { chartHeader, subtitleMeaning, titleMeaning } from "./chart.js"
@@ -269,46 +269,30 @@ export const calendarHeatMap = defineBlock({
           ]),
       ...sourceLine(kit, source),
     ]
-    const key: LayoutFrame = {
-      type: "frame",
-      name: "Calendar key",
-      props: {
-        sizing: { w: "hug", h: "hug" },
-        layout: { mode: "row", gap: "{gap.group}", padding: none, align: "bottom-left" },
-      },
-      children: [
+    const key = rowFrame("Calendar key", { sizing: { w: "hug", h: "hug" }, gap: "{space.400}", align: "top-left" }, [
+      rowFrame("Scale with unit", { sizing: { w: "hug", h: "hug" }, gap: "{gap.related}", align: "top-left" }, [
+        kit.part("color-scale", { low: format.format(low), high: format.format(high) }),
+        kit.part("label", { name: "Key unit", text: unit, size: "caption", fit: "hug" }),
+      ]),
+      kit.part(
+        "legend",
         {
-          type: "frame",
-          name: "Scale with unit",
-          props: {
-            sizing: { w: "hug", h: "hug" },
-            layout: { mode: "row", gap: "{gap.related}", padding: none, align: "bottom-left" },
-          },
-          children: [
-            kit.part("color-scale", { low: format.format(low), high: format.format(high) }),
-            kit.part("label", { name: "Key unit", text: unit, size: "caption", fit: "hug" }),
+          name: "Missing data key",
+          kind: "sequential",
+          sampleSize: "cell",
+          entries: [
+            {
+              part: "heat-cell",
+              words: "No record",
+              labelEmphasis: "muted",
+              sample: "No record swatch",
+              props: { fill: "empty" },
+            },
           ],
         },
-        kit.part(
-          "legend",
-          {
-            name: "Missing data key",
-            kind: "sequential",
-            sampleSize: "cell",
-            entries: [
-              {
-                part: "heat-cell",
-                words: "No record",
-                labelEmphasis: "muted",
-                sample: "No record swatch",
-                props: { fill: "empty" },
-              },
-            ],
-          },
-          { sizing: { w: "hug", h: "hug" } },
-        ),
-      ],
-    }
+        { sizing: { w: "hug", h: "hug" } },
+      ),
+    ])
     return {
       type: "frame",
       name: "Calendar heat map",

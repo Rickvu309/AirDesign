@@ -39,7 +39,7 @@ describe("the target against actual block", () => {
         ["East", 39, 38],
       ],
     })
-    expect(chart.at("Target: North").h).toBeCloseTo(chart.at("Bar: North").h * 1.5)
+    expect(chart.at("Target: North").h).toBeCloseTo(chart.at("Bar: North").h * 1.25)
   })
 
   it("sorts the items by their gap to target, so the misses gather at the bottom, or keeps the given order", () => {

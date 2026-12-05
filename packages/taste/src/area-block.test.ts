@@ -53,17 +53,27 @@ describe("the area block", () => {
     edges(third![0]!).upper.forEach((y, i) => expect(y).toBeCloseTo(phoneTop[i]!))
     expect(chart.fill("Area: Online")).toEqual(accent)
     expect(chart.opacity("Area: Online")).toBeUndefined()
-    expect(["Stores", "Phone"].map((name) => chart.fill(`Area: ${name}`))).toEqual([
-      { kind: "solid", color: { var: "text" } },
-      { kind: "solid", color: { var: "text" } },
-    ])
-    expect(["Stores", "Phone"].map((name) => chart.opacity(`Area: ${name}`))).toEqual([0.4, 0.3])
     expect(doom.propOf(chart.node("Area: Stores")!, "strokes")).toEqual([
       { kind: "solid", color: { var: "background" } },
     ])
     expect(doom.propOf(chart.node("Area: Online")!, "strokes")).toEqual([])
     expect(chart.order("Area: Online")).toBeLessThan(chart.order("Area: Stores"))
     expect(chart.problems()).toEqual([])
+  })
+
+  it("backs the neutral layers so gridlines do not show through their tints", () => {
+    const chart = drawn("area", {})
+    for (const [name, opacity] of [
+      ["Stores", 0.4],
+      ["Phone", 0.3],
+    ] as const) {
+      const layer = `Area: ${name}`
+      expect(doom.propOf(chart.node(layer)!, "fills")).toEqual([
+        { kind: "solid", color: { var: "background" } },
+        { kind: "solid", color: { var: "text" }, opacity },
+      ])
+      expect(chart.opacity(layer)).toBeUndefined()
+    }
   })
 
   it("draws round ticks from zero with gridlines, a zero line and every year below the plot", () => {
@@ -122,7 +132,11 @@ describe("the area block", () => {
       expect(bottom(chart.at("Key")), style).toBeLessThan(chart.at("Plot").y)
       expect(chart.text("Label: Mail order").chars, style).toBe("Mail order")
       expect(chart.has("Key: Mail order"), style).toBe(true)
-      expect(chart.opacity("Swatch: Mail order"), style).toBe(chart.opacity("Area: Mail order"))
+      const tint = doom.propOf(chart.node("Area: Mail order")!, "fills")?.at(-1)
+      expect(tint, style).toEqual({
+        ...chart.fill("Swatch: Mail order"),
+        opacity: chart.opacity("Swatch: Mail order"),
+      })
     }
     expect(drawn("area", {}).has("Key")).toBe(false)
   })

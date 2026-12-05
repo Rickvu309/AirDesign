@@ -50,7 +50,13 @@ type Details<S extends PartSchema, Settings> = {
 type Simple<S extends PartSchema, Settings> = Details<S, Settings> & {
   readonly tier: "simple"
   readonly holds?: true
-  readonly build: (props: Values<S>, settings: Settings, content: readonly Child[], kit: LayerKit) => TemplateNode
+  readonly build: (
+    props: Values<S>,
+    settings: Settings,
+    content: readonly Child[],
+    kit: LayerKit,
+    owner?: string,
+  ) => TemplateNode
 }
 
 type Compound<S extends PartSchema, Settings> = Details<S, Settings> & {
@@ -64,10 +70,10 @@ export function definePart<const S extends PartSchema, const Settings>(
 ) {
   return {
     ...definition,
-    build(raw: unknown, kit: Kit, content: readonly Child[] = []) {
+    build(raw: unknown, kit: Kit, content: readonly Child[] = [], owner?: string) {
       const props = readProps(definition.name, definition.props, raw)
       if (definition.tier === "simple")
-        return definition.build(props, definition.settings, content, { number: kit.number })
+        return definition.build(props, definition.settings, content, { number: kit.number }, owner)
       const tree = definition.build(props, definition.settings, kit, content)
       checkLayout(tree)
       return tree

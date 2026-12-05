@@ -1,491 +1,15 @@
 {
   "block": "pie",
   "variant": "pie",
-  "definition": "sha256:e8accce50399faf58b17e806a27182bdc3d4c20a8aedfd611f71f44e31bbfd55",
+  "definition": "sha256:fcfe07a6ad17172d4a5a89a0ee769ddf7fd17ef62294ded10870fb89644bb434",
   "checklist": "sha256:2266e4dabc0641e0784a750206423138e943280b70f750c578c90e3916648ea2",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-03",
-  "images": {
-    "clinical": "sha256:a2acb166baef247d4f39fb6f7ef091e821263c63b8c9dc3a4003d9c07d4f04af",
-    "consulting": "sha256:a9d82da2f9008db2f9d8468d9fb60526c6728abc9e73c5be279a15b53a22ac34",
-    "editorial": "sha256:cdf74214b4e4ac3e0796b7e443c34c5803a2942fbd9d316df255f0409a1f3c8e",
-    "midnight": "sha256:47a5bb12201b8165c587777eada039ce69abb81534ec1bd44881e4e83b237626",
-    "neutral": "sha256:6db8187bbe1b43315517fd506cc99a7f19dc7ffe22d2951bd3bbb3b934ab7835",
-    "technical": "sha256:dd8f64bc740481583bd160a4f649f7a2413f752c6fc821f5f55c7e369628b349"
-  },
-  "answers": {
-    "clinical": {
-      "pie-one-total": {
-        "answer": "yes",
-        "evidence": "Died 67.7% + Survived 32.3% = 100.0% of the 2,201 people aboard, no rate and nothing left out"
-      },
-      "pie-slice-count": {
-        "answer": "yes",
-        "evidence": "Two slices"
-      },
-      "pie-dominant": {
-        "answer": "yes",
-        "evidence": "Blue Died slice at 67.7% is more than double the 32.3% Survived slice"
-      },
-      "pie-order": {
-        "answer": "yes",
-        "evidence": "The larger Died slice starts at 12 o'clock and runs clockwise, then the smaller Survived slice, no Other needed"
-      },
-      "pie-values": {
-        "answer": "yes",
-        "evidence": "Both slices have their percentage printed"
-      },
-      "pie-names-whole": {
-        "answer": "yes",
-        "evidence": "Subtitle states the whole: all 2,201 people aboard the Titanic, April 1912"
-      },
-      "pie-single": {
-        "answer": "yes",
-        "evidence": "One pie only"
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Bold near-black values on white"
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title About two in three people aboard the Titanic died"
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "67.7% died, which is about two in three, as the title says"
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle names the measure (survival outcomes), the population (all 2,201 people aboard the Titanic) and the period (April 1912)"
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black title and slate subtitle on white"
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "Names British Board of Trade inquiry (1912), Titanic table in R datasets"
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Slate grey on white about 7:1"
-      },
-      "pie-direct-names": {
-        "answer": "yes",
-        "evidence": "Each slice is named by a leader-line label outside it, '32.3% Survived' for the grey wedge and '67.7% Died' for the cobalt wedge, with no colour key."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Headline 'About two in three people aboard the Titanic died' is 9 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The title opens with the finding 'About two in three people', then says they died."
-      },
-      "source-line-below": {
-        "answer": "yes",
-        "evidence": "The grey source line sits directly under the pie at the foot of the chart area."
-      },
-      "source-line-left-aligned": {
-        "answer": "yes",
-        "evidence": "The source text begins at the left margin like the headline."
-      }
-    },
-    "consulting": {
-      "pie-one-total": {
-        "answer": "yes",
-        "evidence": "67.7% + 32.3% = 100.0% of 2,201 people"
-      },
-      "pie-slice-count": {
-        "answer": "yes",
-        "evidence": "Two slices"
-      },
-      "pie-dominant": {
-        "answer": "yes",
-        "evidence": "Bright blue Died slice dominates at 67.7%"
-      },
-      "pie-order": {
-        "answer": "yes",
-        "evidence": "Larger Died slice from 12 o'clock clockwise, then Survived"
-      },
-      "pie-values": {
-        "answer": "yes",
-        "evidence": "Both percentages printed"
-      },
-      "pie-names-whole": {
-        "answer": "yes",
-        "evidence": "Subtitle states all 2,201 people aboard the Titanic, April 1912"
-      },
-      "pie-single": {
-        "answer": "yes",
-        "evidence": "One pie only"
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Bold dark on white"
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold navy title at top"
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "67.7% died, about two in three"
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle gives measure, population of 2,201 and April 1912"
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Dark title, grey subtitle about 5.7:1 on white"
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "Names British Board of Trade inquiry (1912), Titanic table in R datasets"
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Grey on white about 5.7:1"
-      },
-      "pie-direct-names": {
-        "answer": "yes",
-        "evidence": "The bright-blue wedge is labelled '67.7% Died' and the grey wedge '32.3% Survived' with leader lines, no legend."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The dark bold headline has 9 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Starts with 'About two in three people aboard the Titanic', the key finding up front."
-      },
-      "source-line-below": {
-        "answer": "yes",
-        "evidence": "The source line is placed immediately beneath the pie."
-      },
-      "source-line-left-aligned": {
-        "answer": "yes",
-        "evidence": "Source starts at x about 120 in line with the title."
-      }
-    },
-    "editorial": {
-      "pie-one-total": {
-        "answer": "yes",
-        "evidence": "67.7% + 32.3% = 100.0% of 2,201 people"
-      },
-      "pie-slice-count": {
-        "answer": "yes",
-        "evidence": "Two slices"
-      },
-      "pie-dominant": {
-        "answer": "yes",
-        "evidence": "Rust Died slice dominates at 67.7%"
-      },
-      "pie-order": {
-        "answer": "yes",
-        "evidence": "Larger Died slice from 12 o'clock clockwise, then Survived"
-      },
-      "pie-values": {
-        "answer": "yes",
-        "evidence": "Both percentages printed"
-      },
-      "pie-names-whole": {
-        "answer": "yes",
-        "evidence": "Subtitle states all 2,201 people aboard the Titanic, April 1912"
-      },
-      "pie-single": {
-        "answer": "yes",
-        "evidence": "One pie only"
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Bold near-black on cream"
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title at top"
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "67.7% died, about two in three"
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle gives measure, population of 2,201 and April 1912"
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black title, warm grey subtitle on cream"
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "Names British Board of Trade inquiry (1912), Titanic table in R datasets"
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Warm grey on cream about 5.5:1"
-      },
-      "pie-direct-names": {
-        "answer": "yes",
-        "evidence": "On cream, the rust wedge carries '67.7% Died' and the warm-grey wedge '32.3% Survived' via leader lines; no colour key is used."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The headline is 9 words long."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "'About two in three' leads the headline before the subject and verb."
-      },
-      "source-line-below": {
-        "answer": "yes",
-        "evidence": "Warm grey source line is directly below the pie."
-      },
-      "source-line-left-aligned": {
-        "answer": "yes",
-        "evidence": "Source text is left-aligned with the title block."
-      }
-    },
-    "midnight": {
-      "pie-one-total": {
-        "answer": "yes",
-        "evidence": "67.7% + 32.3% = 100.0% of 2,201 people"
-      },
-      "pie-slice-count": {
-        "answer": "yes",
-        "evidence": "Two slices"
-      },
-      "pie-dominant": {
-        "answer": "yes",
-        "evidence": "Light blue Died slice dominates at 67.7%"
-      },
-      "pie-order": {
-        "answer": "yes",
-        "evidence": "Larger Died slice from 12 o'clock clockwise, then Survived"
-      },
-      "pie-values": {
-        "answer": "yes",
-        "evidence": "Both percentages printed"
-      },
-      "pie-names-whole": {
-        "answer": "yes",
-        "evidence": "Subtitle states all 2,201 people aboard the Titanic, April 1912"
-      },
-      "pie-single": {
-        "answer": "yes",
-        "evidence": "One pie only"
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Bold white on dark navy"
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "White bold title at top"
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "67.7% died, about two in three"
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle gives measure, population of 2,201 and April 1912"
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "White title and light blue-grey subtitle on dark navy"
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "Names British Board of Trade inquiry (1912), Titanic table in R datasets"
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Light grey-blue on dark navy about 8:1"
-      },
-      "pie-direct-names": {
-        "answer": "yes",
-        "evidence": "On navy, the light-blue wedge is labelled '67.7% Died' and the slate wedge '32.3% Survived' in white with leader lines; no key."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "White headline has 9 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The headline starts with 'About two in three people', the main takeaway."
-      },
-      "source-line-below": {
-        "answer": "yes",
-        "evidence": "Muted grey-blue source line is directly under the pie."
-      },
-      "source-line-left-aligned": {
-        "answer": "yes",
-        "evidence": "Source is flush left with the headline."
-      }
-    },
-    "neutral": {
-      "pie-one-total": {
-        "answer": "yes",
-        "evidence": "67.7% + 32.3% = 100.0% of 2,201 people"
-      },
-      "pie-slice-count": {
-        "answer": "yes",
-        "evidence": "Two slices"
-      },
-      "pie-dominant": {
-        "answer": "yes",
-        "evidence": "Blue Died slice dominates at 67.7%"
-      },
-      "pie-order": {
-        "answer": "yes",
-        "evidence": "Larger Died slice from 12 o'clock clockwise, then Survived"
-      },
-      "pie-values": {
-        "answer": "yes",
-        "evidence": "Both percentages printed"
-      },
-      "pie-names-whole": {
-        "answer": "yes",
-        "evidence": "Subtitle states all 2,201 people aboard the Titanic, April 1912"
-      },
-      "pie-single": {
-        "answer": "yes",
-        "evidence": "One pie only"
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Bold near-black on white"
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title at top"
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "67.7% died, about two in three"
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle gives measure, population of 2,201 and April 1912"
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black title, grey subtitle about 5.7:1 on white"
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "Names British Board of Trade inquiry (1912), Titanic table in R datasets"
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Grey on white about 5.7:1"
-      },
-      "pie-direct-names": {
-        "answer": "yes",
-        "evidence": "The mid-blue wedge reads '67.7% Died' and the grey wedge '32.3% Survived', each by a leader line, without a legend."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The black headline is 9 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Key information 'About two in three people' comes first."
-      },
-      "source-line-below": {
-        "answer": "yes",
-        "evidence": "Source line appears right below the pie, above the empty bottom margin."
-      },
-      "source-line-left-aligned": {
-        "answer": "yes",
-        "evidence": "The source line starts at the same left margin as the title."
-      }
-    },
-    "technical": {
-      "pie-one-total": {
-        "answer": "yes",
-        "evidence": "67.7% + 32.3% = 100.0% of 2,201 people"
-      },
-      "pie-slice-count": {
-        "answer": "yes",
-        "evidence": "Two slices"
-      },
-      "pie-dominant": {
-        "answer": "yes",
-        "evidence": "Dark blue Died slice dominates at 67.7%"
-      },
-      "pie-order": {
-        "answer": "yes",
-        "evidence": "Larger Died slice from 12 o'clock clockwise, then Survived"
-      },
-      "pie-values": {
-        "answer": "yes",
-        "evidence": "Both percentages printed"
-      },
-      "pie-names-whole": {
-        "answer": "yes",
-        "evidence": "Subtitle states all 2,201 people aboard the Titanic, April 1912"
-      },
-      "pie-single": {
-        "answer": "yes",
-        "evidence": "One pie only"
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Bold near-black on near-white"
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title at top"
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "67.7% died, about two in three"
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle gives measure, population of 2,201 and April 1912"
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Dark title and slate subtitle on near-white"
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "Names British Board of Trade inquiry (1912), Titanic table in R datasets"
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Slate on near-white above 7:1"
-      },
-      "pie-direct-names": {
-        "answer": "yes",
-        "evidence": "On pale lavender the deep-blue wedge is labelled '67.7% Died' and the grey wedge '32.3% Survived' with leader lines, no colour key."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The navy headline contains 9 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The headline leads with 'About two in three people' and the outcome follows."
-      },
-      "source-line-below": {
-        "answer": "yes",
-        "evidence": "The slate source line is placed directly below the pie."
-      },
-      "source-line-left-aligned": {
-        "answer": "yes",
-        "evidence": "Source text begins at the left margin matching the headline."
-      }
-    }
-  },
+  "date": "2026-12-05",
+  "images": {},
+  "answers": {},
   "history": [
     {
       "definition": "sha256:e8accce50399faf58b17e806a27182bdc3d4c20a8aedfd611f71f44e31bbfd55",
@@ -892,50 +416,1219 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:e8accce50399faf58b17e806a27182bdc3d4c20a8aedfd611f71f44e31bbfd55",
+      "checklist": "sha256:2266e4dabc0641e0784a750206423138e943280b70f750c578c90e3916648ea2",
+      "images": {
+        "clinical": "sha256:a2acb166baef247d4f39fb6f7ef091e821263c63b8c9dc3a4003d9c07d4f04af",
+        "consulting": "sha256:a9d82da2f9008db2f9d8468d9fb60526c6728abc9e73c5be279a15b53a22ac34",
+        "editorial": "sha256:cdf74214b4e4ac3e0796b7e443c34c5803a2942fbd9d316df255f0409a1f3c8e",
+        "midnight": "sha256:47a5bb12201b8165c587777eada039ce69abb81534ec1bd44881e4e83b237626",
+        "neutral": "sha256:6db8187bbe1b43315517fd506cc99a7f19dc7ffe22d2951bd3bbb3b934ab7835",
+        "technical": "sha256:dd8f64bc740481583bd160a4f649f7a2413f752c6fc821f5f55c7e369628b349"
+      },
+      "imageDiffs": {
+        "clinical": {
+          "judgedHash": "sha256:a2acb166baef247d4f39fb6f7ef091e821263c63b8c9dc3a4003d9c07d4f04af",
+          "freshHash": "sha256:a2acb166baef247d4f39fb6f7ef091e821263c63b8c9dc3a4003d9c07d4f04af",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "consulting": {
+          "judgedHash": "sha256:a9d82da2f9008db2f9d8468d9fb60526c6728abc9e73c5be279a15b53a22ac34",
+          "freshHash": "sha256:a9d82da2f9008db2f9d8468d9fb60526c6728abc9e73c5be279a15b53a22ac34",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "editorial": {
+          "judgedHash": "sha256:cdf74214b4e4ac3e0796b7e443c34c5803a2942fbd9d316df255f0409a1f3c8e",
+          "freshHash": "sha256:cdf74214b4e4ac3e0796b7e443c34c5803a2942fbd9d316df255f0409a1f3c8e",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "midnight": {
+          "judgedHash": "sha256:47a5bb12201b8165c587777eada039ce69abb81534ec1bd44881e4e83b237626",
+          "freshHash": "sha256:47a5bb12201b8165c587777eada039ce69abb81534ec1bd44881e4e83b237626",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "neutral": {
+          "judgedHash": "sha256:6db8187bbe1b43315517fd506cc99a7f19dc7ffe22d2951bd3bbb3b934ab7835",
+          "freshHash": "sha256:6db8187bbe1b43315517fd506cc99a7f19dc7ffe22d2951bd3bbb3b934ab7835",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "technical": {
+          "judgedHash": "sha256:dd8f64bc740481583bd160a4f649f7a2413f752c6fc821f5f55c7e369628b349",
+          "freshHash": "sha256:dd8f64bc740481583bd160a4f649f7a2413f752c6fc821f5f55c7e369628b349",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        }
+      },
+      "date": "2026-12-05",
+      "answers": {
+        "clinical": {
+          "pie-one-total": {
+            "answer": "yes",
+            "evidence": "Died 67.7% + Survived 32.3% = 100.0% of the 2,201 people aboard, no rate and nothing left out"
+          },
+          "pie-slice-count": {
+            "answer": "yes",
+            "evidence": "Two slices"
+          },
+          "pie-dominant": {
+            "answer": "yes",
+            "evidence": "Blue Died slice at 67.7% is more than double the 32.3% Survived slice"
+          },
+          "pie-order": {
+            "answer": "yes",
+            "evidence": "The larger Died slice starts at 12 o'clock and runs clockwise, then the smaller Survived slice, no Other needed"
+          },
+          "pie-values": {
+            "answer": "yes",
+            "evidence": "Both slices have their percentage printed"
+          },
+          "pie-names-whole": {
+            "answer": "yes",
+            "evidence": "Subtitle states the whole: all 2,201 people aboard the Titanic, April 1912"
+          },
+          "pie-single": {
+            "answer": "yes",
+            "evidence": "One pie only"
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Bold near-black values on white"
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold title About two in three people aboard the Titanic died"
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "67.7% died, which is about two in three, as the title says"
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle names the measure (survival outcomes), the population (all 2,201 people aboard the Titanic) and the period (April 1912)"
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black title and slate subtitle on white"
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Names British Board of Trade inquiry (1912), Titanic table in R datasets"
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Slate grey on white about 7:1"
+          },
+          "pie-direct-names": {
+            "answer": "yes",
+            "evidence": "Each slice is named by a leader-line label outside it, '32.3% Survived' for the grey wedge and '67.7% Died' for the cobalt wedge, with no colour key."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Headline 'About two in three people aboard the Titanic died' is 9 words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The title opens with the finding 'About two in three people', then says they died."
+          },
+          "source-line-below": {
+            "answer": "yes",
+            "evidence": "The grey source line sits directly under the pie at the foot of the chart area."
+          },
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "The source text begins at the left margin like the headline."
+          }
+        },
+        "consulting": {
+          "pie-one-total": {
+            "answer": "yes",
+            "evidence": "67.7% + 32.3% = 100.0% of 2,201 people"
+          },
+          "pie-slice-count": {
+            "answer": "yes",
+            "evidence": "Two slices"
+          },
+          "pie-dominant": {
+            "answer": "yes",
+            "evidence": "Bright blue Died slice dominates at 67.7%"
+          },
+          "pie-order": {
+            "answer": "yes",
+            "evidence": "Larger Died slice from 12 o'clock clockwise, then Survived"
+          },
+          "pie-values": {
+            "answer": "yes",
+            "evidence": "Both percentages printed"
+          },
+          "pie-names-whole": {
+            "answer": "yes",
+            "evidence": "Subtitle states all 2,201 people aboard the Titanic, April 1912"
+          },
+          "pie-single": {
+            "answer": "yes",
+            "evidence": "One pie only"
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Bold dark on white"
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold navy title at top"
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "67.7% died, about two in three"
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle gives measure, population of 2,201 and April 1912"
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Dark title, grey subtitle about 5.7:1 on white"
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Names British Board of Trade inquiry (1912), Titanic table in R datasets"
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Grey on white about 5.7:1"
+          },
+          "pie-direct-names": {
+            "answer": "yes",
+            "evidence": "The bright-blue wedge is labelled '67.7% Died' and the grey wedge '32.3% Survived' with leader lines, no legend."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The dark bold headline has 9 words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Starts with 'About two in three people aboard the Titanic', the key finding up front."
+          },
+          "source-line-below": {
+            "answer": "yes",
+            "evidence": "The source line is placed immediately beneath the pie."
+          },
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "Source starts at x about 120 in line with the title."
+          }
+        },
+        "editorial": {
+          "pie-one-total": {
+            "answer": "yes",
+            "evidence": "67.7% + 32.3% = 100.0% of 2,201 people"
+          },
+          "pie-slice-count": {
+            "answer": "yes",
+            "evidence": "Two slices"
+          },
+          "pie-dominant": {
+            "answer": "yes",
+            "evidence": "Rust Died slice dominates at 67.7%"
+          },
+          "pie-order": {
+            "answer": "yes",
+            "evidence": "Larger Died slice from 12 o'clock clockwise, then Survived"
+          },
+          "pie-values": {
+            "answer": "yes",
+            "evidence": "Both percentages printed"
+          },
+          "pie-names-whole": {
+            "answer": "yes",
+            "evidence": "Subtitle states all 2,201 people aboard the Titanic, April 1912"
+          },
+          "pie-single": {
+            "answer": "yes",
+            "evidence": "One pie only"
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Bold near-black on cream"
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold title at top"
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "67.7% died, about two in three"
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle gives measure, population of 2,201 and April 1912"
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black title, warm grey subtitle on cream"
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Names British Board of Trade inquiry (1912), Titanic table in R datasets"
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Warm grey on cream about 5.5:1"
+          },
+          "pie-direct-names": {
+            "answer": "yes",
+            "evidence": "On cream, the rust wedge carries '67.7% Died' and the warm-grey wedge '32.3% Survived' via leader lines; no colour key is used."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The headline is 9 words long."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "'About two in three' leads the headline before the subject and verb."
+          },
+          "source-line-below": {
+            "answer": "yes",
+            "evidence": "Warm grey source line is directly below the pie."
+          },
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "Source text is left-aligned with the title block."
+          }
+        },
+        "midnight": {
+          "pie-one-total": {
+            "answer": "yes",
+            "evidence": "67.7% + 32.3% = 100.0% of 2,201 people"
+          },
+          "pie-slice-count": {
+            "answer": "yes",
+            "evidence": "Two slices"
+          },
+          "pie-dominant": {
+            "answer": "yes",
+            "evidence": "Light blue Died slice dominates at 67.7%"
+          },
+          "pie-order": {
+            "answer": "yes",
+            "evidence": "Larger Died slice from 12 o'clock clockwise, then Survived"
+          },
+          "pie-values": {
+            "answer": "yes",
+            "evidence": "Both percentages printed"
+          },
+          "pie-names-whole": {
+            "answer": "yes",
+            "evidence": "Subtitle states all 2,201 people aboard the Titanic, April 1912"
+          },
+          "pie-single": {
+            "answer": "yes",
+            "evidence": "One pie only"
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Bold white on dark navy"
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "White bold title at top"
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "67.7% died, about two in three"
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle gives measure, population of 2,201 and April 1912"
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "White title and light blue-grey subtitle on dark navy"
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Names British Board of Trade inquiry (1912), Titanic table in R datasets"
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Light grey-blue on dark navy about 8:1"
+          },
+          "pie-direct-names": {
+            "answer": "yes",
+            "evidence": "On navy, the light-blue wedge is labelled '67.7% Died' and the slate wedge '32.3% Survived' in white with leader lines; no key."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "White headline has 9 words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The headline starts with 'About two in three people', the main takeaway."
+          },
+          "source-line-below": {
+            "answer": "yes",
+            "evidence": "Muted grey-blue source line is directly under the pie."
+          },
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "Source is flush left with the headline."
+          }
+        },
+        "neutral": {
+          "pie-one-total": {
+            "answer": "yes",
+            "evidence": "67.7% + 32.3% = 100.0% of 2,201 people"
+          },
+          "pie-slice-count": {
+            "answer": "yes",
+            "evidence": "Two slices"
+          },
+          "pie-dominant": {
+            "answer": "yes",
+            "evidence": "Blue Died slice dominates at 67.7%"
+          },
+          "pie-order": {
+            "answer": "yes",
+            "evidence": "Larger Died slice from 12 o'clock clockwise, then Survived"
+          },
+          "pie-values": {
+            "answer": "yes",
+            "evidence": "Both percentages printed"
+          },
+          "pie-names-whole": {
+            "answer": "yes",
+            "evidence": "Subtitle states all 2,201 people aboard the Titanic, April 1912"
+          },
+          "pie-single": {
+            "answer": "yes",
+            "evidence": "One pie only"
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Bold near-black on white"
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold title at top"
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "67.7% died, about two in three"
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle gives measure, population of 2,201 and April 1912"
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black title, grey subtitle about 5.7:1 on white"
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Names British Board of Trade inquiry (1912), Titanic table in R datasets"
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Grey on white about 5.7:1"
+          },
+          "pie-direct-names": {
+            "answer": "yes",
+            "evidence": "The mid-blue wedge reads '67.7% Died' and the grey wedge '32.3% Survived', each by a leader line, without a legend."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The black headline is 9 words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Key information 'About two in three people' comes first."
+          },
+          "source-line-below": {
+            "answer": "yes",
+            "evidence": "Source line appears right below the pie, above the empty bottom margin."
+          },
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "The source line starts at the same left margin as the title."
+          }
+        },
+        "technical": {
+          "pie-one-total": {
+            "answer": "yes",
+            "evidence": "67.7% + 32.3% = 100.0% of 2,201 people"
+          },
+          "pie-slice-count": {
+            "answer": "yes",
+            "evidence": "Two slices"
+          },
+          "pie-dominant": {
+            "answer": "yes",
+            "evidence": "Dark blue Died slice dominates at 67.7%"
+          },
+          "pie-order": {
+            "answer": "yes",
+            "evidence": "Larger Died slice from 12 o'clock clockwise, then Survived"
+          },
+          "pie-values": {
+            "answer": "yes",
+            "evidence": "Both percentages printed"
+          },
+          "pie-names-whole": {
+            "answer": "yes",
+            "evidence": "Subtitle states all 2,201 people aboard the Titanic, April 1912"
+          },
+          "pie-single": {
+            "answer": "yes",
+            "evidence": "One pie only"
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Bold near-black on near-white"
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold title at top"
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "67.7% died, about two in three"
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle gives measure, population of 2,201 and April 1912"
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Dark title and slate subtitle on near-white"
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Names British Board of Trade inquiry (1912), Titanic table in R datasets"
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Slate on near-white above 7:1"
+          },
+          "pie-direct-names": {
+            "answer": "yes",
+            "evidence": "On pale lavender the deep-blue wedge is labelled '67.7% Died' and the grey wedge '32.3% Survived' with leader lines, no colour key."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The navy headline contains 9 words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The headline leads with 'About two in three people' and the outcome follows."
+          },
+          "source-line-below": {
+            "answer": "yes",
+            "evidence": "The slate source line is placed directly below the pie."
+          },
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "Source text begins at the left margin matching the headline."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "pie-one-total",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "pie-slice-count",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "pie-dominant",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "pie-order",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "pie-values",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "pie-names-whole",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "pie-single",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-contrast",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-present",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-finding",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-statistical-context",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-contrast",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "source-line-specific",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "source-line-contrast",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "pie-direct-names",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-length",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-front-loaded",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "source-line-below",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "source-line-left-aligned",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "pie-one-total",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "pie-slice-count",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "pie-dominant",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "pie-order",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "pie-values",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "pie-names-whole",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "pie-single",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-contrast",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-present",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-finding",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-statistical-context",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-contrast",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "source-line-specific",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "source-line-contrast",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "pie-direct-names",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-length",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-front-loaded",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "source-line-below",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "source-line-left-aligned",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "pie-one-total",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "pie-slice-count",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "pie-dominant",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "pie-order",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "pie-values",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "pie-names-whole",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "pie-single",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-contrast",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-present",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-finding",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-statistical-context",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-contrast",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "source-line-specific",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "source-line-contrast",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "pie-direct-names",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-length",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-front-loaded",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "source-line-below",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "source-line-left-aligned",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "pie-one-total",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "pie-slice-count",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "pie-dominant",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "pie-order",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "pie-values",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "pie-names-whole",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "pie-single",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-contrast",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-present",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-finding",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-statistical-context",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-contrast",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "source-line-specific",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "source-line-contrast",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "pie-direct-names",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-length",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-front-loaded",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "source-line-below",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "source-line-left-aligned",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "pie-one-total",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "pie-slice-count",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "pie-dominant",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "pie-order",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "pie-values",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "pie-names-whole",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "pie-single",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-contrast",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-present",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-finding",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-statistical-context",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-contrast",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "source-line-specific",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "source-line-contrast",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "pie-direct-names",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-length",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-front-loaded",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "source-line-below",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "source-line-left-aligned",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "pie-one-total",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "pie-slice-count",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "pie-dominant",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "pie-order",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "pie-values",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "pie-names-whole",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "pie-single",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-contrast",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-present",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-finding",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-statistical-context",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-contrast",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "source-line-specific",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "source-line-contrast",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "pie-direct-names",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-length",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-front-loaded",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "source-line-below",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "source-line-left-aligned",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        }
+      ]
     }
-  ],
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:a2acb166baef247d4f39fb6f7ef091e821263c63b8c9dc3a4003d9c07d4f04af",
-      "freshHash": "sha256:a2acb166baef247d4f39fb6f7ef091e821263c63b8c9dc3a4003d9c07d4f04af",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:a9d82da2f9008db2f9d8468d9fb60526c6728abc9e73c5be279a15b53a22ac34",
-      "freshHash": "sha256:a9d82da2f9008db2f9d8468d9fb60526c6728abc9e73c5be279a15b53a22ac34",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:cdf74214b4e4ac3e0796b7e443c34c5803a2942fbd9d316df255f0409a1f3c8e",
-      "freshHash": "sha256:cdf74214b4e4ac3e0796b7e443c34c5803a2942fbd9d316df255f0409a1f3c8e",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:47a5bb12201b8165c587777eada039ce69abb81534ec1bd44881e4e83b237626",
-      "freshHash": "sha256:47a5bb12201b8165c587777eada039ce69abb81534ec1bd44881e4e83b237626",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "neutral": {
-      "judgedHash": "sha256:6db8187bbe1b43315517fd506cc99a7f19dc7ffe22d2951bd3bbb3b934ab7835",
-      "freshHash": "sha256:6db8187bbe1b43315517fd506cc99a7f19dc7ffe22d2951bd3bbb3b934ab7835",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:dd8f64bc740481583bd160a4f649f7a2413f752c6fc821f5f55c7e369628b349",
-      "freshHash": "sha256:dd8f64bc740481583bd160a4f649f7a2413f752c6fc821f5f55c7e369628b349",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    }
-  }
+  ]
 }

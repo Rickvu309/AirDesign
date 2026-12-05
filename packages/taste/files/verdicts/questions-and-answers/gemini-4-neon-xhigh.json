@@ -1,6 +1,6 @@
 {
   "block": "questions-and-answers",
-  "definition": "sha256:0b0fedee41f632a9dcdb794a3310a480bd71f86575a69d8b3c10d5fedb1dcf69",
+  "definition": "sha256:3822d4352580800282f54926ff521144215c9d35f8cf9c7fe7980993a981af47",
   "checklist": "sha256:f8143b32a9af13aa44674b7cc3d1e8df71f5d7a3909cc32fd1b528c9ddc3c50f",
   "judge": {
     "vendor": "google",

@@ -1,6 +1,6 @@
 {
   "block": "cost-benefit",
-  "definition": "sha256:ce7ae81730093ebff6dc7d28cbc7823158e1d844dcb988ba62eab66bd98355c7",
+  "definition": "sha256:53e2f737e5c784c30833222a6832312043be280744b354618e0423a4800c710f",
   "checklist": "sha256:4c1afd1760f7ab53f09feb6acc8da4085c78fbcf88a3ee71425d9795b25c14f5",
   "judge": {
     "vendor": "anthropic",

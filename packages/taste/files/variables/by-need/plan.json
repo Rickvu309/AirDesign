@@ -2,6 +2,7 @@
   "base": {
     "part.agenda-item.gap": "{gap.group}",
     "part.agenda.marker-number.ink.muted": "text2",
+    "part.checklist.tick-box.notApplicable.weight": "{part.tick-box.weight}",
     "part.step-indicator.gap": "{space.200}",
     "part.step-indicator.space": "{space.100}",
     "part.step-indicator.dot": "{sizing.dot}",
@@ -140,7 +141,10 @@
     "layout.region.checklist.w": 1120,
     "layout.region.owners.w": 944,
     "layout.region.roadmapNames.w": 320,
-    "layout.region.steps.w": 1254
+    "layout.region.steps.w": 1254,
+    "sizing.useOfFunds.allocation": 1120,
+    "sizing.useOfFunds.donut": 416,
+    "sizing.useOfFunds.minimum.w": 1120
   },
   "standard": {
     "layout.region.checklist.w": 1248,

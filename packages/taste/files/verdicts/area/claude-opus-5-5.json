@@ -1,21 +1,506 @@
 {
   "block": "area",
-  "definition": "sha256:4ea471f3c4769f53b83381093d8c42a7bd29943bbf4ed73883479b1900d01194",
+  "definition": "sha256:cb2fa1d73e46f3f03a7b7d7d520b13b484bcccf1e31ec1246c7b6f0b2d9218d6",
   "checklist": "sha256:46622e0660946c4f0e7bda48d968e46798eda6fc2b7019d5e650cfd248087b63",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"
   },
-  "date": "2026-12-03",
+  "date": "2026-12-05",
   "images": {
-    "consulting": "sha256:a8c7384593f082e48f9fde8dcc47fd6c3deb87a48dd13b24db92841489d46dbf"
+    "clinical": "sha256:806e1079c2e4b8d1f97fa3ef67b8350c2c3677242e71ae0a4af443c6561ad421",
+    "consulting": "sha256:18ce0d8b8dfbd21a558ecc42f61ff547f55f9bfd009bff8e92a04925f438db68",
+    "editorial": "sha256:497f209b1193500a50396d2b252c9a4d9079970b3f5106fa25ec93659438f58e",
+    "midnight": "sha256:3fac69390c58949df6aa74983795982680d45b8ff83666c4aac3db76471ea1a2",
+    "neutral": "sha256:020ab7dc468f2836042ca39806e8a72c6889487c8c9cfbcfd79ba43d06101e1e",
+    "technical": "sha256:3f2bce29864242cbe3f58e1c247df41bf40caab6f471c9189e324b3d4c604efd"
   },
   "answers": {
-    "consulting": {
+    "clinical": {
+      "area-time": {
+        "answer": "yes",
+        "evidence": "Ten yearly ticks 2016 to 2025 sit at equal spacing under the plot on the white clinical slide, a continuous year axis."
+      },
+      "area-enough-points": {
+        "answer": "yes",
+        "evidence": "Online, Stores and Phone each have ten yearly vertices (2016-2025), with visible kinks at 2019 and 2020 on the royal blue Online edge."
+      },
+      "area-zero": {
+        "answer": "yes",
+        "evidence": "Left axis reads 0, 5, 10, 15 with the royal blue Online fill resting on the 0 baseline; no break mark anywhere."
+      },
+      "area-parts-of-total": {
+        "answer": "yes",
+        "evidence": "Online, Stores and Phone orders stack to a top edge near 14.6 million in 2025, three channels that sum to total orders."
+      },
+      "area-series-count": {
+        "answer": "yes",
+        "evidence": "Only three stacked layers: blue Online, mid-grey Stores and pale grey Phone."
+      },
+      "area-baseline-series": {
+        "answer": "yes",
+        "evidence": "Online, the headline series, is the blue layer on the baseline; Stores sits above it and Phone on top, the same order as the right-end names."
+      },
+      "area-direct-names": {
+        "answer": "yes",
+        "evidence": "Phone, Stores and a bold Online are set at the right end of the plot level with their layers; there is no key."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each right-end name sits beside its own band: Phone at the thin top grey strip, Stores mid grey band, Online beside the blue fill."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Labels Online/Stores/Phone are the channels named in the subtitle 'Orders by channel' and the title says 'Online' too."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Series names, year ticks and the 0-15 value ticks are all set level; nothing is rotated."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the longest label here is the six-letter 'Online', beside years 2016-2025."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: this is a stacked area with names at the right end of blue and grey bands."
+      },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Series labels Phone, Stores and bold Online sit in near-black type on white beside the 2025 edge, not on the grey or blue fills; axis years and 0-15 ticks are mid-grey on white and read clearly."
+        "evidence": "Dark charcoal series names and grey-blue ticks on the plain white background read clearly, well above 4.5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold dark title 'Online reached 45% of orders in 2025' sits above the chart at upper left."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The title states the finding: in 2025 the blue Online band is about 6.6 of a 14.6 million total, roughly 45%."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle 'Orders by channel, 2016–2025, millions' gives measure, period and unit; no geography is implied by the data."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black bold title and slate grey subtitle on white are both high contrast."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Footer names 'AirDesign, retail order volumes by channel, 2016–2025 (illustrative)', a specific named dataset."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The source line is mid slate grey on white, comfortably above 4.5:1 at its small size."
+      }
+    },
+    "consulting": {
+      "area-time": {
+        "answer": "yes",
+        "evidence": "The x axis runs 2016, 2017 ... 2025 at even intervals beneath the electric blue and grey stack, a time scale not categories."
+      },
+      "area-enough-points": {
+        "answer": "yes",
+        "evidence": "There are ten year points per layer; the Online top edge bends at 2019 and 2020 and climbs steadily to 2025."
+      },
+      "area-zero": {
+        "answer": "yes",
+        "evidence": "Value ticks 0, 5, 10, 15 start at 0 where the bright blue Online fill sits; the axis is unbroken."
+      },
+      "area-parts-of-total": {
+        "answer": "yes",
+        "evidence": "The bright blue, blue-grey and pale grey bands are channel order counts that add to a top line rising from 10 to about 14.6 million."
+      },
+      "area-series-count": {
+        "answer": "yes",
+        "evidence": "Three series are stacked: Online in vivid blue, Stores in blue-grey, Phone in a thin light grey band."
+      },
+      "area-baseline-series": {
+        "answer": "yes",
+        "evidence": "Vivid blue Online, the series the title is about, rests on zero, with Stores then Phone above in the order of the right-hand labels."
+      },
+      "area-direct-names": {
+        "answer": "yes",
+        "evidence": "Names sit just right of the 2025 edge: Phone near 14.5, Stores near 10, bold Online near 3; no legend box."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each name aligns vertically with the middle of its band at 2025, so the bold 'Online' clearly marks the vivid blue layer."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The band names match the subtitle's 'by channel' and the headline's word 'Online'."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text is upright: the three channel names, the ten year ticks and the value ticks."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No long category name: labels are the short words Phone, Stores and Online."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars appear; the exhibit is a three-layer area chart over years."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Black-navy channel names and mid-grey tick numbers on white are easily legible, above AA."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A heavy navy-black headline 'Online reached 45% of orders in 2025' opens the slide."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline gives the takeaway; the vivid blue layer at 2025 reaches about 6.6 of the roughly 14.6 total."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Grey subtitle 'Orders by channel, 2016–2025, millions' states the measure, years and unit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The very dark navy title and medium grey subtitle sit on pure white with strong contrast."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Bottom-left reads 'Source: AirDesign, retail order volumes by channel, 2016–2025 (illustrative)', naming the dataset."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The grey source text on the white consulting background is readable and above 4.5:1."
+      }
+    },
+    "editorial": {
+      "area-time": {
+        "answer": "yes",
+        "evidence": "On the cream page, years 2016 through 2025 are evenly spaced along the bottom of the rust and taupe stack."
+      },
+      "area-enough-points": {
+        "answer": "yes",
+        "evidence": "Ten annual points per series; the rust Online edge steps up visibly between 2019 and 2020."
+      },
+      "area-zero": {
+        "answer": "yes",
+        "evidence": "The 0 tick sits at the rust layer's base, with 5, 10, 15 above and no axis break."
+      },
+      "area-parts-of-total": {
+        "answer": "yes",
+        "evidence": "Rust Online, warm grey Stores and pale taupe Phone are additive channel orders whose top edge is total orders."
+      },
+      "area-series-count": {
+        "answer": "yes",
+        "evidence": "Three layers only: burnt-orange Online, warm grey Stores, light taupe Phone."
+      },
+      "area-baseline-series": {
+        "answer": "yes",
+        "evidence": "The burnt-orange Online layer, the focus of the headline, sits on the baseline; Stores then Phone follow upward, matching the label order."
+      },
+      "area-direct-names": {
+        "answer": "yes",
+        "evidence": "Phone, Stores and bold Online are typeset at the right end of the cream plot opposite their layers; no key."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "'Online' in bold sits beside the rust fill and 'Phone' beside the narrow taupe top strip, so each name points to one band."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Online, Stores and Phone are the channels referred to in 'Orders by channel' and the headline's 'Online'."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Every label in the editorial grotesque type is horizontal, including ticks and series names."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long names: the editorial labels are Phone, Stores and Online only."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: rust and warm grey areas stacked over a year axis."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black names and dark grey ticks against the warm cream background read with ample contrast."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The bold black title 'Online reached 45% of orders in 2025' heads the cream slide."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The title states what the rust band shows: Online at about 45% of the 2025 total."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Warm grey subtitle 'Orders by channel, 2016–2025, millions' names measure, period and unit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Black title and warm dark-grey subtitle on cream comfortably exceed AA."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The footer cites 'AirDesign, retail order volumes by channel, 2016–2025 (illustrative)'."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The warm grey source line stays clearly legible on the cream ground, above 4.5:1."
+      }
+    },
+    "midnight": {
+      "area-time": {
+        "answer": "yes",
+        "evidence": "Light grey year ticks 2016-2025 are equally spaced along the bottom of the dark navy slide, a continuous year axis."
+      },
+      "area-enough-points": {
+        "answer": "yes",
+        "evidence": "Each of the periwinkle and slate layers has ten year vertices, with the Online rise between 2019 and 2020 visible."
+      },
+      "area-zero": {
+        "answer": "yes",
+        "evidence": "The periwinkle Online fill starts at the 0 tick; ticks 0/5/10/15 are continuous with no break."
+      },
+      "area-parts-of-total": {
+        "answer": "yes",
+        "evidence": "Periwinkle Online, slate Stores and dark slate Phone stack as channel orders whose summed top edge reaches about 14.6 million."
+      },
+      "area-series-count": {
+        "answer": "yes",
+        "evidence": "Three stacked series, separated by thin dark lines: periwinkle, mid slate and dark slate."
+      },
+      "area-baseline-series": {
+        "answer": "yes",
+        "evidence": "The light periwinkle Online layer, the headline subject, lies on the baseline with Stores and Phone above in label order."
+      },
+      "area-direct-names": {
+        "answer": "yes",
+        "evidence": "White names Phone, Stores and bold Online are placed at the right end beside their bands on the navy ground; no legend."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Bold white 'Online' sits opposite the periwinkle fill and 'Phone' level with the thin dark-slate top strip."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Labels use Online, Stores, Phone, the channels the subtitle 'Orders by channel' refers to."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "White series names and pale grey tick numbers are all horizontal on the midnight slide."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category: white labels are only Phone, Stores, Online."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: three periwinkle and slate areas fill the plot from 2016 to 2025, named in white at the right end."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White names and light grey ticks sit on very dark navy (labels are outside the fills), far above 4.5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "White bold title 'Online reached 45% of orders in 2025' sits at top left of the navy slide."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline states the visible result: the periwinkle band reaches roughly 45% of total orders in 2025."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Blue-grey subtitle 'Orders by channel, 2016–2025, millions' gives measure, period and unit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White title and light blue-grey subtitle on near-black navy are strongly legible."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Light grey footer reads 'Source: AirDesign, retail order volumes by channel, 2016–2025 (illustrative)'."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The pale grey source line against the dark navy background is easily above 4.5:1."
+      }
+    },
+    "neutral": {
+      "area-time": {
+        "answer": "yes",
+        "evidence": "Years 2016 to 2025 in a grey grotesque are evenly spaced under the cobalt and grey stack on white."
+      },
+      "area-enough-points": {
+        "answer": "yes",
+        "evidence": "Ten yearly points per layer; the cobalt top edge has a steep segment from 2019 to 2020."
+      },
+      "area-zero": {
+        "answer": "yes",
+        "evidence": "The cobalt Online fill rests on 0; the left ticks 0, 5, 10, 15 run unbroken."
+      },
+      "area-parts-of-total": {
+        "answer": "yes",
+        "evidence": "Cobalt Online, neutral grey Stores and light grey Phone are channel order counts summing to the top edge total."
+      },
+      "area-series-count": {
+        "answer": "yes",
+        "evidence": "Three layers: cobalt blue Online, neutral mid grey Stores, light grey Phone."
+      },
+      "area-baseline-series": {
+        "answer": "yes",
+        "evidence": "Cobalt Online, the series the headline is about, sits directly on zero; Stores and Phone are stacked above in label order."
+      },
+      "area-direct-names": {
+        "answer": "yes",
+        "evidence": "Black names Phone, Stores, bold Online stand just right of 2025, each opposite its band; no key is drawn."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "'Stores' is centred on the wide neutral grey band and bold 'Online' beside the cobalt fill, so the targets are clear."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Online, Stores and Phone are the channels in the subtitle 'Orders by channel'; the title repeats 'Online'."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Every label, from series names to year and value ticks, is set horizontally."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No long category name: neutral labels Phone, Stores, Online are one short word each."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: cobalt Online and two grey areas stack over ten years, with names in black past the 2025 edge."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Black series names and grey ticks on white are high contrast."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The black bold headline 'Online reached 45% of orders in 2025' sits above the plot."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline gives the finding the cobalt band shows: Online about 6.6 of 14.6 million in 2025."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Grey subtitle 'Orders by channel, 2016–2025, millions' supplies measure, years and unit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Black title and mid-grey subtitle on white both pass AA easily."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Footer cites 'AirDesign, retail order volumes by channel, 2016–2025 (illustrative)' as the dataset."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The grey source line on white is clearly readable, above 4.5:1."
+      }
+    },
+    "technical": {
+      "area-time": {
+        "answer": "yes",
+        "evidence": "On the pale blue-grey page, years 2016-2025 are equally spaced under the navy and cool grey stack."
+      },
+      "area-enough-points": {
+        "answer": "yes",
+        "evidence": "Each layer has ten annual points; the dark navy Online edge kinks at 2019, 2020 and 2021."
+      },
+      "area-zero": {
+        "answer": "yes",
+        "evidence": "Ticks 0, 5, 10, 15 begin at 0 where the deep navy Online fill sits; no break."
+      },
+      "area-parts-of-total": {
+        "answer": "yes",
+        "evidence": "Navy Online, cool grey Stores and light lavender-grey Phone are channel orders stacked to a total top edge."
+      },
+      "area-series-count": {
+        "answer": "yes",
+        "evidence": "Three stacked series: deep navy, cool blue-grey and a thin pale lavender-grey band."
+      },
+      "area-baseline-series": {
+        "answer": "yes",
+        "evidence": "The deep navy Online layer, the subject of the title, is on the baseline; Stores then Phone above, matching the right-end labels."
+      },
+      "area-direct-names": {
+        "answer": "yes",
+        "evidence": "Phone, Stores and bold Online are set right of the 2025 edge beside their layers; no legend on the technical slide."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Bold 'Online' sits beside the navy fill, 'Phone' beside the narrow top band, so each name matches one layer."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The names Online, Stores, Phone match the 'Orders by channel' subtitle and 'Online' in the title."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text in the wide technical sans is horizontal, including ticks and series names."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category: navy-slide labels are Phone, Stores, Online."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: a navy and blue-grey area stack over years."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy names and slate ticks on the very light blue-grey background read with strong contrast."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold navy title 'Online reached 45% of orders in 2025' heads the slide at upper left."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The title states the finding the navy band shows: Online near 45% of 2025 orders."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Slate subtitle 'Orders by channel, 2016–2025, millions' identifies measure, period and unit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy title and slate subtitle on pale blue-grey pass AA comfortably."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Footer reads 'Source: AirDesign, retail order volumes by channel, 2016–2025 (illustrative)'."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The slate source line on the pale blue-grey ground is clearly above 4.5:1."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:4ea471f3c4769f53b83381093d8c42a7bd29943bbf4ed73883479b1900d01194",
+      "checklist": "sha256:46622e0660946c4f0e7bda48d968e46798eda6fc2b7019d5e650cfd248087b63",
+      "images": {
+        "consulting": "sha256:a8c7384593f082e48f9fde8dcc47fd6c3deb87a48dd13b24db92841489d46dbf"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "consulting": {
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Series labels Phone, Stores and bold Online sit in near-black type on white beside the 2025 edge, not on the grey or blue fills; axis years and 0-15 ticks are mid-grey on white and read clearly."
+          }
+        }
+      }
+    }
+  ]
 }

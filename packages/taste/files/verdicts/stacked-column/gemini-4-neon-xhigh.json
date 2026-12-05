@@ -1,7 +1,7 @@
 {
   "block": "stacked-column",
   "variant": "absolute",
-  "definition": "sha256:5bd675852e0da8fd4b5435a9c2764bda0bb989e4ab953f978348d1f4938e3114",
+  "definition": "sha256:5d12556f145ed10b89764e8ada79ec9a287272befa3bce7fbb7d6edd30a894b1",
   "checklist": "sha256:6571d1b5d8994a122b314622901a7496ac413c47f8889add2f040e91405bdf3e",
   "judge": {
     "vendor": "google",

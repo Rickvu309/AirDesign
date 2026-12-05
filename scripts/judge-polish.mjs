@@ -202,9 +202,8 @@ async function compare(folder, parts, values, { repo, inventory }) {
   const anchors = values.anchors ? anchorsAt(path.resolve(values.anchors)) : []
   const scratch = mkdtempSync(path.join(path.dirname(repo), ".judge-revisions-"))
   try {
-    const checkout = path.join(scratch, "checkout")
     for (const [side, commit] of Object.entries({ before, after }))
-      await captureRevision(repo, commit, checkout, {
+      await captureRevision(repo, commit, path.join(scratch, `checkout-${side}`), {
         out: path.join(scratch, side),
         parts,
         blocks,

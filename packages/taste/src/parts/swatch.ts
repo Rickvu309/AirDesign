@@ -9,7 +9,7 @@ export const swatch = definePart({
   tier: "simple",
   props: {
     name: text("Swatch"),
-    mark: choice(["square", "part", "anchor", "path", "group", "highlighted-node"], "square"),
+    mark: choice(["square", "part", "anchor", "path", "group", "highlighted-node", "near-critical-node"], "square"),
     color: choice(paletteColorVars, "accent1"),
     emphasis,
   },
@@ -20,7 +20,7 @@ export const swatch = definePart({
     group: "{part.swatch.group}",
     highlight: { opacity: "{part.swatch.highlight.opacity}", weight: "{part.swatch.highlight.weight}" },
   },
-  build: ({ name, mark, color }, { size, path, group, highlight }) => {
+  build: ({ name, mark, color }, { size, path: outlineWeight, group, highlight }) => {
     if (mark === "anchor") return { type: "frame", name }
     if (mark === "square")
       return {
@@ -32,13 +32,14 @@ export const swatch = definePart({
           fills: [{ kind: "solid", color: { var: color } }],
         },
       }
-    if (mark === "group")
+    if (mark === "group" || mark === "near-critical-node")
       return {
         type: "shape",
         name,
         props: {
+          ...(mark === "near-critical-node" ? { fills: [{ kind: "solid", color: { var: "background2" } }] } : {}),
           strokes: [{ kind: "solid", color: { var: "text2" } }],
-          stroke: { weight: group, align: "inside", dash: "dash" },
+          stroke: { weight: mark === "group" ? group : outlineWeight, align: "inside", dash: "dash" },
         },
       }
     const lit = mark === "highlighted-node"
@@ -55,7 +56,7 @@ export const swatch = definePart({
           ? {}
           : {
               strokes: [{ kind: "solid", color: { var: "accent1" } }],
-              stroke: { weight: lit ? highlight.weight : path, align: "inside", dash: "solid" },
+              stroke: { weight: lit ? highlight.weight : outlineWeight, align: "inside", dash: "solid" },
             }),
       },
     }

@@ -1,6 +1,6 @@
 {
   "block": "histogram",
-  "definition": "sha256:7687fb34b1dccf1ff72ab06ae040e75e760006d9155caabcd20dda1c23d3db96",
+  "definition": "sha256:21c14681c017f8eb7309cac42233ee817cf9d327664375837ca48eaeb75b3844",
   "checklist": "sha256:1738fecd78b34ed73393695d19b4c28e65ae3a708d80a90c9bb58a0e97daef54",
   "judge": {
     "vendor": "anthropic",

@@ -246,7 +246,7 @@ export const proveChartSamples = {
   },
   pie: {
     title: "Crew were the largest group aboard the Titanic",
-    subtitle: "Share of all people aboard the Titanic by ticket class or crew status",
+    subtitle: "Share of all people aboard the Titanic by ticket class or crew status, April 1912",
     parts: [
       ["Crew", 40.2],
       ["Third class", 32.1],

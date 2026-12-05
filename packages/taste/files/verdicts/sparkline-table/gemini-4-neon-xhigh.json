@@ -1,35 +1,64 @@
 {
   "block": "sparkline-table",
-  "definition": "sha256:214143dfe291d7ecef96d8e620073dd619ce126d58265969d7385aed2ac6bf0c",
+  "definition": "sha256:2ae959f335b9fa5877704e1b2ebab1d1f70140e1b051038683853bc654b269c9",
   "checklist": "sha256:5997622d198af2a2b885f423ebb3e53c0342e72084e68dcb1525ed6e3c88cee5",
   "judge": {
     "vendor": "google",
     "model": "gemini-4-neon-xhigh"
   },
-  "date": "2026-12-03",
-  "images": {
-    "midnight": "sha256:66d73b669b06eb1b4d00edcea856388f76ff8a71938960a7561b1ac73579fb79",
-    "editorial": "sha256:4d4c3d0dd1111de23913039936ad5a164067ac843bf27a5b2f2cd075260c0258",
-    "neutral": "sha256:22971e15773e5c02bcf7d520b7b88eceb7b3b46f2b58a4fa356f542b5eb7dacb"
-  },
-  "answers": {
-    "editorial": {
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stack with a separate key: the warm-cream slide shows six contact-centre service rows (Calls answered within a minute at 83.4% down to Customers satisfied with the call at 89.7%) with rust-brown inline sparklines and only a single '! Misses its target' footnote badge."
-      }
-    },
-    "midnight": {
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No category labels beside horizontal bars: the dark-navy slide is a five-column contact-centre table (Measure, Target, Oct 2025, vs Sep 2025, Trend) pairing six row names under Speed and Quality with right-aligned figures and tiny blue line sparklines."
-      }
-    },
-    "neutral": {
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stack with a separate key: the white table groups numerical columns (Target, Oct 2025, vs Sep 2025) under bold Speed and Quality dividers with cobalt trend lines spanning Nov 2024 to Oct 2025, containing neither stacked segments nor a category legend."
-      }
+  "date": "2026-12-05",
+  "images": {},
+  "answers": {},
+  "history": [
+    {
+      "definition": "sha256:214143dfe291d7ecef96d8e620073dd619ce126d58265969d7385aed2ac6bf0c",
+      "checklist": "sha256:5997622d198af2a2b885f423ebb3e53c0342e72084e68dcb1525ed6e3c88cee5",
+      "images": {
+        "midnight": "sha256:66d73b669b06eb1b4d00edcea856388f76ff8a71938960a7561b1ac73579fb79",
+        "editorial": "sha256:4d4c3d0dd1111de23913039936ad5a164067ac843bf27a5b2f2cd075260c0258",
+        "neutral": "sha256:22971e15773e5c02bcf7d520b7b88eceb7b3b46f2b58a4fa356f542b5eb7dacb"
+      },
+      "date": "2026-12-05",
+      "answers": {
+        "editorial": {
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack with a separate key: the warm-cream slide shows six contact-centre service rows (Calls answered within a minute at 83.4% down to Customers satisfied with the call at 89.7%) with rust-brown inline sparklines and only a single '! Misses its target' footnote badge."
+          }
+        },
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category labels beside horizontal bars: the dark-navy slide is a five-column contact-centre table (Measure, Target, Oct 2025, vs Sep 2025, Trend) pairing six row names under Speed and Quality with right-aligned figures and tiny blue line sparklines."
+          }
+        },
+        "neutral": {
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack with a separate key: the white table groups numerical columns (Target, Oct 2025, vs Sep 2025) under bold Speed and Quality dividers with cobalt trend lines spanning Nov 2024 to Oct 2025, containing neither stacked segments nor a category legend."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "editorial",
+          "rule": "legend-stack-order",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "legend-stack-order",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        }
+      ]
     }
-  }
+  ]
 }
