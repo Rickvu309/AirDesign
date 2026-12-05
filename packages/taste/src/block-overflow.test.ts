@@ -1,7 +1,7 @@
 import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
-import { BlockPropertyError, block, blocks, formats, problemRules, styles, variablesOf } from "./index.js"
+import { BlockPropertyError, block, blockOf, blocks, formats, problemRules, styles, variablesOf } from "./index.js"
 
 type Value = unknown
 type Deck = { readonly theme: doom.Theme; readonly size: doom.Props["size"] }
@@ -71,7 +71,7 @@ function stressed(name: string, stress: keyof typeof stresses): Readonly<Record<
 type Outcome = { readonly refused: string } | { readonly problems: readonly string[]; readonly pastTheBody: number }
 
 function placed(name: string, props: Value, deck: Deck): Outcome {
-  const { minimum: room, ...listed } = blocks().find((each) => each.name === name)!
+  const { minimum: room, ...listed } = blockOf(name, variablesOf(deck.theme, deck.size), deck.theme)!
   let tree: doom.TreeNode
   try {
     tree = block(name, props, { ...deck, room })
