@@ -9,5 +9,5 @@ export const kicker = definePart({
   props: { name: text("Kicker"), text: text(""), emphasis },
   variants: emphases,
   settings: { style: "label", color: { var: "accent1" } },
-  build: textLayer,
+  build: (words, look) => textLayer(words, words.emphasis === "emphasised" ? { ...look, case: "upper" } : look),
 })

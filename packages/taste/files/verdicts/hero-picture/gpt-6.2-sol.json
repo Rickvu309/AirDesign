@@ -1,0 +1,200 @@
+{
+  "block": "hero-picture",
+  "definition": "sha256:54597508d5d639a46581162ae3b9789bd9d8399ac8eefc97adc69eb4e6a63dea",
+  "checklist": "sha256:68599428c806bb1170248ac3f2ee6cd828c2746d90a403658598ee7593470b26",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-12-05",
+  "images": {
+    "clinical": "sha256:c8cf5823e3e675a496caa1289643e9575a541e25866975c795466a0464338e2b",
+    "consulting": "sha256:a25d57b6d1308e92ce2cab24e965a35d35e1f07c9087e28c16b1890de4060adb",
+    "editorial": "sha256:c5ec490b46d3eab8a4dbb39fc350974f52c310e2f0038d53e128a3260745a8de",
+    "midnight": "sha256:a2200f125169607bcef5787db1f62b4cd71f9984546e983d6a814b1cfe37f77b",
+    "neutral": "sha256:eb83babc69744d9e80b662fa7db85d4133ed36a6874982b84f6f2456fe19c36c",
+    "technical": "sha256:b7e83f162f40bb00d4e30ef455c3428452d1e45c8c45fa411b4649d8c3fb774a"
+  },
+  "answers": {
+    "clinical": {
+      "hero-picture-contrast": {
+        "answer": "yes",
+        "evidence": "Every charcoal headline stroke sits inside the solid pale blue-gray overlay, giving 13.02:1 from the initial A to the final t."
+      },
+      "hero-picture-relevant": {
+        "answer": "yes",
+        "evidence": "Below the dark sky, red port cranes stand above a loaded Hapag-Lloyd vessel, directly illustrating the terminal's night operations."
+      },
+      "hero-picture-resolution": {
+        "answer": "yes",
+        "evidence": "The orange crane booms have crisp silhouettes against the sky, and the Hapag-Lloyd hull marking remains readable across the full-width shot."
+      },
+      "hero-picture-glance": {
+        "answer": "yes",
+        "evidence": "The heavy sans-serif title makes 'Altenwerder works' the first read and puts the short time phrase directly beneath it, with the lit dock supplying immediate context."
+      },
+      "hero-picture-two-lines": {
+        "answer": "yes",
+        "evidence": "The first row ends after 'works'; 'through the night' takes the second row with the same broad, heavy letterforms."
+      },
+      "hero-picture-one-idea": {
+        "answer": "yes",
+        "evidence": "The lower-left panel contains the headline and a single three-word visit kicker. The rest of the slide is the port scene and its reflections."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "On the cool off-white rectangle, the smaller blue visit kicker reaches 5.76:1 and the large charcoal title reaches 13.02:1."
+      }
+    },
+    "consulting": {
+      "hero-picture-contrast": {
+        "answer": "yes",
+        "evidence": "The navy serif, including the thin serifs and the descenders in 'through', is entirely backed by the same opaque gray field at 15.24:1."
+      },
+      "hero-picture-relevant": {
+        "answer": "yes",
+        "evidence": "A row of illuminated gantry cranes surrounds a container ship whose stacked cargo and branded hull make this an identifiable working port after dark."
+      },
+      "hero-picture-resolution": {
+        "answer": "yes",
+        "evidence": "The individual container rows along the middle and the blue diagonal crane braces remain distinct at slide width."
+      },
+      "hero-picture-glance": {
+        "answer": "yes",
+        "evidence": "The wide-set navy serif dominates the left side, and its five words form a single plain statement above the dark water."
+      },
+      "hero-picture-two-lines": {
+        "answer": "yes",
+        "evidence": "'Altenwerder works' and 'through the night' occupy one serif row each, with equally prominent capitals and lowercase across the wrap."
+      },
+      "hero-picture-one-idea": {
+        "answer": "yes",
+        "evidence": "The vivid blue visit label sits alone over the two-row serif statement. Above and beside the panel, the containers and cranes are part of the photograph."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The electric-blue small caps have 5.00:1 against the light gray panel, while the dark serif shapes reach 15.24:1 there."
+      }
+    },
+    "editorial": {
+      "hero-picture-contrast": {
+        "answer": "yes",
+        "evidence": "The opaque warm-cream panel keeps the bright dock reflections outside the headline area, leaving the near-black serif at 13.44:1 across both rows."
+      },
+      "hero-picture-relevant": {
+        "answer": "yes",
+        "evidence": "The ship's lit superstructure and the floodlit cranes behind the cargo are concrete signs of activity at the terminal named in the headline."
+      },
+      "hero-picture-resolution": {
+        "answer": "yes",
+        "evidence": "The cables beside the raised booms and the outlines of the containers over the cream panel are still individually visible in the full-slide image."
+      },
+      "hero-picture-glance": {
+        "answer": "yes",
+        "evidence": "The large near-black serif starts with the place name, and the shorter second line completes the statement without a competing text block."
+      },
+      "hero-picture-two-lines": {
+        "answer": "yes",
+        "evidence": "The editorial serif breaks at the natural phrase boundary before 'through', and the second line retains the first line's large letter height."
+      },
+      "hero-picture-one-idea": {
+        "answer": "yes",
+        "evidence": "The rust-colored visit kicker is the sole extra line on the cream title panel. The illuminated waterfront fills the remaining space."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The rust kicker clears the normal-text threshold at 4.62:1 on cream, and the much larger dark title reaches 13.44:1 on the same surface."
+      }
+    },
+    "midnight": {
+      "hero-picture-contrast": {
+        "answer": "yes",
+        "evidence": "The white headline lies fully inside the solid navy rectangle, including the long lower row, so the visible background stays at 14.34:1 behind the lettering."
+      },
+      "hero-picture-relevant": {
+        "answer": "yes",
+        "evidence": "Bright terminal work lights illuminate a freighter loaded with shipping containers under a black sky, matching the headline's night shift."
+      },
+      "hero-picture-resolution": {
+        "answer": "yes",
+        "evidence": "At the exposed right edge, the angled crane members and upright red booms remain defined next to the naturally streaked reflections in the water."
+      },
+      "hero-picture-glance": {
+        "answer": "yes",
+        "evidence": "The white sans-serif statement is the strongest element on the dark panel, and the two short rows read together as one sentence about the terminal."
+      },
+      "hero-picture-two-lines": {
+        "answer": "yes",
+        "evidence": "The first white row holds the place and verb. The second holds the time phrase at the same large type size."
+      },
+      "hero-picture-one-idea": {
+        "answer": "yes",
+        "evidence": "The navy panel pairs one small blue visit label with the main white statement over the harbor image."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The light-blue lettering stays readable at 5.73:1 on navy, and the off-white headline reaches 14.34:1 there."
+      }
+    },
+    "neutral": {
+      "hero-picture-contrast": {
+        "answer": "yes",
+        "evidence": "The nearly black sans-serif strokes are all on the light neutral panel at 16.00:1, with clear space past the right end of both lines before the photo resumes."
+      },
+      "hero-picture-relevant": {
+        "answer": "yes",
+        "evidence": "The lit container stacks across the ship's deck and the crane gantries spanning the horizon show the type of nighttime work taking place at Altenwerder."
+      },
+      "hero-picture-resolution": {
+        "answer": "yes",
+        "evidence": "The horizontal edges of the ship and container stacks above the panel stay well defined, and the individual red warning lights on the cranes remain visible."
+      },
+      "hero-picture-glance": {
+        "answer": "yes",
+        "evidence": "The direct five-word statement is set in broad black sans-serif strokes and starts from a single obvious left edge just below the visit label."
+      },
+      "hero-picture-two-lines": {
+        "answer": "yes",
+        "evidence": "A single break puts 'through the night' on the lower baseline, with both rows still strongly filling the left portion of the card."
+      },
+      "hero-picture-one-idea": {
+        "answer": "yes",
+        "evidence": "The light card holds 'Hamburg terminal visit' and the headline. Outside the card, the colored vertical bands are harbor lights reflected in water."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The royal-blue visit label measures 5.36:1 on the pale gray card, and both rows of the nearly black title measure 16.00:1."
+      }
+    },
+    "technical": {
+      "hero-picture-contrast": {
+        "answer": "yes",
+        "evidence": "The panel starts beneath the brightest reflections and supplies a single icy background for both rows of deep navy type at 14.79:1."
+      },
+      "hero-picture-relevant": {
+        "answer": "yes",
+        "evidence": "At the bow of the loaded ship, a lit quay and multiple dock cranes show the equipment behind the headline's claim about the terminal operating at night."
+      },
+      "hero-picture-resolution": {
+        "answer": "yes",
+        "evidence": "Even with the photograph spanning both slide edges, the gaps between the crane frames and the geometry of their crossbeams remain easy to pick out."
+      },
+      "hero-picture-glance": {
+        "answer": "yes",
+        "evidence": "The bold title starts well inside the card and puts the action on the first line, with the words 'through the night' directly below the same left edge."
+      },
+      "hero-picture-two-lines": {
+        "answer": "yes",
+        "evidence": "Both rows use the same hefty navy sans-serif. The break after 'works' gives the time phrase a row to itself."
+      },
+      "hero-picture-one-idea": {
+        "answer": "yes",
+        "evidence": "The panel over the water adds just a compact visit kicker to the main statement, leaving the ship and cranes to carry the rest of the slide."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "On the blue-tinted card, the smaller deep-blue kicker measures 6.94:1, with 14.79:1 for the larger ink-colored title."
+      }
+    }
+  }
+}

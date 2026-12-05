@@ -1,292 +1,248 @@
 {
   "block": "statement",
-  "definition": "sha256:56876a6dbf408429224bc080c4ce95375c97feb5e1ea7e60ef52b287c3539412",
+  "definition": "sha256:5f2110882a8fef3c869a4908ad50e14676acbc72155fb9ba98becd240028e9f6",
   "checklist": "sha256:491826ab2334fe0841f542c02e6d63f4533e91384cc4b1071a4f64011ec03cd5",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
-  "date": "2026-12-02",
+  "date": "2026-12-05",
+  "images": {
+    "clinical": "sha256:511f5f569bd691c6917d2c3824153c8a3d20318210460602f9e4ac34d807133f",
+    "consulting": "sha256:6ebaa7133028b7f6b85f9e9da0b0fb4f699b0df770ce78e8ab5d05c15a37b816",
+    "editorial": "sha256:adfa5ab3823e89032f9ae38cfc23654062e571740ff7fd6ea143ad111b312f4c",
+    "midnight": "sha256:d76eae9a8a63d73d248c8104e4b9e8c4e0e0d6018ff2ad1f51cd1b3dbd93e9c3",
+    "neutral": "sha256:cce4745df85703349f26a992c373857f5b8bdfaa2f9447dbe166b8e405d1e32c",
+    "technical": "sha256:41f5760e197ed7cbb8e89a79564ddfed29224e6e7ebe3ebc449f9b436e26e704"
+  },
   "answers": {
     "clinical": {
       "statement-one-idea": {
         "answer": "yes",
-        "evidence": "The $14M Benelux expansion is the only statement, with payback as support."
+        "evidence": "The $14M request occupies the two large lines, and the small 26-month payback line supports that same investment case on an otherwise blank slide."
       },
       "statement-declarative": {
         "answer": "yes",
-        "evidence": "“We need $14M to open 40 stores in Benelux by the end of Q3 2027” is a single assertion."
+        "evidence": "'We need $14M' supplies the subject and verb, and the rest of the sentence specifies the store openings and their deadline."
       },
       "statement-glance": {
         "answer": "yes",
-        "evidence": "The large two-line text gives the amount and store count immediately."
+        "evidence": "The heavy first line immediately gives the amount and 40-store target, with the location and Q3 2027 date together on the next line."
       },
       "statement-set-apart": {
         "answer": "yes",
-        "evidence": "The dark headline dominates an otherwise open white field."
+        "evidence": "The thick charcoal statement spans most of the text area between the compact blue lead and the small payback line, with a broad blank area below."
       },
       "statement-legible-weight": {
         "answer": "yes",
-        "evidence": "A large, heavy sans serif gives the statement thick strokes."
+        "evidence": "The large sans-serif has especially thick upright strokes in the W and B, and the counters of the e and 0 stay clear in those heavy letters."
       },
       "statement-lead": {
         "answer": "yes",
-        "evidence": "The small blue “The ask” appears above the statement."
+        "evidence": "The two-word section name 'THE ASK' sits above 'We need' in small blue uppercase, separated from the start of the statement by a clear gap."
       },
       "statement-support-below": {
         "answer": "yes",
-        "evidence": "The 26-month payback appears directly below in smaller blue-gray type."
+        "evidence": "The regular-weight slate payback line starts below 'Benelux' and sits at the same inset, with letter height well under half the headline's."
       },
       "statement-left-aligned": {
         "answer": "yes",
-        "evidence": "“We” and “Benelux” start at the same left edge."
+        "evidence": "The W in 'We' and the B in 'Benelux' start on the same left margin. The longer first row extends visibly farther at the right."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The near-black headline and dark blue lead stand out on white."
+        "evidence": "Against white, the blue section name measures 6.38:1, the charcoal statement 14.42:1, and the muted slate payback line 6.37:1."
       }
     },
     "consulting": {
       "statement-one-idea": {
         "answer": "yes",
-        "evidence": "The single store expansion request has one payback line below it and no competing exhibit."
+        "evidence": "One navy serif statement asks for Benelux funding, followed by a single gray line on estimated payback. The white space to the right and below is empty."
       },
       "statement-declarative": {
         "answer": "yes",
-        "evidence": "The main sentence asserts the need for $14M for 40 stores by Q3 2027."
+        "evidence": "The infinitive 'to open 40 stores' explains what the stated $14M need is for and continues into the date, completing one funding sentence."
       },
       "statement-glance": {
         "answer": "yes",
-        "evidence": "The amount, use and deadline occupy two oversized, easily scanned lines."
+        "evidence": "The tall serif numerals make $14M and 40 easy to pick out on the top row, and the second begins with the location and ends with the date."
       },
       "statement-set-apart": {
         "answer": "yes",
-        "evidence": "The dark serif statement is many times larger than the blue lead and has ample open space around it."
+        "evidence": "The two rows of dark serif type are the largest marks on the white field. The blue lead and gray support are far smaller, and the right margin is open."
       },
       "statement-legible-weight": {
         "answer": "yes",
-        "evidence": "The oversized serif has substantial dark stems and familiar letterforms."
+        "evidence": "The tall serif face has finer joins but solid main stems, particularly in the M and B, and the big figures read cleanly at slide size."
       },
       "statement-lead": {
         "answer": "yes",
-        "evidence": "The two-word blue lead “The ask” sits above the display text."
+        "evidence": "'THE ASK' is a compact electric-blue sans-serif label placed ahead of the first navy serif line, with both type style and size separating it."
       },
       "statement-support-below": {
         "answer": "yes",
-        "evidence": "The line about Nordic store margins is smaller and follows immediately below."
+        "evidence": "The gray sans-serif payback sentence sits immediately below the serif line ending in '2027' and is narrow enough to end well before the statement does."
       },
       "statement-left-aligned": {
         "answer": "yes",
-        "evidence": "Both serif lines start at the common left margin."
+        "evidence": "The outer edges of the opening serif capitals in 'We' and 'Benelux' line up near the 120 px inset, while the two line endings form a ragged right edge."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The deep navy statement, blue lead and dark gray support have clear separation from white."
+        "evidence": "The navy statement reaches 17.37:1 against white, with 5.69:1 for the bright blue lead and 5.83:1 for the small neutral-gray support."
       }
     },
     "editorial": {
       "statement-one-idea": {
         "answer": "yes",
-        "evidence": "The slide focuses on the Benelux store expansion, with a single payback line and no list or exhibit."
+        "evidence": "The warm slide uses one text block for the store-opening ask. The only extra information under it is the payback estimate at Nordic store margins."
       },
       "statement-declarative": {
         "answer": "yes",
-        "evidence": "The headline states what funding is needed and what it enables as one declarative sentence."
+        "evidence": "The serif text asserts a specific capital requirement, with 'by the end of Q3 2027' closing the same sentence that begins 'We need'."
       },
       "statement-glance": {
         "answer": "yes",
-        "evidence": "The $14M and 40 stores appear prominently in the first of two short lines."
+        "evidence": "The dark two-line ask makes the funding figure and store count prominent together, then puts 'Benelux' at the start of the continuation where the eye lands next."
       },
       "statement-set-apart": {
         "answer": "yes",
-        "evidence": "The large dark serif dominates the cream slide, with a broad empty field below it."
+        "evidence": "The dark serif statement fills the center of the text group, with wide empty cream margins around it and a markedly smaller rust label and payback note."
       },
       "statement-legible-weight": {
         "answer": "yes",
-        "evidence": "The large serif statement has sturdy main strokes and fully open letterforms."
+        "evidence": "The large editorial serif keeps substantial dark strokes through 'Benelux' and the large date, with the finer serifs confined to the letter ends."
       },
       "statement-lead": {
         "answer": "yes",
-        "evidence": "Small rust-colored “The ask” identifies the section above the headline."
+        "evidence": "A short rust uppercase heading labels this section 'THE ASK' on its own before the statement, with a smaller scale and different face from the main serif."
       },
       "statement-support-below": {
         "answer": "yes",
-        "evidence": "The 26-month payback line is set in smaller sans serif beneath the statement."
+        "evidence": "The small brown-gray payback line sits one clear step beneath the large serif deadline, starting directly under the B of 'Benelux'."
       },
       "statement-left-aligned": {
         "answer": "yes",
-        "evidence": "The line beginning “Benelux” returns to the headline's common left edge."
+        "evidence": "The second serif row begins directly underneath the first at the left inset, with '2027' ending short of the 'in' above it."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The near-black statement and dark rust lead are sharply readable against cream."
+        "evidence": "On cream, the rust lead measures 5.31:1 and the brown-gray payback note 5.98:1, while the near-black headline measures 15.44:1."
       }
     },
     "midnight": {
       "statement-one-idea": {
         "answer": "yes",
-        "evidence": "The $14M expansion fills the slide with only a short payback qualifier underneath."
+        "evidence": "The white text presents the expansion funding ask, and the blue-gray line gives the payback for that ask. The dark canvas carries no other content blocks."
       },
       "statement-declarative": {
         "answer": "yes",
-        "evidence": "“We need $14M” begins a single assertion about opening 40 stores by a deadline."
+        "evidence": "The light statement reads continuously from the need for $14M through its purpose of opening stores and ends with the Benelux deadline."
       },
       "statement-glance": {
         "answer": "yes",
-        "evidence": "The white two-line statement makes the amount and objective easy to grasp at a glance."
+        "evidence": "The bright text reveals 'We need $14M' immediately, and the store count and deadline are the next two prominent figures in the same two-row block."
       },
       "statement-set-apart": {
         "answer": "yes",
-        "evidence": "The bright headline towers over its small lead and support in a mostly empty navy field."
+        "evidence": "Two wide off-white lines stand out most on the deep navy slide. The shorter blue and blue-gray lines recede, with deep navy space above and below the group."
       },
       "statement-legible-weight": {
         "answer": "yes",
-        "evidence": "The statement has large, substantial sans-serif strokes."
+        "evidence": "The broad white sans-serif has clearly filled stems on 'We need' and open shapes in the large 4 and 0, so the digits keep their form on navy."
       },
       "statement-lead": {
         "answer": "yes",
-        "evidence": "The bright-blue “The ask” sits above the white statement in smaller type."
+        "evidence": "The heading 'THE ASK' is a short light-blue label above the white statement, with large space around the small uppercase lettering."
       },
       "statement-support-below": {
         "answer": "yes",
-        "evidence": "A smaller muted-blue payback line sits directly under the headline."
+        "evidence": "A narrower, lighter-weight blue-gray line gives the 26-month payback immediately below the second white row."
       },
       "statement-left-aligned": {
         "answer": "yes",
-        "evidence": "The two bright headline lines start from the same left margin."
+        "evidence": "The two white rows anchor on the same vertical axis at the left, visible where 'Benelux' starts under 'We' even though that row is shorter."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Near-white headline and light blue lead and support stand out against navy."
+        "evidence": "On deep navy, the white statement reaches 16.71:1, the light blue section name 6.68:1, and the muted blue-gray support 7.35:1."
       }
     },
     "neutral": {
       "statement-one-idea": {
         "answer": "yes",
-        "evidence": "One funding need dominates, and the payback line backs that same request."
+        "evidence": "The large black text makes the Benelux proposal the sole focus, with one subordinate line supplying the payback assumption directly beneath it."
       },
       "statement-declarative": {
         "answer": "yes",
-        "evidence": "A single sentence states the dollar need, store count, region and deadline."
+        "evidence": "The two lines combine into a single claim about money needed for 40 openings, with Benelux and Q3 2027 completing the same thought."
       },
       "statement-glance": {
         "answer": "yes",
-        "evidence": "The headline is two clear lines with the $14M need near the start."
+        "evidence": "The largest lettering gives the amount near the beginning and the date at the end. The visual break makes Benelux easy to spot on the return sweep."
       },
       "statement-set-apart": {
         "answer": "yes",
-        "evidence": "The large black type has generous open white margins and no competing chart or list."
+        "evidence": "The statement extends much farther across the white canvas than the royal-blue lead or gray payback line, leaving uninterrupted space beneath the text."
       },
       "statement-legible-weight": {
         "answer": "yes",
-        "evidence": "The main text is large and plainly rendered in heavy black sans serif."
+        "evidence": "The large nearly black sans-serif uses sturdy strokes through '$14M', with a wide counter in the zero of '40 stores'."
       },
       "statement-lead": {
         "answer": "yes",
-        "evidence": "“The ask” is a short blue lead preceding the headline."
+        "evidence": "The short royal-blue 'THE ASK' label comes first at the left of the group, set visibly smaller than the black statement."
       },
       "statement-support-below": {
         "answer": "yes",
-        "evidence": "“Payback in 26 months” starts the smaller line directly beneath the headline."
+        "evidence": "Directly below the Q3 2027 row, the payback detail appears in smaller gray text and runs only about half the width of the first line."
       },
       "statement-left-aligned": {
         "answer": "yes",
-        "evidence": "Both lines begin at the same left inset, with unequal right ends."
+        "evidence": "The initial letters of 'We need' and 'Benelux' sit flush on the left, with the shorter deadline row leaving a wider white area at the right."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Black headline, blue section lead and dark gray support are well separated from white."
+        "evidence": "Against white, the black statement measures 17.63:1, the blue lead 5.90:1, and the lighter gray support 5.96:1."
       }
     },
     "technical": {
       "statement-one-idea": {
         "answer": "yes",
-        "evidence": "The slide presents one store rollout funding request, with payback beneath and no competing exhibit."
+        "evidence": "The pale-blue slide has a single funding proposition. The smaller detail about current Nordic margins provides the basis for the proposal's payback."
       },
       "statement-declarative": {
         "answer": "yes",
-        "evidence": "The sentence starting “We need” states the funding need in full."
+        "evidence": "The headline states the $14M requirement and connects it to a concrete outcome, 40 stores open in Benelux by Q3 2027, in one sentence."
       },
       "statement-glance": {
         "answer": "yes",
-        "evidence": "The $14M need and 40-store goal are visible together on the first line."
+        "evidence": "The bold navy amount and store count are prominent in the compact first row, with the place and deadline in the similarly bold row just below."
       },
       "statement-set-apart": {
         "answer": "yes",
-        "evidence": "The dark navy headline is far larger than its neighbors and surrounded by open pale space."
+        "evidence": "The heavy navy statement is much taller and wider than either companion line, and the pale background stays open across the lower half of the slide."
       },
       "statement-legible-weight": {
         "answer": "yes",
-        "evidence": "The simple sans-serif statement is both heavy and large."
+        "evidence": "The bold sans-serif gives the capital M and characters in 'Q3 2027' visibly substantial strokes and clear interior space at the large size."
       },
       "statement-lead": {
         "answer": "yes",
-        "evidence": "A compact blue “The ask” marks the section above the statement."
+        "evidence": "'THE ASK' appears at the top of the group as a concise dark-blue section name, with small capital letters and a distinct gap above the much larger wording."
       },
       "statement-support-below": {
         "answer": "yes",
-        "evidence": "The Nordic-margin payback line sits beneath the headline at a much smaller size."
+        "evidence": "The blue-slate line about Nordic store margins lands directly below the navy headline and stays in a smaller regular weight across the row."
       },
       "statement-left-aligned": {
         "answer": "yes",
-        "evidence": "The “We need” and “Benelux” lines align on the left."
+        "evidence": "Both navy rows start from the same left inset, while the first runs farther toward the right margin and the second ends at '2027'."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The navy statement and dark blue lead and support are readable against the pale blue-gray."
+        "evidence": "On the cool almost-white canvas, the deep blue lead measures 7.46:1, the navy statement 15.91:1, and the blue-slate support 7.22:1."
       }
-    }
-  },
-  "images": {
-    "clinical": "sha256:67a6a29dee35ad8e629beafe1010e4a35f4d1cf82814f0f8a1ce035cd768bc88",
-    "consulting": "sha256:1495458a41813bbbebca569bf4e4f17dd7b427ff5046c833f2a6d99d8d6b4171",
-    "editorial": "sha256:d63a2d67c756585af9867e7f7927a6987973ea2d0bd4a8b6424b75915aa7c299",
-    "midnight": "sha256:004a9821e238d22f03808ce59264af23f050211eb5e70b9204c3c92caba2f95d",
-    "neutral": "sha256:b806bab5502531b63b096d69b62b31103155e28f12f7a822e3fe3fb205cfe056",
-    "technical": "sha256:b52749da5a75de4c7a6884ffe5bff671290f691f4eb79afdee69e6ac82600339"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:489d5ed88e15ee48ee8e446782890edcd18ea5c30a20580e574bd23900de0928",
-      "freshHash": "sha256:67a6a29dee35ad8e629beafe1010e4a35f4d1cf82814f0f8a1ce035cd768bc88",
-      "channelDelta": 8,
-      "percentOverDelta": 0.00014467592592592592,
-      "maxChannelDelta": 13
-    },
-    "consulting": {
-      "judgedHash": "sha256:51a5d0edbaaa8e7c3c00f07ed6a944802b0e21f8b2b23825fca51deb67263d6b",
-      "freshHash": "sha256:1495458a41813bbbebca569bf4e4f17dd7b427ff5046c833f2a6d99d8d6b4171",
-      "channelDelta": 8,
-      "percentOverDelta": 0.00024112654320987653,
-      "maxChannelDelta": 27
-    },
-    "editorial": {
-      "judgedHash": "sha256:78d11db3db589bcbd92b21e430cb74ca5045773fa8f6ef6c9249ed5df696d0ed",
-      "freshHash": "sha256:d63a2d67c756585af9867e7f7927a6987973ea2d0bd4a8b6424b75915aa7c299",
-      "channelDelta": 8,
-      "percentOverDelta": 0.000048225308641975306,
-      "maxChannelDelta": 21
-    },
-    "midnight": {
-      "judgedHash": "sha256:2d0802c8acd081d092c0562c16d6c749accec8ef47d8a1499a05d3bc3d1a38f2",
-      "freshHash": "sha256:004a9821e238d22f03808ce59264af23f050211eb5e70b9204c3c92caba2f95d",
-      "channelDelta": 8,
-      "percentOverDelta": 0.000048225308641975306,
-      "maxChannelDelta": 18
-    },
-    "neutral": {
-      "judgedHash": "sha256:b975b56a191af68821c1f7841cb45d6a4fc02e7f49bbb03490e41bf8f5a5251b",
-      "freshHash": "sha256:b806bab5502531b63b096d69b62b31103155e28f12f7a822e3fe3fb205cfe056",
-      "channelDelta": 8,
-      "percentOverDelta": 0.000048225308641975306,
-      "maxChannelDelta": 19
-    },
-    "technical": {
-      "judgedHash": "sha256:8d7d21217a5e653167ee38b9e2e58a6b06f9f71c3c0161f4d6a4a75ac6b9a6d3",
-      "freshHash": "sha256:b52749da5a75de4c7a6884ffe5bff671290f691f4eb79afdee69e6ac82600339",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 5
     }
   },
   "history": [
@@ -473,6 +429,249 @@
           "header-financial-subject": {
             "answer": "n/a",
             "evidence": "The $14M sentence is not paired with an IBCS exhibit."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:56876a6dbf408429224bc080c4ce95375c97feb5e1ea7e60ef52b287c3539412",
+      "checklist": "sha256:491826ab2334fe0841f542c02e6d63f4533e91384cc4b1071a4f64011ec03cd5",
+      "images": {
+        "clinical": "sha256:67a6a29dee35ad8e629beafe1010e4a35f4d1cf82814f0f8a1ce035cd768bc88",
+        "consulting": "sha256:1495458a41813bbbebca569bf4e4f17dd7b427ff5046c833f2a6d99d8d6b4171",
+        "editorial": "sha256:d63a2d67c756585af9867e7f7927a6987973ea2d0bd4a8b6424b75915aa7c299",
+        "midnight": "sha256:004a9821e238d22f03808ce59264af23f050211eb5e70b9204c3c92caba2f95d",
+        "neutral": "sha256:b806bab5502531b63b096d69b62b31103155e28f12f7a822e3fe3fb205cfe056",
+        "technical": "sha256:b52749da5a75de4c7a6884ffe5bff671290f691f4eb79afdee69e6ac82600339"
+      },
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "statement-one-idea": {
+            "answer": "yes",
+            "evidence": "The $14M Benelux expansion is the only statement, with payback as support."
+          },
+          "statement-declarative": {
+            "answer": "yes",
+            "evidence": "“We need $14M to open 40 stores in Benelux by the end of Q3 2027” is a single assertion."
+          },
+          "statement-glance": {
+            "answer": "yes",
+            "evidence": "The large two-line text gives the amount and store count immediately."
+          },
+          "statement-set-apart": {
+            "answer": "yes",
+            "evidence": "The dark headline dominates an otherwise open white field."
+          },
+          "statement-legible-weight": {
+            "answer": "yes",
+            "evidence": "A large, heavy sans serif gives the statement thick strokes."
+          },
+          "statement-lead": {
+            "answer": "yes",
+            "evidence": "The small blue “The ask” appears above the statement."
+          },
+          "statement-support-below": {
+            "answer": "yes",
+            "evidence": "The 26-month payback appears directly below in smaller blue-gray type."
+          },
+          "statement-left-aligned": {
+            "answer": "yes",
+            "evidence": "“We” and “Benelux” start at the same left edge."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The near-black headline and dark blue lead stand out on white."
+          }
+        },
+        "consulting": {
+          "statement-one-idea": {
+            "answer": "yes",
+            "evidence": "The single store expansion request has one payback line below it and no competing exhibit."
+          },
+          "statement-declarative": {
+            "answer": "yes",
+            "evidence": "The main sentence asserts the need for $14M for 40 stores by Q3 2027."
+          },
+          "statement-glance": {
+            "answer": "yes",
+            "evidence": "The amount, use and deadline occupy two oversized, easily scanned lines."
+          },
+          "statement-set-apart": {
+            "answer": "yes",
+            "evidence": "The dark serif statement is many times larger than the blue lead and has ample open space around it."
+          },
+          "statement-legible-weight": {
+            "answer": "yes",
+            "evidence": "The oversized serif has substantial dark stems and familiar letterforms."
+          },
+          "statement-lead": {
+            "answer": "yes",
+            "evidence": "The two-word blue lead “The ask” sits above the display text."
+          },
+          "statement-support-below": {
+            "answer": "yes",
+            "evidence": "The line about Nordic store margins is smaller and follows immediately below."
+          },
+          "statement-left-aligned": {
+            "answer": "yes",
+            "evidence": "Both serif lines start at the common left margin."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The deep navy statement, blue lead and dark gray support have clear separation from white."
+          }
+        },
+        "editorial": {
+          "statement-one-idea": {
+            "answer": "yes",
+            "evidence": "The slide focuses on the Benelux store expansion, with a single payback line and no list or exhibit."
+          },
+          "statement-declarative": {
+            "answer": "yes",
+            "evidence": "The headline states what funding is needed and what it enables as one declarative sentence."
+          },
+          "statement-glance": {
+            "answer": "yes",
+            "evidence": "The $14M and 40 stores appear prominently in the first of two short lines."
+          },
+          "statement-set-apart": {
+            "answer": "yes",
+            "evidence": "The large dark serif dominates the cream slide, with a broad empty field below it."
+          },
+          "statement-legible-weight": {
+            "answer": "yes",
+            "evidence": "The large serif statement has sturdy main strokes and fully open letterforms."
+          },
+          "statement-lead": {
+            "answer": "yes",
+            "evidence": "Small rust-colored “The ask” identifies the section above the headline."
+          },
+          "statement-support-below": {
+            "answer": "yes",
+            "evidence": "The 26-month payback line is set in smaller sans serif beneath the statement."
+          },
+          "statement-left-aligned": {
+            "answer": "yes",
+            "evidence": "The line beginning “Benelux” returns to the headline's common left edge."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The near-black statement and dark rust lead are sharply readable against cream."
+          }
+        },
+        "midnight": {
+          "statement-one-idea": {
+            "answer": "yes",
+            "evidence": "The $14M expansion fills the slide with only a short payback qualifier underneath."
+          },
+          "statement-declarative": {
+            "answer": "yes",
+            "evidence": "“We need $14M” begins a single assertion about opening 40 stores by a deadline."
+          },
+          "statement-glance": {
+            "answer": "yes",
+            "evidence": "The white two-line statement makes the amount and objective easy to grasp at a glance."
+          },
+          "statement-set-apart": {
+            "answer": "yes",
+            "evidence": "The bright headline towers over its small lead and support in a mostly empty navy field."
+          },
+          "statement-legible-weight": {
+            "answer": "yes",
+            "evidence": "The statement has large, substantial sans-serif strokes."
+          },
+          "statement-lead": {
+            "answer": "yes",
+            "evidence": "The bright-blue “The ask” sits above the white statement in smaller type."
+          },
+          "statement-support-below": {
+            "answer": "yes",
+            "evidence": "A smaller muted-blue payback line sits directly under the headline."
+          },
+          "statement-left-aligned": {
+            "answer": "yes",
+            "evidence": "The two bright headline lines start from the same left margin."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Near-white headline and light blue lead and support stand out against navy."
+          }
+        },
+        "neutral": {
+          "statement-one-idea": {
+            "answer": "yes",
+            "evidence": "One funding need dominates, and the payback line backs that same request."
+          },
+          "statement-declarative": {
+            "answer": "yes",
+            "evidence": "A single sentence states the dollar need, store count, region and deadline."
+          },
+          "statement-glance": {
+            "answer": "yes",
+            "evidence": "The headline is two clear lines with the $14M need near the start."
+          },
+          "statement-set-apart": {
+            "answer": "yes",
+            "evidence": "The large black type has generous open white margins and no competing chart or list."
+          },
+          "statement-legible-weight": {
+            "answer": "yes",
+            "evidence": "The main text is large and plainly rendered in heavy black sans serif."
+          },
+          "statement-lead": {
+            "answer": "yes",
+            "evidence": "“The ask” is a short blue lead preceding the headline."
+          },
+          "statement-support-below": {
+            "answer": "yes",
+            "evidence": "“Payback in 26 months” starts the smaller line directly beneath the headline."
+          },
+          "statement-left-aligned": {
+            "answer": "yes",
+            "evidence": "Both lines begin at the same left inset, with unequal right ends."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Black headline, blue section lead and dark gray support are well separated from white."
+          }
+        },
+        "technical": {
+          "statement-one-idea": {
+            "answer": "yes",
+            "evidence": "The slide presents one store rollout funding request, with payback beneath and no competing exhibit."
+          },
+          "statement-declarative": {
+            "answer": "yes",
+            "evidence": "The sentence starting “We need” states the funding need in full."
+          },
+          "statement-glance": {
+            "answer": "yes",
+            "evidence": "The $14M need and 40-store goal are visible together on the first line."
+          },
+          "statement-set-apart": {
+            "answer": "yes",
+            "evidence": "The dark navy headline is far larger than its neighbors and surrounded by open pale space."
+          },
+          "statement-legible-weight": {
+            "answer": "yes",
+            "evidence": "The simple sans-serif statement is both heavy and large."
+          },
+          "statement-lead": {
+            "answer": "yes",
+            "evidence": "A compact blue “The ask” marks the section above the statement."
+          },
+          "statement-support-below": {
+            "answer": "yes",
+            "evidence": "The Nordic-margin payback line sits beneath the headline at a much smaller size."
+          },
+          "statement-left-aligned": {
+            "answer": "yes",
+            "evidence": "The “We need” and “Benelux” lines align on the left."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The navy statement and dark blue lead and support are readable against the pale blue-gray."
           }
         }
       }

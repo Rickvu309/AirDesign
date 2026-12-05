@@ -49,7 +49,9 @@ export const heroPicture = defineBlock({
                 align: "top-left",
               },
               children: [
-                ...(kicker === "" ? [] : [kit.part("kicker", { name: "Kicker", text: kicker })]),
+                ...(kicker === ""
+                  ? []
+                  : [kit.part("kicker", { name: "Kicker", text: kicker, emphasis: "emphasised" })]),
                 kit.part("header", { name: "Headline", text: headline, size: "large" }),
               ],
             },

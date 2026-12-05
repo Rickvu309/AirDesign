@@ -247,7 +247,7 @@ export default async function drive(kit) {
           box && [box.x % 1, box.y % 1, box.width, box.height],
           `${image}: slide paint must align to whole CSS pixels at its native size`,
         ).toEqual([0, 0, slideSize.width, slideSize.height])
-        if (specimens) await paint.evaluate(fitSpecimens, { specimens, part })
+        if (specimens && part !== "kicker") await paint.evaluate(fitSpecimens, { specimens, part })
         writeFileSync(path.join(out, image), await paint.screenshot({ scale: "css", animations: "disabled" }))
       }
       note(`${style}: deck ${deck}, ${String(slides.length)} slides`)
