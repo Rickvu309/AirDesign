@@ -348,7 +348,7 @@ export function partPage(catalog, name) {
           : name === "big-number"
             ? bigNumberSizes.map(titleOf)
             : sizes
-  const equalColumns = name === "caption" || name === "tag" || name === "milestone"
+  const equalColumns = name === "caption" || name === "tag" || name === "milestone" || name === "status-mark"
   const pageColumns = equalColumns ? [234, 772, 1310] : columns
   const pageWidths = equalColumns ? [488, 488, 488] : name === "note" ? [320, 416, 620] : widths
   if (!cases.length) throw new Error(`No block samples for ${name}.`)
