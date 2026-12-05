@@ -9,14 +9,13 @@ import {
   text,
   counts,
 } from "../block-props.js"
-import type { Child } from "../block-tree.js"
+import { type Child, columnFrame, originBox, rowFrame } from "../block-tree.js"
 import { ratingLevels } from "../parts/rating.js"
 import { type CardRow, cardColumns } from "./card-columns.js"
 import { chartHeader, subtitleMeaning, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 
 const rules = counts({ most: 3, findings: 2 })
-const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 
 function findingsOf(words: string) {
   const items = words
@@ -90,18 +89,10 @@ export const vendorShortlist = defineBlock({
       cells: entries.map(content),
     })
     const evidence = (name: string, items: readonly string[], state: "positive" | "caution"): Child[] => [
-      {
-        type: "frame",
-        name: "Evidence heading",
-        props: {
-          sizing: { w: "fill", h: "hug" },
-          layout: { mode: "row", gap: "{gap.related}", padding: flat, align: "center-left" },
-        },
-        children: [
-          kit.part("status-mark", { name: "Mark", state }),
-          kit.part("header", { name: "Heading", text: name, size: "smaller" }),
-        ],
-      },
+      rowFrame("Evidence heading", { sizing: { w: "fill", h: "hug" }, gap: "{gap.related}", align: "center-left" }, [
+        kit.part("status-mark", { name: "Mark", state }),
+        kit.part("header", { name: "Heading", text: name, size: "smaller" }),
+      ]),
       kit.part("list-item", { name: "Evidence", text: items.join("\n"), size: "caption", marker }),
     ]
     const cards = cardColumns(kit, {
@@ -120,22 +111,14 @@ export const vendorShortlist = defineBlock({
         row("Name", ({ name }) => [kit.part("header", { name: "Vendor", text: name, size: "small" })]),
         {
           ...row("Score", ({ score }) => [
-            {
-              type: "frame",
-              name: "Assessment",
-              props: {
-                sizing: { w: "fill", h: "hug" },
-                layout: { mode: "row", gap: "{gap.related}", padding: flat, align: "center-left" },
-              },
-              children: [
-                ...(score === null ? [] : [kit.part("rating", { name: "Rating", level: score, size: "small" })]),
-                kit.part("label", {
-                  name: "Score",
-                  text: score === null ? "Not assessed" : `${String(score)} / ${String(ratingLevels)}`,
-                  size: "small",
-                }),
-              ],
-            },
+            rowFrame("Assessment", { sizing: { w: "fill", h: "hug" }, gap: "{gap.related}", align: "center-left" }, [
+              ...(score === null ? [] : [kit.part("rating", { name: "Rating", level: score, size: "small" })]),
+              kit.part("label", {
+                name: "Score",
+                text: score === null ? "Not assessed" : `${String(score)} / ${String(ratingLevels)}`,
+                size: "small",
+              }),
+            ]),
           ]),
           close: true,
         },
@@ -150,26 +133,14 @@ export const vendorShortlist = defineBlock({
           : []),
       ],
     })
-    return {
-      type: "frame",
-      name: "Vendor shortlist",
-      props: {
-        box: {
-          x: 0,
-          y: 0,
-          w: "{layout.region.vendorShortlist.w}",
-          h: "{layout.region.vendorShortlist.h}",
-          rotation: 0,
-          flipH: false,
-          flipV: false,
-        },
+    return columnFrame(
+      "Vendor shortlist",
+      {
+        box: originBox("{layout.region.vendorShortlist.w}", "{layout.region.vendorShortlist.h}"),
         sizing: { w: "fixed", h: "hug" },
-        layout: { mode: "column", gap: "{gap.group}", padding: flat, align: "top-left" },
+        gap: "{gap.group}",
       },
-      children: [
-        chartHeader({ title, subtitle }, kit),
-        { ...cards, props: { ...cards.props, sizing: { w: "fill", h: "hug" } } },
-      ],
-    }
+      [chartHeader({ title, subtitle }, kit), { ...cards, props: { ...cards.props, sizing: { w: "fill", h: "hug" } } }],
+    )
   },
 })

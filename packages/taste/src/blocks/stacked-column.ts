@@ -15,6 +15,7 @@ import {
 } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 import { sourceProperty } from "./source-line.js"
+import { plotFrame } from "../block-tree.js"
 
 const half = 1 / 2
 
@@ -131,19 +132,14 @@ export const stackedColumn = defineBlock({
       "Stacked column chart",
       "{layout.region.stack.w}",
       { title, subtitle, source, sourceBeforeNote: true },
-      {
-        type: "frame",
-        name: "Plot",
-        props: {
+      plotFrame(
+        "Plot",
+        {
           sizing: { w: "fill", h: "fill" },
-          layout: {
-            mode: "plot",
-            x: { kind: "band", count: periods.length, share: "{chart.stackShare}", max: "{chart.stackMax}" },
-            y: { kind: "linear", min: 0, max: top > 0 ? top : 1 },
-            padding: { t: 0, r: 0, b: 0, l: 0 },
-          },
+          x: { kind: "band", count: periods.length, share: "{chart.stackShare}", max: "{chart.stackMax}" },
+          y: { kind: "linear", min: 0, max: top > 0 ? top : 1 },
         },
-        children: [
+        [
           ...periods.flatMap((period, i) => {
             const key = periodKeys[i]!
             return [
@@ -212,7 +208,7 @@ export const stackedColumn = defineBlock({
           zeroAxis(kit, "horizontal"),
           ...labels,
         ],
-      },
+      ),
       kit,
       normalised ? "Shares are rounded to the nearest percentage point." : "",
       key,

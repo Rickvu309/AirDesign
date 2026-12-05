@@ -1,6 +1,6 @@
 import { BlockPropertyError, choice, filled, reference, rows, text, counts } from "../block-props.js"
 import { fixedFacts } from "../fixed-facts.js"
-import type { LayoutFrame } from "../block-tree.js"
+import { type LayoutFrame, columnFrame } from "../block-tree.js"
 import { rampFill } from "../ramps.js"
 import { digitsOf, shown, subtitleMeaning, suffixMeaning, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
@@ -109,24 +109,19 @@ export const valueMap = defineBlock({
         return regionMark(region, value === null ? "missing" : fillOf(value), kit)
       }),
     )
-    const key: LayoutFrame = {
-      type: "frame",
-      name: "Value key",
-      props: { sizing: hug, layout: { mode: "column", gap: "{space.150}", padding: flat, align: "top-left" } },
-      children: [
-        kit.part(
-          "header",
-          { name: "Measure", text: quantity === "change" ? `Change in ${measure}` : measure, size: "smaller" },
-          { sizing: { w: "hug", h: "hug" } },
-        ),
-        kit.part("color-scale", {
-          ramp,
-          direction: "down",
-          ranges: labels,
-          coverage: values.length < regions.length ? "missing" : "complete",
-        }),
-      ],
-    }
+    const key: LayoutFrame = columnFrame("Value key", { sizing: hug, gap: "{space.150}", padding: flat }, [
+      kit.part(
+        "header",
+        { name: "Measure", text: quantity === "change" ? `Change in ${measure}` : measure, size: "smaller" },
+        { sizing: { w: "hug", h: "hug" } },
+      ),
+      kit.part("color-scale", {
+        ramp,
+        direction: "down",
+        ranges: labels,
+        coverage: values.length < regions.length ? "missing" : "complete",
+      }),
+    ])
     return mapFrame("Value map", { title, subtitle }, map, key, geography, source, kit)
   },
   advice: "Use shorter key text or split the map into smaller geographies.",

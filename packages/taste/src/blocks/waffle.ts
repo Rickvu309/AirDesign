@@ -1,6 +1,6 @@
 import { BlockPropertyError, focusIn, keysOf, names, type Series, series, text, counts } from "../block-props.js"
 import { fixedFacts } from "../fixed-facts.js"
-import type { Child, LayoutFrame } from "../block-tree.js"
+import { type Child, type LayoutFrame, columnFrame, gridFrame, noPadding } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { rampFill, type RampStep, rampSteps } from "../ramps.js"
 import { chartFrame, digitsOf, noteMeaning, shown, subtitleMeaning, titleMeaning } from "./chart.js"
@@ -21,7 +21,6 @@ const minimumWidths = {
   small: ["{sizing.waffle.minimum.w}", "{sizing.waffle.minimum.small3.w}", "{sizing.waffle.minimum.small4.w}"],
 } as const
 const formFor = (count: number, form: Form): Form => (count > rules.roomy ? "small" : form)
-const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const strongest = rampSteps.at(-1)!
 const sum = (values: readonly number[]) => values.reduce((total, value) => total + value, 0)
 const percent = (value: number) => shown(value, digitsOf([value]), "%")
@@ -120,15 +119,14 @@ function cellsOf(kit: Kit, key: string, waffle: Waffle, steps: readonly RampStep
 
 function under(kit: Kit, key: string, waffle: Waffle, categories: readonly string[], lit: boolean): LayoutFrame {
   const [first, ...others] = waffle.shares ?? []
-  return {
-    type: "frame",
-    name: `Under: ${key}`,
-    props: {
+  return columnFrame(
+    `Under: ${key}`,
+    {
       cell: { row: rules.side, col: 0, colSpan: rules.side },
       sizing: { w: "fill", h: "hug" },
-      layout: { mode: "column", gap: 0, padding: { ...flat, t: "{gap.related}" }, align: "top-left" },
+      padding: { ...noPadding, t: "{gap.related}" },
     },
-    children: [
+    [
       kit.part("value-label", {
         name: `Share: ${key}`,
         text: first === undefined ? "No data" : percent(first),
@@ -148,7 +146,7 @@ function under(kit: Kit, key: string, waffle: Waffle, categories: readonly strin
             }),
           ]),
     ],
-  }
+  )
 }
 
 export const waffle = defineBlock({
@@ -221,39 +219,31 @@ export const waffle = defineBlock({
       "Waffle",
       "{layout.region.body.w}",
       { title, subtitle },
-      {
-        type: "frame",
-        name: "Waffles",
-        props: {
+      gridFrame(
+        "Waffles",
+        {
           sizing: { w: "fill", h: "hug" },
-          layout: {
-            mode: "grid",
-            columns: waffles.flatMap((_, w) => (w === 0 ? ["hug" as const] : [{ fr: 1 }, "hug" as const])),
-            rows: ["hug"],
-            gap: "{gap.group}",
-            padding: flat,
-          },
+          columns: waffles.flatMap((_, w) => (w === 0 ? ["hug" as const] : [{ fr: 1 }, "hug" as const])),
+          rows: ["hug"],
+          gap: "{gap.group}",
         },
-        children: waffles.map((waffle, w): Child => ({
-          type: "frame",
-          name: `Waffle: ${keys[w]!}`,
-          props: {
-            cell: { row: 0, col: w * 2 },
-            sizing: { w: "hug", h: "hug" },
-            layout: {
-              mode: "grid",
+        waffles.map((waffle, w): Child =>
+          gridFrame(
+            `Waffle: ${keys[w]!}`,
+            {
+              cell: { row: 0, col: w * 2 },
+              sizing: { w: "hug", h: "hug" },
               columns: Array.from({ length: rules.side }, () => "hug" as const),
               rows: Array.from({ length: rules.side + 1 }, () => "hug" as const),
               gap: "{space.025}",
-              padding: flat,
             },
-          },
-          children: [
-            ...cellsOf(kit, keys[w]!, waffle, steps, cell),
-            under(kit, keys[w]!, waffle, categories, waffle.name === focus),
-          ],
-        })),
-      },
+            [
+              ...cellsOf(kit, keys[w]!, waffle, steps, cell),
+              under(kit, keys[w]!, waffle, categories, waffle.name === focus),
+            ],
+          ),
+        ),
+      ),
       kit,
       note,
       key,

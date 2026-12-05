@@ -1,5 +1,5 @@
 import { BlockPropertyError, type Emphasis, names, series, type Series, text, keysOf, counts } from "../block-props.js"
-import type { Child } from "../block-tree.js"
+import { type Child, plotFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { chartFrame, digitsOf, shown, subtitleMeaning, suffixMeaning, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
@@ -209,19 +209,14 @@ export const slope = defineBlock({
       "Slope chart",
       "{layout.region.slope.w}",
       { title, subtitle, source },
-      {
-        type: "frame",
-        name: "Plot",
-        props: {
+      plotFrame(
+        "Plot",
+        {
           sizing: { w: "fill", h: "fill" },
-          layout: {
-            mode: "plot",
-            x: { kind: "linear", min: 0, max: 1 },
-            y: { kind: "linear", min: bottom, max: top > bottom ? top : bottom + 1 },
-            padding: { t: 0, r: 0, b: 0, l: 0 },
-          },
+          x: { kind: "linear", min: 0, max: 1 },
+          y: { kind: "linear", min: bottom, max: top > bottom ? top : bottom + 1 },
         },
-        children: [
+        [
           ...keysOf(ends).map((key, at) =>
             kit.part(
               "label",
@@ -243,7 +238,7 @@ export const slope = defineBlock({
           ...startLabels.leaders,
           ...finishLabels.leaders,
         ],
-      },
+      ),
       kit,
       note,
     )

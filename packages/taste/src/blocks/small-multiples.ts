@@ -1,5 +1,5 @@
 import { BlockPropertyError, names, type Series, series, text, keysOf, counts } from "../block-props.js"
-import type { Child, LayoutFrame } from "../block-tree.js"
+import { type Child, type LayoutFrame, gridFrame, noPadding, rowFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { niceTicks, type Ticks } from "../nice-ticks.js"
 import { axisTicks, chartFrame, noteMeaning, subtitleMeaning, suffixMeaning, titleMeaning } from "./chart.js"
@@ -7,8 +7,6 @@ import { defineBlock } from "./define-block.js"
 import { sourceProperty } from "./source-line.js"
 
 const rules = counts({ fewest: 4, most: 12, widest: 4, tiers: 3, crowded: 3 })
-const none = { t: 0, r: 0, b: 0, l: 0 } as const
-
 type Panel = { readonly key: string; readonly row: number; readonly col: number; readonly at: number }
 
 function readSeries(periods: readonly string[], given: readonly Series[]) {
@@ -44,7 +42,7 @@ function plotOf(
   last: number,
   axis: Axis,
   children: readonly Child[],
-  padding: { readonly t: 0; readonly r: 0 | "{space.150}"; readonly b: 0; readonly l: 0 } = none,
+  padding: { readonly t: 0; readonly r: 0 | "{space.150}"; readonly b: 0; readonly l: 0 } = noPadding,
   kit?: Kit,
 ) {
   const place = {
@@ -87,21 +85,16 @@ function panelOf(
     gridlines: "all",
   })
   return [
-    {
-      type: "frame",
-      name: `Title: ${panel.key}`,
-      props: {
+    rowFrame(
+      `Title: ${panel.key}`,
+      {
         cell: { row: panel.row * rules.tiers, col: panel.col },
         sizing: { w: "fill", h: "hug" },
-        layout: {
-          mode: "row",
-          gap: 0,
-          padding: { ...none, t: panel.row === 0 ? 0 : "{gap.group}", b: "{space.100}" },
-          align: "bottom-left",
-        },
+        padding: { ...noPadding, t: panel.row === 0 ? 0 : "{gap.group}", b: "{space.100}" },
+        align: "bottom-left",
       },
-      children: [kit.part("label", { name: "Name", text: name, size: "small" })],
-    } satisfies LayoutFrame,
+      [kit.part("label", { name: "Name", text: name, size: "small" })],
+    ) satisfies LayoutFrame,
     plotOf(
       `Panel: ${panel.key}`,
       { row: panel.row * rules.tiers + 1, col: panel.col },
@@ -127,7 +120,7 @@ function panelOf(
             ]
           : [kit.part("line", { name: `Line: ${panel.key}`, points: lineOf(values, axis) })]),
       ],
-      none,
+      noPadding,
       kit,
     ),
   ]
@@ -206,46 +199,41 @@ export const smallMultiples = defineBlock({
             ),
           }),
         ],
-        { ...none, r: "{space.150}" },
+        { ...noPadding, r: "{space.150}" },
       )
-    const periodsOf = (panel: Panel): LayoutFrame => ({
-      type: "frame",
-      name: `Periods: ${panel.key}`,
-      props: {
-        cell: { row: panel.row * rules.tiers + 2, col: panel.col },
-        sizing: { w: "fill", h: "hug" },
-        layout: { mode: "row", gap: "{space.150}", padding: { ...none, t: "{space.100}" }, align: "top-left" },
-      },
-      children: [
-        kit.part("label", { name: "First", text: periods[0]!, size: "caption", emphasis: "muted", fit: "hug" }),
-        kit.part("label", { name: "Last", text: periods[last]!, size: "caption", emphasis: "muted", align: "right" }),
-      ],
-    })
+    const periodsOf = (panel: Panel): LayoutFrame =>
+      rowFrame(
+        `Periods: ${panel.key}`,
+        {
+          cell: { row: panel.row * rules.tiers + 2, col: panel.col },
+          sizing: { w: "fill", h: "hug" },
+          gap: "{space.150}",
+          padding: { ...noPadding, t: "{space.100}" },
+        },
+        [
+          kit.part("label", { name: "First", text: periods[0]!, size: "caption", emphasis: "muted", fit: "hug" }),
+          kit.part("label", { name: "Last", text: periods[last]!, size: "caption", emphasis: "muted", align: "right" }),
+        ],
+      )
     return chartFrame(
       "Small multiples",
       "{layout.region.body.w}",
       { title, subtitle, source },
-      {
-        type: "frame",
-        name: "Plot",
-        props: {
+      gridFrame(
+        "Plot",
+        {
           sizing: { w: "fill", h: "fill" },
-          layout: {
-            mode: "grid",
-            columns,
-            rows: Array.from({ length: tiers }, () => ["hug", { fr: 1 }, "hug"] as const).flat(),
-            gap: 0,
-            padding: none,
-          },
+          columns,
+          rows: Array.from({ length: tiers }, () => ["hug", { fr: 1 }, "hug"] as const).flat(),
         },
-        children: [
+        [
           ...Array.from({ length: tiers }, (_, row) => ticksOf(row)),
           ...panels.flatMap((panel) => [
             ...panelOf(kit, panel, categories, keys, ticks, axis, last),
             ...(panel.row === lowest(panel.col) ? [periodsOf(panel)] : []),
           ]),
         ],
-      },
+      ),
       kit,
       note,
     )

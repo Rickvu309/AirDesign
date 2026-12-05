@@ -1,5 +1,5 @@
 import { BlockPropertyError, choice, filled, keysOf, list, reference, text, whole, counts } from "../block-props.js"
-import type { LayoutFrame } from "../block-tree.js"
+import { type LayoutFrame, columnFrame, gridFrame, originBox } from "../block-tree.js"
 import { defineBlock } from "./define-block.js"
 import { flat, scaleColumn, scaleTrack, trackCentre } from "./scale-track.js"
 
@@ -67,15 +67,7 @@ export const tradeOffScale = defineBlock<typeof props>({
               "point",
               { name: "Selected mark", emphasis: "emphasised" },
               {
-                box: {
-                  x: 0,
-                  y: 0,
-                  w: "{sizing.tradeMark}",
-                  h: "{sizing.tradeMark}",
-                  rotation: 0,
-                  flipH: false,
-                  flipV: false,
-                },
+                box: originBox("{sizing.tradeMark}", "{sizing.tradeMark}"),
                 plot: { x: selectedAt, y: trackCentre },
               },
             ),
@@ -90,7 +82,7 @@ export const tradeOffScale = defineBlock<typeof props>({
               type: "frame" as const,
               name: "Point numbers",
               props: {
-                box: { x: 0, y: 0, w: 0, h: "{sizing.marker}", rotation: 0, flipH: false, flipV: false },
+                box: originBox(0, "{sizing.marker}"),
                 sizing: { w: "fill" as const, h: "fixed" as const },
                 layout: {
                   mode: "plot" as const,
@@ -119,45 +111,33 @@ export const tradeOffScale = defineBlock<typeof props>({
         text: position === null ? "Decision pending" : selected,
         size: "small",
       }),
-      {
-        type: "frame",
-        name: "Exhibit",
-        props: {
-          sizing: { w: "fill", h: "hug" },
-          layout: { mode: "column", gap: 0, padding: flat, align: "top-left" },
-        },
-        children: [
-          track,
+      columnFrame("Exhibit", { sizing: { w: "fill", h: "hug" }, padding: flat }, [
+        track,
+        gridFrame(
+          "Scale labels",
           {
-            type: "frame",
-            name: "Scale labels",
-            props: {
-              sizing: { w: "fill", h: "hug" },
-              layout: {
-                mode: "grid",
-                columns: poleLabels.map(() => ({ fr: 1 })),
-                rows: ["hug"],
-                gap: "{space.200}",
-                padding: flat,
-              },
-            },
-            children: poleLabels.map((said, index) => {
-              const start = index === 0
-              return kit.part(
-                "label",
-                {
-                  name: named ? `Level: ${levelKeys[index]!}` : start ? "Left pole" : "Right pole",
-                  text: said,
-                  size: named ? "caption" : "small",
-                  align: named ? "center" : start ? "left" : "right",
-                },
-                { cell: { row: 0, col: index } },
-              )
-            }),
+            sizing: { w: "fill", h: "hug" },
+            columns: poleLabels.map(() => ({ fr: 1 })),
+            rows: ["hug"],
+            gap: "{space.200}",
+            padding: flat,
           },
-          ...pointNumbers,
-        ],
-      },
+          poleLabels.map((said, index) => {
+            const start = index === 0
+            return kit.part(
+              "label",
+              {
+                name: named ? `Level: ${levelKeys[index]!}` : start ? "Left pole" : "Right pole",
+                text: said,
+                size: named ? "caption" : "small",
+                align: named ? "center" : start ? "left" : "right",
+              },
+              { cell: { row: 0, col: index } },
+            )
+          }),
+        ),
+        ...pointNumbers,
+      ]),
       ...(position === null || rationale === "" ? [] : [kit.part("note", { name: "Trade-off", text: rationale })]),
     ])
   },

@@ -1,5 +1,5 @@
 import { BlockPropertyError, type Item, items, keysOf, counts } from "../block-props.js"
-import type { Child } from "../block-tree.js"
+import { type Child, originBox, plotFrame, rowFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
 
@@ -135,44 +135,26 @@ export const venn = defineBlock({
     }
     const keys = keysOf(named)
     const { domain } = layout
-    return {
-      type: "frame",
-      name: "Venn",
-      props: {
-        box: { x: 0, y: 0, w: "{layout.region.body.w}", h: 0, rotation: 0, flipH: false, flipV: false },
-        sizing: { w: "fixed", h: "hug" },
-        layout: { mode: "row", gap: 0, padding: { t: 0, r: 0, b: 0, l: 0 }, align: "top-center" },
-      },
-      children: [
-        {
-          type: "frame",
-          name: "Sets",
-          props: {
-            box: {
-              x: 0,
-              y: 0,
-              w: layout.width,
-              h: layout.height,
-              rotation: 0,
-              flipH: false,
-              flipV: false,
-            },
+    return rowFrame(
+      "Venn",
+      { box: originBox("{layout.region.body.w}", 0), sizing: { w: "fixed", h: "hug" }, align: "top-center" },
+      [
+        plotFrame(
+          "Sets",
+          {
+            box: originBox(layout.width, layout.height),
             sizing: { w: "fixed", h: "fixed" },
-            layout: {
-              mode: "plot",
-              x: { kind: "linear", min: 0, max: domain[0] },
-              y: { kind: "linear", min: 0, max: domain[1] },
-              padding: { t: 0, r: 0, b: 0, l: 0 },
-            },
+            x: { kind: "linear", min: 0, max: domain[0] },
+            y: { kind: "linear", min: 0, max: domain[1] },
           },
-          children: [
+          [
             ...layout.centres.map((centre, place) =>
               kit.part(
                 "set",
                 { name: `Set: ${keys[place]!}` },
                 {
                   ...at(centre, domain),
-                  box: { x: 0, y: 0, w: layout.diameter, h: layout.diameter, rotation: 0, flipH: false, flipV: false },
+                  box: originBox(layout.diameter, layout.diameter),
                 },
               ),
             ),
@@ -197,8 +179,8 @@ export const venn = defineBlock({
               )
             }),
           ],
-        },
+        ),
       ],
-    }
+    )
   },
 })
