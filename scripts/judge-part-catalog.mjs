@@ -26,6 +26,7 @@ import { cycleArcSpecimens } from "./judge-cycle-arc-specimens.mjs"
 import { deltaSpecimens } from "./judge-delta-specimens.mjs"
 import { quoteSpecimens } from "./judge-quote-specimens.mjs"
 import { tierSpecimens } from "./judge-tier-specimens.mjs"
+import { kickerSpecimens } from "./judge-kicker-specimens.mjs"
 import { heatCellSpecimens } from "./judge-heat-cell-specimens.mjs"
 import { setSpecimens } from "./judge-set-specimens.mjs"
 import { operatorSpecimens } from "./judge-operator-specimens.mjs"
@@ -270,6 +271,9 @@ export async function partCatalog(repo, wanted = []) {
         }),
       ),
     )
+  }
+  if (specimens.has("kicker")) {
+    specimens.set("kicker", kickerSpecimens(kitFor({ name: "part page" }, { theme, variables })))
   }
   if (specimens.has("value-label")) {
     const kit = kitFor({ name: "part page" }, { theme, variables })

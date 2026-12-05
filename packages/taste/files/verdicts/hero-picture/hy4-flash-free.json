@@ -1,246 +1,14 @@
 {
   "block": "hero-picture",
-  "definition": "sha256:7165f77b4a85b4b2e6494c302b5e639e26b25a3fdb5913d9cdbbaf71a38b1e84",
+  "definition": "sha256:54597508d5d639a46581162ae3b9789bd9d8399ac8eefc97adc69eb4e6a63dea",
   "checklist": "sha256:68599428c806bb1170248ac3f2ee6cd828c2746d90a403658598ee7593470b26",
   "judge": {
     "vendor": "tencent",
     "model": "hy4-flash-free"
   },
-  "date": "2026-11-30",
-  "answers": {
-    "clinical": {
-      "hero-picture-contrast": {
-        "answer": "yes",
-        "evidence": "The dark navy headline sits on a solid white panel, so every letter keeps strong contrast and none of the text lies directly on the bright photo."
-      },
-      "hero-picture-relevant": {
-        "answer": "yes",
-        "evidence": "The photo shows a real container terminal at night with lit gantry cranes and a Hapag-Lloyd ship, matching the headline about Altenwerder working through the night."
-      },
-      "hero-picture-resolution": {
-        "answer": "yes",
-        "evidence": "Crane cables, container edges and the ship name stay crisp across the full slide width, with no visible blur or enlargement artifacts."
-      },
-      "hero-picture-glance": {
-        "answer": "yes",
-        "evidence": "A large bold sans headline on a plain white box is readable and understood in a single glance."
-      },
-      "hero-picture-two-lines": {
-        "answer": "yes",
-        "evidence": "The headline breaks into exactly two lines, 'Altenwerder works through' and 'the night', at full size rather than being shrunk."
-      },
-      "hero-picture-one-idea": {
-        "answer": "yes",
-        "evidence": "Only the headline and the short kicker 'Hamburg terminal visit' appear over the picture; there is no list or chart."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The navy headline and blue kicker on the white box both clear 4.5:1, and the text never overlaps the photo."
-      }
-    },
-    "consulting": {
-      "hero-picture-contrast": {
-        "answer": "yes",
-        "evidence": "The dark navy serif headline sits on a solid white panel, so every letter has high contrast against its immediate background."
-      },
-      "hero-picture-relevant": {
-        "answer": "yes",
-        "evidence": "The illuminated container terminal and ship at night directly depict the subject of the headline about Altenwerder's night work."
-      },
-      "hero-picture-resolution": {
-        "answer": "yes",
-        "evidence": "The full-width photo is sharp, with clean edges on the cranes, containers and ship lettering."
-      },
-      "hero-picture-glance": {
-        "answer": "yes",
-        "evidence": "The large serif headline on an uncluttered white box reads easily within three seconds."
-      },
-      "hero-picture-two-lines": {
-        "answer": "yes",
-        "evidence": "The headline is set in two lines, 'Altenwerder works through' / 'the night', at full size."
-      },
-      "hero-picture-one-idea": {
-        "answer": "yes",
-        "evidence": "The slide shows only the headline and the brief kicker over the picture, with no list or chart."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Navy serif text and the blue kicker on the white panel both exceed WCAG AA contrast thresholds."
-      }
-    },
-    "editorial": {
-      "hero-picture-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black serif letters on the solid cream panel give every part of the headline strong contrast."
-      },
-      "hero-picture-relevant": {
-        "answer": "yes",
-        "evidence": "The photo is a real night-time container port, which is exactly the setting named by the headline about Altenwerder working overnight."
-      },
-      "hero-picture-resolution": {
-        "answer": "yes",
-        "evidence": "Details such as the gantry structures, stacked containers and ship name are sharp at full width, with no apparent upscaling."
-      },
-      "hero-picture-glance": {
-        "answer": "yes",
-        "evidence": "The large black serif headline against cream is immediately legible."
-      },
-      "hero-picture-two-lines": {
-        "answer": "yes",
-        "evidence": "The headline occupies two lines, 'Altenwerder works through' and 'the night', without shrinking the type."
-      },
-      "hero-picture-one-idea": {
-        "answer": "yes",
-        "evidence": "Only the headline and the short 'Hamburg terminal visit' kicker are present; no list or chart appears."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The black headline and rust-orange kicker both clear 4.5:1 against the cream panel."
-      }
-    },
-    "midnight": {
-      "hero-picture-contrast": {
-        "answer": "yes",
-        "evidence": "The white headline sits on a solid dark navy panel, giving every letter high contrast against the picture behind it."
-      },
-      "hero-picture-relevant": {
-        "answer": "yes",
-        "evidence": "The image shows a real container terminal lit up at night, which is the exact subject of the headline."
-      },
-      "hero-picture-resolution": {
-        "answer": "yes",
-        "evidence": "Crane arms, container rows and reflections stay sharp across the full slide width; no enlargement blur is visible."
-      },
-      "hero-picture-glance": {
-        "answer": "yes",
-        "evidence": "Bold white type on a dark panel is read at once."
-      },
-      "hero-picture-two-lines": {
-        "answer": "yes",
-        "evidence": "The headline is broken into two lines, 'Altenwerder works through' / 'the night', not reduced in size."
-      },
-      "hero-picture-one-idea": {
-        "answer": "yes",
-        "evidence": "The slide carries only the headline and a short kicker, with no list or chart."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "White headline text and the light blue kicker on the dark navy panel both clear AA contrast thresholds."
-      }
-    },
-    "neutral": {
-      "hero-picture-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black bold letters on a solid white box keep very high contrast and do not overlap the photo."
-      },
-      "hero-picture-relevant": {
-        "answer": "yes",
-        "evidence": "The night-time container port photo is a real place that directly illustrates the headline about Altenwerder's overnight work."
-      },
-      "hero-picture-resolution": {
-        "answer": "yes",
-        "evidence": "The photo is crisp at full slide width, with fine detail visible in cranes, containers and ship lettering."
-      },
-      "hero-picture-glance": {
-        "answer": "yes",
-        "evidence": "Plain black sans type on white is readable instantly."
-      },
-      "hero-picture-two-lines": {
-        "answer": "yes",
-        "evidence": "The headline is set across exactly two lines, 'Altenwerder works through' / 'the night'."
-      },
-      "hero-picture-one-idea": {
-        "answer": "yes",
-        "evidence": "There is only the headline and the short kicker over the picture, no list or chart."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The black headline and blue kicker on white are well above 4.5:1."
-      }
-    },
-    "technical": {
-      "hero-picture-contrast": {
-        "answer": "yes",
-        "evidence": "Dark navy heavy sans letters on a near-white panel give every letter strong contrast."
-      },
-      "hero-picture-relevant": {
-        "answer": "yes",
-        "evidence": "The photo depicts a functioning container terminal at night, matching the headline about Altenwerder working through the night."
-      },
-      "hero-picture-resolution": {
-        "answer": "yes",
-        "evidence": "The ship, cranes and container stacks remain sharp at full width with no visible pixelation."
-      },
-      "hero-picture-glance": {
-        "answer": "yes",
-        "evidence": "The heavy dark headline on a light panel is understood immediately."
-      },
-      "hero-picture-two-lines": {
-        "answer": "yes",
-        "evidence": "The headline occupies two lines, 'Altenwerder works through' and 'the night', at consistent large size."
-      },
-      "hero-picture-one-idea": {
-        "answer": "yes",
-        "evidence": "Only the headline and a brief kicker sit over the picture; there is no list or chart."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Navy headline text and blue kicker on the near-white panel both clear WCAG AA."
-      }
-    }
-  },
-  "images": {
-    "clinical": "sha256:d12f1e17fb185cab305c7e801bb1ca16c92ccb935c53694d6c94a3faa4bdc1b6",
-    "consulting": "sha256:51a0eb816b40c67e402f214e29022c3a218ec2002239d67d875864ef7084c8f8",
-    "editorial": "sha256:e5f95efffa4a54087057bd02d85805f9c82f2021ad8d04b91e813970a816b92e",
-    "midnight": "sha256:f88807476a04e6ec4d6e90a804c9aae84447ad4be99b90f7b55f0d3b31b70a78",
-    "neutral": "sha256:c627701765aae7b826aa38486c6c45784d143527853fd386cbb0a8b2463e7efe",
-    "technical": "sha256:6f99fc002dda7cbdaa8610ca4032bdfd831dabc234b048df54635dac89073736"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:d12f1e17fb185cab305c7e801bb1ca16c92ccb935c53694d6c94a3faa4bdc1b6",
-      "freshHash": "sha256:d12f1e17fb185cab305c7e801bb1ca16c92ccb935c53694d6c94a3faa4bdc1b6",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:51a0eb816b40c67e402f214e29022c3a218ec2002239d67d875864ef7084c8f8",
-      "freshHash": "sha256:51a0eb816b40c67e402f214e29022c3a218ec2002239d67d875864ef7084c8f8",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:e5f95efffa4a54087057bd02d85805f9c82f2021ad8d04b91e813970a816b92e",
-      "freshHash": "sha256:e5f95efffa4a54087057bd02d85805f9c82f2021ad8d04b91e813970a816b92e",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:f88807476a04e6ec4d6e90a804c9aae84447ad4be99b90f7b55f0d3b31b70a78",
-      "freshHash": "sha256:f88807476a04e6ec4d6e90a804c9aae84447ad4be99b90f7b55f0d3b31b70a78",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "neutral": {
-      "judgedHash": "sha256:c627701765aae7b826aa38486c6c45784d143527853fd386cbb0a8b2463e7efe",
-      "freshHash": "sha256:c627701765aae7b826aa38486c6c45784d143527853fd386cbb0a8b2463e7efe",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:6f99fc002dda7cbdaa8610ca4032bdfd831dabc234b048df54635dac89073736",
-      "freshHash": "sha256:6f99fc002dda7cbdaa8610ca4032bdfd831dabc234b048df54635dac89073736",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    }
-  },
+  "date": "2026-12-05",
+  "images": {},
+  "answers": {},
   "history": [
     {
       "definition": "sha256:7165f77b4a85b4b2e6494c302b5e639e26b25a3fdb5913d9cdbbaf71a38b1e84",
@@ -428,6 +196,499 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:7165f77b4a85b4b2e6494c302b5e639e26b25a3fdb5913d9cdbbaf71a38b1e84",
+      "checklist": "sha256:68599428c806bb1170248ac3f2ee6cd828c2746d90a403658598ee7593470b26",
+      "images": {
+        "clinical": "sha256:d12f1e17fb185cab305c7e801bb1ca16c92ccb935c53694d6c94a3faa4bdc1b6",
+        "consulting": "sha256:51a0eb816b40c67e402f214e29022c3a218ec2002239d67d875864ef7084c8f8",
+        "editorial": "sha256:e5f95efffa4a54087057bd02d85805f9c82f2021ad8d04b91e813970a816b92e",
+        "midnight": "sha256:f88807476a04e6ec4d6e90a804c9aae84447ad4be99b90f7b55f0d3b31b70a78",
+        "neutral": "sha256:c627701765aae7b826aa38486c6c45784d143527853fd386cbb0a8b2463e7efe",
+        "technical": "sha256:6f99fc002dda7cbdaa8610ca4032bdfd831dabc234b048df54635dac89073736"
+      },
+      "imageDiffs": {
+        "clinical": {
+          "judgedHash": "sha256:d12f1e17fb185cab305c7e801bb1ca16c92ccb935c53694d6c94a3faa4bdc1b6",
+          "freshHash": "sha256:d12f1e17fb185cab305c7e801bb1ca16c92ccb935c53694d6c94a3faa4bdc1b6",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "consulting": {
+          "judgedHash": "sha256:51a0eb816b40c67e402f214e29022c3a218ec2002239d67d875864ef7084c8f8",
+          "freshHash": "sha256:51a0eb816b40c67e402f214e29022c3a218ec2002239d67d875864ef7084c8f8",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "editorial": {
+          "judgedHash": "sha256:e5f95efffa4a54087057bd02d85805f9c82f2021ad8d04b91e813970a816b92e",
+          "freshHash": "sha256:e5f95efffa4a54087057bd02d85805f9c82f2021ad8d04b91e813970a816b92e",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "midnight": {
+          "judgedHash": "sha256:f88807476a04e6ec4d6e90a804c9aae84447ad4be99b90f7b55f0d3b31b70a78",
+          "freshHash": "sha256:f88807476a04e6ec4d6e90a804c9aae84447ad4be99b90f7b55f0d3b31b70a78",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "neutral": {
+          "judgedHash": "sha256:c627701765aae7b826aa38486c6c45784d143527853fd386cbb0a8b2463e7efe",
+          "freshHash": "sha256:c627701765aae7b826aa38486c6c45784d143527853fd386cbb0a8b2463e7efe",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "technical": {
+          "judgedHash": "sha256:6f99fc002dda7cbdaa8610ca4032bdfd831dabc234b048df54635dac89073736",
+          "freshHash": "sha256:6f99fc002dda7cbdaa8610ca4032bdfd831dabc234b048df54635dac89073736",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        }
+      },
+      "date": "2026-12-05",
+      "answers": {
+        "clinical": {
+          "hero-picture-contrast": {
+            "answer": "yes",
+            "evidence": "The dark navy headline sits on a solid white panel, so every letter keeps strong contrast and none of the text lies directly on the bright photo."
+          },
+          "hero-picture-relevant": {
+            "answer": "yes",
+            "evidence": "The photo shows a real container terminal at night with lit gantry cranes and a Hapag-Lloyd ship, matching the headline about Altenwerder working through the night."
+          },
+          "hero-picture-resolution": {
+            "answer": "yes",
+            "evidence": "Crane cables, container edges and the ship name stay crisp across the full slide width, with no visible blur or enlargement artifacts."
+          },
+          "hero-picture-glance": {
+            "answer": "yes",
+            "evidence": "A large bold sans headline on a plain white box is readable and understood in a single glance."
+          },
+          "hero-picture-two-lines": {
+            "answer": "yes",
+            "evidence": "The headline breaks into exactly two lines, 'Altenwerder works through' and 'the night', at full size rather than being shrunk."
+          },
+          "hero-picture-one-idea": {
+            "answer": "yes",
+            "evidence": "Only the headline and the short kicker 'Hamburg terminal visit' appear over the picture; there is no list or chart."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The navy headline and blue kicker on the white box both clear 4.5:1, and the text never overlaps the photo."
+          }
+        },
+        "consulting": {
+          "hero-picture-contrast": {
+            "answer": "yes",
+            "evidence": "The dark navy serif headline sits on a solid white panel, so every letter has high contrast against its immediate background."
+          },
+          "hero-picture-relevant": {
+            "answer": "yes",
+            "evidence": "The illuminated container terminal and ship at night directly depict the subject of the headline about Altenwerder's night work."
+          },
+          "hero-picture-resolution": {
+            "answer": "yes",
+            "evidence": "The full-width photo is sharp, with clean edges on the cranes, containers and ship lettering."
+          },
+          "hero-picture-glance": {
+            "answer": "yes",
+            "evidence": "The large serif headline on an uncluttered white box reads easily within three seconds."
+          },
+          "hero-picture-two-lines": {
+            "answer": "yes",
+            "evidence": "The headline is set in two lines, 'Altenwerder works through' / 'the night', at full size."
+          },
+          "hero-picture-one-idea": {
+            "answer": "yes",
+            "evidence": "The slide shows only the headline and the brief kicker over the picture, with no list or chart."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Navy serif text and the blue kicker on the white panel both exceed WCAG AA contrast thresholds."
+          }
+        },
+        "editorial": {
+          "hero-picture-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black serif letters on the solid cream panel give every part of the headline strong contrast."
+          },
+          "hero-picture-relevant": {
+            "answer": "yes",
+            "evidence": "The photo is a real night-time container port, which is exactly the setting named by the headline about Altenwerder working overnight."
+          },
+          "hero-picture-resolution": {
+            "answer": "yes",
+            "evidence": "Details such as the gantry structures, stacked containers and ship name are sharp at full width, with no apparent upscaling."
+          },
+          "hero-picture-glance": {
+            "answer": "yes",
+            "evidence": "The large black serif headline against cream is immediately legible."
+          },
+          "hero-picture-two-lines": {
+            "answer": "yes",
+            "evidence": "The headline occupies two lines, 'Altenwerder works through' and 'the night', without shrinking the type."
+          },
+          "hero-picture-one-idea": {
+            "answer": "yes",
+            "evidence": "Only the headline and the short 'Hamburg terminal visit' kicker are present; no list or chart appears."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The black headline and rust-orange kicker both clear 4.5:1 against the cream panel."
+          }
+        },
+        "midnight": {
+          "hero-picture-contrast": {
+            "answer": "yes",
+            "evidence": "The white headline sits on a solid dark navy panel, giving every letter high contrast against the picture behind it."
+          },
+          "hero-picture-relevant": {
+            "answer": "yes",
+            "evidence": "The image shows a real container terminal lit up at night, which is the exact subject of the headline."
+          },
+          "hero-picture-resolution": {
+            "answer": "yes",
+            "evidence": "Crane arms, container rows and reflections stay sharp across the full slide width; no enlargement blur is visible."
+          },
+          "hero-picture-glance": {
+            "answer": "yes",
+            "evidence": "Bold white type on a dark panel is read at once."
+          },
+          "hero-picture-two-lines": {
+            "answer": "yes",
+            "evidence": "The headline is broken into two lines, 'Altenwerder works through' / 'the night', not reduced in size."
+          },
+          "hero-picture-one-idea": {
+            "answer": "yes",
+            "evidence": "The slide carries only the headline and a short kicker, with no list or chart."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "White headline text and the light blue kicker on the dark navy panel both clear AA contrast thresholds."
+          }
+        },
+        "neutral": {
+          "hero-picture-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black bold letters on a solid white box keep very high contrast and do not overlap the photo."
+          },
+          "hero-picture-relevant": {
+            "answer": "yes",
+            "evidence": "The night-time container port photo is a real place that directly illustrates the headline about Altenwerder's overnight work."
+          },
+          "hero-picture-resolution": {
+            "answer": "yes",
+            "evidence": "The photo is crisp at full slide width, with fine detail visible in cranes, containers and ship lettering."
+          },
+          "hero-picture-glance": {
+            "answer": "yes",
+            "evidence": "Plain black sans type on white is readable instantly."
+          },
+          "hero-picture-two-lines": {
+            "answer": "yes",
+            "evidence": "The headline is set across exactly two lines, 'Altenwerder works through' / 'the night'."
+          },
+          "hero-picture-one-idea": {
+            "answer": "yes",
+            "evidence": "There is only the headline and the short kicker over the picture, no list or chart."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The black headline and blue kicker on white are well above 4.5:1."
+          }
+        },
+        "technical": {
+          "hero-picture-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy heavy sans letters on a near-white panel give every letter strong contrast."
+          },
+          "hero-picture-relevant": {
+            "answer": "yes",
+            "evidence": "The photo depicts a functioning container terminal at night, matching the headline about Altenwerder working through the night."
+          },
+          "hero-picture-resolution": {
+            "answer": "yes",
+            "evidence": "The ship, cranes and container stacks remain sharp at full width with no visible pixelation."
+          },
+          "hero-picture-glance": {
+            "answer": "yes",
+            "evidence": "The heavy dark headline on a light panel is understood immediately."
+          },
+          "hero-picture-two-lines": {
+            "answer": "yes",
+            "evidence": "The headline occupies two lines, 'Altenwerder works through' and 'the night', at consistent large size."
+          },
+          "hero-picture-one-idea": {
+            "answer": "yes",
+            "evidence": "Only the headline and a brief kicker sit over the picture; there is no list or chart."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Navy headline text and blue kicker on the near-white panel both clear WCAG AA."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "hero-picture-contrast",
+          "reasons": ["kicker polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "hero-picture-relevant",
+          "reasons": ["kicker polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "hero-picture-resolution",
+          "reasons": ["kicker polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "hero-picture-glance",
+          "reasons": ["kicker polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "hero-picture-two-lines",
+          "reasons": ["kicker polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "hero-picture-one-idea",
+          "reasons": ["kicker polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-contrast",
+          "reasons": ["kicker polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "hero-picture-contrast",
+          "reasons": ["kicker polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "hero-picture-relevant",
+          "reasons": ["kicker polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "hero-picture-resolution",
+          "reasons": ["kicker polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "hero-picture-glance",
+          "reasons": ["kicker polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "hero-picture-two-lines",
+          "reasons": ["kicker polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "hero-picture-one-idea",
+          "reasons": ["kicker polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-contrast",
+          "reasons": ["kicker polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "hero-picture-contrast",
+          "reasons": ["kicker polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "hero-picture-relevant",
+          "reasons": ["kicker polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "hero-picture-resolution",
+          "reasons": ["kicker polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "hero-picture-glance",
+          "reasons": ["kicker polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "hero-picture-two-lines",
+          "reasons": ["kicker polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "hero-picture-one-idea",
+          "reasons": ["kicker polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-contrast",
+          "reasons": ["kicker polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "hero-picture-contrast",
+          "reasons": ["kicker polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "hero-picture-relevant",
+          "reasons": ["kicker polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "hero-picture-resolution",
+          "reasons": ["kicker polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "hero-picture-glance",
+          "reasons": ["kicker polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "hero-picture-two-lines",
+          "reasons": ["kicker polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "hero-picture-one-idea",
+          "reasons": ["kicker polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-contrast",
+          "reasons": ["kicker polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "hero-picture-contrast",
+          "reasons": ["kicker polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "hero-picture-relevant",
+          "reasons": ["kicker polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "hero-picture-resolution",
+          "reasons": ["kicker polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "hero-picture-glance",
+          "reasons": ["kicker polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "hero-picture-two-lines",
+          "reasons": ["kicker polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "hero-picture-one-idea",
+          "reasons": ["kicker polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-contrast",
+          "reasons": ["kicker polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "hero-picture-contrast",
+          "reasons": ["kicker polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "hero-picture-relevant",
+          "reasons": ["kicker polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "hero-picture-resolution",
+          "reasons": ["kicker polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "hero-picture-glance",
+          "reasons": ["kicker polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "hero-picture-two-lines",
+          "reasons": ["kicker polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "hero-picture-one-idea",
+          "reasons": ["kicker polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-contrast",
+          "reasons": ["kicker polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        }
+      ]
     }
   ]
 }

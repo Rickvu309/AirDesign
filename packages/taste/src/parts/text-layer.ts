@@ -17,6 +17,7 @@ type Words = {
 export type TextLook = {
   readonly style: TextStyleName
   readonly color?: Span["color"] | `{${string}}`
+  readonly case?: Span["case"]
   readonly figures?: Span["figures"]
   readonly bold?: boolean
   readonly size?: `{${string}}`
@@ -105,6 +106,7 @@ function written({ name, text, emphasis, align = "left" }: Words, look: TextLook
   const ink = colors[emphasis] ?? look.color
   const run = {
     ...(ink === undefined ? {} : { color: ink }),
+    ...(look.case === undefined ? {} : { case: look.case }),
     ...(look.figures === undefined ? {} : { figures: look.figures }),
     ...(look.bold === true ? { bold: true } : {}),
     ...(look.size === undefined ? {} : { size: look.size }),

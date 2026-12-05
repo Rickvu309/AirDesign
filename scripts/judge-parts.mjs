@@ -252,6 +252,13 @@ function contents(name, sample, catalog, column, width, height, checkFit = true)
     return { width, height, layout: { ...columnLayout, padding: padding(10, 16), align: "top-left" }, children: [node] }
   if (name === "key-value")
     return { width, height, layout: { ...columnLayout, align: "center-left" }, children: [node] }
+  if (name === "kicker")
+    return {
+      width,
+      height,
+      layout: { ...columnLayout, padding: padding(6, 12, 0), align: "top-left" },
+      children: [node],
+    }
   if (root === undefined) return { width, height, layout: columnLayout, children: [node] }
   const boxes = roomFor(sample, (checkFit && catalog.fit) || catalog.measure, column)
   if (!boxes) return undefined
@@ -322,6 +329,7 @@ const treatmentFor = ({ name, props }, samples, base, column) => {
       "cycle-arc",
       "delta",
       "heat-cell",
+      "kicker",
       "milestone",
       "set",
       "tier",
@@ -384,11 +392,13 @@ export function partPage(catalog, name) {
             ? bigNumberSizes.map(titleOf)
             : name === "key-value"
               ? ["Narrow", "Default", "Wide"]
-              : sizes
+              : name === "kicker"
+                ? ["Small headline", "Section headline", "Display headline"]
+                : sizes
   const equalColumns = ["caption", "tag", "milestone", "status-mark", "heat-cell"].includes(name)
   const pageColumns = equalColumns ? [234, 772, 1310] : columns
   const pageWidths = equalColumns ? [488, 488, 488] : name === "note" ? [320, 416, 620] : widths
-  const leftHeadings = name === "key-value"
+  const leftHeadings = name === "key-value" || name === "kicker"
   if (!cases.length) throw new Error(`No block samples for ${name}.`)
   const label = (text, x, y, w, style, align = "left") => {
     const words = textFromMarkdown(text, style)
@@ -409,7 +419,7 @@ export function partPage(catalog, name) {
         caption,
         pageColumns[index] + (leftHeadings ? 12 : 0),
         97,
-        pageWidths[index],
+        pageWidths[index] - (name === "kicker" ? 12 : 0),
         "label",
         leftHeadings ? "left" : "center",
       ),

@@ -1,0 +1,248 @@
+{
+  "block": "statement",
+  "definition": "sha256:5f2110882a8fef3c869a4908ad50e14676acbc72155fb9ba98becd240028e9f6",
+  "checklist": "sha256:491826ab2334fe0841f542c02e6d63f4533e91384cc4b1071a4f64011ec03cd5",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-05",
+  "images": {
+    "clinical": "sha256:511f5f569bd691c6917d2c3824153c8a3d20318210460602f9e4ac34d807133f",
+    "consulting": "sha256:6ebaa7133028b7f6b85f9e9da0b0fb4f699b0df770ce78e8ab5d05c15a37b816",
+    "editorial": "sha256:adfa5ab3823e89032f9ae38cfc23654062e571740ff7fd6ea143ad111b312f4c",
+    "midnight": "sha256:d76eae9a8a63d73d248c8104e4b9e8c4e0e0d6018ff2ad1f51cd1b3dbd93e9c3",
+    "neutral": "sha256:cce4745df85703349f26a992c373857f5b8bdfaa2f9447dbe166b8e405d1e32c",
+    "technical": "sha256:41f5760e197ed7cbb8e89a79564ddfed29224e6e7ebe3ebc449f9b436e26e704"
+  },
+  "answers": {
+    "clinical": {
+      "statement-one-idea": {
+        "answer": "yes",
+        "evidence": "Clinical slide on white shows only the funding ask in bold slate sans plus one grey payback line; no bullets, chart or table."
+      },
+      "statement-declarative": {
+        "answer": "yes",
+        "evidence": "'We need $14M to open 40 stores in Benelux by the end of Q3 2027' is one full sentence with subject and verb, not a label."
+      },
+      "statement-glance": {
+        "answer": "yes",
+        "evidence": "Amount, store count, region and deadline sit in one plain sentence across two big lines; the ask is grasped in a couple of seconds."
+      },
+      "statement-set-apart": {
+        "answer": "yes",
+        "evidence": "Bold slate statement is about four times the size of the grey support line and floats in the upper-left with the lower half of the white slide empty."
+      },
+      "statement-legible-weight": {
+        "answer": "yes",
+        "evidence": "Statement uses a heavy bold humanist sans at roughly 90 px, the boldest weight on the slide, with thick strokes."
+      },
+      "statement-lead": {
+        "answer": "yes",
+        "evidence": "Short lead 'THE ASK' in small blue bold caps sits above the statement, set apart from the slate headline by colour and size."
+      },
+      "statement-support-below": {
+        "answer": "yes",
+        "evidence": "Payback line sits directly under 'Benelux by the end of Q3 2027' in a smaller, regular-weight blue-grey sans."
+      },
+      "statement-left-aligned": {
+        "answer": "yes",
+        "evidence": "Both bold lines, the kicker and the payback line all start on the same left edge near x=120; nothing is centred."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "On white, the blue kicker measures about 6.4:1, slate statement 14.4:1 and blue-grey support 6.4:1, all passing AA."
+      }
+    },
+    "consulting": {
+      "statement-one-idea": {
+        "answer": "yes",
+        "evidence": "Consulting version carries a single navy serif ask with a grey support sentence beneath; the white field has no list or graphic."
+      },
+      "statement-declarative": {
+        "answer": "yes",
+        "evidence": "The serif headline states a need as a complete declarative sentence about $14M and 40 Benelux stores, not a topic like 'Funding'."
+      },
+      "statement-glance": {
+        "answer": "yes",
+        "evidence": "Navy serif lines are large with clear figures ($14M, 40, Q3 2027), so the meaning lands immediately despite the 14-word length."
+      },
+      "statement-set-apart": {
+        "answer": "yes",
+        "evidence": "Dark navy serif at display size dominates; the light grey support line and tiny blue lead are much smaller, with wide white margins around."
+      },
+      "statement-legible-weight": {
+        "answer": "yes",
+        "evidence": "Statement is a semibold transitional serif at large display size with solid stems; strokes are firm, not hairline-light."
+      },
+      "statement-lead": {
+        "answer": "yes",
+        "evidence": "'THE ASK' appears in small bright royal-blue sans caps before the serif statement, contrasting in colour, typeface and size."
+      },
+      "statement-support-below": {
+        "answer": "yes",
+        "evidence": "Grey sans payback line follows straight under the second serif line, smaller and much lighter than the navy statement."
+      },
+      "statement-left-aligned": {
+        "answer": "yes",
+        "evidence": "The serif lines 'We need $14M…' and 'Benelux by…' share one flush-left edge with the kicker and support; ragged right."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Royal-blue kicker on white about 5.7:1, navy serif about 17.4:1, mid-grey #656565 support about 5.8:1; AA met."
+      }
+    },
+    "editorial": {
+      "statement-one-idea": {
+        "answer": "yes",
+        "evidence": "Editorial cream slide holds just the serif statement and one warm grey support line under a rust lead; no supporting chart or bullets."
+      },
+      "statement-declarative": {
+        "answer": "yes",
+        "evidence": "Editorial headline reads as a full sentence, 'We need $14M to open 40 stores…by the end of Q3 2027', a clear claim."
+      },
+      "statement-glance": {
+        "answer": "yes",
+        "evidence": "Warm charcoal serif at large size in two balanced lines makes the money, scope and date readable in a single pass."
+      },
+      "statement-set-apart": {
+        "answer": "yes",
+        "evidence": "Charcoal serif is far larger and darker than the taupe support sentence, and the cream background below it is left entirely empty."
+      },
+      "statement-legible-weight": {
+        "answer": "yes",
+        "evidence": "Statement is a regular-to-medium book serif set very large; its stems are sturdy, though lighter than the clinical bold, and never thin."
+      },
+      "statement-lead": {
+        "answer": "yes",
+        "evidence": "Rust-orange 'THE ASK' caps in a sans face precede the serif statement, distinct by colour and typeface."
+      },
+      "statement-support-below": {
+        "answer": "yes",
+        "evidence": "Taupe sans 'Payback in 26 months…' sits immediately beneath the statement at a much smaller size and lighter tone."
+      },
+      "statement-left-aligned": {
+        "answer": "yes",
+        "evidence": "Rust lead, two charcoal serif lines and taupe support all hang from a common left margin; right edge is ragged."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "On cream #FBF8F3 the rust lead is about 5.3:1, charcoal serif 15.4:1 and taupe support 6.0:1, all above AA."
+      }
+    },
+    "midnight": {
+      "statement-one-idea": {
+        "answer": "yes",
+        "evidence": "Dark navy slide presents only the white statement and a slate-blue support line; nothing else competes on the canvas."
+      },
+      "statement-declarative": {
+        "answer": "yes",
+        "evidence": "White text is one complete declarative sentence stating the $14M need and the Q3 2027 target, not a feature list."
+      },
+      "statement-glance": {
+        "answer": "yes",
+        "evidence": "Bright white text on near-black navy reads instantly; the two lines carry a single ask with obvious numbers."
+      },
+      "statement-set-apart": {
+        "answer": "yes",
+        "evidence": "White statement has the strongest contrast on the dark field, is far larger than the muted blue-grey support, and has open dark space below."
+      },
+      "statement-legible-weight": {
+        "answer": "yes",
+        "evidence": "Statement is a large medium-weight geometric sans in white; strokes are solid enough on dark navy and not a light or thin cut."
+      },
+      "statement-lead": {
+        "answer": "yes",
+        "evidence": "Periwinkle-blue 'THE ASK' caps sit above the white statement, set off by colour and small size."
+      },
+      "statement-support-below": {
+        "answer": "yes",
+        "evidence": "Muted slate-blue payback sentence is placed directly under the white lines, smaller and dimmer than the statement."
+      },
+      "statement-left-aligned": {
+        "answer": "yes",
+        "evidence": "Lead, both white lines and support sentence align to the same left x on the navy slide; not centred."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "On #0E1626 the periwinkle lead is about 6.7:1, white statement 16.7:1 and slate support 7.4:1, passing AA."
+      }
+    },
+    "neutral": {
+      "statement-one-idea": {
+        "answer": "yes",
+        "evidence": "Neutral white slide shows one near-black sans statement and a grey support line, with no table, chart or bullet list."
+      },
+      "statement-declarative": {
+        "answer": "yes",
+        "evidence": "The black sans text 'We need $14M to open 40 stores in Benelux…' is a single declarative sentence rather than a heading phrase."
+      },
+      "statement-glance": {
+        "answer": "yes",
+        "evidence": "Wide neutral grotesk at large size spells out one ask in two lines; the key figures are clear within a glance."
+      },
+      "statement-set-apart": {
+        "answer": "yes",
+        "evidence": "Near-black statement towers over the small blue lead and mid-grey support, with the bottom half and right third of the slide empty."
+      },
+      "statement-legible-weight": {
+        "answer": "yes",
+        "evidence": "A large medium-weight neo-grotesk with tight tracking forms the statement; strokes are dense black, not a light weight."
+      },
+      "statement-lead": {
+        "answer": "yes",
+        "evidence": "Medium-blue 'THE ASK' caps precede the black statement, distinguished by colour and much smaller size."
+      },
+      "statement-support-below": {
+        "answer": "yes",
+        "evidence": "Grey 'Payback in 26 months at today's Nordic store margins' runs directly under the statement, smaller and lighter."
+      },
+      "statement-left-aligned": {
+        "answer": "yes",
+        "evidence": "All neutral text blocks begin at one left edge; the longer first line runs to about x=1475 with ragged right."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "On white the blue lead is about 5.9:1, near-black statement 17.6:1 and grey support 6.0:1, all above 4.5:1."
+      }
+    },
+    "technical": {
+      "statement-one-idea": {
+        "answer": "yes",
+        "evidence": "Technical slide on pale blue-white shows only the heavy navy statement and a slate support line; no competing chart or list."
+      },
+      "statement-declarative": {
+        "answer": "yes",
+        "evidence": "Navy heavy sans states one sentence, a need tied to stores, region and date, which is declarative rather than a label."
+      },
+      "statement-glance": {
+        "answer": "yes",
+        "evidence": "Very bold compact sans with tight leading packs the ask into two dense lines that are absorbed at once."
+      },
+      "statement-set-apart": {
+        "answer": "yes",
+        "evidence": "Black-weight navy statement is the heaviest, largest element; small dark-blue lead and slate support are subordinate, with empty space below."
+      },
+      "statement-legible-weight": {
+        "answer": "yes",
+        "evidence": "Statement uses an extra-bold geometric grotesk, the heaviest of the set, large and simple with thick strokes."
+      },
+      "statement-lead": {
+        "answer": "yes",
+        "evidence": "Dark-blue bold 'THE ASK' caps sit before the statement, set apart by colour and small size."
+      },
+      "statement-support-below": {
+        "answer": "yes",
+        "evidence": "Slate payback sentence sits tight beneath the second navy line in a smaller, regular weight."
+      },
+      "statement-left-aligned": {
+        "answer": "yes",
+        "evidence": "Lead, statement and support line start at the same left x on the pale field; the composition is flush-left, not centred."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "On #F8FAFF the dark-blue lead is about 7.5:1, navy statement 15.9:1 and slate support 7.2:1; AA passes."
+      }
+    }
+  }
+}

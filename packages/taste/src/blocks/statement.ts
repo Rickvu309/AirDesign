@@ -23,7 +23,7 @@ export const statement = defineBlock({
       layout: { mode: "column", gap: "{space.350}", padding: { t: 0, r: 0, b: 0, l: 0 }, align: "top-left" },
     },
     children: [
-      ...(kicker === "" ? [] : [kit.part("kicker", { name: "Kicker", text: kicker })]),
+      ...(kicker === "" ? [] : [kit.part("kicker", { name: "Kicker", text: kicker, emphasis: "emphasised" })]),
       kit.part("header", { name: "Statement", text: statement, size: "large" }),
       ...(support === "" ? [] : [kit.part("caption", { name: "Support", text: support, size: "body" })]),
     ],
