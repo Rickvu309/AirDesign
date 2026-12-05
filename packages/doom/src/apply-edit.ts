@@ -109,6 +109,9 @@ function removeChild(work: Working, parent: NodeId, node: NodeId): void {
   const list = siblings(work, parent)
   const index = list.indexOf(node)
   if (index >= 0) list.splice(index, 1)
+  if (list.length > 0) return
+  work.children.delete(parent)
+  work.copied.delete(parent)
 }
 
 function holdsAny(work: Working, frame: NodeId, layers: ReadonlySet<NodeId>): boolean {
