@@ -83,6 +83,11 @@ function checked(categories: readonly string[], given: readonly Series[], rest: 
       "categories",
       `waffle: draw at most ${String(rules.colours)} colours counting the empty cells; group the smallest categories as Other`,
     )
+  if (rest !== "" && !remainder)
+    throw new BlockPropertyError(
+      "rest",
+      'waffle: rest names the empty cells, but no waffle has any. Set rest to "", or give shares that leave cells empty',
+    )
   if (note === "" && waffles.some(({ shares }) => shares === null))
     throw new BlockPropertyError(
       "note",
@@ -166,10 +171,7 @@ export const waffle = defineBlock({
       { min: 1, max: rules.colours },
       "category names in fill order, the one the title is about first",
     ),
-    rest: text(
-      "No full fibre",
-      'text naming the empty cells in the key, such as "Not vaccinated", or "" to leave them out',
-    ),
+    rest: text("", 'text naming the empty cells in the key, such as "Not vaccinated", or "" to leave them out'),
     waffles: {
       ...series(
         [
@@ -209,6 +211,11 @@ export const waffle = defineBlock({
     }))
     const comparable = (text: string) => text.toLowerCase().replace(/[-‐‑–—]/g, " ")
     const named = categories.length === 1 && comparable(title).includes(comparable(categories[0]!))
+    if (named && rest !== "")
+      throw new BlockPropertyError(
+        "rest",
+        'waffle: the title names the only category, so no key is drawn to hold rest. Set rest to "", or retitle without the category name to draw the key',
+      )
     const { key } = kit.legendNames(entries, named ? "named" : [])
     const frame = chartFrame(
       "Waffle",
