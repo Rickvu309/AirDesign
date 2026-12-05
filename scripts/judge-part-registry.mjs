@@ -54,6 +54,8 @@ import { areaSpecimens } from "./judge-area-specimens.mjs"
 import { targetMarkSpecimens } from "./judge-target-mark-specimens.mjs"
 import { boundarySpecimens } from "./judge-boundary-specimens.mjs"
 import { thresholdLabelSpecimens } from "./judge-threshold-label-specimens.mjs"
+import { segmentSpecimens } from "./judge-segment-specimens.mjs"
+import { timeAxisSpecimens } from "./judge-time-axis-specimens.mjs"
 
 import {
   arrowSpecimens,
@@ -68,6 +70,7 @@ import {
 
 export const specimenRegistry = {
   area: areaSpecimens,
+  "time-axis": timeAxisSpecimens,
   arrow: arrowSpecimens,
   axis: axisSpecimens,
   "flow-arrow": flowArrowSpecimens,
@@ -123,6 +126,7 @@ export const specimenRegistry = {
   "step-line": stepLineSpecimens,
   slice: sliceSpecimens,
   "range-bar": rangeBarSpecimens,
+  segment: segmentSpecimens,
   sparkline: sparklineSpecimens,
   boundary: boundarySpecimens,
   tier: tierSpecimens,

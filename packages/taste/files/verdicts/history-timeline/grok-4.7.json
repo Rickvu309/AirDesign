@@ -1,0 +1,320 @@
+{
+  "block": "history-timeline",
+  "definition": "sha256:62bae74a45142153f39c1c60f7bd3e449bc5a250ceabf59378e4d015573dbe0c",
+  "checklist": "sha256:31e039efaa6eb797ca3235aca44bace9baf8835552483001276007fe62984c93",
+  "judge": {
+    "vendor": "xai",
+    "model": "grok-4.7"
+  },
+  "date": "2026-12-05",
+  "images": {
+    "clinical": "sha256:f750b81c2404b43675d6b5192e8b74af57d0fa702876371e6c001a9792d77a2d",
+    "consulting": "sha256:8dc1fb175412127fb967185077d35cdfce591588a8d4c2969eba73681d41ab96",
+    "editorial": "sha256:0467af21121ab1d37b3808e1d23b38201c67c13c019b74e2e515468444e1d07a",
+    "midnight": "sha256:89d99f3ee5d21273ee5eb54e91691420c0a4d63454c40e440c86fa9f4ad6986b",
+    "neutral": "sha256:544988fcd0b3cf612a4b556782ce260c64d02603537407b86a684cd56e66e669",
+    "technical": "sha256:2063dde2042c4d7fc94e5053292581056b87ca25fb574f2189ff5b90a3e8ebc1"
+  },
+  "answers": {
+    "clinical": {
+      "history-past-only": {
+        "answer": "yes",
+        "evidence": "On the white clinical slide the stations read 2012, 2015, 2018, 2020 and 2023, and the grey line stops at a right-hand dot labeled 2026 Today, with no year after that."
+      },
+      "history-date-order": {
+        "answer": "yes",
+        "evidence": "One thin grey line runs left to right through black dots whose years increase in place: 2012 under the Oslo stack, then 2015, 2018, 2020, 2023, and 2026 at the right end."
+      },
+      "history-dated": {
+        "answer": "yes",
+        "evidence": "Each station prints its year at the dot: 2012 sits under 'Yearly sales reach $4M', 2015 sits over 'Online orders launch', and 2018, 2020, 2023 and 2026 are printed the same way at their own dots."
+      },
+      "history-says-what-changed": {
+        "answer": "yes",
+        "evidence": "Every named station adds a result under the title: Oslo pairs with yearly sales of $4M, online orders with a 6% online share, Swedish stores with a count of 40, home delivery with a 31% online share, and the loyalty app with 1.2 million members."
+      },
+      "history-spacing-honest": {
+        "answer": "no",
+        "evidence": "The black dots look evenly stepped, so the two-year stretch from the 2018 Swedish-stores dot to the 2020 home-delivery dot is about as wide as the three-year stretch from 2015 to 2018, and the white field has no 'not to scale' note."
+      },
+      "history-present-marked": {
+        "answer": "yes",
+        "evidence": "The right-hand dot is the only station whose bold line says Today under the year 2026, while the 2023 loyalty station still carries the grey line 'Members reach 1.2 million'."
+      },
+      "history-marker-key": {
+        "answer": "yes",
+        "evidence": "All six marks are the same small filled black circle on the grey line, including the 2012 Oslo dot and the 2026 Today dot, so shape and colour do not split the events and no key is printed."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The bold words 'Swedish stores open' sit in a stack with 'Store count reaches 40' and 2018 directly over that dot, and the 2015 stack 'Online orders launch' sits under its own dot rather than between stations."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The 2020 label 'Home delivery starts in 20 cities' and the line beneath it, 'Online share reaches 31%', both use ordinary words for that station, with no short code or second name for the same delivery milestone."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: 'First store opens in Oslo' is a three-line stack over a black dot on a single grey line."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The bold black title 'Loyalty app launches' and the darker year 2023 sit on white, and the grey result 'Members reach 1.2 million' is still a dark slate against that same white, dark enough to read as body text."
+      },
+      "header-contrast": {
+        "answer": "no",
+        "evidence": "The upper half of the clinical frame is empty white, with no title or header text above the Oslo 2012 stack whose contrast could be judged."
+      }
+    },
+    "consulting": {
+      "history-past-only": {
+        "answer": "yes",
+        "evidence": "The consulting line's named changes stop at the 2023 loyalty app, and the last black dot is captioned 2026 Today rather than a later milestone."
+      },
+      "history-date-order": {
+        "answer": "yes",
+        "evidence": "Reading the years along the single line from the left dot to the right dot gives 2012, 2015, 2018, 2020, 2023, then 2026, with each year placed at its own dot."
+      },
+      "history-dated": {
+        "answer": "yes",
+        "evidence": "2018 is printed in the Swedish-stores stack, 2020 is printed above 'Home delivery starts in 20 cities', and the remaining stations show 2012, 2015, 2023 and 2026 at the matching dots."
+      },
+      "history-says-what-changed": {
+        "answer": "yes",
+        "evidence": "The gain is written at the station, not only the name: store count reaches 40 under the Swedish opening, online share moves from the 6% line at 2015 to the 31% line at 2020, and members reach 1.2 million under the loyalty launch."
+      },
+      "history-spacing-honest": {
+        "answer": "no",
+        "evidence": "From the 2012 dot to the 2026 dot the five gaps look equal, including the short 2018–2020 step beside the longer 2020–2023 step, and nothing on the slide says the spacing is not to scale."
+      },
+      "history-present-marked": {
+        "answer": "yes",
+        "evidence": "Arrival is the rightmost station, where bold Today sits under 2026 with no result line, unlike 'Loyalty app launches', which still has 'Members reach 1.2 million' under 2023."
+      },
+      "history-marker-key": {
+        "answer": "yes",
+        "evidence": "The 2015, 2020 and 2026 dots match the 2012, 2018 and 2023 dots: one filled black circle each, with no second colour and no legend."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Below the line, 'Online orders launch' and 'Online share reaches 6%' are centered on the 2015 dot, while 'Home delivery starts in 20 cities' is centered on the later 2020 dot."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Loyalty app launches' and the accompanying 'Members reach 1.2 million' name that 2023 station in everyday words, and the year 2023 is the only other token on that stack."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: the 2020 home-delivery copy hangs under a dot on the horizontal rule, and the slide has no bars."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "On the white ground, 'Swedish stores open' is near-black, the year 2018 is dark, and 'Store count reaches 40' is a readable charcoal grey rather than a pale tint."
+      },
+      "header-contrast": {
+        "answer": "no",
+        "evidence": "Above the consulting timeline the frame stays blank white; there is no header line over 'First store opens in Oslo' to check for contrast."
+      }
+    },
+    "editorial": {
+      "history-past-only": {
+        "answer": "yes",
+        "evidence": "Against the warm ivory ground the dated stations run 2012 through 2023, and the line finishes on the ivory at a dot marked 2026 Today."
+      },
+      "history-date-order": {
+        "answer": "yes",
+        "evidence": "Earliest is the left ivory-side dot, 2012, and the years keep rising along that one line through 2015, 2018, 2020 and 2023 before 2026."
+      },
+      "history-dated": {
+        "answer": "yes",
+        "evidence": "The year is part of the station: 2012 is in the Oslo stack, 2015 is tucked at the online-orders dot, and 2018, 2020, 2023 and 2026 are each readable beside their own copy."
+      },
+      "history-says-what-changed": {
+        "answer": "yes",
+        "evidence": "The editorial stacks state the change and the gain together, for example 'First store opens in Oslo' with 'Yearly sales reach $4M', and 'Online orders launch' with 'Online share reaches 6%'."
+      },
+      "history-spacing-honest": {
+        "answer": "no",
+        "evidence": "On the ivory field the 2018 dot and the 2020 dot are separated by about the same line length as the 2015 dot and the 2018 dot, even though one gap is two years and the other is three, and no unequal-period or not-to-scale label is printed."
+      },
+      "history-present-marked": {
+        "answer": "yes",
+        "evidence": "The ivory slide ends with the words 2026 and Today stacked at the last dot, a terminal label the five earlier stations do not use."
+      },
+      "history-marker-key": {
+        "answer": "yes",
+        "evidence": "Every mark on the warm-grey line is the same filled black circle, from Oslo at the left to Today at the right, and the ivory margins contain no marker key."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "'Loyalty app launches' is stacked with 'Members reach 1.2 million' and 2023 over the fifth dot, so that label is tied to the 2023 mark rather than to the Today dot farther right."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The Oslo station's title 'First store opens in Oslo' and its line 'Yearly sales reach $4M' stay in plain language for the same 2012 opening, with no ticker-style abbreviation beside them."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: the editorial exhibit is one horizontal line of six dots, with 'Swedish stores open' set above the 2018 dot."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Black 'Home delivery starts in 20 cities' and a dark 2020 sit on the ivory, and the grey 'Online share reaches 31%' remains a dark grey on that warm ground, not a low-contrast tint."
+      },
+      "header-contrast": {
+        "answer": "no",
+        "evidence": "The ivory area above the timeline is empty; no header is set over the 2012 Oslo stack, so there is no header text on a background to measure."
+      }
+    },
+    "midnight": {
+      "history-past-only": {
+        "answer": "yes",
+        "evidence": "On the navy field the white-dot stations are 2012, 2015, 2018, 2020 and 2023, and the line ends at the right on 2026 Today."
+      },
+      "history-date-order": {
+        "answer": "yes",
+        "evidence": "The single pale line orders the white dots from the left 2012 Oslo station through 2015, 2018, 2020 and 2023 to the 2026 Today dot."
+      },
+      "history-dated": {
+        "answer": "yes",
+        "evidence": "A year is readable at every white dot: 2012 in the upper Oslo stack, 2015 just above the lower online-orders title, then 2018, 2020, 2023 and 2026 at the later dots."
+      },
+      "history-says-what-changed": {
+        "answer": "yes",
+        "evidence": "Each milestone on the navy slide states a gain in the quieter line: $4M yearly sales, 6% online share, 40 stores, 31% online share, and 1.2 million members."
+      },
+      "history-spacing-honest": {
+        "answer": "no",
+        "evidence": "The white dots are spaced in even steps across the navy line, so the two years between 2018 and 2020 occupy about as much line as the three years between 2020 and 2023, and the navy field does not say 'not to scale'."
+      },
+      "history-present-marked": {
+        "answer": "yes",
+        "evidence": "The last white dot carries the bold white word Today under 2026, while the 2023 dot still has the muted line 'Members reach 1.2 million' under 'Loyalty app launches'."
+      },
+      "history-marker-key": {
+        "answer": "yes",
+        "evidence": "The six marks are identical white filled circles on the navy line, with the 2026 circle matching the 2012 circle, and no colour or shape key is drawn in the dark margin."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The white title 'Online orders launch' and the muted 'Online share reaches 6%' sit under the second white dot, whose year 2015 is printed at that same dot."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Swedish stores open' and the muted accompanying line 'Store count reaches 40' use the plain word stores for that 2018 station, not a code or a different proper name."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: on the navy ground, 'Loyalty app launches' is type above a white dot, and the chart has no bars."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The white title 'First store opens in Oslo' and the white year 2012 stand out on the navy, and the blue-grey 'Yearly sales reach $4M' is still a light slate on that dark ground, light enough to read as body text."
+      },
+      "header-contrast": {
+        "answer": "no",
+        "evidence": "The navy above the timeline is an unbroken dark field, with no header text above the white Oslo title whose contrast could be checked."
+      }
+    },
+    "neutral": {
+      "history-past-only": {
+        "answer": "yes",
+        "evidence": "The neutral line's events are the 2012 opening, the 2015 online launch, the 2018 Swedish stores, the 2020 delivery start and the 2023 loyalty app, and the line stops at 2026 Today."
+      },
+      "history-date-order": {
+        "answer": "yes",
+        "evidence": "Left to right the printed years on the one grey line are 2012, 2015, 2018, 2020, 2023 and 2026, earliest at the left dot."
+      },
+      "history-dated": {
+        "answer": "yes",
+        "evidence": "The date sits at the event: 2023 is directly under 'Members reach 1.2 million', 2015 is directly above 'Online orders launch', and 2012, 2018, 2020 and 2026 are printed at the other four dots."
+      },
+      "history-says-what-changed": {
+        "answer": "yes",
+        "evidence": "The neutral copy does not stop at the event name: under the loyalty title the members figure is 1.2 million, under home delivery the online share is 31%, and under the first store the yearly sales figure is $4M."
+      },
+      "history-spacing-honest": {
+        "answer": "no",
+        "evidence": "Equal-looking gaps separate the six black dots, so the 2015-to-2018 gap and the 2018-to-2020 gap take similar width even though the years jump by three and then by two, and no note says the line is not to scale."
+      },
+      "history-present-marked": {
+        "answer": "yes",
+        "evidence": "The neutral slide sets the arrival apart by ending on bold Today beneath 2026, a label none of the earlier stations, including the 2020 home-delivery station, uses."
+      },
+      "history-marker-key": {
+        "answer": "yes",
+        "evidence": "The marker at 2012 and the marker at Today are the same filled black circle, and the four dots between them match that circle, with no key on the white slide."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "'Home delivery starts in 20 cities' is placed under the dot that carries 2020, and the next title, 'Loyalty app launches', is placed over the later dot that carries 2023."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "At the 2015 dot the label 'Online orders launch' and the line 'Online share reaches 6%' share the plain word Online for that station, rather than a shortened or technical substitute."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: the neutral exhibit is a ruled line with the 2018 label 'Swedish stores open' above a dot."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "'Online orders launch' is black on white, the year 2015 is black, and 'Online share reaches 6%' is a mid-dark grey that still reads clearly on the white ground."
+      },
+      "header-contrast": {
+        "answer": "no",
+        "evidence": "The neutral frame has a wide empty white band over the timeline and no header text anywhere above 'First store opens in Oslo'."
+      }
+    },
+    "technical": {
+      "history-past-only": {
+        "answer": "yes",
+        "evidence": "On the pale cool ground the navy dots run from the 2012 store opening to the 2023 loyalty launch, and the line ends at the dot labeled 2026 Today."
+      },
+      "history-date-order": {
+        "answer": "yes",
+        "evidence": "The years increase along the single cool-grey line: 2012 at the left navy dot, then 2015, 2018, 2020, 2023, and 2026 at the right navy dot."
+      },
+      "history-dated": {
+        "answer": "yes",
+        "evidence": "Every navy dot has a readable year beside its copy, including 2018 inside the Swedish-stores stack and 2026 directly above the word Today."
+      },
+      "history-says-what-changed": {
+        "answer": "yes",
+        "evidence": "The technical stacks add what was gained: 'Store count reaches 40' under the Swedish opening, 'Online share reaches 31%' under home delivery in 20 cities, and 'Members reach 1.2 million' under the loyalty launch."
+      },
+      "history-spacing-honest": {
+        "answer": "no",
+        "evidence": "The navy dots are set at even intervals on the pale ground, so the two-year 2018–2020 interval is drawn about as long as the three-year 2012–2015 interval, and the slide never says the axis is not to scale."
+      },
+      "history-present-marked": {
+        "answer": "yes",
+        "evidence": "The rightmost navy dot is labeled Today under 2026 and has no gain line, which separates it from the 2023 station that still reads 'Members reach 1.2 million'."
+      },
+      "history-marker-key": {
+        "answer": "yes",
+        "evidence": "Each station uses the same filled navy circle on the pale line, the Today circle included, and the cool margins show no key for shape or colour."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The navy title 'First store opens in Oslo' is stacked with 'Yearly sales reach $4M' and 2012 on the leftmost dot, not drifting toward the 2015 online-orders dot."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Home delivery starts in 20 cities' and the slate line 'Online share reaches 31%' describe that 2020 station in plain words, matching each other without an acronym for delivery or share."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: 'Online orders launch' sits under a navy dot on the technical rule, and there is no bar series."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Navy 'Loyalty app launches' and the navy year 2023 are dark on the pale blue-grey ground, and the slate 'Members reach 1.2 million' stays dark enough against that pale ground to read as body text."
+      },
+      "header-contrast": {
+        "answer": "no",
+        "evidence": "The pale blue-grey field above the technical timeline carries no header; the first text from the top is the 2012 stack 'First store opens in Oslo'."
+      }
+    }
+  }
+}

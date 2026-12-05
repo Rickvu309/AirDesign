@@ -155,7 +155,8 @@ export const historyTimeline = defineBlock({
     }
 
     const places = roomsOf(happened, span)
-    const markers = roomGrid("Markers", places, span, kit, (cell) => [
+    const now = roomsOf(marks, span).at(-1)!
+    const markers = roomGrid("Markers", [...places, now], span, kit, (cell) => [
       columnFrame(
         "Rail",
         { cell: cell({ from: 0, to: span }), sizing: { w: "fill", h: "fill" }, align: "center-left" },
@@ -167,6 +168,11 @@ export const historyTimeline = defineBlock({
           { cell: cell(place.room), sizing: { w: "fill", h: "fill" }, align: `center-${place.align}` },
           [kit.part("milestone", { name: `Marker: ${happened[index]!.key}` })],
         ),
+      ),
+      rowFrame(
+        "Point: Today",
+        { cell: cell(now.room), sizing: { w: "fill", h: "fill" }, align: `center-${now.align}` },
+        [kit.part("milestone", { name: "Marker: Today" })],
       ),
     ])
 
