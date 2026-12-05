@@ -1,0 +1,23 @@
+{
+  "check": "checks-server.md#layer-removal",
+  "covers": [
+    {
+      "file": "apps/api/src/doom/doom-deck.ts",
+      "names": ["editDoom", "updateSql", "removeDeletedLayers"],
+      "digest": "3aac85bc2f53",
+      "blob": "66deb09e19fa0e922b54ba76f59c71c6bb710259"
+    },
+    {
+      "file": "apps/api/src/platform/migrations/0049-lock-decks-for-layer-removal.ts",
+      "names": ["sql"],
+      "digest": "ffdd34a671a5",
+      "blob": "f29085df8944b056c68db2a5112b8bc6aeabdce9"
+    },
+    {
+      "file": "apps/api/src/platform/migrations/0047-undo-floor-on-layer-removal.ts",
+      "names": ["sql"],
+      "digest": "57455f1a24f7",
+      "blob": "7e0c30d0016dc229da6a2f3e4a50decb2970944b"
+    }
+  ]
+}
