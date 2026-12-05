@@ -52,6 +52,7 @@ import { participantFlow } from "../participant-flow.js"
 import { pipeline } from "../pipeline.js"
 import { processFlow } from "../process-flow.js"
 import { pyramid } from "../pyramid.js"
+import { queueWorkers } from "../queue-workers.js"
 import { rack } from "../rack.js"
 import { ragPipeline } from "../rag-pipeline.js"
 import { requestPath } from "../request-path.js"
@@ -60,6 +61,7 @@ import { sharedResponsibility } from "../shared-responsibility.js"
 import { stageGate } from "../stage-gate.js"
 import { stakeholderMap } from "../stakeholder-map.js"
 import { stateMachine } from "../state-machine.js"
+import { streamingPipeline } from "../streaming-pipeline.js"
 import { subnetPlan } from "../subnet-plan.js"
 import { swimlaneFlow } from "../swimlane-flow.js"
 import { swot } from "../swot.js"
@@ -126,6 +128,7 @@ export const explain = {
   pipeline,
   "process-flow": processFlow,
   pyramid,
+  "queue-workers": queueWorkers,
   rack,
   "rag-pipeline": ragPipeline,
   "request-path": requestPath,
@@ -134,6 +137,7 @@ export const explain = {
   "stage-gate": stageGate,
   "stakeholder-map": stakeholderMap,
   "state-machine": stateMachine,
+  "streaming-pipeline": streamingPipeline,
   "subnet-plan": subnetPlan,
   "swimlane-flow": swimlaneFlow,
   swot,

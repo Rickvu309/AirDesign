@@ -10,10 +10,12 @@ import { dataPipelineScenario } from "./data-pipeline-example.js"
 import { gitGraph } from "./git-graph-scenario.js"
 import { multiAgentSystemScenario } from "./multi-agent-system-example.js"
 import { numberedRouteScenarios } from "./numbered-route-scenarios.js"
+import { queueWorkersScenario } from "./queue-workers-example.js"
 import { ragPipelineScenario } from "./rag-pipeline-example.js"
 import { cachePatternScenario, requestPathScenario } from "./request-cache-scenarios.js"
 import { type Attempt, type Reason, run } from "./score.js"
 import { stateMachineScenario } from "./state-machine-scenario.js"
+import { streamingPipelineScenario } from "./streaming-pipeline-example.js"
 import { componentView } from "./suite-component-view.js"
 import { containerView } from "./suite-container-view.js"
 import { dataFlow } from "./suite-data-flow.js"
@@ -454,6 +456,8 @@ export const architectureScenarios: readonly Scenario[] = [
   agentArchitectureScenario,
   multiAgentSystemScenario,
   ragPipelineScenario,
+  streamingPipelineScenario,
+  queueWorkersScenario,
 ]
 
 export const architectureRows: readonly SuiteRow[] = [

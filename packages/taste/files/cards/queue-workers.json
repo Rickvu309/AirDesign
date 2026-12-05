@@ -1,0 +1,121 @@
+{
+  "name": "queue-workers",
+  "kind": "block",
+  "exhibits": ["architecture-diagram", "technical-figure"],
+  "layout": "sequence",
+  "job": "Use queue-workers to show how one work queue feeds competing instances of the same worker, how a retry returns work to that queue, and where exhausted work exits to a dead-letter queue. Use event-driven for topic fan-out to independent consumers or pipeline for a simple stage chain.",
+  "instead": ["legend-only-if-needed"],
+  "references": [
+    {
+      "title": "Microsoft Azure Architecture Center, Competing Consumers pattern",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/competing-consumers",
+      "what was measured": "Service Bus example: producer, one work queue, two competing consumers and a Fail branch to a dead-letter queue. Source 1800 × 957 px SVG raster, fitted to 1920 × 1080 without cropping. Element-name ink height: 35 px (Consumer 1). Gap: 142 px (producer icon right edge to work queue left edge). Zone padding: 28 px (queue frame top to the first message icon)."
+    },
+    {
+      "title": "AWS Reference Architecture Diagrams, Autoscaling Asynchronous Job Queues",
+      "url": "https://docs.aws.amazon.com/reference-architecture-diagrams/latest/autoscaling-async-job-queues/autoscaling-async-job-queues.html",
+      "what was measured": "Autoscaling Asynchronous Job Queues: one queue per job type and an ECS/Fargate group of three illustrated containers. Source 887 × 573 px, fitted to 1920 × 1080 without cropping. Element-name ink height: 17 px (Queue). Gap: 88 px (outer work-queue zone to neighboring worker-zone edge). Zone padding: 22 px (bottom of the queue icon to the bottom edge of the shaded queue area)."
+    },
+    {
+      "title": "Serverless Guru, Understanding Amazon SQS and AWS Lambda Event Source Mapping for Efficient Message Processing, AWS APN Blog",
+      "url": "https://aws.amazon.com/blogs/apn/understanding-amazon-sqs-and-aws-lambda-event-source-mapping-for-efficient-message-processing/",
+      "what was measured": "Keep an Eye on the Visibility Timeout, figure at the 61st second. Message 2 becomes visible in the same queue while consumer B remains active. Source 602 × 233 px, fitted to 1920 × 1080 without cropping. Element-name ink height: 38 px (consumer A). Gap: 316 px (horizontal clearance between consumer A and consumer B boxes). Zone padding: 40 px (top inset from the frame to a message cell)."
+    }
+  ],
+  "rules": [
+    {
+      "id": "queue-workers-one-work-queue",
+      "rule": "Does a single work queue feed a visibly grouped pool of interchangeable workers?",
+      "source": {
+        "id": "G4-ARC-AZ-COMPETING",
+        "section": "Solution: 'Use a message queue to implement the communication channel between the application and the consumer service instances … the same pool of consumer service instances'."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "queue-workers-one-message",
+      "rule": "Can the reader see that each delivery attempt goes to one worker in the competing pool?",
+      "source": {
+        "id": "G4-ARC-AZ-COMPETING",
+        "section": "Context and problem: 'ensure that each message is delivered to only one consumer'; Solution: 'one consumer receives each message for processing'; Example figure: arrows 1 and 2 to consumer 1 and consumer 2."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "queue-workers-retry-same-queue",
+      "rule": "Does the retry path return to the same named queue and say what makes the message available again?",
+      "source": {
+        "id": "G4-ARC-AWS-QUEUE-VISIBILITY",
+        "section": "Setting and adjusting the visibility timeout: 'If the timeout expires, the message becomes visible again in the queue and can be retrieved by another consumer.' Azure's Benefits agree: 'the message is returned to the queue so that another consumer service instance can process it'."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "queue-workers-dead-letter",
+      "rule": "Does a distinct dead-letter exit state the condition that sends a job there, such as reaching the receive limit?",
+      "source": {
+        "id": "G4-ARC-AWS-QUEUE-DLQ",
+        "section": "Using policies for dead-letter queues: 'The maxReceiveCount is the number of times a consumer can receive a message from a source queue before it is moved to a dead-letter queue.' Azure: Service Bus sends messages to a dead-letter queue 'after the delivery count exceeds the configured MaxDeliveryCount threshold'."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "queue-workers-failure-branches",
+      "rule": "Can you distinguish normal delivery, retry and the terminal dead-letter branch from their labels or key?",
+      "source": {
+        "id": "C4C",
+        "section": "General: 'Does the diagram have a key/legend?'; Elements: meaning of colours and border styles. Azure Well-Architected 'Provide a legend' says the same for line semantics."
+      },
+      "basis": "standard"
+    }
+  ],
+  "range": [
+    {
+      "case": "Smallest box, 1104 × 620 px (estimate)",
+      "expected": "Producer, work queue and a pool of two workers in one row, the dead-letter queue under the queue and the retry loop above. Width: 24 px margin, a 248 px producer card, a 128 px gap, a 248 px queue card, a 128 px gap, a 280 px pool (248 px workers with 16 px insets) and a 24 px margin: 1080 px. Height: 48 px margins, a 64 px retry band ('visible again after 30 s' is 253 px at 24 px), a 247 px pool row (35 px pool name, two 67 px worker cards, gaps and insets), a 112 px gap holding 'after 5 receives' (175 px at 24 px), an 88 px dead-letter card and a 48 px key: 607 px. Geist at 28 px: 'Dead-letter queue' is 238 px and fits a 248 px card on one line only with 5 px insets, so it wraps to two lines; 'Order worker pool' is 237 px. Icon service cards (152 px high) raise the height to 680. Below this minimum, ask for a box of at least 1104 × 620 px."
+    },
+    {
+      "case": "Two workers",
+      "expected": "Draw two instances competing for jobs from the same queue, and show a retry back into it and a terminal exit."
+    },
+    {
+      "case": "Most on one slide",
+      "expected": "Up to four representative workers, one work queue and one dead-letter queue. Four 67 px worker cards make a 367 px pool, so the dead-letter queue moves beside the pool: 1080 + 128 + 248 = 1456 px wide, and 48 + 64 + 367 + 48 = 527 of 680 px high. Show larger pools by representative instances and a count."
+    },
+    {
+      "case": "Long job or worker name",
+      "expected": "Put the shared worker type in the pool header, wrap it to two lines and identify instances with short labels."
+    },
+    {
+      "case": "Missing retry or dead-letter condition",
+      "expected": "Ask what returns a job to the queue and what exhausts retries. Display the configured conditions using the system’s delivery semantics."
+    },
+    {
+      "case": "Outside the range",
+      "expected": "Split by work queue for additional job types. Use event-driven for subscribers that each receive their own event, or pipeline for a generic one-way route."
+    }
+  ],
+  "measures": [
+    {
+      "id": "queue-workers-sampled-gap",
+      "what": "Clear gap between the indicated marks",
+      "how": "Read the horizontal separation between the named producer, queue, or worker boxes or zones. Measure at the proportional 1920 × 1080 fit.",
+      "min": 88,
+      "max": 316,
+      "unit": "px",
+      "basis": "Observed approximate min–max from 3 annotated reference measurements. References mark inapplicable geometry explicitly. These are observed drawing values."
+    },
+    {
+      "id": "queue-workers-zone-inset",
+      "what": "Inward distance from an enclosing boundary",
+      "how": "Read the sampled inset from a queue or pool boundary to its contained mark. Measure at the proportional 1920 × 1080 fit.",
+      "min": 22,
+      "max": 40,
+      "unit": "px",
+      "basis": "Observed approximate min–max from 3 annotated reference measurements. References mark inapplicable geometry explicitly. These are observed drawing values."
+    }
+  ],
+  "evidenceNotes": [
+    "The Azure example draws competing workers and a terminal exit. The AWS APN example depicts the same-queue visibility retry. None of the three measured figures depicts both failure branches explicitly."
+  ]
+}
