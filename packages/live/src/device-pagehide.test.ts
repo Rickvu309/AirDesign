@@ -67,3 +67,33 @@ it("keeps an edit pushed on pagehide in the device queue when the page goes away
   const kept = await deviceStorage("pagehide").read()
   expect(kept?.queue.map((each) => each.edit.once)).toContain("hidden")
 })
+
+it("keeps an edit pushed on pagehide behind a journal write still in flight", async () => {
+  const at = { id: doom.nodeId("p:1"), at: doom.orderKeyBetween(null, null) }
+  const remote = memoryDoomRemote({
+    once: "start",
+    author: { kind: "person", id: "start" },
+    writes: [
+      { node: doom.nodeId("p:1"), prop: "type", value: "deck" },
+      { node: doom.nodeId("p:2"), prop: "type", value: "slideRow" },
+      { node: doom.nodeId("p:2"), prop: "parent", value: at },
+    ],
+  })
+  const unanswered = { ...remote, edit: () => new Promise<never>(() => undefined) }
+  let count = 0
+  const made = await createDoomDeck(unanswered, "behind", {
+    once: () => `typed-${(count += 1)}`,
+    pause: () => Promise.resolve(),
+  })
+  if (!made.ok) throw new Error(JSON.stringify(made))
+  await new Promise((done) => setTimeout(done, 0))
+  slow.hold()
+  const first = made.deck.push([{ node: doom.nodeId("p:1"), prop: "name", value: "Typed" }])
+  await sameTask()
+  const second = made.deck.push([{ node: doom.nodeId("p:2"), prop: "name", value: "Typed more" }])
+  await sameTask()
+  slow.drop()
+  const kept = await deviceStorage("behind").read()
+  if (!first.ok || !second.ok || !("once" in first) || !("once" in second)) throw new Error("not pushed")
+  expect(kept?.queue.map((each) => each.edit.once)).toEqual([first.once, second.once])
+})
