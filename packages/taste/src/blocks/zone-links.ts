@@ -4,7 +4,7 @@ import { type Child, drawBlock, type PartNode } from "../block-tree.js"
 import { fixedFacts } from "../fixed-facts.js"
 import type { Kit } from "../parts/define-part.js"
 
-export type ZoneLink = Item<"from" | "to" | "over", "says">
+export type ZoneLink = Item<"from" | "to" | "over", "says" | "protocolMeaning">
 export type Channel = NonNullable<Extract<Geometry, { kind: "line" }>["channels"]>[number]
 export type Gutter = { readonly left: number; readonly right: number }
 
