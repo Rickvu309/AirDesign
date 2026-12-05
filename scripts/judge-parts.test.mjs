@@ -45,7 +45,8 @@ const partSamples = [
   { ...partText("Misformatted value", "83.41,248.75"), hard: "Number text" },
 ]
 const part = { name: "value-label", variants: ["default", "muted", "emphasised"], group: "text" }
-const cases = partCases(part, partSamples)
+const heuristic = { ...part, name: "sample-text" }
+const cases = partCases(heuristic, partSamples)
 assert.deepEqual(
   cases.map(({ title, samples }) => [title, samples[0].node.name]),
   [
@@ -57,11 +58,11 @@ assert.deepEqual(
   ],
 )
 assert.deepEqual(
-  partCases(part, partSamples.slice(0, 1)).map(({ title }) => title),
+  partCases(heuristic, partSamples.slice(0, 1)).map(({ title }) => title),
   ["Default"],
 )
 
-assert.deepEqual(partCases(part, [{ node: { type: "frame", name: "Anchor" }, props: {} }]), [])
+assert.deepEqual(partCases(heuristic, [{ node: { type: "frame", name: "Anchor" }, props: {} }]), [])
 
 const pageCatalog = {
   parts: [part],

@@ -7,7 +7,6 @@ import {
   flowArrowSpecimens,
   lineSpecimens,
   milestoneSpecimens,
-  nodeSpecimens,
   pointSpecimens,
   ruleSpecimens,
   statusMarkSpecimens,
@@ -15,6 +14,7 @@ import {
   tickSpecimens,
   titledBoxSpecimens,
 } from "./judge-part-specimens.mjs"
+import { nodeSpecimens } from "./judge-node-specimens.mjs"
 import { tileSpecimens } from "./judge-tile-specimens.mjs"
 import { axisSpecimens } from "./judge-axis-specimens.mjs"
 
@@ -29,6 +29,7 @@ import { ratingSpecimens } from "./judge-rating-specimens.mjs"
 import { tierSpecimens } from "./judge-tier-specimens.mjs"
 import { kickerSpecimens } from "./judge-kicker-specimens.mjs"
 import { heatCellSpecimens } from "./judge-heat-cell-specimens.mjs"
+import { cellSpecimens } from "./judge-cell-specimens.mjs"
 import { mapPinSpecimens } from "./judge-map-pin-specimens.mjs"
 import { regionSpecimens } from "./judge-region-specimens.mjs"
 import { setSpecimens } from "./judge-set-specimens.mjs"
@@ -137,7 +138,7 @@ export const specimenRegistry = {
   boundary: boundarySpecimens,
   tier: tierSpecimens,
   "header-row": (kit) => tableSpecimens(kit, "header-row"),
-  cell: (kit) => tableSpecimens(kit, "cell"),
+  cell: cellSpecimens,
   tile: tileSpecimens,
   set: setSpecimens,
 }
