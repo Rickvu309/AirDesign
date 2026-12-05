@@ -4,10 +4,6 @@
 
 The server names the agent from its credential, a run holds and stops only its own agent's writes, and an agent never silently overwrites a person's text it did not read. On a Doom deck the run is the agent's turn: a refused call leaves every run where it was, and only a start or a stop ends a run. Leaves out `get_app_state`, structural intents, and one agent running two prompts at once.
 
-## turn
-
-Models a design no code implements yet: on a Doom deck the run is the agent's turn, and `unreplayed` in `scripts/spec-replays.mjs` says why.
-
 ## stop
 
 An Aira ask is charged at most once and only when its model call was sent, and a stop from any server, even before the ask is followed, keeps the model from being called. Leaves out a stop after the ask's row is forgotten; a stop note expires after 15 minutes.
