@@ -178,6 +178,7 @@ export const jobEvidence: Readonly<Record<SlideJob, readonly EvidenceGroup[]>> =
       evidence: "Components and the calls between them",
       blocks: [
         "architecture",
+        "component-view",
         "request-path",
         "cache-pattern",
         "edge-network",
