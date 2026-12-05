@@ -34,7 +34,7 @@ export function partCases(part, specimens) {
       return { ...sample, words, longest, prose, emphasis, digits, empty, pictures: picturesOf(sample.node) }
     })
   const ordinary = samples.filter(({ hard, node }) => hard === undefined && hasPaint(node))
-  const { explicitHardCases, explicitNumberCase, plotAxis: isAxis, preferStandalone } = layoutFor(part.name)
+  const { explicitHardCases, explicitNumberCase, plotAxis: isAxis } = layoutFor(part.name)
   const hard = (title, matches) =>
     samples.filter((sample) =>
       explicitHardCases
@@ -59,8 +59,7 @@ export function partCases(part, specimens) {
   ]
   return definitions.flatMap(([title, candidates]) => {
     const hardAxis = isAxis && textCases.some(([kind]) => kind === title)
-    const standalone = preferStandalone ? candidates.filter((sample) => sample.root === undefined) : []
-    const preferred = standalone.length ? standalone : candidates.filter((sample) => !hardAxis || sample.hard === title)
+    const preferred = candidates.filter((sample) => !hardAxis || sample.hard === title)
     const emphasisRow = !textCases.some(([kind]) => kind === title)
     const content = (sample) =>
       (sample.words.length || isAxis || part.group === "container") && title !== "Empty text" && sample.longest === 0

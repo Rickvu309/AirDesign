@@ -10,7 +10,7 @@ const padding = (t, r = t, b = t, l = r) => ({ t, r, b, l })
 
 const layouts = new Map([
   ["area", { ...byColumn, explicitHardCases: true, emptyTitle: "Missing interval" }],
-  ["arrow", arrow],
+  ["arrow", { ...byColumn, explicitHardCases: true, columns: [234, 730, 1270], widths: [480, 516, 572] }],
   ["axis", { ...byColumn, ...equalColumns, explicitHardCases: true, sizes: ["Short", "Medium", "Long"] }],
   ["bar", { ...byColumn, explicitHardCases: true }],
   [
@@ -25,7 +25,15 @@ const layouts = new Map([
   ["boundary", { ...equalColumns, ...byColumn, explicitHardCases: true, emptyTitle: "No label", emptyHeight: 120 }],
   ["callout", byColumn],
   ["caption", { ...equalColumns, sampleSizes: ["compact", "regular", "body"], emptyTitle: "No text", emptyHeight: 64 }],
-  ["card", { preferStandalone: true }],
+  [
+    "card",
+    {
+      explicitHardCases: true,
+      emptyHeight: 116,
+      rowExtras: { Default: 40, Emphasised: 40, "Long text": 28 },
+      ink: { top: 8 },
+    },
+  ],
   ["cell", { ...byColumn, ...leftHeadings, explicitHardCases: true, ink: { left: 12 } }],
   ["chevron", byColumn],
   ["code-mark", { explicitHardCases: true }],
@@ -115,7 +123,7 @@ const layouts = new Map([
     },
   ],
   ["operator", { emptyTitle: "Figures only" }],
-  ["point", { pointScales: [0.75, 1, 1.5] }],
+  ["point", { ...byColumn, explicitHardCases: true }],
   ["progress-bar", { ...byColumn, explicitHardCases: true, sizes: ["Thin", "Small", "Regular"] }],
   ["range-bar", { ...byColumn, ...equalColumns, explicitHardCases: true, rowExtras: { "Long text": 30 } }],
   [
@@ -142,7 +150,16 @@ const layouts = new Map([
   ],
   ["region", { ...byColumn, ...equalColumns, explicitHardCases: true, emptyTitle: "No data" }],
   ["row", { ...byColumn, explicitHardCases: true, rowExtras: { "Long text": 24 } }],
-  ["rule", { standaloneContent: { padding: padding(28, 12), align: "top-left" } }],
+  [
+    "rule",
+    {
+      ...byColumn,
+      explicitHardCases: true,
+      standaloneContent: { padding: padding(28, 12), align: "top-left" },
+      ink: { top: 20 },
+      emptyHeight: 64,
+    },
+  ],
   ["segment", { ...byColumn, ...equalColumns, explicitHardCases: true, emptyTitle: "Unlabelled" }],
   ["set", byColumn],
   ["slice", { ...byColumn, ...equalColumns, explicitHardCases: true }],

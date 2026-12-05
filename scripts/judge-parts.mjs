@@ -87,30 +87,10 @@ function pictureBehind(anchor, picture, boxes, x, y) {
   )
 }
 
-function pointOnGuide(node, diameter, width, height) {
-  const x = width / 2
-  const y = height / 2
-  const reach = 96
-  const radius = diameter / 2
-  const guide = {
-    geometry: { kind: "rect" },
-    fills: [{ kind: "solid", color: { var: "text2" }, opacity: 0.28 }],
-  }
-  return {
-    width,
-    height,
-    children: [
-      { type: "shape", name: "Guide left", props: { ...absolute(x - reach, y - 1, reach - radius, 2), ...guide } },
-      { type: "shape", name: "Guide right", props: { ...absolute(x + radius, y - 1, reach - radius, 2), ...guide } },
-      placed(node, box(x - radius, y - radius, diameter, diameter)),
-    ],
-  }
-}
-
 function contents(name, sample, catalog, column, width, height, checkFit = true) {
   const { node, plot, root } = sample
   const columnLayout = { mode: "column", gap: 0, align: "center-center", padding: { t: 0, r: 12, b: 0, l: 12 } }
-  const { arrowSpans, dimensions, pointScales, content, standaloneContent, plotAxis } = layoutFor(name)
+  const { arrowSpans, dimensions, content, standaloneContent, plotAxis } = layoutFor(name)
   if (arrowSpans && root === undefined) {
     const span = arrowSpans[column]
     const center = (height - 24) / 2
@@ -140,8 +120,6 @@ function contents(name, sample, catalog, column, width, height, checkFit = true)
     const y = (height - h) / 2
     return { width, height, children: [placed(node, box(x, y, w, h))] }
   }
-  if (pointScales && sample.diameter !== undefined)
-    return pointOnGuide(node, sample.diameter * pointScales[column], width, height)
   const overrides = content ?? (root === undefined ? standaloneContent : undefined)
   if (overrides || root === undefined)
     return { width, height, layout: { ...columnLayout, ...overrides }, children: [node] }

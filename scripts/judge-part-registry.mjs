@@ -1,21 +1,21 @@
 import {
   avatarSpecimens,
   branchSpecimens,
-  cardSpecimens,
   leaderLineSpecimens,
   bigNumberSpecimens,
   flowArrowSpecimens,
   lineSpecimens,
   milestoneSpecimens,
-  pointSpecimens,
-  ruleSpecimens,
   statusMarkSpecimens,
   tableSpecimens,
   tickSpecimens,
   titledBoxSpecimens,
 } from "./judge-part-specimens.mjs"
 import { nodeSpecimens } from "./judge-node-specimens.mjs"
+import { cardSpecimens } from "./judge-card-specimens.mjs"
+import { ruleSpecimens } from "./judge-rule-specimens.mjs"
 import { tileSpecimens } from "./judge-tile-specimens.mjs"
+import { pointSpecimens } from "./judge-point-specimens.mjs"
 import { axisSpecimens } from "./judge-axis-specimens.mjs"
 
 import { bubbleSpecimens } from "./judge-bubble-specimens.mjs"
@@ -62,9 +62,9 @@ import { sourceLineSpecimens } from "./judge-source-line-specimens.mjs"
 import { rowSpecimens } from "./judge-row-specimens.mjs"
 import { legendSpecimens } from "./judge-legend-specimens.mjs"
 import { barSpecimens } from "./judge-bar-specimens.mjs"
+import { arrowSpecimens } from "./judge-arrow-specimens.mjs"
 
 import {
-  arrowSpecimens,
   captionSpecimens,
   valueLabelSpecimens,
   listItemSpecimens,
@@ -103,7 +103,7 @@ export const specimenRegistry = {
   "titled-box": titledBoxSpecimens,
   tag: tagSpecimens,
   node: nodeSpecimens,
-  card: (kit, { collected }) => [...collected, ...cardSpecimens(kit)],
+  card: cardSpecimens,
   rule: ruleSpecimens,
   avatar: (kit, { sampleOf }) => avatarSpecimens(kit, sampleOf("customer-quote")),
   "status-mark": statusMarkSpecimens,
