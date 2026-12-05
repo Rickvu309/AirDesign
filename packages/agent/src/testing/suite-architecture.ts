@@ -45,7 +45,10 @@ export function problemsOf(end: doom.Doom): readonly unknown[] {
   return [
     ...slides.flatMap((slide) => {
       const layers = doom.resolveSlide(end, slide, estimate)
-      return [...doom.slideLayoutProblems(end, slide, layers, estimate, problemRules), ...lineProblems(end, layers)]
+      return [
+        ...doom.slideLayoutProblems(end, slide, layers, estimate, problemRules),
+        ...lineProblems(end, layers, "all"),
+      ]
     }),
     ...themeProblems(end, painted(end)),
     ...iconProblems(end, slides),

@@ -13,8 +13,13 @@ function checksLines(fold: Doom, node: NodeId): boolean {
   return false
 }
 
-export function slideLineProblems(fold: Doom, layers: readonly Resolved[]): readonly LineProblem[] {
-  return lineProblems(fold, layers).filter(
-    (problem) => problem.code !== "line-behind-box" || checksLines(fold, problem.node),
-  )
+export function slideLineProblems(
+  fold: Doom,
+  layers: readonly Resolved[],
+  scope: "reported" | "all" = "reported",
+): readonly LineProblem[] {
+  const problems = lineProblems(fold, layers)
+  return scope === "all"
+    ? problems
+    : problems.filter((problem) => problem.code !== "line-behind-box" || checksLines(fold, problem.node))
 }
