@@ -17,6 +17,7 @@ import {
   tickSpecimens,
   titledBoxSpecimens,
 } from "./judge-part-specimens.mjs"
+import { tileSpecimens } from "./judge-tile-specimens.mjs"
 
 import { deltaSpecimens } from "./judge-delta-specimens.mjs"
 import { trackSpecimens } from "./judge-track-specimens.mjs"
@@ -372,6 +373,9 @@ export async function partCatalog(repo, wanted = []) {
   for (const name of ["header-row", "cell"]) {
     if (specimens.has(name))
       specimens.set(name, tableSpecimens(kitFor({ name: "part page" }, { theme, variables }), name))
+  }
+  if (specimens.has("tile")) {
+    specimens.set("tile", tileSpecimens(kitFor({ name: "part page" }, { theme, variables })))
   }
   return {
     usage,
