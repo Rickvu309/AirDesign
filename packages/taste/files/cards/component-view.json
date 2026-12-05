@@ -1,0 +1,149 @@
+{
+  "name": "component-view",
+  "kind": "block",
+  "exhibits": ["architecture-diagram", "c4", "technical-figure"],
+  "layout": "graph",
+  "job": "Use this C4 level 3 view to explain the interface-bearing components inside one container and the opaque collaborators that use them. Use container-view for the whole system’s runnable applications and stores.",
+  "references": [
+    {
+      "title": "Simon Brown, Internet Banking System: Backend component view",
+      "url": "https://c4model.com/diagrams/component",
+      "what was measured": "3695 × 2590 PNG × 0.417. Statement API name ink. Statement API bottom to Statement Component top (vertical) ≈ 76 px, Backend border to Statement API component tab at left ≈ 20 px. Seven components in one expanded Backend, inside an optional enclosing system frame. The author publishes a separate key.",
+      "measurements at 1920x1080 px": {
+        "element name ink height": 10,
+        "clear gap between parts": 76,
+        "zone inset": 20
+      },
+      "licence": "CC BY 4.0"
+    },
+    {
+      "title": "Simon Brown, Spring PetClinic: Web Application component view",
+      "url": "https://c4model.com/diagrams/notation",
+      "what was measured": "3508 × 2480 PNG × 0.435. VetController name ink. VetController bottom to ClinicService top (vertical projection of the diagonal relationship) ≈ 71 px. Left container border to VetController ≈ 8 px. Ten components, one person and one opaque database. No drawn port markers.",
+      "measurements at 1920x1080 px": {
+        "element name ink height": 12,
+        "clear gap between parts": 71,
+        "zone inset": 8
+      },
+      "licence": "CC BY 4.0"
+    },
+    {
+      "title": "Jeff Bailey, Structurizr Examples: Bookstore API component view",
+      "url": "https://jeffbailey.us/blog/2021/03/13/learn-structurizr/#structurizr-example-3-a-component-view",
+      "what was measured": "1200 × 983 PNG × 1.099. Catalog Handler name ink. Catalog Handler to Repository (vertical projection) ≈ 94 px, API container’s left border to Catalog Handler ≈ 26 px. Three components and four opaque collaborators. The caller arrows describe book search and order placement.",
+      "measurements at 1920x1080 px": {
+        "element name ink height": 18,
+        "clear gap between parts": 94,
+        "zone inset": 26
+      }
+    }
+  ],
+  "rules": [
+    {
+      "id": "component-view-one-expanded-container",
+      "rule": "Does the drawing expand exactly one named container boundary into components?",
+      "source": {
+        "id": "G4-ESTATE-C4-COMPONENT",
+        "section": "Scope and Primary elements: one container and the components it contains"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "component-view-component-level",
+      "rule": "Do the enclosed cards represent component responsibilities within that container, with their implementation technologies visible?",
+      "source": {
+        "id": "G4-ESTATE-C4-COMPONENT",
+        "section": "Opening paragraph: responsibilities and technology or implementation details"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "component-view-opaque-collaborators",
+      "rule": "Do connected people, neighboring containers and external systems stay opaque outside the expanded container?",
+      "source": {
+        "id": "G4-ESTATE-C4-COMPONENT",
+        "section": "Supporting elements and the Internet Banking exhibit"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "component-view-interfaces",
+      "rule": "Can the reader identify the provided or required interface at each component endpoint involved in a boundary-crossing call, or at a component-to-component call when the view has no outside collaborators?",
+      "source": {
+        "id": "G4-ESTATE-C4-INTERFACE",
+        "section": "Opening definition: a component encapsulates related functionality behind a well-defined interface. Making a contract such as an interface name or operation visible on the endpoint is the AirDesign A1 convention."
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "component-view-scope-title",
+      "rule": "Does the title identify the view as a component diagram and name the one container it opens?",
+      "source": {
+        "id": "C4N",
+        "section": "Diagrams: title describing diagram type and scope"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "component-view-type-and-role",
+      "rule": "Can the reader tell each element’s C4 type and its role in this view from the drawing?",
+      "source": {
+        "id": "C4N",
+        "section": "Elements: explicit type and a short description of responsibility"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "component-view-key",
+      "rule": "Does the key explain every line style, border and mark the diagram uses, and repeat nothing already labelled in place? An icon inside a card that names its service is labelled by that card.",
+      "source": {
+        "id": "C4C",
+        "section": "General, Elements and Relationships: legend, visual encodings and line styles"
+      },
+      "basis": "standard"
+    }
+  ],
+  "range": [
+    {
+      "case": "Smallest box, 1010 × 640 px (estimate)",
+      "expected": "Two components side by side in the expanded container, with one opaque collaborator in a rank above. Component names are often unbreakable: “AccountSummaryReader” is 341 px at 28 px semibold Geist, so a component slot is 376 px, wider than the 248 px service card; the technology line “[Component: Spring MVC Controller]” (411 px at 24 px) wraps to two lines. 16 + 376 + 220 + 376 + 16 = 1004 px, where the 220 px channel holds a two-line label such as “Makes API calls to [JSON/HTTPS]” (379 px). Card height 16 + 34 + 60 + 60 + 16 ≈ 186 px. Collaborator rank (186), a 130 px labelled channel, the 44 px container heading, 32 px of insets, the component row (186) and a 56 px key come to 634 px. The draft put “AccountSummaryReader” at 275 px; it is 292 px even at 24 px. Refuse a smaller box and name the minimum."
+    },
+    {
+      "case": "Two components",
+      "expected": "Show two same-container components with a named interface involved in their collaboration. Include a neighboring container only if it talks directly to one of them."
+    },
+    {
+      "case": "Most parts on a slide",
+      "expected": "16:9 with names up to about 216 px at 28 px (248 px cards): six components in two ranks of three and up to three opaque collaborators in a side column, 16 + 3 × 248 + 2 × 220 + 16 + 220 + 248 ≈ 1684 px. With longer unbreakable names (376 px slots): four components in two ranks of two and up to three collaborators (1600 px). 4:3: two components per rank. Two ranks of 186 px, a 130 px channel, heading, insets and key fit the 680 px body. Split the view by responsibility if interface labels need more room (estimate)."
+    },
+    {
+      "case": "Long interface or component names",
+      "expected": "Wrap component names to two lines. Use a short, unambiguous operation label with the full interface identifier in a nearby note if it will not fit at body size."
+    },
+    {
+      "case": "Missing interface or wrong level",
+      "expected": "Ask for the missing visible contract or implementation technology. If the input only describes which containers communicate, use container-view. If it expands more than one container, make separate component views."
+    }
+  ],
+  "measures": [
+    {
+      "id": "component-view-part-gap",
+      "what": "Clear gap between the indicated parts, in units of the element name size",
+      "how": "Measure the nearest clear distance between the sampled facing box edges along their shared axis, then divide it by the element-name font size (for a reference, ink height ÷ 0.71 for cap-only names, ÷ 0.87 when the name has descenders).",
+      "min": 4.2,
+      "max": 5.4,
+      "unit": "em",
+      "basis": "Measured, no published source. Approximate: Backend 76 px ÷ (10 ÷ 0.71) = 5.4 em; PetClinic 71 ÷ (12 ÷ 0.71) = 4.2 em; Bookstore 94 ÷ (18 ÷ 0.87) = 4.5 em. Converted from px (71-94) because our 130 px rank channel is outside the px range; at 28 px names it is 4.6 em, inside."
+    },
+    {
+      "id": "component-view-zone-inset",
+      "what": "Clear inset from a zone to a contained part",
+      "how": "Measure a single side-to-side inset from the named zone border to the nearest edge of the sampled child on the indicated side after fitting the figure.",
+      "min": 8,
+      "max": 26,
+      "unit": "px",
+      "basis": "Measured, no published source. Approximate observations in reference order, omitting inapplicable specimens: 20, 8, 26. These ranges describe the sampled figures. Slide and poster fit limits are stated in the range cases."
+    }
+  ],
+  "evidence limitations": "The C4 examples show named API components or call descriptions, with no mandated port glyph. Explicit endpoint contracts are driven by A1 and cannot be inferred from these measurements. The element-name ink measure was dropped: its maximum is under the 24-25 px ink of a 28 px Geist name with descenders, so our own drawing could never meet it. The ink figures stay in the references."
+}

@@ -3,10 +3,9 @@ import type { LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
 import { rowsLayout, type RowsInput } from "./rows-layout.js"
+import { keyLines, protocolKey, rowsView } from "./rows-view.js"
 
-type ContainerInput = Pick<RowsInput, "parts" | "zones"> & {
-  readonly links: readonly (RowsInput["links"][number] & { readonly protocolMeaning?: string })[]
-}
+type ContainerInput = Pick<RowsInput, "parts" | "zones" | "links">
 
 const widths = [
   "{sizing.containerView.minimum.w}",
@@ -68,15 +67,6 @@ function keyText(icons: boolean, compact: boolean, width: number, kit: Kit) {
     : `**Key** · Dashed system · Tinted container · Plain outsider · → [protocol]${iconKey}`
 }
 
-function protocolKey(links: ContainerInput["links"]) {
-  const meanings = new Map<string, string>()
-  for (const { over, protocolMeaning } of links) {
-    const meaning = protocolMeaning?.trim()
-    if (meaning) meanings.set(over.trim(), meaning)
-  }
-  return [...meanings].map(([protocol, meaning]) => `${protocol}: ${meaning}`).join(" · ")
-}
-
 function drawing(input: ContainerInput, finding: string, kit: Kit) {
   const { system, across, compact } = scope(input, kit)
   const protocols = protocolKey(input.links)
@@ -103,7 +93,7 @@ function drawing(input: ContainerInput, finding: string, kit: Kit) {
   )
   const heading = `${system} container diagram · ${finding.trim()}`
   const width = Math.max(graph.width, kit.number("{sizing.containerView.minimum.w}"))
-  const key = [keyText(graph.icons, compact, width, kit), protocols].filter(Boolean).join("\n")
+  const key = keyLines(keyText(graph.icons, compact, width, kit), protocols)
   const gap = kit.number(compactKey ? "{space.0}" : compact ? "{space.100}" : "{gap.related}")
   const height = Math.ceil(
     graph.height +
@@ -191,40 +181,19 @@ export const containerView = defineBlock({
       finding,
       kit,
     )
-    return {
-      type: "frame",
-      name: "Container view",
-      props: {
-        box: {
-          x: 0,
-          y: 0,
-          w: Math.max(width, kit.number("{layout.region.containerView.w}")),
-          h: height,
-          rotation: 0,
-          flipH: false,
-          flipV: false,
-        },
-        sizing: { w: "fixed", h: "fixed" },
-        layout: {
-          mode: "column",
-          gap,
-          padding: { t: 0, r: 0, b: 0, l: 0 },
-          align: "center-center",
-        },
+    return rowsView(
+      {
+        name: "Container view",
+        heading,
+        headingSize,
+        key,
+        graph: graph.child,
+        width,
+        regionWidth: kit.number("{layout.region.containerView.w}"),
+        height,
+        gap,
       },
-      children: [
-        kit.part(
-          "header",
-          { name: "Heading", text: heading, size: headingSize, align: "center" },
-          { sizing: { w: "fill", h: "hug" } },
-        ),
-        graph.child,
-        kit.part(
-          "label",
-          { name: "Key", text: key, size: "caption", align: "center" },
-          { sizing: { w: "fill", h: "hug" } },
-        ),
-      ],
-    }
+      kit,
+    )
   },
 })

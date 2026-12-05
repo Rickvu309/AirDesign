@@ -24,6 +24,7 @@ export type RowsInput = {
     readonly side: number
     readonly label?: number
   }
+  readonly sideTop?: boolean
   readonly refuse: (field: string, note: string) => never
 }
 
@@ -63,7 +64,7 @@ function cardHeight(part: ZonePart, width: number, kit: Kit) {
 }
 
 export function rowsLayout(
-  { parts, zones, links, limits, gap, refuse }: RowsInput,
+  { parts, zones, links, limits, gap, sideTop = false, refuse }: RowsInput,
   kit: Kit,
 ): {
   readonly child: LayoutFrame
@@ -154,6 +155,7 @@ export function rowsLayout(
   }
 
   const rowCentres: number[] = []
+  const rowTops: number[] = []
   const firstRowParts = new Set<string>()
   let left = zoneX
   let bottom = top
@@ -177,7 +179,10 @@ export function rowsLayout(
       const row = members.slice(at, at + count)
       const h = Math.max(...row.map((part) => cardHeight(part, width, kit)))
       if (at === 0) for (const { name } of row) firstRowParts.add(name.trim())
-      if (index === enclosed.length - 1) rowCentres.push(area.y + y + h / 2)
+      if (index === enclosed.length - 1) {
+        rowCentres.push(area.y + y + h / 2)
+        rowTops.push(area.y + y)
+      }
       if (at > 0) gutters.push({ axis: "y", low: area.y + y - gap.row, high: area.y + y })
       for (const [column, part] of row.entries())
         cards.push(card(part, { x: column * (width + gap.column), y, w: width, h }, area, true))
@@ -241,8 +246,13 @@ export function rowsLayout(
   let sideY = top
   for (const [index, part] of side.entries()) {
     const h = cardHeight(part, width, kit)
-    const centre = side.length <= rowCentres.length ? rowCentres[index] : undefined
-    const y = Math.max(sideY, centre === undefined ? sideY : Math.min(centre - h / 2, bottom - h))
+    const aligned = side.length <= rowCentres.length
+    const centre = aligned ? rowCentres[index] : undefined
+    const rowTop = aligned ? rowTops[index] : undefined
+    const y = Math.max(
+      sideY,
+      sideTop && rowTop !== undefined ? rowTop : centre === undefined ? sideY : Math.min(centre - h / 2, bottom - h),
+    )
     child.push(card(part, { x: left, y, w: width, h }, origin, false))
     if (index > 0) gutters.push({ axis: "y", low: sideY - gap.side, high: y })
     bottom = Math.max(bottom, y + h)

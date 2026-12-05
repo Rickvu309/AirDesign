@@ -7,6 +7,7 @@ import { capabilityMap } from "../capability-map.js"
 import { causalLoop } from "../causal-loop.js"
 import { causeAndEffect } from "../cause-and-effect.js"
 import { classDiagram } from "../class-diagram.js"
+import { componentView } from "../component-view.js"
 import { concentricCircles } from "../concentric-circles.js"
 import { conceptMap } from "../concept-map.js"
 import { containerView } from "../container-view.js"
@@ -66,6 +67,7 @@ export const explain = [
   causalLoop,
   causeAndEffect,
   classDiagram,
+  componentView,
   concentricCircles,
   conceptMap,
   containerView,
