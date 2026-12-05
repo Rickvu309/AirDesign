@@ -380,9 +380,9 @@ describe("the architecture block with zones", () => {
     expect(await refused(blockScript("architecture", stacked))).toMatch(
       /need \d+ px of height and it holds 680 px\. Use shorter text or fewer items\. Let fewer links leave or reach one part, or split the system over two slides/,
     )
-    const saying = { ...cloud, links: [{ ...cloud.links[0]!, says: "Sends orders" }, ...cloud.links.slice(1)] }
-    expect(await refused(blockScript("architecture", saying))).toContain(
-      "with zones a link shows only how it travels: leave says out of Shoppers to Load balancer",
+    const oneWord = { ...cloud, links: [{ ...cloud.links[0]!, says: "Sends" }, ...cloud.links.slice(1)] }
+    expect(await refused(blockScript("architecture", oneWord))).toContain(
+      "Shoppers to Load balancer: say what the link does in two words or more",
     )
   })
 })
