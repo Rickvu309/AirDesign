@@ -55,7 +55,14 @@ export function partCases(part, specimens) {
     ]),
     ["Long text", hard("Long text", ({ longest, digits }) => longest >= 28 || digits >= (isAxis ? 10 : 12))],
     ["Empty text", hard("Empty text", ({ empty }) => empty)],
-    ["Number text", hard("Number text", ({ digits, props }) => digits > 0 && (!isAxis || props.side === undefined))],
+    [
+      "Number text",
+      hard("Number text", (sample) =>
+        part.name === "quote"
+          ? sample.hard === "Number text"
+          : sample.digits > 0 && (!isAxis || sample.props.side === undefined),
+      ),
+    ],
   ]
   return definitions.flatMap(([title, candidates]) => {
     const hardAxis = isAxis && textCases.some(([kind]) => kind === title)
@@ -238,6 +245,8 @@ function contents(name, sample, catalog, column, width, height, checkFit = true)
       layout: { ...columnLayout, padding: padding(28, 12), align: "top-left" },
       children: [node],
     }
+  if (name === "quote")
+    return { width, height, layout: { ...columnLayout, padding: padding(10, 16), align: "top-left" }, children: [node] }
   if (root === undefined) return { width, height, layout: columnLayout, children: [node] }
   const boxes = roomFor(sample, (checkFit && catalog.fit) || catalog.measure, column)
   if (!boxes) return undefined
@@ -387,10 +396,14 @@ export function partPage(catalog, name) {
   ]
   const compactEmptyRow = name === "big-number" && cases.length > 1 && cases.some(({ title }) => title === "Empty text")
   const emptyHeight = 64
-  const heightFor = (count) =>
-    compactEmptyRow ? Math.floor((size.h - 150 - emptyHeight) / (count - 1)) : Math.floor((size.h - 150) / count)
+  const longExtra = name === "quote" ? 56 : 0
+  const heightFor = (count, caption) => {
+    if (compactEmptyRow)
+      return caption === "Empty text" ? emptyHeight : Math.floor((size.h - 150 - emptyHeight) / (count - 1))
+    return Math.floor((size.h - 150 - longExtra) / count) + (caption === "Long text" ? longExtra : 0)
+  }
   const rows = cases.flatMap(({ title, samples }) => {
-    const allowance = (compactEmptyRow && title === "Empty text" ? emptyHeight : heightFor(cases.length)) - 17
+    const allowance = heightFor(cases.length, title) - 17
     const base = sampleFor(part, catalog, samples, allowance)
     const examples = pageWidths.map((width, column) =>
       fittedSpecimen(part, catalog, samples, base, column, width, allowance),
@@ -398,10 +411,10 @@ export function partPage(catalog, name) {
     return examples.every(Boolean) ? [{ title, examples }] : []
   })
   if (!rows.length) throw new Error(`No block samples fit for ${name}.`)
-  const rowHeight = heightFor(rows.length)
   let y = 127
   for (const [row, { title: caption, examples }] of rows.entries()) {
-    children.push(label(caption, 72, y + 16, 158, "label"))
+    const rowCaption = name === "quote" && caption === "Empty text" ? "Empty name" : caption
+    children.push(label(rowCaption, 72, y + 16, 158, "label"))
     children.push({
       type: "shape",
       name: `Row divider ${row + 1}`,
@@ -411,7 +424,7 @@ export function partPage(catalog, name) {
         fills: [{ kind: "solid", color: { var: "text2" }, opacity: 0.28 }],
       },
     })
-    const band = compactEmptyRow && caption === "Empty text" ? emptyHeight : rowHeight
+    const band = heightFor(rows.length, caption)
     const height = band - 17
     examples.forEach((sample, column) => {
       const width = pageWidths[column]

@@ -34,8 +34,9 @@ const fitSpecimens = (slide, { specimens, part }) => {
     const height = Math.max(...ink.map(({ bottom }) => bottom)) - top
     const specimenScale = part === "tag" ? [0.75, 1, 1.35][column] : part === "avatar" ? 0.75 : 1
     const scale = Math.min(specimenScale, (viewport.width - 12) / width, (viewport.height - 12) / height)
-    const x = (viewport.width - width * scale) / 2 - (left - origin.left) * scale
+    const x = (part === "quote" ? 12 : (viewport.width - width * scale) / 2) - (left - origin.left) * scale
     let y = (viewport.height - height * scale) / 2 - (top - origin.top) * scale
+    if (part === "quote") y = 10 - (top - origin.top) * scale
     if (part === "header-row" || part === "cell") {
       const middle = viewport.height / 2
       const baseline = part === "header-row" ? middle + 24 : middle + (height * scale) / 2
