@@ -351,7 +351,6 @@ let latest: { readonly value: doom.Doom; readonly locale: string } | undefined
 
 function sameTexts(before: doom.Doom, after: doom.Doom): boolean {
   if (doom.deckOf(before).language !== doom.deckOf(after).language) return false
-  if (before.nodes.size !== after.nodes.size) return false
   for (const [id, node] of after.nodes) {
     const was = before.nodes.get(id)
     if (was === node) continue
