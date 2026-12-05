@@ -223,7 +223,7 @@ afterAll(async () => {
   browser.close()
 })
 
-it("renders only what a selection, an agent write, a nudge or a resize changes on 40 slides", async () => {
+it("opens 40 slides with one shell pass and renders only what a selection, an agent write, a nudge or a resize changes", async () => {
   const remote = memoryDoomRemote(grown.edit)
   expect((await remote.create({ deck })).ok).toBe(true)
   const { Editor } = await import("./editor")
@@ -231,13 +231,36 @@ it("renders only what a selection, an agent write, a nudge or a resize changes o
   browser.document.body.append(host)
   const shown = createRoot(host)
   root = shown
-  await rendersOf(() =>
+  const measured = vi.spyOn(browser.Element.prototype, "getBoundingClientRect")
+  const opened = await rendersOf(() =>
     shown.render(
       <Profiler id="editor" onRender={() => counted(rootFiber(), counts)}>
         <Editor id={deck} open={{ remote, storage: memoryStorage() }} start={{ panel: "design", aira: { chat } }} />
       </Profiler>,
     ),
   )
+  expect(opened).toEqual({
+    Editing: 1,
+    DoomCanvas: 1,
+    SlideItem: 40,
+    SlideNotes: 2,
+    DesignPanel: 1,
+    AiraDeckPanel: 1,
+    AiraPanel: 2,
+    ExchangeView: 6,
+    MessageResponse: 2,
+    MenuRoot: 9,
+    PopoverRoot: 4,
+    "Thumb slide 6": 2,
+    "Thumb slide 10": 2,
+    useSlideStrip: 1,
+    useSlideViews: 2,
+    useAgentSlide: 1,
+  })
+  expect(measured.mock.contexts.filter((element) => (element as Element).matches("[data-new-slide-layouts]"))).toEqual(
+    [],
+  )
+  measured.mockRestore()
   expect(host.querySelectorAll("[data-slide-item]")).toHaveLength(40)
   expect(host.querySelectorAll(".message-response")).toHaveLength(2)
   expect(host.querySelectorAll("[data-aira-plan-rows] [data-aira-slide]")).toHaveLength(2)
@@ -314,7 +337,7 @@ it("renders only what a selection, an agent write, a nudge or a resize changes o
 
   canvasWidth = 700
   expect(await rendersOf(() => resized.forEach((changed) => changed()))).toEqual({
-    Editing: 1,
+    Editing: 0,
     DoomCanvas: 1,
     SlideItem: 0,
     SlideNotes: 0,
@@ -323,13 +346,13 @@ it("renders only what a selection, an agent write, a nudge or a resize changes o
     AiraPanel: 0,
     ExchangeView: 0,
     MessageResponse: 0,
-    MenuRoot: 4,
-    PopoverRoot: 2,
+    MenuRoot: 3,
+    PopoverRoot: 0,
     "Thumb slide 6": 0,
     "Thumb slide 10": 0,
-    useSlideStrip: 2,
+    useSlideStrip: 0,
     useSlideViews: 1,
-    useAgentSlide: 2,
+    useAgentSlide: 0,
   })
 }, 60_000)
 

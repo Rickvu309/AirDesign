@@ -1,68 +1,94 @@
 import { flushSync } from "react-dom"
-import { useLayoutEffect, useState } from "react"
+import { useState } from "react"
 import { canvasRoom, fitWidth, notesWidth as widthOfNotes, slideTop, type SlideSize } from "@/editing/canvas-zoom"
+import { watchedValue, type Watched } from "./watched"
 
-type Measured = {
+export type CanvasMeasured = {
   readonly room: SlideSize | null
   readonly width: number
   readonly height: number
   readonly overlay: number
 }
 
-const unmeasured: Measured = { room: null, width: 0, height: 0, overlay: 0 }
-
-export function useCanvasRoom(): {
-  readonly room: SlideSize | null
-  readonly width: number
-  readonly height: number
-  readonly overlay: number
-  readonly onOverlay: (element: HTMLElement | null) => void
+export type CanvasRoom = Watched<CanvasMeasured> & {
   readonly onCanvas: (element: HTMLElement | null) => void
-} {
-  const [canvas, setCanvas] = useState<HTMLElement | null>(null)
-  const [overlay, setOverlay] = useState<HTMLElement | null>(null)
-  const [measured, setMeasured] = useState<Measured>(unmeasured)
-  useLayoutEffect(() => {
+  readonly onOverlay: (element: HTMLElement | null) => void
+}
+
+const unmeasured: CanvasMeasured = { room: null, width: 0, height: 0, overlay: 0 }
+
+function canvasRoomOf(): CanvasRoom {
+  let canvas: HTMLElement | null = null
+  let overlay: HTMLElement | null = null
+  const measured = watchedValue(unmeasured)
+  let stop: (() => void) | null = null
+  const measure = () => {
     if (canvas === null) return
-    const measure = () => {
-      const bottom = overlay?.offsetHeight ?? 0
-      const wrapper = canvas.querySelector<HTMLElement>("[data-slide-wrapper]")
-      const notes = canvas.querySelector<HTMLElement>("[data-notes-bar]")
-      const stage = canvas.querySelector<HTMLElement>("[data-canvas-stage]")
-      const notesWidth = canvas.querySelector<HTMLElement>("[data-notes-width]")
-      const next = canvasRoom({ width: canvas.clientWidth, height: canvas.clientHeight }, bottom)
-      if (wrapper && (notes?.dataset.dragging === "true" || notes?.dataset.settling === "true")) {
-        const width = wrapper.offsetWidth
-        const height = wrapper.offsetHeight
-        const fitted = stage?.dataset.canvasFit === "true"
-        const scale = fitted ? fitWidth(next, { width, height }) / width : 1
-        const top = slideTop({ height: canvas.clientHeight, overlay: bottom, slide: height * scale })
-        wrapper.style.transform = `translateY(${top - wrapper.offsetTop - (height * (1 - scale)) / 2}px) scale(${scale})`
-        if (notesWidth)
-          notesWidth.style.width = `${widthOfNotes(next, { width: width * scale, height: height * scale })}px`
-        return
-      }
-      if (wrapper) wrapper.style.transform = ""
-      const shown = { width: canvas.clientWidth, height: canvas.clientHeight, overlay: bottom }
-      setMeasured((last) =>
-        last.room !== null &&
-        last.width === shown.width &&
-        last.height === shown.height &&
-        last.overlay === shown.overlay
-          ? last
-          : { ...shown, room: last.room?.width === next.width && last.room.height === next.height ? last.room : next },
-      )
+    const bottom = overlay?.offsetHeight ?? 0
+    const wrapper = canvas.querySelector<HTMLElement>("[data-slide-wrapper]")
+    const notes = canvas.querySelector<HTMLElement>("[data-notes-bar]")
+    const stage = canvas.querySelector<HTMLElement>("[data-canvas-stage]")
+    const notesWidth = canvas.querySelector<HTMLElement>("[data-notes-width]")
+    const next = canvasRoom({ width: canvas.clientWidth, height: canvas.clientHeight }, bottom)
+    if (wrapper && (notes?.dataset.dragging === "true" || notes?.dataset.settling === "true")) {
+      const width = wrapper.offsetWidth
+      const height = wrapper.offsetHeight
+      const fitted = stage?.dataset.canvasFit === "true"
+      const scale = fitted ? fitWidth(next, { width, height }) / width : 1
+      const top = slideTop({ height: canvas.clientHeight, overlay: bottom, slide: height * scale })
+      wrapper.style.transform = `translateY(${top - wrapper.offsetTop - (height * (1 - scale)) / 2}px) scale(${scale})`
+      if (notesWidth)
+        notesWidth.style.width = `${widthOfNotes(next, { width: width * scale, height: height * scale })}px`
+      return
     }
+    if (wrapper) wrapper.style.transform = ""
+    const shown = { width: canvas.clientWidth, height: canvas.clientHeight, overlay: bottom }
+    const last = measured.get()
+    if (
+      last.room !== null &&
+      last.width === shown.width &&
+      last.height === shown.height &&
+      last.overlay === shown.overlay
+    )
+      return
+    measured.set({
+      ...shown,
+      room: last.room?.width === next.width && last.room.height === next.height ? last.room : next,
+    })
+  }
+  const connect = () => {
+    stop?.()
+    stop = null
+    const shownCanvas = canvas
+    if (shownCanvas === null) return
     const rest = () => flushSync(measure)
-    canvas.addEventListener("notes-rest", rest)
+    shownCanvas.addEventListener("notes-rest", rest)
     measure()
     const observer = new ResizeObserver(() => flushSync(measure))
-    observer.observe(canvas)
+    observer.observe(shownCanvas)
     if (overlay !== null) observer.observe(overlay)
-    return () => {
+    stop = () => {
       observer.disconnect()
-      canvas.removeEventListener("notes-rest", rest)
+      shownCanvas.removeEventListener("notes-rest", rest)
     }
-  }, [canvas, overlay])
-  return { ...measured, onCanvas: setCanvas, onOverlay: setOverlay }
+  }
+  return {
+    onCanvas: (element) => {
+      if (element === canvas) return
+      canvas = element
+      connect()
+    },
+    onOverlay: (element) => {
+      if (element === overlay) return
+      overlay = element
+      connect()
+    },
+    get: measured.get,
+    subscribe: measured.subscribe,
+  }
+}
+
+export function useCanvasRoom(): CanvasRoom {
+  const [room] = useState(canvasRoomOf)
+  return room
 }

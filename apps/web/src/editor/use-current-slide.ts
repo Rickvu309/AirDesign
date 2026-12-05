@@ -9,12 +9,21 @@ function addressed(): Held {
   return { id: (read === null ? undefined : doom.readNodeId(read)) ?? null, index: 0 }
 }
 
-export function useCurrentSlide(slides: readonly doom.NodeId[]) {
-  const [held, setHeld] = useState<Held>(addressed)
+function heldIn(held: Held, slides: readonly doom.NodeId[]): Held {
   const found = held.id === null ? -1 : slides.indexOf(held.id)
   const index = found === -1 ? Math.max(0, Math.min(held.index, slides.length - 1)) : found
   const slide = slides[index]
-  if (slide !== undefined && (slide !== held.id || index !== held.index)) setHeld({ id: slide, index })
+  return slide === undefined || (slide === held.id && index === held.index) ? held : { id: slide, index }
+}
+
+export function useCurrentSlide(slides: readonly doom.NodeId[]) {
+  const [held, setHeld] = useState(() => heldIn(addressed(), slides))
+  const shown = heldIn(held, slides)
+  if (shown !== held) {
+    console.log("HELDSET", JSON.stringify(held), JSON.stringify(shown))
+    setHeld(shown)
+  }
+  const slide = slides[shown.index]
   useEffect(() => {
     if (slide === undefined) return
     const next = slideAddressOf(window.location, slide)
