@@ -1,0 +1,7 @@
+{
+  "id": "G4-ARC-AWS-QUEUE-DLQ",
+  "title": "Amazon SQS Developer Guide, Using dead-letter queues in Amazon SQS",
+  "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html",
+  "tier": 1,
+  "read": "full"
+}

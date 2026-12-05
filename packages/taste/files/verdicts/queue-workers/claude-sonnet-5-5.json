@@ -1,0 +1,416 @@
+{
+  "block": "queue-workers",
+  "definition": "sha256:33f80f0adf1386be3269f6f199b63d117027ac72a520c5c1e58c8a369d13b808",
+  "checklist": "sha256:eb86fbe36f773928809242045b449199e60a1c46c88e3e320533aec8ab5eebf7",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-05",
+  "images": {
+    "clinical": "sha256:fde70d02425d000904dd259c6737ac99a0b17fbe6173bf13bfcf610de717e03f",
+    "consulting": "sha256:d725fc810efb5f950ce667cbe14dbd196c1e792fb68059b9240e3c4f225cb9a7",
+    "editorial": "sha256:fff12d5ba5eb38f5fe69e24605e50a513bec38b544b32bb2384a1563126d2222",
+    "midnight": "sha256:b919959176017467160755e23750b89c9d9a2b775ccf4f6c7ae8a3a4ec89c391",
+    "neutral": "sha256:ce774efdcd193f5f7f6ed94bfd4931b0eeae51ca7735bde28db6922e850fe598",
+    "technical": "sha256:39a360d508cd13c265e7facb123aa3d405df55af0db70afba4a3813552cd627e"
+  },
+  "answers": {
+    "clinical": {
+      "queue-workers-one-work-queue": {
+        "answer": "yes",
+        "evidence": "Single invoice-jobs queue card in the Work queue stage feeds two Invoice worker cards (AWS Lambda) grouped inside one dashed Workers stage."
+      },
+      "queue-workers-one-message": {
+        "answer": "yes",
+        "evidence": "Two separate slate arrows each labelled 'One invoice job [SQS]' go to Invoice worker 1 and Invoice worker 2, so each delivery lands on one worker."
+      },
+      "queue-workers-retry-same-queue": {
+        "answer": "yes",
+        "evidence": "Bottom elbow arrow 'Failed job visible again after 30 s [SQS]' runs from the Workers stage back up into the invoice-jobs card, with the 30 s condition in its label."
+      },
+      "queue-workers-dead-letter": {
+        "answer": "yes",
+        "evidence": "Separate Dead letter stage holds invoice-jobs-dead-letter, reached by the arrow 'Failed on 5th receive [SQS]', which states the receive-limit condition."
+      },
+      "queue-workers-failure-branches": {
+        "answer": "yes",
+        "evidence": "Three labelled paths: 'One invoice job' for delivery, 'visible again after 30 s' looping back for retry, and 'Failed on 5th receive' ending at the dead-letter stage."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Cards named invoice-jobs, Invoice worker 1, Invoice worker 2 and invoice-jobs-dead-letter in bold, with pink and orange icons beside stage names."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black bold names on pale teal-gray cards and slate stage labels on white all clear 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each edge label sits in a break of its own line, e.g. 'Failed on 5th receive [SQS]' on the Workers-to-dead-letter elbow, so the named edge is clear."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The title's 'dead letter' and 'receive' match the Dead letter stage and 'Failed on 5th receive' label; 'visible again after 30 s' repeats in the retry label."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: three dashed stages with cards and elbow arrows, plus a key row."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "SQS is spelled out in the queue card as 'Amazon Simple Queue Service (SQS)' before it appears in the edge labels; 's' for seconds is standard."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Edge labels are dark slate on white with small gaps in the line, around 9:1 or better."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack: the key is a dashed Stage swatch and an arrow labelled 'Job moves [protocol]'."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The key row sits bare on the white slide below the stages with no frame."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Swatches are shapes, a dashed rectangle and an arrow, paired with the words Stage and Job moves, and both shapes are drawn in the diagram."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "'Stage' and 'Job moves [protocol]' are set in dark slate on the white page, roughly 10:1."
+      }
+    },
+    "consulting": {
+      "queue-workers-one-work-queue": {
+        "answer": "yes",
+        "evidence": "One gray invoice-jobs queue card in the Work queue stage fans out to Invoice worker 1 and 2 inside a single dashed Workers stage."
+      },
+      "queue-workers-one-message": {
+        "answer": "yes",
+        "evidence": "Two gray arrows, each 'One invoice job [SQS]', end at separate workers, so one job goes to exactly one of the competing workers."
+      },
+      "queue-workers-retry-same-queue": {
+        "answer": "yes",
+        "evidence": "Long bottom loop from Workers back to the invoice-jobs card is labelled 'Failed job visible again after 30 s [SQS]', returning to the same queue."
+      },
+      "queue-workers-dead-letter": {
+        "answer": "yes",
+        "evidence": "Dead letter stage with invoice-jobs-dead-letter is entered by 'Failed on 5th receive [SQS]', naming the receive-limit trigger."
+      },
+      "queue-workers-failure-branches": {
+        "answer": "yes",
+        "evidence": "Delivery, retry loop and dead-letter exit are told apart purely by label text and routing, since all arrows are the same gray."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Bold navy names on all four gray cards: invoice-jobs, Invoice worker 1, Invoice worker 2, invoice-jobs-dead-letter."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Navy-black text on light gray cards and mid-gray stage labels on white meet 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Labels break their own connector lines, such as 'One invoice job [SQS]' beside the arrow into Invoice worker 1, so each edge is named."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Serif title wording 'dead letter' and '5th receive' is reused in the Dead letter stage and the 'Failed on 5th receive' edge."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars: this is a gray node-and-arrow flow with a retry loop beneath the stages."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The queue card writes out 'Amazon Simple Queue Service (SQS)', which establishes SQS before the edge labels use it."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Edge labels are dark gray-navy on white, clearly above 4.5:1."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stacked chart: the key shows a dashed Stage swatch and a 'Job moves [protocol]' arrow."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Key line floats on the plain white slide with no enclosing box."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "In an all-gray palette the key relies on a dashed-box shape and an arrow shape plus literal text, matching the drawn marks."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Key words are dark navy on white, far above 4.5:1."
+      }
+    },
+    "editorial": {
+      "queue-workers-one-work-queue": {
+        "answer": "yes",
+        "evidence": "One beige invoice-jobs card in Work queue feeds two beige Invoice worker cards grouped within the Workers dashed stage on cream."
+      },
+      "queue-workers-one-message": {
+        "answer": "yes",
+        "evidence": "Two brown arrows labelled 'One invoice job [SQS]' each reach a different worker, showing single-recipient delivery."
+      },
+      "queue-workers-retry-same-queue": {
+        "answer": "yes",
+        "evidence": "Brown loop under the stages, labelled 'Failed job visible again after 30 s [SQS]', rises into the invoice-jobs card, the original queue."
+      },
+      "queue-workers-dead-letter": {
+        "answer": "yes",
+        "evidence": "A distinct Dead letter stage with invoice-jobs-dead-letter receives the arrow 'Failed on 5th receive [SQS]', which gives the condition."
+      },
+      "queue-workers-failure-branches": {
+        "answer": "yes",
+        "evidence": "Labels separate the three branches: 'One invoice job', 'visible again after 30 s' for the loop, and 'Failed on 5th receive' for the exit."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Every beige card is named in bold: invoice-jobs, Invoice worker 1, Invoice worker 2, invoice-jobs-dead-letter."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark brown-black names on beige cards pass easily; brown stage labels on cream are about 5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "'Failed on 5th receive [SQS]' sits on the Workers-to-dead-letter elbow and 'Failed job visible again after 30 s' on the return loop, each beside its own line."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Title phrases 'visible again after 30 s' and 'dead letter on 5th receive' appear nearly word for word in the edge labels and Dead letter stage."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: warm cream slide with dashed stages and arrows."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "SQS is introduced in the queue card as 'Amazon Simple Queue Service (SQS)'; no other short forms are invented."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark brown-gray edge labels on cream background exceed 4.5:1."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack here: key has only a dashed Stage swatch and a brown 'Job moves [protocol]' arrow."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The key sits directly on the cream slide under the loop arrow with no box."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Swatch shapes (dashed rectangle, arrow) are named by text and repeated in the diagram, so colour is not the only cue."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "The words 'Stage' and 'Job moves [protocol]' are dark espresso brown against the warm cream page, about 12:1."
+      }
+    },
+    "midnight": {
+      "queue-workers-one-work-queue": {
+        "answer": "yes",
+        "evidence": "On navy, one invoice-jobs queue card feeds two Invoice worker cards sharing the dashed Workers stage with its orange Lambda icon."
+      },
+      "queue-workers-one-message": {
+        "answer": "yes",
+        "evidence": "Two pale blue-gray arrows labelled 'One invoice job [SQS]' each point to a different worker card."
+      },
+      "queue-workers-retry-same-queue": {
+        "answer": "yes",
+        "evidence": "Return loop beneath the stages reads 'Failed job visible again after 30 s [SQS]' and ends with an arrowhead at the invoice-jobs card."
+      },
+      "queue-workers-dead-letter": {
+        "answer": "yes",
+        "evidence": "Dead letter stage (pink queue icon) holds invoice-jobs-dead-letter; its entry arrow says 'Failed on 5th receive [SQS]'."
+      },
+      "queue-workers-failure-branches": {
+        "answer": "yes",
+        "evidence": "Normal delivery, the 30 s retry loop and the 5th-receive exit each carry distinct label text and different routes."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Bold white names on dark cards: invoice-jobs, Invoice worker 1, Invoice worker 2, invoice-jobs-dead-letter."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "White names on dark navy cards are very high contrast; gray-blue stage labels on near-black still pass 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each light label breaks its own arrow, for example 'One invoice job [SQS]' before Invoice worker 2, so the edge named is clear."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Title terms 'dead letter' and 'receive' are repeated in the Dead letter stage and 'Failed on 5th receive' edge."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars: the dark slide shows stages, cards and elbow connectors only."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The queue card defines 'Amazon Simple Queue Service (SQS)' so the SQS tags on edges are already established."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Light text on near-black background for all edge labels, well above 4.5:1."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack: key is a dashed swatch and arrow on dark navy."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Key text and swatches sit straight on the navy slide with no enclosing panel."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Dashed-box and arrow swatches come with literal Stage and Job moves text and echo the diagram's own shapes."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Key text is near-white on dark navy, far above 4.5:1."
+      }
+    },
+    "neutral": {
+      "queue-workers-one-work-queue": {
+        "answer": "yes",
+        "evidence": "One light-gray invoice-jobs queue card feeds Invoice worker 1 and 2 grouped in the dashed Workers stage on white."
+      },
+      "queue-workers-one-message": {
+        "answer": "yes",
+        "evidence": "Two gray arrows labelled 'One invoice job [SQS]' end at different worker cards, one job per delivery."
+      },
+      "queue-workers-retry-same-queue": {
+        "answer": "yes",
+        "evidence": "Bottom loop labelled 'Failed job visible again after 30 s [SQS]' returns by an up arrow into the same invoice-jobs card."
+      },
+      "queue-workers-dead-letter": {
+        "answer": "yes",
+        "evidence": "Separate Dead letter stage with invoice-jobs-dead-letter, entered through the 'Failed on 5th receive [SQS]' arrow."
+      },
+      "queue-workers-failure-branches": {
+        "answer": "yes",
+        "evidence": "Delivery, retry and dead-letter exit are distinguishable by their labels and routes, as all arrows are the same dark gray."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Bold names on every card: invoice-jobs, Invoice worker 1, Invoice worker 2, invoice-jobs-dead-letter."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Black bold text on very light gray cards, gray stage labels on white above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "'Failed on 5th receive [SQS]' interrupts the elbow leaving the Workers stage, naming the edge that goes to the dead letter."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Title and edge wording agree: 'dead letter', '5th receive' and 'visible again after 30 s' recur in labels and stage names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: just boxes and connectors in a neutral gray palette."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The queue card spells out 'Amazon Simple Queue Service (SQS)', so SQS is defined before it is used on edges."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Edge labels are dark gray on white, around 10:1."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack: the key row has a dashed Stage swatch and an arrow, nothing segmented."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The key row sits unframed on the white slide at the bottom left."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Shapes plus text (dashed rectangle with Stage, arrow with Job moves [protocol]) match drawn marks without relying on hue."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Key text is near-black on white, well above 4.5:1."
+      }
+    },
+    "technical": {
+      "queue-workers-one-work-queue": {
+        "answer": "yes",
+        "evidence": "One pale blue-gray invoice-jobs queue card feeds two Invoice worker cards grouped in a dashed Workers stage on near-white."
+      },
+      "queue-workers-one-message": {
+        "answer": "yes",
+        "evidence": "Two navy arrows each labelled 'One invoice job [SQS]' go to separate workers, showing one worker per delivery."
+      },
+      "queue-workers-retry-same-queue": {
+        "answer": "yes",
+        "evidence": "Return line under the stages, 'Failed job visible again after 30 s [SQS]', climbs into the invoice-jobs card with an arrowhead."
+      },
+      "queue-workers-dead-letter": {
+        "answer": "yes",
+        "evidence": "Dead letter stage holds invoice-jobs-dead-letter; the entry arrow says 'Failed on 5th receive [SQS]'."
+      },
+      "queue-workers-failure-branches": {
+        "answer": "yes",
+        "evidence": "The three branches are told apart by label: one invoice job, visible again after 30 s, and failed on 5th receive."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Cards carry bold names: invoice-jobs, Invoice worker 1, Invoice worker 2, invoice-jobs-dead-letter, with pink and orange stage icons."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black text on pale blue-gray cards and slate-blue stage labels on near-white exceed 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Labels such as 'One invoice job [SQS]' interrupt their own arrow and sit beside the worker they feed, so the target is clear."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Title phrases 'dead letter' and '5th receive' match the Dead letter stage and the 'Failed on 5th receive' label."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars: the slide is a flow of dashed stages with arrows and a bottom retry loop."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The queue card wraps 'Amazon Simple Queue Service (SQS)' over three lines, defining SQS before edge labels use it."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy labels on near-white background are far above 4.5:1."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack: the key shows a dashed swatch and a navy arrow only."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Key text sits free on the pale background with no enclosing frame."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Dashed rectangle and arrow shapes are paired with words and recur in the diagram, so the match is not by colour alone."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Key words are dark navy on near-white, well above 4.5:1."
+      }
+    }
+  }
+}

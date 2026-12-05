@@ -1,0 +1,7 @@
+{
+  "id": "G4-DATA-FLINK-STATE",
+  "title": "Apache Flink, Stateful Stream Processing, Keyed State and State Persistence",
+  "url": "https://nightlies.apache.org/flink/flink-docs-stable/docs/concepts/stateful-stream-processing/",
+  "tier": 1,
+  "read": "full"
+}

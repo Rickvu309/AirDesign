@@ -1,0 +1,162 @@
+{
+  "name": "streaming-pipeline",
+  "kind": "block",
+  "exhibits": ["architecture-diagram", "technical-figure"],
+  "layout": "graph",
+  "job": "Use streaming-pipeline to explain how a continuous keyed topic is partitioned and which consumer-group member processes each lane. Show topic retention and either windowing or checkpointing. Use data-pipeline for batch ingest or lakehouse tiers.",
+  "instead": ["legend-only-if-needed"],
+  "references": [
+    {
+      "title": "Microsoft Azure Architecture Center, Stream processing with Azure Databricks",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/data/stream-processing-databricks",
+      "asset": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/data/images/stream-processing-databricks.svg",
+      "what was measured": "SVG art fitted to 1898 × 1080. Element-name ink height 28 px (Fare data, y=254–281, about 35 px em). Clear gap 58 px (Ingest right x≈801 to Process left x≈859). Zone padding 54 px (Ingest left x≈521 to Event Hubs label footprint x≈575). Stage anatomy with a generic Event Hubs representation."
+    },
+    {
+      "title": "Apache Kafka, Introduction, topic with four partitions",
+      "url": "https://kafka.apache.org/intro/",
+      "asset": "https://kafka.apache.org/images/streams-and-tables-p1_p4.png",
+      "what was measured": "1456 × 754 PNG fitted ×1.31868 to 1920 × 994. Element-name ink height 34 px (P1, y=238–271). Clear gap 90 px (P1 record strip bottom y≈300 to P2 top y≈390). Zone padding 148 px (Topic left x≈185 to P1 record strip left x≈333). Four partition lanes and key-coloured records. The strip inset includes the P1 identifier."
+    },
+    {
+      "title": "Apache Kafka, Introduction, two consumer groups",
+      "url": "https://kafka.apache.org/0101/getting-started/introduction/#consumers",
+      "asset": "https://kafka.apache.org/0101/images/consumer-groups.png",
+      "what was measured": "474 × 252 legacy PNG fitted ×4.05063 to 1920 × 1021. Element-name ink height 56 px (C1, y=732–787). Clear gap 59 px (C1 card right x≈380 to C2 card left x≈439). Zone padding 92 px (Consumer Group A left x≈69 to C1 card left x≈161). Four partitions map to members of two different groups. Current Kafka Design is the semantics source."
+    },
+    {
+      "title": "Apache Flink, Stateful Stream Processing, State and Partitioning",
+      "url": "https://nightlies.apache.org/flink/flink-docs-stable/docs/concepts/stateful-stream-processing/#keyed-state",
+      "asset": "https://nightlies.apache.org/flink/flink-docs-release-2.3/fig/state_partitioning.svg",
+      "what was measured": "SVG art fitted to 1187 × 1080. Element-name ink height 30 px (Source [1] first line, y=264–293, about 39 px em). Clear gap 418 px (Source circle right x=243 to Stateful circle left x=661). Zone padding n/a (no enclosing zone). Keys are redistributed to parallel stateful operators. This figure zooms in on keyed state."
+    },
+    {
+      "title": "Google Cloud, Pub/Sub stream analytics reference",
+      "url": "https://cloud.google.com/pubsub",
+      "asset": "https://www.gstatic.com/bricks/image/lkMLrsxCqteWJ-oAVyJ7t0SwUxNVnWPd0ogZA8TyYMl78zxohX_iirkTU2XaELtY7FMoOPDYPRs.png",
+      "what was measured": "2364 × 1316 PNG fitted ×0.81218 to 1920 × 1069. Element-name ink height 17 px (Pub/Sub, y=342–358). Clear gap 97 px (Pub/Sub card right x≈705 to enrichment card left x≈802). Zone padding 33 px (Ingest column left x=487 to Pub/Sub card left x≈520). Stage and parallel lane spacing. The Pub/Sub service abstracts partitioning."
+    }
+  ],
+  "rules": [
+    {
+      "id": "streaming-pipeline-titled-path",
+      "rule": "Does the title identify the continuous stream or the output produced from it?",
+      "source": {
+        "id": "C4N",
+        "section": "Diagrams / Title describing diagram type and scope"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "streaming-pipeline-keyed-lanes",
+      "rule": "Does a named topic show the field used as partition key and draw its named partitions as parallel lanes?",
+      "source": {
+        "id": "G4-DATA-KAFKA-INTRO",
+        "section": "How does Kafka work? / Topics, partitioning and the P1–P4 illustration; printing the key beside the lanes is the AirDesign convention."
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "streaming-pipeline-group-mapping",
+      "rule": "Can the reader tell which member of each named group owns each shown partition in the depicted assignment?",
+      "source": {
+        "id": "G4-DATA-KAFKA-DESIGN",
+        "section": "The Consumer / Consumer Position. This rule describes ordinary consumer groups with partition assignment."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "streaming-pipeline-retention",
+      "rule": "Is each topic’s retention policy attached to the topic, where the reader can tell how long or under what condition records are kept?",
+      "source": {
+        "id": "G4-DATA-KAFKA-INTRO",
+        "section": "How does Kafka work? / Per-topic retention and repeated reads"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "streaming-pipeline-window",
+      "rule": "When a window is shown, does the aggregation or join show the record key its windows group by and whether the window runs on event time, ingestion time or processing time?",
+      "source": {
+        "id": "G4-DATA-KAFKA-WINDOWING",
+        "section": "Windowing (“group records that have the same key … into so-called windows”; “Windows are tracked per record key”); Time (event time, processing time, ingestion time). The page names no window size or session gap, so the rule does not ask for one."
+      },
+      "basis": "standard",
+      "when": "A processing window is shown"
+    },
+    {
+      "id": "streaming-pipeline-checkpoint",
+      "rule": "When checkpointing is shown, can the reader identify the processing state and stream positions that recovery restores?",
+      "source": {
+        "id": "G4-DATA-FLINK-STATE",
+        "section": "State Persistence; Checkpointing / Recovery"
+      },
+      "basis": "standard",
+      "when": "A checkpoint is shown"
+    },
+    {
+      "id": "streaming-pipeline-processing-policy",
+      "rule": "Can the reader find at least one operator’s window or checkpoint policy on the continuous path?",
+      "source": {
+        "id": "G4-DATA-FLINK-STATE",
+        "section": "State Persistence illustrates one option. Showing at least one window or checkpoint is the AirDesign convention."
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "streaming-pipeline-notation-key",
+      "rule": "Does the key explain every line style, border and mark the diagram uses, and repeat nothing already labelled in place? An icon inside a card that names its service is labelled by that card.",
+      "source": {
+        "id": "C4C",
+        "section": "General / Key; Elements / Meaning of shapes, colours and borders; Relationships / Meaning of arrowheads and line styles"
+      },
+      "basis": "standard"
+    }
+  ],
+  "range": [
+    {
+      "case": "Smallest box, 1424 × 576 px",
+      "expected": "Estimate, not rendered. Parts are cards 248 px wide and 88 px tall: a bold 24 px name of up to 224 px and one 24 px detail line at 1.3 leading, with 12 px insets. A name that wraps adds 32 px. The draft's 184–232 px columns could not hold one. Producer and sink columns are 248 px, the topic and consumer-group frames 320 px (card plus 36 px side insets, inside the measured 33-148 px padding), with three 80 px gutters and 48 px of side room: 1424 px. Height: 48 px stage headings, 72 px for frame headings and insets, two 148 px lane slots (88 px members 60 px apart, inside the measured 58-418 px peer gap), a 32 px retention line, 64 px for processing state and a 64 px key: 576 px. Group Analytics is 192 px at 24 px bold. Refuse a smaller box and name the minimum."
+    },
+    {
+      "case": "Two partitions",
+      "expected": "Draw both lanes, the key field, a retention policy and both assignments within the named group. Label a time window on the operation or describe a checkpoint with the state and offsets it restores."
+    },
+    {
+      "case": "Most lanes on a slide",
+      "expected": "Keep four partition lanes and up to two consumer groups with compact member labels. Four 62 px partition strips 60 px apart (428 px; the peer gap starts at 58 px), plus 48 px headings, 72 px frame headings and insets, 32 px retention, 32 px processing state and a 64 px key, use 676 px of the 680 px slide body. Member cards are not one per lane at this count. Move a second topic or more group assignments to a companion slide."
+    },
+    {
+      "case": "Long topic or group names",
+      "expected": "Wrap at word or topic namespace boundaries and keep the partition identifiers visible. Use a keyed short display name when needed."
+    },
+    {
+      "case": "Missing partition key, group assignment, retention or processing policy",
+      "expected": "Ask for the missing field. Record an explicitly known policy such as size-based retention as such. Use data-pipeline when only ingestion and batch stages are known."
+    },
+    {
+      "case": "Beyond the range",
+      "expected": "Split by topic or consumer group using the same topic and partition names. Refuse an input that requires more than four lanes in one slide."
+    }
+  ],
+  "measures": [
+    {
+      "id": "streaming-pipeline-peer-gap",
+      "what": "Clear gap between peer objects on a route or in repeated lanes",
+      "how": "At the fitted size, subtract the facing outline or footprint coordinates along the axis separating the sampled peer parts, stage groups or lanes. Use a stage gap only when the reference sample names two stages.",
+      "min": 58,
+      "max": 418,
+      "unit": "px",
+      "basis": "Observed rounded range from 5 published figures. Each reference names the sampled geometry. The range describes the reference drawings. Our boxes sit inside it: 80 px gutters, 60 px between lanes and between group members."
+    },
+    {
+      "id": "streaming-pipeline-zone-padding",
+      "what": "Clear inset from a zone to one of its immediate children",
+      "how": "At the fitted size, subtract the sampled inner zone boundary and outer child footprint coordinates on the named side. A figure without a framed zone contributes no padding sample.",
+      "min": 33,
+      "max": 148,
+      "unit": "px",
+      "basis": "Observed rounded range from 4 published figures. Each reference names the sampled geometry. The range describes the reference drawings. Every reference samples a left inset; our frames use 36 px side insets, inside the range."
+    }
+  ]
+}

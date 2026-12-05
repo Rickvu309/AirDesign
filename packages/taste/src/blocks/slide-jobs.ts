@@ -196,6 +196,10 @@ export const jobEvidence: Readonly<Record<SlideJob, readonly EvidenceGroup[]>> =
       blocks: ["agent-architecture", "multi-agent-system", "rag-pipeline"],
     },
     {
+      evidence: "Stream partitions or a work queue and the workers that read them",
+      blocks: ["streaming-pipeline", "queue-workers"],
+    },
+    {
       evidence: "A system and the people or systems outside it",
       blocks: ["system-context", "system-landscape", "container-view", "use-case", "hub-and-spoke"],
     },

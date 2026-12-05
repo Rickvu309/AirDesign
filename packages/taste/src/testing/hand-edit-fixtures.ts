@@ -30,6 +30,14 @@ const handEditFixtures: Readonly<Record<string, Readonly<Record<string, unknown>
       { from: "Stock planner", to: "Task ledger", says: "Saves count", over: "Firestore" },
     ],
   },
+  "queue-workers": {
+    links: [
+      { from: "invoice-jobs", to: "Invoice worker 1", says: "First invoice job", over: "SQS" },
+      { from: "invoice-jobs", to: "Invoice worker 2", says: "Next invoice job", over: "HTTPS" },
+      { from: "Workers", to: "invoice-jobs", says: "Unfinished job visible after 45 s", over: "SQS" },
+      { from: "Workers", to: "invoice-jobs-dead-letter", says: "Failed on 3rd receive", over: "API" },
+    ],
+  },
   "rag-pipeline": {
     links: [
       { from: "Policies", to: "Indexing job", says: "New files", over: "S3" },
@@ -38,6 +46,13 @@ const handEditFixtures: Readonly<Record<string, Readonly<Record<string, unknown>
       { from: "Query service", to: "Policy index", says: "Question vector", over: "Aurora" },
       { from: "Query service", to: "Answer model", says: "Prompt with chunks", over: "Claude" },
       { from: "Answer model", to: "Chat app", says: "Sourced answer", over: "HTTPS" },
+    ],
+  },
+  "streaming-pipeline": {
+    links: [
+      { from: "Click collector", to: "clickstream", says: "Page clicks", over: "Kafka" },
+      { from: "clickstream-0", to: "sessionizer-1", says: "Owned clicks", over: "TCP" },
+      { from: "clickstream-1", to: "sessionizer-2", says: "Lane clicks", over: "SASL" },
     ],
   },
 }
