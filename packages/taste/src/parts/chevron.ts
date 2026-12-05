@@ -1,4 +1,5 @@
 import { choice, emphasis, emphases, text } from "../block-props.js"
+import { fixedFacts } from "../fixed-facts.js"
 import { definePart } from "./define-part.js"
 import { tones } from "./node.js"
 import { textLayer } from "./text-layer.js"
@@ -27,8 +28,15 @@ export const chevron = definePart({
     inks: { default: "text", emphasised: "text", muted: "text2" },
     onFill: "background",
   },
-  build: ({ name, text, emphasis, tone, tail, height }, { heights, inset, behind, fills, inks, onFill }) => {
+  build: (
+    { name, text, emphasis, tone, tail, height },
+    { heights, inset, behind, fills, inks, onFill },
+    _content,
+    kit,
+  ) => {
     const solid = tone === "light" && emphasis === "emphasised"
+    const pointDepth = kit.number(heights.short) / fixedFacts.thirdsInWhole
+    const adjustment = (pointDepth / kit.number(heights[height])) * fixedFacts.presetAdjustPerWhole
     const layer = textLayer(
       { name, text, emphasis: "default", align: "center" },
       { style: "body2", bold: true, alignV: "center", color: { var: solid ? onFill : inks[emphasis] } },
@@ -39,7 +47,11 @@ export const chevron = definePart({
       ...layer,
       props: {
         ...layer.props,
-        geometry: { kind: "preset", name: tail === "flat" ? "homePlate" : "chevron" },
+        geometry: {
+          kind: "preset",
+          name: tail === "flat" ? "homePlate" : "chevron",
+          adjust: [adjustment],
+        },
         box: { x: 0, y: 0, w: 0, h: heights[height], rotation: 0, flipH: false, flipV: false },
         sizing: { w: "fill", h: "fixed" },
         fills: [

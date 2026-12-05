@@ -1,5 +1,5 @@
 import { BlockPropertyError, choice, focusIn, items, keysOf, text, counts } from "../block-props.js"
-import type { Child } from "../block-tree.js"
+import { drawBlock, type Child } from "../block-tree.js"
 import { defineBlock } from "./define-block.js"
 
 const row = (gap: `{${string}}`) =>
@@ -61,7 +61,14 @@ export const processFlow = defineBlock({
                 tone: at <= current ? "light" : "quiet",
                 emphasis: at === current ? "emphasised" : "default",
               }
-              if (chevrons) return kit.part("chevron", { ...step, tail: at === 0 ? "flat" : "notched" })
+              if (chevrons) {
+                const first = at === 0
+                const chevron = kit.part("chevron", { ...step, tail: first ? "flat" : "notched" })
+                return drawBlock({
+                  ...chevron,
+                  props: { ...chevron.props, geometry: { kind: "preset", name: first ? "homePlate" : "chevron" } },
+                })
+              }
               const tone = at < current ? "soft" : step.tone
               return kit.part(
                 "node",

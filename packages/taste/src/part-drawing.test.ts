@@ -6,7 +6,7 @@ import { parseSync, Visitor, type Program, type PropertyKey } from "oxc-parser"
 import ts from "typescript-api"
 import { describe, expect, it } from "vitest"
 
-import { checkLayout, type LayoutFrame } from "./block-tree.js"
+import { checkLayout, drawBlock, partNamesOf, type LayoutFrame } from "./block-tree.js"
 import { definitions as blocks } from "./blocks/block-list.js"
 import { definePart, type Kit } from "./parts/define-part.js"
 import { kitFor, parts } from "./parts/index.js"
@@ -415,6 +415,22 @@ describe("layers come from parts or explicit block drawings", () => {
       build: (_props, _settings, kit) => frame(kit),
     })
   const column = { mode: "column", gap: "{space.100}", padding: { t: 0, r: 0, b: 0, l: 0 }, align: "top-left" } as const
+
+  it("keeps a placed part when a block draws its geometry and still checks its fill", () => {
+    const kit = kitFor({ name: "sample" })
+    const chevron = kit.part("chevron", { name: "Step" })
+    const withGeometry = {
+      ...chevron,
+      props: { ...chevron.props, geometry: { kind: "preset", name: "chevron" } },
+    } as const
+    expect(() => checkLayout(withGeometry)).toThrow("Step: draw geometry with a part")
+    const drawn = drawBlock(withGeometry)
+    expect(() => checkLayout(drawn)).not.toThrow()
+    expect(partNamesOf(drawn)).toEqual(["chevron"])
+    expect(() => checkLayout(drawBlock({ ...drawn, props: { ...drawn.props, fills: [] } }))).toThrow(
+      "Step: draw fills with a part",
+    )
+  })
 
   it("builds a compound part from simple parts in a layout frame, and refuses one that draws a layer itself", () => {
     const kit = kitFor({ name: "pair", tier: "compound" })

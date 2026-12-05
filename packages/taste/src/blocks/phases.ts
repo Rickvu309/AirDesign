@@ -1,6 +1,6 @@
 import { numberVariable, type Resolved } from "@airdesign/doom"
 import { itemOrder, type ListMarker, BlockPropertyError, focusIn, items, text, keysOf, counts } from "../block-props.js"
-import type { Child, LayoutFrame } from "../block-tree.js"
+import { type Child, drawBlock, type LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock, type Laid } from "./define-block.js"
 
@@ -126,15 +126,20 @@ export const phases = defineBlock({
       children: [
         rowOf(
           "Band",
-          phases.map(({ name }, at) =>
-            kit.part("chevron", {
+          phases.map(({ name }, at) => {
+            const first = at === 0
+            const chevron = kit.part("chevron", {
               name: `Phase: ${keys[at]!}`,
               text: name,
-              tail: at === 0 ? "flat" : "notched",
+              tail: first ? "flat" : "notched",
               tone: now >= 0 && at <= now ? "light" : "quiet",
               emphasis: at === now ? "emphasised" : "default",
-            }),
-          ),
+            })
+            return drawBlock({
+              ...chevron,
+              props: { ...chevron.props, geometry: { kind: "preset", name: first ? "homePlate" : "chevron" } },
+            })
+          }),
         ),
         rowOf(
           "Details",

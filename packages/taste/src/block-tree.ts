@@ -54,8 +54,10 @@ function checkDrawing(node: TemplateNode, drawing: PartDrawing): void {
   if (node.type !== drawing.type) throw new Error(`${node.name}: draw ${node.type} with a part`)
   const paint = paintOf(node.props ?? {})
   const drawn = paintOf(drawing.props)
-  for (const key of new Set([...Object.keys(paint), ...Object.keys(drawn)]))
+  for (const key of new Set([...Object.keys(paint), ...Object.keys(drawn)])) {
+    if (key === "geometry" && blockDrawing in node) continue
     if (!sameValue(paint[key], drawn[key])) throw new Error(`${node.name}: draw ${key} with a part`)
+  }
   const children = node.children ?? []
   if (children.length !== drawing.children.length) throw new Error(`${node.name}: draw children with a part`)
   children.forEach((child, at) => checkDrawing(child, drawing.children[at]!))

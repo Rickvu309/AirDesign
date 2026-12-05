@@ -9,6 +9,7 @@ export const fixedFacts = facts({
   halfDecimalBase: 5,
   thirdsInWhole: 3,
   pathRoundingScale: 10_000,
+  presetAdjustPerWhole: 100_000,
   halfArcStartTurn: 0.75,
   millisecondsPerDay: 86_400_000,
   isoDateLength: 10,

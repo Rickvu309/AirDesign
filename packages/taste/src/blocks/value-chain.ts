@@ -9,7 +9,7 @@ import {
   text,
   counts,
 } from "../block-props.js"
-import type { Child, LayoutFrame } from "../block-tree.js"
+import { type Child, drawBlock, type LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
 
@@ -74,18 +74,23 @@ function header(
     ...headerInset,
     l: at === 0 ? "{space.300}" : notchInset[height][wideStages ? "wide" : "compact"],
   } as const
+  const first = at === 0
+  const chevron = kit.part(
+    "chevron",
+    {
+      name: `Chevron: ${key}`,
+      tail: first ? "flat" : "notched",
+      tone: "light",
+      height,
+      emphasis: lit ? "emphasised" : "default",
+    },
+    { cell },
+  )
   return [
-    kit.part(
-      "chevron",
-      {
-        name: `Chevron: ${key}`,
-        tail: at === 0 ? "flat" : "notched",
-        tone: "light",
-        height,
-        emphasis: lit ? "emphasised" : "default",
-      },
-      { cell },
-    ),
+    drawBlock({
+      ...chevron,
+      props: { ...chevron.props, geometry: { kind: "preset", name: first ? "homePlate" : "chevron" } },
+    }),
     {
       type: "frame",
       name: `Stage header: ${key}`,

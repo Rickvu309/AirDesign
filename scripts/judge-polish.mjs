@@ -26,7 +26,8 @@ export const polishUsage = `  node scripts/judge-blocks.mjs parts
   node scripts/judge-blocks.mjs tally <folder>
       reports frozen-order grades and Ready counts, or gives the before-and-after decision
   node scripts/judge-blocks.mjs compare <folder> --before <commit> --after <commit> [part ...] [--blocks a,b,...] [--anchors <dir>] [--seed <seed>]
-      draws both commits and makes blind comparisons. Supply anchors to guide both sides' grades.`
+      draws both commits and makes blind comparisons. Use block--variant for a named sample.
+      Supply anchors to guide both sides' grades.`
 
 const style = "consulting"
 const commands = new Set(["parts", "part-pages", "sheets", "freeze", "grade", "record-grades", "tally", "compare"])
@@ -71,8 +72,11 @@ async function capture({ checkout, out, parts, blocks, inventory, separate = fal
     const requests = []
     if (blocks.length || reference) {
       const { blocks: available, sheetOf } = await inventory(checkout)
-      const subjects = blocks.length ? selected(blocks, [...available.keys()], "block") : []
-      const captures = subjects.map((block) => ({ block, file: filename("block", block) }))
+      const captures = blocks.map((selector) => {
+        const [block, variant] = selector.split("--", 2)
+        if (!available.has(block)) throw new Error(`Unknown block ${block}.`)
+        return { block, variant, file: filename("block", selector) }
+      })
       if (reference) captures.push({ block: "column", variant: "grouped", file: "reference.png" })
       for (const { block, variant, file } of captures) {
         const { props, companion } = sheetOf(block, "wide", variant)
