@@ -3,7 +3,10 @@ import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { worktreeFiles } from "./git-files.mjs"
 
-export const unreplayed = {}
+export const unreplayed = {
+  "machine-lock":
+    "its checks are separate processes that share flock files and ticket files; scripts/machine-lock.test.mjs runs real waiters against them",
+}
 
 const testFolders = ["tests", "apps", "packages"]
 
