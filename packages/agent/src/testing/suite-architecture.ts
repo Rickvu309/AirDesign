@@ -11,6 +11,7 @@ import { numberedRouteScenarios } from "./numbered-route-scenarios.js"
 import { cachePatternScenario, requestPathScenario } from "./request-cache-scenarios.js"
 import { type Attempt, type Reason, run } from "./score.js"
 import { stateMachineScenario } from "./state-machine-scenario.js"
+import { componentView } from "./suite-component-view.js"
 import { containerView } from "./suite-container-view.js"
 import { dataFlow } from "./suite-data-flow.js"
 import { highAvailabilityScenario } from "./suite-high-availability.js"
@@ -441,6 +442,7 @@ export const architectureScenarios: readonly Scenario[] = [
   dataPipelineScenario,
   highAvailabilityScenario,
   multiRegionFailoverScenario,
+  componentView,
 ]
 
 export const architectureRows: readonly SuiteRow[] = [
