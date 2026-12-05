@@ -1,298 +1,14 @@
 {
   "block": "number-with-picture",
-  "definition": "sha256:d7ce73400434782a665ca3f1c69682505fc1579532c0aaea77b2cbe85c9cb5d4",
+  "definition": "sha256:c1718ea23eeeb72b4f387c05e27d793076de19528a3cdad2bb260730f6deac3d",
   "checklist": "sha256:cb9cfdab6b47ae65aec051a67261f3c0f26b1f0eff810efb29eb558c2b9e4191",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-03",
-  "images": {
-    "consulting": "sha256:a73d64581cb5dd6a09e9daeb6d9042a39feddd02949c37df4dbbf9777bdce2a9",
-    "neutral": "sha256:196de32bf90b4c1ed1271fee0cb9f0c3b9ef016634a73a684323ea44313bfce5",
-    "technical": "sha256:764089efe3cf4e4ef9abd9974e699a91bd9e74d1ee6da36d1ac61f7c93b484d6",
-    "clinical": "sha256:abd0455582ebf2a02ecd4d1ebfdf4f98183334ea8ffa1f775098d68690621640",
-    "editorial": "sha256:bca0ee9be47b096447f8e0d3a475030ea39818aecfc315731bbac825ff5e5745",
-    "midnight": "sha256:58223fa321edef65adbc2b527a583d3a5fc6157c3445a46beb9dd6c9633a96d7"
-  },
-  "answers": {
-    "clinical": {
-      "npic-real-subject": {
-        "answer": "yes",
-        "evidence": "Left photo is a yellow PSA-branded Valmet straddle carrier lifting a red container, the very machine the 62% caption talks about, not stock scenery."
-      },
-      "npic-figure-first": {
-        "answer": "yes",
-        "evidence": "Bold dark-slate '62%' at roughly 70px sits above the 24px regular caption and is the heaviest text on the white slide."
-      },
-      "npic-label": {
-        "answer": "yes",
-        "evidence": "Directly beneath 62% the line 'of boxes in our Antwerp yard now move by straddle carrier, up from 35% in 2023' names the count and its unit (boxes, yard share)."
-      },
-      "npic-contrast": {
-        "answer": "n/a",
-        "evidence": "No text over the picture: the figure and caption sit on plain white to the right of the photo, which is a separate rectangle ending at x=948."
-      },
-      "npic-live-text": {
-        "answer": "yes",
-        "evidence": "Crisp Source Sans glyphs for '62%' and the caption render in the slide's own type, clearly separate from the photo bitmap, which shows only its own PSA and Valmet marks."
-      },
-      "npic-clear-subject": {
-        "answer": "yes",
-        "evidence": "The text column starts at x=972, right of the photo edge at 948, so the carrier and its cab are untouched by any text."
-      },
-      "npic-credit": {
-        "answer": "yes",
-        "evidence": "Bottom of the text column reads 'Photo: Alf van Beem, CC0, via Wikimedia Commons' in muted slate grey, crediting the third-party photo."
-      },
-      "label-identifies-target": {
-        "answer": "n/a",
-        "evidence": "The exhibit shows no labels of its own (no callouts or axis names): it is one photograph of a straddle carrier with only printed PSA and Valmet marks."
-      },
-      "label-plain-terms": {
-        "answer": "n/a",
-        "evidence": "There are no exhibit labels to compare against: the picture is an unannotated photo and the only wording is the single caption beside it."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars or category labels exist here; the slide holds one photo, a big percentage and a two-line caption."
-      },
-      "label-contrast": {
-        "answer": "n/a",
-        "evidence": "The exhibit shows no labels; it is a plain photograph, and its only nearby text is the caption on white outside the image."
-      }
-    },
-    "consulting": {
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark navy serif on white is high contrast, and the mid-grey credit still clears 4.5:1."
-      },
-      "npic-real-subject": {
-        "answer": "yes",
-        "evidence": "The photo is a real yellow straddle carrier with PSA signage carrying a red container by a waterside yard, matching the Antwerp yard claim in the caption."
-      },
-      "npic-figure-first": {
-        "answer": "yes",
-        "evidence": "'62%' is set in a large navy serif, about three times the height of the caption lines below, so it reads first."
-      },
-      "npic-label": {
-        "answer": "yes",
-        "evidence": "Right under the serif figure, 'of boxes in our Antwerp yard now move by straddle carrier, up from 35% in 2023' says what is counted and its baseline year."
-      },
-      "npic-contrast": {
-        "answer": "n/a",
-        "evidence": "No text overlaps the photo; the navy figure and caption sit on white beside the picture rather than on it."
-      },
-      "npic-live-text": {
-        "answer": "yes",
-        "evidence": "The serif '62%' and the caption have vector-sharp edges and a typeface unlike anything in the photograph, so they are real slide text."
-      },
-      "npic-clear-subject": {
-        "answer": "yes",
-        "evidence": "A clear white gutter separates the photo's right edge from the text column, so the crane cab and carrier legs are not covered."
-      },
-      "npic-credit": {
-        "answer": "yes",
-        "evidence": "A grey line at the foot of the text column credits 'Photo: Alf van Beem, CC0, via Wikimedia Commons'."
-      },
-      "label-identifies-target": {
-        "answer": "n/a",
-        "evidence": "The exhibit has no labels, only an unmarked photo of a carrier; the sentence beside it is the figure's caption, not an exhibit label."
-      },
-      "label-plain-terms": {
-        "answer": "n/a",
-        "evidence": "No labels sit on the exhibit to match against; the image is a single clean photograph with the caption set outside it."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "There are no horizontal bars or category labels; the layout is a photo on the left and a figure with a caption on the right."
-      }
-    },
-    "editorial": {
-      "npic-real-subject": {
-        "answer": "yes",
-        "evidence": "Photo shows a genuine Valmet straddle carrier under a PSA sign, lifting a red Floren container, which is exactly the equipment the caption counts."
-      },
-      "npic-figure-first": {
-        "answer": "yes",
-        "evidence": "Black high-contrast serif '62%' on the cream slide is the largest type, with the lighter sans caption clearly subordinate below it."
-      },
-      "npic-label": {
-        "answer": "yes",
-        "evidence": "Under the figure, 'of boxes in our Antwerp yard now move by straddle carrier, up from 35% in 2023' sits directly beneath and says what the percentage counts."
-      },
-      "npic-contrast": {
-        "answer": "n/a",
-        "evidence": "No text overlaps the photo; all type sits on the warm cream background to the right of the picture."
-      },
-      "npic-live-text": {
-        "answer": "yes",
-        "evidence": "The didone-style '62%' and the sans caption are smooth live glyphs on the cream ground, not baked into the bitmap."
-      },
-      "npic-clear-subject": {
-        "answer": "yes",
-        "evidence": "Photo edge at x=948 and text starting at x=972 leave a gap, so the carrier, its cab and the container remain fully visible."
-      },
-      "npic-credit": {
-        "answer": "yes",
-        "evidence": "Warm grey-brown line 'Photo: Alf van Beem, CC0, via Wikimedia Commons' sits at the bottom of the text column."
-      },
-      "label-identifies-target": {
-        "answer": "n/a",
-        "evidence": "The exhibit carries no labels; it is one full-colour photograph, with no pins, legends or callouts added."
-      },
-      "label-plain-terms": {
-        "answer": "n/a",
-        "evidence": "No labels appear on the exhibit to compare wording with; the picture is a plain photo beside a cream text column."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars or category labels are present; the slide is a photo plus a big number with a caption."
-      },
-      "label-contrast": {
-        "answer": "n/a",
-        "evidence": "No exhibit labels exist to judge, as the exhibit is an unannotated photograph on a cream slide."
-      }
-    },
-    "midnight": {
-      "npic-real-subject": {
-        "answer": "yes",
-        "evidence": "The picture is a real yellow straddle carrier with PSA and Valmet markings against blue sky, directly depicting the Antwerp yard machine the caption describes."
-      },
-      "npic-figure-first": {
-        "answer": "yes",
-        "evidence": "White '62%' at about 80px is the brightest, largest text on the dark navy slide, well above the caption's size."
-      },
-      "npic-label": {
-        "answer": "yes",
-        "evidence": "White caption 'of boxes in our Antwerp yard now move by straddle carrier, up from 35% in 2023' sits just under the figure and states what and when."
-      },
-      "npic-contrast": {
-        "answer": "n/a",
-        "evidence": "No text sits over the photo; the white figure and caption lie on the dark navy background to the right of the picture."
-      },
-      "npic-live-text": {
-        "answer": "yes",
-        "evidence": "Clean white sans glyphs for '62%' and the caption sit on flat navy, rendered as slide text apart from the bitmap."
-      },
-      "npic-clear-subject": {
-        "answer": "yes",
-        "evidence": "The text block begins right of the photo's edge on plain navy, so no part of the carrier or cab is overlapped."
-      },
-      "npic-credit": {
-        "answer": "yes",
-        "evidence": "Blue-grey line 'Photo: Alf van Beem, CC0, via Wikimedia Commons' at the bottom right of the picture credits the author."
-      },
-      "label-identifies-target": {
-        "answer": "n/a",
-        "evidence": "The exhibit shows no labels, being a single photograph of a carrier framed on a dark navy slide."
-      },
-      "label-plain-terms": {
-        "answer": "n/a",
-        "evidence": "There are no exhibit labels to compare; the photo has no annotations and the lone caption is outside it."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars or category labels exist; this slide has a photo, a large white percentage and two lines of caption."
-      },
-      "label-contrast": {
-        "answer": "n/a",
-        "evidence": "The exhibit itself has no labels, only the photo with its own printed marks, so there is no exhibit text to measure."
-      }
-    },
-    "neutral": {
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "One consistent plain vocabulary, boxes and straddle carrier, with no second term."
-      },
-      "npic-real-subject": {
-        "answer": "yes",
-        "evidence": "A true photo of a yellow Valmet straddle carrier carrying a red container in a port yard, the subject the 62% statistic is about, with no stock-photo generic feel."
-      },
-      "npic-figure-first": {
-        "answer": "yes",
-        "evidence": "Near-black '62%' in a large medium-weight geometric sans clearly outsizes the regular-weight caption beneath it."
-      },
-      "npic-label": {
-        "answer": "yes",
-        "evidence": "Immediately below the figure the caption 'of boxes in our Antwerp yard now move by straddle carrier, up from 35% in 2023' gives the count and its unit."
-      },
-      "npic-contrast": {
-        "answer": "n/a",
-        "evidence": "No text overlaps the picture; the dark figure and caption sit on pure white, beside the photo and never on it."
-      },
-      "npic-live-text": {
-        "answer": "yes",
-        "evidence": "The geometric-sans '62%' and caption are crisp text on the white slide, distinct from the photo's pixel texture."
-      },
-      "npic-clear-subject": {
-        "answer": "yes",
-        "evidence": "The photo occupies the left half alone and the text column starts after a visible gap, leaving the carrier and its cab clear."
-      },
-      "npic-credit": {
-        "answer": "yes",
-        "evidence": "Mid-grey source line 'Photo: Alf van Beem, CC0, via Wikimedia Commons' appears at the lower end of the text column."
-      },
-      "label-identifies-target": {
-        "answer": "n/a",
-        "evidence": "The exhibit has no labels, only an unmarked straddle-carrier photo set beside the caption on white."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars or category labels appear; the slide is a photo with a figure and caption in a white layout."
-      },
-      "label-contrast": {
-        "answer": "n/a",
-        "evidence": "There are no labels on the exhibit; it is a photograph, and the nearby text lies outside the picture on white."
-      }
-    },
-    "technical": {
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "The label states what is counted, boxes in the Antwerp yard moved by straddle carrier."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark navy text on near-white; slate credit remains above 4.5:1."
-      },
-      "npic-real-subject": {
-        "answer": "yes",
-        "evidence": "The image is a real straddle carrier with a PSA sign and Valmet badge, hauling a red container beside a river, matching the Antwerp yard subject."
-      },
-      "npic-figure-first": {
-        "answer": "yes",
-        "evidence": "Heavy dark-navy bold '62%' is the largest, boldest text on the pale lavender-white slide, read before the lighter caption."
-      },
-      "npic-label": {
-        "answer": "yes",
-        "evidence": "Under the bold figure, 'of boxes in our Antwerp yard now move by straddle carrier, up from 35% in 2023' wraps over two lines and names what is counted."
-      },
-      "npic-contrast": {
-        "answer": "n/a",
-        "evidence": "No text is placed over the picture; navy type sits on the pale off-white background to the photo's right."
-      },
-      "npic-live-text": {
-        "answer": "yes",
-        "evidence": "The grotesque-style bold '62%' and the caption are sharp slide text on an off-white ground, not rasterised into the photo."
-      },
-      "npic-clear-subject": {
-        "answer": "yes",
-        "evidence": "The photo and the text column are side by side with a gutter between, so the carrier frame and cab stay unobstructed."
-      },
-      "npic-credit": {
-        "answer": "yes",
-        "evidence": "Slate-blue line 'Photo: Alf van Beem, CC0, via Wikimedia Commons' sits at the bottom of the text column as the credit."
-      },
-      "label-plain-terms": {
-        "answer": "n/a",
-        "evidence": "No labels sit on the exhibit to compare with; the picture is an unannotated photograph."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars or category labels exist here; the content is a photograph beside a bold number and caption."
-      }
-    }
-  },
+  "date": "2026-12-05",
+  "images": {},
+  "answers": {},
   "history": [
     {
       "definition": "sha256:d7ce73400434782a665ca3f1c69682505fc1579532c0aaea77b2cbe85c9cb5d4",
@@ -947,6 +663,695 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:d7ce73400434782a665ca3f1c69682505fc1579532c0aaea77b2cbe85c9cb5d4",
+      "checklist": "sha256:cb9cfdab6b47ae65aec051a67261f3c0f26b1f0eff810efb29eb558c2b9e4191",
+      "images": {
+        "consulting": "sha256:a73d64581cb5dd6a09e9daeb6d9042a39feddd02949c37df4dbbf9777bdce2a9",
+        "neutral": "sha256:196de32bf90b4c1ed1271fee0cb9f0c3b9ef016634a73a684323ea44313bfce5",
+        "technical": "sha256:764089efe3cf4e4ef9abd9974e699a91bd9e74d1ee6da36d1ac61f7c93b484d6",
+        "clinical": "sha256:abd0455582ebf2a02ecd4d1ebfdf4f98183334ea8ffa1f775098d68690621640",
+        "editorial": "sha256:bca0ee9be47b096447f8e0d3a475030ea39818aecfc315731bbac825ff5e5745",
+        "midnight": "sha256:58223fa321edef65adbc2b527a583d3a5fc6157c3445a46beb9dd6c9633a96d7"
+      },
+      "date": "2026-12-05",
+      "answers": {
+        "clinical": {
+          "npic-real-subject": {
+            "answer": "yes",
+            "evidence": "Left photo is a yellow PSA-branded Valmet straddle carrier lifting a red container, the very machine the 62% caption talks about, not stock scenery."
+          },
+          "npic-figure-first": {
+            "answer": "yes",
+            "evidence": "Bold dark-slate '62%' at roughly 70px sits above the 24px regular caption and is the heaviest text on the white slide."
+          },
+          "npic-label": {
+            "answer": "yes",
+            "evidence": "Directly beneath 62% the line 'of boxes in our Antwerp yard now move by straddle carrier, up from 35% in 2023' names the count and its unit (boxes, yard share)."
+          },
+          "npic-contrast": {
+            "answer": "n/a",
+            "evidence": "No text over the picture: the figure and caption sit on plain white to the right of the photo, which is a separate rectangle ending at x=948."
+          },
+          "npic-live-text": {
+            "answer": "yes",
+            "evidence": "Crisp Source Sans glyphs for '62%' and the caption render in the slide's own type, clearly separate from the photo bitmap, which shows only its own PSA and Valmet marks."
+          },
+          "npic-clear-subject": {
+            "answer": "yes",
+            "evidence": "The text column starts at x=972, right of the photo edge at 948, so the carrier and its cab are untouched by any text."
+          },
+          "npic-credit": {
+            "answer": "yes",
+            "evidence": "Bottom of the text column reads 'Photo: Alf van Beem, CC0, via Wikimedia Commons' in muted slate grey, crediting the third-party photo."
+          },
+          "label-identifies-target": {
+            "answer": "n/a",
+            "evidence": "The exhibit shows no labels of its own (no callouts or axis names): it is one photograph of a straddle carrier with only printed PSA and Valmet marks."
+          },
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "There are no exhibit labels to compare against: the picture is an unannotated photo and the only wording is the single caption beside it."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars or category labels exist here; the slide holds one photo, a big percentage and a two-line caption."
+          },
+          "label-contrast": {
+            "answer": "n/a",
+            "evidence": "The exhibit shows no labels; it is a plain photograph, and its only nearby text is the caption on white outside the image."
+          }
+        },
+        "consulting": {
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy serif on white is high contrast, and the mid-grey credit still clears 4.5:1."
+          },
+          "npic-real-subject": {
+            "answer": "yes",
+            "evidence": "The photo is a real yellow straddle carrier with PSA signage carrying a red container by a waterside yard, matching the Antwerp yard claim in the caption."
+          },
+          "npic-figure-first": {
+            "answer": "yes",
+            "evidence": "'62%' is set in a large navy serif, about three times the height of the caption lines below, so it reads first."
+          },
+          "npic-label": {
+            "answer": "yes",
+            "evidence": "Right under the serif figure, 'of boxes in our Antwerp yard now move by straddle carrier, up from 35% in 2023' says what is counted and its baseline year."
+          },
+          "npic-contrast": {
+            "answer": "n/a",
+            "evidence": "No text overlaps the photo; the navy figure and caption sit on white beside the picture rather than on it."
+          },
+          "npic-live-text": {
+            "answer": "yes",
+            "evidence": "The serif '62%' and the caption have vector-sharp edges and a typeface unlike anything in the photograph, so they are real slide text."
+          },
+          "npic-clear-subject": {
+            "answer": "yes",
+            "evidence": "A clear white gutter separates the photo's right edge from the text column, so the crane cab and carrier legs are not covered."
+          },
+          "npic-credit": {
+            "answer": "yes",
+            "evidence": "A grey line at the foot of the text column credits 'Photo: Alf van Beem, CC0, via Wikimedia Commons'."
+          },
+          "label-identifies-target": {
+            "answer": "n/a",
+            "evidence": "The exhibit has no labels, only an unmarked photo of a carrier; the sentence beside it is the figure's caption, not an exhibit label."
+          },
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "No labels sit on the exhibit to match against; the image is a single clean photograph with the caption set outside it."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no horizontal bars or category labels; the layout is a photo on the left and a figure with a caption on the right."
+          }
+        },
+        "editorial": {
+          "npic-real-subject": {
+            "answer": "yes",
+            "evidence": "Photo shows a genuine Valmet straddle carrier under a PSA sign, lifting a red Floren container, which is exactly the equipment the caption counts."
+          },
+          "npic-figure-first": {
+            "answer": "yes",
+            "evidence": "Black high-contrast serif '62%' on the cream slide is the largest type, with the lighter sans caption clearly subordinate below it."
+          },
+          "npic-label": {
+            "answer": "yes",
+            "evidence": "Under the figure, 'of boxes in our Antwerp yard now move by straddle carrier, up from 35% in 2023' sits directly beneath and says what the percentage counts."
+          },
+          "npic-contrast": {
+            "answer": "n/a",
+            "evidence": "No text overlaps the photo; all type sits on the warm cream background to the right of the picture."
+          },
+          "npic-live-text": {
+            "answer": "yes",
+            "evidence": "The didone-style '62%' and the sans caption are smooth live glyphs on the cream ground, not baked into the bitmap."
+          },
+          "npic-clear-subject": {
+            "answer": "yes",
+            "evidence": "Photo edge at x=948 and text starting at x=972 leave a gap, so the carrier, its cab and the container remain fully visible."
+          },
+          "npic-credit": {
+            "answer": "yes",
+            "evidence": "Warm grey-brown line 'Photo: Alf van Beem, CC0, via Wikimedia Commons' sits at the bottom of the text column."
+          },
+          "label-identifies-target": {
+            "answer": "n/a",
+            "evidence": "The exhibit carries no labels; it is one full-colour photograph, with no pins, legends or callouts added."
+          },
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "No labels appear on the exhibit to compare wording with; the picture is a plain photo beside a cream text column."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars or category labels are present; the slide is a photo plus a big number with a caption."
+          },
+          "label-contrast": {
+            "answer": "n/a",
+            "evidence": "No exhibit labels exist to judge, as the exhibit is an unannotated photograph on a cream slide."
+          }
+        },
+        "midnight": {
+          "npic-real-subject": {
+            "answer": "yes",
+            "evidence": "The picture is a real yellow straddle carrier with PSA and Valmet markings against blue sky, directly depicting the Antwerp yard machine the caption describes."
+          },
+          "npic-figure-first": {
+            "answer": "yes",
+            "evidence": "White '62%' at about 80px is the brightest, largest text on the dark navy slide, well above the caption's size."
+          },
+          "npic-label": {
+            "answer": "yes",
+            "evidence": "White caption 'of boxes in our Antwerp yard now move by straddle carrier, up from 35% in 2023' sits just under the figure and states what and when."
+          },
+          "npic-contrast": {
+            "answer": "n/a",
+            "evidence": "No text sits over the photo; the white figure and caption lie on the dark navy background to the right of the picture."
+          },
+          "npic-live-text": {
+            "answer": "yes",
+            "evidence": "Clean white sans glyphs for '62%' and the caption sit on flat navy, rendered as slide text apart from the bitmap."
+          },
+          "npic-clear-subject": {
+            "answer": "yes",
+            "evidence": "The text block begins right of the photo's edge on plain navy, so no part of the carrier or cab is overlapped."
+          },
+          "npic-credit": {
+            "answer": "yes",
+            "evidence": "Blue-grey line 'Photo: Alf van Beem, CC0, via Wikimedia Commons' at the bottom right of the picture credits the author."
+          },
+          "label-identifies-target": {
+            "answer": "n/a",
+            "evidence": "The exhibit shows no labels, being a single photograph of a carrier framed on a dark navy slide."
+          },
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "There are no exhibit labels to compare; the photo has no annotations and the lone caption is outside it."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars or category labels exist; this slide has a photo, a large white percentage and two lines of caption."
+          },
+          "label-contrast": {
+            "answer": "n/a",
+            "evidence": "The exhibit itself has no labels, only the photo with its own printed marks, so there is no exhibit text to measure."
+          }
+        },
+        "neutral": {
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "One consistent plain vocabulary, boxes and straddle carrier, with no second term."
+          },
+          "npic-real-subject": {
+            "answer": "yes",
+            "evidence": "A true photo of a yellow Valmet straddle carrier carrying a red container in a port yard, the subject the 62% statistic is about, with no stock-photo generic feel."
+          },
+          "npic-figure-first": {
+            "answer": "yes",
+            "evidence": "Near-black '62%' in a large medium-weight geometric sans clearly outsizes the regular-weight caption beneath it."
+          },
+          "npic-label": {
+            "answer": "yes",
+            "evidence": "Immediately below the figure the caption 'of boxes in our Antwerp yard now move by straddle carrier, up from 35% in 2023' gives the count and its unit."
+          },
+          "npic-contrast": {
+            "answer": "n/a",
+            "evidence": "No text overlaps the picture; the dark figure and caption sit on pure white, beside the photo and never on it."
+          },
+          "npic-live-text": {
+            "answer": "yes",
+            "evidence": "The geometric-sans '62%' and caption are crisp text on the white slide, distinct from the photo's pixel texture."
+          },
+          "npic-clear-subject": {
+            "answer": "yes",
+            "evidence": "The photo occupies the left half alone and the text column starts after a visible gap, leaving the carrier and its cab clear."
+          },
+          "npic-credit": {
+            "answer": "yes",
+            "evidence": "Mid-grey source line 'Photo: Alf van Beem, CC0, via Wikimedia Commons' appears at the lower end of the text column."
+          },
+          "label-identifies-target": {
+            "answer": "n/a",
+            "evidence": "The exhibit has no labels, only an unmarked straddle-carrier photo set beside the caption on white."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars or category labels appear; the slide is a photo with a figure and caption in a white layout."
+          },
+          "label-contrast": {
+            "answer": "n/a",
+            "evidence": "There are no labels on the exhibit; it is a photograph, and the nearby text lies outside the picture on white."
+          }
+        },
+        "technical": {
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The label states what is counted, boxes in the Antwerp yard moved by straddle carrier."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy text on near-white; slate credit remains above 4.5:1."
+          },
+          "npic-real-subject": {
+            "answer": "yes",
+            "evidence": "The image is a real straddle carrier with a PSA sign and Valmet badge, hauling a red container beside a river, matching the Antwerp yard subject."
+          },
+          "npic-figure-first": {
+            "answer": "yes",
+            "evidence": "Heavy dark-navy bold '62%' is the largest, boldest text on the pale lavender-white slide, read before the lighter caption."
+          },
+          "npic-label": {
+            "answer": "yes",
+            "evidence": "Under the bold figure, 'of boxes in our Antwerp yard now move by straddle carrier, up from 35% in 2023' wraps over two lines and names what is counted."
+          },
+          "npic-contrast": {
+            "answer": "n/a",
+            "evidence": "No text is placed over the picture; navy type sits on the pale off-white background to the photo's right."
+          },
+          "npic-live-text": {
+            "answer": "yes",
+            "evidence": "The grotesque-style bold '62%' and the caption are sharp slide text on an off-white ground, not rasterised into the photo."
+          },
+          "npic-clear-subject": {
+            "answer": "yes",
+            "evidence": "The photo and the text column are side by side with a gutter between, so the carrier frame and cab stay unobstructed."
+          },
+          "npic-credit": {
+            "answer": "yes",
+            "evidence": "Slate-blue line 'Photo: Alf van Beem, CC0, via Wikimedia Commons' sits at the bottom of the text column as the credit."
+          },
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "No labels sit on the exhibit to compare with; the picture is an unannotated photograph."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars or category labels exist here; the content is a photograph beside a bold number and caption."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "npic-real-subject",
+          "reasons": ["picture-mask polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "npic-figure-first",
+          "reasons": ["picture-mask polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "npic-label",
+          "reasons": ["picture-mask polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "npic-contrast",
+          "reasons": ["picture-mask polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "npic-live-text",
+          "reasons": ["picture-mask polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "npic-clear-subject",
+          "reasons": ["picture-mask polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "npic-credit",
+          "reasons": ["picture-mask polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-identifies-target",
+          "reasons": ["picture-mask polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-plain-terms",
+          "reasons": ["picture-mask polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["picture-mask polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-contrast",
+          "reasons": ["picture-mask polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-contrast",
+          "reasons": ["picture-mask polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "npic-real-subject",
+          "reasons": ["picture-mask polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "npic-figure-first",
+          "reasons": ["picture-mask polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "npic-label",
+          "reasons": ["picture-mask polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "npic-contrast",
+          "reasons": ["picture-mask polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "npic-live-text",
+          "reasons": ["picture-mask polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "npic-clear-subject",
+          "reasons": ["picture-mask polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "npic-credit",
+          "reasons": ["picture-mask polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-identifies-target",
+          "reasons": ["picture-mask polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-plain-terms",
+          "reasons": ["picture-mask polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["picture-mask polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "npic-real-subject",
+          "reasons": ["picture-mask polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "npic-figure-first",
+          "reasons": ["picture-mask polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "npic-label",
+          "reasons": ["picture-mask polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "npic-contrast",
+          "reasons": ["picture-mask polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "npic-live-text",
+          "reasons": ["picture-mask polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "npic-clear-subject",
+          "reasons": ["picture-mask polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "npic-credit",
+          "reasons": ["picture-mask polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-identifies-target",
+          "reasons": ["picture-mask polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-plain-terms",
+          "reasons": ["picture-mask polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["picture-mask polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-contrast",
+          "reasons": ["picture-mask polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "npic-real-subject",
+          "reasons": ["picture-mask polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "npic-figure-first",
+          "reasons": ["picture-mask polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "npic-label",
+          "reasons": ["picture-mask polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "npic-contrast",
+          "reasons": ["picture-mask polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "npic-live-text",
+          "reasons": ["picture-mask polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "npic-clear-subject",
+          "reasons": ["picture-mask polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "npic-credit",
+          "reasons": ["picture-mask polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-identifies-target",
+          "reasons": ["picture-mask polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-plain-terms",
+          "reasons": ["picture-mask polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["picture-mask polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-contrast",
+          "reasons": ["picture-mask polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-plain-terms",
+          "reasons": ["picture-mask polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "npic-real-subject",
+          "reasons": ["picture-mask polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "npic-figure-first",
+          "reasons": ["picture-mask polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "npic-label",
+          "reasons": ["picture-mask polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "npic-contrast",
+          "reasons": ["picture-mask polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "npic-live-text",
+          "reasons": ["picture-mask polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "npic-clear-subject",
+          "reasons": ["picture-mask polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "npic-credit",
+          "reasons": ["picture-mask polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-identifies-target",
+          "reasons": ["picture-mask polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["picture-mask polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-contrast",
+          "reasons": ["picture-mask polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-identifies-target",
+          "reasons": ["picture-mask polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-contrast",
+          "reasons": ["picture-mask polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "npic-real-subject",
+          "reasons": ["picture-mask polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "npic-figure-first",
+          "reasons": ["picture-mask polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "npic-label",
+          "reasons": ["picture-mask polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "npic-contrast",
+          "reasons": ["picture-mask polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "npic-live-text",
+          "reasons": ["picture-mask polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "npic-clear-subject",
+          "reasons": ["picture-mask polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "npic-credit",
+          "reasons": ["picture-mask polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-plain-terms",
+          "reasons": ["picture-mask polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["picture-mask polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        }
+      ]
     }
   ]
 }

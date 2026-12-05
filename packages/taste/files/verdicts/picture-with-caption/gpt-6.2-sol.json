@@ -1,223 +1,223 @@
 {
   "block": "picture-with-caption",
-  "definition": "sha256:c0c2a8c617c4df21dc3024a7971ecd345a79f5882dd667db025c7a9ed42529e7",
+  "definition": "sha256:8e021fbe478ad20ddd126ec1740b29e3b0af3f16c9e1e0c98aa83c2a39c26371",
   "checklist": "sha256:352da12e4906f1630ce14d5c76b7431a999eb901058654981ef44eb6f0b89125",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
-  "date": "2026-12-04",
+  "date": "2026-12-05",
   "images": {
-    "clinical": "sha256:cf4b8da5598d7ba0004f29385382e387ba58f7e196984c7be4dfd279556a35f1",
-    "consulting": "sha256:41863befa04f928079473f8b3e37144d9a08b21117988debf366acd15adec4d6",
-    "editorial": "sha256:7b076a77ec207dd01b32c065c3e49bbf7e72020eaee4f1ab44977173975edb84",
-    "midnight": "sha256:92cc651adc38e19751a72667ee408a60612c61c716c0f8136d261fdab9f97cdd",
-    "neutral": "sha256:8be6d6b49da2315795f5e3bf13843efb4e5996d68b869099c49241cd11122143",
-    "technical": "sha256:281610d73bc7d2a6c7f5d91548444384a8cdbf144675f3697b4f996c680eb48a"
+    "clinical": "sha256:87db33d2836a200b80d890ea15dbe77637cc8573b63a136be80c8c562aef8daf",
+    "consulting": "sha256:8a2449d1d11428ffa1d9c3642c52b5b1a9f7e7bb7f292bea136c3ac9e5730781",
+    "editorial": "sha256:50e1ad10c42add900cc6a1dccf214b9776e168d9bf7e7a43fdcaa63951bff78d",
+    "midnight": "sha256:2f779fc3fcc21b471d1857b6f473be400366d0fcb66773b381ab586e75c903b2",
+    "neutral": "sha256:602d3abefc5e900525416a4ef1f29ed0f08391cdf96b46a6381e6fbc49f11a43",
+    "technical": "sha256:1363d0e1dfe01c6258ca14c5294dfb1363ddf5e3c91828933b90dba8e298b43c"
   },
   "answers": {
     "clinical": {
       "picture-caption-evidence": {
         "answer": "yes",
-        "evidence": "The hull carries CMA CGM lettering, and the ship is berthed under illuminated cargo cranes below a sunset-colored sky."
+        "evidence": "The small CMA CGM Tosca marking is visible on the hull, and the lit overhead cranes against the peach sky illustrate the loading scene at dusk."
       },
       "picture-caption-sentence": {
         "answer": "yes",
-        "evidence": "The first sentence names Tosca as the subject and uses loads as the verb, followed by the lighting, port and date."
+        "evidence": "The caption uses ‘loads’ to tell what the CMA CGM Tosca is doing and completes the sentence with the port and date before the photo credit."
       },
       "picture-caption-outside": {
         "answer": "yes",
-        "evidence": "The caption starts beneath the straight lower edge of the water, on a white strip aligned with the photo's left side."
+        "evidence": "The caption starts at the photo's left edge but below its bottom border. A light strip keeps the first line clear of the blue water."
       },
       "picture-caption-sharp": {
         "answer": "yes",
-        "evidence": "The center crane's lattice and the foreground water ripples retain fine detail at the displayed width, with clean edges around the booms."
+        "evidence": "Alongside the flaring floodlights, individual diagonal truss braces and the lit container divisions remain distinct at the displayed width."
       },
       "picture-caption-credit": {
         "answer": "yes",
-        "evidence": "The second caption line credits Alf van Beem, identifies Wikimedia Commons and supplies CC0."
+        "evidence": "The credit begins ‘Photo: Alf’ at the end of the first line and continues with ‘van Beem, Wikimedia Commons, CC0’ on the next."
       },
       "picture-caption-short": {
         "answer": "yes",
-        "evidence": "The caption wraps once after 29. January 2006 and the credit fit together on its second line."
+        "evidence": "The description and the start of the attribution fill line one. Only the rest of the credit appears on line two."
       },
       "picture-caption-no-text-image": {
         "answer": "yes",
-        "evidence": "The ship name is repeated in the separate heading and its date, port and attribution are written beneath the image. The hull paint is incidental."
+        "evidence": "The bold sans-serif header and blue-gray caption are typeset on the canvas outside the photograph, so the ship's painted markings are incidental."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The dark charcoal title and smaller blue-gray caption are both on white, with the date and credit in the same readable caption style."
+        "evidence": "The dark charcoal title has strong contrast with the flat near-white field above the photograph. The smaller blue-gray caption is also distinct on that field."
       }
     },
     "consulting": {
       "picture-caption-evidence": {
         "answer": "yes",
-        "evidence": "The side-on cargo ship sits below gantries, with floodlights shining off the water and stacked containers visible against the dusk sky."
+        "evidence": "The image puts the ship with CMA CGM painted across its broadside in front of the Rotterdam loading cranes described below, with an orange dusk horizon behind them."
       },
       "picture-caption-sentence": {
         "answer": "yes",
-        "evidence": "The caption states that the CMA CGM Tosca loads under floodlit cranes at dusk and completes that sentence with the Rotterdam location and January date."
+        "evidence": "The ship's name is the subject and ‘loads under floodlit cranes at dusk’ supplies its action, followed by a location and a date ending in a period."
       },
       "picture-caption-outside": {
         "answer": "yes",
-        "evidence": "There is a white gap after the bottom of the wide photo and before the first caption baseline. Both lines remain entirely on the slide background."
+        "evidence": "Both lines are positioned on white below the lower edge of the water photograph, with whitespace between the image and the first baseline."
       },
       "picture-caption-sharp": {
         "answer": "yes",
-        "evidence": "The individually visible lights along the deck and the thin diagonal rigging against the sky stay distinct in the wide rendering."
+        "evidence": "The profiles of the narrow cranes against the sky and the vertical edges of the stacked cargo remain defined in the wide crop."
       },
       "picture-caption-credit": {
         "answer": "yes",
-        "evidence": "After the date, the caption gives the photographer's name, Alf van Beem, followed by the Commons source and CC0 designation."
+        "evidence": "Immediately after the dated description, the smaller sans-serif copy names Alf van Beem and finishes with Wikimedia Commons and CC0."
       },
       "picture-caption-short": {
         "answer": "yes",
-        "evidence": "The first line contains the ship and loading scene through the day of the month. A single continuation line fits the remaining date and credit."
+        "evidence": "The wrap is after the first name ‘Alf.’ The short continuation ends with ‘CC0.’ and is the second and final line."
       },
       "picture-caption-no-text-image": {
         "answer": "yes",
-        "evidence": "The serif heading names the ship without requiring the viewer to decipher the small stern markings. The caption supplies the event, place, date and source in separate slide text."
+        "evidence": "The serif ship title and sans-serif narrative and attribution are on separate white areas above and below the picture. Neither the port nor the date has to be read from the image."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The navy serif heading is set well above the image on solid white, and the gray caption below uses the same white ground."
+        "evidence": "The large navy serif lettering is clean against the plain white background. The gray caption beneath the photo remains readable on the same white."
       }
     },
     "editorial": {
       "picture-caption-evidence": {
         "answer": "yes",
-        "evidence": "The orange horizon and reflected work lights illustrate the dusk setting, and the cargo vessel directly beneath the cranes is the depicted subject."
+        "evidence": "The crop shows the vessel loaded with containers directly below floodlit gantry cranes, with a warm sky and the lights reflected in the harbor as the title's ‘at dusk’ suggests."
       },
       "picture-caption-sentence": {
         "answer": "yes",
-        "evidence": "A complete first sentence says what the vessel is doing and ends with 29 January 2006. The separate credit follows its period."
+        "evidence": "The opening line is a complete sentence about the Tosca loading in the Port of Rotterdam. It ends after ‘29 January 2006.’ before the credit begins."
       },
       "picture-caption-outside": {
         "answer": "yes",
-        "evidence": "Both caption lines occupy the cream field below the rectangle. Their top line begins after the photograph's bottom waterline."
+        "evidence": "The deep blue water ends at a straight lower boundary. The description and credit both sit on the cream area beneath it."
       },
       "picture-caption-sharp": {
         "answer": "yes",
-        "evidence": "The seams between stacked containers and the fine truss members remain distinguishable, including in the brighter central area."
+        "evidence": "The darker crane lattice on the right and the fine water ripples below the orange reflection remain discernible at the scale of this crop."
       },
       "picture-caption-credit": {
         "answer": "yes",
-        "evidence": "The source text follows January 2006 on line two and includes photographer, repository and license."
+        "evidence": "The whole second line begins with ‘Photo:’ and names Alf van Beem, Wikimedia Commons and the CC0 designation."
       },
       "picture-caption-short": {
         "answer": "yes",
-        "evidence": "The text uses two lines on cream, with the first ending in 29 and the second ending at CC0."
+        "evidence": "One line fits the complete sentence through the date. A shorter line under it carries only the credit, for two total."
       },
       "picture-caption-no-text-image": {
         "answer": "yes",
-        "evidence": "The serif headline and the brown-gray caption outside the photo provide the identification and context. The photo contains only real-world lettering on the vessel."
+        "evidence": "The serif headline is on cream above the upper edge and the full narrative and credit are on cream below the lower edge. The dark ship lettering is part of the scene."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The dark serif headline uses a plain cream background, and the smaller brown-gray port and credit text stays clearly visible on that same background."
+        "evidence": "The almost-black serif header contrasts strongly with the warm ivory background, and the smaller brown-gray copy below the photo is distinct on ivory."
       }
     },
     "midnight": {
       "picture-caption-evidence": {
         "answer": "yes",
-        "evidence": "The scene shows the labeled cargo ship silhouetted between a pink evening sky and dark water, with bright cranes working above it."
+        "evidence": "The bright horizontal belts of crane lights illuminate the boxes aboard the dark Tosca hull, visibly linking both the loading action and dusk setting to the copy."
       },
       "picture-caption-sentence": {
         "answer": "yes",
-        "evidence": "Beneath the image the caption presents a subject, the action loads, and a complete account of where and when before starting the photo credit."
+        "evidence": "The first blue-gray line names the Tosca, says it ‘loads under floodlit cranes at dusk’ and specifies where and when within a single sentence."
       },
       "picture-caption-outside": {
         "answer": "yes",
-        "evidence": "The photograph stops at the bottom edge of the water. The caption sits in an uninterrupted navy margin below it."
+        "evidence": "The narrative and credit start on the dark navy slide background after a visible gap below the blue strip of water in the photo."
       },
       "picture-caption-sharp": {
         "answer": "yes",
-        "evidence": "The silhouette of the right-hand crane and the bright ripple pattern beneath the floodlights are still well defined in the large image."
+        "evidence": "The high-contrast bow outline and individual illuminated container faces remain distinct. The glow clusters around the lights themselves."
       },
       "picture-caption-credit": {
         "answer": "yes",
-        "evidence": "A Photo credit at the end of the pale caption names Alf van Beem and gives Wikimedia Commons and CC0."
+        "evidence": "The short second line on the navy background gives Alf van Beem as photographer and includes the Wikimedia Commons source and CC0."
       },
       "picture-caption-short": {
         "answer": "yes",
-        "evidence": "The navy space beneath the photo holds two caption baselines, one for the description through 29 and one for January 2006 and the source."
+        "evidence": "The caption has one long sentence on a single line and the photographer credit on the single shorter line beneath it."
       },
       "picture-caption-no-text-image": {
         "answer": "yes",
-        "evidence": "The white title and pale caption convey the Tosca name and the Rotterdam context in slide text, independent of the dim letters visible on the ship."
+        "evidence": "The white heading and slate-colored descriptive text are separate type on the dark slide surface. The organization letters on the hull repeat information already given in the title."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The bright headline and the blue-gray caption are both light on deep navy, including the smaller source text at the end."
+        "evidence": "The white header is bright against deep navy. The lighter blue-gray caption also retains a clear brightness difference from that same background."
       }
     },
     "neutral": {
       "picture-caption-evidence": {
         "answer": "yes",
-        "evidence": "The photo provides a broadside view of the CMA CGM ship, with rows of boxes under quay cranes and a bright loading area under the darkening sky."
+        "evidence": "The photo captures the named vessel broadside, with stacked freight and yellow overhead floodlights in view against a fading pink sky."
       },
       "picture-caption-sentence": {
         "answer": "yes",
-        "evidence": "The caption uses the complete clause The CMA CGM Tosca loads, then adds under what cranes, at which port and on what date."
+        "evidence": "The sentence pairs the named vessel with the verb ‘loads’ and gives the crane lighting, dusk timing, port and date as context for what is shown."
       },
       "picture-caption-outside": {
         "answer": "yes",
-        "evidence": "The gray caption begins below the photo's lower left corner with space between the top of the letters and the water."
+        "evidence": "The first caption glyph is placed on white below the rectangular crop. The bottom row of water remains free of text across the full image."
       },
       "picture-caption-sharp": {
         "answer": "yes",
-        "evidence": "The hull lettering and the rows of smaller pin lights along the vessel are individually distinguishable at the presented size."
+        "evidence": "The photo retains the segmentation of windows along the deck and fine changes in the texture of the blue foreground water at its displayed size."
       },
       "picture-caption-credit": {
         "answer": "yes",
-        "evidence": "The line beginning January 2006 ends with a named photographer, Wikimedia Commons and CC0."
+        "evidence": "After the dated description, the caption adds a distinct attribution line naming Alf van Beem and listing Wikimedia Commons and CC0."
       },
       "picture-caption-short": {
         "answer": "yes",
-        "evidence": "The large caption remains two lines, with the source sharing the second line after the date."
+        "evidence": "The first line ends at ‘2006.’ and a full photo credit fits on the second line without an additional wrap."
       },
       "picture-caption-no-text-image": {
         "answer": "yes",
-        "evidence": "The headline and caption supply the ship name, lighting, port and date with separate typography. The painted CMA CGM in the photo merely corroborates the name."
+        "evidence": "The large title identifies the vessel above the crop, while the date, port and credit appear as their own smaller text below it. The reader can get all of that without deciphering the hull."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The black sans-serif title is on white, and the entire two-line caption below the image is a dark slate gray against white."
+        "evidence": "The bold black headline reads clearly on the solid white region above the pink sky, and the smaller gray-blue caption is clear on white below the water."
       }
     },
     "technical": {
       "picture-caption-evidence": {
         "answer": "yes",
-        "evidence": "The container ship and its floodlit loading cranes dominate the crop. The remaining sky and light on the water show the dusk conditions described."
+        "evidence": "The wide crop places the CMA CGM lettering and the spotlit container stacks under the overhead booms, showing the ship in the dockside scene named in the caption."
       },
       "picture-caption-sentence": {
         "answer": "yes",
-        "evidence": "The sentence starts with the vessel's name, describes loading at dusk, and finishes on the next line with Rotterdam and the date."
+        "evidence": "The caption states what the Tosca is doing in a complete declarative sentence, with the date at its end and the photo credit following separately."
       },
       "picture-caption-outside": {
         "answer": "yes",
-        "evidence": "The pale-blue ground begins at the photograph's bottom edge and continues behind both caption lines."
+        "evidence": "The slightly taller photo ends above the caption. Its final band of water stays intact and both caption lines sit on the pale blue-gray space below."
       },
       "picture-caption-sharp": {
         "answer": "yes",
-        "evidence": "The diagonal crane stays and small waves below the hull show distinct fine edges across the crop."
+        "evidence": "The yellow crane cross-bracing and tightly spaced ripples behind the reflection are still distinct in the taller photo rectangle without obvious blockiness."
       },
       "picture-caption-credit": {
         "answer": "yes",
-        "evidence": "The caption continues after the Rotterdam date on its lower line with Alf van Beem, Wikimedia Commons and CC0."
+        "evidence": "The caption's last line is the photo credit, pairing Alf van Beem with Wikimedia Commons and a CC0 designation."
       },
       "picture-caption-short": {
         "answer": "yes",
-        "evidence": "The first caption line stops at Port of. The second starts with Rotterdam and runs through the credit, with no third line."
+        "evidence": "There are two left-aligned lines beneath the image. The first carries the full event and date, and the second stops after ‘CC0.’"
       },
       "picture-caption-no-text-image": {
         "answer": "yes",
-        "evidence": "Even the location that wraps onto the second line is written under the photo, together with its credit. Reading lettering in the ship image is unnecessary."
+        "evidence": "The tightly set heading is above the cranes and the smaller navy caption is below the water. The caption supplies the important identifying text independently of the photograph."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The navy title and both lines of darker blue-gray caption contrast clearly with the light blue-gray canvas around the photo."
+        "evidence": "Both the compact navy heading and the smaller slate caption contrast strongly with their immediate solid pale blue-gray background."
       }
     }
   },
@@ -1327,6 +1327,225 @@
           "header-contrast": {
             "answer": "yes",
             "evidence": "The compact dark navy heading and the smaller dark slate caption both read clearly on the pale blue-gray ground around the image."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:c0c2a8c617c4df21dc3024a7971ecd345a79f5882dd667db025c7a9ed42529e7",
+      "checklist": "sha256:352da12e4906f1630ce14d5c76b7431a999eb901058654981ef44eb6f0b89125",
+      "images": {
+        "clinical": "sha256:cf4b8da5598d7ba0004f29385382e387ba58f7e196984c7be4dfd279556a35f1",
+        "consulting": "sha256:41863befa04f928079473f8b3e37144d9a08b21117988debf366acd15adec4d6",
+        "editorial": "sha256:7b076a77ec207dd01b32c065c3e49bbf7e72020eaee4f1ab44977173975edb84",
+        "midnight": "sha256:92cc651adc38e19751a72667ee408a60612c61c716c0f8136d261fdab9f97cdd",
+        "neutral": "sha256:8be6d6b49da2315795f5e3bf13843efb4e5996d68b869099c49241cd11122143",
+        "technical": "sha256:281610d73bc7d2a6c7f5d91548444384a8cdbf144675f3697b4f996c680eb48a"
+      },
+      "date": "2026-12-04",
+      "answers": {
+        "clinical": {
+          "picture-caption-evidence": {
+            "answer": "yes",
+            "evidence": "The hull carries CMA CGM lettering, and the ship is berthed under illuminated cargo cranes below a sunset-colored sky."
+          },
+          "picture-caption-sentence": {
+            "answer": "yes",
+            "evidence": "The first sentence names Tosca as the subject and uses loads as the verb, followed by the lighting, port and date."
+          },
+          "picture-caption-outside": {
+            "answer": "yes",
+            "evidence": "The caption starts beneath the straight lower edge of the water, on a white strip aligned with the photo's left side."
+          },
+          "picture-caption-sharp": {
+            "answer": "yes",
+            "evidence": "The center crane's lattice and the foreground water ripples retain fine detail at the displayed width, with clean edges around the booms."
+          },
+          "picture-caption-credit": {
+            "answer": "yes",
+            "evidence": "The second caption line credits Alf van Beem, identifies Wikimedia Commons and supplies CC0."
+          },
+          "picture-caption-short": {
+            "answer": "yes",
+            "evidence": "The caption wraps once after 29. January 2006 and the credit fit together on its second line."
+          },
+          "picture-caption-no-text-image": {
+            "answer": "yes",
+            "evidence": "The ship name is repeated in the separate heading and its date, port and attribution are written beneath the image. The hull paint is incidental."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The dark charcoal title and smaller blue-gray caption are both on white, with the date and credit in the same readable caption style."
+          }
+        },
+        "consulting": {
+          "picture-caption-evidence": {
+            "answer": "yes",
+            "evidence": "The side-on cargo ship sits below gantries, with floodlights shining off the water and stacked containers visible against the dusk sky."
+          },
+          "picture-caption-sentence": {
+            "answer": "yes",
+            "evidence": "The caption states that the CMA CGM Tosca loads under floodlit cranes at dusk and completes that sentence with the Rotterdam location and January date."
+          },
+          "picture-caption-outside": {
+            "answer": "yes",
+            "evidence": "There is a white gap after the bottom of the wide photo and before the first caption baseline. Both lines remain entirely on the slide background."
+          },
+          "picture-caption-sharp": {
+            "answer": "yes",
+            "evidence": "The individually visible lights along the deck and the thin diagonal rigging against the sky stay distinct in the wide rendering."
+          },
+          "picture-caption-credit": {
+            "answer": "yes",
+            "evidence": "After the date, the caption gives the photographer's name, Alf van Beem, followed by the Commons source and CC0 designation."
+          },
+          "picture-caption-short": {
+            "answer": "yes",
+            "evidence": "The first line contains the ship and loading scene through the day of the month. A single continuation line fits the remaining date and credit."
+          },
+          "picture-caption-no-text-image": {
+            "answer": "yes",
+            "evidence": "The serif heading names the ship without requiring the viewer to decipher the small stern markings. The caption supplies the event, place, date and source in separate slide text."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The navy serif heading is set well above the image on solid white, and the gray caption below uses the same white ground."
+          }
+        },
+        "editorial": {
+          "picture-caption-evidence": {
+            "answer": "yes",
+            "evidence": "The orange horizon and reflected work lights illustrate the dusk setting, and the cargo vessel directly beneath the cranes is the depicted subject."
+          },
+          "picture-caption-sentence": {
+            "answer": "yes",
+            "evidence": "A complete first sentence says what the vessel is doing and ends with 29 January 2006. The separate credit follows its period."
+          },
+          "picture-caption-outside": {
+            "answer": "yes",
+            "evidence": "Both caption lines occupy the cream field below the rectangle. Their top line begins after the photograph's bottom waterline."
+          },
+          "picture-caption-sharp": {
+            "answer": "yes",
+            "evidence": "The seams between stacked containers and the fine truss members remain distinguishable, including in the brighter central area."
+          },
+          "picture-caption-credit": {
+            "answer": "yes",
+            "evidence": "The source text follows January 2006 on line two and includes photographer, repository and license."
+          },
+          "picture-caption-short": {
+            "answer": "yes",
+            "evidence": "The text uses two lines on cream, with the first ending in 29 and the second ending at CC0."
+          },
+          "picture-caption-no-text-image": {
+            "answer": "yes",
+            "evidence": "The serif headline and the brown-gray caption outside the photo provide the identification and context. The photo contains only real-world lettering on the vessel."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The dark serif headline uses a plain cream background, and the smaller brown-gray port and credit text stays clearly visible on that same background."
+          }
+        },
+        "midnight": {
+          "picture-caption-evidence": {
+            "answer": "yes",
+            "evidence": "The scene shows the labeled cargo ship silhouetted between a pink evening sky and dark water, with bright cranes working above it."
+          },
+          "picture-caption-sentence": {
+            "answer": "yes",
+            "evidence": "Beneath the image the caption presents a subject, the action loads, and a complete account of where and when before starting the photo credit."
+          },
+          "picture-caption-outside": {
+            "answer": "yes",
+            "evidence": "The photograph stops at the bottom edge of the water. The caption sits in an uninterrupted navy margin below it."
+          },
+          "picture-caption-sharp": {
+            "answer": "yes",
+            "evidence": "The silhouette of the right-hand crane and the bright ripple pattern beneath the floodlights are still well defined in the large image."
+          },
+          "picture-caption-credit": {
+            "answer": "yes",
+            "evidence": "A Photo credit at the end of the pale caption names Alf van Beem and gives Wikimedia Commons and CC0."
+          },
+          "picture-caption-short": {
+            "answer": "yes",
+            "evidence": "The navy space beneath the photo holds two caption baselines, one for the description through 29 and one for January 2006 and the source."
+          },
+          "picture-caption-no-text-image": {
+            "answer": "yes",
+            "evidence": "The white title and pale caption convey the Tosca name and the Rotterdam context in slide text, independent of the dim letters visible on the ship."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The bright headline and the blue-gray caption are both light on deep navy, including the smaller source text at the end."
+          }
+        },
+        "neutral": {
+          "picture-caption-evidence": {
+            "answer": "yes",
+            "evidence": "The photo provides a broadside view of the CMA CGM ship, with rows of boxes under quay cranes and a bright loading area under the darkening sky."
+          },
+          "picture-caption-sentence": {
+            "answer": "yes",
+            "evidence": "The caption uses the complete clause The CMA CGM Tosca loads, then adds under what cranes, at which port and on what date."
+          },
+          "picture-caption-outside": {
+            "answer": "yes",
+            "evidence": "The gray caption begins below the photo's lower left corner with space between the top of the letters and the water."
+          },
+          "picture-caption-sharp": {
+            "answer": "yes",
+            "evidence": "The hull lettering and the rows of smaller pin lights along the vessel are individually distinguishable at the presented size."
+          },
+          "picture-caption-credit": {
+            "answer": "yes",
+            "evidence": "The line beginning January 2006 ends with a named photographer, Wikimedia Commons and CC0."
+          },
+          "picture-caption-short": {
+            "answer": "yes",
+            "evidence": "The large caption remains two lines, with the source sharing the second line after the date."
+          },
+          "picture-caption-no-text-image": {
+            "answer": "yes",
+            "evidence": "The headline and caption supply the ship name, lighting, port and date with separate typography. The painted CMA CGM in the photo merely corroborates the name."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The black sans-serif title is on white, and the entire two-line caption below the image is a dark slate gray against white."
+          }
+        },
+        "technical": {
+          "picture-caption-evidence": {
+            "answer": "yes",
+            "evidence": "The container ship and its floodlit loading cranes dominate the crop. The remaining sky and light on the water show the dusk conditions described."
+          },
+          "picture-caption-sentence": {
+            "answer": "yes",
+            "evidence": "The sentence starts with the vessel's name, describes loading at dusk, and finishes on the next line with Rotterdam and the date."
+          },
+          "picture-caption-outside": {
+            "answer": "yes",
+            "evidence": "The pale-blue ground begins at the photograph's bottom edge and continues behind both caption lines."
+          },
+          "picture-caption-sharp": {
+            "answer": "yes",
+            "evidence": "The diagonal crane stays and small waves below the hull show distinct fine edges across the crop."
+          },
+          "picture-caption-credit": {
+            "answer": "yes",
+            "evidence": "The caption continues after the Rotterdam date on its lower line with Alf van Beem, Wikimedia Commons and CC0."
+          },
+          "picture-caption-short": {
+            "answer": "yes",
+            "evidence": "The first caption line stops at Port of. The second starts with Rotterdam and runs through the credit, with no third line."
+          },
+          "picture-caption-no-text-image": {
+            "answer": "yes",
+            "evidence": "Even the location that wraps onto the second line is written under the photo, together with its credit. Reading lettering in the ship image is unnecessary."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The navy title and both lines of darker blue-gray caption contrast clearly with the light blue-gray canvas around the photo."
           }
         }
       }
