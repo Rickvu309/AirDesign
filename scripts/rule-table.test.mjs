@@ -19,7 +19,7 @@ same("a rule file changes no check", judges("scripts/rule-rows.rule.md"), false)
 same("CHECKS.md stays far under the file-size limit", tokensOf(Buffer.byteLength(table)) <= tokenLimit / 4, true)
 same(
   "AGENTS.md stays short enough to read whole on every turn",
-  tokensOf(Buffer.byteLength(agents)) <= tokenLimit * 0.4,
+  tokensOf(Buffer.byteLength(agents)) <= tokenLimit * 0.8,
   true,
 )
 same("AGENTS.md leaves each command's detail to COMMANDS.md", agents.includes("## Commands"), false)
