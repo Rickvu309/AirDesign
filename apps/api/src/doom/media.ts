@@ -15,11 +15,15 @@ with live as (
   select id from deck.doom where id = $1 and ${editorSql("id", "$2")} for share
 ), held as (
   select coalesce(sum(bytes), 0) as total from deck.media where deck = $1
+), inserted as (
+  insert into deck.media (key, deck, sha256, bytes)
+  select $3::text, live.id, $4::text, $5::integer from live, held where held.total + $5::integer < $6::bigint
+  on conflict (deck, sha256) do nothing
+  returning key, bytes
+), unqueued as (
+  delete from deck.original_delete where key in (select key from inserted)
 )
-insert into deck.media (key, deck, sha256, bytes)
-select $3::text, live.id, $4::text, $5::integer from live, held where held.total + $5::integer < $6::bigint
-on conflict (deck, sha256) do nothing
-returning key, bytes`
+select key, bytes from inserted`
 
 const heldSql = "select key, bytes from deck.media where deck = $1 and sha256 = $2"
 
