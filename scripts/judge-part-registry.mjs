@@ -6,7 +6,6 @@ import {
   bigNumberSpecimens,
   flowArrowSpecimens,
   lineSpecimens,
-  milestoneSpecimens,
   pointSpecimens,
   ruleSpecimens,
   statusMarkSpecimens,
@@ -31,6 +30,7 @@ import { kickerSpecimens } from "./judge-kicker-specimens.mjs"
 import { heatCellSpecimens } from "./judge-heat-cell-specimens.mjs"
 import { cellSpecimens } from "./judge-cell-specimens.mjs"
 import { mapPinSpecimens } from "./judge-map-pin-specimens.mjs"
+import { milestoneSpecimens } from "./judge-milestone-specimens.mjs"
 import { regionSpecimens } from "./judge-region-specimens.mjs"
 import { setSpecimens } from "./judge-set-specimens.mjs"
 import { operatorSpecimens } from "./judge-operator-specimens.mjs"
