@@ -188,6 +188,7 @@ export function memoryDoomRemote(start: doom.Edit): DoomRemote {
           signal?.addEventListener("abort", () => resolve(), { once: true })
         })
       }
+      signal?.throwIfAborted()
       return caught(id.deck, stored, body.rev)
     },
   }
