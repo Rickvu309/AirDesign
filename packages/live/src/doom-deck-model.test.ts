@@ -2,10 +2,13 @@ import { orderKeyBetween } from "@airdesign/doom"
 import * as doom from "@airdesign/doom"
 import fc from "fast-check"
 import { describe, expect, it } from "vitest"
+import { installIndexedDb } from "./browser-fixtures.js"
+import { deleteDatabase } from "./device.js"
 import { createDoomDeck, openDoomDeck, type DoomDeck } from "./doom-deck.js"
 import { settled, shown, sameFold, type Queued } from "./doom-queue.js"
 import { memoryDoomRemote, type DoomRemote } from "./doom-remote.js"
-import { memoryStorage } from "./doom-storage.js"
+import { deviceStorage, memoryStorage } from "./doom-storage.js"
+import { slowStore } from "./testing/browser-shelf.js"
 
 const id = doom.nodeId
 const [deckNode, row, slide] = [id("s:1"), id("s:2"), id("s:3")] as const
@@ -161,6 +164,120 @@ describe("a deck's queue under any run of edits, landings, refusals and reopens"
         expect(mine.pending()).toEqual([])
       }),
       { numRuns: 25 },
+    )
+  }, 30_000)
+})
+
+type Closing =
+  | { readonly kind: "push"; readonly shape: number; readonly value: string }
+  | { readonly kind: "hold" }
+  | { readonly kind: "release" }
+  | { readonly kind: "mode"; readonly mode: Mode }
+  | { readonly kind: "close" }
+
+const closing: fc.Arbitrary<Closing> = fc.oneof(
+  {
+    arbitrary: fc.record({ kind: fc.constant("push" as const), shape: fc.nat(2), value: fc.constantFrom("a", "b") }),
+    weight: 5,
+  },
+  { arbitrary: fc.constant({ kind: "hold" } as const), weight: 2 },
+  { arbitrary: fc.constant({ kind: "release" } as const), weight: 1 },
+  {
+    arbitrary: fc.record({
+      kind: fc.constant("mode" as const),
+      mode: fc.constantFrom<Mode>("online", "offline", "one"),
+    }),
+    weight: 1,
+  },
+  { arbitrary: fc.constant({ kind: "close" } as const), weight: 2 },
+)
+
+async function sameTask() {
+  for (let round = 0; round < 50; round += 1) await Promise.resolve()
+}
+
+const never = () => new Promise<never>(() => undefined)
+
+function gone(open: () => boolean, remote: DoomRemote): DoomRemote {
+  const quietAfterClose = Object.entries(remote).map(([key, call]) => [
+    key,
+    (...args: unknown[]) => (open() ? (call as (...args: unknown[]) => unknown)(...args) : never()),
+  ])
+  return Object.fromEntries(quietAfterClose) as DoomRemote
+}
+
+describe("a deck's device journal under any run of edits, slow journal writes and page closes", () => {
+  it("holds every edit pushed before the page closed, unless the server has it, after the deck reopens", async () => {
+    await fc.assert(
+      fc.asyncProperty(fc.array(closing, { minLength: 1, maxLength: 12 }), async (steps) => {
+        const slow = slowStore()
+        installIndexedDb(slow)
+        decks += 1
+        const name = `closing${String(decks)}`
+        const shared = memoryDoomRemote(start)
+        let page = 0
+        const pageOf = (mode: Mode) => {
+          const at = (page += 1)
+          let now = mode
+          const open = () => at === page
+          const remote = gone(open, {
+            ...shared,
+            edit: async (body) => {
+              if (now === "offline") throw new TypeError("offline")
+              if (now === "one") now = "offline"
+              return shared.edit(body)
+            },
+          })
+          const pause = () => (open() ? Promise.resolve() : never())
+          return {
+            remote,
+            set: (next: Mode) => (now = next),
+            options: { client: `page${String(at)}`, storage: deviceStorage(name), pause, once: onces(at) },
+          }
+        }
+        const onces = (at: number) => {
+          let next = 0
+          return () => `page${String(at)}-${String((next += 1))}`
+        }
+        let current = pageOf("online")
+        const made = await createDoomDeck(current.remote, name, current.options)
+        if (!made.ok) throw new Error("create")
+        let mine: DoomDeck = made.deck
+        let mode: Mode = "online"
+        const pushed = new Set<string>()
+        try {
+          for (const each of steps) {
+            if (each.kind === "push") {
+              const result = mine.push([{ node: shapes[each.shape]!, prop: "text", value: words(each.value) }])
+              if (result.ok && "once" in result) pushed.add(result.once)
+              await sameTask()
+            } else if (each.kind === "hold") slow.hold()
+            else if (each.kind === "release") {
+              slow.release()
+              await quiet()
+            } else if (each.kind === "mode") {
+              mode = each.mode
+              current.set(mode)
+            } else {
+              await sameTask()
+              slow.drop()
+              current = pageOf(mode)
+              const again = await openDoomDeck(current.remote, name, current.options)
+              if (!again.ok) throw new Error("reopen")
+              mine = again.deck
+              const truth = await shared.open({ deck: name })
+              if (!truth.ok) throw new Error("server")
+              const kept = new Set(mine.pending().map((edit) => edit.once))
+              for (const once of pushed) expect(truth.fold.onces.has(once) || kept.has(once)).toBe(true)
+            }
+          }
+        } finally {
+          slow.drop()
+          page += 1
+          await deleteDatabase()
+        }
+      }),
+      { numRuns: 40 },
     )
   }, 30_000)
 })

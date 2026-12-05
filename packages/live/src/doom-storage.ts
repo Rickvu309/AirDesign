@@ -26,12 +26,13 @@ export function keepDoom(storage: DoomStorage, keep: (kept: boolean) => void) {
   let gone = false
   return {
     save(changed: Parameters<DoomStorage["write"]>[0]) {
-      saving = saving
-        .then(() => (gone ? undefined : storage.write(changed)))
-        .then(
-          () => keep(true),
-          () => keep(false),
-        )
+      const wrote = gone
+        ? Promise.resolve(true)
+        : storage.write(changed).then(
+            () => true,
+            () => false,
+          )
+      saving = saving.then(() => wrote).then(keep)
       return saving
     },
     async leave() {
@@ -81,10 +82,59 @@ export function deviceStorage(deck: string): DoomStorage {
   const rows = new Map<string, { readonly key: string; readonly queued: Queued }>()
   let latest = 0
   let written: Written | undefined
+  let opening: Promise<unknown> = Promise.resolve()
+  let folded: Promise<unknown> = Promise.resolve()
+  let unsure = false
 
   const keyFor = (once: string): string => {
     latest = Math.max(Date.now(), latest + 1)
     return `${prefix}${latest.toString(36).padStart(stampLength, "0")}\u0004${once}`
+  }
+
+  async function begin({ fold, queue, role }: Parameters<DoomStorage["write"]>[0]): Promise<() => Promise<void>> {
+    const puts: { readonly key: string; readonly value: unknown }[] = []
+    const drops: string[] = []
+    const whole = unsure && queue !== undefined
+    if (queue !== undefined) {
+      const kept = new Set(queue.map((each) => each.edit.once))
+      if (whole) rows.clear()
+      for (const [once, { key }] of rows)
+        if (!kept.has(once)) {
+          drops.push(key)
+          rows.delete(once)
+        }
+      for (const queued of queue) {
+        const row = rows.get(queued.edit.once)
+        if (row?.queued === queued) continue
+        const key = row?.key ?? keyFor(queued.edit.once)
+        rows.set(queued.edit.once, { key, queued })
+        puts.push({ key, value: queued })
+      }
+    }
+    if (role !== undefined) puts.push({ key: doomRoleKey(deck), value: role })
+    if (fold === undefined && puts.length === 0 && drops.length === 0 && !whole) return () => Promise.resolve()
+    if (whole) unsure = false
+    const account = signedIn()
+    const writing = await transaction("readwrite").catch((error: unknown) => {
+      unsure = true
+      throw error
+    })
+    const store = writing.objectStore(storeName)
+    if (whole) store.delete(IDBKeyRange.bound(scoped(account, prefix), scoped(account, `${prefix}\uffff`)))
+    for (const key of drops) store.delete(scoped(account, key))
+    for (const { key, value } of puts) store.put(value, scoped(account, key))
+    const kept = fold === undefined ? undefined : writeFoldRows(store, account, deck, written, fold)
+    if (kept === undefined) writing.commit()
+    return () =>
+      finished(writing, () => undefined).then(
+        () => {
+          if (kept !== undefined) written = kept()
+        },
+        (error: unknown) => {
+          unsure = true
+          throw error
+        },
+      )
   }
 
   return {
@@ -114,41 +164,17 @@ export function deviceStorage(deck: string): DoomStorage {
         ...(keptRoles.includes(role) ? { role: role as KeptRole } : {}),
       }
     },
-    async write({ fold, queue, role }) {
-      const puts: { readonly key: string; readonly value: unknown }[] = []
-      const drops: string[] = []
-      const next = new Map(rows)
-      if (queue !== undefined) {
-        const kept = new Set(queue.map((each) => each.edit.once))
-        for (const [once, { key }] of rows)
-          if (!kept.has(once)) {
-            drops.push(key)
-            next.delete(once)
-          }
-        for (const queued of queue) {
-          const row = rows.get(queued.edit.once)
-          if (row?.queued === queued) continue
-          const key = row?.key ?? keyFor(queued.edit.once)
-          next.set(queued.edit.once, { key, queued })
-          puts.push({ key, value: queued })
-        }
-      }
-      if (role !== undefined) puts.push({ key: doomRoleKey(deck), value: role })
-      if (fold === undefined && puts.length === 0 && drops.length === 0) return
-      const account = signedIn()
-      const writing = await transaction("readwrite")
-      const store = writing.objectStore(storeName)
-      for (const key of drops) store.delete(scoped(account, key))
-      for (const { key, value } of puts) store.put(value, scoped(account, key))
-      const kept = fold === undefined ? undefined : writeFoldRows(store, account, deck, written, fold)
-      if (kept === undefined) writing.commit()
-      await finished(writing, () => undefined)
-      if (kept !== undefined) written = kept()
-      rows.clear()
-      for (const [once, row] of next) rows.set(once, row)
+    write(changed) {
+      const before = changed.fold === undefined ? undefined : folded
+      const started = opening.then(() => before).then(() => begin(changed))
+      opening = started.catch(() => undefined)
+      const done = started.then((finish) => finish())
+      if (changed.fold !== undefined) folded = done.catch(() => undefined)
+      return done
     },
     async drop() {
       rows.clear()
+      unsure = false
       written = undefined
       await dropDeck(deck)
     },
