@@ -109,33 +109,3 @@ fc.assert(
     index: 1,
   }),
 )
-
-const entryOf = new Map(graph.packages.map(({ name, dir }) => [name, asFile(`${dir}/src/index`)]))
-const shipped = graph.packages.flatMap(({ name, dir }) => {
-  const { files: ships = [] } = JSON.parse(fs.readFileSync(path.join(root, dir, "package.json"), "utf8"))
-  return [...files]
-    .filter((file) => !code.test(file) && file.startsWith(`${dir}/`))
-    .filter((file) =>
-      ships.some((entry) => entry !== "dist" && path.posix.matchesGlob(file.slice(dir.length + 1), `${entry}{,/**}`)),
-    )
-    .map((file) => ({ file, entry: entryOf.get(name) }))
-    .filter(({ entry }) => entry !== undefined)
-})
-
-fc.assert(
-  fc.property(fc.constantFrom(...shipped), ({ file, entry }) => {
-    const { unitTests } = changeMap([file], graph)
-    const reaching = testsReaching(entry)
-    const selected = new Set(unitTestsIn(unitTests, reaching))
-    const missed = reaching.filter((test) => !selected.has(test))
-    if (missed.length > 0)
-      throw new Error(`a change to ${file}, which its package reads as it runs, misses ${missed.join(", ")}`)
-  }),
-  propertyParameters({
-    env: process.env,
-    parameters: { numRuns: 100 },
-    file: fileURLToPath(import.meta.url),
-    test: "selects every unit test that imports the package a changed shipped file belongs to",
-    index: 2,
-  }),
-)

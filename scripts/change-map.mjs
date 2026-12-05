@@ -8,7 +8,6 @@ import { readSpecSeconds, weightedShares } from "./spec-seconds.mjs"
 import { replays } from "./spec-replays.mjs"
 import { readUnitSeconds, unitTestFiles, unitTestsIn } from "./unit-test-files.mjs"
 import { worktreeFiles } from "./git-files.mjs"
-import { ownerOf, readPackages, shipped } from "./workspace-packages.mjs"
 
 export const ciParts = ["source", "scripts", "design", "browser", "journeys", "pdf", "model-check"]
 
@@ -19,7 +18,7 @@ const runsEverything = [
   /^\.npmrc$/,
   /^tsconfig(\.base)?\.json$/,
   /^\.github\//,
-  /^scripts\/(check|check-steps|change-map|browser-change-map|spec-seconds|workspace-packages)\.mjs$/,
+  /^scripts\/(check|check-steps|change-map|browser-change-map|spec-seconds)\.mjs$/,
 ]
 
 const pdfSpecs = [
@@ -68,6 +67,9 @@ const partsOfFile = (file) => {
 
 const partsOfPackage = (pkg) =>
   pkg.dir.startsWith("tooling/boundary-fixtures/") ? ["scripts"] : [unitNode(pkg.dir), ...(servedBy[pkg.name] ?? [])]
+
+const ownerOf = (file, packages) =>
+  packages.filter((pkg) => file.startsWith(`${pkg.dir}/`)).sort((a, b) => b.dir.length - a.dir.length)[0]
 
 const nodeOf = (file, packages) => {
   const owner = ownerOf(file, packages)
@@ -156,7 +158,7 @@ export const changeMap = (changed, graph, { full = false } = {}) => {
       turnOn("pdf", file)
     if (readByChecks.some((pattern) => pattern.test(file))) {
       turnOn("scripts", file)
-      if (!shipped(file, graph.packages)) continue
+      continue
     }
     if (sourceOnly.some((pattern) => pattern.test(file))) continue
     if (file.startsWith("specs/")) {
@@ -245,6 +247,31 @@ const withReplays = (covers, root) => {
   for (const { name, by } of replays(root)) if (covers[name]) covers[name].replays = by
   return covers
 }
+
+const workspaceDirs = (root, files) => {
+  const patterns = []
+  let inPackages = false
+  for (const line of fs.readFileSync(path.join(root, "pnpm-workspace.yaml"), "utf8").split("\n")) {
+    if (/^\S/.test(line)) inPackages = line.startsWith("packages:")
+    const entry = inPackages && line.match(/^\s+-\s+["']?([^"'\s]+)/)
+    if (entry) patterns.push(entry[1])
+  }
+  return files
+    .filter((file) => file.endsWith("/package.json"))
+    .map((file) => path.posix.dirname(file))
+    .filter((dir) => patterns.some((pattern) => path.posix.matchesGlob(dir, pattern)))
+}
+
+const readPackages = (root, files) =>
+  workspaceDirs(root, files).map((dir) => {
+    const manifest = JSON.parse(fs.readFileSync(path.join(root, dir, "package.json"), "utf8"))
+    const deps = { ...manifest.dependencies, ...manifest.devDependencies, ...manifest.peerDependencies }
+    return {
+      name: manifest.name,
+      dir,
+      deps: Object.keys(deps).filter((dep) => String(deps[dep]).startsWith("workspace:")),
+    }
+  })
 
 const rootConfig = /^[^/]+\.(ts|mts|mjs)$/
 const quotedPath = /["'`]((?:\.{1,2}\/)*[\w@.-]+(?:\/[\w@.-]+)*\/?)["'`]/g
