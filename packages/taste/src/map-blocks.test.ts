@@ -32,6 +32,24 @@ describe("value map", () => {
     expect(layers.find(({ chars }) => chars === "No data")).toBeDefined()
   })
 
+  it("identifies the one highest reading in the regular map key", () => {
+    const layers = layersOf("value-map", theme, format)
+    expect(layers.find(({ name }) => name === "Highest value")?.chars).toBe("Highest · 36.4%\nSouth East (England)")
+    const tied = block(
+      "value-map",
+      {
+        rates: [
+          ["TLC", 12],
+          ["TLD", 14],
+          ["TLE", 14],
+        ],
+      },
+      deck,
+    )
+    const key = tied.children?.flatMap(({ children }) => children ?? []).find(({ name }) => name === "Value key")
+    expect(key?.children?.some(({ name }) => name === "Highest value")).toBe(false)
+  })
+
   it("uses six diverging swatches and colours the midpoint differently from missing regions", () => {
     const map = block(
       "value-map",

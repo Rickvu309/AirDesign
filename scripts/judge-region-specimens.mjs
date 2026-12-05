@@ -1,0 +1,43 @@
+const sizes = [84, 132, 192]
+const cases = [
+  { name: "Central region", fill: "sequential 3", edge: "map" },
+  { name: "Central region", fill: "sequential 3", edge: "map", emphasis: "emphasised" },
+  { name: "Context region", fill: "land", edge: "map", emphasis: "muted" },
+  { name: "Central distribution and fulfilment area", fill: "sequential 3", hard: "Long text" },
+  { name: "", fill: "missing", edge: "map", hard: "Empty text" },
+  { name: "36.4%", fill: "sequential 5", hard: "Number text" },
+]
+
+const box = (w, h) => ({ x: 0, y: 0, w, h, rotation: 0, flipH: false, flipV: false })
+const padding = { t: 0, r: 0, b: 0, l: 0 }
+
+export function regionSpecimens(kit) {
+  return cases.flatMap(({ hard, ...props }) =>
+    sizes.map((width, column) => {
+      const mark = kit.part("region", props, { box: box(width, Math.round(width * 0.48)) })
+      const label = kit.part("label", {
+        name: "Region label",
+        text: props.emphasis === "emphasised" ? `**${props.name}**` : props.name,
+        emphasis: props.emphasis === "muted" ? "muted" : "default",
+        size: "caption",
+        align: "center",
+        fit: "hug",
+      })
+      return {
+        hard,
+        props,
+        column,
+        empty: props.name === "",
+        node: {
+          type: "frame",
+          name: "Region specimen",
+          props: {
+            sizing: { w: "hug", h: "hug" },
+            layout: { mode: "column", align: "top-center", gap: 6, padding },
+          },
+          children: props.name === "" ? [mark] : [mark, label],
+        },
+      }
+    }),
+  )
+}

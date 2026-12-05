@@ -1,6 +1,6 @@
 import { BlockPropertyError, choice, filled, reference, rows, text, counts } from "../block-props.js"
 import { fixedFacts } from "../fixed-facts.js"
-import { type LayoutFrame, columnFrame } from "../block-tree.js"
+import { type LayoutFrame, columnFrame, originBox } from "../block-tree.js"
 import { rampFill } from "../ramps.js"
 import { digitsOf, shown, subtitleMeaning, suffixMeaning, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
@@ -18,13 +18,14 @@ function bandsOf(values: readonly number[], midpoint: number | null, suffix: str
     low === high ? printed(low) : `${shown(low, digits, "")} to ${printed(high)}`
 
   if (ramp === "sequential") {
-    return { ramp, labels: ranges.map(interval), fillOf: (value: number) => rampFill(ramp, stepOf(value)) }
+    return { ramp, printed, labels: ranges.map(interval), fillOf: (value: number) => rampFill(ramp, stepOf(value)) }
   }
 
   const [low, high] = ranges[0]!
   const cut = Number(((low + high) / 2).toFixed(digits))
   return {
     ramp,
+    printed,
     labels: [
       interval([low, cut]),
       `Above ${shown(cut, digits, "")} to ${printed(high)}`,
@@ -101,7 +102,10 @@ export const valueMap = defineBlock({
     if (extent.w < kit.number("{sizing.valueMap.map.minimum.w}"))
       throw new BlockPropertyError("rates", "Choose a wider geography or use a bar chart so the areas remain clear.")
     const byCode = new Map(rates)
-    const { ramp, labels, fillOf } = bandsOf(values, pivot, suffix)
+    const { ramp, labels, fillOf, printed } = bandsOf(values, pivot, suffix)
+    const high = Math.max(...values)
+    const peaks = regions.filter(({ code }) => byCode.get(code) === high)
+    const peak = form === "regular" && ramp === "sequential" && peaks.length === 1 ? peaks[0] : undefined
     const map = mapPlot(
       extent,
       regions.map((region) => {
@@ -121,6 +125,15 @@ export const valueMap = defineBlock({
         ranges: labels,
         coverage: values.length < regions.length ? "missing" : "complete",
       }),
+      ...(peak === undefined
+        ? []
+        : [
+            kit.part(
+              "label",
+              { name: "Highest value", text: `**Highest · ${printed(high)}**\n${peak.name}`, size: "caption" },
+              { box: originBox("{sizing.scale.w}", 0), sizing: { w: "fixed", h: "hug" } },
+            ),
+          ]),
     ])
     return mapFrame("Value map", { title, subtitle }, map, key, geography, source, kit)
   },

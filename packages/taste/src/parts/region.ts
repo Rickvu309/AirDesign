@@ -42,25 +42,25 @@ export const region = definePart({
       missing: "{part.region.missing}",
     },
   },
-  build: ({ name, outline, fill, edge, emphasis }, settings) => ({
-    type: "shape",
-    name,
-    props: {
-      geometry: { kind: "path", d: outline },
-      box: originBox(settings.width, settings.height),
-      sizing: { w: "fixed", h: "fixed" },
-      fills: [{ kind: "solid", color: settings.fills[fill] }],
-      strokes: [
-        {
-          kind: "solid",
-          color: emphasis === "emphasised" || edge === "map" ? settings.focus : settings.border,
+  build: ({ name, outline, fill, edge, emphasis }, settings, _content, _kit, owner) => {
+    const colouredMap = owner === "value-map" && edge === "map" && fill !== "land" && fill !== "missing"
+    const focused = emphasis === "emphasised"
+    const outlineColor = focused || (edge === "map" && emphasis !== "muted") ? settings.focus : settings.border
+    return {
+      type: "shape",
+      name,
+      props: {
+        geometry: { kind: "path", d: outline },
+        box: originBox(settings.width, settings.height),
+        sizing: { w: "fixed", h: "fixed" },
+        fills: [{ kind: "solid", color: settings.fills[fill] }],
+        strokes: [{ kind: "solid", color: colouredMap ? settings.fills.missing : outlineColor }],
+        stroke: {
+          weight: focused ? settings.focusWeight : colouredMap ? "{stroke.thin}" : settings.borderWeight,
+          align: "center",
+          dash: edge === "map" && fill === "missing" ? "dash" : "solid",
         },
-      ],
-      stroke: {
-        weight: emphasis === "emphasised" ? settings.focusWeight : settings.borderWeight,
-        align: "center",
-        dash: edge === "map" && fill === "missing" ? "dash" : "solid",
       },
-    },
-  }),
+    }
+  },
 })
