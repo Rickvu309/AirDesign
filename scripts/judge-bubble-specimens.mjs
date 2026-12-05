@@ -9,7 +9,7 @@ const cases = [
   { words: "North hub", emphasis: "muted" },
   { hard: "Long text", words: "Northern distribution and fulfilment centre" },
   { hard: "Empty text", words: "", look: "map", size: "unknown" },
-  { hard: "Number text", look: "map" },
+  { hard: "Number text" },
 ]
 
 export function bubbleSpecimens(kit) {
@@ -36,7 +36,7 @@ export function bubbleSpecimens(kit) {
             ],
           },
           {
-            box: { x: 0, y: 0, w: 392, h: 0, rotation: 0, flipH: false, flipV: false },
+            box: { x: 0, y: 0, w: 328, h: 0, rotation: 0, flipH: false, flipV: false },
             sizing: { w: "fixed", h: "hug" },
           },
         ),

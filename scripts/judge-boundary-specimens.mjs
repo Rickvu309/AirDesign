@@ -7,35 +7,39 @@ const cases = [
   { name: "10.32.0.0/16", hard: "Number text" },
 ]
 
-const widths = [300, 368, 456]
-const sizing = { w: "fixed", h: "hug" }
+const columns = [
+  { width: 300, services: ["Gateway", "Store"] },
+  { width: 384, services: ["Gateway", "Queue", "Store"] },
+  { width: 472, services: ["Gateway", "Queue", "Worker", "Store"] },
+]
+const fixed = { w: "fixed", h: "hug" }
+const hugging = { w: "hug", h: "hug" }
 const box = (w) => ({ x: 0, y: 0, w, h: 0, rotation: 0, flipH: false, flipV: false })
 
 export function boundarySpecimens(kit) {
-  const inset = kit.number("{part.boundary.zone.inset}")
   const gap = kit.number("{gap.related}")
   return cases.flatMap(({ name, hard, emphasis = "default" }) =>
-    widths.map((width, column) => {
-      const inside = width - 2 * inset
+    columns.map(({ width, services }, column) => {
       const props = { name, emphasis, outline: "zone" }
-      const children = ["Gateway", "Store"].map((text) =>
+      const chip = emphasis === "muted" ? "muted" : "default"
+      const children = services.map((text) =>
         kit.part(
           "node",
-          { name: text, text, size: "detail", align: "center" },
-          { box: box((inside - gap) / 2), sizing },
+          { name: text, text, emphasis: chip, size: "detail", align: "center" },
+          { box: box(0), sizing: hugging },
         ),
       )
       const group = {
         type: "frame",
         name: "Services",
         props: {
-          box: box(inside),
-          sizing,
+          box: box(0),
+          sizing: hugging,
           layout: { mode: "row", align: "center-left", gap, padding: { t: 0, r: 0, b: 0, l: 0 } },
         },
         children,
       }
-      const node = kit.part("boundary", props, { box: box(width), sizing, children: [group] })
+      const node = kit.part("boundary", props, { box: box(width), sizing: fixed, children: [group] })
       return { hard, props, column, node, empty: name === "" }
     }),
   )

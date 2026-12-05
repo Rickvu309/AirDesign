@@ -21,8 +21,28 @@ const layouts = new Map([
       emptyHeight: 64,
     },
   ],
-  ["bubble", { ...byColumn, ...equalColumns, explicitHardCases: true, emptyTitle: "No data" }],
-  ["boundary", { ...equalColumns, ...byColumn, explicitHardCases: true, emptyTitle: "No label", emptyHeight: 120 }],
+  [
+    "bubble",
+    {
+      ...byColumn,
+      ...equalColumns,
+      explicitHardCases: true,
+      emptyTitle: "No data",
+      emptyHeight: 64,
+      ink: { left: 148 },
+    },
+  ],
+  [
+    "boundary",
+    {
+      ...equalColumns,
+      ...byColumn,
+      explicitHardCases: true,
+      sizes: ["Two services", "Three services", "Four services"],
+      emptyTitle: "No label",
+      emptyHeight: 120,
+    },
+  ],
   ["callout", byColumn],
   ["caption", { ...equalColumns, sampleSizes: ["compact", "regular", "body"], emptyTitle: "No text", emptyHeight: 64 }],
   [
@@ -180,7 +200,7 @@ const layouts = new Map([
     },
   ],
   ["segment", { ...byColumn, ...equalColumns, explicitHardCases: true, emptyTitle: "Unlabelled" }],
-  ["set", byColumn],
+  ["set", { ...byColumn, explicitHardCases: true, emptyHeight: 76, rowExtras: { "Long text": 76 } }],
   ["slice", { ...byColumn, ...equalColumns, explicitHardCases: true, rowExtras: { "Long text": 40 } }],
   [
     "source-line",
