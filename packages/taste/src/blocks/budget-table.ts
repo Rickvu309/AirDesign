@@ -1,5 +1,5 @@
 import { BlockPropertyError, gridMost, keysOf, list, text, type Values, counts } from "../block-props.js"
-import type { Child, LayoutFrame } from "../block-tree.js"
+import { type Child, type LayoutFrame, columnFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
 import { gridOf, none, readTable, ruledRows, shared, stacked } from "./table.js"
@@ -194,15 +194,9 @@ function budgetFrame({ rows }: BudgetProps, kit: Kit): LayoutFrame {
   )
   const note: readonly Child[] = marked
     ? [
-        {
-          type: "frame",
-          name: "Note",
-          props: {
-            sizing: { w: "fill", h: "hug" },
-            layout: { mode: "column", gap: 0, padding: { ...none, t: "{space.200}" }, align: "top-left" },
-          },
-          children: [kit.part("label", { name: "Words", text: estimated, size: "caption", emphasis: "muted" })],
-        },
+        columnFrame("Note", { sizing: { w: "fill", h: "hug" }, padding: { ...none, t: "{space.200}" } }, [
+          kit.part("label", { name: "Words", text: estimated, size: "caption", emphasis: "muted" }),
+        ]),
       ]
     : []
   return {

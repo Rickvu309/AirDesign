@@ -2,6 +2,7 @@ import { BlockPropertyError, filled, items, keysOf, text, counts } from "../bloc
 import { defineBlock, type Laid } from "./define-block.js"
 import { sourceLine } from "./source-line.js"
 import { none } from "./table.js"
+import { columnFrame, originBox } from "../block-tree.js"
 
 const limit = counts({ speakers: 2, fewest: 2, short: 6, wrapped: 4, lines: 2, listed: 16 })
 const split = "Use a transcript slide or continue the exchange in another conversation block."
@@ -57,87 +58,68 @@ export const conversation = defineBlock({
     const identifiers = turns.map(({ words, key }) => key?.trim() || words.trim())
     const keys = keysOf(identifiers)
     const focused = identifiers.indexOf(focus.trim())
-    return {
-      type: "frame",
-      name: "Conversation",
-      props: {
-        box: {
-          x: 0,
-          y: 0,
-          w: "{layout.region.conversation.w}",
-          h: "{layout.region.conversation.h}",
-          rotation: 0,
-          flipH: false,
-          flipV: false,
-        },
+    return columnFrame(
+      "Conversation",
+      {
+        box: originBox("{layout.region.conversation.w}", "{layout.region.conversation.h}"),
         sizing: { w: "fixed", h: "hug" },
-        layout: { mode: "column", gap: "{space.150}", padding: none, align: "top-left" },
+        gap: "{space.150}",
+        padding: none,
       },
-      children: [
-        {
-          type: "frame",
-          name: "Lead",
-          props: {
-            sizing: { w: "fill", h: "hug", maxW: "{layout.region.transcript.w}" },
-            layout: { mode: "column", gap: "{space.100}", padding: none, align: "top-left" },
-          },
-          children: [
+      [
+        columnFrame(
+          "Lead",
+          { sizing: { w: "fill", h: "hug", maxW: "{layout.region.transcript.w}" }, gap: "{space.100}", padding: none },
+          [
             kit.part("header", { name: "Title", text: title, size: "small", lastWords: "together" }),
             ...sourceLine(kit, source),
           ],
-        },
-        {
-          type: "frame",
-          name: "Transcript",
-          props: {
-            sizing: { w: "fill", h: "hug", maxW: "{layout.region.transcript.w}" },
-            layout: { mode: "column", gap: "{space.100}", padding: none, align: "top-left" },
-          },
-          children: turns.map(({ words, note }, at) => ({
-            type: "frame",
-            name: `Position: ${keys[at]!}`,
-            props: {
-              sizing: { w: "fill", h: "hug" },
-              layout: {
-                mode: "column",
-                gap: 0,
+        ),
+        columnFrame(
+          "Transcript",
+          { sizing: { w: "fill", h: "hug", maxW: "{layout.region.transcript.w}" }, gap: "{space.100}", padding: none },
+          turns.map(({ words, note }, at) =>
+            columnFrame(
+              `Position: ${keys[at]!}`,
+              {
+                sizing: { w: "fill", h: "hug" },
                 padding: none,
                 align: speakers[at] === speakers[0] ? "top-left" : "top-right",
               },
-            },
-            children: [
-              kit.part(
-                "card",
-                { name: `Turn: ${keys[at]!}`, corners: "round", emphasis: at === focused ? "emphasised" : "default" },
-                {
-                  sizing: { w: "fill", h: "hug", maxW: "{layout.region.turn.w}" },
-                  layout: {
-                    mode: "column",
-                    gap: 0,
-                    padding: { t: "{space.050}", b: "{space.050}", l: "{space.250}", r: "{space.250}" },
-                    align: "top-left",
+              [
+                kit.part(
+                  "card",
+                  { name: `Turn: ${keys[at]!}`, corners: "round", emphasis: at === focused ? "emphasised" : "default" },
+                  {
+                    sizing: { w: "fill", h: "hug", maxW: "{layout.region.turn.w}" },
+                    layout: {
+                      mode: "column",
+                      gap: 0,
+                      padding: { t: "{space.050}", b: "{space.050}", l: "{space.250}", r: "{space.250}" },
+                      align: "top-left",
+                    },
+                    children: [
+                      kit.part("label", { name: "Speaker", text: `**${speakers[at]!}**`, size: "caption" }),
+                      kit.part("label", { name: "Speech", text: words.trim(), size: "minor" }),
+                      ...(note?.trim()
+                        ? [
+                            kit.part("label", {
+                              name: "Transcriber note",
+                              text: `((${note.trim()}))`,
+                              size: "caption",
+                              emphasis: "muted",
+                            }),
+                          ]
+                        : []),
+                    ],
                   },
-                  children: [
-                    kit.part("label", { name: "Speaker", text: `**${speakers[at]!}**`, size: "caption" }),
-                    kit.part("label", { name: "Speech", text: words.trim(), size: "minor" }),
-                    ...(note?.trim()
-                      ? [
-                          kit.part("label", {
-                            name: "Transcriber note",
-                            text: `((${note.trim()}))`,
-                            size: "caption",
-                            emphasis: "muted",
-                          }),
-                        ]
-                      : []),
-                  ],
-                },
-              ),
-            ],
-          })),
-        },
+                ),
+              ],
+            ),
+          ),
+        ),
       ],
-    }
+    )
   },
   advice: split,
 })

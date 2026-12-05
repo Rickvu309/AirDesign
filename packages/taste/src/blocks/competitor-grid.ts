@@ -1,5 +1,5 @@
 import { BlockPropertyError, filled, gridMost, list, picture, records, text, counts } from "../block-props.js"
-import type { Child } from "../block-tree.js"
+import { type Child, originBox, rowFrame } from "../block-tree.js"
 import { type Answer, answerKey, answerMark, answerOf } from "./answer-marks.js"
 import { defineBlock } from "./define-block.js"
 import { gridOf, readTable, ruledRows, shared, stacked, underRule } from "./table.js"
@@ -96,21 +96,17 @@ export const competitorGrid = defineBlock({
       const placed = kinds[column] === "marks" ? "center" : kinds[column] === "figures" ? "right" : "left"
       return `${kind === "head" ? "bottom" : "center"}-${placed}` as const
     }
-    const holder = (column: number, kind: "head" | "body", children: readonly Child[]): Child => ({
-      type: "frame",
-      name: names[column] ?? "",
-      props: {
-        cell: { row: 0, col: column },
-        sizing: { w: "fill", h: "fill" },
-        layout: {
-          mode: "row",
-          gap: 0,
+    const holder = (column: number, kind: "head" | "body", children: readonly Child[]): Child =>
+      rowFrame(
+        names[column] ?? "",
+        {
+          cell: { row: 0, col: column },
+          sizing: { w: "fill", h: "fill" },
           padding: { t: kind === "head" ? gutter : band, r: gutter, b: band, l: gutter },
           align: alignOf(column, kind),
         },
-      },
-      children,
-    })
+        children,
+      )
     const nameOf = (said: string): Child => {
       const logo = pictureOf.get(said.trim()) ?? ""
       return logo === ""
@@ -148,7 +144,7 @@ export const competitorGrid = defineBlock({
       type: "frame",
       name: "Competitor grid",
       props: {
-        box: { x: 0, y: 0, w: "{layout.region.body.w}", h: 0, rotation: 0, flipH: false, flipV: false },
+        box: originBox("{layout.region.body.w}", 0),
         sizing: { w: "fixed", h: "hug" },
         layout: stacked,
       },

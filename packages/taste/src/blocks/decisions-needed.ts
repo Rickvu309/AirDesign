@@ -1,5 +1,5 @@
 import { BlockPropertyError, type Item, items, keysOf, counts } from "../block-props.js"
-import type { Child, LayoutFrame } from "../block-tree.js"
+import { type Child, type LayoutFrame, columnFrame, gridFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
 import { gridOf, ruledRows, stacked, underRule } from "./table.js"
@@ -67,21 +67,17 @@ function optionsFrame(decision: Decision, at: number, kit: Kit): LayoutFrame {
   const options = optionsOf(decision, at)
   const keys = keysOf(options.map(({ text }) => text))
   const marked = options.some(({ pick }) => pick)
-  return {
-    type: "frame",
-    name: optionsHead,
-    props: {
+  return gridFrame(
+    optionsHead,
+    {
       cell: { row: 0, col: heads.indexOf(optionsHead) },
       sizing: { w: "fill", h: "hug" },
-      layout: {
-        mode: "grid",
-        columns: marked ? ["hug", { fr: 1 }] : [{ fr: 1 }],
-        rows: options.map(() => "hug" as const),
-        gap: "{gap.related}",
-        padding: cellPadding(optionsHead, "body"),
-      },
+      columns: marked ? ["hug", { fr: 1 }] : [{ fr: 1 }],
+      rows: options.map(() => "hug" as const),
+      gap: "{gap.related}",
+      padding: cellPadding(optionsHead, "body"),
     },
-    children: options.flatMap(({ text, pick }, row) =>
+    options.flatMap(({ text, pick }, row) =>
       pick
         ? [
             kit.part(
@@ -97,28 +93,24 @@ function optionsFrame(decision: Decision, at: number, kit: Kit): LayoutFrame {
           ]
         : [kit.part("cell", { name: `Option: ${keys[row]!}`, text }, { cell: { row, col: marked ? 1 : 0 } })],
     ),
-  }
+  )
 }
 
 const deciderOf = (decision: Decision) => (decision.decides.trim() === "" ? noDecider : decision.decides.trim())
 const dateOf = (decision: Decision) => (decision.date.trim() === "" ? noDate : decision.date.trim())
 
 function holder(head: Head, kind: "head" | "body", children: readonly Child[]): LayoutFrame {
-  return {
-    type: "frame",
-    name: head,
-    props: {
+  return columnFrame(
+    head,
+    {
       cell: { row: 0, col: heads.indexOf(head) },
       sizing: { w: "fill", h: "fill" },
-      layout: {
-        mode: "column",
-        gap: "{space.100}",
-        padding: cellPadding(head, kind),
-        align: kind === "head" ? "bottom-left" : "top-left",
-      },
+      gap: "{space.100}",
+      padding: cellPadding(head, kind),
+      align: kind === "head" ? "bottom-left" : "top-left",
     },
     children,
-  }
+  )
 }
 
 function decisionsTable(decisions: readonly Decision[], kit: Kit): LayoutFrame {

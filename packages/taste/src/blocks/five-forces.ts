@@ -1,5 +1,6 @@
 import { itemOrder, BlockPropertyError, choice, filled, text, counts } from "../block-props.js"
 import { defineBlock } from "./define-block.js"
+import { columnFrame, gridFrame, originBox } from "../block-tree.js"
 
 const singlePoint = { w: "{sizing.fiveForces.minimum.singlePoint.w}", h: "{sizing.fiveForces.minimum.singlePoint.h}" }
 const twoPoints = { w: "{sizing.fiveForces.minimum.twoPoints.w}", h: "{sizing.fiveForces.minimum.twoPoints.h}" }
@@ -26,8 +27,6 @@ const forces = [
     direction: "up",
   },
 ] as const
-
-const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const fill = { w: "fill", h: "fill" } as const
 const share = { fr: 1 }
 const evidence = (sample: string) =>
@@ -90,39 +89,25 @@ export const fiveForces = defineBlock({
     )
     const isStrongest = ({ field, rating }: Pick<(typeof assessments)[number], "field" | "rating">) =>
       rating !== "unassessed" && ratings.indexOf(rating) === highest && (focus === undefined || focus.field === field)
-    return {
-      type: "frame",
-      name: "Five forces",
-      props: {
-        box: {
-          x: 0,
-          y: 0,
-          w: "{layout.region.body.w}",
-          h: "{layout.region.body.h}",
-          rotation: 0,
-          flipH: false,
-          flipV: false,
-        },
+    return columnFrame(
+      "Five forces",
+      {
+        box: originBox("{layout.region.body.w}", "{layout.region.body.h}"),
         sizing: { w: "fixed", h: "fixed" },
-        layout: { mode: "column", gap: "{gap.related}", padding: flat, align: "top-left" },
+        gap: "{gap.related}",
       },
-      children: [
+      [
         kit.part("header", { name: "Heading", text: props.heading, size: "small" }),
         kit.part("caption", { name: "Scope", text: props.scope }),
-        {
-          type: "frame",
-          name: "Competitive pressures",
-          props: {
+        gridFrame(
+          "Competitive pressures",
+          {
             sizing: fill,
-            layout: {
-              mode: "grid",
-              columns: [share, share, share],
-              rows: [share, share, share],
-              gap: detailed ? "{gap.section}" : "{space.800}",
-              padding: flat,
-            },
+            columns: [share, share, share],
+            rows: [share, share, share],
+            gap: detailed ? "{gap.section}" : "{space.800}",
           },
-          children: [
+          [
             ...assessments.map(({ field, title, row, col, rating, points }) => {
               const assessed = rating !== "unassessed"
               const strongest = isStrongest({ field, rating })
@@ -177,8 +162,8 @@ export const fiveForces = defineBlock({
                 : [],
             ),
           ],
-        },
+        ),
       ],
-    }
+    )
   },
 })

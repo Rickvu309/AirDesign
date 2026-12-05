@@ -1,13 +1,11 @@
 import { aspect, BlockPropertyError, filled, picture, text, counts } from "../block-props.js"
-import type { Child } from "../block-tree.js"
+import { type Child, columnFrame, originBox, rowFrame } from "../block-tree.js"
 import { titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 
 export const quoteRules = counts({ mostWords: 43 })
 
 const severalQuotes = /[”"»]\s*\S{0,2}\s+[“"«]/u
-const flat = { t: 0, r: 0, b: 0, l: 0 } as const
-
 const refuse = (field: string, note: string): never => {
   throw new BlockPropertyError(field, `customer-quote: ${note}`)
 }
@@ -57,24 +55,14 @@ export const customerQuote = defineBlock({
     const voice: Child =
       picture === ""
         ? quote
-        : {
-            type: "frame",
-            name: "Voice",
-            props: {
-              sizing: { w: "fill", h: "hug" },
-              layout: { mode: "row", gap: "{space.400}", padding: flat, align: "top-left" },
-            },
-            children: [kit.part("avatar", { name: "Photo", person, picture, size: "large" }), quote],
-          }
-    return {
-      type: "frame",
-      name: "Customer quote",
-      props: {
-        box: { x: 0, y: 0, w: "{layout.region.statement.w}", h: 0, rotation: 0, flipH: false, flipV: false },
-        sizing: { w: "fixed", h: "hug" },
-        layout: { mode: "column", gap: "{gap.related}", padding: flat, align: "top-left" },
-      },
-      children: [
+        : rowFrame("Voice", { sizing: { w: "fill", h: "hug" }, gap: "{space.400}" }, [
+            kit.part("avatar", { name: "Photo", person, picture, size: "large" }),
+            quote,
+          ])
+    return columnFrame(
+      "Customer quote",
+      { box: originBox("{layout.region.statement.w}", 0), sizing: { w: "fixed", h: "hug" }, gap: "{gap.related}" },
+      [
         ...(title.trim() === "" ? [] : [kit.part("header", { name: "Title", text: title, size: "small" })]),
         ...(logo !== ""
           ? [
@@ -90,6 +78,6 @@ export const customerQuote = defineBlock({
           : []),
         voice,
       ],
-    }
+    )
   },
 })

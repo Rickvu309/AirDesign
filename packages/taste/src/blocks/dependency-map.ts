@@ -1,6 +1,7 @@
 import { items, text, counts } from "../block-props.js"
 import { defineBlock } from "./define-block.js"
 import { flat, networkRules } from "./network.js"
+import { columnFrame, originBox } from "../block-tree.js"
 
 const rules = counts({ across: 3, most: 12, links: 16 })
 const advice = "Split the map by subsystem or use critical path for a schedule."
@@ -136,23 +137,16 @@ export const dependencyMap = defineBlock({
         }),
       ]
     })
-    return {
-      type: "frame",
-      name: "Dependency map",
-      props: {
-        box: {
-          x: 0,
-          y: 0,
-          w: "{layout.region.body.w}",
-          h: "{layout.region.dependencyMap.h}",
-          rotation: 0,
-          flipH: false,
-          flipV: false,
-        },
+    return columnFrame(
+      "Dependency map",
+      {
+        box: originBox("{layout.region.body.w}", "{layout.region.dependencyMap.h}"),
         sizing: { w: "fixed", h: "hug" },
-        layout: { mode: "column", gap: "{gap.group}", padding: flat, align: "top-center" },
+        gap: "{gap.group}",
+        padding: flat,
+        align: "top-center",
       },
-      children: [
+      [
         kit.part("header", {
           name: "Dependency focus",
           text: `${root.name} dependencies`,
@@ -173,6 +167,6 @@ export const dependencyMap = defineBlock({
           emphasis: "muted",
         }),
       ],
-    }
+    )
   },
 })

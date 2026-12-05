@@ -1,5 +1,5 @@
 import { BlockPropertyError, type Item, items, keysOf, counts } from "../block-props.js"
-import type { Child } from "../block-tree.js"
+import { type Child, gridFrame, originBox } from "../block-tree.js"
 import { defineBlock } from "./define-block.js"
 
 const rules = counts({ main: 6, decisions: 4 })
@@ -16,8 +16,6 @@ const shares: Readonly<Record<Kind, `{${string}}`>> = {
   step: "{layout.region.flowchart.stepShare}",
   decision: "{layout.region.flowchart.decisionShare}",
 }
-const flat = { t: 0, r: 0, b: 0, l: 0 } as const
-
 const refuse = (field: string, note: string): never => {
   throw new BlockPropertyError(field, `flowchart: ${note}`)
 }
@@ -147,21 +145,16 @@ export const flowchart = defineBlock({
         return [out, linkOf(name, each.to, columnOf(each.to) < columnOf(each.from) ? turns[side].back : turns[side].on)]
       }),
     ]
-    return {
-      type: "frame",
-      name: "Flowchart",
-      props: {
-        box: { x: 0, y: 0, w: "{layout.region.body.w}", h: 0, rotation: 0, flipH: false, flipV: false },
+    return gridFrame(
+      "Flowchart",
+      {
+        box: originBox("{layout.region.body.w}", 0),
         sizing: { w: "fixed", h: "hug" },
-        layout: {
-          mode: "grid",
-          columns: kinds.map((kind) => ({ fr: shares[kind] })),
-          rows: [...(above ? ["hug" as const] : []), "hug", ...(below ? ["hug" as const] : [])],
-          gap: kit.number("{layout.region.flowchart.gap}"),
-          padding: flat,
-        },
+        columns: kinds.map((kind) => ({ fr: shares[kind] })),
+        rows: [...(above ? ["hug" as const] : []), "hug", ...(below ? ["hug" as const] : [])],
+        gap: kit.number("{layout.region.flowchart.gap}"),
       },
       children,
-    }
+    )
   },
 })

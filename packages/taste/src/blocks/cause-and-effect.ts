@@ -1,14 +1,13 @@
 import { BlockPropertyError, type Item, items, keysOf, text, counts } from "../block-props.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
+import { columnFrame, originBox, rowFrame } from "../block-tree.js"
 
 const rules = counts({ causes: 5, listed: 9 })
 
 type Cause = Item<"name" | "evidence" | "role">
 
 const roles: readonly string[] = ["main", "contributing"]
-const flat = { t: 0, r: 0, b: 0, l: 0 } as const
-
 const refuse = (field: string, note: string): never => {
   throw new BlockPropertyError(field, `cause-and-effect: ${note}`)
 }
@@ -118,24 +117,20 @@ export const causeAndEffect = defineBlock({
         emphasis: cause.role === "main" ? "default" : "muted",
       }),
     )
-    return {
-      type: "frame",
-      name: "Cause and effect",
-      props: {
-        box: { x: 0, y: 0, w: "{layout.region.body.w}", h: 0, rotation: 0, flipH: false, flipV: false },
+    return rowFrame(
+      "Cause and effect",
+      {
+        box: originBox("{layout.region.body.w}", 0),
         sizing: { w: "fixed", h: "hug" },
-        layout: { mode: "row", gap: "{space.1600}", padding: flat, align: "center-left" },
+        gap: "{space.1600}",
+        align: "center-left",
       },
-      children: [
-        {
-          type: "frame",
-          name: "Causes",
-          props: {
-            sizing: { w: "fill", h: "hug" },
-            layout: { mode: "column", gap: "{gap.related}", padding: flat, align: "top-left" },
-          },
-          children: shown.map((cause, at) => causeOf(kit, cause, keys[at]!)),
-        },
+      [
+        columnFrame(
+          "Causes",
+          { sizing: { w: "fill", h: "hug" }, gap: "{gap.related}" },
+          shown.map((cause, at) => causeOf(kit, cause, keys[at]!)),
+        ),
         kit.part(
           "node",
           { name: "Effect", textPart: "label", text: result, tone: "light", emphasis: "emphasised", align: "center" },
@@ -143,6 +138,6 @@ export const causeAndEffect = defineBlock({
         ),
         ...links,
       ],
-    }
+    )
   },
 })

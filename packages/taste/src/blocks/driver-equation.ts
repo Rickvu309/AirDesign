@@ -1,11 +1,10 @@
 import { choice, focusIn, items, text, keysOf } from "../block-props.js"
-import type { Child, LayoutProps } from "../block-tree.js"
+import { type Child, type LayoutProps, noPadding, originBox } from "../block-tree.js"
 import { signs } from "../parts/operator.js"
 import { defineBlock } from "./define-block.js"
 
 const joins = { "×": "Times", "+": "Plus", "−": "Minus", "÷": "Over" } as const
 const hug = { w: "hug", h: "hug" } as const
-const none = { t: 0, r: 0, b: 0, l: 0 } as const
 const inset = { t: "{inset.card}", r: "{inset.card}", b: "{inset.card}", l: "{inset.card}" } as const
 
 type Form = "row" | "result below" | "stacked"
@@ -21,7 +20,7 @@ function placesOf(form: Form, count: number): Places {
   const across = count * 2 - 1
   if (form === "row")
     return {
-      root: { layout: { mode: "row", gap: "{space.200}", padding: none, align: "top-left" } },
+      root: { layout: { mode: "row", gap: "{space.200}", padding: noPadding, align: "top-left" } },
       term: () => ({}),
       join: () => ({}),
       equals: {},
@@ -43,7 +42,7 @@ function placesOf(form: Form, count: number): Places {
           columns: Array.from({ length: across }, (_, at) => (at % 2 === 0 ? { fr: 1 } : "hug")),
           rows: ["hug"],
           gap: "{space.200}",
-          padding: none,
+          padding: noPadding,
         },
       },
       term: (at) => ({ cell: { row: 0, col: at * 2 } }),
@@ -52,12 +51,12 @@ function placesOf(form: Form, count: number): Places {
       result: {
         sizing: { w: "fill", h: "hug" },
         cell: { row: 2, col: 0, colSpan: across },
-        layout: { mode: "column", gap: "{space.100}", padding: none, align: "top-center" },
+        layout: { mode: "column", gap: "{space.100}", padding: noPadding, align: "top-center" },
       },
     }
   return {
     root: {
-      layout: { mode: "grid", columns: ["hug", { fr: 1 }], rows: ["hug"], gap: "{space.200}", padding: none },
+      layout: { mode: "grid", columns: ["hug", { fr: 1 }], rows: ["hug"], gap: "{space.200}", padding: noPadding },
     },
     term: (at) => ({ cell: { row: at, col: 1 } }),
     join: (at) => ({ cell: { row: at, col: 0 } }),
@@ -159,7 +158,7 @@ export const driverEquation = defineBlock({
       type: "frame",
       name: "Driver equation",
       props: {
-        box: { x: 0, y: 0, w: "{layout.region.body.w}", h: 0, rotation: 0, flipH: false, flipV: false },
+        box: originBox("{layout.region.body.w}", 0),
         sizing: { w: "fixed", h: "hug" },
         ...places.root,
       },

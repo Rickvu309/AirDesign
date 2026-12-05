@@ -8,15 +8,13 @@ import {
   text,
   counts,
 } from "../block-props.js"
-import type { Child, LayoutFrame } from "../block-tree.js"
+import { type Child, type LayoutFrame, gridFrame, noPadding, originBox } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
 
 const rules = counts({ fewest: 3, most: 6, causes: 4 })
 
 type Category = Item<"name" | "causes">
-
-const none = { t: 0, r: 0, b: 0, l: 0 } as const
 const noneFound = "None found"
 const rows = counts({ boxesAbove: 0, causesAbove: 1, spine: 2, causesBelow: 3, boxesBelow: 4 })
 
@@ -83,7 +81,7 @@ function bone(
     `Causes: ${key}`,
     {
       cell: { row: above ? rows.causesAbove : rows.causesBelow, col: column * 2 + 1 },
-      layout: { mode: "column", gap: "{space.100}", padding: none, align: "top-left" },
+      layout: { mode: "column", gap: "{space.100}", padding: noPadding, align: "top-left" },
     },
     causes.map((cause, at) =>
       said.length === 0
@@ -152,7 +150,7 @@ export const fishbone = defineBlock({
         `Spine ${String(column + 1)}`,
         {
           cell: { row: rows.spine, col: column * 2 },
-          layout: { mode: "row", gap: 0, padding: none, align: "center-right" },
+          layout: { mode: "row", gap: 0, padding: noPadding, align: "center-right" },
         },
         [
           ...(column === 0 ? [anchor("Tail"), holder("Spine start", {}, [])] : []),
@@ -160,28 +158,23 @@ export const fishbone = defineBlock({
         ],
       ),
     )
-    return {
-      type: "frame",
-      name: "Fishbone",
-      props: {
-        box: { x: 0, y: 0, w: "{layout.region.body.w}", h: 0, rotation: 0, flipH: false, flipV: false },
+    return gridFrame(
+      "Fishbone",
+      {
+        box: originBox("{layout.region.body.w}", 0),
         sizing: { w: "fixed", h: "hug" },
-        layout: {
-          mode: "grid",
-          columns: [
-            ...Array.from(
-              { length: across },
-              () =>
-                [{ fr: "{layout.region.fishbone.boneShare}" }, { fr: "{layout.region.fishbone.causeShare}" }] as const,
-            ).flat(),
-            { fr: "{layout.region.fishbone.headShare}" },
-          ],
-          rows: ["hug", "hug", "hug", "hug", "hug"],
-          gap: "{gap.related}",
-          padding: none,
-        },
+        columns: [
+          ...Array.from(
+            { length: across },
+            () =>
+              [{ fr: "{layout.region.fishbone.boneShare}" }, { fr: "{layout.region.fishbone.causeShare}" }] as const,
+          ).flat(),
+          { fr: "{layout.region.fishbone.headShare}" },
+        ],
+        rows: ["hug", "hug", "hug", "hug", "hug"],
+        gap: "{gap.related}",
       },
-      children: [
+      [
         ...joints,
         ...given.flatMap((category, at) =>
           bone(kit, category, keys[at]!, at < across ? at : at - across, at < across, marker),
@@ -198,13 +191,13 @@ export const fishbone = defineBlock({
                 "Note",
                 {
                   cell: { row: rows.causesBelow, col: head },
-                  layout: { mode: "column", gap: 0, padding: none, align: "top-left" },
+                  layout: { mode: "column", gap: 0, padding: noPadding, align: "top-left" },
                 },
                 [kit.part("label", { name: "Note words", text: note, size: "caption", emphasis: "muted" })],
               ),
             ]),
         kit.part("arrow", { name: "Spine", from: "Tail", to: "Effect" }),
       ],
-    }
+    )
   },
 })

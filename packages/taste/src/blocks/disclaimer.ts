@@ -1,8 +1,8 @@
 import { BlockPropertyError, items, keysOf, counts } from "../block-props.js"
 import { defineBlock } from "./define-block.js"
+import { columnFrame, noPadding, originBox } from "../block-tree.js"
 
 const limits = counts({ notices: 2, lines: 12 })
-const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const split = "Use another disclaimer block on a dedicated slide if the required placement permits."
 
 export const disclaimer = defineBlock({
@@ -44,30 +44,26 @@ export const disclaimer = defineBlock({
     if (notices.length === 0 || notices.some(({ heading, text }) => heading.trim() === "" || text.trim() === ""))
       throw new BlockPropertyError("notices", "disclaimer: give each notice a heading and its approved wording.")
     const keys = keysOf(notices.map(({ heading }) => heading))
-    return {
-      type: "frame",
-      name: "Disclaimer",
-      props: {
-        box: {
-          x: 0,
-          y: 0,
-          w: "{layout.region.disclaimer.w}",
-          h: "{layout.region.disclaimer.h}",
-          rotation: 0,
-          flipH: false,
-          flipV: false,
-        },
+    return columnFrame(
+      "Disclaimer",
+      {
+        box: originBox("{layout.region.disclaimer.w}", "{layout.region.disclaimer.h}"),
         sizing: { w: "fixed", h: "hug" },
-        layout: { mode: "column", gap: "{space.300}", padding: flat, align: "top-left" },
+        gap: "{space.300}",
       },
-      children: notices.map(({ heading, text }, index) => {
+      notices.map(({ heading, text }, index) => {
         const key = keys[index]!
         return kit.part(
           "rule",
           { name: `Notice: ${key}`, emphasis: "emphasised" },
           {
             sizing: { w: "fill", h: "hug" },
-            layout: { mode: "column", gap: "{space.100}", padding: { ...flat, t: "{space.150}" }, align: "top-left" },
+            layout: {
+              mode: "column",
+              gap: "{space.100}",
+              padding: { ...noPadding, t: "{space.150}" },
+              align: "top-left",
+            },
             children: [
               kit.part("label", { name: `Notice heading: ${key}`, text: heading, size: "subheading" }),
               kit.part("note", { name: `Notice text: ${key}`, text }),
@@ -75,6 +71,6 @@ export const disclaimer = defineBlock({
           },
         )
       }),
-    }
+    )
   },
 })

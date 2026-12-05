@@ -8,16 +8,15 @@ import {
   keysOf,
   counts,
 } from "../block-props.js"
-import type { Child } from "../block-tree.js"
+import { type Child, columnFrame, noPadding, originBox } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
 import { gridOf, ruledRows, shared } from "./table.js"
 
 const rules = counts({ fewest: 2, most: 6, findingWords: 25, implicationWords: 30, points: 3 })
-const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const inside = { t: "{inset.text}", r: "{inset.text}", b: "{inset.text}", l: "{inset.text}" } as const
 const tracks = gridOf(shared([1, "{layout.region.findingsAndImplications.gutterShare}", 1]), 0, (kind) =>
-  kind === "head" ? { ...flat, b: "{space.150}" } : flat,
+  kind === "head" ? { ...noPadding, b: "{space.150}" } : noPadding,
 )
 
 type Pair = Item<"finding" | "implication">
@@ -100,29 +99,18 @@ export const findingsAndImplications = defineBlock({
       (at) => `Pair ${String(at + 1)}`,
       ["Header", "Pairs"],
     )
-    const heading = (name: string, words: string, col: number): Child => ({
-      type: "frame",
-      name,
-      props: {
-        cell: { row: 0, col },
-        sizing: { w: "fill", h: "hug" },
-        layout: { mode: "column", gap: 0, padding: { ...flat, l: "{inset.text}" }, align: "top-left" },
-      },
-      children: [kit.part("label", { name: `${name} heading`, text: words.trim(), size: "small" })],
-    })
+    const heading = (name: string, words: string, col: number): Child =>
+      columnFrame(
+        name,
+        { cell: { row: 0, col }, sizing: { w: "fill", h: "hug" }, padding: { ...noPadding, l: "{inset.text}" } },
+        [kit.part("label", { name: `${name} heading`, text: words.trim(), size: "small" })],
+      )
     const cells = pairs.map(({ finding, implication }, at): readonly Child[] => {
       const key = keys[at]!
       return [
-        {
-          type: "frame",
-          name: `Found: ${key}`,
-          props: {
-            cell: { row: 0, col: 0 },
-            sizing: { w: "fill", h: "fill" },
-            layout: { mode: "column", gap: 0, padding: inside, align: "top-left" },
-          },
-          children: [kit.part("note", { name: `Finding: ${key}`, text: finding.trim() })],
-        },
+        columnFrame(`Found: ${key}`, { cell: { row: 0, col: 0 }, sizing: { w: "fill", h: "fill" }, padding: inside }, [
+          kit.part("note", { name: `Finding: ${key}`, text: finding.trim() }),
+        ]),
         kit.part(
           "card",
           { name: `Means: ${key}` },
@@ -147,26 +135,10 @@ export const findingsAndImplications = defineBlock({
         return { name: `Leads to: ${key}`, from: `Found: ${key}`, to: `Means: ${key}` }
       },
     })
-    return {
-      type: "frame",
-      name: "Findings and implications",
-      props: {
-        box: { x: 0, y: 0, w: "{layout.region.body.w}", h: 0, rotation: 0, flipH: false, flipV: false },
-        sizing: { w: "fixed", h: "hug" },
-        layout: { mode: "column", gap: "{gap.group}", padding: flat, align: "top-left" },
-      },
-      children: [
-        header,
-        {
-          type: "frame",
-          name: "Pairs",
-          props: {
-            sizing: { w: "fill", h: "hug" },
-            layout: { mode: "column", gap: "{space.150}", padding: flat, align: "top-left" },
-          },
-          children: rows,
-        },
-      ],
-    }
+    return columnFrame(
+      "Findings and implications",
+      { box: originBox("{layout.region.body.w}", 0), sizing: { w: "fixed", h: "hug" }, gap: "{gap.group}" },
+      [header, columnFrame("Pairs", { sizing: { w: "fill", h: "hug" }, gap: "{space.150}" }, rows)],
+    )
   },
 })

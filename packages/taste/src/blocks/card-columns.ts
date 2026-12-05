@@ -1,4 +1,4 @@
-import type { Child, LayoutFrame, LayoutProps } from "../block-tree.js"
+import { type Child, type LayoutFrame, type LayoutProps, columnFrame, originBox } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { tableGrid } from "./table.js"
 
@@ -47,14 +47,12 @@ export function cardColumns(
       const entry = rows[at]
       if (entry === undefined) return []
       const { name: row, cells, close = false } = entry
-      return keys.map((key, column): Child => ({
-        type: "frame",
-        name: `${row} in ${key}`,
-        props: {
-          cell: { row: at, col: colOf(column) },
-          sizing: { w: "fill", h: "fill" },
-          layout: {
-            mode: "column",
+      return keys.map((key, column): Child =>
+        columnFrame(
+          `${row} in ${key}`,
+          {
+            cell: { row: at, col: colOf(column) },
+            sizing: { w: "fill", h: "fill" },
             gap: "{gap.related}",
             padding: {
               t: at === 0 ? edge : close ? "{gap.related}" : "{gap.group}",
@@ -62,11 +60,10 @@ export function cardColumns(
               b: at === rows.length - 1 ? edge : 0,
               l: edge,
             },
-            align: "top-left",
           },
-        },
-        children: cells[column] ?? [],
-      }))
+          cells[column] ?? [],
+        ),
+      )
     },
   })
   const arrows = joined
@@ -83,7 +80,7 @@ export function cardColumns(
   return {
     ...grid,
     props: {
-      box: { x: 0, y: 0, w: "{layout.region.body.w}", h: 0, rotation: 0, flipH: false, flipV: false },
+      box: originBox("{layout.region.body.w}", 0),
       ...grid.props,
     },
     children: [...cards, ...grid.children, ...arrows],

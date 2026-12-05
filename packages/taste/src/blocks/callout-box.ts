@@ -1,9 +1,8 @@
 import { itemOrder, BlockPropertyError, filled, text, counts } from "../block-props.js"
-import type { Child } from "../block-tree.js"
+import { type Child, columnFrame, originBox } from "../block-tree.js"
 import { defineBlock } from "./define-block.js"
 
 const rules = counts({ words: 50, points: 3 })
-const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const iconName = /^([a-z0-9-]+\/)?[a-z0-9-]{1,60}$/u
 const around = { t: "{space.300}", r: "{space.300}", b: "{space.300}", l: "{space.300}" } as const
 
@@ -52,20 +51,15 @@ export const calloutBox = defineBlock({
       lines.length === 1
         ? kit.part("note", { name: "Note", text: lines[0]! })
         : kit.part("list-item", { name: "Note", text: lines.join("\n"), size: "small", marker })
-    const words: Child = {
-      type: "frame",
-      name: "Words",
-      props: {
-        sizing: { w: "fill", h: "hug" },
-        layout: { mode: "column", gap: "{space.100}", padding: flat, align: "top-left" },
-      },
-      children: [kit.part("label", { name: "Kind", text: label.trim(), size: "subheading" }), said],
-    }
+    const words: Child = columnFrame("Words", { sizing: { w: "fill", h: "hug" }, gap: "{space.100}" }, [
+      kit.part("label", { name: "Kind", text: label.trim(), size: "subheading" }),
+      said,
+    ])
     return kit.part(
       "titled-box",
       { name: "Callout box", title: label, treatment: "inset" },
       {
-        box: { x: 0, y: 0, w: "{layout.region.body.w}", h: 0, rotation: 0, flipH: false, flipV: false },
+        box: originBox("{layout.region.body.w}", 0),
         sizing: { w: "fixed", h: "hug" },
         layout: { mode: "row", gap: "{space.200}", padding: around, align: "top-left" },
         children: [

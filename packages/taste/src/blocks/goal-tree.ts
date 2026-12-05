@@ -1,6 +1,6 @@
 import { BlockPropertyError, choice, keysOf, text, counts } from "../block-props.js"
 import { type SubGoal, goalJoins, subgoals } from "../tree-props.js"
-import type { Child } from "../block-tree.js"
+import { type Child, columnFrame, noPadding, originBox } from "../block-tree.js"
 import { defineBlock } from "./define-block.js"
 
 const rules = counts({ split: 4, levels: 3, leaves: 12 })
@@ -133,25 +133,20 @@ export const goalTree = defineBlock({
           ranks: tracks,
           rankGap: compact ? "{space.200}" : "{space.500}",
           gap: compact ? "{space.050}" : "{space.100}",
-          padding: { t: 0, r: 0, b: 0, l: 0 },
+          padding: noPadding,
         },
       },
       children: [...nodes, ...lines],
     }
-    return {
-      type: "frame",
-      name: "Goal tree",
-      props: {
-        box: { x: 0, y: 0, w: "{layout.region.body.w}", h: 0, rotation: 0, flipH: false, flipV: false },
-        sizing: { w: "fixed", h: "hug" },
-        layout: { mode: "column", gap: "{gap.group}", padding: { t: 0, r: 0, b: 0, l: 0 }, align: "top-left" },
-      },
-      children: [
+    return columnFrame(
+      "Goal tree",
+      { box: originBox("{layout.region.body.w}", 0), sizing: { w: "fixed", h: "hug" }, gap: "{gap.group}" },
+      [
         drawn,
         ...(balancing.trim() === ""
           ? []
           : [kit.part("caption", { name: "Balancing measure", text: `**Balancing measure:** ${balancing}` })]),
       ],
-    }
+    )
   },
 })
