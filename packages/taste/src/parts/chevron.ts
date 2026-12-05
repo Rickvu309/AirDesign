@@ -3,6 +3,7 @@ import { fixedFacts } from "../fixed-facts.js"
 import { definePart } from "./define-part.js"
 import { tones } from "./node.js"
 import { textLayer } from "./text-layer.js"
+import { originBox } from "../block-tree.js"
 
 export const tails = ["notched", "flat"] as const
 export const chevronHeights = ["regular", "short"] as const
@@ -52,7 +53,7 @@ export const chevron = definePart({
           name: tail === "flat" ? "homePlate" : "chevron",
           adjust: [adjustment],
         },
-        box: { x: 0, y: 0, w: 0, h: heights[height], rotation: 0, flipH: false, flipV: false },
+        box: originBox(0, heights[height]),
         sizing: { w: "fill", h: "fixed" },
         fills: [
           {

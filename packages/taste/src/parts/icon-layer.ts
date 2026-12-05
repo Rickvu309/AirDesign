@@ -1,4 +1,4 @@
-import type { TemplateNode } from "../block-tree.js"
+import { type TemplateNode, originBox } from "../block-tree.js"
 
 export function iconLayer(
   name: string,
@@ -15,7 +15,7 @@ export function iconLayer(
     name,
     props: {
       geometry: { kind: "icon", name: icon.includes("/") ? icon : `lucide/${icon}` },
-      box: { x: 0, y: 0, w: side, h: side, rotation: 0, flipH: false, flipV: false },
+      box: originBox(side, side),
       sizing: { w: "fixed", h: "fixed" },
       ...(packed
         ? {}

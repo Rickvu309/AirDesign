@@ -2,6 +2,7 @@ import { choice, emphasis, emphases, text } from "../block-props.js"
 import { definePart } from "./define-part.js"
 import { iconLayer } from "./icon-layer.js"
 import { textLayer } from "./text-layer.js"
+import { columnFrame, rowFrame } from "../block-tree.js"
 
 const outlines = { default: "text2", emphasised: "accent1", muted: "text2" } as const
 
@@ -60,29 +61,17 @@ export const boundary = definePart({
           },
         },
         children: [
-          {
-            type: "frame",
-            name: `${name} heading`,
-            props: {
-              sizing: { ...hugging, minH: zone.icon },
-              layout: { mode: "row", gap: zone.iconGap, padding: { t: 0, r: 0, b: 0, l: 0 }, align: "center-left" },
-            },
-            children: [
+          rowFrame(
+            `${name} heading`,
+            { sizing: { ...hugging, minH: zone.icon }, gap: zone.iconGap, align: "center-left" },
+            [
               ...(icon === ""
                 ? []
                 : [iconLayer(`${name} icon`, icon, { side: zone.icon, weight: zone.iconWeight, color: "text2" })]),
               { ...named, props: { ...named.props, sizing: hugging } },
             ],
-          },
-          {
-            type: "frame",
-            name: `${name} parts`,
-            props: {
-              sizing: hugging,
-              layout: { mode: "column", gap: 0, padding: { t: 0, r: 0, b: 0, l: 0 }, align: "top-left" },
-            },
-            children: content,
-          },
+          ),
+          columnFrame(`${name} parts`, { sizing: hugging }, content),
         ],
       }
     }
@@ -96,15 +85,7 @@ export const boundary = definePart({
       },
       children: [
         { ...named, props: { ...named.props, sizing: { w: "hug", h: "hug", minW: title, maxW: title } } },
-        {
-          type: "frame",
-          name: `${name} parts`,
-          props: {
-            sizing: { w: "fill", h: "hug" },
-            layout: { mode: "row", gap, padding: { t: 0, r: 0, b: 0, l: 0 }, align: "center-center" },
-          },
-          children: content,
-        },
+        rowFrame(`${name} parts`, { sizing: { w: "fill", h: "hug" }, gap, align: "center-center" }, content),
       ],
     }
   },

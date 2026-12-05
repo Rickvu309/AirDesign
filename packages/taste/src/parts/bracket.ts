@@ -1,5 +1,6 @@
 import { emphasis, emphases, text } from "../block-props.js"
 import { definePart } from "./define-part.js"
+import { originBox } from "../block-tree.js"
 
 export const bracket = definePart({
   name: "bracket",
@@ -17,7 +18,7 @@ export const bracket = definePart({
     name,
     props: {
       geometry: { kind: "path", d: "M0 0 L1 0 L1 1 L0 1" },
-      box: { x: 0, y: 0, w: width, h: 0, rotation: 0, flipH: false, flipV: false },
+      box: originBox(width, 0),
       sizing: { w: "fixed", h: "fill" },
       strokes: [{ kind: "solid", color: { var: colors[emphasis] } }],
       stroke: { weight, align: "center", dash: "solid" },

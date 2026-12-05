@@ -2,8 +2,8 @@ import { choice, emphases, filled, fraction, text } from "../block-props.js"
 import { definePart } from "./define-part.js"
 import { equationTerms } from "./equation.js"
 import { leaderProps } from "./leader-line.js"
+import { noPadding, plotFrame, rowFrame } from "../block-tree.js"
 
-const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const unit = { kind: "linear", min: 0, max: 1 } as const
 const point = { x: 0, y: 0, w: 0, h: 0, rotation: 0, flipH: false, flipV: false } as const
 const middle = 1 / 2
@@ -38,47 +38,37 @@ export const callout = definePart({
     const rightward = x <= middle
     const up = 1 - y
     const band = Math.min(y, up)
-    return {
-      type: "frame",
-      name,
-      props: { sizing: { w: "fill", h: "fill" }, layout: { mode: "plot", x: unit, y: unit, padding: flat } },
-      children: [
+    return plotFrame(name, { sizing: { w: "fill", h: "fill" }, x: unit, y: unit }, [
+      {
+        type: "frame",
+        name: `${name} spot`,
+        props: { box: point, sizing: { w: "fixed", h: "fixed" }, plot: { x, y: up } },
+        children: [],
+      },
+      rowFrame(
+        `${name} room`,
         {
-          type: "frame",
-          name: `${name} spot`,
-          props: { box: point, sizing: { w: "fixed", h: "fixed" }, plot: { x, y: up } },
-          children: [],
+          plot: { x: rightward ? [x, 1] : [0, x], y: [up - band, up + band] },
+          padding: rightward ? { ...noPadding, l: reach } : { ...noPadding, r: reach },
+          align: rightward ? "center-left" : "center-right",
         },
-        {
-          type: "frame",
-          name: `${name} room`,
-          props: {
-            plot: { x: rightward ? [x, 1] : [0, x], y: [up - band, up + band] },
-            layout: {
-              mode: "row",
-              gap: 0,
-              padding: rightward ? { ...flat, l: reach } : { ...flat, r: reach },
-              align: rightward ? "center-left" : "center-right",
-            },
-          },
-          children: [
-            kit.part("tag", {
-              name: `${name} tag`,
-              text: words,
-              emphasis: emphasis === "muted" ? "default" : "emphasised",
-            }),
-          ],
-        },
-        kit.part("leader-line", {
-          name: `${name} leader`,
-          from: `${name} spot`,
-          to: `${name} tag`,
-          fromSite: "c",
-          toSite: rightward ? "l" : "r",
-          start: "dot",
-          emphasis: emphasis === "muted" ? "default" : "emphasised",
-        }),
-      ],
-    }
+        [
+          kit.part("tag", {
+            name: `${name} tag`,
+            text: words,
+            emphasis: emphasis === "muted" ? "default" : "emphasised",
+          }),
+        ],
+      ),
+      kit.part("leader-line", {
+        name: `${name} leader`,
+        from: `${name} spot`,
+        to: `${name} tag`,
+        fromSite: "c",
+        toSite: rightward ? "l" : "r",
+        start: "dot",
+        emphasis: emphasis === "muted" ? "default" : "emphasised",
+      }),
+    ])
   },
 })

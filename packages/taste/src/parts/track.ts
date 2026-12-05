@@ -2,6 +2,7 @@ import { choice, emphasis, emphases, fraction, text } from "../block-props.js"
 import { wedge } from "./slice.js"
 import { definePart } from "./define-part.js"
 import { stepInks } from "./status-mark.js"
+import { originBox } from "../block-tree.js"
 
 export const track = definePart({
   name: "track",
@@ -49,15 +50,7 @@ export const track = definePart({
       name,
       props: {
         geometry: { kind: "rect" },
-        box: {
-          x: 0,
-          y: 0,
-          w: 0,
-          h: treatment === "band" ? band.thickness : treatment === "plain" ? thickness : stepThickness,
-          rotation: 0,
-          flipH: false,
-          flipV: false,
-        },
+        box: originBox(0, treatment === "band" ? band.thickness : treatment === "plain" ? thickness : stepThickness),
         sizing: { w: "fill", h: "fixed" },
         ...(treatment === "plain" ? { radius } : {}),
         ...(treatment === "band" ? { radius: 0, opacity: band.opacity } : {}),

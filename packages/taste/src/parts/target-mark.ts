@@ -1,6 +1,7 @@
 import { choice, emphasis, emphases, fraction, text } from "../block-props.js"
 import { definePart } from "./define-part.js"
 import { pointOn } from "./slice.js"
+import { originBox } from "../block-tree.js"
 
 export const targetMark = definePart({
   name: "target-mark",
@@ -43,7 +44,7 @@ export const targetMark = definePart({
       name,
       props: {
         geometry: { kind: "rect" },
-        box: { x: 0, y: 0, w: weight, h: weight, rotation: 0, flipH: false, flipV: false },
+        box: originBox(weight, weight),
         sizing: orientation === "horizontal" ? { w: "fill", h: "fixed" } : { w: "fixed", h: "fill" },
         radius: 0,
         fills: [{ kind: "solid", color: { var: colors.mark } }],

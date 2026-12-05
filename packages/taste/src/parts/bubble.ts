@@ -1,5 +1,6 @@
 import { choice, emphasis, emphases, portion, text } from "../block-props.js"
 import { definePart } from "./define-part.js"
+import { originBox, plotFrame } from "../block-tree.js"
 
 const half = 1 / 2
 
@@ -35,20 +36,15 @@ export const bubble = definePart({
     const unknown = size === "unknown"
     const reach = unknown ? 0 : Math.sqrt(share) * half
     const color = { var: emphasis === "muted" ? muted.color : lit }
-    return {
-      type: "frame",
+    return plotFrame(
       name,
-      props: {
-        box: { x: 0, y: 0, w: largest, h: largest, rotation: 0, flipH: false, flipV: false },
+      {
+        box: originBox(largest, largest),
         sizing: { w: "fixed", h: "fixed" },
-        layout: {
-          mode: "plot",
-          x: { kind: "linear", min: 0, max: 1 },
-          y: { kind: "linear", min: 0, max: 1 },
-          padding: { t: 0, r: 0, b: 0, l: 0 },
-        },
+        x: { kind: "linear", min: 0, max: 1 },
+        y: { kind: "linear", min: 0, max: 1 },
       },
-      children: [
+      [
         {
           type: "shape",
           name: `${name} circle`,
@@ -72,6 +68,6 @@ export const bubble = definePart({
           },
         },
       ],
-    }
+    )
   },
 })

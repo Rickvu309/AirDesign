@@ -1,6 +1,7 @@
 import { choice, emphasis, emphases, text } from "../block-props.js"
 import { orientation } from "./bar.js"
 import { definePart } from "./define-part.js"
+import { originBox } from "../block-tree.js"
 
 const paths = {
   horizontal: { stem: "M0 0.5 L1 0.5", start: "M0 0 L0 1", end: "M1 0 L1 1" },
@@ -32,7 +33,7 @@ export const whisker = definePart({
       name,
       props: {
         geometry: { kind: "path", d },
-        box: { x: 0, y: 0, w: horizontal ? 0 : cap, h: horizontal ? cap : 0, rotation: 0, flipH: false, flipV: false },
+        box: originBox(horizontal ? 0 : cap, horizontal ? cap : 0),
         sizing: horizontal ? { w: "fill", h: "fixed" } : { w: "fixed", h: "fill" },
         fills: [],
         strokes: [{ kind: "solid", color: { var: colors[emphasis] } }],

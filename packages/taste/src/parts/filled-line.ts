@@ -1,5 +1,5 @@
 import type { Color } from "@airdesign/doom"
-import type { TemplateNode } from "../block-tree.js"
+import { type TemplateNode, originBox } from "../block-tree.js"
 
 export function filledLine(
   { name, orientation = "horizontal" }: { name: string; orientation?: "horizontal" | "vertical" },
@@ -14,7 +14,7 @@ export function filledLine(
     name,
     props: {
       geometry: { kind: "rect" },
-      box: { x: 0, y: 0, w: weight, h: weight, rotation: 0, flipH: false, flipV: false },
+      box: originBox(weight, weight),
       sizing: orientation === "horizontal" ? { w: "fill", h: "fixed" } : { w: "fixed", h: "fill" },
       radius: 0,
       fills: [{ kind: "solid", color }],

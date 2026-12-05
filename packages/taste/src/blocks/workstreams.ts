@@ -1,11 +1,10 @@
 import { BlockPropertyError, choice, type Emphasis, focusIn, items, keysOf, text, counts } from "../block-props.js"
-import type { Child, LayoutFrame } from "../block-tree.js"
+import { type Child, type LayoutFrame, columnFrame, noPadding, originBox, rowFrame } from "../block-tree.js"
 import { defineBlock } from "./define-block.js"
 import { monthOf, periodGrid, periodName, periods, periodsOf, rowsOf, timeGrid, wordsOf } from "./month-periods.js"
 import type { Places, Span } from "./time-columns.js"
 
 const rules = counts({ fewestTeams: 2, mostTeams: 6 })
-const none = { t: 0, r: 0, b: 0, l: 0 } as const
 const forms = ["regular", "compact"] as const
 const looks = {
   regular: { band: "wide", corner: "{part.swimlane.band.wide}", gap: "{part.time-axis.calendarInset}" },
@@ -172,15 +171,10 @@ export const workstreams = defineBlock({
       entry.kind === "bar"
         ? [
             kit.part("range-bar", { name: `Bar: ${entry.key}`, emphasis: entry.light }, { cell: cell(entry.span) }),
-            {
-              type: "frame",
-              name: `Item: ${entry.key}`,
-              props: {
-                cell: cell(entry.place),
-                sizing: { w: "fill", h: "hug" },
-                layout: { mode: "column", gap: 0, padding: wordsPadding, align: "top-left" },
-              },
-              children: [
+            columnFrame(
+              `Item: ${entry.key}`,
+              { cell: cell(entry.place), sizing: { w: "fill", h: "hug" }, padding: wordsPadding },
+              [
                 kit.part("label", {
                   name: `Label: ${entry.key}`,
                   text: entry.work,
@@ -188,35 +182,22 @@ export const workstreams = defineBlock({
                   align: entry.align,
                 }),
               ],
-            } satisfies LayoutFrame,
+            ) satisfies LayoutFrame,
           ]
         : [
-            {
-              type: "frame",
-              name: `Point: ${entry.key}`,
-              props: {
-                cell: cell(entry.mark),
-                sizing: { w: "fill", h: "fill" },
-                layout: { mode: "row", gap: 0, padding: none, align: entry.edge },
-              },
-              children: [
-                kit.part("milestone", { name: `Marker: ${entry.key}`, shape: "diamond", emphasis: entry.light }),
-              ],
-            } satisfies LayoutFrame,
-            {
-              type: "frame",
-              name: `Hand-off: ${entry.key}`,
-              props: {
+            rowFrame(
+              `Point: ${entry.key}`,
+              { cell: cell(entry.mark), sizing: { w: "fill", h: "fill" }, align: entry.edge },
+              [kit.part("milestone", { name: `Marker: ${entry.key}`, shape: "diamond", emphasis: entry.light })],
+            ) satisfies LayoutFrame,
+            columnFrame(
+              `Hand-off: ${entry.key}`,
+              {
                 cell: cell(entry.note),
                 sizing: { w: "fill", h: "hug" },
-                layout: {
-                  mode: "column",
-                  gap: 0,
-                  padding: { ...wordsPadding, [entry.side === "after" ? "l" : "r"]: "{space.250}" },
-                  align: "top-left",
-                },
+                padding: { ...wordsPadding, [entry.side === "after" ? "l" : "r"]: "{space.250}" },
               },
-              children: [
+              [
                 kit.part("label", {
                   name: `Note: ${entry.key}`,
                   text: entry.handoff,
@@ -225,7 +206,7 @@ export const workstreams = defineBlock({
                   align: entry.side === "after" ? "left" : "right",
                 }),
               ],
-            } satisfies LayoutFrame,
+            ) satisfies LayoutFrame,
           ]
 
     const cellsOf = (entry: Entry): readonly Span[] =>
@@ -248,82 +229,61 @@ export const workstreams = defineBlock({
         { name: `Lane: ${key}`, owner: team, band: look.band, emphasis: focus === team ? "emphasised" : "default" },
         {
           children: [
-            {
-              type: "frame",
-              name: `Rows: ${key}`,
-              props: {
-                sizing: { w: "fill", h: "hug" },
-                layout: { mode: "column", gap: 0, padding: { ...none, l: look.gap }, align: "top-left" },
-              },
-              children: rows.map(rowOf(key)),
-            },
+            columnFrame(
+              `Rows: ${key}`,
+              { sizing: { w: "fill", h: "hug" }, padding: { ...noPadding, l: look.gap } },
+              rows.map(rowOf(key)),
+            ),
           ],
         },
       )
     })
 
-    const header: LayoutFrame = {
-      type: "frame",
-      name: "Header",
-      props: {
-        sizing: { w: "fill", h: "hug" },
-        layout: { mode: "row", gap: 0, padding: { ...none, b: "{space.100}" }, align: "top-left" },
-      },
-      children: [
+    const header: LayoutFrame = rowFrame(
+      "Header",
+      { sizing: { w: "fill", h: "hug" }, padding: { ...noPadding, b: "{space.100}" } },
+      [
         {
           type: "frame",
           name: "Corner",
           props: {
-            box: { x: 0, y: 0, w: look.corner, h: 0, rotation: 0, flipH: false, flipV: false },
+            box: originBox(look.corner, 0),
             sizing: { w: "fixed", h: "fixed" },
           },
           children: [],
         },
-        {
-          type: "frame",
-          name: "Calendar",
-          props: {
-            sizing: { w: "fill", h: "hug" },
-            layout: { mode: "column", gap: 0, padding: { ...none, r: inset, l: inset }, align: "top-left" },
-          },
-          children: [
-            kit.part(
-              "time-axis",
-              { name: "Axis", mode: form === "regular" ? "inset-calendar" : "calendar" },
-              {
-                sizing: { w: "fill", h: "hug" },
-                children: [
-                  periodGrid(
-                    "Periods",
-                    count,
-                    Array.from({ length: count }, (_, at) =>
-                      kit.part("label", {
-                        name: `Period ${String(at + 1)}`,
-                        text: periodName(period, first + at * months, at === 0),
-                        size: "caption",
-                        emphasis: "muted",
-                        align: "center",
-                      }),
-                    ),
+        columnFrame("Calendar", { sizing: { w: "fill", h: "hug" }, padding: { ...noPadding, r: inset, l: inset } }, [
+          kit.part(
+            "time-axis",
+            { name: "Axis", mode: form === "regular" ? "inset-calendar" : "calendar" },
+            {
+              sizing: { w: "fill", h: "hug" },
+              children: [
+                periodGrid(
+                  "Periods",
+                  count,
+                  Array.from({ length: count }, (_, at) =>
+                    kit.part("label", {
+                      name: `Period ${String(at + 1)}`,
+                      text: periodName(period, first + at * months, at === 0),
+                      size: "caption",
+                      emphasis: "muted",
+                      align: "center",
+                    }),
                   ),
-                ],
-              },
-            ),
-          ],
-        },
+                ),
+              ],
+            },
+          ),
+        ]),
       ],
-    }
+    )
 
-    return {
-      type: "frame",
-      name: "Workstreams",
-      props: {
-        box: { x: 0, y: 0, w: "{layout.region.body.w}", h: 0, rotation: 0, flipH: false, flipV: false },
-        sizing: { w: "fixed", h: "hug" },
-        layout: { mode: "column", gap: 0, padding: none, align: "top-left" },
-      },
-      children: [header, ...lanes],
-    }
+    return columnFrame(
+      "Workstreams",
+      { box: originBox("{layout.region.body.w}", 0), sizing: { w: "fixed", h: "hug" } },
+      [header, ...lanes],
+    )
   },
   advice:
     "Group the teams into families, or split them across slides with the same period; when every task needs its own row and dates, use a Gantt.",
