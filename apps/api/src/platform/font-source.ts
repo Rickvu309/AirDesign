@@ -86,7 +86,6 @@ export class FontSource {
     this.held.set(key, entry)
     entry.bytes.then(
       (bytes) => {
-        if (this.held.get(key) !== entry) return
         entry.size = bytes.byteLength
         this.heldBytes += entry.size
         for (const [each, held] of this.held) {
@@ -96,9 +95,7 @@ export class FontSource {
           this.heldBytes -= held.size
         }
       },
-      () => {
-        if (this.held.get(key) === entry) this.held.delete(key)
-      },
+      () => this.held.delete(key),
     )
     return entry.bytes
   }
