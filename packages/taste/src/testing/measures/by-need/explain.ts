@@ -1,3 +1,4 @@
+import { agentArchitecture } from "../agent-architecture.js"
 import { architecture } from "../architecture.js"
 import { authFlow } from "../auth-flow.js"
 import { bpmnProcess } from "../bpmn-process.js"
@@ -41,11 +42,13 @@ import { landingZone } from "../landing-zone.js"
 import { layers } from "../layers.js"
 import { logicModel } from "../logic-model.js"
 import { maturityLadder } from "../maturity-ladder.js"
+import { multiAgentSystem } from "../multi-agent-system.js"
 import { orgChart } from "../org-chart.js"
 import { participantFlow } from "../participant-flow.js"
 import { pipeline } from "../pipeline.js"
 import { processFlow } from "../process-flow.js"
 import { pyramid } from "../pyramid.js"
+import { ragPipeline } from "../rag-pipeline.js"
 import { requestPath } from "../request-path.js"
 import { sequenceDiagram } from "../sequence-diagram.js"
 import { stageGate } from "../stage-gate.js"
@@ -61,6 +64,7 @@ import { venn } from "../venn.js"
 import { workedExample } from "../worked-example.js"
 
 export const explain = {
+  "agent-architecture": agentArchitecture,
   architecture,
   "auth-flow": authFlow,
   "bpmn-process": bpmnProcess,
@@ -104,11 +108,13 @@ export const explain = {
   layers,
   "logic-model": logicModel,
   "maturity-ladder": maturityLadder,
+  "multi-agent-system": multiAgentSystem,
   "org-chart": orgChart,
   "participant-flow": participantFlow,
   pipeline,
   "process-flow": processFlow,
   pyramid,
+  "rag-pipeline": ragPipeline,
   "request-path": requestPath,
   "sequence-diagram": sequenceDiagram,
   "stage-gate": stageGate,

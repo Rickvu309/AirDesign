@@ -1,0 +1,121 @@
+{
+  "name": "agent-architecture",
+  "kind": "block",
+  "exhibits": ["architecture-diagram", "technical-figure"],
+  "layout": "graph",
+  "job": "Use agent-architecture to show one deciding agent, its model, typed tools and memory, and the checkpoint that guards an exchange. Follow a tool result back to the same agent. Use multi-agent-system for two or more deciding agents and rag-pipeline for retrieval over an indexed corpus.",
+  "references": [
+    {
+      "title": "Google Cloud Architecture Center, ReAct pattern",
+      "url": "https://docs.cloud.google.com/architecture/choose-design-pattern-agentic-ai-system",
+      "asset": "https://docs.cloud.google.com/static/architecture/images/choose-design-pattern-agentic-ai-system-react.svg",
+      "what was measured": "Artwork fitted proportionally to 1920 × 532 px within 1920 × 1080. Element-name ink height 21 px (AI model, y=98–118). Clear gap 243 px (Agent system right x≈533 to AI model left x≈776). Zone padding n/a (no framed zone). The observe step writes relevant information into memory and the loop returns to the deciding model."
+    },
+    {
+      "title": "Google Cloud Architecture Center, Single-agent AI system using ADK and Cloud Run",
+      "url": "https://docs.cloud.google.com/architecture/single-agent-ai-system-adk-cloud-run",
+      "asset": "https://docs.cloud.google.com/static/architecture/images/single-agent-ai-system-adk-cloud-run.svg",
+      "what was measured": "Artwork fitted proportionally to 1920 × 966 px within 1920 × 1080. Element-name ink height 17 px (Model Armor, y=477–493). Clear gap 28 px (Model Armor right x≈1113 to AI model left x≈1141). Zone padding 23 px (Agent zone top y≈413 to ADK card top y≈436). The model input and response pass through a guardrail. Runtime and tool infrastructure add deployment detail."
+    },
+    {
+      "title": "Anthropic, The augmented LLM",
+      "url": "https://www.anthropic.com/research/building-effective-agents",
+      "asset": "https://assets.claude.com/bba3d0e7336751fea8440726d52709047334962d.png",
+      "what was measured": "Artwork fitted proportionally to 1920 × 800 px within 1920 × 1080. Element-name ink height 24 px (Tools, y=579–602). Clear gap 289 px (In right x≈589 to LLM left x≈878). Zone padding n/a (no framed zone). Memory and tool access have different exchange labels. The figure isolates capabilities around one model."
+    }
+  ],
+  "rules": [
+    {
+      "id": "agent-architecture-one-decider",
+      "rule": "Does one named agent make the next-action decision, with the model, tools and memory shown as capabilities it uses?",
+      "source": {
+        "id": "G4-AI-GCP-PATTERNS",
+        "section": "Single-agent system (\"uses an AI model, a defined set of tools, and a comprehensive system prompt\"; the agent decides \"which tools to use from a defined set\"). Exactly one deciding agent is the A1 scope."
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "agent-architecture-typed-access",
+      "rule": "Can the reader distinguish tool calls and results from memory reads or writes, and identify the purpose of each?",
+      "source": {
+        "id": "G4-AI-ANTHROPIC-AGENTS",
+        "section": "Building block: The augmented LLM (\"an LLM enhanced with augmentations such as retrieval, tools, and memory\") and its figure, which labels each exchange separately (query and results, call and response, read and write)"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "agent-architecture-result-loop",
+      "rule": "Does a tool result return to the same decision point that selected the tool, where it can inform the next action or the answer?",
+      "source": {
+        "id": "G4-AI-GCP-PATTERNS",
+        "section": "Reason and act (ReAct) pattern / Observation (\"The model receives the output from the tool and it saves relevant information in its memory\") and Thought"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "agent-architecture-guardrail-checkpoint",
+      "rule": "Can the reader locate the guardrail on the exchange it checks and tell what it checks?",
+      "source": {
+        "id": "G4-AI-GCP-SINGLE",
+        "section": "Agentic flow (\"sends the inference request through Model Armor to the AI model\"; \"Model Armor inspects and sanitizes prompts and model responses\") and Architecture components / Model Armor"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "agent-architecture-focus",
+      "rule": "Does the diagram stay at the level of the agent’s functional parts and show only the tool paths needed for the task in the title?",
+      "source": {
+        "id": "FIELD-azure-well-architected-architecture-design-diagrams",
+        "section": "Diagramming practices / Layer, don’t overload"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "agent-architecture-notation-key",
+      "rule": "Does the key explain every line style, border and mark the diagram uses, and repeat nothing already labelled in place? An icon inside a card that names its service is labelled by that card.",
+      "source": {
+        "id": "C4C",
+        "section": "General / Key, Elements / Meaning of shapes, colours and borders, Relationships / Meaning of arrowheads and line styles"
+      },
+      "basis": "standard"
+    }
+  ],
+  "range": [
+    {
+      "case": "Smallest box, 1176 × 600 px (estimate)",
+      "expected": "Estimate for one agent with its model, one tool, memory and a guardrail, in three 248 px stage columns: the guardrail, the agent, then model, tool and memory stacked. Two 192 px gutters hold the exchange labels (\"checks prompt\" is 168 px, \"reads history\" 146 px and \"tool result\" 114 px at 24 px), so 3 × 248 + 2 × 192 + 48 px of margin = 1176 px. At 28 px semibold, \"Support agent\" is 196 px and fits the 216 px text area, but \"Session memory\" (225 px) wraps. The stacked column is 96 + 48 + 96 + 48 + 130 = 418 px under a 40 px stage heading. A 24 px gap, a 64 px key strip and 48 px of margin give 594 px. Refuse a smaller box and give the minimum."
+    },
+    {
+      "case": "Two tool types",
+      "expected": "Give each tool a name and purpose, keep their returned results traceable back to the same agent, and show memory as its own typed access."
+    },
+    {
+      "case": "Most parts on a slide",
+      "expected": "Up to 9 parts in four stage columns on 16:9, including one decision-making agent, its model and the guardrail (estimate). Four 248 px columns and three 192 px gutters take 1568 px. A column holds four one-line cards with 48 px gaps (40 + 4 × 96 + 3 × 48 = 568 px, plus a 24 px gap and a 64 px key = 656 px), or three when names wrap."
+    },
+    {
+      "case": "Long tool, memory or checkpoint names",
+      "expected": "Wrap at word boundaries or give each a short unique label and expand it in the key. Keep the policy the checkpoint applies visible."
+    },
+    {
+      "case": "Missing guardrail, typed memory or result path",
+      "expected": "Ask where the check runs, what the agent reads or writes, or where the tool result returns. Preserve the single decision point when the missing detail is supplied."
+    },
+    {
+      "case": "Beyond the range",
+      "expected": "Split independent tool paths across views that repeat the agent identity. For two or more deciding agents use multi-agent-system. For retrieval over an indexed corpus use rag-pipeline."
+    }
+  ],
+  "measures": [
+    {
+      "id": "agent-architecture-peer-gap",
+      "what": "Clear distance between sampled peers",
+      "how": "Fit the artwork proportionally within 1920 × 1080 px. Subtract the facing outline or icon or text footprint coordinates along the axis between the named peer objects or stage frames. Coordinates are relative to the fitted artwork’s top left.",
+      "min": 28,
+      "max": 289,
+      "unit": "px",
+      "basis": "Observed min–max of the pixel-rounded samples in 3 published figures. These bounds describe reference artwork at the fitted size. Our boxes use 192 px gutters and 48 px stack gaps, inside the range."
+    }
+  ],
+  "instead": ["legend-only-if-needed"]
+}

@@ -1,0 +1,7 @@
+{
+  "id": "G4-AI-GCP-RAG",
+  "title": "Google Cloud Architecture Center, RAG infrastructure using Agent Platform and AlloyDB",
+  "url": "https://docs.cloud.google.com/architecture/rag-capable-gen-ai-app-using-vertex-ai",
+  "tier": 1,
+  "read": "summary"
+}
