@@ -301,6 +301,7 @@ export function verticalLinks(
   top: number,
   keyFor: (name: string) => string,
   kit: Kit,
+  plain = false,
 ): readonly Child[] {
   const pad = kit.number("{space.100}")
   return links.flatMap(({ from, to, down, label, start, y, w, h }) => {
@@ -316,7 +317,7 @@ export function verticalLinks(
       }),
       kit.part(
         "label",
-        { name: `${name} label`, text: label, size: "caption", emphasis: "muted" },
+        { name: `${name} label`, text: label, size: "caption", emphasis: plain ? "default" : "muted" },
         at((left + right) / 2 + pad, top + y, w, h),
       ),
     ]

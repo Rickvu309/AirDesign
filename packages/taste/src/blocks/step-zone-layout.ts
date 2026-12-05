@@ -1,8 +1,6 @@
 import { type Child, type LayoutFrame, type Place, noPadding } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import {
-  cardHeightOf,
-  cardsFor,
   checkLinks,
   keysFor,
   layersOf,
@@ -16,6 +14,7 @@ import {
   type ZoneLink,
   type ZonePart,
 } from "./zone-layout.js"
+import { cardHeightOf, cardsFor } from "./zone-node-cards.js"
 import { zoneLinks, type Channel, type Gutter, type LaneAnchor, type LinkLook } from "./zone-links.js"
 const hugging = { w: "hug", h: "hug" } as const
 

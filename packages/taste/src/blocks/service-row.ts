@@ -1,6 +1,7 @@
 import { drawBlock, type Child, type LayoutFrame, type Place } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
-import { cardHeightOf, cardsFor, keysFor, type ZonePart } from "./zone-layout.js"
+import { keysFor, type ZonePart } from "./zone-layout.js"
+import { cardHeightOf, cardsFor } from "./zone-node-cards.js"
 import { lineInLanes, type Channel } from "./zone-links.js"
 
 const fixed = { w: "fixed", h: "fixed" } as const

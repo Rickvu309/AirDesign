@@ -14,6 +14,7 @@ import {
   widerRoom,
 } from "./zone-bands.js"
 import { type Member, roomFor, type Row, type Sides, zoneBottoms } from "./zone-column-room.js"
+import { cardHeightOf, cardsFor } from "./zone-node-cards.js"
 import { posterLayout } from "./zone-poster.js"
 import { type Channel, connect, type Gutter, linkRoom, zoneArrows, type ZoneLink } from "./zone-links.js"
 
@@ -112,52 +113,6 @@ export function keysFor(parts: readonly ZonePart[], layers: readonly string[], z
   const keyed = keysOf(named, (at) => `Part ${String(at + 1)}`, ["System", "Key"])
   const keys = new Map(named.map((name, at) => [name, keyed[at]!]))
   return (name) => keys.get(name.trim())!
-}
-
-export function cardHeightOf(parts: readonly ZonePart[], cardWidth: number, kit: Kit, reserveIcon = true): number {
-  const inset = kit.number("{part.node.inset.detail}")
-  const iconSize = kit.number("{part.node.icon}")
-  const iconGap = kit.number("{part.node.icon.gap}")
-  return Math.max(
-    ...parts.map(({ name, type, technology, does, icon = "" }) => {
-      const words = kit.labelSize(
-        [`**${name.trim()}**`, `[${type}: ${technology}]`, does].join("\n"),
-        "caption",
-        cardWidth - 2 * inset,
-      )
-      const padded = words.h + 2 * inset
-      return reserveIcon || icon.trim() !== "" ? padded + iconSize + iconGap : padded
-    }),
-  )
-}
-
-export function cardsFor(
-  parts: readonly ZonePart[],
-  path: readonly string[],
-  keyFor: KeyFor,
-  place: Place | ((name: string, offset: number) => Place),
-  kit: Kit,
-) {
-  return (layer: string, offset = 0) =>
-    parts
-      .filter((each) => each.layer.trim() === layer)
-      .map(({ name, type, technology, does, icon = "" }) =>
-        kit.part(
-          "node",
-          {
-            name: keyFor(name),
-            text: name,
-            type,
-            technology,
-            does,
-            size: "detail",
-            align: "center",
-            emphasis: path.includes(name) ? "emphasised" : "default",
-            icon: icon.trim(),
-          },
-          typeof place === "function" ? place(name, offset) : place,
-        ),
-      )
 }
 
 export type Zoned = {
@@ -360,6 +315,7 @@ export function zoneLayout(
     routing = "automatic",
     form = "slide",
     emphasisePath = false,
+    plainLabels = false,
     refuse,
   }: {
     readonly parts: readonly ZonePart[]
@@ -372,6 +328,7 @@ export function zoneLayout(
     readonly routing?: "automatic" | "lanes"
     readonly form?: "slide" | "poster"
     readonly emphasisePath?: boolean
+    readonly plainLabels?: boolean
     readonly refuse: Refuse
   },
   kit: Kit,
@@ -512,7 +469,7 @@ export function zoneLayout(
   const { stacks, child, columns, zoneSides, cardTop, lines, lanes } = laid
   const frames =
     stacks === undefined ? [] : bandFrames(stacks.bands, columns, zoneSides, ancestors, cardTop, keyFor, kit)
-  const upright = stacks === undefined ? [] : verticalLinks(stacks.links, columns, cardTop, keyFor, kit)
+  const upright = stacks === undefined ? [] : verticalLinks(stacks.links, columns, cardTop, keyFor, kit, plainLabels)
   const drawing: LayoutFrame =
     bands.length === 0
       ? { ...child, children: [...child.children, ...lines, ...upright] }
