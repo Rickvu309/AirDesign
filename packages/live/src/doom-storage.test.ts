@@ -6,6 +6,7 @@ import { deleteDatabase } from "./device.js"
 import { createDoomDeck, openDoomDeck } from "./doom-deck.js"
 import { memoryDoomRemote, type DoomRemote } from "./doom-remote.js"
 import { memoryStorage } from "./doom-storage.js"
+import { words } from "./testing/offline-tabs.js"
 
 const id = doom.nodeId
 const deckNode = id("s:1")
@@ -14,14 +15,6 @@ const slide = id("s:3")
 const title = id("s:4")
 const card = id("s:5")
 const at = (parent: doom.NodeId) => ({ id: parent, at: orderKeyBetween(null, null) })
-const words = (chars: string): doom.Text => ({
-  chars,
-  spans: [],
-  paras: [{}],
-  style: "body",
-  resize: "height",
-  alignV: "top",
-})
 
 const start: doom.Edit = {
   once: "start",

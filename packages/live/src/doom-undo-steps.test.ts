@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest"
 import { createDoomDeck, openDoomDeck } from "./doom-deck.js"
 import { memoryDoomRemote } from "./doom-remote.js"
 import { memoryStorage } from "./doom-storage.js"
+import { words } from "./testing/offline-tabs.js"
 
 const id = doom.nodeId
 const [deckNode, row, slide, title, outer, inner, side] = [
@@ -16,14 +17,6 @@ const [deckNode, row, slide, title, outer, inner, side] = [
   id("s:7"),
 ] as const
 const at = (parent: doom.NodeId) => ({ id: parent, at: orderKeyBetween(null, null) })
-const words = (chars: string): doom.Text => ({
-  chars,
-  spans: [],
-  paras: [{}],
-  style: "body",
-  resize: "height",
-  alignV: "top",
-})
 
 const start: doom.Edit = {
   once: "start",

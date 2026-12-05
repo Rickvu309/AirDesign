@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest"
 import { createDoomDeck, openDoomDeck } from "./doom-deck.js"
 import { memoryDoomRemote } from "./doom-remote.js"
 import { memoryStorage } from "./doom-storage.js"
+import { placed } from "./testing/offline-tabs.js"
 
 const id = doom.nodeId
 const [deckNode, row, slide, card, outer, group, inner, tied, side, line, later, holder, anchor, link] = [
@@ -30,7 +31,6 @@ const lineFrom = (start: unknown) => ({
   arrows: ["none", "none"],
 })
 const at = (parent: doom.NodeId) => ({ id: parent, at: orderKeyBetween(null, null) })
-const placed = (x: number) => ({ x, y: 0, w: 100, h: 50, rotation: 0, flipH: false, flipV: false })
 
 const start: doom.Edit = {
   once: "start",
