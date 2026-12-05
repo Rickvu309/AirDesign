@@ -1,3 +1,4 @@
+import type { Pool } from "pg"
 import type { Sql } from "../platform/pool.js"
 
 export type Held = { readonly reached: Promise<void>; readonly release: () => void; readonly answered: Promise<void> }
@@ -59,4 +60,28 @@ export function heldQueries(target: Sql): HeldQueries {
     },
   }) as Sql
   return { db, hold, times }
+}
+
+export function holdingTwoWrites(pool: Pool): Pool {
+  let arrived = 0
+  let openGate = () => {}
+  const bothRead = new Promise<void>((resolve) => {
+    openGate = resolve
+  })
+  return new Proxy(pool, {
+    get(target, name) {
+      if (name === "query") {
+        return async (text: unknown, ...rest: unknown[]) => {
+          if (String(text).includes("update session.oauth_grant")) {
+            arrived += 1
+            if (arrived === 2) openGate()
+            await bothRead
+          }
+          return Reflect.apply(target.query, target, [text, ...rest]) as unknown
+        }
+      }
+      const value: unknown = Reflect.get(target, name, target)
+      return typeof value === "function" ? value.bind(target) : value
+    },
+  })
 }

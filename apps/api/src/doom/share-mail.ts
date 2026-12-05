@@ -1,4 +1,4 @@
-import type { Mail, Sender } from "../platform/mail.js"
+import { escaped, type Mail, type Sender } from "../platform/mail.js"
 import type { Tell } from "./deck-share.js"
 import { button, card, edge, ink, page, quiet, white } from "./share-mail-art.js"
 
@@ -22,15 +22,6 @@ const copy = {
   fallback: "If the button doesn't work, open this link:",
   wordmark: "AirDesign",
 } as const
-
-function escaped(value: string): string {
-  return value
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;")
-    .replaceAll("'", "&#39;")
-}
 
 export function shareMail(to: string, invite: ShareInvite): Mail {
   const by = invite.by.trim() === "" ? copy.someone : invite.by

@@ -7,6 +7,7 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vites
 import { bearerPrincipal, DeckListen, openPool, type Mail, type Sql } from "./index.js"
 import { geminiCallback, geminiRegistration } from "./oauth/testing/gemini-registration.js"
 import { ask, askForm, postgresInfo, serve, signInByCode, verifierPair } from "./testing/harness.js"
+import { holdingTwoWrites } from "./testing/held-queries.js"
 
 const start = 1_000_000
 const loopback = "http://127.0.0.1:8123/cb"
@@ -144,30 +145,6 @@ describe("the token client id by HTTP Basic", () => {
     expect(await works(pair.access)).toBe(true)
   })
 })
-
-function holdingTwoWrites(pool: Pool): Pool {
-  let arrived = 0
-  let openGate = () => {}
-  const bothRead = new Promise<void>((resolve) => {
-    openGate = resolve
-  })
-  return new Proxy(pool, {
-    get(target, name) {
-      if (name === "query") {
-        return async (text: unknown, ...rest: unknown[]) => {
-          if (String(text).includes("update session.oauth_grant")) {
-            arrived += 1
-            if (arrived === 2) openGate()
-            await bothRead
-          }
-          return Reflect.apply(target.query, target, [text, ...rest]) as unknown
-        }
-      }
-      const value: unknown = Reflect.get(target, name, target)
-      return typeof value === "function" ? value.bind(target) : value
-    },
-  })
-}
 
 describe("a rotating grant's grace window", () => {
   const rotating = () => connected({ redirect_uris: [loopback], client_name: "Claude Code" }, loopback)

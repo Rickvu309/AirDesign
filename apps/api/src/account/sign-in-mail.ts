@@ -1,3 +1,4 @@
+import { escaped } from "../platform/mail.js"
 import { mailDark, mailLight, mailRadius } from "./sign-in-mail-art.js"
 
 export type SignInMailInput = { readonly link: string; readonly code: string; readonly minutes: number }
@@ -30,15 +31,6 @@ const copy = {
       ? `Use the code or link inside. Both expire in ${String(minutes)} minute.`
       : `Use the code or link inside. Both expire in ${String(minutes)} minutes.`,
 } as const
-
-function escaped(value: string): string {
-  return value
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;")
-    .replaceAll("'", "&#39;")
-}
 
 function signInText({ link, code, minutes }: SignInMailInput): string {
   return [copy.textHeading, "", code, "", copy.textWhere, "", link, "", copy.expiry(minutes), "", copy.ignore, ""].join(
