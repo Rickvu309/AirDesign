@@ -15,6 +15,7 @@ let broken = false
 const originals: OriginalStore = {
   read: async () => undefined,
   write: async () => {},
+  copy: async () => false,
   upload: (key, bytes) => store.upload(key, bytes),
   download: (key) => store.download(key),
   size: (key) => store.size(key),

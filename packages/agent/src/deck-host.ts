@@ -101,6 +101,7 @@ export type DeckHost = {
     nodes: readonly doom.NodeId[],
   ) => Promise<doom.LayerPositions | doom.Doom | undefined>
   readonly images?: (deck: DeckId, names: readonly string[]) => Promise<NamedImages>
+  readonly releaseImages?: (deck: DeckId) => Promise<void>
   readonly measure?: (
     folds: readonly doom.Doom[],
     layers?: readonly doom.NodeId[],

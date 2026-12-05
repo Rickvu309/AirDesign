@@ -43,6 +43,8 @@ where not exists (select 1 from deck.media held where held.key = dropped.key)
   and not exists (select 1 from deck.template_media kept where kept.key = dropped.key)
 on conflict (key) do nothing`
 
+const copiesTogether = 8
+
 export type Held = { readonly key: string; readonly sha256: string; readonly bytes: number }
 type Refused = { readonly ok: false; readonly refusal: "payload" | "storage" | "present" | "missing" }
 
@@ -79,22 +81,24 @@ export async function copyObjects(
   if (sources.length === 0) return []
   if (store === undefined) return { ok: false, refusal: "storage" }
   const copied: Held[] = []
-  try {
-    for (const source of sources) {
-      const bytes = await store.read(source.key)
-      if (bytes === undefined) {
-        await dropCopies(db, copied, email)
-        return { ok: false, refusal: "missing" }
-      }
+  const queue = [...sources]
+  let missing = false
+  const worker = async () => {
+    for (let source = queue.shift(); source !== undefined && !missing; source = queue.shift()) {
       const key = keyOf(source.sha256)
-      await store.write(key, bytes)
-      copied.push({ key, sha256: source.sha256, bytes: source.bytes })
+      if (await store.copy(source.key, key)) copied.push({ key, sha256: source.sha256, bytes: source.bytes })
+      else missing = true
     }
-  } catch (error) {
-    await dropCopies(db, copied, email)
-    throw error
   }
-  return copied
+  const settled = await Promise.allSettled(Array.from({ length: Math.min(copiesTogether, sources.length) }, worker))
+  const failed = settled.find((each) => each.status === "rejected")
+  if (failed !== undefined) {
+    await dropCopies(db, copied, email)
+    throw failed.reason
+  }
+  if (!missing) return copied
+  await dropCopies(db, copied, email)
+  return { ok: false, refusal: "missing" }
 }
 
 export function cleanFold(source: doom.Doom): doom.Doom | undefined {
