@@ -2,7 +2,10 @@ import { execFileSync } from "node:child_process"
 import { copyFileSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs"
 import { tmpdir } from "node:os"
 import path from "node:path"
+import fc from "fast-check"
 import { describe, expect, it } from "vitest"
+import { testsFor, unitSecondsBudget } from "../../../../scripts/gate.mjs"
+import { unrecordedSeconds } from "../../../../scripts/spec-seconds.mjs"
 import { proofPlan } from "./prove-plan.mjs"
 import { budgetedUnitStep, lookResult, readFacts } from "./prove.mjs"
 
@@ -268,4 +271,42 @@ describe("budgetedUnitStep", () => {
     })
     expect(ran).toEqual([])
   })
+})
+
+it("runs only the unit files the local gate budget picks, whatever the change reaches", async () => {
+  const inventory = Array.from({ length: 12 }, (_, at) => `packages/p${String(at % 3)}/src/t${String(at)}.test.ts`)
+  const sources = Array.from({ length: 6 }, (_, at) => `packages/p${String(at % 3)}/src/t${String(at)}.ts`)
+  await fc.assert(
+    fc.asyncProperty(
+      fc.dictionary(fc.constantFrom(...inventory), fc.integer({ min: 0, max: 40 })),
+      fc.subarray(sources, { minLength: 1 }),
+      fc.subarray(inventory),
+      fc.constantFrom("all", "folders"),
+      async (seconds, changed, related, reach) => {
+        const map = {
+          unitTests: reach === "all" ? "all" : [...new Set(changed.map((file) => file.split("/src/")[0] + "/"))],
+          readers: [],
+        }
+        const picked = testsFor({ map, related, inventory, changed, seconds })
+        const ran = []
+        const step = budgetedUnitStep({
+          picked: { ...picked, related },
+          budgetSeconds: unitSecondsBudget,
+          json: "/tmp/unit.json",
+          runSelected: async (files) => {
+            ran.push(...files)
+            return { passed: true, result: "" }
+          },
+        })
+        await step.go()
+        const estimate = unrecordedSeconds(seconds)
+        const cost = (file) => 1 + estimate(file) / 2
+        const own = new Set(changed.map((file) => file.replace(/\.ts$/, ".test.ts")))
+        const spent = ran.filter((file) => !own.has(file)).reduce((sum, file) => sum + cost(file), 0)
+        expect(ran.every((file) => picked.files.includes(file))).toBe(true)
+        expect(spent).toBeLessThanOrEqual(unitSecondsBudget)
+      },
+    ),
+    { numRuns: 200 },
+  )
 })
