@@ -2,7 +2,7 @@ import { isSlideFormat, readDeckId, type DeckId, type DoomRefusal, type SlideFor
 import { limits } from "@airdesign/doom"
 import * as doom from "@airdesign/doom"
 
-import { isUniqueViolation, type Sql } from "../platform/pool.js"
+import { inOpenTransaction, inTransaction, isUniqueViolation, type Sql } from "../platform/pool.js"
 import { type Part, partOf, partSql, seedsOf } from "./doom-edit-part.js"
 import { nodeRows, writeNodesSql } from "./doom-rows.js"
 import { readRunRecord } from "./doom-run-record.js"
@@ -231,22 +231,24 @@ export async function editDoom(
     const run = read.author.kind === "agent" ? read.author.run : undefined
     const replaced = run === undefined ? null : JSON.stringify(doom.replacedBy(part, landed))
     try {
-      const wrote = await db.query(updateSql, [
-        parsed.deck,
-        landed.rev,
-        runsMoved ? JSON.stringify(doom.runsToJson(next.runs)) : null,
-        stored.elements + landing.delta.elements,
-        stored.slides + landing.delta.slides,
-        deck === undefined ? null : ((deck.node as { name?: string }).name ?? ""),
-        part.rev,
-        landed.once,
-        JSON.stringify(read),
-        JSON.stringify(touched),
-        replaced,
-        discarded,
-        email,
-        stored.removals,
-      ])
+      const write = (client: Sql) =>
+        client.query(updateSql, [
+          parsed.deck,
+          landed.rev,
+          runsMoved ? JSON.stringify(doom.runsToJson(next.runs)) : null,
+          stored.elements + landing.delta.elements,
+          stored.slides + landing.delta.slides,
+          deck === undefined ? null : ((deck.node as { name?: string }).name ?? ""),
+          part.rev,
+          landed.once,
+          JSON.stringify(read),
+          JSON.stringify(touched),
+          replaced,
+          discarded,
+          email,
+          stored.removals,
+        ])
+      const wrote = await (inOpenTransaction(db) ? inTransaction(db, write) : write(db))
       if (wrote.rows.length > 0) return { ok: true, deck: parsed.deck, rev: landed.rev } as const
     } catch (error) {
       if (!isUniqueViolation(error)) throw error
