@@ -1,0 +1,441 @@
+{
+  "block": "cache-pattern",
+  "variant": "write-behind",
+  "definition": "sha256:b9b99542b85cb05c3be3153324408a1a4aab97eb4a67b791fe7e9897c780baaa",
+  "checklist": "sha256:1452dae052856d4edbca11d5f230cbfd952de62857c08ab9399d2473614d6136",
+  "judge": {
+    "vendor": "xai",
+    "model": "grok-4.7"
+  },
+  "date": "2026-12-05",
+  "images": {
+    "clinical": "sha256:da3743686d3bb72603fb5195e6891ce084c9284a473813d829c90f582daeaaaa",
+    "consulting": "sha256:6f2a4e8baf09ef8b14ba77db751f70bd181c059d94818b7a89ec50d3540a2c7a",
+    "editorial": "sha256:dd2d5372898a809f3e3ebaba6521ead0128642eab7c9b691d98419ce65b256b9",
+    "midnight": "sha256:d245a02c86f6481d862dfe3b47ab72f86815c074b2285bc62f5cab1cbcbf2a85",
+    "neutral": "sha256:2e5a53e78c25368d36ef577bc10d8404d242ff333070d7925598754178da6aff",
+    "technical": "sha256:0d824afc9f09db62568e3f24d7ae8988cdb9f118e08c4b91700380c59b782908"
+  },
+  "answers": {
+    "clinical": {
+      "cache-pattern-policy": {
+        "answer": "yes",
+        "evidence": "The subtitle under Redis saves price changes to PostgreSQL later reads Write-behind, with a globe on Catalogue [App: App Service] and Serves product pages on one line, stacked discs on Redis [Cache: Azure Redis], and a cylinder on Product store [Store: PostgreSQL]."
+      },
+      "cache-pattern-read-branches": {
+        "answer": "n/a",
+        "evidence": "No read path is shown: the only routes are a solid Write: caches new price from the globe card into Redis and a dashed Persist: saves price later from Redis into the cylinder card."
+      },
+      "cache-pattern-cache-aside-owner": {
+        "answer": "n/a",
+        "evidence": "The policy is not cache-aside: the subtitle says Write-behind, and there is no miss or five-minute fill, only the price write into Redis and the later save onward."
+      },
+      "cache-pattern-read-through-owner": {
+        "answer": "n/a",
+        "evidence": "The policy is not read-through: the subtitle says Write-behind, and Redis does not fetch a product row; it receives Write: caches new price and later sends Persist: saves price later."
+      },
+      "cache-pattern-write-behind-order": {
+        "answer": "yes",
+        "evidence": "The solid arrow Write: caches new price runs from the globe Catalogue card into Redis first, and the dashed arrow Persist: saves price later continues from Redis into the cylinder Product store."
+      },
+      "cache-pattern-route-key": {
+        "answer": "yes",
+        "evidence": "The key shows a solid arrow Write to cache and a dashed arrow Saved later by the cache, matching the price write and the later persist, and it does not list the globe, discs, or cylinder already named on the cards."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Write: caches new price sits above the solid shaft that ends in the disc card, and Persist: saves price later sits above the dashed shaft that ends in the cylinder card."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The title's Redis, saves, price, PostgreSQL, and later reappear as the Redis card, Persist: saves price later, the new-price write, and [Store: PostgreSQL], under Write-behind."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: the clinical write-behind sheet is three icon cards and two arrows, with Serves product pages kept on one line."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The one-line duty Serves product pages and the tags Azure Redis and PostgreSQL are written in full on the price-write sheet, with no clipped token for later."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark Write: caches new price and dark Persist: saves price later sit on the white gap between the pale icon cards."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Catalogue, Redis, and Product store are bold on the globe card, the disc card, and the cylinder card, above their App, Cache, and Store tags."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Black Catalogue and the dark one-line Serves product pages sit on the pale grey globe card on the white page."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack with a separate key: the write-behind key pairs a solid Write to cache arrow with a dashed Saved later by the cache arrow."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Write to cache and Saved later by the cache sit on open white under the icon cards, with no box around the two samples."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "The write-behind samples share dark ink and are told apart by a solid shaft for Write to cache and a dashed shaft for Saved later by the cache."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Those key phrases are dark on white, as dark as the Persist: saves price later label above them."
+      }
+    },
+    "consulting": {
+      "cache-pattern-policy": {
+        "answer": "yes",
+        "evidence": "Write-behind is the subtitle, and the icon-free grey panels are Catalogue [App: App Service] with Serves product pages on one line, Redis [Cache: Azure Redis], and Product store [Store: PostgreSQL]."
+      },
+      "cache-pattern-read-branches": {
+        "answer": "n/a",
+        "evidence": "No read path is shown: between the plain panels a solid arrow says Write: caches new price into Redis and a dashed arrow says Persist: saves price later into Product store."
+      },
+      "cache-pattern-cache-aside-owner": {
+        "answer": "n/a",
+        "evidence": "The policy is not cache-aside: the subtitle says Write-behind, and the plain Catalogue panel writes a new price into Redis instead of reading a row and evicting a key."
+      },
+      "cache-pattern-read-through-owner": {
+        "answer": "n/a",
+        "evidence": "The policy is not read-through: the subtitle says Write-behind, and the plain Redis panel has no miss request, only an inbound price write and an outbound later save."
+      },
+      "cache-pattern-write-behind-order": {
+        "answer": "yes",
+        "evidence": "From the icon-free Catalogue panel the solid Write: caches new price reaches Redis before the dashed Persist: saves price later leaves Redis for the plain Product store panel."
+      },
+      "cache-pattern-route-key": {
+        "answer": "yes",
+        "evidence": "On the icon-free sheet the key still explains both strokes, solid Write to cache and dashed Saved later by the cache, and it does not repeat Catalogue, Redis, or Product store."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Write: caches new price is centered over the solid arrow that stops at the plain Redis panel, and Persist: saves price later is centered over the dashed arrow that stops at the plain Product store panel."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Price, later, Redis, and PostgreSQL from the title match Write: caches new price, Persist: saves price later, the middle panel Redis, and [Store: PostgreSQL], with the subtitle Write-behind."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: three icon-free panels keep Serves product pages on one line and use only a price write and a later save."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The plain panels spell App Service, Azure Redis, PostgreSQL, and the one-line Serves product pages without inventing a short form for the later save."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark one-line Serves product pages inside the light grey Catalogue panel and dark Persist: saves price later on white are both dark on light grounds."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "The plain grey panels are titled Catalogue, Redis, and Product store, centered with open grey around the words and no icon replacing a title."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black Redis and [Cache: Azure Redis] are centered on a light grey panel against the white page."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack with a separate key: under the icon-free price panels the key is solid Write to cache and dashed Saved later by the cache."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Write to cache and Saved later by the cache lie on bare white beneath the plain panels, arrow samples included and no frame."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "The consulting write-behind key uses one dark colour and separates Write to cache from Saved later by the cache by a solid shaft versus a dashed shaft."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "The consulting key words are near-black on white, not set on the grey of the panels."
+      }
+    },
+    "editorial": {
+      "cache-pattern-policy": {
+        "answer": "yes",
+        "evidence": "On cream the subtitle reads Write-behind under Redis saves price changes to PostgreSQL later, and the icon-free sand panels are Catalogue, Redis [Cache: Azure Redis], and Product store [Store: PostgreSQL]."
+      },
+      "cache-pattern-read-branches": {
+        "answer": "n/a",
+        "evidence": "No read path is shown: a solid Write: caches new price enters the sand Redis panel and a dashed Persist: saves price later enters the sand Product store panel."
+      },
+      "cache-pattern-cache-aside-owner": {
+        "answer": "n/a",
+        "evidence": "The policy is not cache-aside: the cream subtitle says Write-behind, and the sand Catalogue panel, with Serves stacked over product pages, only writes a new price."
+      },
+      "cache-pattern-read-through-owner": {
+        "answer": "n/a",
+        "evidence": "The policy is not read-through: the subtitle says Write-behind, and nothing on the cream sheet fetches or caches a product row on a miss."
+      },
+      "cache-pattern-write-behind-order": {
+        "answer": "yes",
+        "evidence": "The solid Write: caches new price leaves the sand Catalogue panel for Redis, and only then does the dashed Persist: saves price later leave Redis for the sand Product store."
+      },
+      "cache-pattern-route-key": {
+        "answer": "yes",
+        "evidence": "The cream key's solid Write to cache and dashed Saved later by the cache match the two price arrows, and with no icons on the sand panels the key has nothing further to explain and does not rename the panels."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Persist: saves price later sits on the dashed shaft into the sand Product store panel, while the left panel's own stacked lines remain Serves over product pages."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The cream title's saves, price, later, and PostgreSQL match Persist: saves price later and the sand panel tag [Store: PostgreSQL], beside the subtitle Write-behind."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: sand panels on cream stack Serves over product pages and show a price write plus a later save."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The editorial wrap keeps the whole words Serves and product pages, and the sand tags keep Azure Redis and PostgreSQL unabbreviated."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black Write: caches new price and Persist: saves price later sit on the cream ground between the sand panels."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "The sand panels are named Catalogue, Redis, and Product store, with the Catalogue duty wrapped onto Serves and product pages and no icon in the name's place."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark brown Product store and [Store: PostgreSQL] sit on the sand fill, darker than both that fill and the cream page."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack with a separate key: the cream write-behind key is a solid Write to cache sample and a dashed Saved later by the cache sample."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Write to cache and Saved later by the cache rest on the cream ground with no box, under the sand panels."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Both cream key samples are brown-black, separated by a solid shaft labeled Write to cache and a dashed shaft labeled Saved later by the cache."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "The cream key's words are near-black on cream, matching the darkness of the sand-panel titles."
+      }
+    },
+    "midnight": {
+      "cache-pattern-policy": {
+        "answer": "yes",
+        "evidence": "White Write-behind sits under Redis saves price changes to PostgreSQL later on navy, with a globe on Catalogue, a blue three-disc mark on Redis [Cache: Azure Redis], and a cylinder on Product store."
+      },
+      "cache-pattern-read-branches": {
+        "answer": "n/a",
+        "evidence": "No read path is shown: the navy sheet has one pale solid Write: caches new price into the three-disc panel and one pale dashed Persist: saves price later into the cylinder panel."
+      },
+      "cache-pattern-cache-aside-owner": {
+        "answer": "n/a",
+        "evidence": "The policy is not cache-aside: the white subtitle says Write-behind, and the globe panel writes a new price rather than filling a missed row and evicting a key."
+      },
+      "cache-pattern-read-through-owner": {
+        "answer": "n/a",
+        "evidence": "The policy is not read-through: the subtitle says Write-behind, and the three-disc panel does not request a product row from the cylinder panel."
+      },
+      "cache-pattern-write-behind-order": {
+        "answer": "yes",
+        "evidence": "The pale solid Write: caches new price runs from the globe panel into the three-disc Redis panel, and the pale dashed Persist: saves price later runs onward into the cylinder panel."
+      },
+      "cache-pattern-route-key": {
+        "answer": "yes",
+        "evidence": "The navy key's pale solid arrow is Write to cache and its pale dashed arrow is Saved later by the cache, matching the two price routes, while the globe, three-disc mark, and cylinder stay named on their panels."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "White Write: caches new price follows the solid shaft into the three-disc panel, and white Persist: saves price later follows the dashed shaft into the cylinder panel."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The white title's Redis, price, later, and PostgreSQL match the three-disc panel's Redis, the new-price write, Persist: saves price later, and [Store: PostgreSQL], under Write-behind."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: navy icon panels wrap Serves over product pages and show only the price write and the later save."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "White type on the navy panels spells Azure Redis, PostgreSQL, and the wrapped product pages in full beside the later-save label."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White Write: caches new price and white Persist: saves price later sit on the deep navy ground between the darker panels."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "White bold Catalogue, Redis, and Product store name the globe panel, the three-disc panel, and the cylinder panel on the price sheet."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "White Redis and white [Cache: Azure Redis] sit on a dark blue panel that remains much darker than the type, on a navy page."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack with a separate key: the navy write-behind key is a pale solid Write to cache arrow and a pale dashed Saved later by the cache arrow."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Pale Write to cache and Saved later by the cache sit on the open navy ground with no card framing that pair."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Both navy write-behind samples are pale, and the cue is a solid shaft for Write to cache against a dashed shaft for Saved later by the cache."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "The pale key words Write to cache and Saved later by the cache are light on deep navy, like the white route labels above."
+      }
+    },
+    "neutral": {
+      "cache-pattern-policy": {
+        "answer": "yes",
+        "evidence": "Write-behind is the subtitle under Redis saves price changes to PostgreSQL later, the globe card wraps Serves over product pages, the disc card keeps [Cache: Azure Redis] on one line, and the cylinder card is Product store."
+      },
+      "cache-pattern-read-branches": {
+        "answer": "n/a",
+        "evidence": "No read path is shown: the wrapped-duty globe card sends only Write: caches new price into Redis, and Redis sends only Persist: saves price later into Product store."
+      },
+      "cache-pattern-cache-aside-owner": {
+        "answer": "n/a",
+        "evidence": "The policy is not cache-aside: the subtitle says Write-behind, and the wrapped-duty card writes a new price instead of reading a missed row and evicting a key."
+      },
+      "cache-pattern-read-through-owner": {
+        "answer": "n/a",
+        "evidence": "The policy is not read-through: the subtitle says Write-behind, and the single-line Redis card receives a price and later saves it, with no product-row fetch."
+      },
+      "cache-pattern-write-behind-order": {
+        "answer": "yes",
+        "evidence": "Write: caches new price is the solid arrow from the wrapped-duty globe card into the single-line Redis card, and Persist: saves price later is the following dashed arrow into the cylinder card."
+      },
+      "cache-pattern-route-key": {
+        "answer": "yes",
+        "evidence": "Solid Write to cache and dashed Saved later by the cache explain the two arrows, and the key does not restate the wrapped Serves line or the one-line Azure Redis tag already on the cards."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Write: caches new price is placed on the solid arrow ending at the disc card, next to the globe card whose duty is wrapped Serves over product pages."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The title's price, later, Redis, and PostgreSQL match caches new price, saves price later, the disc card's Redis, and the cylinder card's PostgreSQL tag, under Write-behind."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: the neutral price sheet wraps Serves over product pages on an icon card and draws two arrows only."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Wrapping the duty as Serves over product pages leaves both words intact, and the single-line tag still reads Azure Redis in full."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark Persist: saves price later on white and dark wrapped product pages on the pale globe card stay dark against those light grounds."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Catalogue, Redis, and Product store head the three icon cards, the left duty wrapped and the Redis tag held to one line."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Bold black Redis and the dark one-line [Cache: Azure Redis] share a pale grey card on the white page."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack with a separate key: beneath the wrapped-duty price cards the key lists solid Write to cache and dashed Saved later by the cache."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The neutral price key leaves Write to cache and Saved later by the cache unboxed on the white page."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Both neutral price samples are dark, matched by a solid Write to cache shaft versus a dashed Saved later by the cache shaft."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Dark Write to cache and Saved later by the cache sit on white, below the pale grey icon cards."
+      }
+    },
+    "technical": {
+      "cache-pattern-policy": {
+        "answer": "yes",
+        "evidence": "On the cool grey page the subtitle is Write-behind, the globe card wraps Serves over product pages, Redis breaks its tag after [Cache: onto Azure Redis], and the cylinder card reads Product store [Store: PostgreSQL]."
+      },
+      "cache-pattern-read-branches": {
+        "answer": "n/a",
+        "evidence": "No read path is shown: the cool-grey sheet only draws Write: caches new price into the split-tag Redis card and Persist: saves price later into the cylinder card."
+      },
+      "cache-pattern-cache-aside-owner": {
+        "answer": "n/a",
+        "evidence": "The policy is not cache-aside: the cool-grey subtitle says Write-behind, and the split-tag card receives a new price rather than a five-minute fill after a miss."
+      },
+      "cache-pattern-read-through-owner": {
+        "answer": "n/a",
+        "evidence": "The policy is not read-through: the subtitle says Write-behind, and the arrow leaving the split-tag Redis card says Persist: saves price later, not a fetched product row."
+      },
+      "cache-pattern-write-behind-order": {
+        "answer": "yes",
+        "evidence": "The solid Write: caches new price reaches the card that wraps [Cache: over Azure Redis] before the dashed Persist: saves price later continues from that card into Product store."
+      },
+      "cache-pattern-route-key": {
+        "answer": "yes",
+        "evidence": "The cool-grey key explains the solid stroke as Write to cache and the dashed stroke as Saved later by the cache, and it does not repeat the wrapped [Cache: Azure Redis] lines already inside the middle card."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Persist: saves price later sits on the dashed arrow that leaves the split-tag Redis card and enters the cylinder card labeled Product store."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Despite the wrap, the middle card still says Redis and Azure Redis, and Persist: saves price later plus [Store: PostgreSQL] echo the title's saves, later, price, and PostgreSQL, under Write-behind."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: the cool-grey price sheet wraps [Cache: above Azure Redis] and draws a price write plus a later save, not bars."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The tag wraps after [Cache: instead of coining a shorter cache name, and Azure Redis] and PostgreSQL remain spelled out beside saves price later."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark Write: caches new price on the cool grey page and dark Azure Redis] on the pale middle card are both dark lettering on light fills."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Catalogue, Redis, and Product store are still the bold titles when the only broken text is the middle tag [Cache: over Azure Redis]."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Bold dark Redis remains clear on the pale card above the dark stacked tag [Cache: and Azure Redis] on the cool grey page."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack with a separate key: the cool-grey price key is a solid Write to cache arrow and a dashed Saved later by the cache arrow, not an ordered stack list."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Write to cache and Saved later by the cache sit on the cool grey page with their samples and without an enclosing box."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "On the cool grey page the key samples are both dark, and the second cue is the solid Write to cache shaft against the dashed Saved later by the cache shaft."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "The key words Write to cache and Saved later by the cache are dark on the cool grey page, in the same ink as Persist: saves price later."
+      }
+    }
+  }
+}

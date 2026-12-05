@@ -1,0 +1,115 @@
+{
+  "name": "request-path",
+  "kind": "block",
+  "exhibits": ["architecture-diagram", "technical-figure"],
+  "layout": "graph",
+  "job": "Use a request path to follow one named request from ingress to its data destination and show how the end-to-end millisecond budget is allocated across its hops. Use dynamic-view for an untimed topology scenario and sequence-diagram for message order alone.",
+  "references": [
+    {
+      "title": "Azure Architecture Center, CDN guidance: client, CDN and origin",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/best-practices/cdn",
+      "what was measured": "CDN figure, native 675 × 270 px, fit at 2.8444. Client name ink 10 px (28.4 fitted). Lower Client right edge to CDN left edge is 81 px horizontally (230.4 fitted). 40 ms and 120 ms annotate different service paths. The figure gives examples of latency and has no trust or grouping zone."
+    },
+    {
+      "title": "AWS X-Ray Developer Guide, Trace Map, Trace Summary and Segments Timeline",
+      "url": "https://docs.aws.amazon.com/xray/latest/devguide/xray-console-traces.html",
+      "what was measured": "Trace details screenshot, native 1283 × 1081 px, fit at 0.9991. Client name ink 11 px (11.0 fitted). The Client circle right edge to API circle left edge is about 101 px in a 600 px-high measurement view (181.8 fitted). The 17 ms trace and nested segment durations are observations. No logical zone is drawn."
+    },
+    {
+      "title": "Avishai Ish-Shalom, What’s the cost of a millisecond?",
+      "url": "https://www.usenix.org/system/files/srecon21_slides_ish-shalom.pdf",
+      "what was measured": "PDF 720 × 405 pt, fit at 2.6667 px/pt. Page 5 sketch at 1440 × 810 raster has Service A name ink of 14 px (18.7 fitted) and about 113 px from Service A right edge to its incoming load balancer left edge in an 880 px-wide view (246.5 fitted). No grouping zone. Page 6 demonstrates why the page 5 nominal sum misses queueing and retries. The companion Timeout budget table on PDF p. 24 starts at 500 ms and shows remaining budgets and work at each service. The p. 24 service headings are 10 pt (26.7 px nominal).",
+      "page": 5
+    }
+  ],
+  "rules": [
+    {
+      "id": "request-path-request-scope",
+      "rule": "Do the displayed hops belong to the single request identified by the title or scope?",
+      "source": {
+        "id": "G4-CARD-AWS-XRAY-TRACE",
+        "section": "Exploring the trace timeline (\"the segment, which represents all data recorded by the service for a single request\") and Viewing traces, Trace map."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "request-path-request-order",
+      "rule": "Can you follow the hops in the order this request encounters them, including DNS or edge stages only where they are part of this request?",
+      "source": {
+        "id": "G4-CARD-W3C-NAVIGATION-TIMING",
+        "section": "§4.1 Processing Model and Figure 1 / path from DNS through request to response; individual service hops are the AirDesign extension."
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "request-path-hop-allocation",
+      "rule": "Can you match each hop to a millisecond allocation in the hop row and find the end-to-end budget in a strip spanning the chain?",
+      "source": {
+        "id": "G4-CARD-GOOGLE-SRE-DEADLINES",
+        "section": "Deadline propagation / one deadline carried through stages. Allocated hop times, units, their aligned display and the full-width strip are AirDesign conventions."
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "request-path-end-to-end-budget",
+      "rule": "Does one named end-to-end budget apply to the entire request chain, with a separately named allowance where the path reserves time for transit or post-processing?",
+      "source": {
+        "id": "G4-CARD-GOOGLE-SRE-DEADLINES",
+        "section": "Deadline propagation / common absolute deadline across the request tree and allowance for network transit or client post-processing."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "request-path-timing-meaning",
+      "rule": "If measured timings appear alongside the plan, are measured spans distinguished from allocations and nested spans shown as part of their parent request time?",
+      "source": {
+        "id": "G4-CARD-AWS-XRAY-TRACE",
+        "section": "Exploring the trace timeline / nested segments and durations. Distinction from planned allocations is the AirDesign convention."
+      },
+      "basis": "convention",
+      "when": "Measured timings are shown."
+    }
+  ],
+  "range": [
+    {
+      "case": "The smallest box",
+      "expected": "Declare 1232 × 404 px (estimate from Geist widths, not rendered). Three 248 px hop cards, two 188 px inter-hop gaps and 56 px per side: 744 + 376 + 112 = 1232. A 44 px scope line, a 152 px hop card row, a 76 px hop-value band, an 80 px total strip and 52 px of vertical room: 404 px. Load Balancer is 187 px at 28 px in Geist and fits one line in the 224 px text column. Refuse a smaller box and name the minimum."
+    },
+    {
+      "case": "Two hops",
+      "expected": "Draw the two ordered hops, both millisecond allocations and the end-to-end strip. A budget includes request transit and return work only to the extent the named interval includes them."
+    },
+    {
+      "case": "Longest slide case",
+      "expected": "Four hops on one row at card width (estimate): four 248 px cards, three 181 px gaps (the measured floor) and 112 px of outer room use 1647 px of the 1680 px body. The A1 sample chain of five hops (DNS, CDN, load balancer, app, store) needs 224 px cards and 112 px gaps (1120 + 448 + 112 = 1680), which is below the measured gap range; the references only draw two- and three-hop chains, so this is allowed for five hops and stated here. Six or more hops: collapse genuinely consecutive phases under one allocation, or give each path its own card. For fan-out, select the route being budgeted."
+    },
+    {
+      "case": "Long names",
+      "expected": "Use two lines or meaningful short names paired with a role. Allow a second line for a reserve label, such as 30 ms + 10 ms reserve (250 px on one line at 24 px in Geist, wider than the 224 px text column)."
+    },
+    {
+      "case": "Missing or non-additive timing",
+      "expected": "Request the missing budget, or use dynamic-view for an untimed path. For sequential allocations put each unit of work in one allocation, with the declared reserve or spare budget shown explicitly. Use exclusive intervals or critical-path contributions if measured timings overlap. Read observed end-to-end latency directly from the trace or the request-level distribution."
+    }
+  ],
+  "measures": [
+    {
+      "id": "request-path-name-ink",
+      "what": "Representative hop-name ink height",
+      "how": "Fit the whole source slide or figure inside 1920 × 1080 without cropping or stretching. Measure the ink height of a representative participant-name line, using the capital or ascender band where the source crop isolates it. For laid-out text use the corresponding glyph bounds of the chosen name line. Raster ink height is separate from the nominal font size.",
+      "min": 10,
+      "max": 29,
+      "unit": "px",
+      "basis": "Measured from the named source labels after fitting to 1920 × 1080, rounded out. Where the source exposes font size, that size is recorded separately in the reference note."
+    },
+    {
+      "id": "request-path-hop-gap",
+      "what": "Clear distance between consecutive hops",
+      "how": "Measure the horizontal separation of the chosen pair of node outlines in a horizontal chain or the equivalent distance on the main path axis. For an elbow link, use the projection on the main path axis.",
+      "min": 181,
+      "max": 247,
+      "unit": "px",
+      "basis": "Measured on the named pairs in the references after contain-fitting to 1920 × 1080. The limits round out from the observations and apply to the matched layout, with room to place other parts as needed. The references draw two- and three-hop chains; a five-hop chain at the 1680 px body leaves about 112 px gaps, so the floor binds chains of up to four hops (see the longest slide case)."
+    }
+  ]
+}

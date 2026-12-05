@@ -305,3 +305,29 @@ export function zoneLinks(
   })
   return { lines, lanes, anchors, top }
 }
+
+export function lineInLanes(
+  arrow: ReturnType<Kit["part"]>,
+  channels: readonly Channel[],
+  { dashed = false, along }: { readonly dashed?: boolean; readonly along?: number } = {},
+): Child {
+  const geometry = arrow.props?.geometry
+  const stroke = arrow.props?.stroke
+  if (typeof geometry !== "object" || geometry.kind !== "line" || !("start" in geometry) || typeof stroke !== "object")
+    throw new Error("A zone link needs line geometry")
+  return drawBlock({
+    type: arrow.type,
+    name: arrow.name,
+    props: {
+      ...arrow.props,
+      geometry: {
+        ...geometry,
+        channels,
+        ...(along === undefined || typeof geometry.start !== "object" || typeof geometry.end !== "object"
+          ? {}
+          : { start: { ...geometry.start, along }, end: { ...geometry.end, along } }),
+      },
+      ...(dashed ? { stroke: { ...stroke, dash: "dash" } } : {}),
+    },
+  })
+}

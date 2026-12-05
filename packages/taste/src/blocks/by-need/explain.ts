@@ -2,6 +2,7 @@ import { architecture } from "../architecture.js"
 import { authFlow } from "../auth-flow.js"
 import { bpmnProcess } from "../bpmn-process.js"
 import { businessModelCanvas } from "../business-model-canvas.js"
+import { cachePattern } from "../cache-pattern.js"
 import { causalLoop } from "../causal-loop.js"
 import { causeAndEffect } from "../cause-and-effect.js"
 import { classDiagram } from "../class-diagram.js"
@@ -35,6 +36,7 @@ import { participantFlow } from "../participant-flow.js"
 import { pipeline } from "../pipeline.js"
 import { processFlow } from "../process-flow.js"
 import { pyramid } from "../pyramid.js"
+import { requestPath } from "../request-path.js"
 import { sequenceDiagram } from "../sequence-diagram.js"
 import { stageGate } from "../stage-gate.js"
 import { stakeholderMap } from "../stakeholder-map.js"
@@ -51,6 +53,7 @@ export const explain = [
   authFlow,
   bpmnProcess,
   businessModelCanvas,
+  cachePattern,
   causalLoop,
   causeAndEffect,
   classDiagram,
@@ -84,6 +87,7 @@ export const explain = [
   pipeline,
   processFlow,
   pyramid,
+  requestPath,
   sequenceDiagram,
   stageGate,
   stakeholderMap,
