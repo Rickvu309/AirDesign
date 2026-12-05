@@ -4,50 +4,50 @@
     {
       "file": "apps/web/src/aira/aira-loop.ts",
       "names": ["askAira", "retryAira", "converse", "stopAsk", "continues", "landedIn"],
-      "digest": "39e7ffa4ae09",
-      "blob": "1d85232ec9077abf9a5a941185cb9589ec53d13f"
+      "digest": "0f24bc0438e3",
+      "blob": "6082f6284310403f5b230e232c91593411fc3cb8"
     },
     {
       "file": "apps/web/src/aira/aira-tool-call.ts",
       "names": ["callTool", "closeRuns", "changes"],
-      "digest": "dfb31f26339b",
-      "blob": "3f5b4ba839c7dc8772d2a14bb489a0b924c8ac2d"
+      "digest": "3b05817aecea",
+      "blob": "bc78898779064a7c1757f543e8b322284c89767e"
     },
     {
       "file": "apps/web/src/aira/aira-panel.tsx",
       "names": ["AiraPanel"],
-      "digest": "ec77794f2501",
-      "blob": "214127f25c681232eb07176e683a166f75a23252"
+      "digest": "72e65b98d29d",
+      "blob": "4726a353b8fc7f077076e523b5cf7bffe8c5e22c"
     },
     {
       "file": "apps/api/src/aira/aira-route.ts",
       "names": ["airaRouteList"],
-      "digest": "40db81aee29b",
-      "blob": "c7b2c34ab28200eed589b663f416e6b19fc27e62"
+      "digest": "cbe41423a4f1",
+      "blob": "daebcbec3bc893f9b7f1dbe493f30e66610e9fcd"
     },
     {
       "file": "apps/api/src/doom/doom-deck.ts",
       "names": ["spendOnce", "editDoom"],
-      "digest": "89d56dead2ef",
-      "blob": "58dd20510b988b01dd37a7df6b327eda6da1769a"
+      "digest": "bc74529656ac",
+      "blob": "ca061ed2a52e838ac6edceda5f39c644e5fbd732"
     },
     {
       "file": "apps/api/src/mcp/mcp.ts",
       "names": ["serveMcp"],
-      "digest": "7fca4981ad69",
-      "blob": "9015be57b7ea655cb5144f611ebb8e95191478e1"
+      "digest": "cde7a1b650ef",
+      "blob": "db01b2b442b5ed96a0c16d08146b4544c341da72"
     },
     {
       "file": "packages/mcp/src/http.ts",
       "names": ["createServerHandler"],
-      "digest": "4f946ed7e891",
-      "blob": "3e3614475ee4df021d9fe3c3eea741f2df527dad"
+      "digest": "08a9d3518a41",
+      "blob": "bd799c729f3460373e80b45e8c2e02bfb3c61eae"
     },
     {
       "file": "packages/mcp/src/server.ts",
       "names": ["createServer"],
-      "digest": "dfd615b81dcc",
-      "blob": "256356aec095da564a7aefd641775c8faf257753"
+      "digest": "9c16060a9f40",
+      "blob": "f03193ae346ee0e2d31f25077cc34e0f9e99e58b"
     },
     {
       "file": "packages/catalog/src/mcp-routes.ts",

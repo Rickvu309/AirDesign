@@ -4,8 +4,8 @@
     {
       "file": "apps/api/src/usage/credits.ts",
       "names": ["resetCredits", "charge", "readCredits"],
-      "digest": "055d05964d4f",
-      "blob": "2c76e6c06070ecffed75070d616e797d6f4aca2d"
+      "digest": "ddf1c321417c",
+      "blob": "0ee439239738e8da497313dcb8ebd31b1caf4b62"
     },
     {
       "file": "apps/api/src/usage/aira-ledger.ts",
