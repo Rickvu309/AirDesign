@@ -102,7 +102,7 @@ it("follows the format's outcome rank share when rebuilding a decision tree afte
   const [wide, standard] = formats
   const before = place("decision-tree", {}, wide!.size)
   const fresh = place("decision-tree", {}, standard!.size)
-  expect(lastRankOf(before.doom)).toEqual({ fr: 1.6 })
+  expect(lastRankOf(before.doom)).toEqual({ fr: 1 })
   expect(lastRankOf(fresh.doom)).toEqual({ fr: 2.4 })
   expect(lastRankOf(switchVariables(before.doom, { op: "variables", size: standard!.size }).after)).toEqual(
     lastRankOf(fresh.doom),

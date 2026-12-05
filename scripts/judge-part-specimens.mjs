@@ -347,3 +347,46 @@ export function milestoneSpecimens(kit) {
     }),
   )
 }
+
+export function branchSpecimens(kit) {
+  const axis = { kind: "linear", min: 0, max: 1 }
+  const cases = [
+    ...["default", "emphasised", "muted"].map((emphasis) => ({ emphasis, label: "Approved" })),
+    { hard: "Long text", label: "Await address\napproval by QA" },
+    { hard: "Empty text", label: "", route: "elbow" },
+    {
+      hard: "Number text",
+      label: "1,248.75",
+      weight: "cardinality",
+      dash: "dash",
+      fromCardinality: "exactly-one",
+      toCardinality: "zero-or-many",
+    },
+  ]
+  return cases.map(({ hard, route = "straight", ...sample }) => {
+    const cardinality = sample.weight === "cardinality"
+    const props = { from: cardinality ? "Cart" : "Plan", to: cardinality ? "Item" : "Ship", route, ...sample }
+    const elbow = route === "elbow"
+    const endpoint = (name, x, y) =>
+      kit.part("node", { name, text: name, size: "detail", inset: "compact", align: "center" }, { plot: { x, y } })
+    return {
+      hard,
+      props,
+      empty: sample.label === "",
+      node: {
+        type: "frame",
+        name: "Branch and endpoints",
+        props: {
+          box: { x: 0, y: 0, w: 0, h: 112, rotation: 0, flipH: false, flipV: false },
+          sizing: { w: "fill", h: "fixed" },
+          layout: { mode: "plot", x: axis, y: axis, padding: { t: 0, r: 0, b: 0, l: 0 } },
+        },
+        children: [
+          endpoint(props.from, [0, 0.2], elbow ? 0.31 : 0.5),
+          endpoint(props.to, [0.8, 1], elbow ? 0.69 : 0.5),
+          kit.part("branch", props),
+        ],
+      },
+    }
+  })
+}
