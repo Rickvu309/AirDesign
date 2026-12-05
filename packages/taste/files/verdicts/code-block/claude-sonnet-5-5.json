@@ -1,14 +1,178 @@
 {
   "block": "code-block",
-  "definition": "sha256:71b799a4726580b4c22b6e4bdfead6fa98dc49c86576342534bda930e71d750d",
+  "definition": "sha256:daa306017d6f73291c24ce9b4631ea8bb4ebae6cb134e4ff8f387207696ffa98",
   "checklist": "sha256:4f201df206fe383ca4fdbd91c8cabdcc3b8f8e7a459a69f08ff3e923b8c8689e",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-05",
-  "images": {},
-  "answers": {},
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:5d2346c2791ce5c705102cfe0339ff535d0a31a47bddf25bbb494825ce6e5fc9",
+    "consulting": "sha256:b3e43536d0cc64a368836d40a77a64942825f5fd8acbc74541e4727557dab8a5",
+    "editorial": "sha256:31c666d0651a99229270aedb5bd48dac010129e38b66261732ac5dcdf6ea04ad",
+    "midnight": "sha256:65d551630ee948f15eb84ff0626985770fd441f057fe17ee6c87de902fc19883",
+    "neutral": "sha256:b03d959b3498e364364798ed646d0d54d528d87cccfaf8bf47a946633f0de3be",
+    "technical": "sha256:ec9bb13f9cf35f690c3bbd7f9f9a97830a002e19be0367eb2396dec3eba02b39"
+  },
+  "answers": {
+    "clinical": {
+      "code-block-01": {
+        "answer": "yes",
+        "evidence": "Lines 2, 4, 7, 9 are indented two spaces and lines 3 and 8 four spaces; the nesting is clear on the pale grey panel."
+      },
+      "code-block-02": {
+        "answer": "yes",
+        "evidence": "Line 5 reads '// Input validation omitted.', a JavaScript comment, not a bare '...'."
+      },
+      "code-block-03": {
+        "answer": "yes",
+        "evidence": "Above the panel: 'In queue.js, the function returns ready jobs in ascending priority order.' It names the file and the behaviour the two marked lines implement."
+      },
+      "code-block-04": {
+        "answer": "yes",
+        "evidence": "Lines 3 and 8 are filled blue and each has a bracketed note [3] and [8] on the same row."
+      },
+      "code-block-05": {
+        "answer": "yes",
+        "evidence": "The full ten-line function is shown, with both the filter and the sort the notes refer to."
+      },
+      "code-block-line-length": {
+        "answer": "yes",
+        "evidence": "The longest line (line 8, 'return a.priority - b.priority;') is about 36 characters and nothing wraps."
+      }
+    },
+    "consulting": {
+      "code-block-01": {
+        "answer": "yes",
+        "evidence": "Nested lines 2-4, 7-9 step in by two and four spaces on a light grey panel; indentation is plainly visible."
+      },
+      "code-block-02": {
+        "answer": "yes",
+        "evidence": "Line 5 '// Input validation omitted.' marks the skipped code with a JS comment."
+      },
+      "code-block-03": {
+        "answer": "yes",
+        "evidence": "A sentence above the panel says 'In queue.js, the function returns ready jobs in ascending priority order.'"
+      },
+      "code-block-04": {
+        "answer": "yes",
+        "evidence": "Bright blue bars on lines 3 and 8 with [3] Keep ready jobs. and [8] Low numbers first. beside them."
+      },
+      "code-block-05": {
+        "answer": "yes",
+        "evidence": "The whole function from line 1 to 10 is present, including the filter predicate and the comparator."
+      },
+      "code-block-line-length": {
+        "answer": "yes",
+        "evidence": "Longest code line is about 36 characters, well under 80, with no wrapping."
+      }
+    },
+    "editorial": {
+      "code-block-01": {
+        "answer": "yes",
+        "evidence": "On the beige panel the inner lines are visibly indented relative to lines 1 and 10."
+      },
+      "code-block-02": {
+        "answer": "yes",
+        "evidence": "Line 5 is the comment '// Input validation omitted.' where code was cut."
+      },
+      "code-block-03": {
+        "answer": "yes",
+        "evidence": "Lead-in sentence above the block: 'In queue.js, the function returns ready jobs in ascending priority order.'"
+      },
+      "code-block-04": {
+        "answer": "yes",
+        "evidence": "Rust-coloured bars on lines 3 and 8 sit on the same rows as the [3] and [8] notes."
+      },
+      "code-block-05": {
+        "answer": "yes",
+        "evidence": "Lines 1 to 10 show the full function, so both marked lines can be understood in context."
+      },
+      "code-block-line-length": {
+        "answer": "yes",
+        "evidence": "Longest code line is 'return a.priority - b.priority;' at about 31 characters in the cream-panel listing with rust-orange highlighted lines 3 and 8; no line wraps or runs past the panel."
+      }
+    },
+    "midnight": {
+      "code-block-01": {
+        "answer": "yes",
+        "evidence": "On the dark navy panel the two- and four-space indents are clearly visible in lines 2-4 and 7-9."
+      },
+      "code-block-02": {
+        "answer": "yes",
+        "evidence": "Line 5 '// Input validation omitted.' is a JS comment marking the gap."
+      },
+      "code-block-03": {
+        "answer": "yes",
+        "evidence": "White sentence above the panel: 'In queue.js, the function returns ready jobs in ascending priority order.'"
+      },
+      "code-block-04": {
+        "answer": "yes",
+        "evidence": "Light-blue bars on lines 3 and 8 line up with the [3] and [8] annotations on their rows."
+      },
+      "code-block-05": {
+        "answer": "yes",
+        "evidence": "All ten lines of the function are shown, so the filter and sort lines are in context."
+      },
+      "code-block-line-length": {
+        "answer": "yes",
+        "evidence": "On the dark navy panel every one of the 10 lines is under about 31 characters, the longest being 'return a.priority - b.priority;' inside the light-blue highlight bar; nothing soft-wraps or overflows."
+      }
+    },
+    "neutral": {
+      "code-block-01": {
+        "answer": "yes",
+        "evidence": "Indentation steps are clear on the light grey-blue panel: lines 3 and 8 sit deeper than 2 and 7."
+      },
+      "code-block-02": {
+        "answer": "yes",
+        "evidence": "Line 5 reads '// Input validation omitted.', a language comment rather than an ellipsis."
+      },
+      "code-block-03": {
+        "answer": "yes",
+        "evidence": "The sentence above, 'In queue.js, the function returns ready jobs in ascending priority order.', introduces the code."
+      },
+      "code-block-04": {
+        "answer": "yes",
+        "evidence": "Blue-filled lines 3 and 8 each have a bracketed note ([3], [8]) directly to their right."
+      },
+      "code-block-05": {
+        "answer": "yes",
+        "evidence": "The complete function, lines 1-10, is shown including both noted lines."
+      },
+      "code-block-line-length": {
+        "answer": "yes",
+        "evidence": "All lines are under about 40 characters and none wraps."
+      }
+    },
+    "technical": {
+      "code-block-01": {
+        "answer": "yes",
+        "evidence": "Lines 2-4 and 7-9 are indented under lines 1 and 10 on the pale lavender panel."
+      },
+      "code-block-02": {
+        "answer": "yes",
+        "evidence": "Line 5 '// Input validation omitted.' is a JS comment where code is skipped."
+      },
+      "code-block-03": {
+        "answer": "yes",
+        "evidence": "Lead-in sentence at top: 'In queue.js, the function returns ready jobs in ascending priority order.'"
+      },
+      "code-block-04": {
+        "answer": "yes",
+        "evidence": "Dark blue bars on lines 3 and 8 share rows with the [3] and [8] notes."
+      },
+      "code-block-05": {
+        "answer": "yes",
+        "evidence": "Whole function (lines 1-10) is visible, giving context for the filter and the comparator."
+      },
+      "code-block-line-length": {
+        "answer": "yes",
+        "evidence": "Ten short lines in the pale blue-grey panel, longest about 31 characters ('return a.priority - b.priority;' in the dark blue highlight); each line sits whole on one row with no mid-token wrap."
+      }
+    }
+  },
   "history": [
     {
       "definition": "sha256:daa306017d6f73291c24ce9b4631ea8bb4ebae6cb134e4ff8f387207696ffa98",
@@ -42,439 +206,50 @@
           }
         }
       }
-    },
-    {
-      "definition": "sha256:daa306017d6f73291c24ce9b4631ea8bb4ebae6cb134e4ff8f387207696ffa98",
-      "checklist": "sha256:4f201df206fe383ca4fdbd91c8cabdcc3b8f8e7a459a69f08ff3e923b8c8689e",
-      "images": {
-        "clinical": "sha256:5d2346c2791ce5c705102cfe0339ff535d0a31a47bddf25bbb494825ce6e5fc9",
-        "consulting": "sha256:b3e43536d0cc64a368836d40a77a64942825f5fd8acbc74541e4727557dab8a5",
-        "editorial": "sha256:31c666d0651a99229270aedb5bd48dac010129e38b66261732ac5dcdf6ea04ad",
-        "midnight": "sha256:65d551630ee948f15eb84ff0626985770fd441f057fe17ee6c87de902fc19883",
-        "neutral": "sha256:b03d959b3498e364364798ed646d0d54d528d87cccfaf8bf47a946633f0de3be",
-        "technical": "sha256:ec9bb13f9cf35f690c3bbd7f9f9a97830a002e19be0367eb2396dec3eba02b39"
-      },
-      "imageDiffs": {
-        "clinical": {
-          "judgedHash": "sha256:5d2346c2791ce5c705102cfe0339ff535d0a31a47bddf25bbb494825ce6e5fc9",
-          "freshHash": "sha256:5d2346c2791ce5c705102cfe0339ff535d0a31a47bddf25bbb494825ce6e5fc9",
-          "channelDelta": 8,
-          "percentOverDelta": 0,
-          "maxChannelDelta": 0
-        },
-        "consulting": {
-          "judgedHash": "sha256:b3e43536d0cc64a368836d40a77a64942825f5fd8acbc74541e4727557dab8a5",
-          "freshHash": "sha256:b3e43536d0cc64a368836d40a77a64942825f5fd8acbc74541e4727557dab8a5",
-          "channelDelta": 8,
-          "percentOverDelta": 0,
-          "maxChannelDelta": 0
-        },
-        "editorial": {
-          "judgedHash": "sha256:31c666d0651a99229270aedb5bd48dac010129e38b66261732ac5dcdf6ea04ad",
-          "freshHash": "sha256:31c666d0651a99229270aedb5bd48dac010129e38b66261732ac5dcdf6ea04ad",
-          "channelDelta": 8,
-          "percentOverDelta": 0,
-          "maxChannelDelta": 0
-        },
-        "midnight": {
-          "judgedHash": "sha256:65d551630ee948f15eb84ff0626985770fd441f057fe17ee6c87de902fc19883",
-          "freshHash": "sha256:65d551630ee948f15eb84ff0626985770fd441f057fe17ee6c87de902fc19883",
-          "channelDelta": 8,
-          "percentOverDelta": 0,
-          "maxChannelDelta": 0
-        },
-        "neutral": {
-          "judgedHash": "sha256:b03d959b3498e364364798ed646d0d54d528d87cccfaf8bf47a946633f0de3be",
-          "freshHash": "sha256:b03d959b3498e364364798ed646d0d54d528d87cccfaf8bf47a946633f0de3be",
-          "channelDelta": 8,
-          "percentOverDelta": 0,
-          "maxChannelDelta": 0
-        },
-        "technical": {
-          "judgedHash": "sha256:ec9bb13f9cf35f690c3bbd7f9f9a97830a002e19be0367eb2396dec3eba02b39",
-          "freshHash": "sha256:ec9bb13f9cf35f690c3bbd7f9f9a97830a002e19be0367eb2396dec3eba02b39",
-          "channelDelta": 8,
-          "percentOverDelta": 0,
-          "maxChannelDelta": 0
-        }
-      },
-      "date": "2026-12-05",
-      "answers": {
-        "clinical": {
-          "code-block-01": {
-            "answer": "yes",
-            "evidence": "Lines 2, 4, 7, 9 are indented two spaces and lines 3 and 8 four spaces; the nesting is clear on the pale grey panel."
-          },
-          "code-block-02": {
-            "answer": "yes",
-            "evidence": "Line 5 reads '// Input validation omitted.', a JavaScript comment, not a bare '...'."
-          },
-          "code-block-03": {
-            "answer": "yes",
-            "evidence": "Above the panel: 'In queue.js, the function returns ready jobs in ascending priority order.' It names the file and the behaviour the two marked lines implement."
-          },
-          "code-block-04": {
-            "answer": "yes",
-            "evidence": "Lines 3 and 8 are filled blue and each has a bracketed note [3] and [8] on the same row."
-          },
-          "code-block-05": {
-            "answer": "yes",
-            "evidence": "The full ten-line function is shown, with both the filter and the sort the notes refer to."
-          },
-          "code-block-line-length": {
-            "answer": "yes",
-            "evidence": "The longest line (line 8, 'return a.priority - b.priority;') is about 36 characters and nothing wraps."
-          }
-        },
-        "consulting": {
-          "code-block-01": {
-            "answer": "yes",
-            "evidence": "Nested lines 2-4, 7-9 step in by two and four spaces on a light grey panel; indentation is plainly visible."
-          },
-          "code-block-02": {
-            "answer": "yes",
-            "evidence": "Line 5 '// Input validation omitted.' marks the skipped code with a JS comment."
-          },
-          "code-block-03": {
-            "answer": "yes",
-            "evidence": "A sentence above the panel says 'In queue.js, the function returns ready jobs in ascending priority order.'"
-          },
-          "code-block-04": {
-            "answer": "yes",
-            "evidence": "Bright blue bars on lines 3 and 8 with [3] Keep ready jobs. and [8] Low numbers first. beside them."
-          },
-          "code-block-05": {
-            "answer": "yes",
-            "evidence": "The whole function from line 1 to 10 is present, including the filter predicate and the comparator."
-          },
-          "code-block-line-length": {
-            "answer": "yes",
-            "evidence": "Longest code line is about 36 characters, well under 80, with no wrapping."
-          }
-        },
-        "editorial": {
-          "code-block-01": {
-            "answer": "yes",
-            "evidence": "On the beige panel the inner lines are visibly indented relative to lines 1 and 10."
-          },
-          "code-block-02": {
-            "answer": "yes",
-            "evidence": "Line 5 is the comment '// Input validation omitted.' where code was cut."
-          },
-          "code-block-03": {
-            "answer": "yes",
-            "evidence": "Lead-in sentence above the block: 'In queue.js, the function returns ready jobs in ascending priority order.'"
-          },
-          "code-block-04": {
-            "answer": "yes",
-            "evidence": "Rust-coloured bars on lines 3 and 8 sit on the same rows as the [3] and [8] notes."
-          },
-          "code-block-05": {
-            "answer": "yes",
-            "evidence": "Lines 1 to 10 show the full function, so both marked lines can be understood in context."
-          },
-          "code-block-line-length": {
-            "answer": "yes",
-            "evidence": "Longest code line is 'return a.priority - b.priority;' at about 31 characters in the cream-panel listing with rust-orange highlighted lines 3 and 8; no line wraps or runs past the panel."
-          }
-        },
-        "midnight": {
-          "code-block-01": {
-            "answer": "yes",
-            "evidence": "On the dark navy panel the two- and four-space indents are clearly visible in lines 2-4 and 7-9."
-          },
-          "code-block-02": {
-            "answer": "yes",
-            "evidence": "Line 5 '// Input validation omitted.' is a JS comment marking the gap."
-          },
-          "code-block-03": {
-            "answer": "yes",
-            "evidence": "White sentence above the panel: 'In queue.js, the function returns ready jobs in ascending priority order.'"
-          },
-          "code-block-04": {
-            "answer": "yes",
-            "evidence": "Light-blue bars on lines 3 and 8 line up with the [3] and [8] annotations on their rows."
-          },
-          "code-block-05": {
-            "answer": "yes",
-            "evidence": "All ten lines of the function are shown, so the filter and sort lines are in context."
-          },
-          "code-block-line-length": {
-            "answer": "yes",
-            "evidence": "On the dark navy panel every one of the 10 lines is under about 31 characters, the longest being 'return a.priority - b.priority;' inside the light-blue highlight bar; nothing soft-wraps or overflows."
-          }
-        },
-        "neutral": {
-          "code-block-01": {
-            "answer": "yes",
-            "evidence": "Indentation steps are clear on the light grey-blue panel: lines 3 and 8 sit deeper than 2 and 7."
-          },
-          "code-block-02": {
-            "answer": "yes",
-            "evidence": "Line 5 reads '// Input validation omitted.', a language comment rather than an ellipsis."
-          },
-          "code-block-03": {
-            "answer": "yes",
-            "evidence": "The sentence above, 'In queue.js, the function returns ready jobs in ascending priority order.', introduces the code."
-          },
-          "code-block-04": {
-            "answer": "yes",
-            "evidence": "Blue-filled lines 3 and 8 each have a bracketed note ([3], [8]) directly to their right."
-          },
-          "code-block-05": {
-            "answer": "yes",
-            "evidence": "The complete function, lines 1-10, is shown including both noted lines."
-          },
-          "code-block-line-length": {
-            "answer": "yes",
-            "evidence": "All lines are under about 40 characters and none wraps."
-          }
-        },
-        "technical": {
-          "code-block-01": {
-            "answer": "yes",
-            "evidence": "Lines 2-4 and 7-9 are indented under lines 1 and 10 on the pale lavender panel."
-          },
-          "code-block-02": {
-            "answer": "yes",
-            "evidence": "Line 5 '// Input validation omitted.' is a JS comment where code is skipped."
-          },
-          "code-block-03": {
-            "answer": "yes",
-            "evidence": "Lead-in sentence at top: 'In queue.js, the function returns ready jobs in ascending priority order.'"
-          },
-          "code-block-04": {
-            "answer": "yes",
-            "evidence": "Dark blue bars on lines 3 and 8 share rows with the [3] and [8] notes."
-          },
-          "code-block-05": {
-            "answer": "yes",
-            "evidence": "Whole function (lines 1-10) is visible, giving context for the filter and the comparator."
-          },
-          "code-block-line-length": {
-            "answer": "yes",
-            "evidence": "Ten short lines in the pale blue-grey panel, longest about 31 characters ('return a.priority - b.priority;' in the dark blue highlight); each line sits whole on one row with no mid-token wrap."
-          }
-        }
-      },
-      "retired": [
-        {
-          "style": "clinical",
-          "rule": "code-block-01",
-          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
-          "settledBy": []
-        },
-        {
-          "style": "clinical",
-          "rule": "code-block-02",
-          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
-          "settledBy": []
-        },
-        {
-          "style": "clinical",
-          "rule": "code-block-03",
-          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
-          "settledBy": []
-        },
-        {
-          "style": "clinical",
-          "rule": "code-block-04",
-          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
-          "settledBy": []
-        },
-        {
-          "style": "clinical",
-          "rule": "code-block-05",
-          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
-          "settledBy": []
-        },
-        {
-          "style": "clinical",
-          "rule": "code-block-line-length",
-          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
-          "settledBy": []
-        },
-        {
-          "style": "consulting",
-          "rule": "code-block-01",
-          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
-          "settledBy": []
-        },
-        {
-          "style": "consulting",
-          "rule": "code-block-02",
-          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
-          "settledBy": []
-        },
-        {
-          "style": "consulting",
-          "rule": "code-block-03",
-          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
-          "settledBy": []
-        },
-        {
-          "style": "consulting",
-          "rule": "code-block-04",
-          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
-          "settledBy": []
-        },
-        {
-          "style": "consulting",
-          "rule": "code-block-05",
-          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
-          "settledBy": []
-        },
-        {
-          "style": "consulting",
-          "rule": "code-block-line-length",
-          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
-          "settledBy": []
-        },
-        {
-          "style": "editorial",
-          "rule": "code-block-01",
-          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
-          "settledBy": []
-        },
-        {
-          "style": "editorial",
-          "rule": "code-block-02",
-          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
-          "settledBy": []
-        },
-        {
-          "style": "editorial",
-          "rule": "code-block-03",
-          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
-          "settledBy": []
-        },
-        {
-          "style": "editorial",
-          "rule": "code-block-04",
-          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
-          "settledBy": []
-        },
-        {
-          "style": "editorial",
-          "rule": "code-block-05",
-          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
-          "settledBy": []
-        },
-        {
-          "style": "editorial",
-          "rule": "code-block-line-length",
-          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
-          "settledBy": []
-        },
-        {
-          "style": "midnight",
-          "rule": "code-block-01",
-          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
-          "settledBy": []
-        },
-        {
-          "style": "midnight",
-          "rule": "code-block-02",
-          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
-          "settledBy": []
-        },
-        {
-          "style": "midnight",
-          "rule": "code-block-03",
-          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
-          "settledBy": []
-        },
-        {
-          "style": "midnight",
-          "rule": "code-block-04",
-          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
-          "settledBy": []
-        },
-        {
-          "style": "midnight",
-          "rule": "code-block-05",
-          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
-          "settledBy": []
-        },
-        {
-          "style": "midnight",
-          "rule": "code-block-line-length",
-          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
-          "settledBy": []
-        },
-        {
-          "style": "neutral",
-          "rule": "code-block-01",
-          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
-          "settledBy": []
-        },
-        {
-          "style": "neutral",
-          "rule": "code-block-02",
-          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
-          "settledBy": []
-        },
-        {
-          "style": "neutral",
-          "rule": "code-block-03",
-          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
-          "settledBy": []
-        },
-        {
-          "style": "neutral",
-          "rule": "code-block-04",
-          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
-          "settledBy": []
-        },
-        {
-          "style": "neutral",
-          "rule": "code-block-05",
-          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
-          "settledBy": []
-        },
-        {
-          "style": "neutral",
-          "rule": "code-block-line-length",
-          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
-          "settledBy": []
-        },
-        {
-          "style": "technical",
-          "rule": "code-block-01",
-          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
-          "settledBy": []
-        },
-        {
-          "style": "technical",
-          "rule": "code-block-02",
-          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
-          "settledBy": []
-        },
-        {
-          "style": "technical",
-          "rule": "code-block-03",
-          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
-          "settledBy": []
-        },
-        {
-          "style": "technical",
-          "rule": "code-block-04",
-          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
-          "settledBy": []
-        },
-        {
-          "style": "technical",
-          "rule": "code-block-05",
-          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
-          "settledBy": []
-        },
-        {
-          "style": "technical",
-          "rule": "code-block-line-length",
-          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
-          "settledBy": []
-        }
-      ]
     }
-  ]
+  ],
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:5d2346c2791ce5c705102cfe0339ff535d0a31a47bddf25bbb494825ce6e5fc9",
+      "freshHash": "sha256:5d2346c2791ce5c705102cfe0339ff535d0a31a47bddf25bbb494825ce6e5fc9",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:b3e43536d0cc64a368836d40a77a64942825f5fd8acbc74541e4727557dab8a5",
+      "freshHash": "sha256:b3e43536d0cc64a368836d40a77a64942825f5fd8acbc74541e4727557dab8a5",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:31c666d0651a99229270aedb5bd48dac010129e38b66261732ac5dcdf6ea04ad",
+      "freshHash": "sha256:31c666d0651a99229270aedb5bd48dac010129e38b66261732ac5dcdf6ea04ad",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:65d551630ee948f15eb84ff0626985770fd441f057fe17ee6c87de902fc19883",
+      "freshHash": "sha256:65d551630ee948f15eb84ff0626985770fd441f057fe17ee6c87de902fc19883",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:b03d959b3498e364364798ed646d0d54d528d87cccfaf8bf47a946633f0de3be",
+      "freshHash": "sha256:b03d959b3498e364364798ed646d0d54d528d87cccfaf8bf47a946633f0de3be",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:ec9bb13f9cf35f690c3bbd7f9f9a97830a002e19be0367eb2396dec3eba02b39",
+      "freshHash": "sha256:ec9bb13f9cf35f690c3bbd7f9f9a97830a002e19be0367eb2396dec3eba02b39",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  }
 }

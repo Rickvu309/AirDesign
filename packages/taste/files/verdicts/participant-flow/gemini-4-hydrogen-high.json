@@ -1,77 +1,42 @@
 {
   "block": "participant-flow",
-  "definition": "sha256:407cbb91e2d9f12bb4d75929dbad4f6fdeadce5bf84a67d4a8305f801fbb5030",
+  "definition": "sha256:bddf02afda7166ce9035301b69142e899af5dd0b11cc67445956136996a93f56",
   "checklist": "sha256:8b606a8f3774f5f7c58f15aabe23c200be06f3588edd6bd43b52b6f5ea09cdb1",
   "judge": {
     "vendor": "google",
     "model": "gemini-4-hydrogen-high"
   },
-  "date": "2026-12-05",
-  "images": {},
-  "answers": {},
-  "history": [
-    {
-      "definition": "sha256:bddf02afda7166ce9035301b69142e899af5dd0b11cc67445956136996a93f56",
-      "checklist": "sha256:8b606a8f3774f5f7c58f15aabe23c200be06f3588edd6bd43b52b6f5ea09cdb1",
-      "images": {
-        "editorial": "sha256:1d3df78f458e97adfa36477b0c5915dab73866f49106fa99d9c8a420b1c81583",
-        "midnight": "sha256:cba0750c485088e301734847d74ce91d75010003d37aca36e6cdee90e404b78e",
-        "neutral": "sha256:2b6cc2dd75f09a6a77f230ecce7ef24ae1ceb44e0a8bd9459a8e2542f6f34fd4",
-        "technical": "sha256:fecdbe950612c23bfa628bf9fc3ff5950c1ccfa8f4c04b33cfc6ab2381e52646"
-      },
-      "date": "2026-12-05",
-      "answers": {
-        "editorial": {
-          "label-bar-category-alignment": {
-            "answer": "n/a",
-            "evidence": "No horizontal bars with category labels exist; the warm-cream slide shows a four-stage CONSORT trial flow (`Enrolment`, `Allocation`, `Follow-up`, `Primary analysis`) branching into warm-tan and muted-terracotta study-arm boxes."
-          }
-        },
-        "midnight": {
-          "label-bar-category-alignment": {
-            "answer": "n/a",
-            "evidence": "No horizontal bars with category labels appear; the deep-navy slide tracks `104 of 108 randomised participants` across dark-slate and slate-blue trial boxes."
-          }
-        },
-        "neutral": {
-          "label-bar-category-alignment": {
-            "answer": "n/a",
-            "evidence": "No horizontal bars with category labels are drawn; the white slide renders a two-arm trial participant flow with periwinkle `Randomised` and `Allocation` boxes."
-          }
-        },
-        "technical": {
-          "label-bar-category-alignment": {
-            "answer": "n/a",
-            "evidence": "No horizontal bars with category labels exist; the pale cool-gray slide traces `Text reminders` and `Usual care` participant counts through muted slate-blue and icy-gray boxes."
-          }
-        }
-      },
-      "retired": [
-        {
-          "style": "editorial",
-          "rule": "label-bar-category-alignment",
-          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
-          "settledBy": []
-        },
-        {
-          "style": "midnight",
-          "rule": "label-bar-category-alignment",
-          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
-          "settledBy": []
-        },
-        {
-          "style": "neutral",
-          "rule": "label-bar-category-alignment",
-          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
-          "settledBy": []
-        },
-        {
-          "style": "technical",
-          "rule": "label-bar-category-alignment",
-          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
-          "settledBy": []
-        }
-      ]
+  "date": "2026-12-03",
+  "images": {
+    "editorial": "sha256:1d3df78f458e97adfa36477b0c5915dab73866f49106fa99d9c8a420b1c81583",
+    "midnight": "sha256:cba0750c485088e301734847d74ce91d75010003d37aca36e6cdee90e404b78e",
+    "neutral": "sha256:2b6cc2dd75f09a6a77f230ecce7ef24ae1ceb44e0a8bd9459a8e2542f6f34fd4",
+    "technical": "sha256:fecdbe950612c23bfa628bf9fc3ff5950c1ccfa8f4c04b33cfc6ab2381e52646"
+  },
+  "answers": {
+    "editorial": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars with category labels exist; the warm-cream slide shows a four-stage CONSORT trial flow (`Enrolment`, `Allocation`, `Follow-up`, `Primary analysis`) branching into warm-tan and muted-terracotta study-arm boxes."
+      }
+    },
+    "midnight": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars with category labels appear; the deep-navy slide tracks `104 of 108 randomised participants` across dark-slate and slate-blue trial boxes."
+      }
+    },
+    "neutral": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars with category labels are drawn; the white slide renders a two-arm trial participant flow with periwinkle `Randomised` and `Allocation` boxes."
+      }
+    },
+    "technical": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars with category labels exist; the pale cool-gray slide traces `Text reminders` and `Usual care` participant counts through muted slate-blue and icy-gray boxes."
+      }
     }
-  ]
+  }
 }

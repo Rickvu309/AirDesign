@@ -1,51 +1,28 @@
 {
   "block": "participant-flow",
-  "definition": "sha256:407cbb91e2d9f12bb4d75929dbad4f6fdeadce5bf84a67d4a8305f801fbb5030",
+  "definition": "sha256:bddf02afda7166ce9035301b69142e899af5dd0b11cc67445956136996a93f56",
   "checklist": "sha256:8b606a8f3774f5f7c58f15aabe23c200be06f3588edd6bd43b52b6f5ea09cdb1",
   "judge": {
     "vendor": "google",
     "model": "gemini-4-neon-xhigh"
   },
-  "date": "2026-12-05",
-  "images": {},
-  "answers": {},
-  "history": [
-    {
-      "definition": "sha256:bddf02afda7166ce9035301b69142e899af5dd0b11cc67445956136996a93f56",
-      "checklist": "sha256:8b606a8f3774f5f7c58f15aabe23c200be06f3588edd6bd43b52b6f5ea09cdb1",
-      "images": {
-        "clinical": "sha256:007e1104760bf87da34fa7b0d37e574380fb6e136e1b2764d24515ff3a78a701",
-        "consulting": "sha256:273da8f834471cd5e0691483cd801f098096a0f1c898bfeabd6cb07c1d320212"
-      },
-      "date": "2026-12-05",
-      "answers": {
-        "clinical": {
-          "label-bar-category-alignment": {
-            "answer": "n/a",
-            "evidence": "No category labels beside horizontal bars: this CONSORT trial flow chart places four stage headings (Enrolment, Allocation, Follow-up, Primary analysis) to the left of arrow-linked participant count boxes tracking 128 assessed through two 54-person arms (Text reminders vs Usual care) to 104 analysed."
-          }
-        },
-        "consulting": {
-          "label-bar-category-alignment": {
-            "answer": "n/a",
-            "evidence": "No horizontal bars with side category labels: two parallel trial-arm columns descend from 'Assessed for eligibility (n = 128)' and 'Randomised (n = 108)' (branching off 'Excluded (n = 20)') through Follow-up to 'Analysed (n = 51)' and 'Analysed (n = 53)' beside four left-margin phase labels."
-          }
-        }
-      },
-      "retired": [
-        {
-          "style": "clinical",
-          "rule": "label-bar-category-alignment",
-          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
-          "settledBy": []
-        },
-        {
-          "style": "consulting",
-          "rule": "label-bar-category-alignment",
-          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
-          "settledBy": []
-        }
-      ]
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:007e1104760bf87da34fa7b0d37e574380fb6e136e1b2764d24515ff3a78a701",
+    "consulting": "sha256:273da8f834471cd5e0691483cd801f098096a0f1c898bfeabd6cb07c1d320212"
+  },
+  "answers": {
+    "clinical": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: this CONSORT trial flow chart places four stage headings (Enrolment, Allocation, Follow-up, Primary analysis) to the left of arrow-linked participant count boxes tracking 128 assessed through two 54-person arms (Text reminders vs Usual care) to 104 analysed."
+      }
+    },
+    "consulting": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars with side category labels: two parallel trial-arm columns descend from 'Assessed for eligibility (n = 128)' and 'Randomised (n = 108)' (branching off 'Excluded (n = 20)') through Follow-up to 'Analysed (n = 51)' and 'Analysed (n = 53)' beside four left-margin phase labels."
+      }
     }
-  ]
+  }
 }

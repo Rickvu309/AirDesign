@@ -1,103 +1,56 @@
 {
   "block": "api-example",
-  "definition": "sha256:94a398979da6118ee1736e26e094360f3d92852a52f9d10cc579b473c386d852",
+  "definition": "sha256:8670c8b90e61d3978bf8b2b0c372b98c19cdb9486a1d10d5f4ee9b624a92653d",
   "checklist": "sha256:e45666de948d0da0df09b9453a6db1a4d3a5a21ee6c14c296f18ad329c735c6e",
   "judge": {
     "vendor": "google",
     "model": "gemini-4-hydrogen-high"
   },
-  "date": "2026-12-05",
-  "images": {},
-  "answers": {},
-  "history": [
-    {
-      "definition": "sha256:8670c8b90e61d3978bf8b2b0c372b98c19cdb9486a1d10d5f4ee9b624a92653d",
-      "checklist": "sha256:e45666de948d0da0df09b9453a6db1a4d3a5a21ee6c14c296f18ad329c735c6e",
-      "images": {
-        "clinical": "sha256:c83dc3918f18e93b8aa4afb0a353da04488b0050aae30db58358c2d015157389",
-        "consulting": "sha256:d21c4097080a47d145b3d3357f7e9e2d4520becbace008d3a26a699f8ee8e81c",
-        "editorial": "sha256:fc2adebc7c5108517307bd620f89f7c28389dd8bd2d8292849c3941b7e7b7a74",
-        "midnight": "sha256:f8cc6d3d76a2f5d174db4a9afed97dd2f20e8ebbd6a9e38ab74b04de6d1b544e",
-        "neutral": "sha256:a5c7e0a3683bce7c97b2548a18a46949104110032749ffcc008612f9ebc42485",
-        "technical": "sha256:0485f6714be0479b9c936acb9302530d2fe950a61e8543d04a940f7d1d2e94b0"
-      },
-      "date": "2026-12-05",
-      "answers": {
-        "clinical": {
-          "label-bar-category-alignment": {
-            "answer": "n/a",
-            "evidence": "On white, two pale-slate code cards display Request POST /v1/shipping-quotes and Response 200 OK JSON payloads with inline annotations, with no horizontal bars."
-          }
-        },
-        "consulting": {
-          "label-bar-category-alignment": {
-            "answer": "n/a",
-            "evidence": "With a serif headline on white, two light-grey JSON blocks show shipping-quote request and response bodies, with no horizontal bars."
-          }
-        },
-        "editorial": {
-          "label-bar-category-alignment": {
-            "answer": "n/a",
-            "evidence": "On warm cream, two beige code panels present the shipping-quotes JSON request and response, with no horizontal bars."
-          }
-        },
-        "midnight": {
-          "label-bar-category-alignment": {
-            "answer": "n/a",
-            "evidence": "On dark navy, two dark-slate rounded JSON panels show the shipping-quote request and 200 OK response, with no horizontal bars."
-          }
-        },
-        "neutral": {
-          "label-bar-category-alignment": {
-            "answer": "n/a",
-            "evidence": "On white, two soft cool-grey rounded code boxes show Request and Response JSON snippets, with no horizontal bars."
-          }
-        },
-        "technical": {
-          "label-bar-category-alignment": {
-            "answer": "n/a",
-            "evidence": "On cool off-white, two pale-slate JSON panels display shipping-quotes API request and response fields, with no horizontal bars."
-          }
-        }
-      },
-      "retired": [
-        {
-          "style": "clinical",
-          "rule": "label-bar-category-alignment",
-          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
-          "settledBy": []
-        },
-        {
-          "style": "consulting",
-          "rule": "label-bar-category-alignment",
-          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
-          "settledBy": []
-        },
-        {
-          "style": "editorial",
-          "rule": "label-bar-category-alignment",
-          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
-          "settledBy": []
-        },
-        {
-          "style": "midnight",
-          "rule": "label-bar-category-alignment",
-          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
-          "settledBy": []
-        },
-        {
-          "style": "neutral",
-          "rule": "label-bar-category-alignment",
-          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
-          "settledBy": []
-        },
-        {
-          "style": "technical",
-          "rule": "label-bar-category-alignment",
-          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
-          "settledBy": []
-        }
-      ]
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:c83dc3918f18e93b8aa4afb0a353da04488b0050aae30db58358c2d015157389",
+    "consulting": "sha256:d21c4097080a47d145b3d3357f7e9e2d4520becbace008d3a26a699f8ee8e81c",
+    "editorial": "sha256:fc2adebc7c5108517307bd620f89f7c28389dd8bd2d8292849c3941b7e7b7a74",
+    "midnight": "sha256:f8cc6d3d76a2f5d174db4a9afed97dd2f20e8ebbd6a9e38ab74b04de6d1b544e",
+    "neutral": "sha256:a5c7e0a3683bce7c97b2548a18a46949104110032749ffcc008612f9ebc42485",
+    "technical": "sha256:0485f6714be0479b9c936acb9302530d2fe950a61e8543d04a940f7d1d2e94b0"
+  },
+  "answers": {
+    "clinical": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "On white, two pale-slate code cards display Request POST /v1/shipping-quotes and Response 200 OK JSON payloads with inline annotations, with no horizontal bars."
+      }
+    },
+    "consulting": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "With a serif headline on white, two light-grey JSON blocks show shipping-quote request and response bodies, with no horizontal bars."
+      }
+    },
+    "editorial": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "On warm cream, two beige code panels present the shipping-quotes JSON request and response, with no horizontal bars."
+      }
+    },
+    "midnight": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "On dark navy, two dark-slate rounded JSON panels show the shipping-quote request and 200 OK response, with no horizontal bars."
+      }
+    },
+    "neutral": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "On white, two soft cool-grey rounded code boxes show Request and Response JSON snippets, with no horizontal bars."
+      }
+    },
+    "technical": {
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "On cool off-white, two pale-slate JSON panels display shipping-quotes API request and response fields, with no horizontal bars."
+      }
     }
-  ]
+  }
 }

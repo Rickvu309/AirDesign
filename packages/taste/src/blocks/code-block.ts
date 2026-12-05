@@ -131,12 +131,6 @@ export const codeBlock = defineBlock({
     const beside = form === "beside" && annotations.length > 0
     const snippet = kit.part("code-snippet", { code, highlights: annotations.map(({ number }) => number) })
     const notesByLine = new Map(annotations.map(({ number, text }) => [number, footnote(number, text)]))
-    const listing = kit.part(
-      "panel",
-      { name: "Listing", title: "" },
-      { children: beside ? [besideListing(snippet, notesByLine, lines)] : [snippet] },
-    )
-    const listingInset = "{space.300}"
 
     return {
       type: "frame",
@@ -152,28 +146,15 @@ export const codeBlock = defineBlock({
           flipV: false,
         },
         sizing: { w: "fixed", h: "hug" },
-        layout: { mode: "column", gap: beside ? "{space.400}" : "{gap.related}", padding: flat, align: "top-left" },
+        layout: { mode: "column", gap: beside ? "{gap.group}" : "{gap.related}", padding: flat, align: "top-left" },
       },
       children: [
-        kit.part("code-mark", {
-          name: "Introduction",
-          before: "In ",
-          code: file,
-          after: `, ${introduction}`,
-          emphasis: "emphasised",
-        }),
-        {
-          ...listing,
-          props: {
-            ...listing.props,
-            layout: {
-              mode: "column",
-              gap: "{part.panel.gap}",
-              padding: { t: listingInset, r: listingInset, b: listingInset, l: listingInset },
-              align: "top-left",
-            },
-          },
-        },
+        kit.part("code-mark", { name: "Introduction", before: "In ", code: file, after: `, ${introduction}` }),
+        kit.part(
+          "panel",
+          { name: "Listing", title: "" },
+          { children: beside ? [besideListing(snippet, notesByLine, lines)] : [snippet] },
+        ),
         ...(beside ? [] : notesByLine.values()),
       ],
     }

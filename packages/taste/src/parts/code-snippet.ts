@@ -9,7 +9,6 @@ const settings = {
   inset: "{part.code-snippet.inset}",
   gutter: "{part.code-snippet.gutter}",
   gap: "{part.code-snippet.gap}",
-  noteGap: "{gap.group}",
 } as const
 
 export const codeSnippet = definePart({
@@ -32,7 +31,7 @@ export const codeSnippet = definePart({
   settings,
   build: (
     { name, code, density, numbers, highlight, highlights, note, noteName, noteLine, emphasis },
-    { heights, inset, gap, noteGap, gutter },
+    { heights, inset, gap, gutter },
     kit,
   ) => {
     const height = heights[density]
@@ -58,7 +57,7 @@ export const codeSnippet = definePart({
           sizing: { w: "fill", h: "hug", minH: height },
           layout: {
             mode: "row",
-            gap: annotated ? noteGap : gap,
+            gap,
             padding: { t: 0, r: inset, b: 0, l: inset },
             align: annotated ? "top-left" : "center-left",
           },

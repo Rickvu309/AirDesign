@@ -1,175 +1,175 @@
 {
   "block": "code-block",
-  "definition": "sha256:71b799a4726580b4c22b6e4bdfead6fa98dc49c86576342534bda930e71d750d",
+  "definition": "sha256:daa306017d6f73291c24ce9b4631ea8bb4ebae6cb134e4ff8f387207696ffa98",
   "checklist": "sha256:4f201df206fe383ca4fdbd91c8cabdcc3b8f8e7a459a69f08ff3e923b8c8689e",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
-  "date": "2026-12-05",
+  "date": "2026-12-03",
   "images": {
-    "clinical": "sha256:969dce2516d74bdff713cbbf4031fc08288f98741da148fc915c3b4f6c7a858c",
-    "consulting": "sha256:71e24bb8a2f1a2d4efc8b0c08948bcc4587603ffdab3bc7883516b1530b67035",
-    "editorial": "sha256:46610c34cbc5309336539180f9f21bdfdb9d47fb0c0af9484b218a44865dcb1d",
-    "midnight": "sha256:a92b543765e004c5651af89f911d16ede4a601e0e0c75a63bed9e6a34a06f25a",
-    "neutral": "sha256:915af28afb469a2cd4c10ba24201a27a9740d15b9cc12df581daabcc8d20ae88",
-    "technical": "sha256:15eb0546b89ed5e747d8d6bde3e57f20424352f6da45cfff2494c55e31790051"
+    "clinical": "sha256:5d2346c2791ce5c705102cfe0339ff535d0a31a47bddf25bbb494825ce6e5fc9",
+    "consulting": "sha256:b3e43536d0cc64a368836d40a77a64942825f5fd8acbc74541e4727557dab8a5",
+    "editorial": "sha256:31c666d0651a99229270aedb5bd48dac010129e38b66261732ac5dcdf6ea04ad",
+    "midnight": "sha256:65d551630ee948f15eb84ff0626985770fd441f057fe17ee6c87de902fc19883",
+    "neutral": "sha256:b03d959b3498e364364798ed646d0d54d528d87cccfaf8bf47a946633f0de3be",
+    "technical": "sha256:ec9bb13f9cf35f690c3bbd7f9f9a97830a002e19be0367eb2396dec3eba02b39"
   },
   "answers": {
     "clinical": {
       "code-block-01": {
         "answer": "yes",
-        "evidence": "The function begins at the left code margin, the filter call is inset, and its return on highlighted line 3 is indented a further level."
+        "evidence": "The declaration starts at the left code margin, the filter call is inset, and its return is inset another level."
       },
       "code-block-02": {
         "answer": "yes",
-        "evidence": "Line 5 marks omitted input validation with a JavaScript // comment between the filter and sort portions."
+        "evidence": "Line 5 uses the JavaScript comment // Input validation omitted."
       },
       "code-block-03": {
         "answer": "yes",
-        "evidence": "The bold sentence above the gray code panel directs the reader to ready jobs and ascending priority in queue.js."
+        "evidence": "The sentence above the light panel says queue.js returns ready jobs in ascending priority order."
       },
       "code-block-04": {
         "answer": "yes",
-        "evidence": "The annotation labeled [3] sits beside the first blue row with the status check. The [8] explanation aligns with the priority subtraction on the second blue row."
+        "evidence": "The bracketed 3 and 8 sit beside their corresponding blue rows and repeat the visible gutter numbers."
       },
       "code-block-05": {
         "answer": "yes",
-        "evidence": "The excerpt includes the ready status predicate, the sort call and the comparator that puts lower priority numbers first. The omitted validation is ancillary."
+        "evidence": "The excerpt includes the ready-status predicate and the subtraction that orders the filtered jobs."
       },
       "code-block-line-length": {
         "answer": "yes",
-        "evidence": "Even the filter opener on line 2 is only 37 characters including indentation, and all lines finish inside the code area with tokens intact."
+        "evidence": "Even the filter declaration on line 2 is under 40 characters including indentation and fits on one row."
       }
     },
     "consulting": {
       "code-block-01": {
         "answer": "yes",
-        "evidence": "The bright line for the sort comparator is farther inset than the sort opening on line 7, and the final closing brace returns to the outer margin."
+        "evidence": "The two callback returns align at the deepest indent, with their closing lines one level out."
       },
       "code-block-02": {
         "answer": "yes",
-        "evidence": "The fifth numbered line uses // Input validation omitted. at the break in the logic, making the omission explicit in the excerpt's language."
+        "evidence": "Between the filter and the sort, a double-slash comment identifies the skipped input validation."
       },
       "code-block-03": {
         "answer": "yes",
-        "evidence": "Before the opening function line, the headline names queue.js and tells the reader to look for filtering to ready jobs followed by ascending priority."
+        "evidence": "The lead-in above the gray box names queue.js and describes both which jobs come back and how they are ordered."
       },
       "code-block-04": {
         "answer": "yes",
-        "evidence": "Keep ready jobs and Low numbers first use bracketed line numbers matching the two bright highlighted rows at their exact vertical positions."
+        "evidence": "Keep ready jobs is tagged [3] at the status check, and Low numbers first is tagged [8] at the comparator."
       },
       "code-block-05": {
         "answer": "yes",
-        "evidence": "The full flow from queue.filter to return ready.sort is visible. Line 3 shows the selection condition and line 8 shows how the priority is ordered."
+        "evidence": "The code shows how ready is assigned by queue.filter and how ready.sort is returned."
       },
       "code-block-line-length": {
         "answer": "yes",
-        "evidence": "All ten numbered rows fit in the monospace code column well below 80 characters, including the fully visible callback opener ending in an opening brace."
+        "evidence": "All ten numbered rows fit intact, and the longest code row, the filter opening, has fewer than 40 characters."
       }
     },
     "editorial": {
       "code-block-01": {
         "answer": "yes",
-        "evidence": "The two terracotta-highlighted return lines both sit one indent farther right than the statements that open their callbacks. The outer brace sits back at the function margin."
+        "evidence": "The final brace aligns with function, while each return inside a callback sits farther right than that callback's opening line."
       },
       "code-block-02": {
         "answer": "yes",
-        "evidence": "The dark monospace line after the filter closure explicitly says Input validation omitted with the JavaScript // prefix."
+        "evidence": "The inset line immediately after the filter closes reads // Input validation omitted."
       },
       "code-block-03": {
         "answer": "yes",
-        "evidence": "The sentence over the cream block explains the function's result as ready jobs in ascending priority order, matching the two callouts below."
+        "evidence": "The sentence above the beige panel tells the reader to look for ready jobs returned in ascending priority order."
       },
       "code-block-04": {
         "answer": "yes",
-        "evidence": "Numbers [3] and [8] appear in the warm annotation column on the exact rows with the status comparison and priority subtraction."
+        "evidence": "The two rust-colored rows align with explanations labeled [3] and [8], matching the row numbers."
       },
       "code-block-05": {
         "answer": "yes",
-        "evidence": "Both clauses needed for the heading are present inside the excerpt. The filter keeps ready jobs and the returned sort uses the difference of the two priority fields."
+        "evidence": "The status comparison on line 3 and the priority comparison on line 8 show both parts of the stated behavior."
       },
       "code-block-line-length": {
         "answer": "yes",
-        "evidence": "Each row fits as a whole within the cream panel. The visually longest, the filter declaration, ends with its opening brace far before the annotation column."
+        "evidence": "All ten numbered rows fit. The longest, the queue.filter call on row 2, ends at its opening brace inside the beige code panel, before the rust callout rows’ annotation column."
       }
     },
     "midnight": {
       "code-block-01": {
         "answer": "yes",
-        "evidence": "The bright rows preserve the inner callback indent relative to const ready and return ready.sort. The outer function's braces align at the shallower margin."
+        "evidence": "On the dark panel the opening and closing function lines share a margin, and the highlighted return statements are visibly nested."
       },
       "code-block-02": {
         "answer": "yes",
-        "evidence": "Against the dark background, line 5 visibly begins with two slashes and identifies the skipped input validation in a valid JavaScript comment."
+        "evidence": "Line 5 begins with // and says that input validation was omitted."
       },
       "code-block-03": {
         "answer": "yes",
-        "evidence": "The white lead sentence above the rounded code card names the file and specifies the ready-job filter and ascending-priority outcome."
+        "evidence": "The light sentence above the code explains that the queue.js function returns ready jobs in ascending priority order."
       },
       "code-block-04": {
         "answer": "yes",
-        "evidence": "The dark text on light-blue line 3 is paired with a [3] note directly to its right. Line 8 and the [8] note are aligned the same way."
+        "evidence": "The [3] explanation sits level with the upper light-blue row and [8] sits level with the lower one."
       },
       "code-block-05": {
         "answer": "yes",
-        "evidence": "The function signature, filter predicate and numeric comparator all remain visible in the dark panel, so the reader can trace the result from queue to returned list."
+        "evidence": "Both the filter on job.status and the a.priority minus b.priority sort comparator appear inside readyJobs."
       },
       "code-block-line-length": {
         "answer": "yes",
-        "evidence": "The longest visible line occupies under 40 code columns and finishes clearly before the notes. Neither highlighted instruction breaks a token or spans a second row."
+        "evidence": "The highlighted ready condition and priority subtraction both fit within their blue strips. Even the longer filter declaration occupies one numbered row and stays well under 80 characters."
       }
     },
     "neutral": {
       "code-block-01": {
         "answer": "yes",
-        "evidence": "The callback closing lines align with their opening statements, and the two highlighted returns are each one level deeper than the surrounding callback lines."
+        "evidence": "The callback returns are visibly inset beyond the filter and sort calls, with the closing function brace back at the declaration margin."
       },
       "code-block-02": {
         "answer": "yes",
-        "evidence": "Between the filter and sort segments, line 5 labels the omitted input validation using a complete JavaScript line comment rather than an ellipsis."
+        "evidence": "The code panel marks the skipped validation with a JavaScript line comment on row 5."
       },
       "code-block-03": {
         "answer": "yes",
-        "evidence": "Immediately before the pale rounded card, the lead sentence says which jobs the function returns and the direction in which it orders them."
+        "evidence": "Immediately above the rounded gray panel, a sentence names queue.js and states the selection and ordering behavior."
       },
       "code-block-04": {
         "answer": "yes",
-        "evidence": "The top blue band aligns with the [3] annotation for keeping ready jobs and the lower band aligns with [8] for putting low priority numbers first."
+        "evidence": "The notes [3] and [8] share baselines with the highlighted status check and priority subtraction, respectively."
       },
       "code-block-05": {
         "answer": "yes",
-        "evidence": "The block shows how ready is built and returned, including the exact status comparison and the subtraction that governs sort direction."
+        "evidence": "The function shows the creation of the filtered ready array and its return sorted by the visible comparator."
       },
       "code-block-line-length": {
         "answer": "yes",
-        "evidence": "The source has one short, unbroken line per displayed number. The longest declaration sits entirely before the side-note column and comes well under 80 characters."
+        "evidence": "The full filter opening is the widest code line at fewer than 40 characters, and each row remains intact."
       }
     },
     "technical": {
       "code-block-01": {
         "answer": "yes",
-        "evidence": "The indents for line 2 and line 7 match, as do the nested returns on 3 and 8. The line 10 brace aligns with the start of the function on line 1."
+        "evidence": "The gutter stays fixed while the function, its two calls, and the callback returns occupy three visible indentation levels."
       },
       "code-block-02": {
         "answer": "yes",
-        "evidence": "The gap is located at line 5, where // Input validation omitted. appears between the closing filter call and the start of the sort."
+        "evidence": "The gap after the filter is identified by the visible comment // Input validation omitted."
       },
       "code-block-03": {
         "answer": "yes",
-        "evidence": "The dark sentence above the blue-gray box identifies queue.js and explains that the function selects ready jobs and returns them in ascending priority order."
+        "evidence": "A sentence before row 1 tells the reader that the function in queue.js returns ready jobs in ascending priority order."
       },
       "code-block-04": {
         "answer": "yes",
-        "evidence": "The brackets in the note gutter reproduce the line numbers of the two highlighted statements, and each note starts on the same baseline as its statement."
+        "evidence": "The notes to the right are keyed to lines 3 and 8, both of which are shaded deep blue."
       },
       "code-block-05": {
         "answer": "yes",
-        "evidence": "The two navy bands expose the ready-status test and the subtraction of priority values. The unhighlighted surrounding lines show both callback calls and the final return."
+        "evidence": "The two highlighted statements show the ready-status test and the numeric ordering, with their enclosing filter and sort calls visible."
       },
       "code-block-line-length": {
         "answer": "yes",
-        "evidence": "The long queue.filter line ends within the code area, and the remaining lines, including the full priority expression, are shorter than 80 characters and unwrapped."
+        "evidence": "The monospaced declaration of readyJobs and the ready.sort callback both fit inside the left column. The longer queue.filter row ends before the right-hand navy callouts, at 37 characters including indentation."
       }
     }
   },
@@ -206,177 +206,50 @@
           }
         }
       }
-    },
-    {
-      "definition": "sha256:daa306017d6f73291c24ce9b4631ea8bb4ebae6cb134e4ff8f387207696ffa98",
-      "checklist": "sha256:4f201df206fe383ca4fdbd91c8cabdcc3b8f8e7a459a69f08ff3e923b8c8689e",
-      "images": {
-        "clinical": "sha256:5d2346c2791ce5c705102cfe0339ff535d0a31a47bddf25bbb494825ce6e5fc9",
-        "consulting": "sha256:b3e43536d0cc64a368836d40a77a64942825f5fd8acbc74541e4727557dab8a5",
-        "editorial": "sha256:31c666d0651a99229270aedb5bd48dac010129e38b66261732ac5dcdf6ea04ad",
-        "midnight": "sha256:65d551630ee948f15eb84ff0626985770fd441f057fe17ee6c87de902fc19883",
-        "neutral": "sha256:b03d959b3498e364364798ed646d0d54d528d87cccfaf8bf47a946633f0de3be",
-        "technical": "sha256:ec9bb13f9cf35f690c3bbd7f9f9a97830a002e19be0367eb2396dec3eba02b39"
-      },
-      "date": "2026-12-03",
-      "answers": {
-        "clinical": {
-          "code-block-01": {
-            "answer": "yes",
-            "evidence": "The declaration starts at the left code margin, the filter call is inset, and its return is inset another level."
-          },
-          "code-block-02": {
-            "answer": "yes",
-            "evidence": "Line 5 uses the JavaScript comment // Input validation omitted."
-          },
-          "code-block-03": {
-            "answer": "yes",
-            "evidence": "The sentence above the light panel says queue.js returns ready jobs in ascending priority order."
-          },
-          "code-block-04": {
-            "answer": "yes",
-            "evidence": "The bracketed 3 and 8 sit beside their corresponding blue rows and repeat the visible gutter numbers."
-          },
-          "code-block-05": {
-            "answer": "yes",
-            "evidence": "The excerpt includes the ready-status predicate and the subtraction that orders the filtered jobs."
-          },
-          "code-block-line-length": {
-            "answer": "yes",
-            "evidence": "Even the filter declaration on line 2 is under 40 characters including indentation and fits on one row."
-          }
-        },
-        "consulting": {
-          "code-block-01": {
-            "answer": "yes",
-            "evidence": "The two callback returns align at the deepest indent, with their closing lines one level out."
-          },
-          "code-block-02": {
-            "answer": "yes",
-            "evidence": "Between the filter and the sort, a double-slash comment identifies the skipped input validation."
-          },
-          "code-block-03": {
-            "answer": "yes",
-            "evidence": "The lead-in above the gray box names queue.js and describes both which jobs come back and how they are ordered."
-          },
-          "code-block-04": {
-            "answer": "yes",
-            "evidence": "Keep ready jobs is tagged [3] at the status check, and Low numbers first is tagged [8] at the comparator."
-          },
-          "code-block-05": {
-            "answer": "yes",
-            "evidence": "The code shows how ready is assigned by queue.filter and how ready.sort is returned."
-          },
-          "code-block-line-length": {
-            "answer": "yes",
-            "evidence": "All ten numbered rows fit intact, and the longest code row, the filter opening, has fewer than 40 characters."
-          }
-        },
-        "editorial": {
-          "code-block-01": {
-            "answer": "yes",
-            "evidence": "The final brace aligns with function, while each return inside a callback sits farther right than that callback's opening line."
-          },
-          "code-block-02": {
-            "answer": "yes",
-            "evidence": "The inset line immediately after the filter closes reads // Input validation omitted."
-          },
-          "code-block-03": {
-            "answer": "yes",
-            "evidence": "The sentence above the beige panel tells the reader to look for ready jobs returned in ascending priority order."
-          },
-          "code-block-04": {
-            "answer": "yes",
-            "evidence": "The two rust-colored rows align with explanations labeled [3] and [8], matching the row numbers."
-          },
-          "code-block-05": {
-            "answer": "yes",
-            "evidence": "The status comparison on line 3 and the priority comparison on line 8 show both parts of the stated behavior."
-          },
-          "code-block-line-length": {
-            "answer": "yes",
-            "evidence": "All ten numbered rows fit. The longest, the queue.filter call on row 2, ends at its opening brace inside the beige code panel, before the rust callout rows’ annotation column."
-          }
-        },
-        "midnight": {
-          "code-block-01": {
-            "answer": "yes",
-            "evidence": "On the dark panel the opening and closing function lines share a margin, and the highlighted return statements are visibly nested."
-          },
-          "code-block-02": {
-            "answer": "yes",
-            "evidence": "Line 5 begins with // and says that input validation was omitted."
-          },
-          "code-block-03": {
-            "answer": "yes",
-            "evidence": "The light sentence above the code explains that the queue.js function returns ready jobs in ascending priority order."
-          },
-          "code-block-04": {
-            "answer": "yes",
-            "evidence": "The [3] explanation sits level with the upper light-blue row and [8] sits level with the lower one."
-          },
-          "code-block-05": {
-            "answer": "yes",
-            "evidence": "Both the filter on job.status and the a.priority minus b.priority sort comparator appear inside readyJobs."
-          },
-          "code-block-line-length": {
-            "answer": "yes",
-            "evidence": "The highlighted ready condition and priority subtraction both fit within their blue strips. Even the longer filter declaration occupies one numbered row and stays well under 80 characters."
-          }
-        },
-        "neutral": {
-          "code-block-01": {
-            "answer": "yes",
-            "evidence": "The callback returns are visibly inset beyond the filter and sort calls, with the closing function brace back at the declaration margin."
-          },
-          "code-block-02": {
-            "answer": "yes",
-            "evidence": "The code panel marks the skipped validation with a JavaScript line comment on row 5."
-          },
-          "code-block-03": {
-            "answer": "yes",
-            "evidence": "Immediately above the rounded gray panel, a sentence names queue.js and states the selection and ordering behavior."
-          },
-          "code-block-04": {
-            "answer": "yes",
-            "evidence": "The notes [3] and [8] share baselines with the highlighted status check and priority subtraction, respectively."
-          },
-          "code-block-05": {
-            "answer": "yes",
-            "evidence": "The function shows the creation of the filtered ready array and its return sorted by the visible comparator."
-          },
-          "code-block-line-length": {
-            "answer": "yes",
-            "evidence": "The full filter opening is the widest code line at fewer than 40 characters, and each row remains intact."
-          }
-        },
-        "technical": {
-          "code-block-01": {
-            "answer": "yes",
-            "evidence": "The gutter stays fixed while the function, its two calls, and the callback returns occupy three visible indentation levels."
-          },
-          "code-block-02": {
-            "answer": "yes",
-            "evidence": "The gap after the filter is identified by the visible comment // Input validation omitted."
-          },
-          "code-block-03": {
-            "answer": "yes",
-            "evidence": "A sentence before row 1 tells the reader that the function in queue.js returns ready jobs in ascending priority order."
-          },
-          "code-block-04": {
-            "answer": "yes",
-            "evidence": "The notes to the right are keyed to lines 3 and 8, both of which are shaded deep blue."
-          },
-          "code-block-05": {
-            "answer": "yes",
-            "evidence": "The two highlighted statements show the ready-status test and the numeric ordering, with their enclosing filter and sort calls visible."
-          },
-          "code-block-line-length": {
-            "answer": "yes",
-            "evidence": "The monospaced declaration of readyJobs and the ready.sort callback both fit inside the left column. The longer queue.filter row ends before the right-hand navy callouts, at 37 characters including indentation."
-          }
-        }
-      }
     }
-  ]
+  ],
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:5d2346c2791ce5c705102cfe0339ff535d0a31a47bddf25bbb494825ce6e5fc9",
+      "freshHash": "sha256:5d2346c2791ce5c705102cfe0339ff535d0a31a47bddf25bbb494825ce6e5fc9",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:b3e43536d0cc64a368836d40a77a64942825f5fd8acbc74541e4727557dab8a5",
+      "freshHash": "sha256:b3e43536d0cc64a368836d40a77a64942825f5fd8acbc74541e4727557dab8a5",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:31c666d0651a99229270aedb5bd48dac010129e38b66261732ac5dcdf6ea04ad",
+      "freshHash": "sha256:31c666d0651a99229270aedb5bd48dac010129e38b66261732ac5dcdf6ea04ad",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:65d551630ee948f15eb84ff0626985770fd441f057fe17ee6c87de902fc19883",
+      "freshHash": "sha256:65d551630ee948f15eb84ff0626985770fd441f057fe17ee6c87de902fc19883",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:b03d959b3498e364364798ed646d0d54d528d87cccfaf8bf47a946633f0de3be",
+      "freshHash": "sha256:b03d959b3498e364364798ed646d0d54d528d87cccfaf8bf47a946633f0de3be",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:ec9bb13f9cf35f690c3bbd7f9f9a97830a002e19be0367eb2396dec3eba02b39",
+      "freshHash": "sha256:ec9bb13f9cf35f690c3bbd7f9f9a97830a002e19be0367eb2396dec3eba02b39",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  }
 }

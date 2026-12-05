@@ -254,8 +254,8 @@ export const participantFlow = defineBlock({
             sizing: { w: "fill", h: "hug" },
             layout: {
               mode: "grid",
-              gap: arms.length > limits.standard ? "{space.050}" : "{space.100}",
-              padding: arms.length > limits.standard ? flat : { ...flat, t: "{space.200}" },
+              gap: arms.length > limits.standard ? "{space.050}" : "{space.150}",
+              padding: flat,
               columns: ["hug", ...arms.flatMap((_, at) => (at === 0 ? [{ fr: 1 }] : ["hug" as const, { fr: 1 }]))],
               rows: ["hug", "hug", "hug", "hug", "hug"],
             },

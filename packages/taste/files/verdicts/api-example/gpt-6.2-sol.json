@@ -1,344 +1,364 @@
 {
   "block": "api-example",
-  "definition": "sha256:94a398979da6118ee1736e26e094360f3d92852a52f9d10cc579b473c386d852",
+  "definition": "sha256:8670c8b90e61d3978bf8b2b0c372b98c19cdb9486a1d10d5f4ee9b624a92653d",
   "checklist": "sha256:e45666de948d0da0df09b9453a6db1a4d3a5a21ee6c14c296f18ad329c735c6e",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
-  "date": "2026-12-05",
-  "images": {
-    "clinical": "sha256:ef5246bc960d83af818146b4fdb9681fda27b9ee5207429b124e5e44e5e7322f",
-    "consulting": "sha256:b3d59be1cc5dffae53160689e68ab2a4b46cefbb84aaa2e2d04bf4537fb028d7",
-    "editorial": "sha256:af7579e74df8bdc5c028da157c5427bf2ecfb658b56cfbaa819d1f8487e4bebf",
-    "midnight": "sha256:26065f9c96ac6967eca29383cff75f00980a5bc8cc406c7b7d33772690758d54",
-    "neutral": "sha256:b7d118b005e56ff3bf372ce410f1d7fb89cbf87c74988d0e2181db617e597ab2",
-    "technical": "sha256:6ca29a38f6d979bf1d10e5a87903c15fd660219d9ae4e4abbc64c4ef5d201cdc"
-  },
+  "date": "2026-12-02",
   "answers": {
     "clinical": {
       "api-example-one-operation": {
         "answer": "yes",
-        "evidence": "The sole request heading is POST /v1/shipping-quotes. The card alongside it is labeled as that request's response."
+        "evidence": "The left heading names a single POST /v1/shipping-quotes operation."
       },
       "api-example-request-input": {
         "answer": "yes",
-        "evidence": "The left payload supplies 750 as weightGrams and the string standard as service."
+        "evidence": "The request supplies 750 for weightGrams and standard for service."
       },
       "api-example-matched-response": {
         "answer": "yes",
-        "evidence": "Both panes display brace-delimited JSON with matching weightGrams 750 and service standard. The response adds 650 cents and 3 delivery days."
+        "evidence": "Both bodies use JSON object syntax and show weightGrams 750 and service standard."
       },
       "api-example-field-context": {
         "answer": "yes",
-        "evidence": "A note next to service gives the default and the standard or express options. A second note beside deliveryDays specifies business days."
+        "evidence": "The note beside service gives its optionality, values and default, and deliveryDays is explained as business days."
       },
       "api-example-status": {
         "answer": "yes",
-        "evidence": "The top of the right gray card reads Response 200 OK above the opening brace."
+        "evidence": "The right heading explicitly reads Response 200 OK."
       },
       "api-example-error-case": {
-        "answer": "n/a",
-        "evidence": "There is no error response. The response is 200 OK and returns a 650-cent quote for the standard service."
+        "answer": "yes",
+        "evidence": "The only case shown is the successful 200 OK shipping quote."
       },
       "api-example-pair-order": {
         "answer": "yes",
-        "evidence": "The request card comes first on the left. A narrow gutter separates it from the aligned response card, and one parcel-price heading covers both."
+        "evidence": "The request panel is on the left and its response is directly beside it under the same headline."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The dark parcel-price headline is on white, and the smaller bold Request and Response headings use dark navy over pale gray."
+        "evidence": "The navy headline has a near-white immediate background."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The optional-service note starts level with the left service field, and Counts business days aligns with the right deliveryDays field."
+        "evidence": "Request and Response head their respective panels, and each field note starts beside its field."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The service note repeats standard exactly as in the request and the delivery note clarifies the meaning of days in deliveryDays."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No labels sit beside horizontal bars. The two gray panels hold a request and response with notes beside JSON fields."
+        "evidence": "The service note repeats standard as shown in the field, and the heading expresses the code's grams and cents in familiar units."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "Request and Response are written in full. The heading's g is the standard unit symbol, and the request field spells out grams in weightGrams."
+        "evidence": "The headers use standard POST and 200 OK notation, and the g in the title is spelled out in weightGrams."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The smaller slate text for the standard-service default and business-day notes has a pale gray background, with darker ink on the actual payload labels."
+        "evidence": "Dark navy headers and blue-gray field notes appear on pale gray panels."
       }
     },
     "consulting": {
       "api-example-one-operation": {
         "answer": "yes",
-        "evidence": "One POST heading names /v1/shipping-quotes above a single JSON request and one corresponding success payload."
+        "evidence": "One request is shown and its banner reads POST /v1/shipping-quotes."
       },
       "api-example-request-input": {
         "answer": "yes",
-        "evidence": "The request gives a numeric parcel weight of 750 grams and explicitly sets standard as the service value."
+        "evidence": "The two visible request parameters have the sample values 750 and standard."
       },
       "api-example-matched-response": {
         "answer": "yes",
-        "evidence": "The JSON fields that carry across to the response retain 750 and standard. Its 650 priceCents also matches the serif $6.50 headline."
+        "evidence": "The right-hand JSON returns the same 750 and standard carried by the left-hand JSON."
       },
       "api-example-field-context": {
         "answer": "yes",
-        "evidence": "The two-line note after standard says service is optional, names express as the other choice and states the default. The right note explains how the three days are counted."
+        "evidence": "The left note lists the service choices and default, and the right note gives the basis for counting delivery days."
       },
       "api-example-status": {
         "answer": "yes",
-        "evidence": "200 OK appears in bold monospace beside Response, at the same level as the method and path on the left."
+        "evidence": "200 OK appears in bold after Response."
       },
       "api-example-error-case": {
-        "answer": "n/a",
-        "evidence": "No error response is present. The only response shows 200 OK and a three-business-day estimate."
+        "answer": "yes",
+        "evidence": "The right panel shows a 200 OK result with normal quote fields."
       },
       "api-example-pair-order": {
         "answer": "yes",
-        "evidence": "A single serif title introduces two matching panels, with Request and its short JSON on the left followed immediately by Response on the right."
+        "evidence": "The two matching gray panels read from Request on the left to Response on the right."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The large serif title uses near-black ink on white, and the labels above the brace lines stay dark on a light neutral fill."
+        "evidence": "The dark serif title is on white."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Request and Response are inset into their respective gray panels and the line-relative notes sit next to the service value and the delivery figure they describe."
+        "evidence": "The request method labels the left body, 200 OK labels the right body, and notes align to service and deliveryDays."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The $6.50 heading expresses the same price that the code calls priceCents, and the note about business days retains the field's days terminology."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "There are no category labels beside horizontal bars. The display uses two code cards under the shared parcel headline."
+        "evidence": "The field note uses standard verbatim, and the title gives the same price and weight in reader-facing units."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "The cards say Request and Response in full. The protocol strings POST and 200 OK are standard, and weightGrams makes the mass unit explicit."
+        "evidence": "The visible shorthand is standard HTTP status and method notation plus g, which corresponds to weightGrams."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Gray annotations use a sufficiently dark shade over the nearly white panels, and the near-black field labels have stronger contrast still."
+        "evidence": "The bold dark panel headers and dark gray contextual notes sit on light gray."
       }
     },
     "editorial": {
       "api-example-one-operation": {
         "answer": "yes",
-        "evidence": "One method-path pair heads the warm left panel, POST /v1/shipping-quotes, with one response in the adjacent panel."
+        "evidence": "POST /v1/shipping-quotes is the only method and path shown."
       },
       "api-example-request-input": {
         "answer": "yes",
-        "evidence": "Inside the first cream panel, the object sets weightGrams to 750 and follows it with service set to standard."
+        "evidence": "The beige request panel lists an actual weight, 750, and the service choice standard."
       },
       "api-example-matched-response": {
         "answer": "yes",
-        "evidence": "The two cream blocks both show quoted JSON keys, and the response echoes the request's weight and service before listing price and delivery time."
+        "evidence": "The two monospaced JSON objects agree on both weightGrams and service."
       },
       "api-example-field-context": {
         "answer": "yes",
-        "evidence": "The service field is annotated with optionality, two supported values and the default. The note at the last response field specifies business days rather than leaving days ambiguous."
+        "evidence": "The wrapped note next to service gives the choices and default, while the note next to deliveryDays specifies business days."
       },
       "api-example-status": {
         "answer": "yes",
-        "evidence": "The top of the right cream panel has a bold Response 200 OK label before any JSON lines."
+        "evidence": "The right-hand banner shows 200 OK next to Response."
       },
       "api-example-error-case": {
-        "answer": "n/a",
-        "evidence": "There is no error response. The right cream card returns 200 OK with a priceCents value of 650."
+        "answer": "yes",
+        "evidence": "The single outcome pictured is a successful shipping quote with status 200."
       },
       "api-example-pair-order": {
         "answer": "yes",
-        "evidence": "The request occupies the left square-cornered panel and the response occupies the identically sized panel to its right under one example title."
+        "evidence": "The two tan boxes sit edge to edge with a small gutter, with Request first and Response second."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The dark serif title stands against the warm off-white slide, and the bold panel headings use dark ink on pale beige."
+        "evidence": "The serif headline is nearly black on a light cream canvas."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The somewhat lighter service annotation begins beside standard on the left, while the delivery note sits on the line with the number 3 on the right."
+        "evidence": "The service explanation begins on its value's line and the business-day explanation aligns with deliveryDays."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The optionality note uses standard as written in the payload. The words Counts business days give a plain-language reading of the deliveryDays field."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars have adjacent category names. The paired cream rectangles display a POST request and its returned object."
+        "evidence": "The service note repeats standard from the code, and the headline explains weight and price in familiar units."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "The serif headline uses the conventional g for mass. The code expands the unit in weightGrams and the prose writes out business days and the service choices."
+        "evidence": "POST and 200 OK serve their standard protocol roles and weightGrams makes the title's g intelligible."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The note text in warm dark gray, including Counts business days, stands out on light cream. The labels on both code panels are near-black."
+        "evidence": "The labels are dark on beige, with the contextual notes in darker brown-gray."
       }
     },
     "midnight": {
       "api-example-one-operation": {
         "answer": "yes",
-        "evidence": "The left dark panel contains just one endpoint heading, Request POST /v1/shipping-quotes, while the right panel shows its result."
+        "evidence": "The request heading shows one bright POST /v1/shipping-quotes label."
       },
       "api-example-request-input": {
         "answer": "yes",
-        "evidence": "In white monospace, the left card supplies 750 for the weight and standard for the service."
+        "evidence": "The request specifies 750 grams and chooses the standard service."
       },
       "api-example-matched-response": {
         "answer": "yes",
-        "evidence": "The dark response card uses the same JSON syntax and repeats both left-hand values exactly before adding priceCents 650 and deliveryDays 3."
+        "evidence": "Both sides use the same JSON notation and the response echoes 750 and standard."
       },
       "api-example-field-context": {
         "answer": "yes",
-        "evidence": "The muted note aligned with standard explains that service can be omitted and lists its choices and fallback. The deliveryDays note specifies what kind of days the endpoint counts."
+        "evidence": "The side notes give the optional service choices and default and clarify that deliveryDays counts business days."
       },
       "api-example-status": {
         "answer": "yes",
-        "evidence": "A white 200 OK appears directly next to Response at the top of the second navy card."
+        "evidence": "The response heading shows 200 OK in white."
       },
       "api-example-error-case": {
-        "answer": "n/a",
-        "evidence": "No error response appears. The right card has a 200 OK label and shows the successful parcel quote values."
+        "answer": "yes",
+        "evidence": "The response is a 200 OK containing a price and delivery estimate."
       },
       "api-example-pair-order": {
         "answer": "yes",
-        "evidence": "Two similarly rounded dark panels sit under the single white headline, with the POST request at left and 200 OK response at right."
+        "evidence": "The matching rounded panels read as input on the left and outcome on the right."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "White title text sits on an almost black page, and the white method and status headings sit on deep slate."
+        "evidence": "The headline is bright white on the dark navy canvas."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each white panel title sits inside its own card. The two muted annotations begin on the same lines as the values standard and 3 that they qualify."
+        "evidence": "Request and Response sit over their JSON, and each gray note starts level with the field it describes."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Standard appears both as the requested value and as the service default in the accompanying note, and the delivery note keeps the same days term."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "There are no labels alongside horizontal bars. The dark cards hold code objects and direct annotations of fields."
+        "evidence": "Standard appears both as the code value and in the prose options, and the title translates the numeric units."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "The main title uses the familiar mass symbol g and the JSON field gives its full unit as Grams. Request and Response are written out beside standard HTTP notation."
+        "evidence": "The labels use standard HTTP forms, and the title's g has its counterpart in the weightGrams key."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The lighter blue-gray service note is legible on deep navy and the Request and Response labels are near-white on that same dark card surface."
+        "evidence": "The panel titles are near-white and the annotations are light blue-gray against dark navy."
       }
     },
     "neutral": {
       "api-example-one-operation": {
         "answer": "yes",
-        "evidence": "The exhibit presents one POST operation with the path /v1/shipping-quotes on the same header line and a single response card."
+        "evidence": "The left rounded box identifies only POST /v1/shipping-quotes."
       },
       "api-example-request-input": {
         "answer": "yes",
-        "evidence": "The two request lines use the concrete inputs weightGrams 750 and service standard, each shown within the object."
+        "evidence": "The request example uses the concrete values 750 and standard."
       },
       "api-example-matched-response": {
         "answer": "yes",
-        "evidence": "Both objects show the same 750-gram weight and standard service. Response adds a price and delivery estimate using the same JSON object format."
+        "evidence": "The right JSON body repeats the request's weight and service exactly."
       },
       "api-example-field-context": {
         "answer": "yes",
-        "evidence": "Service has a note naming standard and express, stating optionality and giving the default. The separate note at deliveryDays qualifies the estimate as business days."
+        "evidence": "The optional service and its default are explained by its line, and the response note specifies business days."
       },
       "api-example-status": {
         "answer": "yes",
-        "evidence": "The right card's heading reads Response 200 OK, with the status adjacent to the word it qualifies."
+        "evidence": "200 OK is explicitly paired with Response."
       },
       "api-example-error-case": {
-        "answer": "n/a",
-        "evidence": "There is no error response. The paired example displays an OK status and returns matching parcel weight and service values."
+        "answer": "yes",
+        "evidence": "The only response is a successful 200 with deliveryDays and priceCents."
       },
       "api-example-pair-order": {
         "answer": "yes",
-        "evidence": "Request is visually first in the rounded light card on the left, followed by Response in the matching equal-height card close to it."
+        "evidence": "The gray request panel is immediately to the left of its companion response panel."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The large dark headline reads on white. The two dark panel headings are nearly as dark and sit on light gray."
+        "evidence": "The thick near-black headline sits on near-white."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Counts business days begins to the right of deliveryDays and its value, and the service options are placed within the left card beside the input line they describe."
+        "evidence": "The two panel names identify their bodies, and the notes line up with service and deliveryDays."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The example uses full words for Request and Response and repeats standard in both the service field and its nearby note."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "There are no horizontal data bars with labels. A pair of soft-cornered panels contains the payloads under one heading."
+        "evidence": "The note calls the service option standard just as the code does, and the headline uses familiar price and weight wording."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "Both side notes use full words. The terse items in the headers are the standard HTTP method and status, and the title uses the conventional unit g as spelled out in weightGrams."
+        "evidence": "The panel labels use the literal HTTP method and status, while g maps directly to weightGrams."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The dark slate options and delivery annotations are placed on light gray, and the black field labels use the same pale background."
+        "evidence": "Dark headers and gray explanatory lines appear on light gray panel fills."
       }
     },
     "technical": {
       "api-example-one-operation": {
         "answer": "yes",
-        "evidence": "The blue-gray request pane names one operation with POST and /v1/shipping-quotes and pairs it with one result."
+        "evidence": "The API heading specifies exactly one POST /v1/shipping-quotes operation."
       },
       "api-example-request-input": {
         "answer": "yes",
-        "evidence": "The request object contains a weightGrams number, 750, and an explicit service string, standard."
+        "evidence": "The left body gives weightGrams as 750 and service as standard."
       },
       "api-example-matched-response": {
         "answer": "yes",
-        "evidence": "The response's first two fields duplicate the request's values and are displayed in the same JSON syntax. The quoted 650-cent price agrees with the title."
+        "evidence": "The returned JSON agrees with the input JSON on weightGrams and service."
       },
       "api-example-field-context": {
         "answer": "yes",
-        "evidence": "The three-line note beside service states its optionality, values and default. A one-line note beside deliveryDays gives the business-day convention."
+        "evidence": "The notes beside the JSON explain the service choices, optionality and default and the delivery-day convention."
       },
       "api-example-status": {
         "answer": "yes",
-        "evidence": "The right-hand heading lays out Response followed by the explicit three-digit status and phrase, 200 OK."
+        "evidence": "The Response header includes the numeric 200 code and OK."
       },
       "api-example-error-case": {
-        "answer": "n/a",
-        "evidence": "No error response is shown. The 200 OK pane provides a positive quote with 650 cents and 3 delivery days."
+        "answer": "yes",
+        "evidence": "The only displayed endpoint outcome is 200 OK."
       },
       "api-example-pair-order": {
         "answer": "yes",
-        "evidence": "A narrow gap separates two equal-size panels under the shared parcel heading. The pane read first contains the POST inputs and the one read second contains the reply."
+        "evidence": "The two matching blue-gray boxes group the left request next to the right response."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The headline uses deep navy against a very light blue-gray page. The bold method and status are also dark and sit over a pale panel fill."
+        "evidence": "The deep navy title appears on a nearly white blue-gray background."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The three-line optional-service description begins beside the standard value and remains separate from the code column. The business-days note aligns with its own right-hand field."
+        "evidence": "POST labels the request, 200 OK labels the response, and the field explanations stay on the corresponding lines."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The note to the right keeps the days term from deliveryDays, and the wrapped request note uses the same standard wording as the JSON string."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No category labels appear beside horizontal bars. The lengthwise pale shapes are request and response containers holding monospace content."
+        "evidence": "The familiar units in the headline match the code fields, and the service note repeats the verbatim choice standard."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "The field name weightGrams writes out the unit appearing as g in the title. The other small labels use words such as Request and Response with conventional POST and 200 OK notation."
+        "evidence": "The headings use standard HTTP vocabulary and the code spells out grams for the title's g."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The dark blue-gray note text remains distinct against the pale blue panels, including the last short line of the wrapped service default."
+        "evidence": "Dark navy headers and darker blue-gray notes appear on the pale panels."
       }
+    }
+  },
+  "images": {
+    "clinical": "sha256:c83dc3918f18e93b8aa4afb0a353da04488b0050aae30db58358c2d015157389",
+    "consulting": "sha256:d21c4097080a47d145b3d3357f7e9e2d4520becbace008d3a26a699f8ee8e81c",
+    "editorial": "sha256:fc2adebc7c5108517307bd620f89f7c28389dd8bd2d8292849c3941b7e7b7a74",
+    "midnight": "sha256:f8cc6d3d76a2f5d174db4a9afed97dd2f20e8ebbd6a9e38ab74b04de6d1b544e",
+    "neutral": "sha256:a5c7e0a3683bce7c97b2548a18a46949104110032749ffcc008612f9ebc42485",
+    "technical": "sha256:0485f6714be0479b9c936acb9302530d2fe950a61e8543d04a940f7d1d2e94b0"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:c83dc3918f18e93b8aa4afb0a353da04488b0050aae30db58358c2d015157389",
+      "freshHash": "sha256:c83dc3918f18e93b8aa4afb0a353da04488b0050aae30db58358c2d015157389",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:f3d9deb830eac5a9239b57bbfde26095f611d4915043a03bac2b25c76122ca41",
+      "freshHash": "sha256:d21c4097080a47d145b3d3357f7e9e2d4520becbace008d3a26a699f8ee8e81c",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00009645061728395061,
+      "maxChannelDelta": 27
+    },
+    "editorial": {
+      "judgedHash": "sha256:a1fbb5d3b9d87e42b3fa63dd80685de68bb0c3699e4795e43f6d82eb3d08a02b",
+      "freshHash": "sha256:fc2adebc7c5108517307bd620f89f7c28389dd8bd2d8292849c3941b7e7b7a74",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00009645061728395061,
+      "maxChannelDelta": 27
+    },
+    "midnight": {
+      "judgedHash": "sha256:0a0feb673c86f2fa17acf75623075a279f7eba7396811cc451e68e2df4076fce",
+      "freshHash": "sha256:f8cc6d3d76a2f5d174db4a9afed97dd2f20e8ebbd6a9e38ab74b04de6d1b544e",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 26
+    },
+    "neutral": {
+      "judgedHash": "sha256:c061f368464f6dcadfca8920e5880a6e5d58c208c669c6d1f1ceb2f82679a7a8",
+      "freshHash": "sha256:a5c7e0a3683bce7c97b2548a18a46949104110032749ffcc008612f9ebc42485",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 15
+    },
+    "technical": {
+      "judgedHash": "sha256:0485f6714be0479b9c936acb9302530d2fe950a61e8543d04a940f7d1d2e94b0",
+      "freshHash": "sha256:0485f6714be0479b9c936acb9302530d2fe950a61e8543d04a940f7d1d2e94b0",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
     }
   },
   "history": [
@@ -689,321 +709,6 @@
           "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
         }
       ]
-    },
-    {
-      "definition": "sha256:8670c8b90e61d3978bf8b2b0c372b98c19cdb9486a1d10d5f4ee9b624a92653d",
-      "checklist": "sha256:e45666de948d0da0df09b9453a6db1a4d3a5a21ee6c14c296f18ad329c735c6e",
-      "images": {
-        "clinical": "sha256:c83dc3918f18e93b8aa4afb0a353da04488b0050aae30db58358c2d015157389",
-        "consulting": "sha256:d21c4097080a47d145b3d3357f7e9e2d4520becbace008d3a26a699f8ee8e81c",
-        "editorial": "sha256:fc2adebc7c5108517307bd620f89f7c28389dd8bd2d8292849c3941b7e7b7a74",
-        "midnight": "sha256:f8cc6d3d76a2f5d174db4a9afed97dd2f20e8ebbd6a9e38ab74b04de6d1b544e",
-        "neutral": "sha256:a5c7e0a3683bce7c97b2548a18a46949104110032749ffcc008612f9ebc42485",
-        "technical": "sha256:0485f6714be0479b9c936acb9302530d2fe950a61e8543d04a940f7d1d2e94b0"
-      },
-      "date": "2026-12-02",
-      "answers": {
-        "clinical": {
-          "api-example-one-operation": {
-            "answer": "yes",
-            "evidence": "The left heading names a single POST /v1/shipping-quotes operation."
-          },
-          "api-example-request-input": {
-            "answer": "yes",
-            "evidence": "The request supplies 750 for weightGrams and standard for service."
-          },
-          "api-example-matched-response": {
-            "answer": "yes",
-            "evidence": "Both bodies use JSON object syntax and show weightGrams 750 and service standard."
-          },
-          "api-example-field-context": {
-            "answer": "yes",
-            "evidence": "The note beside service gives its optionality, values and default, and deliveryDays is explained as business days."
-          },
-          "api-example-status": {
-            "answer": "yes",
-            "evidence": "The right heading explicitly reads Response 200 OK."
-          },
-          "api-example-error-case": {
-            "answer": "yes",
-            "evidence": "The only case shown is the successful 200 OK shipping quote."
-          },
-          "api-example-pair-order": {
-            "answer": "yes",
-            "evidence": "The request panel is on the left and its response is directly beside it under the same headline."
-          },
-          "header-contrast": {
-            "answer": "yes",
-            "evidence": "The navy headline has a near-white immediate background."
-          },
-          "label-identifies-target": {
-            "answer": "yes",
-            "evidence": "Request and Response head their respective panels, and each field note starts beside its field."
-          },
-          "label-plain-terms": {
-            "answer": "yes",
-            "evidence": "The service note repeats standard as shown in the field, and the heading expresses the code's grams and cents in familiar units."
-          },
-          "label-new-abbreviations": {
-            "answer": "yes",
-            "evidence": "The headers use standard POST and 200 OK notation, and the g in the title is spelled out in weightGrams."
-          },
-          "label-contrast": {
-            "answer": "yes",
-            "evidence": "Dark navy headers and blue-gray field notes appear on pale gray panels."
-          }
-        },
-        "consulting": {
-          "api-example-one-operation": {
-            "answer": "yes",
-            "evidence": "One request is shown and its banner reads POST /v1/shipping-quotes."
-          },
-          "api-example-request-input": {
-            "answer": "yes",
-            "evidence": "The two visible request parameters have the sample values 750 and standard."
-          },
-          "api-example-matched-response": {
-            "answer": "yes",
-            "evidence": "The right-hand JSON returns the same 750 and standard carried by the left-hand JSON."
-          },
-          "api-example-field-context": {
-            "answer": "yes",
-            "evidence": "The left note lists the service choices and default, and the right note gives the basis for counting delivery days."
-          },
-          "api-example-status": {
-            "answer": "yes",
-            "evidence": "200 OK appears in bold after Response."
-          },
-          "api-example-error-case": {
-            "answer": "yes",
-            "evidence": "The right panel shows a 200 OK result with normal quote fields."
-          },
-          "api-example-pair-order": {
-            "answer": "yes",
-            "evidence": "The two matching gray panels read from Request on the left to Response on the right."
-          },
-          "header-contrast": {
-            "answer": "yes",
-            "evidence": "The dark serif title is on white."
-          },
-          "label-identifies-target": {
-            "answer": "yes",
-            "evidence": "The request method labels the left body, 200 OK labels the right body, and notes align to service and deliveryDays."
-          },
-          "label-plain-terms": {
-            "answer": "yes",
-            "evidence": "The field note uses standard verbatim, and the title gives the same price and weight in reader-facing units."
-          },
-          "label-new-abbreviations": {
-            "answer": "yes",
-            "evidence": "The visible shorthand is standard HTTP status and method notation plus g, which corresponds to weightGrams."
-          },
-          "label-contrast": {
-            "answer": "yes",
-            "evidence": "The bold dark panel headers and dark gray contextual notes sit on light gray."
-          }
-        },
-        "editorial": {
-          "api-example-one-operation": {
-            "answer": "yes",
-            "evidence": "POST /v1/shipping-quotes is the only method and path shown."
-          },
-          "api-example-request-input": {
-            "answer": "yes",
-            "evidence": "The beige request panel lists an actual weight, 750, and the service choice standard."
-          },
-          "api-example-matched-response": {
-            "answer": "yes",
-            "evidence": "The two monospaced JSON objects agree on both weightGrams and service."
-          },
-          "api-example-field-context": {
-            "answer": "yes",
-            "evidence": "The wrapped note next to service gives the choices and default, while the note next to deliveryDays specifies business days."
-          },
-          "api-example-status": {
-            "answer": "yes",
-            "evidence": "The right-hand banner shows 200 OK next to Response."
-          },
-          "api-example-error-case": {
-            "answer": "yes",
-            "evidence": "The single outcome pictured is a successful shipping quote with status 200."
-          },
-          "api-example-pair-order": {
-            "answer": "yes",
-            "evidence": "The two tan boxes sit edge to edge with a small gutter, with Request first and Response second."
-          },
-          "header-contrast": {
-            "answer": "yes",
-            "evidence": "The serif headline is nearly black on a light cream canvas."
-          },
-          "label-identifies-target": {
-            "answer": "yes",
-            "evidence": "The service explanation begins on its value's line and the business-day explanation aligns with deliveryDays."
-          },
-          "label-plain-terms": {
-            "answer": "yes",
-            "evidence": "The service note repeats standard from the code, and the headline explains weight and price in familiar units."
-          },
-          "label-new-abbreviations": {
-            "answer": "yes",
-            "evidence": "POST and 200 OK serve their standard protocol roles and weightGrams makes the title's g intelligible."
-          },
-          "label-contrast": {
-            "answer": "yes",
-            "evidence": "The labels are dark on beige, with the contextual notes in darker brown-gray."
-          }
-        },
-        "midnight": {
-          "api-example-one-operation": {
-            "answer": "yes",
-            "evidence": "The request heading shows one bright POST /v1/shipping-quotes label."
-          },
-          "api-example-request-input": {
-            "answer": "yes",
-            "evidence": "The request specifies 750 grams and chooses the standard service."
-          },
-          "api-example-matched-response": {
-            "answer": "yes",
-            "evidence": "Both sides use the same JSON notation and the response echoes 750 and standard."
-          },
-          "api-example-field-context": {
-            "answer": "yes",
-            "evidence": "The side notes give the optional service choices and default and clarify that deliveryDays counts business days."
-          },
-          "api-example-status": {
-            "answer": "yes",
-            "evidence": "The response heading shows 200 OK in white."
-          },
-          "api-example-error-case": {
-            "answer": "yes",
-            "evidence": "The response is a 200 OK containing a price and delivery estimate."
-          },
-          "api-example-pair-order": {
-            "answer": "yes",
-            "evidence": "The matching rounded panels read as input on the left and outcome on the right."
-          },
-          "header-contrast": {
-            "answer": "yes",
-            "evidence": "The headline is bright white on the dark navy canvas."
-          },
-          "label-identifies-target": {
-            "answer": "yes",
-            "evidence": "Request and Response sit over their JSON, and each gray note starts level with the field it describes."
-          },
-          "label-plain-terms": {
-            "answer": "yes",
-            "evidence": "Standard appears both as the code value and in the prose options, and the title translates the numeric units."
-          },
-          "label-new-abbreviations": {
-            "answer": "yes",
-            "evidence": "The labels use standard HTTP forms, and the title's g has its counterpart in the weightGrams key."
-          },
-          "label-contrast": {
-            "answer": "yes",
-            "evidence": "The panel titles are near-white and the annotations are light blue-gray against dark navy."
-          }
-        },
-        "neutral": {
-          "api-example-one-operation": {
-            "answer": "yes",
-            "evidence": "The left rounded box identifies only POST /v1/shipping-quotes."
-          },
-          "api-example-request-input": {
-            "answer": "yes",
-            "evidence": "The request example uses the concrete values 750 and standard."
-          },
-          "api-example-matched-response": {
-            "answer": "yes",
-            "evidence": "The right JSON body repeats the request's weight and service exactly."
-          },
-          "api-example-field-context": {
-            "answer": "yes",
-            "evidence": "The optional service and its default are explained by its line, and the response note specifies business days."
-          },
-          "api-example-status": {
-            "answer": "yes",
-            "evidence": "200 OK is explicitly paired with Response."
-          },
-          "api-example-error-case": {
-            "answer": "yes",
-            "evidence": "The only response is a successful 200 with deliveryDays and priceCents."
-          },
-          "api-example-pair-order": {
-            "answer": "yes",
-            "evidence": "The gray request panel is immediately to the left of its companion response panel."
-          },
-          "header-contrast": {
-            "answer": "yes",
-            "evidence": "The thick near-black headline sits on near-white."
-          },
-          "label-identifies-target": {
-            "answer": "yes",
-            "evidence": "The two panel names identify their bodies, and the notes line up with service and deliveryDays."
-          },
-          "label-plain-terms": {
-            "answer": "yes",
-            "evidence": "The note calls the service option standard just as the code does, and the headline uses familiar price and weight wording."
-          },
-          "label-new-abbreviations": {
-            "answer": "yes",
-            "evidence": "The panel labels use the literal HTTP method and status, while g maps directly to weightGrams."
-          },
-          "label-contrast": {
-            "answer": "yes",
-            "evidence": "Dark headers and gray explanatory lines appear on light gray panel fills."
-          }
-        },
-        "technical": {
-          "api-example-one-operation": {
-            "answer": "yes",
-            "evidence": "The API heading specifies exactly one POST /v1/shipping-quotes operation."
-          },
-          "api-example-request-input": {
-            "answer": "yes",
-            "evidence": "The left body gives weightGrams as 750 and service as standard."
-          },
-          "api-example-matched-response": {
-            "answer": "yes",
-            "evidence": "The returned JSON agrees with the input JSON on weightGrams and service."
-          },
-          "api-example-field-context": {
-            "answer": "yes",
-            "evidence": "The notes beside the JSON explain the service choices, optionality and default and the delivery-day convention."
-          },
-          "api-example-status": {
-            "answer": "yes",
-            "evidence": "The Response header includes the numeric 200 code and OK."
-          },
-          "api-example-error-case": {
-            "answer": "yes",
-            "evidence": "The only displayed endpoint outcome is 200 OK."
-          },
-          "api-example-pair-order": {
-            "answer": "yes",
-            "evidence": "The two matching blue-gray boxes group the left request next to the right response."
-          },
-          "header-contrast": {
-            "answer": "yes",
-            "evidence": "The deep navy title appears on a nearly white blue-gray background."
-          },
-          "label-identifies-target": {
-            "answer": "yes",
-            "evidence": "POST labels the request, 200 OK labels the response, and the field explanations stay on the corresponding lines."
-          },
-          "label-plain-terms": {
-            "answer": "yes",
-            "evidence": "The familiar units in the headline match the code fields, and the service note repeats the verbatim choice standard."
-          },
-          "label-new-abbreviations": {
-            "answer": "yes",
-            "evidence": "The headings use standard HTTP vocabulary and the code spells out grams for the title's g."
-          },
-          "label-contrast": {
-            "answer": "yes",
-            "evidence": "Dark navy headers and darker blue-gray notes appear on the pale panels."
-          }
-        }
-      }
     }
   ]
 }

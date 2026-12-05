@@ -30,7 +30,6 @@ export const codeMark = definePart({
     { font, size, lineSize, inks, onHighlight, styles },
   ) => {
     const color = { var: on === "highlight" ? onHighlight : inks[emphasis] }
-    const bold = emphasis === "emphasised"
     if (treatment !== "inline") {
       const gutter = treatment === "gutter"
       return {
@@ -41,7 +40,7 @@ export const codeMark = definePart({
           geometry: { kind: "rect" },
           text: {
             chars: line,
-            spans: line === "" ? [] : [{ end: line.length, font, size: lineSize, color, ...(bold ? { bold } : {}) }],
+            spans: line === "" ? [] : [{ end: line.length, font, size: lineSize, color }],
             paras: [{ align: gutter ? "right" : "left" }],
             style: styles[density],
             resize: gutter ? "fixed" : "widthAndHeight",
@@ -54,7 +53,6 @@ export const codeMark = definePart({
     const codeEnd = before.length + code.length
     const chars = before + code + after
     const alone = before === "" && after === ""
-    const ink = { color, ...(alone || !bold ? { size } : {}), ...(bold ? { bold } : {}) }
     return {
       type: "shape",
       name,
@@ -64,9 +62,9 @@ export const codeMark = definePart({
         text: {
           chars,
           spans: [
-            ...(before === "" ? [] : [{ end: before.length, ...ink }]),
-            { end: codeEnd, font, ...ink },
-            ...(after === "" ? [] : [{ end: chars.length, ...ink }]),
+            ...(before === "" ? [] : [{ end: before.length, size, color }]),
+            { end: codeEnd, font, size, color, ...(emphasis === "emphasised" ? { bold: true } : {}) },
+            ...(after === "" ? [] : [{ end: chars.length, size, color }]),
           ],
           paras: [{}],
           style: "body2",
