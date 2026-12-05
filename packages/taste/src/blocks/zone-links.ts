@@ -1,12 +1,44 @@
 import type { Geometry } from "@airdesign/doom"
 import type { Item } from "../block-props.js"
-import { type Child, drawBlock } from "../block-tree.js"
+import { type Child, drawBlock, type PartNode } from "../block-tree.js"
 import { fixedFacts } from "../fixed-facts.js"
 import type { Kit } from "../parts/define-part.js"
 
 export type ZoneLink = Item<"from" | "to" | "over", "says">
 export type Channel = NonNullable<Extract<Geometry, { kind: "line" }>["channels"]>[number]
 export type Gutter = { readonly left: number; readonly right: number }
+
+export function laneArrow(
+  arrow: PartNode,
+  channels: readonly Channel[],
+  { from, to, labelAt }: { readonly from: number; readonly to: number; readonly labelAt: number | undefined },
+): Child {
+  const geometry = arrow.props?.geometry
+  if (
+    typeof geometry !== "object" ||
+    geometry.kind !== "line" ||
+    !("start" in geometry) ||
+    typeof geometry.start !== "object" ||
+    !("node" in geometry.start) ||
+    typeof geometry.end !== "object" ||
+    !("node" in geometry.end)
+  )
+    throw new Error("A zone link needs attached line geometry")
+  return drawBlock({
+    type: arrow.type,
+    name: arrow.name,
+    props: {
+      ...arrow.props,
+      geometry: {
+        ...geometry,
+        start: { ...geometry.start, along: from },
+        end: { ...geometry.end, along: to },
+        ...(labelAt === undefined ? {} : { labelAt }),
+        channels,
+      },
+    },
+  })
+}
 
 export function connect(links: readonly ZoneLink[], rankOf: ReadonlyMap<string, number>) {
   return links.map(({ from, to, over, says }) => ({
@@ -130,17 +162,6 @@ export function zoneArrows(
     const arrow = kit.part("arrow", { name, from: keyFor(from), to: keyFor(to), label, direction })
     const channels = routed?.[index]
     if (channels === undefined) return arrow
-    const geometry = arrow.props?.geometry
-    if (
-      typeof geometry !== "object" ||
-      geometry.kind !== "line" ||
-      !("start" in geometry) ||
-      typeof geometry.start !== "object" ||
-      !("node" in geometry.start) ||
-      typeof geometry.end !== "object" ||
-      !("node" in geometry.end)
-    )
-      throw new Error("A zone link needs attached line geometry")
     const fromAlong = along(from, start, end, index)
     const toAlong = along(to, end, start, index)
     const sameRow = Math.abs(start - end) === 1 && rows.get(from) === rows.get(to)
@@ -168,20 +189,7 @@ export function zoneArrows(
       }
     }
     lanes.set(name, channels)
-    return drawBlock({
-      type: arrow.type,
-      name,
-      props: {
-        ...arrow.props,
-        geometry: {
-          ...geometry,
-          start: { ...geometry.start, along: departure },
-          end: { ...geometry.end, along: landing },
-          ...(labelAt === undefined ? {} : { labelAt }),
-          channels,
-        },
-      },
-    })
+    return laneArrow(arrow, channels, { from: departure, to: landing, labelAt })
   })
   return { lines, lanes }
 }

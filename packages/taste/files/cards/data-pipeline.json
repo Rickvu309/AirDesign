@@ -1,0 +1,143 @@
+{
+  "name": "data-pipeline",
+  "kind": "block",
+  "exhibits": ["architecture-diagram", "technical-figure"],
+  "layout": "graph",
+  "job": "Use data-pipeline to trace named datasets through several cloud parts in stage columns. Draw stores and schema or quality jobs separately so the reader can follow lineage at joins and branches. Use pipeline for a single source-to-destination route or a flow with no named datasets.",
+  "references": [
+    {
+      "title": "Microsoft Azure Architecture Center, Modern analytics architecture with Azure Databricks",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/azure-databricks-modern-analytics-architecture",
+      "asset": "https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/media/azure-databricks-modern-analytics-architecture.svg",
+      "what was measured": "SVG art fitted to 1275 × 1080. Element-name ink height 14 px (Databricks, y=228–241, on the Azure Databricks processor). Clear gap 115 px (Event Hubs card right x=271 to Process panel left x=386). Zone padding 41 px (Sources left x=104 to Event Hubs card left x=145). The Process and Store areas are separate and the lakehouse tiers are visible."
+    },
+    {
+      "title": "Databricks, Example medallion architecture",
+      "url": "https://docs.databricks.com/aws/en/lakehouse/medallion",
+      "asset": "https://docs.databricks.com/aws/en/assets/images/medallion-architecture-15e2d57ad70d28b1701dda4f7271d862.png",
+      "what was measured": "960 × 540 PNG fitted ×2. Element-name ink height 22 px (customers_raw first line, y=300–321). Clear gap 110 px (customers_raw right x≈532 to customers_cleaned left x≈642). Zone padding 57 px (Bronze left boundary x≈203 to raw dataset left x≈260). Named datasets, ordered tiers and many-to-one joins. The jobs are described in the accompanying prose."
+    },
+    {
+      "title": "Microsoft Azure Architecture Center, Analytics end to end with Microsoft Fabric",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/dataplate2e/data-platform-end-to-end",
+      "asset": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/dataplate2e/media/azure-analytics-end-to-end.svg",
+      "what was measured": "SVG art fitted to 1551 × 1080. Element-name ink height 8 px (Store Lakehouse, y=304–311, about 10 px em). Clear gap 65 px (Store right x=625 to Process left x=690). Zone padding 22 px (Store left x≈461 to Lakehouse card left x≈483). Poster analogue. We counted 59 individually named parts and 17 named enclosures or bands. IoT Hub has 6 px ink (about 7.9 px em)."
+    }
+  ],
+  "rules": [
+    {
+      "id": "data-pipeline-titled-path",
+      "rule": "Does the title identify the dataset, workload or outcome the pipeline follows?",
+      "source": {
+        "id": "C4N",
+        "section": "Diagrams / Title describing diagram type and scope"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "data-pipeline-stage-semantics",
+      "rule": "Do named stage columns group cloud parts by their role in moving, transforming, storing or serving data, with the main route following those roles in story order?",
+      "source": {
+        "id": "FIELD-azure-well-architected-architecture-design-diagrams",
+        "section": "Types of design diagrams / Data-flow diagram; left-to-right stage columns are the AirDesign layout"
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "data-pipeline-lineage",
+      "rule": "Can the reader follow named input and output datasets, drawn as stores apart from the transform jobs, through distinct named transforms?",
+      "source": {
+        "id": "G4-DATA-OPENLINEAGE",
+        "section": "Object Model (Job and Dataset as separate entities; “Most Jobs have at least one input or output Dataset”); Event Payload Structure / Job and Dataset"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "data-pipeline-fan-in-out",
+      "rule": "Do multiple stage columns each show multiple named parts, with the lineage making the joins, branches and store tiers visible?",
+      "source": {
+        "id": "G4-DATA-MEDALLION",
+        "section": "Example medallion architecture shows named datasets and joins or branches. Multiple cloud parts per stage column is the AirDesign convention."
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "data-pipeline-transform-purpose",
+      "rule": "Does each transform say which schema or data quality operation it performs, such as enforcing an output schema or dropping duplicate orders?",
+      "source": {
+        "id": "G4-DATA-MEDALLION",
+        "section": "Validate and deduplicate data in the silver layer / Enforce data quality; making the operation explicit on each transform is the AirDesign convention"
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "data-pipeline-one-level",
+      "rule": "Do the visible parts stay at dataset, job and cloud-service granularity throughout the route?",
+      "source": {
+        "id": "FIELD-azure-well-architected-architecture-design-diagrams",
+        "section": "Diagramming practices / Layer, don't overload; Types of design diagrams / Data-flow diagram"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "data-pipeline-notation-key",
+      "rule": "Does the key explain every line style, border and mark the diagram uses, and repeat nothing already labelled in place? An icon inside a card that names its service is labelled by that card.",
+      "source": {
+        "id": "C4C",
+        "section": "General / Key; Elements / Meaning of shapes, colours and borders; Relationships / Meaning of arrowheads and line styles"
+      },
+      "basis": "standard"
+    }
+  ],
+  "range": [
+    {
+      "case": "Smallest verified slide box, 1086 × 665 px",
+      "expected": "The three-stage sample fits 1086 × 665 px in wide and standard formats, including up to three lines per lineage label, the cards, title and key. Cards are at least 248 px wide. Sample stage gutters measure 96–115 px and each stage frame has a 24 px inset. Refuse a smaller box and name the minimum."
+    },
+    {
+      "case": "Two input datasets",
+      "expected": "Show two named inputs in one column and two named raw datasets in a store column. Follow their lineage through a named schema or quality job into serving storage. Show both result paths when the job has two outputs. Use pipeline for a single generic route."
+    },
+    {
+      "case": "Most parts on a slide",
+      "expected": "Allow up to three parts per stage, with four stages on a wide slide and three on a standard slide. The 1248 px standard body cannot fit four stage frames at the card, inset and gutter floors. Fit depends on the available room and the labels. Split a flow across slides if it exceeds the format's stage limit."
+    },
+    {
+      "case": "Long dataset name or cloud service name",
+      "expected": "Keep the unique dataset name and break at word, underscore or namespace boundaries. If the name still exceeds its column, request a known short name with a key entry or a wider box."
+    },
+    {
+      "case": "Missing dataset name or quality operation",
+      "expected": "Ask for the dataset name or for the transform and its schema or quality operation. Offer pipeline if the author only knows the generic stages."
+    },
+    {
+      "case": "Poster on a 1920 × 1080 page",
+      "expected": "Up to fifteen parts in five stage columns and at most seven zones (five stage columns and two bands), estimate, recomputed for 24 px text. Microsoft Fabric has 59 parts and 17 zones with names at about 10 px em; the area ratio (10 / 24)² = 0.17 gives ten parts and three zones, fewer than the slide case, so Fabric's density cannot be reached at 24 px and the limit comes from card geometry: five 296 px framed columns with 66 px gutters fill 1744 px with no side room, inside the 1760 px poster body (estimate), and three rows fill 592 px. A fourth row (twenty parts) needs 736 px of height, so allow it only if the poster form has that room. Fabric's 7.9 px IoT Hub label is recorded only. Beyond this, refuse with “split it” (G4-7: no larger page). Split by stage or dataset family."
+    },
+    {
+      "case": "Beyond the range",
+      "expected": "Move supporting routes to a second drawing with the same dataset names, use poster size, or refuse with the stage or part that exceeds the available space."
+    }
+  ],
+  "measures": [
+    {
+      "id": "data-pipeline-peer-gap",
+      "what": "Clear gap between peer objects on a route or in repeated lanes",
+      "how": "At the fitted size, subtract the facing outline or footprint coordinates along the axis separating the sampled peer parts, stage groups or lanes. Use a stage gap only when the reference sample names two stages.",
+      "min": 65,
+      "max": 115,
+      "unit": "px",
+      "basis": "Observed rounded range from 3 published figures. Each reference names the sampled geometry. The sample measures 96–115 px between stage frames."
+    },
+    {
+      "id": "data-pipeline-zone-padding",
+      "what": "Clear inset from a zone to one of its immediate children",
+      "how": "At the fitted size, subtract the sampled inner zone boundary and outer child footprint coordinates on the named side. A figure without a framed zone contributes no padding sample.",
+      "min": 22,
+      "max": 57,
+      "unit": "px",
+      "basis": "Observed rounded range from 3 published figures. Each reference names the sampled geometry. The range describes the reference drawings. Our stage frames use a 24 px inset, inside the range."
+    }
+  ],
+  "instead": ["legend-only-if-needed"]
+}

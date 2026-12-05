@@ -14,6 +14,7 @@ import {
   styles,
   variablesOf,
 } from "../index.js"
+import { handEditItems } from "./hand-edit-fixtures.js"
 import { sampleOf } from "./samples.js"
 
 const { theme } = styles[0]!
@@ -462,10 +463,7 @@ export function handEditLists(name: string, props: ReturnType<typeof blocks>[num
   return Object.entries(props).flatMap(([key, { type, default: value }]) => {
     if (!Array.isArray(value) || places.has(`${name} ${key}`)) return []
     const header = type.includes("the header first") ? 1 : 0
-    const sampled = sample[key]
-    const useSample = value.length - header < 2 && Array.isArray(sampled)
-    const items: readonly unknown[] = useSample ? sampled : value
-    const fixture = Array.isArray(sampled) && !useSample ? {} : sample
+    const { items, fixture } = handEditItems(name, key, value, header, sample)
     return items.length - header < 2 ? [] : [{ key, items, header, fixture }]
   })
 }

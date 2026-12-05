@@ -50,7 +50,8 @@ export function defineBlock<const S extends Schema, const F extends string = "de
   readonly variantDefaults?: Readonly<Partial<Record<string, Partial<Values<S>>>>>
   readonly forms?: readonly [F, ...F[]]
   readonly formOf?: (props: Values<S>) => string | undefined
-  readonly build: (props: Values<S>, kit: Kit, form: F) => LayoutFrame | PartNode
+  readonly fitWidth?: true
+  readonly build: (props: Values<S>, kit: Kit, form: F, width?: number) => LayoutFrame | PartNode
   readonly advice?: string
   readonly bodyWidthAdvice?: { readonly field: keyof S & string; readonly note: string }
   readonly fit?: (laid: Laid) => void
@@ -93,9 +94,9 @@ export function defineBlock<const S extends Schema, const F extends string = "de
       const props = raw === undefined ? (defaults ??= read({})) : read(raw)
       return minimumFor(form, props, kit)
     },
-    build(raw: unknown, kit: Kit, form = forms[0]!) {
+    build(raw: unknown, kit: Kit, form = forms[0]!, width?: number) {
       const props = read(raw)
-      const drawn = definition.build(props, kit, form as F)
+      const drawn = definition.build(props, kit, form as F, width)
       if (drawn.type !== "frame") throw new Error(`${definition.name}: a block's root is a frame`)
       checkLayout(drawn)
       const { props: placed = {} } = drawn

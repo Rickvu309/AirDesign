@@ -178,6 +178,7 @@ export const jobEvidence: Readonly<Record<SlideJob, readonly EvidenceGroup[]>> =
       evidence: "Components and the calls between them",
       blocks: ["architecture", "request-path", "cache-pattern", "edge-network", "hybrid-connectivity"],
     },
+    { evidence: "Named datasets and the jobs that transform them by stage", blocks: ["data-pipeline"] },
     {
       evidence: "A system and the people or systems outside it",
       blocks: ["system-context", "container-view", "use-case", "hub-and-spoke"],

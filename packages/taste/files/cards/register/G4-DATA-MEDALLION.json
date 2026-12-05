@@ -1,0 +1,7 @@
+{
+  "id": "G4-DATA-MEDALLION",
+  "title": "Databricks, What is the medallion lakehouse architecture?",
+  "url": "https://docs.databricks.com/aws/en/lakehouse/medallion",
+  "tier": 1,
+  "read": "full"
+}

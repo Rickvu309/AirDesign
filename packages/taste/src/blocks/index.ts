@@ -265,10 +265,12 @@ export function linkedTree(
   return { ...tree, props: { ...(tree.props as Settable), origin } }
 }
 
-function drawing(definition: Definition, raw: unknown, deck: Deck) {
+type Draw = (form: string, width?: number) => TreeNode
+
+function drawing(definition: Definition, raw: unknown, deck: Deck): Draw {
   const variables = variablesOf(deck.theme, deck.size)
   const kit = kitFor(definition, { theme: deck.theme, variables })
-  return (form: string) => linkedTree(definition, definition.build(raw, kit, form), form, variables)
+  return (form, width) => linkedTree(definition, definition.build(raw, kit, form, width), form, variables)
 }
 
 type Measured = Laid & { readonly fault: string | undefined }
@@ -358,11 +360,15 @@ function measured(tree: TreeNode, room: Room, { theme, size, free }: Deck, defin
   return { ...laid, fault: faultIn(laid, slides[0]!, fillsOf(tree, definition), definition.checkLines, free) }
 }
 
-function chooser(definition: Definition, draw: (form: string) => TreeNode, deck: Deck) {
+function chooser(definition: Definition, draw: Draw, deck: Deck) {
   const { forms } = definition
   const drawn = new Map<string, TreeNode>()
-  const treeOf = (form: string) => drawn.get(form) ?? drawn.set(form, draw(form)).get(form)!
   return (room: Room): Choice => {
+    const width = definition.fitWidth === true ? room.w : undefined
+    const treeOf = (form: string) => {
+      const key = width === undefined ? form : `${form}/${String(width)}`
+      return drawn.get(key) ?? drawn.set(key, draw(form, width)).get(key)!
+    }
     let tried: Choice | undefined
     for (const form of forms) {
       const tree = treeOf(form)
@@ -398,7 +404,7 @@ function widthThatFits(
   return enough
 }
 
-function fitted(definition: Definition, draw: (form: string) => TreeNode, room: Room, deck: Deck): TreeNode {
+function fitted(definition: Definition, draw: Draw, room: Room, deck: Deck): TreeNode {
   const choose = chooser(definition, draw, deck)
   const { tree, laid } = choose(room)
   const width = (tree.props as Settable).sizing?.minW ?? 0
@@ -462,7 +468,7 @@ export function rebuildOf(origin: Props["origin"], raw: unknown, { room, ...deck
   const definition = definitionOf(origin.block)
   const given = typeof raw === "object" && raw !== null && !Array.isArray(raw) ? { ...origin.props, ...raw } : raw
   const was = origin.form !== undefined && definition.forms.includes(origin.form) ? origin.form : definition.forms[0]!
-  const base = drawing(definition, origin.props, deck)(was)
+  const base = drawing(definition, origin.props, deck)(was, definition.fitWidth === true ? room.w : undefined)
   const next = fitted(definition, drawing(definition, given, deck), room, deck)
   return keepTableSlots(origin, base, next)
 }
