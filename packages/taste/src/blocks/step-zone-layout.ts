@@ -1,4 +1,4 @@
-import type { Child, LayoutFrame, Place } from "../block-tree.js"
+import { type Child, type LayoutFrame, type Place, noPadding } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import {
   cardHeightOf,
@@ -17,8 +17,6 @@ import {
   type ZonePart,
 } from "./zone-layout.js"
 import { zoneLinks, type Channel, type Gutter, type LaneAnchor, type LinkLook } from "./zone-links.js"
-
-const flat = { t: 0, r: 0, b: 0, l: 0 }
 const hugging = { w: "hug", h: "hug" } as const
 
 type Spacing = { readonly card: number; readonly gap: number }
@@ -86,7 +84,7 @@ function zonedSystem(
           : {
               mode,
               gap: "{space.100}",
-              padding: { ...flat, t: lower },
+              padding: { ...noPadding, t: lower },
               align: "center-center",
             },
     },
@@ -256,7 +254,7 @@ export function stepZoneLayout(
       layout: {
         mode: "row",
         gap: spaced.gap,
-        padding: { ...flat, t: top },
+        padding: { ...noPadding, t: top },
         align: "top-left",
       },
     },
