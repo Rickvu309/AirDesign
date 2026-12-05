@@ -177,7 +177,7 @@ export const jobEvidence: Readonly<Record<SlideJob, readonly EvidenceGroup[]>> =
     },
     {
       evidence: "A system and the people or systems outside it",
-      blocks: ["system-context", "use-case", "hub-and-spoke"],
+      blocks: ["system-context", "container-view", "use-case", "hub-and-spoke"],
     },
     {
       evidence: "Messages or one traced scenario in time order",

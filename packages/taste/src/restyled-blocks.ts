@@ -88,7 +88,7 @@ export const restyledBlocks: NonNullable<PlacementRules["restyle"]> = function* 
     const base = linkedTree(definition, was, form, prior)
     const legacyBase = monoChanged ? withoutMonoBindings(base) : base
     if (same && legacyBase === base && !refit) continue
-    const rebuilt = same ? base : linkedTree(definition, next, nextForm, prior)
+    const rebuilt = same ? base : linkedTree(definition, next, nextForm, prior, variables)
     yield {
       op: "rebuild",
       target: node.id,

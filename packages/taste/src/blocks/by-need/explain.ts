@@ -8,6 +8,7 @@ import { causeAndEffect } from "../cause-and-effect.js"
 import { classDiagram } from "../class-diagram.js"
 import { concentricCircles } from "../concentric-circles.js"
 import { conceptMap } from "../concept-map.js"
+import { containerView } from "../container-view.js"
 import { cycle } from "../cycle.js"
 import { dataFlow } from "../data-flow.js"
 import { dataPartitioning } from "../data-partitioning.js"
@@ -62,6 +63,7 @@ export const explain = [
   classDiagram,
   concentricCircles,
   conceptMap,
+  containerView,
   cycle,
   dataFlow,
   dataPartitioning,

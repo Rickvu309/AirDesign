@@ -1,0 +1,584 @@
+{
+  "block": "container-view",
+  "definition": "sha256:c9b6bd9efa23bb85171957268944baf66c5902363579a7025aa98641173b8751",
+  "checklist": "sha256:66dc4dcccb24de89b742c6eee8b776008ac911f6a77b9ad7b1fcec05a77d58d3",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-05",
+  "images": {
+    "clinical": "sha256:521e2dab4fe15bd8cf77d4cf85973ed0a67cbd20b4bf6ddf6ab81936f18448e8",
+    "consulting": "sha256:5990f065b473a50be63fc3172115595882ec0ed41aa45f934a75732ed7cb19d2",
+    "editorial": "sha256:2248cfa71d7dfe661cdd32cfffa98f03d35a1fc4e478df8a1d93e855a9227f2e",
+    "midnight": "sha256:30cb4032e2114105c634ccafaea74163d51bbcc1a82f4b94d05e7716e28979df",
+    "neutral": "sha256:03846da60505af9957b0dfcb82f7d168ecb3020fa1899feb5b91097d1e902402",
+    "technical": "sha256:51ae4dbb8a45fa538f1c85558fddea4a7f53a9d7197240c1c3ca83b8919ca11b"
+  },
+  "answers": {
+    "clinical": {
+      "container-view-one-system": {
+        "answer": "yes",
+        "evidence": "A dashed slate frame labelled Trailwatch encloses Ranger app, Closure service, Closure store and Alert worker on the white slide."
+      },
+      "container-view-container-level": {
+        "answer": "yes",
+        "evidence": "The four pale-blue cards inside the frame are an app, a service, a MySQL database and a worker, each a single opaque box with no inner parts."
+      },
+      "container-view-external-context": {
+        "answer": "yes",
+        "evidence": "Ranger and Dispatcher sit above the frame and Identity service and Email relay sit right of it; arrows link them to Ranger app, Closure service and Alert worker."
+      },
+      "container-view-technology": {
+        "answer": "yes",
+        "evidence": "Each blue card carries a bracket line: [Web app: Vue], [Service: Go], [Database: MySQL], [Worker: Go]."
+      },
+      "container-view-protocol": {
+        "answer": "yes",
+        "evidence": "Every container edge has a bracketed protocol: Posts closures [HTTPS], Runs job [HTTP], Saves closures [SQL]; the external ones read [OpenID Connect] and [SMTP]."
+      },
+      "container-view-no-layers": {
+        "answer": "yes",
+        "evidence": "The two rows of cards sit in one dashed frame with no tinted band or lane label across the width."
+      },
+      "container-view-scope-title": {
+        "answer": "yes",
+        "evidence": "Bold title reads 'Trailwatch container diagram · One worker saves every closure', giving the view type and the system."
+      },
+      "container-view-type-and-role": {
+        "answer": "yes",
+        "evidence": "Each card states its type in brackets ([Person], [Software System], [Web app: Vue]) and a one-line role such as 'Accepts closures' or 'Sends alerts'."
+      },
+      "container-view-key": {
+        "answer": "yes",
+        "evidence": "The key line covers dashed frame, tinted card, plain card and the arrow with [protocol], and a second line expands HTTPS, HTTP, SQL, OpenID Connect and SMTP; the person icon is labelled by its [Person] card."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "All eight cards open with a bold name in dark text, from Ranger to Email relay."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "Persons say [Person], outside systems [Software System], and the blue cards give [Web app: Vue], [Service: Go], [Database: MySQL] and [Worker: Go]."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "Each card ends with a short duty line, for example 'Logs closures' on Ranger app and 'Holds closures' on Closure store."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "The four blue containers each name Vue, Go, MySQL or Go in the second line of the card."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "All cards are plain rectangles of equal size; the only meaning-bearing marks are the dashed frame and tint, both explained in the key."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "All four containers share the same pale blue and all four people and outside systems share the same pale grey, matching the key's tinted and plain cards."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black bold and regular text sits on pale blue or pale grey cards with high contrast, well past 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Edge labels such as 'Checks logins [OpenID Connect]' sit on the arrow they describe, leading from Closure service to Identity service."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Edge verbs reuse the card words, for example 'Saves closures' on the arrow matches the Alert worker role 'Saves closures' and the store's 'Holds closures'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars here: this is a box-and-arrow container diagram with pale blue cards and slate arrows."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "HTTPS, HTTP, SQL and SMTP are expanded in the key's second line ('SQL: database queries'), so none is invented in place."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark slate edge labels on the white slide are crisp and large, clearly above 4.5:1."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The headline names Trailwatch and 'container diagram', which fixes both scope and diagram type."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black title on white background reads at very high contrast."
+      }
+    },
+    "consulting": {
+      "container-view-one-system": {
+        "answer": "yes",
+        "evidence": "A thin dashed grey frame titled Trailwatch wraps the four lavender container cards and nothing else."
+      },
+      "container-view-container-level": {
+        "answer": "yes",
+        "evidence": "Lavender cards for Ranger app, Closure service, Closure store and Alert worker are single boxes with solid fills, no internal components drawn."
+      },
+      "container-view-external-context": {
+        "answer": "yes",
+        "evidence": "Grey Ranger and Dispatcher cards are above the frame, grey Identity service and Email relay to its right, each joined by an arrow to the container it uses."
+      },
+      "container-view-technology": {
+        "answer": "yes",
+        "evidence": "Lavender cards show [Web app: Vue], [Service: Go], [Database: MySQL] and [Worker: Go] under the bold names."
+      },
+      "container-view-protocol": {
+        "answer": "yes",
+        "evidence": "All six relationships between containers or to outside systems carry a bracketed protocol, e.g. 'Posts closures [HTTPS]' and 'Saves closures [SQL]'."
+      },
+      "container-view-no-layers": {
+        "answer": "yes",
+        "evidence": "Containers are placed in a 2 by 2 grid inside a single frame, with no horizontal banding or layer names."
+      },
+      "container-view-scope-title": {
+        "answer": "yes",
+        "evidence": "Navy title 'Trailwatch container diagram · One worker saves every closure' names the system and the view."
+      },
+      "container-view-type-and-role": {
+        "answer": "yes",
+        "evidence": "Bracket lines mark [Person] and [Software System] on the grey cards and the technology type on the lavender ones, each followed by a role line like 'Routes crews'."
+      },
+      "container-view-key": {
+        "answer": "yes",
+        "evidence": "The key names the dashed frame, tinted card, plain card and arrow-with-protocol, then glosses the five protocol terms; nothing in the drawing is left unexplained."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Every card has a bold navy name on top, such as Dispatcher, Closure store and Email relay."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "Grey cards state [Person] or [Software System]; lavender cards state [Web app: Vue], [Service: Go], [Database: MySQL], [Worker: Go]."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "Third line of each card gives the duty, e.g. 'Patrols park' for Ranger and 'Checks logins' for Identity service."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "Technology appears on all four lavender containers (Vue, Go, MySQL, Go) in the bracket line."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "Uniform rectangles throughout; the dashed boundary and tint are the only encoded marks and the key defines both."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "Lavender is used only for the four in-system containers and neutral grey only for the two people and two outside systems."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy text on light lavender and light grey cards is high contrast; the grey Trailwatch frame label on white is also above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each label sits at mid-arrow, e.g. 'Reads closures [HTTPS]' above the arrow from Dispatcher into Closure service."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Labels reuse the card vocabulary: 'Sends alerts' on the arrow matches Email relay's 'Sends alerts' role."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: the slide shows lavender and grey cards connected by grey arrows."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The key's second line spells out HTTPS, HTTP, SQL, OpenID Connect and SMTP, so the abbreviations used on the arrows are established."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy label text on the white slide, including the bracketed protocols, is clearly legible."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Title includes 'Trailwatch' and 'container diagram', which states scope and type."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold dark navy title against the white background gives very high contrast."
+      }
+    },
+    "editorial": {
+      "container-view-one-system": {
+        "answer": "yes",
+        "evidence": "A dashed brown-grey rectangle labelled Trailwatch on the cream page holds the four blush-tinted container cards."
+      },
+      "container-view-container-level": {
+        "answer": "yes",
+        "evidence": "The blush cards are Ranger app, Closure service, Closure store and Alert worker, each a closed rectangle with only a name, technology and role."
+      },
+      "container-view-external-context": {
+        "answer": "yes",
+        "evidence": "Beige Ranger and Dispatcher cards stand above the frame and beige Identity service and Email relay stand right of it, tied by brown arrows to the containers they touch."
+      },
+      "container-view-technology": {
+        "answer": "yes",
+        "evidence": "The four blush cards read [Web app: Vue], [Service: Go], [Database: MySQL] and [Worker: Go]."
+      },
+      "container-view-protocol": {
+        "answer": "yes",
+        "evidence": "Every arrow carries a bracketed protocol, from 'Logs closures [HTTPS]' to 'Sends alerts [SMTP]' and 'Runs job [HTTP]'."
+      },
+      "container-view-no-layers": {
+        "answer": "yes",
+        "evidence": "Two rows of cards share one frame and cream ground; no band, stripe or layer heading splits them."
+      },
+      "container-view-scope-title": {
+        "answer": "yes",
+        "evidence": "Bold title 'Trailwatch container diagram · One worker saves every closure' names the diagram type and the system."
+      },
+      "container-view-type-and-role": {
+        "answer": "yes",
+        "evidence": "Each card has a bracket type line and a role line, e.g. [Person] with 'Routes crews' and [Software System] with 'Checks logins'."
+      },
+      "container-view-key": {
+        "answer": "yes",
+        "evidence": "Key lists dashed frame, tinted card, plain card and arrow-with-protocol, with a gloss line for HTTPS, HTTP, SQL, OpenID Connect and SMTP."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "All eight cards lead with a bold dark name in the serif-free sans, for example Closure service."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "Type brackets read [Person] on both people, [Software System] on both outside cards, and [Web app: Vue], [Service: Go], [Database: MySQL], [Worker: Go] inside."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "A last line states the job: 'Accepts closures' on Closure service, 'Holds closures' on Closure store."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "Vue, Go, MySQL and Go are named on the four blush containers."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "Every node is the same rectangle; dashed frame and fill tint are the only encoded marks and both appear in the key."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "Blush pink fills only the four enclosed containers while beige fills the people and external systems, matching the key's tinted versus plain card."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black brown text on blush and beige cards is high contrast; the brown Trailwatch label on cream also clears 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "'Checks logins [OpenID Connect]' sits mid-arrow between Closure service and Identity service, so its target is clear."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Arrow wording matches card wording, such as 'Posts closures' feeding Closure service's 'Accepts closures'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the cream slide holds beige and blush cards joined by brown arrows."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Key's gloss line defines HTTPS, HTTP, SQL, OpenID Connect and SMTP, so no unexplained abbreviation sits on an arrow."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark brown edge labels on the cream background are comfortably legible."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The headline says 'Trailwatch container diagram', naming system and view."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black title on cream paper gives strong contrast."
+      }
+    },
+    "midnight": {
+      "container-view-one-system": {
+        "answer": "yes",
+        "evidence": "A thin dashed grey-blue frame labelled Trailwatch on the near-black ground encloses the four mid-navy container cards."
+      },
+      "container-view-container-level": {
+        "answer": "yes",
+        "evidence": "Ranger app, Closure service, Closure store and Alert worker are lighter navy boxes with opaque interiors and no nested parts."
+      },
+      "container-view-external-context": {
+        "answer": "yes",
+        "evidence": "Darker navy Ranger and Dispatcher cards are above the frame and Identity service and Email relay are right of it, connected by light arrows to the containers they use."
+      },
+      "container-view-technology": {
+        "answer": "yes",
+        "evidence": "White bracket lines on the navy containers read [Web app: Vue], [Service: Go], [Database: MySQL], [Worker: Go]."
+      },
+      "container-view-protocol": {
+        "answer": "yes",
+        "evidence": "Light labels name each protocol: [HTTPS] twice, [HTTP], [SQL], [OpenID Connect], [SMTP]."
+      },
+      "container-view-no-layers": {
+        "answer": "yes",
+        "evidence": "Containers sit in two rows inside one dashed frame with no separate lane or band fills on the dark background."
+      },
+      "container-view-scope-title": {
+        "answer": "yes",
+        "evidence": "White bold title 'Trailwatch container diagram · One worker saves every closure' gives the system and the view type."
+      },
+      "container-view-type-and-role": {
+        "answer": "yes",
+        "evidence": "Cards show [Person]/[Software System] or technology brackets plus a role line such as 'Patrols park' and 'Sends alerts'."
+      },
+      "container-view-key": {
+        "answer": "yes",
+        "evidence": "Key text covers dashed frame, tinted card, plain card and arrow with [protocol], plus the five protocol glosses; no unexplained mark remains."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Every card starts with a bold white name, Ranger through Email relay."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "[Person] and [Software System] brackets appear on outside cards and [Web app: Vue], [Service: Go], [Database: MySQL], [Worker: Go] on the containers."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "Each card closes with a role line, e.g. 'Routes crews' and 'Saves closures'."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "All four lighter navy containers name their technology: Vue, Go, MySQL, Go."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "All nodes are identical rectangles; only the dashed frame and the lighter navy tint carry meaning and the key explains both."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "Mid-navy fills the four in-system containers only, and the darker slate navy fills the two people and two outside systems consistently."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "White and pale text on dark navy cards is high contrast, and the grey-blue Trailwatch label on near-black is above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "'Sends alerts [SMTP]' is centred on the arrow from Alert worker to Email relay, so the target is clear."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Arrow text reuses card terms: 'Saves closures [SQL]' pairs with the store's 'Holds closures'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the dark slide shows navy cards and light arrows only."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "HTTPS, HTTP, SQL and SMTP are each expanded in the key's second line before or beside their use."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-white edge labels on the near-black ground give very high contrast."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The title says 'Trailwatch container diagram', naming system and diagram type."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold white title on the near-black background is very high contrast."
+      }
+    },
+    "neutral": {
+      "container-view-one-system": {
+        "answer": "yes",
+        "evidence": "A dashed grey frame named Trailwatch on the white slide holds the four periwinkle container cards."
+      },
+      "container-view-container-level": {
+        "answer": "yes",
+        "evidence": "Ranger app, Closure service, Closure store and Alert worker are plain periwinkle boxes with no inner structure shown."
+      },
+      "container-view-external-context": {
+        "answer": "yes",
+        "evidence": "Pale grey Ranger and Dispatcher cards sit above the frame and Identity service and Email relay sit to its right, each tied by a grey arrow to a container."
+      },
+      "container-view-technology": {
+        "answer": "yes",
+        "evidence": "Containers read [Web app: Vue], [Service: Go], [Database: MySQL] and [Worker: Go] under bold names."
+      },
+      "container-view-protocol": {
+        "answer": "yes",
+        "evidence": "All relationships carry bracketed protocols, including 'Runs job [HTTP]' and 'Checks logins [OpenID Connect]'."
+      },
+      "container-view-no-layers": {
+        "answer": "yes",
+        "evidence": "A 2 by 2 grid of containers lives in one frame; no horizontal layer bands or labels are drawn."
+      },
+      "container-view-scope-title": {
+        "answer": "yes",
+        "evidence": "Bold black title 'Trailwatch container diagram · One worker saves every closure' states scope and view."
+      },
+      "container-view-type-and-role": {
+        "answer": "yes",
+        "evidence": "Cards combine a bracket type ([Person], [Software System], [Worker: Go]) with a role line like 'Logs closures'."
+      },
+      "container-view-key": {
+        "answer": "yes",
+        "evidence": "The key names dashed frame, tinted card, plain card, arrow and [protocol], and glosses HTTPS, HTTP, SQL, OpenID Connect and SMTP."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Each of the eight cards has a bold black name at the top."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "[Person] and [Software System] label the outside cards; the periwinkle cards carry [Web app: Vue], [Service: Go], [Database: MySQL], [Worker: Go]."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "Bottom lines such as 'Accepts closures', 'Holds closures' and 'Checks logins' state each duty."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "Vue, Go, MySQL and Go are shown on the four enclosed containers."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "Equal rectangles everywhere; dashed frame and periwinkle tint are the only coded marks and the key explains them."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "Periwinkle fills only the four containers; the people and outside systems share one pale grey, matching the key."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Black text on periwinkle or pale grey cards is high contrast, and the grey Trailwatch label on white clears 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "'Posts closures [HTTPS]' sits between Ranger app and Closure service on the arrow that links them."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Arrow phrases echo card text, for example 'Reads closures' for Dispatcher, who 'Routes crews', and 'Saves closures' for the worker."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: the neutral slide draws eight rectangular cards, four periwinkle and four pale grey, linked by grey arrows with centred text labels."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The arrows use HTTPS, HTTP, SQL, OpenID Connect and SMTP, and the key's second line expands each one ('SMTP: email', 'SQL: database queries')."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black edge labels on white are crisp and clear of 4.5:1."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The title names Trailwatch and 'container diagram'."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold black title on white has maximal contrast."
+      }
+    },
+    "technical": {
+      "container-view-one-system": {
+        "answer": "yes",
+        "evidence": "A dashed slate frame labelled Trailwatch, sitting tight around the steel-blue cards, encloses all four containers."
+      },
+      "container-view-container-level": {
+        "answer": "yes",
+        "evidence": "Ranger app, Closure service, Closure store and Alert worker are solid steel-blue boxes showing only name, technology and role."
+      },
+      "container-view-external-context": {
+        "answer": "yes",
+        "evidence": "Ranger and Dispatcher cards are above the frame and Identity service and Email relay are outside on the right, joined by dark slate arrows to the containers they use."
+      },
+      "container-view-technology": {
+        "answer": "yes",
+        "evidence": "The blue containers show [Web app: Vue], [Service: Go], [Database: MySQL] and [Worker: Go]."
+      },
+      "container-view-protocol": {
+        "answer": "yes",
+        "evidence": "Every arrow label ends in a bracketed protocol: [HTTPS], [HTTP], [SQL], [OpenID Connect], [SMTP]."
+      },
+      "container-view-no-layers": {
+        "answer": "yes",
+        "evidence": "Rows are plain placement in one frame with no layer band, tinted stripe or tier heading."
+      },
+      "container-view-scope-title": {
+        "answer": "yes",
+        "evidence": "Title 'Trailwatch container diagram · One worker saves every closure' in bold dark navy names system and view type."
+      },
+      "container-view-type-and-role": {
+        "answer": "yes",
+        "evidence": "Cards carry [Person], [Software System] or a technology bracket plus a role line like 'Sends alerts' and 'Patrols park'."
+      },
+      "container-view-key": {
+        "answer": "yes",
+        "evidence": "Key covers dashed frame, tinted card, plain card and arrow-with-protocol, with a gloss for each protocol term; nothing else is drawn."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "All eight cards open with a bold dark name, including Closure store and Identity service."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "[Person] and [Software System] on outside cards and [Web app: Vue], [Service: Go], [Database: MySQL], [Worker: Go] on containers give each type explicitly."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "Third lines such as 'Logs closures' and 'Holds closures' give a quick role."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "Vue, Go, MySQL and Go appear in the bracket line of the four steel-blue containers."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "Cards are uniform rectangles; the dashed frame and the blue tint are the only encoded marks and both are in the key."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "Steel blue marks only the four in-system containers, while the people and outside systems share one very pale blue-grey."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy text on steel-blue and pale cards stays well above 4.5:1, and the slate Trailwatch label on white also passes."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "'Runs job [HTTP]' sits on the short vertical arrow from Closure service down to Alert worker."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Arrow words match card words, e.g. 'Checks logins' on the arrow to Identity service, whose role is 'Checks logins'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the slide shows blue cards and slate arrows in a compact grid."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The key's second line expands HTTPS, HTTP, SQL, OpenID Connect and SMTP, so the arrow abbreviations are already established."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy labels on the white slide are sharp and above 4.5:1."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The title reads 'Trailwatch container diagram', naming the scope and the diagram type."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold dark navy title on white is very high contrast."
+      }
+    }
+  }
+}
