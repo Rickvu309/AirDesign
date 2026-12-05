@@ -254,7 +254,7 @@ describe("reparent cycles", () => {
 
   it("allows a move out of a nested frame", () => {
     const moved = land(nested(), [{ node: nodeId("t:11"), prop: "parent", value: place(ids.slide) }])
-    expect(moved.children.get(nodeId("t:10"))).toEqual([])
+    expect(moved.children.has(nodeId("t:10"))).toBe(false)
   })
 })
 
