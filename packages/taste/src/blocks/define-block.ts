@@ -57,22 +57,34 @@ export function defineBlock<const S extends Schema, const F extends string = "de
     if (typeof minimum === "function") return minimum(props, form as F, kit)
     return "w" in minimum ? minimum : (minimum as Readonly<Record<string, Minimum>>)[form]!
   }
-  const variantProps = definition.variants.map((variant) => {
-    const selectors = Object.entries(definition.props).filter(([, property]) => property.options?.includes(variant))
-    if (selectors.length !== 1) throw new Error(`${definition.name}: variant ${variant} needs one property selector`)
-    const [field] = selectors[0]!
-    return { variant, field, props: { ...definition.variantDefaults?.[variant], [field]: variant } }
-  })
-  const presets = variantProps.filter(({ variant }) => definition.variantDefaults?.[variant] !== undefined)
+  let variants: readonly VariantPreset[] | undefined
+  const variantProps = () =>
+    (variants ??= definition.variants.map((variant) => {
+      const selectors = Object.entries(definition.props).filter(([, property]) => property.options?.includes(variant))
+      if (selectors.length !== 1) throw new Error(`${definition.name}: variant ${variant} needs one property selector`)
+      const [field] = selectors[0]!
+      return { variant, field, props: { ...definition.variantDefaults?.[variant], [field]: variant } }
+    }))
+  let presets: readonly VariantPreset[] | undefined
   const read = (raw: unknown) =>
-    readProps(definition.name, definition.props, withDefaults(raw, definition.renamed, presets))
-  const defaults = read({})
+    readProps(
+      definition.name,
+      definition.props,
+      withDefaults(
+        raw,
+        definition.renamed,
+        (presets ??= variantProps().filter(({ variant }) => definition.variantDefaults?.[variant] !== undefined)),
+      ),
+    )
+  let defaults: Values<S> | undefined
   return {
     ...definition,
     forms,
-    variantProps,
+    get variantProps() {
+      return variantProps()
+    },
     minimumOf(form: string, kit: Kit, raw?: unknown): Minimum {
-      const props = raw === undefined ? defaults : read(raw)
+      const props = raw === undefined ? (defaults ??= read({})) : read(raw)
       return minimumFor(form, props, kit)
     },
     build(raw: unknown, kit: Kit, form = forms[0]!) {

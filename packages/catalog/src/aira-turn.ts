@@ -2,6 +2,7 @@ import { bytesOf } from "@airdesign/doom"
 import { airaPlanTool, readReviewPlan, type ReviewPlan } from "./aira-plan.js"
 import { airaAskTool } from "./aira-ask.js"
 import { catalog, projectTools, toolInputSchema } from "./catalog.js"
+import { type ModelTool, modelTool } from "./model-tool.js"
 import { inlinedSchema } from "./shared-schema.js"
 import { screenshotBytes, screenshotType } from "./slide-screenshots-wire.js"
 import { deckPattern, readDeckId, type DeckId } from "./wire.js"
@@ -78,11 +79,7 @@ export type ReviewRequest = Readonly<ReviewPlan> & {
   readonly batches: readonly { readonly keys: readonly string[]; readonly image: ImageBlock }[]
 }
 
-export type ModelTool = {
-  readonly name: string
-  readonly description: string
-  readonly input_schema: Readonly<Record<string, unknown>>
-}
+export type { ModelTool } from "./model-tool.js"
 
 export type AiraRunContext = {
   readonly outline: string
@@ -104,11 +101,9 @@ export type StopCall = { readonly deck: DeckId; readonly once: string }
 export type StopRead = { readonly ok: true; readonly ask: string; readonly call?: StopCall } | { readonly ok: false }
 
 export const airaTools: readonly ModelTool[] = [
-  ...projectTools(catalog).map((tool) => ({
-    name: tool.name,
-    description: tool.description,
-    input_schema: inlinedSchema(toolInputSchema(tool.op)),
-  })),
+  ...projectTools(catalog).map((tool) =>
+    modelTool(tool.name, tool.description, () => inlinedSchema(toolInputSchema(tool.op))),
+  ),
   airaPlanTool,
   airaAskTool,
 ]

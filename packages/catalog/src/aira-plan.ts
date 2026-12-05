@@ -1,6 +1,8 @@
 import { readNodeId } from "@airdesign/doom"
 import * as z from "zod/v4"
 
+import { modelTool } from "./model-tool.js"
+
 const words = (max: number) => z.string().trim().min(1).max(max)
 const key = words(32)
 const slide = z.string().refine((value) => readNodeId(value) !== undefined)
@@ -49,17 +51,17 @@ const plan = z.strictObject({ brief, rows: rows(row) })
 const check = z.strictObject({ check: key, slide })
 const leave = z.strictObject({ leave: key, reason })
 const input = z.union([plan, check, leave])
-const { $schema: _schema, ...inputSchema } = z.toJSONSchema(
-  z.strictObject({ ...plan.shape, ...check.shape, ...leave.shape }).partial(),
-  { io: "input" },
+export const airaPlanTool = modelTool(
+  "airdesign_plan",
+  "Send exactly one form: {brief, rows} to plan or revise 1 to 40 slides, {check, slide} to check a row key against its slide node ID, or {leave, reason} to leave an unfinished row. Keep row keys stable and done rows in place. Checks return measured problems and a screenshot when a painter is open.",
+  () => {
+    const { $schema: _schema, ...inputSchema } = z.toJSONSchema(
+      z.strictObject({ ...plan.shape, ...check.shape, ...leave.shape }).partial(),
+      { io: "input" },
+    )
+    return inputSchema
+  },
 )
-
-export const airaPlanTool = {
-  name: "airdesign_plan",
-  description:
-    "Send exactly one form: {brief, rows} to plan or revise 1 to 40 slides, {check, slide} to check a row key against its slide node ID, or {leave, reason} to leave an unfinished row. Keep row keys stable and done rows in place. Checks return measured problems and a screenshot when a painter is open.",
-  input_schema: inputSchema,
-}
 
 export type Run = z.infer<typeof run>
 export type RunRow = z.infer<typeof runRow>
