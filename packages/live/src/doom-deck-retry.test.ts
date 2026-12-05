@@ -41,11 +41,6 @@ function poisoned(shared: DoomRemote, poison: Poison) {
   vi.stubGlobal("fetch", async () => poisons[poison]())
   const remote: DoomRemote = {
     ...shared,
-    since: async (body, signal) => {
-      const answer = await shared.since(body, signal)
-      if (signal?.aborted === true) throw new DOMException("The request was aborted", "AbortError")
-      return answer
-    },
     edit: async (body) => {
       sent += 1
       return healthy ? shared.edit(body) : httpDoomRemote().edit(body)
