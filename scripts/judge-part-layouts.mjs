@@ -112,7 +112,7 @@ const layouts = new Map([
   ["node", { sampleSizes: ["detail", "small", "regular"] }],
   ["note", { ...wideRegular, widths: [320, 416, 620], sampleSizes: ["small", "regular", "regular"] }],
   ["operator", { emptyTitle: "Figures only" }],
-  ["point", { pointScales: [0.75, 1, 1.5] }],
+  ["point", { ...byColumn, explicitHardCases: true }],
   ["progress-bar", { ...byColumn, explicitHardCases: true, sizes: ["Thin", "Small", "Regular"] }],
   ["range-bar", { ...byColumn, ...equalColumns, explicitHardCases: true, rowExtras: { "Long text": 30 } }],
   [

@@ -8,7 +8,6 @@ import {
   lineSpecimens,
   milestoneSpecimens,
   nodeSpecimens,
-  pointSpecimens,
   ruleSpecimens,
   statusMarkSpecimens,
   tableSpecimens,
@@ -16,6 +15,7 @@ import {
   titledBoxSpecimens,
 } from "./judge-part-specimens.mjs"
 import { tileSpecimens } from "./judge-tile-specimens.mjs"
+import { pointSpecimens } from "./judge-point-specimens.mjs"
 import { axisSpecimens } from "./judge-axis-specimens.mjs"
 
 import { bubbleSpecimens } from "./judge-bubble-specimens.mjs"
