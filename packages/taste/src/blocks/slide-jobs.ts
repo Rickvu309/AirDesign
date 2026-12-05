@@ -187,6 +187,14 @@ export const jobEvidence: Readonly<Record<SlideJob, readonly EvidenceGroup[]>> =
     },
     { evidence: "Named datasets and the jobs that transform them by stage", blocks: ["data-pipeline"] },
     {
+      evidence: "Event types on broker topics and the subscriptions that fan them out",
+      blocks: ["event-driven"],
+    },
+    {
+      evidence: "Logs, metrics and traces through collectors to backends, dashboards and alerts",
+      blocks: ["observability-pipeline"],
+    },
+    {
       evidence: "A system and the people or systems outside it",
       blocks: ["system-context", "container-view", "use-case", "hub-and-spoke"],
     },

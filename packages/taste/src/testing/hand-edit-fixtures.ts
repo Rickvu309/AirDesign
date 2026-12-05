@@ -10,6 +10,28 @@ const handEditFixtures: Readonly<Record<string, Readonly<Record<string, unknown>
       { from: "Duplicate removal", to: "tax_clean", says: "Unique events", over: "ORC" },
     ],
   },
+  "event-driven": {
+    links: [
+      { from: "Checkout", to: "orders", says: "New order", over: "REST" },
+      { from: "Payments", to: "orders", says: "Paid order", over: "SDK" },
+      { from: "orders", to: "shipping-sub", says: "All events", over: "fan" },
+      { from: "orders", to: "email-sub", says: "Each event", over: "fan" },
+      { from: "shipping-sub", to: "Shipping", says: "Event batch", over: "gRPC" },
+      { from: "email-sub", to: "Email", says: "One event", over: "HTTP" },
+    ],
+  },
+  "observability-pipeline": {
+    links: [
+      { from: "Checkout pods", to: "Log pipeline", says: "Raw logs", over: "TCP" },
+      { from: "Checkout API", to: "Metric pipeline", says: "Request counts", over: "OTLP" },
+      { from: "Payment API", to: "Trace pipeline", says: "All spans", over: "gRPC" },
+      { from: "Log pipeline", to: "CloudWatch Logs", says: "Log lines", over: "API" },
+      { from: "Metric pipeline", to: "Prometheus", says: "Samples out", over: "HTTP" },
+      { from: "Trace pipeline", to: "X-Ray", says: "Kept traces", over: "API" },
+      { from: "Prometheus", to: "HighLatency", says: "Slow share", over: "query" },
+      { from: "X-Ray", to: "Latency board", says: "Long spans", over: "API" },
+    ],
+  },
 }
 
 export function handEditItems(name: string, key: string, value: readonly unknown[], header: number, sample: Sample) {

@@ -90,6 +90,34 @@ describe("stage columns", () => {
     expect(second!.x).toBe(end!.x)
   })
 
+  it("takes a block's own card floor, inset, gutter limit and row gap", () => {
+    const own = { cardFloor: 200, inset: 12, gutterLimit: 160, rowGap: 16 }
+    const links = [
+      link("Orders", "Check schema"),
+      link("Returns", "Check keys"),
+      link("Check schema", "Order facts", "Reconciles rows"),
+    ]
+    expect(() => stageLayout({ parts, links, refuse, width: 1200 }, kit)).toThrow("shorten says")
+    const { child } = stageLayout({ parts, links, refuse, width: 1200, ...own }, kit)
+    const tree = resolvedTree("stage-fixture", child, { theme, size })
+    const { doom: fold, slides } = doom.doomFromTree({ theme, size, slides: [{ children: [tree] }] })
+    const layers = doom.resolveSlide(fold, slides[0]!, doom.measureWith({}))
+    const named = (name: string) =>
+      layers[0]!.children.find((layer) => doom.propOf(fold.nodes.get(doom.readNodeId(layer.id)!), "name") === name)!
+    const [collect, clean] = [named("Collect").box, named("Clean").box]
+    const gutter = clean.x - collect.x - collect.w
+    expect(collect.w - 2 * own.inset).toBeGreaterThanOrEqual(own.cardFloor)
+    expect(gutter).toBeLessThanOrEqual(own.gutterLimit)
+    const find = (layer: doom.Resolved, name: string): doom.Resolved | undefined =>
+      doom.propOf(fold.nodes.get(doom.readNodeId(layer.id)!), "name") === name
+        ? layer
+        : layer.children.map((each) => find(each, name)).find((found) => found !== undefined)
+    const top = find(named("Collect"), "Orders")!
+    const below = find(named("Collect"), "Returns")!
+    expect(below.box.y - top.box.y - top.box.h).toBe(own.rowGap)
+    expect(lineProblems(fold, layers)).toEqual([])
+  })
+
   it("keeps a shorter return above a longer return from the same card", () => {
     const { lanes } = drawing([
       link("Order facts", "Returns", "Retries rows"),
