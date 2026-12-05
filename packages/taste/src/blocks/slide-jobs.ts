@@ -171,7 +171,10 @@ export const jobEvidence: Readonly<Record<SlideJob, readonly EvidenceGroup[]>> =
     { evidence: "Branches, choices or approvals between steps", blocks: ["flowchart", "decision-tree", "stage-gate"] },
     { evidence: "Work items and their current status", blocks: ["checklist", "kanban"] },
     { evidence: "Stage counts, drop-off or flows between stages", blocks: ["funnel", "sankey", "participant-flow"] },
-    { evidence: "Components and the calls between them", blocks: ["architecture"] },
+    {
+      evidence: "Components and the calls between them",
+      blocks: ["architecture", "request-path", "cache-pattern"],
+    },
     {
       evidence: "A system and the people or systems outside it",
       blocks: ["system-context", "use-case", "hub-and-spoke"],

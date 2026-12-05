@@ -4,6 +4,7 @@ import { iconProblems, lineProblems, problemRules, style } from "@airdesign/tast
 
 import { bpmnProcess } from "./bpmn-scenario.js"
 import { numberedRouteScenarios } from "./numbered-route-scenarios.js"
+import { cachePatternScenario, requestPathScenario } from "./request-cache-scenarios.js"
 import { type Attempt, type Reason, run } from "./score.js"
 import type { SuiteRow } from "./suite.js"
 import { useCase } from "./use-case-scenario.js"
@@ -406,6 +407,7 @@ export const architectureScenarios: readonly Scenario[] = [
     wrong: (_, script) => script.replace(', { icon: { stroke: "text" } }', ""),
     reason: "landed",
   },
+  cachePatternScenario,
   {
     id: "data-partitioning-orders-hash",
     prompt:
@@ -428,6 +430,7 @@ export const architectureScenarios: readonly Scenario[] = [
     reason: "tool",
   },
   ...numberedRouteScenarios,
+  requestPathScenario,
 ]
 
 const classDiagram: Scenario = {

@@ -6,20 +6,12 @@ import { samplePictures } from "./sample-pictures.js"
 import { proveChartSamples, proveChartVariantSamples } from "./prove-chart-samples.js"
 import { stateSamples, stateVariantSamples } from "./state-samples.js"
 import { apollo13Exchange } from "./apollo-13-exchange.js"
+import { requestCacheSamples, requestCacheVariants } from "./request-cache-samples.js"
 
-export const nearbyOfferings = {
-  focal: "Hazel",
-  items: [
-    ["Alder", 900, 38],
-    ["Birch", 1150, 51],
-    ["Elm", 1675, 61],
-    ["Hazel", 2025, 88],
-    ["Willow", 2200, 72],
-    ["Rowan", 2380, 97],
-  ],
-}
+export { nearbyOfferings } from "./positioning-map-sample.js"
 
 const samples: Readonly<Record<string, Sample>> = {
+  ...requestCacheSamples,
   "30-60-90": {
     title: "The new operations lead brings two-day delivery to three stores by day 90",
     windows: [
@@ -368,6 +360,7 @@ const samples: Readonly<Record<string, Sample>> = {
 }
 
 const variantSamples: Readonly<Record<string, Sample>> = {
+  ...requestCacheVariants,
   ...proveChartVariantSamples,
   ...stateVariantSamples,
   "org-chart/comparison": orgChartComparisonSample,
@@ -417,6 +410,7 @@ const variantSamples: Readonly<Record<string, Sample>> = {
 
 const definitions = new Map(blocks().map((block) => [block.name, block]))
 const variantProperties: Readonly<Record<string, string>> = {
+  "cache-pattern": "policy",
   kpi: "emphasis",
   list: "marker",
   principles: "marker",

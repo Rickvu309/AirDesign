@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest"
 
 import { checkLayout, isPart, partNamesOf, type TemplateNode } from "./block-tree.js"
 import { definitions } from "./blocks/block-list.js"
-import { block, blocks, formats, rebuildOf, style, styles, variablesOf } from "./index.js"
+import { block, blockOf, blocks, formats, rebuildOf, style, styles, variablesOf } from "./index.js"
 import { partVariablesByName } from "./part-variables.js"
 import type { Kit } from "./parts/define-part.js"
 import { kitFor, parts } from "./parts/index.js"
@@ -38,12 +38,14 @@ describe.each([...new Set(blockCases.map(({ need }) => need))])("%s blocks", (ne
 
   it.each(listed)(
     "holds $name's root at the minimum of the layout it draws, no larger than its own box",
-    ({ name, forms }) => {
+    ({ name }) => {
       for (const { name: format, size } of formats) {
         const { box, bound, sizing, origin } = block(name, {}, { theme, size }).props as Props
+        const variables = variablesOf(theme, size)
+        const { forms } = blockOf(name, variables, theme)!
         const { minimum } = forms.find(({ form }) => form === (origin.form ?? forms[0]!.form))!
         const widthBinding = bound?.["sizing.minW"]
-        const width = widthBinding === undefined ? minimum.w : Number(variablesOf(theme, size)[widthBinding])
+        const width = widthBinding === undefined ? minimum.w : Number(variables[widthBinding])
         expect(width, `${name} ${format} width floor`).toBeGreaterThanOrEqual(minimum.w)
         expect(sizing, `${name} ${format}`).toMatchObject({
           minW: width,
@@ -63,7 +65,7 @@ describe("blocks and parts", () => {
   const estimate = measureWith({})
   for (const { name: format, size } of formats)
     for (const { id, theme } of styles)
-      for (const { name, forms } of blockCases)
+      for (const { name, forms } of blocks(variablesOf(theme, size), theme))
         it(`draws every ${name} layout with no problems at its minimum in ${id} / ${format}`, () => {
           const { origin } = block(name, {}, { theme, size }).props as Props
           for (const { form, minimum } of forms) {

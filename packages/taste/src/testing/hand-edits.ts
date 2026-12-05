@@ -352,6 +352,28 @@ export const coordinatedGrids: Readonly<Record<string, () => void>> = {
     const fresh = typedOver(placed("auth-flow", swapped, { w, h }), words, typedWords)
     expect(textsOf(after)).toEqual(textsOf(fresh))
   },
+  "cache-pattern": () => {
+    const name = "cache-pattern"
+    const before = placed(name, sampleOf(name))
+    const origin = doom.propOf(rootOf(before), "origin")!
+    const { routes } = origin.props
+    if (!Array.isArray(routes)) throw new Error("Cache-aside needs keyed routes")
+    const next = { routes: [...routes.slice(1, 3), routes[0], ...routes.slice(3)] }
+    const shown = "Hit: returns cached product"
+    const fresh = typedOver(placed(name, { ...origin.props, ...next }), shown, "Hit: returns product data")
+    const after = rebuilt(typedOver(before, shown, "Hit: returns product data"), next)
+    expect(textsOf(after)).toEqual(textsOf(fresh))
+  },
+  "request-path": () => {
+    const name = "request-path"
+    const before = placed(name, sampleOf(name))
+    const origin = doom.propOf(rootOf(before), "origin")!
+    const next = { budget: { name: "Checkout budget (99th percentile)", ms: 320 } }
+    const shown = "The orders store takes half the checkout budget"
+    const fresh = typedOver(placed(name, { ...origin.props, ...next }), shown, "Aurora gets 150 ms")
+    const after = rebuilt(typedOver(before, shown, "Aurora gets 150 ms"), next)
+    expect(textsOf(after)).toEqual(textsOf(fresh))
+  },
   "confusion-matrix": () => {
     const before = placed("confusion-matrix", {})
     const reversed = {

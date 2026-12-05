@@ -1,0 +1,441 @@
+{
+  "block": "cache-pattern",
+  "variant": "read-through",
+  "definition": "sha256:6544bce48616dc200aa3b15b4a476268288256311e43c46ae4c745e44f8afc02",
+  "checklist": "sha256:1452dae052856d4edbca11d5f230cbfd952de62857c08ab9399d2473614d6136",
+  "judge": {
+    "vendor": "xai",
+    "model": "grok-4.7"
+  },
+  "date": "2026-12-05",
+  "images": {
+    "clinical": "sha256:6a5112ddae8346102eb182f4ec5009df8b8efba770eb3a16f82e2fb6ca7b58cb",
+    "consulting": "sha256:3881ab318c275583666f4c7b7a94d34a4b0af97ca9bd55af1a1a6025cf5b1d3e",
+    "editorial": "sha256:effb438e7a429be512e5102564fee4824b07a6bc99714c40ab5baf9037a2b386",
+    "midnight": "sha256:e47f09c423321d5bc0ccacc19a765b25c4cb965db33400b8975399deb8c990f6",
+    "neutral": "sha256:b0f1e07bcf6b832e697b3fda5d807516d3cfa124ab3ef42799f0738cc3d549a5",
+    "technical": "sha256:523270c2f035ff0c5d9c1f01950122f9cec077025058b9b1e987003ae1409421"
+  },
+  "answers": {
+    "clinical": {
+      "cache-pattern-policy": {
+        "answer": "yes",
+        "evidence": "The subtitle under Redis fetches missing product rows reads Read-through, with Catalogue and a blue globe tagged [App: App Service], Redis and stacked discs tagged [Cache: Azure Redis] on one line, and Product store and a cylinder tagged [Store: PostgreSQL]."
+      },
+      "cache-pattern-read-branches": {
+        "answer": "yes",
+        "evidence": "The solid Hit: returns cached product points from Redis into Catalogue, the dashed Miss: requests product row points from Redis into Product store, and Fill: caches product row points back into Redis."
+      },
+      "cache-pattern-cache-aside-owner": {
+        "answer": "n/a",
+        "evidence": "The policy is not cache-aside: the subtitle says Read-through, and the miss arrow leaves the stacked-disc card rather than the globe card."
+      },
+      "cache-pattern-read-through-owner": {
+        "answer": "yes",
+        "evidence": "Redis sends Miss: requests product row to the cylinder card, receives Fill: caches product row back from that card, and sends Fill: returns product row on to the globe card."
+      },
+      "cache-pattern-write-behind-order": {
+        "answer": "n/a",
+        "evidence": "The policy is not write-behind: the subtitle says Read-through, and the four arrows are a hit, a miss request, a cache fill, and a returned product row, with no price persist."
+      },
+      "cache-pattern-route-key": {
+        "answer": "yes",
+        "evidence": "The key marks a solid arrow Cache hit and a dashed arrow On a cache miss, covering the one solid hit and the three dashed miss and fill arrows, and it does not rename the globe, discs, or cylinder."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Miss: requests product row sits on the dashed arrow that enters the cylinder card, and Fill: returns product row sits on the lower dashed arrow that enters the globe card."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The title names Redis and product rows, and the diagram uses Redis on the disc card plus Miss: requests product row and Fill: caches product row, under the subtitle Read-through."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: the clinical read-through sheet is three icon cards in a line with two arrow pairs between them and Serves product pages on one line."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Read-through labels spell product row, Azure Redis, and PostgreSQL in full, and Serves product pages stays on one line without a coined short form."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark Miss: requests product row and dark Fill: caches product row sit on the white gap between the pale icon cards."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Bold Catalogue, Redis, and Product store title the globe card, the disc card, and the cylinder card, each with its role tag underneath."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Black Catalogue and the dark one-line duty Serves product pages sit on the pale grey globe card against the white page."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack with a separate key: the read-through key only pairs a solid Cache hit arrow with a dashed On a cache miss arrow."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Cache hit and On a cache miss sit on open white at the lower left of the read-through sheet, with no frame around the two samples."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "The read-through key uses matching dark ink and separates Cache hit from On a cache miss by a solid shaft versus a dashed shaft."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "The words Cache hit and On a cache miss are dark on the white page, as dark as the Hit: returns cached product label above."
+      }
+    },
+    "consulting": {
+      "cache-pattern-policy": {
+        "answer": "yes",
+        "evidence": "Read-through is the subtitle under Redis fetches missing product rows, and the icon-free grey panels read Catalogue [App: App Service] with Serves product pages on one line, Redis [Cache: Azure Redis], and Product store [Store: PostgreSQL]."
+      },
+      "cache-pattern-read-branches": {
+        "answer": "yes",
+        "evidence": "Between the plain panels, a solid Hit: returns cached product enters Catalogue, a dashed Miss: requests product row enters Product store, and a dashed Fill: caches product row returns into Redis."
+      },
+      "cache-pattern-cache-aside-owner": {
+        "answer": "n/a",
+        "evidence": "The policy is not cache-aside: the subtitle says Read-through, and the plain Catalogue panel only receives the hit and the returned row; it does not draw the miss."
+      },
+      "cache-pattern-read-through-owner": {
+        "answer": "yes",
+        "evidence": "The plain Redis panel issues Miss: requests product row, takes Fill: caches product row back from Product store, and sends Fill: returns product row into Catalogue."
+      },
+      "cache-pattern-write-behind-order": {
+        "answer": "n/a",
+        "evidence": "The policy is not write-behind: the subtitle says Read-through, and neither dashed arrow past Redis is a later save; both are miss fills of a product row."
+      },
+      "cache-pattern-route-key": {
+        "answer": "yes",
+        "evidence": "With no icons present, the key still explains the two strokes on the plain panels: solid Cache hit for the upper return into Catalogue, and dashed On a cache miss for the request and both fill arrows, without repeating the panel titles."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Fill: caches product row is printed above the dashed arrow that points left into the plain Redis panel, and Hit: returns cached product is printed above the solid arrow into the plain Catalogue panel."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Redis and product rows in the title match the middle panel's Redis and the arrow words product row on both the miss request and the cache fill, under Read-through."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: icon-free grey panels carry Serves product pages on one line and four horizontal arrows, not bars."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The icon-free panels keep App Service, Azure Redis, and PostgreSQL written out, and the one-line duty Serves product pages is not clipped into initials."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark [App: App Service] and the one-line Serves product pages sit on the light grey Catalogue panel, while dark Fill: returns product row sits on white."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "The three plain panels are titled Catalogue, Redis, and Product store, with the titles centered in grey and no icon standing in for a name."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black Redis and Product store sit in the middle of light grey panels on white, with the bracketed tags in the same dark ink."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack with a separate key: below the icon-free read-through panels the key is only solid Cache hit and dashed On a cache miss."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The consulting read-through key places Cache hit and On a cache miss straight on the white page, arrow samples included and no box behind them."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Those two consulting samples share one dark colour and are matched by pattern, solid for Cache hit and dashed for On a cache miss."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Cache hit and On a cache miss in that key are near-black on white, outside the grey panels."
+      }
+    },
+    "editorial": {
+      "cache-pattern-policy": {
+        "answer": "yes",
+        "evidence": "On cream, the subtitle is Read-through beneath Redis fetches missing product rows, and the sand panels without icons are Catalogue, Redis [Cache: Azure Redis], and Product store [Store: PostgreSQL]."
+      },
+      "cache-pattern-read-branches": {
+        "answer": "yes",
+        "evidence": "A solid Hit: returns cached product enters the left sand panel, Miss: requests product row runs dashed into the right sand panel, and Fill: caches product row runs dashed back into Redis."
+      },
+      "cache-pattern-cache-aside-owner": {
+        "answer": "n/a",
+        "evidence": "The policy is not cache-aside: the cream subtitle says Read-through, and the sand Catalogue panel, whose duty wraps Serves over product pages, is only a receiver of the hit and the returned row."
+      },
+      "cache-pattern-read-through-owner": {
+        "answer": "yes",
+        "evidence": "The sand Redis panel requests the product row, the dashed Fill: caches product row returns into that panel from Product store, and Fill: returns product row continues to Catalogue."
+      },
+      "cache-pattern-write-behind-order": {
+        "answer": "n/a",
+        "evidence": "The policy is not write-behind: the subtitle says Read-through, and the dashed stroke into the sand Product store is a miss request, not a later price save."
+      },
+      "cache-pattern-route-key": {
+        "answer": "yes",
+        "evidence": "The cream key's solid Cache hit and dashed On a cache miss account for the solid return and the three dashed row arrows among the sand panels, and it does not add a swatch for those panels."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Fill: returns product row sits on the lower dashed shaft into the sand Catalogue panel, whose own duty is stacked as Serves over product pages."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The cream title's Redis and product rows are the middle sand panel's Redis and the repeated product row wording on the miss and both fill labels, with Read-through underneath."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: sand panels on cream wrap Serves over product pages and use four labeled arrows between the panels."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The wrap splits Serves from product pages as whole words, and the sand tags still read Azure Redis and PostgreSQL without a new short form."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black Fill: returns product row and Miss: requests product row are set on the cream ground between the sand panels."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Sand panels are named Catalogue, Redis, and Product store, and the left name stays Catalogue even though Serves and product pages occupy two lines under it."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark Catalogue, Redis, and Product store on sand are darker than both the sand fill and the surrounding cream."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack with a separate key: the cream read-through key is a solid Cache hit sample beside a dashed On a cache miss sample."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Cache hit and On a cache miss sit on the cream ground with no rectangular frame, below the sand panels."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "On cream the two key samples are the same dark brown-black and differ by a solid Cache hit shaft versus a dashed On a cache miss shaft."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Those key words are near-black on cream, in the same ink as the sand-panel names above."
+      }
+    },
+    "midnight": {
+      "cache-pattern-policy": {
+        "answer": "yes",
+        "evidence": "White Read-through sits under Redis fetches missing product rows on navy, and the darker panels show a globe on Catalogue, a blue three-disc mark on Redis with [Cache: Azure Redis], and a cylinder on Product store."
+      },
+      "cache-pattern-read-branches": {
+        "answer": "yes",
+        "evidence": "A pale solid Hit: returns cached product enters the globe panel, a pale dashed Miss: requests product row enters the cylinder panel, and Fill: caches product row returns into the three-disc panel."
+      },
+      "cache-pattern-cache-aside-owner": {
+        "answer": "n/a",
+        "evidence": "The policy is not cache-aside: the white subtitle says Read-through, and the miss arrow starts at the three-disc panel rather than at the globe panel."
+      },
+      "cache-pattern-read-through-owner": {
+        "answer": "yes",
+        "evidence": "The three-disc panel requests the product row from the cylinder panel, receives Fill: caches product row, and sends Fill: returns product row to the globe panel."
+      },
+      "cache-pattern-write-behind-order": {
+        "answer": "n/a",
+        "evidence": "The policy is not write-behind: the subtitle says Read-through, and the dashed arrow into the cylinder panel is labeled Miss: requests product row, not a later save."
+      },
+      "cache-pattern-route-key": {
+        "answer": "yes",
+        "evidence": "The navy key's pale solid shaft is Cache hit and its pale dashed shaft is On a cache miss, covering the hit and the three dashed row arrows, while the globe, three-disc mark, and cylinder remain named only on their panels."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "White Miss: requests product row rides the dashed shaft into the cylinder panel, and white Fill: caches product row rides the lower dashed shaft back into the three-disc panel."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The white title says Redis fetches missing product rows, and the three-disc panel is named Redis beside product row on the miss and fill labels, under Read-through."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: navy icon panels wrap Serves over product pages and connect with a hit, a miss request, and two fills."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "White panel text keeps Azure Redis, PostgreSQL, and the wrapped product pages fully spelled on the navy cards."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White Fill: returns product row and white Hit: returns cached product sit on the deep navy gap between the darker panels."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "White bold Catalogue, Redis, and Product store name the globe panel, the three-disc panel, and the cylinder panel."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "That white Catalogue name and the white wrapped Serves over product pages sit on a dark blue panel that is only a step lighter than the navy page."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack with a separate key: the navy read-through key shows one pale solid Cache hit arrow and one pale dashed On a cache miss arrow."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Pale Cache hit and On a cache miss sit directly on the navy ground, with no lighter chip or box behind the pair."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Both midnight read-through samples are pale, and the second cue is the solid Cache hit shaft against the dashed On a cache miss shaft."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Those pale key words and pale shafts are light against the deep navy page, in the same light ink as the route labels."
+      }
+    },
+    "neutral": {
+      "cache-pattern-policy": {
+        "answer": "yes",
+        "evidence": "Read-through is subtitled under Redis fetches missing product rows, the globe card wraps Serves over product pages, the disc card keeps [Cache: Azure Redis] on one line, and the cylinder card reads Product store [Store: PostgreSQL]."
+      },
+      "cache-pattern-read-branches": {
+        "answer": "yes",
+        "evidence": "Hit: returns cached product is solid into the wrapped-duty globe card, Miss: requests product row is dashed into the cylinder card, and Fill: caches product row is dashed back into the single-line Redis card."
+      },
+      "cache-pattern-cache-aside-owner": {
+        "answer": "n/a",
+        "evidence": "The policy is not cache-aside: the subtitle says Read-through, and the wrapped-duty globe card receives rows instead of fetching them."
+      },
+      "cache-pattern-read-through-owner": {
+        "answer": "yes",
+        "evidence": "The single-line Redis card requests the product row, caches it on the returning dashed arrow Fill: caches product row, and serves Fill: returns product row to Catalogue."
+      },
+      "cache-pattern-write-behind-order": {
+        "answer": "n/a",
+        "evidence": "The policy is not write-behind: the subtitle says Read-through, and the right-hand dashed pair is a miss request plus a cache fill of a product row, not a deferred price write."
+      },
+      "cache-pattern-route-key": {
+        "answer": "yes",
+        "evidence": "Solid Cache hit and dashed On a cache miss in the key match the solid hit and the three dashed arrows, and the key does not repeat the wrapped Serves line or the one-line Azure Redis tag already inside the cards."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Fill: returns product row is aligned with the lower arrow into the globe card, directly beside that card's wrapped Serves over product pages."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Redis and product row on the disc card and on Fill: caches product row use the title's Redis and product rows, with the subtitle Read-through between the title and the cards."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: the neutral read-through sheet wraps Serves over product pages on an icon card and uses four route labels."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The duty wrap breaks at Serves and product pages as full words, and the single-line tag still says Azure Redis rather than a new abbreviation."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark Hit: returns cached product on white and dark wrapped product pages on the pale globe card are both well separated from their immediate grounds."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Catalogue, Redis, and Product store are the bold headings, with only the left duty wrapping and the Redis tag remaining a single line."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Bold black Product store and dark [Store: PostgreSQL] share the pale grey cylinder card on the white page."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack with a separate key: under the wrapped-duty read-through cards the key is solid Cache hit and dashed On a cache miss only."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The neutral read-through key leaves Cache hit and On a cache miss unboxed on the white page below the icon cards."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "The neutral read-through samples are both dark, so the match is the solid Cache hit stroke versus the dashed On a cache miss stroke."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Dark Cache hit and On a cache miss text sits on white, below and outside the pale grey cards."
+      }
+    },
+    "technical": {
+      "cache-pattern-policy": {
+        "answer": "yes",
+        "evidence": "On the cool grey page the subtitle is Read-through, the globe card wraps Serves over product pages, the middle card breaks after [Cache: onto Azure Redis], and the cylinder card is Product store [Store: PostgreSQL]."
+      },
+      "cache-pattern-read-branches": {
+        "answer": "yes",
+        "evidence": "The solid Hit: returns cached product enters the globe card, Miss: requests product row enters the cylinder card, and Fill: caches product row enters the card whose tag is split after [Cache:."
+      },
+      "cache-pattern-cache-aside-owner": {
+        "answer": "n/a",
+        "evidence": "The policy is not cache-aside: the cool-grey subtitle says Read-through, and the miss request is drawn from the split-tag Redis card toward Product store."
+      },
+      "cache-pattern-read-through-owner": {
+        "answer": "yes",
+        "evidence": "The split-tag Redis card requests the row, the arrow Fill: caches product row points back into that card, and Fill: returns product row leaves it for Catalogue."
+      },
+      "cache-pattern-write-behind-order": {
+        "answer": "n/a",
+        "evidence": "The policy is not write-behind: the subtitle says Read-through, and the dashed arrow aimed at the cylinder card says Miss: requests product row rather than a later persist."
+      },
+      "cache-pattern-route-key": {
+        "answer": "yes",
+        "evidence": "The cool-grey key's solid Cache hit and dashed On a cache miss cover the hit and the three dashed arrows around the split [Cache: / Azure Redis] card, without repeating that wrapped tag."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Fill: caches product row sits on the dashed arrow pointing into the card that wraps [Cache: over Azure Redis], while Miss: requests product row points the other way into Product store."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Even with the tag wrapped, the middle card still says Redis and Azure Redis, matching the title Redis fetches missing product rows and the product row wording on the arrows, under Read-through."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: the cool-grey read-through sheet wraps both the duty and the [Cache: tag and uses four arrows, not bars."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The middle card wraps the tag after [Cache: rather than inventing a short name, and Azure Redis] and PostgreSQL stay fully written."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark Miss: requests product row on the cool grey page and dark Azure Redis] on the pale middle card both keep a strong dark-on-light separation."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Catalogue, Redis, and Product store remain the bold card titles where the middle role tag is the only text split across [Cache: and Azure Redis]."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Bold dark Redis stays on the pale card above the stacked dark lines [Cache: and Azure Redis] against the cool grey page."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack with a separate key: the cool-grey read-through key is a solid Cache hit arrow and a dashed On a cache miss arrow, not a series order."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Cache hit and On a cache miss sit on the cool grey page without a box, beneath the split-tag Redis card."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "On the cool grey page both key samples are dark, and the cue beyond colour is solid for Cache hit versus dashed for On a cache miss."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "The key phrases Cache hit and On a cache miss are dark on the cool grey page, in the same dark ink as Miss: requests product row."
+      }
+    }
+  }
+}

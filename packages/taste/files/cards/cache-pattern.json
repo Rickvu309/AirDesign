@@ -1,0 +1,133 @@
+{
+  "name": "cache-pattern",
+  "kind": "block",
+  "exhibits": ["architecture-diagram", "technical-figure"],
+  "layout": "graph",
+  "job": "Use a cache pattern to explain one named policy, cache-aside, read-through or write-behind, across an application, cache and data store. Use request-path for a cache on a service latency path and sequence-diagram for a message list.",
+  "references": [
+    {
+      "title": "Azure Architecture Center, Cache-Aside pattern",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside",
+      "what was measured": "Diagram SVG viewBox 300 × 235, rendered 1200 × 940 px, fit at 1.1489. App name ink 35 px (40.2 fitted), authored size 16 SVG units (73.5 fitted at SVG scale). App box bottom to cache box top about 185 px in a 600 px-high measurement view (333.0 fitted). No containing zone. Three read and fill operations."
+    },
+    {
+      "title": "Azure Architecture Center, Cache-aside caching with Azure Managed Redis and PostgreSQL",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/databases/architecture/cache-aside-azure-managed-redis-postgresql",
+      "what was measured": "Architecture figure, 1302 × 728 px, fit at 1.4747. App label ink about 5 px (7.4 fitted). App Service glyph to the Redis private endpoint glyph is about 295 px horizontally in an 880 px-wide measurement view (643.6 fitted). App Service glyph left to the dotted VNet boundary left about 69 px (150.5 fitted). The separate read and write keys identify numbered branches."
+    },
+    {
+      "title": "AWS re:Invent DAT316, DAX: API-compatible caching for DynamoDB",
+      "url": "https://d1.awsstatic.com/events/reinvent/2020/Deliver_business_impact_with_feature-packed_Amazon_DynamoDB_DAT316.pdf",
+      "what was measured": "Read-through row on PDF p. 9. 1152 × 648 pt page, fit at 1.6667 px/pt. Application 24 pt (40.0 px nominal), leading capital ink 35.8 px fitted. Application card right edge to cache glyph left edge about 132 px in an 880 px-wide measurement view (288.0 fitted). No containing zone. The other rows compare different policies and were excluded from the measurement.",
+      "page": 9
+    },
+    {
+      "title": "Oracle Coherence User Guide, Write-Behind Caching figure",
+      "url": "https://docs.oracle.com/cd/E14039_01/coh.320/coh32ug/read_through.htm",
+      "what was measured": "Native 836 × 472 px, fit at 2.2881. Application ink 10 px (22.9 fitted). First application frame to enclosing cache frame horizontal separation around 45 px (103.0 fitted). Left edge of the application frame to enclosing JVM boundary is about 7 px (16.0 fitted). Dense topology illustrating deferred persistence and cache ownership."
+    }
+  ],
+  "rules": [
+    {
+      "id": "cache-pattern-policy",
+      "rule": "Does the diagram name one cache policy and make the three logical roles of application, cache and backing store visible?",
+      "source": {
+        "id": "G4-CARD-AWS-REACTIVE-CACHING",
+        "section": "Responsive, caching strategies (cache-aside, read-through, write-through, write-back). One named policy with three logical roles is the AirDesign scope from A1; write-through is left to the read-through and write-behind cases."
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "cache-pattern-read-branches",
+      "rule": "When reads are shown, does a cache hit return cached data and does the miss visibly lead to a fetch and a fill by the role named in the policy?",
+      "source": {
+        "id": "G4-CARD-AWS-REACTIVE-CACHING",
+        "section": "Responsive / Cache-aside and Read-through."
+      },
+      "basis": "standard",
+      "when": "A read path is shown."
+    },
+    {
+      "id": "cache-pattern-cache-aside-owner",
+      "rule": "For cache-aside, does the application fetch and fill on a miss and, if writes are shown, update the data store before invalidating the affected cache entry?",
+      "source": {
+        "id": "G4-CARD-AZURE-CACHE-ASIDE",
+        "section": "Solution (\"writes the change to the data store and then invalidates the corresponding item in the cache\") and Example (\"Update the data store before removing the item from the cache\")."
+      },
+      "basis": "standard",
+      "when": "The policy is cache-aside."
+    },
+    {
+      "id": "cache-pattern-read-through-owner",
+      "rule": "For read-through, does the cache handle the miss, fetch from the backing store and retain the fetched result before or as it serves the read?",
+      "source": {
+        "id": "G4-CARD-AWS-REACTIVE-CACHING",
+        "section": "Responsive / Read-through."
+      },
+      "basis": "standard",
+      "when": "The policy is read-through."
+    },
+    {
+      "id": "cache-pattern-write-behind-order",
+      "rule": "For write-behind, does the application write the cache first and does a later asynchronous route persist the change to the backing store?",
+      "source": {
+        "id": "G4-CARD-AWS-REACTIVE-CACHING",
+        "section": "Responsive / Write-back (write-behind)."
+      },
+      "basis": "standard",
+      "when": "The policy is write-behind."
+    },
+    {
+      "id": "cache-pattern-route-key",
+      "rule": "Does the key explain every line style, border and mark the diagram uses, and repeat nothing already labelled in place? An icon inside a card that names its service is labelled by that card.",
+      "source": {
+        "id": "G4-CARD-AZURE-REDIS-POSTGRES",
+        "section": "Architecture / separate Read flow and Write flow keys with named hit, miss, fill and invalidate routes. AirDesign extends its key to the route classes shown by each policy."
+      },
+      "basis": "convention"
+    }
+  ],
+  "range": [
+    {
+      "case": "The smallest box",
+      "expected": "Declare 1272 × 552 px (estimate from Geist widths, not rendered). Three 248 px node cards, two 208 px connector bands and 56 px per side: 744 + 416 + 112 = 1272. A 152 px node row, two 120 px route bands, a 52 px policy heading, a 60 px key and 48 px of outer height: 552 px. Application is 147 px at 28 px in Geist. Persist asynchronously is 260 px at 24 px; its longer word, asynchronously, is 176 px and fits a 208 px band with 16 px on each side. Refuse a smaller box and name the minimum."
+    },
+    {
+      "case": "Two boxes in the input",
+      "expected": "The three roles must remain visible, including an in-process cache if present. Ask for the missing role. Use request-path when only two hops in a timed service path matter."
+    },
+    {
+      "case": "Longest slide case",
+      "expected": "Estimate one policy, three logical boxes and up to four keyed route classes (hit, miss, fill and write). Use connector bands to draw multileg routes and reserve up to 620 px for the body. Keep backing-store internals in a separate architecture card. If two policies need comparison, use separate panels or slides."
+    },
+    {
+      "case": "Long names",
+      "expected": "Use a short role for each node and wrap its product name. Keep branch labels tied to their action and put full wording in the key when the route needs space."
+    },
+    {
+      "case": "Missing miss or persistence behavior",
+      "expected": "Ask who owns the miss and fill for a read path, or when the cache persists for write-behind. Refuse an unnamed or contradictory policy. Use request-path for a cache in a service latency chain or sequence-diagram for message order alone."
+    }
+  ],
+  "measures": [
+    {
+      "id": "cache-pattern-name-ink",
+      "what": "Representative application-name ink height",
+      "how": "Fit the whole source slide or figure inside 1920 × 1080 without cropping or stretching. Measure the ink height of a representative participant-name line, using the capital or ascender band where the source crop isolates it. For laid-out text use the corresponding glyph bounds of the chosen name line. Raster ink height is separate from the nominal font size.",
+      "min": 7,
+      "max": 41,
+      "unit": "px",
+      "basis": "Measured from the named source labels after fitting to 1920 × 1080, rounded out. Where the source exposes font size, that size is recorded separately in the reference note."
+    },
+    {
+      "id": "cache-pattern-app-cache-gap",
+      "what": "Clear gap from application to cache or closest cache endpoint",
+      "how": "Use the application and cache participant or endpoint outlines. Measure the clear separation on the primary routing axis, ignoring labels and number badges.",
+      "min": 102,
+      "max": 644,
+      "unit": "px",
+      "basis": "Measured on the named pairs in the references after contain-fitting to 1920 × 1080. The limits round out from the observations and apply to the matched layout, with room to place other parts as needed."
+    }
+  ],
+  "instead": ["legend-only-if-needed"]
+}

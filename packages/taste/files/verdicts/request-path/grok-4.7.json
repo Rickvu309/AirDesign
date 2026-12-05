@@ -1,0 +1,320 @@
+{
+  "block": "request-path",
+  "definition": "sha256:7b256b73aaaee84af616379a4c4fcd4e66cf67d045a7fc4e34bff7bd5f4061cb",
+  "checklist": "sha256:a46728588fba06756527c205324c15fef8a146086c1ba106c21c412f592763a2",
+  "judge": {
+    "vendor": "xai",
+    "model": "grok-4.7"
+  },
+  "date": "2026-12-05",
+  "images": {
+    "clinical": "sha256:d57a9c1b3105bb6b253f0abc164093b3a327a4c7957a6d4fa0e83f397388ec1d",
+    "consulting": "sha256:34a69a3e2641066731698cff23f96bd386a3ed3e6f8b02b1c3ee85abb235d3aa",
+    "editorial": "sha256:e2b108583db756ad0104c42255ab714c5054a2a18ad7261615ff92d6593ad214",
+    "midnight": "sha256:ff17dbb5fd0a248fbfe3166f0fcc3a7b40c9990115092238043a80ffa7cc80aa",
+    "neutral": "sha256:119058708a20cfbc16086d0c1284fff685dc055b35f37c565e4b47f969b6d0e9",
+    "technical": "sha256:803cbd4e16b33cd18ee6ef2b107c90709d0c307725196e9c7a8fc8593eb6d6df"
+  },
+  "answers": {
+    "clinical": {
+      "request-path-request-scope": {
+        "answer": "yes",
+        "evidence": "The headline is the checkout budget, and the only cards are that checkout: a purple-globe Edge that receives it, a load balancer that routes it, an orange-cart Checkout API that prices the cart, and a purple-database orders store that reads order data."
+      },
+      "request-path-request-order": {
+        "answer": "yes",
+        "evidence": "Arrows on the white page run Edge to the load balancer, then to Checkout API, then to the orders store, tagged HTTPS, HTTPS and SQL, and the edge card is in the line because it receives this checkout."
+      },
+      "request-path-hop-allocation": {
+        "answer": "yes",
+        "evidence": "Bold figures sit under the icon cards, 20 ms beneath the globe, 20 ms beneath the nodes icon, 80 ms beneath the cart and 150 ms beneath the database, and the gray strip under them is captioned Checkout budget (99th percentile) · 300 ms."
+      },
+      "request-path-end-to-end-budget": {
+        "answer": "yes",
+        "evidence": "Checkout budget (99th percentile) · 300 ms names the whole strip, and the legend separately names Network transit · 30 ms for the blue cap at the strip's right end."
+      },
+      "request-path-timing-meaning": {
+        "answer": "n/a",
+        "evidence": "No measured timings: the clinical slide shows only the plan, 150 ms under the orders-store card as half of the 300 ms checkout budget, with no observed span beside those allocations."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The legend pairs a dark gray chip with Edge · 20 ms, a pale chip with Orders store · 150 ms, and a blue chip with Network transit · 30 ms, the same blue block that ends the strip."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Legend words match the bold card titles Edge, Load balancer, Checkout API and Orders store, while Amazon CloudFront, AWS Fargate and Aurora stay inside the brackets under those titles."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: names sit inside the four icon cards, the millisecond figures are centered under the cards, and the strip is keyed by a legend beneath it."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The legend writes Load balancer, Checkout API, Orders store and Network transit in full; HTTPS and SQL remain the arrow words and ms is the unit on each allocation, with no shortened name coined to fit a card."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Legend entries and the budget caption are near-black on the white page, and the smaller bracket lines such as Amazon CloudFront are the same dark ink on the pale gray cards."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Each card has a visible name under its icon: Edge under the globe, Load balancer under the nodes mark, Checkout API under the orange cart, and Orders store under the database mark."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Those four names are bold near-black on pale gray cards, and the HTTPS and SQL labels on the connectors are dark on the white gaps between the cards."
+      }
+    },
+    "consulting": {
+      "request-path-request-scope": {
+        "answer": "yes",
+        "evidence": "On the icon-free white slide the headline still names the checkout budget, and the four plain cards are that request: Edge receives checkout, the load balancer routes checkout, Checkout API prices the cart, and the orders store reads order data."
+      },
+      "request-path-request-order": {
+        "answer": "yes",
+        "evidence": "Without icons, the encounter order is the arrow sequence itself: Edge, HTTPS into the load balancer, HTTPS into Checkout API, SQL into the orders store."
+      },
+      "request-path-hop-allocation": {
+        "answer": "yes",
+        "evidence": "A row of heavy figures under the plain rectangles reads 20 ms, 20 ms, 80 ms and 150 ms, and the bar spanning those rectangles is labeled Checkout budget (99th percentile) · 300 ms."
+      },
+      "request-path-end-to-end-budget": {
+        "answer": "yes",
+        "evidence": "The 300 ms checkout-budget caption belongs to the full bar, while Network transit · 30 ms is a separate legend entry with its own blue swatch for the bar's end cap."
+      },
+      "request-path-timing-meaning": {
+        "answer": "n/a",
+        "evidence": "No measured timings: consulting shows a budget only, the 80 ms under Checkout API and the 30 ms blue transit allowance adding into the named 300 ms, with no trace measurement next to the plan."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Under the plain cards, each legend chip is named: Edge · 20 ms, Load balancer · 20 ms, Checkout API · 80 ms, Orders store · 150 ms, and a bright blue chip for Network transit · 30 ms."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The legend repeats the card headings rather than the bracket roles, so the second card stays Load balancer in both places and is not renamed Ingress."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: titles are centered inside four gray rectangles, the millisecond row hangs below them, and the bar's key is a legend, not a side column of labels."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The widest card title, Load balancer, is spelled out in the card and again in the legend; the slide does not squeeze it, and the only short tokens are HTTPS, SQL and the ms unit."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "On this white consulting page the legend and the line Checkout budget (99th percentile) · 300 ms are deep navy on white, and the bracketed Ingress line is the same dark type on the light gray card."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "The four icon-less rectangles are named in bold: Edge, Load balancer, Checkout API and Orders store, each with a role line under the name."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Those names are deep navy on light gray fills, and the SQL word on the last arrow is dark against the white space before the orders-store card."
+      }
+    },
+    "editorial": {
+      "request-path-request-scope": {
+        "answer": "yes",
+        "evidence": "The ivory headline is about the checkout budget, and the beige cards are that one request: Edge receives checkout, the load balancer routes it, Checkout API prices the cart, and the orders store reads order data."
+      },
+      "request-path-request-order": {
+        "answer": "yes",
+        "evidence": "On the cream page the arrows order the request from the Edge card through HTTPS to the load balancer, HTTPS to Checkout API, and SQL to the orders store."
+      },
+      "request-path-hop-allocation": {
+        "answer": "yes",
+        "evidence": "Under the beige cards the hop row prints 20 ms, 20 ms, 80 ms and 150 ms, and a warm gray strip the width of the chain is titled Checkout budget (99th percentile) · 300 ms."
+      },
+      "request-path-end-to-end-budget": {
+        "answer": "yes",
+        "evidence": "That 300 ms checkout budget is the name of the entire strip, and the rust end segment is named apart from the hops as Network transit · 30 ms."
+      },
+      "request-path-timing-meaning": {
+        "answer": "n/a",
+        "evidence": "No measured timings: the editorial sheet is a plan, with 150 ms under the orders store inside the 300 ms checkout budget and a rust transit allowance, and no measured span beside it."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The legend's brown chip is labeled Network transit · 30 ms and matches the rust block ending the bar, while the gray chips are labeled Edge, Load balancer, Checkout API and Orders store with their millisecond figures."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Checkout API is the beige card's title and the legend entry for the same hop; the wrapped bracket [Service: AWS Fargate] is an annotation under that shared name, not a second plain-language name."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: the editorial names are centered in the beige cards, the millisecond figures sit below the cards, and the strip uses a legend rather than labels along its side."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Card and legend text keep the full words Edge, Load balancer, Orders store and Network transit; SQL appears only as the arrow into the orders store, not as a label shortened to fit."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Warm near-black type is used for the legend and for the wrapped service lines on the beige cards, against the ivory page and the beige card fill."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "The four beige cards carry the names Edge, Load balancer, Checkout API and Orders store, with role lines Receives checkout, Routes checkout, Prices the cart and Reads order data."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Those names and role lines are dark on the beige cards, and the two HTTPS labels are dark on the ivory gaps between the cards."
+      }
+    },
+    "midnight": {
+      "request-path-request-scope": {
+        "answer": "yes",
+        "evidence": "The white headline on the navy page names the checkout budget, and the dark panels are that checkout's hops: Edge receives it, the load balancer routes it, Checkout API prices the cart, and the orders store reads order data."
+      },
+      "request-path-request-order": {
+        "answer": "yes",
+        "evidence": "Light arrows on the navy field run from the globe card to the nodes card, then to the orange-cart card, then to the database card, labeled HTTPS, HTTPS and SQL."
+      },
+      "request-path-hop-allocation": {
+        "answer": "yes",
+        "evidence": "White numerals under the dark panels read 20 ms, 20 ms, 80 ms and 150 ms, and the bar beneath them carries Checkout budget (99th percentile) · 300 ms out to a light-blue cap."
+      },
+      "request-path-end-to-end-budget": {
+        "answer": "yes",
+        "evidence": "The named 300 ms checkout budget is the whole bar on the navy slide, and a bright blue legend square separately names Network transit · 30 ms for the cap at the right."
+      },
+      "request-path-timing-meaning": {
+        "answer": "n/a",
+        "evidence": "No measured timings: midnight shows budget figures only, white 150 ms under the orders store against the 300 ms checkout budget, with no second measured series."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Pale legend type on navy names the chips, including Orders store · 150 ms beside a gray chip and Network transit · 30 ms beside the saturated blue chip that matches the bar's blue end."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The white card titles and the pale legend use the same words, Edge, Load balancer, Checkout API and Orders store, while CloudFront, Fargate and Aurora remain in the brackets."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: on the navy slide the names are inside the four dark panels, the white millisecond row is under the panels, and the bar is explained by a legend below."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The dark panels still spell Load balancer and Checkout API in full, the arrows say HTTPS and SQL, and ms marks the white allocation figures, with no extra abbreviation invented to fit the panel."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The legend is pale on the navy page, and the budget caption Checkout budget (99th percentile) · 300 ms is near-white on that same navy field."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Each navy panel has a white name under its icon: Edge under the globe, Load balancer under the nodes icon, Checkout API under the orange cart, Orders store under the database icon."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Those white names sit on the dark blue-gray panels, and the HTTPS and SQL words are light against the navy around the arrows."
+      }
+    },
+    "neutral": {
+      "request-path-request-scope": {
+        "answer": "yes",
+        "evidence": "The black headline on white is the checkout budget, and the icon cards belong to that checkout: Edge receives checkout, the load balancer routes checkout, Checkout API prices the cart, and the orders store reads order data."
+      },
+      "request-path-request-order": {
+        "answer": "yes",
+        "evidence": "The neutral chain reads left to right from the globe card, across HTTPS to the load balancer, across HTTPS to the cart card, and across SQL to the database card."
+      },
+      "request-path-hop-allocation": {
+        "answer": "yes",
+        "evidence": "Black figures under the cards give the hop row, including 80 ms directly under the orange-cart Checkout API and 150 ms under the database card, with Checkout budget (99th percentile) · 300 ms on the strip that spans the chain."
+      },
+      "request-path-end-to-end-budget": {
+        "answer": "yes",
+        "evidence": "One caption, Checkout budget (99th percentile) · 300 ms, covers the full strip, and Network transit · 30 ms is named on its own next to the blue swatch for the strip's end."
+      },
+      "request-path-timing-meaning": {
+        "answer": "n/a",
+        "evidence": "No measured timings: the neutral slide's numbers are allocations only, from the 20 ms under Edge to the blue 30 ms transit share of the 300 ms checkout budget."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The legend under the icon cards names every chip, so the long pale segment is Orders store · 150 ms and the blue end block is Network transit · 30 ms."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The orders-store card is titled Orders store and the legend says Orders store · 150 ms; the bracket [Database: Aurora] does not replace that plain name."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: the neutral names are in the icon cards, including Checkout API split above a wrapped [Service: AWS Fargate] line, and the strip's labels form a legend underneath."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Labels stay fully written, including Network transit and Load balancer; API appears only inside the already-used name Checkout API, and ms is the unit printed with each allocation."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Legend text and the wrapped [Service: AWS Fargate] lines are near-black, the legend on the white page and the service lines on the pale card behind the orange cart."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Visible names sit under the four icons: Edge, Load balancer, Checkout API and Orders store, with Receives checkout, Routes checkout, Prices the cart and Reads order data beneath them."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "The four names are near-black on pale gray cards, and the SQL label between Checkout API and the orders store is dark on white."
+      }
+    },
+    "technical": {
+      "request-path-request-scope": {
+        "answer": "yes",
+        "evidence": "On the cool pale page the headline is the checkout budget, and the bluish cards are one checkout: Edge receives it, the load balancer routes it, Checkout API prices the cart, and the orders store reads order data."
+      },
+      "request-path-request-order": {
+        "answer": "yes",
+        "evidence": "The technical path is the arrow line across the tinted page: the Edge card, HTTPS to the load balancer, HTTPS to Checkout API, and SQL to the orders store."
+      },
+      "request-path-hop-allocation": {
+        "answer": "yes",
+        "evidence": "Under the cool gray-blue cards the allocations read 20 ms, 20 ms, 80 ms and 150 ms, and the strip across them is labeled Checkout budget (99th percentile) · 300 ms."
+      },
+      "request-path-end-to-end-budget": {
+        "answer": "yes",
+        "evidence": "The 300 ms checkout budget names the entire strip, and the deep-blue end segment is separately labeled Network transit · 30 ms in the legend."
+      },
+      "request-path-timing-meaning": {
+        "answer": "n/a",
+        "evidence": "No measured timings: the technical slide prints a plan, with CloudFront's Edge card at 20 ms and the orders store at 150 ms inside the 300 ms checkout budget, and no measured trace beside that plan."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Legend chips on the cool page are named Edge · 20 ms, Load balancer · 20 ms, Checkout API · 80 ms, Orders store · 150 ms, and a deep blue chip Network transit · 30 ms for the bar's end cap."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The Edge card's bold name is Edge and the legend says Edge · 20 ms, even though the bracket under the icon wraps as [Edge: Amazon CloudFront] with CloudFront on its own line."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: names are inside the tinted cards, the 150 ms figure is centered under the orders-store card, and the strip is identified by the legend below rather than by side labels."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Even where the Edge bracket breaks CloudFront onto a second line, the labels stay Edge, Load balancer, Checkout API, Orders store and Network transit, with no new short form made so the text would fit."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Navy legend type sits on the pale cool page, and the wrapped CloudFront and Fargate lines are the same navy on the bluish card fill."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "The four tinted cards are named Edge, Load balancer, Checkout API and Orders store under a purple globe, a purple nodes icon, an orange cart and a purple database icon."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Those names are navy on the cool pale-blue cards, and the HTTPS labels in the gaps are navy on the pale page."
+      }
+    }
+  }
+}

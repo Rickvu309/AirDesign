@@ -1,0 +1,7 @@
+{
+  "id": "G4-CARD-AZURE-REDIS-POSTGRES",
+  "title": "Azure Architecture Center, Cache-aside caching with Azure Managed Redis and PostgreSQL",
+  "url": "https://learn.microsoft.com/en-us/azure/architecture/databases/architecture/cache-aside-azure-managed-redis-postgresql",
+  "tier": 2,
+  "read": "summary"
+}

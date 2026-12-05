@@ -1,0 +1,7 @@
+{
+  "id": "G4-CARD-AZURE-CACHE-ASIDE",
+  "title": "Azure Architecture Center, Cache-Aside pattern",
+  "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside",
+  "tier": 1,
+  "read": "full"
+}

@@ -1,0 +1,441 @@
+{
+  "block": "cache-pattern",
+  "variant": "read-through",
+  "definition": "sha256:6544bce48616dc200aa3b15b4a476268288256311e43c46ae4c745e44f8afc02",
+  "checklist": "sha256:1452dae052856d4edbca11d5f230cbfd952de62857c08ab9399d2473614d6136",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-05",
+  "images": {
+    "clinical": "sha256:6a5112ddae8346102eb182f4ec5009df8b8efba770eb3a16f82e2fb6ca7b58cb",
+    "consulting": "sha256:3881ab318c275583666f4c7b7a94d34a4b0af97ca9bd55af1a1a6025cf5b1d3e",
+    "editorial": "sha256:effb438e7a429be512e5102564fee4824b07a6bc99714c40ab5baf9037a2b386",
+    "midnight": "sha256:e47f09c423321d5bc0ccacc19a765b25c4cb965db33400b8975399deb8c990f6",
+    "neutral": "sha256:b0f1e07bcf6b832e697b3fda5d807516d3cfa124ab3ef42799f0738cc3d549a5",
+    "technical": "sha256:523270c2f035ff0c5d9c1f01950122f9cec077025058b9b1e987003ae1409421"
+  },
+  "answers": {
+    "clinical": {
+      "cache-pattern-policy": {
+        "answer": "yes",
+        "evidence": "Title Redis fetches missing product rows with subtitle Read-through; icon cards Catalogue [App], Redis [Cache], Product store [Store] in a row."
+      },
+      "cache-pattern-read-branches": {
+        "answer": "yes",
+        "evidence": "Solid Hit: returns cached product Redis to Catalogue; on a miss dashed Miss: requests product row goes Redis to Product store, then Fill: caches product row back into Redis and Fill: returns product row to Catalogue."
+      },
+      "cache-pattern-cache-aside-owner": {
+        "answer": "n/a",
+        "evidence": "Policy is read-through, not cache-aside: the subtitle says Read-through and the Catalogue has no direct route to Product store."
+      },
+      "cache-pattern-read-through-owner": {
+        "answer": "yes",
+        "evidence": "Redis requests the row from Product store, receives it with Fill: caches product row, then Fill: returns product row to Catalogue, so retention happens as it serves the read."
+      },
+      "cache-pattern-write-behind-order": {
+        "answer": "n/a",
+        "evidence": "Policy is read-through, not write-behind: only read routes are drawn, no write or later persist arrow."
+      },
+      "cache-pattern-route-key": {
+        "answer": "yes",
+        "evidence": "Key below the cards: solid arrow Cache hit and dashed arrow On a cache miss cover both strokes drawn; icons are inside named cards."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Labels sit above their own lines, such as Miss: requests product row above the top dashed arrow between Redis and Product store."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Labels product row and cached product match Keeps product data and Holds product data, and Fill is used for both fill arrows."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars: three cards joined by four horizontal arrows."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only full phrases and named services App Service, Azure Redis, PostgreSQL; no new abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark slate label text on a white slide, high contrast."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Bold Catalogue, Redis and Product store under icons."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on pale grey-blue card fill, far above 4.5:1."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack: key is a pair of stroke samples beneath the cards."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Key line at lower left sits unframed on white."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Solid and dashed shapes separate Cache hit from On a cache miss and the lines carry Hit and Miss text."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Slate key text and arrows on white are clearly legible."
+      }
+    },
+    "consulting": {
+      "cache-pattern-policy": {
+        "answer": "yes",
+        "evidence": "Icon-free grey cards Catalogue, Redis, Product store with role tags App, Cache, Store; subtitle Read-through under Redis fetches missing product rows."
+      },
+      "cache-pattern-read-branches": {
+        "answer": "yes",
+        "evidence": "Solid grey Hit arrow Redis to Catalogue; dashed Miss: requests product row from Redis to Product store, with dashed Fill: caches product row into Redis and Fill: returns product row to Catalogue."
+      },
+      "cache-pattern-cache-aside-owner": {
+        "answer": "n/a",
+        "evidence": "Policy is Read-through, not cache-aside: Redis, not Catalogue, makes the fetch to Product store."
+      },
+      "cache-pattern-read-through-owner": {
+        "answer": "yes",
+        "evidence": "The miss arrow starts at Redis, Product store answers it, and Redis caches the row before returning it to Catalogue."
+      },
+      "cache-pattern-write-behind-order": {
+        "answer": "n/a",
+        "evidence": "Policy is Read-through: the slide has only read-side arrows, no application write or later persist route."
+      },
+      "cache-pattern-route-key": {
+        "answer": "yes",
+        "evidence": "Key beneath the flow shows a solid arrow as Cache hit and dashed arrow as On a cache miss, covering both strokes."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Two Fill labels are placed on separate arrows (left pair and right pair) so Fill: caches product row visibly belongs to the Product store to Redis arrow."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Terms product row and cached product line up with Holds product data and Keeps product data."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: three flat grey cards joined by four horizontal arrows, no bar marks at all."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No shortened terms; services named in full as App Service, Azure Redis and PostgreSQL."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black text on white slide."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Each card has a bold name: Catalogue, Redis, Product store."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on light grey cards (about F0F0F0), high contrast."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stacked segments; the key is two stroke samples below grey cards."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Key stays unboxed on the white background at lower left."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Solid versus dashed line shapes tell the entries apart in monochrome grey."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Dark key text on white; mid-grey strokes visible."
+      }
+    },
+    "editorial": {
+      "cache-pattern-policy": {
+        "answer": "yes",
+        "evidence": "Cream slide, beige cards without icons for Catalogue, Redis, Product store, subtitle Read-through under the title about Redis fetching missing rows."
+      },
+      "cache-pattern-read-branches": {
+        "answer": "yes",
+        "evidence": "On the cream slide the brown solid Hit line runs from the Redis card left to Catalogue, while the dashed brown Miss line runs right from Redis to Product store and two dashed Fill lines come back, caches into Redis then returns to Catalogue."
+      },
+      "cache-pattern-cache-aside-owner": {
+        "answer": "n/a",
+        "evidence": "Policy is Read-through, not cache-aside: Catalogue only talks to Redis and never to Product store."
+      },
+      "cache-pattern-read-through-owner": {
+        "answer": "yes",
+        "evidence": "Redis is the sender of the Miss request and the receiver of the Fill from Product store before returning the row to Catalogue."
+      },
+      "cache-pattern-write-behind-order": {
+        "answer": "n/a",
+        "evidence": "Policy is Read-through: only read arrows are drawn, nothing about writes persisting later."
+      },
+      "cache-pattern-route-key": {
+        "answer": "yes",
+        "evidence": "Key under the beige cards maps solid brown arrow to Cache hit and dashed brown arrow to On a cache miss, with no extra marks."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Four labels sit above their own arrows, with Miss: requests product row clearly on the Redis to Product store top arrow."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Labels use product row and cached product, consistent with Keeps product data and Holds product data."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bar chart; three beige boxes in a row with arrows."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Full words only, apart from named services App Service, Azure Redis and PostgreSQL."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark brown-black labels on cream page."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Bold names Catalogue, Redis and Product store head the beige cards."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on beige card fill, comfortably above 4.5:1."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack: just a line-style key under three cards."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Key sits on cream with no border."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Solid versus dashed stroke distinguishes entries, backed by the Hit and Miss words on lines."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Dark key text on cream page, brown arrow samples visible."
+      }
+    },
+    "midnight": {
+      "cache-pattern-policy": {
+        "answer": "yes",
+        "evidence": "Dark navy slide with dark blue cards and icons for Catalogue, Redis, Product store; white subtitle Read-through."
+      },
+      "cache-pattern-read-branches": {
+        "answer": "yes",
+        "evidence": "Solid light arrow Hit from Redis to Catalogue; dashed Miss: requests product row to Product store, Fill: caches product row back into Redis and Fill: returns product row to Catalogue."
+      },
+      "cache-pattern-cache-aside-owner": {
+        "answer": "n/a",
+        "evidence": "Policy is Read-through, not cache-aside: the dashed miss route starts at Redis rather than at Catalogue."
+      },
+      "cache-pattern-read-through-owner": {
+        "answer": "yes",
+        "evidence": "Redis sends the Miss request, gets the row with Fill: caches product row, then returns it to Catalogue."
+      },
+      "cache-pattern-write-behind-order": {
+        "answer": "n/a",
+        "evidence": "No write-behind policy: the dark slide's subtitle is Read-through and all four arrows are read routes, with no write or later persist arrow."
+      },
+      "cache-pattern-route-key": {
+        "answer": "yes",
+        "evidence": "Key line under the cards: solid arrow Cache hit and dashed arrow On a cache miss, matching all strokes."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each label sits on its own arrow, with the two Fill labels on separate left and right dashed return arrows."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Phrases cached product and product row echo Keeps product data and Holds product data."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: three navy cards with icons and four light arrows on a dark page."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No invented short forms; only spelled-out phrases plus product names on the cards."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White text on near-black navy, very high contrast."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Bold white names Catalogue, Redis, Product store under their icons."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "White text on dark navy cards, easily above 4.5:1."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack: key has two line samples on the navy slide."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Key text floats on navy with no box."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Solid versus dashed shapes separate the entries, supported by Hit and Miss text on the arrows."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Cache hit and On a cache miss are white text on the navy page with pale slate arrow samples beside them, about 15:1."
+      }
+    },
+    "neutral": {
+      "cache-pattern-policy": {
+        "answer": "yes",
+        "evidence": "White slide with light grey icon cards for Catalogue, Redis, Product store, and the Read-through line under the title."
+      },
+      "cache-pattern-read-branches": {
+        "answer": "yes",
+        "evidence": "White slide with grey strokes: one solid Hit arrow points left out of Redis into Catalogue, the top dashed arrow Miss: requests product row points right to Product store, and the two lower dashed Fill arrows point left into Redis and into Catalogue."
+      },
+      "cache-pattern-cache-aside-owner": {
+        "answer": "n/a",
+        "evidence": "No cache-aside policy: the subtitle is Read-through and Catalogue has only arrows to and from Redis."
+      },
+      "cache-pattern-read-through-owner": {
+        "answer": "yes",
+        "evidence": "The miss request originates in Redis, Product store feeds the Fill back into Redis, and then Redis returns the row to Catalogue."
+      },
+      "cache-pattern-write-behind-order": {
+        "answer": "n/a",
+        "evidence": "Policy is Read-through: all four arrows are read routes, no write route is shown."
+      },
+      "cache-pattern-route-key": {
+        "answer": "yes",
+        "evidence": "Key below shows solid grey arrow as Cache hit and dashed grey arrow as On a cache miss."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Labels are placed above or below their own arrow, like Fill: returns product row on the lower left dashed arrow into Catalogue."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Terms product row and cached product match the Keeps product data and Holds product data card text."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: this white slide has three light grey icon cards and four grey arrows."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only full phrases and named services; nothing abbreviated."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Charcoal text of Hit: returns cached product and Fill: returns product row stays sharp over the white background, about 11:1."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Bold Catalogue, Redis and Product store are visible in each card."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Charcoal text on very light grey-lilac card fill, above 4.5:1."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stacked segments; only two line samples in the key."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The key is free of any enclosing frame on the white page."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Line shape, solid versus dashed, identifies each key entry."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "The key words Cache hit and On a cache miss are charcoal on white, about 11:1, and the grey stroke samples are visible."
+      }
+    },
+    "technical": {
+      "cache-pattern-policy": {
+        "answer": "yes",
+        "evidence": "Off-white slide with blue-grey cards and icons; Redis card wraps its tag over three lines; subtitle Read-through names the one policy."
+      },
+      "cache-pattern-read-branches": {
+        "answer": "yes",
+        "evidence": "Solid slate Hit arrow Redis to Catalogue; dashed Miss: requests product row to Product store with Fill: caches product row into Redis and Fill: returns product row to Catalogue."
+      },
+      "cache-pattern-cache-aside-owner": {
+        "answer": "n/a",
+        "evidence": "No cache-aside policy: the subtitle on the blue-grey slide is Read-through and Catalogue draws no arrow to Product store, only to Redis."
+      },
+      "cache-pattern-read-through-owner": {
+        "answer": "yes",
+        "evidence": "Redis makes the fetch to Product store, caches the row it receives, and only then returns the row to Catalogue."
+      },
+      "cache-pattern-write-behind-order": {
+        "answer": "n/a",
+        "evidence": "No write-behind policy: the subtitle is Read-through and the off-white slide draws no application write or deferred persist route."
+      },
+      "cache-pattern-route-key": {
+        "answer": "yes",
+        "evidence": "Key under the row defines solid slate arrow as Cache hit and dashed slate arrow as On a cache miss."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Every label hovers over its own arrow, e.g. Hit: returns cached product above the single solid arrow."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Labels reuse product row and cached product, in line with Holds product data and Keeps product data."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: three pale blue cards joined by arrows."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No coined short names; full phrases and the product names already in the cards."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Navy-black words such as Miss: requests product row on the off-white slide read easily, roughly 15:1."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Bold Catalogue, Redis and Product store sit in the cards below icons."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy text on pale blue-grey card fill, well above 4.5:1."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack: the key has two stroke samples beneath the cards."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Key sits unframed on off-white."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Solid versus dashed stroke shape separates the entries."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy key text on off-white with crisp slate arrow samples."
+      }
+    }
+  }
+}
