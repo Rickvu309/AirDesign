@@ -3,12 +3,13 @@ import { useEffect } from "react"
 import { editorOwnsKey } from "@/editor/editor-key-ownership"
 import { typing } from "./use-canvas-keys"
 import type { EditorClient } from "./use-deck"
+import { composing } from "@/lib/composing"
 
 export function useGridHistoryKeys(grid: boolean, client: EditorClient) {
   useEffect(() => {
     if (!grid) return
     function down(event: KeyboardEvent) {
-      if (event.isComposing || typing(event.target)) return
+      if (composing(event) || typing(event.target)) return
       if (document.querySelector("[data-grid-edit]") !== null) return
       const gesture = gestureFor(event, "editor")
       if (gesture !== "undo" && gesture !== "redo") return

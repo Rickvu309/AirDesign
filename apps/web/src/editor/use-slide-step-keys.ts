@@ -3,6 +3,7 @@ import { gestureFor } from "@/lib/gestures"
 import { useEffect, useRef } from "react"
 import { editorOwnsKey } from "@/editor/editor-key-ownership"
 import { typing } from "./use-canvas-keys"
+import { composing } from "@/lib/composing"
 
 export function useSlideStepKeys(args: {
   readonly slides: readonly doom.NodeId[]
@@ -17,7 +18,7 @@ export function useSlideStepKeys(args: {
   useEffect(() => {
     function down(event: KeyboardEvent) {
       const { slides, current, paused, onCurrent } = latest.current
-      if (paused || event.isComposing || typing(event.target)) return
+      if (paused || composing(event) || typing(event.target)) return
       const gesture = gestureFor(event, "slides")
       if (gesture !== "slide-previous" && gesture !== "slide-next") return
       if (!editorOwnsKey(event)) return
