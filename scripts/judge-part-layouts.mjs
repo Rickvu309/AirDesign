@@ -12,16 +12,7 @@ const layouts = new Map([
   ["area", { ...byColumn, explicitHardCases: true, emptyTitle: "Missing interval" }],
   ["arrow", arrow],
   ["axis", { ...byColumn, ...equalColumns, explicitHardCases: true, sizes: ["Short", "Medium", "Long"] }],
-  [
-    "bar",
-    {
-      dimensions: [
-        [168, 16],
-        [252, 24],
-        [360, 32],
-      ],
-    },
-  ],
+  ["bar", { ...byColumn, explicitHardCases: true }],
   [
     "big-number",
     {
@@ -95,7 +86,8 @@ const layouts = new Map([
       ],
     },
   ],
-  ["list-item", captionSizes],
+  ["legend", { explicitHardCases: true, content: { padding: padding(16, 8, 0), align: "top-left" } }],
+  ["list-item", { ...captionSizes, ink: { left: 12 }, emptyTitle: "No text", emptyHeight: 64 }],
   ["logo", { emptyTitle: "No artwork", specimenScales: [0.7, 1, 1.25] }],
   [
     "marker-number",
