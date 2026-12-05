@@ -1,10 +1,10 @@
-const diameters = [56, 80, 104]
+const diameters = [48, 64, 76]
 const hole = 0.6
 const cases = [
   { emphasis: "default", to: 0.44, label: "**44%** Regional revenue" },
   { emphasis: "emphasised", to: 0.44, label: "**44%** Regional revenue" },
   { emphasis: "muted", to: 0.44, label: "**44%** Regional revenue" },
-  { hard: "Long text", turn: "half", to: 0.48, label: "**48%** Orders awaiting independent quality review" },
+  { hard: "Long text", to: 0.48, label: "**48%** Orders awaiting independent quality review" },
   { hard: "Empty text", to: 0.28, label: "" },
   { hard: "Number text", to: 1, label: "**100%**" },
 ]

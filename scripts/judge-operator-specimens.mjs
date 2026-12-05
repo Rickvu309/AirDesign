@@ -4,7 +4,7 @@ export function operatorSpecimens(kit) {
     { left: "Stores", sign: "×", right: "Visits per store" },
     { left: "Savings less costs", sign: "=", right: "Net benefit", emphasis: "emphasised" },
     { left: "Benefits", sign: "−", right: "Costs", emphasis: "muted" },
-    { left: "In-house support", sign: "vs", right: "Vendor-led overnight support", hard: "Long text" },
+    { left: "Support from our own team", sign: "vs", right: "Support from an outside vendor", hard: "Long text" },
     { left: "1,200", sign: "÷", right: "30", hard: "Empty text" },
     { left: "1,248.75", sign: "+", right: "325.25", hard: "Number text" },
   ]
@@ -24,7 +24,7 @@ export function operatorSpecimens(kit) {
         type: "frame",
         name: "Operator and operands",
         props: {
-          box: { x: 0, y: 0, w: 376, h: 104, rotation: 0, flipH: false, flipV: false },
+          box: { x: 0, y: 0, w: 480, h: 104, rotation: 0, flipH: false, flipV: false },
           sizing: { w: "fixed", h: "fixed" },
           layout: {
             mode: "grid",

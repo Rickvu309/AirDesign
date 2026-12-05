@@ -1,6 +1,6 @@
 const sizes = [
-  { width: 24, height: 16, labelWidth: 248 },
-  { width: 32, height: 20, labelWidth: 308 },
+  { width: 24, height: 16, labelWidth: 368 },
+  { width: 32, height: 20, labelWidth: 368 },
   { width: 52, height: 32, labelWidth: 368 },
 ]
 

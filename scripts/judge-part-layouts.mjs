@@ -181,7 +181,7 @@ const layouts = new Map([
   ],
   ["segment", { ...byColumn, ...equalColumns, explicitHardCases: true, emptyTitle: "Unlabelled" }],
   ["set", byColumn],
-  ["slice", { ...byColumn, ...equalColumns, explicitHardCases: true }],
+  ["slice", { ...byColumn, ...equalColumns, explicitHardCases: true, rowExtras: { "Long text": 40 } }],
   [
     "source-line",
     {
@@ -222,7 +222,7 @@ const layouts = new Map([
   ["step-line", { ...equalColumns, ...byColumn, explicitHardCases: true, emptyTitle: "No labels" }],
   ["tag", equalColumns],
   ["tick-box", { ...equalColumns, ...byColumn, explicitHardCases: true, content: { align: "center-left" } }],
-  ["target-mark", { ...byColumn, ...equalColumns, explicitHardCases: true, emptyTitle: "No label" }],
+  ["target-mark", { ...byColumn, ...equalColumns, explicitHardCases: true, emptyTitle: "No label", emptyHeight: 64 }],
   [
     "threshold-label",
     {

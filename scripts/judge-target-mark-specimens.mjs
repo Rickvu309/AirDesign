@@ -32,19 +32,23 @@ export async function targetMarkSpecimens(kit, { repo }) {
       empty: hard === "Empty text",
       node: columnFrame(name, { box: originBox(width, height), sizing: { w: "fixed", h: "fixed" } }, children),
     })
-    const benchmark = (named) => {
+    const onBar = (name, shown, at, line, hard, caption) => {
       const props = { orientation: "vertical" }
-      const x = left + span * 0.61
+      const barLeft = center - shown / 2
+      const x = barLeft + shown * at
       const markHeight = bar * 1.25
+      const labelW = caption === "Benchmark" ? 120 : 300
+      const labelX = Math.min(Math.max(16, x - labelW / 2), width - 16 - labelW)
+      const labelY = caption === "Benchmark" ? 27 : 8
       return sample(
-        "Benchmark on an actual bar",
+        name,
         props,
         [
-          kit.part("bar", { orientation: "horizontal", emphasis: "muted" }, place(left, baseline - bar / 2, span, bar)),
-          kit.part("target-mark", props, place(x - weight / 2, baseline - markHeight / 2, weight, markHeight)),
-          ...(named ? [label("Benchmark", x - 60, 27, 120)] : []),
+          ...(caption ? [label(caption, labelX, labelY, labelW)] : []),
+          kit.part("bar", { orientation: "horizontal", emphasis: "muted" }, place(barLeft, line - bar / 2, shown, bar)),
+          kit.part("target-mark", props, place(x - weight / 2, line - markHeight / 2, weight, markHeight)),
         ],
-        named ? undefined : "Empty text",
+        hard,
       )
     }
     const censorTick = (emphasis) => {
@@ -74,30 +78,21 @@ export async function targetMarkSpecimens(kit, { repo }) {
         ),
       ])
     }
-    const horizontal = { orientation: "horizontal" }
-    const radial = { orientation: "radial", at: 0.67, hole }
-    const arc = place(center - dial / 2, 35, dial, dial / 2)
+    const at = 0.67
+    const radial = { orientation: "radial", at, hole }
+    const arcTop = 40
+    const arc = place(center - dial / 2, arcTop, dial, dial / 2)
+    const angle = (0.75 + at * 0.5) * Math.PI * 2
+    const radius = dial / 2
+    const tickX = center + radius * Math.sin(angle)
+    const tickY = arcTop + radius - radius * Math.cos(angle)
+    const gaugeLabelW = 72
     return [
-      benchmark(true),
+      onBar("Benchmark on an actual bar", span, 0.61, baseline, undefined, "Benchmark"),
       censorTick("emphasised"),
       censorTick("muted"),
-      sample(
-        "Minimum across three columns",
-        horizontal,
-        [
-          label("Minimum service level across all regions", 0, 18, width),
-          ...[45, 29, 55].map((depth, index) =>
-            kit.part(
-              "bar",
-              { name: `Region ${index + 1}`, emphasis: "muted" },
-              place(left + ((index + 0.5) * span) / 3 - bar / 2, 115 - depth, bar, depth),
-            ),
-          ),
-          kit.part("target-mark", horizontal, place(left, 84, span, weight)),
-        ],
-        "Long text",
-      ),
-      benchmark(false),
+      onBar("Benchmark with a long name", span, 0.61, 108, "Long text", "Minimum service level across all regions"),
+      onBar("Unlabeled target on a bar", Math.round(span * 0.46), 0.72, height / 2, "Empty text"),
       sample(
         "Target on a dial",
         radial,
@@ -105,7 +100,7 @@ export async function targetMarkSpecimens(kit, { repo }) {
           kit.part("track", { shape: "dial", hole }, arc),
           kit.part("slice", { name: "Actual", turn: "half", to: 0.54, hole, emphasis: "emphasised" }, arc),
           kit.part("target-mark", radial, arc),
-          label("67%", center - 44, 2, 88),
+          label("67%", tickX - gaugeLabelW / 2, Math.max(4, tickY - 40), gaugeLabelW),
         ],
         "Number text",
       ),
