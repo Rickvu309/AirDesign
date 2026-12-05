@@ -79,7 +79,7 @@ function usageCommand(action: string): Command | null {
   if (action === "ReserveSearch" || action === "ReserveSearchRefused") return reserve(halfTokens, 1, true, false)
   if (action === "ReserveUs" || action === "ReserveUsRefused") return reserve(halfTokens, 0, false, true)
   if (action === "SettleHalf" || action === "SettleAgain") return settle("a", halfTokens, 0, false, false)
-  if (action === "SettleAll") return settle("a", allTokens, 0, false, false)
+  if (action === "SettleAll" || action === "SettleOver") return settle("a", allTokens, 0, false, false)
   if (action === "SettleOther") return settle("b", halfTokens, 0, false, false)
   if (action === "SettleSearch") return settle("a", halfTokens, 1, true, false)
   if (action === "SettleUs") return settle("a", halfTokens, 0, false, true)

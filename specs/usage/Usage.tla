@@ -22,11 +22,13 @@ HoldTracksTurn ==
   \/ (turn = "none" /\ hold = 0)
   \/ (turn = "a" /\ hold \in {Half, Whole, SearchHold, UsHold})
 
-WithinAllowance ==
-  /\ spent <= Allowance
-  /\ spent + hold <= Allowance
+WithinAllowance == spent + hold <= Allowance
+
+NeverPastAllowance == spent <= Allowance
 
 Charge(cost) == IF cost < hold THEN cost ELSE hold
+
+Settled(cost) == IF cost < Allowance - spent THEN cost ELSE Allowance - spent
 
 Init ==
   /\ spent = 0
@@ -94,6 +96,15 @@ SettleAll ==
   /\ turn = "a"
   /\ spent = 0
   /\ spent' = Whole
+  /\ hold' = 0
+  /\ turn' = "none"
+  /\ UNCHANGED <<week, outside>>
+
+SettleOver ==
+  /\ turn = "a"
+  /\ spent > 0
+  /\ Whole > hold
+  /\ spent' = spent + Settled(Whole)
   /\ hold' = 0
   /\ turn' = "none"
   /\ UNCHANGED <<week, outside>>
@@ -181,6 +192,7 @@ Next ==
   \/ ReserveUsRefused
   \/ SettleHalf
   \/ SettleAll
+  \/ SettleOver
   \/ SettleAgain
   \/ SettleOther
   \/ SettleSearch
