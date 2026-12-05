@@ -2,7 +2,6 @@ import { textFromMarkdown } from "@airdesign/doom"
 import { counts } from "../block-props.js"
 import { drawBlock, type Child, type LayoutFrame, type Place, type TemplateNode } from "../block-tree.js"
 import { joinLastWords } from "../last-words.js"
-import { iconLayer } from "../parts/icon-layer.js"
 import type { Kit } from "../parts/define-part.js"
 import { posterRouter, type Rect } from "./poster-routes.js"
 import type { Channel, ZoneLink } from "./zone-links.js"
@@ -144,8 +143,21 @@ function layOut(members: readonly Member[], parts: readonly ZonePart[], width: n
 type Boxed = { readonly at: Rect; readonly inside: readonly string[] }
 
 function mark(name: string, label: string, rect: Rect) {
-  const icon = iconLayer(name, label, { side: "{size.24}", weight: "{stroke.icon}", color: "text2" })
-  return drawBlock({ ...icon, props: { ...icon.props, ...place(rect) } })
+  const packed = label.includes("/") && !label.startsWith("lucide/")
+  return drawBlock({
+    type: "shape",
+    name,
+    props: {
+      ...place(rect),
+      geometry: { kind: "icon", name: label.includes("/") ? label : `lucide/${label}` },
+      ...(packed
+        ? {}
+        : {
+            strokes: [{ kind: "solid", color: { var: "text2" } }],
+            stroke: { weight: "{stroke.icon}", align: "center", dash: "solid" },
+          }),
+    },
+  })
 }
 
 function compose(layout: Layout, kit: Kit, keyFor: KeyFor, { inset, heading, iconSide, clearance, labelInset }: Sizes) {
@@ -203,7 +215,7 @@ function compose(layout: Layout, kit: Kit, keyFor: KeyFor, { inset, heading, ico
           ...place(at),
           layout: none,
           strokes: [{ kind: "solid", color: { var: "text2" } }],
-          stroke: { weight: "{stroke.zonePoster}", dash: "dash", align: "inside" },
+          stroke: { weight: "{stroke.hairline}", dash: "dash", align: "inside" },
         },
         children: [
           ...(node.icon === ""

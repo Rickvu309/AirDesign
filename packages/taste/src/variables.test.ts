@@ -36,6 +36,7 @@ const namesByCategory: Readonly<Record<string, readonly string[]>> = {
     ...each("color.ramp.sequential", [1, 2, 3, 4, 5]),
     ...each("color.ramp.diverging", [1, 2, 3, 4, 5, "lower"]),
     "color.ramp.empty",
+    ...each("color.zonePoster", ["badge", "badgeText"]),
   ],
   fontFamily: each("font", ["heading", "body", "mono"]),
   fontSize: each("size", [16, 18, 20, 22, 24, 28, 32, 36, 40, 48, 56, 64, 72, 80, 88, 96, 108, 120, 132, 144]),
@@ -76,6 +77,7 @@ const namesByCategory: Readonly<Record<string, readonly string[]>> = {
     ...each("layout.slide", ["w", "h"]),
     "layout.margin.side",
     ...namesIn("layout.region"),
+    ...namesIn("layout.zonePoster"),
     ...each("layout.grid", ["columns", "gutter"]),
     ...each("layout.placement", [
       "smallestFreeWidthShare",

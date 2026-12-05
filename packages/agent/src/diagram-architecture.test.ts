@@ -182,7 +182,7 @@ describe("the architecture block", () => {
 
   it("stops with a sentence the agent can act on", async () => {
     const said = async (system: Partial<System>) =>
-      refused(blockScript("architecture", { ...sample, ...system } as Record<string, unknown>))
+      refused(blockScript("architecture", { ...sample, ...system, size: "slide" }))
     expect(await said({ links: [...sample.links, link("Web shop", "Ledger")] })).toContain(
       "Web shop to Ledger must join neighbouring layers",
     )
@@ -353,7 +353,7 @@ describe("the architecture block with zones", () => {
 
   it("stops with a sentence the agent can act on", async () => {
     const said = async (zones: Zoned["zones"], elements: Zoned["elements"] = cloud.elements) =>
-      refused(blockScript("architecture", { ...cloud, elements, zones } as Record<string, unknown>))
+      refused(blockScript("architecture", { ...cloud, elements, zones, size: "slide" }))
     const [outer, vpc, ...subnets] = cloud.zones
     expect(await said([outer!, { ...vpc!, within: "Region" }, ...subnets])).toContain(
       "VPC sits within Region, which is no zone",

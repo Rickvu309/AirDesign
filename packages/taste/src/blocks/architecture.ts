@@ -28,13 +28,19 @@ type Counts = {
   readonly zones: readonly Zone[]
 }
 
-function fits({ elements, links, path, zones }: Counts, limits: typeof rules | typeof poster, layers: number) {
-  const rows = elements.map(({ layer }) => layer.trim())
+function fitsCounts({ elements, links, path, zones }: Counts, limits: typeof rules | typeof poster) {
   return (
     elements.length <= limits.elements &&
     links.length <= limits.links &&
     path.length <= limits.path &&
-    zones.length <= limits.zones &&
+    zones.length <= limits.zones
+  )
+}
+
+function fits(input: Counts, limits: typeof rules | typeof poster, layers: number) {
+  const rows = input.elements.map(({ layer }) => layer.trim())
+  return (
+    fitsCounts(input, limits) &&
     new Set(rows).size <= layers &&
     rows.every((layer) => rows.filter((name) => name === layer).length <= limits.across)
   )
@@ -148,8 +154,7 @@ export const architecture = defineBlock({
         kit,
       ).child
     }
-    if (!fits(input, rules, zones.length === 0 ? rules.layers : rules.zoned))
-      refuse("size", "use auto or poster for a larger system")
+    if (!fitsCounts(input, rules)) refuse("size", "use auto or poster for a larger system")
 
     if (zones.length > 0) {
       const { child } = zoneLayout(

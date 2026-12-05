@@ -43,7 +43,6 @@
   "layout.zonePoster.heading": "{size.36}",
   "layout.zonePoster.stepGutter": "{space.600}",
   "layout.zonePoster.stepGap": 11,
-  "stroke.zonePoster": 1,
   "layout.zonePoster.lineClearance": "{space.075}",
   "layout.zonePoster.port.near": 0.09,
   "layout.zonePoster.port.far": 0.18,
