@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react"
 import type { DoomDeck } from "@airdesign/live"
-import { whenIdle } from "./paint-frames"
+import { nextTask, whenIdle } from "./paint-frames"
 import { captureSlide } from "./slide-capture"
 import { reportSlideScreenshots, unresolvedAssets } from "./slide-screenshot-report"
 
@@ -31,10 +31,12 @@ export function useSlideScreenshots(
   useEffect(() => {
     let live = true
     let running = false
+    let lastRun = Number.NEGATIVE_INFINITY
     let timer: ReturnType<typeof setTimeout> | undefined
     const run = async () => {
-      if (running || (client.pending?.().length ?? 0) > 0 || !client.screenshotsWanted()) return
+      if (!live || running || (client.pending?.().length ?? 0) > 0 || !client.screenshotsWanted()) return
       running = true
+      lastRun = Date.now()
       const fold = client.server()
       let reached = false
       try {
@@ -70,7 +72,9 @@ export function useSlideScreenshots(
         return
       }
       clearTimeout(timer)
-      timer = setTimeout(() => void run(), asked ? quietFor : 0)
+      const wait = asked ? Math.max(0, lastRun + quietFor - Date.now()) : 0
+      if (wait === 0 && document.visibilityState === "hidden") void nextTask().then(run)
+      else timer = setTimeout(() => void run(), wait)
       asked = true
     }
     wake.current = later

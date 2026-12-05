@@ -106,3 +106,16 @@ it("reports at once when an agent asks, again a quiet moment after each change w
   await pass(quietFor * 10)
   expect(world.reported).toBe(2)
 })
+
+it("reports a change at once when the last report is a quiet moment old, as when an agent edits and asks again", async () => {
+  const held = fakeClient()
+  await mount(held.client)
+  held.state.wanted = true
+  held.notify()
+  await pass(0)
+  expect(world.reported).toBe(1)
+  await pass(quietFor * 3)
+  held.notify()
+  await pass(0)
+  expect(world.reported).toBe(2)
+})
