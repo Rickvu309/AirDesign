@@ -26,6 +26,10 @@
 \* A stack is a number in base 8 whose last digit is the top step's slot: 1 and 2 for the person's steps, 3 to 5
 \* for the step each turn pushed. A slot holds 10000 times the step's edit, 1000 times the properties it wrote,
 \* 100 times the T, 10 times the C and the N it replaced.
+\* Out of scope: `turn` first drops steps older than `limits.undoDays`, and a tab whose role cannot edit keeps no
+\* steps. Every step here is recent and the person can edit.
+\* Out of scope: an undo that writes the deck's theme or size, or a layer's `bound`, also rebinds variable values
+\* (`reboundAfter` in packages/doom/src/bound.ts). No step here writes those.
 EXTENDS Integers
 
 VARIABLES xT, xC, xN, xP, wT, wC, wN, vT, vC, vN, vwT, vwC, vwN, seen, online, wentOff, n, us, rs, s1, s2, s3, s4, s5, turned,

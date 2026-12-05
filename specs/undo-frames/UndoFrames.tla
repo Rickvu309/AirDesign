@@ -21,6 +21,8 @@
 \* back even into the deleted frame itself (`write` in packages/doom/src/apply-edit.ts). With nothing left it takes
 \* the step off and answers nothing. A turn that lands takes the step off and pushes on the other stack the step
 \* that puts back what it wrote.
+\* Out of scope: `turn` first drops steps older than `limits.undoDays`, and a tab whose role cannot edit keeps no
+\* steps. Every step here is recent and the person can edit.
 EXTENDS Integers
 
 VARIABLES pK, pH, pX, wK, wH, wX, gone, n, us, rs, s1, s2, s3, s4, s5, turned, others, made, turns, acted, presses, told

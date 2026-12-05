@@ -4,20 +4,20 @@
     {
       "file": "packages/doom/src/standing-layers.ts",
       "names": ["boxLeftInPlace", "onStandingLayers", "turnsLeftInPlace"],
-      "digest": "ff582b325a74",
-      "blob": "35f67662cf68bd0f1425291d07c61ca428ff4347"
+      "digest": "e7515b8c8835",
+      "blob": "c2373578639f63fa5d31cb6bc3a124460c2a0590"
     },
     {
       "file": "packages/doom/src/undo.ts",
       "names": ["undo"],
-      "digest": "e7d7faab5883",
-      "blob": "6d54956dd0563df624814e71eda6c2d54dc2ad96"
+      "digest": "ac7e84afdc05",
+      "blob": "c3a878b7f65d86b3ec9e1618611e57973b0ffbab"
     },
     {
       "file": "packages/doom/src/invert-run.ts",
       "names": ["invertRun"],
       "digest": "b03bf25a9139",
-      "blob": "c2bdaaf81614113cce32bf63ec472180e0676cb8"
+      "blob": "035f4c86ed39b8c274022dc995a54be69b3a73f8"
     }
   ]
 }
