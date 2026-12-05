@@ -41,6 +41,7 @@ import { landingZone } from "../landing-zone.js"
 import { layers } from "../layers.js"
 import { logicModel } from "../logic-model.js"
 import { maturityLadder } from "../maturity-ladder.js"
+import { multiRegionFailover } from "../multi-region-failover.js"
 import { orgChart } from "../org-chart.js"
 import { participantFlow } from "../participant-flow.js"
 import { pipeline } from "../pipeline.js"
@@ -104,6 +105,7 @@ export const explain = {
   layers,
   "logic-model": logicModel,
   "maturity-ladder": maturityLadder,
+  "multi-region-failover": multiRegionFailover,
   "org-chart": orgChart,
   "participant-flow": participantFlow,
   pipeline,
