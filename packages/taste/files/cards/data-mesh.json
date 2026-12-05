@@ -1,0 +1,144 @@
+{
+  "name": "data-mesh",
+  "kind": "block",
+  "exhibits": ["architecture-diagram", "technical-figure"],
+  "layout": "graph",
+  "job": "Use data-mesh to show domains publishing owned data products through named ports, with a shared self-serve platform, a central catalogue and governance, and distinct consumption paths. Use hub-and-spoke for a bare hub with spokes and data-pipeline for datasets moving through stages.",
+  "references": [
+    {
+      "title": "AWS, Data mesh with Amazon DataZone",
+      "url": "https://docs.aws.amazon.com/reference-architecture-diagrams/latest/data-analytics/data-mesh-datazone.html",
+      "asset": "https://docs.aws.amazon.com/images/reference-architecture-diagrams/latest/data-analytics/images/data-mesh-datazone.png",
+      "what was measured": "1176 × 620 PNG fitted ×1.63265 to 1920 × 1012. Element-name ink height 19 px (Amazon S3, first producer account, y=264–282). Clear gap 62 px (first producer account right x≈918 to central governance left x≈980). Zone padding 19 px (producer account left x≈528 to Data storage left x≈547). Producer and consumer accounts are explicitly distinguished from central discovery and governance."
+    },
+    {
+      "title": "AWS, Consumer Packaged Goods Data Mesh",
+      "url": "https://docs.aws.amazon.com/reference-architecture-diagrams/latest/cpg-data-mesh/cpg-data-mesh.html",
+      "asset": "https://docs.aws.amazon.com/images/reference-architecture-diagrams/latest/cpg-data-mesh/images/cpg-data-mesh.png",
+      "what was measured": "927 × 513 PNG fitted ×2.07120 to 1920 × 1063. Element-name ink height 18 px (Amazon S3 in Producer #1, y=374–391). Clear gap 186 px (Producer #1 right x≈633 to Central IT platform left x≈819). Zone padding 76 px (Producer #1 left x≈258 to CloudFormation icon left x≈334). Poster analogue. Four domain boxes frame a platform, catalogue, governance and discovery. Smallest sampled component name S3 has 18 px ink."
+    },
+    {
+      "title": "Google Cloud, Build a modern, distributed Data Mesh with Google Cloud, Figure 12",
+      "url": "https://services.google.com/fh/files/misc/build-a-modern-distributed-datamesh-with-google-cloud-whitepaper.pdf#page=17",
+      "asset": "https://services.google.com/fh/files/misc/build-a-modern-distributed-datamesh-with-google-cloud-whitepaper.pdf",
+      "what was measured": "612 × 792 pt PDF page; figure crop [65, 185, 548, 512] pt fitted ×3.303 to 1596 × 1081 including raster rounding. Element-name ink height 14 px (first P. referential, y=413–426). Clear gap 62 px (first lake right x≈786 to second lake left x≈848). Zone padding 37 px (first lake left x≈244 to Products Dataset left x≈281). Consumption arrows connect projects to their selected dataset enclosures. The catalogue discovery sequence is described in the page text.",
+      "page": 17
+    }
+  ],
+  "rules": [
+    {
+      "id": "data-mesh-titled-path",
+      "rule": "Does the title name the domains or the product-sharing scope of the mesh?",
+      "source": {
+        "id": "C4N",
+        "section": "Diagrams / Title describing diagram type and scope"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "data-mesh-ownership",
+      "rule": "Do peer business domains each show their own named data product and an owner?",
+      "source": {
+        "id": "G4-DATA-MESH-PRINCIPLES",
+        "section": "Domain Ownership; Logical architecture / Domain-oriented data and compute"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "data-mesh-product-ports",
+      "rule": "Can the reader identify a product’s source, the producing role and a named consumption interface such as a table, API or topic?",
+      "source": {
+        "id": "G4-DATA-MESH-PRINCIPLES",
+        "section": "Data as a product; Logical architecture / Data product the architectural quantum; figures 7 and 8"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "data-mesh-platform-governance",
+      "rule": "Is there a shared self-serve platform plane beneath the domains, with central governance presented as shared policy and domain ownership still visible?",
+      "source": {
+        "id": "G4-DATA-MESH-PRINCIPLES",
+        "section": "Self-serve data platform; Federated computational governance. A plane spanning the domains below them is the AirDesign layout."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "data-mesh-catalogue-registration",
+      "rule": "Does the picture identify a shared catalogue and show domain products registering there for discovery?",
+      "source": {
+        "id": "G4-DATA-GCP-MESH",
+        "section": "Example Data Mesh architecture in Google Cloud, pp. 15–17 / Publish to the data catalog; consumers search before accessing products"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "data-mesh-consumption",
+      "rule": "Can the reader trace consumption from a named product port to the consuming role separately from catalogue registration or discovery?",
+      "source": {
+        "id": "G4-DATA-GCP-MESH",
+        "section": "Example Data Mesh architecture in Google Cloud, pp. 16–17 / Published interfaces and Figure 12; visibly separate routes are the AirDesign convention."
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "data-mesh-notation-key",
+      "rule": "Does the key explain every line style, border and mark the diagram uses, and repeat nothing already labelled in place? An icon inside a card that names its service is labelled by that card.",
+      "source": {
+        "id": "C4C",
+        "section": "General / Key; Elements / Meaning of shapes, colours and borders; Relationships / Meaning of arrowheads and line styles"
+      },
+      "basis": "standard"
+    }
+  ],
+  "range": [
+    {
+      "case": "Smallest box, 1168 × 600 px",
+      "expected": "Estimate, not rendered. Parts are cards 248 px wide and 88 px tall: a bold 24 px name of up to 224 px and one 24 px detail line at 1.3 leading, with 12 px insets. A name that wraps adds 32 px. Two 340 px domain areas, a 280 px catalogue and governance column (the draft's 232 px could not hold a card), two 80 px gutters and 48 px of side room make 1168 px. Height: 64 px domain headings, two 108 px part rows, 64 px for ports or roles, 32 px of domain-frame bottom insets, an 80 px platform and 144 px for routing and key make 600 px. Product Inventory is 217 px at 24 px bold. Refuse a smaller box and name the minimum."
+    },
+    {
+      "case": "Two domains",
+      "expected": "Show each domain’s source, product, owner and port. Register both products with the catalogue. Trace at least one consumer to the actual product interface."
+    },
+    {
+      "case": "Most domains on a slide",
+      "expected": "Use at most 3 domains with one source and one product in each, plus catalogue and governance in the shared middle area and the platform plane below. A third 340 px domain and its 80 px gutter require 1588 px. Keep two domains on narrower pages."
+    },
+    {
+      "case": "Long domain or product name",
+      "expected": "Wrap by words within the peer domain area, leaving the product owner and port label with the product. Use a keyed display name when the identifier is too long for the box."
+    },
+    {
+      "case": "Missing owner, consumption port or catalogue entry",
+      "expected": "Ask for the missing information. Use hub-and-spoke for a generic central service or data-pipeline for a staged dataset flow."
+    },
+    {
+      "case": "Poster on a 1920 × 1080 page",
+      "expected": "Up to four domains, fourteen parts and eight zones, estimate. The AWS CPG poster analogue has 35 named parts and 10 zones with its smallest component name (S3) at 18 px ink, about 25 px em, so the area ratio leaves it unchanged at 24 px; but its parts are icons, and 35 cards 248 px wide do not fit the page. Card geometry sets the limit: four domains as two stacked pairs either side of the catalogue column, each with a source and a product, plus catalogue, governance, platform and two consumers, need about 1168 × 770 px. Where the poster form has less than 770 px of height, keep three domains. Beyond this, refuse with “split it” (G4-7: no larger page). Make a follow-up view per domain."
+    },
+    {
+      "case": "Beyond the range",
+      "expected": "Make a follow-up view per domain or show external products at their shared ports. Keep product, port and catalogue identities stable across views."
+    }
+  ],
+  "measures": [
+    {
+      "id": "data-mesh-peer-gap",
+      "what": "Clear gap between peer objects on a route or in repeated lanes",
+      "how": "At the fitted size, subtract the facing outline or footprint coordinates along the axis separating the sampled peer parts, stage groups or lanes. Use a stage gap only when the reference sample names two stages.",
+      "min": 62,
+      "max": 186,
+      "unit": "px",
+      "basis": "Observed rounded range from 3 published figures. Each reference names the sampled geometry. The range describes the reference drawings. Our boxes sit inside it: 80 px between domain frames and 172 px between parts across a gutter."
+    },
+    {
+      "id": "data-mesh-zone-padding",
+      "what": "Clear inset from a zone to one of its immediate children",
+      "how": "At the fitted size, subtract the sampled inner zone boundary and outer child footprint coordinates on the named side. A figure without a framed zone contributes no padding sample.",
+      "min": 19,
+      "max": 76,
+      "unit": "px",
+      "basis": "Observed rounded range from 3 published figures. Each reference names the sampled geometry. The range describes the reference drawings. A 248 px card centred in a 340 px domain area is 46 px from its frame, inside the range."
+    }
+  ],
+  "instead": ["legend-only-if-needed"]
+}

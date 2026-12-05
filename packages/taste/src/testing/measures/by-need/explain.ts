@@ -12,6 +12,7 @@ import { conceptMap } from "../concept-map.js"
 import { containerView } from "../container-view.js"
 import { cycle } from "../cycle.js"
 import { dataFlow } from "../data-flow.js"
+import { dataMesh } from "../data-mesh.js"
 import { dataPartitioning } from "../data-partitioning.js"
 import { dataPipeline } from "../data-pipeline.js"
 import { decisionTree } from "../decision-tree.js"
@@ -73,6 +74,7 @@ export const explain = {
   "container-view": containerView,
   cycle,
   "data-flow": dataFlow,
+  "data-mesh": dataMesh,
   "data-partitioning": dataPartitioning,
   "data-pipeline": dataPipeline,
   "decision-tree": decisionTree,
