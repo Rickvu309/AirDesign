@@ -1,0 +1,393 @@
+{
+  "block": "architecture",
+  "variant": "zoned",
+  "definition": "sha256:4d1b1a7bf2c5417264b84a1fac67dc32ecd0f5e2c52e3ecb5ab91c3060881571",
+  "checklist": "sha256:50a9dee536a133545b5f40ab5bc6175249ef30fb555c2561ab49f7994f41472d",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-05",
+  "images": {
+    "clinical": "sha256:056119b75dcd089783ce7b5138ea0dc7e4051eabaa3f86d881dcc3ea83c484f2",
+    "consulting": "sha256:ce1a9e5f1eb26d0a425c1479192abdb1f712a7c496526c9e8d29b6c3c45bfb8d",
+    "editorial": "sha256:13f004e6d29ca73453fcde868bfd11de7463747c7965d7d100b59f85360323c2",
+    "midnight": "sha256:47cbd4fe32ec2f2cc51a55e5082b5fc97a75967de3364f44babc023e14c3f30a",
+    "neutral": "sha256:f5192297fd7c12f7dbcf7bce7f180d37e1faec6043b85821a42776e039e5c7bd",
+    "technical": "sha256:d15273337d1b3fa96e851c7d0ec4a62c1b14dec2428808eee30ed3cad7008e3d"
+  },
+  "answers": {
+    "clinical": {
+      "architecture-key": {
+        "answer": "yes",
+        "evidence": "Bottom key shows a slate arrow 'Call or data flow: what [how]', a blue-bordered pale box 'Highlighted path' and a dashed box 'Where parts run', covering every style used."
+      },
+      "architecture-one-way-lines": {
+        "answer": "yes",
+        "evidence": "One line from Front end to Orders API with a single arrowhead at the Orders API end; no return line."
+      },
+      "architecture-line-labels": {
+        "answer": "yes",
+        "evidence": "The line reads 'Gets ID [TLS]', a specific intent, reading left to right with the arrow."
+      },
+      "architecture-protocol": {
+        "answer": "yes",
+        "evidence": "Front end (React) and Orders API (Go) are separate containers and the label carries [TLS]."
+      },
+      "architecture-one-level": {
+        "answer": "yes",
+        "evidence": "Only two containers, Front end and Orders API, inside network and subnet zones; no internals drawn."
+      },
+      "architecture-group-named": {
+        "answer": "yes",
+        "evidence": "Dashed zones are titled 'Order network', 'Public subnet' and 'Private subnet'."
+      },
+      "architecture-consistent-lines": {
+        "answer": "yes",
+        "evidence": "Only one relationship line exists, so a single slate weight and arrowhead; both nodes share the same blue border."
+      },
+      "architecture-group-enclosure": {
+        "answer": "yes",
+        "evidence": "Front end sits inside the dashed Public subnet and Orders API inside the dashed Private subnet, both inside Order network."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Bold 'Front end' and 'Orders API' titles with type and description lines under each."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark near-black text on pale grey-blue node fill and slate zone titles on white are well above 4.5:1."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "No data series to label; the small key only explains the arrow, highlight box and dashed zone, which are not otherwise named."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack: the diagram has two boxes and one arrow, and its key has three line/border entries."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The key row sits directly on the white page with no enclosing frame or panel."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Entries differ by shape: an arrow, a solid-bordered rectangle and a dashed rectangle, each with text beside it."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Key text is dark slate on white, clearly above 4.5:1."
+      }
+    },
+    "consulting": {
+      "architecture-key": {
+        "answer": "yes",
+        "evidence": "Key at the bottom lists a grey arrow, a bright-blue bordered grey box 'Highlighted path' and a dashed box for zones; all three styles drawn are explained."
+      },
+      "architecture-one-way-lines": {
+        "answer": "yes",
+        "evidence": "A single grey connector with one arrowhead pointing into Orders API from Front end."
+      },
+      "architecture-line-labels": {
+        "answer": "yes",
+        "evidence": "Label 'Gets ID [TLS]' states what is fetched and follows the arrow direction."
+      },
+      "architecture-protocol": {
+        "answer": "yes",
+        "evidence": "The cross-container line between the React app and the Go API names TLS in brackets."
+      },
+      "architecture-one-level": {
+        "answer": "yes",
+        "evidence": "Two container-level boxes only, wrapped in network and subnet zones; no components inside them."
+      },
+      "architecture-group-named": {
+        "answer": "yes",
+        "evidence": "Grey zone titles 'Order network', 'Public subnet', 'Private subnet' label each dashed boundary."
+      },
+      "architecture-consistent-lines": {
+        "answer": "yes",
+        "evidence": "One grey arrow only; both containers use identical bright-blue borders and both zones identical dashed grey borders."
+      },
+      "architecture-group-enclosure": {
+        "answer": "yes",
+        "evidence": "Each container is drawn inside its own dashed subnet frame, nested in the dashed Order network frame."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Bold black 'Front end' and 'Orders API' above bracketed type and one-line role."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Black text on light grey fills; mid-grey zone titles on white measure about 5:1 or better."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "There are no series to name directly; the key only decodes the arrow, blue highlight border and dashed zone."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack present: the slide shows two grey boxes joined by one arrow and a three-item style key."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Key items float on the white background with no surrounding border or fill."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Key marks differ by form (arrow, solid box, dashed box) and each has a text caption, not colour alone."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy-black key text on white background."
+      }
+    },
+    "editorial": {
+      "architecture-key": {
+        "answer": "yes",
+        "evidence": "Key on cream shows a brown arrow, a rust-bordered beige box 'Highlighted path' and a dashed box 'Where parts run'; it covers all styles."
+      },
+      "architecture-one-way-lines": {
+        "answer": "yes",
+        "evidence": "One brown line with a single arrowhead ending at Orders API; no reverse arrow."
+      },
+      "architecture-line-labels": {
+        "answer": "yes",
+        "evidence": "'Gets ID [TLS]' is a verb phrase naming the intent, reading from Front end toward Orders API."
+      },
+      "architecture-protocol": {
+        "answer": "yes",
+        "evidence": "The line between the separate Web app and API containers includes [TLS]."
+      },
+      "architecture-one-level": {
+        "answer": "yes",
+        "evidence": "Just two beige container boxes inside zone frames; nothing finer drawn."
+      },
+      "architecture-group-named": {
+        "answer": "yes",
+        "evidence": "Brown semi-bold titles 'Order network', 'Public subnet' and 'Private subnet' name the dashed frames."
+      },
+      "architecture-consistent-lines": {
+        "answer": "yes",
+        "evidence": "Single brown arrow; both highlighted boxes share the rust border and beige fill."
+      },
+      "architecture-group-enclosure": {
+        "answer": "yes",
+        "evidence": "Both nodes sit within dashed subnet outlines that are themselves inside the dashed network outline."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "'Front end' and 'Orders API' in bold dark serif-free text at top of each beige box."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark brown-black text on beige fill; brown zone titles on cream are around 5:1."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "No chart series exist; the key just decodes arrow, rust highlight border and dashed zone."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack: a two-node cream-background diagram with one arrow and a three-entry key."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Key entries sit loose on the cream page, no enclosing box."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Arrow, solid rust rectangle and dashed rectangle differ in shape, each followed by words."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Dark brown text on cream background, high contrast."
+      }
+    },
+    "midnight": {
+      "architecture-key": {
+        "answer": "yes",
+        "evidence": "Key under the diagram on navy shows a light-grey arrow, a blue-bordered dark box and a dashed box with captions, matching the three styles used."
+      },
+      "architecture-one-way-lines": {
+        "answer": "yes",
+        "evidence": "A single light line with one arrowhead into Orders API; nothing returns."
+      },
+      "architecture-line-labels": {
+        "answer": "yes",
+        "evidence": "White label 'Gets ID [TLS]' says what is obtained and reads with the arrow."
+      },
+      "architecture-protocol": {
+        "answer": "yes",
+        "evidence": "Label between the React web app and Go API cites TLS."
+      },
+      "architecture-one-level": {
+        "answer": "yes",
+        "evidence": "Two containers in subnets of one network, no internals or extra tiers."
+      },
+      "architecture-group-named": {
+        "answer": "yes",
+        "evidence": "Light-grey titles 'Order network', 'Public subnet', 'Private subnet' sit on the dashed frames."
+      },
+      "architecture-consistent-lines": {
+        "answer": "yes",
+        "evidence": "Only one arrow; both node boxes have the same periwinkle border on dark navy fill."
+      },
+      "architecture-group-enclosure": {
+        "answer": "yes",
+        "evidence": "Dashed light outlines enclose each node within its subnet and both within Order network."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Bold white 'Front end' and 'Orders API' headings in the dark boxes."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "White text on dark navy node fill and light-grey zone titles on near-black background are far above 4.5:1."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "No series needing names; key only explains arrow, highlighted box and dashed zone on the dark slide."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack: the dark slide has two boxes, one arrow and a three-item key."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Key text and swatches lie directly on the navy background with no panel."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Arrow, solid-bordered box and dashed box are distinguishable by form and each has a caption."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Near-white key text on navy background, strong contrast."
+      }
+    },
+    "neutral": {
+      "architecture-key": {
+        "answer": "yes",
+        "evidence": "Key row shows a grey arrow, a blue-bordered light box 'Highlighted path' and a dashed box 'Where parts run', explaining all drawn styles."
+      },
+      "architecture-one-way-lines": {
+        "answer": "yes",
+        "evidence": "One grey connector with its only arrowhead at the Orders API side."
+      },
+      "architecture-line-labels": {
+        "answer": "yes",
+        "evidence": "'Gets ID [TLS]' sits on the line, specific and reading left to right."
+      },
+      "architecture-protocol": {
+        "answer": "yes",
+        "evidence": "The connector between the React front end and Go API says [TLS]."
+      },
+      "architecture-one-level": {
+        "answer": "yes",
+        "evidence": "Only the two containers appear, within network and subnet zones, with no deeper parts."
+      },
+      "architecture-group-named": {
+        "answer": "yes",
+        "evidence": "Grey bold zone titles 'Order network', 'Public subnet' and 'Private subnet' appear on all three dashed frames."
+      },
+      "architecture-consistent-lines": {
+        "answer": "yes",
+        "evidence": "One arrow only; both highlighted nodes have the same blue border and pale fill, zones the same dashed grey."
+      },
+      "architecture-group-enclosure": {
+        "answer": "yes",
+        "evidence": "Nodes are inside dashed subnet boxes which are inside the dashed network box."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Bold black 'Front end' and 'Orders API' names with bracketed type below."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Black text on very light blue-grey fill; mid-grey zone titles on white are about 5:1."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "No data series; the key just decodes arrow, blue border and dashed zone styles."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack in this white-background slide: two bordered nodes, one arrow, and a three-entry style key."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The key row has no frame, sitting plainly on the white page."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Shapes differ (arrow, solid rectangle, dashed rectangle) and each carries a text label."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Dark grey-black key text on white."
+      }
+    },
+    "technical": {
+      "architecture-key": {
+        "answer": "yes",
+        "evidence": "Key at bottom on pale blue-white lists a navy arrow, a blue-bordered box 'Highlighted path' and a dashed box 'Where parts run', all styles used."
+      },
+      "architecture-one-way-lines": {
+        "answer": "yes",
+        "evidence": "One slate-navy line carries a single arrowhead pointing at Orders API."
+      },
+      "architecture-line-labels": {
+        "answer": "yes",
+        "evidence": "Label 'Gets ID [TLS]' names the intent and reads in the arrow's direction."
+      },
+      "architecture-protocol": {
+        "answer": "yes",
+        "evidence": "The line joining the React app and Go API containers is labelled with [TLS]."
+      },
+      "architecture-one-level": {
+        "answer": "yes",
+        "evidence": "Two containers inside subnet and network zones; no sub-components drawn."
+      },
+      "architecture-group-named": {
+        "answer": "yes",
+        "evidence": "Slate titles 'Order network', 'Public subnet', 'Private subnet' name each dashed boundary."
+      },
+      "architecture-consistent-lines": {
+        "answer": "yes",
+        "evidence": "Just one relationship line; both nodes share navy-blue borders and the same lavender fill."
+      },
+      "architecture-group-enclosure": {
+        "answer": "yes",
+        "evidence": "Each node is enclosed by its dashed subnet, with both subnets inside the dashed Order network."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Bold 'Front end' and 'Orders API' headings with type and role lines below."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black text on lavender-white fill and slate-grey titles on off-white page exceed 4.5:1."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "No series to label; the key explains the arrow, highlight and dashed zone only."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack: off-white slide with two highlighted boxes, one arrow and a three-item key."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Key items sit free on the off-white page, no enclosing box."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Arrow, solid box and dashed box differ in shape and are captioned in text."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy key text on near-white background."
+      }
+    }
+  }
+}

@@ -1,0 +1,393 @@
+{
+  "block": "architecture",
+  "variant": "zoned",
+  "definition": "sha256:4d1b1a7bf2c5417264b84a1fac67dc32ecd0f5e2c52e3ecb5ab91c3060881571",
+  "checklist": "sha256:50a9dee536a133545b5f40ab5bc6175249ef30fb555c2561ab49f7994f41472d",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-12-05",
+  "images": {
+    "clinical": "sha256:056119b75dcd089783ce7b5138ea0dc7e4051eabaa3f86d881dcc3ea83c484f2",
+    "consulting": "sha256:ce1a9e5f1eb26d0a425c1479192abdb1f712a7c496526c9e8d29b6c3c45bfb8d",
+    "editorial": "sha256:13f004e6d29ca73453fcde868bfd11de7463747c7965d7d100b59f85360323c2",
+    "midnight": "sha256:47cbd4fe32ec2f2cc51a55e5082b5fc97a75967de3364f44babc023e14c3f30a",
+    "neutral": "sha256:f5192297fd7c12f7dbcf7bce7f180d37e1faec6043b85821a42776e039e5c7bd",
+    "technical": "sha256:d15273337d1b3fa96e851c7d0ec4a62c1b14dec2428808eee30ed3cad7008e3d"
+  },
+  "answers": {
+    "clinical": {
+      "architecture-key": {
+        "answer": "yes",
+        "evidence": "The lower row pairs the solid triangular arrow with call or data flow, the blue rectangular outline with Highlighted path, and the short-dashed frame with where parts run."
+      },
+      "architecture-one-way-lines": {
+        "answer": "yes",
+        "evidence": "The Front end card starts the ID lookup at its right edge and the single tip lands at the left edge of Orders API."
+      },
+      "architecture-line-labels": {
+        "answer": "yes",
+        "evidence": "Gets ID [TLS] occupies the break in the shaft, so the left-to-right reading states that Front end gets an ID from Orders API."
+      },
+      "architecture-protocol": {
+        "answer": "yes",
+        "evidence": "The text on the cross-subnet lookup puts TLS in square brackets immediately after Gets ID."
+      },
+      "architecture-one-level": {
+        "answer": "yes",
+        "evidence": "The React web app and Go API are sibling container cards, each with a technology note and a responsibility line. The network frames show where they run."
+      },
+      "architecture-group-named": {
+        "answer": "yes",
+        "evidence": "The outer frame reads Order network by the purple badge, and the two inner frames read Public subnet and Private subnet by their lock badges."
+      },
+      "architecture-consistent-lines": {
+        "answer": "yes",
+        "evidence": "The shaft leaving the web app has the same solid weight as the portion leading into the API, whose filled triangular tip matches the key sample."
+      },
+      "architecture-group-enclosure": {
+        "answer": "yes",
+        "evidence": "The outer dashed frame takes in both subnet frames and the whole ID lookup gap. Each card is inset on all sides within its own subnet frame."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Front end is bold beneath the globe and Orders API is bold beneath the orange symbol. Both sit above their bracketed technology lines."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "The charcoal card lettering measures 13.02:1 against its pale fill, and the slate Public subnet heading measures 6.37:1 against white."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "Gets ID [TLS] labels the lookup directly. The key supplies the meaning of the solid outline around both cards, which their names and descriptions do not convey."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "There is no stack with a separate category key. The key decodes an arrow and two outline treatments for a side-by-side subnet diagram."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The key sits below the bottom dash of Order network on open white, with a blue swatch outline around just the middle sample."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "The same dash rhythm on the third swatch and the network frame links those marks by pattern, while the first swatch repeats the connector's pointed shape."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "The small lettering following the arrow sample and both outline samples is charcoal on white at 14.42:1."
+      }
+    },
+    "consulting": {
+      "architecture-key": {
+        "answer": "yes",
+        "evidence": "The first key sample copies the call's gray line and filled arrow tip. The second names the bright solid border as a highlight, and the last identifies the dashed deployment boundary."
+      },
+      "architecture-one-way-lines": {
+        "answer": "yes",
+        "evidence": "The straight relationship starts flush with the Front end outline, crosses the gap, and finishes with one right-pointing arrowhead touching the API outline."
+      },
+      "architecture-line-labels": {
+        "answer": "yes",
+        "evidence": "The reader following the horizontal call from Public subnet to Private subnet sees Gets ID [TLS] before reaching the tip, giving the call's purpose inline."
+      },
+      "architecture-protocol": {
+        "answer": "yes",
+        "evidence": "TLS is printed in the same label as the ID request between the React and Go cards, in the white space separating the two dashed subnet outlines."
+      },
+      "architecture-one-level": {
+        "answer": "yes",
+        "evidence": "The only two boxes joined by the call describe the web app that shows orders and the API that returns IDs. Both use the same card hierarchy for name, runtime technology and role."
+      },
+      "architecture-group-named": {
+        "answer": "yes",
+        "evidence": "Order network appears in the header space above the subnet outlines, with Public subnet over the web app and Private subnet over the API."
+      },
+      "architecture-consistent-lines": {
+        "answer": "yes",
+        "evidence": "The two visible portions flanking Gets ID [TLS] align on the same horizontal centerline with even stroke weight. The right-hand tip repeats the shape in the call swatch."
+      },
+      "architecture-group-enclosure": {
+        "answer": "yes",
+        "evidence": "The web app outline fits inside the left dashed rectangle and the Go API fits inside the right one, with one larger rectangle enclosing both together."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "The left card names Front end above [Web app: React], and the right names Orders API above [API: Go]."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "The Public subnet heading is the softer gray treatment and still measures 5.83:1 on white. The navy card copy on light gray measures 15.24:1."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "Public subnet and Private subnet identify the two enclosures in place. The key explains the shared meaning of their dashes and what the matching card borders signify."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No keyed stack is present. Two gray cards sit across a horizontal lookup arrow, and the entries below are diagram symbols."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The key begins to the left of the diagram and continues in one row below it. White space around the three samples is uninterrupted by an outer frame."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "The middle sample is a closed solid rectangle like the cards, the last rectangle has breaks like the zones, and the call has a triangular tip instead of a frame."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "The long Where parts run entry is dark navy on the same bare white as the other two entries, with a measured text contrast of 17.37:1."
+      }
+    },
+    "editorial": {
+      "architecture-key": {
+        "answer": "yes",
+        "evidence": "Under the network frame, the brown arrow explains how to read the call, the rust-edged filled swatch explains the marked cards, and the dashed sample explains the nested run locations."
+      },
+      "architecture-one-way-lines": {
+        "answer": "yes",
+        "evidence": "The line exits the web app with a flat start, passes the lookup words, and ends in a single filled triangle at Orders API."
+      },
+      "architecture-line-labels": {
+        "answer": "yes",
+        "evidence": "Reading toward the orange icon on the receiving card, the text on the line is Gets ID [TLS], naming the operation and its object."
+      },
+      "architecture-protocol": {
+        "answer": "yes",
+        "evidence": "The connector between the two beige cards explicitly appends [TLS] to the retrieval action in the central gap."
+      },
+      "architecture-one-level": {
+        "answer": "yes",
+        "evidence": "Front end and Orders API appear as equal peers in equally sized cards. React and Go are included as text in those cards rather than as linked nodes."
+      },
+      "architecture-group-named": {
+        "answer": "yes",
+        "evidence": "Three inset headings label the enclosures. Order network sits above both child frames, and Public subnet and Private subnet sit immediately above their cards."
+      },
+      "architecture-consistent-lines": {
+        "answer": "yes",
+        "evidence": "The solid stroke entering and leaving the text gap is evenly weighted, and the filled point at the receiving border is repeated in the lower call example."
+      },
+      "architecture-group-enclosure": {
+        "answer": "yes",
+        "evidence": "A dashed frame closes beyond all four edges of each rust-outlined card, and both dashed frames share one perimeter around the order network."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Centered bold names identify the web app as Front end and the service as Orders API, between each icon and its bracketed type line."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "The dark brown role text, including Returns order IDs, has 13.44:1 against the beige card. The subnet heading has 5.98:1 against the cream field."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "The edge already tells the reader what is retrieved. The key decodes the separate rust outline on the two cards as a path highlight."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack with a separate key appears. The marks are two cream cards in adjacent zones, with a notation key for the connecting arrow and frames."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The key entries lie directly on the cream canvas, extending from the arrow near the left margin to the run-location caption beneath the diagram."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "The highlighted card swatch has one continuous outline, the run-location swatch uses short dashes, and the flow symbol is an open shaft with a pointed end."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Highlighted path and the surrounding key labels use dark brown lettering on the cream surface, measuring 15.44:1."
+      }
+    },
+    "midnight": {
+      "architecture-key": {
+        "answer": "yes",
+        "evidence": "On the dark canvas, the key shows the light solid arrow used across the center, the blue frame used on both cards, and the gray dashed frame used on all three deployment boundaries, each with its meaning."
+      },
+      "architecture-one-way-lines": {
+        "answer": "yes",
+        "evidence": "From the globe card to the right-hand API card, the pale line has a single head at the API border and a plain origin at the Front end border."
+      },
+      "architecture-line-labels": {
+        "answer": "yes",
+        "evidence": "The white Gets ID [TLS] text sits between the ends of the gray shaft. Read toward the API, it describes what the front end obtains."
+      },
+      "architecture-protocol": {
+        "answer": "yes",
+        "evidence": "The bracketed TLS marker is visible just before the arrow takes the ID lookup into the Private subnet."
+      },
+      "architecture-one-level": {
+        "answer": "yes",
+        "evidence": "The two dark filled cards show one React web app and one Go API at the same granularity. Nested outlines give their locations without expanding either card into parts."
+      },
+      "architecture-group-named": {
+        "answer": "yes",
+        "evidence": "The top pale heading beside the cloud badge names the Order network. Public subnet appears beside the left lock and Private subnet beside the right lock."
+      },
+      "architecture-consistent-lines": {
+        "answer": "yes",
+        "evidence": "At the two sides of the white lookup label, the stroke stays solid and the same thickness. Its light filled arrow point is also used on the key's arrow."
+      },
+      "architecture-group-enclosure": {
+        "answer": "yes",
+        "evidence": "Both lock-titled regions have their own closed dashed frames around the blue-rimmed cards. The larger dashed frame wraps both regions and the space between them."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "The dark card with the white globe carries the bold name Front end, and the card with the orange tile carries the bold name Orders API."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "The pale Orders API text has 14.34:1 on the dark card fill. The more muted subnet heading still measures 7.35:1 on the canvas."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "The light zone titles already identify locations individually. The key gives the blue border its shared path meaning, which is distinct from the names printed in the two cards."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "There is no keyed stack of segments. The dark diagram has two lateral cards and the key is a row of arrow, solid frame and dashed frame samples."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The key's pale labels share the bare navy surface below the network border. Only the two individual rectangular samples are outlined."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "On the last sample, breaks in the perimeter match the subnet borders. The highlight sample has a continuous perimeter, and the arrow remains identifiable by its tip."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "The call explanation and the two other captions use pale glyphs directly on the deep navy canvas, with 16.71:1 text contrast."
+      }
+    },
+    "neutral": {
+      "architecture-key": {
+        "answer": "yes",
+        "evidence": "The row under the plot spells out the right-pointing call marker, the continuous rectangular card emphasis, and the dashed frame that marks cloud, network or subnet placement."
+      },
+      "architecture-one-way-lines": {
+        "answer": "yes",
+        "evidence": "The card that shows orders issues the lookup from the left. The only triangle touches the card that returns IDs on the right."
+      },
+      "architecture-line-labels": {
+        "answer": "yes",
+        "evidence": "The connector reads Gets ID [TLS] across the middle, with the words ordered toward the API and an explicit action and object in the label."
+      },
+      "architecture-protocol": {
+        "answer": "yes",
+        "evidence": "The TLS annotation is printed on the request itself, after Gets ID and before the shaft crosses the dashed boundary into the API's subnet."
+      },
+      "architecture-one-level": {
+        "answer": "yes",
+        "evidence": "The labeled peers are a web application and an API, each shown as a single card with its responsibility beneath its technology. Dashes provide deployment context around those peers."
+      },
+      "architecture-group-named": {
+        "answer": "yes",
+        "evidence": "Each dashed enclosure has a name at its upper left. Order network spans the pair, and Public subnet and Private subnet label the separate child boxes."
+      },
+      "architecture-consistent-lines": {
+        "answer": "yes",
+        "evidence": "The lookup uses one gray stroke weight from the blue edge of Front end through to the same filled tip style illustrated by the call example."
+      },
+      "architecture-group-enclosure": {
+        "answer": "yes",
+        "evidence": "There is a visible margin between each blue card border and its surrounding subnet dashes, and one outer perimeter encloses both named subnets."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "The bold centered text on the left says Front end above the React note, and its counterpart on the right says Orders API above the Go note."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark node lettering measures 16.00:1 against the cool light fill. The gray text for the enclosing subnet measures 5.96:1 on white."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "The card captions already identify the software and its role. The bottom row supplies the semantic distinction between the path borders and the location borders."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "The slide contains no keyed stack. The two labeled services have separate footprints, and the row below identifies notation for relationships and enclosures."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "There is open white space between the last network dash and the three legend items, with no common outline joining those items into a box."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "A triangular arrowhead maps the first sample to the lookup and the dashed perimeter maps the last sample to the zones. The middle sample's uninterrupted edge maps to the cards."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "The small dark glyphs in Call or data flow and the other legend descriptions sit against white and measure 17.63:1."
+      }
+    },
+    "technical": {
+      "architecture-key": {
+        "answer": "yes",
+        "evidence": "The bottom strip names the solid lookup arrow as call or data flow, the dark blue solid border as the highlight, and the segmented rectangles as the places the software runs."
+      },
+      "architecture-one-way-lines": {
+        "answer": "yes",
+        "evidence": "A flat-ended stroke leaves Front end and the arrowhead first appears at Orders API. The interaction line runs left to right across both subnet boundaries."
+      },
+      "architecture-line-labels": {
+        "answer": "yes",
+        "evidence": "Gets ID [TLS] interrupts the center stroke in reading order from the left card to the right card, specifying what the request retrieves."
+      },
+      "architecture-protocol": {
+        "answer": "yes",
+        "evidence": "The lookup between the separately located [Web app: React] and [API: Go] cards visibly marks its protocol as TLS in brackets."
+      },
+      "architecture-one-level": {
+        "answer": "yes",
+        "evidence": "The diagram treats the app that shows orders and the service that returns IDs as the two runtime units. The globe and orange symbol stay inside their respective unit cards."
+      },
+      "architecture-group-named": {
+        "answer": "yes",
+        "evidence": "Order network appears just inside the wide top border, above an independent Public subnet caption and an independent Private subnet caption."
+      },
+      "architecture-consistent-lines": {
+        "answer": "yes",
+        "evidence": "The front-end-side section and API-side section of the relationship maintain a single straight stroke weight, with the final wedge matching the bottom flow symbol."
+      },
+      "architecture-group-enclosure": {
+        "answer": "yes",
+        "evidence": "The shorter blue-bordered cards are inside complete dashed subnet rectangles, and one wider dashed rectangle contains both rectangles as the order network."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "The two names are centered in heavy text, Front end under the fine globe and Orders API under the orange service icon."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "The web-app role and other navy card text have 14.79:1 against the light blue-gray fill. The subnet title measures 7.22:1 on the canvas."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "The relationship's action and the deployment locations already have labels in the diagram. The legend explains the solid outline shared by both highlighted containers."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack with ordered key entries appears. There are only side-by-side runtime cards within nested deployment frames and a reference row for diagram notation."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The wide key row is printed directly on the pale blue canvas below the dashed network boundary, with each sample and caption free of a common enclosing frame."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "The call sample uses a pointed shaft, the card sample a thick continuous rectangle and the deployment sample a thin broken rectangle. Those profiles match the three marks above."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "The lettering next to the dashed deployment sample has the same navy-on-pale-blue treatment as the call and highlight labels, at 15.91:1."
+      }
+    }
+  }
+}

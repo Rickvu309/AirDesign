@@ -1,8 +1,11 @@
 import { isText, type Layer, type TextLayer } from "../layers.js"
 
-const elementsOf = (layers: readonly Layer[]): readonly TextLayer[] => {
-  const holders = new Set(layers.filter(({ name }) => name.endsWith(" parts")).map(({ id }) => id))
-  return layers.filter((layer): layer is TextLayer => holders.has(layer.parent ?? "") && isText(layer))
+const elementNames = (layers: readonly Layer[]): readonly TextLayer[] => {
+  const linked = new Set(layers.flatMap(({ ends }) => ends ?? []))
+  return layers.filter(
+    (layer): layer is TextLayer =>
+      isText(layer) && (linked.has(layer.id) || (layer.name.endsWith(" words") && linked.has(layer.parent ?? ""))),
+  )
 }
 
 const commonest = (values: readonly number[]): number | undefined => {
@@ -13,22 +16,34 @@ const commonest = (values: readonly number[]): number | undefined => {
 
 export const architecture = {
   "architecture-element-name-size": (layers: readonly Layer[], slide: { readonly h: number }) => {
-    const size = commonest(elementsOf(layers).map(({ fontSize }) => fontSize))
+    const size = commonest(elementNames(layers).map(({ fontSize }) => fontSize))
     return size === undefined ? [] : [(size * 1080) / slide.h]
   },
   "architecture-link-gap": (layers: readonly Layer[]) => {
-    const elements = elementsOf(layers)
-    const size = commonest(elements.map(({ fontSize }) => fontSize))
-    const byName = new Map(elements.map((element) => [element.name, element.box]))
-    const gaps = layers.flatMap(({ name }) =>
-      elements.flatMap((from) => {
-        const to = byName.get(name.slice(`${from.name} to `.length))
-        if (!name.startsWith(`${from.name} to `) || to === undefined) return []
-        const above = from.box.y < to.y ? from.box : to
-        const below = above === to ? from.box : to
-        return [below.y - (above.y + above.h)]
-      }),
-    )
+    const names = elementNames(layers)
+    const size = commonest(names.map(({ fontSize }) => fontSize))
+    const elements = new Set(names.map(({ id, parent, name }) => (name.endsWith(" words") ? parent : id)))
+    const byId = new Map(layers.map((layer) => [layer.id, layer]))
+    const enclosure = (element: Layer): Layer => {
+      for (let at = element.parent; at !== undefined;) {
+        const holder = byId.get(at)
+        if (holder?.dash === "dash") return holder
+        at = holder?.parent
+      }
+      return element
+    }
+    const gaps = layers.flatMap(({ ends }) => {
+      if (ends === undefined || !ends.every((id) => elements.has(id))) return []
+      const from = byId.get(ends[0])!
+      const to = byId.get(ends[1])!
+      const gap = (a: Layer, b: Layer, at: "x" | "y", size: "w" | "h") =>
+        Math.max(b.box[at] - a.box[at] - a.box[size], a.box[at] - b.box[at] - b.box[size])
+      const horizontal = gap(from, to, "x", "w")
+      const vertical = gap(from, to, "y", "h")
+      if (horizontal <= vertical) return [vertical]
+      const gutter = gap(enclosure(from), enclosure(to), "x", "w")
+      return [gutter > 0 ? gutter : horizontal]
+    })
     return size === undefined || gaps.length === 0 ? [] : [Math.min(...gaps) / size]
   },
 }
