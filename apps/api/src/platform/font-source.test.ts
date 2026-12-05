@@ -86,7 +86,7 @@ it("serves a variable family's named face pinned to its weight, or to the neares
   })
 })
 
-it("reads each font file from storage once while it stays in memory, even when callers ask at the same time", async () => {
+it("serves font files from memory once a family has been read", async () => {
   const stored = new LocalOriginalStore()
   let reads = 0
   const store = {
