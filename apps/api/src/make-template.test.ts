@@ -1,6 +1,6 @@
 import { doomRoutes, shareRoutes, templateRoutes } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
-import { privacyCorpus } from "@airdesign/doom/testing"
+import { privacyCorpus, seededDraw } from "@airdesign/doom/testing"
 import { block, blocks, newDeckTheme } from "@airdesign/taste"
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
 
@@ -17,7 +17,7 @@ const logo = doom.nodeId("p:3")
 const deleted = doom.nodeId("p:4")
 
 beforeAll(async () => {
-  stack = await sharingStack()
+  stack = await sharingStack({ draw: seededDraw(7) })
   owner = await stack.person("owner")
   editor = await stack.person("editor")
   stranger = await stack.person("stranger")

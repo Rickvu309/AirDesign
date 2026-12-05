@@ -19,7 +19,7 @@ export function words(chars: string) {
   return { chars, spans: [], paras: [{}], style: "title", resize: "height", alignV: "top" }
 }
 
-export async function sharingStack(options: { readonly mint?: () => string } = {}) {
+export async function sharingStack(options: { readonly mint?: () => string; readonly draw?: doom.Draw } = {}) {
   const info = await postgresInfo()
   const session = openPool(info.session, "sharing-session")
   const deck = openPool(info.deck, "sharing-deck")
