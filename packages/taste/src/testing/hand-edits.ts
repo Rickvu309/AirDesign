@@ -110,7 +110,7 @@ type Change = {
   readonly next: readonly unknown[]
 }
 
-type Move = Change & {
+export type Move = Change & {
   readonly moved: readonly unknown[]
 }
 
@@ -245,7 +245,7 @@ function drawnOnceAlone(fold: doom.Doom, words: string, others: ReadonlySet<stri
 
 export const typedWords = "Typed by hand"
 
-function checkHandEdit(
+export function checkHandEdit(
   name: string,
   key: string,
   list: readonly unknown[],
@@ -338,7 +338,7 @@ const withoutRepeatedItemText: ReadonlySet<string> = new Set([
   "video",
 ])
 
-const coordinatedGrids: Readonly<Record<string, () => void>> = {
+export const coordinatedGrids: Readonly<Record<string, () => void>> = {
   "auth-flow": () => {
     const before = placed("auth-flow", {})
     const root = rootOf(before)
@@ -416,19 +416,23 @@ const coordinatedGrids: Readonly<Record<string, () => void>> = {
   },
 }
 
+export function handEditLists(name: string, props: ReturnType<typeof blocks>[number]["props"]) {
+  const sample = sampleOf(name)
+  return Object.entries(props).flatMap(([key, { type, default: value }]) => {
+    if (!Array.isArray(value) || places.has(`${name} ${key}`)) return []
+    const header = type.includes("the header first") ? 1 : 0
+    const sampled = sample[key]
+    const useSample = value.length - header < 2 && Array.isArray(sampled)
+    const items: readonly unknown[] = useSample ? sampled : value
+    const fixture = Array.isArray(sampled) && !useSample ? {} : sample
+    return items.length - header < 2 ? [] : [{ key, items, header, fixture }]
+  })
+}
+
 export function testHandEdits(need: Need) {
   describe("every block's rebuild keeps a hand edit with the item it was made on", () => {
     for (const { name, props } of blocks().filter((each) => each.need === need && each.name !== "calendar-heat-map")) {
-      const sample = sampleOf(name)
-      const lists = Object.entries(props).flatMap(([key, { type, default: value }]) => {
-        if (!Array.isArray(value) || places.has(`${name} ${key}`)) return []
-        const header = type.includes("the header first") ? 1 : 0
-        const sampled = sample[key]
-        const useSample = value.length - header < 2 && Array.isArray(sampled)
-        const items = useSample ? sampled : value
-        const fixture = Array.isArray(sampled) && !useSample ? {} : sample
-        return items.length - header < 2 ? [] : [{ key, items, header, fixture }]
-      })
+      const lists = handEditLists(name, props)
       if (lists.length > 0)
         it(`${name} keeps or reports a hand edit when a rename lands with another change`, () => {
           for (const { key, items, header, fixture } of lists) {
