@@ -62,10 +62,10 @@ export const formatStaged = (root, say = (line) => console.error(line)) => {
   const formatter = path.join(root, "node_modules", ".bin", "oxfmt")
   if (!fs.existsSync(formatter)) return
   const git = (...args) => execFileSync("git", args, { cwd: root, encoding: "utf8", maxBuffer: 256 * 1024 * 1024 })
-  const files = git("diff", "--cached", "--name-only", "--diff-filter=ACMR", "-z")
+  const files = git("diff", "--cached", "--name-only", "--no-renames", "--diff-filter=ACMR", "-z")
     .split("\0")
     .filter((file) => extensions.has(path.extname(file)))
-  const unstaged = new Set(git("diff", "--name-only", "-z").split("\0"))
+  const unstaged = new Set(git("diff", "--name-only", "--no-renames", "-z").split("\0"))
   const whole = []
   for (const file of files) {
     if (fs.existsSync(path.join(root, file)) && fs.lstatSync(path.join(root, file)).isSymbolicLink()) continue

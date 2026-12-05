@@ -27,7 +27,7 @@ const judgedContent = (verdict) => verdict && [verdict.checklist, verdict.images
 function judgedVerdicts(files, folder, cwd) {
   const wanted = new Set(files)
   const found = new Map()
-  const history = git(["log", "--format=%x00%H", "--name-only", "--", folder], cwd).split("\0")
+  const history = git(["log", "--format=%x00%H", "--name-only", "--no-renames", "--", folder], cwd).split("\0")
   for (const entry of history.slice(1)) {
     const [commit, ...paths] = entry.trim().split("\n")
     for (const file of paths) {
@@ -248,9 +248,10 @@ export async function restamp(judgedAt) {
     return
   }
   const changed = new Set(
-    [git(["diff", "HEAD", "--name-only", "--", verdictsDir]), git(["ls-files", "--others", "--", verdictsDir])].flatMap(
-      (files) => files.trim().split("\n"),
-    ),
+    [
+      git(["diff", "HEAD", "--name-only", "--no-renames", "--", verdictsDir]),
+      git(["ls-files", "--others", "--", verdictsDir]),
+    ].flatMap((files) => files.trim().split("\n")),
   )
   const unfiled = behind.filter(
     ({ file, verdict }) =>

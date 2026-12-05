@@ -179,7 +179,7 @@ const openRevert = ({ repository, io, decision, event, say, drill }) => {
   }
   const culprits = io.gh(["api", `repos/${repository}/commits/${target}/pulls`, "--jq", "[.[] | {number, body}]"])
   const [culprit] = culprits.status === 0 ? JSON.parse(culprits.stdout || "[]") : []
-  const changedFiles = lines(io.git(["show", "--name-only", "--format=", target]))
+  const changedFiles = lines(io.git(["show", "--name-only", "--no-renames", "--format=", target]))
   const read = drill ? { jobs: [] } : io.jobsOf(decision.run)
   const pullText = revertPull({
     repository,

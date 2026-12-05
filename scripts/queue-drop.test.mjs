@@ -110,7 +110,7 @@ const noticeComment = async (reads) => {
       if (command === `fetch --no-tags --no-write-fetch-head origin ${queueBase}`) return ok("")
       if (command === `merge-base ${queueBase} origin/main`) return ok(previousMain + "\n")
       if (command === `rev-list --count ${previousMain}..origin/main`) return ok("2\n")
-      if (command === `diff --name-only ${previousMain} origin/main`) return ok("README.md\n")
+      if (command === `diff --name-only --no-renames ${previousMain} origin/main`) return ok("README.md\n")
       throw new Error(`unexpected git ${command}`)
     },
   })
