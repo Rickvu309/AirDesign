@@ -1,6 +1,7 @@
 import { itemOrder, BlockPropertyError, filled, keysOf, list, counts } from "../block-props.js"
 import { defineBlock } from "./define-block.js"
 import { none } from "./table.js"
+import { columnFrame, originBox } from "../block-tree.js"
 
 const limit = counts({ fewest: 2, most: 5, words: 20, listed: 16 })
 const split = "Use takeaways for more findings or the-ask for a separate decision."
@@ -35,23 +36,14 @@ export const summaryBox = defineBlock({
     if (long >= 0)
       throw new BlockPropertyError("points", `summary-box: keep point ${String(long + 1)} to 20 words. ${split}`)
     const keys = keysOf(points)
-    return {
-      type: "frame",
-      name: "Summary box",
-      props: {
-        box: {
-          x: 0,
-          y: 0,
-          w: "{layout.region.summary.w}",
-          h: "{layout.region.summary.h}",
-          rotation: 0,
-          flipH: false,
-          flipV: false,
-        },
+    return columnFrame(
+      "Summary box",
+      {
+        box: originBox("{layout.region.summary.w}", "{layout.region.summary.h}"),
         sizing: { w: "fixed", h: "hug" },
-        layout: { mode: "column", gap: 0, padding: none, align: "top-left" },
+        padding: none,
       },
-      children: [
+      [
         kit.part(
           "titled-box",
           { name: "Summary", title, size: "small" },
@@ -72,7 +64,7 @@ export const summaryBox = defineBlock({
           },
         ),
       ],
-    }
+    )
   },
   advice: split,
 })

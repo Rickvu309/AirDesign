@@ -1,11 +1,10 @@
 import { BlockPropertyError, type Item, items, keysOf, list, text, counts } from "../block-props.js"
-import type { Child } from "../block-tree.js"
+import { type Child, rowFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { type CardRow, cardColumns } from "./card-columns.js"
 import { defineBlock } from "./define-block.js"
 
 const rules = counts({ fewest: 2, most: 3, aspects: 5 })
-const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const none = "None"
 const quoted = (said: string) => JSON.stringify(said)
 
@@ -13,18 +12,10 @@ type Generation = Item<"name" | "date" | "change">
 
 function headOf(kit: Kit, { name, date }: Generation, now: boolean): readonly Child[] {
   return [
-    {
-      type: "frame",
-      name: "Title",
-      props: {
-        sizing: { w: "fill", h: "hug" },
-        layout: { mode: "row", gap: "{space.150}", padding: flat, align: "center-left", wrap: true },
-      },
-      children: [
-        kit.part("header", { name: "Name", text: name, size: "small" }, { sizing: { w: "hug", h: "hug" } }),
-        ...(now ? [kit.part("tag", { name: "Now", text: "Current", emphasis: "emphasised" })] : []),
-      ],
-    },
+    rowFrame("Title", { sizing: { w: "fill", h: "hug" }, gap: "{space.150}", align: "center-left", wrap: true }, [
+      kit.part("header", { name: "Name", text: name, size: "small" }, { sizing: { w: "hug", h: "hug" } }),
+      ...(now ? [kit.part("tag", { name: "Now", text: "Current", emphasis: "emphasised" })] : []),
+    ]),
     kit.part("label", { name: "Date", text: date, size: "small", emphasis: "muted" }),
   ]
 }

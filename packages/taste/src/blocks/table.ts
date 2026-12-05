@@ -1,6 +1,6 @@
 import { nodeId, propOf } from "@airdesign/doom"
 import { BlockPropertyError, gridMost, list, share, text, type Values, keysOf, counts } from "../block-props.js"
-import type { Child, LayoutFrame, LayoutProps } from "../block-tree.js"
+import { type Child, type LayoutFrame, type LayoutProps, columnFrame, rowFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import type { states } from "../parts/status-mark.js"
 import { defineBlock, type Laid, type Minimum } from "./define-block.js"
@@ -315,14 +315,8 @@ function itemsOf(words: string, kit: Kit): readonly Child[] {
     .map((line) => line.trim())
     .filter((line) => line !== "")
   const keys = keysOf(lines.map((line) => marked.exec(line)?.[2] ?? line))
-  const item = (key: string, state: (typeof states)[number] | undefined, said: string, muted: boolean): Child => ({
-    type: "frame",
-    name: `Item: ${key}`,
-    props: {
-      sizing: { w: "fill", h: "hug" },
-      layout: { mode: "row", gap: "{space.150}", padding: none, align: "top-left" },
-    },
-    children: [
+  const item = (key: string, state: (typeof states)[number] | undefined, said: string, muted: boolean): Child =>
+    rowFrame(`Item: ${key}`, { sizing: { w: "fill", h: "hug" }, gap: "{space.150}", padding: none }, [
       ...(state === undefined
         ? []
         : [
@@ -334,8 +328,7 @@ function itemsOf(words: string, kit: Kit): readonly Child[] {
             } satisfies Child,
           ]),
       ...(said === "" ? [] : [kit.part("cell", { name: "Words", text: said, emphasis: muted ? "muted" : "default" })]),
-    ],
-  })
+    ])
   if (lines.length === 0) return [item(notAssessed, undefined, notAssessed, true)]
   return lines.map((line, at) => {
     const [, sign, said = ""] = marked.exec(line) ?? []
@@ -372,14 +365,12 @@ function optionsFrame(
   const counted = Math.max(options, optionRules.criteriaShareFrom)
   const criteria = (counted * criteriaShare) / (1 - criteriaShare)
   const shares = widths.length > 0 ? widths : [criteria, ...header.slice(1).map(() => 1)]
-  const holder = (column: number, kind: "head" | "body", children: readonly Child[]): Child => ({
-    type: "frame",
-    name: names[column] ?? "",
-    props: {
-      cell: { row: 0, col: column },
-      sizing: { w: "fill", h: "fill" },
-      layout: {
-        mode: "column",
+  const holder = (column: number, kind: "head" | "body", children: readonly Child[]): Child =>
+    columnFrame(
+      names[column] ?? "",
+      {
+        cell: { row: 0, col: column },
+        sizing: { w: "fill", h: "fill" },
         gap: "{space.100}",
         padding: {
           t: kind === "head" ? gutter : "{space.150}",
@@ -389,9 +380,8 @@ function optionsFrame(
         },
         align: kind === "head" ? "bottom-left" : "top-left",
       },
-    },
-    children,
-  })
+      children,
+    )
   const band = (round: "top" | "bottom" | "none") =>
     pick < 0 ? [] : [kit.part("highlight", { name: "Highlight", round }, { cell: { row: 0, col: pick } })]
   const heads = [

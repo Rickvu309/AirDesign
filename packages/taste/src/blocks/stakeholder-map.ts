@@ -1,5 +1,5 @@
 import { BlockPropertyError, choice, filled, type Item, items, keysOf, records, text, counts } from "../block-props.js"
-import type { Child } from "../block-tree.js"
+import { type Child, columnFrame, originBox } from "../block-tree.js"
 import { defineBlock } from "./define-block.js"
 
 const rules = counts({ fewest: 3, most: 26, groups: 5, links: 12 })
@@ -83,15 +83,10 @@ export const stakeholderMap = defineBlock({
       return { from: from.trim(), to: to.trim(), says, step }
     })
     const groupKeys = keysOf(groups)
-    return {
-      type: "frame",
-      name: "Stakeholder map",
-      props: {
-        box: { x: 0, y: 0, w: "{layout.region.body.w}", h: 0, rotation: 0, flipH: false, flipV: false },
-        sizing: { w: "fixed", h: "hug" },
-        layout: { mode: "column", gap: "{gap.group}", padding: { t: 0, r: 0, b: 0, l: 0 }, align: "top-left" },
-      },
-      children: [
+    return columnFrame(
+      "Stakeholder map",
+      { box: originBox("{layout.region.body.w}", 0), sizing: { w: "fixed", h: "hug" }, gap: "{gap.group}" },
+      [
         kit.part("header", { name: "Topic", text: topic, size: "small" }),
         {
           type: "frame",
@@ -146,6 +141,6 @@ export const stakeholderMap = defineBlock({
           ],
         },
       ],
-    }
+    )
   },
 })

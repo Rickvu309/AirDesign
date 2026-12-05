@@ -1,5 +1,5 @@
 import { BlockPropertyError, type Emphasis, type Item, items, keysOf, counts } from "../block-props.js"
-import type { Child, LayoutFrame } from "../block-tree.js"
+import { type Child, type LayoutFrame, columnFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
 import { gridOf, ruledRows, stacked, underRule } from "./table.js"
@@ -34,21 +34,16 @@ function levelOf(risk: Risk): string {
 }
 
 function holder(head: Head, kind: "head" | "body", children: readonly Child[]): LayoutFrame {
-  return {
-    type: "frame",
-    name: head,
-    props: {
+  return columnFrame(
+    head,
+    {
       cell: { row: 0, col: heads.indexOf(head) },
       sizing: { w: "fill", h: "fill" },
-      layout: {
-        mode: "column",
-        gap: 0,
-        padding: { t: kind === "head" ? 0 : band, r: head === responseHead ? 0 : gutter, b: band, l: 0 },
-        align: kind === "head" ? "bottom-left" : "top-left",
-      },
+      padding: { t: kind === "head" ? 0 : band, r: head === responseHead ? 0 : gutter, b: band, l: 0 },
+      align: kind === "head" ? "bottom-left" : "top-left",
     },
     children,
-  }
+  )
 }
 
 const said = (kit: Kit, words: string, missing: string) =>

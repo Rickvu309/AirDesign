@@ -1,5 +1,6 @@
 import { focusIn, items, text, keysOf } from "../block-props.js"
 import { defineBlock } from "./define-block.js"
+import { columnFrame, originBox, rowFrame } from "../block-tree.js"
 
 export const timeline = defineBlock({
   name: "timeline",
@@ -31,22 +32,11 @@ export const timeline = defineBlock({
       steps.map(({ label }) => label),
     )
     const keys = keysOf(steps.map(({ label }) => label))
-    return {
-      type: "frame",
-      name: "Timeline",
-      props: {
-        box: { x: 0, y: 0, w: "{layout.region.body.w}", h: 0, rotation: 0, flipH: false, flipV: false },
-        sizing: { w: "fixed", h: "hug" },
-        layout: { mode: "row", gap: 0, padding: { t: 0, r: 0, b: 0, l: 0 }, align: "top-left" },
-      },
-      children: steps.map(({ date, label, note }, at) => ({
-        type: "frame",
-        name: `Step: ${keys[at]!}`,
-        props: {
-          sizing: { w: "fill", h: "hug" },
-          layout: { mode: "column", gap: "{space.350}", padding: { t: 0, r: 0, b: 0, l: 0 }, align: "top-left" },
-        },
-        children: [
+    return rowFrame(
+      "Timeline",
+      { box: originBox("{layout.region.body.w}", 0), sizing: { w: "fixed", h: "hug" } },
+      steps.map(({ date, label, note }, at) =>
+        columnFrame(`Step: ${keys[at]!}`, { sizing: { w: "fill", h: "hug" }, gap: "{space.350}" }, [
           kit.part(
             "time-axis",
             { name: "Track" },
@@ -54,26 +44,21 @@ export const timeline = defineBlock({
               children: [kit.part("milestone", { name: "Marker", emphasis: label === lit ? "emphasised" : "default" })],
             },
           ),
-          {
-            type: "frame",
-            name: "Words",
-            props: {
+          columnFrame(
+            "Words",
+            {
               sizing: { w: "fill", h: "hug" },
-              layout: {
-                mode: "column",
-                gap: "{space.100}",
-                padding: { t: 0, r: "{inset.timeline.step}", b: 0, l: 0 },
-                align: "top-left",
-              },
+              gap: "{space.100}",
+              padding: { t: 0, r: "{inset.timeline.step}", b: 0, l: 0 },
             },
-            children: [
+            [
               kit.part("label", { name: "Date", text: date, size: "small", emphasis: "muted" }),
               kit.part("header", { name: "Label", text: label, size: "small" }),
               kit.part("caption", { name: "Note", text: note }),
             ],
-          },
-        ],
-      })),
-    }
+          ),
+        ]),
+      ),
+    )
   },
 })

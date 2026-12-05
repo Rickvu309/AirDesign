@@ -1,5 +1,5 @@
 import { BlockPropertyError, type Item, items, keysOf, list, filled, counts } from "../block-props.js"
-import type { Child, LayoutFrame } from "../block-tree.js"
+import { type Child, type LayoutFrame, columnFrame, gridFrame, originBox } from "../block-tree.js"
 import { defineBlock } from "./define-block.js"
 
 const rules = counts({ fewest: 2, most: 6, steps: 8, alongLane: 6 })
@@ -65,13 +65,11 @@ export const swimlaneFlow = defineBlock({
     const last = given.at(-1)!.lane.trim()
     const columns = given.length + 2
     const sizing = { w: "fill", h: "fill" } as const
-    const content = (owner: string, at: number): LayoutFrame => ({
-      type: "frame",
-      name: `Steps: ${laneKeys[at]!}`,
-      props: {
-        sizing: { w: "fill", h: "hug" },
-        layout: {
-          mode: "grid",
+    const content = (owner: string, at: number): LayoutFrame =>
+      gridFrame(
+        `Steps: ${laneKeys[at]!}`,
+        {
+          sizing: { w: "fill", h: "hug" },
           columns: Array.from({ length: columns }, (_, column) => ({
             fr:
               column === 0 || column === columns - 1
@@ -80,51 +78,44 @@ export const swimlaneFlow = defineBlock({
           })),
           rows: ["hug"],
           gap: "{space.300}",
-          padding: { t: 0, r: 0, b: 0, l: 0 },
         },
-      },
-      children: [
-        ...(owner === first
-          ? [
-              kit.part(
-                "node",
-                { name: "Start", text: "Start", textPart: "label", kind: "start", size: "detail", align: "center" },
-                { sizing, cell: { row: 0, col: 0 } },
-              ),
-            ]
-          : []),
-        ...given.flatMap(({ lane, step }, order): Child[] =>
-          lane.trim() === owner
+        [
+          ...(owner === first
             ? [
                 kit.part(
                   "node",
-                  { name: keys[order]!, text: step, textPart: "label", size: "detail" },
-                  { sizing, cell: { row: 0, col: order + 1 } },
+                  { name: "Start", text: "Start", textPart: "label", kind: "start", size: "detail", align: "center" },
+                  { sizing, cell: { row: 0, col: 0 } },
                 ),
               ]
-            : [],
-        ),
-        ...(owner === last
-          ? [
-              kit.part(
-                "node",
-                { name: "End", text: "End", textPart: "label", kind: "end", size: "detail", align: "center" },
-                { sizing, cell: { row: 0, col: columns - 1 } },
-              ),
-            ]
-          : []),
-      ],
-    })
+            : []),
+          ...given.flatMap(({ lane, step }, order): Child[] =>
+            lane.trim() === owner
+              ? [
+                  kit.part(
+                    "node",
+                    { name: keys[order]!, text: step, textPart: "label", size: "detail" },
+                    { sizing, cell: { row: 0, col: order + 1 } },
+                  ),
+                ]
+              : [],
+          ),
+          ...(owner === last
+            ? [
+                kit.part(
+                  "node",
+                  { name: "End", text: "End", textPart: "label", kind: "end", size: "detail", align: "center" },
+                  { sizing, cell: { row: 0, col: columns - 1 } },
+                ),
+              ]
+            : []),
+        ],
+      )
     const order = ["Start", ...keys, "End"]
-    return {
-      type: "frame",
-      name: "Swimlane flow",
-      props: {
-        box: { x: 0, y: 0, w: "{layout.region.body.w}", h: 0, rotation: 0, flipH: false, flipV: false },
-        sizing: { w: "fixed", h: "hug" },
-        layout: { mode: "column", gap: 0, padding: { t: 0, r: 0, b: 0, l: 0 }, align: "top-left" },
-      },
-      children: [
+    return columnFrame(
+      "Swimlane flow",
+      { box: originBox("{layout.region.body.w}", 0), sizing: { w: "fixed", h: "hug" } },
+      [
         ...owners.map((owner, at) =>
           kit.part("swimlane", { name: `Lane: ${laneKeys[at]!}`, owner }, { children: [content(owner, at)] }),
         ),
@@ -132,6 +123,6 @@ export const swimlaneFlow = defineBlock({
           .slice(1)
           .map((key, at) => kit.part("flow-arrow", { name: `${order[at]!} to ${key}`, from: order[at]!, to: key })),
       ],
-    }
+    )
   },
 })

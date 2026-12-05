@@ -1,11 +1,8 @@
 import { itemOrder, BlockPropertyError, filled, list, text, keysOf, counts } from "../block-props.js"
-import type { Child } from "../block-tree.js"
+import { type Child, columnFrame, noPadding, originBox } from "../block-tree.js"
 import { defineBlock } from "./define-block.js"
 
 const rules = counts({ reasons: 5, words: 20 })
-
-const flat = { t: 0, r: 0, b: 0, l: 0 } as const
-
 const refuse = (field: string, note: string): never => {
   throw new BlockPropertyError(field, `recommendation: ${note}`)
 }
@@ -89,34 +86,29 @@ export const recommendation = defineBlock({
       type: "frame",
       name: "Recommendation",
       props: {
-        box: { x: 0, y: 0, w: "{layout.region.body.w}", h: 0, rotation: 0, flipH: false, flipV: false },
+        box: originBox("{layout.region.body.w}", 0),
         sizing: { w: "fixed", h: "hug" },
         layout:
           form === "beside"
-            ? { mode: "row", gap: "{space.1200}", padding: flat, align: "top-left" }
-            : { mode: "column", gap: "{gap.section}", padding: flat, align: "top-left" },
+            ? { mode: "row", gap: "{space.1200}", padding: noPadding, align: "top-left" }
+            : { mode: "column", gap: "{gap.section}", padding: noPadding, align: "top-left" },
       },
       children: [
         kit.part("titled-box", { name: "Box", title }, { children: decided }),
-        {
-          type: "frame",
-          name: "Rationale",
-          props: {
+        columnFrame(
+          "Rationale",
+          {
             sizing: { w: "fill", h: "hug" },
-            layout: {
-              mode: "column",
-              gap: "{gap.related}",
-              padding: form === "beside" ? { ...flat, t: "{part.titled-box.strip}" } : flat,
-              align: "top-left",
-            },
+            gap: "{gap.related}",
+            padding: form === "beside" ? { ...noPadding, t: "{part.titled-box.strip}" } : noPadding,
           },
-          children: [
+          [
             kit.part("header", { name: "Heading", text: heading, size: "small" }),
             ...why.map((reason, at) =>
               kit.part("list-item", { name: `Reason: ${keys[at]!}`, text: reason, marker, startAt: at + 1 }),
             ),
           ],
-        },
+        ),
       ],
     }
   },

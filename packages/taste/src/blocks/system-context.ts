@@ -1,5 +1,5 @@
 import { filled, items, text, counts } from "../block-props.js"
-import type { Child } from "../block-tree.js"
+import { type Child, columnFrame, gridFrame, originBox } from "../block-tree.js"
 import { defineBlock } from "./define-block.js"
 import { flat, gridTrack, networkRules } from "./network.js"
 
@@ -125,28 +125,25 @@ export const systemContext = defineBlock({
         },
         { sizing: { w: "fill", h: row === slots.left.row ? "fill" : "hug" } },
       )
-      cards.push({
-        type: "frame",
-        name: place,
-        props: {
-          cell: { row, col },
-          sizing: { w: "fill", h: "fill" },
-          layout: {
-            mode: "column",
-            gap: 0,
+      cards.push(
+        columnFrame(
+          place,
+          {
+            cell: { row, col },
+            sizing: { w: "fill", h: "fill" },
             padding: col === slots.top.col ? { ...flat, l: "{space.150}", r: "{space.150}" } : flat,
             align: "center-center",
           },
-        },
-        children: [
-          ...(kind === "person"
-            ? [kit.part("avatar", { name: `Person icon: ${key}`, person: name, appearance: "person", size: "badge" })]
-            : row === slots.left.row
-              ? [badgeSpace(key)]
-              : []),
-          body,
-        ],
-      })
+          [
+            ...(kind === "person"
+              ? [kit.part("avatar", { name: `Person icon: ${key}`, person: name, appearance: "person", size: "badge" })]
+              : row === slots.left.row
+                ? [badgeSpace(key)]
+                : []),
+            body,
+          ],
+        ),
+      )
       const focus = "System in scope"
       arrows.push(
         kit.part("arrow", {
@@ -161,44 +158,34 @@ export const systemContext = defineBlock({
         }),
       )
     }
-    return {
-      type: "frame",
-      name: "System context",
-      props: {
-        box: {
-          x: 0,
-          y: 0,
-          w: big ? "{layout.region.systemContext.wide}" : "{layout.region.systemContext.w}",
-          h: "{layout.region.systemContext.h}",
-          rotation: 0,
-          flipH: false,
-          flipV: false,
-        },
+    return columnFrame(
+      "System context",
+      {
+        box: originBox(
+          big ? "{layout.region.systemContext.wide}" : "{layout.region.systemContext.w}",
+          "{layout.region.systemContext.h}",
+        ),
         sizing: { w: "fixed", h: "hug" },
-        layout: { mode: "column", gap: "{gap.related}", padding: flat, align: "top-left" },
+        gap: "{gap.related}",
+        padding: flat,
       },
-      children: [
+      [
         kit.part("header", { name: "Heading", text: `System Context diagram for ${system.trim()}`, size: "small" }),
-        {
-          type: "frame",
-          name: "Context",
-          props: {
+        gridFrame(
+          "Context",
+          {
             sizing: { w: "fill", h: "hug" },
-            layout: {
-              mode: "grid",
-              gap: 0,
-              padding: flat,
-              columns: [
-                { fr: neighbourShare },
-                "hug",
-                { fr: "{layout.region.systemContext.targetShare}" },
-                "hug",
-                { fr: neighbourShare },
-              ],
-              rows: ["hug", "hug", "hug", "hug", "hug"],
-            },
+            padding: flat,
+            columns: [
+              { fr: neighbourShare },
+              "hug",
+              { fr: "{layout.region.systemContext.targetShare}" },
+              "hug",
+              { fr: neighbourShare },
+            ],
+            rows: ["hug", "hug", "hug", "hug", "hug"],
           },
-          children: [
+          [
             gridTrack("Left channel", { row: 2, col: 1 }, { w: channel, h: 0 }),
             gridTrack("Right channel", { row: 2, col: tracks.outerChannel }, { w: channel, h: 0 }),
             ...(neighbours.length <= 2
@@ -249,7 +236,7 @@ export const systemContext = defineBlock({
             ...cards,
             ...arrows,
           ],
-        },
+        ),
         kit.part("label", {
           name: "Key",
           text: "**Key**  ·  Tinted box: system in scope  ·  Plain box: external system\nPerson icon: person  ·  Arrow: direction of interaction",
@@ -259,6 +246,6 @@ export const systemContext = defineBlock({
           ? [kit.part("label", { name: "Abbreviations", text: abbreviations, size: "caption" })]
           : []),
       ],
-    }
+    )
   },
 })

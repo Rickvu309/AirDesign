@@ -8,7 +8,7 @@ import {
   counts,
   text,
 } from "../block-props.js"
-import type { Child, Place } from "../block-tree.js"
+import { type Child, type Place, columnFrame, noPadding, originBox } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
 
@@ -17,7 +17,6 @@ type Window = Item<"focus" | "actions" | "result", "marker">
 const windowRules = counts({ windows: 3, fewest: 2, most: 5 })
 const actionOrder = itemOrder()
 const spans = ["Days 1–30", "Days 31–60", "Days 61–90"] as const
-const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const noResult = "Result to be agreed"
 
 const linesOf = (said: string) =>
@@ -57,14 +56,10 @@ function windowFrame(
       sizing: { w: "fill", h: "fill" },
       ...(cell === undefined ? {} : { cell }),
       children: [
-        {
-          type: "frame",
-          name: "Actions",
-          props: {
-            sizing: { w: "fill", h: "hug" },
-            layout: { mode: "column", gap: 0, padding: flat, align: "top-left" },
-          },
-          children: actions.map((action, index) =>
+        columnFrame(
+          "Actions",
+          { sizing: { w: "fill", h: "hug" } },
+          actions.map((action, index) =>
             kit.part("list-item", {
               name: `Action: ${keys[index]!}`,
               text: action,
@@ -73,13 +68,18 @@ function windowFrame(
               startAt: index + 1,
             }),
           ),
-        },
+        ),
         kit.part(
           "rule",
           { name: "Result", emphasis: "muted" },
           {
             sizing: { w: "fill", h: "hug" },
-            layout: { mode: "column", gap: "{space.050}", padding: { ...flat, t: "{space.200}" }, align: "top-left" },
+            layout: {
+              mode: "column",
+              gap: "{space.050}",
+              padding: { ...noPadding, t: "{space.200}" },
+              align: "top-left",
+            },
             children: [
               kit.part("label", { name: "Result name", text: "Result", size: "small", emphasis: "muted" }),
               result === ""
@@ -148,7 +148,7 @@ export const thirtySixtyNinety = defineBlock({
       type: "frame",
       name: "First 90 days",
       props: {
-        box: { x: 0, y: 0, w: "{layout.region.body.w}", h: 0, rotation: 0, flipH: false, flipV: false },
+        box: originBox("{layout.region.body.w}", 0),
         sizing: { w: "fixed", h: "hug" },
         layout: titled
           ? {
@@ -156,9 +156,9 @@ export const thirtySixtyNinety = defineBlock({
               columns: windows.map(() => ({ fr: 1 })),
               rows: ["hug", "hug"],
               gap: "{gap.group}",
-              padding: flat,
+              padding: noPadding,
             }
-          : { mode: "row", gap: "{gap.group}", padding: flat, align: "top-left" },
+          : { mode: "row", gap: "{gap.group}", padding: noPadding, align: "top-left" },
       },
       children: [
         ...(titled

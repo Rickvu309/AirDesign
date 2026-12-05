@@ -1,10 +1,9 @@
 import { itemOrder, type ListMarker, BlockPropertyError, filled, keysOf, text, counts } from "../block-props.js"
-import type { Child } from "../block-tree.js"
+import { type Child, columnFrame, noPadding, originBox } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
 
 const rules = counts({ setupSentences: 2, points: 3 })
-const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const inside = { t: "{inset.text}", r: "{inset.text}", b: "{inset.text}", l: "{inset.text}" } as const
 const framework = /^(situation|complication|resolution|s|c|r)\s*[:.]?$/iu
 
@@ -51,16 +50,8 @@ function wordsOf(kit: Kit, key: string, words: string, marker: ListMarker): Chil
     : kit.part("list-item", { name: `Text: ${key}`, text: lines.join("\n"), size: "small", marker })
 }
 
-const cellOf = (name: string, col: number, content: Child): Child => ({
-  type: "frame",
-  name,
-  props: {
-    cell: { row: 0, col },
-    sizing: { w: "fill", h: "hug" },
-    layout: { mode: "column", gap: 0, padding: flat, align: "top-left" },
-  },
-  children: [content],
-})
+const cellOf = (name: string, col: number, content: Child): Child =>
+  columnFrame(name, { cell: { row: 0, col }, sizing: { w: "fill", h: "hug" } }, [content])
 
 export const situationComplicationResolution = defineBlock({
   name: "situation-complication-resolution",
@@ -150,7 +141,7 @@ export const situationComplicationResolution = defineBlock({
       type: "frame",
       name: "Situation, complication, resolution",
       props: {
-        box: { x: 0, y: 0, w: "{layout.region.body.w}", h: 0, rotation: 0, flipH: false, flipV: false },
+        box: originBox("{layout.region.body.w}", 0),
         sizing: { w: "fixed", h: "hug" },
         layout:
           form === "across"
@@ -165,9 +156,9 @@ export const situationComplicationResolution = defineBlock({
                 ],
                 rows: ["hug"],
                 gap: 0,
-                padding: flat,
+                padding: noPadding,
               }
-            : { mode: "column", gap: "{gap.group}", padding: flat, align: "top-left" },
+            : { mode: "column", gap: "{gap.group}", padding: noPadding, align: "top-left" },
       },
       children: [...boxes, ...joins],
     }

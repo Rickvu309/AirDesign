@@ -1,5 +1,5 @@
 import { keysOf } from "../block-props.js"
-import type { Child, LayoutFrame } from "../block-tree.js"
+import { type Child, type LayoutFrame, columnFrame } from "../block-tree.js"
 import type { states } from "../parts/status-mark.js"
 import type { Kit } from "../parts/define-part.js"
 import { type Column, gridOf, ruledRows, stacked, underRule } from "./table.js"
@@ -96,19 +96,10 @@ export function ratedRows(
       grid: gridOf(columns, 0, underRule),
     }),
   }
-  return {
-    type: "frame",
-    name: root,
-    props: {
-      box: bodyBox,
-      sizing: { w: "fixed", h: "hug" },
-      layout: { mode: "column", gap: "{gap.group}", padding: { t: 0, r: 0, b: 0, l: 0 }, align: "top-left" },
-    },
-    children: [
-      table,
-      ...notes.flatMap(({ name, text }) =>
-        text.trim() === "" ? [] : [kit.part("caption", { name, text: text.trim() })],
-      ),
-    ],
-  }
+  return columnFrame(root, { box: bodyBox, sizing: { w: "fixed", h: "hug" }, gap: "{gap.group}" }, [
+    table,
+    ...notes.flatMap(({ name, text }) =>
+      text.trim() === "" ? [] : [kit.part("caption", { name, text: text.trim() })],
+    ),
+  ])
 }

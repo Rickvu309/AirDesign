@@ -1,5 +1,5 @@
 import { BlockPropertyError, filled, items, keysOf, text, counts } from "../block-props.js"
-import type { LayoutFrame } from "../block-tree.js"
+import { type LayoutFrame, originBox } from "../block-tree.js"
 import { defineBlock } from "./define-block.js"
 import { flat } from "./network.js"
 
@@ -78,7 +78,7 @@ export const workedExample = defineBlock({
             type: "frame",
             name: "Work",
             props: {
-              box: { x: 0, y: 0, w: "{sizing.workedExample.equation}", h: 0, rotation: 0, flipH: false, flipV: false },
+              box: originBox("{sizing.workedExample.equation}", 0),
               sizing: { w: "fixed", h: "hug" },
               layout: { ...column, gap: 0 },
             },
@@ -98,15 +98,7 @@ export const workedExample = defineBlock({
       type: "frame",
       name: "Worked example",
       props: {
-        box: {
-          x: 0,
-          y: 0,
-          w: "{layout.region.workedExample.w}",
-          h: "{layout.region.workedExample.h}",
-          rotation: 0,
-          flipH: false,
-          flipV: false,
-        },
+        box: originBox("{layout.region.workedExample.w}", "{layout.region.workedExample.h}"),
         sizing: { w: "fixed", h: "hug" },
         layout: { ...column, gap: "{gap.group}" },
       },

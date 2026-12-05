@@ -1,12 +1,11 @@
 import { BlockPropertyError, type Item, items, keysOf, counts as itemCounts } from "../block-props.js"
-import type { Child } from "../block-tree.js"
+import { type Child, gridFrame, noPadding, originBox } from "../block-tree.js"
 import { defineBlock } from "./define-block.js"
 import { sourceLine } from "./source-line.js"
 
 type Figure = Item<"figure" | "label", "source" | "icon">
 
 const counts = itemCounts({ fewest: 3, most: 5 })
-const none = { t: 0, r: 0, b: 0, l: 0 } as const
 const forms = ["strip", "compact"] as const
 
 const sizes = {
@@ -70,7 +69,7 @@ export const statStrip = defineBlock({
           layout: {
             mode: "column",
             gap: "{space.100}",
-            padding: { ...none, t: "{inset.card}" },
+            padding: { ...noPadding, t: "{inset.card}" },
             align: "top-left",
           },
           children: [
@@ -82,21 +81,16 @@ export const statStrip = defineBlock({
         },
       )
     }
-    return {
-      type: "frame",
-      name: "Stat strip",
-      props: {
-        box: { x: 0, y: 0, w: "{layout.region.body.w}", h: 0, rotation: 0, flipH: false, flipV: false },
+    return gridFrame(
+      "Stat strip",
+      {
+        box: originBox("{layout.region.body.w}", 0),
         sizing: { w: "fixed", h: "hug" },
-        layout: {
-          mode: "grid",
-          columns: figures.map(() => ({ fr: 1 })),
-          rows: ["hug"],
-          gap: "{gap.section}",
-          padding: none,
-        },
+        columns: figures.map(() => ({ fr: 1 })),
+        rows: ["hug"],
+        gap: "{gap.section}",
       },
-      children: figures.map(factOf),
-    }
+      figures.map(factOf),
+    )
   },
 })

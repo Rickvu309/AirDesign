@@ -1,11 +1,9 @@
 import { BlockPropertyError, type Item, items, keysOf, text, counts } from "../block-props.js"
-import type { Child } from "../block-tree.js"
+import { type Child, columnFrame, noPadding, originBox } from "../block-tree.js"
 import { defineBlock } from "./define-block.js"
 import { tableRow } from "./table.js"
 
 const rules = counts({ fewest: 2, most: 5, answerWords: 30 })
-const flat = { t: 0, r: 0, b: 0, l: 0 } as const
-
 type Pair = Item<"question" | "answer">
 
 const wordsIn = (said: string) => said.split(/\s+/).filter((word) => word !== "").length
@@ -69,16 +67,8 @@ export const questionsAndAnswers = defineBlock({
   variants: [],
   build: ({ topic, questions }, kit) => {
     const keys = keysOf(checked(questions).map(({ question }) => question))
-    const cell = (col: number, children: readonly Child[], name: string): Child => ({
-      type: "frame",
-      name,
-      props: {
-        sizing: { w: "fill", h: "hug" },
-        cell: { row: 0, col },
-        layout: { mode: "column", gap: 0, padding: flat, align: "top-left" },
-      },
-      children,
-    })
+    const cell = (col: number, children: readonly Child[], name: string): Child =>
+      columnFrame(name, { sizing: { w: "fill", h: "hug" }, cell: { row: 0, col } }, children)
     const pairs = questions.map(({ question, answer }, at) => {
       const key = keys[at]!
       return tableRow(
@@ -109,32 +99,19 @@ export const questionsAndAnswers = defineBlock({
             ],
             rows: ["hug"],
             gap: "{gap.related}",
-            padding: flat,
+            padding: noPadding,
           },
         },
         "space",
       )
     })
-    return {
-      type: "frame",
-      name: "Questions and answers",
-      props: {
-        box: { x: 0, y: 0, w: "{layout.region.body.w}", h: 0, rotation: 0, flipH: false, flipV: false },
-        sizing: { w: "fixed", h: "hug" },
-        layout: { mode: "column", gap: "{gap.section}", padding: flat, align: "top-left" },
-      },
-      children: [
+    return columnFrame(
+      "Questions and answers",
+      { box: originBox("{layout.region.body.w}", 0), sizing: { w: "fixed", h: "hug" }, gap: "{gap.section}" },
+      [
         ...(topic.trim() === "" ? [] : [kit.part("header", { name: "Topic", text: topic.trim(), size: "small" })]),
-        {
-          type: "frame",
-          name: "Pairs",
-          props: {
-            sizing: { w: "fill", h: "hug" },
-            layout: { mode: "column", gap: "{gap.section}", padding: flat, align: "top-left" },
-          },
-          children: pairs,
-        },
+        columnFrame("Pairs", { sizing: { w: "fill", h: "hug" }, gap: "{gap.section}" }, pairs),
       ],
-    }
+    )
   },
 })

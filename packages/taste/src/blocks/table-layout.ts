@@ -1,4 +1,4 @@
-import type { Child, LayoutFrame, LayoutProps } from "../block-tree.js"
+import { type Child, type LayoutFrame, type LayoutProps, gridFrame } from "../block-tree.js"
 
 export type Grid = (kind: "head" | "body" | "last") => LayoutProps
 
@@ -35,10 +35,9 @@ export function tableGrid({
   readonly sizing?: LayoutProps["sizing"]
   readonly cells: (row: number) => readonly Child[]
 }): LayoutFrame {
-  return {
-    type: "frame",
+  return gridFrame(
     name,
-    props: { sizing, layout: { mode: "grid", columns, rows, gap, padding: none } },
-    children: rows.flatMap((_, row) => cells(row)),
-  }
+    { sizing, columns, rows, gap, padding: none },
+    rows.flatMap((_, row) => cells(row)),
+  )
 }
