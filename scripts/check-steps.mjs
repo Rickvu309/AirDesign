@@ -70,9 +70,10 @@ export const changesFrom = (env) => ({
   unitTests: listOf(env.AIRDESIGN_UNIT_TESTS ?? ""),
   browserSpecs: listOf(env.AIRDESIGN_BROWSER_SPECS ?? ""),
   modelCheck: env.AIRDESIGN_MODEL_CHECK !== "false",
+  modelSpecs: listOf(env.AIRDESIGN_MODEL_SPECS ?? ""),
 })
 
-export const everyChange = { unitTests: "all", modelCheck: true, browserSpecs: "all" }
+export const everyChange = { unitTests: "all", modelCheck: true, modelSpecs: "all", browserSpecs: "all" }
 
 const changedUnitTests = ({ unitTests }, step) => {
   if (unitTests === "all") return step
@@ -82,7 +83,13 @@ const changedUnitTests = ({ unitTests }, step) => {
   return [name, command, [...args, ...files], ...env]
 }
 
-const changedSpecs = ({ modelCheck }, step) => (modelCheck ? step : undefined)
+const changedSpecs = ({ modelCheck, modelSpecs = "all" }, step) => {
+  if (!modelCheck) return undefined
+  if (modelSpecs === "all") return step
+  if (modelSpecs.length === 0) return undefined
+  const [name, command, args, ...env] = step
+  return [name, command, [...args, ...modelSpecs], ...env]
+}
 
 const gateTests = ({ tests }, [name, command, , env]) =>
   tests?.length
