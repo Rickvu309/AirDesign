@@ -9,19 +9,12 @@ import { settled, shown, sameFold, type Queued } from "./doom-queue.js"
 import { memoryDoomRemote, type DoomRemote } from "./doom-remote.js"
 import { deviceStorage, memoryStorage } from "./doom-storage.js"
 import { slowStore } from "./testing/browser-shelf.js"
+import { words } from "./testing/offline-tabs.js"
 
 const id = doom.nodeId
 const [deckNode, row, slide] = [id("s:1"), id("s:2"), id("s:3")] as const
 const shapes = [id("s:4"), id("s:5"), id("s:6")] as const
 const at = (parent: doom.NodeId) => ({ id: parent, at: orderKeyBetween(null, null) })
-const words = (chars: string): doom.Text => ({
-  chars,
-  spans: [],
-  paras: [{}],
-  style: "body",
-  resize: "height",
-  alignV: "top",
-})
 
 const start: doom.Edit = {
   once: "start",

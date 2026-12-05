@@ -5,11 +5,11 @@ import { describe, expect, it } from "vitest"
 import { createDoomDeck, openDoomDeck } from "./doom-deck.js"
 import { type DoomRemote, memoryDoomRemote } from "./doom-remote.js"
 import { memoryStorage } from "./doom-storage.js"
+import { placed } from "./testing/offline-tabs.js"
 
 const id = doom.nodeId
 const [deckNode, row, slide, title] = [id("c:1"), id("c:2"), id("c:3"), id("c:4")] as const
 const at = (parent: doom.NodeId) => ({ id: parent, at: orderKeyBetween(null, null) })
-const placed = (x: number) => ({ x, y: 0, w: 100, h: 50, rotation: 0, flipH: false, flipV: false })
 
 const start: doom.Edit = {
   once: "start",

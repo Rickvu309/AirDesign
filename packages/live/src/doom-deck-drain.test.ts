@@ -4,6 +4,7 @@ import { describe, expect, it, vi } from "vitest"
 import { createDoomDeck, openDoomDeck } from "./doom-deck.js"
 import { memoryDoomRemote, type DoomRemote } from "./doom-remote.js"
 import { memoryStorage } from "./doom-storage.js"
+import { placed as box } from "./testing/offline-tabs.js"
 
 const applies = vi.hoisted(() => ({ count: 0 }))
 
@@ -24,7 +25,6 @@ const row = id("s:2")
 const slide = id("s:3")
 const card = id("s:4")
 const at = (parent: doom.NodeId) => ({ id: parent, at: orderKeyBetween(null, null) })
-const box = (x: number) => ({ x, y: 0, w: 100, h: 50, rotation: 0, flipH: false, flipV: false })
 
 const start: doom.Edit = {
   once: "start",

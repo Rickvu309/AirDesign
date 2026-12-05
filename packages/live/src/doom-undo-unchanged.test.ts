@@ -4,19 +4,11 @@ import { describe, expect, it } from "vitest"
 import { createDoomDeck, openDoomDeck } from "./doom-deck.js"
 import { memoryDoomRemote, type DoomRemote } from "./doom-remote.js"
 import { memoryStorage } from "./doom-storage.js"
+import { words, placed as box } from "./testing/offline-tabs.js"
 
 const id = doom.nodeId
 const [deckNode, row, slide, title] = [id("u:1"), id("u:2"), id("u:3"), id("u:4")] as const
 const at = (parent: doom.NodeId) => ({ id: parent, at: orderKeyBetween(null, null) })
-const box = (x: number) => ({ x, y: 0, w: 100, h: 50, rotation: 0, flipH: false, flipV: false })
-const words = (chars: string): doom.Text => ({
-  chars,
-  spans: [],
-  paras: [{}],
-  style: "body",
-  resize: "height",
-  alignV: "top",
-})
 
 const start: doom.Edit = {
   once: "start",
