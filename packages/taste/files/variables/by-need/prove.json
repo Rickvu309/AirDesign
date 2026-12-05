@@ -340,7 +340,7 @@
     "layout.region.calendarHeatMap.regular.mon.y": 28,
     "layout.region.calendarHeatMap.regular.wed.y": 88,
     "layout.region.figurePicture.h": 608,
-    "layout.region.gauge.w": 640,
+    "layout.region.gauge.w": 1024,
     "layout.region.kpi.w": 480,
     "layout.region.pie.w": 960,
     "layout.region.plot.w": 1254,
@@ -349,7 +349,9 @@
     "layout.region.stack.w": 1254,
     "sizing.calendarHeatMap.regular.day.w": "{space.350}",
     "sizing.calendarHeatMap.regular.grid.h": 208,
-    "sizing.calendarHeatMap.regular.gutter": 80
+    "sizing.calendarHeatMap.regular.gutter": 80,
+    "sizing.gauge": 600,
+    "sizing.gauge.h": 300
   },
   "standard": {
     "layout.region.bar.w": 588,

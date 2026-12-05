@@ -1,296 +1,296 @@
 {
   "block": "progress-tracker",
-  "definition": "sha256:c9c587e6f112d32cc943e7d9b6711501accbe9ae80cd326848aaa14daa6b0bac",
+  "definition": "sha256:ab6816294501d57b6b13ccfa9b1da68961f3e1b7ec18790f2adb28192de53c00",
   "checklist": "sha256:02a911d389dc89ad2d4250ccbb78efacaa3e7c84d6a140e0ea704627f4145b21",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
-  "date": "2026-12-02",
+  "date": "2026-12-05",
+  "images": {
+    "clinical": "sha256:efb6576147a96c268be3c33b52d49c6efd1d8d3609aa1f19bd8ea5fb088bb3a2",
+    "consulting": "sha256:aa522e8b05ef90236d17810a4bb003e519c76a316744156fbe24e9d010205dda",
+    "editorial": "sha256:7852fa1da6c9ebbf84730bf8817373ff9316efa44113ebdaaeb05f8f5d81b59d",
+    "midnight": "sha256:d8dab4f38652aede3bbf2267c210e4747ba73574de61a08762b56e6d7497c0cf",
+    "neutral": "sha256:1b1d292365232a55ebc771efcc23552a7bfc87dc3d94125616969284938e0715",
+    "technical": "sha256:da47744b5b02d73aabfdbe4b84e2812255950e98fcb8f3938702799653136107"
+  },
   "answers": {
     "clinical": {
       "progress-tracker-fixed-order": {
         "answer": "yes",
-        "evidence": "One horizontal track connects Diagnose, Design, Build and Roll out in order."
+        "evidence": "A single level track links Diagnose to Design, then Build and Roll out, with Build at the blue third position."
       },
       "progress-tracker-count": {
         "answer": "yes",
-        "evidence": "Four markers appear."
+        "evidence": "The track has two checked points, a blue 3, and an outlined 4, for four stages in total."
       },
       "progress-tracker-current": {
         "answer": "yes",
-        "evidence": "Build is bold with a blue mark, completed steps have ticks and Roll out has a plain readable outline."
+        "evidence": "The blue 3 and bold Build pick out the current stage. Diagnose and Design have checks, and Roll out has a plain outline with clear dark text."
       },
       "progress-tracker-done-mark": {
         "answer": "yes",
-        "evidence": "Diagnose and Design each carry a tick and Done."
+        "evidence": "White check marks sit inside both charcoal circles, and the Diagnose and Design columns each explicitly say Done."
       },
       "progress-tracker-step-names": {
         "answer": "yes",
-        "evidence": "Diagnose, Design, Build and Roll out are short verb forms."
+        "evidence": "Diagnose, Design and Build are single action verbs, with the two-word phrasal verb Roll out completing the same pattern."
       },
       "progress-tracker-position-in-words": {
         "answer": "yes",
-        "evidence": "Step 3 of 4 is written above the track."
+        "evidence": "Step 3 of 4 appears in bold dark text above the left end of the track, matching the blue 3 on Build."
       },
       "progress-tracker-status-only": {
         "answer": "yes",
-        "evidence": "Only a step name and its state appear under each marker."
+        "evidence": "Beneath the labels, the first two statuses read Done, Build reads In progress and Roll out reads Not started. There are no dates, percentages or activities in the stage columns."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "In progress sits directly beneath Build and its numbered mark."
+        "evidence": "Each name and status is stacked under the left edge of its marker, including the bold Build and In progress under the blue third circle."
       },
-      "label-contrast": {
+      "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Dark labels and slate statuses read on white, and the white 3 reads on blue."
-      }
-    },
-    "consulting": {
-      "progress-tracker-fixed-order": {
-        "answer": "yes",
-        "evidence": "All four stages follow the same line from Diagnose to Roll out."
-      },
-      "progress-tracker-count": {
-        "answer": "yes",
-        "evidence": "The line links exactly four steps."
-      },
-      "progress-tracker-current": {
-        "answer": "yes",
-        "evidence": "A bright blue 3 and bold Build mark the current step, ticks mark done and a readable outline marks upcoming Roll out."
-      },
-      "progress-tracker-done-mark": {
-        "answer": "yes",
-        "evidence": "Both finished marks show white ticks and the word Done."
-      },
-      "progress-tracker-step-names": {
-        "answer": "yes",
-        "evidence": "Each stage name is a one- or two-word action."
-      },
-      "progress-tracker-position-in-words": {
-        "answer": "yes",
-        "evidence": "The caption says Step 3 of 4."
-      },
-      "progress-tracker-status-only": {
-        "answer": "yes",
-        "evidence": "Each stage carries its name and status, with no dates or activities beneath."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "The words under each circle align to that stage."
+        "evidence": "The Step 3 of 4 wording above the line matches the numerals on the Build and Roll out marks, and the two check marks share the plain label Done."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "The horizontal marks are connectors."
+        "evidence": "No category labels sit beside horizontal bars. Diagnose and Design each sit below a checked circle connected by a thin track."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark stage and status text contrasts on white and the white 3 contrasts on blue."
+        "evidence": "The dark Roll out label on white is about 14.42:1, and its blue-gray status is about 6.37:1. The white 3 on blue is about 6.38:1."
       }
-    },
-    "editorial": {
-      "progress-tracker-fixed-order": {
-        "answer": "yes",
-        "evidence": "The four circles create one left-to-right Diagnose-to-Roll out track."
-      },
-      "progress-tracker-count": {
-        "answer": "yes",
-        "evidence": "Four labeled stages are visible."
-      },
-      "progress-tracker-current": {
-        "answer": "yes",
-        "evidence": "Build is bold with a rust badge, two earlier stages have ticks and the last circle is open with readable text."
-      },
-      "progress-tracker-done-mark": {
-        "answer": "yes",
-        "evidence": "The first two steps have white ticks and Done captions."
-      },
-      "progress-tracker-step-names": {
-        "answer": "yes",
-        "evidence": "Diagnose, Design, Build and Roll out all use short verb wording."
-      },
-      "progress-tracker-position-in-words": {
-        "answer": "yes",
-        "evidence": "Step 3 of 4 is written directly above the marks."
-      },
-      "progress-tracker-status-only": {
-        "answer": "yes",
-        "evidence": "The tracker shows stage name and status for each mark."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Not started aligns directly under Roll out."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark names and brown-gray statuses contrast with cream and the white 3 stands out on rust."
-      }
-    },
-    "midnight": {
-      "progress-tracker-fixed-order": {
-        "answer": "yes",
-        "evidence": "A single line links diagnosis, design, build and rollout from left to right."
-      },
-      "progress-tracker-count": {
-        "answer": "yes",
-        "evidence": "The track shows four named steps."
-      },
-      "progress-tracker-current": {
-        "answer": "yes",
-        "evidence": "Build combines bold type and a blue disc, while two ticks and an outlined 4 mark the other states."
-      },
-      "progress-tracker-done-mark": {
-        "answer": "yes",
-        "evidence": "Both completed stages carry a dark tick in a white circle and a Done label."
-      },
-      "progress-tracker-step-names": {
-        "answer": "yes",
-        "evidence": "All four names use one or two words in verb form."
-      },
-      "progress-tracker-position-in-words": {
-        "answer": "yes",
-        "evidence": "The white caption above the first mark reads Step 3 of 4."
-      },
-      "progress-tracker-status-only": {
-        "answer": "yes",
-        "evidence": "Each mark has a name and status only."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Build and In progress sit underneath the blue 3."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "White names and light slate statuses contrast with navy, and the dark 3 contrasts on bright blue."
-      }
-    },
-    "neutral": {
-      "progress-tracker-fixed-order": {
-        "answer": "yes",
-        "evidence": "Diagnose, Design, Build and Roll out follow one horizontal track."
-      },
-      "progress-tracker-count": {
-        "answer": "yes",
-        "evidence": "There are four markers."
-      },
-      "progress-tracker-current": {
-        "answer": "yes",
-        "evidence": "Build is bold and blue-marked, finished stages are checked and Roll out uses a readable outlined marker."
-      },
-      "progress-tracker-done-mark": {
-        "answer": "yes",
-        "evidence": "Diagnose and Design both show ticks and Done."
-      },
-      "progress-tracker-step-names": {
-        "answer": "yes",
-        "evidence": "The four names are short consistent verb phrases."
-      },
-      "progress-tracker-position-in-words": {
-        "answer": "yes",
-        "evidence": "The label above the track states Step 3 of 4."
-      },
-      "progress-tracker-status-only": {
-        "answer": "yes",
-        "evidence": "The only stage-level text is the name and status."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Status labels stack directly below the associated step names."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark type and medium-dark status text contrast on white and the white 3 contrasts with blue."
-      }
-    },
-    "technical": {
-      "progress-tracker-fixed-order": {
-        "answer": "yes",
-        "evidence": "One line joins four ordered steps starting at Diagnose."
-      },
-      "progress-tracker-count": {
-        "answer": "yes",
-        "evidence": "There are four circles and four stage names."
-      },
-      "progress-tracker-current": {
-        "answer": "yes",
-        "evidence": "Build stands out in bold with a blue 3, ticks signal finished stages and the final stage is plain but dark and readable."
-      },
-      "progress-tracker-done-mark": {
-        "answer": "yes",
-        "evidence": "Ticks and Done appear for both earlier steps."
-      },
-      "progress-tracker-step-names": {
-        "answer": "yes",
-        "evidence": "All names are short verbs or verb phrases, including Roll out."
-      },
-      "progress-tracker-position-in-words": {
-        "answer": "yes",
-        "evidence": "Step 3 of 4 appears in text above the track."
-      },
-      "progress-tracker-status-only": {
-        "answer": "yes",
-        "evidence": "Every stage has only a name and state besides its marker."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each stage's status aligns beneath the name and circle."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Navy stage names and slate statuses contrast with pale gray, and the white 3 sits on dark blue."
-      }
-    }
-  },
-  "images": {
-    "clinical": "sha256:ece2b62b562532e91476973e9f1ac76a847aba20c9d94662aa01032b09876d4e",
-    "consulting": "sha256:610f2c52ba507026aa0b02f11df6139f76a3afaa893554504cac1ac37aed714d",
-    "editorial": "sha256:6f9ea7c7072f287cd9e993bc6ba6e9b7405cfc0d7dc2122890985c4b8cadceb3",
-    "midnight": "sha256:4ca1dfd101bed6a514ddde5f4484010bda852d0523fbccef8e574bc510d197a4",
-    "neutral": "sha256:b9766005da548d65e64ef84bf5f449be9b64516760120370f8ce41d60a6aa716",
-    "technical": "sha256:27383b97240b7e182c815059e1e0a548f9284ff620ff03ad040a5d308944cce4"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:ece2b62b562532e91476973e9f1ac76a847aba20c9d94662aa01032b09876d4e",
-      "freshHash": "sha256:ece2b62b562532e91476973e9f1ac76a847aba20c9d94662aa01032b09876d4e",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
     },
     "consulting": {
-      "judgedHash": "sha256:610f2c52ba507026aa0b02f11df6139f76a3afaa893554504cac1ac37aed714d",
-      "freshHash": "sha256:610f2c52ba507026aa0b02f11df6139f76a3afaa893554504cac1ac37aed714d",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
+      "progress-tracker-fixed-order": {
+        "answer": "yes",
+        "evidence": "The navy connector leads from Diagnose through Design to the electric-blue Build marker, and a gray connector extends to Roll out."
+      },
+      "progress-tracker-count": {
+        "answer": "yes",
+        "evidence": "Four evenly spaced marker positions correspond to Diagnose, Design, Build and Roll out, consistent with the Step 3 of 4 caption."
+      },
+      "progress-tracker-current": {
+        "answer": "yes",
+        "evidence": "An electric-blue circle numbered 3 and the only bold stage name emphasize Build. The first pair are checked and the last stage has a hollow 4 and readable Not started text."
+      },
+      "progress-tracker-done-mark": {
+        "answer": "yes",
+        "evidence": "The first two solid navy badges show white ticks, and a separate gray Done appears in both finished columns."
+      },
+      "progress-tracker-step-names": {
+        "answer": "yes",
+        "evidence": "All stage titles name actions. Roll out is the only two-word title beside the single words Diagnose, Design and Build."
+      },
+      "progress-tracker-position-in-words": {
+        "answer": "yes",
+        "evidence": "The short navy caption over the start of the sequence explicitly reads Step 3 of 4 before the row of marks."
+      },
+      "progress-tracker-status-only": {
+        "answer": "yes",
+        "evidence": "Under the bright 3, Build is followed by In progress. The other columns similarly have one name and a single short status, with no task details or dates."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The rightmost outlined 4 starts the Roll out column and Not started sits directly under that name. The other three marks have the same local pairing."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Step 3 of 4 refers directly to the blue numbered stage, whose caption uses the ordinary phrase In progress, and the completed stages both say Done."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are no bar-side category labels. The status words line up below their own stage names at four points on one connector."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The navy stage name is about 17.37:1 on white, and even gray Not started is about 5.83:1. The light numeral in the electric-blue badge measures about 5.69:1."
+      }
     },
     "editorial": {
-      "judgedHash": "sha256:b5352c1f4b0eccd3f459675164229a26e0f28d0d4158019c43d688745bd1d01e",
-      "freshHash": "sha256:6f9ea7c7072f287cd9e993bc6ba6e9b7405cfc0d7dc2122890985c4b8cadceb3",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 7
+      "progress-tracker-fixed-order": {
+        "answer": "yes",
+        "evidence": "On the cream field a dark line runs from the completed diagnosis and design stages to Build, then a softer line moves right into Roll out."
+      },
+      "progress-tracker-count": {
+        "answer": "yes",
+        "evidence": "Two filled check circles, the terracotta 3 and a thin outlined 4 mark exactly four steps."
+      },
+      "progress-tracker-current": {
+        "answer": "yes",
+        "evidence": "Build is bold beneath the rust circle and says In progress. The earlier pair are checked and the hollow Roll out circle keeps its dark, readable name and status."
+      },
+      "progress-tracker-done-mark": {
+        "answer": "yes",
+        "evidence": "Both dark filled discs contain light ticks, and the completed stage names each have brown-gray Done underneath."
+      },
+      "progress-tracker-step-names": {
+        "answer": "yes",
+        "evidence": "The cream tracker keeps the names to short action phrases, starting with Diagnose and ending with the two-word Roll out."
+      },
+      "progress-tracker-position-in-words": {
+        "answer": "yes",
+        "evidence": "Above the first dark check and the thin connector, the letter-spaced position line reads Step 3 of 4."
+      },
+      "progress-tracker-status-only": {
+        "answer": "yes",
+        "evidence": "The cream layout gives each marker one stage title and one warm-gray status such as Done or In progress. There are no task lists or numeric progress figures in the columns."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The terracotta marker starts the Build column, with In progress immediately below the bold name. Each surrounding column uses the same marker-to-text alignment."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The written Step 3 of 4 agrees with the 3 on the terracotta Build badge. The two checked stages are each described as Done."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars have category labels here. The warm tracker puts its names beneath filled or outlined circles on the same line."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black stage lettering is about 15.44:1 on cream and the brown-gray status is about 5.98:1. The cream 3 against terracotta is about 5.31:1."
+      }
     },
     "midnight": {
-      "judgedHash": "sha256:19ab885d247dd9c21441ffb164f648e08a70e9993e4a3abeacaa3033c4b1ec37",
-      "freshHash": "sha256:4ca1dfd101bed6a514ddde5f4484010bda852d0523fbccef8e574bc510d197a4",
-      "channelDelta": 8,
-      "percentOverDelta": 0.000048225308641975306,
-      "maxChannelDelta": 13
+      "progress-tracker-fixed-order": {
+        "answer": "yes",
+        "evidence": "The paired bright connectors lead from Diagnose to Design to Build on one left-to-right line, ending with a dimmer connection to Roll out."
+      },
+      "progress-tracker-count": {
+        "answer": "yes",
+        "evidence": "The dark slide has exactly four positions, two white checks followed by a blue filled 3 and a hollow 4."
+      },
+      "progress-tracker-current": {
+        "answer": "yes",
+        "evidence": "A periwinkle badge and bold white Build set the current step apart. The finished pair have check marks, and the outlined Roll out step still has a bright label and clear status."
+      },
+      "progress-tracker-done-mark": {
+        "answer": "yes",
+        "evidence": "Diagnose and Design both use dark ticks inside white filled circles, reinforced by light blue-gray Done captions."
+      },
+      "progress-tracker-step-names": {
+        "answer": "yes",
+        "evidence": "The four white stage names read Diagnose, Design, Build and Roll out, consistently phrased as verbs of one or two words."
+      },
+      "progress-tracker-position-in-words": {
+        "answer": "yes",
+        "evidence": "A white Step 3 of 4 is printed above the first marker on the navy field and corresponds to the highlighted 3 farther along the line."
+      },
+      "progress-tracker-status-only": {
+        "answer": "yes",
+        "evidence": "The midnight tracker uses just the four stage names and their short status lines, ending with Roll out and Not started under the outlined 4."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Done under Design is placed beneath the second white check, while In progress belongs to the bold Build text below the blue mark."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The 3 in the light-blue badge matches the position named above. The plain Done and In progress captions spell out the states indicated by the marks."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are no category labels alongside horizontal bars. The dark layout has stacked names and statuses below four circular markers."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The white Roll out text is about 16.71:1 against navy, and its blue-gray status about 7.35:1. The dark 3 on the light-blue badge is about 6.68:1."
+      }
     },
     "neutral": {
-      "judgedHash": "sha256:57425b0a5304ec8286c94b44d1a277892128cdf4d17318c4be5144ea2adcd144",
-      "freshHash": "sha256:b9766005da548d65e64ef84bf5f449be9b64516760120370f8ce41d60a6aa716",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 8
+      "progress-tracker-fixed-order": {
+        "answer": "yes",
+        "evidence": "The line joins two completed stages to blue Build and then continues in gray to Roll out, following the stage sequence across one row."
+      },
+      "progress-tracker-count": {
+        "answer": "yes",
+        "evidence": "One marker appears above each of the four separate label columns, from Diagnose on the left to Roll out on the right."
+      },
+      "progress-tracker-current": {
+        "answer": "yes",
+        "evidence": "Build alone has a blue filled number and a heavier name. The dark first badges have ticks and the fourth badge is outlined above readable text."
+      },
+      "progress-tracker-done-mark": {
+        "answer": "yes",
+        "evidence": "The near-black Diagnose and Design discs each contain a white check. Done is repeated below the two names."
+      },
+      "progress-tracker-step-names": {
+        "answer": "yes",
+        "evidence": "The named sequence uses brief verbs throughout, including the one-word Build and two-word Roll out."
+      },
+      "progress-tracker-position-in-words": {
+        "answer": "yes",
+        "evidence": "The neutral track's top line says Step 3 of 4, and the blue numbered position appears above Build lower down."
+      },
+      "progress-tracker-status-only": {
+        "answer": "yes",
+        "evidence": "The two checked columns each end in Done. Build and Roll out have one corresponding status line apiece, without dates or percentage callouts."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The outlined 4 sits directly over Roll out and its status. The wide spacing separates this label pair from Build and In progress."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Step 3 of 4 uses the same position as the blue 3, with the short In progress below Build and Not started at the outlined fourth position."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels appear beside horizontal bars. The light tracker pairs text with checks or numbered circles along a connector."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark stage lettering is about 17.63:1 on white, and gray status lettering about 5.96:1. The white numeral stays readable on royal blue at about 5.90:1."
+      }
     },
     "technical": {
-      "judgedHash": "sha256:27383b97240b7e182c815059e1e0a548f9284ff620ff03ad040a5d308944cce4",
-      "freshHash": "sha256:27383b97240b7e182c815059e1e0a548f9284ff620ff03ad040a5d308944cce4",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
+      "progress-tracker-fixed-order": {
+        "answer": "yes",
+        "evidence": "Thin navy connectors progress from Diagnose to Design to Build. A softer connector leads from there to the final Roll out marker on the same track."
+      },
+      "progress-tracker-count": {
+        "answer": "yes",
+        "evidence": "The pale blue-gray slide shows four stops, identifiable by two checks and the later numerals 3 and 4."
+      },
+      "progress-tracker-current": {
+        "answer": "yes",
+        "evidence": "A blue 3 and heavy Build text flag the active stage. The finished circles contain checks, and Roll out uses a simple ring with undimmed navy name text."
+      },
+      "progress-tracker-done-mark": {
+        "answer": "yes",
+        "evidence": "The two solid navy circles have white ticks and the short Done label appears beneath both finished stage names."
+      },
+      "progress-tracker-step-names": {
+        "answer": "yes",
+        "evidence": "Diagnose, Design, Build and Roll out stay in the same verb form, using at most two words in any column."
+      },
+      "progress-tracker-position-in-words": {
+        "answer": "yes",
+        "evidence": "The bold navy heading reports Step 3 of 4 directly above the mark row, including the 3 over Build."
+      },
+      "progress-tracker-status-only": {
+        "answer": "yes",
+        "evidence": "Build uses one bold name and the short In progress line below. The Done and Not started columns follow that same two-line content structure."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each name begins at the left edge of its circle, with status directly underneath. In progress is grouped specifically with Build and the blue 3."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The upper Step 3 of 4 statement and the numbered Build marker agree. The term Done under each check makes the completed state explicit in words."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are no category labels beside horizontal bars. The technical slide puts titles and statuses below markers connected on a single thin line."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The navy Roll out label is about 15.91:1 and slate status about 7.22:1 against the cool background. The white 3 in the blue badge is about 7.46:1."
+      }
     }
   },
   "history": [
@@ -608,6 +608,253 @@
           "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
         }
       ]
+    },
+    {
+      "definition": "sha256:c9c587e6f112d32cc943e7d9b6711501accbe9ae80cd326848aaa14daa6b0bac",
+      "checklist": "sha256:02a911d389dc89ad2d4250ccbb78efacaa3e7c84d6a140e0ea704627f4145b21",
+      "images": {
+        "clinical": "sha256:ece2b62b562532e91476973e9f1ac76a847aba20c9d94662aa01032b09876d4e",
+        "consulting": "sha256:610f2c52ba507026aa0b02f11df6139f76a3afaa893554504cac1ac37aed714d",
+        "editorial": "sha256:6f9ea7c7072f287cd9e993bc6ba6e9b7405cfc0d7dc2122890985c4b8cadceb3",
+        "midnight": "sha256:4ca1dfd101bed6a514ddde5f4484010bda852d0523fbccef8e574bc510d197a4",
+        "neutral": "sha256:b9766005da548d65e64ef84bf5f449be9b64516760120370f8ce41d60a6aa716",
+        "technical": "sha256:27383b97240b7e182c815059e1e0a548f9284ff620ff03ad040a5d308944cce4"
+      },
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "progress-tracker-fixed-order": {
+            "answer": "yes",
+            "evidence": "One horizontal track connects Diagnose, Design, Build and Roll out in order."
+          },
+          "progress-tracker-count": {
+            "answer": "yes",
+            "evidence": "Four markers appear."
+          },
+          "progress-tracker-current": {
+            "answer": "yes",
+            "evidence": "Build is bold with a blue mark, completed steps have ticks and Roll out has a plain readable outline."
+          },
+          "progress-tracker-done-mark": {
+            "answer": "yes",
+            "evidence": "Diagnose and Design each carry a tick and Done."
+          },
+          "progress-tracker-step-names": {
+            "answer": "yes",
+            "evidence": "Diagnose, Design, Build and Roll out are short verb forms."
+          },
+          "progress-tracker-position-in-words": {
+            "answer": "yes",
+            "evidence": "Step 3 of 4 is written above the track."
+          },
+          "progress-tracker-status-only": {
+            "answer": "yes",
+            "evidence": "Only a step name and its state appear under each marker."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "In progress sits directly beneath Build and its numbered mark."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark labels and slate statuses read on white, and the white 3 reads on blue."
+          }
+        },
+        "consulting": {
+          "progress-tracker-fixed-order": {
+            "answer": "yes",
+            "evidence": "All four stages follow the same line from Diagnose to Roll out."
+          },
+          "progress-tracker-count": {
+            "answer": "yes",
+            "evidence": "The line links exactly four steps."
+          },
+          "progress-tracker-current": {
+            "answer": "yes",
+            "evidence": "A bright blue 3 and bold Build mark the current step, ticks mark done and a readable outline marks upcoming Roll out."
+          },
+          "progress-tracker-done-mark": {
+            "answer": "yes",
+            "evidence": "Both finished marks show white ticks and the word Done."
+          },
+          "progress-tracker-step-names": {
+            "answer": "yes",
+            "evidence": "Each stage name is a one- or two-word action."
+          },
+          "progress-tracker-position-in-words": {
+            "answer": "yes",
+            "evidence": "The caption says Step 3 of 4."
+          },
+          "progress-tracker-status-only": {
+            "answer": "yes",
+            "evidence": "Each stage carries its name and status, with no dates or activities beneath."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The words under each circle align to that stage."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The horizontal marks are connectors."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark stage and status text contrasts on white and the white 3 contrasts on blue."
+          }
+        },
+        "editorial": {
+          "progress-tracker-fixed-order": {
+            "answer": "yes",
+            "evidence": "The four circles create one left-to-right Diagnose-to-Roll out track."
+          },
+          "progress-tracker-count": {
+            "answer": "yes",
+            "evidence": "Four labeled stages are visible."
+          },
+          "progress-tracker-current": {
+            "answer": "yes",
+            "evidence": "Build is bold with a rust badge, two earlier stages have ticks and the last circle is open with readable text."
+          },
+          "progress-tracker-done-mark": {
+            "answer": "yes",
+            "evidence": "The first two steps have white ticks and Done captions."
+          },
+          "progress-tracker-step-names": {
+            "answer": "yes",
+            "evidence": "Diagnose, Design, Build and Roll out all use short verb wording."
+          },
+          "progress-tracker-position-in-words": {
+            "answer": "yes",
+            "evidence": "Step 3 of 4 is written directly above the marks."
+          },
+          "progress-tracker-status-only": {
+            "answer": "yes",
+            "evidence": "The tracker shows stage name and status for each mark."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Not started aligns directly under Roll out."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark names and brown-gray statuses contrast with cream and the white 3 stands out on rust."
+          }
+        },
+        "midnight": {
+          "progress-tracker-fixed-order": {
+            "answer": "yes",
+            "evidence": "A single line links diagnosis, design, build and rollout from left to right."
+          },
+          "progress-tracker-count": {
+            "answer": "yes",
+            "evidence": "The track shows four named steps."
+          },
+          "progress-tracker-current": {
+            "answer": "yes",
+            "evidence": "Build combines bold type and a blue disc, while two ticks and an outlined 4 mark the other states."
+          },
+          "progress-tracker-done-mark": {
+            "answer": "yes",
+            "evidence": "Both completed stages carry a dark tick in a white circle and a Done label."
+          },
+          "progress-tracker-step-names": {
+            "answer": "yes",
+            "evidence": "All four names use one or two words in verb form."
+          },
+          "progress-tracker-position-in-words": {
+            "answer": "yes",
+            "evidence": "The white caption above the first mark reads Step 3 of 4."
+          },
+          "progress-tracker-status-only": {
+            "answer": "yes",
+            "evidence": "Each mark has a name and status only."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Build and In progress sit underneath the blue 3."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "White names and light slate statuses contrast with navy, and the dark 3 contrasts on bright blue."
+          }
+        },
+        "neutral": {
+          "progress-tracker-fixed-order": {
+            "answer": "yes",
+            "evidence": "Diagnose, Design, Build and Roll out follow one horizontal track."
+          },
+          "progress-tracker-count": {
+            "answer": "yes",
+            "evidence": "There are four markers."
+          },
+          "progress-tracker-current": {
+            "answer": "yes",
+            "evidence": "Build is bold and blue-marked, finished stages are checked and Roll out uses a readable outlined marker."
+          },
+          "progress-tracker-done-mark": {
+            "answer": "yes",
+            "evidence": "Diagnose and Design both show ticks and Done."
+          },
+          "progress-tracker-step-names": {
+            "answer": "yes",
+            "evidence": "The four names are short consistent verb phrases."
+          },
+          "progress-tracker-position-in-words": {
+            "answer": "yes",
+            "evidence": "The label above the track states Step 3 of 4."
+          },
+          "progress-tracker-status-only": {
+            "answer": "yes",
+            "evidence": "The only stage-level text is the name and status."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Status labels stack directly below the associated step names."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark type and medium-dark status text contrast on white and the white 3 contrasts with blue."
+          }
+        },
+        "technical": {
+          "progress-tracker-fixed-order": {
+            "answer": "yes",
+            "evidence": "One line joins four ordered steps starting at Diagnose."
+          },
+          "progress-tracker-count": {
+            "answer": "yes",
+            "evidence": "There are four circles and four stage names."
+          },
+          "progress-tracker-current": {
+            "answer": "yes",
+            "evidence": "Build stands out in bold with a blue 3, ticks signal finished stages and the final stage is plain but dark and readable."
+          },
+          "progress-tracker-done-mark": {
+            "answer": "yes",
+            "evidence": "Ticks and Done appear for both earlier steps."
+          },
+          "progress-tracker-step-names": {
+            "answer": "yes",
+            "evidence": "All names are short verbs or verb phrases, including Roll out."
+          },
+          "progress-tracker-position-in-words": {
+            "answer": "yes",
+            "evidence": "Step 3 of 4 appears in text above the track."
+          },
+          "progress-tracker-status-only": {
+            "answer": "yes",
+            "evidence": "Every stage has only a name and state besides its marker."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each stage's status aligns beneath the name and circle."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Navy stage names and slate statuses contrast with pale gray, and the white 3 sits on dark blue."
+          }
+        }
+      }
     }
   ]
 }

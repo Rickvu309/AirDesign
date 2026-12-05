@@ -141,7 +141,7 @@ export const peerStrip = defineBlock({
             ),
           ]
     return scaleColumn("Peer strip", "{layout.region.peerStrip.w}", "{layout.region.peerStrip.h}", [
-      kit.part("label", { name: "Finding", text: title, emphasis: "emphasised" }),
+      kit.part("label", { name: "Finding", text: title, size: "heading-compact" }),
       kit.part("label", { name: "Metric", text: metric, size: "small" }),
       scaleTrack(kit, { min, max }, spread ? "{layout.region.peerTrack.spread.h}" : "{layout.region.peerTrack.h}", [
         ...values.map((value) => {

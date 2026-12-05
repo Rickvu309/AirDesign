@@ -126,6 +126,7 @@
     "layout.region.gapAnalysis.w": 1120,
     "layout.region.headToHead.w": "{layout.region.body.w}",
     "layout.region.matrix.w": 760,
+    "layout.region.peerStrip.w": 1344,
     "layout.region.positioningMap.key.w": 328,
     "layout.region.positioningMap.w": 1104,
     "layout.region.rating.w": 200,

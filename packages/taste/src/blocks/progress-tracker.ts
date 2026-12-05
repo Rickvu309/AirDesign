@@ -137,7 +137,7 @@ export const progressTracker = defineBlock({
       type: "frame",
       name: "Progress",
       props: {
-        box: { x: 0, y: 0, w: "{layout.region.steps.w}", h: 0, rotation: 0, flipH: false, flipV: false },
+        box: { x: 0, y: 0, w: "{layout.region.body.w}", h: 0, rotation: 0, flipH: false, flipV: false },
         sizing: { w: "fixed", h: "hug" },
         layout: { mode: "column", gap: 0, padding: flat, align: "top-left" },
       },
