@@ -1,6 +1,6 @@
 import type { Text, TextStyleName } from "@airdesign/doom"
 import { BlockPropertyError, choice, emphasis, emphases, filled, text } from "../block-props.js"
-import type { TemplateNode } from "../block-tree.js"
+import { type TemplateNode, columnFrame } from "../block-tree.js"
 import { definePart } from "./define-part.js"
 import { textLayer } from "./text-layer.js"
 
@@ -57,17 +57,9 @@ export const keyValue = definePart({
       const chars = `${named} ${content}`
       return fieldLine(name, chars, style, { end: named.length, ...keyRun }, { end: chars.length, ...valueRun })
     }
-    return {
-      type: "frame",
-      name: `${name} pair`,
-      props: {
-        sizing: { w: "fill", h: "hug" },
-        layout: { mode: "column", gap: 0, padding: { t: 0, r: 0, b: 0, l: 0 }, align: "top-left" },
-      },
-      children: [
-        fieldLine(`Key: ${name}`, label, identifier, { end: label.length, ...keyRun }),
-        fieldLine(name, content, style, { end: content.length, ...valueRun }),
-      ],
-    }
+    return columnFrame(`${name} pair`, { sizing: { w: "fill", h: "hug" } }, [
+      fieldLine(`Key: ${name}`, label, identifier, { end: label.length, ...keyRun }),
+      fieldLine(name, content, style, { end: content.length, ...valueRun }),
+    ])
   },
 })

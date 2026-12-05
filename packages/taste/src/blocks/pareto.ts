@@ -1,7 +1,7 @@
 import { propOf, readNodeId } from "@airdesign/doom"
 import { BlockPropertyError, filled, keysOf, rows, text, level, counts } from "../block-props.js"
 import { fixedFacts } from "../fixed-facts.js"
-import type { LayoutFrame } from "../block-tree.js"
+import { type LayoutFrame, noPadding, plotFrame, rowFrame } from "../block-tree.js"
 import { chartFrame, ordered, subtitleMeaning, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 import { sourceProperty } from "./source-line.js"
@@ -13,8 +13,6 @@ const widerMinimums = [
   "{sizing.pareto.minimum.causes9.w}",
 ] as const
 const half = 1 / 2
-const padding = { t: 0, r: 0, b: 0, l: 0 } as const
-
 export const pareto = defineBlock({
   name: "pareto",
   need: "prove",
@@ -73,19 +71,15 @@ export const pareto = defineBlock({
     const cumulative = ranked.map(({ value }) => (running += value))
     const at = cumulative[vital - 1]!
     const share = new Intl.NumberFormat("en", { style: "percent", maximumFractionDigits: 1 }).format(at / total)
-    const plot: LayoutFrame = {
-      type: "frame",
-      name: "Plot",
-      props: {
+    const plot: LayoutFrame = plotFrame(
+      "Plot",
+      {
         sizing: { w: "fill", h: "fill" },
-        layout: {
-          mode: "plot",
-          x: { kind: "band", count: ranked.length, share: "{chart.stackShare}", max: "{chart.stackMax}" },
-          y: { kind: "linear", min: 0, max: total },
-          padding,
-        },
+        x: { kind: "band", count: ranked.length, share: "{chart.stackShare}", max: "{chart.stackMax}" },
+        y: { kind: "linear", min: 0, max: total },
+        padding: noPadding,
       },
-      children: [
+      [
         kit.part("value-axis", {
           ticks: Array.from({ length: limits.ticks + 1 }, (_, i) => {
             const at = (i / limits.ticks) * total
@@ -155,16 +149,15 @@ export const pareto = defineBlock({
           { plot: { x: vital - half, y: total } },
         ),
       ],
-    }
-    const scales: LayoutFrame = {
-      type: "frame",
-      name: "Scale titles",
-      props: { sizing: { w: "fill", h: "hug" }, layout: { mode: "row", gap: 0, padding, align: "center-left" } },
-      children: [
+    )
+    const scales: LayoutFrame = rowFrame(
+      "Scale titles",
+      { sizing: { w: "fill", h: "hug" }, padding: noPadding, align: "center-left" },
+      [
         kit.part("label", { name: "Count scale", text: unit, size: "caption" }),
         kit.part("label", { name: "Share scale", text: "Cumulative percentage", size: "caption", align: "right" }),
       ],
-    }
+    )
     return chartFrame("Pareto chart", "{layout.region.body.w}", { title, subtitle, source }, plot, kit, note, scales)
   },
   fit: ({ doom, drawn, variables }) => {

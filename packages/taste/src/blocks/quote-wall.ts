@@ -1,14 +1,11 @@
 import { BlockPropertyError, type Entry, filled, keysOf, picture, records, text, counts } from "../block-props.js"
-import type { Child } from "../block-tree.js"
+import { type Child, columnFrame, gridFrame, originBox } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 import { sourceLine } from "./source-line.js"
 
 export const quoteWallRules = counts({ fewest: 3, most: 9, mostWords: 33, square: 4, columns: 3, listed: 12 })
-
-const flat = { t: 0, r: 0, b: 0, l: 0 } as const
-
 type Voice = { readonly words: string; readonly person: string; readonly role: string; readonly picture: string }
 
 const refuse = (note: string): never => {
@@ -131,34 +128,24 @@ export const quoteWall = defineBlock({
     const columns = voices.length === quoteWallRules.square ? 2 : quoteWallRules.columns
     const rows = Math.ceil(voices.length / columns)
     const keys = keysOf(voices.map(({ person, role }) => person || role))
-    return {
-      type: "frame",
-      name: "Quote wall",
-      props: {
-        box: { x: 0, y: 0, w: "{layout.region.body.w}", h: 0, rotation: 0, flipH: false, flipV: false },
-        sizing: { w: "fixed", h: "hug" },
-        layout: { mode: "column", gap: "{gap.group}", padding: flat, align: "top-left" },
-      },
-      children: [
+    return columnFrame(
+      "Quote wall",
+      { box: originBox("{layout.region.body.w}", 0), sizing: { w: "fixed", h: "hug" }, gap: "{gap.group}" },
+      [
         ...(title.trim() === "" ? [] : [kit.part("header", { name: "Title", text: title, size: "small" })]),
-        {
-          type: "frame",
-          name: "Quotes",
-          props: {
+        gridFrame(
+          "Quotes",
+          {
             sizing: { w: "fill", h: "hug" },
-            layout: {
-              mode: "grid",
-              columns: Array.from({ length: columns }, () => ({ fr: 1 })),
-              rows: Array.from({ length: rows }, () => "hug" as const),
-              gap: "{gap.group}",
-              padding: flat,
-            },
+            columns: Array.from({ length: columns }, () => ({ fr: 1 })),
+            rows: Array.from({ length: rows }, () => "hug" as const),
+            gap: "{gap.group}",
           },
-          children: voices.map((voice, at) => card(kit, voice, keys[at]!, at, columns)),
-        },
+          voices.map((voice, at) => card(kit, voice, keys[at]!, at, columns)),
+        ),
         ...sourceLine(kit, source),
       ],
-    }
+    )
   },
   advice: "Use fewer or shorter quotes, or a wider box.",
 })

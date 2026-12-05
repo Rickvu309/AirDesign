@@ -1,5 +1,5 @@
 import { BlockPropertyError, gridMost, list, text, type Values, counts } from "../block-props.js"
-import type { Child, LayoutFrame } from "../block-tree.js"
+import { type Child, type LayoutFrame, columnFrame, rowFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
 import { gridOf, none, readTable, ruledRows, stacked, underRule } from "./table.js"
@@ -85,14 +85,12 @@ function ownersFrame(block: string, root: string, { rows }: OwnersProps, kit: Ki
       )
   })
   const used = order.filter((letter) => marked.some((cells) => cells.some((letters) => letters.includes(letter))))
-  const holder = (column: number, kind: "head" | "body", children: readonly Child[]): Child => ({
-    type: "frame",
-    name: names[column] ?? "",
-    props: {
-      cell: { row: 0, col: column },
-      sizing: { w: "fill", h: "fill" },
-      layout: {
-        mode: "column",
+  const holder = (column: number, kind: "head" | "body", children: readonly Child[]): Child =>
+    columnFrame(
+      names[column] ?? "",
+      {
+        cell: { row: 0, col: column },
+        sizing: { w: "fill", h: "fill" },
         gap: "{space.050}",
         padding: { t: kind === "head" ? 0 : band, r: column === 0 ? gutter : 0, b: band, l: 0 },
         align:
@@ -104,9 +102,8 @@ function ownersFrame(block: string, root: string, { rows }: OwnersProps, kit: Ki
               ? "bottom-center"
               : "center-center",
       },
-    },
-    children,
-  })
+      children,
+    )
   const heads = header.map((said, column) =>
     holder(column, "head", [
       column === 0
@@ -131,14 +128,15 @@ function ownersFrame(block: string, root: string, { rows }: OwnersProps, kit: Ki
             emphasis: letters.includes("A") ? "emphasised" : "default",
           }),
         ]
-  const key: Child = {
-    type: "frame",
-    name: "Key",
-    props: {
+  const key: Child = rowFrame(
+    "Key",
+    {
       sizing: { w: "fill", h: "hug" },
-      layout: { mode: "row", gap: "{space.400}", padding: { ...none, b: "{space.400}" }, align: "center-left" },
+      gap: "{space.400}",
+      padding: { ...none, b: "{space.400}" },
+      align: "center-left",
     },
-    children: used.map((letter) =>
+    used.map((letter) =>
       kit.part("label", {
         name: `Key: ${letter}`,
         text: `**${letter}** ${roles[letter]}`,
@@ -146,7 +144,7 @@ function ownersFrame(block: string, root: string, { rows }: OwnersProps, kit: Ki
         fit: "hug",
       }),
     ),
-  }
+  )
   const taskShare = kit.number("{layout.region.ownersTable.taskShare}")
   const taskFr = (count * taskShare) / (1 - taskShare)
   const grid = gridOf([{ fr: taskFr }, ...header.slice(1).map(() => ({ fr: 1 }))], 0, underRule)

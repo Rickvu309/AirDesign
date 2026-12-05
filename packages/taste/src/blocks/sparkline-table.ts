@@ -1,6 +1,6 @@
 import { BlockPropertyError, keysOf, names, counts } from "../block-props.js"
 import { measures } from "../measure-property.js"
-import type { Child, LayoutFrame } from "../block-tree.js"
+import { type Child, type LayoutFrame, rowFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { formats } from "../variables.js"
 import { defineBlock } from "./define-block.js"
@@ -230,21 +230,18 @@ export const sparklineTable = defineBlock({
     const gutter = wide && form === "default" ? "{space.600}" : "{space.300}"
     const holder =
       (key: string, kind: RuledRow["kind"], row: number) =>
-      (column: Column, at: number): Child => ({
-        type: "frame",
-        name: `${column.name}: ${key}`,
-        props: {
-          cell: { row, col: at },
-          sizing: { w: "fill", h: "fill" },
-          layout: {
-            mode: "row",
+      (column: Column, at: number): Child =>
+        rowFrame(
+          `${column.name}: ${key}`,
+          {
+            cell: { row, col: at },
+            sizing: { w: "fill", h: "fill" },
             gap: "{space.100}",
             padding: { t: kind === "head" ? 0 : band, r: 0, b: band, l: at === 0 ? 0 : gutter },
             align: `${kind === "head" ? "bottom" : "center"}-${column.align === "end" ? "right" : "left"}`,
           },
-        },
-        children: kind === "head" ? headingOf(column, kit) : [],
-      })
+          kind === "head" ? headingOf(column, kit) : [],
+        )
     const keys = keysOf(
       histories.map(({ key }) => key),
       (at) => `Measure ${String(at + 1)}`,
@@ -263,18 +260,16 @@ export const sparklineTable = defineBlock({
                 key: `Group ${history.group}`,
                 kind: "heading",
                 cells: (row: number) => [
-                  {
-                    type: "frame",
-                    name: `Group: ${history.group}`,
-                    props: {
+                  rowFrame(
+                    `Group: ${history.group}`,
+                    {
                       cell: { row, col: 0, colSpan: columns.length },
                       sizing: { w: "fill", h: "fill" },
-                      layout: { mode: "row", gap: 0, padding: { t: band, r: 0, b: band, l: 0 }, align: "bottom-left" },
+                      padding: { t: band, r: 0, b: band, l: 0 },
+                      align: "bottom-left",
                     },
-                    children: [
-                      kit.part("cell", { name: `Name: Group ${history.group}`, text: history.group, weight: "bold" }),
-                    ],
-                  } satisfies LayoutFrame,
+                    [kit.part("cell", { name: `Name: Group ${history.group}`, text: history.group, weight: "bold" })],
+                  ) satisfies LayoutFrame,
                 ],
               } satisfies RuledRow,
             ]
