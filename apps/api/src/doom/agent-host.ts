@@ -241,19 +241,7 @@ export function agentHost(deps: AgentHostDeps): Omit<DeckHost, "admit" | "sendFe
       remember: (deck, agent, rev) => rememberAgentRead(db, deck, agent, rev),
       byPerson: (deck, revs) => personRevs(db, deck, revs),
     },
-    list: guarded(async (cursor, limit) => {
-      const found = await listDoom(db, email, cursor, limit + 1)
-      const decks = found.slice(0, limit).flatMap((row) => {
-        const id = readDeckId(row.id)
-        return id.ok ? [{ deck: id.deck, name: row.name, rev: row.rev }] : []
-      })
-      const last = decks.at(-1)
-      return {
-        ok: true,
-        decks,
-        ...(found.length > limit && last !== undefined ? { next: last.deck } : {}),
-      } as const
-    }),
+    list: guarded(async (cursor, limit) => ({ ok: true, ...(await listDoom(db, email, cursor, limit)) }) as const),
     create: guarded(async (name, theme, format, once) => {
       const id = deckFor(once)
       if (!id.ok) return refusal("deck")
