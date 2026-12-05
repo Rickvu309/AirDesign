@@ -9,10 +9,18 @@ export type DfdLink = Pick<ZoneLink, "from" | "to"> & Required<Pick<ZoneLink, "s
 
 type Point = { readonly x: number; readonly y: number }
 type Rect = Point & { readonly w: number; readonly h: number }
-type Cell = { readonly column: number; readonly row: number }
+export type DfdCell = { readonly column: number; readonly row: number }
+type Cell = DfdCell
 type Grid = { readonly columns: number; readonly rows: number }
 type Side = "left" | "right" | "up" | "down"
-type Wire = { readonly from: Point; readonly to: Point }
+export type DfdWire = { readonly from: Point; readonly to: Point }
+type Wire = DfdWire
+export type DfdPlaceable = (part: DfdPart, cell: DfdCell, placed: ReadonlyMap<string, DfdCell>) => boolean
+export type DfdLabelAt = (
+  link: DfdLink,
+  line: DfdWire,
+  nodes: ReadonlyMap<string, Rect>,
+) => (Point & { readonly w: number }) | undefined
 type Spacing = {
   readonly cellW: number
   readonly minimumCellH: number
@@ -57,7 +65,13 @@ function cellsOf({ columns, rows }: Grid): readonly Cell[] {
   }))
 }
 
-function arrange(parts: readonly DfdPart[], links: readonly DfdLink[], ports: readonly Ports[], grid: Grid) {
+function arrange(
+  parts: readonly DfdPart[],
+  links: readonly DfdLink[],
+  ports: readonly Ports[],
+  grid: Grid,
+  placeable?: DfdPlaceable,
+) {
   const cells = cellsOf(grid)
   const layout = new Map<string, Cell>()
   const roles = new Map(parts.map(({ name, type }) => [name, type]))
@@ -84,6 +98,7 @@ function arrange(parts: readonly DfdPart[], links: readonly DfdLink[], ports: re
     if (part === undefined) return boundarySides()
     for (const cell of cells) {
       if ([...layout.values()].includes(cell)) continue
+      if (placeable !== undefined && !placeable(part, cell, layout)) continue
       const fits = links.every(({ from, to }) => {
         const opposite = from === part.name ? to : to === part.name ? from : undefined
         const other = opposite === undefined ? undefined : layout.get(opposite)
@@ -167,6 +182,8 @@ export function drawDfd(
     spacing,
     reservePorts = false,
     minRows = 1,
+    placeable,
+    labelAt,
     refuse,
   }: {
     readonly name: string
@@ -177,6 +194,8 @@ export function drawDfd(
     readonly spacing: Spacing
     readonly reservePorts?: boolean
     readonly minRows?: number
+    readonly placeable?: DfdPlaceable
+    readonly labelAt?: DfdLabelAt
     readonly refuse: (field: string, note: string) => never
   },
 ): {
@@ -225,7 +244,7 @@ export function drawDfd(
   )
   if (options.length === 0) refuse("box.w", `give ${name} more room or split its parts across slides`)
   const attempt = (grid: Grid) => {
-    const arranged = arrange(parts, local, ports, grid)
+    const arranged = arrange(parts, local, ports, grid, placeable)
     return arranged === undefined ? undefined : { ...grid, ...arranged }
   }
   const arranged = options.map(attempt).find((option) => option !== undefined)
@@ -280,8 +299,9 @@ export function drawDfd(
       to: rim(b, horizontal, offset, -sign, roles.get(to)),
     }
     flows.set(name, line)
-    const middle = { x: (line.from.x + line.to.x) / 2, y: (line.from.y + line.to.y) / 2 }
-    const maxLabelW = spacing.labelWidth
+    const placedLabel = labelAt?.(link, line, rects)
+    const middle = placedLabel ?? { x: (line.from.x + line.to.x) / 2, y: (line.from.y + line.to.y) / 2 }
+    const maxLabelW = placedLabel?.w ?? spacing.labelWidth
     const labelW = horizontal ? Math.min(maxLabelW, Math.abs(line.from.x - line.to.x) - inset) : maxLabelW
     const size = kit.labelSize(says, "caption", labelW)
     const labelH = size.h

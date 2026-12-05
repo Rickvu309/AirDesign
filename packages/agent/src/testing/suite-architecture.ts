@@ -14,6 +14,7 @@ import { stateMachineScenario } from "./state-machine-scenario.js"
 import { containerView } from "./suite-container-view.js"
 import { dataFlow } from "./suite-data-flow.js"
 import { hybridConnectivityScenario } from "./suite-hybrid-connectivity.js"
+import { threatModel } from "./suite-threat-model.js"
 import type { SuiteRow } from "./suite.js"
 import { useCase } from "./use-case-scenario.js"
 
@@ -444,6 +445,7 @@ export const architectureRows: readonly SuiteRow[] = [
   classDiagram,
   dataFlow,
   gitGraph,
+  threatModel,
   useCase,
 ]
   .toSorted((a, b) => a.id.localeCompare(b.id))

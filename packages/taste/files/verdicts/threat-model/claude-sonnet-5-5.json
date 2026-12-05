@@ -1,0 +1,344 @@
+{
+  "block": "threat-model",
+  "definition": "sha256:3019d069f65ea9b69a07219a10fa541d24aff89e92acd75a6d2007467bdd96e8",
+  "checklist": "sha256:808b5435da38b2044a093043ff7ff883bfb8de63a808c819867e9bb1298e4779",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-05",
+  "images": {
+    "clinical": "sha256:91ccb2ad6f4537fb8561200c4ab65cfb53f2f89343378b3a6891dc309055f641",
+    "consulting": "sha256:15cfc927c5cb3ac9d2c224763af86dc4493b611930b853b44895bc9bf0b11612",
+    "editorial": "sha256:8121d31de0066d0ff7dfd88aa903c35a48c107effdfdb854894b2a76c9a3cfe4",
+    "midnight": "sha256:2427d31ea975ca3e8bd82df1c43e6e04f1eaf53058127188f7493f3cb1bde2cc",
+    "neutral": "sha256:fc344d29bcc724cad771b7b3276fdd7cc989cd794ed99d9d61979fb0820f23fe",
+    "technical": "sha256:ac15c214c9b809ccfea53f9f760f6952a1b65d3541e92489cc10261f23603c40"
+  },
+  "answers": {
+    "clinical": {
+      "threat-model-diagram": {
+        "answer": "yes",
+        "evidence": "Clinical white slide: Mobile app and Payment provider are plain rectangles, 1.0 Checkout, 2.0 Payments and 3.0 Fulfilment are numbered ovals, Order records is two parallel lines, and arrows carry named flows."
+      },
+      "threat-model-trust-change": {
+        "answer": "yes",
+        "evidence": "A blue dashed vertical line splits Public internet from Payments network, and Checkout request, Charge request and Payment webhook visibly cross it."
+      },
+      "threat-model-threat-target": {
+        "answer": "yes",
+        "evidence": "Pins sit on identifiable targets: 1 on the Checkout request crossing, 2 on the Payment webhook crossing, 3 on the Checkout oval, 4 on the Order records store."
+      },
+      "threat-model-pin-key": {
+        "answer": "yes",
+        "evidence": "Dark discs numbered 1-4 in the diagram match four numbered entries at right, each with one pin location and a clear target."
+      },
+      "threat-model-stride": {
+        "answer": "yes",
+        "evidence": "Key entries read Information disclosure, Spoofing, Denial of service, Repudiation, each with a short sentence such as Forged webhook marks order paid."
+      },
+      "threat-model-response": {
+        "answer": "yes",
+        "evidence": "Threats 1-3 give Mitigate lines (encrypt in transit, verify its signature, rate limit per device); threat 4 says Mitigation to be defined, matching the headline."
+      },
+      "threat-model-notation-key": {
+        "answer": "yes",
+        "evidence": "Two-line key under the diagram covers rectangle, oval, parallel lines, arrow, dashed line and filled disc, and does not repeat in-place labels."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Flow labels such as Charge order and Paid order sit beside their arrows, and element names sit inside their shapes."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Webhook, Checkout and Order records appear with identical wording in diagram and key text."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars with category labels: this is a data flow diagram of boxes, ovals and arrows."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "All labels are full words (Payment provider, Fulfilment); no abbreviation appears."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark slate labels on white; the lighter grey key text and zone names still look well above 4.5:1."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black headline on white background, large text with strong contrast."
+      }
+    },
+    "consulting": {
+      "threat-model-diagram": {
+        "answer": "yes",
+        "evidence": "Consulting style on white: rectangles for Mobile app and Payment provider, three numbered ovals, parallel lines for Order records, arrows for flows."
+      },
+      "threat-model-trust-change": {
+        "answer": "yes",
+        "evidence": "A bright blue dashed line separates Public internet from Payments network, crossed by the Checkout request, Charge request and Payment webhook arrows."
+      },
+      "threat-model-threat-target": {
+        "answer": "yes",
+        "evidence": "Navy discs sit on the Checkout request crossing (1), webhook crossing (2), Checkout oval (3) and Order records store (4)."
+      },
+      "threat-model-pin-key": {
+        "answer": "yes",
+        "evidence": "Pins 1-4 each have one matching numbered key entry on the right and a distinct place on the diagram."
+      },
+      "threat-model-stride": {
+        "answer": "yes",
+        "evidence": "Each entry has a bold STRIDE name (Information disclosure, Spoofing, Denial of service, Repudiation) plus what goes wrong, e.g. Edits leave no audit trail."
+      },
+      "threat-model-response": {
+        "answer": "yes",
+        "evidence": "Three entries state a Mitigate line; Repudiation says Mitigation to be defined, flagged as unmitigated."
+      },
+      "threat-model-notation-key": {
+        "answer": "yes",
+        "evidence": "Grey key lines define all six marks used (rectangle, oval, parallel lines, arrow, dashed line, filled disc) without duplicating labels."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Labels like Order row and Paid order sit next to the arrow they name; the store name sits between its lines."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Webhook and Checkout wording matches between flow labels and threat sentences."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bar chart: the slide shows a DFD with ovals, rectangles and arrows."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations; names like Payment provider and Fulfilment are written in full."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Black labels on white pass easily; the mid-grey key text reads as roughly 5:1 or better against white."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Large bold dark navy headline on white, high contrast."
+      }
+    },
+    "editorial": {
+      "threat-model-diagram": {
+        "answer": "yes",
+        "evidence": "Warm cream slide: rectangles for the two external parties, numbered ovals for processes, two parallel lines for Order records, brown arrows for flows."
+      },
+      "threat-model-trust-change": {
+        "answer": "yes",
+        "evidence": "A rust-orange dashed line divides Public internet from Payments network; Checkout request, Charge request and Payment webhook arrows cross it."
+      },
+      "threat-model-threat-target": {
+        "answer": "yes",
+        "evidence": "Black discs mark the Checkout request crossing, the webhook crossing, the Checkout oval and the Order records store."
+      },
+      "threat-model-pin-key": {
+        "answer": "yes",
+        "evidence": "Each of discs 1-4 has one numbered key entry at right and a unique spot in the drawing."
+      },
+      "threat-model-stride": {
+        "answer": "yes",
+        "evidence": "Entries name Information disclosure, Spoofing, Denial of service and Repudiation, each followed by a concrete failure such as Bots flood checkout."
+      },
+      "threat-model-response": {
+        "answer": "yes",
+        "evidence": "Mitigate lines for 1-3 and Mitigation to be defined for 4 on the last key entry."
+      },
+      "threat-model-notation-key": {
+        "answer": "yes",
+        "evidence": "Key beneath the diagram names rectangle, oval, parallel lines, arrow, dashed line and filled disc; nothing already labelled in place is repeated."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Charge order sits beside the vertical arrow from Checkout to Payments; Order row beside the arrow into the store."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Payment webhook label and Forged webhook key text use the same term."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the exhibit is a threat-model DFD with shapes and arrows."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only complete words are used, e.g. Payment provider; no new abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on cream; the grey-brown key text is slightly lighter but still looks above 4.5:1."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black bold headline on cream background, strong contrast."
+      }
+    },
+    "midnight": {
+      "threat-model-diagram": {
+        "answer": "yes",
+        "evidence": "Dark navy slide: light-outlined rectangles (Mobile app, two-line Payment provider), ovals for 1.0-3.0, parallel lines for Order records, arrows for flows."
+      },
+      "threat-model-trust-change": {
+        "answer": "yes",
+        "evidence": "A light-blue dashed line separates Public internet from Payments network, and the three request/webhook arrows pass through it."
+      },
+      "threat-model-threat-target": {
+        "answer": "yes",
+        "evidence": "White discs sit on the Checkout request crossing, webhook crossing, Checkout oval and Order records store, each an identifiable element."
+      },
+      "threat-model-pin-key": {
+        "answer": "yes",
+        "evidence": "White discs 1-4 correspond one-to-one to the numbered key entries on the right."
+      },
+      "threat-model-stride": {
+        "answer": "yes",
+        "evidence": "Bold white STRIDE names (Information disclosure, Spoofing, Denial of service, Repudiation) each with a failure sentence."
+      },
+      "threat-model-response": {
+        "answer": "yes",
+        "evidence": "Three Mitigate lines and Mitigation to be defined on Repudiation."
+      },
+      "threat-model-notation-key": {
+        "answer": "yes",
+        "evidence": "Grey key text lists rectangle, oval, parallel lines, arrow, dashed line, filled disc; covers all marks without repeating labels."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Flow labels such as Charge request sit beside their arrows; Order records is centred between its two lines."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Checkout, webhook and Order records wording is the same in diagram and key."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars: dark slide shows a DFD with ovals and arrows."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "All labels spelled out; no abbreviations present."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White and light grey text on dark navy; even the dimmer grey key text is well above 4.5:1."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White bold headline on dark navy, very high contrast."
+      }
+    },
+    "neutral": {
+      "threat-model-diagram": {
+        "answer": "yes",
+        "evidence": "Neutral white slide: grey rectangles for external entities, ovals with 1.0/2.0/3.0 numbers, two parallel lines for Order records, labelled arrows."
+      },
+      "threat-model-trust-change": {
+        "answer": "yes",
+        "evidence": "Blue dashed vertical boundary between Public internet and Payments network, crossed by Checkout request, Charge request and Payment webhook."
+      },
+      "threat-model-threat-target": {
+        "answer": "yes",
+        "evidence": "Black discs placed at the Checkout request crossing, webhook crossing, Checkout oval and Order records store."
+      },
+      "threat-model-pin-key": {
+        "answer": "yes",
+        "evidence": "Pins 1-4 pair with four numbered entries in the right column; each pin sits at one specific target."
+      },
+      "threat-model-stride": {
+        "answer": "yes",
+        "evidence": "Every entry begins with a bold STRIDE category and a one-line threat, e.g. Forged webhook marks order paid."
+      },
+      "threat-model-response": {
+        "answer": "yes",
+        "evidence": "Threats 1-3 carry Mitigate lines; threat 4 reads Mitigation to be defined."
+      },
+      "threat-model-notation-key": {
+        "answer": "yes",
+        "evidence": "Key under the drawing explains rectangle, oval, parallel lines, arrow, dashed line and filled disc and nothing extra."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Paid order sits above the Payments-to-Fulfilment arrow; Charge order beside the vertical arrow."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Webhook and Order records terms are identical in diagram labels and key text."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars here; the figure is a flow diagram with shapes and arrows."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations; every label is a full word or phrase."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark grey-black labels on white; grey key text appears to clear 4.5:1."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold black headline on white, high contrast."
+      }
+    },
+    "technical": {
+      "threat-model-diagram": {
+        "answer": "yes",
+        "evidence": "Technical pale-blue-white slide: rectangles (Mobile app, two-line Payment provider), numbered ovals, parallel-line store Order records, slate arrows for flows."
+      },
+      "threat-model-trust-change": {
+        "answer": "yes",
+        "evidence": "Dashed blue line labelled by Public internet and Payments network zones; the Checkout request, Charge request and Payment webhook flows cross it."
+      },
+      "threat-model-threat-target": {
+        "answer": "yes",
+        "evidence": "Navy discs mark the Checkout request crossing, the webhook crossing, the Checkout oval and the Order records store."
+      },
+      "threat-model-pin-key": {
+        "answer": "yes",
+        "evidence": "Discs 1-4 each match exactly one numbered entry at right and point to one distinct element."
+      },
+      "threat-model-stride": {
+        "answer": "yes",
+        "evidence": "Each key entry leads with a STRIDE term (Information disclosure, Spoofing, Denial of service, Repudiation) and states the failure, e.g. Edits leave no audit trail."
+      },
+      "threat-model-response": {
+        "answer": "yes",
+        "evidence": "Mitigate lines for encrypt in transit, verify its signature, rate limit per device; Mitigation to be defined for Repudiation."
+      },
+      "threat-model-notation-key": {
+        "answer": "yes",
+        "evidence": "Larger grey key lines define rectangle, oval, parallel lines, arrow, dashed line, filled disc; no in-place label is duplicated."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Order row labels the arrow into the store, and Payment webhook sits under the lower arrow near the provider."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Checkout, webhook and Order records wording matches between flow labels and threat entries."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bar chart: the exhibit is a data flow diagram with ovals, rectangles and arrows."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "All names are spelled out in full (Fulfilment, Payment provider); no abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on near-white background; slate grey key text still looks above 4.5:1."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black headline on near-white, strong contrast."
+      }
+    }
+  }
+}

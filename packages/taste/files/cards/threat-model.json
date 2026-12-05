@@ -1,0 +1,140 @@
+{
+  "name": "threat-model",
+  "kind": "block",
+  "layout": "graph",
+  "exhibits": ["architecture-diagram", "technical-figure"],
+  "job": "Show a scoped data-flow diagram with trust boundaries and numbered threats keyed to exact boundary crossings, flows or elements. Give each threat a STRIDE kind and a mitigation or a recorded absence. Use data-flow for data transformations alone, trust-zones for gates and policies alone, or risk-matrix for threat scores.",
+  "references": [
+    {
+      "title": "Microsoft, Shawn Hernan et al., Uncover Security Design Flaws Using the STRIDE Approach — Fig. 6, sample system DFD",
+      "url": "https://learn.microsoft.com/en-us/archive/msdn-magazine/2006/november/uncover-security-design-flaws-using-the-stride-approach",
+      "what was measured": "Fit the 290 × 267 px source at 4.0449. Collection and Analysis first-line ink is 28.3 px. Sales001 to the process leaves 186.1 px horizontally. The process begins about 109 px inside the trust line along the same axis. The numbered callouts key data flows, and threats appear in the article’s accompanying analysis."
+    },
+    {
+      "title": "OWASP, Threat Modeling Process (Historical), Data Flow Diagrams and Example Diagrams — Fig. 2, College Library Website user-login diagram",
+      "url": "https://community.owasp.org/Threat_Modeling_Process",
+      "what was measured": "Fit the 760 × 469 px image at 2.3028. Web Servlet name ink 18.4 px. Users to Web Servlet has 347.7 px horizontal clearance, and Web Servlet to Login Process has 331.6 px. The Web Servlet is about 147 px inside the first trust line along the login row. There are two labelled trust lines and no numbered threat pins."
+    },
+    {
+      "title": "Microsoft Learn, Getting started with the Microsoft Threat Modeling Tool — Analyzing threats, Basic Threats screenshot",
+      "url": "https://learn.microsoft.com/en-us/azure/security/develop/threat-modeling-tool-getting-started",
+      "what was measured": "Fit the 1919 × 1038 px full screenshot at 1.0005. Web Server name ink 9.0 px. Human User to Web Server sample gap 154.1 px; Web Server to Generic Data Store sample gap 142.1 px. The analysis pane carries threats and ties them to interactions. No trust boundary is visible in this screenshot. UI chrome is excluded from element measurements."
+    }
+  ],
+  "rules": [
+    {
+      "id": "threat-model-diagram",
+      "rule": "Does the drawing distinguish external entities, processes, data stores and data flows as DFD roles within its stated review scope?",
+      "source": {
+        "id": "G4-NOTATION-OWASP-CHEAT",
+        "section": "Addressing Each Question / System Modeling. OWASP calls for a clear view of the four DFD roles and trust boundaries."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "threat-model-trust-change",
+      "rule": "Can the reader tell where control or trust changes, and which data flows cross each marked trust boundary?",
+      "source": {
+        "id": "G4-NOTATION-MSDN-STRIDE",
+        "section": "Figure 4 DFD Symbols (trust boundary: dotted line) and its text: trust boundaries “represent the border between trusted and untrusted elements”; Fig. 6 marks the one flow that crosses it. Agrees with Microsoft Threat Modeling Tool, Building a model, and OWASP Fig. 2."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "threat-model-threat-target",
+      "rule": "Does each threat refer to a particular element, flow or trust crossing that a reader can identify in the drawing?",
+      "source": {
+        "id": "G4-NOTATION-MSDN-STRIDE",
+        "section": "Data Flow Diagrams and Fig. 5 tie STRIDE analysis to DFD elements. Microsoft Threat Modeling Tool / Analyzing threats highlights the interaction for the selected threat."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "threat-model-pin-key",
+      "rule": "Can the reader match each numbered pin to one entry in the threat key and find the exact target at the pin?",
+      "source": {
+        "id": "G4-NOTATION-MSDN-STRIDE",
+        "section": "A Sample System, Fig. 6 keys numbered flows. Directly pinning threat IDs to the diagram is the A1 convention."
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "threat-model-stride",
+      "rule": "Does every keyed threat state a STRIDE category and describe what can go wrong on its assigned target?",
+      "source": {
+        "id": "G4-NOTATION-MSDN-STRIDE",
+        "section": "Figure 5 Threats Affecting Elements: the six STRIDE categories against data flows, data stores, processes and interactors. Agrees with Microsoft Threat Modeling Tool, Analyzing threats (Category, Description, Interaction)."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "threat-model-response",
+      "rule": "Does each keyed threat show its response: a concrete mitigation, or an explicit elimination, transfer or acceptance, or a note that it is not yet mitigated?",
+      "source": {
+        "id": "G4-NOTATION-OWASP-CHEAT",
+        "section": "Response and Mitigations: “Each threat identified earlier must have a response” (mitigate, eliminate, transfer, accept). Microsoft Threat Modeling Tool, Analyzing threats, shows justification notes per threat."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "threat-model-notation-key",
+      "rule": "Does the key explain every line style, border and mark the diagram uses, and repeat nothing already labelled in place? An icon inside a card that names its service is labelled by that card.",
+      "source": {
+        "id": "C4C",
+        "section": "Review checklist / General, Elements and Relationships: key, colours, borders, arrowheads and line styles. Applied as diagram guidance."
+      },
+      "basis": "standard"
+    }
+  ],
+  "range": [
+    {
+      "case": "Smallest box, 1170 × 480 px (estimate)",
+      "expected": "Hold two DFD elements, one trust boundary crossing and one keyed threat. Two 200 px elements (names at 28 px; “Collection and Analysis” wraps to two lines), a 220 px flow bay with the boundary across its middle (110 px clearance, inside the measured 109-147 px; 220 px is inside the 142-348 px link gap) and 48 px of inset: 668 px. A 48 px gap, a 400 px threat key (pin, then “Use authenticated transport” at 316 px with padding) and 48 px of margin: 1164 px. The key holds two entries of up to three 24 px lines. A third element adds 420 px, so three elements need a 16:9 slide (1584 px). Refuse a smaller box naming this minimum."
+    },
+    {
+      "case": "Two elements and one crossing",
+      "expected": "Draw the actual trust change and payload flow, a pin on the relevant crossing or endpoint, and one keyed STRIDE threat with a mitigation or recorded absence."
+    },
+    {
+      "case": "Most items on a slide",
+      "expected": "On a 16:9 slide, fit up to six DFD elements in two rows of three (1088 px), two trust boundaries and four threat entries of up to three 24 px lines each, including the response: 4 × 96 + 3 × 8 + a 56 px header = 464 px of key. Split a larger review by trust interface and keep its threat IDs stable."
+    },
+    {
+      "case": "Long threat or mitigation wording",
+      "expected": "Use a short threat title with the category. Wrap the mitigation inside the key and keep the same pin ID. If the description cannot fit at the common type size, move the affected interface and all its threats to a separate view."
+    },
+    {
+      "case": "Missing mitigation or target",
+      "expected": "Write Mitigation to be defined if none is known and retain the threat. Ask for the missing STRIDE kind or target before placing a pin. Use data-flow when there are no threats, or trust-zones when the only subject is the boundary policy."
+    }
+  ],
+  "measures": [
+    {
+      "id": "threat-model-name-ink",
+      "what": "Sample DFD name ink height",
+      "how": "Fit the original image or PDF page proportionally inside 1920 × 1080, then apply that scale to the diagram element. Read the height of the visible glyphs in one sample element name, excluding its icon, ID and second line. This is ink height.",
+      "min": 9.0,
+      "max": 28.4,
+      "unit": "px",
+      "basis": "Measured, no published source. Microsoft TMT 9.00 px, OWASP 18.42 px, MSDN 28.31 px. Bounds describe these exhibits at 1920 × 1080 and are distinct from the slide type sizes used to estimate the minimum box."
+    },
+    {
+      "id": "threat-model-link-gap",
+      "what": "Sample horizontal gap between elements on a flow",
+      "how": "Fit the original image or PDF page proportionally inside 1920 × 1080, then apply that scale to the diagram element. Take the clear distance along the stated horizontal or vertical axis between the two sampled shape outlines, ignoring the link stroke.",
+      "min": 142.0,
+      "max": 347.8,
+      "unit": "px",
+      "basis": "Measured, no published source. Microsoft TMT 142.07 and 154.08 px, MSDN 186.07 px, OWASP 331.60 and 347.72 px. Bounds describe these exhibits at 1920 × 1080 and are distinct from the slide type sizes used to estimate the minimum box."
+    },
+    {
+      "id": "threat-model-boundary-clearance",
+      "what": "Sample clearance from a trust line to the receiving element",
+      "how": "Fit the original image or PDF page proportionally inside 1920 × 1080, then apply that scale to the diagram element. Measure along the illustrated flow axis from the trust line to the nearest edge of the named receiving shape.",
+      "min": 109.0,
+      "max": 147.4,
+      "unit": "px",
+      "basis": "Measured, no published source. MSDN boundary-to-Collection and Analysis about 109.2 px and OWASP boundary-to-Web Servlet about 147.4 px. These are line clearances. No reference has a closed trust-zone shape to measure for padding. Bounds describe these exhibits at 1920 × 1080 and are distinct from the slide type sizes used to estimate the minimum box."
+    }
+  ]
+}

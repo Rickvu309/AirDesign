@@ -52,6 +52,7 @@ import { stateMachine } from "../state-machine.js"
 import { swimlaneFlow } from "../swimlane-flow.js"
 import { swot } from "../swot.js"
 import { systemContext } from "../system-context.js"
+import { threatModel } from "../threat-model.js"
 import { useCase } from "../use-case.js"
 import { valueChain } from "../value-chain.js"
 import { venn } from "../venn.js"
@@ -112,6 +113,7 @@ export const explain = [
   swimlaneFlow,
   swot,
   systemContext,
+  threatModel,
   useCase,
   valueChain,
   venn,
