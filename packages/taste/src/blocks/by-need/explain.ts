@@ -40,6 +40,7 @@ import { requestPath } from "../request-path.js"
 import { sequenceDiagram } from "../sequence-diagram.js"
 import { stageGate } from "../stage-gate.js"
 import { stakeholderMap } from "../stakeholder-map.js"
+import { stateMachine } from "../state-machine.js"
 import { swimlaneFlow } from "../swimlane-flow.js"
 import { swot } from "../swot.js"
 import { systemContext } from "../system-context.js"
@@ -91,6 +92,7 @@ export const explain = [
   sequenceDiagram,
   stageGate,
   stakeholderMap,
+  stateMachine,
   swimlaneFlow,
   swot,
   systemContext,

@@ -1,0 +1,124 @@
+{
+  "name": "state-machine",
+  "kind": "block",
+  "layout": "graph",
+  "exhibits": ["architecture-diagram", "technical-figure"],
+  "job": "Show the lifecycle of one object as identified states, event-triggered transitions with guard and effect notation, initial and final markers, and self-loops for events that re-enter a state. Use flowchart for branching steps without states or cycle for repeating stages.",
+  "references": [
+    {
+      "title": "Amazon EC2 Auto Scaling instance lifecycle — lifecycle figure",
+      "url": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-lifecycle.html",
+      "what was measured": "Fit the 833 × 430 px figure at 2.3049. InService name ink 23.0 px and Pending to InService vertical gap 48.4 px. Pending:Wait has a 30.0 px left inset from its lifecycle-hook enclosure. Start and End use pills, and the figure uses AWS labels in place of UML guard syntax."
+    },
+    {
+      "title": "Amazon EC2 instance state changes — instance lifecycle figure",
+      "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-lifecycle.html",
+      "what was measured": "Fit the 1098 × 764 px figure at 1.4136. Running name ink 32.5 px. Stopping to Stopped horizontal gap 103.2 px. Right inset of Stopped in the EBS-only enclosure 32.5 px. Reboot returns to Running. The vendor graphic uses a launch icon and a terminated state box."
+    },
+    {
+      "title": "Object Management Group, UML 2.5.1, formal/2017-12-05 (clauses cited in class, state machine and use case cards) — Fig. 14.36, telephone state machine",
+      "url": "https://www.omg.org/spec/UML/2.5.1/PDF",
+      "page": 378,
+      "what was measured": "Fit the 595 × 792 pt page at 1.3636 px/pt. DialTone name ink 9.2 px in the 872 × 675 px embedded figure. DialTone to Dialing horizontal gap 152.3 px. Active boundary to DialTone left inset 19.0 px. This figure supplies formal initial, final and guarded self-transition notation."
+    }
+  ],
+  "rules": [
+    {
+      "id": "state-machine-one-lifecycle",
+      "rule": "Can the reader identify one object and read the rounded boxes as its named states throughout its lifecycle?",
+      "source": {
+        "id": "G4-NOTATION-UML",
+        "section": "§§14.2.1, 14.2.3.4 and 14.2.4.4, behaviour of an individual object and state notation."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "state-machine-state-ids",
+      "rule": "Does each ordinary state show a distinct stable ID alongside its name?",
+      "source": {
+        "id": "G4-NOTATION-UML",
+        "section": "§14.2.4.4 specifies state name notation. Separate visible IDs are an A1 block convention."
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "state-machine-transition-syntax",
+      "rule": "Can the reader find an event with a bracketed guard and a slash-prefixed effect, and interpret any other guards and effects using the same event [guard] / effect notation?",
+      "source": {
+        "id": "G4-NOTATION-UML",
+        "section": "§14.2.4.8 defines transition syntax and optional fields. One visible event, guard and effect is the A1 signature."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "state-machine-markers",
+      "rule": "Does the filled dot show entry into the lifecycle and does the bullseye mark completion of its region, with no outgoing transition from a final state?",
+      "source": {
+        "id": "G4-NOTATION-UML",
+        "section": "§§14.2.3.6–14.2.3.7 and §§14.2.4.5–14.2.4.6, FinalState and initial Pseudostate. §14.5.2.5 prohibits outgoing FinalState transitions."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "state-machine-self-transition",
+      "rule": "Does each pictured external self-transition leave and return to the same named state?",
+      "source": {
+        "id": "G4-NOTATION-UML",
+        "section": "§14.2.4.9 TransitionKind, Fig. 14.35. Fig. 14.36 shows Dialing re-entry."
+      },
+      "basis": "standard",
+      "when": "an external self-transition is shown"
+    },
+    {
+      "id": "state-machine-notation-key",
+      "rule": "Does the key explain the meaning of each connector, marker, border and colour used by this view?",
+      "source": {
+        "id": "C4C",
+        "section": "Review checklist / General, Elements and Relationships: key, colours, borders, arrowheads and line styles. Applied as diagram guidance."
+      },
+      "basis": "standard"
+    }
+  ],
+  "range": [
+    {
+      "case": "Smallest box, 1080 × 480 px (estimate)",
+      "expected": "Allow two 256 px state boxes with a 28 px name and a 24 px ID line, a 280 px forward-transition gap (10 em at 28 px, inside the measured range) that holds “submit [valid] / notify” (241 px at 24 px Geist), and 288 px for the initial and final markers, their leads and margins. The self-loop label sits above its state: “retry [attempts < 3] / enqueue” is 339 px, so break it before the effect when it is wider than the state and its overhang. Keep room below for the key. Refuse a smaller box naming the minimum."
+    },
+    {
+      "case": "Two ordinary states",
+      "expected": "Draw two ordinary states, the separate entry and completion markers and the event that takes one state to the other. Retain a self-loop when the event re-enters its source state. Use an unlabeled initial edge unless showing a permitted classifier-creation label."
+    },
+    {
+      "case": "Most items on a slide",
+      "expected": "Fit up to six ordinary states in two rows of three and up to eight transitions, including those to or from the initial and final markers, on a 16:9 slide (3 × 256 + 2 × 280 + 288 = 1616 px). A 4:3 slide holds two states per row. Use a separate path for return transitions. Split a larger lifecycle into named state details."
+    },
+    {
+      "case": "Long state name or transition label",
+      "expected": "Wrap the state name so its ID remains visible. Wrap a long edge label at a semantic boundary such as before the bracketed guard or slash-prefixed effect."
+    },
+    {
+      "case": "Missing trigger, guard or effect",
+      "expected": "Leave optional fields out where the model defines none, for example on an automatic completion transition. Ask for the actual data if no visible transition can express the required event, guard and effect, or if the lifecycle completion is unspecified."
+    }
+  ],
+  "measures": [
+    {
+      "id": "state-machine-name-ink",
+      "what": "Sample state-name ink height",
+      "how": "Fit the original image or PDF page proportionally inside 1920 × 1080, then apply that scale to the diagram element. Read the height of the visible glyphs in one sample element name, excluding its icon, ID and second line. This is ink height.",
+      "min": 9.1,
+      "max": 32.6,
+      "unit": "px",
+      "basis": "Measured, no published source. DialTone 9.15 px, InService 23.05 px and Running 32.51 px (rounded values). Bounds describe these exhibits at 1920 × 1080 and are distinct from the slide type sizes used to estimate the minimum box."
+    },
+    {
+      "id": "state-machine-link-gap",
+      "what": "Gap between two states joined by a transition, in units of the state-name font size",
+      "how": "For each pair of states joined by a transition, take the clear distance between their outlines along the transition's axis, ignoring the stroke, and divide by the state-name font size.",
+      "min": 1.4,
+      "max": 11.8,
+      "unit": "em",
+      "basis": "Measured, no published source; approximate. Raw gaps at the 1920 × 1080 fit: ASG 48.4 px, EC2 103.2 px, UML 152.3 px. Converted to em with the sampled name ink: cap-only names (InService 23.0 px, DialTone 9.2 px) ÷ 0.71, Running (descender) 32.5 px ÷ 0.87, giving 1.49, 2.76 and 11.75 em. Raw px at a fit could not hold a 24 px transition label, so the em form replaces it."
+    }
+  ]
+}

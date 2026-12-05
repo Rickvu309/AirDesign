@@ -68,6 +68,9 @@ import { slice } from "./slice.js"
 import { sparkline } from "./sparkline.js"
 import { statusMark } from "./status-mark.js"
 import { sourceLine } from "./source-line.js"
+import { stateNotation } from "./state-notation.js"
+import { stateOutline } from "./state-outline.js"
+import { stateTransition } from "./state-transition.js"
 import { stepLine } from "./step-line.js"
 import { swatch } from "./swatch.js"
 import { swimlane } from "./swimlane.js"
@@ -159,6 +162,9 @@ export const parts: readonly Part[] = [
   sparkline,
   statusMark,
   sourceLine,
+  stateNotation,
+  stateOutline,
+  stateTransition,
   stepLine,
   swatch,
   swimlane,

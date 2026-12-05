@@ -63,6 +63,9 @@ import slice from "../files/variables/by-part/slice.json" with { type: "json" }
 import sparkline from "../files/variables/by-part/sparkline.json" with { type: "json" }
 import statusMark from "../files/variables/by-part/status-mark.json" with { type: "json" }
 import sourceLine from "../files/variables/by-part/source-line.json" with { type: "json" }
+import stateNotation from "../files/variables/by-part/state-notation.json" with { type: "json" }
+import stateOutline from "../files/variables/by-part/state-outline.json" with { type: "json" }
+import stateTransition from "../files/variables/by-part/state-transition.json" with { type: "json" }
 import stepLine from "../files/variables/by-part/step-line.json" with { type: "json" }
 import swatch from "../files/variables/by-part/swatch.json" with { type: "json" }
 import swimlane from "../files/variables/by-part/swimlane.json" with { type: "json" }
@@ -148,6 +151,9 @@ export const partVariablesByName: Readonly<Record<string, VariableLayer>> = {
   sparkline,
   "status-mark": statusMark,
   "source-line": sourceLine,
+  "state-notation": stateNotation,
+  "state-outline": stateOutline,
+  "state-transition": stateTransition,
   "step-line": stepLine,
   swatch,
   swimlane,

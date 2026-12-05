@@ -6,6 +6,7 @@ import { bpmnProcess } from "./bpmn-scenario.js"
 import { numberedRouteScenarios } from "./numbered-route-scenarios.js"
 import { cachePatternScenario, requestPathScenario } from "./request-cache-scenarios.js"
 import { type Attempt, type Reason, run } from "./score.js"
+import { stateMachineScenario } from "./state-machine-scenario.js"
 import type { SuiteRow } from "./suite.js"
 import { useCase } from "./use-case-scenario.js"
 
@@ -431,6 +432,7 @@ export const architectureScenarios: readonly Scenario[] = [
   },
   ...numberedRouteScenarios,
   requestPathScenario,
+  stateMachineScenario,
 ]
 
 const classDiagram: Scenario = {
@@ -464,6 +466,6 @@ const classDiagram: Scenario = {
   reason: "tool",
 }
 
-export const architectureRows: readonly SuiteRow[] = [...architectureScenarios, bpmnProcess, classDiagram, useCase].map(
-  diagramRow,
-)
+export const architectureRows: readonly SuiteRow[] = [...architectureScenarios, bpmnProcess, classDiagram, useCase]
+  .toSorted((a, b) => a.id.localeCompare(b.id))
+  .map(diagramRow)

@@ -1,0 +1,320 @@
+{
+  "block": "state-machine",
+  "definition": "sha256:d32f43c8ee79d8c856588072578b1a3c5d1993c6deae95f7756736c80760e9e4",
+  "checklist": "sha256:635549edb7de419a201a43efa8bfcaa0bbe03a5e3c65320f9719d77b4534a9a0",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-05",
+  "images": {
+    "clinical": "sha256:1ed28b0438b30d940040676a10d88c9139417b854eec317deccc04e4a50efd6a",
+    "consulting": "sha256:33263a611a3b1f5915a19943dc1894a0ca2ddf4bc5f2a30d7f382514b683ea9c",
+    "editorial": "sha256:02d3a354d63c628c7c9dd92991253f2e7f703c6e75370116363678bf4ce5ee97",
+    "midnight": "sha256:979d4004a0c04e43235abddc4ad03a329208349922161cec5bc33aa0b305e487",
+    "neutral": "sha256:fedba8db61398b3a298bcbea7b44f2e0ab7ba1942278a573b72252097b13e3f4",
+    "technical": "sha256:76d2ca8b51bce603fa56d767ba58d81ee1e9cc49dc3e7d50089e184f2038de92"
+  },
+  "answers": {
+    "clinical": {
+      "state-machine-one-lifecycle": {
+        "answer": "yes",
+        "evidence": "Title names the Stripe card payment; six blue-outlined pale rounded boxes run Awaiting card, Authorized, Captured, Refund pending, Refunded as one payment's states."
+      },
+      "state-machine-state-ids": {
+        "answer": "yes",
+        "evidence": "Each box has a grey ID above a bold name: requires_payment_method/Awaiting card, requires_capture/Authorized, succeeded/Captured, refund.pending/Refund pending, refund.succeeded/Refunded."
+      },
+      "state-machine-transition-syntax": {
+        "answer": "yes",
+        "evidence": "Loop label reads 'Decline [can retry] / Request card'; other arrows use 'Authorize [issuer approves]', 'Capture [hold valid]', 'Request refund [balance too low]' in the same event [guard] form."
+      },
+      "state-machine-markers": {
+        "answer": "yes",
+        "evidence": "Small filled dot at left feeds an arrow into Awaiting card; bullseye at lower left receives the arrow from Refunded and has no arrow leaving it."
+      },
+      "state-machine-self-transition": {
+        "answer": "yes",
+        "evidence": "Square loop leaves the top-left of Awaiting card and its arrowhead returns to the top-right of the same box, labelled Decline."
+      },
+      "state-machine-notation-key": {
+        "answer": "yes",
+        "evidence": "Bottom key row shows a blue outlined pill = State, filled dot = Entry, bullseye = Completion, long arrow = Transition; these are the only connectors, markers and the single box border used."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each event label sits right above its arrow (Capture between Authorized and Captured, Confirm refund above the leftward arrow), so the target connector is clear."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Labels use plain verbs and nouns (Authorize, Capture, Request refund, Confirm refund) matching the state names Authorized, Captured, Refund pending, Refunded and the subtitle's 'capture' and 'refund'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars or category labels beside them: the slide is a left-to-right state flow of five rounded boxes joined by arrows."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations at all; labels spell out words like 'issuer approves' and 'balance too low', and IDs are Stripe's own status names."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black event labels on white and bold names on pale blue-grey fill are high contrast; the grey ID text on the pale fill still reads clearly above 4.5:1."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy bold title and slate-grey subtitle on a plain white background; both read crisply."
+      }
+    },
+    "consulting": {
+      "state-machine-one-lifecycle": {
+        "answer": "yes",
+        "evidence": "Single Stripe card payment shown as five grey-filled rounded boxes with bright blue outlines, flowing Awaiting card to Refunded on a two-row path."
+      },
+      "state-machine-state-ids": {
+        "answer": "yes",
+        "evidence": "Every box pairs a lighter grey ID line with a bold black name, e.g. refund.pending over Refund pending and succeeded over Captured; all five IDs differ."
+      },
+      "state-machine-transition-syntax": {
+        "answer": "yes",
+        "evidence": "'Decline [can retry] / Request card' shows event, bracketed guard and slash effect; 'Capture [hold valid]' and 'Request refund [balance too low]' follow the same pattern."
+      },
+      "state-machine-markers": {
+        "answer": "yes",
+        "evidence": "Dark navy filled dot at far left points into Awaiting card; ringed bullseye at lower left is the target of the Refunded arrow and nothing leaves it."
+      },
+      "state-machine-self-transition": {
+        "answer": "yes",
+        "evidence": "Grey rectangular loop above Awaiting card exits its top edge on the left and re-enters on the right with an arrowhead, same box both ends."
+      },
+      "state-machine-notation-key": {
+        "answer": "yes",
+        "evidence": "Key under the diagram: blue-outlined grey pill State, dot Entry, bullseye Completion, arrow Transition, covering each marker, connector and border style used."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "'Authorize [issuer approves]' is centred over the arrow between Awaiting card and Authorized; each label hugs its own arrow."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Event words Authorize, Capture, Confirm refund echo the state names and the subtitle 'manual capture and a pending refund'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bar chart here; the exhibit is a grey-and-blue state diagram with boxes and arrows, no category labels beside bars."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations; guards such as 'hold valid' and 'balance too low' are written out in words."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Black event labels on white and black bold names on light grey boxes are strong; the mid-grey ID lines on light grey are the weakest text but still legible above 4.5:1."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Very dark navy bold title and mid-grey subtitle against white; the grey subtitle is clearly readable."
+      }
+    },
+    "editorial": {
+      "state-machine-one-lifecycle": {
+        "answer": "yes",
+        "evidence": "On a cream page, five beige boxes with rust-brown outlines show one Stripe payment moving through Awaiting card, Authorized, Captured, Refund pending, Refunded."
+      },
+      "state-machine-state-ids": {
+        "answer": "yes",
+        "evidence": "Each beige box has a brown-grey ID over a bold name: requires_capture/Authorized, succeeded/Captured, refund.succeeded/Refunded, each ID unique."
+      },
+      "state-machine-transition-syntax": {
+        "answer": "yes",
+        "evidence": "'Decline [can retry] / Request card' carries guard and effect; 'Capture [hold valid]' and 'Request refund [balance too low]' use the identical event [guard] shape."
+      },
+      "state-machine-markers": {
+        "answer": "yes",
+        "evidence": "Dark brown filled dot with arrow enters Awaiting card; brown bullseye at lower left ends the Refunded arrow and has no outgoing line."
+      },
+      "state-machine-self-transition": {
+        "answer": "yes",
+        "evidence": "Brown square loop leaves Awaiting card's top-left and drops back with an arrowhead onto its top-right, labelled with the Decline event."
+      },
+      "state-machine-notation-key": {
+        "answer": "yes",
+        "evidence": "Key row in dark text lists a rust-outlined beige pill State, dot Entry, bullseye Completion, arrow Transition, matching every symbol drawn."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "'Confirm refund' sits directly above the leftward arrow from Refund pending to Refunded, so the labelled connector is unambiguous."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Labels reuse plain words from the subtitle and states (capture, refund, Authorize); no jargon variants of the state names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the cream slide holds only rounded state boxes and arrows, no bar categories."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviation appears; every label is full words and the IDs are Stripe status names shown verbatim."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black event text on cream and bold black names on beige are high contrast; brown-grey ID text on beige remains readable at about 5:1 or better."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black bold title and warm grey subtitle on off-white cream; clear separation."
+      }
+    },
+    "midnight": {
+      "state-machine-one-lifecycle": {
+        "answer": "yes",
+        "evidence": "Dark navy slide with five navy boxes outlined in periwinkle; one Stripe payment steps from Awaiting card through Captured and Refund pending to Refunded."
+      },
+      "state-machine-state-ids": {
+        "answer": "yes",
+        "evidence": "Each box shows a muted grey-blue ID above a bold white name, e.g. requires_payment_method/Awaiting card and refund.pending/Refund pending, all distinct."
+      },
+      "state-machine-transition-syntax": {
+        "answer": "yes",
+        "evidence": "'Decline [can retry] / Request card' shows guard and slash effect; 'Capture' with '[hold valid]' on a second line and 'Request refund [balance too low]' follow the same notation."
+      },
+      "state-machine-markers": {
+        "answer": "yes",
+        "evidence": "White filled dot with arrow into Awaiting card; light bullseye at lower left collects the Refunded arrow and no arrow leaves it."
+      },
+      "state-machine-self-transition": {
+        "answer": "yes",
+        "evidence": "Light-blue loop above Awaiting card starts at its top-left and returns with an arrowhead at its top-right, same box."
+      },
+      "state-machine-notation-key": {
+        "answer": "yes",
+        "evidence": "White-text key at lower left: periwinkle pill State, white dot Entry, bullseye Completion, arrow Transition, covering all symbols and the border colour."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "'Authorize [issuer approves]' sits above the arrow joining Awaiting card to Authorized; 'Capture [hold valid]' is stacked above the next arrow."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Event names Authorize, Capture, Confirm refund use the same plain words as the state names and subtitle."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars or category labels; the dark slide shows boxes joined by arrows in a two-row path."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No invented abbreviations; guards are spelled out like 'balance too low' and IDs are Stripe's literal status strings."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White event labels and white bold names on dark navy have very high contrast; the lighter grey-blue ID text on navy still clears 4.5:1."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White bold title and light grey subtitle on near-black navy; strong contrast."
+      }
+    },
+    "neutral": {
+      "state-machine-one-lifecycle": {
+        "answer": "yes",
+        "evidence": "White slide with five pale blue-grey boxes outlined in royal blue; one Stripe payment goes Awaiting card, Authorized, Captured, Refund pending, Refunded."
+      },
+      "state-machine-state-ids": {
+        "answer": "yes",
+        "evidence": "Every box has a grey ID line above bold name, e.g. succeeded/Captured and refund.succeeded/Refunded; no two IDs repeat."
+      },
+      "state-machine-transition-syntax": {
+        "answer": "yes",
+        "evidence": "'Decline [can retry] / Request card' gives event, bracketed guard and slash effect; the other four arrow labels use event with bracketed guard or bare event ('Confirm refund')."
+      },
+      "state-machine-markers": {
+        "answer": "yes",
+        "evidence": "Black dot with arrow enters Awaiting card; black bullseye at lower left terminates the Refunded arrow with no outgoing transition."
+      },
+      "state-machine-self-transition": {
+        "answer": "yes",
+        "evidence": "Grey-blue rectangular loop above Awaiting card departs the top-left and lands with an arrowhead top-right on the same state."
+      },
+      "state-machine-notation-key": {
+        "answer": "yes",
+        "evidence": "Key beneath the flow: blue-outlined pill State, dot Entry, bullseye Completion, long arrow Transition, matching all marks drawn."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "'Request refund [balance too low]' sits beside the vertical arrow from Captured to Refund pending, clearly naming that connector."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain verbs Authorize, Capture, Request refund, Confirm refund match state names and the subtitle wording."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars present; the slide is a flow of rounded rectangles on a white page with arrows."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations; guards like 'issuer approves' and 'hold valid' are full words."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black labels on white and bold dark names on pale grey-blue fill are high contrast; slate ID text on that fill is above 4.5:1."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black bold title and slate subtitle on white; easily readable."
+      }
+    },
+    "technical": {
+      "state-machine-one-lifecycle": {
+        "answer": "yes",
+        "evidence": "Off-white slide with five pale lavender-grey boxes outlined in navy-blue, tracing one Stripe payment from Awaiting card to Refunded in a wide Inter-style layout."
+      },
+      "state-machine-state-ids": {
+        "answer": "yes",
+        "evidence": "Each box stacks a slate ID over a bold name: requires_capture/Authorized, refund.pending/Refund pending, refund.succeeded/Refunded, all unique."
+      },
+      "state-machine-transition-syntax": {
+        "answer": "yes",
+        "evidence": "'Decline [can retry] / Request card' includes bracketed guard and slash effect; 'Capture [hold valid]' and 'Request refund [balance too low]' reuse the event [guard] pattern."
+      },
+      "state-machine-markers": {
+        "answer": "yes",
+        "evidence": "Dark navy filled dot with arrow enters Awaiting card; navy bullseye at lower left sits at the end of the Refunded arrow and emits nothing."
+      },
+      "state-machine-self-transition": {
+        "answer": "yes",
+        "evidence": "Navy square loop over Awaiting card leaves from the top-left and returns with an arrowhead to the top-right of that same box."
+      },
+      "state-machine-notation-key": {
+        "answer": "yes",
+        "evidence": "Key row: navy-outlined lavender pill State, dot Entry, bullseye Completion, arrow Transition; these are all connectors, markers and borders used."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "'Capture [hold valid]' sits right above the arrow from Authorized to Captured, tying label to that connector."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Labels Authorize, Capture, Request refund, Confirm refund use the same plain terms as state names Authorized, Captured, Refund pending, Refunded."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars or category labels; the figure has navy-outlined state boxes and arrows only."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations; every guard and effect is written out, and IDs are verbatim Stripe statuses."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Black labels on near-white and bold black names on pale lavender-grey boxes are high contrast; slate ID text stays above 4.5:1."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black bold title and slate-grey subtitle on off-white background; clear."
+      }
+    }
+  }
+}
