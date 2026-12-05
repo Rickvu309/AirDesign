@@ -130,7 +130,7 @@ export function DoomCanvas(props: CanvasProps) {
     h: viewport === null ? size.h * scale : Math.max(viewport.h, size.h * scale + 2 * canvasInset.gap + overlay),
   }
   const pan = useCanvasPan(stage, viewport, content)
-  const text = useTextSession(client, view, props.measure)
+  const text = useTextSession(client, view, props.measure, slide)
   const editingFirst = useRef(props.editing)
   useEffect(() => {
     const node = editingFirst.current
