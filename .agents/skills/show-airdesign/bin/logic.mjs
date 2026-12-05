@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 import { execFileSync } from "node:child_process"
-import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs"
+import { existsSync, mkdirSync, readFileSync, realpathSync, statSync, writeFileSync } from "node:fs"
 import os from "node:os"
 import path from "node:path"
-import { pathToFileURL } from "node:url"
+import { fileURLToPath } from "node:url"
 import { openBrowser } from "../../verify-airdesign/bin/browser.mjs"
 import { pageWidth, toHtml, toMarkdown } from "../logic/page.mjs"
 import { drawPicture, pictureFaults } from "../logic/picture.mjs"
@@ -18,6 +18,16 @@ export function interCss(repo) {
   const data = readFileSync(file).toString("base64")
   return `@font-face{font-family:"Inter Variable";font-weight:100 900;src:url(data:font/woff2;base64,${data}) format("woff2")}`
 }
+
+const topLevel = (cwd) => {
+  try {
+    return execFileSync("git", ["rev-parse", "--show-toplevel"], { cwd, encoding: "utf8", stdio: "pipe" }).trim()
+  } catch {
+    return undefined
+  }
+}
+
+export const repoOf = (cwd) => topLevel(cwd) ?? topLevel(path.dirname(fileURLToPath(import.meta.url)))
 
 const imageTypes = {
   ".png": "image/png",
@@ -72,7 +82,7 @@ async function main(args) {
   const [input, flag, outDir] = args
   if (input === undefined || !existsSync(input)) throw new Error(`name a tree file: ${usage}`)
   if (flag !== undefined && (flag !== "--out" || outDir === undefined)) throw new Error(usage)
-  const repo = execFileSync("git", ["rev-parse", "--show-toplevel"], { encoding: "utf8" }).trim()
+  const repo = repoOf(process.cwd())
   const { tree, refusals } = readTree(JSON.parse(readFileSync(input, "utf8")), { resolves: resolverFor(repo) })
   if (tree === null) {
     console.log(JSON.stringify({ refusals }, null, 2))
@@ -95,4 +105,5 @@ async function main(args) {
   if (faults.length > 0) process.exitCode = 1
 }
 
-if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) await main(process.argv.slice(2))
+const invoked = process.argv[1] !== undefined && existsSync(process.argv[1])
+if (invoked && realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) await main(process.argv.slice(2))
