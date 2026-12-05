@@ -1,7 +1,6 @@
 import type { RevisionKey } from "./doom.js"
 import { limits } from "./limits.js"
 import type { NodeId, Rev } from "./ids.js"
-import { rev } from "./ids.js"
 import { type NodeType, type PropName, holds, props } from "./props.js"
 import { readWriteIn } from "./read-write.js"
 import { type Refusal, isRefusal, refuse } from "./refusal.js"
@@ -365,7 +364,7 @@ function discardInsertedBlocks(work: Working, before: Doom, writes: readonly Wri
 
 export function landEdit(doom: Doom, landed: Landed, known: Known): Landing | Refusal {
   if (doom.onces.has(landed.once)) return { doom, delta: noChange }
-  if (landed.readBase !== undefined && landed.readBase !== doom.rev) return refuse("stale")
+  if (landed.rev <= doom.rev || (landed.readBase !== undefined && landed.readBase !== doom.rev)) return refuse("stale")
   const work = open(doom, known.layered === true)
   const fenced = guardRun(work, landed)
   if (fenced !== undefined) return fenced
@@ -435,7 +434,7 @@ export function landEdit(doom: Doom, landed: Landed, known: Known): Landing | Re
     nodes: work.nodes,
     revs: work.revs,
     children: work.children,
-    rev: rev(Math.max(doom.rev, landed.rev)),
+    rev: landed.rev,
     onces: layeredOver(doom.onces).set(landed.once, landed.rev),
     runs: work.runs,
   }

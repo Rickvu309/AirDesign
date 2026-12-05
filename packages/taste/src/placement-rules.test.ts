@@ -22,7 +22,12 @@ function added(name: string, intent: Record<string, unknown>) {
 function startedIn(name: string, start: doom.SlideStart) {
   const { deck, slide } = deckIn(name)
   const writes = doom.slideStartWrites(deck, slide, mint, start, placementRules, startRules, startContent)
-  const next = doom.applyEdit(deck, { once: start, author: { kind: "person", id: "test" }, writes, rev: doom.rev(1) })
+  const next = doom.applyEdit(deck, {
+    once: start,
+    author: { kind: "person", id: "test" },
+    writes,
+    rev: doom.rev(deck.rev + 1),
+  })
   if (doom.isRefusal(next)) throw new Error(JSON.stringify(next))
   return doom.childrenOf(next, slide)
 }
