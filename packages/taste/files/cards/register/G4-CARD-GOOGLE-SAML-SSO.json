@@ -1,0 +1,7 @@
+{
+  "id": "G4-CARD-GOOGLE-SAML-SSO",
+  "title": "Google Cloud Architecture Center, Single sign-on: SAML exchange",
+  "url": "https://docs.cloud.google.com/architecture/identity/single-sign-on",
+  "tier": 1,
+  "read": "summary"
+}

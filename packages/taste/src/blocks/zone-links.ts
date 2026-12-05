@@ -185,3 +185,123 @@ export function zoneArrows(
   })
   return { lines, lanes }
 }
+
+export type LaneAnchor = Gutter & { readonly y: number; readonly lower: boolean }
+export type LinkLook = { readonly active: boolean; readonly label: string }
+
+export function zoneLinks(
+  {
+    links,
+    rankOf,
+    gutters,
+    keyFor,
+    fixed,
+    lookFor,
+    portY,
+  }: {
+    readonly links: readonly ZoneLink[]
+    readonly rankOf: ReadonlyMap<string, number>
+    readonly gutters: ReadonlyMap<number, Gutter>
+    readonly keyFor: (name: string) => string
+    readonly fixed: boolean
+    readonly lookFor: ((link: ZoneLink) => LinkLook) | undefined
+    readonly portY: (name: string, rank: number, along: number) => number
+  },
+  kit: Kit,
+): {
+  readonly lines: readonly Child[]
+  readonly lanes: ReadonlyMap<string, readonly Channel[]>
+  readonly anchors: ReadonlyMap<string, LaneAnchor>
+  readonly top: number
+} {
+  const ranks = links.map(({ from, to }) => [rankOf.get(from)!, rankOf.get(to)!] as const)
+  const step = kit.number("{space.100}")
+  const routed = fixed ? gutterLanes(ranks, gutters, step, 0) : undefined
+  const long = ranks.filter(([from, to]) => Math.abs(from - to) > 1).length
+  const lanes = new Map<string, readonly Channel[]>()
+  const anchors = new Map<string, LaneAnchor>()
+  const port = (part: string, other: string, index: number) => {
+    const side = Math.sign(rankOf.get(other)! - rankOf.get(part)!)
+    const sharing = links.flatMap(({ from, to }, at) => {
+      const peer = from === part ? to : to === part ? from : undefined
+      return peer !== undefined && Math.sign(rankOf.get(peer)! - rankOf.get(part)!) === side ? [at] : []
+    })
+    const parallel =
+      sharing.length === 2 &&
+      links[sharing[0]!]!.from !== links[sharing[1]!]!.from &&
+      links[sharing[0]!]!.to !== links[sharing[1]!]!.to
+    const slot = sharing.indexOf(index)
+    return parallel ? (slot + 1 / 2) / sharing.length : (slot + 1) / (sharing.length + 1)
+  }
+  const top = fixed && long > 0 ? step * (long + 1) : 0
+  const lines = links.map((link, index) => {
+    const { from, to, over } = link
+    const name = `${keyFor(from)} to ${keyFor(to)}`
+    const [start, end] = ranks[index]!
+    const direction = start < end ? "right" : "left"
+    const look = lookFor?.(link)
+    const arrow = kit.part("arrow", {
+      name,
+      from: keyFor(from),
+      to: keyFor(to),
+      label: look?.label ?? over.trim(),
+      direction,
+      ...(look === undefined ? {} : { emphasis: look.active ? "emphasised" : "muted" }),
+    })
+    const channels = routed?.[index]
+    if (channels === undefined) return arrow
+    const geometry = arrow.props?.geometry
+    if (typeof geometry !== "object" || geometry.kind !== "line") throw new Error("A zone link needs line geometry")
+    lanes.set(name, channels)
+    if (look !== undefined && "start" in geometry && "node" in geometry.start && "node" in geometry.end) {
+      const startPort = port(from, to, index)
+      const endPort = port(to, from, index)
+      const gutter = gutters.get(start < end ? start : start - 1)!
+      const y = top + portY(from, start, startPort)
+      const endY = top + portY(to, end, endPort)
+      const channel = channels[0]!.at
+      const first = start < end ? gutter.left : gutter.right
+      const last = start < end ? gutter.right : gutter.left
+      const startLength = Math.abs(first - channel)
+      const endLength = Math.abs(last - channel)
+      const atEnd = endLength >= startLength
+      const edge = atEnd ? last : first
+      const level = y === endY
+      const terminal = atEnd ? endPort : startPort
+      const other = atEnd ? startPort : endPort
+      const along = terminal === 1 / 2 ? other : terminal
+      const branches = startPort !== endPort
+      const lower = atEnd ? endY > y : y > endY
+      anchors.set(name, {
+        left: level ? gutter.left : Math.min(edge, channel),
+        right: level ? gutter.right : Math.max(edge, channel),
+        y: atEnd ? endY : y,
+        lower: level || (branches && along !== 1 / 2) ? along > 1 / 2 : lower,
+      })
+      const strokes = arrow.props?.strokes
+      const labelShare = kit.number("{sizing.stepRoute.labelAt}")
+      const routeLength = startLength + Math.abs(endY - y) + endLength
+      const terminalShare = (atEnd ? endLength : startLength) / (2 * routeLength)
+      const labelAt = branches ? (atEnd ? 1 - terminalShare : terminalShare) : atEnd ? labelShare : 1 - labelShare
+      return drawBlock({
+        type: arrow.type,
+        name,
+        props: {
+          ...arrow.props,
+          ...(!look.active && Array.isArray(strokes)
+            ? { strokes: strokes.map((stroke) => ({ ...stroke, opacity: "{opacity.650}" })) }
+            : {}),
+          geometry: {
+            ...geometry,
+            channels,
+            ...(level && !branches ? {} : { labelAt }),
+            start: { ...geometry.start, along: startPort },
+            end: { ...geometry.end, along: endPort },
+          },
+        },
+      })
+    }
+    return drawBlock({ type: arrow.type, name, props: { ...arrow.props, geometry: { ...geometry, channels } } })
+  })
+  return { lines, lanes, anchors, top }
+}

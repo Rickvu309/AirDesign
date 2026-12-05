@@ -339,6 +339,19 @@ const withoutRepeatedItemText: ReadonlySet<string> = new Set([
 ])
 
 const coordinatedGrids: Readonly<Record<string, () => void>> = {
+  "auth-flow": () => {
+    const before = placed("auth-flow", {})
+    const root = rootOf(before)
+    const steps = doom.propOf(root, "origin")?.props.steps
+    if (!Array.isArray(steps)) throw new Error("The auth flow sample needs ordered token steps")
+    const [access, refresh, ...rest] = steps
+    const swapped = { steps: [refresh, access, ...rest] }
+    const { w, h } = doom.propOf(root, "box")!
+    const words = "Return it after code exchange"
+    const after = rebuilt(typedOver(before, words, typedWords), swapped)
+    const fresh = typedOver(placed("auth-flow", swapped, { w, h }), words, typedWords)
+    expect(textsOf(after)).toEqual(textsOf(fresh))
+  },
   "confusion-matrix": () => {
     const before = placed("confusion-matrix", {})
     const reversed = {

@@ -2,6 +2,7 @@ import * as doom from "@airdesign/doom"
 import { themeProblems } from "@airdesign/doom/testing"
 import { iconProblems, lineProblems, problemRules, style } from "@airdesign/taste"
 
+import { numberedRouteScenarios } from "./numbered-route-scenarios.js"
 import { type Attempt, type Reason, run } from "./score.js"
 import type { SuiteRow } from "./suite.js"
 import { useCase } from "./use-case-scenario.js"
@@ -425,6 +426,7 @@ export const architectureScenarios: readonly Scenario[] = [
     wrong: (slide) => partitionScript(slide, { ...partitionProps, key: undefined, strategy: undefined }),
     reason: "tool",
   },
+  ...numberedRouteScenarios,
 ]
 
 const classDiagram: Scenario = {

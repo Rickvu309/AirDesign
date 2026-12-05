@@ -1,0 +1,129 @@
+{
+  "name": "dynamic-view",
+  "kind": "block",
+  "exhibits": ["architecture-diagram", "c4", "technical-figure"],
+  "layout": "graph",
+  "job": "Use a dynamic view to follow one named scenario through relationships in an existing C4 container or component view. Use sequence-diagram for message order between lifelines and request-path for a per-hop latency budget.",
+  "references": [
+    {
+      "title": "Simon Brown, C4 Internet Banking System: sign-in collaboration",
+      "url": "https://c4model.com/diagrams/dynamic",
+      "what was measured": "Collaboration figure only, excluding the separately published key. Native 3015 × 1594 px, fit at 0.6368. UI name ink 25 px (15.9 fitted). Sign In API bottom to Security Component top is about 127 px in an 880 px-wide measurement view (277.1 fitted). Security Component right edge to its Backend boundary is about 15 px in that view (32.7 fitted). Six numbered interactions.",
+      "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)"
+    },
+    {
+      "title": "Structurizr DSL cookbook, Online book store dynamic view",
+      "url": "https://docs.structurizr.com/dsl/cookbook/dynamic-view/",
+      "what was measured": "Native 2070 × 513 px PNG, fit at 0.9275. Customer name ink 25 px (23.2 fitted). Web Application card right edge x≈1250 to Database card left edge x≈1549 (277.3 fitted). Dashed system boundary top y≈50 to Web Application top y≈69 (17.6 fitted). The published DSL and graphic show two numbered instances of existing model relationships."
+    },
+    {
+      "title": "Azure Architecture Center, Azure DNS Private Resolver: on-premises query traffic",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/networking/architecture/azure-dns-private-resolver",
+      "what was measured": "The first on-premises query-traffic SVG. Rendered 6607 × 3967 px, fit at 0.2722. Azure DNS name ink 56 raster px (15.2 fitted), authored name size 55 SVG units (20.0 fitted). Azure DNS glyph bottom to the inbound subnet endpoint frame top about 48 px at 880 px preview width (98.1 fitted). Endpoint frame top to the inbound endpoint glyph about 20 px (40.9 fitted). Four numbered query steps. This example supplies overlay geometry on vendor zones."
+    },
+    {
+      "title": "KubeCon EU, Best Practices for Accelerated Image Distribution Using Dragonfly",
+      "url": "https://static.sched.com/hosted_files/kccnceu2023/6f/Best_Practices_for_Accelerated_Image_Distribution_Using_Dragonfly.pdf",
+      "what was measured": "Acceleration Framework For Image. PDF page 960 × 540 pt, fit at 2 px/pt. Harbor name is embedded in an image. At 1920 × 1080, its ink is 14 px, Harbor bottom to the build Container Image frame top is about 103 px, and Seed Peer top to Dragonfly boundary top about 24 px. Use the running overlay for numbered links and the build link for connected-part spacing.",
+      "page": 7
+    }
+  ],
+  "rules": [
+    {
+      "id": "dynamic-view-scenario",
+      "rule": "Does the title or scope caption name one scenario (a feature, story or use case) and the system or container whose view it runs through?",
+      "source": {
+        "id": "G4-CARD-C4-DYNAMIC",
+        "section": "Scope (\"A particular feature, story, use case, etc.\") and the opening paragraph."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "dynamic-view-static-topology",
+      "rule": "Are scenario steps placed on links between the named view’s participants, with each participant shown once and any inactive context visually subordinate?",
+      "source": {
+        "id": "G4-CARD-STRUCTURIZR-DYNAMIC",
+        "section": "dynamic view (\"you're showing instances of relationships that are defined in the static model\"). Keeping the view's positions, one shape per participant and subordinate inactive context are AirDesign conventions from the A1 scope."
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "dynamic-view-level",
+      "rule": "Are all participants at the levels the view's scope allows (for a container: people, other software systems, other containers and its own components), with nothing drawn deeper?",
+      "source": {
+        "id": "G4-CARD-STRUCTURIZR-DYNAMIC",
+        "section": "dynamic view, scope list (\"Software system scope: People, other software systems, and containers. Container scope: People, other software systems, other containers, and components\")."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "dynamic-view-story-order",
+      "rule": "Do the step numbers follow the scenario in execution order, with a relationship used twice carrying a number for each use?",
+      "source": {
+        "id": "G4-CARD-STRUCTURIZR-DYNAMIC",
+        "section": "dynamic view (\"instances of relationships\"; the [order:] syntax for ordering relationship instances) and DSL cookbook, Dynamic view (\"Dynamic views show ordered instances of relationships\")."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "dynamic-view-activity-key",
+      "rule": "Does the key explain every style used for scenario links, background topology and zone boundaries?",
+      "source": {
+        "id": "C4C",
+        "section": "Elements and Relationships checklist questions about border and line styles, plus Diagrams / key."
+      },
+      "basis": "standard"
+    }
+  ],
+  "range": [
+    {
+      "case": "The smallest box",
+      "expected": "Declare 1256 × 600 px (estimate from Geist widths, not rendered). Three 248 px participant cards (sizing.serviceCard.w), two 200 px connector bands and 56 px per side: 744 + 400 + 112 = 1256. Two 152 px card rows (serviceCard.h), a 120 px connection band, a 44 px scope caption, a 60 px key and 72 px of padding: 304 + 120 + 176 = 600. Security Component is 268 px at 28 px in Geist, so it wraps to Security / Component (152 px) inside the 224 px text column. A step label such as 1. Submits credentials to is 272 px at 24 px and takes two lines of at most 154 px in a 200 px band. Refuse a smaller box and name the minimum."
+    },
+    {
+      "case": "Two parts and a call plus a later return",
+      "expected": "Keep the two original participants in position. Refer each step to the existing relationship that owns it, including the return only if that relationship represents the exchange. The ordering stays visible on the relationship."
+    },
+    {
+      "case": "Longest slide case",
+      "expected": "Up to six active parts, eight numbered interactions and two nested boundaries in three columns by two rows (estimate). Three 264 px columns and two 276 px connector bands (inside the measured 98-278 px gap) with 112 px of outer room use 1456 px of the 1680 px body. Two 152 px rows, a 160 px connection band, the caption, the key and padding come to about 600 px of the 680 px body. If the view needs more room, split it by scenario or use sequence-diagram."
+    },
+    {
+      "case": "Long names",
+      "expected": "Wrap whole words within the named part positions. Use an unambiguous short name consistently across the base view and overlay if a stable, readable label still needs more room."
+    },
+    {
+      "case": "Missing base view or relationship",
+      "expected": "Ask for the container or component view and the unresolved relationship name. Refuse an overlay step that cannot be traced to it. Use sequence-diagram for lifelines alone or request-path for a timed hop chain."
+    }
+  ],
+  "measures": [
+    {
+      "id": "dynamic-view-name-ink",
+      "what": "Representative element-name ink height",
+      "how": "Fit the whole source slide or figure inside 1920 × 1080 without cropping or stretching. Measure the ink height of a representative participant-name line, using the capital or ascender band where the source crop isolates it. For laid-out text use the corresponding glyph bounds of the chosen name line. Raster ink height is separate from the nominal font size.",
+      "min": 14,
+      "max": 24,
+      "unit": "px",
+      "basis": "Measured from the named source labels after fitting to 1920 × 1080, rounded out. Where the source exposes font size, that size is recorded separately in the reference note."
+    },
+    {
+      "id": "dynamic-view-connected-gap",
+      "what": "Clear gap along the main axis of a related pair",
+      "how": "Measure the separation of the two participant outlines on the axis of the sampled connection. For a framed endpoint use its frame. Exclude numbering from the outlines.",
+      "min": 98,
+      "max": 278,
+      "unit": "px",
+      "basis": "Measured on the named pairs in the references after contain-fitting to 1920 × 1080. The limits round out from the observations and apply to the matched layout, with room to place other parts as needed."
+    },
+    {
+      "id": "dynamic-view-boundary-clearance",
+      "what": "Clearance from a member to an enclosing boundary",
+      "how": "Take the perpendicular distance to the sampled inner edge of a boundary that encloses this member, at slide scale.",
+      "min": 17,
+      "max": 41,
+      "unit": "px",
+      "basis": "Measured on the named pairs in the references after contain-fitting to 1920 × 1080. The limits round out from the observations and apply to the matched layout, with room to place other parts as needed."
+    }
+  ]
+}

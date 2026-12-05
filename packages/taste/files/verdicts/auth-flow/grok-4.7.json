@@ -1,0 +1,63 @@
+{
+  "block": "auth-flow",
+  "definition": "sha256:51987f38d139fe5306432ea917f99c1cf597a4230447b87fed2437bf02500d51",
+  "checklist": "sha256:298e2bb0e2413ad463e9186f7ac3f9c75d399bab84d5a92a17735e1a042a210b",
+  "judge": {
+    "vendor": "xai",
+    "model": "grok-4.7"
+  },
+  "date": "2026-12-05",
+  "images": {
+    "clinical": "sha256:bedc8398a85706c24f3221c0b9220560602ae1a6eb3b44cfd900aa7158bbf478",
+    "consulting": "sha256:05f4901490e45240c1a4790ef1d7b6656e6940dad10654b998575f9e32eede91",
+    "editorial": "sha256:eda08461aa1baffa205565735332687c282513ea650619ef18ea807edf624fa6",
+    "midnight": "sha256:b1fef5075cc109b0871a7198b9a0b7d22eb52fc4841acffbb937f2c2c08f3121",
+    "neutral": "sha256:b7250ae28313af6898a147b5765a501ec47eef6f1cddea4b50010637d8f65e69",
+    "technical": "sha256:a51014767eaa7d5000779fb4f82447327248944583ba3b6b37cf8e415e9eae34"
+  },
+  "answers": {
+    "clinical": {
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Captions spell Issue access token, Check issuer and audience and Send it to Cognito in full; OAuth is already in the subtitle OAuth 2.0 token use and refresh, and JWT and JWKS appear as the key's own names for that access token rather than as clipped stand-ins."
+      }
+    },
+    "consulting": {
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Nothing is shortened to fit the gray cards: Issues tokens, Holds tokens and Checks access are written out, HTTPS is the arrow label, and the subtitle already says OAuth 2.0 before the issuer bracket repeats OAuth."
+      }
+    },
+    "editorial": {
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The long captions stay written out, including In the same response and Return a replacement, and the short forms OAuth, HTTPS, JWT and JWKS are the protocol names already used in the subtitle or the token key, not abbreviations coined to squeeze a frame."
+      }
+    },
+    "midnight": {
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The card lines Issues tokens, Holds tokens and Checks access are not abbreviated, the subtitle writes OAuth 2.0 in full form of that name, and JWT and JWKS are printed only as the key's names for the access token."
+      }
+    },
+    "neutral": {
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Step lines keep full phrases such as Request order history and Return a replacement, and the brackets repeat OAuth, Node and AWS as names rather than inventing a shorter label for the card width."
+      }
+    },
+    "technical": {
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The widest title still reads The shop sends its refresh token only to Cognito without a coined shortening, and the cards keep Issues tokens, Holds tokens and Checks access rather than a fit-to-width abbreviation."
+      }
+    }
+  },
+  "decisions": {
+    "label-new-abbreviations": {
+      "decidedBy": "majority",
+      "judges": ["claude-sonnet-5-5", "gpt-6.2-sol", "grok-4.7"],
+      "reason": "Grok 4.7 sides with Sonnet: JWT, JWKS, HTTPS and AWS are established industry terms printed as-is, not abbreviations invented to fit a label"
+    }
+  }
+}

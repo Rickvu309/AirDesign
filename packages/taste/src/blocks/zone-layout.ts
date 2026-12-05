@@ -6,12 +6,14 @@ import { type Member, roomFor, type Row, type Sides, zoneBottoms } from "./zone-
 import { posterLayout } from "./zone-poster.js"
 import { type Channel, connect, type Gutter, linkRoom, zoneArrows, type ZoneLink } from "./zone-links.js"
 
+export type { ZoneLink } from "./zone-links.js"
+export type ZoneStep = Item<"from" | "to" | "does">
 export type ZonePart = Item<"name" | "layer" | "type" | "technology" | "does", "icon" | "zone">
 export type Zone = Item<"name" | "icon", "within">
 
 export type Refuse = (field: string, note: string) => never
 export type LayerLimits = { readonly most: number; readonly across: number }
-type KeyFor = (name: string) => string
+export type KeyFor = (name: string) => string
 
 const flat = { t: 0, r: 0, b: 0, l: 0 }
 
@@ -47,19 +49,21 @@ export function checkLinks(
     next,
     sameLayer = false,
     refuse,
+    replies = false,
   }: {
     readonly zoned: boolean
     readonly neighboursOnly: boolean
     readonly next?: ReadonlyMap<string, string>
     readonly sameLayer?: boolean
     readonly refuse: Refuse
+    readonly replies?: boolean
   },
 ): void {
   const joined = links.map(({ from, to }) => `${from} to ${to}`)
   const repeated = twice(joined)
   if (repeated !== undefined) refuse("links", `${repeated} is linked twice: say both in one label`)
   const both = links.find(({ from, to }) => joined.includes(`${to} to ${from}`))
-  if (both !== undefined)
+  if (!replies && both !== undefined)
     refuse(
       "links",
       `${both.from} and ${both.to} link both ways: keep the link from the part that calls, and say the reply in its label, such as "Charges cards, gets receipts"`,
@@ -145,9 +149,17 @@ export function cardsFor(
       )
 }
 
-type Zoned = { readonly within: ReadonlyMap<string, string>; readonly ranks: (zone: string) => readonly number[] }
+export type Zoned = {
+  readonly within: ReadonlyMap<string, string>
+  readonly ranks: (zone: string) => readonly number[]
+}
 
-function zonesOf(zones: readonly Zone[], layers: readonly string[], parts: readonly string[], refuse: Refuse): Zoned {
+export function zonesOf(
+  zones: readonly Zone[],
+  layers: readonly string[],
+  parts: readonly string[],
+  refuse: Refuse,
+): Zoned {
   const named = zones.map(({ name }) => name.trim())
   if (named.includes("")) refuse("zones", "name every zone")
   const repeated = twice(named)

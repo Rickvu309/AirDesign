@@ -43,6 +43,7 @@ export function defineBlock<const S extends Schema, const F extends string = "de
   readonly fills?: "slide"
   readonly minimum: Minimum | Readonly<Record<F, Minimum>> | ((props: Values<S>, form: F, kit: Kit) => Minimum)
   readonly props: S
+  readonly checkInput?: (raw: unknown) => void
   readonly renamed?: Readonly<Record<string, keyof S & string>>
   readonly partBindings?: Readonly<Partial<Record<`part.${string}`, string>>>
   readonly variants: readonly string[]
@@ -69,8 +70,9 @@ export function defineBlock<const S extends Schema, const F extends string = "de
       return { variant, field, props: { ...definition.variantDefaults?.[variant], [field]: variant } }
     }))
   let presets: readonly VariantPreset[] | undefined
-  const read = (raw: unknown) =>
-    readProps(
+  const read = (raw: unknown) => {
+    definition.checkInput?.(raw)
+    return readProps(
       definition.name,
       definition.props,
       withDefaults(
@@ -79,6 +81,7 @@ export function defineBlock<const S extends Schema, const F extends string = "de
         (presets ??= variantProps().filter(({ variant }) => definition.variantDefaults?.[variant] !== undefined)),
       ),
     )
+  }
   let defaults: Values<S> | undefined
   return {
     ...definition,
