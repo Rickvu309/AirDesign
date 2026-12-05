@@ -28,7 +28,6 @@ import { cycleArc } from "./cycle-arc.js"
 import { definition } from "./definition.js"
 import { delta } from "./delta.js"
 import { deviceFrame } from "./device-frame.js"
-import { dfdSymbol } from "./dfd-symbol.js"
 import { equation } from "./equation.js"
 import { flowArrow } from "./flow-arrow.js"
 import { gridline } from "./gridline.js"
@@ -123,7 +122,6 @@ export const parts: readonly Part[] = [
   definition,
   delta,
   deviceFrame,
-  dfdSymbol,
   equation,
   flowArrow,
   gridline,

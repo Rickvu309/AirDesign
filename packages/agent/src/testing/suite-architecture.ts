@@ -7,7 +7,6 @@ import { numberedRouteScenarios } from "./numbered-route-scenarios.js"
 import { cachePatternScenario, requestPathScenario } from "./request-cache-scenarios.js"
 import { type Attempt, type Reason, run } from "./score.js"
 import { stateMachineScenario } from "./state-machine-scenario.js"
-import { dataFlow } from "./suite-data-flow.js"
 import type { SuiteRow } from "./suite.js"
 import { useCase } from "./use-case-scenario.js"
 
@@ -467,12 +466,6 @@ const classDiagram: Scenario = {
   reason: "tool",
 }
 
-export const architectureRows: readonly SuiteRow[] = [
-  ...architectureScenarios,
-  bpmnProcess,
-  classDiagram,
-  dataFlow,
-  useCase,
-]
+export const architectureRows: readonly SuiteRow[] = [...architectureScenarios, bpmnProcess, classDiagram, useCase]
   .toSorted((a, b) => a.id.localeCompare(b.id))
   .map(diagramRow)
