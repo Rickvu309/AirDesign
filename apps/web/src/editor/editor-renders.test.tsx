@@ -42,6 +42,8 @@ const functionTag = 0
 const simpleMemoTag = 15
 const performedWork = 1
 const watched = new Set(["SlideItem", "SlideNotes", "AiraDeckPanel", "DesignPanel", "MessageResponse"])
+const gridWatched = new Set(["GridCard"])
+let watching = watched
 
 function counted(fiber: Fiber, counts: Map<string, number>): void {
   const name =
@@ -49,7 +51,7 @@ function counted(fiber: Fiber, counts: Map<string, number>): void {
       ? fiber.type.name
       : ""
   const rendered = fiber.alternate === null || (fiber.flags & performedWork) !== 0
-  if (watched.has(name) && rendered) counts.set(name, (counts.get(name) ?? 0) + 1)
+  if (watching.has(name) && rendered) counts.set(name, (counts.get(name) ?? 0) + 1)
   if (fiber.alternate !== null && fiber.child === fiber.alternate.child) return
   for (let child = fiber.child; child !== null; child = child.sibling) counted(child, counts)
 }
@@ -76,7 +78,7 @@ async function rendersOf(event: () => unknown) {
     await event()
   })
   await settle()
-  return Object.fromEntries([...watched].map((name) => [name, counts.get(name) ?? 0]))
+  return Object.fromEntries([...watching].map((name) => [name, counts.get(name) ?? 0]))
 }
 
 function press(key: string, options: KeyboardEventInit = {}) {
@@ -125,6 +127,7 @@ beforeAll(async () => {
     PointerEvent: browser.MouseEvent,
     FocusEvent: browser.FocusEvent,
     MutationObserver: browser.MutationObserver,
+    NodeFilter: browser.NodeFilter,
     DOMRect: browser.DOMRect,
     getComputedStyle: browser.getComputedStyle.bind(browser),
     ResizeObserver: class {
@@ -214,4 +217,39 @@ it("renders only the rows and panels a selection, an agent write, a nudge or a r
     DesignPanel: 0,
     MessageResponse: 0,
   })
+}, 60_000)
+
+it("re-renders only the Grid card of the slide an agent write changed", async () => {
+  await act(async () => root?.unmount())
+  watching = gridWatched
+  const gridDeck = "grid-renders"
+  const remote = memoryDoomRemote(grown.edit)
+  expect((await remote.create({ deck: gridDeck })).ok).toBe(true)
+  const { Editor } = await import("./editor")
+  host = browser.document.createElement("div")
+  browser.document.body.append(host)
+  const shown = createRoot(host)
+  root = shown
+  await rendersOf(() =>
+    shown.render(
+      <Profiler id="editor" onRender={() => counted(rootFiber(), counts)}>
+        <Editor id={gridDeck} open={{ remote, storage: memoryStorage() }} start={{ grid: {} }} />
+      </Profiler>,
+    ),
+  )
+  expect(host.querySelectorAll("[data-grid-card]")).toHaveLength(40)
+  const [, sixth] = doom.slidesOf(grown.doom).slice(4)
+  const [moved] = doom.childrenOf(grown.doom, sixth!.id)
+  const agentWrite = await rendersOf(() =>
+    remote.edit({
+      deck: gridDeck,
+      edit: {
+        once: "grid-agent-box",
+        author: { kind: "agent", id: "aira", run: "r2" },
+        phase: "start",
+        writes: [{ node: moved!.id, prop: "box", value: box(60) }],
+      },
+    }),
+  )
+  expect(agentWrite).toEqual({ GridCard: 1 })
 }, 60_000)

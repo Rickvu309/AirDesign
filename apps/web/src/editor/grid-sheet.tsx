@@ -1,5 +1,6 @@
 import * as doom from "@airdesign/doom"
-import type { PointerEvent, ReactNode } from "react"
+import { useSlideViews } from "@airdesign/render"
+import { useMemo, type PointerEvent, type ReactNode } from "react"
 import type { CanvasCard } from "@/editor/canvas"
 import type { GridCarry } from "@/editor/canvas-carry"
 import { GridCard } from "@/editor/grid-card"
@@ -114,6 +115,8 @@ export function GridSheet({
   } | null
   readonly scale: number
 }) {
+  const slides = useMemo(() => cards.map((card) => card.id), [cards])
+  const views = useSlideViews(view, slides)
   return (
     <>
       {bands.map((band, number) => {
@@ -148,7 +151,7 @@ export function GridSheet({
                 card={card}
                 placement={placement}
                 count={count}
-                view={view}
+                view={views[card.index] ?? view}
                 painted={painted.has(card.index)}
                 current={card.index === current}
                 selected={selected.has(card.index)}
