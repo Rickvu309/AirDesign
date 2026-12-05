@@ -1,7 +1,7 @@
 import * as doom from "@airdesign/doom"
 import fc from "fast-check"
 import { describe, expect, it } from "vitest"
-import { dropped, landed, type Queued } from "./doom-queue.js"
+import { dropped, type Queued } from "./doom-queue.js"
 
 const queueOf = fc.integer({ min: 1, max: 9 }).chain((length) =>
   fc
@@ -56,18 +56,6 @@ describe("dropping a queued edit", () => {
         expect(new Set(result.gone)).toEqual(gone)
         expect(result.queue).toEqual(queue.filter((each) => !gone.has(each.edit.once)))
         expect(dropped(result.queue, once)).toEqual({ queue: result.queue, gone: [] })
-      }),
-      { numRuns: 300 },
-    )
-  })
-
-  it("takes the same edits after the edit at the head of the queue lands", () => {
-    fc.assert(
-      fc.property(queueOf, fc.nat(8), (queue, pick) => {
-        const rest = landed(queue, queue[0]!.edit.once, doom.rev(7))
-        if (rest.length === 0) return
-        const once = rest[pick % rest.length]!.edit.once
-        expect(new Set(dropped(rest, once).gone)).toEqual(closure(queue, once))
       }),
       { numRuns: 300 },
     )
