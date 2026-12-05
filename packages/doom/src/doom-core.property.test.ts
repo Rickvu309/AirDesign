@@ -227,6 +227,7 @@ describe("changing writes", () => {
         expect(changingWrites(start, changing)).toEqual(changing)
         for (const write of changing) {
           if (
+            propOf(start.nodes.get(write.node), "parent") === null ||
             list.some((each) => each.node === write.node && each.prop === "parent") ||
             list.filter((each) => each.node === write.node && each.prop === write.prop).length > 1
           )
