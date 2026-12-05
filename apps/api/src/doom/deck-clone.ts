@@ -43,6 +43,11 @@ where not exists (select 1 from deck.media held where held.key = dropped.key)
   and not exists (select 1 from deck.template_media kept where kept.key = dropped.key)
 on conflict (key) do nothing`
 
+const unqueueSql = `
+delete from deck.original_delete where key in (
+  select key from deck.original_delete where key = any($1::text[]) order by key for update
+)`
+
 const copiesTogether = 8
 
 export type Held = { readonly key: string; readonly sha256: string; readonly bytes: number }
@@ -80,6 +85,7 @@ export async function copyObjects(
 ): Promise<readonly Held[] | Refused> {
   if (sources.length === 0) return []
   if (store === undefined) return { ok: false, refusal: "storage" }
+  await db.query(unqueueSql, [sources.map((source) => keyOf(source.sha256))])
   const copied: Held[] = []
   const queue = [...sources]
   let missing = false
