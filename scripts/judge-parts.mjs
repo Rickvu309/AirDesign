@@ -45,8 +45,11 @@ export function partCases(part, specimens) {
       return { ...sample, words, longest, prose, emphasis, digits, empty, pictures: picturesOf(sample.node) }
     })
   const ordinary = samples.filter(({ hard, node }) => hard === undefined && hasPaint(node))
+  const curated = ["code-mark", "code-snippet"].includes(part.name)
   const hard = (title, matches) =>
-    samples.filter((sample) => (sample.hard === undefined || sample.hard === title) && matches(sample))
+    samples.filter((sample) =>
+      curated ? sample.hard === title : (sample.hard === undefined || sample.hard === title) && matches(sample),
+    )
   const isAxis = part.name === "value-axis"
   const definitions = [
     ...[...new Set(["default", ...part.variants])].map((emphasis) => [
@@ -309,7 +312,7 @@ function sampleFor(part, catalog, samples, height) {
 
 const treatmentFor = ({ name, props }, samples, base, column) => {
   if (name === "big-number") return samples.find((sample) => sample.props.size === bigNumberSizes[column]) ?? base
-  if (["callout", "chevron", "delta", "heat-cell", "milestone", "set", "tile", "track"].includes(name))
+  if (["callout", "chevron", "code-snippet", "delta", "heat-cell", "milestone", "set", "tile", "track"].includes(name))
     return samples.find((sample) => sample.column === column) ?? base
   if (name === "marker-number") {
     const treatment = column === 0 ? "axis" : "badge"

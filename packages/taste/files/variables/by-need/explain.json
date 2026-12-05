@@ -214,6 +214,7 @@
   },
   "wide": {
     "layout.region.cycle.w": 960,
+    "layout.region.participantFlow.w": 1320,
     "layout.region.systemContext.w": 1380,
     "sizing.businessModelCanvas.regularMinimum.w": 1280,
     "sizing.systemContext.rankGap": 78

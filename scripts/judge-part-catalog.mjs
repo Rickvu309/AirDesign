@@ -1,4 +1,5 @@
 import { packageBuild } from "./package-build.mjs"
+import { panelSpecimenAtBaseWidth } from "./judge-panel-specimens.mjs"
 import {
   avatarSpecimens,
   branchSpecimens,
@@ -26,6 +27,7 @@ import { quoteSpecimens } from "./judge-quote-specimens.mjs"
 import { heatCellSpecimens } from "./judge-heat-cell-specimens.mjs"
 import { setSpecimens } from "./judge-set-specimens.mjs"
 import { trackSpecimens } from "./judge-track-specimens.mjs"
+import { codeMarkSpecimens, codeSnippetSpecimens } from "./judge-code-specimens.mjs"
 
 export { textCases }
 
@@ -107,6 +109,8 @@ export async function partCatalog(repo, wanted = []) {
   }
   const usedBy = new Map()
   const specimens = new Map(wanted.map((name) => [name, []]))
+  const panelSamples = new Map([...specimens].filter(([name]) => name === "panel"))
+  const otherSamples = new Map([...specimens].filter(([name]) => name !== "panel"))
   for (const [block, definition] of blockDefinitions) {
     const calls = new Map()
     const direct = new WeakMap()
@@ -141,7 +145,10 @@ export async function partCatalog(repo, wanted = []) {
     const draw = (props, form = definition.forms[0], hard) => {
       calls.clear()
       const { frame } = definition.build(props, kit, form)
-      if (wanted.length) collect(frame, { specimens, calls, direct, partNamesOf, block, hard, raw: props, form })
+      const source = { calls, direct, partNamesOf, block, hard, raw: props, form }
+      if (otherSamples.size) collect(frame, { ...source, specimens: otherSamples })
+      if (panelSamples.size)
+        collect(panelSpecimenAtBaseWidth(block, frame, partNamesOf), { ...source, specimens: panelSamples })
     }
     const sample = sampleOf(block)
     const variants = variantsOf(block).map((variant) => sampleOf(block, variant))
@@ -386,6 +393,12 @@ export async function partCatalog(repo, wanted = []) {
   }
   if (specimens.has("quote")) {
     specimens.set("quote", quoteSpecimens(kitFor({ name: "part page" }, { theme, variables })))
+  }
+  for (const [name, examples] of [
+    ["code-mark", codeMarkSpecimens],
+    ["code-snippet", codeSnippetSpecimens],
+  ]) {
+    if (specimens.has(name)) specimens.set(name, examples(kitFor({ name: "part page" }, { theme, variables })))
   }
   for (const name of ["header-row", "cell"]) {
     if (specimens.has(name))
