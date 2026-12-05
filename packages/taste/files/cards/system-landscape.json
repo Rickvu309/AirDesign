@@ -1,0 +1,144 @@
+{
+  "name": "system-landscape",
+  "kind": "block",
+  "exhibits": ["architecture-diagram", "c4", "technical-figure"],
+  "layout": "graph",
+  "job": "Use this map to show an organization’s estate as peer business domains, the separately owned software systems in them and the exchanges that cross those domains. Use system-context for one focal system and its neighbours. Use microservices-map for services of one product.",
+  "references": [
+    {
+      "title": "Simon Brown, Big Bank: System Landscape View",
+      "url": "https://c4model.com/diagrams/system-landscape",
+      "what was measured": "3260 × 2098 PNG × 0.515. Internet Banking System name ink. Internet Banking System to Core Banking System ≈ 188 px vertically. External provider group border to its mail system ≈ 40 px at left. Three Big Bank systems and one separately grouped external system, with actors in the picture.",
+      "measurements at 1920x1080 px": {
+        "element name ink height": 16,
+        "clear gap between parts": 188,
+        "zone inset": 40
+      },
+      "licence": "CC BY 4.0"
+    },
+    {
+      "title": "Josef K. Lankes, Metrics for Application Landscapes, fig. 3.9",
+      "url": "https://mediatum.ub.tum.de/doc/653232/file.pdf#page=80",
+      "page": 80,
+      "what was measured": "Left map on printed p. 66 (PDF p. 80). Measure figure panel excluding legend and right sister illustration, crop [123,95–308,394] pt, × 3.612, or 669 × 1080 after rasterization. System names are Arial 5.075 pt in the source, 18.33 px nominal and ≈ 17 px ink for POS System with its descender. The two Headquarters columns are 6.00 pt apart (21.7 px), and the left inset is 6.07 pt (21.9 px). Four peer units and 22 named application boxes. The lines are dependency lines and several visually overlap application cards.",
+      "measurements at 1920x1080 px": {
+        "element name ink height": 17,
+        "clear gap between parts": 21.7,
+        "zone inset": 21.9
+      }
+    },
+    {
+      "title": "Azure Architecture Center, Basic enterprise integration on Azure",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/enterprise-integration/basic-enterprise-integration",
+      "what was measured": "SVG fitted to ≈ 1638 × 1080. API gateway name ink. The API Management grouping and Workflow and orchestration grouping have ≈ 115 px between their facing edges. The resource-group left border to API Management grouping is ≈ 77 px. Useful for enclosing named systems and separating cross-group exchanges. It centers the integration path and is a partial reference for the estate view.",
+      "measurements at 1920x1080 px": {
+        "element name ink height": 22,
+        "clear gap between parts": 115,
+        "zone inset": 77
+      }
+    }
+  ],
+  "rules": [
+    {
+      "id": "system-landscape-estate-scope",
+      "rule": "Does the title name the organization or estate in scope and does the diagram give its systems peer treatment across the domains?",
+      "source": {
+        "id": "G4-ESTATE-C4-LANDSCAPE",
+        "section": "Opening paragraphs and Scope: a portfolio in the chosen organization, without a specific focal system"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "system-landscape-whole-systems",
+      "rule": "Are the main nodes opaque whole software systems, with internal containers and services kept out of the estate map?",
+      "source": {
+        "id": "G4-ESTATE-C4-LANDSCAPE",
+        "section": "Scope and Primary elements: people and software systems, with zoomed-in diagrams for individual systems"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "system-landscape-domain-peers",
+      "rule": "Do two or more named peer groups represent business domains, with each system inside its owning domain?",
+      "source": {
+        "id": "G4-ESTATE-TUM-LANDSCAPE",
+        "section": "§2.1.2.4 (applications are hosted by organizational units) and fig. 3.9, which encloses applications in organizational and site groups (Munich Headquarters, Garching), not business domains. Named peer business domains are AirDesign’s A1 interpretation."
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "system-landscape-ownership",
+      "rule": "Can the reader identify the owning team or unit of every in-scope system from its group label or an explicit owner mark?",
+      "source": {
+        "id": "G4-ESTATE-TUM-LANDSCAPE",
+        "section": "§2.1.2.4 differentiates the unit running an application from its developers. The visible owner mark is the AirDesign A1 convention."
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "system-landscape-cross-domain-flow",
+      "rule": "Does the view show at least one meaningful exchange between systems in different domains, with a label that tells the reader what crosses the boundary?",
+      "source": {
+        "id": "C4N",
+        "section": "Relationships: be specific about direction and intent. The minimum of one shown cross-domain exchange is the AirDesign A1 convention."
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "system-landscape-key",
+      "rule": "Does the key explain every line style, border and mark the diagram uses, and repeat nothing already labelled in place? An icon inside a card that names its service is labelled by that card.",
+      "source": {
+        "id": "C4C",
+        "section": "General, Elements and Relationships: key, border styles, arrowheads and line styles"
+      },
+      "basis": "standard"
+    }
+  ],
+  "range": [
+    {
+      "case": "Smallest box, 1000 × 440 px (estimate)",
+      "expected": "Two 352 px domain slots, each holding one column of 248 px system cards with 52 px side insets, separated by a 220 px channel, plus 48 px margins: 972 px. “Cloud Data Platform” is 278 px at 28 px semibold Geist and fits one line in the 288 px text box. A flow such as “Sends shipment status” is 257 px at 24 px and wraps to two lines in the channel. Two 100 px system rows, a 36 px gap, a 58 px heading, 40 px padding and a 64 px key total 398 px, leaving room for the wrapped flow or an owner line. Refuse a smaller box and name the minimum."
+    },
+    {
+      "case": "Two systems",
+      "expected": "Place the two whole systems in two named domains and show the key exchange connecting them. Keep the system boxes at peer rank."
+    },
+    {
+      "case": "Most parts on a slide",
+      "expected": "16:9: three domains and nine systems, up to three per domain, use about 1540 px width and 550 px height with 28 px names and 24 px supporting text. Keep side insets of at least 21 px. Keep the exchanges that answer the title and give dense domain detail its own view (estimate)."
+    },
+    {
+      "case": "Poster at 1920 × 1080 (24 px floor, G4-7)",
+      "expected": "Up to four peer domains and 24 system boxes, six per domain, with every text at 24 px or more (estimate). The poster body is taken as 1760 × 880 px (40 px margins less than the slide, a 120 px title band; an estimate until layout.region.poster.* exists). Four 296 px domain columns (248 px cards, 24 px side insets) leave three 192 px channels for two-line flow labels; 732 px of column height holds six 92 px cards with 24 px gaps. Evidence: TU Munich fig. 3.9 shows 22 systems in four units at 18.33 px nominal on a 669 × 1080 fit. Scaled to 24 px by area ((18.33/24)² × page-area ratio 2.14) it holds about 27 systems and 5 groups; the grid is lower, so it binds. A fifth domain leaves channels too narrow for flow labels: split into an estate summary and domain detail."
+    },
+    {
+      "case": "Long names",
+      "expected": "Wrap system names within their cards to two lines. Preserve owner and exchange labels as separate lines."
+    },
+    {
+      "case": "Missing owner or wrong view",
+      "expected": "Show an unknown owner explicitly as “Owner to be agreed” within its known domain. If the domain or the exchanged data is unknown, ask for it before claiming a cross-domain exchange. For a single focal system use system-context. For one product’s services use microservices-map. Split an oversized estate into an estate summary and domain detail."
+    }
+  ],
+  "measures": [
+    {
+      "id": "system-landscape-part-gap",
+      "what": "Clear gap between the indicated parts",
+      "how": "Measure the nearest clear distance between the sampled facing box or icon edges along their shared axis after fitting the figure. The references name the sampled parts and axis.",
+      "min": 21,
+      "max": 188,
+      "unit": "px",
+      "basis": "Measured, no published source. Approximate observations in reference order, omitting inapplicable specimens: 188, 21.7, 115. These ranges describe the sampled figures. Slide and poster fit limits are stated in the range cases."
+    },
+    {
+      "id": "system-landscape-zone-inset",
+      "what": "Clear inset from a zone to a contained part",
+      "how": "Measure a single side-to-side inset from the named zone border to the nearest edge of the sampled child on the indicated side after fitting the figure.",
+      "min": 21,
+      "max": 77,
+      "unit": "px",
+      "basis": "Measured, no published source. Approximate observations in reference order, omitting inapplicable specimens: 40, 21.9, 77. These ranges describe the sampled figures. Slide and poster fit limits are stated in the range cases."
+    }
+  ],
+  "evidence limitations": "Big Bank lacks peer internal domain groups. The TU Munich figure groups by operating units and is dense. The Azure anchor measures an integration view rather than the complete estate. None combines named domain ownership and explicit, sparse exchanges exactly as A1 requires. The element-name ink measure was dropped: its maximum is under the 24-25 px ink of a 28 px Geist name with descenders, so our own drawing could never meet it. The ink figures stay in the references. The part-gap (21-188 px) and zone-inset (21-77 px) ranges hold our geometry only with side insets of at least 21 px; the shared 16 px zone inset would fall outside, so the range cases set 24 px or more."
+}

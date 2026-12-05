@@ -42,6 +42,7 @@ import { landingZone } from "../landing-zone.js"
 import { layers } from "../layers.js"
 import { logicModel } from "../logic-model.js"
 import { maturityLadder } from "../maturity-ladder.js"
+import { microservicesMap } from "../microservices-map.js"
 import { multiRegionFailover } from "../multi-region-failover.js"
 import { orgChart } from "../org-chart.js"
 import { participantFlow } from "../participant-flow.js"
@@ -56,6 +57,7 @@ import { stateMachine } from "../state-machine.js"
 import { swimlaneFlow } from "../swimlane-flow.js"
 import { swot } from "../swot.js"
 import { systemContext } from "../system-context.js"
+import { systemLandscape } from "../system-landscape.js"
 import { threatModel } from "../threat-model.js"
 import { useCase } from "../use-case.js"
 import { valueChain } from "../value-chain.js"
@@ -107,6 +109,7 @@ export const explain = [
   layers,
   logicModel,
   maturityLadder,
+  microservicesMap,
   multiRegionFailover,
   orgChart,
   participantFlow,
@@ -121,6 +124,7 @@ export const explain = [
   swimlaneFlow,
   swot,
   systemContext,
+  systemLandscape,
   threatModel,
   useCase,
   valueChain,
