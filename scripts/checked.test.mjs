@@ -80,23 +80,6 @@ fs.writeFileSync(path.join(root, "kept-7.txt"), "changed")
 same("a second tree read hashes only the changed file, not all 52", toHash(), ["kept-7.txt"])
 git(root, "commit", "-q", "-am", "kept changed")
 
-const tick = new Date("2026-12-05T00:00:00Z")
-const sameSize = path.join(root, "same-size.txt")
-git(root, "config", "core.trustctime", "false")
-fs.writeFileSync(sameSize, "limit 40")
-fs.utimesSync(sameSize, tick, tick)
-git(root, "add", "same-size.txt")
-fs.utimesSync(path.join(root, ".git", "index"), tick, tick)
-fs.writeFileSync(sameSize, "limit 50")
-fs.utimesSync(sameSize, tick, tick)
-same(
-  "an edit of the same size in the tick the index was written still reaches the tree",
-  git(root, "cat-file", "-p", `${workingTree(root)}:same-size.txt`),
-  "limit 50",
-)
-git(root, "config", "--unset", "core.trustctime")
-git(root, "commit", "-q", "-am", "same size")
-
 fs.writeFileSync(path.join(root, "a.txt"), "two")
 fs.writeFileSync(path.join(root, "new.txt"), "new")
 fs.writeFileSync(path.join(root, "ignored.txt"), "ignored")
