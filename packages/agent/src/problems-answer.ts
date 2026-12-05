@@ -5,7 +5,7 @@ import { namedIds, shownProblems } from "./budget.js"
 import type { DeckId } from "@airdesign/catalog"
 
 import type { DeckHost, Unmeasured } from "./deck-host.js"
-import { pictureSizes } from "./picture-sizes.js"
+import { imageAssets, pictureSizes } from "./picture-sizes.js"
 import { type Problem, worded } from "./problem-words.js"
 
 export type Layout = "measured" | "untouched" | "fault" | Unmeasured
@@ -87,6 +87,73 @@ export function listed(
     .map((found) => (layoutCodes.has(found.code) ? { code: found.code, node: found.node, note: found.note } : found))
 }
 
+type Found = Parameters<typeof worded>[1][number]
+type Look = ReturnType<typeof doom.deckOf>
+
+type SlideCheck = {
+  readonly look: Look
+  readonly held: readonly (readonly [doom.Node | undefined, readonly doom.NodeId[] | undefined])[]
+  readonly boxes: ReadonlyMap<doom.NodeId, doom.Box>
+  readonly layout: readonly Found[]
+  readonly pictured: readonly Found[]
+  readonly unread: readonly doom.NodeId[]
+}
+
+const layersHeld = 50_000
+const checks = new Map<string, SlideCheck>()
+let heldLayers = 0
+
+function heldOf(fold: doom.Doom, slide: doom.NodeId): SlideCheck["held"] {
+  const held: [doom.Node | undefined, readonly doom.NodeId[] | undefined][] = []
+  const walk = (id: doom.NodeId) => {
+    const children = fold.children.get(id)
+    held.push([fold.nodes.get(id), children])
+    for (const child of children ?? []) walk(child)
+  }
+  walk(slide)
+  return held
+}
+
+function reachesOut(held: SlideCheck["held"]): boolean {
+  const inside = new Set(held.flatMap(([node]) => (node === undefined ? [] : [node.id])))
+  return held.some(([node]) => {
+    const geometry = node === undefined ? undefined : doom.propOf(node, "geometry")
+    return (
+      geometry?.kind === "line" && [geometry.start, geometry.end].some((end) => "node" in end && !inside.has(end.node))
+    )
+  })
+}
+
+function stillHolds(check: SlideCheck, fold: doom.Doom, slide: doom.NodeId, look: Look): boolean {
+  if (check.look.theme !== look.theme || check.look.size !== look.size || check.look.language !== look.language)
+    return false
+  const now = heldOf(fold, slide)
+  return (
+    now.length === check.held.length &&
+    now.every(([node, kids], at) => {
+      const [heldNode, heldKids] = check.held[at]!
+      return node === heldNode && kids === heldKids
+    })
+  )
+}
+
+function forget(key: string): void {
+  const was = checks.get(key)
+  if (was === undefined) return
+  checks.delete(key)
+  heldLayers -= was.held.length
+}
+
+function keep(key: string, check: SlideCheck): void {
+  forget(key)
+  checks.set(key, check)
+  heldLayers += check.held.length
+  for (const each of checks.keys()) {
+    if (heldLayers <= layersHeld || each === key) break
+    forget(each)
+  }
+}
+
 export async function layoutOf(
   host: DeckHost,
   deck: DeckId,
@@ -97,30 +164,54 @@ export async function layoutOf(
     const slides = touched()
     const offStyle = worded(fold, iconProblems(fold, slides))
     if (slides.length === 0 || host.measure === undefined) return { problems: offStyle, layout: "untouched" }
-    const measured = await host.measure([fold])
-    if (typeof measured === "string") return { problems: offStyle, layout: measured }
-    const { measure, missing } = measured
-    const solved = new Map(slides.map((slide) => [slide, doom.solveLayout(fold, slide, measure)] as const))
-    const boxes = new Map([...solved.values()].flatMap((each) => [...each]))
-    const unread = doom.unmeasuredTexts(fold, slides, missing)
-    const pictures = await pictureSizes(host, deck, fold, slides)
-    const laid = new Map(
-      [...solved].flatMap(([slide, each]) =>
-        fold.nodes.get(slide)?.type === "slide"
-          ? [[slide, doom.resolveSlide(fold, slide, measure, each)] as const]
-          : [],
-      ),
-    )
-    const laidOut = [...laid].flatMap(([slide, layers]) => [
-      ...doom.slideLayoutProblems(fold, slide, layers, measure, problemRules, missing),
-      ...lineProblems(fold, layers),
-    ])
-    const pictured = doom.pictureProblems(fold, laid, pictures, problemRules)
+    const look = doom.deckOf(fold)
+    const found = new Map<doom.NodeId, SlideCheck>()
+    for (const slide of slides) {
+      const key = `${deck}/${slide}`
+      const check = checks.get(key)
+      if (check === undefined || !stillHolds(check, fold, slide, look)) continue
+      found.set(slide, check)
+      keep(key, check)
+    }
+    const fresh = slides.filter((slide) => !found.has(slide))
+    if (fresh.length > 0) {
+      const measured = await host.measure([fold])
+      if (typeof measured === "string") return { problems: offStyle, layout: measured }
+      const { measure, missing } = measured
+      const pictures = await pictureSizes(host, deck, fold, fresh)
+      for (const slide of fresh) {
+        const boxes = doom.solveLayout(fold, slide, measure)
+        const isSlide = fold.nodes.get(slide)?.type === "slide"
+        const layers = isSlide ? doom.resolveSlide(fold, slide, measure, boxes) : undefined
+        const check: SlideCheck = {
+          look,
+          held: heldOf(fold, slide),
+          boxes,
+          layout:
+            layers === undefined
+              ? []
+              : [
+                  ...doom.slideLayoutProblems(fold, slide, layers, measure, problemRules, missing),
+                  ...lineProblems(fold, layers),
+                ],
+          pictured:
+            layers === undefined ? [] : doom.pictureProblems(fold, new Map([[slide, layers]]), pictures, problemRules),
+          unread: doom.unmeasuredTexts(fold, [slide], missing),
+        }
+        found.set(slide, check)
+        if (isSlide && !reachesOut(check.held) && imageAssets(fold, [slide]).every((asset) => pictures.has(asset)))
+          keep(`${deck}/${slide}`, check)
+      }
+    }
+    const each = slides.map((slide) => found.get(slide)!)
     return {
-      problems: [...worded(fold, [...laidOut, ...pictured]), ...offStyle],
+      problems: [
+        ...worded(fold, [...each.flatMap(({ layout }) => layout), ...each.flatMap(({ pictured }) => pictured)]),
+        ...offStyle,
+      ],
       layout: "measured",
-      boxes,
-      unread,
+      boxes: new Map(each.flatMap(({ boxes }) => [...boxes])),
+      unread: each.flatMap(({ unread }) => unread),
     }
   } catch {
     return { problems: [], layout: "fault" }

@@ -242,3 +242,107 @@ describe("the note on texts the fonts cannot measure", () => {
     expect(seven.note).toContain(`${seven.ids.slice(0, 5).join(", ")} and 2 more have characters`)
   })
 })
+
+describe("slide checks kept between reads", () => {
+  const box = (x: number) => ({ x, y: 100, w: 2400, h: 200, rotation: 0, flipH: false, flipV: false })
+  const twoSlides = () =>
+    doom.doomFromTree({
+      theme: testTheme,
+      slides: [1, 2].map((at) => ({
+        name: `Slide ${String(at)}`,
+        children: [
+          {
+            type: "shape" as const,
+            name: `Wide ${String(at)}`,
+            props: { box: box(0), text: doom.textFromMarkdown("Off the edge", "body") },
+          },
+        ],
+      })),
+    })
+  const counted = () => {
+    let measures = 0
+    const host = {
+      measure: async () => {
+        measures += 1
+        return measured()
+      },
+    } as unknown as DeckHost
+    return { host, measures: () => measures }
+  }
+
+  it("measures and lays out an unchanged slide once, and answers the same again", async () => {
+    const grown = twoSlides()
+    const { host, measures } = counted()
+    const deck = "kept-once" as DeckId
+    const first = await layoutOf(host, deck, grown.doom, () => grown.slides)
+    const again = await layoutOf(host, deck, grown.doom, () => grown.slides)
+    expect(measures()).toBe(1)
+    expect(again).toEqual(first)
+    expect(first.problems.length).toBeGreaterThan(0)
+  })
+
+  it("lays out again only the slide an edit changed, and agrees with a cold check", async () => {
+    const grown = twoSlides()
+    const { host, measures } = counted()
+    const deck = "kept-edit" as DeckId
+    await layoutOf(host, deck, grown.doom, () => grown.slides)
+    const moved = grown.doom.children.get(grown.slides[0]!)![0]!
+    const after = doom.applyEdit(grown.doom, {
+      once: "move",
+      author: { kind: "person", id: "tab" },
+      writes: [{ node: moved, prop: "box", value: box(100) }],
+      rev: doom.rev(grown.doom.rev + 1),
+    } as never) as doom.Doom
+    const kept = await layoutOf(host, deck, after, () => grown.slides)
+    expect(measures()).toBe(2)
+    expect(kept).toEqual(await layoutOf(counted().host, "kept-cold" as DeckId, after, () => grown.slides))
+  })
+})
+
+describe("slide checks and connectors that reach another slide", () => {
+  it("checks a slide again when the shape its connector holds moves on another slide", async () => {
+    const spot = (x: number, y: number) => ({ x, y, w: 100, h: 50, rotation: 0, flipH: false, flipV: false })
+    const grown = doom.doomFromTree({
+      theme: testTheme,
+      slides: [
+        {
+          children: [
+            { type: "shape", name: "t", props: { box: spot(300, 300) } },
+            {
+              type: "shape",
+              name: "l",
+              props: (ids: Readonly<Record<string, doom.NodeId>>) => ({
+                geometry: {
+                  kind: "line" as const,
+                  start: { node: ids.t!, site: "r" as const },
+                  end: { x: 10, y: 10 },
+                  route: "straight" as const,
+                  arrows: ["none", "none"] as const,
+                },
+              }),
+            },
+          ],
+        },
+        { children: [] },
+      ],
+    })
+    const host = { measure: async () => measured() } as unknown as DeckHost
+    const [first, second] = grown.slides
+    const step = (fold: doom.Doom, once: string, writes: readonly unknown[]) =>
+      doom.applyEdit(fold, {
+        once,
+        author: { kind: "person", id: "tab" },
+        writes,
+        rev: doom.rev(fold.rev + 1),
+      } as never) as doom.Doom
+    const across = step(grown.doom, "across", [
+      { node: grown.ids.t!, prop: "parent", value: { id: second!, at: doom.orderKeyBetween(null, null) } },
+    ])
+    const deck = "reaching" as DeckId
+    await layoutOf(host, deck, across, () => [first!])
+    const moved = step(across, "far", [{ node: grown.ids.t!, prop: "box", value: spot(5000, 5000) }])
+    const again = await layoutOf(host, deck, moved, () => [first!])
+    expect(again).toEqual(await layoutOf(host, "reaching-cold" as DeckId, moved, () => [first!]))
+    expect(again.problems.map(({ code }) => code)).toContain("off-slide")
+  })
+})
