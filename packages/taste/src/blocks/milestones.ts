@@ -138,6 +138,8 @@ export const milestones = defineBlock({
               kit.part("label", {
                 name: `Name: ${mark.key}`,
                 text: mark.label,
+                size: "body2",
+                weight: "bold",
                 align: room.align,
                 emphasis: light,
               }),

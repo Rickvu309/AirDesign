@@ -1,28 +1,297 @@
 {
   "block": "milestones",
-  "definition": "sha256:58d2960d9e17ec6d5bddcdad04497dd04b8a7c8837767aab63c10112a2a34fc0",
+  "definition": "sha256:387fed8b93ffa58ecdbdd46c0a31033ce511151affb92f64a97739efa35a13c2",
   "checklist": "sha256:afe77f2255e4ad6af53ef2d6506f5f21789206dac6810595599f029963af651f",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"
   },
-  "date": "2026-12-03",
+  "date": "2026-12-05",
   "images": {
-    "clinical": "sha256:24edd1a7f1fe30b56192317ed568e62854d6e73054a7ec34945df843fff956d0",
-    "midnight": "sha256:f3dd29490c4970ba8c6888386287dabe0c62babaad1cd8f1d4b095c482f35c3d"
+    "clinical": "sha256:7e428ba1961c545a2c14c9d00132de4166b15b9b5316905f388c5cffe88baf2c",
+    "consulting": "sha256:d792bf7ebd26069d15f8b0e26a928cb7ef40e48469425d333f09a5b271169b7f",
+    "editorial": "sha256:1aca242c8989576b2d68a85ce31c34a1079f308eb8cac903fa03f6a66bb433dd",
+    "midnight": "sha256:6311fa00da52d7fe76f7820f653a3aa66b84c9fa041de39a6c7e72b0a8d55a57",
+    "neutral": "sha256:d1c81d987ee7e7825121bca8c34d4a2e81ccd29a5f45a5079a7cfef0345ff9ef",
+    "technical": "sha256:6a3c8acb54c1e2487d73bcbdd0f65910dc3c97b94d5712072d02fa2d10603853"
   },
   "answers": {
     "clinical": {
+      "milestones-one-track": {
+        "answer": "yes",
+        "evidence": "Clinical white slide: one grey track carries six circles from Nov 2026 (Plan approved) at left to Jun 2028 (First German store opens) at right, in date order."
+      },
+      "milestones-key-dates-only": {
+        "answer": "yes",
+        "evidence": "Only six dated decision points appear (approval, Nordic store, pilot review, Benelux, board decision, German store); no tasks or duration bars."
+      },
+      "milestones-point-markers": {
+        "answer": "yes",
+        "evidence": "Every milestone is a small circle: one solid charcoal dot for Nov 2026 and five hollow ring markers; nothing is drawn as a bar."
+      },
+      "milestones-date-at-marker": {
+        "answer": "yes",
+        "evidence": "Slate month-year dates sit right at each circle, e.g. 'Jun 2027' just above the third ring and 'Sep 2027' just below the fourth."
+      },
+      "milestones-to-scale": {
+        "answer": "yes",
+        "evidence": "Ring x positions 130, 474, 739, 1004, 1269, 1790 px give about 86-88 px per month, so the 6-month Dec 2027 to Jun 2028 gap is about twice the 3-month gaps."
+      },
+      "milestones-now": {
+        "answer": "yes",
+        "evidence": "The done Nov 2026 'Plan approved' marker is a filled charcoal dot while all five planned 2027-2028 milestones are hollow rings."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each bold title is centred on its own ring, alternating above and below the track, e.g. '40 stores open in Benelux' directly under the Sep 2027 ring."
+      },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Labels use one plain phrasing per event: 'First Nordic store opens' and 'First German store opens' share 'store opens', and 'Board decides on Germany' leads to the German store."
+        "evidence": "Labels use plain terms consistently: 'First Nordic store opens' and 'First German store opens' share the same wording pattern."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars or category labels: the clinical slide shows a single track of ring markers with centred captions."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Measured on white: slate dates rgb(76,98,114) 6.4:1 and charcoal titles rgb(33,43,50) 14.4:1, both above 4.5:1."
+      }
+    },
+    "consulting": {
+      "milestones-one-track": {
+        "answer": "yes",
+        "evidence": "A single mid-grey track on the consulting white slide runs left to right Nov 2026, Mar 2027, Jun 2027, Sep 2027, Dec 2027, Jun 2028."
+      },
+      "milestones-key-dates-only": {
+        "answer": "yes",
+        "evidence": "Six milestones only, each a one-line outcome like 'Board decides on Germany'; no task rows, phases or durations."
+      },
+      "milestones-point-markers": {
+        "answer": "yes",
+        "evidence": "Markers are circles: a filled dark-navy dot at the start and outlined navy rings for the rest; no bar shapes appear."
+      },
+      "milestones-date-at-marker": {
+        "answer": "yes",
+        "evidence": "Grey dates are printed tight to each ring, 'Nov 2026' over the first dot and 'Mar 2027' directly beneath the second ring."
+      },
+      "milestones-to-scale": {
+        "answer": "yes",
+        "evidence": "Gaps of 344, 265, 265, 265, 521 px match 4, 3, 3, 3, 6 months, so the long final stretch to Jun 2028 is drawn longest."
+      },
+      "milestones-now": {
+        "answer": "yes",
+        "evidence": "The completed 'Plan approved' point is the only solid navy dot; the planned ones from Mar 2027 on are open white-centred rings."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Navy bold captions are centred on single rings, e.g. 'Pilot review' with Jun 2027 stands straight above the third ring."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Captions use everyday words like 'Plan approved' and '40 stores open in Benelux' and repeat 'store opens' for both first-store milestones."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are no horizontal bars; this consulting slide is a dot-and-ring milestone track with centred navy captions."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Measured on white: grey dates rgb(101,101,101) 5.8:1, navy titles rgb(5,28,44) 17.4:1."
+      }
+    },
+    "editorial": {
+      "milestones-one-track": {
+        "answer": "yes",
+        "evidence": "On the cream editorial slide one warm grey rule links all six milestones, earliest Nov 2026 at far left and Jun 2028 at far right."
+      },
+      "milestones-key-dates-only": {
+        "answer": "yes",
+        "evidence": "The cream slide lists six key events only, from 'Plan approved' to 'First German store opens', with no workstreams or Gantt bars."
+      },
+      "milestones-point-markers": {
+        "answer": "yes",
+        "evidence": "All six are round markers: one solid near-black dot then five hollow dark-brown rings on the beige rule."
+      },
+      "milestones-date-at-marker": {
+        "answer": "yes",
+        "evidence": "Taupe dates hug each ring, e.g. 'Dec 2027' just above the fifth ring and 'Jun 2028' right-aligned just below the last."
+      },
+      "milestones-to-scale": {
+        "answer": "yes",
+        "evidence": "Ring centres at 130, 474, 739, 1004, 1269, 1790 px keep roughly 87 px per month, so 3-month steps are equal and the 6-month step doubles."
+      },
+      "milestones-now": {
+        "answer": "yes",
+        "evidence": "The past Nov 2026 approval is a filled dark dot; the future milestones are outlined rings with cream centres, separating done from planned."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each dark-brown bold caption is centred on its ring, e.g. 'First Nordic store opens' below Mar 2027 under the second ring."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain wording throughout, such as 'Board decides on Germany' followed later by 'First German store opens', using the same country name."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the editorial slide shows a beige rule with ring markers and centred captions."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Measured on cream rgb(251,248,243): taupe dates rgb(107,93,82) 6.0:1, brown-black titles 15.4:1."
       }
     },
     "midnight": {
+      "milestones-one-track": {
+        "answer": "yes",
+        "evidence": "On the dark navy slide a single slate track holds all six milestones in order from Nov 2026 at left to Jun 2028 at right."
+      },
+      "milestones-key-dates-only": {
+        "answer": "yes",
+        "evidence": "Six white-titled milestones only, such as 'Pilot review' and '40 stores open in Benelux'; no task lists or duration bars on the dark slide."
+      },
+      "milestones-point-markers": {
+        "answer": "yes",
+        "evidence": "Markers are circles: a solid white dot for Nov 2026 and white-outlined navy-filled rings for the others; none are bars."
+      },
+      "milestones-date-at-marker": {
+        "answer": "yes",
+        "evidence": "Grey-blue dates are set right at each ring, 'Jun 2027' over the third and 'Sep 2027' under the fourth, readable against navy."
+      },
+      "milestones-to-scale": {
+        "answer": "yes",
+        "evidence": "White rings spaced 344/265/265/265/521 px for 4/3/3/3/6 months keep a constant month width along the dark track."
+      },
+      "milestones-now": {
+        "answer": "yes",
+        "evidence": "The done 'Plan approved' point is a filled white dot, while planned 2027-2028 milestones are hollow rings showing the navy ground inside."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "White bold titles sit centred on single rings, e.g. 'Board decides on Germany' over Dec 2027 above the fifth ring."
+      },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "White labels alternate above and below the line in plain words ('Plan approved', 'Pilot review', '40 stores open in Benelux'); 'stores open' wording repeats consistently with no jargon."
+        "evidence": "The two store-opening milestones use the same plain phrasing, 'First Nordic store opens' and 'First German store opens'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars on this midnight slide; it shows white ring markers on a slate track with centred captions."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Measured on navy rgb(14,22,38): grey-blue dates rgb(154,166,186) 7.4:1, white titles 16.7:1."
+      }
+    },
+    "neutral": {
+      "milestones-one-track": {
+        "answer": "yes",
+        "evidence": "The neutral white slide shows one light grey track with six circles ordered Nov 2026 through Jun 2028, earliest at the left edge."
+      },
+      "milestones-key-dates-only": {
+        "answer": "yes",
+        "evidence": "Just six key dates with short outcomes like 'First Nordic store opens'; no activities, swimlanes or durations are shown."
+      },
+      "milestones-point-markers": {
+        "answer": "yes",
+        "evidence": "One filled near-black dot and five black-outlined hollow circles mark the milestones; there are no bar marks."
+      },
+      "milestones-date-at-marker": {
+        "answer": "yes",
+        "evidence": "Mid-grey dates sit directly at each circle, e.g. 'Nov 2026' above the first dot, 'Mar 2027' directly under the second circle."
+      },
+      "milestones-to-scale": {
+        "answer": "yes",
+        "evidence": "Spacing of 344, 265, 265, 265, 521 px for gaps of 4, 3, 3, 3, 6 months keeps the track proportional to time."
+      },
+      "milestones-now": {
+        "answer": "yes",
+        "evidence": "Nov 2026 'Plan approved' is the only solid black dot; the upcoming milestones are open white circles, so done and planned differ."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Black bold captions are centred on their circle, e.g. '40 stores open in Benelux' sits under the Sep 2027 circle."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain consistent terms on this slide: 'Pilot review' and 'Plan approved' are short everyday words, and both store openings say 'store opens'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars exist; the neutral slide is a thin grey track with black dot and ring markers."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Measured on white: grey dates rgb(95,100,107) 6.0:1, near-black titles rgb(22,25,29) 17.6:1."
+      }
+    },
+    "technical": {
+      "milestones-one-track": {
+        "answer": "yes",
+        "evidence": "The pale blue-white technical slide has one grey track at y 375 with all six milestones from Nov 2026 at left to Jun 2028 at right."
+      },
+      "milestones-key-dates-only": {
+        "answer": "yes",
+        "evidence": "Six milestone captions in wide grotesk type, e.g. 'Board decides on Germany'; no tasks, phases or Gantt bars."
+      },
+      "milestones-point-markers": {
+        "answer": "yes",
+        "evidence": "A solid navy dot opens the track and five navy-outlined rings follow; every milestone is a circle, none a bar."
+      },
+      "milestones-date-at-marker": {
+        "answer": "yes",
+        "evidence": "Slate-blue dates are placed tight to each ring, e.g. 'Dec 2027' just above the fifth and 'Jun 2028' right under the last ring."
+      },
+      "milestones-to-scale": {
+        "answer": "yes",
+        "evidence": "Ring positions 130, 474, 739, 1004, 1269, 1790 px give about 87 px per month, so the half-year to Jun 2028 is the longest segment."
+      },
+      "milestones-now": {
+        "answer": "yes",
+        "evidence": "The completed Nov 2026 approval is a filled navy dot, distinct from the hollow rings used for the planned 2027 and 2028 milestones."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Wide navy captions are centred on single rings, e.g. 'First Nordic store opens' with Mar 2027 sits under the second ring."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Wording stays plain, with 'Pilot review' and '40 stores open in Benelux', and 'store opens' reused for both country launches."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the technical slide is a single grey track with navy dot and ring markers."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Measured on rgb(248,250,255): slate-blue dates rgb(70,85,110) 7.2:1, navy titles rgb(21,30,50) 15.9:1."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:58d2960d9e17ec6d5bddcdad04497dd04b8a7c8837767aab63c10112a2a34fc0",
+      "checklist": "sha256:afe77f2255e4ad6af53ef2d6506f5f21789206dac6810595599f029963af651f",
+      "images": {
+        "clinical": "sha256:24edd1a7f1fe30b56192317ed568e62854d6e73054a7ec34945df843fff956d0",
+        "midnight": "sha256:f3dd29490c4970ba8c6888386287dabe0c62babaad1cd8f1d4b095c482f35c3d"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Labels use one plain phrasing per event: 'First Nordic store opens' and 'First German store opens' share 'store opens', and 'Board decides on Germany' leads to the German store."
+          }
+        },
+        "midnight": {
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "White labels alternate above and below the line in plain words ('Plan approved', 'Pilot review', '40 stores open in Benelux'); 'stores open' wording repeats consistently with no jargon."
+          }
+        }
+      }
+    }
+  ]
 }

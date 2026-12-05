@@ -1,284 +1,272 @@
 {
   "block": "milestones",
-  "definition": "sha256:58d2960d9e17ec6d5bddcdad04497dd04b8a7c8837767aab63c10112a2a34fc0",
+  "definition": "sha256:387fed8b93ffa58ecdbdd46c0a31033ce511151affb92f64a97739efa35a13c2",
   "checklist": "sha256:afe77f2255e4ad6af53ef2d6506f5f21789206dac6810595599f029963af651f",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
-  "date": "2026-11-30",
+  "date": "2026-12-05",
+  "images": {
+    "clinical": "sha256:7e428ba1961c545a2c14c9d00132de4166b15b9b5316905f388c5cffe88baf2c",
+    "consulting": "sha256:d792bf7ebd26069d15f8b0e26a928cb7ef40e48469425d333f09a5b271169b7f",
+    "editorial": "sha256:1aca242c8989576b2d68a85ce31c34a1079f308eb8cac903fa03f6a66bb433dd",
+    "midnight": "sha256:6311fa00da52d7fe76f7820f653a3aa66b84c9fa041de39a6c7e72b0a8d55a57",
+    "neutral": "sha256:d1c81d987ee7e7825121bca8c34d4a2e81ccd29a5f45a5079a7cfef0345ff9ef",
+    "technical": "sha256:6a3c8acb54c1e2487d73bcbdd0f65910dc3c97b94d5712072d02fa2d10603853"
+  },
   "answers": {
     "clinical": {
       "milestones-one-track": {
         "answer": "yes",
-        "evidence": "Six circles share one line running from Nov 2026 at left to Jun 2028 at right."
+        "evidence": "One gray line starts with November 2026 approval, crosses the four 2027 points in month order, then ends with the June 2028 opening."
       },
       "milestones-key-dates-only": {
         "answer": "yes",
-        "evidence": "There are six dates for decisions, a review and store openings."
+        "evidence": "There are six dated checkpoints. 'Plan approved' and 'Pilot review' are single points, and even '40 stores open in Benelux' is given as one dated outcome."
       },
       "milestones-point-markers": {
         "answer": "yes",
-        "evidence": "Each event has a circular point on the gray track."
+        "evidence": "The first milestone is a solid circle. The Nordic opening and every later milestone are rings of the same size on the thin connecting track."
       },
       "milestones-date-at-marker": {
         "answer": "yes",
-        "evidence": "The month and year sit immediately beside each circle, alternating above and below."
+        "evidence": "A month and year sit next to each point on the side of its title. Jun 2027 is above the pilot ring and Sep 2027 is below the Benelux ring."
       },
       "milestones-to-scale": {
         "answer": "yes",
-        "evidence": "Mar to Jun and Jun to Sep are equal spans, and Dec to the following Jun is about twice as wide."
+        "evidence": "March to June 2027 is about 265 pixels, and December 2027 to June 2028 is about 521 pixels for roughly twice as much time."
       },
       "milestones-now": {
         "answer": "yes",
-        "evidence": "The Plan approved circle is filled and all five later circles are outlined."
+        "evidence": "The completed November 2026 approval is the sole filled dot. The first Nordic opening from March 2027 onward uses hollow circles for the planned checkpoints."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Sep 2027 and 40 stores open in Benelux sit together below their circle."
+        "evidence": "The compact 'Pilot review' title is centered above Jun 2027 and the third circle, apart from the opening labels placed below the neighboring points."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The Nordic and German opening labels use the same plain phrase 'store opens'. The month and year beside each name when that event happens."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "The slide has no categories beside horizontal bars. It places the pilot review above a ring along the gray milestone track."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark names and slate dates are clearly visible on the near-white canvas."
+        "evidence": "The charcoal approval heading measures 14.42:1 on white. The smaller gray-blue Nov 2026 and Jun 2028 dates measure 6.37:1."
       }
     },
     "consulting": {
       "milestones-one-track": {
         "answer": "yes",
-        "evidence": "The points run left to right along one line from Plan approved to First German store opens."
+        "evidence": "The navy points share one horizontal track. March, June, September and December 2027 appear in order between the November 2026 and June 2028 endpoints."
       },
       "milestones-key-dates-only": {
         "answer": "yes",
-        "evidence": "The timeline shows six checkpoints, including Pilot review and the Germany decision."
+        "evidence": "The German board decision and first store opening are separate key dates among six entries. No work leading up to either event appears on the track."
       },
       "milestones-point-markers": {
         "answer": "yes",
-        "evidence": "A filled navy dot and five outlined circles mark the events."
+        "evidence": "A solid navy dot marks approval, and both the decision on Germany and the German opening use outlined dots with white centers."
       },
       "milestones-date-at-marker": {
         "answer": "yes",
-        "evidence": "Each date is the text nearest its circle, such as Jun 2027 above the pilot point and Mar 2027 below the Nordic point."
+        "evidence": "Each date is the text line closest to its circle. Dec 2027 sits directly above the decision point and Jun 2028 sits just below the far-right ring."
       },
       "milestones-to-scale": {
         "answer": "yes",
-        "evidence": "The three consecutive three-month intervals match, while the six-month interval after Dec is nearly double."
+        "evidence": "June to September and September to December 2027 each occupy about 265 pixels on the track. The date then skips six months over about 521 pixels."
       },
       "milestones-now": {
         "answer": "yes",
-        "evidence": "Only Nov 2026 Plan approved has a solid marker, separating it from the five later ones."
+        "evidence": "The solid navy approval marker is paired with the past-tense 'Plan approved' and Nov 2026. The 2027 and 2028 milestones use open markers."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The Jun 2028 date and First German store opens are both positioned by the rightmost circle."
+        "evidence": "The gray Mar 2027 date sits between the second marker and the centered Nordic opening title beneath it."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Labels such as Pilot review use ordinary terms, and no accompanying prose uses another name."
+        "evidence": "The decision label calls the country 'Germany' and the last label uses 'German' for the first store there. The two opening milestones use the same ordinary word 'store'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars carry category labels. The March 2027 Nordic opening is a point caption centered below the second circle."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The navy event labels and darker gray dates stand out against white."
+        "evidence": "The white background gives the navy milestone names 17.37:1 contrast, and the gray date text, including the final Jun 2028, reaches 5.83:1."
       }
     },
     "editorial": {
       "milestones-one-track": {
         "answer": "yes",
-        "evidence": "All points occupy the same horizontal rule and the dates advance from November 2026 through June 2028."
+        "evidence": "The cream slide puts one continuous line between approval and the German opening, with pilot review in June 2027 preceding the September Benelux point and December board decision."
       },
       "milestones-key-dates-only": {
         "answer": "yes",
-        "evidence": "Six discrete events are shown, from approval through the first German opening."
+        "evidence": "The six date groups include only milestones such as the first Nordic opening and reaching 40 Benelux stores. Each is a single dated point with no duration."
       },
       "milestones-point-markers": {
         "answer": "yes",
-        "evidence": "Each of the six positions is marked with a small circle on the line."
+        "evidence": "The approval is marked with a brown-black disc. The next five dates each have a thin circular outline with the cream field visible in the middle."
       },
       "milestones-date-at-marker": {
         "answer": "yes",
-        "evidence": "Dec 2027 is directly above its circle and Sep 2027 immediately below its own, with the same date placement pattern along the line."
+        "evidence": "The warm gray dates sit beside their circles before the outward bold titles. Mar 2027 is immediately under the first open circle, and Jun 2027 sits above the next."
       },
       "milestones-to-scale": {
         "answer": "yes",
-        "evidence": "Nov to Mar spans a little more than each three-month gap, and Dec to Jun spans almost two such gaps."
+        "evidence": "The November-to-March gap is about 344 pixels for four months. The following March-to-June gap is about 265 pixels for three months."
       },
       "milestones-now": {
         "answer": "yes",
-        "evidence": "The dark filled approval marker is visibly distinct from the hollow future-event markers."
+        "evidence": "The only solid circle belongs to November 2026 approval. The next point, the March 2027 opening, starts the run of outlined future milestones."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each name is grouped with its nearest date and circle, as with the December board decision."
+        "evidence": "The long Benelux heading is centered below Sep 2027 and its ring. The Germany decision is set above the next point to the right."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Board decides on Germany is stated directly and no secondary prose gives the event a different name."
+        "evidence": "The three retail milestones use variations of the same everyday wording: 'store opens' for the first openings and 'stores open' for the Benelux target."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are no categories beside horizontal bars. Against the cream field, the month and Benelux title are grouped directly below a circular point."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The near-black names and brown-gray dates stand out from the cream background."
+        "evidence": "On the cream field, dark milestone names have 15.44:1 contrast. The brown-gray dates have 5.98:1."
       }
     },
     "midnight": {
       "milestones-one-track": {
         "answer": "yes",
-        "evidence": "All six points sit on a single gray line with Nov 2026 at the far left and Jun 2028 at the far right."
+        "evidence": "A single slate line runs left to right from November approval to the Germany store opening. The four intermediate circles progress through March, June, September and December 2027."
       },
       "milestones-key-dates-only": {
         "answer": "yes",
-        "evidence": "Six event dates appear without any task breakdown or duration."
+        "evidence": "The white labels name six checkpoints, including the June pilot review and December board decision. Each has one date and there are no activity spans."
       },
       "milestones-point-markers": {
         "answer": "yes",
-        "evidence": "The events appear as one solid white disc and five white rings."
+        "evidence": "A white disc is used at the left endpoint. White rings with navy interiors mark the five later milestones, including the final German opening."
       },
       "milestones-date-at-marker": {
         "answer": "yes",
-        "evidence": "Every blue-gray date is beside its ring or disc, before the longer event label."
+        "evidence": "The date line is closest to the marker in every group. For example, Nov 2026 sits above the solid dot and Sep 2027 lies just under the fourth ring."
       },
       "milestones-to-scale": {
         "answer": "yes",
-        "evidence": "The equal Mar–Jun, Jun–Sep and Sep–Dec gaps are about half the distance from Dec to the final Jun."
+        "evidence": "The three intervals across March, June, September and December 2027 are about 265 pixels apiece. The six months after the board decision span close to twice that."
       },
       "milestones-now": {
         "answer": "yes",
-        "evidence": "The approved plan has a filled white disc and the later items use hollow rings."
+        "evidence": "The white disc highlights the already approved plan. The later decision and store openings use white rings with dark centers to distinguish the planned dates."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Pilot review and Jun 2027 line up just above the third marker."
+        "evidence": "At the far right, the Jun 2028 date and the first German store title share a right edge immediately below the terminal ring."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The two lines for the last event use a familiar calendar date, Jun 2028, and the direct wording 'First German store opens', matching the store-opening wording used for the Nordics."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels accompany bars. The first German store title sits below a ring at the far right of the slate track."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "White event names and light slate dates both stand out on dark navy."
+        "evidence": "The off-white titles measure 16.71:1 on navy and the smaller gray-blue dates 7.35:1, including the date under the last ring."
       }
     },
     "neutral": {
       "milestones-one-track": {
         "answer": "yes",
-        "evidence": "The six markers lie on one rule, ordered Nov, Mar, Jun, Sep, Dec and the following Jun."
+        "evidence": "After the first two points for approval and the Nordic opening, the same gray line carries June, September and December 2027 and ends at June 2028."
       },
       "milestones-key-dates-only": {
         "answer": "yes",
-        "evidence": "The slide gives six moments, including the review, the board decision and three opening checkpoints."
+        "evidence": "The slide moves from Nov 2026 plan approval through openings, a review and a decision to the Jun 2028 store opening, with just six dated entries."
       },
       "milestones-point-markers": {
         "answer": "yes",
-        "evidence": "Black circular symbols mark each event at a single position."
+        "evidence": "The near-black dot at approval and the five hollow circles all have fixed diameters. The long gray stroke joins their centers."
       },
       "milestones-date-at-marker": {
         "answer": "yes",
-        "evidence": "Mar 2027 and Sep 2027 sit just beneath their markers and the upper dates sit just above theirs."
+        "evidence": "All six months and years are printed adjacent to their points. The board decision date is centered above its ring, and the last date is right-aligned beside the far-right point."
       },
       "milestones-to-scale": {
         "answer": "yes",
-        "evidence": "The roughly equal three-month steps through 2027 are followed by a gap roughly twice as wide to June 2028."
+        "evidence": "About 350 pixels separate the approval and Nordic opening across four months. The six months from the board decision to the opening in Germany take about 520 pixels."
       },
       "milestones-now": {
         "answer": "yes",
-        "evidence": "The approved plan uses the only black filled point. The five subsequent circles have white centers."
+        "evidence": "The filled dot sits beneath the dated 'Plan approved' label. From the Nordic opening through the final ring, the centers are white for the upcoming milestones."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The Nordic opening label is paired with Mar 2027 immediately below the second point."
+        "evidence": "The plan approval title and date start at the left endpoint. The next title, for the Nordic store, is in its own centered group below the next ring."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The event labels use phrases such as First German store opens and no separate prose appears."
+        "evidence": "The exhibit uses 'First Nordic store opens' and 'First German store opens' for the same type of milestone, with simple month-year captions under the associated markers."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "The exhibit has no horizontal bars with category labels. Nov 2026 and Plan approved are placed above one filled point at the start of the track."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Near-black names and darker gray dates contrast with the near-white slide."
+        "evidence": "The almost-black event labels have 17.63:1 contrast on white, and the more muted dates have 5.96:1."
       }
     },
     "technical": {
       "milestones-one-track": {
         "answer": "yes",
-        "evidence": "Dates increase left to right from the solid November point to the hollow June 2028 point on the same track."
+        "evidence": "The pale slide runs all six points on one line. The Jun 2027 pilot review is left of Sep 2027 Benelux and Dec 2027 Germany, between the earlier approval and later German opening."
       },
       "milestones-key-dates-only": {
         "answer": "yes",
-        "evidence": "Six month-and-year checkpoints mark openings, review and approvals."
+        "evidence": "The board decision in December and opening in June are the two Germany milestones, alongside four other discrete checkpoints. The intervening work is omitted."
       },
       "milestones-point-markers": {
         "answer": "yes",
-        "evidence": "One navy disc and five circular outlines mark positions along the track."
+        "evidence": "The December board decision and June store opening appear as equally sized open circles, using the same point form as the filled approval marker."
       },
       "milestones-date-at-marker": {
         "answer": "yes",
-        "evidence": "The period appears next to each symbol, with Nov 2026 just above the first and Jun 2028 just below the last."
+        "evidence": "Each caption groups its month and year nearest the baseline. The fourth and fifth markers have Sep 2027 directly below and Dec 2027 directly above, respectively."
       },
       "milestones-to-scale": {
         "answer": "yes",
-        "evidence": "The evenly spaced quarter-year intervals and the nearly doubled final half-year interval visibly track elapsed time."
+        "evidence": "The track gives about 265 pixels to each three-month middle interval, versus about 344 for the opening four-month span and 521 for the closing six months."
       },
       "milestones-now": {
         "answer": "yes",
-        "evidence": "The Plan approved marker is filled, and the later milestones have open centers."
+        "evidence": "The completed Nov 2026 approval uses a dark solid disk. The five planned events progress from March 2027 to June 2028 as outlines on the pale background."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The December date and Germany board decision align with the fifth circle."
+        "evidence": "The wide 'Board decides on Germany' label is centered directly over the Dec 2027 date and fifth ring, while the actual store opening sits beneath the last ring."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Pilot review and the other names use plain wording, and the image has no accompanying prose."
+        "evidence": "The September retail target says '40 stores open in Benelux', keeping the words 'store' and 'open' used by the first-store milestone labels."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are no category labels next to horizontal bars. On the pale track the decision title sits above one outlined circle with its month in between."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Navy names and slate dates are clearly distinct from the pale blue-gray background."
+        "evidence": "The bold dark names measure 15.91:1 against the pale field. The slate-blue date captions, from Nov 2026 to Jun 2028, measure 7.22:1."
       }
-    }
-  },
-  "images": {
-    "clinical": "sha256:24edd1a7f1fe30b56192317ed568e62854d6e73054a7ec34945df843fff956d0",
-    "consulting": "sha256:f37ff9dc5018d03663c32a932984ad3871b5ae2b138fd619f6bd9498641be0ae",
-    "editorial": "sha256:e676656606db16287d1e8c74ef21a825035698de4d2a811940ca1ccbf23eee61",
-    "midnight": "sha256:f3dd29490c4970ba8c6888386287dabe0c62babaad1cd8f1d4b095c482f35c3d",
-    "neutral": "sha256:d80907320f98d584153187c83e18b9ba188d30e024c2eea87e816a242cff32a8",
-    "technical": "sha256:9a771bdf850334d6de7a00ae1464dac731624ac4782aa03b2dede03656f66f9c"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:a63d6410be8b7fe6cd5628878ad5138090637564ddfa002fd5f3f08657e5a07a",
-      "freshHash": "sha256:24edd1a7f1fe30b56192317ed568e62854d6e73054a7ec34945df843fff956d0",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 7
-    },
-    "consulting": {
-      "judgedHash": "sha256:08ec5e6a3b7b933bf026ba7b389c162160c56fa0a887f575c5546d3d62e81185",
-      "freshHash": "sha256:f37ff9dc5018d03663c32a932984ad3871b5ae2b138fd619f6bd9498641be0ae",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 7
-    },
-    "editorial": {
-      "judgedHash": "sha256:ea8764dac8fec35a416b7f85ca27cd0d4c23e6089477f3464d09fca5ccfa3065",
-      "freshHash": "sha256:e676656606db16287d1e8c74ef21a825035698de4d2a811940ca1ccbf23eee61",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 6
-    },
-    "midnight": {
-      "judgedHash": "sha256:5a38de26f75d7b0fbfc12d7d59344746d9cb546f2417dfffc956b6034e6ac123",
-      "freshHash": "sha256:f3dd29490c4970ba8c6888386287dabe0c62babaad1cd8f1d4b095c482f35c3d",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 6
-    },
-    "neutral": {
-      "judgedHash": "sha256:6f76d3a806379b6adac4311ac3eb0ad7b666c7aa8ba2af3231cf5e50d5aa5afc",
-      "freshHash": "sha256:d80907320f98d584153187c83e18b9ba188d30e024c2eea87e816a242cff32a8",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 6
-    },
-    "technical": {
-      "judgedHash": "sha256:6782ecf4887fe2b378401db52ce0e2985ea18381ae6c8d7a6c54c1489166055b",
-      "freshHash": "sha256:9a771bdf850334d6de7a00ae1464dac731624ac4782aa03b2dede03656f66f9c",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 7
     }
   },
   "history": [
@@ -526,6 +514,241 @@
           "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
         }
       ]
+    },
+    {
+      "definition": "sha256:58d2960d9e17ec6d5bddcdad04497dd04b8a7c8837767aab63c10112a2a34fc0",
+      "checklist": "sha256:afe77f2255e4ad6af53ef2d6506f5f21789206dac6810595599f029963af651f",
+      "images": {
+        "clinical": "sha256:24edd1a7f1fe30b56192317ed568e62854d6e73054a7ec34945df843fff956d0",
+        "consulting": "sha256:f37ff9dc5018d03663c32a932984ad3871b5ae2b138fd619f6bd9498641be0ae",
+        "editorial": "sha256:e676656606db16287d1e8c74ef21a825035698de4d2a811940ca1ccbf23eee61",
+        "midnight": "sha256:f3dd29490c4970ba8c6888386287dabe0c62babaad1cd8f1d4b095c482f35c3d",
+        "neutral": "sha256:d80907320f98d584153187c83e18b9ba188d30e024c2eea87e816a242cff32a8",
+        "technical": "sha256:9a771bdf850334d6de7a00ae1464dac731624ac4782aa03b2dede03656f66f9c"
+      },
+      "date": "2026-11-30",
+      "answers": {
+        "clinical": {
+          "milestones-one-track": {
+            "answer": "yes",
+            "evidence": "Six circles share one line running from Nov 2026 at left to Jun 2028 at right."
+          },
+          "milestones-key-dates-only": {
+            "answer": "yes",
+            "evidence": "There are six dates for decisions, a review and store openings."
+          },
+          "milestones-point-markers": {
+            "answer": "yes",
+            "evidence": "Each event has a circular point on the gray track."
+          },
+          "milestones-date-at-marker": {
+            "answer": "yes",
+            "evidence": "The month and year sit immediately beside each circle, alternating above and below."
+          },
+          "milestones-to-scale": {
+            "answer": "yes",
+            "evidence": "Mar to Jun and Jun to Sep are equal spans, and Dec to the following Jun is about twice as wide."
+          },
+          "milestones-now": {
+            "answer": "yes",
+            "evidence": "The Plan approved circle is filled and all five later circles are outlined."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Sep 2027 and 40 stores open in Benelux sit together below their circle."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark names and slate dates are clearly visible on the near-white canvas."
+          }
+        },
+        "consulting": {
+          "milestones-one-track": {
+            "answer": "yes",
+            "evidence": "The points run left to right along one line from Plan approved to First German store opens."
+          },
+          "milestones-key-dates-only": {
+            "answer": "yes",
+            "evidence": "The timeline shows six checkpoints, including Pilot review and the Germany decision."
+          },
+          "milestones-point-markers": {
+            "answer": "yes",
+            "evidence": "A filled navy dot and five outlined circles mark the events."
+          },
+          "milestones-date-at-marker": {
+            "answer": "yes",
+            "evidence": "Each date is the text nearest its circle, such as Jun 2027 above the pilot point and Mar 2027 below the Nordic point."
+          },
+          "milestones-to-scale": {
+            "answer": "yes",
+            "evidence": "The three consecutive three-month intervals match, while the six-month interval after Dec is nearly double."
+          },
+          "milestones-now": {
+            "answer": "yes",
+            "evidence": "Only Nov 2026 Plan approved has a solid marker, separating it from the five later ones."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The Jun 2028 date and First German store opens are both positioned by the rightmost circle."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Labels such as Pilot review use ordinary terms, and no accompanying prose uses another name."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The navy event labels and darker gray dates stand out against white."
+          }
+        },
+        "editorial": {
+          "milestones-one-track": {
+            "answer": "yes",
+            "evidence": "All points occupy the same horizontal rule and the dates advance from November 2026 through June 2028."
+          },
+          "milestones-key-dates-only": {
+            "answer": "yes",
+            "evidence": "Six discrete events are shown, from approval through the first German opening."
+          },
+          "milestones-point-markers": {
+            "answer": "yes",
+            "evidence": "Each of the six positions is marked with a small circle on the line."
+          },
+          "milestones-date-at-marker": {
+            "answer": "yes",
+            "evidence": "Dec 2027 is directly above its circle and Sep 2027 immediately below its own, with the same date placement pattern along the line."
+          },
+          "milestones-to-scale": {
+            "answer": "yes",
+            "evidence": "Nov to Mar spans a little more than each three-month gap, and Dec to Jun spans almost two such gaps."
+          },
+          "milestones-now": {
+            "answer": "yes",
+            "evidence": "The dark filled approval marker is visibly distinct from the hollow future-event markers."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each name is grouped with its nearest date and circle, as with the December board decision."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Board decides on Germany is stated directly and no secondary prose gives the event a different name."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The near-black names and brown-gray dates stand out from the cream background."
+          }
+        },
+        "midnight": {
+          "milestones-one-track": {
+            "answer": "yes",
+            "evidence": "All six points sit on a single gray line with Nov 2026 at the far left and Jun 2028 at the far right."
+          },
+          "milestones-key-dates-only": {
+            "answer": "yes",
+            "evidence": "Six event dates appear without any task breakdown or duration."
+          },
+          "milestones-point-markers": {
+            "answer": "yes",
+            "evidence": "The events appear as one solid white disc and five white rings."
+          },
+          "milestones-date-at-marker": {
+            "answer": "yes",
+            "evidence": "Every blue-gray date is beside its ring or disc, before the longer event label."
+          },
+          "milestones-to-scale": {
+            "answer": "yes",
+            "evidence": "The equal Mar–Jun, Jun–Sep and Sep–Dec gaps are about half the distance from Dec to the final Jun."
+          },
+          "milestones-now": {
+            "answer": "yes",
+            "evidence": "The approved plan has a filled white disc and the later items use hollow rings."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Pilot review and Jun 2027 line up just above the third marker."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "White event names and light slate dates both stand out on dark navy."
+          }
+        },
+        "neutral": {
+          "milestones-one-track": {
+            "answer": "yes",
+            "evidence": "The six markers lie on one rule, ordered Nov, Mar, Jun, Sep, Dec and the following Jun."
+          },
+          "milestones-key-dates-only": {
+            "answer": "yes",
+            "evidence": "The slide gives six moments, including the review, the board decision and three opening checkpoints."
+          },
+          "milestones-point-markers": {
+            "answer": "yes",
+            "evidence": "Black circular symbols mark each event at a single position."
+          },
+          "milestones-date-at-marker": {
+            "answer": "yes",
+            "evidence": "Mar 2027 and Sep 2027 sit just beneath their markers and the upper dates sit just above theirs."
+          },
+          "milestones-to-scale": {
+            "answer": "yes",
+            "evidence": "The roughly equal three-month steps through 2027 are followed by a gap roughly twice as wide to June 2028."
+          },
+          "milestones-now": {
+            "answer": "yes",
+            "evidence": "The approved plan uses the only black filled point. The five subsequent circles have white centers."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The Nordic opening label is paired with Mar 2027 immediately below the second point."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The event labels use phrases such as First German store opens and no separate prose appears."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black names and darker gray dates contrast with the near-white slide."
+          }
+        },
+        "technical": {
+          "milestones-one-track": {
+            "answer": "yes",
+            "evidence": "Dates increase left to right from the solid November point to the hollow June 2028 point on the same track."
+          },
+          "milestones-key-dates-only": {
+            "answer": "yes",
+            "evidence": "Six month-and-year checkpoints mark openings, review and approvals."
+          },
+          "milestones-point-markers": {
+            "answer": "yes",
+            "evidence": "One navy disc and five circular outlines mark positions along the track."
+          },
+          "milestones-date-at-marker": {
+            "answer": "yes",
+            "evidence": "The period appears next to each symbol, with Nov 2026 just above the first and Jun 2028 just below the last."
+          },
+          "milestones-to-scale": {
+            "answer": "yes",
+            "evidence": "The evenly spaced quarter-year intervals and the nearly doubled final half-year interval visibly track elapsed time."
+          },
+          "milestones-now": {
+            "answer": "yes",
+            "evidence": "The Plan approved marker is filled, and the later milestones have open centers."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The December date and Germany board decision align with the fifth circle."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Pilot review and the other names use plain wording, and the image has no accompanying prose."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Navy names and slate dates are clearly distinct from the pale blue-gray background."
+          }
+        }
+      }
     }
   ]
 }
