@@ -402,7 +402,10 @@ async function stop(run) {
     process.stdout.write(`${JSON.stringify({ stopped: [], note: "no run of this worktree is running" })}\n`)
 }
 
-const invoked = process.argv[1] !== undefined && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)
+const invoked =
+  process.argv[1] !== undefined &&
+  existsSync(process.argv[1]) &&
+  realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)
 const [command, ...rest] = invoked ? process.argv.slice(2) : ["library"]
 const flag = (name) => {
   const at = rest.indexOf(name)
