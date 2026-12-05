@@ -12,12 +12,14 @@ export type PresentDeck = {
   readonly shows?: () => readonly ShownSlide[]
   readonly morphOf?: (from: number, to: number) => LayerPairs
   readonly onLand: (index: number) => void
+  readonly kept?: boolean
 }
 
 export type Clock = { readonly since: number | null; readonly banked: number }
 
 export type Present = {
   readonly show: Show | null
+  readonly kept: boolean
   readonly controls: boolean
   readonly elapsed: number
   readonly running: boolean
@@ -84,8 +86,9 @@ export function usePresent(deck: PresentDeck | null): Present {
     const before = held.current
     if (before === null) return
     const after = stepShow(before, key, shown())
-    if (after === null) stop(before.at)
-    else place(after)
+    if (after !== null) place(after)
+    else if (latest.current?.kept !== true) stop(before.at)
+    else if (before.ended) place(stepShow(before, "first", shown()))
   }
 
   function start(from: number) {
@@ -99,7 +102,7 @@ export function usePresent(deck: PresentDeck | null): Present {
     const started = performance.now()
     setClock({ since: started, banked: 0 })
     setNow(started)
-    enterFullscreen()
+    if (latest.current?.kept !== true) enterFullscreen()
   }
 
   function wake() {
@@ -111,7 +114,11 @@ export function usePresent(deck: PresentDeck | null): Present {
   const presenting = show !== null
   useEffect(() => {
     if (!presenting) return
+    function gesture() {
+      if (latest.current?.kept === true && !full.current) enterFullscreen()
+    }
     function listen(event: KeyboardEvent) {
+      gesture()
       if (event.key === "Tab" || composing(event)) return
       if (
         (event.key === "Enter" || event.key === " ") &&
@@ -131,12 +138,14 @@ export function usePresent(deck: PresentDeck | null): Present {
     }
     function fullscreen() {
       if (document.fullscreenElement !== null) full.current = true
-      else if (full.current && held.current !== null) stop(held.current.at)
+      else if (full.current && held.current !== null && latest.current?.kept !== true) stop(held.current.at)
     }
     window.addEventListener("keydown", listen, true)
+    window.addEventListener("pointerdown", gesture, true)
     document.addEventListener("fullscreenchange", fullscreen)
     return () => {
       window.removeEventListener("keydown", listen, true)
+      window.removeEventListener("pointerdown", gesture, true)
       document.removeEventListener("fullscreenchange", fullscreen)
       if (sleep.current !== null) clearTimeout(sleep.current)
     }
@@ -163,6 +172,7 @@ export function usePresent(deck: PresentDeck | null): Present {
 
   return {
     show,
+    kept: deck?.kept === true,
     controls,
     hidden: slides.map((slide) => slide.hidden),
     go: (index) => {

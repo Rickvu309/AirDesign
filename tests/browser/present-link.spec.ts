@@ -8,7 +8,7 @@ test.use({ viewport: { width: 1600, height: 1000 } })
 
 const catalog = () => import("../../packages/catalog/src/index.ts")
 
-test("the owner copies a present link from the Present menu and a signed-out visitor plays it to slide 2", async ({
+test("the owner copies a present link from the Present menu and a signed-out visitor lands in the show and moves to slide 2", async ({
   page,
   context,
   stack,
@@ -39,15 +39,13 @@ test("the owner copies a present link from the Present menu and a signed-out vis
     const watcher = await stranger.newPage()
     await forward(watcher, stack)
     await watcher.goto(`/p/${String(token)}`)
-    await expect(watcher.locator('[data-present-page="stage"]')).toBeVisible()
-    await expect(watcher).toHaveTitle(/.+/)
-    await watcher.locator("[data-present-play]").click()
     const shown = watcher.locator("[data-present-show] [data-present-slide]")
     await expect(shown).toHaveAttribute("data-present-slide", "1")
+    await expect(watcher).toHaveTitle(/.+/)
     await watcher.keyboard.press("ArrowRight")
     await expect(shown).toHaveAttribute("data-present-slide", "2")
     await watcher.keyboard.press("Escape")
-    await expect(watcher.locator("[data-present-play]")).toHaveText(presentCopy.playAgain)
+    await expect(shown).toHaveAttribute("data-present-slide", "2")
     await expect(watcher).toHaveURL(new RegExp(`/p/${String(token)}$`))
   } finally {
     await stranger.close()
