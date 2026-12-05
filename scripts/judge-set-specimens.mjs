@@ -1,3 +1,6 @@
+const flat = { t: 0, r: 0, b: 0, l: 0 }
+const box = (w, h = 0) => ({ x: 0, y: 0, w, h, rotation: 0, flipH: false, flipV: false })
+
 export function setSpecimens(kit) {
   const cases = [
     { text: "Vans" },
@@ -5,7 +8,7 @@ export function setSpecimens(kit) {
     { text: "Vans", emphasis: "muted" },
     { hard: "Long text", text: "Vans", detail: "Electric vehicles leased to regional delivery fleets" },
     { hard: "Empty text" },
-    { hard: "Number text", text: "1,248.75" },
+    { hard: "Number text", text: "1,248" },
   ]
   return cases.flatMap(({ hard, text, detail, emphasis = "default" }) =>
     [88, 108, 126].map((diameter, column) => {
@@ -23,9 +26,9 @@ export function setSpecimens(kit) {
           ]
         : []
       const circle = kit.part("set", props, {
-        box: { x: 0, y: 0, w: diameter, h: diameter, rotation: 0, flipH: false, flipV: false },
+        box: box(diameter, diameter),
         sizing: { w: "fixed", h: "fixed" },
-        layout: { mode: "row", gap: 0, padding: { t: 0, r: 0, b: 0, l: 0 }, align: "center-center" },
+        layout: { mode: "row", gap: 0, padding: flat, align: "center-center" },
         children,
       })
       const node = detail
@@ -34,17 +37,14 @@ export function setSpecimens(kit) {
             name: "Labelled set",
             props: {
               sizing: { w: "hug", h: "hug" },
-              layout: { mode: "row", gap: 16, padding: { t: 0, r: 0, b: 0, l: 0 }, align: "center-center" },
+              layout: { mode: "column", gap: 8, padding: flat, align: "center-center" },
             },
             children: [
               circle,
               kit.part(
                 "label",
-                { text: detail, size: "caption" },
-                {
-                  box: { x: 0, y: 0, w: 216, h: 0, rotation: 0, flipH: false, flipV: false },
-                  sizing: { w: "fixed", h: "hug" },
-                },
+                { text: detail, size: "caption", align: "center" },
+                { box: box(280), sizing: { w: "fixed", h: "hug" } },
               ),
             ],
           }
