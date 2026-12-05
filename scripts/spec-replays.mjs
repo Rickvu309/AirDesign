@@ -4,6 +4,8 @@ import { fileURLToPath } from "node:url"
 import { worktreeFiles } from "./git-files.mjs"
 
 export const unreplayed = {
+  "deck-wake":
+    "its steps are Postgres delivering a notification and a TCP connection dropping, which only a fake pg client inside DeckListen could order edge by edge; apps/api/src/listen-wake.test.ts runs each named schedule against the real listener and Postgres",
   "machine-lock":
     "its checks are separate processes that share flock files and ticket files; scripts/machine-lock.test.mjs runs real waiters against them",
 }

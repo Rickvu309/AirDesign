@@ -1,4 +1,4 @@
-# Checks on agents, Aira stop, the Aira loop, usage, OAuth and layer removal
+# Checks on agents, Aira stop, the Aira loop, usage, OAuth, layer removal and deck wakes
 
 ## agents
 
@@ -35,3 +35,13 @@ The hourly removal of deleted layers older than 7 days never leaves an undo brin
 - `OnlyOldUndoIsRefused`: an undo refused for a missing row is the undo of a step older than 7 days.
 
 Leaves out: an edit that names a layer without writing it, connector ends, redo, and agent runs (doom-runs holds their 7-day refusal).
+
+## deck-wake
+
+Run `pnpm check:specs deck-wake`.
+
+A tab's held catch-up never stays parked behind an edit that already landed, whether the edit lands while the catch-up reads or while the listener's connection is down.
+
+- `NoParkedBehind`: once the listener is trusted and no notification is on its way, a catch-up parked behind the deck's rev was woken.
+
+Registering the waiter after the read (before b8591c656) or trusting a new connection without waking every waiter (before ded7d7391) breaks it. Leaves out the screenshot lease, a tab that leaves, and the aira topic (stop). No replay: `apps/api/src/listen-wake.test.ts` runs the named schedules against the real listener.
