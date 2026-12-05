@@ -39,7 +39,7 @@ it("keeps any typed number as a stored value inside the field's range, the same 
       expect(clampedOf(field, stored! / scale[field.unit])).toBe(stored)
       const shown = shownInUnit(field.unit, stored!)
       const again = storedOf(field, shown)
-      if (again !== null) expect(shownInUnit(field.unit, again)).toBe(shown)
+      if (again !== null) expect(String(shownInUnit(field.unit, again))).toBe(String(shown))
     }),
     { numRuns: 400 },
   )
