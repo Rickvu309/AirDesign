@@ -1,7 +1,6 @@
 ---
 name: show-airdesign
 description: "Show a person what an agent will do, how part of AirDesign works, or what a change did, as one page: a decision, an issue tree beneath it, and the evidence under each branch. Use when the owner asks to see a plan, an option to choose, how something is organized, or the result and proof of finished work, in chat or in a PR, including the annotated before and after image a visible change needs."
-disable-model-invocation: true
 ---
 
 # Show AirDesign
