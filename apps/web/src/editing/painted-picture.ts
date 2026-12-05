@@ -1,14 +1,11 @@
 import { fetchServed, installedFaces } from "@airdesign/render"
 import { type ReactElement } from "react"
 import { createRoot } from "react-dom/client"
+import { paintFrames, settle } from "./paint-frames"
 
 export class PictureFontError extends Error {}
 
 export type PaintedPicture = { readonly image: HTMLImageElement; readonly width: number; readonly height: number }
-
-function frames(): Promise<void> {
-  return new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve())))
-}
 
 function blobDataUrl(blob: Blob): Promise<string> {
   return new Promise((resolve, reject) => {
@@ -173,10 +170,7 @@ async function drawn(svg: string): Promise<HTMLImageElement> {
 }
 
 const settledFrames = 120
-
-async function settled(host: Element, ready: (host: Element) => boolean): Promise<void> {
-  for (let waited = 0; waited < settledFrames && !ready(host); waited += 1) await frames()
-}
+const settledWithin = 4_000
 
 export async function paintedElement(
   element: ReactElement,
@@ -192,10 +186,10 @@ export async function paintedElement(
   const root = createRoot(host)
   try {
     root.render(element)
-    await frames()
-    await settled(host, ready)
+    await paintFrames()
+    await settle(host, ready, settledFrames, settledWithin)
     await Promise.all([...host.querySelectorAll("img")].map((image) => image.decode().catch(() => undefined)))
-    await frames()
+    await paintFrames()
     if (!ready(host)) throw new PictureFontError()
     const painted = host.firstElementChild
     if (painted === null) throw new Error("painted-picture")

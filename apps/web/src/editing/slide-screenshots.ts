@@ -1,4 +1,5 @@
 import { screenshotBytes as screenshotLimit } from "@airdesign/catalog"
+import { paintFrames } from "./paint-frames"
 
 export const screenshotFit = { width: 1280, height: 720 } as const
 
@@ -31,7 +32,7 @@ export async function jpegOf(image: CanvasImageSource, width: number, height: nu
   context.fillRect(0, 0, width, height)
   context.drawImage(image, 0, 0, width, height)
   context.getImageData(0, 0, 1, 1)
-  await new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve())))
+  await paintFrames()
   context.fillRect(0, 0, width, height)
   context.drawImage(image, 0, 0, width, height)
   return encodeScreenshot(canvas)

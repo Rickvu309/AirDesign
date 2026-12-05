@@ -1,18 +1,12 @@
 import { useEffect, useRef } from "react"
 import type { DoomDeck } from "@airdesign/live"
+import { whenIdle } from "./paint-frames"
 import { captureSlide } from "./slide-capture"
 import { reportSlideScreenshots, unresolvedAssets } from "./slide-screenshot-report"
 
 export const quietFor = 1_000
 export const retryAfter = 5_000
 const idleWithin = 2_000
-
-function idle(): Promise<void> {
-  return new Promise((resolve) => {
-    if (typeof requestIdleCallback === "function") requestIdleCallback(() => resolve(), { timeout: idleWithin })
-    else setTimeout(resolve, 0)
-  })
-}
 
 export function SlideScreenshots(props: {
   readonly client: Parameters<typeof useSlideScreenshots>[0]
@@ -51,7 +45,7 @@ export function useSlideScreenshots(
             return answer.ok ? answer.missing : null
           },
           capture: async (slide) => {
-            await idle()
+            await whenIdle(idleWithin)
             return captureSlide(fold, slide, urls.current)
           },
           ready: (slide) => unresolvedAssets(fold, slide, urls.current).length === 0,
