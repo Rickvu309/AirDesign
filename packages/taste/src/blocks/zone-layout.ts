@@ -359,6 +359,7 @@ export function zoneLayout(
     neighboursOnly = false,
     routing = "automatic",
     form = "slide",
+    emphasisePath = false,
     refuse,
   }: {
     readonly parts: readonly ZonePart[]
@@ -370,6 +371,7 @@ export function zoneLayout(
     readonly neighboursOnly?: boolean
     readonly routing?: "automatic" | "lanes"
     readonly form?: "slide" | "poster"
+    readonly emphasisePath?: boolean
     readonly refuse: Refuse
   },
   kit: Kit,
@@ -487,6 +489,7 @@ export function zoneLayout(
         gutters: clear,
         columns,
         step,
+        emphasised: emphasisePath ? path : [],
         stacked:
           stacks === undefined
             ? undefined
