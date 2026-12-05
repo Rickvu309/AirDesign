@@ -29,8 +29,17 @@ export async function keepMedia(deck: string, bytes: Uint8Array): Promise<string
 
 const lastingRefusals: ReadonlySet<string> = new Set(["limit", "present", "owner"])
 
+async function partOf(sha256: string): Promise<Uint8Array | "refused" | "failed"> {
+  try {
+    return await getPart(sha256)
+  } catch (error) {
+    return error instanceof DOMException && error.name === "NotFoundError" ? "refused" : "failed"
+  }
+}
+
 async function sendMedia(deck: string, sha256: string): Promise<"sent" | "refused" | "failed"> {
-  const bytes = await getPart(sha256)
+  const bytes = await partOf(sha256)
+  if (typeof bytes === "string") return bytes
   const signed = deckRoutes.mediaUpload.result(
     await post(deckRoutes.mediaUpload.path, { deck, bytes: bytes.byteLength, sha256 }),
   )
@@ -44,15 +53,17 @@ async function sendMedia(deck: string, sha256: string): Promise<"sent" | "refuse
 
 export async function flushMedia(deck: string): Promise<{ readonly ok: boolean; readonly refused: number }> {
   let refused = 0
+  let ok = true
   try {
     const waiting = await queued(deck)
     for (const sha256 of waiting) {
       const sent = await sendMedia(deck, sha256)
-      if (sent === "failed") return { ok: false, refused }
+      ok &&= sent !== "failed"
+      if (sent === "failed") continue
       if (sent === "refused") refused += 1
       await changeSlot(queueKey(deck), (stored) => hashList(stored).filter((each) => each !== sha256))
     }
-    return { ok: true, refused }
+    return { ok, refused }
   } catch {
     return { ok: false, refused }
   }
