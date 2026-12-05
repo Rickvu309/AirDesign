@@ -374,7 +374,10 @@
     "sizing.venn.w": 720,
     "sizing.workedExample.equation": 408,
     "sizing.workedExample.minimum.h": 506,
-    "sizing.workedExample.minimum.w": 931
+    "sizing.workedExample.minimum.w": 931,
+    "sizing.capabilityMap.domain": 294,
+    "sizing.capabilityMap.gutter": "{space.300}",
+    "sizing.capabilityMap.minimum.w": 840
   },
   "wide": {
     "sizing.edgeNetwork.default.w": 1680,

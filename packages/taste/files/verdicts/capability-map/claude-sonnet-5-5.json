@@ -1,0 +1,440 @@
+{
+  "block": "capability-map",
+  "definition": "sha256:e4899f93ae55e534364e62041ab0fcf7a5276d830bae67ad185e537510a82174",
+  "checklist": "sha256:f46862825918cfb65de29e22d9b94774ead2d8740bd7ab235726c0d04f09993b",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-05",
+  "images": {
+    "clinical": "sha256:31ec0da2179c0ad1d74247178ec964132041c4a3f9ad3875fda09b0ae1cab914",
+    "consulting": "sha256:9ce7d6d8e8592b5bfdc0a311719e0f5f14e89226aaad3a27249a42e9dd763b99",
+    "editorial": "sha256:8dd0fbfb98c88db4d46bfd1e160e533ee0f0aa6b19f7e3cf28e5e075cca78a56",
+    "midnight": "sha256:802b0c04570647c5f89cf3714ca5780e1ec20ca57efc26a609fca3f0fd492f06",
+    "neutral": "sha256:da105eb22eb6f4ffaf19d43fce676953e79a57b49785d2db8ec90224e1eb81b1",
+    "technical": "sha256:74857af2832595c201dc8f8c2013e153cdc67d58543a26e350e3a65e5070b10c"
+  },
+  "answers": {
+    "clinical": {
+      "capability-map-abilities": {
+        "answer": "yes",
+        "evidence": "Tiles are verb phrases such as Win customers, Lend money, Fight fraud, Keep audit trails; none names a system or supplier."
+      },
+      "capability-map-three-levels": {
+        "answer": "yes",
+        "evidence": "Pale grey-blue domain panel (Customer) encloses a grey capability card (Win customers) that encloses two white subcapability rows (Onboard customers, Verify identity)."
+      },
+      "capability-map-unique-parent": {
+        "answer": "yes",
+        "evidence": "Each of the 16 white rows sits inside exactly one capability card; no name repeats, e.g. Monitor payments only under Fight fraud."
+      },
+      "capability-map-scoped-selection": {
+        "answer": "yes",
+        "evidence": "Subtitle reads 'Retail bank capabilities in four domains, by investment priority (illustrative)', matching the four columns Customer, Products, Risk, Operations."
+      },
+      "capability-map-single-status": {
+        "answer": "yes",
+        "evidence": "Key titled 'Investment priority' states one dimension; both Maintain capabilities in Customer and Run accounts share the same grey minus icon, both Invest ones the green plus."
+      },
+      "capability-map-status-key": {
+        "answer": "yes",
+        "evidence": "Key explains the four icons used (green plus Invest, grey minus Maintain, red minus Retire, amber exclamation Unassessed) and nothing else is marked; tile names are not repeated."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black domain headers on pale grey-blue band and dark title on white are well above 4.5:1; subtitle is dark slate grey on white."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each label sits at the top of its own card or row, with the status icon beside the capability name, so the target is clear, e.g. Run branches with red icon."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Labels use plain words such as Settle complaints and Print statements; the subtitle's 'capabilities' and 'domains' match the structure shown."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the exhibit is four columns of nested rectangles with text labels."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "All labels are full words (Process payments, Run stress tests); no abbreviation or acronym appears anywhere."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on white subcapability rows and on light grey capability headers; amber exclamation icon is decorative while its meaning is also in the key text."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Row text such as Verify identity is near-black on white, and capability names are bold dark on pale grey, both clearly above 4.5:1."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack: the tiles are nested boxes, not stacked segments, and the key is a single row of four icons."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The Investment priority key is a single line of icons and words under the columns on the white background, with no border or fill."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Key icons differ by shape (plus, minus in a ring, solid minus bar, exclamation) as well as colour, and the same icons sit by the capability names."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Key words Invest, Maintain, Retire, Unassessed are dark slate on white and the bold heading is near-black."
+      }
+    },
+    "consulting": {
+      "capability-map-abilities": {
+        "answer": "yes",
+        "evidence": "Business verb tiles like Manage capital, Stay compliant, Answer enquiries read as things a bank can do, with no product or vendor names."
+      },
+      "capability-map-three-levels": {
+        "answer": "yes",
+        "evidence": "Neutral grey domain header with Products enclosing a Lend money card, which encloses white rows Assess borrowers and Price loans; three visible nested levels."
+      },
+      "capability-map-unique-parent": {
+        "answer": "yes",
+        "evidence": "Every white row sits in a single grey capability card with a unique name, such as Handle cash and Print statements only under Run branches."
+      },
+      "capability-map-scoped-selection": {
+        "answer": "yes",
+        "evidence": "Grey subtitle states 'Retail bank capabilities in four domains, by investment priority (illustrative)', naming the scope of the four domain columns."
+      },
+      "capability-map-single-status": {
+        "answer": "yes",
+        "evidence": "Single 'Investment priority' key; Manage capital and Fight fraud in the Risk column carry the identical green plus, and Lend money in Products carries the same one."
+      },
+      "capability-map-status-key": {
+        "answer": "yes",
+        "evidence": "Key lists each of the four icon types used (plus, minus, red stop, exclamation) with its meaning; no borders or lines are left unexplained and no tile is relabelled."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Large black bold domain headers on light grey bands and dark navy title on white; the mid-grey subtitle is still darker than 4.5:1 against white."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Labels sit inside the box they name, with the status icon immediately left of the capability name, e.g. Run accounts with grey minus."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Terms like Assess borrowers and Monitor payments are plain, and the subtitle's wording matches the Customer, Products, Risk, Operations structure."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: the picture is four grey framed columns of nested cards."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Every label is spelled out in full, such as Keep audit trails; there is no coined short form."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Black text on white sub rows and on the grey capability bars; legend words are dark on white."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Subcapability text like Process payments is near-black on white, and capability names are bold black on light grey, far above 4.5:1."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stacked chart: the exhibit is a nested grid of cards, with a one-line icon key below."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The key row under the grid has no frame or background fill, just bold heading and four icon-word pairs on white."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Each status has its own glyph shape (plus, minus, stop bar, exclamation), repeated beside capability names, so colour is not the only cue."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Key labels are dark grey-black on white, and the heading Investment priority is bold near-black."
+      }
+    },
+    "editorial": {
+      "capability-map-abilities": {
+        "answer": "yes",
+        "evidence": "Cream-background tiles read Fight fraud, Settle complaints, Open accounts; all are ability phrases independent of any system or supplier."
+      },
+      "capability-map-three-levels": {
+        "answer": "yes",
+        "evidence": "Beige domain header (Operations) holds a darker beige capability card (Stay compliant), which holds two off-white rows (File returns, Keep audit trails)."
+      },
+      "capability-map-unique-parent": {
+        "answer": "yes",
+        "evidence": "Each off-white row appears once inside one beige card, e.g. Answer enquiries and Settle complaints belong only to Serve customers."
+      },
+      "capability-map-scoped-selection": {
+        "answer": "yes",
+        "evidence": "Subtitle in warm grey: 'Retail bank capabilities in four domains, by investment priority (illustrative)', which names retail banking and the four domains."
+      },
+      "capability-map-single-status": {
+        "answer": "yes",
+        "evidence": "One dimension, 'Investment priority', is keyed; the two Maintain cards under Customer use the same grey-brown minus, and the two Invest cards under Risk share the dark green plus."
+      },
+      "capability-map-status-key": {
+        "answer": "yes",
+        "evidence": "The key row names all four icons shown (green plus, grey minus, crimson stop, ochre exclamation), matching the icons on the cards; capability names are not repeated in it."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black bold headers on beige bands, and dark title on cream; the warm grey subtitle remains well over 4.5:1 on the cream page."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Labels are placed inside the card or row they name, with the icon next to the capability, e.g. Run branches with crimson stop mark."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain terms like Price loans and Verify identity; the subtitle's 'capabilities' and 'domains' match what the columns show."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are no horizontal bars; the exhibit shows four beige columns with nested boxes."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations at all; labels like Monitor payments and Run stress tests are written out."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark brown-black text on off-white rows and on beige capability headers, comfortably above 4.5:1."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Row text like Handle cash is near-black on off-white, and capability names bold dark on darker beige, clearly legible."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack or segmented bar: the figure is nested rectangles, and the key is a single row of icons."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The key sits directly on the cream background beneath the columns with no enclosing box or panel."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Key glyphs differ in shape (plus, minus, stop bar, exclamation) and the same glyphs sit beside cards, so matching does not need colour alone."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Invest, Maintain, Retire and Unassessed are dark text on cream, and bold heading is near-black."
+      }
+    },
+    "midnight": {
+      "capability-map-abilities": {
+        "answer": "yes",
+        "evidence": "Tiles on the dark navy slide read Manage capital, Lend money, Stay compliant, Screen customers; they are bank abilities, with no systems or vendors named."
+      },
+      "capability-map-three-levels": {
+        "answer": "yes",
+        "evidence": "Slightly lighter navy domain header (Risk) with outline encloses a capability card (Fight fraud), which encloses two darker rows (Screen customers, Monitor payments)."
+      },
+      "capability-map-unique-parent": {
+        "answer": "yes",
+        "evidence": "Every darker row sits in one rounded capability card, and no subcapability name repeats, e.g. File returns only under Stay compliant."
+      },
+      "capability-map-scoped-selection": {
+        "answer": "yes",
+        "evidence": "Muted blue-grey subtitle says 'Retail bank capabilities in four domains, by investment priority (illustrative)', naming the scope."
+      },
+      "capability-map-single-status": {
+        "answer": "yes",
+        "evidence": "'Investment priority' is the one dimension keyed; mint plus appears on Manage capital, Lend money and Fight fraud alike, and the grey minus on all three Maintain cards."
+      },
+      "capability-map-status-key": {
+        "answer": "yes",
+        "evidence": "Key shows the four icons used (mint plus, grey minus, coral stop, amber exclamation) with their meanings, and those icons are the only marks on the navy cards."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White bold domain headers on dark navy bands and a white title on near-black navy; the light blue-grey subtitle is still high contrast."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each label sits inside its own rounded card or row with the status icon at left, so e.g. Run branches clearly names the coral-marked card."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain wording such as Open accounts and Answer enquiries, consistent with the subtitle's capabilities and domains."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars appear; it is four dark rounded columns with nested cards."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations: every label such as Keep audit trails or Assess borrowers is spelled out."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-white text on dark navy rows and card headers gives very high contrast."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Row text like Process payments is near-white on dark navy, and capability names bold white on slightly lighter navy."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack in this figure: it is nested dark cards with a single-row icon key at the bottom."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The key row is drawn straight on the navy background with no border or panel behind it."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Mint plus, grey minus, coral stop bar and amber exclamation differ in glyph shape, repeated by the card names, not only in hue."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Key words are light grey-white on dark navy, and the bold white heading Investment priority is easily readable."
+      }
+    },
+    "neutral": {
+      "capability-map-abilities": {
+        "answer": "yes",
+        "evidence": "Tiles such as Win customers, Price loans, Run stress tests describe what the bank can do in plain business terms, naming no system."
+      },
+      "capability-map-three-levels": {
+        "answer": "yes",
+        "evidence": "Light grey domain column (Products) encloses a rounded capability card (Run accounts) enclosing two white rows (Open accounts, Process payments)."
+      },
+      "capability-map-unique-parent": {
+        "answer": "yes",
+        "evidence": "Each white row has a single rounded card above it, and all 16 names are distinct, e.g. Verify identity only under Win customers."
+      },
+      "capability-map-scoped-selection": {
+        "answer": "yes",
+        "evidence": "Subtitle 'Retail bank capabilities in four domains, by investment priority (illustrative)' states the scope of the domain groups."
+      },
+      "capability-map-single-status": {
+        "answer": "yes",
+        "evidence": "Key labelled 'Investment priority' covers the one status; Maintain looks identical on Win customers, Serve customers and Run accounts (grey minus)."
+      },
+      "capability-map-status-key": {
+        "answer": "yes",
+        "evidence": "Key explains the four glyphs in use and nothing else is drawn; the green plus, grey minus, red stop and amber exclamation each have a key entry."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Black bold domain headers on pale blue-grey band, and dark title on white, with a grey subtitle that still clears 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each name is inside its own box, with the icon adjacent to the capability, e.g. Stay compliant with amber exclamation."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Labels like Handle cash and Print statements are plain, and match the subtitle's capabilities and domains."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars: the graphic is four light grey rounded columns of nested boxes."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Nothing is abbreviated; all 22 labels are whole words such as Screen customers."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on white rows and light grey capability headers, well past 4.5:1."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Row text such as Settle complaints is near-black on white, and bold capability names are dark on pale grey."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stacked bars or segments: only nested cards and an icon-and-word key line."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The Investment priority key sits on the near-white page with no surrounding frame or fill."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Icons vary by shape (cross, minus, stop bar, exclamation) and are repeated beside the tile names, so colour is not the only cue."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Key text is dark grey on near-white, and bold heading is near-black."
+      }
+    },
+    "technical": {
+      "capability-map-abilities": {
+        "answer": "yes",
+        "evidence": "Phrases like Onboard customers, Model loan losses, Keep audit trails express what the enterprise does, with no technology or supplier names."
+      },
+      "capability-map-three-levels": {
+        "answer": "yes",
+        "evidence": "Pale blue-tinted domain header (Customer) over a capability card (Serve customers) holding white rows Answer enquiries and Settle complaints."
+      },
+      "capability-map-unique-parent": {
+        "answer": "yes",
+        "evidence": "Every white row sits inside one tinted capability card, and no name is duplicated; Price loans appears only beneath Lend money."
+      },
+      "capability-map-scoped-selection": {
+        "answer": "yes",
+        "evidence": "The grey subtitle reads 'Retail bank capabilities in four domains, by investment priority (illustrative)' and the columns are the four domains."
+      },
+      "capability-map-single-status": {
+        "answer": "yes",
+        "evidence": "One dimension, Investment priority, is keyed; the Invest plus is the same dark green on Manage capital, Lend money and Fight fraud."
+      },
+      "capability-map-status-key": {
+        "answer": "yes",
+        "evidence": "Key covers each of the four icon types used (plus, minus, red stop, amber exclamation), which are the marks drawn on the cards; names are not repeated in the key."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black domain headers on very light blue-grey bands, and dark navy title on near-white; subtitle grey is dark enough."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Labels are inside their boxes with the icon beside the capability name, e.g. Run accounts with grey minus is clearly the card label."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain terms such as Open accounts and Monitor payments, and the subtitle's capabilities and domains match the layout."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are no horizontal bars, only four pale columns of nested cards and rows."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations are used; all labels such as Run stress tests are written in full."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black text on white rows and on pale tinted capability headers; ratios are well above 4.5:1."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Row text like File returns is near-black on white, and the bold capability names are dark on light blue-grey."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack: nested cards form the map and the key is a single row of four icon entries."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The key sits on the off-white page under the grid with no frame, border or background panel."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Each status has a distinct glyph (plus, minus, stop bar, exclamation) also shown by the tile names, so colour is not the sole cue."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Key words are dark grey on off-white, with a bold near-black Investment priority heading."
+      }
+    }
+  }
+}
