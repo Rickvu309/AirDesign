@@ -170,18 +170,19 @@ export const statusMark = definePart({
     const { sizes, weight, gap, radius, ink, fills, faded } = settings
     const scale = size === "small" ? kit.number(sizes.small) / kit.number(sizes.regular) : 1
     const scaled = (value: Named) => (scale === 1 ? value : kit.number(value) * scale)
+    const glyph = emphasis === "muted" ? fills[state] : ink
     const length = scaled(settings.length)
     const arm = scaled(settings.arm)
     const tall = scaled(settings.tall)
     const glyphs = {
       positive: [
-        stroke("Top", weight, arm, ink),
-        stroke("Across", length, weight, ink),
-        stroke("Foot", weight, arm, ink),
+        stroke("Top", weight, arm, glyph),
+        stroke("Across", length, weight, glyph),
+        stroke("Foot", weight, arm, glyph),
       ],
-      caution: [stroke("Stem", weight, tall, ink), stroke("Dot", weight, weight, ink, true)],
-      negative: [stroke("Across", length, weight, ink)],
-      neutral: [stroke("Upper", length, weight, ink), stroke("Lower", length, weight, ink)],
+      caution: [stroke("Stem", weight, tall, glyph), stroke("Dot", weight, weight, glyph, true)],
+      negative: [stroke("Across", length, weight, glyph)],
+      neutral: [stroke("Upper", length, weight, glyph), stroke("Lower", length, weight, glyph)],
     }
     return {
       type: "frame",
