@@ -503,7 +503,7 @@ export function zoneLayout(
   }
   let laid = pass(roomy)
   for (let tries = 0; tries < fixedFacts.bandWideningPasses && laid.short.size > 0; tries++) {
-    roomy = widerRoom(roomy, laid.short, across)
+    roomy = widerRoom(roomy, laid.short)
     laid = pass(roomy)
   }
   const { stacks, child, columns, zoneSides, cardTop, lines, lanes } = laid
