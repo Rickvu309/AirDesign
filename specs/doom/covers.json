@@ -4,8 +4,8 @@
     {
       "file": "packages/doom/src/apply-edit.ts",
       "names": ["applyEdit", "landEdit", "discardInsertedBlocks"],
-      "digest": "ef8972d7f28a",
-      "blob": "2b8f2222a20c135c7907241a59e82f430420fcdb"
+      "digest": "ea64cd084f2a",
+      "blob": "083e95de49d711ce2353dbdd1aea6dee17474a9c"
     },
     {
       "file": "packages/doom/src/invert.ts",
