@@ -1,5 +1,5 @@
 import { BlockPropertyError, type Item, items, keysOf, text, counts } from "../block-props.js"
-import { type Child, drawBlock } from "../block-tree.js"
+import type { Child } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
 
@@ -27,34 +27,30 @@ function ring(
   const lit = name.trim() === focus
   const words = [`**${name.trim()}**`, ...(valued ? [value.trim() === "" ? notEstimated : value.trim()] : [])]
   const core = at === rings.length - 1
-  return drawBlock({
-    type: "frame",
-    name: `Ring: ${keys[at]!}`,
-    props: {
+  return kit.part(
+    "set",
+    { name: `Ring: ${keys[at]!}`, emphasis: lit ? "emphasised" : "default" },
+    {
       box: { x: 0, y: 0, w: sizes[at]!, h: sizes[at]!, rotation: 0, flipH: false, flipV: false },
       sizing: { w: "fixed", h: "fixed" },
-      radius: "{radius.full}",
-      fills: [{ kind: "solid", color: { var: "accent1" }, opacity: lit ? "{opacity.300}" : "{opacity.200}" }],
-      strokes: [{ kind: "solid", color: { var: "accent1" } }],
-      stroke: { weight: lit ? "{stroke.heavy}" : "{stroke.thin}", align: "inside", dash: "solid" },
       layout: {
         mode: "column",
         gap: "{space.200}",
         padding: { t: 0, r: 0, b: 0, l: 0 },
         align: core ? "center-center" : "bottom-center",
       },
+      children: [
+        kit.part("label", {
+          name: `Name: ${keys[at]!}`,
+          text: [...words, ...(lit ? ["Our focus"] : [])].join("\n"),
+          size: "caption",
+          align: "center",
+          fit: "hug",
+        }),
+        ...(core ? [] : [ring(kit, rings, keys, at + 1, focus, valued)]),
+      ],
     },
-    children: [
-      kit.part("label", {
-        name: `Name: ${keys[at]!}`,
-        text: [...words, ...(lit ? ["Our focus"] : [])].join("\n"),
-        size: "caption",
-        align: "center",
-        fit: "hug",
-      }),
-      ...(core ? [] : [ring(kit, rings, keys, at + 1, focus, valued)]),
-    ],
-  })
+  )
 }
 
 export const concentricCircles = defineBlock({
@@ -65,6 +61,12 @@ export const concentricCircles = defineBlock({
     "List the rings from the outermost to the core, each a level that holds the ones inside it: a market inside a larger market, a team inside an organisation. Give two to four rings, each a short name and, if the rings are sizes, its value; set focus to the ring the slide is about. The circles are not drawn to scale: for sizes the reader must compare, use a bar chart. Use a Venn when groups only partly overlap.",
   layout: "graph",
   minimum: { w: "{sizing.concentricCircles.minimum.w}" },
+  partBindings: {
+    "part.set.tint": "opacity.200",
+    "part.set.tint.emphasised": "opacity.300",
+    "part.set.weight": "stroke.thin",
+    "part.set.weight.emphasised": "stroke.heavy",
+  },
   props: {
     rings: items(
       ["name"],
