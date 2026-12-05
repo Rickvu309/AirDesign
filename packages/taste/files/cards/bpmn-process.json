@@ -1,0 +1,152 @@
+{
+  "name": "bpmn-process",
+  "kind": "block",
+  "layout": "graph",
+  "exhibits": ["architecture-diagram", "technical-figure", "bpmn"],
+  "job": "Show how a business process runs across separate participant pools exchanging messages, with start, timer, message and end event notation and exclusive or parallel routing. At least one intermediate event or parallel gateway makes the BPMN behaviour visible. Use swimlane-flow for task ownership in one process or flowchart for plain decisions.",
+  "references": [
+    {
+      "title": "Object Management Group, BPMN 2.0 by Example, dtc/2010-06-02 (illustrative §§5.2 and 6.2) — Fig. 5.2, Ordering and delivering pizza",
+      "url": "https://www.omg.org/cgi-bin/doc?dtc/10-06-02.pdf",
+      "page": 12,
+      "what was measured": "Fit the 595 × 792 pt page at 1.3636 px/pt. Task label 4.86 pt = 6.6 px. Select and Order tasks leave a 23.3 px horizontal gap; inset of their row from the customer pool top is 41.2 px. Two pools, an intermediate timer and message catch, and a parallel gateway. The event-based gateway is outside the card’s gateway subset."
+    },
+    {
+      "title": "Object Management Group, BPMN 2.0 by Example, dtc/2010-06-02 (illustrative §§5.2 and 6.2) — Fig. 6.2, Detailed incident management collaboration",
+      "url": "https://www.omg.org/cgi-bin/doc?dtc/10-06-02.pdf",
+      "page": 17,
+      "what was measured": "Same PDF scale. Task label 4.96 pt = 6.8 px. Examine problem and Provide feedback boxes leave a 35.2 px horizontal gap in the developer pool, with 24.3 px top inset. Five pools, including a black-box participant. The figure supplies context for splitting this work into smaller slide views."
+    },
+    {
+      "title": "Camunda, BPMN Examples, Four Eyes Principle — Four Eyes Principle solution diagram",
+      "url": "https://camunda.com/bpmn/examples/#four-eyes-principle",
+      "what was measured": "Fit the 768 × 578 SVG at 1.8685. Task names are 12 SVG px = 22.4 px. Evaluate request and Document and submit decision leave a 45 px source gap, or 84.1 px. The first approver pool top to Evaluate request top has a 44 px inset, or 82.2 px. Three pools and explicitly marked exclusive gateways."
+    }
+  ],
+  "rules": [
+    {
+      "id": "bpmn-process-participants",
+      "rule": "Are at least two named pools shown, each a separate participant joined to the other by message flow, with any lanes partitioning work within one participant?",
+      "source": {
+        "id": "BPMN-FULL",
+        "section": "§9.3 Pool and Participant, pp. 111–113, and §10.8 Lanes, pp. 304–305."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "bpmn-process-flow-types",
+      "rule": "Do solid sequence flows show order within a pool and dashed message flows with an open source circle and open arrowhead represent exchanges between two separate pools?",
+      "source": {
+        "id": "BPMN-FULL",
+        "section": "§§7.6.1–7.6.2 and §9.4 Message Flow, Fig. 9.11. §7.2 / Table 7.1 defines sequence flow notation."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "bpmn-process-tasks",
+      "rule": "Do atomic activities appear as rounded task rectangles with a single thin border?",
+      "source": {
+        "id": "BPMN-FULL",
+        "section": "§10.3.3 Tasks and Fig. 10.8, printed p. 154."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "bpmn-process-event-stage",
+      "rule": "In each expanded process, do thin single-ring start, double-ring intermediate and thick single-ring end events identify valid positions in the sequence?",
+      "source": {
+        "id": "BPMN-FULL",
+        "section": "§§10.5.2–10.5.4, Figs. 10.70–10.72. Start has no incoming sequence flow and end has no outgoing sequence flow. For a boundary intermediate event, the double ring may be dashed for non-interruption."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "bpmn-process-event-trigger",
+      "rule": "Do clocks show a catching timer at a start or intermediate event, and do message envelopes show an outline envelope for catch and a filled envelope for throw?",
+      "source": {
+        "id": "BPMN-FULL",
+        "section": "§10.5.5 Event Definitions, Figs. 10.88 and 10.96, and §§10.5.2–10.5.4 event-type tables."
+      },
+      "basis": "standard",
+      "when": "a timer or message event is present"
+    },
+    {
+      "id": "bpmn-process-gateway",
+      "rule": "Do exclusive gateways route each token along one alternative, and do plus-marked parallel gateways fork all outgoing paths or synchronise all incoming paths?",
+      "source": {
+        "id": "BPMN-FULL",
+        "section": "§§10.6.1–10.6.2 and 10.6.4, Figs. 10.105–10.106 and 10.110–10.111. An exclusive gateway may be unmarked or consistently carry X."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "bpmn-process-distinct",
+      "rule": "Can the reader find at least one exclusive or parallel gateway, plus either a visibly typed intermediate event or a plus-marked parallel gateway?",
+      "source": {
+        "id": "BPMN-FULL",
+        "section": "§§10.5.4 and 10.6.4 explain the notation. The combination is the A1 screen for this block."
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "bpmn-process-order",
+      "rule": "Can the reader follow the process in its chosen direction within the pools and distinguish the hand-offs to the other participants?",
+      "source": {
+        "id": "BPMN-FULL",
+        "section": "§7.6 Flow Object Connection Rules recommends a consistent sequence-flow direction, with message flows crossing that direction."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "bpmn-process-notation-key",
+      "rule": "Does the key explain every line style, border and mark the diagram uses, and repeat nothing already labelled in place?",
+      "source": {
+        "id": "C4C",
+        "section": "Review checklist / General, Elements and Relationships: key, colours, borders, arrowheads and line styles. Applied as diagram guidance."
+      },
+      "basis": "standard"
+    }
+  ],
+  "range": [
+    {
+      "case": "Smallest box, 1040 × 600 px (estimate)",
+      "expected": "A gateway forks into two paths, so one expanded pool needs two rows of flow objects. Row: start event 48, task 200, gateway 56, task 200, end event 48 with four 72 px gaps (inside the measured 23-84 px task gap): 840 px, plus a 104 px pool-name band and 48 px of margin, 992 px. A 24 px task name such as “Reserve stock” is 160 px, so a 200 px task holds it with padding. Heights: the branching pool 32 + 96 + 40 + 96 + 32 = 296 px (32 px top inset, inside the measured 24-82 px), the other pool 160 px, an 80 px message corridor and a 64 px key: 600 px. Refuse a smaller box naming this minimum."
+    },
+    {
+      "case": "Two tasks across two participants",
+      "expected": "Draw their message hand-off with the start and end markers of the expanded processes. Ask for the actual routing or event detail if the A1 gateway and intermediate-or-parallel requirement is absent. Use swimlane-flow for ownership-only steps or flowchart for plain branching. Sequence flows may stay unlabelled (decision G4-12: BPMN gives Sequence Flow an optional name)."
+    },
+    {
+      "case": "Most items on a slide",
+      "expected": "Use at most one branching pool (296 px), one single-row pool (160 px) and one 64 px black-box pool, with two 48 px message corridors and a 64 px key: 680 px. Drop the black-box pool if a second pool branches. A row holds up to seven flow objects, three of them tasks, on a 16:9 slide, and up to six with two tasks on 4:3. Split at an exchange or collapse a participant whose internal sequence is outside the story."
+    },
+    {
+      "case": "Long activity or message names",
+      "expected": "Use two lines for the activity or message name and reserve room for its marker or delivery direction. Preserve the actual message identity and participant names across slides."
+    },
+    {
+      "case": "Missing subtype or participant",
+      "expected": "Ask for the actual event type, gateway type or message endpoints. Refuse an invalid combination such as a timer end event or a message flow within one pool. A known participant with unknown internals may be a black-box pool."
+    }
+  ],
+  "measures": [
+    {
+      "id": "bpmn-process-task-gap",
+      "what": "Sample horizontal gap between connected tasks",
+      "how": "Fit the original image or PDF page proportionally inside 1920 × 1080, then apply that scale to the diagram element. Take the clear distance along the stated horizontal or vertical axis between the two sampled shape outlines, ignoring the link stroke.",
+      "min": 23.3,
+      "max": 84.1,
+      "unit": "px",
+      "basis": "Measured, no published source. OMG pizza 23.32 px, OMG incident 35.18 px and Camunda Four Eyes 84.08 px. Bounds describe these exhibits at 1920 × 1080 and are distinct from the slide type sizes used to estimate the minimum box."
+    },
+    {
+      "id": "bpmn-process-pool-inset",
+      "what": "Sample top inset from pool to task row",
+      "how": "Fit the original image or PDF page proportionally inside 1920 × 1080, then apply that scale to the diagram element. Measure the stated inset from the inner boundary line to the sampled enclosed element edge along the stated axis.",
+      "min": 24.2,
+      "max": 82.3,
+      "unit": "px",
+      "basis": "Measured, no published source. OMG pizza 41.18 px, OMG incident 24.27 px and Camunda Four Eyes 82.22 px. Bounds describe these exhibits at 1920 × 1080 and are distinct from the slide type sizes used to estimate the minimum box."
+    }
+  ]
+}

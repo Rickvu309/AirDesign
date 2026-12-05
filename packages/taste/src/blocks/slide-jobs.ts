@@ -166,7 +166,7 @@ export const jobEvidence: Readonly<Record<SlideJob, readonly EvidenceGroup[]>> =
     { evidence: "Steps in order or repeated in a loop", blocks: ["process-flow", "how-it-works", "cycle"] },
     {
       evidence: "Roles and handoffs in a workflow or experience",
-      blocks: ["swimlane-flow", "journey-map", "pipeline", "value-chain"],
+      blocks: ["swimlane-flow", "bpmn-process", "journey-map", "pipeline", "value-chain"],
     },
     { evidence: "Branches, choices or approvals between steps", blocks: ["flowchart", "decision-tree", "stage-gate"] },
     { evidence: "Work items and their current status", blocks: ["checklist", "kanban"] },

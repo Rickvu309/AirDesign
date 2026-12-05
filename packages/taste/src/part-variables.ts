@@ -8,6 +8,8 @@ import axisBreak from "../files/variables/by-part/axis-break.json" with { type: 
 import bar from "../files/variables/by-part/bar.json" with { type: "json" }
 import bigNumber from "../files/variables/by-part/big-number.json" with { type: "json" }
 import boundary from "../files/variables/by-part/boundary.json" with { type: "json" }
+import bpmnPool from "../files/variables/by-part/bpmn-pool.json" with { type: "json" }
+import bpmnSymbol from "../files/variables/by-part/bpmn-symbol.json" with { type: "json" }
 import bracket from "../files/variables/by-part/bracket.json" with { type: "json" }
 import branch from "../files/variables/by-part/branch.json" with { type: "json" }
 import bubble from "../files/variables/by-part/bubble.json" with { type: "json" }
@@ -91,6 +93,8 @@ export const partVariablesByName: Readonly<Record<string, VariableLayer>> = {
   bar,
   "big-number": bigNumber,
   boundary,
+  "bpmn-pool": bpmnPool,
+  "bpmn-symbol": bpmnSymbol,
   bracket,
   branch,
   bubble,

@@ -2,6 +2,7 @@ import * as doom from "@airdesign/doom"
 import { themeProblems } from "@airdesign/doom/testing"
 import { iconProblems, lineProblems, problemRules, style } from "@airdesign/taste"
 
+import { bpmnProcess } from "./bpmn-scenario.js"
 import { numberedRouteScenarios } from "./numbered-route-scenarios.js"
 import { type Attempt, type Reason, run } from "./score.js"
 import type { SuiteRow } from "./suite.js"
@@ -460,4 +461,6 @@ const classDiagram: Scenario = {
   reason: "tool",
 }
 
-export const architectureRows: readonly SuiteRow[] = [...architectureScenarios, classDiagram, useCase].map(diagramRow)
+export const architectureRows: readonly SuiteRow[] = [...architectureScenarios, bpmnProcess, classDiagram, useCase].map(
+  diagramRow,
+)

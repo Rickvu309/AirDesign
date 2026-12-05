@@ -1,5 +1,6 @@
 import { architecture } from "../architecture.js"
 import { authFlow } from "../auth-flow.js"
+import { bpmnProcess } from "../bpmn-process.js"
 import { businessModelCanvas } from "../business-model-canvas.js"
 import { causalLoop } from "../causal-loop.js"
 import { causeAndEffect } from "../cause-and-effect.js"
@@ -48,6 +49,7 @@ import { workedExample } from "../worked-example.js"
 export const explain = [
   architecture,
   authFlow,
+  bpmnProcess,
   businessModelCanvas,
   causalLoop,
   causeAndEffect,
