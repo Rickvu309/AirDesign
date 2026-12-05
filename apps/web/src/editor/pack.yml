@@ -17,6 +17,7 @@ public:
   - editor.tsx
   - editor-sample.tsx
   - editor-screens.tsx
+  - guest-page.tsx
   - present-page.tsx
   - shared-deck-screens.tsx
   - template-mode-screens.tsx

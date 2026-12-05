@@ -202,3 +202,30 @@ it("shows offline saving with an icon as well as words", async () => {
   expect(line?.textContent).toBe(productCopy.savedOffline)
   expect(line?.querySelector("svg")).not.toBeNull()
 })
+
+async function openSignedOut(onSignIn: () => void) {
+  const remote = memoryDoomRemote(grown.edit)
+  const signedOut = { ...remote, open: async () => ({ ok: false, refusal: "session" }) as const }
+  await act(async () =>
+    root.render(
+      <Suspense>
+        <MobileDeckView id={id} remote={signedOut} onSignIn={onSignIn} />
+      </Suspense>,
+    ),
+  )
+}
+
+it("shows a signed-out visitor the sign-in page when the deck is not shared by link", async () => {
+  vi.mocked(fetch).mockImplementationOnce(async () => new Response('{"ok":false,"refusal":"deck"}', { status: 404 }))
+  const onSignIn = vi.fn()
+  await openSignedOut(onSignIn)
+  await vi.waitFor(() => expect(host.querySelector('[data-guest-page="closed"]')).not.toBeNull(), { timeout: 10_000 })
+  expect(vi.mocked(fetch).mock.calls.at(-1)?.[0]).toBe(`/decks/guest/fold?deck=${id}`)
+  expect(onSignIn).not.toHaveBeenCalled()
+})
+
+it("sends a signed-out visitor to sign in when the guest read fails", async () => {
+  const onSignIn = vi.fn()
+  await openSignedOut(onSignIn)
+  await vi.waitFor(() => expect(onSignIn).toHaveBeenCalledOnce(), { timeout: 10_000 })
+})

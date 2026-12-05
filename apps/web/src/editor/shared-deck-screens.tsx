@@ -1,26 +1,26 @@
-import { buttonVariants } from "@/components/ui/button"
-import { sharedDeckCopy } from "@/copy/shared-deck-copy"
 import { pictureDeck, sampleAssetUrl } from "@/samples/sample-slides"
-import { SharedDeckPage } from "./shared-deck-page"
+import type { GuestDeck } from "./guest-deck"
+import { GuestView } from "./guest-page"
 
 export const sharedDeckRoutes = {
   guestEdit: "/screens/s55-01-shared-deck-guest-can-edit",
   guestView: "/screens/s55-02-shared-deck-guest-can-view",
+  closed: "/screens/s55-03-shared-deck-guest-closed",
 } as const
 
-const owner = "Ada Lindqvist"
-const deck = { name: "Annual strategy review", view: pictureDeck.doom, assetUrl: sampleAssetUrl }
-const signIn = (
-  <a href="/sign-in?next=%2Fs%2Fsample-deck" className={buttonVariants({ variant: "signature", size: "dialog" })}>
-    {sharedDeckCopy.signIn}
-  </a>
-)
+const id = "sample-deck"
+const signIn = "/sign-in?next=%2Fs%2Fsample-deck"
+const shared = (role: "can-view" | "can-edit"): GuestDeck => ({
+  ok: true,
+  name: "Annual strategy review",
+  owner: "Ada Lindqvist",
+  role,
+  view: pictureDeck.doom,
+})
+const shown = (guest: GuestDeck) => () => <GuestView id={id} guest={guest} signIn={signIn} assetUrl={sampleAssetUrl} />
 
 export const screens = {
-  [sharedDeckRoutes.guestEdit]: () => (
-    <SharedDeckPage {...deck} line={sharedDeckCopy.sharedToEdit(owner)} action={signIn} />
-  ),
-  [sharedDeckRoutes.guestView]: () => (
-    <SharedDeckPage {...deck} line={sharedDeckCopy.sharedBy(owner)} action={signIn} />
-  ),
+  [sharedDeckRoutes.guestEdit]: shown(shared("can-edit")),
+  [sharedDeckRoutes.guestView]: shown(shared("can-view")),
+  [sharedDeckRoutes.closed]: shown({ ok: false }),
 }

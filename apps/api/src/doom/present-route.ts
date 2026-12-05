@@ -1,11 +1,13 @@
 import type { ServerResponse } from "node:http"
 
-import { presentRoutes } from "@airdesign/catalog"
+import { guestRoutes, presentRoutes } from "@airdesign/catalog"
 import { mediaTypeOf } from "@airdesign/doom"
 
 import type { JsonHttp } from "../platform/json-route.js"
 import type { OriginalStore } from "../platform/original-store.js"
 import type { Sql } from "../platform/pool.js"
+import type { PeopleOf } from "./deck-share.js"
+import { guestMedia, guestRefused, guestShow } from "./guest-deck.js"
 import { presentLink, presentMedia, presentShow } from "./present-link.js"
 import { pictureHeaders } from "./share-route.js"
 
@@ -29,7 +31,23 @@ function missing(res: ServerResponse) {
   res.end()
 }
 
-export function presentRouteList<Visit extends PresentVisit>(http: JsonHttp<Visit>): readonly Route<Visit>[] {
+function sendPicture(res: ServerResponse, bytes: Uint8Array | undefined) {
+  if (bytes === undefined) {
+    missing(res)
+    return
+  }
+  res.writeHead(200, {
+    ...pictureHeaders,
+    ...unlisted,
+    "content-type": mediaTypeOf(bytes) ?? "application/octet-stream",
+    "content-length": String(bytes.byteLength),
+  })
+  res.end(bytes)
+}
+
+export function presentRouteList<Visit extends PresentVisit>(
+  http: JsonHttp<Visit> & { readonly people: (visit: Visit) => PeopleOf },
+): readonly Route<Visit>[] {
   return [
     http.jsonRoute(presentRoutes.link, (visit, parsed, email) => presentLink(visit.options.deck, parsed, email)),
     {
@@ -51,18 +69,34 @@ export function presentRouteList<Visit extends PresentVisit>(http: JsonHttp<Visi
       serve: async (visit) => {
         await visit.body()
         const parsed = presentRoutes.media.read(Object.fromEntries(visit.query))
-        const bytes = parsed.ok ? await presentMedia(visit.options.deck, parsed, visit.options.originals) : undefined
-        if (bytes === undefined) {
-          missing(visit.res)
-          return
-        }
-        visit.res.writeHead(200, {
-          ...pictureHeaders,
-          ...unlisted,
-          "content-type": mediaTypeOf(bytes) ?? "application/octet-stream",
-          "content-length": String(bytes.byteLength),
-        })
-        visit.res.end(bytes)
+        sendPicture(
+          visit.res,
+          parsed.ok ? await presentMedia(visit.options.deck, parsed, visit.options.originals) : undefined,
+        )
+      },
+    },
+    {
+      method: "GET",
+      path: guestRoutes.fold.path,
+      serve: async (visit) => {
+        await visit.body()
+        const parsed = guestRoutes.fold.read(Object.fromEntries(visit.query))
+        const shown = parsed.ok ? await guestShow(visit.options.deck, parsed, http.people(visit)) : guestRefused
+        visit.res.setHeader("x-robots-tag", unlisted["x-robots-tag"])
+        visit.res.setHeader("cache-control", "no-store")
+        http.sendJson(visit.res, shown.ok ? 200 : 404, shown)
+      },
+    },
+    {
+      method: "GET",
+      path: guestRoutes.media.path,
+      serve: async (visit) => {
+        await visit.body()
+        const parsed = guestRoutes.media.read(Object.fromEntries(visit.query))
+        sendPicture(
+          visit.res,
+          parsed.ok ? await guestMedia(visit.options.deck, parsed, visit.options.originals) : undefined,
+        )
       },
     },
   ]

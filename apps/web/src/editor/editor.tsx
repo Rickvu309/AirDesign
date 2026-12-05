@@ -2,9 +2,7 @@ import * as doom from "@airdesign/doom"
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type RefObject } from "react"
 import { peekFirstRequest } from "@/lib/first-request"
 import { replaceDeckAddress } from "@/lib/slide-address"
-import { NotFoundPage } from "@/decks/not-found-page"
 import { TemplateOverlays, useTemplateMode, useTemplateStart } from "@/editor/template-overlays"
-import { editorCopy } from "@/copy/editor-copy"
 import { notesWidth, slideRoom, zoomRanges } from "@/editing/canvas-zoom"
 import { Island, PanelHead } from "@/editor/editor-chrome"
 import { ExportControl } from "@/export/export-control"
@@ -43,6 +41,7 @@ import { noSelection, type Selection } from "./selection"
 import { useCurrentSlide } from "./use-current-slide"
 import { useDoomSlice } from "@/lib/doom-slice"
 import { useDeckAssetUrls, useDeckMeasure } from "./deck-slices"
+import { OpeningPage } from "./opening-page"
 import { useSlideStepKeys } from "./use-slide-step-keys"
 import { useAgentSlide } from "./use-agent-slide"
 import { useLatestCallback } from "./use-latest-callback"
@@ -496,13 +495,7 @@ export function Editor({
     ...open,
   })
   const started = useTemplateStart(open.remote === undefined ? id : null, start, request)
-  if (opening.status === "missing") return <NotFoundPage kind="deck" />
-  if (opening.status === "loading")
-    return (
-      <div className="window-frame" aria-busy="true" aria-label={editorCopy.loading}>
-        <div className="h-full bg-canvas" />
-      </div>
-    )
+  if (opening.status !== "ready") return <OpeningPage opening={opening} id={id} />
   return (
     <Editing
       client={opening.deck}
