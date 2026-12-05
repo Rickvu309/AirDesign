@@ -5,7 +5,7 @@ import type { DeckHost } from "./deck-host.js"
 
 type Natural = { readonly width: number; readonly height: number; readonly vector?: boolean }
 
-function imageAssets(fold: doom.Doom, slides: readonly doom.NodeId[]): readonly string[] {
+export function imageAssets(fold: doom.Doom, slides: readonly doom.NodeId[]): readonly string[] {
   const assets = slides.flatMap((slide) =>
     doom
       .descendantsOf(fold, slide)
