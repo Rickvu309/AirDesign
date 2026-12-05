@@ -129,6 +129,10 @@ function installStore(slow?: SlowStore): void {
             const transaction = {
               mode,
               started: false,
+              committed: false,
+              commit: () => {
+                transaction.committed = true
+              },
               oncomplete: null as (() => void) | null,
               onerror: null as (() => void) | null,
               onabort: null as (() => void) | null,
@@ -202,6 +206,7 @@ function installStore(slow?: SlowStore): void {
             slow?.alive.add(() => {
               const at = current.live.indexOf(transaction)
               if (at >= 0) current.live.splice(at, 1)
+              if (transaction.committed) for (const each of queue.splice(0)) each.request.result = each.run()
               transaction.started = true
             })
             current.live.push(transaction)

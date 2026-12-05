@@ -141,6 +141,7 @@ export function deviceStorage(deck: string): DoomStorage {
       for (const key of drops) store.delete(scoped(account, key))
       for (const { key, value } of puts) store.put(value, scoped(account, key))
       const kept = fold === undefined ? undefined : writeFoldRows(store, account, deck, written, fold)
+      if (kept === undefined) writing.commit()
       await finished(writing, () => undefined)
       if (kept !== undefined) written = kept()
       rows.clear()
