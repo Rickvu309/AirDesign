@@ -248,7 +248,7 @@ export function resolvedTree(owner: string, frame: TemplateNode, { theme, size }
 
 export function linkedTree(
   definition: Definition,
-  { frame, props }: ReturnType<Definition["build"]>,
+  { frame, props, chosenForm }: ReturnType<Definition["build"]>,
   form: string,
   variables: Variables,
 ): TreeNode {
@@ -259,7 +259,8 @@ export function linkedTree(
     const width = numberVariable(variables, "layout.region.body.w")
     if (sizing.minW > width) throw new BlockPropertyError(advice.field, `${definition.name}: ${advice.note}`)
   }
-  const origin = { block: definition.name, props, ...(form === definition.forms[0] ? {} : { form }) }
+  const picked = chosenForm ?? form
+  const origin = { block: definition.name, props, ...(picked === definition.forms[0] ? {} : { form: picked }) }
   return { ...tree, props: { ...(tree.props as Settable), origin } }
 }
 
@@ -319,6 +320,10 @@ function problemWords(fold: Doom, problem: ContentProblem | LineProblem): string
   }
 }
 
+function fillsOf(tree: TreeNode, definition: Definition) {
+  return (tree.props as Settable).origin?.form === "poster" ? "slide" : definition.fills
+}
+
 function limitOf(fills: Definition["fills"], variables: Variables) {
   const [w, h, name] =
     fills === "slide"
@@ -330,7 +335,8 @@ function limitOf(fills: Definition["fills"], variables: Variables) {
 function faultIn(
   { doom: fold, drawn, variables }: Laid,
   slide: NodeId,
-  { fills, checkLines }: Definition,
+  fills: Definition["fills"],
+  checkLines: Definition["checkLines"],
   free = Infinity,
 ) {
   const whole = limitOf(fills, variables)
@@ -348,7 +354,7 @@ function measured(tree: TreeNode, room: Room, { theme, size, free }: Deck, defin
   const { doom: fold, slides } = doomFromTree({ theme, size, slides: [{ name: "Room", children: [placed] }] })
   const [drawn] = resolveSlide(fold, slides[0]!, estimate)
   const laid = { doom: fold, drawn: drawn!, variables: variablesOf(theme, size) }
-  return { ...laid, fault: faultIn(laid, slides[0]!, definition, free) }
+  return { ...laid, fault: faultIn(laid, slides[0]!, fillsOf(tree, definition), definition.checkLines, free) }
 }
 
 function chooser(definition: Definition, draw: (form: string) => TreeNode, deck: Deck) {
@@ -407,7 +413,7 @@ function fitted(definition: Definition, draw: (form: string) => TreeNode, room: 
   }
   if (laid === undefined) return tree
   definition.fit?.(laid)
-  const limit = limitOf(definition.fills, laid.variables)
+  const limit = limitOf(fillsOf(tree, definition), laid.variables)
   if (width > limit.w)
     throw new BlockPropertyError(
       "box",

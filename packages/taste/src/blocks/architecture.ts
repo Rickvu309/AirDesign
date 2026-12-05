@@ -1,11 +1,50 @@
-import { BlockPropertyError, items, names, counts } from "../block-props.js"
+import { BlockPropertyError, choice, items, names, counts } from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { architectureIcons, architectureZones } from "./architecture-icons.js"
 import { defineBlock } from "./define-block.js"
-import { cardHeightOf, cardsFor, checkLinks, checkPath, keysFor, layersOf, ranksOf, zoneLayout } from "./zone-layout.js"
+import {
+  cardHeightOf,
+  cardsFor,
+  checkLinks,
+  checkPath,
+  keysFor,
+  layersOf,
+  ranksOf,
+  zoneLayout,
+  type Zone,
+  type ZonePart,
+} from "./zone-layout.js"
 
 const rules = counts({ layers: 3, zoned: 4, across: 3, elements: 9, links: 12, path: 6, zones: 6 })
+
+const poster = counts({ layers: 16, across: 8, elements: 20, links: 26, path: 20, zones: 14 })
+const sizes = ["auto", "slide", "poster"] as const
+type Counts = {
+  readonly size: (typeof sizes)[number]
+  readonly elements: readonly ZonePart[]
+  readonly links: readonly unknown[]
+  readonly path: readonly string[]
+  readonly zones: readonly Zone[]
+}
+
+function fits({ elements, links, path, zones }: Counts, limits: typeof rules | typeof poster, layers: number) {
+  const rows = elements.map(({ layer }) => layer.trim())
+  return (
+    elements.length <= limits.elements &&
+    links.length <= limits.links &&
+    path.length <= limits.path &&
+    zones.length <= limits.zones &&
+    new Set(rows).size <= layers &&
+    rows.every((layer) => rows.filter((name) => name === layer).length <= limits.across)
+  )
+}
+
+function formOf(input: Counts) {
+  if (input.size === "poster") return "poster"
+  const fitsSlide = fits(input, rules, input.zones.length === 0 ? rules.layers : rules.zoned)
+  return input.size === "auto" && !fitsSlide ? "poster" : undefined
+}
 
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 
@@ -28,10 +67,12 @@ export const architecture = defineBlock({
   family: "architecture-diagrams",
   checkLines: true,
   purpose: "Show a system's running parts in layers and the calls between them.",
-  guidance: `Give each part a type, a technology and its job. Without zones, label each link with what it does in two words or more (\`says\`) and how it travels (\`over\`). A link joins neighbouring layers in the direction of the call; draw a reply as its own link. Path lists in order the parts the title follows.\n\n${architectureZones}\n\n${architectureIcons}`,
+  guidance: `Give each part a type, a technology and its job. Without zones, label each link with what it does in two words or more (\`says\`) and how it travels (\`over\`). A link joins neighbouring layers in the direction of the call; draw a reply as its own link. Path lists in order the parts the title follows. Size auto uses the slide limits first. Poster uses the wide page and numbers the path links. Give those links says for the Steps panel.\n\n${architectureZones}\n\n${architectureIcons}`,
   layout: "graph",
+  formOf,
   minimum: { w: "{sizing.architecture.minimum.w}" },
   props: {
+    size: choice(sizes, "auto"),
     elements: items(
       ["name", "layer", "type", "technology", "does"],
       [
@@ -59,7 +100,7 @@ export const architecture = defineBlock({
           does: "Records each payment once",
         },
       ],
-      { min: 2, max: rules.elements },
+      { min: 2, max: poster.elements, deferMax: true },
       ["icon"],
     ),
     links: items(
@@ -70,16 +111,46 @@ export const architecture = defineBlock({
         { from: "Orders API", to: "Orders DB", says: "Reads and writes orders", over: "SQL" },
         { from: "Orders API", to: "Ledger", says: "Records payments", over: "SQL" },
       ],
-      { min: 1, max: rules.links },
+      { min: 1, max: poster.links, deferMax: true },
       ["says"],
       "Give says to name what the link does. With zones, says is optional.",
     ),
-    path: names(["Mobile app", "Orders API", "Ledger"], { min: 0, max: rules.path }),
-    zones: items(["name", "icon"], [], { min: 0, max: rules.zones }, ["within"]),
+    path: names(["Mobile app", "Orders API", "Ledger"], { min: 0, max: poster.path, deferMax: true }),
+    zones: items(["name", "icon"], [], { min: 0, max: poster.zones, deferMax: true }, ["within"]),
   },
   variants: [],
   advice: "Let fewer links leave or reach one part, or split the system over two slides.",
-  build: ({ elements, links, path, zones }, kit) => {
+  build: (input, kit) => {
+    const { elements, links, path, zones } = input
+    if (formOf(input) === "poster") {
+      const split = (field: string, note: string): never => {
+        const middle = Math.floor(elements.length / 2)
+        const before = elements[middle - 1]?.name ?? "the entry tier"
+        const after = elements[middle]?.name ?? "the data tier"
+        return refuse(
+          field,
+          `${note}. To fit it, split it into two diagrams between "${before}" and "${after}" and use a handoff in both.`,
+        )
+      }
+      if (!fits(input, poster, poster.layers))
+        split("size", `the poster fits up to ${poster.elements} parts and ${poster.zones} zones`)
+      return zoneLayout(
+        {
+          parts: elements,
+          zones,
+          links,
+          path,
+          limits: { most: poster.layers, across: poster.across },
+          growth: 1,
+          form: "poster",
+          refuse: split,
+        },
+        kit,
+      ).child
+    }
+    if (!fits(input, rules, zones.length === 0 ? rules.layers : rules.zoned))
+      refuse("size", "use auto or poster for a larger system")
+
     if (zones.length > 0) {
       const { child } = zoneLayout(
         {

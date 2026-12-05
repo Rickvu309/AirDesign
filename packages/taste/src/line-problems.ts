@@ -15,6 +15,7 @@ import {
   routeSpots,
 } from "@airdesign/doom"
 
+import { counts } from "./block-props.js"
 import { fixedFacts } from "./fixed-facts.js"
 
 export type LineProblem =
@@ -33,7 +34,7 @@ type Connector = {
 }
 type Box = { readonly id: NodeId; readonly w: number; readonly h: number; readonly local: Matrix }
 
-const allowedCrossings = { slide: 0 }
+const allowedCrossings = counts({ slide: 0, poster: 9 })
 const tolerance = fixedFacts.connectorTolerance
 const near = (a: number, b: number) => Math.abs(a - b) <= tolerance
 const same = (a: Point, b: Point) => near(a.x, b.x) && near(a.y, b.y)
@@ -182,14 +183,21 @@ function crossingsOf(a: Route, b: Route): number {
   return found.length
 }
 
+function posterOf(doom: Doom, node: NodeId): NodeId | undefined {
+  for (let at: NodeId | undefined = node; at !== undefined; at = parentOf(doom.nodes.get(at))?.id)
+    if (propOf(doom.nodes.get(at), "origin")?.form === "poster") return at
+  return undefined
+}
+
 export function lineProblems(
   doom: Doom,
   layers: readonly Resolved[],
-  form: keyof typeof allowedCrossings = "slide",
+  form?: keyof typeof allowedCrossings | "all",
 ): readonly LineProblem[] {
   const { boxes, obstacles, lines } = geometryOf(doom, layers)
   const problems: LineProblem[] = []
-  const crossings: Extract<LineProblem, { code: "line-crossing" }>[] = []
+  type Crossing = Extract<LineProblem, { code: "line-crossing" }>
+  const crossings = new Map<NodeId | undefined, Crossing[]>()
   const routes = lines.map((line) => ({ ...line, segments: segmentsOf(line.points) }))
   for (const [index, line] of routes.entries()) {
     const { id: node, ends, points, segments } = line
@@ -211,10 +219,17 @@ export function lineProblems(
     }
     for (const other of routes.slice(index + 1)) {
       const count = crossingsOf(line, other)
-      if (count > 0) crossings.push({ code: "line-crossing", node, with: other.id, count })
+      if (count === 0) continue
+      const root = form === undefined ? posterOf(doom, node) : undefined
+      const group = root !== undefined && root === posterOf(doom, other.id) ? root : undefined
+      const faults = crossings.get(group) ?? []
+      faults.push({ code: "line-crossing", node, with: other.id, count })
+      crossings.set(group, faults)
     }
   }
-  const total = crossings.reduce((count, pair) => count + pair.count, 0)
-  if (total > allowedCrossings[form]) problems.push(...crossings)
+  for (const [root, pairs] of crossings) {
+    const cap = root === undefined && form !== "poster" ? allowedCrossings.slide : allowedCrossings.poster
+    if (pairs.reduce((count, pair) => count + pair.count, 0) > cap) problems.push(...pairs)
+  }
   return problems
 }
