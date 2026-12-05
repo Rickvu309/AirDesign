@@ -91,7 +91,14 @@ function pointed(x: number, y: number, target: EventTarget, buttons: number) {
   } as unknown as ReactPointerEvent<HTMLElement>
 }
 
-async function mounted() {
+type Mount = {
+  readonly built?: ReturnType<typeof grow>
+  readonly scale?: number
+  readonly painted?: number
+  readonly onHover?: (id: string | null) => void
+}
+
+async function mounted({ built = deck, scale = 1, painted, onHover = () => {} }: Mount = {}) {
   const host = document.createElement("div")
   document.body.append(host)
   const frames: FrameRequestCallback[] = []
@@ -104,7 +111,7 @@ async function mounted() {
     if (value !== null) writes.count += 1
   }
   const client = {
-    view: () => deck.view,
+    view: () => built.view,
     mint: () => doom.nodeId(`m:${String(writes.count)}`),
     push: (pushed: readonly doom.Write[]) => {
       writes.count += pushed.length
@@ -121,13 +128,16 @@ async function mounted() {
       pan,
       slideBox,
       client,
-      view: deck.view,
-      geometry: deck.geometry,
-      measure: deck.measure,
+      view: built.view,
+      geometry: built.geometry,
+      measure: built.measure,
       selection: noSelection,
       onSelection: () => {},
-      scale: 1,
+      scale,
       size: { w: 1920, h: 1080 },
+      ...(painted === undefined
+        ? {}
+        : { pointAt: (at: { x: number; y: number }) => ({ x: at.x / painted, y: at.y / painted }) }),
       panning: false,
       texting: false,
       onTextEnd: () => {},
@@ -136,11 +146,11 @@ async function mounted() {
       tool: "move",
       setPreview: counted,
       setMarquee: counted,
-      setHover: () => {},
+      setHover: onHover,
       crop: null,
       onCrop: () => {},
       onCropEnd: () => {},
-      slide: deck.slides[0]!,
+      slide: built.slides[0]!,
       setFlight: counted,
     })
     return (
@@ -161,7 +171,14 @@ async function mounted() {
           }
         }}
       >
-        <div ref={slideBox} />
+        <div
+          ref={(element) => {
+            slideBox.current = element
+            if (element === null || painted === undefined) return
+            element.getBoundingClientRect = () =>
+              ({ left: 0, top: 0, x: 0, y: 0, width: 1920 * painted, height: 1080 * painted }) as DOMRect
+          }}
+        />
       </div>
     )
   }
@@ -215,5 +232,55 @@ it("ends every gesture on release, cancel, a lost window, a lost capture or Esca
       }
     }),
     { numRuns: 150 },
+  )
+})
+
+const across = grow([
+  {
+    type: "shape",
+    name: "line",
+    props: {
+      box: spot(0, 0, 1920, 1080),
+      geometry: {
+        kind: "line" as const,
+        start: { x: 100, y: 500 },
+        end: { x: 1800, y: 500 },
+        route: "straight" as const,
+        arrows: ["none", "none"] as const,
+      },
+      strokes: paint,
+    },
+  },
+])
+
+it("reaches a line within the same screen distance at the scale the Grid painted, whatever scale the editor last rendered", async () => {
+  const scales = fc.constantFrom(0.05, 0.1, 0.25, 0.5, 1, 2)
+  await fc.assert(
+    fc.asyncProperty(
+      scales,
+      scales,
+      fc.oneof(fc.integer({ min: 0, max: 3 }), fc.integer({ min: 7, max: 80 })),
+      fc.boolean(),
+      async (painted, rendered, away, above) => {
+        let hovered: string | null = "unset"
+        const { pointer, stage, flush, unmount } = await mounted({
+          built: across,
+          scale: rendered,
+          painted,
+          onHover: (id) => {
+            hovered = id
+          },
+        })
+        try {
+          const y = 500 * painted + (above ? -away : away)
+          pointer.move(pointed(900 * painted, y, stage, 0))
+          flush()
+          expect(hovered !== null && hovered !== "unset", `${String(away)} px from the line`).toBe(away <= 3)
+        } finally {
+          await unmount()
+        }
+      },
+    ),
+    { numRuns: 60 },
   )
 })

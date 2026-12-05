@@ -1,3 +1,4 @@
+import fc from "fast-check"
 import * as doom from "@airdesign/doom"
 import { testTheme } from "@airdesign/doom/testing"
 import { act, createElement } from "react"
@@ -55,7 +56,7 @@ function deck() {
   return { view: grown.doom, ids: grown.ids }
 }
 
-function sheet(view: doom.Doom) {
+function sheet(view: doom.Doom, extra: { readonly marquee?: unknown; readonly scale?: number } = {}) {
   const { size } = doom.deckOf(view)
   const slide = { width: size.w, height: size.h }
   const layout = gridLayout(
@@ -102,16 +103,17 @@ function sheet(view: doom.Doom) {
     dropBar: null,
     marquee: null,
     scale: 0.1,
+    ...extra,
   } as never)
 }
 
-async function show(view: doom.Doom) {
+async function show(view: doom.Doom, extra: Parameters<typeof sheet>[1] = {}) {
   await act(async () => {
     if (root === null) {
       const host = document.body.appendChild(document.createElement("div"))
       root = createRoot(host)
     }
-    root.render(sheet(view))
+    root.render(sheet(view, extra))
   })
 }
 
@@ -123,4 +125,29 @@ it("solves each painted slide once, and an edit re-solves only the slide it touc
   solves.count = 0
   await show(landed(view, [{ node: ids.b!, prop: "box", value: spot(40, 40, 200, 100) }]))
   expect(solves.count).toBe(1)
+})
+
+it("draws the marquee over its slide-sheet box in the sheet's own units, so the camera that paints the sheet carries it", async () => {
+  const { view } = deck()
+  const corner = fc.record({ x: fc.integer({ min: -2000, max: 20000 }), y: fc.integer({ min: -2000, max: 9000 }) })
+  await fc.assert(
+    fc.asyncProperty(corner, corner, fc.constantFrom(0.02, 0.1, 0.5, 1, 3), async (start, end, scale) => {
+      const box = {
+        left: Math.min(start.x, end.x),
+        top: Math.min(start.y, end.y),
+        right: Math.max(start.x, end.x),
+        bottom: Math.max(start.y, end.y),
+      }
+      await show(view, { marquee: box, scale })
+      const drawn = document.querySelector<HTMLElement>("[data-grid-marquee]")!
+      const [x = 0, y = 0] = (drawn.style.transform.match(/-?[\d.]+(?=px)/g) ?? []).map(Number)
+      expect({ x, y, w: parseFloat(drawn.style.width), h: parseFloat(drawn.style.height) }).toEqual({
+        x: box.left,
+        y: box.top,
+        w: box.right - box.left,
+        h: box.bottom - box.top,
+      })
+    }),
+    { numRuns: 40 },
+  )
 })

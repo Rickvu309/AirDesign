@@ -127,3 +127,49 @@ it("a resize or rotate writes only box, sizing and text resize on the layers it 
     { numRuns: 300 },
   )
 })
+
+const resizeGrips = grips.filter((grip) => !grip.startsWith("rotate-"))
+
+it("keeps a cropped picture's aspect on any resize but one that breaks the aspect", () => {
+  const asset = "a".repeat(64)
+  fc.assert(
+    fc.property(
+      layer,
+      fc.record({
+        x: fc.constantFrom(0, 0.1, 0.25),
+        y: fc.constantFrom(0, 0.2),
+        w: fc.constantFrom(0.5, 0.6, 0.75),
+        h: fc.constantFrom(0.5, 0.75),
+      }),
+      fc.constantFrom(...resizeGrips),
+      fc.record({ x: fc.integer({ min: -150, max: 400 }), y: fc.integer({ min: -150, max: 400 }) }),
+      fc.record({ keepRatio: fc.boolean(), fromCenter: fc.boolean(), snap: fc.boolean(), breakAspect: fc.boolean() }),
+      (each, crop, grip, by, flags) => {
+        const box = { ...spot(each.x, each.y, each.w, each.h, each.rotation), flipH: each.flipH, flipV: each.flipV }
+        const built = grow([
+          { type: "shape", name: "photo", props: { box, fills: [{ kind: "image", asset, fit: "crop", crop }] } },
+        ])
+        const id = built.ids.photo!
+        const origin = { x: 600, y: 400 }
+        const moved = transformedBy({
+          view: built.view,
+          geometry: built.geometry,
+          ids: [id],
+          grip,
+          origin,
+          at: { x: origin.x + by.x, y: origin.y + by.y },
+          snapAngle: false,
+          scale: 1,
+          size: { w: 1920, h: 1080 },
+          ...flags,
+        })
+        if (flags.breakAspect) return
+        const after = doom.propOf(landed(built.view, moved.writes).nodes.get(id)!, "box")!
+        expect(Math.abs(after.w * box.h - after.h * box.w), JSON.stringify(after)).toBeLessThanOrEqual(
+          Math.max(box.w, box.h),
+        )
+      },
+    ),
+    { numRuns: 300 },
+  )
+})
