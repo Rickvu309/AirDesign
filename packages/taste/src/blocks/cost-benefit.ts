@@ -246,7 +246,7 @@ export const costBenefit = defineBlock({
                   kit.part(
                     "operator",
                     { name: `Operator ${String(at + 1)}`, sign },
-                    { plot: { x: at * pitch + 1 + operatorShare / 2, y: scale.max / 2, align: "center-center" } },
+                    { plot: { x: at * pitch + 1 + operatorShare / 2, y: 0, align: "bottom-center" } },
                   ),
                 ),
                 kit.part(
