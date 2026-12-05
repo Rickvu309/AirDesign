@@ -1,5 +1,14 @@
 import { BlockPropertyError, type Emphasis, focusIn, type Item, items, keysOf, text } from "../block-props.js"
-import type { Child, LayoutFrame, LayoutProps } from "../block-tree.js"
+import {
+  type Child,
+  type LayoutFrame,
+  type LayoutProps,
+  columnFrame,
+  gridFrame,
+  noPadding,
+  originBox,
+  rowFrame,
+} from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
 import { calendarOf, type Day, dayOf, periodName, yearsOf } from "./gantt-calendar.js"
@@ -7,7 +16,6 @@ import type { Column } from "./table.js"
 import { type Places, type Span, timeColumns } from "./time-columns.js"
 
 const estimate = "~"
-const none = { t: 0, r: 0, b: 0, l: 0 } as const
 const noOwner = "Owner to be agreed"
 const openEnd = "End to be confirmed"
 const forms = ["regular", "dense"] as const
@@ -41,7 +49,7 @@ function rowPlace(owned: boolean, cell: Cell) {
   return {
     cell,
     sizing: { w: "fill", h: "hug" },
-    layout: { mode: "grid", columns: columnsOf(owned), rows: ["hug"], gap: 0, padding: none },
+    layout: { mode: "grid", columns: columnsOf(owned), rows: ["hug"], gap: 0, padding: noPadding },
   } as const
 }
 
@@ -58,16 +66,7 @@ function laneOf(
   cell: Cell = { row: 0, col: 1 },
 ): LayoutFrame {
   const { columns, places } = timeColumns(spans, total, ticks)
-  return {
-    type: "frame",
-    name,
-    props: {
-      cell,
-      sizing: { w: "fill", h: "fill" },
-      layout: { mode: "grid", columns, rows: [{ fr: 1 }], gap: 0, padding: none },
-    },
-    children: fill(places),
-  }
+  return gridFrame(name, { cell, sizing: { w: "fill", h: "fill" }, columns, rows: [{ fr: 1 }] }, fill(places))
 }
 
 function slotOf(
@@ -77,17 +76,17 @@ function slotOf(
   children: readonly Child[],
   align: "center-left" | "center-center" | "center-right" = "center-center",
 ) {
-  return {
-    type: "frame",
+  return rowFrame(
     name,
-    props: {
+    {
       cell: place,
-      box: { x: 0, y: 0, w: 0, h: pitch.row, rotation: 0, flipH: false, flipV: false },
+      box: originBox(0, pitch.row),
       sizing: { w: "fill", h: "fixed" },
-      layout: { mode: "row", gap: 0, padding: { ...none, t: pitch.slot, b: pitch.slot }, align },
+      padding: { ...noPadding, t: pitch.slot, b: pitch.slot },
+      align,
     },
     children,
-  } satisfies LayoutFrame
+  ) satisfies LayoutFrame
 }
 
 export const gantt = defineBlock({
@@ -187,21 +186,16 @@ export const gantt = defineBlock({
     const open = (rooms: readonly Span[]) => boundaries.filter((edge) => !inside(edge, rooms))
 
     const nameCell = (key: string, children: readonly Child[], top: Pitch["name"] | Pitch["heading"] = pitch.name) =>
-      ({
-        type: "frame",
-        name: `Name cell: ${key}`,
-        props: {
+      columnFrame(
+        `Name cell: ${key}`,
+        {
           cell: { row: 0, col: 0 },
           sizing: { w: "fill", h: "fill", minH: pitch.row },
-          layout: {
-            mode: "column",
-            gap: 0,
-            padding: { t: top, r: "{space.200}", b: pitch.name, l: 0 },
-            align: top === pitch.name ? "center-right" : "bottom-left",
-          },
+          padding: { t: top, r: "{space.200}", b: pitch.name, l: 0 },
+          align: top === pitch.name ? "center-right" : "bottom-left",
         },
         children,
-      }) satisfies LayoutFrame
+      ) satisfies LayoutFrame
 
     const taskKeys = keysOf(dated.map(({ task }) => task))
     const milestoneKeys = keysOf(
@@ -241,15 +235,15 @@ export const gantt = defineBlock({
         ]),
         ...(owned
           ? [
-              {
-                type: "frame",
-                name: `Owner cell: ${key}`,
-                props: {
+              columnFrame(
+                `Owner cell: ${key}`,
+                {
                   cell: { row: 0, col: 2 },
                   sizing: { w: "fill", h: "fill" },
-                  layout: { mode: "column", gap: 0, padding: { ...none, l: "{space.200}" }, align: "center-left" },
+                  padding: { ...noPadding, l: "{space.200}" },
+                  align: "center-left",
                 },
-                children: [
+                [
                   kit.part("label", {
                     name: `Owner: ${key}`,
                     text: task.owner?.trim() || noOwner,
@@ -257,7 +251,7 @@ export const gantt = defineBlock({
                     emphasis: task.owner?.trim() ? "default" : "muted",
                   }),
                 ],
-              } satisfies LayoutFrame,
+              ) satisfies LayoutFrame,
             ]
           : []),
       ])
@@ -301,21 +295,16 @@ export const gantt = defineBlock({
           ...(note === undefined
             ? []
             : [
-                {
-                  type: "frame",
-                  name: `Note: ${key}`,
-                  props: {
+                columnFrame(
+                  `Note: ${key}`,
+                  {
                     cell: places.cell(note.room),
-                    box: { x: 0, y: 0, w: 0, h: pitch.row, rotation: 0, flipH: false, flipV: false },
+                    box: originBox(0, pitch.row),
                     sizing: { w: "fill", h: "fixed" },
-                    layout: {
-                      mode: "column",
-                      gap: 0,
-                      padding: { ...none, [note.side === "left" ? "l" : "r"]: "{space.250}" },
-                      align: note.side === "left" ? "center-left" : "center-right",
-                    },
+                    padding: { ...noPadding, [note.side === "left" ? "l" : "r"]: "{space.250}" },
+                    align: note.side === "left" ? "center-left" : "center-right",
                   },
-                  children: [
+                  [
                     kit.part("label", {
                       name: `Date: ${key}`,
                       text: point.start.words,
@@ -324,7 +313,7 @@ export const gantt = defineBlock({
                       align: note.side === "left" ? "left" : "right",
                     }),
                   ],
-                } satisfies LayoutFrame,
+                ) satisfies LayoutFrame,
               ]),
         ]),
       ])
@@ -353,35 +342,25 @@ export const gantt = defineBlock({
             cell: { row: 0, col: 1 },
             sizing: { w: "fill", h: "hug" },
             children: [
-              {
-                type: "frame",
-                name: "Years",
-                props: {
-                  sizing: { w: "fill", h: "hug" },
-                  layout: { mode: "grid", columns: yearColumns.columns, rows: ["hug"], gap: 0, padding: none },
-                },
-                children: years.map(({ year, span }) =>
+              gridFrame(
+                "Years",
+                { sizing: { w: "fill", h: "hug" }, columns: yearColumns.columns, rows: ["hug"] },
+                years.map(({ year, span }) =>
                   kit.part(
                     "label",
                     { name: `Year: ${year}`, text: year, size: "small" },
                     { cell: yearColumns.places.cell(span) },
                   ),
                 ),
-              },
-              {
-                type: "frame",
-                name: "Periods",
-                props: {
+              ),
+              gridFrame(
+                "Periods",
+                {
                   sizing: { w: "fill", h: "hug" },
-                  layout: {
-                    mode: "grid",
-                    columns: Array.from({ length: count }, () => ({ fr: 1 })),
-                    rows: ["hug"],
-                    gap: 0,
-                    padding: none,
-                  },
+                  columns: Array.from({ length: count }, () => ({ fr: 1 })),
+                  rows: ["hug"],
                 },
-                children: Array.from({ length: count }, (_, at) =>
+                Array.from({ length: count }, (_, at) =>
                   kit.part("label", {
                     name: `Period ${String(at + 1)}`,
                     text: periodName(calendar, at),
@@ -390,29 +369,22 @@ export const gantt = defineBlock({
                     align: "center",
                   }),
                 ),
-              },
+              ),
             ],
           },
         ),
         ...(owned
           ? [
-              {
-                type: "frame",
-                name: "Responsible column",
-                props: {
+              columnFrame(
+                "Responsible column",
+                {
                   cell: { row: 0, col: 2 },
                   sizing: { w: "fill", h: "fill" },
-                  layout: {
-                    mode: "column",
-                    gap: 0,
-                    padding: { ...none, b: "{space.100}", l: "{space.200}" },
-                    align: "bottom-left",
-                  },
+                  padding: { ...noPadding, b: "{space.100}", l: "{space.200}" },
+                  align: "bottom-left",
                 },
-                children: [
-                  kit.part("label", { name: "Responsible", text: "Responsible", size: "caption", emphasis: "muted" }),
-                ],
-              } satisfies LayoutFrame,
+                [kit.part("label", { name: "Responsible", text: "Responsible", size: "caption", emphasis: "muted" })],
+              ) satisfies LayoutFrame,
             ]
           : []),
       ])
@@ -423,15 +395,10 @@ export const gantt = defineBlock({
       const shown = { from: Math.max(0, room.from), to: Math.min(total, room.to) }
       return rowOf(kit, "Today", owned, cell, [
         laneOf("Lane: Today", [shown], total, [], ({ cell }) => [
-          {
-            type: "frame",
-            name: "Today note",
-            props: {
-              cell: cell(shown),
-              sizing: { w: "fill", h: "hug" },
-              layout: { mode: "column", gap: 0, padding: { ...none, b: "{space.100}" }, align: "top-left" },
-            },
-            children: [
+          columnFrame(
+            "Today note",
+            { cell: cell(shown), sizing: { w: "fill", h: "hug" }, padding: { ...noPadding, b: "{space.100}" } },
+            [
               kit.part("label", {
                 name: "Today label",
                 text: `Today, ${day.words}`,
@@ -440,7 +407,7 @@ export const gantt = defineBlock({
                 align,
               }),
             ],
-          },
+          ),
         ]),
       ])
     }
@@ -477,16 +444,11 @@ export const gantt = defineBlock({
             ),
           ]
 
-    return {
-      type: "frame",
-      name: "Gantt",
-      props: {
-        box: { x: 0, y: 0, w: "{layout.region.body.w}", h: 0, rotation: 0, flipH: false, flipV: false },
-        sizing: { w: "fixed", h: "hug" },
-        layout: { mode: "grid", columns, rows: ["hug"], gap: 0, padding: none },
-      },
-      children: [...rows, ...line],
-    }
+    return gridFrame(
+      "Gantt",
+      { box: originBox("{layout.region.body.w}", 0), sizing: { w: "fixed", h: "hug" }, columns, rows: ["hug"] },
+      [...rows, ...line],
+    )
   },
   advice: "Split the plan by group across slides on the same calendar, or roll the tasks up into a roadmap.",
 })

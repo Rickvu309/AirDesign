@@ -1,5 +1,5 @@
 import type { Emphasis } from "../block-props.js"
-import type { LayoutFrame } from "../block-tree.js"
+import { type LayoutFrame, gridFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { isStrong, type RampFill } from "../ramps.js"
 import { none } from "./table.js"
@@ -11,14 +11,10 @@ export function heatReading(
   fill: RampFill | "missing",
   emphasis: Emphasis = "default",
 ): LayoutFrame {
-  return {
-    type: "frame",
-    name: `Heat: ${name}`,
-    props: {
-      sizing: { w: "fill", h: "fill" },
-      layout: { mode: "grid", columns: [{ fr: 1 }], rows: [{ fr: 1 }], gap: 0, padding: none },
-    },
-    children: [
+  return gridFrame(
+    `Heat: ${name}`,
+    { sizing: { w: "fill", h: "fill" }, columns: [{ fr: 1 }], rows: [{ fr: 1 }], padding: none },
+    [
       kit.part("heat-cell", { name: "Fill", fill, missing: "blank", emphasis }, { cell: { row: 0, col: 0 } }),
       kit.part(
         "value-label",
@@ -35,5 +31,5 @@ export function heatReading(
         { cell: { row: 0, col: 0 }, sizing: { w: "fill", h: "fill" } },
       ),
     ],
-  }
+  )
 }

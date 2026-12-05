@@ -1,7 +1,7 @@
 import { BlockPropertyError, choice, list, reference, text, counts } from "../block-props.js"
 import { fixedFacts } from "../fixed-facts.js"
 import { number } from "../number-property.js"
-import type { Child, LayoutFrame } from "../block-tree.js"
+import { type Child, type LayoutFrame, columnFrame, plotFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { chartFrame, digitsOf, shown, suffixMeaning, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
@@ -11,7 +11,6 @@ const rules = {
   ...counts({ fewest: 5, most: 30, listed: 60, everyEdge: 12, everySecondEdge: 24, fifth: 5 }),
   near: fixedFacts.histogramEdgeTolerance,
 }
-const none = { t: 0, r: 0, b: 0, l: 0 } as const
 const half = 1 / 2
 const opens = ["none", "first", "last", "both"] as const
 
@@ -109,19 +108,14 @@ function plotOf(bins: readonly Bin[], edges: readonly Edge[], light: (bin: Bin) 
       ),
     ]
   })
-  return {
-    type: "frame",
-    name: "Plot",
-    props: {
+  return plotFrame(
+    "Plot",
+    {
       sizing: { w: "fill", h: "fill" },
-      layout: {
-        mode: "plot",
-        x: { kind: "band", count: bins.length, share: "{chart.binShare}" },
-        y: { kind: "linear", min: 0, max: most > 0 ? most : 1 },
-        padding: none,
-      },
+      x: { kind: "band", count: bins.length, share: "{chart.binShare}" },
+      y: { kind: "linear", min: 0, max: most > 0 ? most : 1 },
     },
-    children: [
+    [
       ...columns,
       kit.part("value-axis", {
         side: "bottom",
@@ -135,7 +129,7 @@ function plotOf(bins: readonly Bin[], edges: readonly Edge[], light: (bin: Bin) 
         baselineAlign: "below",
       }),
     ],
-  } satisfies LayoutFrame
+  ) satisfies LayoutFrame
 }
 
 export const histogram = defineBlock({
@@ -184,28 +178,20 @@ export const histogram = defineBlock({
       "Histogram",
       "{layout.region.body.w}",
       { title, subtitle, source },
-      {
-        type: "frame",
-        name: "Chart",
-        props: {
-          sizing: { w: "fill", h: "fill" },
-          layout: { mode: "column", gap: "{gap.related}", padding: none, align: "top-center" },
-        },
-        children: [
-          plotOf(bins, edges, light, suffix, kit),
-          ...(measure === ""
-            ? []
-            : [
-                kit.part("label", {
-                  name: "Measure",
-                  text: measure,
-                  emphasis: "muted",
-                  size: "caption",
-                  align: "center",
-                }),
-              ]),
-        ],
-      },
+      columnFrame("Chart", { sizing: { w: "fill", h: "fill" }, gap: "{gap.related}", align: "top-center" }, [
+        plotOf(bins, edges, light, suffix, kit),
+        ...(measure === ""
+          ? []
+          : [
+              kit.part("label", {
+                name: "Measure",
+                text: measure,
+                emphasis: "muted",
+                size: "caption",
+                align: "center",
+              }),
+            ]),
+      ]),
       kit,
     )
   },

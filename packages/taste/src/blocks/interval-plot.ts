@@ -1,14 +1,12 @@
 import { BlockPropertyError } from "../block-props.js"
 import { fixedFacts } from "../fixed-facts.js"
-import type { Child, LayoutFrame } from "../block-tree.js"
+import { type Child, type LayoutFrame, gridFrame, noPadding, plotFrame, rowFrame } from "../block-tree.js"
 import { niceTicks, type Ticks } from "../nice-ticks.js"
 import type { Kit } from "../parts/define-part.js"
 import { chartFrame, type ExhibitText, shown } from "./chart.js"
 
 type Variable = `{${string}}`
 type Row = { readonly key: string; readonly name: string; readonly basis?: string | undefined }
-
-const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const atSize = (w: Variable | 0, h: Variable | 0) => ({ x: 0, y: 0, w, h, rotation: 0, flipH: false, flipV: false })
 const half = 1 / 2
 
@@ -41,57 +39,51 @@ export function intervalValuePlot(
   const last = rows.length
   const axis = intervalRow(last) - 1
   const unit = basisWidth === undefined ? 0 : 1
-  const names = rows.map(({ key, name }, row): Child => ({
-    type: "frame",
-    name: `Label row: ${key}`,
-    props: {
-      cell: { row: row + 1, col: unit },
-      box: atSize(nameWidth, pitch),
-      sizing: { w: "fixed", h: "fixed" },
-      layout: { mode: "row", gap: 0, padding: { ...flat, r: "{space.200}" }, align: "center-right" },
-    },
-    children: [
-      kit.part("label", {
-        name: `${basisWidth === undefined ? "Assumption" : "Method"}: ${key}`,
-        text: name,
-        size: "small",
-        align: "right",
-      }),
-    ],
-  }))
+  const names = rows.map(({ key, name }, row): Child =>
+    rowFrame(
+      `Label row: ${key}`,
+      {
+        cell: { row: row + 1, col: unit },
+        box: atSize(nameWidth, pitch),
+        sizing: { w: "fixed", h: "fixed" },
+        padding: { ...noPadding, r: "{space.200}" },
+        align: "center-right",
+      },
+      [
+        kit.part("label", {
+          name: `${basisWidth === undefined ? "Assumption" : "Method"}: ${key}`,
+          text: name,
+          size: "small",
+          align: "right",
+        }),
+      ],
+    ),
+  )
   const groups = rows.flatMap(({ basis }, row): Child[] =>
     basis === undefined || basisWidth === undefined
       ? []
       : [
-          {
-            type: "frame",
-            name: `Basis row: ${basis}`,
-            props: {
+          rowFrame(
+            `Basis row: ${basis}`,
+            {
               cell: { row: row + 1, col: 0 },
               box: atSize(basisWidth, pitch),
               sizing: { w: "fixed", h: "fixed" },
-              layout: { mode: "row", gap: 0, padding: { ...flat, r: "{space.100}" }, align: "center-left" },
+              padding: { ...noPadding, r: "{space.100}" },
+              align: "center-left",
             },
-            children: [
-              kit.part("label", { name: `Basis: ${basis}`, text: `**${basis}**`, size: "caption", emphasis: "muted" }),
-            ],
-          },
+            [kit.part("label", { name: `Basis: ${basis}`, text: `**${basis}**`, size: "caption", emphasis: "muted" })],
+          ),
         ],
   )
-  return {
-    type: "frame",
-    name: "Rows",
-    props: {
+  return gridFrame(
+    "Rows",
+    {
       sizing: { w: "fill", h: "hug" },
-      layout: {
-        mode: "grid",
-        columns: [...(basisWidth === undefined ? [] : ["hug" as const]), "hug", { fr: 1 }],
-        rows: Array.from({ length: last + 2 }, () => "hug"),
-        gap: 0,
-        padding: flat,
-      },
+      columns: [...(basisWidth === undefined ? [] : ["hug" as const]), "hug", { fr: 1 }],
+      rows: Array.from({ length: last + 2 }, () => "hug"),
     },
-    children: [
+    [
       ...groups,
       ...names,
       ...[0, last + 1].map((row): LayoutFrame => ({
@@ -104,20 +96,15 @@ export function intervalValuePlot(
         },
         children: [],
       })),
-      {
-        type: "frame",
-        name: "Plot",
-        props: {
+      plotFrame(
+        "Plot",
+        {
           cell: { row: 0, col: unit + 1, rowSpan: last + 2 },
           sizing: { w: "fill", h: "fill" },
-          layout: {
-            mode: "plot",
-            x: { kind: "linear", min: ticks.low, max: ticks.high },
-            y: { kind: "band", count: last * 2 + 2, share: 1 },
-            padding: flat,
-          },
+          x: { kind: "linear", min: ticks.low, max: ticks.high },
+          y: { kind: "band", count: last * 2 + 2, share: 1 },
         },
-        children: [
+        [
           kit.part(
             "label",
             { name: "Reference label", text: words, size: "caption", emphasis: "emphasised", fit: "hug" },
@@ -145,9 +132,9 @@ export function intervalValuePlot(
             baselineName: "Value axis",
           }),
         ],
-      },
+      ),
     ],
-  }
+  )
 }
 
 export function endpoint(
@@ -201,7 +188,7 @@ export function intervalFrame(
     props: {
       ...frame.props,
       sizing: { w: "fixed", h: "hug" },
-      layout: { mode: "column", gap: "{space.100}", padding: flat, align: "top-left" },
+      layout: { mode: "column", gap: "{space.100}", padding: noPadding, align: "top-left" },
     },
   }
 }

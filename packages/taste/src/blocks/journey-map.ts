@@ -1,6 +1,6 @@
 import { BlockPropertyError, filled, items, keysOf, text, type Point, counts } from "../block-props.js"
 import { fixedFacts } from "../fixed-facts.js"
-import type { Child } from "../block-tree.js"
+import { type Child, columnFrame, gridFrame, originBox, plotFrame } from "../block-tree.js"
 import { defineBlock } from "./define-block.js"
 import { gridOf, none, ruledRows, stacked } from "./table.js"
 
@@ -127,21 +127,17 @@ export const journeyMap = defineBlock({
       t: kind === "head" ? 0 : "{space.025}",
       b: "{space.025}",
     }))
-    const cell = (name: string, col: number, children: readonly Child[]): Child => ({
-      type: "frame",
-      name,
-      props: {
-        cell: { row: 0, col },
-        sizing: { w: "fill", h: "hug" },
-        layout: {
-          mode: "column",
+    const cell = (name: string, col: number, children: readonly Child[]): Child =>
+      columnFrame(
+        name,
+        {
+          cell: { row: 0, col },
+          sizing: { w: "fill", h: "hug" },
           gap: "{space.025}",
           padding: { ...none, r: "{space.100}", l: col === 0 ? 0 : "{space.100}" },
-          align: "top-left",
         },
-      },
-      children,
-    })
+        children,
+      )
     const label = (name: string, words: string, muted = false) =>
       kit.part("label", { name, text: words, size: "caption", emphasis: muted ? "muted" : "default" })
     const lane = (name: string) => cell(`Lane: ${name}`, 0, [label(name, `**${name}**`, true)])
@@ -154,21 +150,17 @@ export const journeyMap = defineBlock({
       level === null ? null : [middle(col) / given.length, 1 - level],
     )
     const hasLine = track.some((point, col) => point !== null && col > 0 && track[col - 1] !== null)
-    const curve: Child = {
-      type: "frame",
-      name: "Feeling plot",
-      props: {
+    const curve: Child = plotFrame(
+      "Feeling plot",
+      {
         cell: { row: 0, col: 1, colSpan: given.length },
-        box: { x: 0, y: 0, w: 0, h: "{sizing.journeyMap.feeling}", rotation: 0, flipH: false, flipV: false },
+        box: originBox(0, "{sizing.journeyMap.feeling}"),
         sizing: { w: "fill", h: "fixed" },
-        layout: {
-          mode: "plot",
-          padding: none,
-          x: { kind: "linear", min: 0, max: given.length },
-          y: { kind: "linear", min: 0, max: 1 },
-        },
+        padding: none,
+        x: { kind: "linear", min: 0, max: given.length },
+        y: { kind: "linear", min: 0, max: 1 },
       },
-      children: [
+      [
         ...(hasLine
           ? [kit.part("line", { name: "Feeling line", points: track }, { plot: { x: [0, given.length], y: [0, 1] } })]
           : []),
@@ -176,23 +168,18 @@ export const journeyMap = defineBlock({
           level === null ? [] : [kit.part("point", { name: `Point: ${key}` }, { plot: { x: middle(col), y: level } })],
         ),
       ],
-    }
-    const scale: Child = {
-      type: "frame",
-      name: "Feeling scale",
-      props: {
+    )
+    const scale: Child = gridFrame(
+      "Feeling scale",
+      {
         cell: { row: 0, col: 0 },
-        box: { x: 0, y: 0, w: 0, h: "{sizing.journeyMap.feeling}", rotation: 0, flipH: false, flipV: false },
+        box: originBox(0, "{sizing.journeyMap.feeling}"),
         sizing: { w: "fill", h: "fixed" },
-        layout: {
-          mode: "grid",
-          columns: [{ fr: 1 }],
-          rows: ["hug", { fr: 1 }, "hug", { fr: 1 }, "hug"],
-          gap: 0,
-          padding: none,
-        },
+        columns: [{ fr: 1 }],
+        rows: ["hug", { fr: 1 }, "hug", { fr: 1 }, "hug"],
+        padding: none,
       },
-      children: [
+      [
         kit.part("label", { name: "Better", text: "Better", size: "caption", emphasis: "muted", align: "right" }),
         kit.part(
           "label",
@@ -205,7 +192,7 @@ export const journeyMap = defineBlock({
           { cell: { row: scaleRows.worse, col: 0 } },
         ),
       ],
-    }
+    )
     const actions = band("Actions", ({ key, entries }) =>
       entries.length === 0
         ? [label(`Unknown actions: ${key}`, unknown, true)]
@@ -230,23 +217,14 @@ export const journeyMap = defineBlock({
       opportunity === "" ? [] : [label(`Improve: ${key}`, opportunity)],
     )
     const hasOpportunity = given.some(({ opportunity }) => opportunity !== "")
-    return {
-      type: "frame",
-      name: "Journey map",
-      props: {
-        box: {
-          x: 0,
-          y: 0,
-          w: "{layout.region.body.w}",
-          h: "{sizing.journeyMap.minimum.h}",
-          rotation: 0,
-          flipH: false,
-          flipV: false,
-        },
+    return columnFrame(
+      "Journey map",
+      {
+        box: originBox("{layout.region.body.w}", "{sizing.journeyMap.minimum.h}"),
         sizing: { w: "fixed", h: "hug" },
-        layout: { mode: "column", gap: 0, padding: none, align: "top-left" },
+        padding: none,
       },
-      children: [
+      [
         {
           type: "frame",
           name: "Journey heading",
@@ -283,6 +261,6 @@ export const journeyMap = defineBlock({
           grid,
         }),
       ],
-    }
+    )
   },
 })

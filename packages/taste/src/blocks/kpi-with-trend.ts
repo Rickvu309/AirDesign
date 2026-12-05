@@ -11,13 +11,12 @@ import {
   keysOf,
   counts,
 } from "../block-props.js"
-import type { Child, LayoutFrame } from "../block-tree.js"
+import { type Child, type LayoutFrame, columnFrame, noPadding, rowFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { chartHeader, digitsOf, shown, subtitleMeaning, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 
 const rules = counts({ figures: 4, points: 3, run: 3 })
-const none = { t: 0, r: 0, b: 0, l: 0 } as const
 const way = (from: number, to: number) => Math.sign(to - from)
 const halfTheSpread = (net: number, spread: number) => Math.abs(net) * 2 >= spread
 
@@ -41,24 +40,16 @@ function runOf(known: readonly Known[], periods: readonly string[]): string {
 }
 
 function spanRow(key: string, periods: readonly string[], kit: Kit): LayoutFrame {
-  return {
-    type: "frame",
-    name: `Span: ${key}`,
-    props: {
-      sizing: { w: "fill", h: "hug" },
-      layout: { mode: "row", gap: "{space.150}", padding: none, align: "top-left" },
-    },
-    children: [
-      kit.part("label", { name: `First: ${key}`, text: periods[0]!, size: "caption", emphasis: "muted" }),
-      kit.part("label", {
-        name: `Last: ${key}`,
-        text: periods.at(-1)!,
-        size: "caption",
-        emphasis: "muted",
-        align: "right",
-      }),
-    ],
-  }
+  return rowFrame(`Span: ${key}`, { sizing: { w: "fill", h: "hug" }, gap: "{space.150}" }, [
+    kit.part("label", { name: `First: ${key}`, text: periods[0]!, size: "caption", emphasis: "muted" }),
+    kit.part("label", {
+      name: `Last: ${key}`,
+      text: periods.at(-1)!,
+      size: "caption",
+      emphasis: "muted",
+      align: "right",
+    }),
+  ])
 }
 
 export const kpiWithTrend = defineBlock({
@@ -145,7 +136,12 @@ export const kpiWithTrend = defineBlock({
         { name: `Figure: ${key}` },
         {
           sizing: { w: "fill", h: "hug" },
-          layout: { mode: "column", gap: "{space.100}", padding: { ...none, t: "{inset.card}" }, align: "top-left" },
+          layout: {
+            mode: "column",
+            gap: "{space.100}",
+            padding: { ...noPadding, t: "{inset.card}" },
+            align: "top-left",
+          },
           children: [
             kit.part("label", { name: `Name: ${key}`, text: name, size: "small" }),
             kit.part("big-number", {
@@ -153,30 +149,22 @@ export const kpiWithTrend = defineBlock({
               text: shown(latest.value, digits, suffix),
               emphasis: lit,
             }),
-            {
-              type: "frame",
-              name: `Change: ${key}`,
-              props: {
-                sizing: { w: "fill", h: "hug" },
-                layout: { mode: "row", gap: "{space.150}", padding: none, align: "top-left" },
-              },
-              children: [
-                kit.part("delta", {
-                  name: `Delta: ${key}`,
-                  value: shown(Math.abs(gap), digits, changeSuffix),
-                  direction: moved > 0 ? "up" : moved < 0 ? "down" : "flat",
-                  better,
-                  mark: target === null ? "arrow" : "sign",
-                  size: "small",
-                }),
-                kit.part("label", {
-                  name: `Against: ${key}`,
-                  text: against,
-                  size: "small",
-                  emphasis: "muted",
-                }),
-              ],
-            },
+            rowFrame(`Change: ${key}`, { sizing: { w: "fill", h: "hug" }, gap: "{space.150}" }, [
+              kit.part("delta", {
+                name: `Delta: ${key}`,
+                value: shown(Math.abs(gap), digits, changeSuffix),
+                direction: moved > 0 ? "up" : moved < 0 ? "down" : "flat",
+                better,
+                mark: target === null ? "arrow" : "sign",
+                size: "small",
+              }),
+              kit.part("label", {
+                name: `Against: ${key}`,
+                text: against,
+                size: "small",
+                emphasis: "muted",
+              }),
+            ]),
             kit.part("sparkline", {
               name: `Trend: ${key}`,
               emphasis: lit,
@@ -194,10 +182,9 @@ export const kpiWithTrend = defineBlock({
       )
     }
 
-    return {
-      type: "frame",
-      name: "KPI with trend",
-      props: {
+    return columnFrame(
+      "KPI with trend",
+      {
         box: {
           x: "{layout.margin.side}",
           y: "{layout.region.body.y}",
@@ -208,20 +195,12 @@ export const kpiWithTrend = defineBlock({
           flipV: false,
         },
         sizing: { w: "fixed", h: "hug" },
-        layout: { mode: "column", gap: "{gap.group}", padding: none, align: "top-left" },
+        gap: "{gap.group}",
       },
-      children: [
+      [
         chartHeader({ title, subtitle }, kit),
-        {
-          type: "frame",
-          name: "Figures",
-          props: {
-            sizing: { w: "fill", h: "hug" },
-            layout: { mode: "row", gap: "{gap.section}", padding: none, align: "top-left" },
-          },
-          children: given.map(figureOf),
-        },
+        rowFrame("Figures", { sizing: { w: "fill", h: "hug" }, gap: "{gap.section}" }, given.map(figureOf)),
       ],
-    }
+    )
   },
 })

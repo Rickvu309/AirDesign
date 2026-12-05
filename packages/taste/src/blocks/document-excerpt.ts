@@ -12,13 +12,12 @@ import {
 } from "../block-props.js"
 import { defineBlock } from "./define-block.js"
 import { pictureBox } from "./picture-box.js"
+import { columnFrame, gridFrame, noPadding, originBox } from "../block-tree.js"
 
 const minimum = {
   regular: { w: "{sizing.documentExcerpt.minimum.regular.w}", h: "{sizing.documentExcerpt.minimum.regular.h}" },
   compact: { w: "{sizing.documentExcerpt.minimum.compact.w}", h: "{sizing.documentExcerpt.minimum.compact.h}" },
 } as const
-
-const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const unit = { kind: "linear", min: 0, max: 1 } as const
 const rules = counts({ fewest: 1, most: 2 })
 type Passage = {
@@ -93,29 +92,16 @@ export const documentExcerpt = defineBlock({
     const withPage = picture !== ""
     const keys = keysOf(passages.map(({ text }) => text))
     const excerpts = passages.map((passage, at) => ({ ...passage, name: `Passage: ${keys[at]!}` }))
-    return {
-      type: "frame",
-      name: "Document excerpt",
-      props: {
-        box: {
-          x: 0,
-          y: 0,
-          w: "{layout.region.documentExcerpt.w}",
-          h: "{layout.region.documentExcerpt.h}",
-          rotation: 0,
-          flipH: false,
-          flipV: false,
-        },
+    return gridFrame(
+      "Document excerpt",
+      {
+        box: originBox("{layout.region.documentExcerpt.w}", "{layout.region.documentExcerpt.h}"),
         sizing: { w: "fixed", h: "fixed" },
-        layout: {
-          mode: "grid",
-          columns: withPage ? ["hug", { fr: 1 }] : [{ fr: 1 }],
-          rows: [{ fr: 1 }],
-          gap: "{gap.section}",
-          padding: flat,
-        },
+        columns: withPage ? ["hug", { fr: 1 }] : [{ fr: 1 }],
+        rows: [{ fr: 1 }],
+        gap: "{gap.section}",
       },
-      children: [
+      [
         ...(withPage
           ? [
               {
@@ -128,7 +114,7 @@ export const documentExcerpt = defineBlock({
                     h: kit.number(minimum[form].h),
                   }),
                   sizing: { w: "fixed", h: "fixed" } as const,
-                  layout: { mode: "plot", x: unit, y: unit, padding: flat } as const,
+                  layout: { mode: "plot", x: unit, y: unit, padding: noPadding } as const,
                 },
                 children: [
                   kit.part("picture-mask", { name: "Source page", picture }),
@@ -143,15 +129,15 @@ export const documentExcerpt = defineBlock({
               },
             ]
           : []),
-        {
-          type: "frame",
-          name: "Reading view",
-          props: {
+        columnFrame(
+          "Reading view",
+          {
             cell: { row: 0, col: withPage ? 1 : 0 },
             sizing: { w: "fill", h: "fill" },
-            layout: { mode: "column", gap: "{gap.related}", padding: flat, align: "center-left" },
+            gap: "{gap.related}",
+            align: "center-left",
           },
-          children: [
+          [
             ...(title === "" ? [] : [kit.part("header", { name: "Title", text: title, size: "small" })]),
             kit.part("caption", { name: "Source locator", text: locator }),
             ...excerpts.map(({ name, text: words }) =>
@@ -171,7 +157,7 @@ export const documentExcerpt = defineBlock({
               ),
             ),
           ],
-        },
+        ),
         ...(withPage
           ? excerpts.map(({ name }) =>
               kit.part("callout", {
@@ -186,6 +172,6 @@ export const documentExcerpt = defineBlock({
             )
           : []),
       ],
-    }
+    )
   },
 })

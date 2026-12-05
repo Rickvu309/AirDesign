@@ -9,7 +9,7 @@ import {
   keysOf,
   counts,
 } from "../block-props.js"
-import type { Child, LayoutFrame } from "../block-tree.js"
+import { type Child, type LayoutFrame, columnFrame, noPadding, originBox, plotFrame, rowFrame } from "../block-tree.js"
 import { fixedFacts } from "../fixed-facts.js"
 import { niceTicks } from "../nice-ticks.js"
 import type { Kit } from "../parts/define-part.js"
@@ -30,8 +30,6 @@ const rules = counts({ most: 35 })
 const orders = ["value", "gap", "given"] as const
 const joins = ["change", "gap"] as const
 type Order = (typeof orders)[number]
-
-const none = { t: 0, r: 0, b: 0, l: 0 } as const
 const pitches = { regular: "{sizing.dotRow}", compact: "{sizing.dotRow.compact}" } as const
 type Form = keyof typeof pitches
 
@@ -49,16 +47,16 @@ function ordered(rows: readonly Series[], order: Order): readonly Series[] {
 }
 
 function nameOf(name: string, key: string, form: Form, kit: Kit): Child {
-  return {
-    type: "frame",
-    name: `Row: ${key}`,
-    props: {
-      box: { x: 0, y: 0, w: 0, h: pitches[form], rotation: 0, flipH: false, flipV: false },
+  return rowFrame(
+    `Row: ${key}`,
+    {
+      box: originBox(0, pitches[form]),
       sizing: { w: "fill", h: "fixed" },
-      layout: { mode: "row", gap: 0, padding: { ...none, r: "{space.150}" }, align: "center-right" },
+      padding: { ...noPadding, r: "{space.150}" },
+      align: "center-right",
     },
-    children: [kit.part("label", { name: `Name: ${key}`, text: name, size: "caption", align: "right" })],
-  }
+    [kit.part("label", { name: `Name: ${key}`, text: name, size: "caption", align: "right" })],
+  )
 }
 
 export const dotPlot = defineBlock({
@@ -239,79 +237,56 @@ export const dotPlot = defineBlock({
         ...joining,
       ]
     })
-    return {
-      type: "frame",
-      name: "Dot plot",
-      props: {
-        box: { x: 0, y: 0, w: "{layout.region.body.w}", h: 0, rotation: 0, flipH: false, flipV: false },
-        sizing: { w: "fixed", h: "hug" },
-        layout: { mode: "column", gap: "{gap.group}", padding: none, align: "top-left" },
-      },
-      children: [
+    return columnFrame(
+      "Dot plot",
+      { box: originBox("{layout.region.body.w}", 0), sizing: { w: "fixed", h: "hug" }, gap: "{gap.group}" },
+      [
         chartHeader({ title, subtitle }, kit),
         ...(legend === undefined ? [] : [legend]),
-        {
-          type: "frame",
-          name: "Rows",
-          props: {
-            sizing: { w: "fill", h: "hug" },
-            layout: { mode: "row", gap: "{gap.related}", padding: none, align: "top-left" },
-          },
-          children: [
-            {
-              type: "frame",
-              name: "Names",
-              props: {
-                box: { x: 0, y: 0, w: "{layout.region.barNames.w}", h: 0, rotation: 0, flipH: false, flipV: false },
-                sizing: { w: "fixed", h: "hug" },
-                layout: { mode: "column", gap: 0, padding: none, align: "top-right" },
-              },
-              children: [
-                ...shownRows.map(([name], at) => nameOf(name, keys[at]!, density, kit)),
-                {
-                  type: "frame",
-                  name: "Axis tick space",
-                  props: {
-                    box: { x: 0, y: 0, w: 0, h: pitches[density], rotation: 0, flipH: false, flipV: false },
-                    sizing: { w: "fill", h: "fixed" },
-                  },
-                  children: [],
+        rowFrame("Rows", { sizing: { w: "fill", h: "hug" }, gap: "{gap.related}" }, [
+          columnFrame(
+            "Names",
+            { box: originBox("{layout.region.barNames.w}", 0), sizing: { w: "fixed", h: "hug" }, align: "top-right" },
+            [
+              ...shownRows.map(([name], at) => nameOf(name, keys[at]!, density, kit)),
+              {
+                type: "frame",
+                name: "Axis tick space",
+                props: {
+                  box: originBox(0, pitches[density]),
+                  sizing: { w: "fill", h: "fixed" },
                 },
-              ],
-            },
-            {
-              type: "frame",
-              name: "Plot",
-              props: {
-                sizing: { w: "fill", h: "fill" },
-                layout: {
-                  mode: "plot",
-                  x: { kind: "linear", min: ticks.low, max: ticks.high },
-                  y: { kind: "band", count: shownRows.length + 1, share: 1 },
-                  padding: none,
-                },
+                children: [],
               },
-              children: [
-                ...marks,
-                ...names,
-                kit.part("value-axis", {
-                  side: "bottom",
-                  at: axisAt,
-                  spacing: "close",
-                  emphasis: "muted",
-                  ticks: axisTicks({ ...ticks, printed: ticks.printed.map((tick) => tick + suffix) }),
-                  baseline: "muted",
-                  baselineName: "Value axis",
-                  baselineAlign: "before",
-                }),
-              ],
+            ],
+          ),
+          plotFrame(
+            "Plot",
+            {
+              sizing: { w: "fill", h: "fill" },
+              x: { kind: "linear", min: ticks.low, max: ticks.high },
+              y: { kind: "band", count: shownRows.length + 1, share: 1 },
             },
-          ],
-        },
+            [
+              ...marks,
+              ...names,
+              kit.part("value-axis", {
+                side: "bottom",
+                at: axisAt,
+                spacing: "close",
+                emphasis: "muted",
+                ticks: axisTicks({ ...ticks, printed: ticks.printed.map((tick) => tick + suffix) }),
+                baseline: "muted",
+                baselineName: "Value axis",
+                baselineAlign: "before",
+              }),
+            ],
+          ),
+        ]),
         ...(note === "" ? [] : [kit.part("note", { name: "Note", text: note, emphasis: "muted", size: "small" })]),
         ...sourceLine(kit, source),
       ],
-    } satisfies LayoutFrame
+    ) satisfies LayoutFrame
   },
   advice: "Split the rows into two plots by a natural group, or keep the rows the title is about.",
 })

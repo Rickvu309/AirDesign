@@ -1,12 +1,11 @@
 import { BlockPropertyError, aspect, gridMost, keysOf, names, picture, series, text, counts } from "../block-props.js"
 import { fixedFacts } from "../fixed-facts.js"
-import type { Child } from "../block-tree.js"
+import { type Child, columnFrame, gridFrame, originBox, plotFrame, rowFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { chartHeader, subtitleMeaning, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 
 const rules = counts({ most: 7 })
-const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const sides = ["left", "right"] as const
 const figures = new Intl.NumberFormat("en", {
   notation: "compact",
@@ -18,21 +17,16 @@ function barsOf(kit: Kit, name: string, key: string, row: number, values: readon
   const labelEdge = kit.number("{layout.region.headToHead.labelEdge}")
   const barEnd = kit.number("{layout.region.headToHead.barEnd}")
   const ceiling = Math.max(...values.map((value) => value ?? 0)) || 1
-  return {
-    type: "frame",
-    name: `Bars: ${key}`,
-    props: {
+  return plotFrame(
+    `Bars: ${key}`,
+    {
       cell: { row, col: 0, colSpan: 1 + sides.length },
-      box: { x: 0, y: 0, w: 0, h: "{sizing.headToHead.row}", rotation: 0, flipH: false, flipV: false },
+      box: originBox(0, "{sizing.headToHead.row}"),
       sizing: { w: "fill", h: "fixed" },
-      layout: {
-        mode: "plot",
-        x: { kind: "linear", min: -1, max: 1 },
-        y: { kind: "band", count: 1, share: "{chart.barShare}", max: "{chart.rankBar}" },
-        padding: flat,
-      },
+      x: { kind: "linear", min: -1, max: 1 },
+      y: { kind: "band", count: 1, share: "{chart.barShare}", max: "{chart.rankBar}" },
     },
-    children: [
+    [
       kit.part(
         "label",
         { name: "Measure", text: name, size: "small", align: "center" },
@@ -67,7 +61,7 @@ function barsOf(kit: Kit, name: string, key: string, row: number, values: readon
         ]
       }),
     ],
-  }
+  )
 }
 
 export const headToHead = defineBlock({
@@ -119,57 +113,41 @@ export const headToHead = defineBlock({
         "rows",
         "Give one nonnegative value per rival, or null if unknown. Use variance chart for signed differences.",
       )
-    const heading = (name: string, key: string, logo: string, ratio: number, col: number): Child => ({
-      type: "frame",
-      name: `Rival: ${key}`,
-      props: {
-        cell: { row: 0, col },
-        sizing: { w: "fill", h: "hug" },
-        layout: { mode: "row", gap: "{gap.related}", padding: flat, align: "center-center" },
-      },
-      children: [
-        ...(logo === "" ? [] : [kit.part("logo", { name: "Logo", company: name, picture: logo, ratio, on: "slide" })]),
-        kit.part("header", { name: "Name", text: name, size: "smaller", align: "center" }),
-      ],
-    })
+    const heading = (name: string, key: string, logo: string, ratio: number, col: number): Child =>
+      rowFrame(
+        `Rival: ${key}`,
+        { cell: { row: 0, col }, sizing: { w: "fill", h: "hug" }, gap: "{gap.related}", align: "center-center" },
+        [
+          ...(logo === ""
+            ? []
+            : [kit.part("logo", { name: "Logo", company: name, picture: logo, ratio, on: "slide" })]),
+          kit.part("header", { name: "Name", text: name, size: "smaller", align: "center" }),
+        ],
+      )
     const rivalKeys = keysOf(rivals)
     const rowKeys = keysOf(rows.map(([name]) => name))
     const heads = [
       heading(rivals[0]!, rivalKeys[0]!, leftLogo, leftLogoRatio, 0),
       heading(rivals[1]!, rivalKeys[1]!, rightLogo, rightLogoRatio, 2),
     ]
-    return {
-      type: "frame",
-      name: "Head to head",
-      props: {
-        box: {
-          x: 0,
-          y: 0,
-          w: "{layout.region.headToHead.w}",
-          h: "{layout.region.headToHead.h}",
-          rotation: 0,
-          flipH: false,
-          flipV: false,
-        },
+    return columnFrame(
+      "Head to head",
+      {
+        box: originBox("{layout.region.headToHead.w}", "{layout.region.headToHead.h}"),
         sizing: { w: "fixed", h: "hug" },
-        layout: { mode: "column", gap: "{gap.related}", padding: flat, align: "top-left" },
+        gap: "{gap.related}",
       },
-      children: [
+      [
         chartHeader({ title, subtitle }, kit),
-        {
-          type: "frame",
-          name: "Paired bars",
-          props: {
+        gridFrame(
+          "Paired bars",
+          {
             sizing: { w: "fill", h: "hug" },
-            layout: {
-              mode: "grid",
-              columns: [{ fr: 1 }, { fr: (bandEdge / (1 - bandEdge)) * sides.length }, { fr: 1 }],
-              rows: ["hug", ...rows.map(() => "hug" as const)],
-              gap: "{space.100}",
-              padding: flat,
-            },
+            columns: [{ fr: 1 }, { fr: (bandEdge / (1 - bandEdge)) * sides.length }, { fr: 1 }],
+            rows: ["hug", ...rows.map(() => "hug" as const)],
+            gap: "{space.100}",
           },
-          children: [
+          [
             ...heads,
             ...rows.flatMap(([name, values], at): Child[] => {
               const row = at + 1
@@ -188,8 +166,8 @@ export const headToHead = defineBlock({
               ]
             }),
           ],
-        },
+        ),
       ],
-    }
+    )
   },
 })
