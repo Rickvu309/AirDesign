@@ -199,7 +199,6 @@ export default async function drive(kit) {
             const paint = (doom.propOf(shape, "fills") ?? []).find((each) => each.kind === "image")
             if (paint !== undefined) assets.set(chunk[index], paint.asset)
           })
-          await call("execute", { deck, script: `remove({ target: ${JSON.stringify(loaded.result)} })` })
         }
         return rawTree ? mapPartPictures(props, (asset) => assets.get(asset) ?? asset) : swapped(props, assets)
       }
