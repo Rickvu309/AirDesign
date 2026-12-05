@@ -137,6 +137,39 @@ it("never takes a layer off the deck that the step neither made nor brought, nor
   expect(seen.peers).toBeGreaterThan(0)
 })
 
+it("redoes every undo it lands, and the redo lands its own writes", () => {
+  const seen = { redone: 0, deleted: 0 }
+  fc.assert(
+    fc.property(batch, fc.array(batch, { maxLength: 2 }), (step, peers) => {
+      const stepped = land(grown.doom, tab, step, 0)
+      if (stepped === undefined) return
+      let now = stepped.doom
+      peers.forEach((writes, at) => {
+        const next = land(now, other, writes, at + 1)
+        if (next !== undefined) now = next.doom
+      })
+      const by = { author: tab, measure, owned: new Set<ReturnType<typeof rev>>() }
+      const turnedBack = undo(now, { step: stepped.edit, before: grown.doom }, { ...by, once: "undo" })
+      if (isRefusal(turnedBack) || turnedBack.edit.writes.length === 0) return
+      const undoEdit: Landed = { ...(turnedBack.edit as Edit), rev: rev(now.rev + 1) }
+      const undone = applyEdit(now, undoEdit)
+      if (isRefusal(undone)) return
+      const redo = undo(undone, { step: undoEdit, before: now }, { ...by, once: "redo" })
+      if (isRefusal(redo)) {
+        expect(["last-slide", "limit"]).toContain(redo.refused)
+        return
+      }
+      const after = applyEdit(undone, { ...(redo.edit as Edit), rev: rev(undone.rev + 1) })
+      if (isRefusal(after)) throw new Error(`the redo refuses its own writes: ${JSON.stringify(after)}`)
+      seen.redone += 1
+      if (redo.edit.writes.some((each) => each.prop === "parent" && each.value === null)) seen.deleted += 1
+    }),
+    { numRuns: 400 },
+  )
+  expect(seen.redone).toBeGreaterThan(0)
+  expect(seen.deleted).toBeGreaterThan(0)
+})
+
 const aira: Author = { kind: "agent", id: "aira", run: "a" }
 
 it("tells the truth about a run's undo: what it says it kept stays, what it says it left stays put", () => {

@@ -66,3 +66,38 @@ it("shows one notice per cause, and a late close of an old notice never takes do
     { numRuns: 200 },
   )
 })
+
+it("closes every refusal notice on its own, one per cause, and a refusal after it closed shows anew", () => {
+  fc.assert(
+    fc.property(
+      fc.array(fc.record({ close: fc.boolean(), cause: fc.integer({ min: 0, max: 2 }) }), {
+        minLength: 1,
+        maxLength: 20,
+      }),
+      (steps) => {
+        run += 1
+        const name = (cause: number) => `refused-${String(run)}-${String(cause)}`
+        const open = new Map<number, string | number>()
+        const gone = new Set<string | number>()
+        for (const each of steps) {
+          const now = open.get(each.cause)
+          if (each.close) {
+            const entry = now === undefined ? undefined : entryOf(now)
+            if (entry === undefined) continue
+            entry.onAutoClose?.(entry)
+            gone.add(now!)
+            open.delete(each.cause)
+            continue
+          }
+          const id = toast.refusal("Unable to delete", { id: name(each.cause) })
+          const entry = entryOf(id)!
+          expect(Number.isFinite(entry.duration) && (entry.duration ?? 0) > 0).toBe(true)
+          if (now !== undefined) expect(id).toBe(now)
+          else expect(gone.has(id)).toBe(false)
+          open.set(each.cause, id)
+        }
+      },
+    ),
+    { numRuns: 200 },
+  )
+})
