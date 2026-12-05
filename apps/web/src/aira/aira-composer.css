@@ -1,0 +1,88 @@
+.aira-orbit {
+  color: var(--primary);
+}
+
+.aira-orbit svg {
+  display: block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .aira-morph-out {
+    animation: aira-morph-out 120ms ease-in both;
+  }
+
+  .aira-morph-in {
+    animation: aira-morph-in 200ms cubic-bezier(0.23, 1, 0.32, 1) both;
+  }
+
+  .aira-morph-in .aira-morph-mark {
+    animation: aira-morph-mark 200ms cubic-bezier(0.23, 1, 0.32, 1) 60ms both;
+  }
+
+  .aira-orbit {
+    animation: aira-orbit-in 200ms ease both;
+  }
+
+  .aira-orbit svg {
+    animation: aira-orbit 1100ms linear infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aira-morph-out {
+    animation: aira-morph-fade-out 150ms ease both;
+  }
+
+  .aira-morph-in {
+    animation: aira-orbit-in 150ms ease both;
+  }
+
+  .aira-orbit {
+    animation: aira-orbit-quiet 1400ms ease-in-out infinite alternate;
+  }
+}
+
+@keyframes aira-morph-out {
+  to {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+
+@keyframes aira-morph-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes aira-morph-in {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+}
+
+@keyframes aira-morph-mark {
+  from {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+}
+
+@keyframes aira-orbit-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes aira-orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes aira-orbit-quiet {
+  from {
+    opacity: 0.25;
+  }
+}

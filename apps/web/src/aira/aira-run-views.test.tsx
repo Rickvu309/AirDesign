@@ -87,7 +87,9 @@ it("puts each slide's thumbnail on its row, stamps only a looked-at slide, and d
   expect(rows[0]).toContain("data-aira-stamp")
   expect(rows[1]).toContain('data-painted="s:2"')
   expect(rows[1]).toContain("data-plan-building")
-  expect(rows[1]).toContain("data-aira-lens")
+  expect(rows[1]).toContain("data-aira-viewfinder")
+  expect(rows[1]?.match(/data-aira-corner/gu)).toHaveLength(4)
+  expect(view).not.toContain("data-aira-lens")
   expect(rows[1]).not.toContain("data-aira-stamp")
   expect(rows[2]).not.toContain("data-painted")
   expect(view.match(/data-aira-stamp/gu)).toHaveLength(1)
@@ -113,7 +115,7 @@ it("builds the first planned row once no row is being checked, and dashes nothin
     />,
   )
   expect(ended).not.toContain("data-plan-building")
-  expect(ended).not.toContain("data-aira-lens")
+  expect(ended).not.toContain("data-aira-viewfinder")
 })
 
 it("shows the plan under Aira's opening line", () => {

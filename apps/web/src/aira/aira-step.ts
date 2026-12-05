@@ -1,6 +1,5 @@
-import { airaAskTool, airaPlanTool, sentWithoutScreenshots, type ToolAnswer } from "@airdesign/catalog"
+import { airaAskTool, airaPlanTool, sentWithoutScreenshots } from "@airdesign/catalog"
 import type { FontIssue } from "@/aira/aira-answers"
-import { wordReport } from "@/aira/aira-word-hops"
 import { calledSteps } from "@/aira/aira-called-steps"
 import type { AiraChat, AiraEnd, AiraEvent, AiraExchange, AiraStep, ToolState } from "@/aira/aira-loop"
 
@@ -27,11 +26,9 @@ function settled(
   refusal: string | undefined,
   fontIssue?: FontIssue,
   bakedLayouts?: readonly string[],
-  answer?: ToolAnswer,
 ): readonly AiraStep[] {
   return steps.map((step) => {
     if (step.kind !== "tool" || step.id !== id) return step
-    const words = answer === undefined || state !== "done" ? {} : wordReport(answer, step.named ?? [])
     return {
       kind: step.kind,
       id: step.id,
@@ -42,7 +39,6 @@ function settled(
       ...(state !== "refused" || refusal === undefined ? {} : { refusal }),
       ...(fontIssue === undefined ? {} : { fontIssue }),
       ...(bakedLayouts === undefined || bakedLayouts.length === 0 ? {} : { bakedLayouts }),
-      ...words,
     }
   })
 }
@@ -137,7 +133,7 @@ export function airaStep(chat: AiraChat, event: AiraEvent): AiraChat {
       const next = { ...chat, answers: [...chat.answers, answer] }
       return changeLast(next, (last) => ({
         ...last,
-        steps: settled(last.steps, answer.tool_use_id, state, refusal, fontIssue, bakedLayouts, answer),
+        steps: settled(last.steps, answer.tool_use_id, state, refusal, fontIssue, bakedLayouts),
         runs: withRun(last.runs, run),
       }))
     }

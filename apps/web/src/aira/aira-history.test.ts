@@ -265,6 +265,22 @@ describe("a saved chat", () => {
     })
   })
 
+  it("drops the word-hop marks a chat saved before the hop was removed", () => {
+    const chat = doneChat()
+    const exchange: AiraExchange = {
+      asked,
+      steps: [{ kind: "tool", id: "t1", name: edit, state: "done" }],
+      end: "done",
+      runs: ["run1"],
+    }
+    const kept = JSON.parse(JSON.stringify(saved({ ...chat, exchanges: [exchange] }))) as SavedChat
+    const old = {
+      ...kept,
+      exchanges: [{ ...exchange, steps: [{ ...exchange.steps[0], named: ["n:4"], lone: ["n:4"], cleared: ["n:4"] }] }],
+    }
+    expect(readSavedChat(old, deck)?.exchanges[0]?.steps[0]).toEqual(exchange.steps[0])
+  })
+
   it("reads the whole first sentence as the title of a chat saved with a shorter one", () => {
     const kept = saved(doneChat())
     const older = {

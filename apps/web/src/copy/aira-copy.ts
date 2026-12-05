@@ -163,11 +163,6 @@ export const airaCopy = {
   hideReply: "Hide Aira's reply",
   stepsDone: (count: number) => (englishPlural.select(count) === "one" ? "step done" : "steps done"),
   stamp: "OK",
-  wordKept: (word: string | undefined, slide: number | undefined) => {
-    const kept = word?.replace(/\p{P}+$/u, "")
-    const said = kept === undefined || kept === "" ? "a lone word" : `“${kept}”`
-    return `Kept ${said} with its line${slide === undefined ? "" : ` on slide ${String(slide)}`}`
-  },
   runSummary: "Run summary",
   stoppedBeforeCheck: "Stopped before this slide was checked.",
   uncheckedSlide: "This slide was not checked.",

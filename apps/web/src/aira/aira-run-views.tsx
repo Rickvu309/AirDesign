@@ -8,13 +8,8 @@ import { cn } from "@/lib/class-names"
 import { MessageResponse } from "@/components/ai-elements/message"
 import "./aira-run-views.css"
 
-export type LineFace = { readonly family: string; readonly weight: number }
-
-export type LineEnd = { readonly slide?: number; readonly text?: string; readonly face?: LineFace }
-
 export type RunSlides = {
   readonly numberOf: (slide: string) => number | undefined
-  readonly lineEnd?: (node: string) => LineEnd
   readonly paint: (slide: string, width: number) => ReactNode
   readonly select: (slide: string) => void
   readonly changed: (runs: readonly string[]) => readonly string[]
@@ -28,6 +23,7 @@ export function useWatched(subscribe: RunSlides["subscribe"], read: () => string
 }
 
 const planLimit = 6
+const viewfinderCorners = ["top-left", "top-right", "bottom-left", "bottom-right"] as const
 const rowThumbWidth = 42
 const rowEnterDelays = [0, 40, 90, 120, 170, 200]
 const runCard = "min-w-0 rounded-[var(--shape-card)] border border-line bg-background px-3 py-2.5 text-xs"
@@ -112,10 +108,14 @@ function PlanRow({
             </div>
           </Button>
         )}
+        {live && state === "checking" && !looked ? (
+          <span aria-hidden="true" className="aira-viewfinder" data-aira-viewfinder>
+            {viewfinderCorners.map((corner) => (
+              <span key={corner} className="aira-corner" data-aira-corner={corner} />
+            ))}
+          </span>
+        ) : null}
       </span>
-      {live && state === "checking" && !looked ? (
-        <span aria-hidden="true" className="aira-lens" data-aira-lens />
-      ) : null}
       <span
         className={cn(
           "truncate text-[length:var(--type-dense)] text-muted-foreground",
