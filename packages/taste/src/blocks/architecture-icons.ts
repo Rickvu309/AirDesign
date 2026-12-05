@@ -69,13 +69,13 @@ const jobs: readonly (readonly [string, readonly string[]])[] = [
 export const architectureIcons = [
   "Icons for the parts. Find others with `icons({ query, pack? })` and put its exact `name` in `icon`.",
   ...jobs.map(([job, names]) => `- ${job}: ${names.map((name) => `\`${name}\``).join(", ")}.`),
-  'Pack icons paint in their vendor colours. `stroke` paints one in a single colour, and `stroke: "none"` returns its own colours. Black marks such as `tech/kafka`, `tech/github` and `tech/websocket` need a light `stroke` on a dark style.',
+  'Pack icons paint in their vendor colours. On a manually placed icon layer, `stroke` paints it in a single colour and `stroke: "none"` restores its vendor colours. Give black marks such as `tech/kafka`, `tech/github` and `tech/websocket` a light icon stroke on a dark style.',
 ].join("\n")
 
 export const architectureZones = [
   "For a cloud or cluster, list `zones`, each with a `name`, a zone `icon` and the zone it sits `within`, left empty on the outermost. A layer named after a zone sits inside it, such as AWS Cloud, then VPC, then Public subnet. With zones, up to 4 layers run left to right and each link shows only `over`, so name the protocol, such as HTTPS, gRPC or SQL, and leave `says` out.",
   "- Zone icons: `aws/cloud`, `aws/vpc-group`, `aws/public-subnet`, `aws/private-subnet`; `k8s/control-plane` for a cluster, `k8s/namespace`.",
   "- Give each part one `icon`: its service's own, in its vendor colours.",
-  '- On `technical`, show one path in `accent1`, or `accent5` for a failure, and give every other icon `stroke: "text2"`.',
-  '- To compose your own, place zones with `copy({ from: "kit/cloud-zone" })` and cards with `copy({ from: "kit/service-card" })`. Keep each connector\'s ends inside the zones it crosses, never run one behind a card it does not join, and centre the drawing in the body.',
+  '- Set `path` to highlight the cards along a route in the current style. In a hand-built diagram, use `stroke: "text2"` on an icon layer to mute it. In `technical`, use `stroke: "accent5"` on a connector layer to mark an incident path.',
+  '- To compose a custom diagram, place a zone with `const [zone] = copy({ from: "kit/cloud-zone", parent: slide })`. Get its `Contents` frame with `const [, contents] = get({ target: zone }).children`. Place a card with `copy({ from: "kit/service-card", parent: contents })`. Read `kit` for the placement recipe. Keep connector ends inside the zones they cross, route around unrelated cards and centre the drawing in the body.',
 ].join("\n")

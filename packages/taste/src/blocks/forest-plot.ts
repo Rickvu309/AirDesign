@@ -145,7 +145,7 @@ const studiesProperty = list(
     ["Spruce · 2025", [0.83, 0.56, 1.23, 10.351]],
   ],
   rules.most,
-  `up to ten rows, each ${study.type}. ${advice}`,
+  `${String(rules.minimumRows)} or more study rows, each ${study.type}. Allow up to ${String(rules.most)} displayed rows including a pooled result. Count names over ${String(rules.oneLineChars)} characters as two rows and use at most four such names. Include at least one estimable study. Give positive ratios and weights and distinct positive bounds that contain the estimate. Set pooled to null for studies alone. ${advice}`,
 )
 const samplePooled: Interval = [
   number(0.842132009, "the sample pooled estimate").default,

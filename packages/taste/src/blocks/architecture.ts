@@ -244,7 +244,13 @@ export const architecture = defineBlock({
   name: "architecture",
   need: "explain",
   purpose: "Show a system's running parts in layers and the calls between them.",
-  guidance: `Give each part a type, a technology and its job. Without zones, label each link with what it does in two words or more (\`says\`) and how it travels (\`over\`). A link joins neighbouring layers in the direction of the call; draw a reply as its own link. Path lists in order the parts the title follows.\n\n${architectureZones}\n\n${architectureIcons}`,
+  guidance: [
+    "Use `system-context` to show the system boundary and its external actors. Use `sequence-diagram` to show messages in order, with separate calls and replies.",
+    `List two to ${String(rules.layers)} layers in request order, or up to ${String(rules.zoned)} with zones. Give each layer up to ${String(rules.across)} cards and the whole diagram up to ${String(rules.elements)}. Give each part a short name, a type, a technology and its job. Keep neighbouring layers together inside each zone. Split the system at a boundary if links or captions crowd the slide.`,
+    'Join each pair of parts in neighbouring layers with one link from caller to receiver. Give the protocol in `over`. Without zones, say what the link does in two words or more in `says` and include any reply in that label, such as "Charges cards, gets receipts". Supply both `elements` and `links` for a new system. Set `path: []` or list the parts of one linked route in order.',
+    architectureZones,
+    architectureIcons,
+  ].join("\n\n"),
   layout: "graph",
   minimum: { w: "{sizing.architecture.minimum.w}" },
   props: {
