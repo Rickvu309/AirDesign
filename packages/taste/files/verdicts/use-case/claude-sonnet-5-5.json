@@ -1,0 +1,344 @@
+{
+  "block": "use-case",
+  "definition": "sha256:9b6f3334aa9768bedadfa955543f6cd05fd4622f8c390b67c74287292edd3e43",
+  "checklist": "sha256:6a2b4a6adcb6fe4d573d1f1666751c2e87612b95f996699c718ddc69bf0ffeaf",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-05",
+  "images": {
+    "clinical": "sha256:c034fae51fcba057c72e97cabeef71f4ce4ae3f9f0743b330bb5094b04c7db43",
+    "consulting": "sha256:7d7f295d6cd10b0f35009e64d161cdc651945dabf82e6f88efd3c8ce74402709",
+    "editorial": "sha256:0cdb79bd52c0106054c1813e0ef1441768be3f6da209534aab965203a1fb01e1",
+    "midnight": "sha256:74f200d52b0e51e8824f21b4c01d6d539ee4b6042d871d2da1b3bd5d33800493",
+    "neutral": "sha256:44261178982e761ac88e3842c8033be6bce778a770e2318d074bd3df777f352a",
+    "technical": "sha256:98f836c5feae135b7a05e8be29b2dfda3fe30fe14f3de0596d46c6f9670a7a79"
+  },
+  "answers": {
+    "clinical": {
+      "use-case-subject": {
+        "answer": "yes",
+        "evidence": "Six ellipses sit inside one slate-outlined rectangle titled Returns portal at its top left; Shopper and Carrier stand left of the border and Support agent stands right of it."
+      },
+      "use-case-actor-goals": {
+        "answer": "yes",
+        "evidence": "Shopper links to Start a return, Carrier to Ship a return, Support agent to Refund a return: role names tied to outcomes each role can achieve with the portal."
+      },
+      "use-case-include": {
+        "answer": "yes",
+        "evidence": "Dashed «include» arrow runs from Start a return on the left to Check eligibility, with the open arrowhead touching Check eligibility."
+      },
+      "use-case-extend": {
+        "answer": "yes",
+        "evidence": "Dashed «extend» arrowheads land on Ship a return (from Book a pickup) and on Refund a return (from Text a receipt); both bases stand alone without the extras."
+      },
+      "use-case-both-relations": {
+        "answer": "yes",
+        "evidence": "Check eligibility is the included behaviour in the top row; Book a pickup and Text a receipt are the extensions in rows two and three."
+      },
+      "use-case-level": {
+        "answer": "yes",
+        "evidence": "Only goal ellipses and include/extend links in a three-row grid; no numbered steps, lifelines or message order."
+      },
+      "use-case-notation-key": {
+        "answer": "yes",
+        "evidence": "Key under the diagram names subject rectangle, actor figure, goal ellipse, solid association, open dashed arrow, «include» required and «extend» optional; no colour coding is used."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each label sits inside its ellipse or beneath its stick figure, and the portal name sits in the rectangle's top-left corner."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Labels such as Start a return and Book a pickup match the title's words about returns, pickup and text receipts."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the exhibit is a use-case diagram of ellipses, stick figures and dashed arrows."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "All labels are whole words (Check eligibility, Support agent); no abbreviation appears anywhere."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark slate label text on the white slide, and the slate-grey key text, both clear 4.5:1."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black title Returns check eligibility, with pickup and text receipts optional on white is far above 4.5:1."
+      }
+    },
+    "consulting": {
+      "use-case-subject": {
+        "answer": "yes",
+        "evidence": "One thin grey rectangle labelled Returns portal at top left encloses all six ellipses; Shopper and Carrier are outside on the left, Support agent outside on the right."
+      },
+      "use-case-actor-goals": {
+        "answer": "yes",
+        "evidence": "Shopper to Start a return, Carrier to Ship a return, Support agent to Refund a return, all with solid grey association lines; goals are outcomes of the portal."
+      },
+      "use-case-include": {
+        "answer": "yes",
+        "evidence": "Top-row dashed «include» connector has its open arrowhead at Check eligibility, running from the base Start a return."
+      },
+      "use-case-extend": {
+        "answer": "yes",
+        "evidence": "Book a pickup points left into Ship a return, and Text a receipt points right into Refund a return; the base ellipses keep their own actors."
+      },
+      "use-case-both-relations": {
+        "answer": "yes",
+        "evidence": "Included behaviour is Check eligibility; extensions are Book a pickup and Text a receipt, each with a labelled dashed arrow."
+      },
+      "use-case-level": {
+        "answer": "yes",
+        "evidence": "Static grid of goals joined by labelled dashed links; nothing is numbered or sequenced."
+      },
+      "use-case-notation-key": {
+        "answer": "yes",
+        "evidence": "Grey two-line key defines rectangle, actor, ellipse, solid association, open dashed arrow, «include» required, «extend» optional; the single grey ink needs no colour legend."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Actor names are centred under their figures and ellipse text is centred inside each oval, so each name clearly belongs to one thing."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Ellipse wording like Ship a return and Refund a return reuses the title's plain return/pickup/receipt vocabulary."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bar chart here; the slide shows grey-outlined ellipses and stick figures with dashed relations."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations at all; every label is plain words such as Support agent."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Navy-black ellipse text on white, and mid-grey key text about 5.7:1 on white, both pass AA."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy bold headline on a white background has very high contrast."
+      }
+    },
+    "editorial": {
+      "use-case-subject": {
+        "answer": "yes",
+        "evidence": "A brown-outlined rectangle on the cream page is titled Returns portal at top left and contains all ellipses; Shopper, Carrier and Support agent are drawn outside it."
+      },
+      "use-case-actor-goals": {
+        "answer": "yes",
+        "evidence": "Shopper to Start a return, Carrier to Ship a return, Support agent to Refund a return; role nouns joined to outcome-style goals by solid brown lines."
+      },
+      "use-case-include": {
+        "answer": "yes",
+        "evidence": "The «include» dashed line leaves Start a return and ends in an open arrowhead at Check eligibility."
+      },
+      "use-case-extend": {
+        "answer": "yes",
+        "evidence": "Arrowheads on the «extend» lines land on Ship a return and on Refund a return, starting from Book a pickup and Text a receipt; the bases are complete goals alone."
+      },
+      "use-case-both-relations": {
+        "answer": "yes",
+        "evidence": "Check eligibility shows the include; Book a pickup and Text a receipt show the two extends."
+      },
+      "use-case-level": {
+        "answer": "yes",
+        "evidence": "Only actors, goal ellipses and include/extend links; no ordering of steps or messages."
+      },
+      "use-case-notation-key": {
+        "answer": "yes",
+        "evidence": "Warm-brown key lists subject rectangle, actor figure, goal ellipse, solid association, open dashed arrow, «include» required and «extend» optional; the one brown ink carries no extra meaning."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Names are centred inside their ellipses and under their stick figures, with the portal title at the rectangle corner."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Labels use the title's own plain words: return, pickup, receipt, eligibility."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars; this is a use-case diagram of ellipses on a cream background."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Every label is spelled out (Check eligibility, Text a receipt); no invented abbreviation."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark brown-black ellipse text on off-white cream, and brown-grey key text darker than 4.5:1 on cream."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black bold headline on warm cream paper is well above AA."
+      }
+    },
+    "midnight": {
+      "use-case-subject": {
+        "answer": "yes",
+        "evidence": "On the dark navy slide a pale-outlined rectangle named Returns portal at top left holds the ellipses; Shopper and Carrier are left outside, Support agent is right outside."
+      },
+      "use-case-actor-goals": {
+        "answer": "yes",
+        "evidence": "Light lines join Shopper to Start a return, Carrier to Ship a return and Support agent to Refund a return, matching role to outcome."
+      },
+      "use-case-include": {
+        "answer": "yes",
+        "evidence": "Pale dashed «include» arrow runs from Start a return to Check eligibility, arrowhead at the latter."
+      },
+      "use-case-extend": {
+        "answer": "yes",
+        "evidence": "Dashed «extend» arrows end at Ship a return (from Book a pickup) and at Refund a return (from Text a receipt); bases remain meaningful alone."
+      },
+      "use-case-both-relations": {
+        "answer": "yes",
+        "evidence": "Check eligibility is the include target; Book a pickup and Text a receipt are the two extending behaviours."
+      },
+      "use-case-level": {
+        "answer": "yes",
+        "evidence": "Goal-level grid of ellipses and links only, with no step numbers, arrows of time or message order."
+      },
+      "use-case-notation-key": {
+        "answer": "yes",
+        "evidence": "Pale blue-grey key explains subject rectangle, actor figure, goal ellipse, solid association, open dashed arrow, «include» required, «extend» optional; no colour meaning used."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "White text sits within each ellipse and beneath each stick figure, so each label plainly belongs to its shape."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain verbs like Start a return and Ship a return echo the title's returns wording."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars: dark slide shows pale ellipses, stick figures and dashed relations."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations; every name is written out, e.g. Support agent and Check eligibility."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White ellipse text on deep navy is very high contrast, and the pale blue-grey key text clears 4.5:1 on navy."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White bold headline against the near-black navy background passes comfortably."
+      }
+    },
+    "neutral": {
+      "use-case-subject": {
+        "answer": "yes",
+        "evidence": "A grey-outlined rectangle titled Returns portal at top left contains all six ellipses; the Shopper and Carrier figures sit outside on the left, Support agent outside on the right."
+      },
+      "use-case-actor-goals": {
+        "answer": "yes",
+        "evidence": "Shopper is tied to Start a return, Carrier to Ship a return, Support agent to Refund a return by solid grey lines; each role gets a goal it achieves."
+      },
+      "use-case-include": {
+        "answer": "yes",
+        "evidence": "Dashed «include» from Start a return points with an open head at Check eligibility."
+      },
+      "use-case-extend": {
+        "answer": "yes",
+        "evidence": "«extend» heads touch Ship a return and Refund a return, with tails at Book a pickup and Text a receipt; base goals still make sense alone."
+      },
+      "use-case-both-relations": {
+        "answer": "yes",
+        "evidence": "Include shown by Check eligibility, extensions shown by Book a pickup and Text a receipt."
+      },
+      "use-case-level": {
+        "answer": "yes",
+        "evidence": "Only actor-goal links and include/extend relations; no ordered messages or numbered flow."
+      },
+      "use-case-notation-key": {
+        "answer": "yes",
+        "evidence": "Grey key lists subject rectangle, actor figure, goal ellipse, solid association, open dashed arrow, «include» required, «extend» optional; neutral grey ink needs no colour legend."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each name is centred in its ellipse or beneath its figure, and the connector labels sit on their dashed lines."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Wording such as Book a pickup and Text a receipt reuses the title's plain terms for pickup and text receipts."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars; the grey monochrome slide is a use-case diagram with ellipses and stick figures."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Labels are fully spelled out; nothing like an abbreviation is present."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black label text on white, and dark grey key text about 6:1 on white."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Black bold headline on a white slide is far above the 3:1 large-text and 4.5:1 thresholds."
+      }
+    },
+    "technical": {
+      "use-case-subject": {
+        "answer": "yes",
+        "evidence": "Slate-blue rectangle on a pale blue-white page is named Returns portal top left, enclosing every ellipse; Shopper and Carrier stand left outside, Support agent right outside."
+      },
+      "use-case-actor-goals": {
+        "answer": "yes",
+        "evidence": "Shopper connects to Start a return, Carrier to Ship a return, Support agent to Refund a return; roles map to portal outcomes."
+      },
+      "use-case-include": {
+        "answer": "yes",
+        "evidence": "The «include» dashed arrow starts at Start a return and its open arrowhead lands on Check eligibility."
+      },
+      "use-case-extend": {
+        "answer": "yes",
+        "evidence": "Arrowheads of both «extend» links land on the base ellipses Ship a return and Refund a return, drawn from Book a pickup and Text a receipt."
+      },
+      "use-case-both-relations": {
+        "answer": "yes",
+        "evidence": "Check eligibility is the included behaviour, while Book a pickup and Text a receipt are visibly the extensions."
+      },
+      "use-case-level": {
+        "answer": "yes",
+        "evidence": "Three rows of goal ellipses with dashed relation labels only; no sequence order or timing shown."
+      },
+      "use-case-notation-key": {
+        "answer": "yes",
+        "evidence": "Slate key text names subject rectangle, actor figure, goal ellipse, solid association, open dashed arrow, «include» required and «extend» optional; single slate ink, no colour meaning."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Ellipse text is centred in its oval, actor names are centred under figures, and the relation words sit on their dashed lines."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain phrases like Check eligibility and Refund a return follow the headline's vocabulary."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars appear: the page shows slate ellipses, stick figures and dashed arrows on a pale blue-white ground."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations; all names are complete words like Support agent."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy-slate ellipse text on near-white, and slate-grey key text above 4.5:1."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Deep navy bold headline on the near-white background is strongly contrasted."
+      }
+    }
+  }
+}

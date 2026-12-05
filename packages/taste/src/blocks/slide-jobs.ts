@@ -196,6 +196,7 @@ export const jobBlocks = {
     "stage-gate",
     "swimlane-flow",
     "system-context",
+    "use-case",
     "value-chain",
     "worked-example",
   ],
