@@ -85,3 +85,58 @@ it("serves a variable family's named face pinned to its weight, or to the neares
     ],
   })
 })
+
+it("reads each font file from storage once while it stays in memory, even when callers ask at the same time", async () => {
+  const stored = new LocalOriginalStore()
+  let reads = 0
+  const store = {
+    read: (key: string) => {
+      reads += 1
+      return stored.read(key)
+    },
+    write: stored.write.bind(stored),
+  }
+  const network: typeof fetch = async (input) => {
+    if (String(input).endsWith("METADATA.pb"))
+      return new Response(
+        `name: "Montserrat"\nlicense: "OFL"\nfonts {\n style: "normal"\n weight: 400\n filename: "Montserrat-Regular.ttf"\n}`,
+      )
+    return new Response(new Uint8Array([0, 1, 0, 0, 3]))
+  }
+  await new FontSource(store, network).family("Montserrat")
+  const source = new FontSource(store, network)
+  await source.family("Montserrat")
+  const before = reads
+  const files = await Promise.all([1, 2, 3, 4].map(() => source.file("Montserrat", "Montserrat-Regular.ttf")))
+  expect(files.map((file) => [...(file ?? [])])).toEqual(Array(4).fill([0, 1, 0, 0, 3]))
+  await source.file("Montserrat", "Montserrat-Regular.ttf")
+  expect(reads - before).toBe(0)
+})
+
+it("lets go of the least recently used files past its memory budget", async () => {
+  const stored = new LocalOriginalStore()
+  let reads = 0
+  const store = {
+    read: (key: string) => {
+      reads += 1
+      return stored.read(key)
+    },
+    write: stored.write.bind(stored),
+  }
+  const network: typeof fetch = async (input) => {
+    if (String(input).endsWith("METADATA.pb"))
+      return new Response(
+        `name: "Lato"\nlicense: "OFL"\nfonts {\n style: "normal"\n weight: 400\n filename: "Lato-Regular.ttf"\n}\nfonts {\n style: "italic"\n weight: 400\n filename: "Lato-Italic.ttf"\n}`,
+      )
+    return new Response(new Uint8Array(600))
+  }
+  const source = new FontSource(store, network, 1000)
+  await source.family("Lato")
+  await source.file("Lato", "Lato-Regular.ttf")
+  await source.file("Lato", "Lato-Italic.ttf")
+  const before = reads
+  await source.file("Lato", "Lato-Italic.ttf")
+  expect(reads - before).toBe(0)
+  await source.file("Lato", "Lato-Regular.ttf")
+  expect(reads - before).toBe(1)
+})
