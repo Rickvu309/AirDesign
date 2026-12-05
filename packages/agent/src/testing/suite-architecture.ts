@@ -9,7 +9,6 @@ import { type Attempt, type Reason, run } from "./score.js"
 import { stateMachineScenario } from "./state-machine-scenario.js"
 import { containerView } from "./suite-container-view.js"
 import { dataFlow } from "./suite-data-flow.js"
-import { hybridConnectivityScenario } from "./suite-hybrid-connectivity.js"
 import type { SuiteRow } from "./suite.js"
 import { useCase } from "./use-case-scenario.js"
 
@@ -437,7 +436,6 @@ export const architectureScenarios: readonly Scenario[] = [
   requestPathScenario,
   stateMachineScenario,
   containerView,
-  hybridConnectivityScenario,
 ]
 
 const classDiagram: Scenario = {

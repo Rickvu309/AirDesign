@@ -1,7 +1,0 @@
-{
-  "id": "G4-NET-AZ-EXPRESSROUTE",
-  "title": "Azure Architecture Center, Use Site-to-Site VPN as Failover for Azure ExpressRoute",
-  "url": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/hybrid-networking/expressroute-vpn-failover",
-  "tier": 1,
-  "read": "full"
-}

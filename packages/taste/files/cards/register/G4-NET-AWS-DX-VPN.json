@@ -1,7 +1,0 @@
-{
-  "id": "G4-NET-AWS-DX-VPN",
-  "title": "AWS Reference Architecture Diagrams, AWS Direct Connect as primary and AWS Site-to-Site VPN as backup",
-  "url": "https://docs.aws.amazon.com/reference-architecture-diagrams/latest/hybrid-connectivity-transit-gateway/hybrid-dx-primary-vpn-backup.html",
-  "tier": 1,
-  "read": "full"
-}
