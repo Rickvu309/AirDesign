@@ -33,8 +33,9 @@ export async function openDoomView(
     revision: () => fold.rev,
     leave: async () => "gone",
     async resync() {
+      const asked = fold
       const answer = await remote.open({ deck, onces: [] })
-      if (answer.ok) adopt(answer.fold)
+      if (answer.ok && (fold === asked || answer.fold.rev >= fold.rev)) adopt(answer.fold)
       return answer.ok
     },
     apply(edits) {
