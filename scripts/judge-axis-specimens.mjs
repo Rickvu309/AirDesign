@@ -3,6 +3,7 @@ const spans = [
   { width: 368, height: 76 },
   { width: 440, height: 88 },
 ]
+const longRail = [400, 444, 468]
 const cases = [
   { title: "Delivery readiness", labels: ["Ready", "In review", "Pending"], direction: "up" },
   { title: "Funding decision", labels: ["Defer", "Approve", "Expand"], emphasis: "emphasised" },
@@ -32,9 +33,11 @@ export function axisSpecimens(kit) {
     spans.map(({ width, height }, column) => {
       const vertical = direction === "up"
       const props = { direction, emphasis }
-      const labelWidth = Math.max(168, width * 0.48)
+      const axisWidth = hard === "Long text" ? longRail[column] : width
+      const labelWidth = hard === "Long text" ? 176 : Math.max(168, width * 0.48)
       const inset = hard === "Long text" ? 32 : 40
-      const rail = vertical ? place(0, titleHeight, head, height) : place(0, titleHeight, width, head)
+      const besideTick = 32
+      const rail = vertical ? place(0, titleHeight, head, height) : place(0, titleHeight, axisWidth, head)
       return {
         hard,
         column,
@@ -43,18 +46,22 @@ export function axisSpecimens(kit) {
         node: {
           type: "frame",
           name: title,
-          props: { box: box(0, 0, width, vertical ? titleHeight + height + 4 : 122), sizing: rail.sizing },
+          props: {
+            box: box(0, 0, vertical ? width : axisWidth, vertical ? titleHeight + height + 4 : 122),
+            sizing: rail.sizing,
+          },
           children: [
             kit.part(
               "label",
               { name: "Scale title", text: title, size: "caption", weight: "bold" },
-              place(0, 0, width, 0, "hug"),
+              place(0, 0, vertical ? width : axisWidth, 0, "hug"),
             ),
             kit.part("axis", { direction }, rail),
             ...labels.flatMap((text, index) => {
-              const x = [inset, width / 2, width - inset][index]
+              const x = [inset, axisWidth / 2, axisWidth - inset][index]
               const y = titleHeight + head + (index * (height - head)) / 2 - weight
               const ink = emphasis === "emphasised" && index !== 1 ? "muted" : emphasis
+              const labelX = head / 2 + tickLength + besideTick
               return [
                 kit.part(
                   "reference-line",
@@ -73,7 +80,7 @@ export function axisSpecimens(kit) {
                     align: vertical ? "left" : "center",
                   },
                   vertical
-                    ? place(head / 2 + tickLength + 8, y - 14, width - head - 16, 0, "hug")
+                    ? place(labelX, y - 14, width - labelX - 8, 0, "hug")
                     : place(
                         x - (index === 1 ? labelWidth / 2 : 40),
                         titleHeight + head + 6,

@@ -3,7 +3,7 @@ const flat = { t: 0, r: 0, b: 0, l: 0 }
 
 export function codeMarkSpecimens(kit) {
   const make = (props, hard) => ({ props, hard, node: kit.part("code-mark", props) })
-  const inline = { before: "In ", code: "queue.js", after: ", sort ready jobs by priority." }
+  const inline = { before: "Sort jobs in ", code: "queue.js", after: "." }
   return [
     ...emphases.map((emphasis) => make({ ...inline, emphasis })),
     make({ before: "Replace ", code: "FILESYSTEM_TYPE", after: " with a type such as squashfs." }, "Long text"),
@@ -40,8 +40,8 @@ export function codeSnippetSpecimens(kit) {
       noteLine: 1,
       note: "Delivery time in business days.",
     },
-    { hard: "Empty text", code: "jobs = ready();\n\nreturn sort(jobs);", empty: true },
-    { hard: "Number text", code: "1248.75", highlight: 1 },
+    { hard: "Empty text", code: "jobs = ready();\n", empty: true },
+    { hard: "Number text", code: "1248.75" },
   ]
   return rows.flatMap(({ hard, empty, ...props }) =>
     ["compact", "regular", "regular"].map((density, column) => {
