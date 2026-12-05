@@ -1,440 +1,1063 @@
 {
   "block": "data-partitioning",
-  "definition": "sha256:c2efc5c7707dda6cc2f07b3ff7ba1aa1c3cd1445a075c2a0c223c740f3b49c73",
+  "definition": "sha256:8f6855135af29c54d706d936d101ac2e54ddf4d608a8bfa922e41d1e3df8dd71",
   "checklist": "sha256:adcd7d38eecad607ef8dca7e853ebf64322279491a610009ff76e4b34c6fbb3a",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
   "date": "2026-12-05",
-  "images": {
-    "clinical": "sha256:7089c26decb135035c2f25ff5c14e498a487e930890d6965b6265d1b88b2f801",
-    "consulting": "sha256:391b8ae6b46f8602b198256bcbccab997b4fddb43b92688e7787d2cbceaa5e96",
-    "editorial": "sha256:9d88f452e061c500851607bd87dc4f01cff34888bc9f508e04a800028a640e56",
-    "midnight": "sha256:fe8258a3a96d6d4f33beee845a8a326087cea2a59bdd5a65a871f4e1d419ef40",
-    "neutral": "sha256:786e4595a60b424263b9103131b6b7f61f937e8ae473dcd1591170b59a76c399",
-    "technical": "sha256:2e58e395b83f69fd80fc9e191c5dde172c8cb4156e58783c371a861d6e01f198"
-  },
-  "answers": {
-    "clinical": {
-      "data-partitioning-key-axis": {
-        "answer": "yes",
-        "evidence": "Subtitle line names 'Partition key customerId' and 'Strategy Hash'; a light grey-blue strip holds four ordered buckets 000-019 to 060-079 with axis ends 000 and 079 under it."
-      },
-      "data-partitioning-assignment": {
-        "answer": "yes",
-        "evidence": "Blue elbow arrows run from Bucket 000-019 to Shard 1, from 020-039 and 040-059 both to Shard 2, and from 060-079 to Shard 3; replica letters A-C name the hosts, separate from the Shard titles."
-      },
-      "data-partitioning-replica-roles": {
-        "answer": "yes",
-        "evidence": "Each dashed Shard box lists its copies, e.g. Shard 1 shows Leader A, Follower B, Follower C, with roles in bold and the host letter after a dot."
-      },
-      "data-partitioning-hotspot": {
-        "answer": "yes",
-        "evidence": "The Bucket 020-039 cell is outlined in a thick blue border and carries '34% of writes' inside it, so the mark sits on the bucket itself."
-      },
-      "data-partitioning-mapping-key": {
-        "answer": "yes",
-        "evidence": "Bottom key shows a blue arrow for 'Key-to-shard assignment', a dashed box for 'Shard and its replicas', and a blue-outlined grey swatch for 'Hot spot'; each matches the drawing."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Labels such as 'Bucket 040-059' sit inside their own strip cells and 'Shard 3' heads its own dashed box with the Cosmos icon, so each names the thing it sits on."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The title says 'hash bucket', the strip says 'Bucket', the subtitle says 'Strategy Hash' and the key says 'Hot spot' and 'Shard and its replicas'; the same words recur."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No category labels beside horizontal bars: the four buckets are adjacent cells of one strip with centred labels inside, not separate bars."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only 'DB' in 'Cosmos DB orders' and the host letters A-C, which the subtitle explains as 'zones A-C'; no invented short forms."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black bold bucket labels on the pale grey-blue strip, dark text on white, and mid-grey subtitle and '000'/'079' on white all read clearly."
-      },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "Shard 1, Shard 2 and Shard 3 each show a visible title beside a Cosmos icon, and every bucket cell has a name."
-      },
-      "node-contrast": {
-        "answer": "yes",
-        "evidence": "Black Leader/Follower lines on white inside the dashed boxes and grey Shard titles remain readable, well above 4.5:1."
-      },
-      "legend-only-if-needed": {
-        "answer": "yes",
-        "evidence": "The key explains line and box styles (arrow, dashed box, hot spot), not series; shards and buckets are all named directly, so it is a compact style key rather than a redundant series key."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stack: the strip is four side-by-side key ranges and the key lists arrow, dashed box and hot spot styles."
-      },
-      "legend-unboxed": {
-        "answer": "yes",
-        "evidence": "The key is a single row of three entries on the plain white page with no enclosing frame or panel."
-      },
-      "legend-second-cue": {
-        "answer": "yes",
-        "evidence": "Entries differ by shape: a line with arrowhead, a dashed rectangle and a solid thick-outlined rectangle, each next to text, so colour is not the only cue."
-      },
-      "legend-contrast": {
-        "answer": "yes",
-        "evidence": "Key text is dark grey-black on white, clearly above 4.5:1."
-      }
-    },
-    "consulting": {
-      "data-partitioning-key-axis": {
-        "answer": "yes",
-        "evidence": "The serif title is followed by 'Partition key customerId' and 'Strategy Hash'; a grey strip of buckets 000-019, 020-039, 040-059, 060-079 runs left to right with 000 and 079 at its ends."
-      },
-      "data-partitioning-assignment": {
-        "answer": "yes",
-        "evidence": "Bright blue elbow arrows connect each bucket to a shard: 000-019 to Shard 1, both 020-039 and 040-059 to Shard 2, 060-079 to Shard 3; hosts A-C appear only as letters in the lists."
-      },
-      "data-partitioning-replica-roles": {
-        "answer": "yes",
-        "evidence": "Shard 2 lists Leader B, Follower A, Follower C, and the other two boxes do likewise, with bold role words."
-      },
-      "data-partitioning-hotspot": {
-        "answer": "yes",
-        "evidence": "The 020-039 cell has a blue outline and the text '34% of writes' inside it, marking the bucket directly."
-      },
-      "data-partitioning-mapping-key": {
-        "answer": "yes",
-        "evidence": "The key row has a blue arrow, a dashed box and a blue-outlined grey swatch labelled 'Key-to-shard assignment', 'Shard and its replicas' and 'Hot spot'."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Bucket names are centred in their own grey cells and grey 'Shard 1/2/3' titles open each dashed box, so each label clearly names its container."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Title 'hash bucket', cell labels 'Bucket', subtitle 'Strategy Hash' and key 'Hot spot' use matching plain words, with no synonyms for the same thing."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No labels beside horizontal bars; the buckets form one grey strip with labels centred in each cell."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only 'DB' in Cosmos DB and zone letters A-C introduced in the subtitle; nothing shortened to fit."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Black bucket text on light grey, black role text on white, and mid-grey Shard titles and subtitle on white all pass comfortably."
-      },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "Each of the three dashed boxes has a visible 'Shard N' title (no icon in this style), and each bucket carries a name."
-      },
-      "node-contrast": {
-        "answer": "yes",
-        "evidence": "Grey 'Shard 1' titles on white are darker than mid-grey and the black Leader/Follower lines are strong; all clear 4.5:1."
-      },
-      "legend-only-if-needed": {
-        "answer": "yes",
-        "evidence": "The key decodes line and outline styles only; every shard and bucket is labelled directly, so there is no series key to remove."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stacked chart: buckets sit side by side as key ranges and the key has three style entries."
-      },
-      "legend-unboxed": {
-        "answer": "yes",
-        "evidence": "Three entries sit in a plain row below the shards with no border or panel around them."
-      },
-      "legend-second-cue": {
-        "answer": "yes",
-        "evidence": "Arrow line, dashed outline and solid blue outline differ in form, and each has a text label beside it."
-      },
-      "legend-contrast": {
-        "answer": "yes",
-        "evidence": "Dark grey key text on white background, high contrast."
-      }
-    },
-    "editorial": {
-      "data-partitioning-key-axis": {
-        "answer": "yes",
-        "evidence": "Under the serif title the line reads 'Partition key customerId' and 'Strategy Hash'; a beige strip shows ordered buckets 000-019 through 060-079 with 000 and 079 as end ticks."
-      },
-      "data-partitioning-assignment": {
-        "answer": "yes",
-        "evidence": "Rust-red elbow arrows go from Bucket 000-019 to Shard 1, from 020-039 and 040-059 into Shard 2, and from 060-079 to Shard 3; host letters A-C are listed inside the boxes."
-      },
-      "data-partitioning-replica-roles": {
-        "answer": "yes",
-        "evidence": "Shard 3 reads Leader C, Follower A, Follower B and the others are similar, so copies and roles are plain."
-      },
-      "data-partitioning-hotspot": {
-        "answer": "yes",
-        "evidence": "Bucket 020-039 has a rust outline and '34% of writes' printed in the cell, so the hotspot is on that bucket."
-      },
-      "data-partitioning-mapping-key": {
-        "answer": "yes",
-        "evidence": "Key at the bottom shows a rust arrow, a dashed box and a rust-outlined tan swatch for assignment, shard with replicas, and hot spot."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Bucket names sit inside beige cells and 'Shard 1/2/3' headers sit at the top of dashed boxes, so each label points to a clear object."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The words hash bucket, Bucket, Hash, Shard and Hot spot are repeated consistently across title, strip and key."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars with category labels beside them; the beige strip has centred bucket labels in adjacent cells."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only 'DB' in 'Cosmos DB orders' and zone letters A-C stated in the subtitle appear; no coined abbreviations."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black labels on beige cells and cream page, brown-grey shard titles and subtitle remain legible against the cream background."
-      },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "Each shard box has a visible title in brown-grey, 'Shard 1' to 'Shard 3', without an icon."
-      },
-      "node-contrast": {
-        "answer": "yes",
-        "evidence": "Black Leader/Follower text on cream and brown-grey Shard titles meet 4.5:1 on the cream fill."
-      },
-      "legend-only-if-needed": {
-        "answer": "yes",
-        "evidence": "The key only explains arrow, dashed outline and hot spot styles; the shards and buckets are directly named, so it is not a redundant series key."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stacked bar here: the beige strip holds side-by-side ranges and the key shows style samples."
-      },
-      "legend-unboxed": {
-        "answer": "yes",
-        "evidence": "The key row floats on the cream page with no surrounding box."
-      },
-      "legend-second-cue": {
-        "answer": "yes",
-        "evidence": "Each sample differs in shape (arrow, dashed rectangle, solid outlined rectangle) and has words next to it."
-      },
-      "legend-contrast": {
-        "answer": "yes",
-        "evidence": "Dark key text on the cream page is far above 4.5:1."
-      }
-    },
-    "midnight": {
-      "data-partitioning-key-axis": {
-        "answer": "yes",
-        "evidence": "On the dark navy slide the white subtitle line says 'Partition key customerId' and 'Strategy Hash'; a slightly lighter navy strip shows buckets 000-019 to 060-079 with 000 and 079 under the ends."
-      },
-      "data-partitioning-assignment": {
-        "answer": "yes",
-        "evidence": "Cornflower-blue elbow arrows link 000-019 to Shard 1, 020-039 and 040-059 to Shard 2, and 060-079 to Shard 3; host letters A-C appear in the lists apart from shard titles."
-      },
-      "data-partitioning-replica-roles": {
-        "answer": "yes",
-        "evidence": "Shard 1 shows Leader A, Follower B, Follower C in white bold-role text on navy; Shards 2 and 3 show their own role orders."
-      },
-      "data-partitioning-hotspot": {
-        "answer": "yes",
-        "evidence": "The 020-039 cell carries a bright blue outline and '34% of writes' inside it on the strip."
-      },
-      "data-partitioning-mapping-key": {
-        "answer": "yes",
-        "evidence": "Key row has a blue arrow, a dashed box and a blue-outlined navy swatch, labelled for assignment, shard and replicas, and hot spot."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "White bucket labels sit in their strip cells and 'Shard 1/2/3' with the Cosmos icon head each dashed box, so targets are unambiguous."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The same plain words, hash bucket, Bucket, Strategy Hash, Shard and Hot spot, recur between title, cells and key."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars with labels beside them; the buckets are cells in one dark strip with centred labels."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only 'DB' as in Cosmos DB and the A-C zone letters from the subtitle; nothing invented."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "White and near-white text on dark navy is high contrast; the muted blue-grey subtitle and '000'/'079' are still light enough on navy."
-      },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "Each shard box has a visible 'Shard N' title in light grey next to its small Cosmos icon."
-      },
-      "node-contrast": {
-        "answer": "yes",
-        "evidence": "Light grey shard titles and white role lines on the navy background are well above 4.5:1."
-      },
-      "legend-only-if-needed": {
-        "answer": "yes",
-        "evidence": "The key covers line and outline styles only, not series, while shards and buckets carry their own names."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stack: the lighter navy strip is four adjacent key ranges and the key has style entries only."
-      },
-      "legend-unboxed": {
-        "answer": "yes",
-        "evidence": "The key entries sit directly on the dark background with no container."
-      },
-      "legend-second-cue": {
-        "answer": "yes",
-        "evidence": "Line-with-arrowhead, dashed outline and solid outline differ in form, each paired with text."
-      },
-      "legend-contrast": {
-        "answer": "yes",
-        "evidence": "Light key text on dark navy reads clearly, far above 4.5:1."
-      }
-    },
-    "neutral": {
-      "data-partitioning-key-axis": {
-        "answer": "yes",
-        "evidence": "Sans title then 'Partition key customerId' and 'Strategy Hash'; a pale grey strip of four ordered buckets from 000-019 to 060-079 with 000 and 079 labelled at the left and right ends."
-      },
-      "data-partitioning-assignment": {
-        "answer": "yes",
-        "evidence": "Mid-blue elbow arrows run from each bucket into a shard: 000-019 to Shard 1, 020-039 and 040-059 to Shard 2, 060-079 to Shard 3; hosts are letters A-C in role lines."
-      },
-      "data-partitioning-replica-roles": {
-        "answer": "yes",
-        "evidence": "Shard 2 box lists Leader B, Follower A, Follower C in bold role words, and the other boxes list their own."
-      },
-      "data-partitioning-hotspot": {
-        "answer": "yes",
-        "evidence": "Bucket 020-039 is outlined in blue and shows '34% of writes' within its cell."
-      },
-      "data-partitioning-mapping-key": {
-        "answer": "yes",
-        "evidence": "The key has a blue arrow, a dashed box and a blue-outlined light swatch matching the arrows, dashed shards and highlighted bucket."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each bucket label is centred in its cell and each Shard title with icon sits atop its dashed box."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Bucket, hash, Shard and Hot spot wording is the same in title, strip and key."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars with category labels; the grey strip has four centred cell labels."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only 'DB' (Cosmos DB) and zones A-C named in the subtitle; no coined short forms."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Black bucket and role text on pale grey and white, grey subtitle and axis ends on white all clear AA."
-      },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "The three dashed boxes carry visible titles 'Shard 1', 'Shard 2', 'Shard 3' with a Cosmos icon."
-      },
-      "node-contrast": {
-        "answer": "yes",
-        "evidence": "Dark role text on white and mid-grey shard titles are strongly readable."
-      },
-      "legend-only-if-needed": {
-        "answer": "yes",
-        "evidence": "The key decodes arrow, dashed outline and highlight styles; the shards and buckets are named directly, so no series key is needed."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stack: buckets are side-by-side cells and the key shows three style samples."
-      },
-      "legend-unboxed": {
-        "answer": "yes",
-        "evidence": "Key items run in a bare row on the white page with no frame."
-      },
-      "legend-second-cue": {
-        "answer": "yes",
-        "evidence": "Arrow, dashed rectangle and solid rectangle differ in shape and each has a text label."
-      },
-      "legend-contrast": {
-        "answer": "yes",
-        "evidence": "Dark grey key text on white, strong contrast."
-      }
-    },
-    "technical": {
-      "data-partitioning-key-axis": {
-        "answer": "yes",
-        "evidence": "Bold title with 'Partition key customerId' and 'Strategy Hash' below; a faint blue-grey strip shows buckets 000-019, 020-039, 040-059, 060-079 in order, with 000 and 079 at the ends."
-      },
-      "data-partitioning-assignment": {
-        "answer": "yes",
-        "evidence": "Navy elbow arrows connect Bucket 000-019 to Shard 1, 020-039 and 040-059 both to Shard 2, and 060-079 to Shard 3; letters A-C are the hosts listed inside each box."
-      },
-      "data-partitioning-replica-roles": {
-        "answer": "yes",
-        "evidence": "Shard 3 shows Leader C, Follower A, Follower B with bold roles; Shards 1 and 2 show their own role lists."
-      },
-      "data-partitioning-hotspot": {
-        "answer": "yes",
-        "evidence": "The 020-039 cell is outlined in dark blue and holds the text '34% of writes', so the load is marked on the bucket."
-      },
-      "data-partitioning-mapping-key": {
-        "answer": "yes",
-        "evidence": "Key shows a navy arrow, a dashed box and a navy-outlined pale swatch for assignment, shard and replicas, and hot spot."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Bucket names sit inside their strip cells and Shard titles with icons head the dashed boxes, so each label clearly belongs to its object."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Hash bucket, Bucket, Strategy Hash, Shard and Hot spot are used identically in title, strip and key."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No category labels beside horizontal bars; the pale strip has bucket labels centred inside four cells."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only 'DB' in Cosmos DB and zone letters A-C from the subtitle; no new abbreviations appear."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Black labels on the pale strip and white, plus dark grey subtitle and axis ends on near-white, pass AA."
-      },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "Shard 1, 2 and 3 are visibly titled in each dashed box next to the Cosmos icon."
-      },
-      "node-contrast": {
-        "answer": "yes",
-        "evidence": "Black role lines and grey-dark shard titles on near-white background exceed 4.5:1."
-      },
-      "legend-only-if-needed": {
-        "answer": "yes",
-        "evidence": "The key only explains style encodings (arrow, dashed box, hot spot); shards and buckets are labelled directly."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stacked chart: four adjacent bucket ranges with a three-sample style key beneath."
-      },
-      "legend-unboxed": {
-        "answer": "yes",
-        "evidence": "Key entries lie in one open row beneath the shards with no container box."
-      },
-      "legend-second-cue": {
-        "answer": "yes",
-        "evidence": "Arrow line, dashed rectangle and solid rectangle are distinct shapes with adjacent text labels."
-      },
-      "legend-contrast": {
-        "answer": "yes",
-        "evidence": "Dark key text on the near-white page, high contrast."
-      }
+  "images": {},
+  "answers": {},
+  "history": [
+    {
+      "definition": "sha256:c2efc5c7707dda6cc2f07b3ff7ba1aa1c3cd1445a075c2a0c223c740f3b49c73",
+      "checklist": "sha256:adcd7d38eecad607ef8dca7e853ebf64322279491a610009ff76e4b34c6fbb3a",
+      "images": {
+        "clinical": "sha256:7089c26decb135035c2f25ff5c14e498a487e930890d6965b6265d1b88b2f801",
+        "consulting": "sha256:391b8ae6b46f8602b198256bcbccab997b4fddb43b92688e7787d2cbceaa5e96",
+        "editorial": "sha256:9d88f452e061c500851607bd87dc4f01cff34888bc9f508e04a800028a640e56",
+        "midnight": "sha256:fe8258a3a96d6d4f33beee845a8a326087cea2a59bdd5a65a871f4e1d419ef40",
+        "neutral": "sha256:786e4595a60b424263b9103131b6b7f61f937e8ae473dcd1591170b59a76c399",
+        "technical": "sha256:2e58e395b83f69fd80fc9e191c5dde172c8cb4156e58783c371a861d6e01f198"
+      },
+      "date": "2026-12-05",
+      "answers": {
+        "clinical": {
+          "data-partitioning-key-axis": {
+            "answer": "yes",
+            "evidence": "Subtitle line names 'Partition key customerId' and 'Strategy Hash'; a light grey-blue strip holds four ordered buckets 000-019 to 060-079 with axis ends 000 and 079 under it."
+          },
+          "data-partitioning-assignment": {
+            "answer": "yes",
+            "evidence": "Blue elbow arrows run from Bucket 000-019 to Shard 1, from 020-039 and 040-059 both to Shard 2, and from 060-079 to Shard 3; replica letters A-C name the hosts, separate from the Shard titles."
+          },
+          "data-partitioning-replica-roles": {
+            "answer": "yes",
+            "evidence": "Each dashed Shard box lists its copies, e.g. Shard 1 shows Leader A, Follower B, Follower C, with roles in bold and the host letter after a dot."
+          },
+          "data-partitioning-hotspot": {
+            "answer": "yes",
+            "evidence": "The Bucket 020-039 cell is outlined in a thick blue border and carries '34% of writes' inside it, so the mark sits on the bucket itself."
+          },
+          "data-partitioning-mapping-key": {
+            "answer": "yes",
+            "evidence": "Bottom key shows a blue arrow for 'Key-to-shard assignment', a dashed box for 'Shard and its replicas', and a blue-outlined grey swatch for 'Hot spot'; each matches the drawing."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Labels such as 'Bucket 040-059' sit inside their own strip cells and 'Shard 3' heads its own dashed box with the Cosmos icon, so each names the thing it sits on."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The title says 'hash bucket', the strip says 'Bucket', the subtitle says 'Strategy Hash' and the key says 'Hot spot' and 'Shard and its replicas'; the same words recur."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category labels beside horizontal bars: the four buckets are adjacent cells of one strip with centred labels inside, not separate bars."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only 'DB' in 'Cosmos DB orders' and the host letters A-C, which the subtitle explains as 'zones A-C'; no invented short forms."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black bold bucket labels on the pale grey-blue strip, dark text on white, and mid-grey subtitle and '000'/'079' on white all read clearly."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Shard 1, Shard 2 and Shard 3 each show a visible title beside a Cosmos icon, and every bucket cell has a name."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Black Leader/Follower lines on white inside the dashed boxes and grey Shard titles remain readable, well above 4.5:1."
+          },
+          "legend-only-if-needed": {
+            "answer": "yes",
+            "evidence": "The key explains line and box styles (arrow, dashed box, hot spot), not series; shards and buckets are all named directly, so it is a compact style key rather than a redundant series key."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack: the strip is four side-by-side key ranges and the key lists arrow, dashed box and hot spot styles."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The key is a single row of three entries on the plain white page with no enclosing frame or panel."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Entries differ by shape: a line with arrowhead, a dashed rectangle and a solid thick-outlined rectangle, each next to text, so colour is not the only cue."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Key text is dark grey-black on white, clearly above 4.5:1."
+          }
+        },
+        "consulting": {
+          "data-partitioning-key-axis": {
+            "answer": "yes",
+            "evidence": "The serif title is followed by 'Partition key customerId' and 'Strategy Hash'; a grey strip of buckets 000-019, 020-039, 040-059, 060-079 runs left to right with 000 and 079 at its ends."
+          },
+          "data-partitioning-assignment": {
+            "answer": "yes",
+            "evidence": "Bright blue elbow arrows connect each bucket to a shard: 000-019 to Shard 1, both 020-039 and 040-059 to Shard 2, 060-079 to Shard 3; hosts A-C appear only as letters in the lists."
+          },
+          "data-partitioning-replica-roles": {
+            "answer": "yes",
+            "evidence": "Shard 2 lists Leader B, Follower A, Follower C, and the other two boxes do likewise, with bold role words."
+          },
+          "data-partitioning-hotspot": {
+            "answer": "yes",
+            "evidence": "The 020-039 cell has a blue outline and the text '34% of writes' inside it, marking the bucket directly."
+          },
+          "data-partitioning-mapping-key": {
+            "answer": "yes",
+            "evidence": "The key row has a blue arrow, a dashed box and a blue-outlined grey swatch labelled 'Key-to-shard assignment', 'Shard and its replicas' and 'Hot spot'."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Bucket names are centred in their own grey cells and grey 'Shard 1/2/3' titles open each dashed box, so each label clearly names its container."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Title 'hash bucket', cell labels 'Bucket', subtitle 'Strategy Hash' and key 'Hot spot' use matching plain words, with no synonyms for the same thing."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No labels beside horizontal bars; the buckets form one grey strip with labels centred in each cell."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only 'DB' in Cosmos DB and zone letters A-C introduced in the subtitle; nothing shortened to fit."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Black bucket text on light grey, black role text on white, and mid-grey Shard titles and subtitle on white all pass comfortably."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Each of the three dashed boxes has a visible 'Shard N' title (no icon in this style), and each bucket carries a name."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Grey 'Shard 1' titles on white are darker than mid-grey and the black Leader/Follower lines are strong; all clear 4.5:1."
+          },
+          "legend-only-if-needed": {
+            "answer": "yes",
+            "evidence": "The key decodes line and outline styles only; every shard and bucket is labelled directly, so there is no series key to remove."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stacked chart: buckets sit side by side as key ranges and the key has three style entries."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "Three entries sit in a plain row below the shards with no border or panel around them."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Arrow line, dashed outline and solid blue outline differ in form, and each has a text label beside it."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Dark grey key text on white background, high contrast."
+          }
+        },
+        "editorial": {
+          "data-partitioning-key-axis": {
+            "answer": "yes",
+            "evidence": "Under the serif title the line reads 'Partition key customerId' and 'Strategy Hash'; a beige strip shows ordered buckets 000-019 through 060-079 with 000 and 079 as end ticks."
+          },
+          "data-partitioning-assignment": {
+            "answer": "yes",
+            "evidence": "Rust-red elbow arrows go from Bucket 000-019 to Shard 1, from 020-039 and 040-059 into Shard 2, and from 060-079 to Shard 3; host letters A-C are listed inside the boxes."
+          },
+          "data-partitioning-replica-roles": {
+            "answer": "yes",
+            "evidence": "Shard 3 reads Leader C, Follower A, Follower B and the others are similar, so copies and roles are plain."
+          },
+          "data-partitioning-hotspot": {
+            "answer": "yes",
+            "evidence": "Bucket 020-039 has a rust outline and '34% of writes' printed in the cell, so the hotspot is on that bucket."
+          },
+          "data-partitioning-mapping-key": {
+            "answer": "yes",
+            "evidence": "Key at the bottom shows a rust arrow, a dashed box and a rust-outlined tan swatch for assignment, shard with replicas, and hot spot."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Bucket names sit inside beige cells and 'Shard 1/2/3' headers sit at the top of dashed boxes, so each label points to a clear object."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The words hash bucket, Bucket, Hash, Shard and Hot spot are repeated consistently across title, strip and key."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars with category labels beside them; the beige strip has centred bucket labels in adjacent cells."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only 'DB' in 'Cosmos DB orders' and zone letters A-C stated in the subtitle appear; no coined abbreviations."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black labels on beige cells and cream page, brown-grey shard titles and subtitle remain legible against the cream background."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Each shard box has a visible title in brown-grey, 'Shard 1' to 'Shard 3', without an icon."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Black Leader/Follower text on cream and brown-grey Shard titles meet 4.5:1 on the cream fill."
+          },
+          "legend-only-if-needed": {
+            "answer": "yes",
+            "evidence": "The key only explains arrow, dashed outline and hot spot styles; the shards and buckets are directly named, so it is not a redundant series key."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stacked bar here: the beige strip holds side-by-side ranges and the key shows style samples."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The key row floats on the cream page with no surrounding box."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Each sample differs in shape (arrow, dashed rectangle, solid outlined rectangle) and has words next to it."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Dark key text on the cream page is far above 4.5:1."
+          }
+        },
+        "midnight": {
+          "data-partitioning-key-axis": {
+            "answer": "yes",
+            "evidence": "On the dark navy slide the white subtitle line says 'Partition key customerId' and 'Strategy Hash'; a slightly lighter navy strip shows buckets 000-019 to 060-079 with 000 and 079 under the ends."
+          },
+          "data-partitioning-assignment": {
+            "answer": "yes",
+            "evidence": "Cornflower-blue elbow arrows link 000-019 to Shard 1, 020-039 and 040-059 to Shard 2, and 060-079 to Shard 3; host letters A-C appear in the lists apart from shard titles."
+          },
+          "data-partitioning-replica-roles": {
+            "answer": "yes",
+            "evidence": "Shard 1 shows Leader A, Follower B, Follower C in white bold-role text on navy; Shards 2 and 3 show their own role orders."
+          },
+          "data-partitioning-hotspot": {
+            "answer": "yes",
+            "evidence": "The 020-039 cell carries a bright blue outline and '34% of writes' inside it on the strip."
+          },
+          "data-partitioning-mapping-key": {
+            "answer": "yes",
+            "evidence": "Key row has a blue arrow, a dashed box and a blue-outlined navy swatch, labelled for assignment, shard and replicas, and hot spot."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "White bucket labels sit in their strip cells and 'Shard 1/2/3' with the Cosmos icon head each dashed box, so targets are unambiguous."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The same plain words, hash bucket, Bucket, Strategy Hash, Shard and Hot spot, recur between title, cells and key."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars with labels beside them; the buckets are cells in one dark strip with centred labels."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only 'DB' as in Cosmos DB and the A-C zone letters from the subtitle; nothing invented."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "White and near-white text on dark navy is high contrast; the muted blue-grey subtitle and '000'/'079' are still light enough on navy."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Each shard box has a visible 'Shard N' title in light grey next to its small Cosmos icon."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Light grey shard titles and white role lines on the navy background are well above 4.5:1."
+          },
+          "legend-only-if-needed": {
+            "answer": "yes",
+            "evidence": "The key covers line and outline styles only, not series, while shards and buckets carry their own names."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack: the lighter navy strip is four adjacent key ranges and the key has style entries only."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The key entries sit directly on the dark background with no container."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Line-with-arrowhead, dashed outline and solid outline differ in form, each paired with text."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Light key text on dark navy reads clearly, far above 4.5:1."
+          }
+        },
+        "neutral": {
+          "data-partitioning-key-axis": {
+            "answer": "yes",
+            "evidence": "Sans title then 'Partition key customerId' and 'Strategy Hash'; a pale grey strip of four ordered buckets from 000-019 to 060-079 with 000 and 079 labelled at the left and right ends."
+          },
+          "data-partitioning-assignment": {
+            "answer": "yes",
+            "evidence": "Mid-blue elbow arrows run from each bucket into a shard: 000-019 to Shard 1, 020-039 and 040-059 to Shard 2, 060-079 to Shard 3; hosts are letters A-C in role lines."
+          },
+          "data-partitioning-replica-roles": {
+            "answer": "yes",
+            "evidence": "Shard 2 box lists Leader B, Follower A, Follower C in bold role words, and the other boxes list their own."
+          },
+          "data-partitioning-hotspot": {
+            "answer": "yes",
+            "evidence": "Bucket 020-039 is outlined in blue and shows '34% of writes' within its cell."
+          },
+          "data-partitioning-mapping-key": {
+            "answer": "yes",
+            "evidence": "The key has a blue arrow, a dashed box and a blue-outlined light swatch matching the arrows, dashed shards and highlighted bucket."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each bucket label is centred in its cell and each Shard title with icon sits atop its dashed box."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Bucket, hash, Shard and Hot spot wording is the same in title, strip and key."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars with category labels; the grey strip has four centred cell labels."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only 'DB' (Cosmos DB) and zones A-C named in the subtitle; no coined short forms."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Black bucket and role text on pale grey and white, grey subtitle and axis ends on white all clear AA."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "The three dashed boxes carry visible titles 'Shard 1', 'Shard 2', 'Shard 3' with a Cosmos icon."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Dark role text on white and mid-grey shard titles are strongly readable."
+          },
+          "legend-only-if-needed": {
+            "answer": "yes",
+            "evidence": "The key decodes arrow, dashed outline and highlight styles; the shards and buckets are named directly, so no series key is needed."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack: buckets are side-by-side cells and the key shows three style samples."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "Key items run in a bare row on the white page with no frame."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Arrow, dashed rectangle and solid rectangle differ in shape and each has a text label."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Dark grey key text on white, strong contrast."
+          }
+        },
+        "technical": {
+          "data-partitioning-key-axis": {
+            "answer": "yes",
+            "evidence": "Bold title with 'Partition key customerId' and 'Strategy Hash' below; a faint blue-grey strip shows buckets 000-019, 020-039, 040-059, 060-079 in order, with 000 and 079 at the ends."
+          },
+          "data-partitioning-assignment": {
+            "answer": "yes",
+            "evidence": "Navy elbow arrows connect Bucket 000-019 to Shard 1, 020-039 and 040-059 both to Shard 2, and 060-079 to Shard 3; letters A-C are the hosts listed inside each box."
+          },
+          "data-partitioning-replica-roles": {
+            "answer": "yes",
+            "evidence": "Shard 3 shows Leader C, Follower A, Follower B with bold roles; Shards 1 and 2 show their own role lists."
+          },
+          "data-partitioning-hotspot": {
+            "answer": "yes",
+            "evidence": "The 020-039 cell is outlined in dark blue and holds the text '34% of writes', so the load is marked on the bucket."
+          },
+          "data-partitioning-mapping-key": {
+            "answer": "yes",
+            "evidence": "Key shows a navy arrow, a dashed box and a navy-outlined pale swatch for assignment, shard and replicas, and hot spot."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Bucket names sit inside their strip cells and Shard titles with icons head the dashed boxes, so each label clearly belongs to its object."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Hash bucket, Bucket, Strategy Hash, Shard and Hot spot are used identically in title, strip and key."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category labels beside horizontal bars; the pale strip has bucket labels centred inside four cells."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only 'DB' in Cosmos DB and zone letters A-C from the subtitle; no new abbreviations appear."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Black labels on the pale strip and white, plus dark grey subtitle and axis ends on near-white, pass AA."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Shard 1, 2 and 3 are visibly titled in each dashed box next to the Cosmos icon."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Black role lines and grey-dark shard titles on near-white background exceed 4.5:1."
+          },
+          "legend-only-if-needed": {
+            "answer": "yes",
+            "evidence": "The key only explains style encodings (arrow, dashed box, hot spot); shards and buckets are labelled directly."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stacked chart: four adjacent bucket ranges with a three-sample style key beneath."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "Key entries lie in one open row beneath the shards with no container box."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Arrow line, dashed rectangle and solid rectangle are distinct shapes with adjacent text labels."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Dark key text on the near-white page, high contrast."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "data-partitioning-key-axis",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "data-partitioning-assignment",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "data-partitioning-replica-roles",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "data-partitioning-hotspot",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "data-partitioning-mapping-key",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-identifies-target",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-plain-terms",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-new-abbreviations",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "node-name",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "node-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "legend-only-if-needed",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "legend-stack-order",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "legend-unboxed",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "legend-second-cue",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "legend-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "data-partitioning-key-axis",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "data-partitioning-assignment",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "data-partitioning-replica-roles",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "data-partitioning-hotspot",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "data-partitioning-mapping-key",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-identifies-target",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-plain-terms",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-new-abbreviations",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "node-name",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "node-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "legend-only-if-needed",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "legend-stack-order",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "legend-unboxed",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "legend-second-cue",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "legend-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "data-partitioning-key-axis",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "data-partitioning-assignment",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "data-partitioning-replica-roles",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "data-partitioning-hotspot",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "data-partitioning-mapping-key",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-identifies-target",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-plain-terms",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-new-abbreviations",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "node-name",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "node-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "legend-only-if-needed",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "legend-stack-order",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "legend-unboxed",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "legend-second-cue",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "legend-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "data-partitioning-key-axis",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "data-partitioning-assignment",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "data-partitioning-replica-roles",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "data-partitioning-hotspot",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "data-partitioning-mapping-key",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-identifies-target",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-plain-terms",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-new-abbreviations",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "node-name",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "node-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "legend-only-if-needed",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "legend-stack-order",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "legend-unboxed",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "legend-second-cue",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "legend-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "data-partitioning-key-axis",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "data-partitioning-assignment",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "data-partitioning-replica-roles",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "data-partitioning-hotspot",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "data-partitioning-mapping-key",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-identifies-target",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-plain-terms",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-new-abbreviations",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "node-name",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "node-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "legend-only-if-needed",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "legend-stack-order",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "legend-unboxed",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "legend-second-cue",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "legend-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "data-partitioning-key-axis",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "data-partitioning-assignment",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "data-partitioning-replica-roles",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "data-partitioning-hotspot",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "data-partitioning-mapping-key",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-identifies-target",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-plain-terms",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-new-abbreviations",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "node-name",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "node-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "legend-only-if-needed",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "legend-stack-order",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "legend-unboxed",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "legend-second-cue",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "legend-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        }
+      ]
     }
-  }
+  ]
 }

@@ -2,7 +2,7 @@ import { choice, emphasis, emphases, text } from "../block-props.js"
 import { definePart } from "./define-part.js"
 import { iconLayer } from "./icon-layer.js"
 import { textLayer } from "./text-layer.js"
-import { columnFrame, rowFrame } from "../block-tree.js"
+import { columnFrame, noPadding, rowFrame, type TemplateProps } from "../block-tree.js"
 
 const outlines = { default: "text2", emphasised: "accent1", muted: "text2" } as const
 
@@ -32,61 +32,53 @@ export const boundary = definePart({
       iconWeight: "{stroke.icon}",
     },
   },
-  build: ({ name, emphasis, outline, icon }, { weight, inset, gap, title, zone }, content) => {
+  build: ({ name, emphasis, outline, icon }, { weight, inset, gap, title, zone }, content, _kit, owner) => {
     if (outline === "contents") return { type: "frame", name, children: content }
+    const strokes: TemplateProps["strokes"] = [{ kind: "solid", color: { var: outlines[emphasis] } }]
+    const stroke = { weight, align: "inside", dash: "dash" } as const
+    const useZoneHeading = outline === "zone" && (owner === "data-partitioning" || owner === "part page")
+    const ink = useZoneHeading ? emphasis : "muted"
     const named = textLayer(
-      { name: `${name} name`, text: name, emphasis: "muted" },
-      { style: "label", alignV: "center" },
+      { name: `${name} name`, text: name, emphasis: ink },
+      { style: useZoneHeading && emphasis === "muted" ? "caption" : "label", alignV: "center" },
     )
+    const labeled = !useZoneHeading || name.trim() !== ""
     if (outline === "zone" || outline === "titled") {
       const framed = outline === "zone"
-      return {
-        type: "frame",
-        name,
-        props: {
-          sizing: hugging,
-          ...(framed
-            ? {
-                strokes: [{ kind: "solid", color: { var: outlines[emphasis] } }],
-                stroke: { weight, align: "inside", dash: "dash" },
-              }
-            : {}),
-          layout: {
-            mode: "column",
-            gap: zone.gap,
-            padding: framed
-              ? { t: zone.inset, r: zone.inset, b: zone.inset, l: zone.inset }
-              : { t: 0, r: 0, b: 0, l: 0 },
-            align: framed ? "top-left" : "top-center",
-          },
-        },
-        children: [
-          rowFrame(
-            `${name} heading`,
-            { sizing: { ...hugging, minH: zone.icon }, gap: zone.iconGap, align: "center-left" },
-            [
-              ...(icon === ""
-                ? []
-                : [iconLayer(`${name} icon`, icon, { side: zone.icon, weight: zone.iconWeight, color: "text2" })]),
-              { ...named, props: { ...named.props, sizing: hugging } },
-            ],
-          ),
-          columnFrame(`${name} parts`, { sizing: hugging }, content),
+      const heading = rowFrame(
+        `${name} heading`,
+        { sizing: { ...hugging, minH: zone.icon }, gap: zone.iconGap, align: "center-left" },
+        [
+          ...(icon === ""
+            ? []
+            : [iconLayer(`${name} icon`, icon, { side: zone.icon, weight: zone.iconWeight, color: "text2" })]),
+          ...(labeled ? [{ ...named, props: { ...named.props, sizing: hugging } }] : []),
         ],
-      }
+      )
+      const frame = columnFrame(
+        name,
+        {
+          sizing: hugging,
+          gap: zone.gap,
+          padding: framed ? { t: zone.inset, r: zone.inset, b: zone.inset, l: zone.inset } : noPadding,
+          align: framed ? "top-left" : "top-center",
+        },
+        [...(labeled || icon !== "" ? [heading] : []), columnFrame(`${name} parts`, { sizing: hugging }, content)],
+      )
+      return framed ? { ...frame, props: { ...frame.props, strokes, stroke } } : frame
     }
-    return {
-      type: "frame",
+    const frame = rowFrame(
       name,
-      props: {
-        strokes: [{ kind: "solid", color: { var: outlines[emphasis] } }],
-        stroke: { weight, align: "inside", dash: "dash" },
-        layout: { mode: "row", gap, padding: { t: inset, r: inset, b: inset, l: inset }, align: "center-left" },
+      {
+        gap,
+        padding: { t: inset, r: inset, b: inset, l: inset },
+        align: "center-left",
       },
-      children: [
-        { ...named, props: { ...named.props, sizing: { w: "hug", h: "hug", minW: title, maxW: title } } },
+      [
+        { ...named, props: { ...named.props, sizing: { ...hugging, minW: title, maxW: title } } },
         rowFrame(`${name} parts`, { sizing: { w: "fill", h: "hug" }, gap, align: "center-center" }, content),
       ],
-    }
+    )
+    return { ...frame, props: { ...frame.props, strokes, stroke } }
   },
 })

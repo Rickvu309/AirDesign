@@ -44,17 +44,27 @@ export const area = definePart({
     ramps: fillSettings("area"),
     gap: { weight: "{part.area.gap}", color: "background" },
   },
-  build: ({ name, points, emphasis, shade, ramp, on }, { lit, rest, shades, ramps, gap }) => ({
-    type: "shape",
-    name,
-    props: {
-      geometry: { kind: "path", d: runsOf(points).map(outlineOf).join(" ") },
-      fills: [
-        { kind: "solid", color: ramp === "none" ? { var: emphasis === "emphasised" ? lit : rest } : ramps[ramp] },
-      ],
-      strokes: on === "area" ? [{ kind: "solid", color: { var: gap.color } }] : [],
-      ...(on === "area" ? { stroke: { weight: gap.weight, align: "center", dash: "solid" } } : {}),
-      ...(ramp !== "none" || shade === "solid" ? {} : { opacity: shades[shade] }),
-    },
-  }),
+  build: ({ name, points, emphasis, shade, ramp, on }, { lit, rest, shades, ramps, gap }) => {
+    const color = ramp === "none" ? { var: emphasis === "emphasised" ? lit : rest } : ramps[ramp]
+    const opacity = ramp === "none" && shade !== "solid" ? shades[shade] : undefined
+    const stacked = on === "area"
+    const surface = { var: gap.color }
+    return {
+      type: "shape",
+      name,
+      props: {
+        geometry: { kind: "path", d: runsOf(points).map(outlineOf).join(" ") },
+        fills:
+          stacked && opacity !== undefined
+            ? [
+                { kind: "solid", color: surface },
+                { kind: "solid", color, opacity },
+              ]
+            : [{ kind: "solid", color }],
+        strokes: stacked ? [{ kind: "solid", color: surface }] : [],
+        ...(stacked ? { stroke: { weight: gap.weight, align: "center", dash: "solid" } } : {}),
+        ...(!stacked && opacity !== undefined ? { opacity } : {}),
+      },
+    }
+  },
 })

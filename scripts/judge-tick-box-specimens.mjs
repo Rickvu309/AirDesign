@@ -1,0 +1,65 @@
+const markSizes = new Set(
+  ["size", "radius", "weight", "glyph", "notApplicable.weight"].map((name) => `{part.tick-box.${name}}`),
+)
+const padding = { t: 0, r: 0, b: 0, l: 0 }
+const hug = { w: "hug", h: "hug" }
+
+function scaleMark(value, scale, kit) {
+  if (value === "{part.tick-box.lift}") return 0
+  if (markSizes.has(value)) return kit.number(value) * scale
+  if (Array.isArray(value)) return value.map((item) => scaleMark(item, scale, kit))
+  if (value === null || typeof value !== "object") return value
+  if (markSizes.has(value.stroke?.weight) && kit.number(value.stroke.weight) === 0) {
+    const { radius: _radius, stroke: _stroke, strokes: _strokes, ...painted } = value
+    return scaleMark(painted, scale, kit)
+  }
+  return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, scaleMark(item, scale, kit)]))
+}
+
+export function tickBoxSpecimens(kit) {
+  const states = [
+    { state: "to do", text: "To do" },
+    { state: "done", text: "Done" },
+    { state: "not applicable", text: "Not applicable" },
+  ]
+  const cases = [
+    ...["default", "emphasised", "muted"].map((emphasis) => ({ emphasis, items: states })),
+    { hard: "Long text", items: [{ state: "to do", text: "Confirm staffing for every store before opening week" }] },
+    { hard: "Empty text", items: states.map(({ state }) => ({ state, text: "" })) },
+    { hard: "Number text", items: [{ state: "done", text: "1,248.75" }] },
+  ]
+  return cases.flatMap(({ hard, items, emphasis = "default" }) =>
+    [0.8, 1, 1.5].map((scale, column) => ({
+      hard,
+      column,
+      props: { emphasis },
+      node: {
+        type: "frame",
+        name: "Tick box examples",
+        props: { sizing: hug, layout: { mode: "column", gap: 6, padding, align: "top-left" } },
+        children: items.map(({ state, text }) => {
+          const mark = scaleMark(kit.part("tick-box", { name: "Mark", state, emphasis }), scale, kit)
+          return {
+            type: "frame",
+            name: state,
+            props: {
+              sizing: hug,
+              layout: { mode: "row", gap: 16, padding, align: hard === "Long text" ? "top-left" : "center-left" },
+            },
+            children: [
+              mark,
+              kit.part(
+                "label",
+                { name: "Words", text, size: "small", emphasis },
+                {
+                  box: { x: 0, y: 0, w: 350, h: 0, rotation: 0, flipH: false, flipV: false },
+                  sizing: { w: "fixed", h: "hug" },
+                },
+              ),
+            ],
+          }
+        }),
+      },
+    })),
+  )
+}

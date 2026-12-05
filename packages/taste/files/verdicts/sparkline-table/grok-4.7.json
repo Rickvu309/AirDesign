@@ -1,0 +1,122 @@
+{
+  "block": "sparkline-table",
+  "definition": "sha256:9c4f8a0b8dae6de000e9da0b4f4bcaa87a666477cda045d4967c4ac71786fb83",
+  "checklist": "sha256:5997622d198af2a2b885f423ebb3e53c0342e72084e68dcb1525ed6e3c88cee5",
+  "judge": {
+    "vendor": "xai",
+    "model": "grok-4.7"
+  },
+  "date": "2026-12-05",
+  "images": {},
+  "answers": {},
+  "history": [
+    {
+      "definition": "sha256:2ae959f335b9fa5877704e1b2ebab1d1f70140e1b051038683853bc654b269c9",
+      "checklist": "sha256:5997622d198af2a2b885f423ebb3e53c0342e72084e68dcb1525ed6e3c88cee5",
+      "images": {
+        "clinical": "sha256:99b88b8a6cc9fd15d61f4043e62903a486f0ab88736a69fa17d01e213d0ecddb",
+        "consulting": "sha256:de18ccb679015acb990075620acb259cc06d133ca53b1dfa7c2f0f13e31dce71",
+        "editorial": "sha256:3cc4c5b0d7b9a2f24fd5ea7b0f65bdf3353fb1e53ca75d3dd2a06c38593160cc",
+        "midnight": "sha256:f494b3decd6a61b963304012296e84333a69881b8d5b144200b946ff89fc1992",
+        "neutral": "sha256:3d35ce9f55032ea2feba91a199be29d7fe23ee6b0b9579835c98ba3d64c25860",
+        "technical": "sha256:369df2692a53a85ff2dbe12808c7f60c35f401496aaca819b90a83317c5f3de4"
+      },
+      "decisions": {
+        "sparkt-exceptions-only": {
+          "decidedBy": "majority",
+          "judges": ["claude-opus-5-5", "gpt-6.2-sol", "grok-4.7"],
+          "reason": "third judge on a split"
+        }
+      },
+      "date": "2026-12-05",
+      "answers": {
+        "clinical": {
+          "sparkt-exceptions-only": {
+            "answer": "no",
+            "evidence": "Amber exclamation discs sit only beside the two misses, 67.9% against a ≥75.0% first-contact target and 88.3% against a ≥95.0% complaints target, while 83.4%, 94.2%, 6.6 min and 89.7% stay unmarked black. The other rows still fail the neutral-line clause: on the white sheet their trends, including the slight fall for average call length, are the same saturated blue as the two marked descents."
+          }
+        },
+        "consulting": {
+          "sparkt-exceptions-only": {
+            "answer": "no",
+            "evidence": "The footer key and the Oct 2025 column share one alert treatment, an orange disc, and it is used only on Issues resolved on first contact and Complaints closed within ten days. Speed’s three rows and Customers satisfied keep grey deltas (+0.7 pts, +0.7 pts, −0.1 min, +0.7 pts) with no disc, but none of those trend strokes is grey or black; the rise in calls answered and the dip in call length are blue."
+          }
+        },
+        "editorial": {
+          "sparkt-exceptions-only": {
+            "answer": "no",
+            "evidence": "On the cream ground the alert discs are amber and correctly limited to 67.9% and 88.3%, and 89.7% satisfied, which clears ≥85.0%, has no disc. The trend ink is not neutral: the climb through emails answered within a day, the shallow fall in average call length, and both steep Quality descents are the same rust brown."
+          }
+        },
+        "midnight": {
+          "sparkt-exceptions-only": {
+            "answer": "no",
+            "evidence": "Against the navy field the only warm marks are two amber discs, on 67.9% and 88.3%; the passing readings 83.4%, 94.2%, 6.6 min and 89.7% are light type with no badge. Their strokes are still a hue: one pale blue runs through the rising calls line, the unmarked downward drift of average call length, and the long complaints descent."
+          }
+        },
+        "neutral": {
+          "sparkt-exceptions-only": {
+            "answer": "no",
+            "evidence": "Passing October figures stay black, with grey targets and grey month-to-month deltas and no status mark, and the amber disc is added only at 67.9% (below ≥75.0%) and 88.3% (below ≥95.0%). The lines beside the quiet rows are blue, matching the marked rows, so those other lines are a hue rather than a single neutral colour."
+          }
+        },
+        "technical": {
+          "sparkt-exceptions-only": {
+            "answer": "no",
+            "evidence": "On the pale grey sheet the −0.6 pts and −0.8 pts deltas stay grey like the +0.7 pts cells, and the only status marks are the amber discs on the two Quality misses. Every sparkline is blue anyway, from the long rise for calls answered within a minute to the late rise for customers satisfied, so the lines on rows that do not need attention are not neutral."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "sparkt-exceptions-only",
+          "reasons": [
+            "goal 3 part polish redrew the trend emphasis after Grok found the old drawing failed sparkt-exceptions-only"
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "sparkt-exceptions-only",
+          "reasons": [
+            "goal 3 part polish redrew the trend emphasis after Grok found the old drawing failed sparkt-exceptions-only"
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "sparkt-exceptions-only",
+          "reasons": [
+            "goal 3 part polish redrew the trend emphasis after Grok found the old drawing failed sparkt-exceptions-only"
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "sparkt-exceptions-only",
+          "reasons": [
+            "goal 3 part polish redrew the trend emphasis after Grok found the old drawing failed sparkt-exceptions-only"
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "sparkt-exceptions-only",
+          "reasons": [
+            "goal 3 part polish redrew the trend emphasis after Grok found the old drawing failed sparkt-exceptions-only"
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "sparkt-exceptions-only",
+          "reasons": [
+            "goal 3 part polish redrew the trend emphasis after Grok found the old drawing failed sparkt-exceptions-only"
+          ],
+          "settledBy": []
+        }
+      ]
+    }
+  ]
+}

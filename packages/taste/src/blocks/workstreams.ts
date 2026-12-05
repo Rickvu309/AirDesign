@@ -7,8 +7,8 @@ import type { Places, Span } from "./time-columns.js"
 const rules = counts({ fewestTeams: 2, mostTeams: 6 })
 const forms = ["regular", "compact"] as const
 const looks = {
-  regular: { band: "wide", corner: "{part.swimlane.band.wide}", gap: "{part.time-axis.calendarInset}" },
-  compact: { band: "regular", corner: "{part.swimlane.band}", gap: 0 },
+  regular: { band: "wide-solid", corner: "{part.swimlane.band.wide}", gap: "{part.time-axis.calendarInset}" },
+  compact: { band: "regular-solid", corner: "{part.swimlane.band}", gap: 0 },
 } as const
 const inset = "{part.swimlane.inset}"
 const wordsPadding = { t: "{space.050}", r: "{space.150}", b: "{space.050}", l: "{space.150}" } as const

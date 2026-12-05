@@ -1,6 +1,6 @@
 {
   "block": "butterfly",
-  "definition": "sha256:a0d57e28f2148392bcafffc8ca8a45200ca73ad982e97d12b763f213087aa19b",
+  "definition": "sha256:8b90794a1f6063d8809823846fd46116ecd5bcc4dc974743d56f70b52fc0b2bb",
   "checklist": "sha256:2af8d130f71968652343d8ef6a045b8e635074e67ae2f6f52303cf0c0178cec6",
   "judge": {
     "vendor": "anthropic",

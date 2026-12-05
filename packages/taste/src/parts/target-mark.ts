@@ -19,9 +19,10 @@ export const targetMark = definePart({
     weight: "{part.target-mark.weight}",
     halo: "{part.target-mark.halo}",
     reach: "{part.target-mark.radial.reach}",
-    colors: { mark: "text", halo: "background" },
+    colors: { default: "text", emphasised: "accent1", muted: "text", halo: "background" },
   },
-  build: ({ name, orientation, at, hole }, { weight, halo, reach, colors }, _content, kit) => {
+  build: ({ name, emphasis, orientation, at, hole }, { weight, halo, reach, colors }, _content, kit) => {
+    const ink = { kind: "solid", color: { var: colors[emphasis] } } as const
     if (orientation === "radial") {
       const overhang = kit.number(reach)
       return {
@@ -34,7 +35,7 @@ export const targetMark = definePart({
           },
           sizing: { w: "fill", h: "fill" },
           fills: [],
-          strokes: [{ kind: "solid", color: { var: colors.mark } }],
+          strokes: [ink],
           stroke: { weight, align: "center", dash: "solid" },
         },
       }
@@ -47,9 +48,13 @@ export const targetMark = definePart({
         box: originBox(weight, weight),
         sizing: orientation === "horizontal" ? { w: "fill", h: "fixed" } : { w: "fixed", h: "fill" },
         radius: 0,
-        fills: [{ kind: "solid", color: { var: colors.mark } }],
-        strokes: [{ kind: "solid", color: { var: colors.halo } }],
-        stroke: { weight: halo, align: "outside", dash: "solid" },
+        fills: [ink],
+        ...(emphasis === "default"
+          ? {
+              strokes: [{ kind: "solid", color: { var: colors.halo } }],
+              stroke: { weight: halo, align: "outside", dash: "solid" },
+            }
+          : {}),
       },
     }
   },

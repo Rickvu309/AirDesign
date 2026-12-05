@@ -1,6 +1,6 @@
 {
   "block": "gauge",
-  "definition": "sha256:09e7cfdead20047cc441150a387f739b6710b3b02569725a6739fadff8df9c91",
+  "definition": "sha256:5858d3f01296fe86edec45dfdcaa0e03384d25cbd63b675f17edaea2f40fe15a",
   "checklist": "sha256:cef506f7154a747b94952cac1daf771c55cb8533d1cbdfdbdfc5c566ef4afb96",
   "judge": {
     "vendor": "openai",
@@ -8,456 +8,456 @@
   },
   "date": "2026-12-05",
   "images": {
-    "clinical": "sha256:fe72c2e1b31dd6da07cbfb0cc930ba0b82e463e5319c5ef34d30960630bf1d46",
-    "consulting": "sha256:05c1621bf2e611e7121ecc21eb981a3f44f840faa5e30b3b6df1f70df28af083",
-    "editorial": "sha256:f2039b25b1a6ad7c18fc24f4626b8b43be63f62385dcdeeba2f050749adab2cd",
-    "midnight": "sha256:cf8b42634f31b8f06e89a3e617c46f84a130cac8c9daf629323f1b3936ce1df5",
-    "neutral": "sha256:b3f82d8280a57251882e0f0287b16f22bbe02a3568e0300d58630451d38d117c",
-    "technical": "sha256:0c4fc65ce59ca41953f927898e34fe9feb907a9e7e173a17e88e61508c6b845d"
+    "clinical": "sha256:9ad86c6fda5f180284eb1017e104ba49968b38fe930d0b23539915c1bc109037",
+    "consulting": "sha256:973ed599434929cd91fb1ad9b2473252d7f135c442773847b7739eb6bf57137d",
+    "editorial": "sha256:80c11f67ce6e6f319fd6b8551f2f65c8408a51794debc9be43d75093dabbae65",
+    "midnight": "sha256:7c1949f33ef17c6b31b7de398fda3fd67d626e573286ad4027265c6a98a7188b",
+    "neutral": "sha256:b3e986aedbf4e090872d4303ff52e315f69a5729d63e1d75af320fcf3482d4c6",
+    "technical": "sha256:ee62733b67a7c60e6009c8a16abde9f65df24875824d0052a4e49fd40718bf4d"
   },
   "answers": {
     "clinical": {
       "gauge-one-measure": {
         "answer": "yes",
-        "evidence": "One dark blue sweep plots the household recycling rate of 48.2% along the 0.0–100.0% scale."
+        "evidence": "One blue extent encodes Buckinghamshire's household waste recycling rate against the fixed 0–100% semicircle."
       },
       "gauge-value-printed": {
         "answer": "yes",
-        "evidence": "Heavy sans-serif digits and a percent sign make 48.2% the largest label in the open bowl."
+        "evidence": "The center of the dial carries a bold 48.2%, including the percent sign, larger than the caption below it."
       },
       "gauge-limits-labelled": {
         "answer": "yes",
-        "evidence": "The 0.0% sits flush beneath the outer left foot of the blue arc and 100.0% beneath the outer right foot."
+        "evidence": "0.0% is printed below the blue foot and 100.0% below the gray foot."
       },
       "gauge-context": {
         "answer": "yes",
-        "evidence": "A dark stroke crosses the arc just past the blue cut, and Target 50.9% appears below the reading."
+        "evidence": "The caption says Target 50.9%, and the slim dark tick crossing the arc is clockwise of the blue end."
       },
       "gauge-bands": {
         "answer": "n/a",
-        "evidence": "There are no poor, fair or good bands. A single dark blue sweep ends just left of the 50.9% target stroke."
+        "evidence": "There are no poor, fair and good ranges. The blue part runs from zero to the observed rate and the rest is one gray track."
       },
       "gauge-flat": {
         "answer": "yes",
-        "evidence": "The blue ring segment and silver-gray track use uniform fills with square feet and a short plain target stroke."
+        "evidence": "The blue and gray segments have clean square ends and uniform faces, while the target is a single narrow slash."
       },
       "gauge-filled-arc": {
         "answer": "yes",
-        "evidence": "Blue starts at the left edge by 0.0%, and the same-width light-gray remainder runs through the target stroke to 100.0%."
+        "evidence": "Blue starts at the left-hand minimum and ends a little before noon. A low-contrast gray continuation reaches the maximum."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "The charcoal 48.2% is bold on the near-white interior, with its smaller target line in the same strong dark ink."
+        "evidence": "The heavy charcoal 48.2% is sharply defined on white inside the gauge."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Target 50.9% is tucked directly under the large reading, and each limit appears alongside its own arc foot."
+        "evidence": "The large center number gives the recycling reading, and the smaller line below explicitly assigns 50.9% to Target."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Target 50.9% uses the headline's own word for the benchmark, and the central percentage agrees with the headline's recycling rate."
+        "evidence": "The line below 48.2% calls the benchmark Target, matching the headline's 'short of target' wording."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "Target 50.9% runs straight below the heavy reading, and both small scale endpoints sit level beneath the ring."
+        "evidence": "Both percentages at the feet read left to right along a shared horizontal baseline."
       },
       "label-long-category": {
         "answer": "n/a",
-        "evidence": "No very long category name appears. The space within the gauge carries 48.2% and the short Target 50.9% label."
+        "evidence": "The dial has no lengthy category names. Its local text consists of the reading, the brief target caption and numeric limits."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "There are no category labels beside horizontal bars. A blue semicircle foot and the gray track foot each have a percentage below."
+        "evidence": "No horizontal bars carry categories. The figure is one semicircle with a numeric label below either end."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Blue-gray 0.0% and 100.0% sit on bare near-white space, and the smaller dark target text stands clear beneath the reading."
+        "evidence": "The slate 0.0% and 100.0% sit in open white space below the feet, and the target caption uses darker text."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "The heavy Recycling reached line sits at the upper left immediately above the smaller household-waste descriptor."
+        "evidence": "A bold upper-left line beginning 'Recycling reached' sits above both the subtitle and the dial."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The headline states the 2.7-point shortfall that the blue endpoint and the nearby target stroke depict."
+        "evidence": "The headline reports 48.2% and a 2.7-point shortfall, matching the two percentages in the center and the fill ending before the tick."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The line below the headline spells out household waste recycling rate before giving Buckinghamshire and the year to June 2025."
+        "evidence": "The subtitle names the household waste recycling rate, puts it in Buckinghamshire and dates it to the year ending June 2025."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The bold charcoal finding and a blue-gray subtitle both stand against the plain near-white slide."
+        "evidence": "The headline appears in very dark charcoal on white, with the secondary line in a dark slate that remains clearly visible."
       }
     },
     "consulting": {
       "gauge-one-measure": {
         "answer": "yes",
-        "evidence": "The dial carries one large serif rate, 48.2%. Its electric-blue arc spans part of a fixed 0.0% to 100.0% range."
+        "evidence": "The only observed quantity in the dial is 48.2%. The nearby 50.9% label belongs to a target tick on the same percentage scale."
       },
       "gauge-value-printed": {
         "answer": "yes",
-        "evidence": "A dark serif 48.2% dominates the center of the semicircle, with the percent sign on the same line."
+        "evidence": "A large serif 48.2% sits just above the target caption in the opening of the vivid blue dial."
       },
       "gauge-limits-labelled": {
         "answer": "yes",
-        "evidence": "Both square ends are annotated below the track at matching height, from 0.0% on the blue side to 100.0% on the gray side."
+        "evidence": "The left endpoint has a 0.0% label at its outside corner and the far right gives 100.0%."
       },
       "gauge-context": {
         "answer": "yes",
-        "evidence": "The benchmark sits a little to the right of the crest as a near-vertical tick. The text below the serif number calls it Target 50.9%."
+        "evidence": "The slim navy mark sits just right of the top of the scale. The text under the value identifies it as the 50.9% target."
       },
       "gauge-bands": {
         "answer": "n/a",
-        "evidence": "No graded performance bands are drawn. The electric-blue reading and a single dark benchmark tick share the semicircle."
+        "evidence": "No performance bands appear. A saturated blue sweep and a single light-gray remainder distinguish actual progress from unused scale."
       },
       "gauge-flat": {
         "answer": "yes",
-        "evidence": "A bold solid arc meets a matte flat remainder at a narrow break, and the benchmark is drawn as a simple dark line."
+        "evidence": "The dial is a uniform-width semicircle of solid fills with white open space where a dial center would be."
       },
       "gauge-filled-arc": {
         "answer": "yes",
-        "evidence": "The saturated blue runs from the minimum almost to twelve o’clock, where a pale track takes over all the way to the right foot."
+        "evidence": "The saturated blue emerges from the zero foot and stops left of the target. The space clockwise from the fill is one quiet gray arc."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "The large navy serif numerals sit on white inside the dial, and the dark sans-serif target immediately under them is clear."
+        "evidence": "The broad serif strokes of the navy 48.2% stand well apart from the white opening of the dial."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The short centered benchmark caption says Target and gives 50.9%, while 0.0% and 100.0% are positioned at the outer ends."
+        "evidence": "The range numbers anchor the feet, and the centered 'Target 50.9%' names the reference shown by the near-vertical stroke."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The upper finding says the rate fell short of target, and the smaller line centered within the dial calls 50.9% the target too."
+        "evidence": "The header describes a shortfall to 'target' and the number 50.9% is introduced with that very term in the chart."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "The serif current value has a level baseline over the target caption, and the two endpoint labels also read straight across."
+        "evidence": "The serif reading and the smaller Target 50.9% are set on two level, centered lines."
       },
       "label-long-category": {
         "answer": "n/a",
-        "evidence": "No long category name is used on this dial. The descriptive household-waste wording sits in the subtitle and the dial carries short numeric labels."
+        "evidence": "No category list accompanies the arc. Target is the only word in the dial's annotations, paired with 50.9%."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "There are no horizontal bars with category labels. The side labels are scale endpoints under the two square ends of a semicircle."
+        "evidence": "The comparison uses a tick across a curved blue-and-gray scale. Its endpoint captions do not belong to horizontal bars."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The slate endpoint numerals are legible on white below the ring and the benchmark caption uses deep navy on the same white."
+        "evidence": "Target 50.9% is navy against white, and the smaller gray percentages beneath the curve remain dark enough to distinguish."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "A bold navy line led by Recycling reached 48.2% heads the exhibit, aligned with the context line at left."
+        "evidence": "The prominent navy sentence above the gray subtitle is the chart title, ending with 'short of target'."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The heading gives the measured 48.2% and explicitly says it is 2.7 points short, as seen beside the 50.9% marker."
+        "evidence": "The header gives the amount of the miss as 2.7 points, which is the difference between the displayed 50.9% target and 48.2% result."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The subtitle under the navy headline names the recycling rate for household waste and ends with Buckinghamshire, year to June 2025."
+        "evidence": "After 'Household waste recycling rate' the subtitle gives Buckinghamshire and the year to June 2025."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Dense navy on white separates the headline, while the smaller slate context line is also clearly darker than the white background."
+        "evidence": "The navy title and the gray metadata line both use clearly dark letterforms against the white slide."
       }
     },
     "editorial": {
       "gauge-one-measure": {
         "answer": "yes",
-        "evidence": "One rust semicircle shows how far the printed recycling rate has reached along the two fixed percentage endpoints."
+        "evidence": "A single rust-colored sweep represents the reported recycling percentage, with fixed 0.0% and 100.0% limits."
       },
       "gauge-value-printed": {
         "answer": "yes",
-        "evidence": "The serif 48.2% is centered in the cream cutout, much larger than the short caption under it."
+        "evidence": "48.2% is the large dark serif element centered in the cream space inside the arc."
       },
       "gauge-limits-labelled": {
         "answer": "yes",
-        "evidence": "The left and right feet carry 0.0% and 100.0% respectively, on the cream background just outside the ring."
+        "evidence": "The two warm-gray captions below the dial give the exact endpoints as 0.0% on the left and 100.0% on the right."
       },
       "gauge-context": {
         "answer": "yes",
-        "evidence": "Target 50.9% under the high-contrast serif number decodes the lone dark mark beyond the end of the rust fill."
+        "evidence": "A black tick is set just beyond the rust fill, with 'Target 50.9%' directly beneath the current value."
       },
       "gauge-bands": {
         "answer": "n/a",
-        "evidence": "There are no named or graded performance bands. The warm gray arc is the unused portion after the single rust value."
+        "evidence": "No poor, fair and good bands appear. The rust segment reaches 48.2%, and the warm-gray track continues past the target tick to 100.0%."
       },
       "gauge-flat": {
         "answer": "yes",
-        "evidence": "The terracotta area has a crisp, unshaded silhouette and the target stroke cuts through the track without a pivot."
+        "evidence": "The sweep has two matte fills of even width, bounded by crisp edges on the cream page."
       },
       "gauge-filled-arc": {
         "answer": "yes",
-        "evidence": "Terracotta leaves the left foot at zero and stops before the dark benchmark. Low-contrast warm gray completes the right half."
+        "evidence": "The rust arc begins over 0.0% and fills nearly the left half. A pale warm-gray track carries the scale on to 100.0%."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "The large near-black serif reading contrasts strongly with the warm off-white interior and the target is printed in dark ink just below."
+        "evidence": "The percent sign and numerals of 48.2% are nearly black on the off-white interior, even in their fine serif strokes."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The two small foot labels anchor the scale and the word Target distinguishes the smaller 50.9% from the prominent 48.2%."
+        "evidence": "A large actual percentage sits over a separately named 50.9% target, with the two scale endpoints positioned at their respective feet."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The caption below 48.2% calls the benchmark Target, carrying forward the wording from the finding above the cream panel."
+        "evidence": "Target is spelled out below the main number and denotes the same reference as the target at the end of the headline."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "The endpoint numerals sit upright and level under the arc. The target line and large serif number also read across the slide."
+        "evidence": "The 48.2% reading is upright, and its caption and both numbers outside the arc are typeset level."
       },
       "label-long-category": {
         "answer": "n/a",
-        "evidence": "This display has no very long category name. A one-word benchmark caption and percentage share the cream center with the current rate."
+        "evidence": "No long category name is attached to a mark. The rust fill is annotated with a single percentage and a compact target line."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No categories flank horizontal bars. Here the rust and warm gray shapes form one ring with short percentages beneath its feet."
+        "evidence": "The exhibit has a dial with numeric text at opposite ends of the curve, with no row labels beside horizontal bars."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The brown-gray limit labels appear on cream below the arc, and the sharper dark target caption stays in the empty interior."
+        "evidence": "The warm-gray limit text retains dark strokes on cream, while the near-black target caption sits in the clear interior."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "A bold black headline above the chart takes the first line. The smaller context text is set beneath it in brown-gray."
+        "evidence": "The heavy first line at the upper left is framed by the quieter supporting line directly below it."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The headline quantifies the miss by 2.7 points. Below it the rust segment ends a small distance before the dark target mark."
+        "evidence": "The bold sentence quantifies the shortfall explicitly. The rust sweep stops before the tick, as its 48.2% is below 50.9%."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The subtitle gives the household waste recycling rate, its Buckinghamshire coverage, and the year ending June 2025."
+        "evidence": "The secondary line gives the measure as household waste recycling rate and ends with the county and year-to-June-2025 period."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The near-black finding and the smaller, darker brown-gray coverage line remain distinct on the unbroken cream surface."
+        "evidence": "The dark headline and smaller warm-charcoal subtitle both have strong visual separation from the uniform cream field."
       }
     },
     "midnight": {
       "gauge-one-measure": {
         "answer": "yes",
-        "evidence": "The only current result is the large white 48.2%, represented by the periwinkle portion of one 0.0–100.0% ring."
+        "evidence": "One periwinkle arc shows 48.2% on a 0.0% to 100.0% dial. The white tick serves as a reference for that same statistic."
       },
       "gauge-value-printed": {
         "answer": "yes",
-        "evidence": "48.2% is printed in oversized white sans-serif type inside the dark cavity of the semicircle."
+        "evidence": "Oversized white sans-serif numerals and a percent sign print 48.2% inside the navy opening."
       },
       "gauge-limits-labelled": {
         "answer": "yes",
-        "evidence": "Muted light numerals mark 0.0% below the bright left foot and 100.0% below the dark right foot."
+        "evidence": "The left foot is marked 0.0% and the opposite end of the charcoal track is marked 100.0% in lighter text."
       },
       "gauge-context": {
         "answer": "yes",
-        "evidence": "A bright tick crosses the slate part of the dial just after the fill ends. Target 50.9% is printed below the actual rate."
+        "evidence": "The white target stroke crosses the charcoal part just past the periwinkle segment. Its 50.9% value is printed under the actual."
       },
       "gauge-bands": {
         "answer": "n/a",
-        "evidence": "There are no poor, fair and good zones. A periwinkle progress arc and one white benchmark marker occupy the dark dial."
+        "evidence": "No portion of the dial is designated poor, fair or good. Periwinkle marks the achieved portion and dark slate shows the balance up to 100.0%."
       },
       "gauge-flat": {
         "answer": "yes",
-        "evidence": "The bright blue and slate strokes have even solid color from edge to edge, and the white target is a single plain line."
+        "evidence": "The colored sweep is a flat shape flush with the charcoal continuation, with a simple white line crossing it and an open center."
       },
       "gauge-filled-arc": {
         "answer": "yes",
-        "evidence": "The high-contrast periwinkle fills upward from 0.0%, then a dim slate arc continues to 100.0% against the darker page."
+        "evidence": "The bright fill grows from the lower left. From its breakpoint the remaining arc is only slightly brighter than the navy slide."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "The nearly white 48.2% and its visibly smaller light target line stand out against the deep navy interior."
+        "evidence": "The nearly white 48.2% stands out strongly in the dark navy center of the semicircle."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The light caption marks 50.9% as the target directly under the current result, and the small muted percentages anchor the arc limits."
+        "evidence": "The white 50.9% annotation is explicitly prefixed with Target. The larger percentage above is the value shown by the blue portion."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The word Target below the white figure matches the same benchmark reference in the headline about coming up 2.7 points short."
+        "evidence": "The comparison in the white caption uses 'Target', just as the white headline describes the distance short of target."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All three smaller percentage texts read left to right on level baselines, including the far-right 100.0% under the slate fill."
+        "evidence": "The large white digits and their smaller target caption are upright, with the muted endpoint labels running level beneath the arc."
       },
       "label-long-category": {
         "answer": "n/a",
-        "evidence": "There is no long category name on the display. The midnight dial is annotated with the rate, the target and two compact scale endpoints."
+        "evidence": "No long category name appears. On the navy dial, the text beside the percentage reading names only the 50.9% target."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars have category labels here. The dark outer arc terminates at the small 100.0% label on the right."
+        "evidence": "Neither curved segment is a horizontal bar with a category caption. A pair of percentages flanks the bottom of the dial."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Both blue-gray endpoints are well lit against the deep navy page, and the inner target caption is closer to white."
+        "evidence": "The muted blue-gray endpoints are still bright against the dark field and 'Target 50.9%' uses near-white text."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "The first bright, bold line begins Recycling reached 48.2% and is visibly set above the muted context line."
+        "evidence": "The bold white 'Recycling reached' line is the first element in the chart, above the blue-gray text explaining the measure."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The headline names 48.2% and the miss by 2.7 points, visible as the gap between the periwinkle endpoint and the white stroke."
+        "evidence": "The title states both the 48.2% result and the miss, illustrated by the gap between the bright fill and the white target line."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The light blue-gray line beneath the title names household waste recycling rate in Buckinghamshire for the year to June 2025."
+        "evidence": "The blue-gray subtitle describes household waste recycling for Buckinghamshire during the year to June 2025."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "White headline type and a lighter-than-background blue-gray subtitle are both clearly readable on the almost black navy field."
+        "evidence": "The white title is strongly separated from navy, and the muted light blue-gray subtitle remains clearly distinct on the same background."
       }
     },
     "neutral": {
       "gauge-one-measure": {
         "answer": "yes",
-        "evidence": "A single royal-blue fill and the large 48.2% report one recycling rate, bounded by the two printed limits."
+        "evidence": "The display has one reading, 48.2%, represented by one cobalt segment between the fixed minimum and maximum captions."
       },
       "gauge-value-printed": {
         "answer": "yes",
-        "evidence": "A broad black sans-serif 48.2% fills the lower center of the gauge opening, with the unit attached to the number."
+        "evidence": "A centered, very large black 48.2% is fully visible beneath the top of the dial."
       },
       "gauge-limits-labelled": {
         "answer": "yes",
-        "evidence": "The labels 0.0% and 100.0% appear below the blue start and pale-gray finish on the same horizontal level."
+        "evidence": "At the bottom there are numerical labels below the flat arc ends, 0.0% at the left edge and 100.0% at the right."
       },
       "gauge-context": {
         "answer": "yes",
-        "evidence": "A thin black line just to the right of the split, together with Target 50.9% inside the dial, shows where the rate fell short."
+        "evidence": "The target line penetrates the light-gray remainder just ahead of the blue sweep, and the center annotation gives its 50.9% value."
       },
       "gauge-bands": {
         "answer": "n/a",
-        "evidence": "No poor-to-good bands are visible. The royal-blue result gives way to a plain light-gray remainder with a separate black target stroke."
+        "evidence": "No thresholds divide the scale into poor, fair and good. The only divisions are the actual-to-track boundary and the slim target tick."
       },
       "gauge-flat": {
         "answer": "yes",
-        "evidence": "Both arc shapes use flat paint, with clean square ends and a narrow straight target tick extending beyond the track."
+        "evidence": "The blue fill keeps a solid color and square foot. The light-gray track has the same clean geometry, with one simple tick across it."
       },
       "gauge-filled-arc": {
         "answer": "yes",
-        "evidence": "Royal blue advances from the 0.0% foot to just left of the crown. The low-contrast gray track then carries through the right endpoint."
+        "evidence": "A cobalt fill starts at the left baseline and ends just left of vertical, where a muted gray track takes over for the rest of the range."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "Very dark 48.2% lettering and the compact black target line are set against the near-white center of the dial."
+        "evidence": "The black, wide-set 48.2% reads cleanly against white, including the decimal point and percent sign."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The large central result is paired with a smaller line explicitly marked Target, and the two limit values sit below opposing ends."
+        "evidence": "The readout is the large centered number, and the smaller Target line identifies 50.9% as the comparison rather than a second reading."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The 50.9% caption uses the plain word Target, matching the finding line that says the recycling rate was short of target."
+        "evidence": "The headline ends in the plain word 'target'; the annotation under 48.2% uses it again for the 50.9% reference."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "The target and its percentage form one straight line under the current value, and the two limit labels are unrotated at the feet."
+        "evidence": "The two gray limit labels face the reader normally under the arc, and the center stack is horizontal as well."
       },
       "label-long-category": {
         "answer": "n/a",
-        "evidence": "No very long category name occurs. The only word immediately beside a plotted percentage is Target under the main readout."
+        "evidence": "No long category labels accompany the cobalt arc. 0.0% and 100.0% label its endpoints, with a brief target caption under the reading."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No category labels appear beside horizontal bars. The two labels at left and right mark the fixed ends of the royal-blue and gray dial."
+        "evidence": "The plot is a percentage arc with a dark target slash. No labels sit beside horizontal category bars."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The gray limit text and the black Target 50.9% label each sit on clear near-white background away from the arc."
+        "evidence": "The target text is near black within the white center, with dark slate numerals against white at the two endpoints."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "The near-black Recycling reached headline appears above the chart and is differentiated by weight from the gray line below it."
+        "evidence": "A strong black title spans the upper-left region, above the smaller Buckinghamshire subtitle."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The 2.7-point shortfall in the headline matches the central reading and the neighboring Target 50.9% label."
+        "evidence": "The first line reports the exact result and says it is 2.7 points short. The 50.9% reference is indeed just beyond the 48.2% fill."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The smaller upper-left line gives the measure as household waste recycling rate, the area as Buckinghamshire and the period through June 2025."
+        "evidence": "The line below the heading supplies the full measure, then names Buckinghamshire and specifies 'year to June 2025'."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The near-black headline and dark gray household-waste subtitle remain readable over the even off-white background."
+        "evidence": "The heavy black first line and the slate explanatory text are both clearly legible on the bright background."
       }
     },
     "technical": {
       "gauge-one-measure": {
         "answer": "yes",
-        "evidence": "The gauge reports the 48.2% household recycling rate once, using a navy-blue fill in a semicircle with fixed percentage endpoints."
+        "evidence": "The dark-blue sweep displays just the household waste recycling share. Its comparison point and both limits are on that same scale."
       },
       "gauge-value-printed": {
         "answer": "yes",
-        "evidence": "The prominent heavy 48.2% with a full-size percent sign is printed inside the blue-gray arc opening."
+        "evidence": "Inside the arc, heavy navy type prints 48.2% as the focal label immediately above the target caption."
       },
       "gauge-limits-labelled": {
         "answer": "yes",
-        "evidence": "Dark slate 0.0% marks the start below the left foot, and the wider 100.0% label ends at the outer edge below the right foot."
+        "evidence": "The narrow whitespace under the arc holds 0.0% below its blue base and 100.0% below its gray base."
       },
       "gauge-context": {
         "answer": "yes",
-        "evidence": "The narrow navy benchmark line lies just right of the fill cut and protrudes above the arc. The center caption identifies it as Target 50.9%."
+        "evidence": "The small navy line straddles the remainder a little right of noon. The caption supplies Target 50.9% for that line."
       },
       "gauge-bands": {
         "answer": "n/a",
-        "evidence": "No poor, fair or good band scale is present. The semicircle has one dark blue measured segment, one pale continuation and a target tick."
+        "evidence": "This dial has no poor, fair and good classification. It shows a dark-blue result ending before one mark on a light slate remainder."
       },
       "gauge-flat": {
         "answer": "yes",
-        "evidence": "The uniformly dark blue segment has plain cut ends and the navy target mark is a single stroke across the ring."
+        "evidence": "The consistent arc thickness and uniform surfaces read as a plain geometric dial, and the target is a slender stroke with no hub."
       },
       "gauge-filled-arc": {
         "answer": "yes",
-        "evidence": "The navy-blue sweep starts at the left foot and stops at a narrow seam. A subdued cool gray continues from there to the maximum."
+        "evidence": "The dark-blue shape fills continuously from the minimum to just shy of the highest point on the curve. The light slate track completes the arc."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "The 48.2% and the smaller target caption use dark navy against the pale, cool-toned opening."
+        "evidence": "The dense navy 48.2% has strong contrast with the pale blue-gray interior behind it."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The lettering below the value explicitly names the 50.9% benchmark, with the endpoints placed below their respective sides of the scale."
+        "evidence": "0.0% and 100.0% sit at their respective ends, and the 50.9% caption says Target beneath the focal value."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Target 50.9% gives the number for the target referred to in the report-style finding line above the gauge."
+        "evidence": "The benchmark label uses the same everyday 'target' term as the headline's claim about the shortfall."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "The bold 48.2% and the thin line below it run horizontally, as do the small slate labels at the arc feet."
+        "evidence": "The target caption and the endpoint numerals have level baselines, though the marker itself is angled across the arc."
       },
       "label-long-category": {
         "answer": "n/a",
-        "evidence": "No long category label appears on this gauge. The detailed measure appears above it as a subtitle, and the largest internal text is the short percentage."
+        "evidence": "No long category label is needed for the one measure. Within the gauge, the largest text is a numeric readout and the smaller words just name the target."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "There are no bar-side category labels. The left and right numerals sit underneath the ends of a semicircular percentage range."
+        "evidence": "There is no category column beside horizontal bars. The only plot is the semicircle, with its limits below its squared feet."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark slate limit text under the arc and the navy target label in the center both use the pale blue-gray field as their background."
+        "evidence": "The small limit numbers use dark blue-gray on pale blue-gray, and the target caption uses the same deep navy as the main reading."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "A bold dark finding line begins at the upper left above a single smaller descriptive line and the gauge."
+        "evidence": "A bold navy line reporting what recycling reached is clearly placed at the top of the exhibit above the context line."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The headline states the 48.2% result and a 2.7-point gap, which the chart places before the dark 50.9% marker."
+        "evidence": "The title gives both the achieved rate and how far it fell short, which accords with the navy fill stopping before the target stroke."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The subtitle identifies this as the household waste recycling rate in Buckinghamshire and specifies the year to June 2025."
+        "evidence": "The subtitle explicitly combines household waste recycling rate, Buckinghamshire and the year to June 2025 on one line."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The navy headline and dark slate context line are both prominent against the icy near-white slide background."
+        "evidence": "The bold navy title and the dark blue-gray subtitle stand clearly against the pale blue-tinted canvas."
       }
     }
   },
@@ -1003,6 +1003,465 @@
           "header-contrast": {
             "answer": "yes",
             "evidence": "The navy title and blue-gray subtitle both sit directly on a pale cool-gray background."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:09e7cfdead20047cc441150a387f739b6710b3b02569725a6739fadff8df9c91",
+      "checklist": "sha256:cef506f7154a747b94952cac1daf771c55cb8533d1cbdfdbdfc5c566ef4afb96",
+      "images": {
+        "clinical": "sha256:fe72c2e1b31dd6da07cbfb0cc930ba0b82e463e5319c5ef34d30960630bf1d46",
+        "consulting": "sha256:05c1621bf2e611e7121ecc21eb981a3f44f840faa5e30b3b6df1f70df28af083",
+        "editorial": "sha256:f2039b25b1a6ad7c18fc24f4626b8b43be63f62385dcdeeba2f050749adab2cd",
+        "midnight": "sha256:cf8b42634f31b8f06e89a3e617c46f84a130cac8c9daf629323f1b3936ce1df5",
+        "neutral": "sha256:b3f82d8280a57251882e0f0287b16f22bbe02a3568e0300d58630451d38d117c",
+        "technical": "sha256:0c4fc65ce59ca41953f927898e34fe9feb907a9e7e173a17e88e61508c6b845d"
+      },
+      "date": "2026-12-05",
+      "answers": {
+        "clinical": {
+          "gauge-one-measure": {
+            "answer": "yes",
+            "evidence": "One dark blue sweep plots the household recycling rate of 48.2% along the 0.0–100.0% scale."
+          },
+          "gauge-value-printed": {
+            "answer": "yes",
+            "evidence": "Heavy sans-serif digits and a percent sign make 48.2% the largest label in the open bowl."
+          },
+          "gauge-limits-labelled": {
+            "answer": "yes",
+            "evidence": "The 0.0% sits flush beneath the outer left foot of the blue arc and 100.0% beneath the outer right foot."
+          },
+          "gauge-context": {
+            "answer": "yes",
+            "evidence": "A dark stroke crosses the arc just past the blue cut, and Target 50.9% appears below the reading."
+          },
+          "gauge-bands": {
+            "answer": "n/a",
+            "evidence": "There are no poor, fair or good bands. A single dark blue sweep ends just left of the 50.9% target stroke."
+          },
+          "gauge-flat": {
+            "answer": "yes",
+            "evidence": "The blue ring segment and silver-gray track use uniform fills with square feet and a short plain target stroke."
+          },
+          "gauge-filled-arc": {
+            "answer": "yes",
+            "evidence": "Blue starts at the left edge by 0.0%, and the same-width light-gray remainder runs through the target stroke to 100.0%."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "The charcoal 48.2% is bold on the near-white interior, with its smaller target line in the same strong dark ink."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Target 50.9% is tucked directly under the large reading, and each limit appears alongside its own arc foot."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Target 50.9% uses the headline's own word for the benchmark, and the central percentage agrees with the headline's recycling rate."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Target 50.9% runs straight below the heavy reading, and both small scale endpoints sit level beneath the ring."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long category name appears. The space within the gauge carries 48.2% and the short Target 50.9% label."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no category labels beside horizontal bars. A blue semicircle foot and the gray track foot each have a percentage below."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Blue-gray 0.0% and 100.0% sit on bare near-white space, and the smaller dark target text stands clear beneath the reading."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The heavy Recycling reached line sits at the upper left immediately above the smaller household-waste descriptor."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The headline states the 2.7-point shortfall that the blue endpoint and the nearby target stroke depict."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The line below the headline spells out household waste recycling rate before giving Buckinghamshire and the year to June 2025."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The bold charcoal finding and a blue-gray subtitle both stand against the plain near-white slide."
+          }
+        },
+        "consulting": {
+          "gauge-one-measure": {
+            "answer": "yes",
+            "evidence": "The dial carries one large serif rate, 48.2%. Its electric-blue arc spans part of a fixed 0.0% to 100.0% range."
+          },
+          "gauge-value-printed": {
+            "answer": "yes",
+            "evidence": "A dark serif 48.2% dominates the center of the semicircle, with the percent sign on the same line."
+          },
+          "gauge-limits-labelled": {
+            "answer": "yes",
+            "evidence": "Both square ends are annotated below the track at matching height, from 0.0% on the blue side to 100.0% on the gray side."
+          },
+          "gauge-context": {
+            "answer": "yes",
+            "evidence": "The benchmark sits a little to the right of the crest as a near-vertical tick. The text below the serif number calls it Target 50.9%."
+          },
+          "gauge-bands": {
+            "answer": "n/a",
+            "evidence": "No graded performance bands are drawn. The electric-blue reading and a single dark benchmark tick share the semicircle."
+          },
+          "gauge-flat": {
+            "answer": "yes",
+            "evidence": "A bold solid arc meets a matte flat remainder at a narrow break, and the benchmark is drawn as a simple dark line."
+          },
+          "gauge-filled-arc": {
+            "answer": "yes",
+            "evidence": "The saturated blue runs from the minimum almost to twelve o’clock, where a pale track takes over all the way to the right foot."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "The large navy serif numerals sit on white inside the dial, and the dark sans-serif target immediately under them is clear."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The short centered benchmark caption says Target and gives 50.9%, while 0.0% and 100.0% are positioned at the outer ends."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The upper finding says the rate fell short of target, and the smaller line centered within the dial calls 50.9% the target too."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The serif current value has a level baseline over the target caption, and the two endpoint labels also read straight across."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long category name is used on this dial. The descriptive household-waste wording sits in the subtitle and the dial carries short numeric labels."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no horizontal bars with category labels. The side labels are scale endpoints under the two square ends of a semicircle."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The slate endpoint numerals are legible on white below the ring and the benchmark caption uses deep navy on the same white."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "A bold navy line led by Recycling reached 48.2% heads the exhibit, aligned with the context line at left."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The heading gives the measured 48.2% and explicitly says it is 2.7 points short, as seen beside the 50.9% marker."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The subtitle under the navy headline names the recycling rate for household waste and ends with Buckinghamshire, year to June 2025."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Dense navy on white separates the headline, while the smaller slate context line is also clearly darker than the white background."
+          }
+        },
+        "editorial": {
+          "gauge-one-measure": {
+            "answer": "yes",
+            "evidence": "One rust semicircle shows how far the printed recycling rate has reached along the two fixed percentage endpoints."
+          },
+          "gauge-value-printed": {
+            "answer": "yes",
+            "evidence": "The serif 48.2% is centered in the cream cutout, much larger than the short caption under it."
+          },
+          "gauge-limits-labelled": {
+            "answer": "yes",
+            "evidence": "The left and right feet carry 0.0% and 100.0% respectively, on the cream background just outside the ring."
+          },
+          "gauge-context": {
+            "answer": "yes",
+            "evidence": "Target 50.9% under the high-contrast serif number decodes the lone dark mark beyond the end of the rust fill."
+          },
+          "gauge-bands": {
+            "answer": "n/a",
+            "evidence": "There are no named or graded performance bands. The warm gray arc is the unused portion after the single rust value."
+          },
+          "gauge-flat": {
+            "answer": "yes",
+            "evidence": "The terracotta area has a crisp, unshaded silhouette and the target stroke cuts through the track without a pivot."
+          },
+          "gauge-filled-arc": {
+            "answer": "yes",
+            "evidence": "Terracotta leaves the left foot at zero and stops before the dark benchmark. Low-contrast warm gray completes the right half."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "The large near-black serif reading contrasts strongly with the warm off-white interior and the target is printed in dark ink just below."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The two small foot labels anchor the scale and the word Target distinguishes the smaller 50.9% from the prominent 48.2%."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The caption below 48.2% calls the benchmark Target, carrying forward the wording from the finding above the cream panel."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The endpoint numerals sit upright and level under the arc. The target line and large serif number also read across the slide."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "This display has no very long category name. A one-word benchmark caption and percentage share the cream center with the current rate."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No categories flank horizontal bars. Here the rust and warm gray shapes form one ring with short percentages beneath its feet."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The brown-gray limit labels appear on cream below the arc, and the sharper dark target caption stays in the empty interior."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "A bold black headline above the chart takes the first line. The smaller context text is set beneath it in brown-gray."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The headline quantifies the miss by 2.7 points. Below it the rust segment ends a small distance before the dark target mark."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The subtitle gives the household waste recycling rate, its Buckinghamshire coverage, and the year ending June 2025."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The near-black finding and the smaller, darker brown-gray coverage line remain distinct on the unbroken cream surface."
+          }
+        },
+        "midnight": {
+          "gauge-one-measure": {
+            "answer": "yes",
+            "evidence": "The only current result is the large white 48.2%, represented by the periwinkle portion of one 0.0–100.0% ring."
+          },
+          "gauge-value-printed": {
+            "answer": "yes",
+            "evidence": "48.2% is printed in oversized white sans-serif type inside the dark cavity of the semicircle."
+          },
+          "gauge-limits-labelled": {
+            "answer": "yes",
+            "evidence": "Muted light numerals mark 0.0% below the bright left foot and 100.0% below the dark right foot."
+          },
+          "gauge-context": {
+            "answer": "yes",
+            "evidence": "A bright tick crosses the slate part of the dial just after the fill ends. Target 50.9% is printed below the actual rate."
+          },
+          "gauge-bands": {
+            "answer": "n/a",
+            "evidence": "There are no poor, fair and good zones. A periwinkle progress arc and one white benchmark marker occupy the dark dial."
+          },
+          "gauge-flat": {
+            "answer": "yes",
+            "evidence": "The bright blue and slate strokes have even solid color from edge to edge, and the white target is a single plain line."
+          },
+          "gauge-filled-arc": {
+            "answer": "yes",
+            "evidence": "The high-contrast periwinkle fills upward from 0.0%, then a dim slate arc continues to 100.0% against the darker page."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "The nearly white 48.2% and its visibly smaller light target line stand out against the deep navy interior."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The light caption marks 50.9% as the target directly under the current result, and the small muted percentages anchor the arc limits."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The word Target below the white figure matches the same benchmark reference in the headline about coming up 2.7 points short."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All three smaller percentage texts read left to right on level baselines, including the far-right 100.0% under the slate fill."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "There is no long category name on the display. The midnight dial is annotated with the rate, the target and two compact scale endpoints."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars have category labels here. The dark outer arc terminates at the small 100.0% label on the right."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Both blue-gray endpoints are well lit against the deep navy page, and the inner target caption is closer to white."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The first bright, bold line begins Recycling reached 48.2% and is visibly set above the muted context line."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The headline names 48.2% and the miss by 2.7 points, visible as the gap between the periwinkle endpoint and the white stroke."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The light blue-gray line beneath the title names household waste recycling rate in Buckinghamshire for the year to June 2025."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "White headline type and a lighter-than-background blue-gray subtitle are both clearly readable on the almost black navy field."
+          }
+        },
+        "neutral": {
+          "gauge-one-measure": {
+            "answer": "yes",
+            "evidence": "A single royal-blue fill and the large 48.2% report one recycling rate, bounded by the two printed limits."
+          },
+          "gauge-value-printed": {
+            "answer": "yes",
+            "evidence": "A broad black sans-serif 48.2% fills the lower center of the gauge opening, with the unit attached to the number."
+          },
+          "gauge-limits-labelled": {
+            "answer": "yes",
+            "evidence": "The labels 0.0% and 100.0% appear below the blue start and pale-gray finish on the same horizontal level."
+          },
+          "gauge-context": {
+            "answer": "yes",
+            "evidence": "A thin black line just to the right of the split, together with Target 50.9% inside the dial, shows where the rate fell short."
+          },
+          "gauge-bands": {
+            "answer": "n/a",
+            "evidence": "No poor-to-good bands are visible. The royal-blue result gives way to a plain light-gray remainder with a separate black target stroke."
+          },
+          "gauge-flat": {
+            "answer": "yes",
+            "evidence": "Both arc shapes use flat paint, with clean square ends and a narrow straight target tick extending beyond the track."
+          },
+          "gauge-filled-arc": {
+            "answer": "yes",
+            "evidence": "Royal blue advances from the 0.0% foot to just left of the crown. The low-contrast gray track then carries through the right endpoint."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Very dark 48.2% lettering and the compact black target line are set against the near-white center of the dial."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The large central result is paired with a smaller line explicitly marked Target, and the two limit values sit below opposing ends."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The 50.9% caption uses the plain word Target, matching the finding line that says the recycling rate was short of target."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The target and its percentage form one straight line under the current value, and the two limit labels are unrotated at the feet."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long category name occurs. The only word immediately beside a plotted percentage is Target under the main readout."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category labels appear beside horizontal bars. The two labels at left and right mark the fixed ends of the royal-blue and gray dial."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The gray limit text and the black Target 50.9% label each sit on clear near-white background away from the arc."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The near-black Recycling reached headline appears above the chart and is differentiated by weight from the gray line below it."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The 2.7-point shortfall in the headline matches the central reading and the neighboring Target 50.9% label."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The smaller upper-left line gives the measure as household waste recycling rate, the area as Buckinghamshire and the period through June 2025."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The near-black headline and dark gray household-waste subtitle remain readable over the even off-white background."
+          }
+        },
+        "technical": {
+          "gauge-one-measure": {
+            "answer": "yes",
+            "evidence": "The gauge reports the 48.2% household recycling rate once, using a navy-blue fill in a semicircle with fixed percentage endpoints."
+          },
+          "gauge-value-printed": {
+            "answer": "yes",
+            "evidence": "The prominent heavy 48.2% with a full-size percent sign is printed inside the blue-gray arc opening."
+          },
+          "gauge-limits-labelled": {
+            "answer": "yes",
+            "evidence": "Dark slate 0.0% marks the start below the left foot, and the wider 100.0% label ends at the outer edge below the right foot."
+          },
+          "gauge-context": {
+            "answer": "yes",
+            "evidence": "The narrow navy benchmark line lies just right of the fill cut and protrudes above the arc. The center caption identifies it as Target 50.9%."
+          },
+          "gauge-bands": {
+            "answer": "n/a",
+            "evidence": "No poor, fair or good band scale is present. The semicircle has one dark blue measured segment, one pale continuation and a target tick."
+          },
+          "gauge-flat": {
+            "answer": "yes",
+            "evidence": "The uniformly dark blue segment has plain cut ends and the navy target mark is a single stroke across the ring."
+          },
+          "gauge-filled-arc": {
+            "answer": "yes",
+            "evidence": "The navy-blue sweep starts at the left foot and stops at a narrow seam. A subdued cool gray continues from there to the maximum."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "The 48.2% and the smaller target caption use dark navy against the pale, cool-toned opening."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The lettering below the value explicitly names the 50.9% benchmark, with the endpoints placed below their respective sides of the scale."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Target 50.9% gives the number for the target referred to in the report-style finding line above the gauge."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The bold 48.2% and the thin line below it run horizontally, as do the small slate labels at the arc feet."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long category label appears on this gauge. The detailed measure appears above it as a subtitle, and the largest internal text is the short percentage."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no bar-side category labels. The left and right numerals sit underneath the ends of a semicircular percentage range."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark slate limit text under the arc and the navy target label in the center both use the pale blue-gray field as their background."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "A bold dark finding line begins at the upper left above a single smaller descriptive line and the gauge."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The headline states the 48.2% result and a 2.7-point gap, which the chart places before the dark 50.9% marker."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The subtitle identifies this as the household waste recycling rate in Buckinghamshire and specifies the year to June 2025."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The navy headline and dark slate context line are both prominent against the icy near-white slide background."
           }
         }
       }

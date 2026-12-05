@@ -30,8 +30,13 @@ export function pointOn(on: Turn, share: number, ring: number): string {
 export function wedge(from: number, to: number, hole: number, on: Turn = "full"): string {
   const { sweep, rx, ry, cy } = circles[on]
   const large = (to - from) * sweep > half ? 1 : 0
-  const arc = (ring: number, clockwise: 0 | 1, share: number) =>
-    `A${fixed(rx * ring)} ${fixed(ry * ring)} 0 ${String(large)} ${String(clockwise)} ${pointOn(on, share, ring)}`
+  const arc = (ring: number, clockwise: 0 | 1, share: number, long = large) =>
+    `A${fixed(rx * ring)} ${fixed(ry * ring)} 0 ${String(long)} ${String(clockwise)} ${pointOn(on, share, ring)}`
+  if (on === "full" && from === 0 && to === 1) {
+    const loop = (ring: number, clockwise: 0 | 1) =>
+      `M${pointOn(on, 0, ring)} ${arc(ring, clockwise, half, 0)} ${arc(ring, clockwise, 1, 0)} Z`
+    return hole === 0 ? loop(1, 1) : `${loop(1, 1)} ${loop(hole, 0)}`
+  }
   if (hole === 0) return `M${fixed(half)} ${fixed(cy)} L${pointOn(on, from, 1)} ${arc(1, 1, to)} Z`
   return `M${pointOn(on, from, 1)} ${arc(1, 1, to)} L${pointOn(on, to, hole)} ${arc(hole, 0, from)} Z`
 }
@@ -80,7 +85,11 @@ export const slice = definePart({
           ? { kind: "solid", color: seriesColors[series] }
           : emphasis === "emphasised"
             ? { kind: "solid", color: { var: lit } }
-            : { kind: "solid", color: { var: rest }, opacity: shades[shade] },
+            : {
+                kind: "solid",
+                color: { var: rest },
+                opacity: shades[emphasis === "muted" && shade !== "lightest" ? "light" : shade],
+              },
       ],
       strokes: [{ kind: "solid", color: { var: gap.color } }],
       stroke: { weight: gap.weight, align: "center", dash: "solid" },

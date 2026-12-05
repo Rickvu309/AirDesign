@@ -1,14 +1,58 @@
 {
   "block": "risk-matrix",
-  "definition": "sha256:b54abe84a0feafc57728f361c74494bde7fb0c26f5d3b375f632843a776af33b",
+  "definition": "sha256:8e161c0ef4b12f6aa23d656a8b17adae6be0aaf3fb21c948d4ff6c5b9491db1e",
   "checklist": "sha256:27894f85b76f2242ddd84f9b1ff5fc5f39a95213a93b6909a76cf70c9325bc9c",
   "judge": {
     "vendor": "xai",
     "model": "grok-4.7"
   },
   "date": "2026-12-05",
-  "images": {},
-  "answers": {},
+  "images": {
+    "clinical": "sha256:67db12da55daefb10e861085aa9887685260a04843e0b10777fc842d8b93e865",
+    "consulting": "sha256:ec9dc3c1abaa5b49f65ed374886d69a4d601e66d24000abb8f086116ab7e512c",
+    "editorial": "sha256:bca49b693b05dd113be37dc48c18c77d8923c1d5e6e49291fb6d4e6ef4a2444e",
+    "midnight": "sha256:07ff02de4aa211fd922ccf94772cc0b09705a3c9d07994515da8833a9d47db8a",
+    "neutral": "sha256:3ca524d868a4500b50506edeab7793bb7a08fa6926286894423f73c97104fda9",
+    "technical": "sha256:223ba7916c4724563a64a59169173195ab678b5183641e79fe9f845abddb77ac"
+  },
+  "answers": {
+    "clinical": {
+      "axis-round-ticks": {
+        "answer": "yes",
+        "evidence": "Under the five columns the likelihood captions read 1, 2, 3, 4, 5, each one whole point from the next, and the left captions read Minor 1, Limited 2, Moderate 3, Significant 4, Catastrophic 5. Cold-store outage R1 sits in the third column of the top row."
+      }
+    },
+    "consulting": {
+      "axis-round-ticks": {
+        "answer": "yes",
+        "evidence": "The footer counts 1 then 2 then 3 then 4 then 5, one integer centered on each column, while the impact side steps from Minor 1 at the bottom to Catastrophic 5 at the top. Weather closure R6 sits in the Minor row above the caption 2."
+      }
+    },
+    "editorial": {
+      "axis-round-ticks": {
+        "answer": "yes",
+        "evidence": "Row captions climb by one from Minor 1 through Limited 2, Moderate 3 and Significant 4 to Catastrophic 5, and the captions beneath the grid do the same from 1 to 5. Depot congestion R4 is written in the Limited row over the caption 4."
+      }
+    },
+    "midnight": {
+      "axis-round-ticks": {
+        "answer": "yes",
+        "evidence": "The bottom captions are the integers 1, 2, 3, 4 and 5 at equal column centers, and the side captions run Catastrophic 5, Significant 4, Moderate 3, Limited 2, Minor 1. R1 is in the top row over the caption 3, inside a pale cell."
+      }
+    },
+    "neutral": {
+      "axis-round-ticks": {
+        "answer": "yes",
+        "evidence": "Column centers carry 1, 2, 3, 4, 5 with a constant gap of one score, and the impact words carry the matching integers 1 through 5 from Minor up to Catastrophic. Stock record error R5 is in the middle column on the Moderate 3 row."
+      }
+    },
+    "technical": {
+      "axis-round-ticks": {
+        "answer": "yes",
+        "evidence": "Both score axes print consecutive whole numbers at a step of one: likelihood 1 through 5 under the grid and impact Minor 1 up to Catastrophic 5 beside it. Supplier shortfall shares the cell R2 · R3 where likelihood 4 meets Significant 4."
+      }
+    }
+  },
   "history": [
     {
       "definition": "sha256:a000d33f826982107c28130a4e6328b9135d7471fe66cf7d4b8e7519f5def4c8",
@@ -136,5 +180,12 @@
         }
       ]
     }
-  ]
+  ],
+  "decisions": {
+    "axis-round-ticks": {
+      "decidedBy": "majority",
+      "judges": ["claude-opus-5-5", "gpt-6.2-sol", "grok-4.7"],
+      "reason": "third judge on a split"
+    }
+  }
 }

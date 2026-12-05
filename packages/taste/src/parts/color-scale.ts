@@ -138,9 +138,10 @@ export const colorScale = definePart({
       `${name} ends`,
       {
         box: { ...steps, h: 0 },
-        sizing: { w: "fixed", h: "hug" },
+        sizing: { w: "fill", h: "hug" },
         columns: ends.map(({ at }) => (at === "middle" ? "hug" : { fr: 1 })),
         rows: ["hug"],
+        gap: near,
       },
       ends.map(({ at, words: said, align }) =>
         kit.part("label", {
@@ -152,25 +153,29 @@ export const colorScale = definePart({
         }),
       ),
     ) satisfies LayoutFrame
-    return columnFrame(name, { sizing: { w: "hug", h: "hug" }, gap: near }, [
+    const labelsInSteps = labels === "steps"
+    const placement = labelsInSteps
+      ? { sizing: { w: "hug", h: "hug" } as const, gap: near }
+      : { box: { ...steps, h: 0 }, sizing: { w: "fixed", h: "hug" } as const, gap: near }
+    return columnFrame(name, placement, [
       rowFrame(
         `${name} steps`,
         {
-          box: labels === "steps" ? { ...steps, ...labelled } : steps,
-          sizing: { w: "fixed", h: "fixed" },
+          box: labelsInSteps ? { ...steps, ...labelled } : steps,
+          sizing: { w: labelsInSteps ? "fixed" : "fill", h: "fixed" },
           gap,
           align: "center-left",
         },
         rampSteps.map((n) =>
           kit.part("heat-cell", {
             name: `${name} step ${String(n)}`,
-            value: labels === "steps" ? (ranges[n - 1] ?? "") : "",
+            value: labelsInSteps ? (ranges[n - 1] ?? "") : "",
             fill: rampFill(ramp, n),
             emphasis,
           }),
         ),
       ),
-      ...(labels === "ends" ? [words] : []),
+      ...(labelsInSteps ? [] : [words]),
     ])
   },
 })

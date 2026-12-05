@@ -1,564 +1,560 @@
 {
   "block": "sparkline-table",
-  "definition": "sha256:214143dfe291d7ecef96d8e620073dd619ce126d58265969d7385aed2ac6bf0c",
+  "definition": "sha256:9c4f8a0b8dae6de000e9da0b4f4bcaa87a666477cda045d4967c4ac71786fb83",
   "checklist": "sha256:5997622d198af2a2b885f423ebb3e53c0342e72084e68dcb1525ed6e3c88cee5",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
-  "date": "2026-12-02",
+  "date": "2026-12-05",
+  "images": {
+    "clinical": "sha256:54909cfa29c7e5eb15a4b572a1e6a5a70f0d329811d97fa9d84e90b534a1bcee",
+    "consulting": "sha256:8cb5f168c409dec557235c92776a83816d31ad9f8c8cd61522b61e0051701a8b",
+    "editorial": "sha256:b63a12bf88320d15327532653d1dce1a5d93307664cae728bd101fab1bc83793",
+    "midnight": "sha256:b67c87344e971f51474815dc1af630f8b709c7a9a7dd924145df04f546abeffa",
+    "neutral": "sha256:564d2467bb99ed60f9adf9bfc59b9a0ec3969c813da5dd86c13d8f7a6970f8c9",
+    "technical": "sha256:d576b571414ae9d8d06c6c5eb8e530c20b2a9c6043dc7be6a4d57840fa9dbf67"
+  },
   "answers": {
     "clinical": {
       "sparkt-row-anatomy": {
         "answer": "yes",
-        "evidence": "The calls row links its name, 83.4% and rise on one line, as do the other five rows."
+        "evidence": "The Calls answered within a minute row reads straight across from the measure to 83.4% and the rising trace."
       },
       "sparkt-one-geometry": {
         "answer": "yes",
-        "evidence": "All six lines have matching widths and height under Trend and share the stated Nov 2024–Oct 2025 span."
+        "evidence": "The six traces start beneath Trend and finish at a common right edge, with the same vertical span inside their rows. The note gives one Nov 2024 to Oct 2025 window."
       },
       "sparkt-scaling-stated": {
         "answer": "yes",
-        "evidence": "The note says each trend line is on its own scale."
+        "evidence": "The sentence beside the amber key ends with “each on its own scale,” specifying separate scales for the lines."
       },
       "sparkt-change-direct": {
         "answer": "yes",
-        "evidence": "Every measure carries a signed value under ‘vs Sep 2025’, including −0.1 min for call length."
+        "evidence": "Under vs Sep 2025, the call-length row prints −0.1 min and the email row prints +0.7 pts, with a signed entry in every row."
       },
       "sparkt-exceptions-only": {
         "answer": "yes",
-        "evidence": "Amber exclamations mark only the two target misses. All six trend lines share the same ordinary blue."
+        "evidence": "First-contact resolution and ten-day complaint closure alone get blue traces and amber discs. The three Speed traces and the satisfaction trace are gray."
       },
       "sparkt-row-order": {
         "answer": "yes",
-        "evidence": "Speed and Quality are named groups, each with three measures."
+        "evidence": "Speed groups calls, emails and call length above a separate Quality section for resolution, complaint closure and satisfaction."
       },
       "sparkt-period-once": {
         "answer": "yes",
-        "evidence": "The note gives Nov 2024 to Oct 2025, and the latest-value column says Oct 2025."
+        "evidence": "The bold current figures sit under Oct 2025. The shared note alongside the warning key gives the full Nov 2024 to Oct 2025 range."
       },
       "sparkt-no-frames": {
         "answer": "yes",
-        "evidence": "Rules divide the table rows, while the lines sit unboxed inside Trend."
+        "evidence": "The line for calls sits on open white between table-wide rules, without a panel around it, as do the remaining traces."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The headers and row positions map names, target, latest value, change and trend."
+        "evidence": "The Target heading sits directly over thresholds such as ≥ 80.0%, while Trend heads the line drawings at far right."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The Target header and ‘Misses its target’ key use the same term."
+        "evidence": "The key uses “Misses its target,” matching the word “Target” over the threshold column."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "The Trend column contains lines and there are no horizontal bars."
+        "evidence": "There are no category labels beside horizontal bars. Calls answered within a minute labels a row that ends in an upward sparkline."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark names and slate column labels are distinct on white."
+        "evidence": "The blue-gray Measure and Target headings read clearly on white, and the dark bold Speed label is stronger still."
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "The Speed and Quality rows have labels, and padding separates populated rows and columns."
+        "evidence": "Fine rules and regular row padding create separation through the three Speed measures. Both full-width group bands carry names."
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "The measure names and figures are dark on the white cells."
+        "evidence": "The ink-dark average call length label and its ≤ 7.0 min target are legible against the unshaded cell background."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "Dark target, latest and change values stand out on white."
+        "evidence": "The bold dark 83.4% and 94.2% figures stand out cleanly on their white rows."
       },
       "legend-only-if-needed": {
         "answer": "yes",
-        "evidence": "Trend lines are directly identified by row, and the only key explains the exclamation status."
+        "evidence": "The Trend heading and measure names identify the plots in place. The sole key supplies the meaning of the two exclamation discs."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "There is no stack with a separate key. The key defines a single warning disc, and each row plots one trace."
       },
       "legend-unboxed": {
         "answer": "yes",
-        "evidence": "The exclamation and words sit free below the rows."
+        "evidence": "At lower left the amber disc and its label sit directly on the canvas, on the same line as the trend note."
       },
       "legend-second-cue": {
         "answer": "yes",
-        "evidence": "The exclamation glyph beside the two values repeats in the key."
+        "evidence": "The exclamation glyph inside the key's circle recurs immediately before 67.9% and 88.3%, linking the symbol to both flagged values."
       },
       "legend-contrast": {
         "answer": "yes",
-        "evidence": "‘Misses its target’ is dark on white, and the exclamation is white on dark amber."
+        "evidence": "The dark “Misses its target” lettering next to the amber icon reads clearly over the white ground."
       },
       "source-line-specific": {
         "answer": "yes",
-        "evidence": "The source names AirDesign’s simulated contact centre service levels, Nov 2024–Oct 2025."
+        "evidence": "The footer names the AirDesign simulation and specifies contact centre service levels for Nov 2024–Oct 2025."
       },
       "source-line-contrast": {
         "answer": "yes",
-        "evidence": "The slate source text contrasts with white."
+        "evidence": "The bottom source sentence uses legible dark blue-gray lettering on the open white margin."
       }
     },
     "consulting": {
       "sparkt-row-anatomy": {
         "answer": "yes",
-        "evidence": "Each measure reads horizontally to a bold Oct value and its own line in Trend."
+        "evidence": "Across from Complaints closed within ten days, the 88.3% value and falling blue trace share the same row band. The other measures follow that grid."
       },
       "sparkt-one-geometry": {
         "answer": "yes",
-        "evidence": "All trends align under the same header and use matching dimensions and a declared twelve-month span."
+        "evidence": "The falling average-call-length line and rising satisfaction line occupy equal-size slots aligned with the other four plots. One period note applies to all six."
       },
       "sparkt-scaling-stated": {
         "answer": "yes",
-        "evidence": "The note explicitly states each trend has its own scale."
+        "evidence": "Below the satisfaction row, the note explicitly says each trend line has its own scale."
       },
       "sparkt-change-direct": {
         "answer": "yes",
-        "evidence": "All six ‘vs Sep 2025’ figures include a plus or minus, including +0.7 pts and −0.8 pts."
+        "evidence": "The September comparison column prints the complaint closure drop as −0.8 pts and the satisfaction increase as +0.7 pts. Each measure has its own signed delta."
       },
       "sparkt-exceptions-only": {
         "answer": "yes",
-        "evidence": "Only the 67.9% and 88.3% rows carry amber status discs. All trends use the same blue."
+        "evidence": "Only the 67.9% and 88.3% rows pair exclamation badges with bright blue lines. Even the downward call-length trace stays gray because 6.6 min meets its ceiling."
       },
       "sparkt-row-order": {
         "answer": "yes",
-        "evidence": "The rows sit under the named headings Speed and Quality."
+        "evidence": "The strong Quality divider starts after Average call length and groups the two service-resolution measures with customer satisfaction."
       },
       "sparkt-period-once": {
         "answer": "yes",
-        "evidence": "The notes date the lines Nov 2024–Oct 2025, and Oct 2025 labels the latest figures."
+        "evidence": "One footer note dates every plot from November 2024 through October 2025, and the Oct 2025 heading dates the current values together."
       },
       "sparkt-no-frames": {
         "answer": "yes",
-        "evidence": "The blue lines sit in a shared column without individual frames."
+        "evidence": "Neither declining blue trace has a panel edge or axes. Only horizontal rules span the full table between rows."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The heading positions identify the target, current period, comparison and each row’s trend."
+        "evidence": "The heading vs Sep 2025 names the comparison for the signed points and minutes immediately below it."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The status text ‘Misses its target’ refers to the column labelled Target."
+        "evidence": "The note calls the plots “Trend lines,” using the same word printed at the top of their column."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "Only line trends are drawn beside the values."
+        "evidence": "Category labels beside horizontal bars are absent. The complaints label leads to a percentage, a signed change and a sloping line."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Near-black row descriptions and dark-grey headings are clear on white."
+        "evidence": "Oct 2025 and vs Sep 2025 appear in dark gray over white with clear letter edges."
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "Spacing and rules organize rows. Both group rows are labelled and there are no blank spacer columns."
+        "evidence": "Visible gutters separate the right-aligned targets, latest values and changes across the same five columns. There is no blank heading slot between them."
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "The dark text in the table cells stands out on white."
+        "evidence": "The dark gray −0.8 pts remains clearly readable in the white complaints cell alongside the darker latest value."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "Current values are near-black and comparison figures dark grey against white."
+        "evidence": "The satisfaction figure 89.7% is bold and almost black on white, with no fill behind the digits."
       },
       "legend-only-if-needed": {
         "answer": "yes",
-        "evidence": "The lines are directly paired with measure names. A separate key decodes only the status symbol."
+        "evidence": "Each row names the measure for its own sparkline, so the footer explains just the warning symbol without adding a series key."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "There is no stack with a separate key. The Quality section shows individual lines, and the single footer entry explains a missed target."
       },
       "legend-unboxed": {
         "answer": "yes",
-        "evidence": "The status symbol and explanatory words have no enclosing box."
+        "evidence": "The warning label sits openly beneath the last Quality row, with whitespace separating it from the date note."
       },
       "legend-second-cue": {
         "answer": "yes",
-        "evidence": "The exclamation symbol next to a value has the same shape as the key’s example."
+        "evidence": "The circle with an exclamation point occurs both in the key and beside the complaint closure result, so its silhouette and glyph identify it."
       },
       "legend-contrast": {
         "answer": "yes",
-        "evidence": "Near-black status wording contrasts with white, and white exclamation with dark amber."
+        "evidence": "The key's near-black words remain distinct from the white field around the brown-orange circle."
       },
       "source-line-specific": {
         "answer": "yes",
-        "evidence": "The footer identifies the simulated contact centre service levels dataset and its Nov 2024–Oct 2025 period."
+        "evidence": "The source credits an AirDesign simulation of contact centre service levels and gives the same one-year date range as the plots."
       },
       "source-line-contrast": {
         "answer": "yes",
-        "evidence": "The dark grey source type is distinct on white."
+        "evidence": "The lighter-weight source credit still has dark gray lettering against white below the legend line."
       }
     },
     "editorial": {
       "sparkt-row-anatomy": {
         "answer": "yes",
-        "evidence": "The name, bold current value and rust trend are aligned on each measure row."
+        "evidence": "Emails answered within a day, the bold 94.2% and the small rising gray curve read straight across the same row, as do the other five measures."
       },
       "sparkt-one-geometry": {
         "answer": "yes",
-        "evidence": "All six trends occupy the same right-column footprint and the note gives a common Nov–Oct span."
+        "evidence": "The rust complaint line and gray satisfaction line share start and end columns and occupy the same vertical band height. The common date note covers all of the traces."
       },
       "sparkt-scaling-stated": {
         "answer": "yes",
-        "evidence": "The note below the table states that every line is on its own scale."
+        "evidence": "The note at the foot of the warm paper table says each trend runs on its own scale."
       },
       "sparkt-change-direct": {
         "answer": "yes",
-        "evidence": "The comparison column prints a signed change in every row, from +0.7 pts to −0.8 pts."
+        "evidence": "The delta alongside the first-contact result is already printed as −0.6 pts. The same comparison column supplies a signed figure for every measure."
       },
       "sparkt-exceptions-only": {
         "answer": "yes",
-        "evidence": "Only the two misses have amber exclamations. Rust is the baseline line colour across all rows."
+        "evidence": "Two rust traces and gold exclamation discs draw attention to the resolution and complaints misses. The call, email, duration and satisfaction traces are all warm gray."
       },
       "sparkt-row-order": {
         "answer": "yes",
-        "evidence": "The named Speed and Quality groups give the rows a visible order."
+        "evidence": "The bold Speed heading covers response times and call duration. Quality covers first-contact resolution, closed complaints and satisfaction."
       },
       "sparkt-period-once": {
         "answer": "yes",
-        "evidence": "Oct 2025 heads the latest column and the note dates the trends Nov 2024 to Oct 2025."
+        "evidence": "Oct 2025 sits over the bold current values. A single note applies the Nov 2024 to Oct 2025 span to the entire Trend column."
       },
       "sparkt-no-frames": {
         "answer": "yes",
-        "evidence": "Individual rust trends have no boxes. The continuous rules separate table rows."
+        "evidence": "The gray satisfaction trace sits directly on the off-white background. Fine rules divide rows without closing a border around any curve."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "‘Measure’, ‘Target’, ‘Oct 2025’, ‘vs Sep 2025’ and ‘Trend’ identify their columns."
+        "evidence": "The 6.6 min result is visibly aligned with Average call length, which names the measure plotted in the gray falling trace on that line."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The status key’s word ‘target’ repeats the Target heading."
+        "evidence": "The plain “Trend” column heading agrees with “Trend lines” in the note about time and scaling."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are no horizontal bar categories. The left-aligned Average call length text names a row with a minutes figure and a gray line."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Near-black measure names and dark warm-grey headings contrast with cream."
+        "evidence": "The warm dark gray Trend title and the near-black Quality label both read cleanly on the ivory sheet."
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "The group headings are populated and padding separates the table contents."
+        "evidence": "The wider delta type has a clear gutter before the trend column, and light horizontal lines do the work of separating adjacent data rows."
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "The row text and numbers are dark on the cream cells."
+        "evidence": "The ≥ 95.0% requirement and adjacent −0.8 pts comparison are dark enough to stand out against the cream paper."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "The black latest values and dark warm-grey changes are legible on cream."
+        "evidence": "The first-contact and complaint results, 67.9% and 88.3%, are heavy dark numerals on ivory beside separate alert discs."
       },
       "legend-only-if-needed": {
         "answer": "yes",
-        "evidence": "Line identities are explicit in the rows. The small aside explains the unfamiliar status icon."
+        "evidence": "The six measure names already identify their corresponding lines. The little footer key explains the extra exclamation marks used on the two misses."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "There is no stacked series with a separate key. The gold disc key labels a status and the adjacent footnote explains single-line plots."
       },
       "legend-unboxed": {
         "answer": "yes",
-        "evidence": "The alert key appears as a standalone icon and words without an enclosing border."
+        "evidence": "The gold disc and dark label share the bare cream surface with the sentence to their right."
       },
       "legend-second-cue": {
         "answer": "yes",
-        "evidence": "A visible exclamation matches the status key by glyph, independently of amber hue."
+        "evidence": "The gold key disc's white exclamation is repeated in the badges at the start of the 67.9% and 88.3% entries."
       },
       "legend-contrast": {
         "answer": "yes",
-        "evidence": "The key text is near-black on cream, and its white exclamation is distinct against dark amber."
+        "evidence": "“Misses its target” is printed dark against the pale warm paper, separately from the colored disc."
       },
       "source-line-specific": {
         "answer": "yes",
-        "evidence": "The source names AirDesign’s contact centre service level simulation and the Nov 2024–Oct 2025 window."
+        "evidence": "The final line identifies contact centre service levels as the simulated dataset and names AirDesign and the dates."
       },
       "source-line-contrast": {
         "answer": "yes",
-        "evidence": "The dark warm-grey source stands out on cream."
+        "evidence": "The brown-gray source credit is clearly legible against the open pale cream space under the key."
       }
     },
     "midnight": {
       "sparkt-row-anatomy": {
         "answer": "yes",
-        "evidence": "Rows pair each name with a bold white Oct value and a blue trend on the same line."
+        "evidence": "Average call length shares a row with the white 6.6 min value and descending gray line. This same left-to-right arrangement runs through both groups."
       },
       "sparkt-one-geometry": {
         "answer": "yes",
-        "evidence": "The six lines share left and right limits, height and the same stated date range."
+        "evidence": "The first gray Speed trace and last gray Quality trace reach the same right edge from the same start column and fit equally tall slots. The footnote gives the shared date span."
       },
       "sparkt-scaling-stated": {
         "answer": "yes",
-        "evidence": "The small note explicitly says ‘each on its own scale’."
+        "evidence": "The slate note next to the yellow legend specifies that each trend line has its own scale."
       },
       "sparkt-change-direct": {
         "answer": "yes",
-        "evidence": "Each row has a signed ‘vs Sep 2025’ change, including −0.1 min and −0.6 pts."
+        "evidence": "Each white result has a signed slate comparison beside it. The two flagged Quality entries read −0.6 pts and −0.8 pts."
       },
       "sparkt-exceptions-only": {
         "answer": "yes",
-        "evidence": "Yellow exclamations appear on first-contact resolution and complaint closure only. The lines all share one blue."
+        "evidence": "The blue lines and yellow warning discs appear on the two sub-target Quality rows. Satisfying rows use slate-gray lines and leave the status position clear."
       },
       "sparkt-row-order": {
         "answer": "yes",
-        "evidence": "The table uses named Speed and Quality sections."
+        "evidence": "White headings and long white rules divide response speed and call duration from the three customer service outcomes."
       },
       "sparkt-period-once": {
         "answer": "yes",
-        "evidence": "The latest figures are headed Oct 2025, and the note gives Nov 2024 to Oct 2025 for trends."
+        "evidence": "The right-aligned current readings share the Oct 2025 column. The line of slate text below the table dates the Trend column as a group."
       },
       "sparkt-no-frames": {
         "answer": "yes",
-        "evidence": "Thin rules separate rows and no border frames a line in its cell."
+        "evidence": "The blue resolution trace is drawn right on the navy field. The row separator has no sides that would box it or its neighbors in."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Column heads sit immediately above their respective measure, target, latest, change and trend entries."
+        "evidence": "The Quality label spans the section ending with Customers satisfied with the call. Each individual measure name lines up with its own value and plot."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The key explains misses using the same ‘target’ term as the heading."
+        "evidence": "The word “target” in the yellow-symbol legend refers directly to the thresholds under Target, the same word the table uses."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No labels sit beside horizontal bars. The white measure names identify rows with unframed gray or blue traces on the far right."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "White row names and light slate headings contrast with navy."
+        "evidence": "The muted blue-gray date and comparison headings both stand out clearly against the nearly black navy."
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "Rules and padding separate data, and section rows carry names."
+        "evidence": "The threshold and current-value columns are separated by a gutter with space for the yellow badges. Full-width rules and padding separate the rows."
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "Table cell text is white or light blue-grey on navy."
+        "evidence": "The light 95.0% threshold and slate −0.8 pts in the complaints row stay legible on the dark fill."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "White latest values and light-slate changes stand out on deep navy."
+        "evidence": "The bright bold 6.6 min and 89.7% have substantial contrast with the navy beneath them."
       },
       "legend-only-if-needed": {
         "answer": "yes",
-        "evidence": "The lines have their row names. The small key does the separate job of identifying misses."
+        "evidence": "The caption under the table decodes the yellow disc. The names of the plotted service measures remain in the rows themselves."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "There is no stacked chart with a separate key. The only key item is a yellow disc, shown below separate line plots for Speed and Quality."
       },
       "legend-unboxed": {
         "answer": "yes",
-        "evidence": "The gold-disc key sits directly on the navy field."
+        "evidence": "The white caption and yellow icon rest on the same uninterrupted navy surface as the source credit."
       },
       "legend-second-cue": {
         "answer": "yes",
-        "evidence": "A dark exclamation in each gold disc repeats the marked shape in the key."
+        "evidence": "The symbol is a dark exclamation inside a circle in the footer and beside both missed values, so it can be matched by the punctuation and shape."
       },
       "legend-contrast": {
         "answer": "yes",
-        "evidence": "The status wording is white on navy, with a dark glyph on bright amber."
+        "evidence": "The warning phrase is white on deep navy, and the dark exclamation reads clearly inside the yellow disc."
       },
       "source-line-specific": {
         "answer": "yes",
-        "evidence": "The source gives the AirDesign simulated contact centre service levels and date range."
+        "evidence": "The credit at the bottom names simulated contact centre service levels and identifies AirDesign as the source for the stated year."
       },
       "source-line-contrast": {
         "answer": "yes",
-        "evidence": "The light-slate attribution contrasts with deep navy."
+        "evidence": "The slate-blue credit remains readable along its entire length against the navy background, including the closing dates."
       }
     },
     "neutral": {
       "sparkt-row-anatomy": {
         "answer": "yes",
-        "evidence": "Every measure row leads through a bold Oct value to its sparkline in the Trend column."
+        "evidence": "The customer satisfaction label, 89.7% figure and climbing gray line align horizontally in the last row, continuing the layout of the five above."
       },
       "sparkt-one-geometry": {
         "answer": "yes",
-        "evidence": "The lines are parallel in placement and the same width and height, with a shared date range in the note."
+        "evidence": "All six lines run the same distance across the last column and use the same plot height. Opposite slopes on the call length and call response rows fill that same span within the one stated date window."
       },
       "sparkt-scaling-stated": {
         "answer": "yes",
-        "evidence": "The note says each line has its own scale."
+        "evidence": "After dating the trends, the footer note says “each on its own scale.” The column therefore has an explicit scaling convention."
       },
       "sparkt-change-direct": {
         "answer": "yes",
-        "evidence": "The six values under ‘vs Sep 2025’ all carry explicit signs."
+        "evidence": "Under vs Sep 2025, calls and emails carry +0.7 pts and call length carries −0.1 min. The three Quality rows also each print a signed comparison."
       },
       "sparkt-exceptions-only": {
         "answer": "yes",
-        "evidence": "Only the measures at 67.9% and 88.3% have amber status discs. Blue is common across the lines."
+        "evidence": "The complaint and first-contact shortfalls are the only rows that take the stronger line weight, blue stroke and alert badge. All four qualifying metrics use thin neutral gray traces."
       },
       "sparkt-row-order": {
         "answer": "yes",
-        "evidence": "The labels Speed and Quality organize the measures into named sections."
+        "evidence": "A labeled boundary between Average call length and Issues resolved on first contact separates the named Speed and Quality blocks."
       },
       "sparkt-period-once": {
         "answer": "yes",
-        "evidence": "The date range appears in the trend note and Oct 2025 heads the current values."
+        "evidence": "The Oct 2025 heading covers the latest value for the full table, and the range is given together for all lines in the note following the badge key."
       },
       "sparkt-no-frames": {
         "answer": "yes",
-        "evidence": "No individual outline surrounds a sparkline."
+        "evidence": "The email plot has clear white space around its ends and is drawn on the table itself, like the other sparklines."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "A reader can trace the row name to the target, latest figure, delta and line using the heads and table rules."
+        "evidence": "Oct 2025 sits over the bold result figures, distinguishing them from the threshold and month-on-month comparison on either side."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "‘Misses its target’ and ‘Target’ use the same wording for the comparison threshold."
+        "evidence": "The line-period note ends its range at Oct 2025, the same plain date used to label the newest values."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "The exhibit has no horizontal bars with category labels. Customers satisfied with the call is a left-aligned row name for a line plot."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Black names and dark grey headers are legible against white."
+        "evidence": "The semibold gray-blue Measure label is clear on white, followed by the heavier black Speed and Quality labels."
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "Padding and row rules provide space throughout. Speed and Quality are real headings."
+        "evidence": "The space after the longest measure comes from the width of the Measure column. The next occupied column is Target, without an empty column or intervening blank row."
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "Dark labels and numbers contrast with the white cells."
+        "evidence": "On the email row the regular-weight ≥ 90.0% and the quieter +0.7 pts still read cleanly on the plain white background."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "Dark target and latest values and dark grey deltas sit on white."
+        "evidence": "The bold 94.2% and 6.6 min form a high-contrast vertical column of dark ink on white."
       },
       "legend-only-if-needed": {
         "answer": "yes",
-        "evidence": "The lines are identified by their measure rows and the status alone receives a key."
+        "evidence": "Measure labels at the left tell the reader what every plot tracks. The one entry below the table answers the separate question of what the badge means."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stacked marks have a separate key. The amber status key refers to badges in the value column, alongside one line per row."
       },
       "legend-unboxed": {
         "answer": "yes",
-        "evidence": "The below-table exclamation key has no outer box."
+        "evidence": "The symbol explanation starts flush with the table's left edge with only the disc itself filled. Its label has no surrounding border or tinted container."
       },
       "legend-second-cue": {
         "answer": "yes",
-        "evidence": "The repeated exclamation glyph, alongside the text definition, matches the two in-table status discs."
+        "evidence": "Look for the circular icon with a white exclamation immediately to the left of the two current values under target. It matches the glyph printed before the key text."
       },
       "legend-contrast": {
         "answer": "yes",
-        "evidence": "Black key wording contrasts with white and the white glyph is clear on amber."
+        "evidence": "The status explanation is dark ink against white and has distinct letterforms even where it sits close to the amber mark."
       },
       "source-line-specific": {
         "answer": "yes",
-        "evidence": "The footer names the contact centre service levels simulation, Nov 2024–Oct 2025."
+        "evidence": "The credit identifies AirDesign as the simulator, contact centre service levels as the subject and Nov 2024–Oct 2025 as the dataset period."
       },
       "source-line-contrast": {
         "answer": "yes",
-        "evidence": "Grey attribution lettering is distinct against white."
+        "evidence": "The thinner gray source text contrasts with the white region below the icon and trend note."
       }
     },
     "technical": {
       "sparkt-row-anatomy": {
         "answer": "yes",
-        "evidence": "Each of the six measures has its name, bold latest figure and blue trend aligned across its row."
+        "evidence": "Issues resolved on first contact aligns with 67.9% and its falling dark-blue plot in one band. Each of the six entries uses the same name, value and line arrangement."
       },
       "sparkt-one-geometry": {
         "answer": "yes",
-        "evidence": "The trend column uses consistent line width and height and a single stated date span."
+        "evidence": "The sparkline for emails and the one for complaints occupy identical-height spaces aligned at both ends under Trend, like the other four. The note describes a single date range for the full column."
       },
       "sparkt-scaling-stated": {
         "answer": "yes",
-        "evidence": "The footnote explicitly identifies an independent scale for every line."
+        "evidence": "The blue-gray footer note explicitly assigns its own scale to each line after identifying the date range."
       },
       "sparkt-change-direct": {
         "answer": "yes",
-        "evidence": "All rows print a signed September comparison, including −0.8 pts for complaints."
+        "evidence": "The call-length decrease is given as −0.1 min and satisfaction as +0.7 pts in a full column of already-signed month-on-month changes."
       },
       "sparkt-exceptions-only": {
         "answer": "yes",
-        "evidence": "The only alert marks accompany 67.9% against 75% and 88.3% against 95%. All lines share one blue."
+        "evidence": "Dark-blue emphasis is reserved for the lines across from 67.9% and 88.3%, the two rows whose latest figures have amber markers. The other four lines share a subdued gray."
       },
       "sparkt-row-order": {
         "answer": "yes",
-        "evidence": "Named Speed and Quality rows introduce the two groups."
+        "evidence": "A navy horizontal rule under Speed introduces the response and call length measures. A second rule beneath Quality introduces the outcomes."
       },
       "sparkt-period-once": {
         "answer": "yes",
-        "evidence": "The time note gives Nov 2024 to Oct 2025, with the latest value dated Oct 2025 in the heading."
+        "evidence": "The trend sentence provides Nov 2024 to Oct 2025 across all the lines, and the column heading above 83.4% through 89.7% identifies Oct 2025 as the value date."
       },
       "sparkt-no-frames": {
         "answer": "yes",
-        "evidence": "The trends are free strokes inside cells with no chart frames."
+        "evidence": "The dark-blue complaint line has open space on both ends and sits on the pale canvas. The other plots also have only table-wide row dividers nearby."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The headings line up with all data columns, and each trend sits on its named measure row."
+        "evidence": "The label Measure heads the column of service names. The adjacent Target column holds matching requirements, for example ≤ 7.0 min across from Average call length."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The alert wording ‘Misses its target’ matches the column term Target."
+        "evidence": "The footer spells out a “target” miss, reusing the plain table heading above the ≥ and ≤ thresholds."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are no category labels next to horizontal bars. The trend figures are drawn as thin open lines, with their measure labels in the first table column."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Navy names and slate headers contrast with the pale blue-grey background."
+        "evidence": "The dark blue-gray labels across the header, including the compact comparison heading, are distinct from the pale blue-gray background."
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "Column padding and rules create spacing, and both section rows have content."
+        "evidence": "The heavy group dividers and fine interior rules space the visible rows. A gutter after the signed comparisons opens up the last column without an empty heading."
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "The text and numeric table cells use dark foregrounds on pale blue-grey."
+        "evidence": "The navy complaint label and its ≥ 95.0% threshold remain clear over the pale blue field, with the −0.8 pts still easy to read."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy values and slate signed changes stand out on the light surface."
+        "evidence": "The latest values sit in bold dark navy over the pale slide, including the 88.3% figure beside the separate brown status badge."
       },
       "legend-only-if-needed": {
         "answer": "yes",
-        "evidence": "No key repeats row names for the trend lines. The status glyph has its own explanatory entry."
+        "evidence": "The plots are identified by the inline row labels. The footer uses its one key entry to explain the status symbol beside the current values."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "There is no stack with a separate key for ordered segments. The footer explains one alert disc, and Trend contains individual line plots."
       },
       "legend-unboxed": {
         "answer": "yes",
-        "evidence": "The status icon and text sit openly below the table."
+        "evidence": "The icon and its text sit on the bare pale surface immediately below the last measure, with a horizontal gap to the scale sentence."
       },
       "legend-second-cue": {
         "answer": "yes",
-        "evidence": "An exclamation glyph is present both beside misses and beside the key wording."
+        "evidence": "The upright exclamation with its separate dot is visible both in the footer icon and in the status circles before the two below-target figures."
       },
       "legend-contrast": {
         "answer": "yes",
-        "evidence": "Dark key text contrasts with pale blue-grey, and white contrasts with the amber disc."
+        "evidence": "The dark navy status label is clearly legible on the pale gray-blue field at the bottom of the table."
       },
       "source-line-specific": {
         "answer": "yes",
-        "evidence": "The source identifies the AirDesign simulated contact centre service levels from Nov 2024 to Oct 2025."
+        "evidence": "The source line traces the exhibit to AirDesign’s contact centre service levels simulation and specifies the period ending October 2025."
       },
       "source-line-contrast": {
         "answer": "yes",
-        "evidence": "Dark slate attribution text contrasts with pale blue-grey."
+        "evidence": "The credit uses dark slate text directly on the pale surface, making its dataset name and date range clear."
       }
-    }
-  },
-  "images": {
-    "clinical": "sha256:e79362088c3cdd41811c613ee514932b23797eb13832eaec228382c01174b754",
-    "consulting": "sha256:c7cfbee7fe29f848eb5f03e15657d0654958af321e04bf438edd6b563fe1276a",
-    "editorial": "sha256:4d4c3d0dd1111de23913039936ad5a164067ac843bf27a5b2f2cd075260c0258",
-    "midnight": "sha256:66d73b669b06eb1b4d00edcea856388f76ff8a71938960a7561b1ac73579fb79",
-    "neutral": "sha256:22971e15773e5c02bcf7d520b7b88eceb7b3b46f2b58a4fa356f542b5eb7dacb",
-    "technical": "sha256:5cb608389ac13ec85f2f5809000a8baccecdc97e2566f18d602400b36268912a"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:74dc51b57048faa08210734e49c4b3c5de0ba7b08a2be56ec3c1eb4e5f387c9d",
-      "freshHash": "sha256:e79362088c3cdd41811c613ee514932b23797eb13832eaec228382c01174b754",
-      "channelDelta": 8,
-      "percentOverDelta": 0.000048225308641975306,
-      "maxChannelDelta": 33
-    },
-    "consulting": {
-      "judgedHash": "sha256:c93b27a3b809f89fca90e354ed1fd07fc7fc879b7543d4fd92e44d01f645911b",
-      "freshHash": "sha256:c7cfbee7fe29f848eb5f03e15657d0654958af321e04bf438edd6b563fe1276a",
-      "channelDelta": 8,
-      "percentOverDelta": 0.000048225308641975306,
-      "maxChannelDelta": 33
-    },
-    "editorial": {
-      "judgedHash": "sha256:cf184d13951cb68c9119f6171e0fa9afeaf2204d175783a83611b83289275b46",
-      "freshHash": "sha256:4d4c3d0dd1111de23913039936ad5a164067ac843bf27a5b2f2cd075260c0258",
-      "channelDelta": 8,
-      "percentOverDelta": 0.000048225308641975306,
-      "maxChannelDelta": 14
-    },
-    "midnight": {
-      "judgedHash": "sha256:5242ba1fe911627956768d346a223f61b88bc570b1de18d47a4771f9882e074e",
-      "freshHash": "sha256:66d73b669b06eb1b4d00edcea856388f76ff8a71938960a7561b1ac73579fb79",
-      "channelDelta": 8,
-      "percentOverDelta": 0.000048225308641975306,
-      "maxChannelDelta": 19
-    },
-    "neutral": {
-      "judgedHash": "sha256:4ce01dd6c96d0967383ea1f4b559916d26a8bda46bd1a85b7f234248b9534e63",
-      "freshHash": "sha256:22971e15773e5c02bcf7d520b7b88eceb7b3b46f2b58a4fa356f542b5eb7dacb",
-      "channelDelta": 8,
-      "percentOverDelta": 0.000048225308641975306,
-      "maxChannelDelta": 15
-    },
-    "technical": {
-      "judgedHash": "sha256:5cb608389ac13ec85f2f5809000a8baccecdc97e2566f18d602400b36268912a",
-      "freshHash": "sha256:5cb608389ac13ec85f2f5809000a8baccecdc97e2566f18d602400b36268912a",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
     }
   },
   "history": [
@@ -713,6 +709,1076 @@
           "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
         }
       ]
+    },
+    {
+      "definition": "sha256:214143dfe291d7ecef96d8e620073dd619ce126d58265969d7385aed2ac6bf0c",
+      "checklist": "sha256:5997622d198af2a2b885f423ebb3e53c0342e72084e68dcb1525ed6e3c88cee5",
+      "images": {
+        "clinical": "sha256:e79362088c3cdd41811c613ee514932b23797eb13832eaec228382c01174b754",
+        "consulting": "sha256:c7cfbee7fe29f848eb5f03e15657d0654958af321e04bf438edd6b563fe1276a",
+        "editorial": "sha256:4d4c3d0dd1111de23913039936ad5a164067ac843bf27a5b2f2cd075260c0258",
+        "midnight": "sha256:66d73b669b06eb1b4d00edcea856388f76ff8a71938960a7561b1ac73579fb79",
+        "neutral": "sha256:22971e15773e5c02bcf7d520b7b88eceb7b3b46f2b58a4fa356f542b5eb7dacb",
+        "technical": "sha256:5cb608389ac13ec85f2f5809000a8baccecdc97e2566f18d602400b36268912a"
+      },
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "sparkt-row-anatomy": {
+            "answer": "yes",
+            "evidence": "The calls row links its name, 83.4% and rise on one line, as do the other five rows."
+          },
+          "sparkt-one-geometry": {
+            "answer": "yes",
+            "evidence": "All six lines have matching widths and height under Trend and share the stated Nov 2024–Oct 2025 span."
+          },
+          "sparkt-scaling-stated": {
+            "answer": "yes",
+            "evidence": "The note says each trend line is on its own scale."
+          },
+          "sparkt-change-direct": {
+            "answer": "yes",
+            "evidence": "Every measure carries a signed value under ‘vs Sep 2025’, including −0.1 min for call length."
+          },
+          "sparkt-exceptions-only": {
+            "answer": "yes",
+            "evidence": "Amber exclamations mark only the two target misses. All six trend lines share the same ordinary blue."
+          },
+          "sparkt-row-order": {
+            "answer": "yes",
+            "evidence": "Speed and Quality are named groups, each with three measures."
+          },
+          "sparkt-period-once": {
+            "answer": "yes",
+            "evidence": "The note gives Nov 2024 to Oct 2025, and the latest-value column says Oct 2025."
+          },
+          "sparkt-no-frames": {
+            "answer": "yes",
+            "evidence": "Rules divide the table rows, while the lines sit unboxed inside Trend."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The headers and row positions map names, target, latest value, change and trend."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The Target header and ‘Misses its target’ key use the same term."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The Trend column contains lines and there are no horizontal bars."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark names and slate column labels are distinct on white."
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "The Speed and Quality rows have labels, and padding separates populated rows and columns."
+          },
+          "cell-contrast": {
+            "answer": "yes",
+            "evidence": "The measure names and figures are dark on the white cells."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark target, latest and change values stand out on white."
+          },
+          "legend-only-if-needed": {
+            "answer": "yes",
+            "evidence": "Trend lines are directly identified by row, and the only key explains the exclamation status."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The exclamation and words sit free below the rows."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "The exclamation glyph beside the two values repeats in the key."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "‘Misses its target’ is dark on white, and the exclamation is white on dark amber."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "The source names AirDesign’s simulated contact centre service levels, Nov 2024–Oct 2025."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "The slate source text contrasts with white."
+          }
+        },
+        "consulting": {
+          "sparkt-row-anatomy": {
+            "answer": "yes",
+            "evidence": "Each measure reads horizontally to a bold Oct value and its own line in Trend."
+          },
+          "sparkt-one-geometry": {
+            "answer": "yes",
+            "evidence": "All trends align under the same header and use matching dimensions and a declared twelve-month span."
+          },
+          "sparkt-scaling-stated": {
+            "answer": "yes",
+            "evidence": "The note explicitly states each trend has its own scale."
+          },
+          "sparkt-change-direct": {
+            "answer": "yes",
+            "evidence": "All six ‘vs Sep 2025’ figures include a plus or minus, including +0.7 pts and −0.8 pts."
+          },
+          "sparkt-exceptions-only": {
+            "answer": "yes",
+            "evidence": "Only the 67.9% and 88.3% rows carry amber status discs. All trends use the same blue."
+          },
+          "sparkt-row-order": {
+            "answer": "yes",
+            "evidence": "The rows sit under the named headings Speed and Quality."
+          },
+          "sparkt-period-once": {
+            "answer": "yes",
+            "evidence": "The notes date the lines Nov 2024–Oct 2025, and Oct 2025 labels the latest figures."
+          },
+          "sparkt-no-frames": {
+            "answer": "yes",
+            "evidence": "The blue lines sit in a shared column without individual frames."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The heading positions identify the target, current period, comparison and each row’s trend."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The status text ‘Misses its target’ refers to the column labelled Target."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Only line trends are drawn beside the values."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black row descriptions and dark-grey headings are clear on white."
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "Spacing and rules organize rows. Both group rows are labelled and there are no blank spacer columns."
+          },
+          "cell-contrast": {
+            "answer": "yes",
+            "evidence": "The dark text in the table cells stands out on white."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Current values are near-black and comparison figures dark grey against white."
+          },
+          "legend-only-if-needed": {
+            "answer": "yes",
+            "evidence": "The lines are directly paired with measure names. A separate key decodes only the status symbol."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The status symbol and explanatory words have no enclosing box."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "The exclamation symbol next to a value has the same shape as the key’s example."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black status wording contrasts with white, and white exclamation with dark amber."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "The footer identifies the simulated contact centre service levels dataset and its Nov 2024–Oct 2025 period."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "The dark grey source type is distinct on white."
+          }
+        },
+        "editorial": {
+          "sparkt-row-anatomy": {
+            "answer": "yes",
+            "evidence": "The name, bold current value and rust trend are aligned on each measure row."
+          },
+          "sparkt-one-geometry": {
+            "answer": "yes",
+            "evidence": "All six trends occupy the same right-column footprint and the note gives a common Nov–Oct span."
+          },
+          "sparkt-scaling-stated": {
+            "answer": "yes",
+            "evidence": "The note below the table states that every line is on its own scale."
+          },
+          "sparkt-change-direct": {
+            "answer": "yes",
+            "evidence": "The comparison column prints a signed change in every row, from +0.7 pts to −0.8 pts."
+          },
+          "sparkt-exceptions-only": {
+            "answer": "yes",
+            "evidence": "Only the two misses have amber exclamations. Rust is the baseline line colour across all rows."
+          },
+          "sparkt-row-order": {
+            "answer": "yes",
+            "evidence": "The named Speed and Quality groups give the rows a visible order."
+          },
+          "sparkt-period-once": {
+            "answer": "yes",
+            "evidence": "Oct 2025 heads the latest column and the note dates the trends Nov 2024 to Oct 2025."
+          },
+          "sparkt-no-frames": {
+            "answer": "yes",
+            "evidence": "Individual rust trends have no boxes. The continuous rules separate table rows."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "‘Measure’, ‘Target’, ‘Oct 2025’, ‘vs Sep 2025’ and ‘Trend’ identify their columns."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The status key’s word ‘target’ repeats the Target heading."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black measure names and dark warm-grey headings contrast with cream."
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "The group headings are populated and padding separates the table contents."
+          },
+          "cell-contrast": {
+            "answer": "yes",
+            "evidence": "The row text and numbers are dark on the cream cells."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "The black latest values and dark warm-grey changes are legible on cream."
+          },
+          "legend-only-if-needed": {
+            "answer": "yes",
+            "evidence": "Line identities are explicit in the rows. The small aside explains the unfamiliar status icon."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The alert key appears as a standalone icon and words without an enclosing border."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "A visible exclamation matches the status key by glyph, independently of amber hue."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "The key text is near-black on cream, and its white exclamation is distinct against dark amber."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "The source names AirDesign’s contact centre service level simulation and the Nov 2024–Oct 2025 window."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "The dark warm-grey source stands out on cream."
+          }
+        },
+        "midnight": {
+          "sparkt-row-anatomy": {
+            "answer": "yes",
+            "evidence": "Rows pair each name with a bold white Oct value and a blue trend on the same line."
+          },
+          "sparkt-one-geometry": {
+            "answer": "yes",
+            "evidence": "The six lines share left and right limits, height and the same stated date range."
+          },
+          "sparkt-scaling-stated": {
+            "answer": "yes",
+            "evidence": "The small note explicitly says ‘each on its own scale’."
+          },
+          "sparkt-change-direct": {
+            "answer": "yes",
+            "evidence": "Each row has a signed ‘vs Sep 2025’ change, including −0.1 min and −0.6 pts."
+          },
+          "sparkt-exceptions-only": {
+            "answer": "yes",
+            "evidence": "Yellow exclamations appear on first-contact resolution and complaint closure only. The lines all share one blue."
+          },
+          "sparkt-row-order": {
+            "answer": "yes",
+            "evidence": "The table uses named Speed and Quality sections."
+          },
+          "sparkt-period-once": {
+            "answer": "yes",
+            "evidence": "The latest figures are headed Oct 2025, and the note gives Nov 2024 to Oct 2025 for trends."
+          },
+          "sparkt-no-frames": {
+            "answer": "yes",
+            "evidence": "Thin rules separate rows and no border frames a line in its cell."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Column heads sit immediately above their respective measure, target, latest, change and trend entries."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The key explains misses using the same ‘target’ term as the heading."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "White row names and light slate headings contrast with navy."
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "Rules and padding separate data, and section rows carry names."
+          },
+          "cell-contrast": {
+            "answer": "yes",
+            "evidence": "Table cell text is white or light blue-grey on navy."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "White latest values and light-slate changes stand out on deep navy."
+          },
+          "legend-only-if-needed": {
+            "answer": "yes",
+            "evidence": "The lines have their row names. The small key does the separate job of identifying misses."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The gold-disc key sits directly on the navy field."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "A dark exclamation in each gold disc repeats the marked shape in the key."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "The status wording is white on navy, with a dark glyph on bright amber."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "The source gives the AirDesign simulated contact centre service levels and date range."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "The light-slate attribution contrasts with deep navy."
+          }
+        },
+        "neutral": {
+          "sparkt-row-anatomy": {
+            "answer": "yes",
+            "evidence": "Every measure row leads through a bold Oct value to its sparkline in the Trend column."
+          },
+          "sparkt-one-geometry": {
+            "answer": "yes",
+            "evidence": "The lines are parallel in placement and the same width and height, with a shared date range in the note."
+          },
+          "sparkt-scaling-stated": {
+            "answer": "yes",
+            "evidence": "The note says each line has its own scale."
+          },
+          "sparkt-change-direct": {
+            "answer": "yes",
+            "evidence": "The six values under ‘vs Sep 2025’ all carry explicit signs."
+          },
+          "sparkt-exceptions-only": {
+            "answer": "yes",
+            "evidence": "Only the measures at 67.9% and 88.3% have amber status discs. Blue is common across the lines."
+          },
+          "sparkt-row-order": {
+            "answer": "yes",
+            "evidence": "The labels Speed and Quality organize the measures into named sections."
+          },
+          "sparkt-period-once": {
+            "answer": "yes",
+            "evidence": "The date range appears in the trend note and Oct 2025 heads the current values."
+          },
+          "sparkt-no-frames": {
+            "answer": "yes",
+            "evidence": "No individual outline surrounds a sparkline."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "A reader can trace the row name to the target, latest figure, delta and line using the heads and table rules."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "‘Misses its target’ and ‘Target’ use the same wording for the comparison threshold."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Black names and dark grey headers are legible against white."
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "Padding and row rules provide space throughout. Speed and Quality are real headings."
+          },
+          "cell-contrast": {
+            "answer": "yes",
+            "evidence": "Dark labels and numbers contrast with the white cells."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark target and latest values and dark grey deltas sit on white."
+          },
+          "legend-only-if-needed": {
+            "answer": "yes",
+            "evidence": "The lines are identified by their measure rows and the status alone receives a key."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The below-table exclamation key has no outer box."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "The repeated exclamation glyph, alongside the text definition, matches the two in-table status discs."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Black key wording contrasts with white and the white glyph is clear on amber."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "The footer names the contact centre service levels simulation, Nov 2024–Oct 2025."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Grey attribution lettering is distinct against white."
+          }
+        },
+        "technical": {
+          "sparkt-row-anatomy": {
+            "answer": "yes",
+            "evidence": "Each of the six measures has its name, bold latest figure and blue trend aligned across its row."
+          },
+          "sparkt-one-geometry": {
+            "answer": "yes",
+            "evidence": "The trend column uses consistent line width and height and a single stated date span."
+          },
+          "sparkt-scaling-stated": {
+            "answer": "yes",
+            "evidence": "The footnote explicitly identifies an independent scale for every line."
+          },
+          "sparkt-change-direct": {
+            "answer": "yes",
+            "evidence": "All rows print a signed September comparison, including −0.8 pts for complaints."
+          },
+          "sparkt-exceptions-only": {
+            "answer": "yes",
+            "evidence": "The only alert marks accompany 67.9% against 75% and 88.3% against 95%. All lines share one blue."
+          },
+          "sparkt-row-order": {
+            "answer": "yes",
+            "evidence": "Named Speed and Quality rows introduce the two groups."
+          },
+          "sparkt-period-once": {
+            "answer": "yes",
+            "evidence": "The time note gives Nov 2024 to Oct 2025, with the latest value dated Oct 2025 in the heading."
+          },
+          "sparkt-no-frames": {
+            "answer": "yes",
+            "evidence": "The trends are free strokes inside cells with no chart frames."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The headings line up with all data columns, and each trend sits on its named measure row."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The alert wording ‘Misses its target’ matches the column term Target."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Navy names and slate headers contrast with the pale blue-grey background."
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "Column padding and rules create spacing, and both section rows have content."
+          },
+          "cell-contrast": {
+            "answer": "yes",
+            "evidence": "The text and numeric table cells use dark foregrounds on pale blue-grey."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy values and slate signed changes stand out on the light surface."
+          },
+          "legend-only-if-needed": {
+            "answer": "yes",
+            "evidence": "No key repeats row names for the trend lines. The status glyph has its own explanatory entry."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The status icon and text sit openly below the table."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "An exclamation glyph is present both beside misses and beside the key wording."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Dark key text contrasts with pale blue-grey, and white contrasts with the amber disc."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "The source identifies the AirDesign simulated contact centre service levels from Nov 2024 to Oct 2025."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Dark slate attribution text contrasts with pale blue-grey."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:2ae959f335b9fa5877704e1b2ebab1d1f70140e1b051038683853bc654b269c9",
+      "checklist": "sha256:5997622d198af2a2b885f423ebb3e53c0342e72084e68dcb1525ed6e3c88cee5",
+      "images": {
+        "clinical": "sha256:99b88b8a6cc9fd15d61f4043e62903a486f0ab88736a69fa17d01e213d0ecddb",
+        "consulting": "sha256:de18ccb679015acb990075620acb259cc06d133ca53b1dfa7c2f0f13e31dce71",
+        "editorial": "sha256:3cc4c5b0d7b9a2f24fd5ea7b0f65bdf3353fb1e53ca75d3dd2a06c38593160cc",
+        "midnight": "sha256:f494b3decd6a61b963304012296e84333a69881b8d5b144200b946ff89fc1992",
+        "neutral": "sha256:3d35ce9f55032ea2feba91a199be29d7fe23ee6b0b9579835c98ba3d64c25860",
+        "technical": "sha256:369df2692a53a85ff2dbe12808c7f60c35f401496aaca819b90a83317c5f3de4"
+      },
+      "date": "2026-12-05",
+      "answers": {
+        "clinical": {
+          "sparkt-row-anatomy": {
+            "answer": "yes",
+            "evidence": "Calls answered within a minute, its bold 83.4% and its rising line read across one row. The other five measures use the same arrangement."
+          },
+          "sparkt-one-geometry": {
+            "answer": "yes",
+            "evidence": "The rising calls line and falling call-length line occupy matching width and height in the rightmost column. The shared note gives Nov 2024 to Oct 2025 for all six."
+          },
+          "sparkt-scaling-stated": {
+            "answer": "yes",
+            "evidence": "The note beside the amber status key explicitly says each line is on its own scale."
+          },
+          "sparkt-change-direct": {
+            "answer": "yes",
+            "evidence": "The vs Sep 2025 column prints signed differences on all rows, including +0.7 pts for calls and −0.1 min for average call length."
+          },
+          "sparkt-exceptions-only": {
+            "answer": "no",
+            "evidence": "Amber exclamation marks appear only beside the 67.9% and 88.3% misses, but the unflagged Speed rows use saturated blue sparklines rather than a neutral stroke."
+          },
+          "sparkt-row-order": {
+            "answer": "yes",
+            "evidence": "Speed heads the three response and length measures, while Quality heads three resolution, complaint and satisfaction measures."
+          },
+          "sparkt-period-once": {
+            "answer": "yes",
+            "evidence": "One note beneath the table assigns Nov 2024 to Oct 2025 to the trend lines, and Oct 2025 heads the latest-value column across all rows."
+          },
+          "sparkt-no-frames": {
+            "answer": "yes",
+            "evidence": "The blue line for average call length lies directly between row separators with no surrounding mini-chart border, as do the other five."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The row labeled Emails answered within a day is bounded by rules and aligns with its 94.2% value and trend, apart from the calls data."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The column called Trend matches the footer's Trend lines description, and the alert key uses target just as the Target column does."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category labels sit beside horizontal bars. Measure names start each row, with a small time-series line at the far right."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The Speed and Quality labels are bold dark text on white, with the smaller Measure and Trend headers still clearly visible in dark slate."
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "Each data row contains a name, target, latest value, comparison and trend. Thin rules and room around the entries provide the separation."
+          },
+          "cell-contrast": {
+            "answer": "yes",
+            "evidence": "The target ≥ 80.0%, latest 83.4% and signed change +0.7 pts are all dark enough to read distinctly on the plain white row."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "The bold October percentages remain dark on white when flagged, because the amber icon sits beside 67.9% instead of behind it."
+          },
+          "legend-only-if-needed": {
+            "answer": "yes",
+            "evidence": "Row names identify the lines. The only key defines the exclamation icon applied to target misses, without repeating any of the six metric names."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack with a separate key is shown. The one entry below the table explains an amber exclamation placed by under-target values."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The amber symbol and Misses its target text sit on the same white ground as the period note without an enclosing frame."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "The exclamation glyph in the key repeats next to both flagged percentages, so even without amber the symbol identifies the miss."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "The status description is dark lettering on white, separate from its amber circle."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "The credit calls the underlying data the AirDesign simulation of contact centre service levels and gives Nov 2024–Oct 2025."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "The compact blue-gray source wording is clear on white through the Oct 2025 end date."
+          }
+        },
+        "consulting": {
+          "sparkt-row-anatomy": {
+            "answer": "yes",
+            "evidence": "The average call length name aligns with its 6.6 min result and descending line, and all six metric lines can be read left to right in the same way."
+          },
+          "sparkt-one-geometry": {
+            "answer": "yes",
+            "evidence": "The calls and complaints strokes share the same two horizontal endpoints and the same shallow vertical extent within their respective rows. The footnote assigns the same months to every trend."
+          },
+          "sparkt-scaling-stated": {
+            "answer": "yes",
+            "evidence": "The footer following Misses its target tells readers that every trend line is drawn on its own scale."
+          },
+          "sparkt-change-direct": {
+            "answer": "yes",
+            "evidence": "First-contact resolution reads −0.6 pts and satisfaction +0.7 pts in a dedicated September comparison column, with signed entries for the other measures too."
+          },
+          "sparkt-exceptions-only": {
+            "answer": "no",
+            "evidence": "Only the two below-target Quality values carry the amber badges, but unflagged lines such as satisfaction and emails are drawn in vivid cobalt."
+          },
+          "sparkt-row-order": {
+            "answer": "yes",
+            "evidence": "The named Speed section contains calls, emails and call length. First contact, complaints and satisfaction follow below Quality."
+          },
+          "sparkt-period-once": {
+            "answer": "yes",
+            "evidence": "A note supplies both endpoints of the common series, Nov 2024 and Oct 2025, and the bold current values sit under a single Oct 2025 header."
+          },
+          "sparkt-no-frames": {
+            "answer": "yes",
+            "evidence": "At the right, the sparkline for complaints floats on bare white below the line above, with only table-wide separators."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The Complaints closed within ten days label sits level with the flagged 88.3%, its −0.8 pts change and its falling trend."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The label explaining the amber icon says Misses its target, using the same plain word as the Target column it refers to."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars with adjoining category labels appear. The left labels title rows with right-column sparklines."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The black-blue complaint and satisfaction labels remain sharp on unshaded white, with the smaller comparison heading in dark gray."
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "Target and actual values are separated by column padding, and the two section-heading rows contain the names Speed and Quality."
+          },
+          "cell-contrast": {
+            "answer": "yes",
+            "evidence": "The dark ≤ 7.0 min, bold 6.6 min and muted −0.1 min all remain readable against white in the same row."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark bold values, including 94.2% near the top and the flagged 88.3% below, are placed on white."
+          },
+          "legend-only-if-needed": {
+            "answer": "yes",
+            "evidence": "The table names every measure on its own row, and the small footer key is reserved for decoding the exclamation glyph."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stacked marks with a key. Instead, the Trend column contains separate cobalt lines and the key explains one warning symbol."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The badge-and-text key starts at the left margin below the last row, with open space around it and no enclosing rule."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "The circular exclamation shown at the bottom recurs to the left of each missed value, providing the exact same recognizable symbol."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Misses its target is printed in dark navy on white to the right of, and clear of, the icon."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "The final line attributes the data to the AirDesign contact centre service levels simulation for Nov 2024–Oct 2025."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "The dark gray source line under the key stays readable where it spells out contact centre service levels."
+          }
+        },
+        "editorial": {
+          "sparkt-row-anatomy": {
+            "answer": "yes",
+            "evidence": "The left-hand satisfaction measure leads directly to 89.7% and the rising brown trend on its own row, as with the other metric rows."
+          },
+          "sparkt-one-geometry": {
+            "answer": "yes",
+            "evidence": "The six terracotta strokes start and end at common column edges and take up the same strip height in their rows. The note sets a common 12-month span."
+          },
+          "sparkt-scaling-stated": {
+            "answer": "yes",
+            "evidence": "The sentence alongside the icon key ends with each on its own scale, indicating separate scales for the six lines."
+          },
+          "sparkt-change-direct": {
+            "answer": "yes",
+            "evidence": "Under vs Sep 2025, the calls row states +0.7 pts and the complaint row states −0.8 pts, with a signed change in each of the remaining four rows."
+          },
+          "sparkt-exceptions-only": {
+            "answer": "no",
+            "evidence": "The ochre exclamation badge is restricted to the two target misses, but successful rows such as calls and emails still get a chromatic terracotta stroke."
+          },
+          "sparkt-row-order": {
+            "answer": "yes",
+            "evidence": "Bold Speed and Quality dividers categorize three measures apiece, with average call length above the Quality break and first-contact resolution below it."
+          },
+          "sparkt-period-once": {
+            "answer": "yes",
+            "evidence": "The period and scale sentence supplies Nov 2024 to Oct 2025 for all lines. A single October column label identifies the current values."
+          },
+          "sparkt-no-frames": {
+            "answer": "yes",
+            "evidence": "The rust lines draw directly on the cream row backgrounds, with no rectangles around the individual charts."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Average call length sits in the row with the only minute-based target and latest value, and its descending trend stays within those row boundaries."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The explanatory sentence calls the marks Trend lines, sharing the same term as the Trend column directly above them."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars have category labels. The measure and group names at left align by row with rust-colored line plots."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Bold dark section names and the near-black measure labels are clearly distinct from the cream table background."
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "A ruled Quality heading separates the two named groups, and wide padding between the five populated columns keeps targets and results apart."
+          },
+          "cell-contrast": {
+            "answer": "yes",
+            "evidence": "The first-contact target and value are dark against cream, and the brown-gray −0.6 pts remains legible on that same background."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "The 83.4% and 6.6 min readings are bold dark text on cream, and the two badge-marked values use the same dark treatment."
+          },
+          "legend-only-if-needed": {
+            "answer": "yes",
+            "evidence": "The footer's one key tells what the badge means where the two affected cells have no room for a full status phrase. Trends are identified by row."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack segments are present with a separate key. The only keyed mark is a round warning icon, and the data trends are lines."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "An unframed Misses its target caption runs along the foot of the table on the cream background."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "The ochre disks bear the same white exclamation in the key and beside both missed values, so the shape and glyph do the matching."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "The short status phrase appears in nearly black type on cream, beside rather than within the ochre background of its badge."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "The bottom line identifies a specific AirDesign simulation called contact centre service levels and supplies the month range it used."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "The dark warm-gray credit below the scale note stands clear of the light cream ground, including the smaller date text."
+          }
+        },
+        "midnight": {
+          "sparkt-row-anatomy": {
+            "answer": "yes",
+            "evidence": "The first-contact resolution row carries its own label, the bold flagged 67.9% and a descending trend on one horizontal level, as do the other metrics."
+          },
+          "sparkt-one-geometry": {
+            "answer": "yes",
+            "evidence": "All six blue traces line up under Trend with the same horizontal reach and vertical room. The note below assigns the same starting and ending months."
+          },
+          "sparkt-scaling-stated": {
+            "answer": "yes",
+            "evidence": "The slate sentence under the data says the lines are each on their own scale, so the varying measures are individually scaled."
+          },
+          "sparkt-change-direct": {
+            "answer": "yes",
+            "evidence": "The comparison column gives a signed value in each row, down to −0.1 min for call length and −0.8 pts for closed complaints."
+          },
+          "sparkt-exceptions-only": {
+            "answer": "no",
+            "evidence": "Yellow exclamation icons distinguish the two missed targets, but the unflagged 89.7% satisfaction row and the Speed rows still use vivid light-blue lines."
+          },
+          "sparkt-row-order": {
+            "answer": "yes",
+            "evidence": "Two bold group labels split the table into Speed for calls, emails and duration and Quality for the last three outcome measures."
+          },
+          "sparkt-period-once": {
+            "answer": "yes",
+            "evidence": "The light slate note gives one common Nov 2024–Oct 2025 range, while the Oct 2025 heading dates the column of latest values."
+          },
+          "sparkt-no-frames": {
+            "answer": "yes",
+            "evidence": "The six blue strokes sit on uninterrupted navy inside their rows, separated only by rules spanning the whole table."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The satisfaction wording at the left of the last row lines up with its 85.0% threshold, 89.7% current value and final rising line."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The bottom note calls the right-hand strokes Trend lines, and the nearby target-miss key uses the same word as the Target column."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category names sit beside horizontal bars. White metric text leads each row, with a small blue line graph on the other side."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The brightness of the white first-contact and complaints labels makes them distinct against the dark navy row background."
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "The grouping bands contain Speed and Quality, and the five populated columns use spacing to separate a metric's threshold, value and other entries."
+          },
+          "cell-contrast": {
+            "answer": "yes",
+            "evidence": "The target 75.0% and latest 67.9% are white, and the adjacent −0.6 pts is lighter slate than the dark row ground."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "All latest values are bright bold type on navy, including 67.9% and 88.3%, whose yellow icons occupy their own space."
+          },
+          "legend-only-if-needed": {
+            "answer": "yes",
+            "evidence": "Every trend has a row name, while the lone keyed symbol explains why two October values have an exclamation next to them."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No segmented stack with a key is pictured. The chart column is a sequence of line traces, with a separate key for a yellow status badge."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The yellow sample and white status phrase sit directly on the navy field below the table, without any border around the pair."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "A dark exclamation on the yellow sample repeats on both flagged rows and carries the interpretation even without colour."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "The key's white wording has a strong edge against the near-black slide field, which stays clear around the lettering."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "A distinct footer names AirDesign's simulation of contact centre service levels for Nov 2024 through Oct 2025."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "The lighter blue-gray simulation citation remains easy to read from the first word to the final month on dark navy."
+          }
+        },
+        "neutral": {
+          "sparkt-row-anatomy": {
+            "answer": "yes",
+            "evidence": "The 94.2% email result sits across from its label and beside its slightly uneven rising stroke. Each of the five other data rows is similarly complete."
+          },
+          "sparkt-one-geometry": {
+            "answer": "yes",
+            "evidence": "The plots start directly under Trend and finish near the right edge of the row rule, occupying equal shallow slots. The footer gives the common dates."
+          },
+          "sparkt-scaling-stated": {
+            "answer": "yes",
+            "evidence": "After the warning key, one plainly worded note tells readers that each line uses its own scale."
+          },
+          "sparkt-change-direct": {
+            "answer": "yes",
+            "evidence": "There is a signed entry for every measure under vs Sep 2025, including +0.7 pts for emails and −0.6 pts for first-contact resolution."
+          },
+          "sparkt-exceptions-only": {
+            "answer": "no",
+            "evidence": "Both amber warning icons occur in Quality and mark actual misses. The successful email and satisfaction rows still have conspicuous royal-blue strokes."
+          },
+          "sparkt-row-order": {
+            "answer": "yes",
+            "evidence": "Clearly ruled Speed and Quality headings give all six rows named groups, with duration in the first group and satisfaction in the second."
+          },
+          "sparkt-period-once": {
+            "answer": "yes",
+            "evidence": "Nov 2024 to Oct 2025 appears as a common trend range in the note, and the Oct 2025 header establishes the date of the large figures."
+          },
+          "sparkt-no-frames": {
+            "answer": "yes",
+            "evidence": "The satisfaction line is drawn on bare white, with no plot box, like the traces under Trend above it."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Calls answered within a minute and Emails answered within a day occupy adjacent ruled rows, each matched to its own percentage and trend."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The status text uses the same target wording as the column holding the actual thresholds, so it refers to a defined comparison in the table."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bar category labels are needed. Names like Average call length sit in the first column and identify entire rows of figures and one line."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The long Issues resolved on first contact label is dark against pure white, as are the simpler row labels above it."
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "The names, thresholds, October values, changes and trends have open spacing between populated columns. The section rows are headed by visible names."
+          },
+          "cell-contrast": {
+            "answer": "yes",
+            "evidence": "The 95.0% complaint target and 88.3% latest figure are clearly dark, and the small −0.8 pts remains visible on white."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "High-contrast bold type makes the latest values immediately legible, including 89.7% in the final row with no badge."
+          },
+          "legend-only-if-needed": {
+            "answer": "yes",
+            "evidence": "The app names the plotted measures directly in their rows. The footer key has one entry to interpret the separate status mark."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack uses a separate key here. The sole key entry is a status marker, and each trend is an independent line."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The small icon and Misses its target phrase are placed in the white margin below the metric rows without a containing box."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "The symbol beside both dark October numbers is an exclamation matching the mark printed next to the status explanation."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "The words explaining the badge sit in dark type on a white strip with enough room to distinguish them from the following note."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "The source specifies AirDesign's simulated contact centre service levels and closes with the full Nov 2024–Oct 2025 date range."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Slate-gray source letters stay well defined on white even in the longer middle phrase contact centre service levels."
+          }
+        },
+        "technical": {
+          "sparkt-row-anatomy": {
+            "answer": "yes",
+            "evidence": "Complaints closed within ten days, the flagged 88.3% and its steady downward stroke share one row. Each other measure also has its own result and line there."
+          },
+          "sparkt-one-geometry": {
+            "answer": "yes",
+            "evidence": "The upward satisfaction trace and downward complaints trace span the same horizontal slot and comparable height, with a common time range stated for the column."
+          },
+          "sparkt-scaling-stated": {
+            "answer": "yes",
+            "evidence": "The note calls out an individual scale for each line after giving the trend dates, clarifying how to read even percentages beside minutes."
+          },
+          "sparkt-change-direct": {
+            "answer": "yes",
+            "evidence": "All rows have signed figures immediately before the Trend column. Complaints shows −0.8 pts and call length shows −0.1 min."
+          },
+          "sparkt-exceptions-only": {
+            "answer": "no",
+            "evidence": "The only exclamation icons mark first-contact resolution and complaints. However, even the rows meeting target use blue trend strokes, including the descending line for 6.6 min call length."
+          },
+          "sparkt-row-order": {
+            "answer": "yes",
+            "evidence": "The call-time and response measures are grouped under Speed and the resolution, complaint and satisfaction measures under Quality."
+          },
+          "sparkt-period-once": {
+            "answer": "yes",
+            "evidence": "The shared note defines the trend span as Nov 2024 to Oct 2025, and the common Oct 2025 heading dates the latest data."
+          },
+          "sparkt-no-frames": {
+            "answer": "yes",
+            "evidence": "There is open pale blue-gray around the right-hand traces. The lines are separated by full-row horizontal rules with no chart-cell outlines."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The Customers satisfied with the call wording is aligned with its 89.7% and the only rising line under the last separator."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The note uses the term Trend lines for the strokes under Trend and the icon explanation refers directly to the labeled Target values."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars are labeled. The first column names measures such as Complaints closed within ten days, paired with a time trend at the far right."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black metric text sits against pale blue-gray, and bold Speed and Quality remain distinct above their row rules."
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "Fine horizontal rules provide row separation and all five columns carry information. The space before Quality contains its heading."
+          },
+          "cell-contrast": {
+            "answer": "yes",
+            "evidence": "The call length threshold and latest value are dark navy on the light ground, with a clear slate −0.1 min comparison beside them."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "The latest figures, including the amber-marked 67.9%, use bold dark lettering on the pale ground beyond the edge of each icon."
+          },
+          "legend-only-if-needed": {
+            "answer": "yes",
+            "evidence": "The labels and Trend header identify every trace in place. The separate explanation of the two target-miss icons adds information absent from the measure names."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack with a separate legend appears. A one-item status key accompanies six small unstacked lines."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "Misses its target and the amber icon share the open pale background below the data, without an enclosing line."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "The exclamation from the key repeats before 67.9% and 88.3%, linking the values through the glyph as well as the amber color."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy words beside the badge are plainly visible against the pale blue-gray foot of the table."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "The final line names the AirDesign contact centre service levels simulation and identifies its Nov 2024–Oct 2025 dataset period."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "The dark blue-gray source copy stands clear of the pale slide field all the way through the date range."
+          }
+        }
+      }
     }
   ]
 }

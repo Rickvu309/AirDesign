@@ -1,578 +1,14 @@
 {
   "block": "use-of-funds",
-  "definition": "sha256:1de64b37559aa2a1b10487f1a47bf61d8a07bd56888d7bd9ff2f3b318cdb8f27",
+  "definition": "sha256:3fc618ee97804860e1fa5bff8673bef460966f60d4810cb1c72088eb3470fb69",
   "checklist": "sha256:d9dbd101929f23f7eddd33b11eb51c468d394d7993f3bc52dcb66fe3ff1b8be5",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-03",
-  "images": {
-    "clinical": "sha256:c7fa83b284f997b01743449b1b99f03ef98a482b6d7f2a414d1a5ad8da742587",
-    "consulting": "sha256:0cab29644261af4a3321f164a21473e52e58c985d7d8a2f5cb9c2b4cc531b0ac",
-    "editorial": "sha256:91f773f6f7025a2083383acf17d05a7acc6dda87559216a56a6df6e7ce87c90f",
-    "midnight": "sha256:11ed43828b4f7cbd52033de47d7212eeb8ef419d90e24f4999a6ecd26da8a816",
-    "neutral": "sha256:cb9273655cb2bc94b942b19e06489d5920d4aca5eb0d00b2d8f3313b2d218318",
-    "technical": "sha256:9b0437cfaebf6f3ec02463e72105b29ed712e13215ac0451da0a1f8d7ecf3005"
-  },
-  "answers": {
-    "clinical": {
-      "use-of-funds-amount": {
-        "answer": "yes",
-        "evidence": "Donut centre reads USD 1,200,000 Seed raise, amount with currency."
-      },
-      "use-of-funds-purpose": {
-        "answer": "yes",
-        "evidence": "Four rows say Install two pilot plants, Run independent water tests, Train field operators, Buy spare pumps and filters."
-      },
-      "use-of-funds-whole": {
-        "answer": "yes",
-        "evidence": "600k+300k+180k+120k = USD 1,200,000 and a Total row shows 100%."
-      },
-      "use-of-funds-readable": {
-        "answer": "yes",
-        "evidence": "Each donut slice carries a numeral that matches a numbered row with amount and share, so hue is not needed."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Title Pilot plants and water testing take 75% of the raise sits above the donut."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Headline states that two uses take 75%, which matches the 50% + 25% slices."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Dark slate title on white background, well above 4.5:1."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Amounts and percentages are dark text on white."
-      },
-      "legend-only-if-needed": {
-        "answer": "yes",
-        "evidence": "No swatch legend; slices carry numerals matched to the data rows that double as the key."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "Donut with a numbered list, not a stack with a separate key."
-      },
-      "legend-unboxed": {
-        "answer": "yes",
-        "evidence": "The numbered list has no enclosing box or border, only a rule above Total."
-      },
-      "legend-second-cue": {
-        "answer": "yes",
-        "evidence": "Numerals 1-4 on the slices match numbered discs in the list, a cue beyond colour."
-      },
-      "legend-contrast": {
-        "answer": "yes",
-        "evidence": "List text is dark on white and the white numerals on the dark discs are high contrast."
-      },
-      "list-item-parallel": {
-        "answer": "yes",
-        "evidence": "All four items start with an imperative verb: Install, Run, Train, Buy."
-      },
-      "list-item-numbering": {
-        "answer": "yes",
-        "evidence": "Items are ranked by amount and numbered 1-4 in descending order."
-      },
-      "list-item-lead-in": {
-        "answer": "yes",
-        "evidence": "The title and the Seed raise centre label introduce the list."
-      },
-      "list-item-terminators": {
-        "answer": "yes",
-        "evidence": "No trailing semicolons, commas or conjunctions."
-      },
-      "list-item-icon-consistency": {
-        "answer": "yes",
-        "evidence": "All markers are identical dark discs; only the numeral changes and it carries rank."
-      },
-      "list-item-contrast": {
-        "answer": "yes",
-        "evidence": "Dark item text on white."
-      },
-      "use-of-funds-ask-only": {
-        "answer": "yes",
-        "evidence": "Slide shows only the USD 1,200,000 Seed raise, four use lines and a Total; no valuation, cap or other terms."
-      },
-      "use-of-funds-scope": {
-        "answer": "n/a",
-        "evidence": "A single USD 1,200,000 Seed raise is shown; there is no minimum and maximum ask."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "Only the headline Pilot plants and water testing take 75% of the raise appears; there is no subtitle."
-      },
-      "list-item-unordered": {
-        "answer": "n/a",
-        "evidence": "The four uses are ranked by size, 50% down to 10%, with numbered dark badges 1 to 4 keyed to donut segments, so this is an ordered list not an unordered one."
-      }
-    },
-    "consulting": {
-      "use-of-funds-amount": {
-        "answer": "yes",
-        "evidence": "Donut centre reads USD 1,200,000 Seed raise."
-      },
-      "use-of-funds-purpose": {
-        "answer": "yes",
-        "evidence": "Rows name Install two pilot plants, Run independent water tests, Train field operators, Buy spare pumps and filters."
-      },
-      "use-of-funds-whole": {
-        "answer": "yes",
-        "evidence": "Four uses sum to USD 1,200,000 and the Total row shows 100%."
-      },
-      "use-of-funds-readable": {
-        "answer": "yes",
-        "evidence": "Slice numerals match numbered rows that carry amount and percent."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Serif title above the donut."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Title says Pilot plants and water testing take 75% of the raise, matching slices 1 and 2."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black navy serif title on white."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Amounts and percentages are near-black on white."
-      },
-      "legend-only-if-needed": {
-        "answer": "yes",
-        "evidence": "No swatch legend; the numbered data rows act as the key."
-      },
-      "legend-unboxed": {
-        "answer": "yes",
-        "evidence": "List has no box."
-      },
-      "legend-second-cue": {
-        "answer": "yes",
-        "evidence": "Numerals on slices match numbered discs in the list."
-      },
-      "legend-contrast": {
-        "answer": "yes",
-        "evidence": "List text near-black on white; white numerals on navy discs."
-      },
-      "list-item-parallel": {
-        "answer": "yes",
-        "evidence": "Install, Run, Train, Buy: all verb-first."
-      },
-      "list-item-numbering": {
-        "answer": "yes",
-        "evidence": "Ranked by amount, numbered 1-4."
-      },
-      "list-item-lead-in": {
-        "answer": "yes",
-        "evidence": "Title and Seed raise centre label introduce the list."
-      },
-      "list-item-terminators": {
-        "answer": "yes",
-        "evidence": "No trailing punctuation."
-      },
-      "list-item-icon-consistency": {
-        "answer": "yes",
-        "evidence": "Identical navy discs; only the numeral differs and it carries rank."
-      },
-      "list-item-contrast": {
-        "answer": "yes",
-        "evidence": "Dark text on white."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "The slide has a serif headline (Pilot plants and water testing take 75% of the raise) and a centre label USD 1,200,000 Seed raise, but no subtitle line under the title."
-      },
-      "legend-stack-order": {
-        "answer": "yes",
-        "evidence": "Donut segments are numbered 1 to 4 clockwise from 12 o'clock (blue 50%, navy 25%, grey 15%, teal 10%) and the separate key lists 1 to 4 in that same order."
-      },
-      "list-item-unordered": {
-        "answer": "n/a",
-        "evidence": "The four uses are numbered 1-4 and run in descending amount (600,000, 300,000, 180,000, 120,000), so they are ranked rather than unordered."
-      },
-      "use-of-funds-ask-only": {
-        "answer": "yes",
-        "evidence": "Serif-headed slide lists allocations 600,000 / 300,000 / 180,000 / 120,000 of one raise with no valuation, cap or terms."
-      },
-      "use-of-funds-scope": {
-        "answer": "n/a",
-        "evidence": "No minimum and maximum ask: a single USD 1,200,000 Seed raise is shown in the donut centre, split into four allocations that sum to 100%."
-      }
-    },
-    "editorial": {
-      "use-of-funds-amount": {
-        "answer": "yes",
-        "evidence": "Centre of donut: USD 1,200,000 Seed raise."
-      },
-      "use-of-funds-purpose": {
-        "answer": "yes",
-        "evidence": "Four distinct uses are named in plain verbs."
-      },
-      "use-of-funds-whole": {
-        "answer": "yes",
-        "evidence": "Uses add to 1,200,000 and Total shows 100%."
-      },
-      "use-of-funds-readable": {
-        "answer": "yes",
-        "evidence": "Numerals on slices tie to numbered rows with amounts and percentages."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Serif title on cream background."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "States 75% for pilot plants and water testing, which equals 50% + 25% shown."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black title on cream."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark amounts on cream."
-      },
-      "legend-only-if-needed": {
-        "answer": "yes",
-        "evidence": "No swatch legend; numbered rows serve as key."
-      },
-      "legend-unboxed": {
-        "answer": "yes",
-        "evidence": "No box around the list."
-      },
-      "legend-second-cue": {
-        "answer": "yes",
-        "evidence": "Slice numerals match numbered discs."
-      },
-      "legend-contrast": {
-        "answer": "yes",
-        "evidence": "Dark text on cream; white numerals on black discs."
-      },
-      "list-item-parallel": {
-        "answer": "yes",
-        "evidence": "All items verb-first."
-      },
-      "list-item-numbering": {
-        "answer": "yes",
-        "evidence": "Numbered 1-4 by descending amount."
-      },
-      "list-item-lead-in": {
-        "answer": "yes",
-        "evidence": "Title and centre label lead in."
-      },
-      "list-item-terminators": {
-        "answer": "yes",
-        "evidence": "No trailing punctuation."
-      },
-      "list-item-icon-consistency": {
-        "answer": "yes",
-        "evidence": "Identical black discs; numeral carries rank."
-      },
-      "list-item-contrast": {
-        "answer": "yes",
-        "evidence": "Dark text on cream."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "Cream slide shows only the serif headline and the donut centre label; there is no subtitle."
-      },
-      "use-of-funds-ask-only": {
-        "answer": "yes",
-        "evidence": "Cream slide shows allocations and a Total only; fundraising terms such as valuation or cap are absent."
-      },
-      "use-of-funds-scope": {
-        "answer": "n/a",
-        "evidence": "One Seed raise of USD 1,200,000 in the donut centre; no minimum or maximum ask."
-      },
-      "legend-stack-order": {
-        "answer": "yes",
-        "evidence": "Segments are numbered 1-4 clockwise from the top (terracotta, plum, teal, slate) and the key lists 1-4 in the same order."
-      }
-    },
-    "midnight": {
-      "use-of-funds-amount": {
-        "answer": "yes",
-        "evidence": "White text in centre: USD 1,200,000 Seed raise."
-      },
-      "use-of-funds-purpose": {
-        "answer": "yes",
-        "evidence": "Four uses described in plain verbs."
-      },
-      "use-of-funds-whole": {
-        "answer": "yes",
-        "evidence": "Amounts sum to USD 1,200,000, Total 100%."
-      },
-      "use-of-funds-readable": {
-        "answer": "yes",
-        "evidence": "Slice numerals match numbered rows with amount and percent."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "White bold title on navy."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "75% for pilot plants and water testing matches the 50% and 25% slices."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "White title on dark navy, very high contrast."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "White amounts on navy."
-      },
-      "legend-only-if-needed": {
-        "answer": "yes",
-        "evidence": "No swatch legend; numbered rows are the key."
-      },
-      "legend-unboxed": {
-        "answer": "yes",
-        "evidence": "No box around list."
-      },
-      "legend-second-cue": {
-        "answer": "yes",
-        "evidence": "Numerals on slices match numbered white discs."
-      },
-      "legend-contrast": {
-        "answer": "yes",
-        "evidence": "White text on navy; navy numerals on white discs."
-      },
-      "list-item-parallel": {
-        "answer": "yes",
-        "evidence": "Install, Run, Train, Buy verb-first."
-      },
-      "list-item-numbering": {
-        "answer": "yes",
-        "evidence": "Numbered 1-4 by amount."
-      },
-      "list-item-lead-in": {
-        "answer": "yes",
-        "evidence": "Title and centre label lead in."
-      },
-      "list-item-terminators": {
-        "answer": "yes",
-        "evidence": "No trailing punctuation."
-      },
-      "list-item-icon-consistency": {
-        "answer": "yes",
-        "evidence": "Identical white discs."
-      },
-      "list-item-contrast": {
-        "answer": "yes",
-        "evidence": "White text on navy."
-      },
-      "legend-stack-order": {
-        "answer": "yes",
-        "evidence": "Dark donut segments run 1 (blue), 2 (violet), 3 (coral), 4 (cyan) clockwise from the top, and the white-disc key lists 1 to 4 in the same order."
-      },
-      "list-item-unordered": {
-        "answer": "n/a",
-        "evidence": "White numbered discs 1-4 with amounts falling from USD 600,000 to 120,000; the list is ranked, not unordered."
-      },
-      "use-of-funds-ask-only": {
-        "answer": "yes",
-        "evidence": "Dark slide gives only the raise amount and four uses; no valuation, cap or other terms."
-      },
-      "use-of-funds-scope": {
-        "answer": "n/a",
-        "evidence": "No minimum and maximum ask: one USD 1,200,000 Seed raise sits in the dark donut centre, split across four numbered allocations summing to 100%."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "No subtitle: only the headline 'Pilot plants and water testing take 75% of the raise' sits above the multicolour donut and its four-line allocation list."
-      }
-    },
-    "neutral": {
-      "use-of-funds-amount": {
-        "answer": "yes",
-        "evidence": "Centre text USD 1,200,000 Seed raise."
-      },
-      "use-of-funds-purpose": {
-        "answer": "yes",
-        "evidence": "Four uses named plainly."
-      },
-      "use-of-funds-whole": {
-        "answer": "yes",
-        "evidence": "Sum equals USD 1,200,000, Total 100%."
-      },
-      "use-of-funds-readable": {
-        "answer": "yes",
-        "evidence": "Slice numerals link to numbered rows with figures."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title above chart."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "75% finding matches the slices."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black title on white."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark amounts on white."
-      },
-      "legend-only-if-needed": {
-        "answer": "yes",
-        "evidence": "No swatch legend; numbered rows are the key."
-      },
-      "legend-unboxed": {
-        "answer": "yes",
-        "evidence": "No box around list."
-      },
-      "legend-second-cue": {
-        "answer": "yes",
-        "evidence": "Numerals on slices match numbered discs."
-      },
-      "legend-contrast": {
-        "answer": "yes",
-        "evidence": "Dark text on white, white numerals on black discs."
-      },
-      "list-item-parallel": {
-        "answer": "yes",
-        "evidence": "All verb-first."
-      },
-      "list-item-numbering": {
-        "answer": "yes",
-        "evidence": "Numbered 1-4 by amount."
-      },
-      "list-item-lead-in": {
-        "answer": "yes",
-        "evidence": "Title and centre label."
-      },
-      "list-item-terminators": {
-        "answer": "yes",
-        "evidence": "No trailing punctuation."
-      },
-      "list-item-icon-consistency": {
-        "answer": "yes",
-        "evidence": "Identical black discs."
-      },
-      "list-item-contrast": {
-        "answer": "yes",
-        "evidence": "Dark text on white."
-      },
-      "use-of-funds-ask-only": {
-        "answer": "yes",
-        "evidence": "White slide lists the four allocations and a total only, with no valuation, cap or terms."
-      },
-      "use-of-funds-scope": {
-        "answer": "n/a",
-        "evidence": "A single USD 1,200,000 raise is shown; no minimum and maximum ask."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "Only a headline is present; no subtitle under it."
-      },
-      "legend-stack-order": {
-        "answer": "yes",
-        "evidence": "Donut segments 1 (blue), 2 (violet), 3 (red), 4 (magenta) run clockwise from the top and the key rows 1-4 follow the same order."
-      }
-    },
-    "technical": {
-      "use-of-funds-amount": {
-        "answer": "yes",
-        "evidence": "Centre text USD 1,200,000 Seed raise."
-      },
-      "use-of-funds-purpose": {
-        "answer": "yes",
-        "evidence": "Four uses named plainly."
-      },
-      "use-of-funds-whole": {
-        "answer": "yes",
-        "evidence": "Sum equals USD 1,200,000, Total 100%."
-      },
-      "use-of-funds-readable": {
-        "answer": "yes",
-        "evidence": "Slice numerals link to numbered rows with figures."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title above chart."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "75% finding matches slices."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Dark navy title on pale background."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark amounts on pale background."
-      },
-      "legend-only-if-needed": {
-        "answer": "yes",
-        "evidence": "No swatch legend; numbered rows are the key."
-      },
-      "legend-unboxed": {
-        "answer": "yes",
-        "evidence": "No box around list."
-      },
-      "legend-second-cue": {
-        "answer": "yes",
-        "evidence": "Numerals on slices match numbered discs."
-      },
-      "legend-contrast": {
-        "answer": "yes",
-        "evidence": "Dark text on pale, white numerals on navy discs."
-      },
-      "list-item-parallel": {
-        "answer": "yes",
-        "evidence": "All verb-first."
-      },
-      "list-item-numbering": {
-        "answer": "yes",
-        "evidence": "Numbered 1-4 by amount."
-      },
-      "list-item-lead-in": {
-        "answer": "yes",
-        "evidence": "Title and centre label."
-      },
-      "list-item-terminators": {
-        "answer": "yes",
-        "evidence": "No trailing punctuation."
-      },
-      "list-item-icon-consistency": {
-        "answer": "yes",
-        "evidence": "Identical navy discs."
-      },
-      "list-item-contrast": {
-        "answer": "yes",
-        "evidence": "Dark text on pale background."
-      },
-      "use-of-funds-ask-only": {
-        "answer": "yes",
-        "evidence": "Pale slide holds only the allocations and Total; no valuation, cap or other fundraising terms."
-      },
-      "use-of-funds-scope": {
-        "answer": "n/a",
-        "evidence": "Only one USD 1,200,000 Seed raise appears; no minimum or maximum."
-      },
-      "legend-stack-order": {
-        "answer": "yes",
-        "evidence": "Segments 1 (blue), 2 (brown), 3 (plum), 4 (green) run clockwise from 12 o'clock and the key lists 1 to 4 in that order."
-      },
-      "list-item-unordered": {
-        "answer": "n/a",
-        "evidence": "Uses are numbered 1-4 and fall in size from USD 600,000 to 120,000, so they are ranked, not unordered."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "No subtitle: only the headline 'Pilot plants and water testing take 75% of the raise' sits over the blue, brown, plum and green donut and its allocation list."
-      }
-    }
-  },
+  "date": "2026-12-05",
+  "images": {},
+  "answers": {},
   "history": [
     {
       "definition": "sha256:1de64b37559aa2a1b10487f1a47bf61d8a07bd56888d7bd9ff2f3b318cdb8f27",
@@ -1331,50 +767,1439 @@
           "settledBy": ["claude-opus-5-5", "gemini-4-neon-xhigh", "gpt-6.2-sol"]
         }
       ]
+    },
+    {
+      "definition": "sha256:1de64b37559aa2a1b10487f1a47bf61d8a07bd56888d7bd9ff2f3b318cdb8f27",
+      "checklist": "sha256:d9dbd101929f23f7eddd33b11eb51c468d394d7993f3bc52dcb66fe3ff1b8be5",
+      "images": {
+        "clinical": "sha256:c7fa83b284f997b01743449b1b99f03ef98a482b6d7f2a414d1a5ad8da742587",
+        "consulting": "sha256:0cab29644261af4a3321f164a21473e52e58c985d7d8a2f5cb9c2b4cc531b0ac",
+        "editorial": "sha256:91f773f6f7025a2083383acf17d05a7acc6dda87559216a56a6df6e7ce87c90f",
+        "midnight": "sha256:11ed43828b4f7cbd52033de47d7212eeb8ef419d90e24f4999a6ecd26da8a816",
+        "neutral": "sha256:cb9273655cb2bc94b942b19e06489d5920d4aca5eb0d00b2d8f3313b2d218318",
+        "technical": "sha256:9b0437cfaebf6f3ec02463e72105b29ed712e13215ac0451da0a1f8d7ecf3005"
+      },
+      "imageDiffs": {
+        "clinical": {
+          "judgedHash": "sha256:c7fa83b284f997b01743449b1b99f03ef98a482b6d7f2a414d1a5ad8da742587",
+          "freshHash": "sha256:c7fa83b284f997b01743449b1b99f03ef98a482b6d7f2a414d1a5ad8da742587",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "consulting": {
+          "judgedHash": "sha256:0cab29644261af4a3321f164a21473e52e58c985d7d8a2f5cb9c2b4cc531b0ac",
+          "freshHash": "sha256:0cab29644261af4a3321f164a21473e52e58c985d7d8a2f5cb9c2b4cc531b0ac",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "editorial": {
+          "judgedHash": "sha256:91f773f6f7025a2083383acf17d05a7acc6dda87559216a56a6df6e7ce87c90f",
+          "freshHash": "sha256:91f773f6f7025a2083383acf17d05a7acc6dda87559216a56a6df6e7ce87c90f",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "midnight": {
+          "judgedHash": "sha256:11ed43828b4f7cbd52033de47d7212eeb8ef419d90e24f4999a6ecd26da8a816",
+          "freshHash": "sha256:11ed43828b4f7cbd52033de47d7212eeb8ef419d90e24f4999a6ecd26da8a816",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "neutral": {
+          "judgedHash": "sha256:cb9273655cb2bc94b942b19e06489d5920d4aca5eb0d00b2d8f3313b2d218318",
+          "freshHash": "sha256:cb9273655cb2bc94b942b19e06489d5920d4aca5eb0d00b2d8f3313b2d218318",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "technical": {
+          "judgedHash": "sha256:14eaeac9bece9f65e49221a03ca7909d7e12a86fc3bd742e21cc9c6c75592e79",
+          "freshHash": "sha256:9b0437cfaebf6f3ec02463e72105b29ed712e13215ac0451da0a1f8d7ecf3005",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 6
+        }
+      },
+      "date": "2026-12-05",
+      "answers": {
+        "clinical": {
+          "use-of-funds-amount": {
+            "answer": "yes",
+            "evidence": "Donut centre reads USD 1,200,000 Seed raise, amount with currency."
+          },
+          "use-of-funds-purpose": {
+            "answer": "yes",
+            "evidence": "Four rows say Install two pilot plants, Run independent water tests, Train field operators, Buy spare pumps and filters."
+          },
+          "use-of-funds-whole": {
+            "answer": "yes",
+            "evidence": "600k+300k+180k+120k = USD 1,200,000 and a Total row shows 100%."
+          },
+          "use-of-funds-readable": {
+            "answer": "yes",
+            "evidence": "Each donut slice carries a numeral that matches a numbered row with amount and share, so hue is not needed."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Title Pilot plants and water testing take 75% of the raise sits above the donut."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Headline states that two uses take 75%, which matches the 50% + 25% slices."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Dark slate title on white background, well above 4.5:1."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Amounts and percentages are dark text on white."
+          },
+          "legend-only-if-needed": {
+            "answer": "yes",
+            "evidence": "No swatch legend; slices carry numerals matched to the data rows that double as the key."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "Donut with a numbered list, not a stack with a separate key."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The numbered list has no enclosing box or border, only a rule above Total."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Numerals 1-4 on the slices match numbered discs in the list, a cue beyond colour."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "List text is dark on white and the white numerals on the dark discs are high contrast."
+          },
+          "list-item-parallel": {
+            "answer": "yes",
+            "evidence": "All four items start with an imperative verb: Install, Run, Train, Buy."
+          },
+          "list-item-numbering": {
+            "answer": "yes",
+            "evidence": "Items are ranked by amount and numbered 1-4 in descending order."
+          },
+          "list-item-lead-in": {
+            "answer": "yes",
+            "evidence": "The title and the Seed raise centre label introduce the list."
+          },
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "No trailing semicolons, commas or conjunctions."
+          },
+          "list-item-icon-consistency": {
+            "answer": "yes",
+            "evidence": "All markers are identical dark discs; only the numeral changes and it carries rank."
+          },
+          "list-item-contrast": {
+            "answer": "yes",
+            "evidence": "Dark item text on white."
+          },
+          "use-of-funds-ask-only": {
+            "answer": "yes",
+            "evidence": "Slide shows only the USD 1,200,000 Seed raise, four use lines and a Total; no valuation, cap or other terms."
+          },
+          "use-of-funds-scope": {
+            "answer": "n/a",
+            "evidence": "A single USD 1,200,000 Seed raise is shown; there is no minimum and maximum ask."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "Only the headline Pilot plants and water testing take 75% of the raise appears; there is no subtitle."
+          },
+          "list-item-unordered": {
+            "answer": "n/a",
+            "evidence": "The four uses are ranked by size, 50% down to 10%, with numbered dark badges 1 to 4 keyed to donut segments, so this is an ordered list not an unordered one."
+          }
+        },
+        "consulting": {
+          "use-of-funds-amount": {
+            "answer": "yes",
+            "evidence": "Donut centre reads USD 1,200,000 Seed raise."
+          },
+          "use-of-funds-purpose": {
+            "answer": "yes",
+            "evidence": "Rows name Install two pilot plants, Run independent water tests, Train field operators, Buy spare pumps and filters."
+          },
+          "use-of-funds-whole": {
+            "answer": "yes",
+            "evidence": "Four uses sum to USD 1,200,000 and the Total row shows 100%."
+          },
+          "use-of-funds-readable": {
+            "answer": "yes",
+            "evidence": "Slice numerals match numbered rows that carry amount and percent."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Serif title above the donut."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Title says Pilot plants and water testing take 75% of the raise, matching slices 1 and 2."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black navy serif title on white."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Amounts and percentages are near-black on white."
+          },
+          "legend-only-if-needed": {
+            "answer": "yes",
+            "evidence": "No swatch legend; the numbered data rows act as the key."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "List has no box."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Numerals on slices match numbered discs in the list."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "List text near-black on white; white numerals on navy discs."
+          },
+          "list-item-parallel": {
+            "answer": "yes",
+            "evidence": "Install, Run, Train, Buy: all verb-first."
+          },
+          "list-item-numbering": {
+            "answer": "yes",
+            "evidence": "Ranked by amount, numbered 1-4."
+          },
+          "list-item-lead-in": {
+            "answer": "yes",
+            "evidence": "Title and Seed raise centre label introduce the list."
+          },
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "No trailing punctuation."
+          },
+          "list-item-icon-consistency": {
+            "answer": "yes",
+            "evidence": "Identical navy discs; only the numeral differs and it carries rank."
+          },
+          "list-item-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text on white."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "The slide has a serif headline (Pilot plants and water testing take 75% of the raise) and a centre label USD 1,200,000 Seed raise, but no subtitle line under the title."
+          },
+          "legend-stack-order": {
+            "answer": "yes",
+            "evidence": "Donut segments are numbered 1 to 4 clockwise from 12 o'clock (blue 50%, navy 25%, grey 15%, teal 10%) and the separate key lists 1 to 4 in that same order."
+          },
+          "list-item-unordered": {
+            "answer": "n/a",
+            "evidence": "The four uses are numbered 1-4 and run in descending amount (600,000, 300,000, 180,000, 120,000), so they are ranked rather than unordered."
+          },
+          "use-of-funds-ask-only": {
+            "answer": "yes",
+            "evidence": "Serif-headed slide lists allocations 600,000 / 300,000 / 180,000 / 120,000 of one raise with no valuation, cap or terms."
+          },
+          "use-of-funds-scope": {
+            "answer": "n/a",
+            "evidence": "No minimum and maximum ask: a single USD 1,200,000 Seed raise is shown in the donut centre, split into four allocations that sum to 100%."
+          }
+        },
+        "editorial": {
+          "use-of-funds-amount": {
+            "answer": "yes",
+            "evidence": "Centre of donut: USD 1,200,000 Seed raise."
+          },
+          "use-of-funds-purpose": {
+            "answer": "yes",
+            "evidence": "Four distinct uses are named in plain verbs."
+          },
+          "use-of-funds-whole": {
+            "answer": "yes",
+            "evidence": "Uses add to 1,200,000 and Total shows 100%."
+          },
+          "use-of-funds-readable": {
+            "answer": "yes",
+            "evidence": "Numerals on slices tie to numbered rows with amounts and percentages."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Serif title on cream background."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "States 75% for pilot plants and water testing, which equals 50% + 25% shown."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black title on cream."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark amounts on cream."
+          },
+          "legend-only-if-needed": {
+            "answer": "yes",
+            "evidence": "No swatch legend; numbered rows serve as key."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "No box around the list."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Slice numerals match numbered discs."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text on cream; white numerals on black discs."
+          },
+          "list-item-parallel": {
+            "answer": "yes",
+            "evidence": "All items verb-first."
+          },
+          "list-item-numbering": {
+            "answer": "yes",
+            "evidence": "Numbered 1-4 by descending amount."
+          },
+          "list-item-lead-in": {
+            "answer": "yes",
+            "evidence": "Title and centre label lead in."
+          },
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "No trailing punctuation."
+          },
+          "list-item-icon-consistency": {
+            "answer": "yes",
+            "evidence": "Identical black discs; numeral carries rank."
+          },
+          "list-item-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text on cream."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "Cream slide shows only the serif headline and the donut centre label; there is no subtitle."
+          },
+          "use-of-funds-ask-only": {
+            "answer": "yes",
+            "evidence": "Cream slide shows allocations and a Total only; fundraising terms such as valuation or cap are absent."
+          },
+          "use-of-funds-scope": {
+            "answer": "n/a",
+            "evidence": "One Seed raise of USD 1,200,000 in the donut centre; no minimum or maximum ask."
+          },
+          "legend-stack-order": {
+            "answer": "yes",
+            "evidence": "Segments are numbered 1-4 clockwise from the top (terracotta, plum, teal, slate) and the key lists 1-4 in the same order."
+          }
+        },
+        "midnight": {
+          "use-of-funds-amount": {
+            "answer": "yes",
+            "evidence": "White text in centre: USD 1,200,000 Seed raise."
+          },
+          "use-of-funds-purpose": {
+            "answer": "yes",
+            "evidence": "Four uses described in plain verbs."
+          },
+          "use-of-funds-whole": {
+            "answer": "yes",
+            "evidence": "Amounts sum to USD 1,200,000, Total 100%."
+          },
+          "use-of-funds-readable": {
+            "answer": "yes",
+            "evidence": "Slice numerals match numbered rows with amount and percent."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "White bold title on navy."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "75% for pilot plants and water testing matches the 50% and 25% slices."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "White title on dark navy, very high contrast."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "White amounts on navy."
+          },
+          "legend-only-if-needed": {
+            "answer": "yes",
+            "evidence": "No swatch legend; numbered rows are the key."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "No box around list."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Numerals on slices match numbered white discs."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "White text on navy; navy numerals on white discs."
+          },
+          "list-item-parallel": {
+            "answer": "yes",
+            "evidence": "Install, Run, Train, Buy verb-first."
+          },
+          "list-item-numbering": {
+            "answer": "yes",
+            "evidence": "Numbered 1-4 by amount."
+          },
+          "list-item-lead-in": {
+            "answer": "yes",
+            "evidence": "Title and centre label lead in."
+          },
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "No trailing punctuation."
+          },
+          "list-item-icon-consistency": {
+            "answer": "yes",
+            "evidence": "Identical white discs."
+          },
+          "list-item-contrast": {
+            "answer": "yes",
+            "evidence": "White text on navy."
+          },
+          "legend-stack-order": {
+            "answer": "yes",
+            "evidence": "Dark donut segments run 1 (blue), 2 (violet), 3 (coral), 4 (cyan) clockwise from the top, and the white-disc key lists 1 to 4 in the same order."
+          },
+          "list-item-unordered": {
+            "answer": "n/a",
+            "evidence": "White numbered discs 1-4 with amounts falling from USD 600,000 to 120,000; the list is ranked, not unordered."
+          },
+          "use-of-funds-ask-only": {
+            "answer": "yes",
+            "evidence": "Dark slide gives only the raise amount and four uses; no valuation, cap or other terms."
+          },
+          "use-of-funds-scope": {
+            "answer": "n/a",
+            "evidence": "No minimum and maximum ask: one USD 1,200,000 Seed raise sits in the dark donut centre, split across four numbered allocations summing to 100%."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "No subtitle: only the headline 'Pilot plants and water testing take 75% of the raise' sits above the multicolour donut and its four-line allocation list."
+          }
+        },
+        "neutral": {
+          "use-of-funds-amount": {
+            "answer": "yes",
+            "evidence": "Centre text USD 1,200,000 Seed raise."
+          },
+          "use-of-funds-purpose": {
+            "answer": "yes",
+            "evidence": "Four uses named plainly."
+          },
+          "use-of-funds-whole": {
+            "answer": "yes",
+            "evidence": "Sum equals USD 1,200,000, Total 100%."
+          },
+          "use-of-funds-readable": {
+            "answer": "yes",
+            "evidence": "Slice numerals link to numbered rows with figures."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold title above chart."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "75% finding matches the slices."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black title on white."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark amounts on white."
+          },
+          "legend-only-if-needed": {
+            "answer": "yes",
+            "evidence": "No swatch legend; numbered rows are the key."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "No box around list."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Numerals on slices match numbered discs."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text on white, white numerals on black discs."
+          },
+          "list-item-parallel": {
+            "answer": "yes",
+            "evidence": "All verb-first."
+          },
+          "list-item-numbering": {
+            "answer": "yes",
+            "evidence": "Numbered 1-4 by amount."
+          },
+          "list-item-lead-in": {
+            "answer": "yes",
+            "evidence": "Title and centre label."
+          },
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "No trailing punctuation."
+          },
+          "list-item-icon-consistency": {
+            "answer": "yes",
+            "evidence": "Identical black discs."
+          },
+          "list-item-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text on white."
+          },
+          "use-of-funds-ask-only": {
+            "answer": "yes",
+            "evidence": "White slide lists the four allocations and a total only, with no valuation, cap or terms."
+          },
+          "use-of-funds-scope": {
+            "answer": "n/a",
+            "evidence": "A single USD 1,200,000 raise is shown; no minimum and maximum ask."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "Only a headline is present; no subtitle under it."
+          },
+          "legend-stack-order": {
+            "answer": "yes",
+            "evidence": "Donut segments 1 (blue), 2 (violet), 3 (red), 4 (magenta) run clockwise from the top and the key rows 1-4 follow the same order."
+          }
+        },
+        "technical": {
+          "use-of-funds-amount": {
+            "answer": "yes",
+            "evidence": "Centre text USD 1,200,000 Seed raise."
+          },
+          "use-of-funds-purpose": {
+            "answer": "yes",
+            "evidence": "Four uses named plainly."
+          },
+          "use-of-funds-whole": {
+            "answer": "yes",
+            "evidence": "Sum equals USD 1,200,000, Total 100%."
+          },
+          "use-of-funds-readable": {
+            "answer": "yes",
+            "evidence": "Slice numerals link to numbered rows with figures."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold title above chart."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "75% finding matches slices."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy title on pale background."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark amounts on pale background."
+          },
+          "legend-only-if-needed": {
+            "answer": "yes",
+            "evidence": "No swatch legend; numbered rows are the key."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "No box around list."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Numerals on slices match numbered discs."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text on pale, white numerals on navy discs."
+          },
+          "list-item-parallel": {
+            "answer": "yes",
+            "evidence": "All verb-first."
+          },
+          "list-item-numbering": {
+            "answer": "yes",
+            "evidence": "Numbered 1-4 by amount."
+          },
+          "list-item-lead-in": {
+            "answer": "yes",
+            "evidence": "Title and centre label."
+          },
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "No trailing punctuation."
+          },
+          "list-item-icon-consistency": {
+            "answer": "yes",
+            "evidence": "Identical navy discs."
+          },
+          "list-item-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text on pale background."
+          },
+          "use-of-funds-ask-only": {
+            "answer": "yes",
+            "evidence": "Pale slide holds only the allocations and Total; no valuation, cap or other fundraising terms."
+          },
+          "use-of-funds-scope": {
+            "answer": "n/a",
+            "evidence": "Only one USD 1,200,000 Seed raise appears; no minimum or maximum."
+          },
+          "legend-stack-order": {
+            "answer": "yes",
+            "evidence": "Segments 1 (blue), 2 (brown), 3 (plum), 4 (green) run clockwise from 12 o'clock and the key lists 1 to 4 in that order."
+          },
+          "list-item-unordered": {
+            "answer": "n/a",
+            "evidence": "Uses are numbered 1-4 and fall in size from USD 600,000 to 120,000, so they are ranked, not unordered."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "No subtitle: only the headline 'Pilot plants and water testing take 75% of the raise' sits over the blue, brown, plum and green donut and its allocation list."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "use-of-funds-amount",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "use-of-funds-purpose",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "use-of-funds-whole",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "use-of-funds-readable",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-present",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-finding",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-contrast",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-contrast",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "legend-only-if-needed",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "legend-stack-order",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "legend-unboxed",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "legend-second-cue",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "legend-contrast",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "list-item-parallel",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "list-item-numbering",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "list-item-lead-in",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "list-item-terminators",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "list-item-icon-consistency",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "list-item-contrast",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "use-of-funds-ask-only",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "use-of-funds-scope",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-statistical-context",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "list-item-unordered",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "use-of-funds-amount",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "use-of-funds-purpose",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "use-of-funds-whole",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "use-of-funds-readable",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-present",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-finding",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-contrast",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-contrast",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "legend-only-if-needed",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "legend-unboxed",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "legend-second-cue",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "legend-contrast",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "list-item-parallel",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "list-item-numbering",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "list-item-lead-in",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "list-item-terminators",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "list-item-icon-consistency",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "list-item-contrast",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-statistical-context",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "legend-stack-order",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "list-item-unordered",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "use-of-funds-ask-only",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "use-of-funds-scope",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "use-of-funds-amount",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "use-of-funds-purpose",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "use-of-funds-whole",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "use-of-funds-readable",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-present",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-finding",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-contrast",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-contrast",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "legend-only-if-needed",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "legend-unboxed",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "legend-second-cue",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "legend-contrast",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "list-item-parallel",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "list-item-numbering",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "list-item-lead-in",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "list-item-terminators",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "list-item-icon-consistency",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "list-item-contrast",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-statistical-context",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "use-of-funds-ask-only",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "use-of-funds-scope",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "legend-stack-order",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "use-of-funds-amount",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "use-of-funds-purpose",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "use-of-funds-whole",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "use-of-funds-readable",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-present",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-finding",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-contrast",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-contrast",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "legend-only-if-needed",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "legend-unboxed",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "legend-second-cue",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "legend-contrast",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "list-item-parallel",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "list-item-numbering",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "list-item-lead-in",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "list-item-terminators",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "list-item-icon-consistency",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "list-item-contrast",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "legend-stack-order",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "list-item-unordered",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "use-of-funds-ask-only",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "use-of-funds-scope",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-statistical-context",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "use-of-funds-amount",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "use-of-funds-purpose",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "use-of-funds-whole",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "use-of-funds-readable",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-present",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-finding",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-contrast",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-contrast",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "legend-only-if-needed",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "legend-unboxed",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "legend-second-cue",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "legend-contrast",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "list-item-parallel",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "list-item-numbering",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "list-item-lead-in",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "list-item-terminators",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "list-item-icon-consistency",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "list-item-contrast",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "use-of-funds-ask-only",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "use-of-funds-scope",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-statistical-context",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "legend-stack-order",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "use-of-funds-amount",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "use-of-funds-purpose",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "use-of-funds-whole",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "use-of-funds-readable",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-present",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-finding",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-contrast",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-contrast",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "legend-only-if-needed",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "legend-unboxed",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "legend-second-cue",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "legend-contrast",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "list-item-parallel",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "list-item-numbering",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "list-item-lead-in",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "list-item-terminators",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "list-item-icon-consistency",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "list-item-contrast",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "use-of-funds-ask-only",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "use-of-funds-scope",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "legend-stack-order",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "list-item-unordered",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-statistical-context",
+          "reasons": ["The slice polish changed the drawing and Claude Opus 5.5 and GPT-6.2 Sol rejudged it."],
+          "settledBy": []
+        }
+      ]
     }
-  ],
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:c7fa83b284f997b01743449b1b99f03ef98a482b6d7f2a414d1a5ad8da742587",
-      "freshHash": "sha256:c7fa83b284f997b01743449b1b99f03ef98a482b6d7f2a414d1a5ad8da742587",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:0cab29644261af4a3321f164a21473e52e58c985d7d8a2f5cb9c2b4cc531b0ac",
-      "freshHash": "sha256:0cab29644261af4a3321f164a21473e52e58c985d7d8a2f5cb9c2b4cc531b0ac",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:91f773f6f7025a2083383acf17d05a7acc6dda87559216a56a6df6e7ce87c90f",
-      "freshHash": "sha256:91f773f6f7025a2083383acf17d05a7acc6dda87559216a56a6df6e7ce87c90f",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:11ed43828b4f7cbd52033de47d7212eeb8ef419d90e24f4999a6ecd26da8a816",
-      "freshHash": "sha256:11ed43828b4f7cbd52033de47d7212eeb8ef419d90e24f4999a6ecd26da8a816",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "neutral": {
-      "judgedHash": "sha256:cb9273655cb2bc94b942b19e06489d5920d4aca5eb0d00b2d8f3313b2d218318",
-      "freshHash": "sha256:cb9273655cb2bc94b942b19e06489d5920d4aca5eb0d00b2d8f3313b2d218318",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:14eaeac9bece9f65e49221a03ca7909d7e12a86fc3bd742e21cc9c6c75592e79",
-      "freshHash": "sha256:9b0437cfaebf6f3ec02463e72105b29ed712e13215ac0451da0a1f8d7ecf3005",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 6
-    }
-  }
+  ]
 }

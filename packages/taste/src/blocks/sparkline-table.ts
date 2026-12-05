@@ -2,6 +2,7 @@ import { BlockPropertyError, keysOf, names, counts } from "../block-props.js"
 import { measures } from "../measure-property.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
+import { formats } from "../variables.js"
 import { defineBlock } from "./define-block.js"
 import { attentionKey, type History, readHistories } from "./measure-history.js"
 import { type RuledRow, ruledGrid, stacked } from "./table.js"
@@ -10,7 +11,6 @@ import { sourceLine, sourceProperty } from "./source-line.js"
 const rules = counts({ fewest: 3, most: 18 })
 const atLeast = "≥ "
 const atMost = "≤ "
-const gutter = "{space.300}"
 const band = "{space.150}"
 const tableBox = {
   x: 0,
@@ -93,10 +93,15 @@ function columnsOf(histories: readonly History[], periods: readonly string[], ki
       name: "Trend",
       heading: "Trend",
       align: "start",
-      content: ({ trend }) => [
+      content: ({ trend, misses }) => [
         trend === undefined
           ? kit.part("label", { name: "Trend", text: "No trend yet", size: "caption", emphasis: "muted", fit: "hug" })
-          : kit.part("sparkline", { name: "Trend", points: trend, size: "word" }),
+          : kit.part("sparkline", {
+              name: "Trend",
+              points: trend,
+              size: "word",
+              emphasis: misses ? "emphasised" : "muted",
+            }),
       ],
     },
   ]
@@ -130,6 +135,7 @@ export const sparklineTable = defineBlock({
   guidance:
     "Three to eighteen measures, each with its latest value, its change on the period before and a word-sized trend line over the same periods. Give a measure its target to print it and mark the measures that miss it; set better to down when a lower value is better. Group neighbouring measures under a heading, or give them in order of importance. Each line is drawn on its own scale, which the note under the table says. One to four headline figures go to kpi-with-trend; tiles with a larger chart go to kpi-dashboard.",
   layout: "grid",
+  forms: ["default", "compact"],
   minimum: { w: "{sizing.sparklineTable.minimum.w}" },
   props: {
     periods: names(
@@ -203,7 +209,7 @@ export const sparklineTable = defineBlock({
   variants: [],
   advice:
     "Keep the measures that need attention and move the rest to a backup slide with the same columns, or split the measures into two tables side by side.",
-  build: ({ source, periods, measures: given }, kit) => {
+  build: ({ source, periods, measures: given }, kit, form) => {
     if (given.length < rules.fewest)
       throw new BlockPropertyError(
         "measures",
@@ -220,6 +226,8 @@ export const sparklineTable = defineBlock({
     })
     const groups = readGroups(histories)
     const columns = columnsOf(histories, periods, kit)
+    const wide = kit.number("{layout.slide.w}") === formats.find(({ name }) => name === "wide")?.size.w
+    const gutter = wide && form === "default" ? "{space.600}" : "{space.300}"
     const holder =
       (key: string, kind: RuledRow["kind"], row: number) =>
       (column: Column, at: number): Child => ({

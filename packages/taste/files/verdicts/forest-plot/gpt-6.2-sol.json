@@ -1,559 +1,559 @@
 {
   "block": "forest-plot",
-  "definition": "sha256:4891430feeb6d32e81711293bef8f2bfb85ffb4044c25e8a47959eb7d09307c3",
+  "definition": "sha256:75216e8a173809dfa482721f88cc814cefa0ac8853e825601f479e5e02fb2826",
   "checklist": "sha256:8f281ae8a5245fb5a07a975ce2bfe0bff31f368ee42c1bda492fbc8b245e1445",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
-  "date": "2026-12-04",
+  "date": "2026-12-05",
   "images": {
-    "clinical": "sha256:198b8a6ec620b392107c2033dfa949dd05ab4cf0a43033902c162c2b53a6ce69",
-    "consulting": "sha256:6e394eb80a8e306b60af0e839a726877b8ba9f75a31b92ce21f6491831f251dd",
-    "editorial": "sha256:48d5f417fdd03da470b6fde649488fc0499a280eda132b28c0d7821f31d657f0",
-    "midnight": "sha256:6c36fb6a86cd16dbcb12f18f9c580b58609122718e91d0d63fccc1ebcb643a42",
-    "neutral": "sha256:fd9a05697895100952fe5d460cb96583e35137266e0a58f282bb5b8debd6e15e",
-    "technical": "sha256:4f060c28243d2922fbf1afc9f7ae524c6eab933cafb9e7e162ae042cfdc41f43"
+    "clinical": "sha256:072f3680823f3c3918012ee22fb7931f579cae0c1b1e598a10586df305511bb9",
+    "consulting": "sha256:7fe4f32dcac0a2bc32c66dbf32b17e9afb1aa7fe91be74a76c420524c5f97538",
+    "editorial": "sha256:862dce80cdd9859bd345a17b2bf6bdf9de9248c65457417f9aeeea3a66508b01",
+    "midnight": "sha256:e663703225531187da4baa1c25d53dd588bc6a4f9b4266e153affe771ceeb9a5",
+    "neutral": "sha256:ac51b7c3b2161e71b187c78b4855a407dd86ec2eef0ce9adb2df70efe69df9c3",
+    "technical": "sha256:3cfaf60b9dc95bd7d8fcd57b9c8881c2906f767b3b538264494fa2afee647219"
   },
   "answers": {
     "clinical": {
       "forest-plot-paired-rows": {
         "answer": "yes",
-        "evidence": "Read straight across the Aspen · 2021 row to the first capped whisker and 0.74 (0.55–0.99)."
+        "evidence": "The first row aligns Aspen · 2021 with its capped whisker and 0.74 (0.55–0.99) across the page."
       },
       "forest-plot-effect-scale": {
         "answer": "yes",
-        "evidence": "The only bottom scale puts 1 halfway between 0.5 and 2, so two doublings have equal space and the labels stay in hazard ratio units."
+        "evidence": "A single baseline puts 1 halfway between 0.5 and 2, so each equal step doubles the printed hazard ratio."
       },
       "forest-plot-null": {
         "answer": "yes",
-        "evidence": "The gray upright at the central tick 1 sits just beyond the right end cap of Aspen's interval."
+        "evidence": "A gray vertical rule meets the baseline at 1, just beyond the right end of Aspen's whisker."
       },
       "forest-plot-coverage": {
         "answer": "yes",
-        "evidence": "The note starts by identifying the whiskers as 95% confidence intervals and applies one level across the rows."
+        "evidence": "The note explicitly says the whiskers show 95% confidence intervals, and both Aspen and the pooled estimate have capped whiskers."
       },
       "forest-plot-directions": {
         "answer": "yes",
-        "evidence": "The side with the Aspen and Maple intervals reads ‘Favours treatment’, while ‘Favours control’ is under the right half."
+        "evidence": "The words ‘Favours treatment’ sit below the low-ratio half where Aspen's entire interval lies, and ‘Favours control’ marks the upper-ratio half."
       },
       "forest-plot-weight": {
         "answer": "yes",
-        "evidence": "Maple's mark is visibly broader than Aspen's, and the note directly attributes square area to weight."
+        "evidence": "The note says square area shows weight, which explains why the square for Maple is visibly larger than the one for Cedar."
       },
       "forest-plot-order": {
         "answer": "yes",
-        "evidence": "Aspen 2021 and Cedar 2022 lead the sequence, followed by one study for each year through Spruce 2025, matching the enrolment note."
+        "evidence": "The enrolment-year note explains the ascending dates. The first named study is Aspen in 2021 and the last is Spruce in 2025."
       },
       "forest-plot-pooled": {
         "answer": "yes",
-        "evidence": "A blue diamond is aligned with 0.84 (0.74–0.96) in the bottom row, and the note names random-effects, inverse-variance pooling."
+        "evidence": "A blue diamond picks out 0.84 on the final row below a divider, and the note names the random-effects, inverse-variance method."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The ‘Study’ heading sits above the left-hand names and ‘Hazard ratio’ heads the right-hand estimates and bounds."
+        "evidence": "‘Study’ sits above the left-hand names and years, while ‘Hazard ratio’ sits directly over the corresponding estimates and ranges."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "‘Hazard ratio’ above the numeric results uses the same measure name as the headline reporting the pooled value."
+        "evidence": "The right column calls the measure ‘Hazard ratio’, the same term the headline uses when it gives the pooled value."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "Cedar · 2022 reads left to right, as do the three ratio ticks and the two captions beneath them."
+        "evidence": "The Aspen and Cedar names sit on level baselines, and both phrases beneath the axis read left to right without rotation."
       },
       "label-long-category": {
         "answer": "n/a",
-        "evidence": "No very long study category appears. The longest year-tagged name is Spruce · 2025, and it fits on one line."
+        "evidence": "There is no very long category name. Each study label is a short tree name and a four-digit year, such as Aspen · 2021."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No category labels sit beside horizontal bars. Aspen's name points across its row to a blue square with a capped interval."
+        "evidence": "There are no category labels beside horizontal bars. Cedar has a square estimate and a thin capped interval line."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "The value heading spells out ‘Hazard ratio’, as does the headline, and the footnote spells out ‘confidence intervals’."
+        "evidence": "The value heading spells out ‘Hazard ratio’, and the note spells out ‘95% confidence intervals’ beside the numeric ranges."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The dark Study and Hazard ratio column headings are clear on the white field, with the names below equally distinct."
+        "evidence": "The near-black ‘Study’ heading, names and axis-direction labels are clearly legible against the plain white field."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "Cedar's 0.88 (0.65–1.19) is printed in deep ink on unobstructed white, including the small decimal points and parentheses."
+        "evidence": "The small characters in Aspen's 0.74 (0.55–0.99), including the decimal points and parentheses, stand out in dark ink against white."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "A bold headline beginning ‘Pooled hazard ratio’ is the uppermost line above the time-to-relapse subtitle."
+        "evidence": "The first bold line above ‘Time to relapse’ reads ‘Pooled hazard ratio of 0.84 favours treatment’."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The headline calls out the pooled 0.84 and its treatment direction, matching the diamond entirely on the treatment side of 1."
+        "evidence": "The headline gives the pooled result and its direction. The bottom diamond lines up with 0.84 and sits entirely on the treatment side of the null."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The line below the headline identifies the measure as time to relapse in the Northlake trial programme and specifies Canada, 2021–2025."
+        "evidence": "Immediately below the hazard-ratio headline, the subtitle specifies time to relapse in the Northlake trial programme in Canada from 2021 through 2025."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The heavy dark line containing 0.84 and the slimmer blue-gray subtitle both stand out on the white space above the plot."
+        "evidence": "The heavy charcoal finding line and smaller dark slate subtitle both stand out on the white space above the chart."
       },
       "source-line-specific": {
         "answer": "yes",
-        "evidence": "The bottom credit names AirDesign's worked example and identifies it as the simulated Northlake relapse hazard ratios and pooled analysis."
+        "evidence": "The bottom line attributes the Northlake relapse hazard ratios and pooled analysis to a simulated AirDesign worked example."
       },
       "source-line-contrast": {
         "answer": "yes",
-        "evidence": "The slate lettering of the bottom credit remains distinct against white through the closing ‘(simulated)’."
+        "evidence": "The small blue-gray footer is on the white page and its closing ‘(simulated)’ is as clear as the opening ‘Source’."
       }
     },
     "consulting": {
       "forest-plot-paired-rows": {
         "answer": "yes",
-        "evidence": "The Birch · 2024 label aligns with the square just right of the null and the 1.05 (0.78–1.41) entry on its right."
+        "evidence": "Across the Cedar · 2022 row, the square is inside the whisker that crosses 1, and the right column reads 0.88 (0.65–1.19) at the same height."
       },
       "forest-plot-effect-scale": {
         "answer": "yes",
-        "evidence": "The printed 0.5, 1 and 2 have visibly equal gaps along a single axis. The right-of-center Birch square corresponds to the original ratio of 1.05."
+        "evidence": "The equally spaced labels on the one bottom axis are 0.5, 1 and 2. A halving and a doubling from the midpoint take the same distance."
       },
       "forest-plot-null": {
         "answer": "yes",
-        "evidence": "A thin straight line rises from 1 above the Aspen row, passing through the Cedar and Birch whiskers on the way."
+        "evidence": "The line rising from the middle tick at 1 intersects Cedar's capped confidence interval and extends down to the axis."
       },
       "forest-plot-coverage": {
         "answer": "yes",
-        "evidence": "Just below the treatment and control captions, the text explicitly assigns 95% confidence intervals to the capped whiskers."
+        "evidence": "Below the directional labels, the legend defines the whiskers as 95% confidence intervals. Cedar's printed 0.65–1.19 accompanies the same whisker treatment as the other rows."
       },
       "forest-plot-directions": {
         "answer": "yes",
-        "evidence": "The caption below ratios above 1 reads ‘Favours control’, and below ratios under 1 the corresponding caption reads ‘Favours treatment’."
+        "evidence": "Under the baseline, ‘Favours treatment’ is centred to the left of 1 and ‘Favours control’ to the right, where Birch's point lands."
       },
       "forest-plot-weight": {
         "answer": "yes",
-        "evidence": "The Spruce row has the smallest square and Maple has the largest. ‘Square area shows weight’ explains that difference under the chart."
+        "evidence": "Spruce has the smallest square, while Maple has the largest. The footer specifies area as the encoding for study weight."
       },
       "forest-plot-order": {
         "answer": "yes",
-        "evidence": "The enrolment-year ordering in the note is visible even in the middle of the list, where Maple 2023 precedes Birch 2024 before Spruce 2025."
+        "evidence": "Cedar 2022 comes immediately after Aspen 2021 and before Maple 2023. The note identifies enrolment year as the ordering variable."
       },
       "forest-plot-pooled": {
         "answer": "yes",
-        "evidence": "A faint divider below Spruce sets off the row with the diamond, and the last clause of the note specifies random-effects and inverse-variance."
+        "evidence": "Below the five study squares, the pooled row uses a diamond with its own capped range. The last clause of the note says ‘random-effects, inverse-variance’."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "‘Pooled estimate’ is in bold below the five names and shares a row with the diamond, making its target clear."
+        "evidence": "The bold ‘Pooled estimate’ sits level with the only diamond and the entry 0.84 (0.74–0.96), identifying that result as the summary."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The headline's ‘favours treatment’ is echoed below the left half of the ratio axis, where the 0.84 result falls."
+        "evidence": "The low-end label says ‘Favours treatment’, repeating the comparison in the headline's final two words."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "The right column's ‘Hazard ratio’ heading and the confidence bounds below it are all set on horizontal baselines."
+        "evidence": "The ‘Hazard ratio’ heading and Cedar's parenthesized range are both set upright on horizontal lines."
       },
       "label-long-category": {
         "answer": "n/a",
-        "evidence": "There is no very long category name. The rows use compact labels such as Cedar · 2022 and Birch · 2024."
+        "evidence": "No category name is very long. The five study names occupy one short line each, including Cedar with its 2022 date."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "The block uses no horizontal bars with category labels. The Spruce row runs from a name to an estimate square and two interval end caps."
+        "evidence": "There are no horizontal bars to align labels beside. The Maple row pairs a square point with a line capped at its two confidence bounds."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "The right-hand measure title keeps the full ‘Hazard ratio’ wording used in the title, and years such as 2024 are written in full."
+        "evidence": "The left-side heading is the full word ‘Study’, and the directions use the full words ‘treatment’ and ‘control’."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The near-black text in both direction captions has a clear outline against the white space immediately under the axis."
+        "evidence": "Dark lettering gives the bold ‘Pooled estimate’ and the regular-weight Spruce label clear contrast against white on either side of the divider."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "The row at 1.05 has its full 0.78–1.41 range in dark characters against white, outside the whisker area."
+        "evidence": "Cedar's dark 0.88 and parenthesized bounds are clearly readable against the unshaded white right column."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "The large bold ‘Pooled hazard ratio of 0.84 favours treatment’ spans the top of the block above the two column heads."
+        "evidence": "The largest and heaviest line at the chart's upper left announces the pooled hazard ratio and treatment finding."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The header gives the combined estimate of 0.84 and says it favours treatment, which the summary row shows on the left half of the scale."
+        "evidence": "The words ‘0.84 favours treatment’ match the result in the pooled row, whose 0.74–0.96 interval stays left of 1."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The subtitle begins with the measured outcome ‘Time to relapse’, names Northlake, then ends with the location and years ‘Canada, 2021–2025’."
+        "evidence": "The line under the finding pairs ‘Time to relapse’ with the Northlake trial programme and ends with the geographic and date coverage, ‘Canada, 2021–2025’."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The navy-black headline and the middle-gray Northlake subtitle are both legible on the uninterrupted white background."
+        "evidence": "The large navy-black headline is crisp on white, and the smaller dark neutral text naming Canada and the years remains clearly legible."
       },
       "source-line-specific": {
         "answer": "yes",
-        "evidence": "The credit underneath the methodology note identifies the AirDesign worked example by the Northlake relapse outcome and pooled hazard-ratio analysis."
+        "evidence": "The credit identifies the particular worked example by what it analyses, Northlake relapse hazard ratios and the pooled result, and labels it simulated."
       },
       "source-line-contrast": {
         "answer": "yes",
-        "evidence": "The gray source line is visibly darker than the white ground, so ‘AirDesign worked example’ and the study name are easy to distinguish."
+        "evidence": "Below the method note, the smaller dark gray characters in ‘AirDesign worked example’ read clearly against the empty white margin."
       }
     },
     "editorial": {
       "forest-plot-paired-rows": {
         "answer": "yes",
-        "evidence": "The Maple · 2023 row leads to the largest square and its short whisker, then to 0.79 (0.64–0.98) at the same height."
+        "evidence": "Maple · 2023, the large central square on a short whisker, and 0.79 (0.64–0.98) occupy the same middle row."
       },
       "forest-plot-effect-scale": {
         "answer": "yes",
-        "evidence": "The bottom ruler covers two equal steps, one from 0.5 to 1 and one from 1 to 2. All three use actual ratios."
+        "evidence": "The only effect axis prints the ratios at both ends, 0.5 and 2, with 1 in the middle. The two equal gaps represent multiplicative rather than additive steps."
       },
       "forest-plot-null": {
         "answer": "yes",
-        "evidence": "A gray line standing directly above 1 crosses the study area and reaches the axis beside the pooled whisker's right cap."
+        "evidence": "A thin vertical line above 1 crosses the field all the way from above Aspen to below the pooled diamond."
       },
       "forest-plot-coverage": {
         "answer": "yes",
-        "evidence": "The note below the plot explicitly describes the end-capped marks as 95% confidence intervals, including the same treatment on the pooled row."
+        "evidence": "The first sentence of the chart note gives 95% coverage for the whiskers. Maple's 0.64–0.98 and the other parenthesized ranges share that convention."
       },
       "forest-plot-directions": {
         "answer": "yes",
-        "evidence": "Below the cream plot, the treatment caption is centered to the left of 1, and the control caption is centered to the right."
+        "evidence": "Beneath the 0.5-to-1 portion the caption reads ‘Favours treatment’. Beneath the 1-to-2 portion it reads ‘Favours control’."
       },
       "forest-plot-weight": {
         "answer": "yes",
-        "evidence": "Above the row divider, the five rust squares vary in area, with one conspicuously large square at Maple. The footnote states that area shows weight."
+        "evidence": "Maple's third-row marker covers more area than the small Spruce marker, and the note uses the explicit phrase ‘Square area shows weight’."
       },
       "forest-plot-order": {
         "answer": "yes",
-        "evidence": "The footnote calls out enrolment year and the printed years advance from 2021 through 2025 before the separate pooled row."
+        "evidence": "The middle years run from Maple 2023 to Birch 2024 to Spruce 2025, following the stated order by enrolment year."
       },
       "forest-plot-pooled": {
         "answer": "yes",
-        "evidence": "The bottom mark has pointed top and bottom corners where the study marks have flat tops. The same slide labels the pooling method random-effects, inverse-variance."
+        "evidence": "A diamond below the study divider is aligned with the bold ‘Pooled estimate’ label, and the final clause beneath the plot identifies random effects with inverse variance."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The association is visible in the Cedar row, with the left label level with its mark and numeric interval under the value heading."
+        "evidence": "The ‘Hazard ratio’ heading is aligned with the start of the data column, above entries such as Maple's 0.79 (0.64–0.98)."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The axis and headline both use ‘favours treatment’ for the lower-ratio side of the result."
+        "evidence": "The footer calls the rows ‘Studies by enrolment year’, matching the ‘Study’ heading and the four-digit years alongside each name."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "Even the longer direction phrases below 0.5 and 2 read across the page, as do the study names and tick labels."
+        "evidence": "The tick labels 0.5, 1 and 2 sit upright side by side, as do the two benefit phrases on the next line down."
       },
       "label-long-category": {
         "answer": "n/a",
-        "evidence": "No study has a very long name. Each category shows a short tree name followed by a year, as in Maple · 2023."
+        "evidence": "There is no very long category name. ‘Pooled estimate’ and the tree-year names all fit on a single short line."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "There are no horizontal bars. The rust square and black capped whisker beside Maple are point-and-interval marks."
+        "evidence": "The study names accompany whisker estimates instead of horizontal bars. Birch's row has a point just right of 1 and two capped confidence bounds."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "The chart writes ‘Study’, ‘Pooled estimate’ and ‘Hazard ratio’ out in the labels, and the accompanying text also uses the full measure name."
+        "evidence": "The summary row spells out ‘Pooled estimate’, and the method note spells out ‘random-effects’ and ‘inverse-variance’."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The black study names, including the year in Spruce · 2025, are clearly defined against the cream row background."
+        "evidence": "Birch's name and the treatment and control labels have dark letterforms on the cream field, including where the direction labels sit beneath the thin gray axis."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "On the pooled row, 0.84 and both values inside the parentheses are in dark type on the same pale cream field."
+        "evidence": "Maple's 0.79 and both parenthesized bounds are printed in nearly black type on the light cream background, with the dash clearly visible."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "The bold sentence about the pooled hazard ratio sits first in the left-aligned header, immediately above the lighter trial-programme line."
+        "evidence": "A bold headline describing the 0.84 pooled result sits above the lighter line identifying the Northlake trial programme."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The title describes a 0.84 treatment-favouring result, and the rust summary diamond and interval sit below 1 on the scale."
+        "evidence": "The title's treatment finding is visible in the bottom row, where the diamond and its full interval are on the side captioned ‘Favours treatment’."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The subtitle puts the outcome ‘Time to relapse’ alongside the Northlake programme name and gives the scope as Canada from 2021 to 2025."
+        "evidence": "The subtitle identifies the endpoint as time to relapse and sets the programme in Canada during 2021–2025, the same span represented by the study years."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The near-black title and darker warm-gray subtitle are clear on the warm off-white header field, including the year range at the end."
+        "evidence": "The finding line uses almost-black type against cream, and the darker warm-gray subtitle preserves legibility through ‘2021–2025’."
       },
       "source-line-specific": {
         "answer": "yes",
-        "evidence": "The source text calls out the Northlake relapse hazard ratios and pooled analysis by name and identifies the example as simulated."
+        "evidence": "The credit ties the figures to the AirDesign worked example for Northlake relapse, explicitly identifying both the hazard ratios and the pooled analysis as simulated."
       },
       "source-line-contrast": {
         "answer": "yes",
-        "evidence": "The warm-gray footer text below ‘Whiskers show’ has clear letter shapes against cream through the phrase ‘pooled analysis’."
+        "evidence": "The separate credit line uses dark warm-gray lettering on the cream background. The long phrase about Northlake relapse and the pooled analysis stays readable across the line."
       }
     },
     "midnight": {
       "forest-plot-paired-rows": {
         "answer": "yes",
-        "evidence": "Cedar · 2022, the second light-blue square and its white whisker, and the printed 0.88 (0.65–1.19) all line up."
+        "evidence": "Birch · 2024 is level with the fourth capped line and the right-hand entry 1.05 (0.78–1.41). Its square sits just to the right of the reference rule."
       },
       "forest-plot-effect-scale": {
         "answer": "yes",
-        "evidence": "On the bottom axis the left label is half the central 1 and the right label is twice it, both at the same distance from the center."
+        "evidence": "On the shared bottom scale, 0.5 and 2 lie equally far from the 1 tick. The original ratios are printed even though the spacing follows equal factors of two."
       },
       "forest-plot-null": {
         "answer": "yes",
-        "evidence": "The gray reference line meets the axis at the white 1 and stands between the Cedar and Birch point estimates."
+        "evidence": "An upright gray rule starts directly over the 1 tick and passes through the bright whiskers for Cedar, Birch and Spruce."
       },
       "forest-plot-coverage": {
         "answer": "yes",
-        "evidence": "The muted note underneath the chart gives 95% confidence as the level for the light whiskers and lists no separate level for the summary."
+        "evidence": "The light note below the plot explicitly puts all whiskers at 95%. The pooled diamond also has a capped white line under this definition."
       },
       "forest-plot-directions": {
         "answer": "yes",
-        "evidence": "The white captions sit on opposite sides of 1 below the scale. The smaller ratios favour treatment and the larger ratios favour control."
+        "evidence": "‘Favours treatment’ appears under the left half containing the pooled diamond, and ‘Favours control’ appears under the right half containing the Birch point."
       },
       "forest-plot-weight": {
         "answer": "yes",
-        "evidence": "The light-blue square at Maple is larger than the one on the adjacent Birch row. The explanatory line says square area shows weight."
+        "evidence": "The note explains study weight by square area. The pale-blue square on the Maple interval is wider and taller than the square on the Spruce interval."
       },
       "forest-plot-order": {
         "answer": "yes",
-        "evidence": "The year suffixes walk down the dark panel from Aspen · 2021 to Spruce · 2025 before the rule separating the summary."
+        "evidence": "The names run in year order, with Birch · 2024 following Maple · 2023 despite its earlier alphabetical position. The note calls out enrolment year."
       },
       "forest-plot-pooled": {
         "answer": "yes",
-        "evidence": "The summary below the dark divider has a diamond inside the white interval, and the methodology note gives random-effects, inverse-variance pooling."
+        "evidence": "The combined result is a diamond below a muted divider and has its own line of numerical results. The note supplies the random-effects, inverse-variance method."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The white ‘Hazard ratio’ heading aligns with the estimates at right, including the pooled 0.84 in that same column."
+        "evidence": "‘Favours control’ occupies the high-ratio side directly beneath the horizontal axis, and its matching treatment label occupies the low-ratio side."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The summary label says ‘Pooled estimate’, picking up ‘Pooled hazard ratio’ in the headline, and the value heading repeats the name of that measure."
+        "evidence": "The summary label says ‘Pooled estimate’, using the headline's ‘pooled’ wording for the same 0.84 result."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "The white row names and numeric column read left to right, and ‘Favours control’ also sits horizontally below the scale."
+        "evidence": "Even beside the vertical null rule, the ‘1’ and the phrases below it remain upright, and the study column reads left to right on straight baselines."
       },
       "label-long-category": {
         "answer": "n/a",
-        "evidence": "No category name is very long. Aspen · 2021 and the other name-and-year labels fit within the left column comfortably."
+        "evidence": "No category name is very long. Even the lowest study label, Spruce · 2025, is short enough to sit well clear of its whisker."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "The study labels are beside white confidence whiskers with light-blue squares. No categories are attached to horizontal bars."
+        "evidence": "No category label sits beside a horizontal bar. The five study rows have pale squares on white confidence whiskers, and the last row has a diamond."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "Neither the row-headings nor the note compresses the measure or the confidence level into acronyms. ‘Hazard ratio’ and ‘95% confidence intervals’ are written out."
+        "evidence": "The dark slide's two column headings are written out as ‘Study’ and ‘Hazard ratio’, and the note fully names the interval and weighting terms."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The near-white names and column labels stay bright on navy, visibly including the bold pooled label under the divider."
+        "evidence": "The bright study names and both axis-direction phrases stand sharply against the deep navy background, including the regular-weight date digits."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "The white 0.83 (0.56–1.23) at the end of the Spruce row reads cleanly against the dark panel."
+        "evidence": "The near-white digits for Birch's 1.05 (0.78–1.41) remain clear in the unshaded navy results column."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "A prominent white headline about the 0.84 pooled hazard ratio sits above the muted blue-gray subtitle."
+        "evidence": "The bright bold title at the top of the text block states the pooled effect before the smaller gray-blue context line."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The headline names both the combined result and the treatment side, and the blue diamond falls to the left of the no-effect upright."
+        "evidence": "The headline reports a pooled hazard ratio of 0.84 favouring treatment, and the pale diamond is left of the null where that direction is labelled."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Under the white headline the subtitle supplies the outcome, Northlake trial programme, Canadian coverage, and 2021–2025 years."
+        "evidence": "The muted line between the headline and the column headers names time to relapse, the Northlake programme, Canada and the 2021–2025 period."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The headline appears near-white on deep navy. The subtitle is dimmer but still visibly light, including the words ‘Time to relapse’."
+        "evidence": "The headline is nearly white on deep navy. The soft blue-gray subtitle also has clear contrast against the same dark background."
       },
       "source-line-specific": {
         "answer": "yes",
-        "evidence": "The last line credits a particular AirDesign worked example, the Northlake relapse hazard ratios and pooled analysis, marked ‘(simulated)’."
+        "evidence": "The second line beneath the plot begins ‘Source’ and names the simulated AirDesign worked example, specifying the Northlake relapse hazard ratios and pooled analysis."
       },
       "source-line-contrast": {
         "answer": "yes",
-        "evidence": "The source credit uses light slate against the midnight background and the words ‘Northlake relapse hazard ratios’ remain clearly readable."
+        "evidence": "The light blue-gray attribution remains legible at the bottom of the navy canvas, including the small letters inside the simulation parenthesis."
       }
     },
     "neutral": {
       "forest-plot-paired-rows": {
         "answer": "yes",
-        "evidence": "Spruce · 2025 is level with the small blue square just above the divider and the 0.83 (0.56–1.23) at right."
+        "evidence": "Spruce · 2025 lines up with the small square and its long capped whisker, followed across the same row by 0.83 (0.56–1.23)."
       },
       "forest-plot-effect-scale": {
         "answer": "yes",
-        "evidence": "The one horizontal scale centers 1 between 0.5 and 2, showing equal distances for equal multiplication on the original hazard ratio labels."
+        "evidence": "The single axis under the diamond puts 0.5 half a scale-width to the left of 1 and 2 half a scale-width to the right, so the original ratio labels indicate logarithmic spacing."
       },
       "forest-plot-null": {
         "answer": "yes",
-        "evidence": "The upright at the midpoint tick 1 reaches from above the Aspen row down to the axis just to the right of the summary interval."
+        "evidence": "A straight gray line is anchored at 1 and runs through the pooled-row divider. The pooled whisker ends just to its left."
       },
       "forest-plot-coverage": {
         "answer": "yes",
-        "evidence": "‘Whiskers show 95% confidence intervals’ appears below the axis, covering the five study whiskers and the capped line around the diamond."
+        "evidence": "The sentence opening the note assigns 95% confidence intervals to the whiskers, including the broad Spruce range printed as 0.56–1.23."
       },
       "forest-plot-directions": {
         "answer": "yes",
-        "evidence": "The subtitle-sized text underneath the axis puts ‘Favours treatment’ on the 0.5 side and ‘Favours control’ on the 2 side."
+        "evidence": "The directions are printed below the ticks. ‘Favours treatment’ is placed on the 0.5 side, and ‘Favours control’ on the 2 side."
       },
       "forest-plot-weight": {
         "answer": "yes",
-        "evidence": "The blue estimate rectangles are squares of different areas, especially on Maple and Spruce, and weight is named as the area encoding in the note."
+        "evidence": "The 2025 square is much smaller than the 2023 square, and the note specifies that the area of these marks represents each study's weight."
       },
       "forest-plot-order": {
         "answer": "yes",
-        "evidence": "The first three studies show 2021, 2022 and 2023, the last two 2024 and 2025, and the bottom note identifies these as enrolment years."
+        "evidence": "The study dates progress one year per row from 2021 to 2025 above the pooled result, as advertised by ‘Studies by enrolment year’."
       },
       "forest-plot-pooled": {
         "answer": "yes",
-        "evidence": "‘Pooled estimate’ has a blue diamond in the bottom row under the light horizontal divider. The note names random-effects, inverse-variance as its method."
+        "evidence": "The only diamond appears on the bottom line alongside 0.84 (0.74–0.96), and the text below the axis explains that pooling uses random effects and inverse variance."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The two benefit captions sit directly under their halves of the ratio axis, and each left-hand study name aligns with one confidence interval."
+        "evidence": "The year sits in the same label as each study name, such as Spruce · 2025, and the bold pooled label is level with the diamond below the divider."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The ‘Hazard ratio’ column uses the full phrase from the pooled-result headline and the source credit uses that same measure name in plural."
+        "evidence": "‘Hazard ratio’ over the estimates repeats the measure given in the headline, and ‘Favours treatment’ under the axis repeats the headline's direction."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "Both the bold ‘Pooled estimate’ label below the separator and the ‘Favours treatment’ caption below the axis run horizontally."
+        "evidence": "The five names, the bold summary label and the parenthesized values all read on flat lines across their corresponding rows."
       },
       "label-long-category": {
         "answer": "n/a",
-        "evidence": "There is no very long category to shorten. Birch · 2024 is typical of the one-word names with a year suffix."
+        "evidence": "There is no very long category name. The row labels are compact, for example Birch · 2024 and the two-word Pooled estimate."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "The left labels correspond to squares with uncertainty whiskers. There are no filled bars beginning at a baseline for those names to label."
+        "evidence": "No horizontal bars sit beside the labels. Spruce's horizontal stroke has end caps and a separate square locating the point estimate."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "The summary is labelled ‘Pooled estimate’ and the measure is spelled out as ‘Hazard ratio’, as in the longer text above."
+        "evidence": "The wording under the axis spells out ‘Favours treatment’ and ‘Favours control’, consistent with the headline's written-out treatment finding."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The black labels ‘Pooled estimate’ and ‘Favours treatment’ both remain strong on the white around the blue marks."
+        "evidence": "The near-black ‘Hazard ratio’ heading and the regular-weight chart labels are sharply defined against the open white chart field."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "The Maple estimate 0.79 and its bounds 0.64–0.98 are clear in dark type against an empty white rectangle to the right of the mark."
+        "evidence": "The pooled numerical entry stays dark against white below the divider, and both bounds in 0.84 (0.74–0.96) are clear at the regular text size."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "The top line is a bold standalone statement about the pooled result, followed on the next line by the trial context."
+        "evidence": "There is a distinct bold heading above the chart, on its own line before the smaller ‘Time to relapse’ text."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The reported 0.84 is printed again beside the pooled diamond and its left-of-1 position supports the headline's treatment direction."
+        "evidence": "The headline leads with the same 0.84 listed on the pooled row. Its treatment wording matches the axis caption beneath the diamond's side of the scale."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The second header line names time to relapse, places it in the Northlake trial programme in Canada, and specifies 2021–2025."
+        "evidence": "The subtitle supplies the clinical outcome ‘Time to relapse’ and names the programme, country and years immediately above the study table."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The near-black opening line stands out on the white panel, and the gray programme and dates below it also have distinct edges."
+        "evidence": "The heavy black headline and dark gray subtitle sit in an uninterrupted white area, with the measure and programme name legible at their respective sizes."
       },
       "source-line-specific": {
         "answer": "yes",
-        "evidence": "The credit describes a named Northlake relapse analysis and its hazard ratios in an AirDesign worked example, with simulation indicated at the end."
+        "evidence": "The footer specifies the analysis behind the slide as the simulated Northlake relapse worked example from AirDesign and calls out the pooling as well as the study ratios."
       },
       "source-line-contrast": {
         "answer": "yes",
-        "evidence": "Dark gray lettering against white keeps the full AirDesign worked-example credit distinct from the background even at footer size."
+        "evidence": "‘Northlake relapse hazard ratios’ is easy to read in the small dark gray source text at the foot of the white slide."
       }
     },
     "technical": {
       "forest-plot-paired-rows": {
         "answer": "yes",
-        "evidence": "The bold Pooled estimate label, the blue diamond and the value 0.84 (0.74–0.96) are level below the divider, as are the study triples above it."
+        "evidence": "The last row links the bold ‘Pooled estimate’ at left, the diamond with capped bounds in the plot and 0.84 (0.74–0.96) at right. A fine line separates it from Spruce."
       },
       "forest-plot-effect-scale": {
         "answer": "yes",
-        "evidence": "The ruler runs from 0.5 to 2 with 1 equally far from each end. The plotted ratios and the printed original values share that horizontal log scale."
+        "evidence": "The bottom scale prints 0.5, 1 and 2 at equal distances. The two powers of two straddle the null and the labels show the ratios themselves."
       },
       "forest-plot-null": {
         "answer": "yes",
-        "evidence": "The vertical rule rising from the 1 tick separates the Birch square just on its right from the other study squares on its left."
+        "evidence": "The thin vertical reference joins the horizontal axis exactly over its centre label 1. Birch's square falls just to its right while the other individual points fall to its left."
       },
       "forest-plot-coverage": {
         "answer": "yes",
-        "evidence": "The first statement in the note under the direction labels gives a 95% confidence level for the interval marks, with one level throughout."
+        "evidence": "‘Whiskers show 95% confidence intervals’ defines the common level before the note describes ordering and pooling. Each row uses the capped interval shown in that definition."
       },
       "forest-plot-directions": {
         "answer": "yes",
-        "evidence": "Under the blue-gray axis, ‘Favours treatment’ labels the side with the diamond and ‘Favours control’ labels the opposite half."
+        "evidence": "Under the scale, ‘Favours treatment’ occupies the left-hand region spanning below 1 and ‘Favours control’ begins on the opposite side of the midpoint."
       },
       "forest-plot-weight": {
         "answer": "yes",
-        "evidence": "The note puts the explanation of square area next to the enrolment-year explanation. Spruce's smaller square is easy to compare with Maple's larger one."
+        "evidence": "The weighting sentence names square area, and Maple's wide square beside its narrow interval visibly carries more area than Spruce's small square beside its wider interval."
       },
       "forest-plot-order": {
         "answer": "yes",
-        "evidence": "Birch and Spruce, the two latest years, sit last among the studies, consistent with the enrolment-year ordering stated in the note."
+        "evidence": "All five labels include consecutive enrolment years, with the two latest entries, Birch 2024 and Spruce 2025, directly above the pooled rule."
       },
       "forest-plot-pooled": {
         "answer": "yes",
-        "evidence": "The 0.84 row is headed ‘Pooled estimate’ and uses a blue diamond instead of the square on the 0.83 row above it. The note specifies random-effects, inverse-variance."
+        "evidence": "The summary at the bottom uses an obviously rotated square with a separate capped interval. The footer explicitly gives the pooled analysis as ‘random-effects, inverse-variance’."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The bold Study heading anchors the left list starting at Aspen, and the bold Hazard ratio heading sits directly above the column of values and bounds."
+        "evidence": "The plot separates study names and years under ‘Study’ from point values and parenthesized bounds under ‘Hazard ratio’. Each heading names the column immediately below it."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The control and treatment sides use the same treatment wording as the headline, and the result column uses its ‘Hazard ratio’ wording."
+        "evidence": "The name ‘Pooled estimate’ in the last row agrees with the note's ‘Pooled’ method and the headline's ‘Pooled hazard ratio’."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "The technical chart has level baselines for the year-tagged names, the ratio column heading, and the 0.5 through 2 axis labels."
+        "evidence": "‘Pooled estimate’ and its 0.84 entry sit horizontally along their row. The tick labels and captions under the plot are also upright."
       },
       "label-long-category": {
         "answer": "n/a",
-        "evidence": "No exceptionally long category appears. The five study labels fit as single tree names with full years, including Spruce · 2025."
+        "evidence": "No category has a very long name. Aspen, Cedar, Maple, Birch and Spruce each take only one short label with the year."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "There are no horizontal category bars. The horizontal segments show uncertainty either side of individual squares and the summary diamond."
+        "evidence": "There are no category labels beside horizontal bars. The chart combines point squares and capped confidence lines with a single pooled diamond."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "The slide uses the full terms ‘Pooled estimate’ and ‘Hazard ratio’ in the plot and writes out ‘confidence intervals’ in the method note."
+        "evidence": "The heading uses ‘Hazard ratio’ in full, and the explanation writes out the words ‘confidence intervals’ and ‘inverse-variance’."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy study labels and both direction captions are distinct against the pale blue-gray panel, including the smaller axis text."
+        "evidence": "The dark navy study names and axis captions are distinct on the pale blue-gray canvas, with the bold summary label clear below the divider."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "The dark 0.74 (0.55–0.99) on the Aspen row reads crisply on the light cool panel to the right of the chart."
+        "evidence": "The dark right-hand numbers sit on the pale blue-gray field without overlap. The digits and punctuation in 0.83 (0.56–1.23) are legible."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "The biggest bold line starts ‘Pooled hazard ratio’ at the left edge above the time-to-relapse label and column headings."
+        "evidence": "The bold upper-left title names a pooled hazard ratio of 0.84 and the treatment finding before the two chart column headings."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The headline reports 0.84 in favour of treatment, the same value printed for the diamond on the smaller-ratio side."
+        "evidence": "The headline's 0.84 treatment finding matches the bottom row, where even the upper confidence bound of 0.96 falls on the treatment side."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The line immediately below the result gives time to relapse in the Northlake trial programme, Canada, covering 2021–2025."
+        "evidence": "Under the heading that names the hazard ratio, the subtitle gives the endpoint and programme and specifies Canada across 2021–2025."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The headline is nearly black and the subtitle is dark slate on very pale blue-gray. ‘Canada, 2021–2025’ is easily readable."
+        "evidence": "Dark navy is used for the large finding line, with a slightly lighter but still dark slate for the subtitle against the very light blue-gray background."
       },
       "source-line-specific": {
         "answer": "yes",
-        "evidence": "The bottom line specifies the worked example as Northlake relapse hazard ratios and pooled analysis and credits AirDesign."
+        "evidence": "The attribution names AirDesign's simulated worked example and distinguishes the specific Northlake relapse hazard-ratio and pooled analysis from the method note above it."
       },
       "source-line-contrast": {
         "answer": "yes",
-        "evidence": "The blue-gray source text stays plainly visible on the pale panel all the way through its final simulated qualifier."
+        "evidence": "The attribution keeps a dark slate tone against the pale blue-gray backdrop, including in the compact ‘(simulated)’ at the end."
       }
     }
   },
@@ -1228,6 +1228,561 @@
           "source-line-contrast": {
             "answer": "yes",
             "evidence": "Dark slate attribution sits on pale blue-white."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:4891430feeb6d32e81711293bef8f2bfb85ffb4044c25e8a47959eb7d09307c3",
+      "checklist": "sha256:8f281ae8a5245fb5a07a975ce2bfe0bff31f368ee42c1bda492fbc8b245e1445",
+      "images": {
+        "clinical": "sha256:198b8a6ec620b392107c2033dfa949dd05ab4cf0a43033902c162c2b53a6ce69",
+        "consulting": "sha256:6e394eb80a8e306b60af0e839a726877b8ba9f75a31b92ce21f6491831f251dd",
+        "editorial": "sha256:48d5f417fdd03da470b6fde649488fc0499a280eda132b28c0d7821f31d657f0",
+        "midnight": "sha256:6c36fb6a86cd16dbcb12f18f9c580b58609122718e91d0d63fccc1ebcb643a42",
+        "neutral": "sha256:fd9a05697895100952fe5d460cb96583e35137266e0a58f282bb5b8debd6e15e",
+        "technical": "sha256:4f060c28243d2922fbf1afc9f7ae524c6eab933cafb9e7e162ae042cfdc41f43"
+      },
+      "date": "2026-12-04",
+      "answers": {
+        "clinical": {
+          "forest-plot-paired-rows": {
+            "answer": "yes",
+            "evidence": "Read straight across the Aspen · 2021 row to the first capped whisker and 0.74 (0.55–0.99)."
+          },
+          "forest-plot-effect-scale": {
+            "answer": "yes",
+            "evidence": "The only bottom scale puts 1 halfway between 0.5 and 2, so two doublings have equal space and the labels stay in hazard ratio units."
+          },
+          "forest-plot-null": {
+            "answer": "yes",
+            "evidence": "The gray upright at the central tick 1 sits just beyond the right end cap of Aspen's interval."
+          },
+          "forest-plot-coverage": {
+            "answer": "yes",
+            "evidence": "The note starts by identifying the whiskers as 95% confidence intervals and applies one level across the rows."
+          },
+          "forest-plot-directions": {
+            "answer": "yes",
+            "evidence": "The side with the Aspen and Maple intervals reads ‘Favours treatment’, while ‘Favours control’ is under the right half."
+          },
+          "forest-plot-weight": {
+            "answer": "yes",
+            "evidence": "Maple's mark is visibly broader than Aspen's, and the note directly attributes square area to weight."
+          },
+          "forest-plot-order": {
+            "answer": "yes",
+            "evidence": "Aspen 2021 and Cedar 2022 lead the sequence, followed by one study for each year through Spruce 2025, matching the enrolment note."
+          },
+          "forest-plot-pooled": {
+            "answer": "yes",
+            "evidence": "A blue diamond is aligned with 0.84 (0.74–0.96) in the bottom row, and the note names random-effects, inverse-variance pooling."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The ‘Study’ heading sits above the left-hand names and ‘Hazard ratio’ heads the right-hand estimates and bounds."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "‘Hazard ratio’ above the numeric results uses the same measure name as the headline reporting the pooled value."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Cedar · 2022 reads left to right, as do the three ratio ticks and the two captions beneath them."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long study category appears. The longest year-tagged name is Spruce · 2025, and it fits on one line."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category labels sit beside horizontal bars. Aspen's name points across its row to a blue square with a capped interval."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The value heading spells out ‘Hazard ratio’, as does the headline, and the footnote spells out ‘confidence intervals’."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The dark Study and Hazard ratio column headings are clear on the white field, with the names below equally distinct."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Cedar's 0.88 (0.65–1.19) is printed in deep ink on unobstructed white, including the small decimal points and parentheses."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "A bold headline beginning ‘Pooled hazard ratio’ is the uppermost line above the time-to-relapse subtitle."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The headline calls out the pooled 0.84 and its treatment direction, matching the diamond entirely on the treatment side of 1."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The line below the headline identifies the measure as time to relapse in the Northlake trial programme and specifies Canada, 2021–2025."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The heavy dark line containing 0.84 and the slimmer blue-gray subtitle both stand out on the white space above the plot."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "The bottom credit names AirDesign's worked example and identifies it as the simulated Northlake relapse hazard ratios and pooled analysis."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "The slate lettering of the bottom credit remains distinct against white through the closing ‘(simulated)’."
+          }
+        },
+        "consulting": {
+          "forest-plot-paired-rows": {
+            "answer": "yes",
+            "evidence": "The Birch · 2024 label aligns with the square just right of the null and the 1.05 (0.78–1.41) entry on its right."
+          },
+          "forest-plot-effect-scale": {
+            "answer": "yes",
+            "evidence": "The printed 0.5, 1 and 2 have visibly equal gaps along a single axis. The right-of-center Birch square corresponds to the original ratio of 1.05."
+          },
+          "forest-plot-null": {
+            "answer": "yes",
+            "evidence": "A thin straight line rises from 1 above the Aspen row, passing through the Cedar and Birch whiskers on the way."
+          },
+          "forest-plot-coverage": {
+            "answer": "yes",
+            "evidence": "Just below the treatment and control captions, the text explicitly assigns 95% confidence intervals to the capped whiskers."
+          },
+          "forest-plot-directions": {
+            "answer": "yes",
+            "evidence": "The caption below ratios above 1 reads ‘Favours control’, and below ratios under 1 the corresponding caption reads ‘Favours treatment’."
+          },
+          "forest-plot-weight": {
+            "answer": "yes",
+            "evidence": "The Spruce row has the smallest square and Maple has the largest. ‘Square area shows weight’ explains that difference under the chart."
+          },
+          "forest-plot-order": {
+            "answer": "yes",
+            "evidence": "The enrolment-year ordering in the note is visible even in the middle of the list, where Maple 2023 precedes Birch 2024 before Spruce 2025."
+          },
+          "forest-plot-pooled": {
+            "answer": "yes",
+            "evidence": "A faint divider below Spruce sets off the row with the diamond, and the last clause of the note specifies random-effects and inverse-variance."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "‘Pooled estimate’ is in bold below the five names and shares a row with the diamond, making its target clear."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The headline's ‘favours treatment’ is echoed below the left half of the ratio axis, where the 0.84 result falls."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The right column's ‘Hazard ratio’ heading and the confidence bounds below it are all set on horizontal baselines."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "There is no very long category name. The rows use compact labels such as Cedar · 2022 and Birch · 2024."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The block uses no horizontal bars with category labels. The Spruce row runs from a name to an estimate square and two interval end caps."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The right-hand measure title keeps the full ‘Hazard ratio’ wording used in the title, and years such as 2024 are written in full."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The near-black text in both direction captions has a clear outline against the white space immediately under the axis."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "The row at 1.05 has its full 0.78–1.41 range in dark characters against white, outside the whisker area."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The large bold ‘Pooled hazard ratio of 0.84 favours treatment’ spans the top of the block above the two column heads."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The header gives the combined estimate of 0.84 and says it favours treatment, which the summary row shows on the left half of the scale."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The subtitle begins with the measured outcome ‘Time to relapse’, names Northlake, then ends with the location and years ‘Canada, 2021–2025’."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The navy-black headline and the middle-gray Northlake subtitle are both legible on the uninterrupted white background."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "The credit underneath the methodology note identifies the AirDesign worked example by the Northlake relapse outcome and pooled hazard-ratio analysis."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "The gray source line is visibly darker than the white ground, so ‘AirDesign worked example’ and the study name are easy to distinguish."
+          }
+        },
+        "editorial": {
+          "forest-plot-paired-rows": {
+            "answer": "yes",
+            "evidence": "The Maple · 2023 row leads to the largest square and its short whisker, then to 0.79 (0.64–0.98) at the same height."
+          },
+          "forest-plot-effect-scale": {
+            "answer": "yes",
+            "evidence": "The bottom ruler covers two equal steps, one from 0.5 to 1 and one from 1 to 2. All three use actual ratios."
+          },
+          "forest-plot-null": {
+            "answer": "yes",
+            "evidence": "A gray line standing directly above 1 crosses the study area and reaches the axis beside the pooled whisker's right cap."
+          },
+          "forest-plot-coverage": {
+            "answer": "yes",
+            "evidence": "The note below the plot explicitly describes the end-capped marks as 95% confidence intervals, including the same treatment on the pooled row."
+          },
+          "forest-plot-directions": {
+            "answer": "yes",
+            "evidence": "Below the cream plot, the treatment caption is centered to the left of 1, and the control caption is centered to the right."
+          },
+          "forest-plot-weight": {
+            "answer": "yes",
+            "evidence": "Above the row divider, the five rust squares vary in area, with one conspicuously large square at Maple. The footnote states that area shows weight."
+          },
+          "forest-plot-order": {
+            "answer": "yes",
+            "evidence": "The footnote calls out enrolment year and the printed years advance from 2021 through 2025 before the separate pooled row."
+          },
+          "forest-plot-pooled": {
+            "answer": "yes",
+            "evidence": "The bottom mark has pointed top and bottom corners where the study marks have flat tops. The same slide labels the pooling method random-effects, inverse-variance."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The association is visible in the Cedar row, with the left label level with its mark and numeric interval under the value heading."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The axis and headline both use ‘favours treatment’ for the lower-ratio side of the result."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Even the longer direction phrases below 0.5 and 2 read across the page, as do the study names and tick labels."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No study has a very long name. Each category shows a short tree name followed by a year, as in Maple · 2023."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no horizontal bars. The rust square and black capped whisker beside Maple are point-and-interval marks."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The chart writes ‘Study’, ‘Pooled estimate’ and ‘Hazard ratio’ out in the labels, and the accompanying text also uses the full measure name."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The black study names, including the year in Spruce · 2025, are clearly defined against the cream row background."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "On the pooled row, 0.84 and both values inside the parentheses are in dark type on the same pale cream field."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The bold sentence about the pooled hazard ratio sits first in the left-aligned header, immediately above the lighter trial-programme line."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The title describes a 0.84 treatment-favouring result, and the rust summary diamond and interval sit below 1 on the scale."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The subtitle puts the outcome ‘Time to relapse’ alongside the Northlake programme name and gives the scope as Canada from 2021 to 2025."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The near-black title and darker warm-gray subtitle are clear on the warm off-white header field, including the year range at the end."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "The source text calls out the Northlake relapse hazard ratios and pooled analysis by name and identifies the example as simulated."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "The warm-gray footer text below ‘Whiskers show’ has clear letter shapes against cream through the phrase ‘pooled analysis’."
+          }
+        },
+        "midnight": {
+          "forest-plot-paired-rows": {
+            "answer": "yes",
+            "evidence": "Cedar · 2022, the second light-blue square and its white whisker, and the printed 0.88 (0.65–1.19) all line up."
+          },
+          "forest-plot-effect-scale": {
+            "answer": "yes",
+            "evidence": "On the bottom axis the left label is half the central 1 and the right label is twice it, both at the same distance from the center."
+          },
+          "forest-plot-null": {
+            "answer": "yes",
+            "evidence": "The gray reference line meets the axis at the white 1 and stands between the Cedar and Birch point estimates."
+          },
+          "forest-plot-coverage": {
+            "answer": "yes",
+            "evidence": "The muted note underneath the chart gives 95% confidence as the level for the light whiskers and lists no separate level for the summary."
+          },
+          "forest-plot-directions": {
+            "answer": "yes",
+            "evidence": "The white captions sit on opposite sides of 1 below the scale. The smaller ratios favour treatment and the larger ratios favour control."
+          },
+          "forest-plot-weight": {
+            "answer": "yes",
+            "evidence": "The light-blue square at Maple is larger than the one on the adjacent Birch row. The explanatory line says square area shows weight."
+          },
+          "forest-plot-order": {
+            "answer": "yes",
+            "evidence": "The year suffixes walk down the dark panel from Aspen · 2021 to Spruce · 2025 before the rule separating the summary."
+          },
+          "forest-plot-pooled": {
+            "answer": "yes",
+            "evidence": "The summary below the dark divider has a diamond inside the white interval, and the methodology note gives random-effects, inverse-variance pooling."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The white ‘Hazard ratio’ heading aligns with the estimates at right, including the pooled 0.84 in that same column."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The summary label says ‘Pooled estimate’, picking up ‘Pooled hazard ratio’ in the headline, and the value heading repeats the name of that measure."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The white row names and numeric column read left to right, and ‘Favours control’ also sits horizontally below the scale."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No category name is very long. Aspen · 2021 and the other name-and-year labels fit within the left column comfortably."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The study labels are beside white confidence whiskers with light-blue squares. No categories are attached to horizontal bars."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Neither the row-headings nor the note compresses the measure or the confidence level into acronyms. ‘Hazard ratio’ and ‘95% confidence intervals’ are written out."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The near-white names and column labels stay bright on navy, visibly including the bold pooled label under the divider."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "The white 0.83 (0.56–1.23) at the end of the Spruce row reads cleanly against the dark panel."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "A prominent white headline about the 0.84 pooled hazard ratio sits above the muted blue-gray subtitle."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The headline names both the combined result and the treatment side, and the blue diamond falls to the left of the no-effect upright."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Under the white headline the subtitle supplies the outcome, Northlake trial programme, Canadian coverage, and 2021–2025 years."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The headline appears near-white on deep navy. The subtitle is dimmer but still visibly light, including the words ‘Time to relapse’."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "The last line credits a particular AirDesign worked example, the Northlake relapse hazard ratios and pooled analysis, marked ‘(simulated)’."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "The source credit uses light slate against the midnight background and the words ‘Northlake relapse hazard ratios’ remain clearly readable."
+          }
+        },
+        "neutral": {
+          "forest-plot-paired-rows": {
+            "answer": "yes",
+            "evidence": "Spruce · 2025 is level with the small blue square just above the divider and the 0.83 (0.56–1.23) at right."
+          },
+          "forest-plot-effect-scale": {
+            "answer": "yes",
+            "evidence": "The one horizontal scale centers 1 between 0.5 and 2, showing equal distances for equal multiplication on the original hazard ratio labels."
+          },
+          "forest-plot-null": {
+            "answer": "yes",
+            "evidence": "The upright at the midpoint tick 1 reaches from above the Aspen row down to the axis just to the right of the summary interval."
+          },
+          "forest-plot-coverage": {
+            "answer": "yes",
+            "evidence": "‘Whiskers show 95% confidence intervals’ appears below the axis, covering the five study whiskers and the capped line around the diamond."
+          },
+          "forest-plot-directions": {
+            "answer": "yes",
+            "evidence": "The subtitle-sized text underneath the axis puts ‘Favours treatment’ on the 0.5 side and ‘Favours control’ on the 2 side."
+          },
+          "forest-plot-weight": {
+            "answer": "yes",
+            "evidence": "The blue estimate rectangles are squares of different areas, especially on Maple and Spruce, and weight is named as the area encoding in the note."
+          },
+          "forest-plot-order": {
+            "answer": "yes",
+            "evidence": "The first three studies show 2021, 2022 and 2023, the last two 2024 and 2025, and the bottom note identifies these as enrolment years."
+          },
+          "forest-plot-pooled": {
+            "answer": "yes",
+            "evidence": "‘Pooled estimate’ has a blue diamond in the bottom row under the light horizontal divider. The note names random-effects, inverse-variance as its method."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The two benefit captions sit directly under their halves of the ratio axis, and each left-hand study name aligns with one confidence interval."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The ‘Hazard ratio’ column uses the full phrase from the pooled-result headline and the source credit uses that same measure name in plural."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Both the bold ‘Pooled estimate’ label below the separator and the ‘Favours treatment’ caption below the axis run horizontally."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "There is no very long category to shorten. Birch · 2024 is typical of the one-word names with a year suffix."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The left labels correspond to squares with uncertainty whiskers. There are no filled bars beginning at a baseline for those names to label."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The summary is labelled ‘Pooled estimate’ and the measure is spelled out as ‘Hazard ratio’, as in the longer text above."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The black labels ‘Pooled estimate’ and ‘Favours treatment’ both remain strong on the white around the blue marks."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "The Maple estimate 0.79 and its bounds 0.64–0.98 are clear in dark type against an empty white rectangle to the right of the mark."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The top line is a bold standalone statement about the pooled result, followed on the next line by the trial context."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The reported 0.84 is printed again beside the pooled diamond and its left-of-1 position supports the headline's treatment direction."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The second header line names time to relapse, places it in the Northlake trial programme in Canada, and specifies 2021–2025."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The near-black opening line stands out on the white panel, and the gray programme and dates below it also have distinct edges."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "The credit describes a named Northlake relapse analysis and its hazard ratios in an AirDesign worked example, with simulation indicated at the end."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Dark gray lettering against white keeps the full AirDesign worked-example credit distinct from the background even at footer size."
+          }
+        },
+        "technical": {
+          "forest-plot-paired-rows": {
+            "answer": "yes",
+            "evidence": "The bold Pooled estimate label, the blue diamond and the value 0.84 (0.74–0.96) are level below the divider, as are the study triples above it."
+          },
+          "forest-plot-effect-scale": {
+            "answer": "yes",
+            "evidence": "The ruler runs from 0.5 to 2 with 1 equally far from each end. The plotted ratios and the printed original values share that horizontal log scale."
+          },
+          "forest-plot-null": {
+            "answer": "yes",
+            "evidence": "The vertical rule rising from the 1 tick separates the Birch square just on its right from the other study squares on its left."
+          },
+          "forest-plot-coverage": {
+            "answer": "yes",
+            "evidence": "The first statement in the note under the direction labels gives a 95% confidence level for the interval marks, with one level throughout."
+          },
+          "forest-plot-directions": {
+            "answer": "yes",
+            "evidence": "Under the blue-gray axis, ‘Favours treatment’ labels the side with the diamond and ‘Favours control’ labels the opposite half."
+          },
+          "forest-plot-weight": {
+            "answer": "yes",
+            "evidence": "The note puts the explanation of square area next to the enrolment-year explanation. Spruce's smaller square is easy to compare with Maple's larger one."
+          },
+          "forest-plot-order": {
+            "answer": "yes",
+            "evidence": "Birch and Spruce, the two latest years, sit last among the studies, consistent with the enrolment-year ordering stated in the note."
+          },
+          "forest-plot-pooled": {
+            "answer": "yes",
+            "evidence": "The 0.84 row is headed ‘Pooled estimate’ and uses a blue diamond instead of the square on the 0.83 row above it. The note specifies random-effects, inverse-variance."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The bold Study heading anchors the left list starting at Aspen, and the bold Hazard ratio heading sits directly above the column of values and bounds."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The control and treatment sides use the same treatment wording as the headline, and the result column uses its ‘Hazard ratio’ wording."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The technical chart has level baselines for the year-tagged names, the ratio column heading, and the 0.5 through 2 axis labels."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No exceptionally long category appears. The five study labels fit as single tree names with full years, including Spruce · 2025."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no horizontal category bars. The horizontal segments show uncertainty either side of individual squares and the summary diamond."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The slide uses the full terms ‘Pooled estimate’ and ‘Hazard ratio’ in the plot and writes out ‘confidence intervals’ in the method note."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy study labels and both direction captions are distinct against the pale blue-gray panel, including the smaller axis text."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "The dark 0.74 (0.55–0.99) on the Aspen row reads crisply on the light cool panel to the right of the chart."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The biggest bold line starts ‘Pooled hazard ratio’ at the left edge above the time-to-relapse label and column headings."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The headline reports 0.84 in favour of treatment, the same value printed for the diamond on the smaller-ratio side."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The line immediately below the result gives time to relapse in the Northlake trial programme, Canada, covering 2021–2025."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The headline is nearly black and the subtitle is dark slate on very pale blue-gray. ‘Canada, 2021–2025’ is easily readable."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "The bottom line specifies the worked example as Northlake relapse hazard ratios and pooled analysis and credits AirDesign."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "The blue-gray source text stays plainly visible on the pale panel all the way through its final simulated qualifier."
           }
         }
       }

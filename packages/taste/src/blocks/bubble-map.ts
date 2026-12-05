@@ -42,7 +42,7 @@ export const bubbleMap = defineBlock({
   },
   forms: ["regular", "compact"],
   props: {
-    title: text("Eastern hubs Hull and London handle 60% of parcels", titleMeaning),
+    title: text("Hull handles the most parcels", titleMeaning),
     subtitle: text("Parcels handled by United Kingdom hubs, 2025, millions", subtitleMeaning),
     geography: choice(geography, "uk"),
     areas: names(
@@ -138,7 +138,8 @@ export const bubbleMap = defineBlock({
         const east = Math.max(x, ...nearby.map(({ bounds }) => bounds.east))
         const side = x - west < east - x ? "left" : "right"
         const site = side === "left" ? "l" : "r"
-        const at = side === "left" ? west : east
+        const clearance = value === 0 ? 0 : (diameterOf(value) / 2 + dot) / extent.scale
+        const at = side === "left" ? Math.min(west, x - clearance) : Math.max(east, x + clearance)
         const label = kit.part(
           "label",
           {
@@ -158,7 +159,7 @@ export const bubbleMap = defineBlock({
               : [
                   kit.part("leader-line", {
                     name: `Leader: ${name}`,
-                    from: `Bubble: ${name}`,
+                    from: `Bubble: ${name} circle`,
                     to: `Site: ${name}`,
                     fromSite: site,
                     toSite: side === "left" ? "r" : "l",

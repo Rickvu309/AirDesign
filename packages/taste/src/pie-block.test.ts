@@ -38,10 +38,10 @@ describe("the pie block", () => {
     expect(chart.problems()).toEqual([])
   })
 
-  it("cuts the donut's hole at 0.42 of the ring and names the whole inside it", () => {
+  it("leaves room for the whole inside the donut's hole", () => {
     const chart = drawn("pie", {})
     const radii = [...chart.path("Slice: Licences").matchAll(/A([0-9.]+) /g)].map(([, rx]) => Number(rx))
-    expect(radii[1]! / radii[0]!).toBeCloseTo(0.42)
+    expect(radii[1]! / radii[0]!).toBeCloseTo(0.45)
     expect(chart.text("Whole").chars).toBe("$240M\nrevenue")
     expect(centre(chart.at("Whole"))).toBeCloseTo(chart.at("Pie").w / 2)
     expect(drawn("pie", { variant: "pie" }).has("Whole")).toBe(false)

@@ -299,10 +299,11 @@ export const forestPlot = defineBlock({
     const valueStart = kit.number("{layout.region.forestPlot.valueStart}")
     const maxSquare = kit.number("{sizing.forestPlot.largestSquare}")
     const longRows = studies.filter(([name]) => wraps(name)).length * wrapShare
-    const rowEnd = count + 1 + longRows
+    const firstStudyRow = kit.number("{layout.region.forestPlot.firstStudyRow}")
+    const rowEnd = firstStudyRow + count - 1 + longRows
     const axis = rowEnd + kit.number("{layout.region.forestPlot.axisGap}")
     const zero = scale.of(1)
-    let nextRow = 1 + 1
+    let nextRow = firstStudyRow
     const marks = studies.flatMap(([name, result], at): Child[] => {
       const key = keys[at]!
       const wrapped = wraps(name) ? wrapShare : 0

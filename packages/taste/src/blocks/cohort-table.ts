@@ -1,13 +1,13 @@
 import { BlockPropertyError, filled, list, reference, text, whole, type Property, counts } from "../block-props.js"
 import { fixedFacts } from "../fixed-facts.js"
-import type { Child, LayoutFrame } from "../block-tree.js"
+import { type Child, type LayoutFrame, rowFrame } from "../block-tree.js"
 import { rampFill } from "../ramps.js"
 import { digitsOf, subtitleMeaning, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 import { heatReading } from "./heat-reading.js"
 import { heatScale } from "./heat-scale.js"
 import { monthOf } from "./month-periods.js"
-import { fitTableWidth, none, ruledGrid, stacked, type RuledRow } from "./table.js"
+import { fitTableWidth, ruledGrid, stacked, type RuledRow } from "./table.js"
 
 const rules = {
   ...counts({ rows: 8, months: 12, standardMonths: 9, mostSize: 999_999 }),
@@ -211,31 +211,23 @@ export const cohortTable = defineBlock({
       widths.map(() => "hug"),
       rows,
     )
-    const key: LayoutFrame = {
-      type: "frame",
-      name: "Retention key",
-      props: {
-        sizing: { w: "fill", h: "hug" },
-        layout: { mode: "row", gap: "{space.150}", padding: none, align: "center-left" },
+    const key = rowFrame("Retention key", { sizing: { w: "fill", h: "hug" }, gap: "{space.400}", align: "top-left" }, [
+      kit.part("color-scale", { low: "0%", high: "100%" }),
+      {
+        type: "frame",
+        name: "Retention notes",
+        props: { sizing: { w: "fill", h: "hug" }, layout: stacked },
+        children: [
+          kit.part("label", { name: "Retention measure", text: metric, size: "caption" }),
+          kit.part("label", {
+            name: "Cohort timing",
+            text: `M1 = first month after ${entry === firstPaid ? "first payment" : "cohort start"} · Blank = future · ${missing} = no reading`,
+            size: "caption",
+            emphasis: "muted",
+          }),
+        ],
       },
-      children: [
-        kit.part("color-scale", { low: "0%", high: "100%" }),
-        {
-          type: "frame",
-          name: "Retention notes",
-          props: { sizing: { w: "fill", h: "hug" }, layout: stacked },
-          children: [
-            kit.part("label", { name: "Retention measure", text: metric, size: "caption" }),
-            kit.part("label", {
-              name: "Cohort timing",
-              text: `M1 = first month after ${entry === firstPaid ? "first payment" : "cohort start"} · Blank = future · ${missing} = no reading`,
-              size: "caption",
-              emphasis: "muted",
-            }),
-          ],
-        },
-      ],
-    }
+    ])
     return {
       type: "frame",
       name: "Cohort table",

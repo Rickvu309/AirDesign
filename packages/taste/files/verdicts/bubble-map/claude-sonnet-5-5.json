@@ -1,562 +1,14 @@
 {
   "block": "bubble-map",
-  "definition": "sha256:6e8e37b53e43ec5315260f8bb4865178989e2fd63dd0bc4b2847a766ff759365",
+  "definition": "sha256:baa46503f0100fd3234e61d06329e9285549171a5f612458f65c276580f83541",
   "checklist": "sha256:8608abafc1667d934f66b0e5b69708dcfef8381825ba0e1e31c89b2a1fc118d3",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-03",
-  "images": {
-    "clinical": "sha256:6bec4fd894c42e2caff4c373fc0969e1518d1c2adf663dab34cd9097cf024e26",
-    "consulting": "sha256:5917d6e9d0b98a2deff5f13f164f7542a5910154c75748601b7818b46c26f6e8",
-    "editorial": "sha256:e32854fb19ef40ff3078b9d069462344196acdc2b3fbeefb6c37137ce9c025bb",
-    "midnight": "sha256:9902e47909a3d53bac6df2ecc6d6b2f2baa3f1649dc36e35734d023572ea6f55",
-    "neutral": "sha256:b989edcd7183a5b978cda5f490c17d04d2d59575b03201cd3a4a1dff5a77ef25",
-    "technical": "sha256:f468e82d15a7649bb97fc9472778e5db8d953e1d0e061b04a94833e0ad04e255"
-  },
-  "answers": {
-    "clinical": {
-      "bubble-map-size": {
-        "answer": "yes",
-        "evidence": "Key 'Parcels, millions' shows sample circles labelled 80, 20, 5 beside the map."
-      },
-      "bubble-map-anchor": {
-        "answer": "yes",
-        "evidence": "Each circle sits on its hub city and is named by a leader-line label (Glasgow, Belfast, Hull, Bristol, London)."
-      },
-      "bubble-map-map-job": {
-        "answer": "yes",
-        "evidence": "Headline is about where the large values are: the eastern hubs Hull and London."
-      },
-      "bubble-map-overlap": {
-        "answer": "n/a",
-        "evidence": "No two circles overlap each other, so there is nothing to disentangle."
-      },
-      "bubble-map-secondary": {
-        "answer": "n/a",
-        "evidence": "All circles are one blue; colour encodes no second measure."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "City names with leader lines tie each label to its circle."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Key 'Parcels, millions' matches title 'parcels' and subtitle 'Parcels handled ... millions'."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All city labels and key text are horizontal."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black city labels on white."
-      },
-      "legend-only-if-needed": {
-        "answer": "yes",
-        "evidence": "Only a size-scale key is present, and cities are directly labelled; no redundant series legend."
-      },
-      "legend-unboxed": {
-        "answer": "yes",
-        "evidence": "The size key sits on the open background with no enclosing box."
-      },
-      "legend-second-cue": {
-        "answer": "yes",
-        "evidence": "Key circles are matched by size and carry printed values 80/20/5."
-      },
-      "legend-contrast": {
-        "answer": "yes",
-        "evidence": "Dark key text and values on white."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title 'Eastern hubs Hull and London handle 60% of parcels'."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Headline states a finding that circles support (Hull about 80, London about 27 of roughly 176)."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle 'Parcels handled by United Kingdom hubs, 2025, millions' gives measure, geography, year."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black title and slate subtitle on white."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "'UK parcel hub throughput, 2025 (simulated)' plus ONS boundary credit."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Slate-grey source lines on white read above 4.5:1."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No very long category name: labels are single-word city names Glasgow, Belfast, Hull, Bristol and London."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars: the slide is a UK map with five light-blue circles and leader-line city callouts, with a circle size key to the right."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stack with a separate key: the key is a three-circle size scale (80, 20, 5) not a list of stacked segments."
-      }
-    },
-    "consulting": {
-      "bubble-map-size": {
-        "answer": "yes",
-        "evidence": "Size key with circles for 80, 20 and 5 million parcels."
-      },
-      "bubble-map-anchor": {
-        "answer": "yes",
-        "evidence": "Circles sit on their cities with named leader lines."
-      },
-      "bubble-map-map-job": {
-        "answer": "yes",
-        "evidence": "Headline concerns which (eastern) places hold the large values."
-      },
-      "bubble-map-overlap": {
-        "answer": "n/a",
-        "evidence": "Circles do not overlap one another."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "City labels with leader lines point to their circles."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Key 'Parcels, millions' matches title and subtitle wording."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All labels horizontal."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Black labels on white."
-      },
-      "legend-only-if-needed": {
-        "answer": "yes",
-        "evidence": "Only the necessary size key; cities labelled directly."
-      },
-      "legend-unboxed": {
-        "answer": "yes",
-        "evidence": "Key has no frame."
-      },
-      "legend-second-cue": {
-        "answer": "yes",
-        "evidence": "Circle size plus printed values 80/20/5."
-      },
-      "legend-contrast": {
-        "answer": "yes",
-        "evidence": "Dark key text on white."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Dark bold title at top."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Title states the Hull and London 60% finding."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle names measure (parcels handled), UK, 2025, millions."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Dark navy title and grey subtitle on white."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "Source names UK parcel hub throughput, 2025 (simulated)."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Mid-grey source text on white is about 5.7:1."
-      },
-      "bubble-map-secondary": {
-        "answer": "n/a",
-        "evidence": "All circles share one blue fill; colour carries no second measure, only size shows parcels."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "Key is a nested-size legend 80/20/5 for bubble area; no stacked segments."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars: periwinkle-blue circles on a grey UK map with callout city names, and a size legend, no bars at all."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No very long category name: the hub labels Glasgow, Belfast, Hull, Bristol and London are each one short place name with a leader line to its bubble."
-      }
-    },
-    "editorial": {
-      "bubble-map-size": {
-        "answer": "yes",
-        "evidence": "Size key with sample circles 80, 20, 5."
-      },
-      "bubble-map-anchor": {
-        "answer": "yes",
-        "evidence": "Circles on the five hub cities, each named with a leader line."
-      },
-      "bubble-map-map-job": {
-        "answer": "yes",
-        "evidence": "Headline is about where the largest values occur (eastern hubs)."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Leader-line city labels identify each circle."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "'Parcels, millions' agrees with title and subtitle."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Labels horizontal."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black labels on cream."
-      },
-      "legend-only-if-needed": {
-        "answer": "yes",
-        "evidence": "Only the size scale key; cities direct-labelled."
-      },
-      "legend-unboxed": {
-        "answer": "yes",
-        "evidence": "No box around the key."
-      },
-      "legend-second-cue": {
-        "answer": "yes",
-        "evidence": "Key matched by circle size and printed values."
-      },
-      "legend-contrast": {
-        "answer": "yes",
-        "evidence": "Dark text on cream."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title present."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Title states the 60% finding."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle gives measure, United Kingdom, 2025, millions."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black title and warm grey subtitle on cream."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "Names the UK parcel hub throughput dataset."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Warm grey on cream is above 4.5:1."
-      },
-      "bubble-map-secondary": {
-        "answer": "n/a",
-        "evidence": "All circles are one terracotta tint; colour does not encode a second measure."
-      },
-      "bubble-map-overlap": {
-        "answer": "n/a",
-        "evidence": "No overlapping circles: the five hub circles (Glasgow, Belfast, Hull, Bristol, London) sit well apart on the terracotta-outlined UK map, only touching region borders."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars: the city names Glasgow, Belfast, Hull, Bristol and London are leader-line callouts around a map, not labels beside bars."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stack with a separate key: the key 'Parcels, millions' is a nested-circle size scale of 80, 20 and 5 beside a bubble map."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No very long category name: five short city labels, Glasgow to London, sit beside tan bubbles on a grey UK map, and no label is abbreviated."
-      }
-    },
-    "midnight": {
-      "bubble-map-size": {
-        "answer": "yes",
-        "evidence": "Size key with circles labelled 80, 20, 5."
-      },
-      "bubble-map-anchor": {
-        "answer": "yes",
-        "evidence": "Circles on their cities with white leader-line labels."
-      },
-      "bubble-map-map-job": {
-        "answer": "yes",
-        "evidence": "Headline about where large values sit (eastern hubs)."
-      },
-      "bubble-map-overlap": {
-        "answer": "n/a",
-        "evidence": "Circles do not overlap each other."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "White city labels with leader lines."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Key and subtitle both say parcels, millions."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All labels horizontal."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "White labels on dark navy, well above 4.5:1."
-      },
-      "legend-only-if-needed": {
-        "answer": "yes",
-        "evidence": "Only a size key, cities direct-labelled."
-      },
-      "legend-unboxed": {
-        "answer": "yes",
-        "evidence": "Key unframed."
-      },
-      "legend-second-cue": {
-        "answer": "yes",
-        "evidence": "Circle size and printed values 80/20/5."
-      },
-      "legend-contrast": {
-        "answer": "yes",
-        "evidence": "White key text on dark navy."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "White bold title."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Title states the Hull and London 60% finding."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle names measure, United Kingdom, 2025, millions."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "White title and light blue-grey subtitle on dark navy."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "Names UK parcel hub throughput, 2025 (simulated)."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Light blue-grey source lines on dark navy above 4.5:1."
-      },
-      "bubble-map-secondary": {
-        "answer": "n/a",
-        "evidence": "All circles are the same blue; colour is not a second measure."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stack with a separate key: on the dark navy map the key is a size scale of three nested circles labelled 80, 20, 5, not stack segments."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars with category labels: this dark slide is a grey UK map with five translucent blue bubbles, hub names Glasgow, Belfast, Hull, Bristol and London on leader lines, and a 80/20/5 size legend at right."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No very long category name: white single-word labels Glasgow, Belfast, Hull, Bristol and London sit on the dark navy slide beside outlined bubbles."
-      }
-    },
-    "neutral": {
-      "bubble-map-size": {
-        "answer": "yes",
-        "evidence": "Key shows circles 80, 20, 5."
-      },
-      "bubble-map-anchor": {
-        "answer": "yes",
-        "evidence": "Circles on cities, each with named leader line."
-      },
-      "bubble-map-map-job": {
-        "answer": "yes",
-        "evidence": "Headline is about the geographic location of large values."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "City labels tied to circles by leader lines."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "'Parcels, millions' consistent across key, title, subtitle."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Horizontal labels."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Black labels on white."
-      },
-      "legend-only-if-needed": {
-        "answer": "yes",
-        "evidence": "Only the size scale key; direct city labels."
-      },
-      "legend-unboxed": {
-        "answer": "yes",
-        "evidence": "No frame around the key."
-      },
-      "legend-second-cue": {
-        "answer": "yes",
-        "evidence": "Size and printed values."
-      },
-      "legend-contrast": {
-        "answer": "yes",
-        "evidence": "Dark text on white."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Black bold title."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Title states the 60% finding."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle with measure, UK, 2025, millions."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Black title and grey subtitle on white."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "Names UK parcel hub throughput, 2025."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Grey source on white about 5.7:1."
-      },
-      "bubble-map-secondary": {
-        "answer": "n/a",
-        "evidence": "Every circle is the same periwinkle; no second measure is coloured."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "The key is a size legend with 80, 20, 5 circles, not a segmented stack."
-      },
-      "bubble-map-overlap": {
-        "answer": "n/a",
-        "evidence": "No overlapping circles: the five blue hub circles over the grey UK map are separated, the nearest (Hull and London) are far apart."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars: city names are leader-line callouts on a map of the UK with circles, nothing is a bar."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No very long category name: the five hub labels (Glasgow, Belfast, Hull, Bristol, London) are single short words beside blue bubbles on a grey UK map."
-      }
-    },
-    "technical": {
-      "bubble-map-size": {
-        "answer": "yes",
-        "evidence": "Size key with 80, 20, 5 sample circles."
-      },
-      "bubble-map-anchor": {
-        "answer": "yes",
-        "evidence": "Circles on cities, named by leader-line labels."
-      },
-      "bubble-map-map-job": {
-        "answer": "yes",
-        "evidence": "Headline about where large values occur (eastern hubs)."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Leader-line city labels."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Key and subtitle share 'parcels ... millions'."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Labels horizontal."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark navy labels on off-white."
-      },
-      "legend-only-if-needed": {
-        "answer": "yes",
-        "evidence": "Only a size key; cities direct-labelled."
-      },
-      "legend-unboxed": {
-        "answer": "yes",
-        "evidence": "Key has no box."
-      },
-      "legend-second-cue": {
-        "answer": "yes",
-        "evidence": "Size cue plus printed values."
-      },
-      "legend-contrast": {
-        "answer": "yes",
-        "evidence": "Dark text on off-white."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold navy title."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Title states the 60% finding."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle names measure, UK, 2025, millions."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Dark navy title and slate subtitle on off-white."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "Names UK parcel hub throughput, 2025 (simulated)."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Slate source text on off-white above 4.5:1."
-      },
-      "bubble-map-overlap": {
-        "answer": "n/a",
-        "evidence": "Five hub circles (Glasgow, Belfast, Hull, Bristol, London) sit apart on the UK map; none overlap another circle."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "The key is a size legend (80, 20, 5), not a stack of segments."
-      },
-      "bubble-map-secondary": {
-        "answer": "n/a",
-        "evidence": "Colour does not encode a second measure: every circle on the map is the same steel blue and only circle size shows parcels in millions."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No very long category name: the labels are the short city names Glasgow, Belfast, Hull, Bristol and London plus the numbers 80, 20, 5."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No category labels beside horizontal bars: this pale slide shows a light grey UK map with dark-outlined blue bubbles, city names tied by thin leader lines, and a nested-circle size key reading 80, 20, 5."
-      }
-    }
-  },
+  "date": "2026-12-05",
+  "images": {},
+  "answers": {},
   "history": [
     {
       "definition": "sha256:6e8e37b53e43ec5315260f8bb4865178989e2fd63dd0bc4b2847a766ff759365",
@@ -770,50 +222,1399 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:6e8e37b53e43ec5315260f8bb4865178989e2fd63dd0bc4b2847a766ff759365",
+      "checklist": "sha256:8608abafc1667d934f66b0e5b69708dcfef8381825ba0e1e31c89b2a1fc118d3",
+      "images": {
+        "clinical": "sha256:6bec4fd894c42e2caff4c373fc0969e1518d1c2adf663dab34cd9097cf024e26",
+        "consulting": "sha256:5917d6e9d0b98a2deff5f13f164f7542a5910154c75748601b7818b46c26f6e8",
+        "editorial": "sha256:e32854fb19ef40ff3078b9d069462344196acdc2b3fbeefb6c37137ce9c025bb",
+        "midnight": "sha256:9902e47909a3d53bac6df2ecc6d6b2f2baa3f1649dc36e35734d023572ea6f55",
+        "neutral": "sha256:b989edcd7183a5b978cda5f490c17d04d2d59575b03201cd3a4a1dff5a77ef25",
+        "technical": "sha256:f468e82d15a7649bb97fc9472778e5db8d953e1d0e061b04a94833e0ad04e255"
+      },
+      "imageDiffs": {
+        "clinical": {
+          "judgedHash": "sha256:6bec4fd894c42e2caff4c373fc0969e1518d1c2adf663dab34cd9097cf024e26",
+          "freshHash": "sha256:6bec4fd894c42e2caff4c373fc0969e1518d1c2adf663dab34cd9097cf024e26",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "consulting": {
+          "judgedHash": "sha256:5917d6e9d0b98a2deff5f13f164f7542a5910154c75748601b7818b46c26f6e8",
+          "freshHash": "sha256:5917d6e9d0b98a2deff5f13f164f7542a5910154c75748601b7818b46c26f6e8",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "editorial": {
+          "judgedHash": "sha256:28b4f0d24126043c329a5ae7faee03a46e01681059242754d7846d0405de62e2",
+          "freshHash": "sha256:e32854fb19ef40ff3078b9d069462344196acdc2b3fbeefb6c37137ce9c025bb",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 6
+        },
+        "midnight": {
+          "judgedHash": "sha256:f45e56e199a2ffe7b66d174b4b581f28428aaf5c0b4ff40ad3bb239499d9bf00",
+          "freshHash": "sha256:9902e47909a3d53bac6df2ecc6d6b2f2baa3f1649dc36e35734d023572ea6f55",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 4
+        },
+        "neutral": {
+          "judgedHash": "sha256:d5cbd994130c50002eb49c3fa24098e012d7a559f594a7a89155831a2a912705",
+          "freshHash": "sha256:b989edcd7183a5b978cda5f490c17d04d2d59575b03201cd3a4a1dff5a77ef25",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 5
+        },
+        "technical": {
+          "judgedHash": "sha256:f468e82d15a7649bb97fc9472778e5db8d953e1d0e061b04a94833e0ad04e255",
+          "freshHash": "sha256:f468e82d15a7649bb97fc9472778e5db8d953e1d0e061b04a94833e0ad04e255",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        }
+      },
+      "date": "2026-12-05",
+      "answers": {
+        "clinical": {
+          "bubble-map-size": {
+            "answer": "yes",
+            "evidence": "Key 'Parcels, millions' shows sample circles labelled 80, 20, 5 beside the map."
+          },
+          "bubble-map-anchor": {
+            "answer": "yes",
+            "evidence": "Each circle sits on its hub city and is named by a leader-line label (Glasgow, Belfast, Hull, Bristol, London)."
+          },
+          "bubble-map-map-job": {
+            "answer": "yes",
+            "evidence": "Headline is about where the large values are: the eastern hubs Hull and London."
+          },
+          "bubble-map-overlap": {
+            "answer": "n/a",
+            "evidence": "No two circles overlap each other, so there is nothing to disentangle."
+          },
+          "bubble-map-secondary": {
+            "answer": "n/a",
+            "evidence": "All circles are one blue; colour encodes no second measure."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "City names with leader lines tie each label to its circle."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Key 'Parcels, millions' matches title 'parcels' and subtitle 'Parcels handled ... millions'."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All city labels and key text are horizontal."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black city labels on white."
+          },
+          "legend-only-if-needed": {
+            "answer": "yes",
+            "evidence": "Only a size-scale key is present, and cities are directly labelled; no redundant series legend."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The size key sits on the open background with no enclosing box."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Key circles are matched by size and carry printed values 80/20/5."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Dark key text and values on white."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold title 'Eastern hubs Hull and London handle 60% of parcels'."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Headline states a finding that circles support (Hull about 80, London about 27 of roughly 176)."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle 'Parcels handled by United Kingdom hubs, 2025, millions' gives measure, geography, year."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black title and slate subtitle on white."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "'UK parcel hub throughput, 2025 (simulated)' plus ONS boundary credit."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Slate-grey source lines on white read above 4.5:1."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long category name: labels are single-word city names Glasgow, Belfast, Hull, Bristol and London."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: the slide is a UK map with five light-blue circles and leader-line city callouts, with a circle size key to the right."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack with a separate key: the key is a three-circle size scale (80, 20, 5) not a list of stacked segments."
+          }
+        },
+        "consulting": {
+          "bubble-map-size": {
+            "answer": "yes",
+            "evidence": "Size key with circles for 80, 20 and 5 million parcels."
+          },
+          "bubble-map-anchor": {
+            "answer": "yes",
+            "evidence": "Circles sit on their cities with named leader lines."
+          },
+          "bubble-map-map-job": {
+            "answer": "yes",
+            "evidence": "Headline concerns which (eastern) places hold the large values."
+          },
+          "bubble-map-overlap": {
+            "answer": "n/a",
+            "evidence": "Circles do not overlap one another."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "City labels with leader lines point to their circles."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Key 'Parcels, millions' matches title and subtitle wording."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All labels horizontal."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Black labels on white."
+          },
+          "legend-only-if-needed": {
+            "answer": "yes",
+            "evidence": "Only the necessary size key; cities labelled directly."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "Key has no frame."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Circle size plus printed values 80/20/5."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Dark key text on white."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Dark bold title at top."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Title states the Hull and London 60% finding."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle names measure (parcels handled), UK, 2025, millions."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy title and grey subtitle on white."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Source names UK parcel hub throughput, 2025 (simulated)."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Mid-grey source text on white is about 5.7:1."
+          },
+          "bubble-map-secondary": {
+            "answer": "n/a",
+            "evidence": "All circles share one blue fill; colour carries no second measure, only size shows parcels."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "Key is a nested-size legend 80/20/5 for bubble area; no stacked segments."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: periwinkle-blue circles on a grey UK map with callout city names, and a size legend, no bars at all."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long category name: the hub labels Glasgow, Belfast, Hull, Bristol and London are each one short place name with a leader line to its bubble."
+          }
+        },
+        "editorial": {
+          "bubble-map-size": {
+            "answer": "yes",
+            "evidence": "Size key with sample circles 80, 20, 5."
+          },
+          "bubble-map-anchor": {
+            "answer": "yes",
+            "evidence": "Circles on the five hub cities, each named with a leader line."
+          },
+          "bubble-map-map-job": {
+            "answer": "yes",
+            "evidence": "Headline is about where the largest values occur (eastern hubs)."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Leader-line city labels identify each circle."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "'Parcels, millions' agrees with title and subtitle."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Labels horizontal."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black labels on cream."
+          },
+          "legend-only-if-needed": {
+            "answer": "yes",
+            "evidence": "Only the size scale key; cities direct-labelled."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "No box around the key."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Key matched by circle size and printed values."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text on cream."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold title present."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Title states the 60% finding."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle gives measure, United Kingdom, 2025, millions."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black title and warm grey subtitle on cream."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Names the UK parcel hub throughput dataset."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Warm grey on cream is above 4.5:1."
+          },
+          "bubble-map-secondary": {
+            "answer": "n/a",
+            "evidence": "All circles are one terracotta tint; colour does not encode a second measure."
+          },
+          "bubble-map-overlap": {
+            "answer": "n/a",
+            "evidence": "No overlapping circles: the five hub circles (Glasgow, Belfast, Hull, Bristol, London) sit well apart on the terracotta-outlined UK map, only touching region borders."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: the city names Glasgow, Belfast, Hull, Bristol and London are leader-line callouts around a map, not labels beside bars."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack with a separate key: the key 'Parcels, millions' is a nested-circle size scale of 80, 20 and 5 beside a bubble map."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long category name: five short city labels, Glasgow to London, sit beside tan bubbles on a grey UK map, and no label is abbreviated."
+          }
+        },
+        "midnight": {
+          "bubble-map-size": {
+            "answer": "yes",
+            "evidence": "Size key with circles labelled 80, 20, 5."
+          },
+          "bubble-map-anchor": {
+            "answer": "yes",
+            "evidence": "Circles on their cities with white leader-line labels."
+          },
+          "bubble-map-map-job": {
+            "answer": "yes",
+            "evidence": "Headline about where large values sit (eastern hubs)."
+          },
+          "bubble-map-overlap": {
+            "answer": "n/a",
+            "evidence": "Circles do not overlap each other."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "White city labels with leader lines."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Key and subtitle both say parcels, millions."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All labels horizontal."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "White labels on dark navy, well above 4.5:1."
+          },
+          "legend-only-if-needed": {
+            "answer": "yes",
+            "evidence": "Only a size key, cities direct-labelled."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "Key unframed."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Circle size and printed values 80/20/5."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "White key text on dark navy."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "White bold title."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Title states the Hull and London 60% finding."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle names measure, United Kingdom, 2025, millions."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "White title and light blue-grey subtitle on dark navy."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Names UK parcel hub throughput, 2025 (simulated)."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Light blue-grey source lines on dark navy above 4.5:1."
+          },
+          "bubble-map-secondary": {
+            "answer": "n/a",
+            "evidence": "All circles are the same blue; colour is not a second measure."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack with a separate key: on the dark navy map the key is a size scale of three nested circles labelled 80, 20, 5, not stack segments."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars with category labels: this dark slide is a grey UK map with five translucent blue bubbles, hub names Glasgow, Belfast, Hull, Bristol and London on leader lines, and a 80/20/5 size legend at right."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long category name: white single-word labels Glasgow, Belfast, Hull, Bristol and London sit on the dark navy slide beside outlined bubbles."
+          }
+        },
+        "neutral": {
+          "bubble-map-size": {
+            "answer": "yes",
+            "evidence": "Key shows circles 80, 20, 5."
+          },
+          "bubble-map-anchor": {
+            "answer": "yes",
+            "evidence": "Circles on cities, each with named leader line."
+          },
+          "bubble-map-map-job": {
+            "answer": "yes",
+            "evidence": "Headline is about the geographic location of large values."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "City labels tied to circles by leader lines."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "'Parcels, millions' consistent across key, title, subtitle."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Horizontal labels."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Black labels on white."
+          },
+          "legend-only-if-needed": {
+            "answer": "yes",
+            "evidence": "Only the size scale key; direct city labels."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "No frame around the key."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Size and printed values."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text on white."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Black bold title."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Title states the 60% finding."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle with measure, UK, 2025, millions."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Black title and grey subtitle on white."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Names UK parcel hub throughput, 2025."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Grey source on white about 5.7:1."
+          },
+          "bubble-map-secondary": {
+            "answer": "n/a",
+            "evidence": "Every circle is the same periwinkle; no second measure is coloured."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "The key is a size legend with 80, 20, 5 circles, not a segmented stack."
+          },
+          "bubble-map-overlap": {
+            "answer": "n/a",
+            "evidence": "No overlapping circles: the five blue hub circles over the grey UK map are separated, the nearest (Hull and London) are far apart."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: city names are leader-line callouts on a map of the UK with circles, nothing is a bar."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long category name: the five hub labels (Glasgow, Belfast, Hull, Bristol, London) are single short words beside blue bubbles on a grey UK map."
+          }
+        },
+        "technical": {
+          "bubble-map-size": {
+            "answer": "yes",
+            "evidence": "Size key with 80, 20, 5 sample circles."
+          },
+          "bubble-map-anchor": {
+            "answer": "yes",
+            "evidence": "Circles on cities, named by leader-line labels."
+          },
+          "bubble-map-map-job": {
+            "answer": "yes",
+            "evidence": "Headline about where large values occur (eastern hubs)."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Leader-line city labels."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Key and subtitle share 'parcels ... millions'."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Labels horizontal."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy labels on off-white."
+          },
+          "legend-only-if-needed": {
+            "answer": "yes",
+            "evidence": "Only a size key; cities direct-labelled."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "Key has no box."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Size cue plus printed values."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text on off-white."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold navy title."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Title states the 60% finding."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle names measure, UK, 2025, millions."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy title and slate subtitle on off-white."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Names UK parcel hub throughput, 2025 (simulated)."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Slate source text on off-white above 4.5:1."
+          },
+          "bubble-map-overlap": {
+            "answer": "n/a",
+            "evidence": "Five hub circles (Glasgow, Belfast, Hull, Bristol, London) sit apart on the UK map; none overlap another circle."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "The key is a size legend (80, 20, 5), not a stack of segments."
+          },
+          "bubble-map-secondary": {
+            "answer": "n/a",
+            "evidence": "Colour does not encode a second measure: every circle on the map is the same steel blue and only circle size shows parcels in millions."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long category name: the labels are the short city names Glasgow, Belfast, Hull, Bristol and London plus the numbers 80, 20, 5."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category labels beside horizontal bars: this pale slide shows a light grey UK map with dark-outlined blue bubbles, city names tied by thin leader lines, and a nested-circle size key reading 80, 20, 5."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "bubble-map-size",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "bubble-map-anchor",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "bubble-map-map-job",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "bubble-map-overlap",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "bubble-map-secondary",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-identifies-target",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-plain-terms",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-horizontal",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "legend-only-if-needed",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "legend-unboxed",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "legend-second-cue",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "legend-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-present",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-finding",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-statistical-context",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "source-line-specific",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "source-line-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-long-category",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "legend-stack-order",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "bubble-map-size",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "bubble-map-anchor",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "bubble-map-map-job",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "bubble-map-overlap",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-identifies-target",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-plain-terms",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-horizontal",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "legend-only-if-needed",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "legend-unboxed",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "legend-second-cue",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "legend-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-present",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-finding",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-statistical-context",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "source-line-specific",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "source-line-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "bubble-map-secondary",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "legend-stack-order",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-long-category",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "bubble-map-size",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "bubble-map-anchor",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "bubble-map-map-job",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-identifies-target",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-plain-terms",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-horizontal",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "legend-only-if-needed",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "legend-unboxed",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "legend-second-cue",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "legend-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-present",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-finding",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-statistical-context",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "source-line-specific",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "source-line-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "bubble-map-secondary",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "bubble-map-overlap",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "legend-stack-order",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-long-category",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "bubble-map-size",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "bubble-map-anchor",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "bubble-map-map-job",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "bubble-map-overlap",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-identifies-target",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-plain-terms",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-horizontal",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "legend-only-if-needed",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "legend-unboxed",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "legend-second-cue",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "legend-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-present",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-finding",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-statistical-context",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "source-line-specific",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "source-line-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "bubble-map-secondary",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "legend-stack-order",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-long-category",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "bubble-map-size",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "bubble-map-anchor",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "bubble-map-map-job",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-identifies-target",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-plain-terms",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-horizontal",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "legend-only-if-needed",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "legend-unboxed",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "legend-second-cue",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "legend-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-present",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-finding",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-statistical-context",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "source-line-specific",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "source-line-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "bubble-map-secondary",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "legend-stack-order",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "bubble-map-overlap",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-long-category",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "bubble-map-size",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "bubble-map-anchor",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "bubble-map-map-job",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-identifies-target",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-plain-terms",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-horizontal",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "legend-only-if-needed",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "legend-unboxed",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "legend-second-cue",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "legend-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-present",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-finding",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-statistical-context",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "source-line-specific",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "source-line-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "bubble-map-overlap",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "legend-stack-order",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "bubble-map-secondary",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-long-category",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Codex re-judged it"],
+          "settledBy": []
+        }
+      ]
     }
-  ],
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:6bec4fd894c42e2caff4c373fc0969e1518d1c2adf663dab34cd9097cf024e26",
-      "freshHash": "sha256:6bec4fd894c42e2caff4c373fc0969e1518d1c2adf663dab34cd9097cf024e26",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:5917d6e9d0b98a2deff5f13f164f7542a5910154c75748601b7818b46c26f6e8",
-      "freshHash": "sha256:5917d6e9d0b98a2deff5f13f164f7542a5910154c75748601b7818b46c26f6e8",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:28b4f0d24126043c329a5ae7faee03a46e01681059242754d7846d0405de62e2",
-      "freshHash": "sha256:e32854fb19ef40ff3078b9d069462344196acdc2b3fbeefb6c37137ce9c025bb",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 6
-    },
-    "midnight": {
-      "judgedHash": "sha256:f45e56e199a2ffe7b66d174b4b581f28428aaf5c0b4ff40ad3bb239499d9bf00",
-      "freshHash": "sha256:9902e47909a3d53bac6df2ecc6d6b2f2baa3f1649dc36e35734d023572ea6f55",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 4
-    },
-    "neutral": {
-      "judgedHash": "sha256:d5cbd994130c50002eb49c3fa24098e012d7a559f594a7a89155831a2a912705",
-      "freshHash": "sha256:b989edcd7183a5b978cda5f490c17d04d2d59575b03201cd3a4a1dff5a77ef25",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 5
-    },
-    "technical": {
-      "judgedHash": "sha256:f468e82d15a7649bb97fc9472778e5db8d953e1d0e061b04a94833e0ad04e255",
-      "freshHash": "sha256:f468e82d15a7649bb97fc9472778e5db8d953e1d0e061b04a94833e0ad04e255",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    }
-  }
+  ]
 }

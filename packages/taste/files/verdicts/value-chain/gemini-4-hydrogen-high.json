@@ -1,6 +1,6 @@
 {
   "block": "value-chain",
-  "definition": "sha256:5b3223a77b4f1672c27e4b04eadbc0f793cd6d485a856402bf4db6d1f2440e6c",
+  "definition": "sha256:e187ad1f4f592b4f8653eaaa9724798639d91f22bced1f39b6bcc80b51153fe5",
   "checklist": "sha256:a5bb7384eaef81a98f571aa7347358e0db3b56c33159810dd1969aea0d8c8c40",
   "judge": {
     "vendor": "google",

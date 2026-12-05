@@ -108,8 +108,9 @@ export const targetAgainstActual = defineBlock({
     const pitch = plotLabelHeight(kit) / rows.length
     const barShare = kit.number("{chart.barShare}")
     const barMax = kit.number("{chart.barMax}")
-    const markMax = (2 * reach * barMax) / barShare
-    const labelReach = Math.min(reach, markMax / (2 * pitch))
+    const markHalfSpan = (reach * barMax) / barShare
+    const labelReach = Math.min(reach, markHalfSpan / pitch)
+    const markMax = Math.min(2 * markHalfSpan, barMax + kit.number("{space.200}"))
     const targetWords = shared === null ? target : `${target} (${said(shared)})`
     const valueGap = kit.number("{part.value-label.gap}")
     const nameRoom = Math.min(

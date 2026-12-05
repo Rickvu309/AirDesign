@@ -1,6 +1,6 @@
 {
   "block": "sequence-diagram",
-  "definition": "sha256:90edb564b4371054aefcb340228d7b0c7676fe63fd8224a166f887e6de950be3",
+  "definition": "sha256:42f392b3ac25477a3284fc9e90a642329af811b7e3b24584a34100c49328a2fa",
   "checklist": "sha256:594ae865f612f76624afcef91bcd9f93db96739701e839eec1ad38a418c50c4e",
   "judge": {
     "vendor": "anthropic",

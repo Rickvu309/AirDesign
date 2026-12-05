@@ -117,7 +117,11 @@ export const swimlaneFlow = defineBlock({
       { box: originBox("{layout.region.body.w}", 0), sizing: { w: "fixed", h: "hug" } },
       [
         ...owners.map((owner, at) =>
-          kit.part("swimlane", { name: `Lane: ${laneKeys[at]!}`, owner }, { children: [content(owner, at)] }),
+          kit.part(
+            "swimlane",
+            { name: `Lane: ${laneKeys[at]!}`, owner, band: "regular-solid" },
+            { children: [content(owner, at)] },
+          ),
         ),
         ...order
           .slice(1)

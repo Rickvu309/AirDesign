@@ -1,6 +1,6 @@
 {
   "block": "stage-gate",
-  "definition": "sha256:c2c98f389064efa2c06b11dc77b220369c540498fe800d095fe6c57dd59f5cae",
+  "definition": "sha256:35c353c54d6fbdcc2d08ba886e0c098c7aefc1ecd1da1fb47b68b540118ecc95",
   "checklist": "sha256:8f31f774c5127c26e9d9c507e00813748d06d04740c1465e0660bf8193ef1f2d",
   "judge": {
     "vendor": "tencent",

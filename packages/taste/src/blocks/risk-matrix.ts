@@ -93,9 +93,23 @@ export const riskMatrix = defineBlock({
       name: "Risk grid",
       sizing: { w: "fill", h: "fill" },
       columns: ["hug", ...rampSteps.map(() => ({ fr: 1 }))],
-      rows: [...rampSteps.map(() => ({ fr: 1 })), "hug"],
+      rows: [...rampSteps.map(() => ({ fr: 1 })), "hug", "hug"],
       gap: "{space.050}",
       cells: (row) => {
+        if (row === bands.length + 1)
+          return [
+            kit.part(
+              "label",
+              {
+                name: "Likelihood axis",
+                text: "Likelihood (1 lowest, 5 highest)",
+                size: "caption",
+                weight: "bold",
+                align: "center",
+              },
+              { cell: { row, col: 1, colSpan: rampSteps.length } },
+            ),
+          ]
         const impact = bands[row]
         if (impact === undefined)
           return rampSteps.map((likelihood) =>
@@ -203,15 +217,9 @@ export const riskMatrix = defineBlock({
                 name: "Impact axis",
                 text: "Impact (1 lowest, 5 highest)",
                 size: "caption",
-                emphasis: "muted",
+                weight: "bold",
               }),
               grid,
-              kit.part("label", {
-                name: "Likelihood axis",
-                text: "Likelihood (1 lowest, 5 highest)",
-                size: "caption",
-                emphasis: "muted",
-              }),
             ],
           },
           {

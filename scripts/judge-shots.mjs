@@ -37,7 +37,7 @@ const fitSpecimens = (slide, { specimens, part, specimenScales }) => {
       specimenScales?.[column] ??
       (part === "tag" || part === "operator" ? [0.75, 1, 1.35][column] : part === "avatar" ? 0.75 : 1)
     const scale = Math.min(specimenScale, (viewport.width - 12) / width, (viewport.height - 12) / height)
-    const leftAligned = part === "quote" || part === "key-value"
+    const leftAligned = part === "quote" || part === "key-value" || part === "swatch"
     const x = (leftAligned ? 12 : (viewport.width - width * scale) / 2) - (left - origin.left) * scale
     let y = (viewport.height - height * scale) / 2 - (top - origin.top) * scale
     if (part === "quote") y = 10 - (top - origin.top) * scale

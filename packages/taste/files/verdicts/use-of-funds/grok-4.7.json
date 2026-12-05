@@ -1,0 +1,92 @@
+{
+  "block": "use-of-funds",
+  "definition": "sha256:3fc618ee97804860e1fa5bff8673bef460966f60d4810cb1c72088eb3470fb69",
+  "checklist": "sha256:d9dbd101929f23f7eddd33b11eb51c468d394d7993f3bc52dcb66fe3ff1b8be5",
+  "judge": {
+    "vendor": "xai",
+    "model": "grok-4.7"
+  },
+  "date": "2026-12-05",
+  "images": {
+    "clinical": "sha256:79ecb11234e7562d582191b28af6b164482e9421e82a9aa0bf64f58feac9e371",
+    "consulting": "sha256:48ee5e4a59ded8466dc0430770ad1a28a9424b81533b8a54ab27993e0e117031",
+    "editorial": "sha256:4f525a7db0314db0f1185d8b9ca6d6ef14f69fb74fec2c26c651d946cb038c98",
+    "midnight": "sha256:25b5a5deade33238033467c4e17c5506af024995c2d5d66cf9b3d8c570ac3953",
+    "neutral": "sha256:4dce81952024fefa399759a683a51cd8d68652561b3c0ba38e339c7dcefa823e",
+    "technical": "sha256:f5d8f70b53eb19da5612444de93b688f8de4d181eb809acf00f46c0299977287"
+  },
+  "answers": {
+    "clinical": {
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "White digits sit in the wedges: 1 in the large blue arc, 2 in the deep purple arc, 3 in the burgundy arc, and 4 in the short teal cap. Those digits head the rows that name each use and its amount, and the page has no swatch key."
+      },
+      "list-item-terminators": {
+        "answer": "n/a",
+        "evidence": "No bullet marks. Four charcoal discs numbered 1 to 4 introduce lines that finish on plants, tests, operators, filters beside the blue half-ring."
+      }
+    },
+    "consulting": {
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "The serif headline sits over a ring with 1 on the large blue arc, 2 on the navy arc, 3 on the gray arc, and 4 on the short teal cap. The rows spell the uses from Install two pilot plants at USD 600,000 through Buy spare pumps and filters at USD 120,000, with no colour chips."
+      },
+      "list-item-terminators": {
+        "answer": "n/a",
+        "evidence": "No bullet marks. Under the serif headline, disc 2 sits on the navy arc's row Run independent water tests, which ends on the word tests."
+      }
+    },
+    "editorial": {
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "On the cream page the rust half-ring is marked 1, the plum arc 2, the teal arc 3, and the slate cap 4. The serif title's rows are the only names for those indexes, stating each use and amount, and there is no boxed legend."
+      },
+      "list-item-terminators": {
+        "answer": "n/a",
+        "evidence": "No bullet marks. The cream page's rust half-ring is indexed 1 next to the row Install two pilot plants, which ends on the word plants."
+      }
+    },
+    "midnight": {
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "Against the navy page the arcs carry white digits, 1 on blue, 2 on lilac, 3 on coral, and 4 on the cyan cap. Pale discs repeat the digits beside the use names and amounts, and the dark slide shows no separate colour key."
+      },
+      "list-item-terminators": {
+        "answer": "n/a",
+        "evidence": "No bullet marks. White circles numbered 1 to 4 label the rows on the navy page, and the fourth row ends on the word filters."
+      }
+    },
+    "neutral": {
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "The blue half-ring carries 1, the violet arc 2, the red arc 3, and the pink cap 4. Each digit opens a row that states the use and the USD amount, and the slide adds no legend of colour chips."
+      },
+      "list-item-terminators": {
+        "answer": "n/a",
+        "evidence": "No bullet marks. A pink cap marked 4 and a red arc marked 3 are tied to rows whose wording ends on filters and operators."
+      }
+    },
+    "technical": {
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "A white 1 sits in the large blue arc, 2 in the ochre lower arc, 3 in the maroon arc, and 4 in the green cap. Dark discs repeat those digits on rows from the pilot plants at USD 600,000 to the spare pumps at USD 120,000, with no legend box."
+      },
+      "list-item-terminators": {
+        "answer": "n/a",
+        "evidence": "No bullet marks. The ochre arc's row is Run independent water tests, ending on tests, while the green cap's row ends on filters."
+      }
+    }
+  },
+  "decisions": {
+    "legend-only-if-needed": {
+      "decidedBy": "majority",
+      "judges": ["claude-opus-5-5", "gpt-6.2-sol", "grok-4.7"],
+      "reason": "third judge on a split"
+    },
+    "list-item-terminators": {
+      "decidedBy": "majority",
+      "judges": ["claude-opus-5-5", "gpt-6.2-sol", "grok-4.7"],
+      "reason": "third judge on a split"
+    }
+  }
+}

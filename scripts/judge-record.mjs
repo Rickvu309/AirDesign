@@ -78,6 +78,8 @@ function filedOf(verdictsDir, sheet) {
     )
 }
 
+const hasAnswers = ({ answers }) => Object.values(answers).some((rules) => Object.keys(rules).length > 0)
+
 function boundImages(verdictsDir, sheet) {
   for (const { verdict } of filedOf(verdictsDir, sheet))
     if (
@@ -266,7 +268,7 @@ export function recordAnswers({
     const imageDiffs = { ...Object.fromEntries(keptDiffs), ...diffs }
     if (Object.keys(imageDiffs).length > 0) verdict = { ...verdict, imageDiffs }
     if (decides !== undefined) {
-      if (previous !== undefined && previous.decisions === undefined)
+      if (previous !== undefined && previous.decisions === undefined && hasAnswers(previous))
         problems.push(`${name}: ${model} already judged the whole sheet, so it cannot settle a split on it.`)
       const others = judgesOf(verdictsDir, sheet, model)
       for (const [style] of asked) {
@@ -362,9 +364,7 @@ export function retireVerdicts({
   if (onSheet.length === 0) throw new Error(`${sheet} has no verdict file.`)
   const mine = onSheet.filter(({ verdict }) => verdict.judge.model === model)
   if (mine.length === 0) throw new Error(`${sheet} has no verdict from ${model}.`)
-  const live = mine.filter(({ verdict }) =>
-    Object.values(verdict.answers).some((rules) => Object.keys(rules).length > 0),
-  )
+  const live = mine.filter(({ verdict }) => hasAnswers(verdict))
   if (live.length === 0) throw new Error(`${sheet} has no answers from ${model} to retire.`)
   const retirements = live.map(({ file, verdict }) => {
     const current = currentSheet({ block, format: verdict.format ?? "wide", variant })

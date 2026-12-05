@@ -46,10 +46,19 @@ describe("a slice on a half turn", () => {
     const [, , rx, ry, , , , endX, endY] = numbers
     expect([rx, ry, endX, endY]).toEqual([240, 240, 240, 0])
   })
+})
 
-  it("leaves every full-turn slice as the pie draws it today", () => {
+describe("a slice on a full turn", () => {
+  it("draws partial discs and rings", () => {
     expect(wedge(0, 0.54, 0.42)).toBe("M0.5 0 A0.5 0.5 0 1 1 0.3757 0.9843 L0.4478 0.7034 A0.21 0.21 0 1 0 0.5 0.29 Z")
     expect(wedge(0.75, 0.9, 0)).toBe("M0.5 0.5 L0 0.5 A0.5 0.5 0 0 1 0.2061 0.0955 Z")
+  })
+
+  it("draws a 100% disc and leaves the centre of a 100% ring open", () => {
+    const outer = "M0.5 0 A0.5 0.5 0 0 1 0.5 1 A0.5 0.5 0 0 1 0.5 0 Z"
+    const inner = "M0.5 0.25 A0.25 0.25 0 0 0 0.5 0.75 A0.25 0.25 0 0 0 0.5 0.25 Z"
+    expect(wedge(0, 1, 0)).toBe(outer)
+    expect(wedge(0, 1, 0.5)).toBe(`${outer} ${inner}`)
   })
 })
 

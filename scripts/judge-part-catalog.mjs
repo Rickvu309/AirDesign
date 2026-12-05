@@ -182,7 +182,7 @@ export async function partCatalog(repo, wanted = []) {
   for (const [name, build] of Object.entries(specimenRegistry)) {
     if (!specimens.has(name)) continue
     const kit = kitFor({ name: "part page" }, { theme, variables })
-    specimens.set(name, build(kit, { sampleOf, collected: specimens.get(name) }))
+    specimens.set(name, await build(kit, { repo, sampleOf, collected: specimens.get(name) }))
   }
   return {
     usage,

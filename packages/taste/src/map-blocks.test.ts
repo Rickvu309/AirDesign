@@ -95,6 +95,23 @@ describe("bubble map", () => {
     expect(diameter("Key: 80 circle")).toBeCloseTo(largest)
   })
 
+  it("runs site leaders outward from the circles", () => {
+    const layers = layersOf("bubble-map", theme, format)
+    for (const [site, side] of [
+      ["Hull", "right"],
+      ["London", "right"],
+      ["Bristol", "left"],
+    ]) {
+      const circle = layers.find(({ name }) => name === `Bubble: ${site} circle`)!
+      const label = layers.find(({ name }) => name === `Site: ${site}`)!
+      const leader = layers.find(({ name }) => name === `Leader: ${site}`)!
+      expect(leader.ends).toEqual([circle.id, label.id])
+      expect(leader.box.w).toBeGreaterThan(0)
+      if (side === "left") expect(leader.box.x + leader.box.w).toBeCloseTo(circle.box.x)
+      else expect(leader.box.x).toBeCloseTo(circle.box.x + circle.box.w)
+    }
+  })
+
   it("keeps a bubble centred on its longitude and latitude in the shared viewport", () => {
     const layers = layersOf("bubble-map", theme, format)
     const region = layers.find(({ name }) => name === "Region: South West (England) (TLK)")!
