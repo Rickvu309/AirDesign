@@ -20,6 +20,7 @@ public:
   - logo-route.ts
   - media.ts
   - original.ts
+  - share-gate.ts
   - share-mail.ts
   - share-route.ts
   - templates.ts

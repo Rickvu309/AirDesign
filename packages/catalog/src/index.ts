@@ -136,6 +136,7 @@ export {
   type TemplateSummary,
   type TemplateVisibility,
 } from "./share-wire.js"
+export { shareGatePath, shareGateRoute, type ShareGate } from "./share-gate-wire.js"
 export { readExecute } from "./execute-wire.js"
 export { readAppState } from "./read-wire.js"
 export { screenshotBytes, screenshotType, type SlideScreenshots } from "./slide-screenshots-wire.js"

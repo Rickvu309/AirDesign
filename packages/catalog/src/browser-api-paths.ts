@@ -7,6 +7,7 @@ import { intercomTokenRoute } from "./intercom.js"
 import { logoRoutes } from "./logo-wire.js"
 import { mcpPaths } from "./mcp-routes.js"
 import { sharePaths } from "./share-wire.js"
+import { shareGateRoute } from "./share-gate-wire.js"
 
 export const browserApiPaths: readonly string[] = [
   ...Object.values(fontRoutes).map((route) => route.path),
@@ -23,4 +24,5 @@ export const browserApiPaths: readonly string[] = [
   crashRoute.path,
   intercomTokenRoute.path,
   logoRoutes.find.path,
+  shareGateRoute.path,
 ]

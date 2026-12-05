@@ -14,6 +14,7 @@ public:
   - name-form.tsx
   - sentry-person.ts
   - settings-paths.ts
+  - share-gate-page.tsx
   - sign-in-address.ts
   - sign-out.ts
   - use-messenger.ts

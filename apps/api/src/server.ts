@@ -46,6 +46,7 @@ import { requireDomain, requireOrigin } from "./platform/start-origins.js"
 import { authorizationMetadata, resourceChallenge, resourceMetadata } from "./oauth/discovery.js"
 import { doomRouteList, doomViewHost } from "./doom/doom-route.js"
 import { shareRouteList } from "./doom/share-route.js"
+import { shareGateHttp } from "./doom/share-gate.js"
 import { templateRedactor } from "./aira/template-redaction.js"
 import { mailTeller } from "./doom/share-mail.js"
 import { logoRoute } from "./doom/logo-route.js"
@@ -464,6 +465,7 @@ export const routes: readonly Route[] = [
       }),
   }),
   ...accountRouteList(http),
+  shareGateHttp({ sendJson, people: (visit: Visit) => (emails) => accountPeople(visit.options.session, emails) }),
 ]
 
 async function handle(context: Context): Promise<void> {
