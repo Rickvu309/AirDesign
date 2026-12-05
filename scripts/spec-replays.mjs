@@ -3,9 +3,7 @@ import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { worktreeFiles } from "./git-files.mjs"
 
-export const unreplayed = {
-  turn: "no Doom code holds a turn: nothing closes an element to agent writes until the turn ends",
-}
+export const unreplayed = {}
 
 const testFolders = ["tests", "apps", "packages"]
 
