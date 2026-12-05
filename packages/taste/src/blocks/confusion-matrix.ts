@@ -86,6 +86,10 @@ export const confusionMatrix = defineBlock({
     const size: `{${string}}` =
       classes.length > rules.regular ? "{sizing.confusionMatrix.compact}" : "{sizing.confusionMatrix.cell}"
     const maxCount = Math.max(0, ...observed)
+    const topError = Math.max(
+      0,
+      ...counts.flatMap((row, actual) => row.map((count, predicted) => (actual === predicted ? 0 : (count ?? 0)))),
+    )
     const scale = heatScale([0, maxCount], null, 0)
     const rows: readonly RuledRow[] = [
       {
@@ -138,7 +142,7 @@ export const confusionMatrix = defineBlock({
                 `${count === null ? "Unreported" : "Count"}: ${label} / ${classes[col]}`,
                 count === null ? "n/a" : integer.format(count),
                 count === null ? "missing" : rampFill(scale.ramp, scale.stepOf(count)),
-                "emphasised",
+                topError > 0 && count === topError && at !== col ? "emphasised" : "default",
               ),
             ],
           })),

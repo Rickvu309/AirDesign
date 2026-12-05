@@ -98,7 +98,7 @@ describe("risk matrix", () => {
       ["R", null, 1],
     ]
     const labels = words("risk-matrix", { risks })
-    expect(labels.get("Cell: 2 / 4")).toBe("R1 R2")
+    expect(labels.get("Cell: 2 / 4")).toBe("R1 · R2")
     expect(labels.get("Risk: R")).toContain("Unassessed")
   })
 

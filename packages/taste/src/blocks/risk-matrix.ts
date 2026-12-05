@@ -148,7 +148,8 @@ export const riskMatrix = defineBlock({
                   ? "Review"
                   : "Monitor"
             const ids = cells.get(at) ?? []
-            const value = ids.length === rules.perCell ? `${ids.slice(0, -1).join(" ")}\n${ids.at(-1)}` : ids.join(" ")
+            const value =
+              ids.length === rules.perCell ? `${ids.slice(0, -1).join(" ")}\n${ids.at(-1)}` : ids.join(" · ")
             return kit.part(
               "cell",
               { name: `Risk slot: ${at}`, role: "grid-slot" },

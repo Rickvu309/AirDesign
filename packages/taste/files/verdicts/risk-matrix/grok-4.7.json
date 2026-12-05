@@ -1,81 +1,140 @@
 {
   "block": "risk-matrix",
-  "definition": "sha256:a000d33f826982107c28130a4e6328b9135d7471fe66cf7d4b8e7519f5def4c8",
+  "definition": "sha256:b54abe84a0feafc57728f361c74494bde7fb0c26f5d3b375f632843a776af33b",
   "checklist": "sha256:27894f85b76f2242ddd84f9b1ff5fc5f39a95213a93b6909a76cf70c9325bc9c",
   "judge": {
     "vendor": "xai",
     "model": "grok-4.7"
   },
-  "date": "2026-12-04",
-  "images": {
-    "clinical": "sha256:ea9cd333b8e4891ef580a8027aa217660967c2877959dc62370eb6b1826ca2d3",
-    "consulting": "sha256:28dd7bcbde80e9b2cb17b0de7e677dfbbefd1156aeb4d9df4f893e07384365fc",
-    "editorial": "sha256:fe71c7f515a965782c23246f06306f1ff5e1775b42255f19b394cf15868bd6af",
-    "midnight": "sha256:61813abe2ef4e7c25d0f8cd7205084dad20bebf2e30d38e47943259b4a945442",
-    "neutral": "sha256:65dfa73102cd62591eb2a4bf6fb576f0b4f93d1ded34038befad746a68a538ec",
-    "technical": "sha256:3d989a0ebae6170711230961712e526fde552496bf3076afd625d1e9b99b0103"
-  },
-  "answers": {
-    "clinical": {
-      "axis-round-ticks": {
-        "answer": "yes",
-        "evidence": "Likelihood is marked 1, 2, 3, 4, 5 under five equal columns, and impact is marked Catastrophic 5, Significant 4, Moderate 3, Limited 2, Minor 1, one point per row."
+  "date": "2026-12-05",
+  "images": {},
+  "answers": {},
+  "history": [
+    {
+      "definition": "sha256:a000d33f826982107c28130a4e6328b9135d7471fe66cf7d4b8e7519f5def4c8",
+      "checklist": "sha256:27894f85b76f2242ddd84f9b1ff5fc5f39a95213a93b6909a76cf70c9325bc9c",
+      "images": {
+        "clinical": "sha256:ea9cd333b8e4891ef580a8027aa217660967c2877959dc62370eb6b1826ca2d3",
+        "consulting": "sha256:28dd7bcbde80e9b2cb17b0de7e677dfbbefd1156aeb4d9df4f893e07384365fc",
+        "editorial": "sha256:fe71c7f515a965782c23246f06306f1ff5e1775b42255f19b394cf15868bd6af",
+        "midnight": "sha256:61813abe2ef4e7c25d0f8cd7205084dad20bebf2e30d38e47943259b4a945442",
+        "neutral": "sha256:65dfa73102cd62591eb2a4bf6fb576f0b4f93d1ded34038befad746a68a538ec",
+        "technical": "sha256:3d989a0ebae6170711230961712e526fde552496bf3076afd625d1e9b99b0103"
       },
-      "cell-contrast": {
-        "answer": "yes",
-        "evidence": "R1 is white on the deep navy cell at Catastrophic 5, likelihood 3; R2 R3 are white on the deep navy cell at Significant 4, likelihood 4; R4 and R5 are near-black on the mid-blue review cells; R6 is near-black on the pale blue Minor 1 cell."
+      "decisions": {
+        "axis-round-ticks": {
+          "decidedBy": "majority",
+          "judges": ["claude-opus-5-5", "gpt-6.2-sol", "grok-4.7"],
+          "reason": "third judge on a split"
+        },
+        "cell-contrast": {
+          "decidedBy": "majority",
+          "judges": ["claude-opus-5-5", "gpt-6.2-sol", "grok-4.7"],
+          "reason": "third judge on a split"
+        },
+        "label-contrast": {
+          "decidedBy": "majority",
+          "judges": ["claude-opus-5-5", "gpt-6.2-sol", "grok-4.7"],
+          "reason": "third judge on a split"
+        }
       },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "The headline is near-black on the white page, the impact names such as Catastrophic 5 and the likelihood numbers 1 to 5 are dark slate on white, and the risk names plus the legend lines Monitor <8, Review 8-14 and Act ≥15 are near-black on white."
-      }
-    },
-    "consulting": {
-      "axis-round-ticks": {
-        "answer": "yes",
-        "evidence": "The footer counts 1 then 2 then 3 then 4 then 5, one number per column, and the left side counts down from Catastrophic 5 to Minor 1 in the same one-point steps, with R6 in the Minor 1 row under likelihood 2."
-      }
-    },
-    "editorial": {
-      "axis-round-ticks": {
-        "answer": "yes",
-        "evidence": "The warm grid has columns labelled 1, 2, 3, 4, 5 and rows running Catastrophic 5 down through Minor 1, each labelled step equal to one, with R4 in the Limited 2 row at column 4."
-      }
-    },
-    "midnight": {
-      "axis-round-ticks": {
-        "answer": "yes",
-        "evidence": "On the dark ground the likelihood footer reads 1, 2, 3, 4, 5 and the impact side reads Catastrophic 5, Significant 4, Moderate 3, Limited 2, Minor 1, with R1 in the top row at column 3."
-      }
-    },
-    "neutral": {
-      "axis-round-ticks": {
-        "answer": "yes",
-        "evidence": "Five likelihood numbers, 1 through 5, sit centered under five equal columns, and the impact names carry 5, 4, 3, 2, 1 from Catastrophic down to Minor, where R4 occupies likelihood 4 and impact 2."
-      }
-    },
-    "technical": {
-      "axis-round-ticks": {
-        "answer": "yes",
-        "evidence": "Both axes use the integers 1, 2, 3, 4 and 5 at a constant step of one, so R5 lands on Moderate 3 at likelihood 3 and R2 R3 share Significant 4 at likelihood 4."
-      }
+      "date": "2026-12-05",
+      "answers": {
+        "clinical": {
+          "axis-round-ticks": {
+            "answer": "yes",
+            "evidence": "Likelihood is marked 1, 2, 3, 4, 5 under five equal columns, and impact is marked Catastrophic 5, Significant 4, Moderate 3, Limited 2, Minor 1, one point per row."
+          },
+          "cell-contrast": {
+            "answer": "yes",
+            "evidence": "R1 is white on the deep navy cell at Catastrophic 5, likelihood 3; R2 R3 are white on the deep navy cell at Significant 4, likelihood 4; R4 and R5 are near-black on the mid-blue review cells; R6 is near-black on the pale blue Minor 1 cell."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The headline is near-black on the white page, the impact names such as Catastrophic 5 and the likelihood numbers 1 to 5 are dark slate on white, and the risk names plus the legend lines Monitor <8, Review 8-14 and Act ≥15 are near-black on white."
+          }
+        },
+        "consulting": {
+          "axis-round-ticks": {
+            "answer": "yes",
+            "evidence": "The footer counts 1 then 2 then 3 then 4 then 5, one number per column, and the left side counts down from Catastrophic 5 to Minor 1 in the same one-point steps, with R6 in the Minor 1 row under likelihood 2."
+          }
+        },
+        "editorial": {
+          "axis-round-ticks": {
+            "answer": "yes",
+            "evidence": "The warm grid has columns labelled 1, 2, 3, 4, 5 and rows running Catastrophic 5 down through Minor 1, each labelled step equal to one, with R4 in the Limited 2 row at column 4."
+          }
+        },
+        "midnight": {
+          "axis-round-ticks": {
+            "answer": "yes",
+            "evidence": "On the dark ground the likelihood footer reads 1, 2, 3, 4, 5 and the impact side reads Catastrophic 5, Significant 4, Moderate 3, Limited 2, Minor 1, with R1 in the top row at column 3."
+          }
+        },
+        "neutral": {
+          "axis-round-ticks": {
+            "answer": "yes",
+            "evidence": "Five likelihood numbers, 1 through 5, sit centered under five equal columns, and the impact names carry 5, 4, 3, 2, 1 from Catastrophic down to Minor, where R4 occupies likelihood 4 and impact 2."
+          }
+        },
+        "technical": {
+          "axis-round-ticks": {
+            "answer": "yes",
+            "evidence": "Both axes use the integers 1, 2, 3, 4 and 5 at a constant step of one, so R5 lands on Moderate 3 at likelihood 3 and R2 R3 share Significant 4 at likelihood 4."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "axis-round-ticks",
+          "reasons": ["heat-cell polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "cell-contrast",
+          "reasons": ["heat-cell polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-contrast",
+          "reasons": ["heat-cell polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "axis-round-ticks",
+          "reasons": ["heat-cell polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "axis-round-ticks",
+          "reasons": ["heat-cell polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "axis-round-ticks",
+          "reasons": ["heat-cell polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "axis-round-ticks",
+          "reasons": ["heat-cell polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "axis-round-ticks",
+          "reasons": ["heat-cell polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        }
+      ]
     }
-  },
-  "decisions": {
-    "axis-round-ticks": {
-      "decidedBy": "majority",
-      "judges": ["claude-opus-5-5", "gpt-6.2-sol", "grok-4.7"],
-      "reason": "third judge on a split"
-    },
-    "cell-contrast": {
-      "decidedBy": "majority",
-      "judges": ["claude-opus-5-5", "gpt-6.2-sol", "grok-4.7"],
-      "reason": "third judge on a split"
-    },
-    "label-contrast": {
-      "decidedBy": "majority",
-      "judges": ["claude-opus-5-5", "gpt-6.2-sol", "grok-4.7"],
-      "reason": "third judge on a split"
-    }
-  }
+  ]
 }

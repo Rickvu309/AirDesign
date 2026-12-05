@@ -300,7 +300,14 @@ function sampleFor(part, catalog, samples, height) {
 
 const treatmentFor = ({ name, props }, samples, base, column) => {
   if (name === "big-number") return samples.find((sample) => sample.props.size === bigNumberSizes[column]) ?? base
-  if (name === "delta" || name === "milestone" || name === "track" || name === "tile" || name === "callout")
+  if (
+    name === "delta" ||
+    name === "milestone" ||
+    name === "track" ||
+    name === "tile" ||
+    name === "callout" ||
+    name === "heat-cell"
+  )
     return samples.find((sample) => sample.column === column) ?? base
   if (name === "marker-number") {
     const treatment = column === 0 ? "axis" : "badge"
@@ -355,7 +362,7 @@ export function partPage(catalog, name) {
           : name === "big-number"
             ? bigNumberSizes.map(titleOf)
             : sizes
-  const equalColumns = name === "caption" || name === "tag" || name === "milestone" || name === "status-mark"
+  const equalColumns = ["caption", "tag", "milestone", "status-mark", "heat-cell"].includes(name)
   const pageColumns = equalColumns ? [234, 772, 1310] : columns
   const pageWidths = equalColumns ? [488, 488, 488] : name === "note" ? [320, 416, 620] : widths
   if (!cases.length) throw new Error(`No block samples for ${name}.`)
