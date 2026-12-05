@@ -58,6 +58,7 @@ const controlKeys: Readonly<Record<string, readonly string[]>> = {
   "apps/web/src/editor/new-slide-menu.tsx": [...upDown, ...field, "Tab"],
   "apps/web/src/editor/notes-bar.tsx": upDown,
   "apps/web/src/editor/present-menu.tsx": ["F5"],
+  "apps/web/src/editor/shared-deck-page.tsx": [" ", "ArrowLeft", "ArrowRight", "Enter"],
   "apps/web/src/editor/resizable-panel.tsx": ["ArrowLeft", "ArrowRight", "End", "Home"],
   "apps/web/src/design/shape-grid.tsx": list,
   "apps/web/src/editor/slide-sidebar.tsx": upDown,

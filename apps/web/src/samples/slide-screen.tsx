@@ -1,11 +1,8 @@
 import { DoomSlide } from "@airdesign/render"
 import * as doom from "@airdesign/doom"
-import { landscapeUrl } from "@/samples/landscape-art"
-import { pictureAsset } from "@/samples/slides/picture-crop"
+import { sampleAssetUrl as assetUrl } from "@/samples/sample-slides"
 
 const slideWidth = 1280
-
-const assetUrl = (asset: string) => (asset === pictureAsset ? landscapeUrl : undefined)
 
 export function SlideScreen({ grown }: { readonly grown: doom.Grown }) {
   return (

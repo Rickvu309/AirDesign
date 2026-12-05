@@ -1,0 +1,91 @@
+import * as doom from "@airdesign/doom"
+import { testTheme } from "@airdesign/doom/testing"
+import { act } from "react"
+import { afterAll, expect, it, vi } from "vitest"
+import { presentCopy } from "@/copy/present-copy"
+import { sharedDeckCopy } from "@/copy/shared-deck-copy"
+
+const jsdom = "jsdom"
+const { JSDOM } = await import(jsdom)
+const window: Window & typeof globalThis = new JSDOM("<!doctype html><html><body></body></html>", {
+  pretendToBeVisual: true,
+  url: "https://studio.example/s/deck",
+}).window
+window.Element.prototype.getAnimations = () => []
+for (const name of ["window", "document", "HTMLElement", "Element", "Node", "MutationObserver", "DOMRect"])
+  vi.stubGlobal(name, name === "window" ? window : Reflect.get(window, name))
+for (const name of ["getComputedStyle", "requestAnimationFrame", "cancelAnimationFrame"])
+  vi.stubGlobal(name, Reflect.get(window, name).bind(window))
+vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true)
+const { createRoot } = await import("react-dom/client")
+const { SharedDeckPage } = await import("./shared-deck-page")
+
+afterAll(() => {
+  vi.unstubAllGlobals()
+  window.close()
+})
+
+const view = doom.doomFromTree({
+  theme: testTheme,
+  slides: [
+    { name: "One", children: [] },
+    { name: "Two", children: [] },
+  ],
+}).doom
+const key = (name: string) =>
+  act(async () => {
+    window.dispatchEvent(new window.KeyboardEvent("keydown", { key: name, bubbles: true, cancelable: true }))
+  })
+
+async function shown(props: { line?: string; action?: React.ReactNode }) {
+  const host = window.document.createElement("div")
+  window.document.body.append(host)
+  const root = createRoot(host)
+  await act(async () =>
+    root.render(<SharedDeckPage name="Board update" view={view} assetUrl={() => undefined} {...props} />),
+  )
+  return {
+    host,
+    position: () => host.querySelector("[data-shared-position]")?.textContent,
+    close: async () => {
+      await act(async () => root.unmount())
+      host.remove()
+    },
+  }
+}
+
+it("shows the name, the line and the action, steps with the arrows and presents from that slide", async () => {
+  const line = sharedDeckCopy.sharedToEdit("Ada Lindqvist")
+  const page = await shown({ line, action: <a href="/sign-in">{sharedDeckCopy.signIn}</a> })
+  try {
+    expect(page.host.querySelector("h1")?.textContent).toBe("Board update")
+    expect(page.host.querySelector("h1 + p")?.textContent).toBe(line)
+    expect(page.host.querySelector("header a[href='/sign-in']")?.textContent).toBe(sharedDeckCopy.signIn)
+    expect(page.position()).toBe(sharedDeckCopy.counter(1, 2))
+    await key("ArrowRight")
+    expect(page.position()).toBe(sharedDeckCopy.counter(2, 2))
+    await key("ArrowRight")
+    expect(page.position()).toBe(sharedDeckCopy.counter(2, 2))
+    await act(async () => page.host.querySelector<HTMLElement>(`[aria-label="${presentCopy.previous}"]`)!.click())
+    expect(page.position()).toBe(sharedDeckCopy.counter(1, 2))
+    await act(async () => page.host.querySelector<HTMLElement>("[data-present-play]")!.click())
+    expect(window.document.querySelector("[data-present-show]")).not.toBeNull()
+    expect(page.host.querySelector("main")?.hasAttribute("inert")).toBe(true)
+    await key("Escape")
+    expect(window.document.querySelector("[data-present-show]")).toBeNull()
+    await key(" ")
+    expect(window.document.querySelector("[data-present-show]")).not.toBeNull()
+  } finally {
+    await page.close()
+  }
+})
+
+it("shows no line and no action when none is given", async () => {
+  const page = await shown({})
+  try {
+    expect(page.host.querySelector("h1 + p")).toBeNull()
+    expect(page.host.querySelectorAll("header > *")).toHaveLength(1)
+  } finally {
+    await page.close()
+  }
+})

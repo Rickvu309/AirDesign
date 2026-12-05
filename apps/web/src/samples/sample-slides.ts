@@ -1,4 +1,5 @@
 import * as doom from "@airdesign/doom"
+import { landscapeUrl } from "@/samples/landscape-art"
 import { sampleRoutes } from "@/samples/sample-routes"
 import { sampleTheme } from "@/samples/sample-theme-art"
 import { barCharts } from "@/samples/slides/bar-charts"
@@ -7,7 +8,7 @@ import { iconSet } from "@/samples/slides/icon-set"
 import { kpiRow } from "@/samples/slides/kpi-row"
 import { lineChart } from "@/samples/slides/line-chart"
 import { linesArrows } from "@/samples/slides/lines-arrows"
-import { pictureCrop } from "@/samples/slides/picture-crop"
+import { pictureAsset, pictureCrop } from "@/samples/slides/picture-crop"
 import { titleSlide } from "@/samples/slides/title-slide"
 
 function grow(slides: readonly doom.TreeSlide[], name?: string) {
@@ -29,3 +30,10 @@ export const sampleDeck = grow(
   [titleSlide(), kpiRow(), barCharts(), lineChart(), cardGrid(), iconSet(), linesArrows()],
   "Annual strategy review",
 )
+
+export const pictureDeck = grow(
+  [titleSlide(), pictureCrop(), kpiRow(), barCharts(), lineChart(), cardGrid(), iconSet()],
+  "Annual strategy review",
+)
+
+export const sampleAssetUrl = (asset: string) => (asset === pictureAsset ? landscapeUrl : undefined)
