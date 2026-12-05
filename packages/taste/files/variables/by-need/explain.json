@@ -595,7 +595,16 @@
     "sizing.containerView.poster.rowGap": 78,
     "sizing.containerView.poster.peopleGap": "{space.800}",
     "sizing.containerView.poster.sideGap": 80,
-    "sizing.containerView.poster.wideLabel": 360
+    "sizing.containerView.poster.wideLabel": 360,
+    "sizing.contextMap.card": 400,
+    "sizing.contextMap.card.least": 232,
+    "sizing.contextMap.gap": 256,
+    "sizing.contextMap.gap.most": 419,
+    "sizing.contextMap.row": 232,
+    "sizing.contextMap.tag": "{space.100}",
+    "sizing.contextMap.pad": "{part.node.inset.compact}",
+    "sizing.contextMap.minimum.w": 880,
+    "sizing.contextMap.keyGap": "{space.600}"
   },
   "wide": {
     "sizing.edgeNetwork.default.w": 1680,
