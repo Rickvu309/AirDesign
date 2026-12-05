@@ -1,7 +1,8 @@
 import { presentFoldPath, presentMediaPath, presentRoutes } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
-import { useEffect, useState } from "react"
+import { useEffect, useMemo, useState } from "react"
 import { presentCopy } from "@/copy/present-copy"
+import type { LiveView } from "@/lib/doom-slice"
 import { DeckPresentLayer, useDeckPresent } from "./deck-present"
 
 export type PresentedDeck = { readonly name: string; readonly view: doom.Doom }
@@ -31,8 +32,9 @@ function noLanding() {}
 
 export function PresentShowing({ token, deck }: { readonly token: string; readonly deck: PresentedDeck }) {
   const { view, name } = deck
+  const client = useMemo<LiveView>(() => ({ view: () => view, subscribe: () => () => undefined }), [view])
   const slides = doom.slidesOf(view).map((slide) => slide.id)
-  const present = useDeckPresent(view, slides, 0, noLanding, true)
+  const present = useDeckPresent(client, slides, 0, noLanding, true)
   const assetUrl = (asset: string) => (hashed.test(asset) ? presentMediaPath(token, asset) : undefined)
   const { start } = present
   useEffect(() => start(0), [start])
@@ -42,7 +44,7 @@ export function PresentShowing({ token, deck }: { readonly token: string; readon
       <DeckPresentLayer
         present={present}
         title={name}
-        view={view}
+        client={client}
         slides={slides}
         size={doom.deckOf(view).size}
         assetUrl={assetUrl}
