@@ -52,12 +52,15 @@ import { participantFlow } from "../participant-flow.js"
 import { pipeline } from "../pipeline.js"
 import { processFlow } from "../process-flow.js"
 import { pyramid } from "../pyramid.js"
+import { rack } from "../rack.js"
 import { ragPipeline } from "../rag-pipeline.js"
 import { requestPath } from "../request-path.js"
 import { sequenceDiagram } from "../sequence-diagram.js"
+import { sharedResponsibility } from "../shared-responsibility.js"
 import { stageGate } from "../stage-gate.js"
 import { stakeholderMap } from "../stakeholder-map.js"
 import { stateMachine } from "../state-machine.js"
+import { subnetPlan } from "../subnet-plan.js"
 import { swimlaneFlow } from "../swimlane-flow.js"
 import { swot } from "../swot.js"
 import { systemContext } from "../system-context.js"
@@ -123,12 +126,15 @@ export const explain = {
   pipeline,
   "process-flow": processFlow,
   pyramid,
+  rack,
   "rag-pipeline": ragPipeline,
   "request-path": requestPath,
   "sequence-diagram": sequenceDiagram,
+  "shared-responsibility": sharedResponsibility,
   "stage-gate": stageGate,
   "stakeholder-map": stakeholderMap,
   "state-machine": stateMachine,
+  "subnet-plan": subnetPlan,
   "swimlane-flow": swimlaneFlow,
   swot,
   "system-context": systemContext,

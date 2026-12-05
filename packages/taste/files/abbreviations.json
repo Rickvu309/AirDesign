@@ -71,5 +71,29 @@
   "AI": {
     "reason": "part of the product name Vertex AI, named once in the runtime line off the drawing's path; multi-agent-system: grok-4.7 and claude-sonnet-5-5 judged it on 1e93a8d4d",
     "blocks": ["multi-agent-system"]
+  },
+  "R760": {
+    "reason": "the vendor's model name (Dell PowerEdge R760), not an abbreviation; rack: grok-4.7 and claude-sonnet-5-5 both answered yes in all six styles",
+    "blocks": ["rack"]
+  },
+  "ME5084": {
+    "reason": "the vendor's model name (Dell PowerVault ME5084), not an abbreviation; rack: grok-4.7 and claude-sonnet-5-5 both answered yes in all six styles",
+    "blocks": ["rack"]
+  },
+  "YC": {
+    "reason": "part of the vendor's model name (Cisco Nexus 93180YC-FX), not an abbreviation; rack: grok-4.7 and claude-sonnet-5-5 both answered yes in all six styles",
+    "blocks": ["rack"]
+  },
+  "FX": {
+    "reason": "part of the vendor's model name (Cisco Nexus 93180YC-FX), not an abbreviation; rack: grok-4.7 and claude-sonnet-5-5 both answered yes in all six styles",
+    "blocks": ["rack"]
+  },
+  "APC": {
+    "reason": "the vendor's brand name (APC by Schneider Electric), not an abbreviation; rack: grok-4.7 and claude-sonnet-5-5 both answered yes in all six styles",
+    "blocks": ["rack"]
+  },
+  "SRT": {
+    "reason": "the vendor's model line (APC Smart-UPS SRT 3000), not an abbreviation; rack: grok-4.7 and claude-sonnet-5-5 both answered yes in all six styles",
+    "blocks": ["rack"]
   }
 }

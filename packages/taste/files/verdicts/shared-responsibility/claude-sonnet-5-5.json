@@ -1,0 +1,320 @@
+{
+  "block": "shared-responsibility",
+  "definition": "sha256:bb875aecda103e47083bbb9450d5cd9e13f2be6f1045949845479b351710d0dc",
+  "checklist": "sha256:1cbd51a03002c931f007c8a927515a85f7021435246f1cc0420b0cc90d99544f",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-05",
+  "images": {
+    "clinical": "sha256:4eea47c0ba83c7e30533bdcdb589cd5b9a9d8afa88c1a1c94c5284491d79fc7a",
+    "consulting": "sha256:229a9dd530ce5c70ef14c2caacf6e268790ed06d8289ba3b11c692aad4e09c50",
+    "editorial": "sha256:a38dbfdcab724aa3d11a0980876f4625559221f192bdfc3e4a5578e2cf2ae537",
+    "midnight": "sha256:eb2b2e5ec77f3cb50d429b7b515b0fafda7efe6d94cdf865430aaa56e61a1973",
+    "neutral": "sha256:71328d283a4b358100ff6498afaa354b1fd8cb9caf24d4d797c62e861f8a204a",
+    "technical": "sha256:77c649e726435419da7c14a0d169341e2724583453d1f4f45b5e1fddd27d1fe3"
+  },
+  "answers": {
+    "clinical": {
+      "shared-responsibility-same-layers": {
+        "answer": "yes",
+        "evidence": "All three columns (IaaS, PaaS, SaaS) share one left label column running Customer data to Physical infrastructure in the same 8-row order."
+      },
+      "shared-responsibility-owner-key": {
+        "answer": "yes",
+        "evidence": "The only key is a short blue line reading 'Below the line: Microsoft only', which explains the stepped boundary line; Customer, Shared and Microsoft fills are labelled inside each cell, so nothing repeats."
+      },
+      "shared-responsibility-boundary": {
+        "answer": "yes",
+        "evidence": "A blue stepped line sits above Physical infrastructure in IaaS, above Operating system in PaaS and above Network controls in SaaS, so the climb is traceable; Microsoft cells are solid dark blue below it."
+      },
+      "shared-responsibility-shared-duties": {
+        "answer": "yes",
+        "evidence": "Light-blue cells reading 'Shared' mark Client devices (SaaS), Applications (PaaS, SaaS) and Network controls (PaaS)."
+      },
+      "shared-responsibility-reported-scope": {
+        "answer": "yes",
+        "evidence": "The subtitle begins 'Azure: infrastructure (IaaS), platform (PaaS) and software as a service (SaaS)' and cells say Microsoft, naming the provider."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black title and IaaS/PaaS/SaaS headers on white, and a slate-grey subtitle on white, all clearly above 4.5:1."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Every cell carries a visible word (Customer, Shared or Microsoft) and every row has a bold layer name such as 'Operating system'."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "White 'Microsoft' on deep blue, dark 'Shared' on light blue and grey 'Customer' on white all read clearly."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack with a separate category key: the sole key is the single blue line entry for the Microsoft-only boundary, while the cells are labelled in place."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The key is a bare blue line sample and text at upper left with no enclosing box or panel."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "The key's line sample matches a stepped line of the same shape drawn at the cell boundaries, and the words 'Below the line' give a position cue."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "The key text 'Below the line: Microsoft only' is dark on white, high contrast, and the blue line sample is distinct against white."
+      }
+    },
+    "consulting": {
+      "shared-responsibility-same-layers": {
+        "answer": "yes",
+        "evidence": "The same eight layer rows from Customer data down to Physical infrastructure span all three IaaS, PaaS and SaaS columns in identical order."
+      },
+      "shared-responsibility-owner-key": {
+        "answer": "yes",
+        "evidence": "One key entry, a bright blue line labelled 'Below the line: Microsoft only', explains the boundary line; cell fills are named inside the cells so no duplicate key exists."
+      },
+      "shared-responsibility-boundary": {
+        "answer": "yes",
+        "evidence": "The bright blue step line drops from under Physical infrastructure in IaaS to under Operating system in PaaS to above Network controls in SaaS, with solid royal-blue Microsoft cells beneath."
+      },
+      "shared-responsibility-shared-duties": {
+        "answer": "yes",
+        "evidence": "Periwinkle cells labelled 'Shared' appear at Client devices (SaaS), Applications (PaaS and SaaS) and Network controls (PaaS)."
+      },
+      "shared-responsibility-reported-scope": {
+        "answer": "yes",
+        "evidence": "Subtitle opens with 'Azure:' and the provider cells read 'Microsoft', so the provider is named."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Very dark navy bold title and column headers on white, with a mid-grey subtitle that is still well over 4.5:1."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Each of the 24 cells shows Customer, Shared or Microsoft, with bold row names in the grey label column."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "White 'Microsoft' on saturated blue is strong; dark 'Shared' on pale periwinkle and grey 'Customer' on white are legible."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack with a separate key: the single key entry is the blue line for the boundary, and the Customer, Shared and Microsoft cells are labelled directly."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The line-and-text key floats on the white background with no border or fill around it."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "The key's line sample is the same stroke as the stepped boundary, and its position-based wording 'Below the line' lets the reader match it."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Black key text on white and a saturated blue line sample both give strong contrast."
+      }
+    },
+    "editorial": {
+      "shared-responsibility-same-layers": {
+        "answer": "yes",
+        "evidence": "Beige label column lists Customer data through Physical infrastructure once, and IaaS, PaaS and SaaS columns each align to those same eight rows."
+      },
+      "shared-responsibility-owner-key": {
+        "answer": "yes",
+        "evidence": "The single key is a rust-coloured line reading 'Below the line: Microsoft only', matching the drawn boundary; fills are labelled in cells and not repeated in the key."
+      },
+      "shared-responsibility-boundary": {
+        "answer": "yes",
+        "evidence": "A rust stepped line separates Customer cells from solid rust Microsoft cells: under Operating system's Customer in IaaS, above OS in PaaS, above Network controls in SaaS."
+      },
+      "shared-responsibility-shared-duties": {
+        "answer": "yes",
+        "evidence": "Pale terracotta 'Shared' cells mark Client devices (SaaS), Applications (PaaS, SaaS) and Network controls (PaaS)."
+      },
+      "shared-responsibility-reported-scope": {
+        "answer": "yes",
+        "evidence": "Subtitle reads 'Azure: infrastructure (IaaS)...' and dark-rust cells say Microsoft, so the family and provider are named."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black title and headers on cream, plus a warm grey subtitle on cream that stays above 4.5:1."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "All cells display Customer, Shared or Microsoft and each row is named in bold, e.g. 'Identities and users'."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "White 'Microsoft' on dark rust, dark 'Shared' on light terracotta and grey 'Customer' on cream are readable."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack with a separate category key: only one rust line key for the boundary exists, and cells carry their own Customer, Shared and Microsoft text."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The rust line and caption sit on the cream page with no surrounding box."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "The key line matches the stepped rust line drawn across the grid, and 'Below the line' gives positional wording beyond colour."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on cream for the key caption, with a rust line sample clearly visible against it."
+      }
+    },
+    "midnight": {
+      "shared-responsibility-same-layers": {
+        "answer": "yes",
+        "evidence": "On the navy slide all three columns line up to one dark label column running Customer data to Physical infrastructure in the same order."
+      },
+      "shared-responsibility-owner-key": {
+        "answer": "yes",
+        "evidence": "One light-blue line entry 'Below the line: Microsoft only' explains the boundary stroke; cell fills are named in place so no extra key repeats them."
+      },
+      "shared-responsibility-boundary": {
+        "answer": "yes",
+        "evidence": "A light-blue stepped line sits above Physical infrastructure (IaaS), above OS (PaaS) and above Network controls (SaaS), with bright blue Microsoft cells under it."
+      },
+      "shared-responsibility-shared-duties": {
+        "answer": "yes",
+        "evidence": "Muted slate-blue cells labelled 'Shared' mark Client devices (SaaS), Applications (PaaS, SaaS) and Network controls (PaaS)."
+      },
+      "shared-responsibility-reported-scope": {
+        "answer": "yes",
+        "evidence": "Subtitle starts 'Azure:' and bright cells read 'Microsoft', so scope is named."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White bold title and column headers on near-black navy, and a light grey-blue subtitle on navy, comfortably above 4.5:1."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Each cell shows Customer, Shared or Microsoft and each row has a white bold layer name on a dark panel."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on bright blue 'Microsoft', white 'Shared' on slate blue and light grey 'Customer' on navy all read well."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack with a separate key: the one key entry is a light-blue line sample for the boundary, and the cells name their categories directly."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The line key sits directly on the dark navy background with no box or panel."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "The key's line shape matches the stepped line across the grid, and 'Below the line' gives a positional cue."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Near-white key text on dark navy and a bright blue line sample both stand out strongly."
+      }
+    },
+    "neutral": {
+      "shared-responsibility-same-layers": {
+        "answer": "yes",
+        "evidence": "Pale grey label column gives eight layers from Customer data to Physical infrastructure, and each of IaaS, PaaS and SaaS uses those rows in that order."
+      },
+      "shared-responsibility-owner-key": {
+        "answer": "yes",
+        "evidence": "A blue line sample captioned 'Below the line: Microsoft only' is the sole key, explaining the boundary; Customer, Shared and Microsoft are written in the cells."
+      },
+      "shared-responsibility-boundary": {
+        "answer": "yes",
+        "evidence": "A blue stepped line rises from beneath Customer OS in IaaS to above OS in PaaS to above Network controls in SaaS, over solid mid-blue Microsoft cells."
+      },
+      "shared-responsibility-shared-duties": {
+        "answer": "yes",
+        "evidence": "Light periwinkle 'Shared' cells at Client devices (SaaS), Applications (PaaS, SaaS) and Network controls (PaaS)."
+      },
+      "shared-responsibility-reported-scope": {
+        "answer": "yes",
+        "evidence": "Subtitle 'Azure: infrastructure (IaaS), platform (PaaS) and software as a service (SaaS)' plus Microsoft cells name the provider."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Black bold title and headers on white, with dark grey subtitle text that is above 4.5:1."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "All cells carry Customer, Shared or Microsoft text, and every row has a bold name such as 'Network controls'."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "White 'Microsoft' on medium blue, dark 'Shared' on light periwinkle and grey 'Customer' on white pass comfortably."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack with a separate category key: only a blue line key for the boundary exists, with the cells carrying their own labels."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The key is a loose blue line and caption on the white slide with no enclosure."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "The key line has the same stroke as the stepped boundary, and the phrase 'Below the line' describes position, not just colour."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Black caption text on white and a distinct blue line sample meet contrast easily."
+      }
+    },
+    "technical": {
+      "shared-responsibility-same-layers": {
+        "answer": "yes",
+        "evidence": "IaaS, PaaS and SaaS columns all sit against one label column of eight layers, Customer data first and Physical infrastructure last, with no reordering."
+      },
+      "shared-responsibility-owner-key": {
+        "answer": "yes",
+        "evidence": "The only key entry is a navy line labelled 'Below the line: Microsoft only', explaining the boundary stroke; cells name Customer, Shared and Microsoft themselves."
+      },
+      "shared-responsibility-boundary": {
+        "answer": "yes",
+        "evidence": "A navy stepped line moves up from under IaaS OS to above PaaS OS to above SaaS Network controls, with dark navy-blue Microsoft cells below it."
+      },
+      "shared-responsibility-shared-duties": {
+        "answer": "yes",
+        "evidence": "Greyish-blue cells marked 'Shared' appear at Client devices (SaaS), Applications (PaaS, SaaS) and Network controls (PaaS)."
+      },
+      "shared-responsibility-reported-scope": {
+        "answer": "yes",
+        "evidence": "Subtitle opens 'Azure:' and the provider cells say 'Microsoft', naming whose assignments are shown."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Very dark navy title and column headers on near-white, and a slate subtitle on the pale background, above 4.5:1."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Every cell shows Customer, Shared or Microsoft and each row has a bold name such as 'Configurations and settings'."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "White 'Microsoft' on deep blue and dark 'Shared' on the muted blue-grey fill are legible, as is grey 'Customer' on white."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack with a separate key: the single key is a navy line sample for the boundary, and the Customer, Shared and Microsoft cells are labelled in place."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The navy line key and caption stand on the pale page with no frame or fill."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "The key's line sample matches the stepped navy line in the grid, and 'Below the line' supplies a positional cue."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Dark caption on a near-white background and a dark navy line sample are high contrast."
+      }
+    }
+  }
+}
