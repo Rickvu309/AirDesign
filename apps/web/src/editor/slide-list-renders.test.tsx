@@ -57,20 +57,24 @@ const stripOf = (current: number): SlideStrip => ({
   thumb: () => null,
 })
 
-it("leaves the closed slide menus alone when the deck paints again with the same slides", async () => {
+it("mounts no slide menu until a slide's menu opens, and leaves the opened one alone when the deck paints again", async () => {
   const host = window.document.createElement("div")
   window.document.body.append(host)
   const root = createRoot(host)
   await act(async () => root.render(<SlideSidebar title="Deck" strip={stripOf(0)} />))
-  const first = menus.rendered
-  expect(first).toBeGreaterThanOrEqual(6)
+  expect(menus.rendered).toBe(0)
+
+  const second = host.querySelector<HTMLElement>('[data-slide-entry="2"]')!
+  await act(async () => {
+    second.dispatchEvent(new window.MouseEvent("contextmenu", { bubbles: true, cancelable: true }))
+    await new Promise((done) => setTimeout(done, 50))
+  })
+  const opened = menus.rendered
+  expect(opened).toBeGreaterThanOrEqual(1)
 
   for (let typed = 0; typed < 5; typed += 1)
-    await act(async () => root.render(<SlideSidebar title="Deck" strip={stripOf(0)} />))
-  expect(menus.rendered).toBe(first)
-
-  await act(async () => root.render(<SlideSidebar title="Deck" strip={stripOf(1)} />))
-  expect(menus.rendered).toBe(first)
+    await act(async () => root.render(<SlideSidebar title="Deck" strip={stripOf(1)} />))
+  expect(menus.rendered).toBe(opened)
 
   await act(async () => root.unmount())
   host.remove()
