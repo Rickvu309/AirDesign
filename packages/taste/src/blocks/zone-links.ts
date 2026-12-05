@@ -172,7 +172,7 @@ export function zoneArrows(
     const name = `${keyFor(from)} to ${keyFor(to)}`
     const direction = start < end ? "right" : "left"
     const arrow = kit.part("arrow", { name, from: keyFor(from), to: keyFor(to), label, direction })
-    const channels = routed?.[index]
+    let channels = routed?.[index]
     if (channels === undefined) return arrow
     const fromAlong = along(from, start, end, index)
     const toAlong = along(to, end, start, index)
@@ -187,11 +187,6 @@ export function zoneArrows(
       if (sameRow && departure === landing) {
         labelAt = ((gutter.left + gutter.right) / 2 - fromX) / (toX - fromX)
       } else if (stacked !== undefined) {
-        const lane = channels[0]!.at
-        const first = Math.abs(lane - fromX)
-        const last = Math.abs(toX - lane)
-        const rise = Math.abs(rows.get(from)! - rows.get(to)! + (departure - landing) * stacked.cardHeight)
-        const length = first + rise + last
         const words = kit.labelSize(label, "caption")
         const clear = 2 * step
         const head = kit.number("{space.300}")
@@ -201,15 +196,44 @@ export function zoneArrows(
         const inset = stacked.inset ?? 0
         const departing = rows.get(from)! + departure * stacked.cardHeight
         const arriving = rows.get(to)! + landing * stacked.cardHeight
-        const along = clearOfBands({ lane, from: departing, to: arriving, plate, bands, inset, step })
-        if (along !== undefined) labelAt = (first + along) / length
-        else if (rise >= words.h + clear) {
-          labelAt = (first + rise * fixedFacts.half) / length
-          const missing = bandShortfall({ lane, at: (departing + arriving) * fixedFacts.half, plate, bands, inset })
-          const rank = Math.min(start, end)
-          if (missing > 0) short.set(rank, Math.max(short.get(rank) ?? 0, missing))
-        } else if (first >= words.w + clear) labelAt = (first * fixedFacts.half) / length
-        else labelAt = (length - (last + head) * fixedFacts.half) / length
+        const rise = Math.abs(departing - arriving)
+        const placeAt = (lane: number) => {
+          const first = Math.abs(lane - fromX)
+          const last = Math.abs(toX - lane)
+          const length = first + rise + last
+          const along = clearOfBands({ lane, from: departing, to: arriving, plate, bands, inset, step })
+          if (along !== undefined) return { labelAt: (first + along) / length, missing: 0 }
+          if (rise >= words.h + clear)
+            return {
+              labelAt: (first + rise * fixedFacts.half) / length,
+              missing: bandShortfall({ lane, at: (departing + arriving) * fixedFacts.half, plate, bands, inset }),
+            }
+          if (first >= words.w + clear) return { labelAt: (first * fixedFacts.half) / length, missing: 0 }
+          return { labelAt: (length - (last + head) * fixedFacts.half) / length, missing: 0 }
+        }
+        const lane = channels[0]!.at
+        let placed = placeAt(lane)
+        if (placed.missing > 0) {
+          const others = (routed ?? []).flatMap((each, other) =>
+            other === index
+              ? []
+              : each.flatMap(({ axis, at }) => (axis === "x" && at > gutter.left && at < gutter.right ? [at] : [])),
+          )
+          const fits = (at: number) =>
+            at - plate.w / 2 >= gutter.left &&
+            at + plate.w / 2 <= gutter.right &&
+            others.every((other) => Math.abs(other - at) >= step && (other - lane) * (other - at) > 0) &&
+            placeAt(at).missing === 0
+          const moved = [lane - placed.missing, lane + placed.missing].find(fits)
+          if (moved === undefined) {
+            const rank = Math.min(start, end)
+            short.set(rank, Math.max(short.get(rank) ?? 0, placed.missing))
+          } else {
+            channels = [{ axis: "x", at: moved }, ...channels.slice(1)]
+            placed = placeAt(moved)
+          }
+        }
+        labelAt = placed.labelAt
       }
     }
     lanes.set(name, channels)
@@ -280,7 +304,7 @@ export function zoneLinks(
       direction,
       ...(look === undefined ? {} : { emphasis: look.active ? "emphasised" : "muted" }),
     })
-    const channels = routed?.[index]
+    let channels = routed?.[index]
     if (channels === undefined) return arrow
     const geometry = arrow.props?.geometry
     if (typeof geometry !== "object" || geometry.kind !== "line") throw new Error("A zone link needs line geometry")

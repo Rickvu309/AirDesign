@@ -217,6 +217,17 @@ const at = (x: number, y: number, w: number, h: number): Place => ({
 
 export type BandRect = { readonly x: number; readonly y: number; readonly w: number; readonly h: number }
 
+function crossedSides(name: string, zoneSides: ReadonlyMap<string, Gutter>, ancestors: BandAncestors) {
+  const around = ancestors.get(name)
+  return [...zoneSides].flatMap(([zone, { left, right }]) => (around?.has(zone) ? [] : [left, right]))
+}
+
+function headingStart(start: number, width: number, sides: readonly number[], inset: number): number {
+  return sides
+    .toSorted((a, b) => a - b)
+    .reduce((at, edge) => (edge > at - inset && edge < at + width + inset ? edge + inset : at), start)
+}
+
 export function bandRects(
   bands: readonly BandFrame[],
   columns: ReadonlyMap<number, Gutter>,
@@ -226,8 +237,7 @@ export function bandRects(
 ): readonly BandRect[] {
   const inset = kit.number("{part.boundary.zone.inset}")
   return bands.map(({ name, low, high, y, h }) => {
-    const around = ancestors.get(name)
-    const sides = [...zoneSides].flatMap(([zone, { left, right }]) => (around?.has(zone) ? [] : [left, right]))
+    const sides = crossedSides(name, zoneSides, ancestors)
     const x = -beyond(
       -columns.get(low)!.left + inset,
       sides.map((edge) => -edge),
@@ -247,11 +257,20 @@ export function bandFrames(
   kit: Kit,
 ): readonly Child[] {
   const rects = bandRects(bands, columns, zoneSides, ancestors, kit)
+  const inset = kit.number("{part.boundary.zone.inset}")
   return bands.flatMap(({ name, icon, y, h }, index) => {
     const key = keyFor(name)
     const { x, w } = rects[index]!
     const frame = kit.part("boundary", { name: key, outline: "zone", icon }, at(x, y + top, w, h))
-    const { strokes, stroke, ...props } = frame.props ?? {}
+    const { strokes, stroke, ...drawn } = frame.props ?? {}
+    const heading =
+      Math.ceil(kit.labelSize(key, "label").w) +
+      (icon.trim() === "" ? 0 : kit.number("{part.boundary.zone.icon}") + kit.number("{part.boundary.zone.iconGap}"))
+    const start = headingStart(x + inset, heading, crossedSides(name, zoneSides, ancestors), inset)
+    const props =
+      start === x + inset || typeof drawn.layout !== "object" || !("padding" in drawn.layout)
+        ? drawn
+        : { ...drawn, layout: { ...drawn.layout, padding: { ...drawn.layout.padding, l: start - x } } }
     const edges = [
       { name: "top", d: "M0 0 H1", box: at(x, y + top, w, 0) },
       { name: "bottom", d: "M0 0 H1", box: at(x, y + top + h, w, 0) },
@@ -311,10 +330,8 @@ export function bandGutters(gutters: ReadonlyMap<number, Gutter>, inset: number)
 export function widerRoom(
   room: ReadonlyMap<number, number>,
   short: ReadonlyMap<number, number>,
-  across: readonly { readonly start: number; readonly end: number }[],
 ): ReadonlyMap<number, number> {
-  const shares = (rank: number) => across.filter(({ start, end }) => Math.min(start, end) === rank).length + 1
   const wider = new Map(room)
-  for (const [rank, missing] of short) wider.set(rank, (wider.get(rank) ?? 0) + Math.ceil(missing * shares(rank)))
+  for (const [rank, missing] of short) wider.set(rank, (wider.get(rank) ?? 0) + Math.ceil(missing))
   return wider
 }
