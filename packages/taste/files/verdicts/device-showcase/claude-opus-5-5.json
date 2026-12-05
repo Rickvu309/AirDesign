@@ -1,0 +1,200 @@
+{
+  "block": "device-showcase",
+  "definition": "sha256:2b777eb45382066e477f2391a461eeb843c1acd1d076e19df80f4237e9f61e74",
+  "checklist": "sha256:71037e0f1c95869d9982260b170f884ad14c75c38b977a93246fb7265b6ba0ac",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-05",
+  "images": {
+    "clinical": "sha256:24061507a348fcf0be83f7b1bab35a1c1eeb886923f126bed60f73e2805daf45",
+    "consulting": "sha256:27d9132aa934efb98d71ddcb8156c1e90bcb9a2f9c573846299d069ffbaa8ade",
+    "editorial": "sha256:d3053f6025021a8054aaf437543e028bf13727580fe79774978840148abe6842",
+    "midnight": "sha256:790f6309fe09a29f67ea599146c57a9424600cefa2323da85d738f19beb8de81",
+    "neutral": "sha256:dec3cb5438696be2fa2bee24ee55bee1a793db9d5fda7eed3b220d6295656004",
+    "technical": "sha256:c597c5511de64fb630c05f981a3d2e6d4a11234e3088dc424be3829bd92ed693"
+  },
+  "answers": {
+    "clinical": {
+      "device-showcase-real-screens": {
+        "answer": "yes",
+        "evidence": "On white, the three browsers show the real app: a Recents grid with Terminal visit, Hiring plan 2027 and Board update Q3 cards, the editor with a dark four-photo slide and an empty Aira panel, and the full-bleed night crane photo titled Altenwerder works through the night; no blank or lorem screen."
+      },
+      "device-showcase-straight-on": {
+        "answer": "yes",
+        "evidence": "Each of the three light-grey browser frames is a flat axis-aligned rectangle from about y 281 to 628, with three traffic-light dots and the address bar perfectly horizontal; no tilt, perspective or shadowed 3D."
+      },
+      "device-showcase-relative-scale": {
+        "answer": "yes",
+        "evidence": "All three devices are desktop browsers of one kind, each about 485 px wide (x 120-605, 717-1202, 1315-1800) and the same height, so one kind is drawn at one size."
+      },
+      "device-showcase-legible-size": {
+        "answer": "yes",
+        "evidence": "Each browser runs from roughly y 281 to y 628 on the 1920 x 1080 slide, about 347 px tall, well above 200 px."
+      },
+      "device-showcase-one-look": {
+        "answer": "yes",
+        "evidence": "One device style: identical pale-grey browser chrome with grey dots and a white address pill on all three, and every screen shows the same light AirDesign web interface with the same sidebar font and blue buttons."
+      },
+      "device-showcase-labelled": {
+        "answer": "yes",
+        "evidence": "Dark grey sans labels sit left-aligned under each frame on the same baseline near y 673: Find the deck, Edit the slides, Present the deck, each naming what its screen shows."
+      },
+      "device-showcase-order": {
+        "answer": "yes",
+        "evidence": "The flow reads left to right in order: the Recents library (find), then the slide editor with filmstrip (edit), then the full-screen crane slide (present)."
+      }
+    },
+    "consulting": {
+      "device-showcase-real-screens": {
+        "answer": "yes",
+        "evidence": "Screens are genuine product views: left shows Recents with three deck thumbnails and a Bring your own agent card with a blue Connect an agent button, middle shows the editor with Add presenter notes box and Agent/Design toolbar, right shows the presented Hamburg terminal visit slide."
+      },
+      "device-showcase-straight-on": {
+        "answer": "yes",
+        "evidence": "The frames here end slightly higher (bottom edge near y 621) but every one is an upright flat rectangle with level chrome and square edges; no rotation or 3D."
+      },
+      "device-showcase-relative-scale": {
+        "answer": "yes",
+        "evidence": "Three browser windows of identical size, each spanning about 485 px across and about 340 px down; no device of a different kind is mixed in."
+      },
+      "device-showcase-legible-size": {
+        "answer": "yes",
+        "evidence": "The windows span about y 281 to y 621, roughly 340 px tall on the 1920 x 1080 canvas, above the 200 px minimum."
+      },
+      "device-showcase-one-look": {
+        "answer": "yes",
+        "evidence": "All three use the same light browser frame and the same AirDesign web UI; the navy deck slide in the editor and in present mode match, keeping one OS and device look."
+      },
+      "device-showcase-labelled": {
+        "answer": "yes",
+        "evidence": "Large navy captions, slightly bigger than in other styles, sit flush left under each window at about y 669: Find the deck, Edit the slides, Present the deck."
+      },
+      "device-showcase-order": {
+        "answer": "yes",
+        "evidence": "Steps progress left to right: deck library first, editor with slide 2 selected in the filmstrip second, presentation of the deck third, matching the find-edit-present flow."
+      }
+    },
+    "editorial": {
+      "device-showcase-real-screens": {
+        "answer": "yes",
+        "evidence": "On the cream page the three screens are real app captures: the Recents dashboard with sidebar entries All decks, Aira, Trash, Settings; the editor showing Four machines move a box from ship to gate; and the present view with the Hapag-Lloyd ship at night."
+      },
+      "device-showcase-straight-on": {
+        "answer": "yes",
+        "evidence": "Beige-chromed browsers sit perfectly level with horizontal top bars and vertical sides from about y 281 to 625; none is angled or given depth."
+      },
+      "device-showcase-relative-scale": {
+        "answer": "yes",
+        "evidence": "Only one device kind, a desktop browser, and all three are the same width and height side by side across the cream slide."
+      },
+      "device-showcase-legible-size": {
+        "answer": "yes",
+        "evidence": "Each beige-framed window measures about 344 px from top chrome (y 281) to bottom (y 625) on the 1920 x 1080 slide."
+      },
+      "device-showcase-one-look": {
+        "answer": "yes",
+        "evidence": "The warm beige title bar with three dots is repeated on every frame and all screens show the same light web editor UI, so one device style and one system look."
+      },
+      "device-showcase-labelled": {
+        "answer": "yes",
+        "evidence": "Near-black captions are placed in one spot under each window's left edge at about y 673: Find the deck, Edit the slides, Present the deck."
+      },
+      "device-showcase-order": {
+        "answer": "yes",
+        "evidence": "Left to right the frames go from choosing a deck in Recents, to editing it in the canvas, to presenting the opening slide, which is the flow's order."
+      }
+    },
+    "midnight": {
+      "device-showcase-real-screens": {
+        "answer": "yes",
+        "evidence": "Against the navy page the screens are real: light Recents dashboard with a starred section note, editor with two filmstrip thumbnails and Export button, and the present view with the Altenwerder title panel over the port photo; none blank."
+      },
+      "device-showcase-straight-on": {
+        "answer": "yes",
+        "evidence": "The dark-chromed browsers have rounded bottom corners but are flat and upright, edges parallel to the slide from about y 281 to 626; no tilt or perspective."
+      },
+      "device-showcase-relative-scale": {
+        "answer": "yes",
+        "evidence": "All three are the same browser kind and drawn at matching size, about 485 x 345 px each, evenly spaced on the navy field."
+      },
+      "device-showcase-legible-size": {
+        "answer": "yes",
+        "evidence": "Each navy-chromed window runs about 345 px tall (y 281 to 626), clearing 200 px on the 1920 x 1080 slide."
+      },
+      "device-showcase-one-look": {
+        "answer": "yes",
+        "evidence": "Every frame uses the same dark navy title bar with dim dots and a darker address pill, and every screen is the same light-mode AirDesign interface."
+      },
+      "device-showcase-labelled": {
+        "answer": "yes",
+        "evidence": "Light grey captions sit under each frame, left-aligned on a shared line near y 673: Find the deck, Edit the slides, Present the deck."
+      },
+      "device-showcase-order": {
+        "answer": "yes",
+        "evidence": "Reading left to right the screens follow the flow: library of decks, slide editing canvas, then presenting the deck full-bleed."
+      }
+    },
+    "neutral": {
+      "device-showcase-real-screens": {
+        "answer": "yes",
+        "evidence": "Real screens throughout: the Recents page with Verify workspace switcher and New deck button, the editor at 35% zoom with an Ask Aira input, and the presented title slide with the container ship and cranes; no placeholder text."
+      },
+      "device-showcase-straight-on": {
+        "answer": "yes",
+        "evidence": "The frames, with softly rounded corners, are shown head-on with level chrome and straight sides from about y 281 to 628; no rotation or 3D rendering."
+      },
+      "device-showcase-relative-scale": {
+        "answer": "yes",
+        "evidence": "Three same-kind desktop browsers, each the same roughly 485 px width and 347 px height, so sizes are consistent."
+      },
+      "device-showcase-legible-size": {
+        "answer": "yes",
+        "evidence": "Frames span about y 281 to y 628, close to 347 px tall on the 1920 x 1080 slide, comfortably over 200 px."
+      },
+      "device-showcase-one-look": {
+        "answer": "yes",
+        "evidence": "Same pale grey browser chrome on all three with the same dot cluster, and the same AirDesign light UI in each, giving one device style and system look."
+      },
+      "device-showcase-labelled": {
+        "answer": "yes",
+        "evidence": "Black captions in a plain sans appear at the same left-aligned position under each frame around y 675: Find the deck, Edit the slides, Present the deck."
+      },
+      "device-showcase-order": {
+        "answer": "yes",
+        "evidence": "The three steps read in order from left: find in the library, edit in the canvas with the four-photo slide, present the opening slide."
+      }
+    },
+    "technical": {
+      "device-showcase-real-screens": {
+        "answer": "yes",
+        "evidence": "On the pale blue-grey page the screens show the actual app: Recents with grid/list toggles and three deck cards, the editor with Chats on this deck panel and presenter notes area, and the presented port slide; none mocked."
+      },
+      "device-showcase-straight-on": {
+        "answer": "yes",
+        "evidence": "All three cool-grey framed browsers face the viewer flat, top bars horizontal, from about y 281 to 630; no skew, rotation or perspective."
+      },
+      "device-showcase-relative-scale": {
+        "answer": "yes",
+        "evidence": "One device kind, three browsers drawn identically sized at roughly 485 px wide and 349 px tall across the slide."
+      },
+      "device-showcase-legible-size": {
+        "answer": "yes",
+        "evidence": "Each window spans about y 281 to y 630, close to 349 px tall on the 1920 x 1080 slide, more than 200 px."
+      },
+      "device-showcase-one-look": {
+        "answer": "yes",
+        "evidence": "The bluish-grey browser chrome is the same on every frame and all screens use the same light AirDesign interface with blue Export and New deck buttons."
+      },
+      "device-showcase-labelled": {
+        "answer": "yes",
+        "evidence": "Dark navy captions sit at one consistent spot, flush left below each frame near y 674: Find the deck, Edit the slides, Present the deck."
+      },
+      "device-showcase-order": {
+        "answer": "yes",
+        "evidence": "The flow runs left to right: Recents library to pick the deck, the editing canvas, then the presentation view, in step order."
+      }
+    }
+  }
+}

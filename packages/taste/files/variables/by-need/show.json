@@ -1,5 +1,8 @@
 {
   "base": {
+    "part.device-showcase.device-frame.address": "{space.200}",
+    "part.device-showcase.device-frame.bar": "{space.350}",
+    "part.device-showcase.device-frame.dot": "{space.100}",
     "part.footnote.gap": "{space.100}",
     "part.footnote.size": "{size.24}",
     "part.icon-with-text.gap": "{space.250}",
