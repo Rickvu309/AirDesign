@@ -1,5 +1,5 @@
 import { spawnSync } from "node:child_process"
-import { mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from "node:fs"
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs"
 import os from "node:os"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
@@ -8,28 +8,37 @@ import { worktreeFiles } from "./git-files.mjs"
 
 const root = path.resolve(process.argv[2] ?? ".")
 const temporary = mkdtempSync(path.join(os.tmpdir(), "browser-imports-config-"))
+const tree = path.join(temporary, "tree")
 const config = path.join(temporary, "tsconfig.json")
 const compiler = fileURLToPath(new URL("../node_modules/typescript/bin/tsc", import.meta.url))
 const importErrors = new Set([1192, 2305, 2306, 2307, 2459, 2498, 2613, 2614, 2724])
+const checkedFolders = ["tests/browser/", ".agents/skills/verify-airdesign/"]
+const code = /\.(?:[cm]?[jt]s|[jt]sx)$/
+const unchecked = (source) => source.replace(/^(#![^\n]*\n)?/, "$1// @ts-nocheck\n")
 try {
-  const sourceFolders = new Set(
-    worktreeFiles(root, ["apps", "packages"]).flatMap(
-      (file) => file.match(/^(?:apps|packages)\/[^/]+\/src(?=\/)/)?.[0] ?? [],
-    ),
-  )
-  for (const source of sourceFolders) {
-    const target = path.join(temporary, path.dirname(source))
-    mkdirSync(target, { recursive: true })
-    symlinkSync(path.join(root, source), path.join(target, "dist"), "dir")
+  const tracked = worktreeFiles(root)
+  const roots = tracked.filter((file) => code.test(file) && checkedFolders.some((folder) => file.startsWith(folder)))
+  const kept = new Set(roots)
+  for (const file of tracked) {
+    const target = path.join(tree, file)
+    mkdirSync(path.dirname(target), { recursive: true })
+    if (!code.test(file) || kept.has(file)) symlinkSync(path.join(root, file), target)
+    else writeFileSync(target, unchecked(readFileSync(path.join(root, file), "utf8")))
   }
-  const files = worktreeFiles(root, ["tests/browser", ".agents/skills/verify-airdesign"])
-    .filter((file) => /\.(?:[cm]?[jt]s|[jt]sx)$/.test(file))
-    .map((file) => path.join(root, file))
+  const packageDirs = ["", ...tracked.filter((file) => file.endsWith("/package.json")).map(path.dirname)]
+  for (const dir of packageDirs)
+    if (existsSync(path.join(root, dir, "node_modules")))
+      symlinkSync(path.join(root, dir, "node_modules"), path.join(tree, dir, "node_modules"), "dir")
+  const sourceFolders = new Set(
+    tracked.flatMap((file) => file.match(/^(?:apps|packages)\/[^/]+\/src(?=\/)/)?.[0] ?? []),
+  )
+  for (const source of sourceFolders)
+    if (!existsSync(path.join(tree, path.dirname(source), "dist")))
+      symlinkSync("src", path.join(tree, path.dirname(source), "dist"), "dir")
   writeFileSync(
     config,
     JSON.stringify({
       compilerOptions: {
-        rootDirs: [root, temporary],
         noEmit: true,
         allowJs: true,
         checkJs: true,
@@ -39,15 +48,14 @@ try {
         module: "ESNext",
         moduleResolution: "Bundler",
         jsx: "react-jsx",
-        paths: { "@airdesign/*": [path.join(root, "packages/*/src/index.ts")] },
+        paths: { "@airdesign/*": [path.join(tree, "packages/*/src/index.ts")] },
       },
-      files,
+      files: roots.map((file) => path.join(tree, file)),
     }),
   )
   const checked = spawnSync(process.execPath, [compiler, "--project", config, "--pretty", "false"], {
-    cwd: root,
+    cwd: tree,
     encoding: "utf8",
-    timeout: 30_000,
     maxBuffer: 16 * 2 ** 20,
   })
   if (
@@ -63,9 +71,7 @@ try {
     if (!diagnostic) return /^error TS/.test(line)
     return (
       importErrors.has(Number(diagnostic[2])) &&
-      ["tests/browser/", ".agents/skills/verify-airdesign/"].some((folder) =>
-        path.resolve(root, diagnostic[1]).startsWith(path.join(root, folder)),
-      )
+      checkedFolders.some((folder) => path.resolve(tree, diagnostic[1]).startsWith(path.join(tree, folder)))
     )
   })
   failures.push(...browserModuleSystemFaults(root).map(describeFault))
