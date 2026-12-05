@@ -40,7 +40,7 @@ function columnOf(kit: Kit, facts: readonly Fact[], keys: readonly string[], fir
       layout: { mode: "column", gap: "{gap.related}", padding: flat, align: "top-left" },
     },
     children: facts.map(({ label, value }, at) =>
-      kit.part("key-value", { name: `Fact: ${keys[first + at]!}`, key: label, value }),
+      kit.part("key-value", { name: `Fact: ${keys[first + at]!}`, key: label, value, treatment: "inline" }),
     ),
   }
 }

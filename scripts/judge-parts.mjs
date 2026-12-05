@@ -250,6 +250,8 @@ function contents(name, sample, catalog, column, width, height, checkFit = true)
     }
   if (name === "quote")
     return { width, height, layout: { ...columnLayout, padding: padding(10, 16), align: "top-left" }, children: [node] }
+  if (name === "key-value")
+    return { width, height, layout: { ...columnLayout, align: "center-left" }, children: [node] }
   if (root === undefined) return { width, height, layout: columnLayout, children: [node] }
   const boxes = roomFor(sample, (checkFit && catalog.fit) || catalog.measure, column)
   if (!boxes) return undefined
@@ -366,10 +368,13 @@ export function partPage(catalog, name) {
           ? ["Plain number", "Regular badge", "Large badge"]
           : name === "big-number"
             ? bigNumberSizes.map(titleOf)
-            : sizes
+            : name === "key-value"
+              ? ["Narrow", "Default", "Wide"]
+              : sizes
   const equalColumns = ["caption", "tag", "milestone", "status-mark", "heat-cell"].includes(name)
   const pageColumns = equalColumns ? [234, 772, 1310] : columns
   const pageWidths = equalColumns ? [488, 488, 488] : name === "note" ? [320, 416, 620] : widths
+  const leftHeadings = name === "key-value"
   if (!cases.length) throw new Error(`No block samples for ${name}.`)
   const label = (text, x, y, w, style, align = "left") => {
     const words = textFromMarkdown(text, style)
@@ -386,7 +391,14 @@ export function partPage(catalog, name) {
   const children = [
     label(title, 72, 32, 700, "heading"),
     ...pageSizes.map((caption, index) => ({
-      ...label(caption, pageColumns[index], 97, pageWidths[index], "label", "center"),
+      ...label(
+        caption,
+        pageColumns[index] + (leftHeadings ? 12 : 0),
+        97,
+        pageWidths[index],
+        "label",
+        leftHeadings ? "left" : "center",
+      ),
       name: `${caption} size`,
     })),
   ]
@@ -409,7 +421,8 @@ export function partPage(catalog, name) {
   if (!rows.length) throw new Error(`No block samples fit for ${name}.`)
   let y = 127
   for (const [row, { title: caption, examples }] of rows.entries()) {
-    const rowCaption = name === "quote" && caption === "Empty text" ? "Empty name" : caption
+    const rowCaption =
+      caption === "Empty text" ? ({ quote: "Empty name", "key-value": "No key role" }[name] ?? caption) : caption
     children.push(label(rowCaption, 72, y + 16, 158, "label"))
     children.push({
       type: "shape",

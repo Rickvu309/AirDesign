@@ -28,6 +28,7 @@ import { heatCellSpecimens } from "./judge-heat-cell-specimens.mjs"
 import { setSpecimens } from "./judge-set-specimens.mjs"
 import { trackSpecimens } from "./judge-track-specimens.mjs"
 import { codeMarkSpecimens, codeSnippetSpecimens } from "./judge-code-specimens.mjs"
+import { keyValueSpecimens } from "./judge-key-value-specimens.mjs"
 
 export { textCases }
 
@@ -399,6 +400,9 @@ export async function partCatalog(repo, wanted = []) {
     ["code-snippet", codeSnippetSpecimens],
   ]) {
     if (specimens.has(name)) specimens.set(name, examples(kitFor({ name: "part page" }, { theme, variables })))
+  }
+  if (specimens.has("key-value")) {
+    specimens.set("key-value", keyValueSpecimens(kitFor({ name: "part page" }, { theme, variables })))
   }
   for (const name of ["header-row", "cell"]) {
     if (specimens.has(name))
