@@ -12,8 +12,11 @@ const stampFolder = (root) => path.join(commonDir(root), "airdesign-checked")
 
 export const seedIndex = (root, index, env) => {
   const own = path.resolve(root, git(root, ["rev-parse", "--git-path", "index"]))
-  if (fs.existsSync(own)) fs.copyFileSync(own, index)
-  else git(root, ["read-tree", "HEAD"], env)
+  if (fs.existsSync(own)) {
+    fs.copyFileSync(own, index)
+    const { atime, mtime } = fs.statSync(own)
+    fs.utimesSync(index, atime, mtime)
+  } else git(root, ["read-tree", "HEAD"], env)
 }
 
 export const workingTree = (root) => {
