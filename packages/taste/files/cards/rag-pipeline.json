@@ -1,0 +1,155 @@
+{
+  "name": "rag-pipeline",
+  "kind": "block",
+  "exhibits": ["architecture-diagram", "technical-figure"],
+  "layout": "graph",
+  "job": "Use rag-pipeline to show how a question gets a grounded answer. Indexing and query lanes meet at one named retrieval store, and retrieved evidence enters generation. Use agent-architecture for a tool-and-model chain without an indexed corpus.",
+  "references": [
+    {
+      "title": "Azure Architecture Center, RAG solution high-level architecture",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/rag/rag-solution-design-and-evaluation-guide",
+      "asset": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/rag/_images/rag-high-level-architecture.svg",
+      "what was measured": "Artwork fitted proportionally to 1920 × 582 px within 1920 × 1080. Element-name ink height 16 px (Azure AI Search, y=305–320). Clear gap 101 px (Orchestrator right x≈1539 to language model left x≈1640). Zone padding 50 px (Orchestrator group left x≈1247 to first icon x≈1297). Two named flows meet at Azure AI Search. The application and search evidence transfer is further explained in the workflow text."
+    },
+    {
+      "title": "Amazon Bedrock, Pre-processing data for retrieval-augmented generation",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-how-it-works.html",
+      "asset": "https://docs.aws.amazon.com/images/bedrock/latest/userguide/images/kb/rag-preprocess.png",
+      "what was measured": "Artwork fitted proportionally to 1920 × 834 px within 1920 × 1080. Element-name ink height 35 px (Splitting into chunks, y=571–605). Clear gap 115 px (Splitting into chunks right x≈943 to Generating Embeddings left x≈1058). Zone padding 82 px (Pre-processing frame left x≈518 to first operation x≈600). Companion to the runtime figure."
+    },
+    {
+      "title": "Amazon Bedrock, Retrieval-augmented generation at runtime",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-how-it-works.html",
+      "asset": "https://docs.aws.amazon.com/images/bedrock/latest/userguide/images/kb/rag-runtime.png",
+      "what was measured": "Artwork fitted proportionally to 1920 × 539 px within 1920 × 1080. Element-name ink height 22 px (Retrieve similar, y=439–460). Clear gap 158 px (User Query right x≈277 to Generating Embeddings left x≈435). Zone padding n/a (no framed zone). This companion figure isolates the question, retrieved documents and model augmentation."
+    },
+    {
+      "title": "Google Cloud Architecture Center, Agent Platform and AlloyDB detailed RAG architecture",
+      "url": "https://docs.cloud.google.com/architecture/rag-capable-gen-ai-app-using-vertex-ai",
+      "asset": "https://docs.cloud.google.com/static/architecture/images/rag-capable-gen-ai-app-using-vertex-ai-architecture-detail.png",
+      "what was measured": "Artwork fitted proportionally to 1869 × 1080 px within 1920 × 1080. Element-name ink height 16 px (Ingestion Pub/Sub, y=387–402). Clear gap 54 px (Pub/Sub right x≈403 to Cloud Run left x≈457). Zone padding 20 px (Ingestion frame left x≈178 to Cloud Storage left x≈198). The serving app gets evidence from the embeddings store used by ingestion. The extra quality-evaluation subsystem is outside the sample scope."
+    },
+    {
+      "title": "AWS Reference Architecture, Knowledge graphs and GraphRAG with AWS and Neo4j",
+      "url": "https://docs.aws.amazon.com/reference-architecture-diagrams/latest/digital-marketing/knowledge-graphs-and-graphrag-with-neo4j.html",
+      "asset": "https://docs.aws.amazon.com/images/reference-architecture-diagrams/latest/digital-marketing/images/knowledge-graphs-and-graphrag-with-neo4j.png",
+      "what was measured": "Artwork fitted proportionally to 1920 × 1080 px within 1920 × 1080. Element-name ink height 21 px (AWS Glue, y=969–989). Clear gap 119 px (Data sources frame right x≈327 to Parsing frame left x≈446). Zone padding 81 px (Data sources frame left x≈58 to AWS Glue icon left x≈139). Dense reference. 16 named icon footprints across five column frames and one outer AWS Cloud frame. The smallest sampled name line, S3 at y=565–583, is 19 px ink."
+    }
+  ],
+  "rules": [
+    {
+      "id": "rag-pipeline-indexing-path",
+      "rule": "Can the reader follow a named document corpus through its indexing job to a named search or retrieval store?",
+      "source": {
+        "id": "G4-AI-AZ-RAG",
+        "section": "RAG data pipeline flow (\"Documents or other media are either pushed or pulled into a data pipeline\"; \"Persist chunks: Stores the chunks in the search index\")"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "rag-pipeline-shared-store",
+      "rule": "Do the named indexing and query lanes meet at the same retrieval store, with indexing populating it and the query path reading it?",
+      "source": {
+        "id": "G4-AI-GCP-RAG",
+        "section": "Data ingestion subsystem, last step (\"stores the embeddings in an AlloyDB database\"; the serving subsystem \"uses the embeddings in the vector database\") and Serving subsystem, retrieval step (\"the AlloyDB vector store that's maintained by the data ingestion subsystem\"). Drawing the two lanes around one visible store is the A1 convention."
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "rag-pipeline-grounded-generation",
+      "rule": "Can the reader follow retrieved passages or records into the generation prompt and then to the answer?",
+      "source": {
+        "id": "G4-AI-AZ-RAG",
+        "section": "RAG application flow (\"packages the top results and the query as context within a prompt and sends the prompt to the language model\")"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "rag-pipeline-title",
+      "rule": "Does the title identify the question or answer use case covered by the two paths?",
+      "source": {
+        "id": "C4N",
+        "section": "Diagrams / Title describing diagram type and scope"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "rag-pipeline-notation-key",
+      "rule": "Does the key explain every line style, border and mark the diagram uses, and repeat nothing already labelled in place? An icon inside a card that names its service is labelled by that card.",
+      "source": {
+        "id": "C4C",
+        "section": "General / Key, Elements / Meaning of shapes, colours and borders, Relationships / Meaning of arrowheads and line styles"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "rag-pipeline-focus",
+      "rule": "Does the diagram keep the focus on the stages needed to index the corpus and answer the question?",
+      "source": {
+        "id": "FIELD-azure-well-architected-architecture-design-diagrams",
+        "section": "Diagramming practices / Layer, don’t overload"
+      },
+      "basis": "standard"
+    }
+  ],
+  "range": [
+    {
+      "case": "Smallest box, 1472 × 600 px (estimate)",
+      "expected": "Estimate, 16:9 only, for an indexing lane above a query lane with one shared store. Four 248 px card columns with three 128 px gutters inside 24 px lane insets, plus 48 px of margin, give 1472 px. At 24 px, \"Retrieved passages\" (220 px) wraps to \"Retrieved\" (108 px) and \"passages\" (106 px) inside a 128 px gutter. At 28 px semibold, \"Policy documents\" (243 px) is wider than the 216 px text area of a 248 px card and wraps, so the indexing lane is 40 + 24 + 130 + 24 = 218 px. The query lane holds one-line names (\"Query service\" 189 px, \"Answer model\" 194 px) at 184 px. A 56 px lane gap, a 24 px gap, a 64 px key strip and 48 px of margin give 594 px. The store card sits in column 3 between the lanes. Refuse a smaller box and give the minimum."
+    },
+    {
+      "case": "Two corpus sources",
+      "expected": "Show both named sources merging into the indexing job. Keep one shared retrieval store and one reading route to the answering model."
+    },
+    {
+      "case": "Most parts on a slide",
+      "expected": "Up to 9 parts in 2 lanes on 16:9, counting the shared store once (estimate). Four 248 px columns with 128 px gutters and 24 px insets take 1424 px. The indexing lane can take two rows of one-line names (40 + 24 + 96 + 56 + 96 + 24 = 336 px), the query lane one row (184 px). With a 56 px lane gap, a 24 px gap and a 64 px key that is 664 px of the 680 px body."
+    },
+    {
+      "case": "Long corpus, index or model names",
+      "expected": "Wrap on word or identifier boundaries in two lines. Expand a short unique name in the key when needed. Retain the corpus and index distinctions in the labels."
+    },
+    {
+      "case": "Missing corpus, store or evidence route",
+      "expected": "Ask for the corpus, the store both lanes use or what retrieved evidence enters generation, as applicable. Use agent-architecture for a tool-and-model chain without an indexed corpus."
+    },
+    {
+      "case": "Poster on a 1920 × 1080 page",
+      "expected": "Up to 15 parts in up to 3 zones: the two lanes and an optional shared retrieval zone around the one store (1736 × 816 px, estimate). Recomputed for 24 px text (G4-7). The AWS GraphRAG reference has 16 parts and 6 zones fitted to 1920 × 1080, and its smallest sampled name line, S3, inks 19 px (about 27 px nominal). Scaled to 24 px text on a 1760 × 880 poster body, it holds about 16 × (27 ÷ 24)² × (1760 × 880 ÷ 1920 × 1080) ≈ 15 parts. The grid at 24 px text holds 17: five 248 px columns with four 112 px gutters and 24 px insets (1736 px), and two lanes of two rows (2 × 336 + 56 + 24 + 64 = 816 px). The lower figure, 15, is the limit. Every label, step and key entry is at least 24 px."
+    },
+    {
+      "case": "Beyond the range",
+      "expected": "Refuse with “Split it into indexing and query views, and give both the same retrieval-store name.” Also split when the names, paths or key cannot fit at 24 px."
+    }
+  ],
+  "measures": [
+    {
+      "id": "rag-pipeline-element-name-size",
+      "what": "Visible ink height of one sampled element-name line",
+      "how": "Fit the artwork proportionally within 1920 × 1080 px. In the named label crop, count the occupied rows between the first and last pixel with any colour channel differing by more than 91/255 from the median local background. This is the ink height of the rendered line. The type size is measured in em pixels and can be larger.",
+      "min": 16,
+      "max": 35,
+      "unit": "px",
+      "basis": "Observed min–max of the pixel-rounded samples in 5 published figures. These bounds describe reference artwork at the fitted size."
+    },
+    {
+      "id": "rag-pipeline-peer-gap",
+      "what": "Clear distance between sampled peers",
+      "how": "Fit the artwork proportionally within 1920 × 1080 px. Subtract the facing outline or icon or text footprint coordinates along the axis between the named peer objects or stage frames. Coordinates are relative to the fitted artwork’s top left.",
+      "min": 54,
+      "max": 158,
+      "unit": "px",
+      "basis": "Observed min–max of the pixel-rounded samples in 5 published figures. These bounds describe reference artwork at the fitted size. Our boxes use 128 px gutters (112 px on the poster), 56 px lane and row gaps, all inside the range."
+    },
+    {
+      "id": "rag-pipeline-zone-padding",
+      "what": "Inset from a sampled zone boundary to a child",
+      "how": "At the fitted size, measure perpendicularly from the sampled zone edge to its named child’s facing outline or footprint. Unframed figures contribute no sample.",
+      "min": 20,
+      "max": 82,
+      "unit": "px",
+      "basis": "Observed min–max of the pixel-rounded samples in 4 published figures. These bounds describe reference artwork at the fitted size. Our lanes use 24 px insets, inside the range; Doom's default 16 px zone inset is not."
+    }
+  ],
+  "instead": ["legend-only-if-needed"]
+}
