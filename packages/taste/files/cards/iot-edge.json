@@ -1,0 +1,159 @@
+{
+  "name": "iot-edge",
+  "kind": "block",
+  "exhibits": ["architecture-diagram", "technical-figure"],
+  "layout": "graph",
+  "job": "Use iot-edge to show device groups feeding a named edge gateway with local buffering, followed by cloud ingestion. Put device protocols and the cloud uplink on their respective paths. Use streaming-pipeline for a device-to-cloud chain without a gateway, and hybrid-connectivity for on-premises to cloud circuits.",
+  "references": [
+    {
+      "title": "Microsoft Learn, Azure IoT edge-connected solution",
+      "url": "https://learn.microsoft.com/en-us/azure/iot/iot-introduction",
+      "asset": "https://learn.microsoft.com/en-us/azure/iot/media/iot-introduction/iot-edge-architecture.svg",
+      "what was measured": "Artwork fitted proportionally to 1851 × 1080 px within 1920 × 1080. Element-name ink height 20 px (Camera-01, y=245–264). Clear gap 61 px (Southbound connectivity right x≈846 to Message broker left x≈907). Zone padding 43 px (Edge runtime frame left x≈577 to Southbound connectivity left x≈620). Device, edge runtime and cloud stages are distinct. Local processing is explicit in the northbound tier."
+    },
+    {
+      "title": "Microsoft Learn, Azure IoT Operations high-level architecture",
+      "url": "https://learn.microsoft.com/en-us/azure/iot-operations/overview-iot-operations",
+      "asset": "https://learn.microsoft.com/en-us/azure/iot-operations/media/overview-iot-operations/azure-iot-operations-architecture.svg",
+      "what was measured": "Artwork fitted proportionally to 1920 × 1013 px within 1920 × 1080. Element-name ink height 15 px (MQTT, y=445–459). Clear gap 70 px (ONVIF camera group right x≈580 to ONVIF connector left x≈650). Zone padding 22 px (Edge cluster left x≈605 to Azure IoT Operations pane left x≈627). Dense reference. 31 functional footprints, counting eight factory groups or assets, twelve edge functions, nine cloud functions or destinations and two operators. Five named zones counting three tier bands and the two nested edge frames. MQTT is a sampled short name line at 15 px ink."
+    },
+    {
+      "title": "AWS Prescriptive Guidance, IoT sensor ingestion via a Greengrass gateway",
+      "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/patterns/cost-effectively-ingest-iot-data-directly-into-amazon-s3-using-aws-iot-greengrass.html",
+      "asset": "https://docs.aws.amazon.com/images/prescriptive-guidance/latest/patterns/images/pattern-img/b9032ae2-fffb-4750-b161-09810e19d878/images/8c28e639-5dcf-4950-b4a6-8015ec1a2894.png",
+      "what was measured": "Artwork fitted proportionally to 1920 × 788 px within 1920 × 1080. Element-name ink height 36 px (StreamManager, y=574–609). Clear gap 291 px (StreamManager label right x≈1355 to S3 icon left x≈1646). Zone padding 135 px (Greengrass frame right x≈1490 to StreamManager label right x≈1355). The workflow text specifies temporary local storage before the cloud upload."
+    },
+    {
+      "title": "AWS Reference Architecture, Industrial PdM with Modbus communication",
+      "url": "https://docs.aws.amazon.com/reference-architecture-diagrams/latest/industrial-pdm-ml-modbus/industrial-pdm-ml-modbus.html",
+      "asset": "https://docs.aws.amazon.com/images/reference-architecture-diagrams/latest/industrial-pdm-ml-modbus/images/aws-industrial-PdM-ML-modbus-RA.png",
+      "what was measured": "Artwork fitted proportionally to 1920 × 1027 px within 1920 × 1080. Element-name ink height 33 px (AWS IoT Core, y=484–516). Clear gap 266 px (Modbus connector icon right x≈473 to AWS IoT Core icon left x≈739). Zone padding 98 px (Industrial Gateway frame left x≈271 to IoT SiteWise connector icon left x≈369). Dense historical reference. 12 parts counting the two machine icons separately, two named edge connectors and eight cloud footprints. Three frames: Factory, Industrial Gateway and AWS Cloud. The smallest sampled protocol text is Modbus at y=387–408, 22 px ink."
+    }
+  ],
+  "rules": [
+    {
+      "id": "iot-edge-device-fan-in",
+      "rule": "Do at least two identifiable device sources feed a common edge gateway or its local collector?",
+      "source": {
+        "id": "G4-AI-AWS-IOT-BUFFER",
+        "section": "Architecture / Target architecture (\"Multiple sensors (for example, temperature and valve) updates are published to a local MQTT broker\")"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "iot-edge-edge-cloud-zones",
+      "rule": "Are devices, gateway and cloud destination recognisable in stage order, with edge work and cloud work on their own sides of a named boundary?",
+      "source": {
+        "id": "G4-AI-AZ-IOT",
+        "section": "Edge-connected pattern (\"devices connect to a local edge environment that processes their messages before optionally forwarding them to the cloud\") and its figure. Stage columns and the explicit edge/cloud boundary are the A1 convention."
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "iot-edge-buffer-location",
+      "rule": "Can the reader locate the local buffer at the named edge gateway before the cloud uplink, and see what telemetry it retains?",
+      "source": {
+        "id": "G4-AI-AWS-IOT-LENS",
+        "section": "IOTREL12-BP01 Provide adequate device storage for offline operations (\"Store important messages durably offline and, once reconnected, send those messages to the cloud\"), prescriptive guidance 01. See AWS Prescriptive Guidance / Target architecture (\"The Parquet file compressor stores the updates locally\") for placement."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "iot-edge-link-protocol-roles",
+      "rule": "Can the reader tell which protocol the devices use to reach the gateway and which uplink carries telemetry from the gateway to cloud ingestion?",
+      "source": {
+        "id": "G4-AI-AZ-IOT",
+        "section": "Connectivity in the edge-connected pattern (\"the southbound connectors represent the protocols and standards that devices use to connect to the edge environment\") and Device comparisons / Device connectivity protocols. Naming both legs is the A1 convention."
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "iot-edge-focus",
+      "rule": "Does the main path follow the fleet telemetry named in the title, with management and control traffic recognisable as supporting routes when shown?",
+      "source": {
+        "id": "FIELD-azure-well-architected-architecture-design-diagrams",
+        "section": "Diagramming practices / Layer, don’t overload"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "iot-edge-notation-key",
+      "rule": "Does the key explain every line style, border and mark the diagram uses, and repeat nothing already labelled in place? An icon inside a card that names its service is labelled by that card.",
+      "source": {
+        "id": "C4C",
+        "section": "General / Key, Elements / Meaning of shapes, colours and borders, Relationships / Meaning of arrowheads and line styles"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "iot-edge-step-order",
+      "rule": "If numbered steps are shown, do the numbers follow the telemetry from devices through local handling to cloud ingestion?",
+      "when": "numbered steps",
+      "source": {
+        "id": "FIELD-aws-architecture-icons",
+        "section": "AWS Architecture Icons Deck For Light BG, 2026.07.31, slide 18 / Numbered Callouts"
+      },
+      "basis": "standard"
+    }
+  ],
+  "range": [
+    {
+      "case": "Smallest box, 1352 × 520 px (estimate)",
+      "expected": "Estimate for two device groups, one gateway with its buffer and one cloud destination, in device, edge and cloud zones. Each zone is a 248 px column in 24 px insets (296 px), and two 208 px gutters hold the protocol labels (\"MQTT over TLS\" is 169 px, \"Modbus TCP\" 141 px at 24 px): 3 × 296 + 2 × 208 + 48 px of margin = 1352 px. At 28 px semibold, \"Plant gateway\" is 196 px and fits, but \"Vibration sensors\" (240 px) wraps. The device zone is 40 + 24 + 96 + 64 + 130 + 24 = 378 px. A 24 px gap, a 64 px key and 48 px of margin give 514 px. The buffer is a line on the gateway card (\"buffers 24 h\") or a card below it. Refuse a smaller box and give the minimum."
+    },
+    {
+      "case": "Two device groups",
+      "expected": "Show both groups feeding the named gateway and display their device protocols. Carry locally buffered telemetry across the boundary to one named cloud destination."
+    },
+    {
+      "case": "Most parts on a slide",
+      "expected": "Up to 10 parts in 3 zones on 16:9 (estimate): device tier, edge and a two-column cloud zone, 296 + 296 + 608 + 2 × 208 = 1616 px. A zone holds three rows of one-line cards with 64 px gaps (40 + 24 + 3 × 96 + 2 × 64 + 24 = 504 px), plus a 24 px gap and a 64 px key: 592 px."
+    },
+    {
+      "case": "Long device, gateway or protocol names",
+      "expected": "Wrap on word boundaries or use a unique short form explained in the key. Keep the device protocol distinct from the cloud uplink, even when they use the same technology."
+    },
+    {
+      "case": "Missing gateway, local buffer or protocol",
+      "expected": "Ask for the gateway and what it buffers, or which protocol or uplink the incomplete leg uses. Use streaming-pipeline for a device-to-cloud chain without a gateway and hybrid-connectivity for on-premises to cloud circuits."
+    },
+    {
+      "case": "Poster on a 1920 × 1080 page",
+      "expected": "Up to 16 parts in 3–4 zones: one or two device-group zones stacked in the first column, one edge zone and one cloud zone. Keep one gateway in focus (1616 × 848 px, estimate). Recomputed for 24 px text (G4-7). Azure IoT Operations has 31 parts in 5 zones fitted to 1920 × 1013, and its MQTT label inks 15 px (about 21 px nominal). Scaled to 24 px text on a 1760 × 880 poster body, it holds about 31 × (21 ÷ 24)² × (1760 × 880 ÷ 1920 × 1013) ≈ 19 parts and 3 zones. The AWS Modbus reference (12 parts, smallest protocol text about 31 px nominal) scales to about 16. The grid holds 16: four 248 px columns (the cloud zone two wide) in the 1616 px layout, with four rows (40 + 24 + 4 × 96 + 3 × 64 + 24 = 664 px, plus 88 px for the gap and key, and 96 px for a second device-zone heading and its gap). The lower figure, 16, is the limit. At 24 px, \"Telemetry batch\" is 182 px in a 208 px gutter. Every device, zone, protocol and key label is at least 24 px."
+    },
+    {
+      "case": "Beyond the range",
+      "expected": "Refuse with “Split it by site, gateway or device group, and repeat the cloud ingestion endpoint in each view.” Also split when labels or routes cannot fit at 24 px."
+    }
+  ],
+  "measures": [
+    {
+      "id": "iot-edge-element-name-size",
+      "what": "Visible ink height of one sampled element-name line",
+      "how": "Fit the artwork proportionally within 1920 × 1080 px. In the named label crop, count the occupied rows between the first and last pixel with any colour channel differing by more than 91/255 from the median local background. This is the ink height of the rendered line. The type size is measured in em pixels and can be larger.",
+      "min": 15,
+      "max": 36,
+      "unit": "px",
+      "basis": "Observed min–max of the pixel-rounded samples in 4 published figures. These bounds describe reference artwork at the fitted size."
+    },
+    {
+      "id": "iot-edge-peer-gap",
+      "what": "Clear distance between sampled peers",
+      "how": "Fit the artwork proportionally within 1920 × 1080 px. Subtract the facing outline or icon or text footprint coordinates along the axis between the named peer objects or stage frames. Coordinates are relative to the fitted artwork’s top left.",
+      "min": 61,
+      "max": 291,
+      "unit": "px",
+      "basis": "Observed min–max of the pixel-rounded samples in 4 published figures. These bounds describe reference artwork at the fitted size. Our boxes use 208 px gutters and 64 px stack gaps, inside the range."
+    },
+    {
+      "id": "iot-edge-zone-padding",
+      "what": "Inset from a sampled zone boundary to a child",
+      "how": "At the fitted size, measure perpendicularly from the sampled zone edge to its named child’s facing outline or footprint. Unframed figures contribute no sample.",
+      "min": 22,
+      "max": 135,
+      "unit": "px",
+      "basis": "Observed min–max of the pixel-rounded samples in 4 published figures. These bounds describe reference artwork at the fitted size. Our zones use 24 px insets, inside the range; Doom's default 16 px zone inset is not."
+    }
+  ],
+  "instead": ["legend-only-if-needed"]
+}

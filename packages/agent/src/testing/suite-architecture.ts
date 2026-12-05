@@ -8,6 +8,8 @@ import { bpmnProcess } from "./bpmn-scenario.js"
 import { classDiagram } from "./class-diagram-scenario.js"
 import { dataPipelineScenario } from "./data-pipeline-example.js"
 import { gitGraph } from "./git-graph-scenario.js"
+import { iotEdgeScenario } from "./iot-edge-example.js"
+import { mlopsLifecycleScenario } from "./mlops-lifecycle-example.js"
 import { multiAgentSystemScenario } from "./multi-agent-system-example.js"
 import { numberedRouteScenarios } from "./numbered-route-scenarios.js"
 import { queueWorkersScenario } from "./queue-workers-example.js"
@@ -458,6 +460,8 @@ export const architectureScenarios: readonly Scenario[] = [
   ragPipelineScenario,
   streamingPipelineScenario,
   queueWorkersScenario,
+  mlopsLifecycleScenario,
+  iotEdgeScenario,
 ]
 
 export const architectureRows: readonly SuiteRow[] = [

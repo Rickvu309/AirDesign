@@ -38,6 +38,7 @@ import { howItWorks } from "../how-it-works.js"
 import { hubAndSpoke } from "../hub-and-spoke.js"
 import { hubAndSpokeNetwork } from "../hub-and-spoke-network.js"
 import { hybridConnectivity } from "../hybrid-connectivity.js"
+import { iotEdge } from "../iot-edge.js"
 import { issueTree } from "../issue-tree.js"
 import { journeyMap } from "../journey-map.js"
 import { keyboardShortcuts } from "../keyboard-shortcuts.js"
@@ -46,6 +47,7 @@ import { layers } from "../layers.js"
 import { logicModel } from "../logic-model.js"
 import { maturityLadder } from "../maturity-ladder.js"
 import { microservicesMap } from "../microservices-map.js"
+import { mlopsLifecycle } from "../mlops-lifecycle.js"
 import { multiAgentSystem } from "../multi-agent-system.js"
 import { multiRegionFailover } from "../multi-region-failover.js"
 import { orgChart } from "../org-chart.js"
@@ -115,6 +117,7 @@ export const explain = [
   hubAndSpoke,
   hubAndSpokeNetwork,
   hybridConnectivity,
+  iotEdge,
   issueTree,
   journeyMap,
   keyboardShortcuts,
@@ -123,6 +126,7 @@ export const explain = [
   logicModel,
   maturityLadder,
   microservicesMap,
+  mlopsLifecycle,
   multiAgentSystem,
   multiRegionFailover,
   orgChart,

@@ -1,0 +1,464 @@
+{
+  "block": "iot-edge",
+  "definition": "sha256:217936cb4b839d27376493bc6b252aa2e754a5c31021022f0283b4442fd7cadf",
+  "checklist": "sha256:be536982cea0689df677df8f92eafdcba8a3e3a53ca51e69ef2c129ab0a4e62e",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-06",
+  "images": {
+    "clinical": "sha256:2e7771e1c97c834d96127ce08660afe804f4053ccc080903841e9174514cdbd1",
+    "consulting": "sha256:534af5d7ca3698943bcfbf711a26a9f82e10a1790367d900be5dd354e3377357",
+    "editorial": "sha256:45c9baed767bd417b039cf927ba6ceb645105de1eaab9905ed38b817f4847c5c",
+    "midnight": "sha256:904bcc4c0d3358deb95ffd2ed00f27985033565cc44fe5051f722888d6c05db9",
+    "neutral": "sha256:99ec07eb0fdd5be3bd9f65be7a284e85a1bead9fad4d200ec883a9b00a26c10c",
+    "technical": "sha256:0286e922f9cd7f606a3f93daf95ab16b8db9e50fb2f9fcb27b3d190d87d0203c"
+  },
+  "answers": {
+    "clinical": {
+      "iot-edge-device-fan-in": {
+        "answer": "yes",
+        "evidence": "Vibration sensors (12 pumps) and Temperature sensors (8 motors) both draw arrows into the pale-blue Line 3 gateway box."
+      },
+      "iot-edge-edge-cloud-zones": {
+        "answer": "yes",
+        "evidence": "Three dashed stage boxes read left to right: Devices, Plant edge holding the gateway, AWS Cloud holding AWS IoT Core with its green icon."
+      },
+      "iot-edge-buffer-location": {
+        "answer": "yes",
+        "evidence": "The gateway card inside Plant edge says 'Buffers 24 hours of readings', placed before the MQTT arrow to the cloud box."
+      },
+      "iot-edge-link-protocol-roles": {
+        "answer": "yes",
+        "evidence": "Both device links are labelled [Modbus]; the gateway-to-cloud link reads 'Reading batches [MQTT]', and a subtitle names Uplink: MQTT."
+      },
+      "iot-edge-focus": {
+        "answer": "yes",
+        "evidence": "Title names the 24-hour gateway buffer ahead of AWS IoT Core and the only path shown is the readings flow; no control routes appear."
+      },
+      "iot-edge-notation-key": {
+        "answer": "yes",
+        "evidence": "Key row under the stages lists the heavy-outline blue swatch, grey Part swatch, dashed Stage swatch and the arrow, matching every mark; the green icon is named by its card."
+      },
+      "iot-edge-step-order": {
+        "answer": "n/a",
+        "evidence": "No numbered steps: links carry text labels such as 'Vibration readings [Modbus]' instead of number badges."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Each box has a bold name: Vibration sensors, Temperature sensors, Line 3 gateway, AWS IoT Core."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black slate text on pale grey and light blue fills, and grey-blue stage titles on white, all read clearly above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Link labels sit mid-line on their arrows, so 'Reading batches [MQTT]' clearly names the gateway-to-cloud flow."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Link text says 'readings' and 'batches', the same words the gateway card uses ('Buffers 24 hours of readings')."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the slide is a three-stage box-and-arrow flow with sensor, gateway and cloud cards."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "MQTT is expanded in the subtitle as 'a lightweight publish-and-subscribe protocol'; Modbus, Greengrass and AWS IoT Core are product names."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark slate link labels on white and bold names on the blue gateway fill are comfortably legible."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack: the key is one row of four swatches (gateway, Part, Stage, arrow) and there are no stacked segments."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The key row sits directly on the white page below the stage boxes with no frame around it."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Swatches differ by shape and outline (heavy blue outline, plain fill, dashed border, arrow) and match the same marks drawn in the diagram."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Key words in dark slate on white, large and clear."
+      }
+    },
+    "consulting": {
+      "iot-edge-device-fan-in": {
+        "answer": "yes",
+        "evidence": "Two grey device cards, Vibration sensors and Temperature sensors, route elbowed and straight grey arrows into the periwinkle Line 3 gateway."
+      },
+      "iot-edge-edge-cloud-zones": {
+        "answer": "yes",
+        "evidence": "Dashed boxes titled Devices, Plant edge and AWS Cloud run left to right, with the gateway alone in the middle one and AWS IoT Core in the right one."
+      },
+      "iot-edge-buffer-location": {
+        "answer": "yes",
+        "evidence": "The blue-outlined gateway card states 'Buffers 24 hours of readings' in the Plant edge zone, ahead of the uplink arrow."
+      },
+      "iot-edge-link-protocol-roles": {
+        "answer": "yes",
+        "evidence": "Modbus is bracketed on both sensor links and 'Reading batches [MQTT]' labels the uplink, repeated in the 'Uplink: MQTT' subtitle."
+      },
+      "iot-edge-focus": {
+        "answer": "yes",
+        "evidence": "Serif title promises the 24-hour buffer before AWS IoT Core, and the three arrows shown are all reading flow with nothing competing."
+      },
+      "iot-edge-notation-key": {
+        "answer": "yes",
+        "evidence": "The key row shows the periwinkle heavy-outline gateway, grey Part tile, dashed Stage and arrow; these are the only four marks used, and no repeats of in-place labels."
+      },
+      "iot-edge-step-order": {
+        "answer": "n/a",
+        "evidence": "No numbered steps: the three links are named with words like 'Temperature readings [Modbus]'."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Cards carry bold names Vibration sensors, Temperature sensors, Line 3 gateway and AWS IoT Core."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Navy bold names on light grey and periwinkle fills pass easily; grey stage captions on white sit around 5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "'Vibration readings [Modbus]' sits on the top arrow and 'Temperature readings [Modbus]' on the lower elbow, so each names its own link."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Labels reuse 'readings' and 'batches' as in the gateway card text and the subtitle."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bar chart: three dashed stage boxes with grey cards and arrows."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "MQTT is glossed in the subtitle line; no invented short forms appear in the card or link text."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Link labels in dark grey-black on white remain crisp; the grey arrows are non-text."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stacked bar: the key is four separate flat items, a periwinkle bordered tile, a grey tile, a dashed square and an arrow."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Key items float on the white background under the left stage box, no surrounding border."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Each entry has a distinct form: thick-bordered periwinkle tile, plain grey tile, dashed outline, arrow, mirroring the diagram marks."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on white for 'Edge gateway, heavy outline', 'Part', 'Stage' and 'Link: what moves [how]'."
+      }
+    },
+    "editorial": {
+      "iot-edge-device-fan-in": {
+        "answer": "yes",
+        "evidence": "Beige Vibration sensors and Temperature sensors cards feed brown arrows into the terracotta Line 3 gateway."
+      },
+      "iot-edge-edge-cloud-zones": {
+        "answer": "yes",
+        "evidence": "On the cream page, dashed zones named Devices, Plant edge and AWS Cloud sit in order; gateway is in the middle zone, ingestion in the right."
+      },
+      "iot-edge-buffer-location": {
+        "answer": "yes",
+        "evidence": "The terracotta gateway card includes 'Buffers 24 hours of readings' within Plant edge, left of the MQTT link."
+      },
+      "iot-edge-link-protocol-roles": {
+        "answer": "yes",
+        "evidence": "[Modbus] on the two device links against 'Reading batches [MQTT]' on the uplink, with 'Uplink: MQTT' in the subtitle."
+      },
+      "iot-edge-focus": {
+        "answer": "yes",
+        "evidence": "Serif headline on the buffered readings and one telemetry route only; no management traffic distracts."
+      },
+      "iot-edge-notation-key": {
+        "answer": "yes",
+        "evidence": "Key lists the terracotta heavy-outline swatch, beige Part, dashed Stage and the link arrow, covering every mark; no icons appear that need explaining."
+      },
+      "iot-edge-step-order": {
+        "answer": "n/a",
+        "evidence": "No numbered steps; links are labelled in words, for example 'Reading batches [MQTT]'."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Every card shows a bold title: Vibration sensors, Temperature sensors, Line 3 gateway, AWS IoT Core."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark brown-black text on beige and terracotta tints is strong; brown-grey zone titles on cream are adequate."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The 'Vibration readings' label breaks the top brown arrow and 'Temperature readings' sits below the elbow, each tied to its own line."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Words 'readings' and 'batches' in link labels repeat the gateway card wording."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the cream slide shows three dashed zones with beige cards and brown arrows."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The subtitle spells out MQTT as a publish-and-subscribe protocol before the label uses it."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Charcoal labels on the cream background read clearly."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stacked bar or stack: the key is four separate swatches in a line."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Key sits straight on the cream page beneath the zones with no border or panel."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Entries differ in form, not only hue: heavy-bordered tile, flat tile, dashed square, arrow glyph."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Dark brown-black key text on cream, large size."
+      }
+    },
+    "midnight": {
+      "iot-edge-device-fan-in": {
+        "answer": "yes",
+        "evidence": "Two dark-navy sensor cards, Vibration sensors and Temperature sensors, send light-grey arrows into the blue Line 3 gateway."
+      },
+      "iot-edge-edge-cloud-zones": {
+        "answer": "yes",
+        "evidence": "Dashed outlines for Devices, Plant edge and AWS Cloud appear left to right on the dark background, gateway in the middle and the green-icon AWS IoT Core on the right."
+      },
+      "iot-edge-buffer-location": {
+        "answer": "yes",
+        "evidence": "Gateway card in the Plant edge zone reads 'Buffers 24 hours of readings' before the outgoing MQTT arrow."
+      },
+      "iot-edge-link-protocol-roles": {
+        "answer": "yes",
+        "evidence": "White [Modbus] tags on both sensor links, [MQTT] on 'Reading batches', plus the 'Uplink: MQTT' subtitle."
+      },
+      "iot-edge-focus": {
+        "answer": "yes",
+        "evidence": "The title and all drawn routes concern the readings buffered at the gateway before cloud ingestion."
+      },
+      "iot-edge-notation-key": {
+        "answer": "yes",
+        "evidence": "Key shows the cornflower heavy-outline swatch, dark Part tile, dashed Stage and arrow; the green cloud icon is labelled by its card, so nothing is unexplained or repeated."
+      },
+      "iot-edge-step-order": {
+        "answer": "n/a",
+        "evidence": "No numbered steps: links use text such as 'Temperature readings [Modbus]'."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Bold white names on every card: Vibration sensors, Temperature sensors, Line 3 gateway, AWS IoT Core."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "White and pale text on dark navy and steel-blue fills is high contrast; the grey-blue zone titles on near-black still exceed 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Light link labels interrupt each arrow, so 'Reading batches [MQTT]' belongs to the gateway-to-cloud line."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Link wording 'readings' and 'batches' matches the gateway card's 'readings' language."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars; the midnight slide has stage boxes and arrows only."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "MQTT is defined in the bold subtitle line; no other short forms are coined."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Off-white labels on the navy background are very readable."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack: four unconnected swatches in a row on the dark page."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Key text and swatches sit directly on the navy background with no enclosing box."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Swatches vary by border weight, fill, dashes and arrow shape, mirroring the diagram elements."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Off-white key words on near-black navy."
+      }
+    },
+    "neutral": {
+      "iot-edge-device-fan-in": {
+        "answer": "yes",
+        "evidence": "Light grey Vibration sensors and Temperature sensors cards both connect via grey arrows to the lavender-blue Line 3 gateway."
+      },
+      "iot-edge-edge-cloud-zones": {
+        "answer": "yes",
+        "evidence": "White page with dashed Devices, Plant edge and AWS Cloud zones in stage order; the gateway sits in the second and the green-icon ingestion card in the third."
+      },
+      "iot-edge-buffer-location": {
+        "answer": "yes",
+        "evidence": "The bright-blue-outlined gateway card says 'Buffers 24 hours of readings', inside Plant edge ahead of the uplink."
+      },
+      "iot-edge-link-protocol-roles": {
+        "answer": "yes",
+        "evidence": "[Modbus] on each device link, 'Reading batches [MQTT]' on the uplink, and the 'Uplink: MQTT' subtitle beneath the title."
+      },
+      "iot-edge-focus": {
+        "answer": "yes",
+        "evidence": "Title and arrows trace readings through the buffering gateway to AWS IoT Core; no other traffic type is drawn."
+      },
+      "iot-edge-notation-key": {
+        "answer": "yes",
+        "evidence": "Key row has the lavender heavy-outline gateway tile, pale Part tile, dashed Stage and arrow; the AWS icon is already named by its card."
+      },
+      "iot-edge-step-order": {
+        "answer": "n/a",
+        "evidence": "No numbered steps; arrows have wording like 'Vibration readings [Modbus]' only."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Cards read Vibration sensors, Temperature sensors, Line 3 gateway and AWS IoT Core in bold."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black bold text on pale grey and lavender fills; grey zone headings on white remain above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each label breaks its own arrow; the lower elbow carries 'Temperature readings [Modbus]', clearly for the temperature link."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The link labels use 'readings' and 'batches', the same terms the cards and subtitle use."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars in this neutral slide, only dashed zones with cards."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "MQTT appears with its plain-language definition in the subtitle, so the label's abbreviation is established."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Black-grey label text on the white page is crisp."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack: the key is a single horizontal row of independent swatches."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Key row has no frame; it sits plainly on the white page under the zones."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Shapes and borders differ (thick blue frame, flat tile, dashed square, arrow), so matching does not rely on colour."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Dark key text on white background."
+      }
+    },
+    "technical": {
+      "iot-edge-device-fan-in": {
+        "answer": "yes",
+        "evidence": "Vibration sensors and Temperature sensors cards send navy arrows into the steel-blue Line 3 gateway box."
+      },
+      "iot-edge-edge-cloud-zones": {
+        "answer": "yes",
+        "evidence": "On the pale blue-white page, dashed zones Devices, Plant edge, AWS Cloud follow stage order; gateway and the green-icon AWS IoT Core are each alone in their zone."
+      },
+      "iot-edge-buffer-location": {
+        "answer": "yes",
+        "evidence": "The navy-outlined gateway card states 'Buffers 24 hours of readings' within Plant edge, left of the MQTT arrow."
+      },
+      "iot-edge-link-protocol-roles": {
+        "answer": "yes",
+        "evidence": "Device links carry [Modbus] and the uplink 'Reading batches [MQTT]', with 'Uplink: MQTT' under the title."
+      },
+      "iot-edge-focus": {
+        "answer": "yes",
+        "evidence": "The route shown is only the telemetry the title names, buffered at the gateway before cloud ingestion."
+      },
+      "iot-edge-notation-key": {
+        "answer": "yes",
+        "evidence": "Key gives the navy heavy-outline gateway swatch, Part tile, dashed Stage and arrow, all marks present; the icon is covered by its card."
+      },
+      "iot-edge-step-order": {
+        "answer": "n/a",
+        "evidence": "No numbered steps; the links are described with words such as 'Reading batches [MQTT]'."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "All four cards have bold names: Vibration sensors, Temperature sensors, Line 3 gateway, AWS IoT Core."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy text on pale blue-grey and mid-blue fills; blue-grey zone titles on the near-white page are above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Labels sit inline on their navy arrows, e.g. 'Vibration readings [Modbus]' on the straight top link."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Readings' and 'batches' in the labels agree with the gateway card and the subtitle."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars: the slide shows dashed zones, cards and arrows only."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The subtitle explains MQTT as a lightweight publish-and-subscribe protocol, so the label's term is established."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy label text over the pale background reads easily."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack: four separate swatches sit in a single key row."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Key row is free of any box, resting directly on the page under the zones."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Entries are told apart by border weight, dashes and arrow glyph as well as fill."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy key text on the near-white page."
+      }
+    }
+  }
+}

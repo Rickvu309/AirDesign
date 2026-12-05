@@ -195,6 +195,8 @@ export const jobEvidence: Readonly<Record<SlideJob, readonly EvidenceGroup[]>> =
       evidence: "An AI system's agents, models, tools and retrieval",
       blocks: ["agent-architecture", "multi-agent-system", "rag-pipeline"],
     },
+    { evidence: "A model's versions from training data to serving and retraining", blocks: ["mlops-lifecycle"] },
+    { evidence: "Device fleets feeding an edge gateway before the cloud", blocks: ["iot-edge"] },
     {
       evidence: "Stream partitions or a work queue and the workers that read them",
       blocks: ["streaming-pipeline", "queue-workers"],

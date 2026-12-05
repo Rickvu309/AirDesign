@@ -1,0 +1,440 @@
+{
+  "block": "mlops-lifecycle",
+  "definition": "sha256:ec8c184390c53e4f2ea6162d0fec226b97e1bcc698b8d11a4a62fbdea73464b8",
+  "checklist": "sha256:157dc1c98735c592543a9f7a8f5d1ba3bab97f984cc7164513fc3b55fd4328a0",
+  "judge": {
+    "vendor": "xai",
+    "model": "grok-4.7"
+  },
+  "date": "2026-12-05",
+  "images": {
+    "clinical": "sha256:d490f42f3de182b25a4576a671584a61fec7e5546094f107b7552c9eaa1ef5a6",
+    "consulting": "sha256:379631fffcb4781e1c2f12e9bd33fda2a11484ac4e884ff4ea826cbadec94cc8",
+    "editorial": "sha256:9cae14305764f7f638e7f3ebb03e61d40eb7ad70752bb9f2c0363f8b8dd8c1af",
+    "midnight": "sha256:003dc52ef804633a376705189e956e3b9596481b6129ae08a2834ec0db9fcc59",
+    "neutral": "sha256:002d247af1a685af6f0efd08240da9851674b94217b49ae067a2ece6e15cc7b4",
+    "technical": "sha256:29a7ddc024f2e1b7458e53691509a606857a62ec61d31932a7fa2b9ea503b38b"
+  },
+  "answers": {
+    "clinical": {
+      "mlops-lifecycle-model-path": {
+        "answer": "yes",
+        "evidence": "Training job, line Builds model v8, sends Model v8 files [upload] right into Model registry, then Model v8 [deployment] drops to Churn endpoint, whose last line is Serves model v8."
+      },
+      "mlops-lifecycle-version-lineage": {
+        "answer": "yes",
+        "evidence": "The mount arrow into training reads Churn data v12 [mount], the training card says Builds model v8, that same v8 is on the upload into Model registry and on the deployment arrow, and Churn endpoint says Serves model v8."
+      },
+      "mlops-lifecycle-registry-location": {
+        "answer": "yes",
+        "evidence": "The subtitle names the churn-prod Azure Machine Learning workspace, and the Model registry card ends with In churn-prod before the deployment arrow leaves for the endpoint."
+      },
+      "mlops-lifecycle-retrain-signal": {
+        "answer": "yes",
+        "evidence": "Drift monitor, line Compares to v12, points upward with the caption Drift > 0.2 alert [Event Grid] into Training job, the same 0.2 threshold as the title Served model v8 retrains when drift passes 0.2."
+      },
+      "mlops-lifecycle-focus": {
+        "answer": "yes",
+        "evidence": "The cards are Churn data v12, Training job, Drift monitor, Model registry and Churn endpoint, inside Data, Train and watch, and Release. Brackets on the arrows name mount, upload, Event Grid, deployment and logs."
+      },
+      "mlops-lifecycle-notation-key": {
+        "answer": "yes",
+        "evidence": "The footer key is a filled square Part, a dashed square Stage, and an arrow Link: what moves [how]. Those match the card fills, the dashed Data / Train and watch / Release frames, and the solid shafts. The table glyph, three-prong mark and gauge sit inside the cards that already name Churn data v12, Training job, Model registry, Churn endpoint and Drift monitor."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Cards read Churn data v12, Training job, Drift monitor, Model registry and Churn endpoint. Frames read Data, Train and watch and Release. Side labels read Development and Production."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Card title ink (33, 43, 50) on the card fill (240, 244, 245) is about 12.6:1. The stage word Data in slate (76, 98, 114) on the white page is about 6.2:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Churn data v12 [mount] sits on the shaft leaving the dataset card, Model v8 files [upload] sits on the shaft entering Model registry, and Live inputs [logs] sits on the shaft from Churn endpoint into Drift monitor. Each [Dataset] style role is printed inside its card."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The title's Served model v8, retrains and drift passes 0.2 return as Serves model v8, Training job and Drift > 0.2 alert. The subtitle's churn-prod returns as In churn-prod on the registry card."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars. A blue table glyph sits over the words Churn data v12 on the development dataset card."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Bracket roles are the full words Dataset, Training, Monitor, Registry and Endpoint. The trigger is written Event Grid. Versions stay v12 and v8, matching the title's model v8, and the subtitle spells Azure Machine Learning."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The mount caption Churn data v12 [mount] is ink (33, 43, 50) at about 14:1 on the white gutter. The smaller stage label Train and watch is slate (76, 98, 114) at about 6.2:1 on white."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack with a separate key. Under the Data frame the footer shows a filled square, a dashed square and an arrow for Part, Stage and Link."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Part, Stage and Link sit in an open row at the lower left, with page white around the swatches and the dashed stage frames ending above that row."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Part is a solid filled square the same pale fill as the Churn data card, Stage is a dashed empty square like the Data frame, and Link is an arrow with a head like the mount shaft."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Footer lettering includes ink (33, 43, 50) at about 14.1:1 on white and slate (76, 97, 114) at about 6.3:1, both above 4.5:1."
+      }
+    },
+    "consulting": {
+      "mlops-lifecycle-model-path": {
+        "answer": "yes",
+        "evidence": "A plain gray Training job card reading Builds model v8 connects by Model v8 files [upload] to Model registry, then the vertical Model v8 [deployment] shaft reaches Churn endpoint, last line Serves model v8."
+      },
+      "mlops-lifecycle-version-lineage": {
+        "answer": "yes",
+        "evidence": "Churn data v12 Frozen snapshot is mounted on the arrow Churn data v12 [mount] into training, which Builds model v8. Model v8 files enter the registry and Model v8 [deployment] leaves it. The endpoint line is Serves model v8."
+      },
+      "mlops-lifecycle-registry-location": {
+        "answer": "yes",
+        "evidence": "Under the serif headline, the subtitle names the churn-prod Azure Machine Learning workspace. Model registry's third line is In churn-prod, directly above the deployment shaft."
+      },
+      "mlops-lifecycle-retrain-signal": {
+        "answer": "yes",
+        "evidence": "The upward shaft from Drift monitor, which Compares to v12, is captioned Drift > 0.2 alert [Event Grid] and ends at Training job. The serif headline states drift passes 0.2."
+      },
+      "mlops-lifecycle-focus": {
+        "answer": "yes",
+        "evidence": "Only five filled cards appear: dataset, training job, drift monitor, model registry and churn endpoint, in frames Data, Train and watch and Release. Arrow brackets are mount, upload, Event Grid, deployment and logs."
+      },
+      "mlops-lifecycle-notation-key": {
+        "answer": "yes",
+        "evidence": "Footer swatches are a light gray filled square labelled Part, a dashed square labelled Stage, and a plain arrow labelled Link: what moves [how]. Card faces carry the printed name plus a bracket role, the frames are dashed, and every connector is that arrow."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Printed card names are Churn data v12, Training job, Drift monitor, Model registry and Churn endpoint. Frame titles are Data, Train and watch and Release. The left margin says Development beside the upper row and Production beside the lower row."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Title and card ink (5, 28, 44) on white (248, 248, 248) is about 16.4:1, and on the gray card (240, 240, 240) about 15.2:1. Gray secondary type (101, 101, 101) on white is about 5.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Model v8 [deployment] is placed on the vertical shaft between Model registry and Churn endpoint. Drift > 0.2 alert [Event Grid] is placed on the upward shaft between Drift monitor and Training job. [Registry] is inside the registry card under its name."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Served model v8, retrains and drift passes 0.2 from the serif headline reappear as Serves model v8, Training job and Drift > 0.2 alert. Subtitle churn-prod reappears as In churn-prod."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars. The plain rectangle titled Training job lists Builds model v8 between the mount arrow and the upward drift alert."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Roles in brackets are Dataset, Training, Registry, Monitor and Endpoint written in full. Event Grid is two words. The subtitle spells Azure Machine Learning, and the version tokens are v12 and v8."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Arrow text such as Model v8 files [upload] is navy (5, 28, 44) at about 16.4:1 on the white gutter. Gray secondary lines sampled as (101, 101, 101) are about 5.5:1 on white."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack with a separate key. Training job shares the dashed Train and watch frame with Drift monitor."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The Part square, Stage dash and Link arrow sit loose on the white footer, gaps of page between them, stage frames stopping above the row."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "The Part swatch is a solid gray square matching the plain card fill, the Stage swatch is a dashed outline matching the Data frame, and the Link swatch is an arrow matching the mount shaft into Training job."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Footer words mix gray (101, 101, 101) at about 5.7:1 on white with navy (5, 28, 44) at about 16.9:1."
+      }
+    },
+    "editorial": {
+      "mlops-lifecycle-model-path": {
+        "answer": "yes",
+        "evidence": "On the warm page, beige Training job (Builds model v8) arrows Model v8 files [upload] into Model registry, then Model v8 [deployment] points down to Churn endpoint, Serves model v8."
+      },
+      "mlops-lifecycle-version-lineage": {
+        "answer": "yes",
+        "evidence": "Dataset card Churn data v12 is the frozen snapshot on the mount labelled Churn data v12 [mount]. Training builds model v8. Registry is crossed by Model v8 files in and Model v8 [deployment] out. Serving text is Serves model v8."
+      },
+      "mlops-lifecycle-registry-location": {
+        "answer": "yes",
+        "evidence": "The serif subtitle on the cream page says every part runs in the churn-prod Azure Machine Learning workspace. The beige Model registry card prints In churn-prod above the downward deployment arrow."
+      },
+      "mlops-lifecycle-retrain-signal": {
+        "answer": "yes",
+        "evidence": "Drift monitor's line Compares to v12 feeds the upward caption Drift > 0.2 alert [Event Grid] into Training job. The serif title says the served model retrains when drift passes 0.2."
+      },
+      "mlops-lifecycle-focus": {
+        "answer": "yes",
+        "evidence": "Beige cards name only the dataset, the training job, the drift monitor, the registry and the endpoint. Dashed frames are Data, Train and watch and Release. Edge how-labels are mount, upload, Event Grid, deployment and logs."
+      },
+      "mlops-lifecycle-notation-key": {
+        "answer": "yes",
+        "evidence": "The cream footer shows a beige filled square for Part, a dashed square for Stage, and a brown arrow for Link: what moves [how]. Those are the card fill, the dashed Release frame, and the solid shafts. Card faces hold the name and the bracket role."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Names on the beige cards are Churn data v12, Training job, Drift monitor, Model registry and Churn endpoint. Dashed frames are titled Data, Train and watch and Release. Development sits left of the dataset card."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Body ink (35, 31, 28) on the beige card near (232, 232, 216) is about 13.2:1. Brown secondary (107, 93, 82) on the paper (248, 248, 240) is about 5.9:1, including the stage title Data."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Churn data v12 [mount] rides the shaft out of the beige dataset card. Model v8 [deployment] rides the downward shaft under Model registry. [Endpoint] is printed inside the Churn endpoint card."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Headline words Served model v8, retrains and drift passes 0.2 match Serves model v8, Training job and Drift > 0.2 alert. The workspace token churn-prod is the registry line In churn-prod."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars. The Churn endpoint card in the Release frame ends with the line Serves model v8 under a downward deployment arrow."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The bracketed roles stay Dataset, Training, Registry, Monitor and Endpoint. Event Grid is spelled out. Azure Machine Learning is spelled in the subtitle. Version marks are v12 on the dataset and v8 on the built model."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Arrow captions use ink (35, 31, 28) at about 15.3:1 on the paper. Brown secondary captions (107, 93, 82), including smaller stage words, are about 5.9:1 on (248, 248, 240)."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack with a separate key. Churn endpoint in the Release frame is the serving card under Model registry."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The beige Part swatch, dashed Stage swatch and Link arrow rest directly on the cream footer, separated by open paper, frames ending higher on the page."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Part is a solid beige square like the Churn data card, Stage is a dashed rectangle like the Data outline, and Link is a stroked arrow like the shaft labelled Model v8 files [upload]."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Footer type is brown (107, 93, 82) at about 5.9:1 on (248, 248, 240) plus darker ink (35, 31, 28) at about 15.3:1."
+      }
+    },
+    "midnight": {
+      "mlops-lifecycle-model-path": {
+        "answer": "yes",
+        "evidence": "On the navy canvas, Training job (Builds model v8) sends a light arrow Model v8 files [upload] into Model registry, then Model v8 [deployment] descends to Churn endpoint, Serves model v8."
+      },
+      "mlops-lifecycle-version-lineage": {
+        "answer": "yes",
+        "evidence": "Churn data v12 is mounted into training as Churn data v12 [mount]. Training job builds model v8. The registry arrows say Model v8 files and Model v8 [deployment]. The endpoint card says Serves model v8."
+      },
+      "mlops-lifecycle-registry-location": {
+        "answer": "yes",
+        "evidence": "White subtitle text names the churn-prod Azure Machine Learning workspace. The dark Model registry card, under its purple mark, reads In churn-prod before the deployment arrow."
+      },
+      "mlops-lifecycle-retrain-signal": {
+        "answer": "yes",
+        "evidence": "The gauge card Drift monitor, Compares to v12, drives an upward light arrow captioned Drift > 0.2 alert [Event Grid] into Training job. The white title repeats drift passes 0.2."
+      },
+      "mlops-lifecycle-focus": {
+        "answer": "yes",
+        "evidence": "Dark cards are the dataset, training job, drift monitor, registry and endpoint only. Frames read Data, Train and watch and Release. The how-brackets are mount, upload, Event Grid, deployment and logs."
+      },
+      "mlops-lifecycle-notation-key": {
+        "answer": "yes",
+        "evidence": "The footer on the navy ground shows a dark filled square Part, a dashed square Stage, and a light arrow Link: what moves [how]. Card fills, dashed frames and arrow shafts match those three. The table glyph, purple mark and gauge are drawn inside the cards that name the services."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Light card titles read Churn data v12, Training job, Drift monitor, Model registry and Churn endpoint. Frame labels read Data, Train and watch and Release. Development and Production sit on the left."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "The title is near-white (231, 234, 239) on (8, 16, 32), about 15.8:1. Card lines such as Builds model v8 are (154, 166, 186) on card (24, 32, 56), about 6.6:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Live inputs [logs] is written on the leftward shaft from Churn endpoint to Drift monitor. Drift > 0.2 alert [Event Grid] is written on the upward shaft into Training job. [Monitor] sits inside the gauge card."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The white title Served model v8 retrains when drift passes 0.2 uses the same words as Serves model v8, Training job and Drift > 0.2 alert. churn-prod in the subtitle is In churn-prod on the registry."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars. Drift monitor carries a round gauge plus the line Compares to v12, with Live inputs [logs] arriving from the endpoint."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Bracket text is Dataset, Training, Monitor, Registry and Endpoint in full words. Event Grid stays two words. The subtitle writes Azure Machine Learning. Version tokens are v12 and v8."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The alert caption Drift > 0.2 alert is light slate (154, 166, 186) on the canvas at about 7.7:1. The lane word Production, near (185, 188, 195), is about 10:1 on (8, 16, 32)."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack with a separate key. A dark Part square sits in the footer next to the dashed Stage sample."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Part, Stage and Link form one loose footer row on the navy ground, the dashed bottoms of the stage frames hovering above it."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Part is a solid dark square like the card fill, Stage is a dashed outline like the Train and watch frame, and Link is a light arrow like the shaft Model v8 files [upload]."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Footer lettering reaches near-white (244, 246, 250) at about 17:1 on (12, 20, 36) and slate (154, 166, 186) at about 7.5:1."
+      }
+    },
+    "neutral": {
+      "mlops-lifecycle-model-path": {
+        "answer": "yes",
+        "evidence": "Training job with its purple mark, text Builds model v8, uploads via Model v8 files [upload] to Model registry, then Model v8 [deployment] points down to Churn endpoint, Serves model v8."
+      },
+      "mlops-lifecycle-version-lineage": {
+        "answer": "yes",
+        "evidence": "Churn data v12 on the dataset card is repeated on the mount arrow into training. Training builds model v8. Both registry arrows name Model v8. The endpoint says Serves model v8, so one release is v12 in and v8 served."
+      },
+      "mlops-lifecycle-registry-location": {
+        "answer": "yes",
+        "evidence": "The bold subtitle says the churn-prod Azure Machine Learning workspace. Model registry, under the same purple mark as training, prints In churn-prod ahead of the deployment arrow."
+      },
+      "mlops-lifecycle-retrain-signal": {
+        "answer": "yes",
+        "evidence": "From the gauge on Drift monitor (Compares to v12) the caption Drift > 0.2 alert [Event Grid] points up into Training job. The title states drift passes 0.2."
+      },
+      "mlops-lifecycle-focus": {
+        "answer": "yes",
+        "evidence": "The path cards are Churn data v12, Training job, Drift monitor, Model registry and Churn endpoint. Stages are Data, Train and watch and Release. Transport notes are mount, upload, Event Grid, deployment and logs."
+      },
+      "mlops-lifecycle-notation-key": {
+        "answer": "yes",
+        "evidence": "Footer entries are a pale filled square Part, a dashed square Stage, and an arrow Link: what moves [how], matching card fill, dashed frames and shafts. The azure-blue table glyph, purple mark and gauge are inside cards already titled with the service."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Every card has a title: Churn data v12, Training job, Drift monitor, Model registry, Churn endpoint. Every dashed frame has a title: Data, Train and watch, Release. Rows are labelled Development and Production."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Title ink (22, 25, 29) on white is about 16.6:1, and the same ink on card fill (240, 240, 240) is about 15.5:1. Secondary gray (95, 100, 107) on white is about 5.6:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Model v8 files [upload] is centered on the shaft between Training job and Model registry. [Training] is centered under the Training job title inside that card. Live inputs [logs] is on the return shaft to Drift monitor."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Title phrasing Served model v8, retrains and drift passes 0.2 is echoed by Serves model v8, Training job and Drift > 0.2 alert. Subtitle churn-prod is the registry's In churn-prod."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars. Model registry shows the line In churn-prod beneath a purple three-prong mark, then a downward deployment shaft."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The small bracket labels are the words Dataset, Training, Monitor, Registry and Endpoint. Event Grid stays two words. Azure Machine Learning is written out in the subtitle. The only short tokens are the versions v12 and v8."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Primary arrow ink (22, 25, 29) is about 16.6:1 on white. Secondary gray captions (95, 100, 107), the tone of the smaller labels, are about 5.6:1 on white."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack with a separate key. Five named cards run from Churn data v12 across to Churn endpoint."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Part, Stage and Link are an unframed strip on the white footer, each swatch standing alone with white gaps, the stage outlines closed above them."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "The Part sample is a filled pale square like the dataset card, the Stage sample is a dashed box like the Release outline, and the Link sample is an arrow like the upload shaft."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Footer ink (22, 25, 29) measures about 17.2:1 on white, and the lighter footer gray (94, 100, 106) measures about 5.8:1."
+      }
+    },
+    "technical": {
+      "mlops-lifecycle-model-path": {
+        "answer": "yes",
+        "evidence": "On the pale blue page, Training job Builds model v8, the gutter caption Model v8 files [upload] enters Model registry, and Model v8 [deployment] continues down to Churn endpoint Serves model v8."
+      },
+      "mlops-lifecycle-version-lineage": {
+        "answer": "yes",
+        "evidence": "Training receives Churn data v12 [mount] from the dataset card Churn data v12 and emits model v8. Registry traffic is labelled Model v8 on the way in and on the way out. The endpoint states Serves model v8."
+      },
+      "mlops-lifecycle-registry-location": {
+        "answer": "yes",
+        "evidence": "The subtitle under the navy headline names the churn-prod Azure Machine Learning workspace. Model registry's body line is In churn-prod, placed before serving."
+      },
+      "mlops-lifecycle-retrain-signal": {
+        "answer": "yes",
+        "evidence": "Drift monitor Compares to v12 and the upward caption Drift > 0.2 alert [Event Grid] returns to Training job. The headline says retrains when drift passes 0.2."
+      },
+      "mlops-lifecycle-focus": {
+        "answer": "yes",
+        "evidence": "Bluish cards stay at Churn data v12, Training job, Drift monitor, Model registry and Churn endpoint. Frames are Data, Train and watch and Release. Arrow brackets stay mount, upload, Event Grid, deployment and logs."
+      },
+      "mlops-lifecycle-notation-key": {
+        "answer": "yes",
+        "evidence": "The footer key pairs a pale filled square with Part, a dashed square with Stage, and an arrow with Link: what moves [how]. Those are the bluish card fills, the dashed frames and the shafts. Icons for the table, the purple mark and the gauge are inside the named cards."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Card names visible are Churn data v12, Training job, Drift monitor, Model registry and Churn endpoint. Frame names are Data, Train and watch and Release. The left labels are Development and Production."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Headline ink (21, 30, 50) on the pale page is about 15.7:1, and on card fill (232, 240, 248) about 14.4:1. Secondary slate (70, 85, 110) on the page is about 7.1:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The two-line caption Model v8 files [upload] occupies the gutter between Training job and Model registry. [Registry] occupies the line under Model registry inside that card. Churn data v12 [mount] occupies the shaft leaving the dataset card."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The headline's model v8, retrains and drift passes 0.2 line up with Serves model v8, Training job and Drift > 0.2 alert. The subtitle workspace churn-prod is printed In churn-prod on the registry."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars. The upload caption Model v8 files [upload] sits in the gutter between Training job and Model registry."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Bracket roles read Dataset, Training, Monitor, Registry and Endpoint as whole words. The alert names Event Grid. Azure Machine Learning is spelled in the subtitle. v12 and v8 are version ids, the v8 also appearing in the headline."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Gutter captions in ink (21, 30, 50) are about 15.7:1 on the pale page. Smaller slate labels (70, 85, 110) are about 7.1:1 on that same page."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack with a separate key. The downward deployment shaft between Model registry and Churn endpoint is a single arrow."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Part, Stage and Link lie on the open pale footer, swatches spaced apart, the dashed frame edges finishing above the key."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Part is a filled square in the same bluish fill as the Training job card, Stage is a dashed rectangle like the Data border, and Link is an arrow like the deployment shaft."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Footer ink (21, 30, 50) is about 15.7:1 on (248, 248, 252), and footer slate (69, 85, 109) is about 7.2:1."
+      }
+    }
+  }
+}

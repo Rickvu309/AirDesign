@@ -1,5 +1,6 @@
 import type { Child, LayoutFrame, Place } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
+import { level, stacked, stageTurns, turnLinks } from "./stage-turns.js"
 import { keysFor, layersOf, type ZonePart } from "./zone-layout.js"
 import {
   type Cell,
@@ -37,6 +38,7 @@ export type StageLayoutInput = {
   readonly inset?: number
   readonly laneStep?: number
   readonly endLabels?: boolean
+  readonly turns?: boolean
 }
 
 type Box = ReturnType<typeof place>["box"]
@@ -62,7 +64,8 @@ export function stageGrid(
     limits = { most: source.length, across: source.length },
     returnsAnywhere = false,
     frameEnds = false,
-  }: Pick<StageLayoutInput, "parts" | "links" | "refuse" | "limits"> & {
+    turns = false,
+  }: Pick<StageLayoutInput, "parts" | "links" | "refuse" | "limits" | "turns"> & {
     readonly returnsAnywhere?: boolean
     readonly frameEnds?: boolean
   },
@@ -101,9 +104,10 @@ export function stageGrid(
     const name = `${keyFor(source)} to ${keyFor(target)}`
     if (joined.has(name)) refuse("links", `${name} is linked twice: say both in one label`)
     joined.add(name)
-    if (to.stage === from.stage || to.stage > from.stage + 1)
+    const turn = turns && stacked(cells[from.stage]!.flat(), from, to)
+    if ((to.stage === from.stage && !turn) || to.stage > from.stage + 1)
       refuse("links", `${name} must join neighbouring stages: move a part or connect through the intervening stage`)
-    if (to.stage < from.stage && !returnsAnywhere)
+    if (to.stage < from.stage && !returnsAnywhere && !(turns && level(from, to)))
       for (const { stage, row, slot, part } of [from, to].filter((cell) => cell.frame !== true)) {
         const column = cells[stage]!
         if (slot < column[row]!.length - 1 || column.slice(row + 1).some((cell) => cell.length > 0))
@@ -201,6 +205,7 @@ export function stageLayout(
     cardStyle = () => ({}),
     notes = new Map(),
     icons = new Map(),
+    turns = false,
     ...sizes
   }: StageLayoutInput,
   kit: Kit,
@@ -218,13 +223,10 @@ export function stageLayout(
   const headIcon = (stage: string) =>
     kit.number("{sizing.stageLayout.icons}") === 0 ? "" : (icons.get(stage)?.trim() ?? "")
   const { parts, stages, rows, namedRows, rowNames, keyFor, cells, edges } = stageGrid(
-    { parts: source, links, refuse, limits, frameEnds: true },
+    { parts: source, links, refuse, limits, frameEnds: true, turns },
     kit,
   )
-  const gutters = stages
-    .slice(1)
-    .map((_, rank) => edges.filter(({ from, to }) => from.stage === rank && to.stage > rank))
-  const loops = edges.filter(({ from, to }) => from.stage > to.stage)
+  const { gutters, loops, drops } = stageTurns(edges, stages.length, turns)
   const ownInset = kit.number("{part.boundary.zone.inset}")
   const extra = inset - ownInset
   const gap = kit.number("{sizing.stageLayout.rowGap}")
@@ -312,6 +314,8 @@ export function stageLayout(
     0,
     ...labels.flatMap((group) => [...group.values()].map((label) => kit.labelSize(label).h)),
   )
+  const dropRoom = cardWidth + 2 * inset - 2 * clearance
+  const turned = turnLinks(drops, (link) => labelIn(link, dropRoom, kit, labelLines) ?? shorten(link, dropRoom), kit)
   const portClearance = tallestLabel + 2 * clearance
   const cardHeight = cardHeightOf(parts, cardWidth, portClearance, kit)
   const headingGap = kit.number("{part.boundary.zone.gap}")
@@ -347,6 +351,7 @@ export function stageLayout(
           return kit.labelSize(labels[column]!.get(wire.name)!).h + clearance + 2 * labelRun - rise
         }),
       ),
+      ...turned.shortfalls(rowAt, cardHeight, clearance + 2 * labelRun),
     )
   let rowGap = gap
   for (let round = 0; round < kit.number("{sizing.stageLayout.gapRounds}"); round += 1)
@@ -426,6 +431,7 @@ export function stageLayout(
       return drawWire(ends, keyFor, labels[column]!.get(wire.name)!, channels, labelAt, kit)
     })
   })
+  const turnArrows = turned.arrows(y, keyFor, lanes)
   const bodyWidth = xs.at(-1)! + columnWidth
   const loopClearance = kit.number("{sizing.stageLayout.loopClearance}")
   const x = (cell: Cell, port: number) => xs[cell.stage]! + inset + cardWidth * port
@@ -467,7 +473,7 @@ export function stageLayout(
       type: "frame",
       name: "System",
       props: { ...place(0, 0, bodyWidth, Math.ceil(bottom)), absolute: false, layout: { mode: "none" } },
-      children: [...children, ...laneNames, ...arrows, ...loopArrows],
+      children: [...children, ...laneNames, ...arrows, ...turnArrows, ...loopArrows],
     },
     lanes,
     cards: new Map(

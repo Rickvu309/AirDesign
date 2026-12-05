@@ -216,12 +216,14 @@ export function stagePoster(
     returnsAnywhere,
     inputOrder = false,
     pairedReturns = false,
+    firstLine = false,
     gutter: posterGutter,
     ...input
   }: Omit<StageLayoutInput, "width"> & {
     readonly look?: PosterLook
     readonly inputOrder?: boolean
     readonly pairedReturns?: boolean
+    readonly firstLine?: boolean
     readonly gutter?: number
     readonly returnsAnywhere?: boolean
     readonly room: Rect
@@ -343,7 +345,7 @@ export function stagePoster(
   const stepsHeading = key === undefined ? room.w : Math.floor((room.w - (columns - 1) * gap) / columns)
   const { frame: panel } = stepsPanel(
     said,
-    { ...room, y: room.y + offset + height + gap, h: stepsHeight, columns, heading: stepsHeading },
+    { ...room, y: room.y + offset + height + gap, h: stepsHeight, columns, heading: stepsHeading, firstLine },
     kit,
     split,
     sizes,

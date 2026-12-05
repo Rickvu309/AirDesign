@@ -1,4 +1,5 @@
 import { dataPipelinePoster } from "./data-pipeline-poster-sample.js"
+import { iotEdgePoster } from "./iot-edge-poster-sample.js"
 import { multiAgentSystemPoster } from "./multi-agent-system-poster-sample.js"
 import { ragPipelinePoster } from "./rag-pipeline-poster-sample.js"
 
@@ -35,6 +36,7 @@ export const fixtureVariants: Readonly<Record<string, Readonly<Record<string, Sa
     },
   },
   "data-pipeline": { poster: dataPipelinePoster },
+  "iot-edge": { poster: iotEdgePoster },
   "multi-agent-system": { poster: multiAgentSystemPoster },
   radar: {
     legend: {

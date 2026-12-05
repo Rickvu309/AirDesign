@@ -20,6 +20,22 @@ const handEditFixtures: Readonly<Record<string, Readonly<Record<string, unknown>
       { from: "Duplicate removal", to: "tax_clean", says: "Unique events", over: "ORC" },
     ],
   },
+  "iot-edge": {
+    links: [
+      { from: "Vibration sensors", to: "Line 3 gateway", says: "Pump vibration", over: "Modbus" },
+      { from: "Temperature sensors", to: "Line 3 gateway", says: "Motor heat", over: "Modbus" },
+      { from: "Line 3 gateway", to: "AWS IoT Core", says: "Stored batches", over: "MQTT" },
+    ],
+  },
+  "mlops-lifecycle": {
+    links: [
+      { from: "Churn data v12", to: "Training job", says: "Snapshot v12", over: "mount" },
+      { from: "Training job", to: "Model registry", says: "Model v8 weights", over: "upload" },
+      { from: "Model registry", to: "Churn endpoint", says: "Approved v8", over: "deployment" },
+      { from: "Churn endpoint", to: "Drift monitor", says: "Request inputs", over: "logs" },
+      { from: "Drift monitor", to: "Training job", says: "Drift > 0.3 alert", over: "Event Grid" },
+    ],
+  },
   "multi-agent-system": {
     links: [
       { from: "Planning lead", to: "Demand analyst", says: "Model demand", over: "HTTPS" },
