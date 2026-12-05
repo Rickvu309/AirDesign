@@ -2,6 +2,7 @@ import { choice, emphasis, emphases, filled, picture, text } from "../block-prop
 import { definePart } from "./define-part.js"
 import { pictureFill } from "./picture-mask.js"
 import { textLayer } from "./text-layer.js"
+import { noPadding, originBox } from "../block-tree.js"
 
 export const avatarSizes = ["small", "medium", "large"] as const
 
@@ -49,7 +50,7 @@ export const avatar = definePart({
     const side = sizes[size]
     const circle = {
       geometry: { kind: "ellipse" },
-      box: { x: 0, y: 0, w: side, h: side, rotation: 0, flipH: false, flipV: false },
+      box: originBox(side, side),
       sizing: { w: "fixed", h: "fixed" },
     } as const
     if (appearance === "portrait")
@@ -128,7 +129,7 @@ export const avatar = definePart({
         ...circle,
         fills: [{ kind: "solid", color: { var: fills[emphasis] } }],
         stroke: { weight: ring, align: "outside", dash: "solid" },
-        text: { ...written, fontRole: "body", resize: "fixed", wrap: "none", padding: { t: 0, r: 0, b: 0, l: 0 } },
+        text: { ...written, fontRole: "body", resize: "fixed", wrap: "none", padding: noPadding },
       },
     }
   },

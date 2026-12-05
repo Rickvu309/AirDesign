@@ -1,5 +1,5 @@
 import { emphasis, emphases, text } from "../block-props.js"
-import type { TemplateNode } from "../block-tree.js"
+import { type TemplateNode, columnFrame, originBox } from "../block-tree.js"
 import { definePart } from "./define-part.js"
 import { textLayer } from "./text-layer.js"
 
@@ -28,7 +28,7 @@ export const mapPin = definePart({
       name: `${name} marker`,
       props: {
         geometry: { kind: "path", d: settings.path },
-        box: { x: 0, y: 0, w: settings.width, h: settings.height, rotation: 0, flipH: false, flipV: false },
+        box: originBox(settings.width, settings.height),
         sizing: { w: "fixed", h: "fixed" },
         fills: [{ kind: "solid", color: emphasis === "muted" ? settings.quiet : settings.mark }],
         strokes: [{ kind: "solid", color: settings.plate }],
@@ -47,15 +47,10 @@ export const mapPin = definePart({
         fills: [{ kind: "solid", color: settings.plate }],
       },
     }
-    return {
-      type: "frame",
+    return columnFrame(
       name,
-      props: {
-        sizing: { w: "hug", h: "hug" },
-        plot: { align: "bottom-center" },
-        layout: { mode: "column", align: "top-center", gap: settings.gap, padding: { t: 0, r: 0, b: 0, l: 0 } },
-      },
-      children: label.trim() === "" ? [marker] : [plate, marker],
-    }
+      { sizing: { w: "hug", h: "hug" }, plot: { align: "bottom-center" }, align: "top-center", gap: settings.gap },
+      label.trim() === "" ? [marker] : [plate, marker],
+    )
   },
 })

@@ -15,6 +15,7 @@ import {
 import { defineBlock } from "./define-block.js"
 import { barSeries, seriesBars, seriesCategories } from "./series-bars.js"
 import { sourceProperty } from "./source-line.js"
+import { plotFrame } from "../block-tree.js"
 
 const half = 1 / 2
 
@@ -77,23 +78,18 @@ export const column = defineBlock({
       "Column chart",
       "{layout.region.body.w}",
       { title, subtitle, source },
-      {
-        type: "frame",
-        name: "Plot",
-        props: {
+      plotFrame(
+        "Plot",
+        {
           sizing: {
             w: "fill",
             h: "fill",
             ...(source.trim() === "" ? {} : { maxW: "{layout.region.column.sourcedPlotWidth}" }),
           },
-          layout: {
-            mode: "plot",
-            x: { kind: "band", count: shown.length, share: "{chart.barShare}", max: "{chart.columnMax}" },
-            y: valueScale(shown),
-            padding: { t: 0, r: 0, b: 0, l: 0 },
-          },
+          x: { kind: "band", count: shown.length, share: "{chart.barShare}", max: "{chart.columnMax}" },
+          y: valueScale(shown),
         },
-        children: [
+        [
           ...shown.flatMap((row, i) => {
             const [name, value] = row
             const key = keys[given.indexOf(row)]!
@@ -133,7 +129,7 @@ export const column = defineBlock({
           }),
           zeroAxis(kit, "horizontal"),
         ],
-      },
+      ),
       kit,
     )
   },

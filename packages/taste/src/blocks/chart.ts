@@ -1,5 +1,5 @@
 import { choice, type Emphasis, focusIn, type Row, keysOf, counts } from "../block-props.js"
-import type { Child, LayoutFrame } from "../block-tree.js"
+import { type Child, type LayoutFrame, columnFrame, noPadding } from "../block-tree.js"
 import { decimalPlaces } from "../decimal-places.js"
 import type { Ticks } from "../nice-ticks.js"
 import type { Kit } from "../parts/define-part.js"
@@ -138,18 +138,10 @@ export function lit(block: string, rows: readonly Row[], focus: string) {
 }
 
 export function chartHeader(header: { readonly title: string; readonly subtitle: string }, kit: Kit): LayoutFrame {
-  return {
-    type: "frame",
-    name: "Header",
-    props: {
-      sizing: { w: "fill", h: "hug" },
-      layout: { mode: "column", gap: 0, padding: { t: 0, r: 0, b: 0, l: 0 }, align: "top-left" },
-    },
-    children: [
-      ...(header.title === "" ? [] : [kit.part("header", { name: "Title", text: header.title, size: "small" })]),
-      ...(header.subtitle === "" ? [] : [kit.part("caption", { name: "Subtitle", text: header.subtitle })]),
-    ],
-  }
+  return columnFrame("Header", { sizing: { w: "fill", h: "hug" } }, [
+    ...(header.title === "" ? [] : [kit.part("header", { name: "Title", text: header.title, size: "small" })]),
+    ...(header.subtitle === "" ? [] : [kit.part("caption", { name: "Subtitle", text: header.subtitle })]),
+  ])
 }
 
 export function withTitle(
@@ -166,7 +158,7 @@ export function withTitle(
     props: {
       ...props,
       ...(box === undefined ? {} : { box }),
-      layout: { mode: "column", gap: "{gap.group}", padding: { t: 0, r: 0, b: 0, l: 0 }, align: "top-left" },
+      layout: { mode: "column", gap: "{gap.group}", padding: noPadding, align: "top-left" },
     },
     children: [
       kit.part("header", { name: "Title", text: title, size }),
@@ -198,10 +190,9 @@ export function chartFrame(
   const source = () => sourceLine(kit, exhibit.source)
   const notes = () =>
     note === "" ? [] : [kit.part("note", { name: "Note", text: note, emphasis: "muted", size: "small" })]
-  return {
-    type: "frame",
+  return columnFrame(
     name,
-    props: {
+    {
       box: {
         x: "{layout.margin.side}",
         y: "{layout.region.body.y}",
@@ -212,13 +203,13 @@ export function chartFrame(
         flipV: false,
       },
       sizing: { w: "fixed", h: "fixed" },
-      layout: { mode: "column", gap: "{gap.group}", padding: { t: 0, r: 0, b: 0, l: 0 }, align: "top-left" },
+      gap: "{gap.group}",
     },
-    children: [
+    [
       chartHeader(exhibit, kit),
       ...(key === undefined ? [] : [key]),
       plot,
       ...(exhibit.sourceBeforeNote ? [...source(), ...notes()] : [...notes(), ...source()]),
     ],
-  }
+  )
 }
