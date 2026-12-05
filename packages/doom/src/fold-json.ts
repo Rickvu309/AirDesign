@@ -50,7 +50,22 @@ function childrenOf(nodes: ReadonlyMap<NodeId, Node>): Map<NodeId, NodeId[]> | u
     else list.push(node.id)
   }
   for (const list of children.values()) list.sort(siblingOrder(nodes))
-  return children
+  return acyclic(nodes) ? children : undefined
+}
+
+function acyclic(nodes: ReadonlyMap<NodeId, Node>): boolean {
+  const rooted = new Set<NodeId>()
+  for (const start of nodes.keys()) {
+    const path = new Set<NodeId>()
+    let at: NodeId | undefined = start
+    while (at !== undefined && !rooted.has(at)) {
+      if (path.has(at)) return false
+      path.add(at)
+      at = parentOf(nodes.get(at))?.id
+    }
+    for (const id of path) rooted.add(id)
+  }
+  return true
 }
 
 function readNodeRevs(raw: unknown): Map<RevisionKey, Rev> | undefined {
