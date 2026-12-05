@@ -78,6 +78,7 @@ const namesByCategory: Readonly<Record<string, readonly string[]>> = {
     "layout.margin.side",
     ...namesIn("layout.region"),
     ...namesIn("layout.zonePoster"),
+    ...namesIn("layout.posterPair"),
     ...each("layout.grid", ["columns", "gutter"]),
     ...each("layout.placement", [
       "smallestFreeWidthShare",

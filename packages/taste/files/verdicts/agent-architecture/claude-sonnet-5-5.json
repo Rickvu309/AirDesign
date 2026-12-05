@@ -1,0 +1,440 @@
+{
+  "block": "agent-architecture",
+  "definition": "sha256:d8b555522bdd6d8ecc2087b07dad5a341a993675f22fa07bd69f0d7c95d66a43",
+  "checklist": "sha256:a42ac12d0e55b3bd720f72a607a270b652ae83684f9007d21c6654b26f79d82d",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-05",
+  "images": {
+    "clinical": "sha256:518037701985aaee0107e51f66d7810550fad5d463a1652babe46a22b245139d",
+    "consulting": "sha256:d0c1f12b477bea878d1a53aea7d7481ca142e5b6eebb8c0705a8d4d74ce84e26",
+    "editorial": "sha256:4addae7011ca7bef343a8f8d7e3fc7c789e8965a992e8803acf2be9f4841168f",
+    "midnight": "sha256:da931cb4cf04be2f0f35420d47100a9ec59d3c6fcd421de7319461c8237782d9",
+    "neutral": "sha256:1ae60afeed7ff683a7e754221f4fb24d1cd101743275a67000b64adb5ee1aeaa",
+    "technical": "sha256:d12ce57033ffa458cc38008c388beb2f4ed7b879b8fb189a465d10e8c726697c"
+  },
+  "answers": {
+    "clinical": {
+      "agent-architecture-one-decider": {
+        "answer": "yes",
+        "evidence": "Light-blue Support agent card says 'Decides next step' and sits alone in the Agent stage; Reasoning model, Session memory and Order lookup are grey capability cards beside it."
+      },
+      "agent-architecture-typed-access": {
+        "answer": "yes",
+        "evidence": "Tool path is 'Order ID call [Lambda]' to Order lookup and back as 'Order status result [Lambda]'; memory path is 'Order history [DynamoDB]' and 'Session notes [DynamoDB]', with the magenta database icon versus the orange Lambda icon."
+      },
+      "agent-architecture-result-loop": {
+        "answer": "yes",
+        "evidence": "'Order status result [Lambda]' runs from Order lookup along the bottom and its arrow enters the underside of the Support agent card, the same card that sent 'Order ID call'."
+      },
+      "agent-architecture-guardrail-checkpoint": {
+        "answer": "yes",
+        "evidence": "Dashed-border Bedrock Guardrails card 'Screens prompts' sits in Inputs on the 'Screened prompt [AgentCore]' arrow into the agent, so it checks incoming prompts."
+      },
+      "agent-architecture-focus": {
+        "answer": "yes",
+        "evidence": "Only five parts (guardrail, memory, agent, model, one order tool) appear, matching the title 'model, memory and tool'; no extra tools or infrastructure."
+      },
+      "agent-architecture-notation-key": {
+        "answer": "yes",
+        "evidence": "Key at bottom lists Agent (blue fill), Capability (grey fill), Guardrail (thick dashed), Stage (thin dashed) and the arrow 'Link: what moves [how]'; every fill, border and line used is covered and nothing in place is repeated."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Each card has a bold name: Bedrock Guardrails, Session memory, Support agent, Reasoning model, Order lookup; stages are named Inputs, Agent, Model and tools."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black bold text on pale grey cards and on light blue agent card, and slate stage titles on white, all well above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Arrow labels such as 'Plan request [Bedrock]' and 'Order ID call [Lambda]' sit mid-line on their own arrows and name what moves and by which service."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Arrow labels reuse card terms: 'Order history' and 'Session notes' for Session memory, 'Order status result' for Order lookup, 'Screened prompt' for the guardrail output."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: this is a box-and-arrow agent diagram with five cards in three dashed stages."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Bracketed terms are real product names (AgentCore, Bedrock, DynamoDB, Lambda) shown on the cards too, written in full on the arrows."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark slate arrow labels sit on the white background, with the line broken behind them, giving high contrast."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack: the key is a single row of five swatches (Agent, Capability, Guardrail, Stage, Link) for a flow diagram."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Key row sits directly on the white slide below the diagram with no enclosing frame."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Swatches differ by border style as well as fill (solid blue-bordered agent, thick dashed guardrail, thin dashed stage) and each entry is a text word matching a card or stage name."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Dark slate key words on white background, clearly legible."
+      }
+    },
+    "consulting": {
+      "agent-architecture-one-decider": {
+        "answer": "yes",
+        "evidence": "Single saturated-blue Support agent box 'Decides next step' in the middle stage; model, memory and Order lookup are plain grey capability boxes it calls."
+      },
+      "agent-architecture-typed-access": {
+        "answer": "yes",
+        "evidence": "Cards are plain text with the tag [Tool: AWS Lambda] or [Memory: DynamoDB]; tool path is labelled 'Order ID call [Lambda]' and 'Order status result [Lambda]' while memory path is 'Order history [DynamoDB]' and 'Session notes [DynamoDB]', and cards carry [Tool: AWS Lambda] and [Memory: DynamoDB]."
+      },
+      "agent-architecture-result-loop": {
+        "answer": "yes",
+        "evidence": "'Order status result [Lambda]' leaves Order lookup under the right stage and its arrowhead points up into the bottom of the Support agent box."
+      },
+      "agent-architecture-guardrail-checkpoint": {
+        "answer": "yes",
+        "evidence": "Dashed grey Bedrock Guardrails box 'Screens prompts' feeds 'Screened prompt [AgentCore]' into the agent, locating the check on the inbound prompt."
+      },
+      "agent-architecture-focus": {
+        "answer": "yes",
+        "evidence": "Just guardrail, memory, agent, model and a single Lambda order tool in three stages, matching the serif title; nothing extra."
+      },
+      "agent-architecture-notation-key": {
+        "answer": "yes",
+        "evidence": "Bottom key shows Agent (blue), Capability (grey), Guardrail (dashed grey fill), Stage (outline dashed) and 'Link: what moves [how]', covering all fills, borders and the arrow."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "All five boxes carry bold names (Bedrock Guardrails, Session memory, Support agent, Reasoning model, Order lookup) and the stages are titled."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Black text on light grey and on mid-blue agent box is high contrast; grey stage titles on white are medium-dark grey and still readable."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "'Plan request [Bedrock]' sits on the arrow from agent to Reasoning model, so it clearly names that exchange."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Labels use the box wording: 'Order status result' pairs with Order lookup 'Gets order status', 'Order history' with Session memory 'Keeps history'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars: a flow of grey and blue boxes joined by elbow arrows."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Brackets hold full product names (AgentCore, Bedrock, DynamoDB, Lambda), repeated on the cards; no coined abbreviation."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Black label text on the white slide with the arrow line gapped behind it."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack: the key is one horizontal row of swatches for a box-and-arrow diagram."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Key row floats on white beneath the diagram with no surrounding box."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Swatches are told apart by outline (solid blue, dashed heavy, dashed light) and by the printed words, not just by blue versus grey fill."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Black key text on white page."
+      }
+    },
+    "editorial": {
+      "agent-architecture-one-decider": {
+        "answer": "yes",
+        "evidence": "Terracotta Support agent box labelled 'Decides next step' is the only agent; cream capability boxes for model, memory and Order lookup are used by it."
+      },
+      "agent-architecture-typed-access": {
+        "answer": "yes",
+        "evidence": "Brown arrows named 'Order ID call [Lambda]' / 'Order status result [Lambda]' differ from 'Order history [DynamoDB]' / 'Session notes [DynamoDB]', and cards are tagged [Tool: AWS Lambda] and [Memory: DynamoDB]."
+      },
+      "agent-architecture-result-loop": {
+        "answer": "yes",
+        "evidence": "The long 'Order status result [Lambda]' line from Order lookup ends in an upward arrowhead on the underside of the terracotta Support agent box."
+      },
+      "agent-architecture-guardrail-checkpoint": {
+        "answer": "yes",
+        "evidence": "Dashed Bedrock Guardrails card 'Screens prompts' sits at the head of the 'Screened prompt [AgentCore]' arrow entering the agent."
+      },
+      "agent-architecture-focus": {
+        "answer": "yes",
+        "evidence": "Only the guardrail, session memory, agent, model and order lookup are drawn, which is exactly the serif title's scope."
+      },
+      "agent-architecture-notation-key": {
+        "answer": "yes",
+        "evidence": "Key row has Agent (terracotta), Capability (cream), Guardrail (dashed), Stage (dashed outline) and the arrow entry; each treatment on the slide is covered once."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Bold names on every box: Bedrock Guardrails, Session memory, Support agent, Reasoning model, Order lookup."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark brown-black text on cream and on the tan terracotta fill is strong; brown stage titles on the off-white page are readable."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "'Order ID call [Lambda]' sits on the elbow from the agent to Order lookup, making clear what is sent and where."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Labels echo card text: 'Plan request' goes to 'Plans each step', 'Session notes' goes back to 'Keeps history'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars: cream boxes on a warm off-white page joined by brown elbow arrows."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only full service names appear in brackets (Bedrock, AgentCore, DynamoDB, Lambda), same as in the cards."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark brown label text on the cream-white background, with a line gap behind each."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack: cream and terracotta boxes, with the key a single row of five swatches (Agent through Link) under the diagram."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Key sits straight on the warm page with no frame or panel."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Swatches use distinct borders (solid rust, heavy dash, light dash) plus a text word, so the match does not rely on tan versus cream alone."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Dark brown key text on the near-white warm background."
+      }
+    },
+    "midnight": {
+      "agent-architecture-one-decider": {
+        "answer": "yes",
+        "evidence": "Brighter navy Support agent card with blue outline says 'Decides next step'; the darker cards for Reasoning model, Session memory and Order lookup are capabilities."
+      },
+      "agent-architecture-typed-access": {
+        "answer": "yes",
+        "evidence": "Magenta database icon with [Memory: DynamoDB] and orange lambda icon with [Tool: AWS Lambda] separate memory from tool, and arrows read 'Order history'/'Session notes' versus 'Order ID call'/'Order status result'."
+      },
+      "agent-architecture-result-loop": {
+        "answer": "yes",
+        "evidence": "Grey-blue 'Order status result [Lambda]' line runs from Order lookup and its arrowhead lands on the bottom of the Support agent card."
+      },
+      "agent-architecture-guardrail-checkpoint": {
+        "answer": "yes",
+        "evidence": "Dashed-bordered Bedrock Guardrails card 'Screens prompts' with teal icon feeds 'Screened prompt [AgentCore]' into the agent."
+      },
+      "agent-architecture-focus": {
+        "answer": "yes",
+        "evidence": "Five cards in three stages only, covering model, memory and one tool as the title says; no extra services."
+      },
+      "agent-architecture-notation-key": {
+        "answer": "yes",
+        "evidence": "Key lists Agent, Capability, Guardrail, Stage and the arrow 'Link: what moves [how]' with dark-theme swatches; it does not repeat the icon names already on cards."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "White bold names on every dark card: Bedrock Guardrails, Session memory, Support agent, Reasoning model, Order lookup."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "White and light text on near-black navy cards and slide, with pale grey-blue stage titles on the dark background."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "'Plan request [Bedrock]' on the arrow to Reasoning model and 'Order history [DynamoDB]' on the memory arrow name each transfer directly."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Order status result' matches Order lookup 'Gets order status'; 'Order history' matches Session memory 'Keeps history'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars: dark navy cards with icons and elbow arrows on a near-black slide."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Brackets carry full product names (AgentCore, Bedrock, DynamoDB, Lambda) also on the cards; no invented short forms."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-white label text on the near-black background, with the line gapped behind each."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack: the key is a flat row of five entries on a dark slide."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Key row sits directly on the dark background with no panel around it."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Swatches differ by outline (solid blue, heavy dash, light dash) as well as dark fill shade, and each has its word beside it."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Near-white key text on the near-black background."
+      }
+    },
+    "neutral": {
+      "agent-architecture-one-decider": {
+        "answer": "yes",
+        "evidence": "Periwinkle Support agent box 'Decides next step' is the one agent; pale grey cards for model, memory and Order lookup hang off it."
+      },
+      "agent-architecture-typed-access": {
+        "answer": "yes",
+        "evidence": "Grey arrows say 'Order ID call [Lambda]' and 'Order status result [Lambda]' for the tool, 'Order history [DynamoDB]' and 'Session notes [DynamoDB]' for memory, backed by orange lambda and magenta database icons."
+      },
+      "agent-architecture-result-loop": {
+        "answer": "yes",
+        "evidence": "'Order status result [Lambda]' from Order lookup ends with an upward arrowhead into the periwinkle Support agent box's bottom edge."
+      },
+      "agent-architecture-guardrail-checkpoint": {
+        "answer": "yes",
+        "evidence": "Dashed Bedrock Guardrails card 'Screens prompts' sits upstream of 'Screened prompt [AgentCore]' arrow into the agent."
+      },
+      "agent-architecture-focus": {
+        "answer": "yes",
+        "evidence": "Only the guardrail, memory, agent, model and a single order tool appear, as the title promises."
+      },
+      "agent-architecture-notation-key": {
+        "answer": "yes",
+        "evidence": "Key covers Agent, Capability, Guardrail, Stage and the arrow-with-label entry, which accounts for every fill, dash and line type used."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Every card has a bold name in dark text: Bedrock Guardrails, Session memory, Support agent, Reasoning model, Order lookup."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black text on pale grey cards and on the periwinkle agent box; grey stage titles on white are dark enough."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "'Screened prompt [AgentCore]' placed on the guardrail-to-agent arrow tells the reader exactly what moves there."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Plan request' pairs with Reasoning model 'Plans each step'; 'Order ID call' pairs with Order lookup 'Gets order status'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars: periwinkle and pale grey boxes with grey elbow arrows in sans type."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Bracketed names are full services (AgentCore, Bedrock, DynamoDB, Lambda) already on the cards."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark label text on the white page, with the arrow broken behind it."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack: the key is one row of swatches under a flow diagram."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Key row sits on the white page with no border or panel."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Entries differ by outline (solid blue, heavy dash, light dash) plus printed words, so colour is not the only cue."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Dark grey key text on white."
+      }
+    },
+    "technical": {
+      "agent-architecture-one-decider": {
+        "answer": "yes",
+        "evidence": "Steel-blue Support agent box with teal icon says 'Decides next step' in the centre; Reasoning model, Session memory and Order lookup are pale capability cards it uses."
+      },
+      "agent-architecture-typed-access": {
+        "answer": "yes",
+        "evidence": "Dark slate-blue arrows labelled 'Order ID call [Lambda]' / 'Order status result [Lambda]' differ from 'Order history [DynamoDB]' / 'Session notes [DynamoDB]', with lambda and database icons on the cards."
+      },
+      "agent-architecture-result-loop": {
+        "answer": "yes",
+        "evidence": "'Order status result [Lambda]' runs along the bottom from Order lookup and its arrowhead meets the underside of the Support agent box."
+      },
+      "agent-architecture-guardrail-checkpoint": {
+        "answer": "yes",
+        "evidence": "Dashed Bedrock Guardrails card 'Screens prompts' feeds 'Screened prompt [AgentCore]' into the agent on the inbound side."
+      },
+      "agent-architecture-focus": {
+        "answer": "yes",
+        "evidence": "Five boxes only (guardrail, memory, agent, model, order lookup) in three stages, nothing beyond the title's model, memory and tool."
+      },
+      "agent-architecture-notation-key": {
+        "answer": "yes",
+        "evidence": "Key row has Agent, Capability, Guardrail, Stage and 'Link: what moves [how]', matching every fill, dashed border and arrow on the slide without repeating card icons."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Bold names on all five cards and titled stages Inputs, Agent, Model and tools."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black navy text on very pale blue-grey cards and on the mid steel-blue agent box; slate stage titles on the pale page."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "'Plan request [Bedrock]' sits on the arrow between the agent and Reasoning model, naming the exchange."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Session notes' returns to Session memory ('Keeps history'); 'Order status result' returns from Order lookup ('Gets order status')."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars: steel-blue and pale cards joined by navy elbow arrows."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Brackets use complete service names (AgentCore, Bedrock, DynamoDB, Lambda) as on the cards."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy label text on the pale blue-white page, line gapped behind each label."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack: steel-blue agent and pale cards only, the key being one row of five swatches left to right below the diagram."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Key row floats on the pale page with no enclosing frame."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Swatches differ by border (solid blue, heavy dash, light dash) and each carries a text word, not only a fill colour."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy key text on the pale page."
+      }
+    }
+  }
+}
