@@ -23,6 +23,7 @@ import { calloutSpecimens } from "./judge-callout-specimens.mjs"
 import { deltaSpecimens } from "./judge-delta-specimens.mjs"
 import { quoteSpecimens } from "./judge-quote-specimens.mjs"
 import { heatCellSpecimens } from "./judge-heat-cell-specimens.mjs"
+import { setSpecimens } from "./judge-set-specimens.mjs"
 import { trackSpecimens } from "./judge-track-specimens.mjs"
 
 export { textCases }
@@ -388,6 +389,9 @@ export async function partCatalog(repo, wanted = []) {
   }
   if (specimens.has("tile")) {
     specimens.set("tile", tileSpecimens(kitFor({ name: "part page" }, { theme, variables })))
+  }
+  if (specimens.has("set")) {
+    specimens.set("set", setSpecimens(kitFor({ name: "part page" }, { theme, variables })))
   }
   return {
     usage,
