@@ -6,6 +6,7 @@ import { isUniqueViolation, type Sql } from "../platform/pool.js"
 import { type Part, partOf, partSql, seedsOf } from "./doom-edit-part.js"
 import { nodeRows, writeNodesSql } from "./doom-rows.js"
 import { readRunRecord } from "./doom-run-record.js"
+import { positionRows } from "./doom-run-positions.js"
 import { startAuthor, startEdit, type DeckStart } from "./doom-start.js"
 import { type DeckRole, editorSql, mayEdit } from "./deck-access.js"
 
@@ -270,33 +271,13 @@ export async function runDoom(db: Sql, parsed: { readonly deck: DeckId; readonly
   return result.ok ? { ...result, deck: parsed.deck, rev: stored.rev } : result
 }
 
-const runPositionsSql = `
-with recursive positions as materialized (
-  select distinct on (write ->> 'node', write ->> 'prop')
-    write ->> 'node' as node, write ->> 'prop' as prop, write -> 'value' as value
-  from deck.doom_edit cross join lateral jsonb_array_elements(edit -> 'writes') with ordinality as w(write, at)
-  where deck = $1 and rev <= $2 and write ->> 'prop' in ('box', 'parent')
-  order by write ->> 'node', write ->> 'prop', rev desc, at desc
-), ancestors(node) as (
-  select unnest($3::text[])
-  union
-  select value ->> 'id' from positions join ancestors using (node)
-  where prop = 'parent' and value ->> 'id' is not null
-)
-select node, prop, value from positions join ancestors using (node)
-`
-
 export async function runPositions(
   db: Sql,
   parsed: { readonly deck: DeckId; readonly rev: number; readonly nodes: readonly doom.NodeId[] },
   email: string,
 ): Promise<doom.LayerPositions | undefined> {
   if (unreadable(await readStored(db, parsed.deck, email)) !== undefined) return undefined
-  const { rows } = await db.query<{ node: string; prop: "box" | "parent"; value: unknown }>(runPositionsSql, [
-    parsed.deck,
-    parsed.rev,
-    parsed.nodes,
-  ])
+  const rows = await positionRows(db, parsed.deck, parsed.rev, parsed.nodes)
   const parents = new Map<doom.NodeId, doom.NodeId>()
   const rotations = new Map<doom.NodeId, number>()
   for (const { node, prop, value } of rows) {
