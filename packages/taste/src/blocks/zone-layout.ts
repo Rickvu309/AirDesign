@@ -389,7 +389,10 @@ export function zoneLayout(
   const keyFor = keysFor(parts, layers, zones)
   if (form === "poster") {
     if (bands.length > 0)
-      refuse("elements", "the poster form draws column zones only: leave each element's zone empty, or use the slide form")
+      refuse(
+        "elements",
+        "the poster form draws column zones only: leave each element's zone empty, or use the slide form",
+      )
     return posterLayout({ members: membersOf(zoned, zones, layers), parts, links, path, keyFor, refuse }, kit)
   }
   const fixed = routing === "lanes"
