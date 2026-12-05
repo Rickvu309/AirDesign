@@ -119,7 +119,38 @@ const parse = (line, start, nested) => {
 
 export const simpleCommands = (line) => parse(line, 0, false).commands
 
-const wrappers = new Set(["env", "command", "exec", "time", "nohup", "sudo"])
+const wrapper = (values = [], { positional = 0, scripts = [], joins = false } = {}) => ({
+  values: new Set(values),
+  positional,
+  scripts: new Set(scripts),
+  joins,
+})
+const xargsValueFlags = ["-n", "-L", "-P", "-s", "-I", "-E", "-d", "-a"]
+const wrappers = new Map([
+  ["env", wrapper(["-u", "--unset", "-C", "--chdir"], { scripts: ["-S", "--split-string"] })],
+  ["command", wrapper()],
+  ["builtin", wrapper()],
+  ["exec", wrapper(["-a"])],
+  ["time", wrapper(["-f", "--format", "-o", "--output"])],
+  ["nohup", wrapper()],
+  ["setsid", wrapper()],
+  ["unbuffer", wrapper()],
+  ["sudo", wrapper(["-u", "-g", "-h", "-p", "-C", "-D", "-r", "-t", "-U", "-T"])],
+  ["doas", wrapper(["-u", "-C"])],
+  ["nice", wrapper(["-n", "--adjustment"])],
+  ["ionice", wrapper(["-c", "--class", "-n", "--classdata", "-p", "-P", "-u"])],
+  ["stdbuf", wrapper(["-i", "-o", "-e"])],
+  ["timeout", wrapper(["-s", "--signal", "-k", "--kill-after"], { positional: 1 })],
+  ["taskset", wrapper([], { positional: 1 })],
+  [
+    "flock",
+    wrapper(["-w", "--timeout", "-E", "--conflict-exit-code"], { positional: 1, scripts: ["-c", "--command"] }),
+  ],
+  ["xargs", wrapper(xargsValueFlags)],
+  ["watch", wrapper(["-n", "--interval"], { joins: true })],
+  ["eval", wrapper([], { joins: true })],
+])
+const reserved = new Set(["if", "then", "elif", "else", "do", "while", "until", "!", "{", "}"])
 const shells = new Set(["sh", "bash", "zsh", "dash"])
 const assignment = /^[A-Za-z_][A-Za-z0-9_]*=/
 const gitOptionsWithValue = new Set(["-C", "-c", "--git-dir", "--work-tree", "--namespace", "--config-env"])
@@ -139,7 +170,7 @@ const commitLongWithValue = new Set([
   "--trailer",
   "--pathspec-from-file",
 ])
-const skipsHooks = (word) => word.startsWith("--no-veri") && "--no-verify".startsWith(word.split("=")[0])
+const skipsHooks = (word) => word.startsWith("--no-v") && "--no-verify".startsWith(word.split("=")[0])
 const emptiesHooksPath = (value) => /^core\.hookspath=/i.test(value)
 
 const commitSkipsHooks = (args) => {
@@ -163,14 +194,36 @@ const commitSkipsHooks = (args) => {
   return false
 }
 
-const withoutWrappers = (words) => {
-  let rest = words
-  while (rest.length > 0 && (assignment.test(rest[0]) || wrappers.has(path.basename(rest[0])))) {
-    const wrapper = wrappers.has(path.basename(rest[0]))
-    rest = rest.slice(1)
-    if (wrapper) while (rest.length > 0 && (rest[0].startsWith("-") || assignment.test(rest[0]))) rest = rest.slice(1)
+const wrapped = (args, { values, positional, scripts, joins }) => {
+  let at = 0
+  let left = positional
+  while (at < args.length) {
+    if (args[at] === "--") at += 1
+    else if (scripts.has(args[at])) return { script: args[at + 1] ?? "" }
+    else if (args[at].startsWith("-")) at += values.has(args[at]) ? 2 : 1
+    else if (left > 0) {
+      left -= 1
+      at += 1
+    } else break
   }
-  return rest
+  const command = args.slice(at)
+  return joins ? { script: command.join(" ") } : { command }
+}
+
+const unwrapped = (words) => {
+  let rest = words
+  while (rest.length > 0) {
+    const [first, ...args] = rest
+    const wrapper = wrappers.get(path.basename(first))
+    if (reserved.has(first) || assignment.test(first)) rest = args
+    else if (wrapper === undefined) break
+    else {
+      const inner = wrapped(args, wrapper)
+      if (inner.script !== undefined) return inner
+      rest = inner.command
+    }
+  }
+  return { command: rest }
 }
 
 const gitRefusal = (args) => {
@@ -193,14 +246,6 @@ const gitRefusal = (args) => {
 
 const killsByName = new Set(["pkill", "killall"])
 const searchers = new Set(["ps", "pgrep", "pidof", "lsof", "fuser"])
-const xargsValueFlags = new Set(["-n", "-L", "-P", "-s", "-I", "-E", "-d", "-a"])
-const xargsProgram = (args) => {
-  for (let at = 0; at < args.length; at += 1) {
-    if (xargsValueFlags.has(args[at])) at += 1
-    else if (!args[at].startsWith("-")) return path.basename(args[at])
-  }
-  return undefined
-}
 const bodyFlags = new Set(["--body", "--body-file", "-b", "-F"])
 const bodyField = /^body=/
 
@@ -291,30 +336,49 @@ const refusals = {
   },
 }
 
-export const refusedCommand = (line) => {
+const scanned = (line) => {
   const kills = new Set()
   const searches = new Set()
+  const inner = (script, pipeline) => {
+    const found = scanned(script)
+    if (found.searches) searches.add(pipeline)
+    if (found.kills) kills.add(pipeline)
+    return found.refusal
+  }
+  const result = (refusal) => ({
+    refusal,
+    kills: kills.size > 0,
+    searches: searches.size > 0,
+  })
   for (const words of simpleCommands(line)) {
-    const [program, ...args] = withoutWrappers(words)
+    const { command, script } = unwrapped(words)
+    if (script !== undefined) {
+      const refusal = inner(script, words.pipeline)
+      if (refusal) return result(refusal)
+      continue
+    }
+    const [program, ...args] = command
     if (program === undefined) continue
     const name = path.basename(program)
     if (searchers.has(name)) searches.add(words.pipeline)
-    if (name === "kill" || (name === "xargs" && xargsProgram(args) === "kill")) kills.add(words.pipeline)
-    if (killsByName.has(name)) return refusals.kill
+    if (name === "kill") kills.add(words.pipeline)
+    if (killsByName.has(name)) return result(refusals.kill)
     if (name === "gh") {
       const refusal = ghRefusal(args)
-      if (refusal) return refusal
+      if (refusal) return result(refusal)
     } else if (shells.has(name)) {
-      const script = args.findIndex((arg) => /^-[a-z]*c[a-z]*$/.test(arg))
-      const refusal = script === -1 ? undefined : refusedCommand(args[script + 1] ?? "")
-      if (refusal) return refusal
+      const at = args.findIndex((arg) => /^-[a-z]*c[a-z]*$/.test(arg))
+      const refusal = at === -1 ? undefined : inner(args[at + 1] ?? "", words.pipeline)
+      if (refusal) return result(refusal)
     } else if (name === "git") {
       const refusal = gitRefusal(args)
-      if (refusal) return refusal
+      if (refusal) return result(refusal)
     }
   }
-  return [...kills].some((pipeline) => searches.has(pipeline)) ? refusals.kill : undefined
+  return result([...kills].some((pipeline) => searches.has(pipeline)) ? refusals.kill : undefined)
 }
+
+export const refusedCommand = (line) => scanned(line).refusal
 
 const readStdin = async () => {
   let text = ""
