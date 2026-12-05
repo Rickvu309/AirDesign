@@ -1,0 +1,7 @@
+{
+  "id": "G4-ESTATE-ESHOP",
+  "title": "Microsoft .NET architecture guide: Design a microservice-oriented application, eShopOnContainers",
+  "url": "https://learn.microsoft.com/en-us/dotnet/architecture/microservices/multi-container-microservice-net-applications/microservice-application-design",
+  "tier": 1,
+  "read": "summary"
+}

@@ -1,0 +1,309 @@
+import { BlockPropertyError, counts, filled, items } from "../block-props.js"
+import type { Item } from "../block-props.js"
+import type { Kit } from "../parts/define-part.js"
+import { defineBlock } from "./define-block.js"
+import { rowsLayout, type RowsLink } from "./rows-layout.js"
+import { fitPoster, rowsFormOf, rowsSize, type RowsForm, type RowsSize } from "./rows-poster.js"
+import { protocolKey, rowsView, wholeEntries } from "./rows-view.js"
+import type { ZonePart } from "./zone-layout.js"
+
+type Lane = Item<"name" | "team", "icon">
+type Service = Item<"name" | "layer" | "type" | "technology" | "does", "icon">
+type Call = Item<"from" | "to" | "says" | "over" | "kind", "protocolMeaning">
+type Input = {
+  readonly size: RowsSize
+  readonly product: string
+  readonly finding: string
+  readonly zones: readonly Lane[]
+  readonly elements: readonly Service[]
+  readonly links: readonly Call[]
+}
+
+const slide = counts({ lanes: 2, links: 8 })
+const poster = counts({ lanes: 3, links: 12 })
+const kinds = ["call", "event"] as const
+const neighbours =
+  "Use container-view for runnable parts without owners or call kinds. Use dependency-map for plain prerequisite links."
+const split = "Split a larger map by domain, keeping the service and contract names."
+const storeType = /\b(database|data store|store|cache|bucket|table|schema|ledger|index)\b/iu
+const spineType = /\b(gateway|bus|broker)\b/iu
+
+const sizes = {
+  slide: {
+    "card.w": "{sizing.microservicesMap.slide.card.w}",
+    icons: "{sizing.microservicesMap.slide.icons}",
+    threeLineLabels: "{sizing.microservicesMap.slide.threeLineLabels}",
+    labelRoom: "{sizing.microservicesMap.slide.labelRoom}",
+    laneGap: "{sizing.microservicesMap.slide.laneGap}",
+    pad: "{sizing.microservicesMap.slide.pad}",
+    spineGap: "{sizing.microservicesMap.slide.spineGap}",
+    storeGap: "{sizing.microservicesMap.slide.storeGap}",
+    wideLabel: "{sizing.microservicesMap.slide.wideLabel}",
+  },
+  poster: {
+    "card.w": "{sizing.microservicesMap.poster.card.w}",
+    icons: "{sizing.microservicesMap.poster.icons}",
+    threeLineLabels: "{sizing.microservicesMap.poster.threeLineLabels}",
+    labelRoom: "{sizing.microservicesMap.poster.labelRoom}",
+    laneGap: "{sizing.microservicesMap.poster.laneGap}",
+    pad: "{sizing.microservicesMap.poster.pad}",
+    spineGap: "{sizing.microservicesMap.poster.spineGap}",
+    storeGap: "{sizing.microservicesMap.poster.storeGap}",
+    wideLabel: "{sizing.microservicesMap.poster.wideLabel}",
+  },
+} as const
+
+const refuse = (field: string, note: string): never => {
+  throw new BlockPropertyError(field, `microservices-map: ${note}`)
+}
+
+const fits = ({ zones, links }: Input, limits: typeof slide | typeof poster) =>
+  zones.length <= limits.lanes && links.length <= limits.links
+
+const formOf = (input: Input) => rowsFormOf(input.size, fits(input, slide))
+
+const laneName = ({ name, team }: Lane) => `${name.trim()} · ${team.trim()}`
+
+function scope({ zones, elements, links }: Input, form: RowsForm, kit: Kit) {
+  if (zones.length < 2) refuse("zones", `Give two or more domain lanes, each named with its owning team. ${neighbours}`)
+  for (const { name, team } of zones) if (!team.trim()) refuse("zones", `Name the team that owns "${name}" in team.`)
+  const laneOf = new Map<string, string>()
+  for (const { name, layer } of elements) {
+    const lane = zones.find((zone) => zone.name.trim() === layer.trim())
+    if (lane !== undefined) laneOf.set(name.trim(), lane.name.trim())
+  }
+  const pairs = zones.map((zone) => {
+    const members = elements.filter(({ name }) => laneOf.get(name.trim()) === zone.name.trim())
+    const services = members.filter(({ type }) => !storeType.test(type))
+    const stores = members.filter(({ type }) => storeType.test(type))
+    if (services.length !== 1 || stores.length !== 1)
+      refuse(
+        "elements",
+        `Put one service and the store it owns in "${zone.name}". A stateless service belongs in container-view. ${split}`,
+      )
+    return { service: services[0]!, store: stores[0]! }
+  })
+  const stores = new Set(pairs.map(({ store }) => store.name.trim()))
+  const outside = elements.filter(({ name }) => !laneOf.has(name.trim()))
+  const gateways = outside.filter(({ type }) => /\bgateway\b/iu.test(type))
+  const buses = outside.filter(({ type }) => spineType.test(type) && !/\bgateway\b/iu.test(type))
+  if (gateways.length + buses.length === 0 || gateways.length > 1 || buses.length > 1)
+    refuse(
+      "elements",
+      "Add one shared gateway (type Gateway) or event bus (type Message bus), or one of each, outside the lanes.",
+    )
+  for (const { name, type } of outside)
+    if (type.trim().toLowerCase() === "person" && gateways.length === 0)
+      refuse("elements", `Put "${name}" in front of a gateway, or leave people out of a map with only an event bus.`)
+  for (const link of links) {
+    if (!(kinds as readonly string[]).includes(link.kind.trim()))
+      refuse("links", `Give "${link.from} to ${link.to}" kind call or event.`)
+    if (!link.says?.trim()) refuse("links", `Name the operation or event on "${link.from} to ${link.to}" in says.`)
+    const store = [link.from.trim(), link.to.trim()].find((end) => stores.has(end))
+    if (store !== undefined)
+      refuse("links", `Leave "${store}" unlinked. Its lane pairs it with the service that owns it.`)
+  }
+  if (!links.some(({ kind }) => kind.trim() === "call") || !links.some(({ kind }) => kind.trim() === "event"))
+    refuse("links", `Show at least one synchronous call and one asynchronous event. ${neighbours}`)
+  const spines = [...gateways, ...buses].map(({ name }) => name.trim())
+  const reached = new Set(
+    links.flatMap(({ from, to }) => {
+      const [one, two] = [from.trim(), to.trim()]
+      const other = spines.includes(one) ? two : spines.includes(two) ? one : undefined
+      const lane = other === undefined ? undefined : laneOf.get(other)
+      return lane === undefined ? [] : [lane]
+    }),
+  )
+  if (reached.size < 2) refuse("links", `Link the shared gateway or bus to services in two or more lanes.`)
+  const limits = form === "poster" ? poster : slide
+  const lanes = form === "poster" ? limits.lanes : kit.number("{sizing.microservicesMap.lanes}")
+  if (zones.length > lanes || links.length > limits.links) {
+    const larger = form === "poster" ? split : `Use size poster for a larger map. ${split}`
+    refuse("zones", `Use up to ${String(lanes)} lanes and ${String(limits.links)} links. ${larger}`)
+  }
+  const top = gateways[0]?.name
+  const bottom = buses[0]?.name
+  return { pairs, spines: { ...(top === undefined ? {} : { top }), ...(bottom === undefined ? {} : { bottom }) } }
+}
+
+function drawing(input: Input, form: RowsForm, kit: Kit) {
+  const { pairs, spines } = scope(input, form, kit)
+  const lanes = new Map(input.zones.map((zone) => [zone.name.trim(), laneName(zone)]))
+  const v = (name: keyof (typeof sizes)["slide"]) => kit.number(sizes[form][name])
+  const icons = v("icons") > 0
+  const inLane = (part: Service): ZonePart => ({
+    ...part,
+    layer: lanes.get(part.layer.trim()) ?? "",
+    icon: icons ? (part.icon ?? "") : "",
+  })
+  const facing = (index: number) => index === 0 || spines.top !== undefined
+  const order = pairs.flatMap(({ service, store }, index) => (facing(index) ? [store, service] : [service, store]))
+  const ordered = [...order, ...input.elements.filter((part) => !order.includes(part))].map(inLane)
+  const links: RowsLink[] = input.links.map((link) => ({ ...link, dashed: link.kind.trim() === "event" }))
+  const cut = (_: string, note: string): never => refuse("elements", `${note}. ${split}`)
+  const graph = rowsLayout(
+    {
+      parts: ordered,
+      zones: input.zones.map((zone) => ({ name: laneName(zone), icon: icons ? (zone.icon ?? "") : "" })),
+      links,
+      limits: { across: 2, cardWidth: v("card.w") },
+      spines,
+      gap: {
+        column: v("storeGap"),
+        between: v("laneGap"),
+        row: v("storeGap"),
+        people: v("spineGap"),
+        side: v("storeGap"),
+        spine: v("spineGap"),
+        pad: v("pad"),
+        labelRoom: v("labelRoom"),
+        threeLineLabels: v("threeLineLabels") > 0,
+        wideLabel: v("wideLabel"),
+      },
+      refuse: form === "poster" ? cut : refuse,
+    },
+    kit,
+  )
+  const calls = new Set(input.links.map(({ kind }) => kind.trim()))
+  const marks = wholeEntries([
+    "Dashed frame: domain lane and its owning team",
+    "Card beside a service: its own store",
+    "Plain card: shared by all lanes",
+    ...(calls.has("call") ? ["Solid arrow: synchronous call [protocol]"] : []),
+    ...(calls.has("event") ? ["Dashed arrow: asynchronous event [protocol]"] : []),
+  ])
+  const protocols = protocolKey(input.links)
+  const key = `**Key** · ${marks}${protocols === "" ? "" : ` · ${wholeEntries(protocols.split(" · "))}`}`
+  const heading = `${input.product.trim()} microservices map · ${input.finding.trim()}`
+  const width = Math.max(graph.width, kit.number("{sizing.microservicesMap.minimum.w}"))
+  const gap = kit.number("{gap.related}")
+  const height = Math.ceil(
+    graph.height + 2 * gap + kit.labelSize(`**${heading}**`, "body", width).h + kit.labelSize(key, "caption", width).h,
+  )
+  if (form === "poster") fitPoster({ w: width, h: height }, kit, (note) => refuse("elements", `${note}. ${split}`))
+  const region =
+    form === "poster" ? ("{sizing.zonePoster.w}" as const) : ("{layout.region.microservicesMap.w}" as const)
+  return { graph, heading, key, width, height, gap, region }
+}
+
+export const microservicesMap = defineBlock({
+  name: "microservices-map",
+  need: "explain",
+  family: "architecture-diagrams",
+  checkLines: true,
+  layout: "graph",
+  purpose: "Show one product's services in team lanes, their stores, calls and events.",
+  guidance: `Give each domain lane a name and its owning team in zones. Put one service and the store it owns in each lane with layer; the lane pairs them, so leave the store unlinked. Add one shared gateway (type Gateway) or event bus (type Message bus) with layer empty, linked to services in two or more lanes. Give every link kind call or event, the operation or event contract in says and the protocol in over. Use protocolMeaning to explain a protocol in the key. Name a finding the map shows. Size auto uses the slide limits first. ${neighbours}`,
+  advice: split,
+  formOf,
+  minimum: (props, _form, kit) => {
+    return { w: drawing(props, formOf(props) ?? "slide", kit).width }
+  },
+  variants: [],
+  props: {
+    size: rowsSize(),
+    product: filled("Basketful"),
+    finding: filled("Orders hear of payments only through the bus"),
+    zones: items(
+      ["name", "team"],
+      [
+        { name: "Ordering", team: "Checkout team" },
+        { name: "Payments", team: "Money team" },
+      ],
+      { min: 2, max: poster.lanes, deferMax: true },
+      ["icon"],
+      neighbours,
+    ),
+    elements: items(
+      ["name", "layer", "type", "technology", "does"],
+      [
+        {
+          name: "Order service",
+          layer: "Ordering",
+          type: "Service",
+          technology: "Go",
+          does: "Takes orders",
+          icon: "tech/go",
+        },
+        {
+          name: "Order store",
+          layer: "Ordering",
+          type: "Database",
+          technology: "Aurora",
+          does: "Holds orders",
+          icon: "aws/aurora",
+        },
+        {
+          name: "Payment service",
+          layer: "Payments",
+          type: "Service",
+          technology: "Java",
+          does: "Charges cards",
+          icon: "tech/java",
+        },
+        {
+          name: "Payment ledger",
+          layer: "Payments",
+          type: "Database",
+          technology: "MySQL",
+          does: "Holds charges",
+          icon: "tech/mysql",
+        },
+        {
+          name: "Event bus",
+          layer: "",
+          type: "Message bus",
+          technology: "Kafka",
+          does: "Carries payment events",
+          icon: "tech/kafka",
+        },
+      ],
+      { min: 5, max: 2 * poster.lanes + 3, deferMax: true },
+      ["icon"],
+      "Use a lane name as layer for a service and its store. Leave layer empty for the gateway or bus.",
+    ),
+    links: items(
+      ["from", "to", "says", "over", "kind"],
+      [
+        {
+          from: "Order service",
+          to: "Payment service",
+          says: "POST /charges",
+          over: "HTTPS",
+          kind: "call",
+          protocolMeaning: "secure web",
+        },
+        {
+          from: "Payment service",
+          to: "Event bus",
+          says: "Publishes PaymentMade",
+          over: "Kafka",
+          kind: "event",
+          protocolMeaning: "event stream",
+        },
+        { from: "Event bus", to: "Order service", says: "Delivers PaymentMade", over: "Kafka", kind: "event" },
+      ],
+      { min: 2, max: poster.links, deferMax: true },
+      ["protocolMeaning"],
+      "Set kind to call or event. Name the operation or event in says and the protocol in over. Leave stores unlinked.",
+    ),
+  },
+  build: (props, kit) => {
+    const { graph, heading, key, width, height, gap, region } = drawing(props, formOf(props) ?? "slide", kit)
+    return rowsView(
+      {
+        name: "Microservices map",
+        heading,
+        headingSize: "small",
+        key,
+        graph: graph.child,
+        width,
+        regionWidth: kit.number(region),
+        height,
+        gap,
+        hug: formOf(props) !== "poster",
+      },
+      kit,
+    )
+  },
+})

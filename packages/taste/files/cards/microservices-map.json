@@ -1,0 +1,161 @@
+{
+  "name": "microservices-map",
+  "kind": "block",
+  "exhibits": ["architecture-diagram", "technical-figure"],
+  "layout": "graph",
+  "job": "Use this view to show the services of one product in bounded-domain lanes named for their owning teams. Follow the synchronous API calls and asynchronous events across domains through the gateway or bus and show the store each service owns. Use container-view for generic runnable parts without ownership or call kinds. Use dependency-map for plain prerequisite links.",
+  "references": [
+    {
+      "title": "Azure Architecture Center, Microservices architecture style",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/microservices",
+      "what was measured": "SVG fitted to ≈ 1460 × 1080. Domain service name ink (first line). Top service to its SQL database (horizontal) ≈ 310 px. Microservices zone left edge to the top service card ≈ 57 px. Shows separately owned data and a shared messaging spine, with generic domains and no team labels.",
+      "measurements at 1920x1080 px": {
+        "element name ink height": 12,
+        "clear gap between parts": 310,
+        "zone inset": 57
+      }
+    },
+    {
+      "title": "Microsoft .NET architecture guide, eShopOnContainers, fig. 6-1",
+      "url": "https://learn.microsoft.com/en-us/dotnet/architecture/microservices/multi-container-microservice-net-applications/microservice-application-design#eshoponcontainers-a-reference-application-for-net-and-microservices-deployed-using-containers",
+      "what was measured": "1306 × 734 PNG × 1.470, fitted to 1920 × 1079. Catalog microservice name ink. Catalog container icon to SQL Server store icon (horizontal) ≈ 63 px, Catalog boundary left to container icon ≈ 41 px. Identity, Catalog, Ordering and Basket separate apps and stores. The event bus and API gateways are explicit. The caption describes communication kinds the image mostly distinguishes with geometry and envelope marks.",
+      "measurements at 1920x1080 px": {
+        "element name ink height": 19,
+        "clear gap between parts": 63,
+        "zone inset": 41
+      }
+    },
+    {
+      "title": "AWS, Simple microservices architecture on AWS, fig. 1",
+      "url": "https://docs.aws.amazon.com/whitepapers/latest/microservices-on-aws/simple-microservices-architecture-on-aws.html",
+      "what was measured": "1318 × 1020 JPEG × 1.059. Amazon Aurora first-line ink. ALB to Amazon ECS (horizontal) ≈ 99 px. Compute implementation boundary left to ALB ≈ 76 px. Shows one service with several stores across technical groups, useful for spacing of an individual service’s parts.",
+      "measurements at 1920x1080 px": {
+        "element name ink height": 22,
+        "clear gap between parts": 99,
+        "zone inset": 76
+      }
+    },
+    {
+      "title": "Microsoft .NET architecture guide, Polyglot microservices, fig. 6-3",
+      "url": "https://learn.microsoft.com/en-us/dotnet/architecture/microservices/multi-container-microservice-net-applications/microservice-application-design#the-new-world-multiple-architectural-patterns-and-polyglot-microservices",
+      "what was measured": "1765 × 1139 PNG × 0.948. Microservice 1 name ink ≈ 23 px. In its service frame the runtime icon to SQL Server icon gap is ≈ 116 px horizontally and frame to runtime inset ≈ 76 px. Large-format density reference: 12 named service frames, nine with private stores. The last three have no store, and interservice traffic is outside the figure’s scope.",
+      "measurements at 1920x1080 px": {
+        "element name ink height": 23,
+        "clear gap between parts": 116,
+        "zone inset": 76
+      }
+    }
+  ],
+  "rules": [
+    {
+      "id": "microservices-map-domains",
+      "rule": "Are the services grouped into named lanes that correspond to bounded business domains?",
+      "source": {
+        "id": "G4-ESTATE-AZURE-DOMAINS",
+        "section": "Introduction and Define bounded contexts. Domain boundaries follow the models of business capabilities. The lane drawing is AirDesign’s A1 convention."
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "microservices-map-teams",
+      "rule": "Does each domain lane identify the team that owns its services, with an explicit service-level owner when ownership varies inside a lane?",
+      "source": {
+        "id": "G4-ESTATE-AZURE-MICROSERVICES",
+        "section": "What are microservices? and Benefits / Small, focused teams. Displaying the responsible team is the AirDesign A1 convention."
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "microservices-map-service-stores",
+      "rule": "Is each service paired visually with the named store or schema it owns, with the ownership still clear if the physical database is shared?",
+      "source": {
+        "id": "G4-ESTATE-ESHOP",
+        "section": "Data sovereignty per microservice: an autonomous data source per microservice, with several logical databases hosted in one SQL Server container in the sample"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "microservices-map-call-kinds",
+      "rule": "Can the reader distinguish synchronous requests from asynchronous events on the visible paths?",
+      "source": {
+        "id": "FIELD-azure-well-architected-architecture-design-diagrams",
+        "section": "Diagramming practices / Provide a legend: “solid is a synchronous call while dash is asynchronous” is its example of line semantics that need a legend. It does not require the distinction; requiring it is the A1 signature."
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "microservices-map-contracts",
+      "rule": "Are the caller and consumer shown with the API operation or published event contract that joins them?",
+      "source": {
+        "id": "G4-ESTATE-AZURE-DOMAINS",
+        "section": "Define bounded contexts / Open Host Service and Published Language: well-defined exposed APIs or shared contract formats. Naming the operation or event on the drawing is the AirDesign A1 convention."
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "microservices-map-cross-domain-handoff",
+      "rule": "Does a shared gateway or bus visibly carry at least one crossing between domain lanes?",
+      "source": {
+        "id": "G4-ESTATE-ESHOP",
+        "section": "Communication architecture after fig. 6-1: HTTP through gateways and asynchronous event propagation through a bus. The cross-domain requirement is set by A1."
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "microservices-map-key",
+      "rule": "Does the key explain every line style, border and mark the diagram uses, and repeat nothing already labelled in place? An icon inside a card that names its service is labelled by that card.",
+      "source": {
+        "id": "FIELD-azure-well-architected-architecture-design-diagrams",
+        "section": "Diagramming practices / Provide a legend and Design for accessibility"
+      },
+      "basis": "standard"
+    }
+  ],
+  "range": [
+    {
+      "case": "Smallest box, 1080 × 640 px (estimate)",
+      "expected": "Two 360 px lanes (248 px service cards, 56 px side insets), a 264 px shared crossing channel and 64 px margins: 1048 px. “GET /customer-profiles” is 263 px at 24 px Geist and “CustomerUpdated.v2” about 232 px, so each fits the channel on one line. 44 px lane headings, 148 px service cards, a 64 px store channel, 92 px stores, a 52 px crossing channel, an 80 px bus, a 56 px key and a 44 px outer inset use 580 px, with room for wrapped labels. Refuse a smaller box and name the minimum."
+    },
+    {
+      "case": "Two services",
+      "expected": "Show two owning-team lanes with a service and its own store in each. Use an API operation on the synchronous path and a named event contract through the shared bus on the asynchronous path."
+    },
+    {
+      "case": "Most parts on a slide",
+      "expected": "Up to four lanes with one service and its store each, plus a shared gateway or bus, or both when the key and routes fit. Four 336 px lanes (44 px side insets, inside the measured 41-76 px) and three 100 px gutters need 1644 px of the 1680 px body; 28 px names and 24 px supporting text fit the 680 px height. 4:3: three lanes (estimate)."
+    },
+    {
+      "case": "Poster at 1920 × 1080 (24 px floor, G4-7)",
+      "expected": "Up to five services, each with its own store, in up to five lanes, plus one gateway and one bus, with every text at 24 px or more (estimate). The poster body is taken as 1760 × 880 px (40 px margins less than the slide, a 120 px title band; an estimate until layout.region.poster.* exists). Five 336 px lanes and four 20 px gutters fill 1760 px; 44 + 152 + 64 + 120 + 100 + 80 + 56 + 48 = 664 px of height. Evidence: Microsoft fig. 6-3 shows 12 service frames and 9 stores, with its smallest technology labels near 13 px ink (≈ 18 px nominal by ink ÷ 0.72) on a 1673 × 1080 fit. Scaled to 24 px by area ((18/24)² × page-area ratio 0.86) it holds about 10 parts, five service–store pairs, which matches the grid. Beyond five, split by domain with the same service and contract names."
+    },
+    {
+      "case": "Long names",
+      "expected": "Wrap a domain or service name to two lines. Use an unambiguous display label for a long API or event, with its exact identifier available in a nearby note."
+    },
+    {
+      "case": "Missing store, team or call kind",
+      "expected": "Ask for the store ownership, team or call kind that the diagram needs. If a service is known to be stateless and is central to the story, use container-view to represent it without inventing a data store. Use dependency-map when the input only specifies prerequisites, and split larger maps by domain."
+    }
+  ],
+  "measures": [
+    {
+      "id": "microservices-map-part-gap",
+      "what": "Clear gap between the indicated parts",
+      "how": "Measure the nearest clear distance between the sampled facing box or icon edges along their shared axis after fitting the figure. The references name the sampled parts and axis.",
+      "min": 63,
+      "max": 310,
+      "unit": "px",
+      "basis": "Measured, no published source. Approximate observations in reference order, omitting inapplicable specimens: 310, 63, 99, 116. These ranges describe the sampled figures. Slide and poster fit limits are stated in the range cases."
+    },
+    {
+      "id": "microservices-map-zone-inset",
+      "what": "Clear inset from a zone to a contained part",
+      "how": "Measure a single side-to-side inset from the named zone border to the nearest edge of the sampled child on the indicated side after fitting the figure.",
+      "min": 41,
+      "max": 76,
+      "unit": "px",
+      "basis": "Measured, no published source. Approximate observations in reference order, omitting inapplicable specimens: 57, 41, 76, 76. These ranges describe the sampled figures. Slide and poster fit limits are stated in the range cases."
+    }
+  ],
+  "evidence limitations": "The density reference includes stateless services and no cross-service edges. None of the measured figures combines team names with named contracts and explicit sync/async styles. A1 supplies the combined scope. The element-name ink measure was dropped: its maximum is under the 24-25 px ink of a 28 px Geist name with descenders, so our own drawing could never meet it. The ink figures stay in the references. Our geometry sits inside the part-gap (63-310 px: the 64 px store channel) and zone-inset (41-76 px: 44-56 px lane insets) ranges."
+}
