@@ -1,35 +1,256 @@
 {
   "block": "decision-tree",
-  "definition": "sha256:a24a154a4d671d6ceaaf95afbbadeda1f95f854cf4757b3cc0162511b0638b14",
+  "definition": "sha256:6c29171beaf36e9867659d55bf731907712bee898d18384074fe566365c315d8",
   "checklist": "sha256:1d5fb70951b9f2f46937c76e51ff5a5f6e8ec626e28f28cb7cd9ea7d7c7150c1",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"
   },
-  "date": "2026-12-03",
+  "date": "2026-12-05",
   "images": {
-    "consulting": "sha256:836bd04920315c1cb30e7b449b8670f40aebc57d36db17b901b4311004cd631e",
-    "midnight": "sha256:e5313a2f058d94b50beb703eed8f4373005b5bfc271ffea10728a5da62ff9032",
-    "neutral": "sha256:df6a0d3710228036ca29906f4d748777dfc0cf1a4357877ebeeaf34376caef3e"
+    "clinical": "sha256:247bc5c64570ff04466cd796462503c53907d9252bbf0aa7fa2cb1d5b147861b",
+    "consulting": "sha256:0f25d482b851a18b73753b8f0f2ea006466c0d1c191fdc6de972dcc225656070",
+    "editorial": "sha256:3668fe88d8beb36edf203bca3eafaa1eaa3f08462e4fe00b86ada7f6c9363d97",
+    "midnight": "sha256:1b87cc94c899159a03dc76f66a0af4b3fe8ce3afbd011da7337accd3a256e7c8",
+    "neutral": "sha256:79f8f6829e1b7b7ea70d2eab9003bfbc234f7a7f834a8530182f12627c682b3e",
+    "technical": "sha256:e1099bc1287abf13809e0a52fab152442026402e360f73de3216c2addfbeb4e7"
   },
   "answers": {
-    "consulting": {
+    "clinical": {
+      "dtree-one-root": {
+        "answer": "yes",
+        "evidence": "Every path traces back left to the single pale grey box 'Will it hold customer data?' at the far left edge, which splits into Yes and No."
+      },
+      "dtree-only-splits": {
+        "answer": "yes",
+        "evidence": "Thin slate bracket connectors only fork rightwards; the ten light blue outcome bars each receive one line and no two branches merge or loop back."
+      },
+      "dtree-branches-labelled": {
+        "answer": "yes",
+        "evidence": "Each fork carries a small grey 'Yes' or 'No' word on its line, e.g. 'Yes' before 'Board approval' and 'No' before 'Security review'."
+      },
+      "dtree-questions-answerable": {
+        "answer": "yes",
+        "evidence": "All seven grey nodes are yes/no questions ending in '?', such as 'Over €50k a year?' and 'ISO 27001 within 90 days?', each with exactly a Yes and a No branch."
+      },
+      "dtree-every-path-ends": {
+        "answer": "yes",
+        "evidence": "All ten branches terminate in a sky-blue outcome bar on the right, from 'Board approval' down to 'Manager approval'; no question is left dangling."
+      },
       "dtree-outcomes-explained": {
         "answer": "n/a",
-        "evidence": "Outcomes do not differ: all nine end boxes, Board approval through Manager approval, share one periwinkle fill and rectangular shape, while questions sit in grey boxes."
+        "evidence": "No outcome kinds differ: all ten end bars share one identical sky-blue fill and rectangle shape, so the slide has nothing to key."
+      },
+      "dtree-one-direction": {
+        "answer": "yes",
+        "evidence": "Tree reads left to right; first-rank questions sit in one column at x≈476, second rank at x≈832, third rank ('Over €50k a year?', 'Approved tool fits?') at x≈1188, outcomes right-aligned."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black navy labels sit on pale grey question boxes and on mid sky-blue outcome bars, both well above 4.5:1; Yes/No labels are dark grey on white."
+      }
+    },
+    "consulting": {
+      "dtree-one-root": {
+        "answer": "yes",
+        "evidence": "The neutral grey root box 'Will it hold customer data?' at mid-left is the only starting node; both the Yes (vendor) and No (approved list) halves stem from its one bracket."
+      },
+      "dtree-only-splits": {
+        "answer": "yes",
+        "evidence": "Dark grey elbow lines fan out only to the right; each periwinkle outcome bar, e.g. 'Self-install' with its long Yes leader, has a single parent and nothing rejoins."
+      },
+      "dtree-branches-labelled": {
+        "answer": "yes",
+        "evidence": "Every branch line has a 'Yes' or 'No' tag beside it, including the long leaders 'No — Legal review' and 'No — Manager approval'."
+      },
+      "dtree-questions-answerable": {
+        "answer": "yes",
+        "evidence": "Split nodes are closed questions with question marks ('Data kept in the EU?', 'On the approved list?', 'Over €10k a year?'), each answered Yes or No; none is a step."
+      },
+      "dtree-every-path-ends": {
+        "answer": "yes",
+        "evidence": "Ten paths close on ten periwinkle-blue outcome boxes stacked at the right ('Trial licence', 'Refusal', 'Purchase order' etc.); no branch stops at a grey question."
+      },
+      "dtree-outcomes-explained": {
+        "answer": "n/a",
+        "evidence": "Outcomes are not differentiated: every result box is the same periwinkle blue rectangle, so no colour or shape coding needs a legend here."
+      },
+      "dtree-one-direction": {
+        "answer": "yes",
+        "evidence": "Growth is strictly left to right; 'Vendor has ISO 27001?' and 'On the approved list?' share one column, the four next questions share a second, and the last two share a third."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Black-navy bold text on light grey question fills and on the lighter periwinkle outcome fills reads clearly, comfortably over AA; grey Yes/No tags on white are also dark enough."
+      }
+    },
+    "editorial": {
+      "dtree-one-root": {
+        "answer": "yes",
+        "evidence": "On the cream page a single beige box 'Will it hold customer data?' is the leftmost node and the source of every branch."
+      },
+      "dtree-only-splits": {
+        "answer": "yes",
+        "evidence": "Brown hairline brackets only divide as they move right; each terracotta-pink outcome, e.g. 'Refusal', ends one path and no lines converge."
+      },
+      "dtree-branches-labelled": {
+        "answer": "yes",
+        "evidence": "Brown 'Yes'/'No' words sit on every connector, including both leaves of 'Approved tool fits?' (Yes — Approved tool, No — Purchase order)."
+      },
+      "dtree-questions-answerable": {
+        "answer": "yes",
+        "evidence": "Each beige split box is a binary question ('Vendor has ISO 27001?', 'On the approved list?' wrapped on two lines) with a Yes and a No exit."
+      },
+      "dtree-every-path-ends": {
+        "answer": "yes",
+        "evidence": "All ten paths finish in salmon/terracotta outcome blocks right-aligned at the edge, e.g. 'Legal review' and 'Manager approval'."
+      },
+      "dtree-outcomes-explained": {
+        "answer": "n/a",
+        "evidence": "No outcomes that differ in colour or shape: the ten end blocks share the same dusty terracotta fill and plain rectangle on the cream page."
+      },
+      "dtree-one-direction": {
+        "answer": "yes",
+        "evidence": "Left-to-right layout with beige question boxes aligned in three clean columns (x≈477, 834, 1191); terracotta outcomes form a fourth column."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark brown-black bold text on beige question fills and on the medium terracotta outcome fills stays clearly legible, above 4.5:1; brown Yes/No on cream is also readable."
       }
     },
     "midnight": {
+      "dtree-one-root": {
+        "answer": "yes",
+        "evidence": "On the near-black navy slide, the dark slate box 'Will it hold customer data?' at left is the sole root feeding both halves."
+      },
+      "dtree-only-splits": {
+        "answer": "yes",
+        "evidence": "Light grey lines on navy fork only to the right; each royal-blue outcome tile has one incoming line and no branch rejoins another."
+      },
+      "dtree-branches-labelled": {
+        "answer": "yes",
+        "evidence": "Light grey 'Yes' and 'No' labels mark every connector, e.g. 'Yes — Trial licence' and 'No — Refusal' under 'ISO 27001 within 90 days?'."
+      },
+      "dtree-questions-answerable": {
+        "answer": "yes",
+        "evidence": "Every dark slate split box is a yes/no question, e.g. 'Data kept in the EU?' (wrapped over two lines here) and 'Approved tool fits?'."
+      },
+      "dtree-every-path-ends": {
+        "answer": "yes",
+        "evidence": "Each of the ten paths ends in a royal-blue outcome tile at the right edge; none terminates at a slate question box."
+      },
       "dtree-outcomes-explained": {
         "answer": "n/a",
-        "evidence": "No outcomes that differ in colour or shape: all nine leaves from Board approval to Manager approval are the same slate-blue rectangles with white bold text on the dark navy slide."
+        "evidence": "Outcomes do not vary: all ten are identical royal-blue rectangles with white text, so there is no colour or shape coding to explain."
+      },
+      "dtree-one-direction": {
+        "answer": "yes",
+        "evidence": "Tree runs left to right; slate question boxes line up in fixed columns per rank and all royal-blue outcomes align on the same right column."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "White bold text on dark slate question boxes and on royal-blue outcome tiles is high contrast; light grey Yes/No labels on the navy page are also well above AA."
       }
     },
     "neutral": {
+      "dtree-one-root": {
+        "answer": "yes",
+        "evidence": "A single light grey box 'Will it hold customer data?' on the white slide is the entry point; its bracket is the parent of every path."
+      },
+      "dtree-only-splits": {
+        "answer": "yes",
+        "evidence": "Charcoal connectors split only, never merge; the lavender-blue outcome bars such as 'Approved tool' and 'Purchase order' each hang from a single fork."
+      },
+      "dtree-branches-labelled": {
+        "answer": "yes",
+        "evidence": "Yes/No text labels are present on all branch lines, including 'Yes — Self-install' on the long leader from 'On the approved list?'."
+      },
+      "dtree-questions-answerable": {
+        "answer": "yes",
+        "evidence": "All seven grey decision boxes are closed tests with '?' — e.g. 'Over €50k a year?', 'Over €10k a year?' — answered only Yes or No."
+      },
+      "dtree-every-path-ends": {
+        "answer": "yes",
+        "evidence": "Ten lavender-blue outcome bars close all paths on the right, from 'Board approval' at top to 'Manager approval' at bottom."
+      },
       "dtree-outcomes-explained": {
         "answer": "n/a",
-        "evidence": "No outcomes that differ in colour or shape: every leaf, including Refusal and Self-install, is the same periwinkle box with dark bold text, while questions sit in pale grey boxes."
+        "evidence": "No differing outcomes: the ten lavender-blue end bars are one uniform fill and shape, so no key applies."
+      },
+      "dtree-one-direction": {
+        "answer": "yes",
+        "evidence": "Left-to-right growth; the second-rank 'Vendor has ISO 27001?' and 'On the approved list?' sit in one column and deeper ranks keep their own columns."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black bold text on light grey question boxes and on lavender-blue outcome bars clears 4.5:1 easily; dark grey Yes/No on white also passes."
+      }
+    },
+    "technical": {
+      "dtree-one-root": {
+        "answer": "yes",
+        "evidence": "The pale blue-grey root box 'Will it hold customer data?' on the off-white page is the one origin all branches lead back to."
+      },
+      "dtree-only-splits": {
+        "answer": "yes",
+        "evidence": "Navy-grey bracket lines branch outward only; steel-blue outcome blocks each terminate one route, with no loops or merges."
+      },
+      "dtree-branches-labelled": {
+        "answer": "yes",
+        "evidence": "Each connector has a 'Yes' or 'No' label in the monospace-like font, e.g. 'Yes — Over €50k a year?' and 'No — Legal review'."
+      },
+      "dtree-questions-answerable": {
+        "answer": "yes",
+        "evidence": "Split nodes like 'Data kept in the EU?' (two lines) and 'ISO 27001 within 90 days?' are binary questions with Yes/No exits, not statements."
+      },
+      "dtree-every-path-ends": {
+        "answer": "yes",
+        "evidence": "All ten branches end at steel-blue outcome blocks on the right such as 'Self-install' and 'Approved tool'; no path stops on a question."
+      },
+      "dtree-outcomes-explained": {
+        "answer": "n/a",
+        "evidence": "No outcomes that differ in colour or shape: every end block, 'Board approval' through 'Manager approval', is the same muted steel-blue rectangle."
+      },
+      "dtree-one-direction": {
+        "answer": "yes",
+        "evidence": "The tree expands left to right with questions per rank aligned in shared columns and all outcomes in one right-hand column at x≈1549."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy bold text on pale blue-grey question boxes and on the muted steel-blue outcomes reads well above 4.5:1; navy Yes/No labels on off-white pass too."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:a24a154a4d671d6ceaaf95afbbadeda1f95f854cf4757b3cc0162511b0638b14",
+      "checklist": "sha256:1d5fb70951b9f2f46937c76e51ff5a5f6e8ec626e28f28cb7cd9ea7d7c7150c1",
+      "images": {
+        "consulting": "sha256:836bd04920315c1cb30e7b449b8670f40aebc57d36db17b901b4311004cd631e",
+        "midnight": "sha256:e5313a2f058d94b50beb703eed8f4373005b5bfc271ffea10728a5da62ff9032",
+        "neutral": "sha256:df6a0d3710228036ca29906f4d748777dfc0cf1a4357877ebeeaf34376caef3e"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "consulting": {
+          "dtree-outcomes-explained": {
+            "answer": "n/a",
+            "evidence": "Outcomes do not differ: all nine end boxes, Board approval through Manager approval, share one periwinkle fill and rectangular shape, while questions sit in grey boxes."
+          }
+        },
+        "midnight": {
+          "dtree-outcomes-explained": {
+            "answer": "n/a",
+            "evidence": "No outcomes that differ in colour or shape: all nine leaves from Board approval to Manager approval are the same slate-blue rectangles with white bold text on the dark navy slide."
+          }
+        },
+        "neutral": {
+          "dtree-outcomes-explained": {
+            "answer": "n/a",
+            "evidence": "No outcomes that differ in colour or shape: every leaf, including Refusal and Self-install, is the same periwinkle box with dark bold text, while questions sit in pale grey boxes."
+          }
+        }
+      }
+    }
+  ]
 }

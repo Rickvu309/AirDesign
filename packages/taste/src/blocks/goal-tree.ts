@@ -131,7 +131,7 @@ export const goalTree = defineBlock({
           direction: "right",
           arrange: "tree",
           ranks: tracks,
-          rankGap: compact ? "{space.200}" : "{space.300}",
+          rankGap: compact ? "{space.200}" : "{space.500}",
           gap: compact ? "{space.050}" : "{space.100}",
           padding: { t: 0, r: 0, b: 0, l: 0 },
         },

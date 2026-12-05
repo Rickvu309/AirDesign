@@ -1,256 +1,224 @@
 {
   "block": "decision-tree",
-  "definition": "sha256:a24a154a4d671d6ceaaf95afbbadeda1f95f854cf4757b3cc0162511b0638b14",
+  "definition": "sha256:6c29171beaf36e9867659d55bf731907712bee898d18384074fe566365c315d8",
   "checklist": "sha256:1d5fb70951b9f2f46937c76e51ff5a5f6e8ec626e28f28cb7cd9ea7d7c7150c1",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
-  "date": "2026-12-02",
+  "date": "2026-12-05",
+  "images": {
+    "clinical": "sha256:247bc5c64570ff04466cd796462503c53907d9252bbf0aa7fa2cb1d5b147861b",
+    "consulting": "sha256:0f25d482b851a18b73753b8f0f2ea006466c0d1c191fdc6de972dcc225656070",
+    "editorial": "sha256:3668fe88d8beb36edf203bca3eafaa1eaa3f08462e4fe00b86ada7f6c9363d97",
+    "midnight": "sha256:1b87cc94c899159a03dc76f66a0af4b3fe8ce3afbd011da7337accd3a256e7c8",
+    "neutral": "sha256:79f8f6829e1b7b7ea70d2eab9003bfbc234f7a7f834a8530182f12627c682b3e",
+    "technical": "sha256:e1099bc1287abf13809e0a52fab152442026402e360f73de3216c2addfbeb4e7"
+  },
   "answers": {
     "clinical": {
       "dtree-one-root": {
         "answer": "yes",
-        "evidence": "The far-left customer-data question feeds both major branches."
+        "evidence": "The far-left customer-data question feeds one upright fork. Its upper arm leads to vendor certification and its lower arm leads to the approved list, covering the whole tree."
       },
       "dtree-only-splits": {
         "answer": "yes",
-        "evidence": "The ISO and approved-list subtrees fan out separately to distinct leaves."
+        "evidence": "The EU-storage No arm runs straight to Legal review while its Yes arm opens the €50k fork. The two routes stay separate all the way to the right edge."
       },
       "dtree-branches-labelled": {
         "answer": "yes",
-        "evidence": "Each bifurcation, including both spending tests, shows Yes and No on its outgoing lines."
+        "evidence": "Every connector pair is lettered Yes and No, including the two long arms from the 90-day certification test to Trial licence and Refusal."
       },
       "dtree-questions-answerable": {
         "answer": "yes",
-        "evidence": "All eight splits use question marks and accept the printed Yes or No answers."
+        "evidence": "The splits pose binary checks, including whether the vendor already has ISO 27001 and, on its No route, whether certification is possible within 90 days."
       },
       "dtree-every-path-ends": {
         "answer": "yes",
-        "evidence": "All nine right-edge leaves have names, from Board approval to Manager approval."
+        "evidence": "Every route reaches a named box in the last column. The approved-list shortcut ends at Self-install, and the bottom €10k No route ends at Manager approval."
+      },
+      "dtree-outcomes-explained": {
+        "answer": "n/a",
+        "evidence": "Outcome colours and shapes do not vary. The rectangular box for refusal has the same blue fill and dimensions as the box for a trial licence directly above it."
       },
       "dtree-one-direction": {
         "answer": "yes",
-        "evidence": "Aligned question ranks extend rightward from the root to a final column of leaves."
+        "evidence": "ISO 27001 and the approved-list question share the first column after the root. EU storage, the 90-day check and the €10k check share the next column as the tree advances right."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Dark type stands out on the pale question boxes and sky-blue outcomes."
+        "evidence": "Dark lettering scores 13.02:1 on the customer-data card, 7.50:1 on the Board approval fill and 14.42:1 on the white behind the root Yes label."
       }
     },
     "consulting": {
       "dtree-one-root": {
         "answer": "yes",
-        "evidence": "Both choices trace back to the single customer-data box at the left margin."
+        "evidence": "Tracing Manager approval and Board approval backward brings both to the single customer-data card on the far left, through the two arms of its first fork."
       },
       "dtree-only-splits": {
         "answer": "yes",
-        "evidence": "The upper ISO paths and lower approved-tool paths each split forward and stay separate."
+        "evidence": "Self-install takes a dedicated horizontal route from the approved-list check. The sister route continues through the spending check and occupies its own lower part of the tree."
       },
       "dtree-branches-labelled": {
         "answer": "yes",
-        "evidence": "A Yes and a No appear on both arms of every junction, including the long path to Self-install."
+        "evidence": "Each split has both labels printed in gaps in its grey connector. The €10k check puts Yes before Approved tool fits? and No on the low line to Manager approval."
       },
       "dtree-questions-answerable": {
         "answer": "yes",
-        "evidence": "Every decision card is phrased as a binary test, including the €50k annual threshold."
+        "evidence": "Question cards specify checks with two outcomes, including the annual €10k and €50k thresholds and whether the purchase is already on the approved list."
       },
       "dtree-every-path-ends": {
         "answer": "yes",
-        "evidence": "The lavender column contains nine named destinations and the question boxes all continue."
+        "evidence": "Nine named lavender boxes receive the endpoints. The final €50k fork terminates at Board approval and Security review, and the EU-storage bypass terminates at Legal review."
       },
       "dtree-outcomes-explained": {
         "answer": "n/a",
-        "evidence": "Board approval through Manager approval all have identical lavender treatment and shape."
+        "evidence": "The outcome colours and shapes are uniform. A stack of nine flat-cornered lavender cards runs from Board approval at the top to Manager approval at the bottom."
       },
       "dtree-one-direction": {
         "answer": "yes",
-        "evidence": "The tests form aligned left-to-right ranks with all terminal boxes in one right-side column."
+        "evidence": "The €50k and tool-fit cards line up vertically as the last question rank. Short and long rightward routes alike reach the same end column."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy question and outcome words contrast with their light grey and lavender fills."
+        "evidence": "The deep navy ink reads at 9.12:1 against the lavender result fill. The grey question fill gives 15.24:1, and the white behind the branch lettering gives 17.37:1."
       }
     },
     "editorial": {
       "dtree-one-root": {
         "answer": "yes",
-        "evidence": "The only standalone starting question is the customer-data test on the far left."
+        "evidence": "The customer-data card is the single leftmost entry. Its first fork rises to the vendor certification question and drops to the two-line approved-list question."
       },
       "dtree-only-splits": {
         "answer": "yes",
-        "evidence": "No connector joins another branch downstream and every connection progresses toward the peach column."
+        "evidence": "The 90-day test sends two parallel lines independently to Trial licence and Refusal. Each other fork likewise moves toward its own destinations without joining a line from another fork."
       },
       "dtree-branches-labelled": {
         "answer": "yes",
-        "evidence": "Both outgoing arms of each split carry their own Yes or No, including the two arms of the 90-day test."
+        "evidence": "All eight forks name both arms. At the EU-storage fork, Yes precedes the €50k question and No is printed before the long run to Legal review."
       },
       "dtree-questions-answerable": {
         "answer": "yes",
-        "evidence": "Questions such as whether data is kept in the EU and whether the vendor has ISO 27001 take the displayed Yes or No answers."
+        "evidence": "The branching cards ask about conditions with Yes and No answers. 'Data kept in the EU?' tests location, and 'Over €50k a year?' tests a specific threshold."
       },
       "dtree-every-path-ends": {
         "answer": "yes",
-        "evidence": "Nine named peach leaves terminate every route, including Legal review and Refusal."
+        "evidence": "The bottom tool-fit fork ends at Approved tool and Purchase order. Earlier exits and the upper certification paths likewise end in named peach boxes."
+      },
+      "dtree-outcomes-explained": {
+        "answer": "n/a",
+        "evidence": "There are no colour or shape categories among the outcomes. Self-install and the adjacent Approved tool box use the same solid peach rectangle even though they arrive from different depths."
       },
       "dtree-one-direction": {
         "answer": "yes",
-        "evidence": "The tree moves from left to right in aligned cream question columns even when the EU question wraps."
+        "evidence": "The two-line vendor and approved-list cards start at the same horizontal position. The €10k card starts alongside the EU-storage and 90-day cards in the next rank to the right."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Near-black text has strong separation from both light cream and peach node fills."
+        "evidence": "The brown-black text measures 8.56:1 on the peach outcome cards, 13.44:1 on the beige question cards and 15.44:1 on the cream canvas behind the branch labels."
       }
     },
     "midnight": {
       "dtree-one-root": {
         "answer": "yes",
-        "evidence": "The first customer-data question sits alone at the left and feeds the upper and lower questions."
+        "evidence": "A single stem leaves the customer-data question at the far left. Above that stem lies the entire certification subtree, and below it lies the list-and-purchasing subtree."
       },
       "dtree-only-splits": {
         "answer": "yes",
-        "evidence": "Pale connectors fork into isolated limbs, with even the long Self-install route staying separate."
+        "evidence": "The two short arms from the €50k fork go to separate approval and review boxes. The much longer EU-storage No connector goes straight to its own Legal review box below them."
       },
       "dtree-branches-labelled": {
         "answer": "yes",
-        "evidence": "White Yes and No labels appear on all pairs of outgoing branches."
+        "evidence": "Each pale fork carries a written Yes and No. On the compact upper-right fork those labels sit immediately before Board approval and Security review."
       },
       "dtree-questions-answerable": {
         "answer": "yes",
-        "evidence": "The data location, accreditation, spending and fit questions each take a binary response."
+        "evidence": "Every junction has a test with two answers. In the lower right, 'Approved tool fits?' is a Yes/No suitability check after the annual-spend test."
       },
       "dtree-every-path-ends": {
         "answer": "yes",
-        "evidence": "Every connector eventually reaches one of nine blue boxes with an explicit outcome name."
+        "evidence": "The long lower Yes line from the approved-list check reaches Self-install, and the 90-day certification fork reaches Trial licence and Refusal. All visible branches end in named right-column outcomes."
       },
       "dtree-outcomes-explained": {
         "answer": "n/a",
-        "evidence": "All endpoints share the same dark-blue fill and rectangular shape."
+        "evidence": "No outcome shape or colour divides the result column. The bottom Manager approval box and the Purchase order box immediately above it are both solid slate-blue rectangles with white text."
       },
       "dtree-one-direction": {
         "answer": "yes",
-        "evidence": "Successive question ranks share vertical alignments and proceed right toward the blue leaves."
+        "evidence": "The wrapped EU-storage test aligns with the 90-day and €10k tests in the third question column. Their continuing branches move right into the next column and their exits run right to the outcomes."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Near-white question and result labels stand out on navy and medium-dark blue respectively."
+        "evidence": "The light ink measures 7.96:1 on the slate-blue results, 14.34:1 on the dark question cards and 16.71:1 on the dark canvas behind Yes and No."
       }
     },
     "neutral": {
       "dtree-one-root": {
         "answer": "yes",
-        "evidence": "A single customer-data question anchors the upper certification branch and lower approved-list branch."
+        "evidence": "The leftmost 'Will it hold customer data?' card drives the first two-way connector. Both the shortcut to Self-install and the route through EU storage trace back to that card."
       },
       "dtree-only-splits": {
         "answer": "yes",
-        "evidence": "The paths separate at each junction, then continue to individual leaves without returns."
+        "evidence": "At the lower €10k fork, one line opens the tool-fit split and the other reaches Manager approval on its own. Even where they run in parallel, the lines stay separate."
       },
       "dtree-branches-labelled": {
         "answer": "yes",
-        "evidence": "Each decision's lines have their own Yes and No, including the approved-tool-fit decision."
+        "evidence": "There is a Yes or No at the start of every outgoing arm. The root shows Yes above its stem at the vendor card and No below it at the approved-list card."
       },
       "dtree-questions-answerable": {
         "answer": "yes",
-        "evidence": "All decision nodes use question marks and defined binary alternatives, including the €10k cutoff."
+        "evidence": "All splits take a Yes or No response, including the single-line EU-storage check and the next question about whether annual spend exceeds €50k."
       },
       "dtree-every-path-ends": {
         "answer": "yes",
-        "evidence": "Nine named periwinkle cards receive all the routes, including the direct Self-install path."
+        "evidence": "The upper conditions finish in Board approval, Security review, Legal review, Trial licence or Refusal. The four routes under the approved-list question finish in four separately named boxes below those."
       },
       "dtree-outcomes-explained": {
         "answer": "n/a",
-        "evidence": "The nine end cards have matching fill, dimensions and shape."
+        "evidence": "The outcomes use no different colours or shapes. Legal review, Trial licence and Refusal occupy identically sized periwinkle boxes separated by white gaps."
       },
       "dtree-one-direction": {
         "answer": "yes",
-        "evidence": "Question boxes occupy consistent left-edge positions by depth, with leaves aligned to their right."
+        "evidence": "The root starts at the left margin and each question depth uses a common left edge. The long Self-install connector skips two question columns and continues to the same right-hand edge as the other outcomes."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Near-black words are clear on both pale grey and light periwinkle node backgrounds."
+        "evidence": "Near-black node text gives 16.00:1 on the light grey question fill and 9.45:1 on the periwinkle result fill. The branch labels give 17.63:1 against white."
       }
     },
     "technical": {
       "dtree-one-root": {
         "answer": "yes",
-        "evidence": "The far-left customer-data card is the common starting point for every route."
+        "evidence": "The two-line customer-data question stands alone in the first column. The upper vendor card and the lower approved-list card both take their incoming line from its shared vertical fork."
       },
       "dtree-only-splits": {
         "answer": "yes",
-        "evidence": "Every connector forks rightward or terminates, with no downstream junction shared by two existing paths."
+        "evidence": "The vendor check separates EU storage from the 90-day certification check. The latter ends in two independent result boxes, never crossing back into the EU-storage route."
       },
       "dtree-branches-labelled": {
         "answer": "yes",
-        "evidence": "Yes and No appear on all outgoing pairs, including the two-line €50k test's branches."
+        "evidence": "The two arms of each of the eight forks have text in the line gaps. The lower tool-fit fork puts Yes on Approved tool and No on Purchase order."
       },
       "dtree-questions-answerable": {
         "answer": "yes",
-        "evidence": "Each split asks a binary question, from customer data through whether an approved tool fits."
+        "evidence": "'On the approved list?' and 'Over €10k a year?' give concrete binary checks on the lower route, and the upper route similarly uses certification, location and budget questions."
       },
       "dtree-every-path-ends": {
         "answer": "yes",
-        "evidence": "Each branch eventually ends in a right-side card named with an outcome, including Manager approval at the foot."
+        "evidence": "The long line below Trial licence meets the left edge of Refusal, and the lowest connector meets Manager approval. The other seven terminal connectors likewise reach named cards."
+      },
+      "dtree-outcomes-explained": {
+        "answer": "n/a",
+        "evidence": "There are no distinct outcome styles to decode. At the top of the endpoint column Board approval and Security review share the same blue-grey fill and square-ended card shape."
       },
       "dtree-one-direction": {
         "answer": "yes",
-        "evidence": "The pale test boxes align by question depth and progress toward the outcomes at right."
+        "evidence": "All routes advance from the far-left root toward the end cards. The two late tests, Over €50k a year? above and Approved tool fits? below, begin at the same horizontal coordinate."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy lettering is legible on the pale test nodes and the blue-grey leaves."
+        "evidence": "The dark navy ink on the steel-blue outcome cards gives 8.11:1. It gives 14.79:1 on the pale question card and 15.91:1 on the canvas behind a branch label."
       }
-    }
-  },
-  "images": {
-    "clinical": "sha256:817a73ecbffc3e8500a0848bc1c9062e9b242e35e9bc1dfbfe0f74033846b868",
-    "consulting": "sha256:836bd04920315c1cb30e7b449b8670f40aebc57d36db17b901b4311004cd631e",
-    "editorial": "sha256:926031495af3c231d9166b8577fa8354e7bcbe2cbe51ab2ac960f0687d6474d1",
-    "midnight": "sha256:e5313a2f058d94b50beb703eed8f4373005b5bfc271ffea10728a5da62ff9032",
-    "neutral": "sha256:df6a0d3710228036ca29906f4d748777dfc0cf1a4357877ebeeaf34376caef3e",
-    "technical": "sha256:ba9e636e5aab1906b77681529ba70825e4887bc18a085365174e48ca7d2d9b46"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:817a73ecbffc3e8500a0848bc1c9062e9b242e35e9bc1dfbfe0f74033846b868",
-      "freshHash": "sha256:817a73ecbffc3e8500a0848bc1c9062e9b242e35e9bc1dfbfe0f74033846b868",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:836bd04920315c1cb30e7b449b8670f40aebc57d36db17b901b4311004cd631e",
-      "freshHash": "sha256:836bd04920315c1cb30e7b449b8670f40aebc57d36db17b901b4311004cd631e",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:926031495af3c231d9166b8577fa8354e7bcbe2cbe51ab2ac960f0687d6474d1",
-      "freshHash": "sha256:926031495af3c231d9166b8577fa8354e7bcbe2cbe51ab2ac960f0687d6474d1",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:e5313a2f058d94b50beb703eed8f4373005b5bfc271ffea10728a5da62ff9032",
-      "freshHash": "sha256:e5313a2f058d94b50beb703eed8f4373005b5bfc271ffea10728a5da62ff9032",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "neutral": {
-      "judgedHash": "sha256:df6a0d3710228036ca29906f4d748777dfc0cf1a4357877ebeeaf34376caef3e",
-      "freshHash": "sha256:df6a0d3710228036ca29906f4d748777dfc0cf1a4357877ebeeaf34376caef3e",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:ba9e636e5aab1906b77681529ba70825e4887bc18a085365174e48ca7d2d9b46",
-      "freshHash": "sha256:ba9e636e5aab1906b77681529ba70825e4887bc18a085365174e48ca7d2d9b46",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
     }
   },
   "history": [
@@ -421,6 +389,213 @@
           "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
         }
       ]
+    },
+    {
+      "definition": "sha256:a24a154a4d671d6ceaaf95afbbadeda1f95f854cf4757b3cc0162511b0638b14",
+      "checklist": "sha256:1d5fb70951b9f2f46937c76e51ff5a5f6e8ec626e28f28cb7cd9ea7d7c7150c1",
+      "images": {
+        "clinical": "sha256:817a73ecbffc3e8500a0848bc1c9062e9b242e35e9bc1dfbfe0f74033846b868",
+        "consulting": "sha256:836bd04920315c1cb30e7b449b8670f40aebc57d36db17b901b4311004cd631e",
+        "editorial": "sha256:926031495af3c231d9166b8577fa8354e7bcbe2cbe51ab2ac960f0687d6474d1",
+        "midnight": "sha256:e5313a2f058d94b50beb703eed8f4373005b5bfc271ffea10728a5da62ff9032",
+        "neutral": "sha256:df6a0d3710228036ca29906f4d748777dfc0cf1a4357877ebeeaf34376caef3e",
+        "technical": "sha256:ba9e636e5aab1906b77681529ba70825e4887bc18a085365174e48ca7d2d9b46"
+      },
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "dtree-one-root": {
+            "answer": "yes",
+            "evidence": "The far-left customer-data question feeds both major branches."
+          },
+          "dtree-only-splits": {
+            "answer": "yes",
+            "evidence": "The ISO and approved-list subtrees fan out separately to distinct leaves."
+          },
+          "dtree-branches-labelled": {
+            "answer": "yes",
+            "evidence": "Each bifurcation, including both spending tests, shows Yes and No on its outgoing lines."
+          },
+          "dtree-questions-answerable": {
+            "answer": "yes",
+            "evidence": "All eight splits use question marks and accept the printed Yes or No answers."
+          },
+          "dtree-every-path-ends": {
+            "answer": "yes",
+            "evidence": "All nine right-edge leaves have names, from Board approval to Manager approval."
+          },
+          "dtree-one-direction": {
+            "answer": "yes",
+            "evidence": "Aligned question ranks extend rightward from the root to a final column of leaves."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Dark type stands out on the pale question boxes and sky-blue outcomes."
+          }
+        },
+        "consulting": {
+          "dtree-one-root": {
+            "answer": "yes",
+            "evidence": "Both choices trace back to the single customer-data box at the left margin."
+          },
+          "dtree-only-splits": {
+            "answer": "yes",
+            "evidence": "The upper ISO paths and lower approved-tool paths each split forward and stay separate."
+          },
+          "dtree-branches-labelled": {
+            "answer": "yes",
+            "evidence": "A Yes and a No appear on both arms of every junction, including the long path to Self-install."
+          },
+          "dtree-questions-answerable": {
+            "answer": "yes",
+            "evidence": "Every decision card is phrased as a binary test, including the €50k annual threshold."
+          },
+          "dtree-every-path-ends": {
+            "answer": "yes",
+            "evidence": "The lavender column contains nine named destinations and the question boxes all continue."
+          },
+          "dtree-outcomes-explained": {
+            "answer": "n/a",
+            "evidence": "Board approval through Manager approval all have identical lavender treatment and shape."
+          },
+          "dtree-one-direction": {
+            "answer": "yes",
+            "evidence": "The tests form aligned left-to-right ranks with all terminal boxes in one right-side column."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy question and outcome words contrast with their light grey and lavender fills."
+          }
+        },
+        "editorial": {
+          "dtree-one-root": {
+            "answer": "yes",
+            "evidence": "The only standalone starting question is the customer-data test on the far left."
+          },
+          "dtree-only-splits": {
+            "answer": "yes",
+            "evidence": "No connector joins another branch downstream and every connection progresses toward the peach column."
+          },
+          "dtree-branches-labelled": {
+            "answer": "yes",
+            "evidence": "Both outgoing arms of each split carry their own Yes or No, including the two arms of the 90-day test."
+          },
+          "dtree-questions-answerable": {
+            "answer": "yes",
+            "evidence": "Questions such as whether data is kept in the EU and whether the vendor has ISO 27001 take the displayed Yes or No answers."
+          },
+          "dtree-every-path-ends": {
+            "answer": "yes",
+            "evidence": "Nine named peach leaves terminate every route, including Legal review and Refusal."
+          },
+          "dtree-one-direction": {
+            "answer": "yes",
+            "evidence": "The tree moves from left to right in aligned cream question columns even when the EU question wraps."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black text has strong separation from both light cream and peach node fills."
+          }
+        },
+        "midnight": {
+          "dtree-one-root": {
+            "answer": "yes",
+            "evidence": "The first customer-data question sits alone at the left and feeds the upper and lower questions."
+          },
+          "dtree-only-splits": {
+            "answer": "yes",
+            "evidence": "Pale connectors fork into isolated limbs, with even the long Self-install route staying separate."
+          },
+          "dtree-branches-labelled": {
+            "answer": "yes",
+            "evidence": "White Yes and No labels appear on all pairs of outgoing branches."
+          },
+          "dtree-questions-answerable": {
+            "answer": "yes",
+            "evidence": "The data location, accreditation, spending and fit questions each take a binary response."
+          },
+          "dtree-every-path-ends": {
+            "answer": "yes",
+            "evidence": "Every connector eventually reaches one of nine blue boxes with an explicit outcome name."
+          },
+          "dtree-outcomes-explained": {
+            "answer": "n/a",
+            "evidence": "All endpoints share the same dark-blue fill and rectangular shape."
+          },
+          "dtree-one-direction": {
+            "answer": "yes",
+            "evidence": "Successive question ranks share vertical alignments and proceed right toward the blue leaves."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Near-white question and result labels stand out on navy and medium-dark blue respectively."
+          }
+        },
+        "neutral": {
+          "dtree-one-root": {
+            "answer": "yes",
+            "evidence": "A single customer-data question anchors the upper certification branch and lower approved-list branch."
+          },
+          "dtree-only-splits": {
+            "answer": "yes",
+            "evidence": "The paths separate at each junction, then continue to individual leaves without returns."
+          },
+          "dtree-branches-labelled": {
+            "answer": "yes",
+            "evidence": "Each decision's lines have their own Yes and No, including the approved-tool-fit decision."
+          },
+          "dtree-questions-answerable": {
+            "answer": "yes",
+            "evidence": "All decision nodes use question marks and defined binary alternatives, including the €10k cutoff."
+          },
+          "dtree-every-path-ends": {
+            "answer": "yes",
+            "evidence": "Nine named periwinkle cards receive all the routes, including the direct Self-install path."
+          },
+          "dtree-outcomes-explained": {
+            "answer": "n/a",
+            "evidence": "The nine end cards have matching fill, dimensions and shape."
+          },
+          "dtree-one-direction": {
+            "answer": "yes",
+            "evidence": "Question boxes occupy consistent left-edge positions by depth, with leaves aligned to their right."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black words are clear on both pale grey and light periwinkle node backgrounds."
+          }
+        },
+        "technical": {
+          "dtree-one-root": {
+            "answer": "yes",
+            "evidence": "The far-left customer-data card is the common starting point for every route."
+          },
+          "dtree-only-splits": {
+            "answer": "yes",
+            "evidence": "Every connector forks rightward or terminates, with no downstream junction shared by two existing paths."
+          },
+          "dtree-branches-labelled": {
+            "answer": "yes",
+            "evidence": "Yes and No appear on all outgoing pairs, including the two-line €50k test's branches."
+          },
+          "dtree-questions-answerable": {
+            "answer": "yes",
+            "evidence": "Each split asks a binary question, from customer data through whether an approved tool fits."
+          },
+          "dtree-every-path-ends": {
+            "answer": "yes",
+            "evidence": "Each branch eventually ends in a right-side card named with an outcome, including Manager approval at the foot."
+          },
+          "dtree-one-direction": {
+            "answer": "yes",
+            "evidence": "The pale test boxes align by question depth and progress toward the outcomes at right."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy lettering is legible on the pale test nodes and the blue-grey leaves."
+          }
+        }
+      }
     }
   ]
 }

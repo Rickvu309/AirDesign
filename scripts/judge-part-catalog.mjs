@@ -1,5 +1,6 @@
 import { packageBuild } from "./package-build.mjs"
 import {
+  branchSpecimens,
   cardSpecimens,
   leaderLineSpecimens,
   bigNumberSpecimens,
@@ -218,6 +219,9 @@ export async function partCatalog(repo, wanted = []) {
   }
   if (specimens.has("milestone")) {
     specimens.set("milestone", milestoneSpecimens(kitFor({ name: "part page" }, { theme, variables })))
+  }
+  if (specimens.has("branch")) {
+    specimens.set("branch", branchSpecimens(kitFor({ name: "part page" }, { theme, variables })))
   }
   if (specimens.has("caption")) {
     const kit = kitFor({ name: "part page" }, { theme, variables })

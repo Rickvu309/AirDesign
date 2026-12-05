@@ -1,35 +1,64 @@
 {
   "block": "decision-tree",
-  "definition": "sha256:a24a154a4d671d6ceaaf95afbbadeda1f95f854cf4757b3cc0162511b0638b14",
+  "definition": "sha256:6c29171beaf36e9867659d55bf731907712bee898d18384074fe566365c315d8",
   "checklist": "sha256:1d5fb70951b9f2f46937c76e51ff5a5f6e8ec626e28f28cb7cd9ea7d7c7150c1",
   "judge": {
     "vendor": "google",
     "model": "gemini-4-neon-xhigh"
   },
-  "date": "2026-12-03",
-  "images": {
-    "clinical": "sha256:817a73ecbffc3e8500a0848bc1c9062e9b242e35e9bc1dfbfe0f74033846b868",
-    "editorial": "sha256:926031495af3c231d9166b8577fa8354e7bcbe2cbe51ab2ac960f0687d6474d1",
-    "technical": "sha256:ba9e636e5aab1906b77681529ba70825e4887bc18a085365174e48ca7d2d9b46"
-  },
-  "answers": {
-    "clinical": {
-      "dtree-outcomes-explained": {
-        "answer": "n/a",
-        "evidence": "No outcomes differ in colour or shape: all nine terminal leaves stacked on the right—Board approval, Security review, Legal review, Trial licence, Refusal, Self-install, Approved tool, Purchase order, and Manager approval—use the exact same sky-blue sharp-cornered rectangle."
-      }
-    },
-    "editorial": {
-      "dtree-outcomes-explained": {
-        "answer": "n/a",
-        "evidence": "No colour or shape variation distinguishes outcomes: every right-hand leaf bar from Board approval and Legal review through Refusal and Purchase order renders as an identical flat tan-terracotta rectangle branching off sand-beige Yes/No question boxes."
-      }
-    },
-    "technical": {
-      "dtree-outcomes-explained": {
-        "answer": "n/a",
-        "evidence": "No differing outcome colours or shapes appear: all nine end strips along the right edge—covering approval paths like Board approval and Manager approval alongside Trial licence, Refusal, and Self-install—share one uniform steel-blue bar style."
-      }
+  "date": "2026-12-05",
+  "images": {},
+  "answers": {},
+  "history": [
+    {
+      "definition": "sha256:a24a154a4d671d6ceaaf95afbbadeda1f95f854cf4757b3cc0162511b0638b14",
+      "checklist": "sha256:1d5fb70951b9f2f46937c76e51ff5a5f6e8ec626e28f28cb7cd9ea7d7c7150c1",
+      "images": {
+        "clinical": "sha256:817a73ecbffc3e8500a0848bc1c9062e9b242e35e9bc1dfbfe0f74033846b868",
+        "editorial": "sha256:926031495af3c231d9166b8577fa8354e7bcbe2cbe51ab2ac960f0687d6474d1",
+        "technical": "sha256:ba9e636e5aab1906b77681529ba70825e4887bc18a085365174e48ca7d2d9b46"
+      },
+      "date": "2026-12-05",
+      "answers": {
+        "clinical": {
+          "dtree-outcomes-explained": {
+            "answer": "n/a",
+            "evidence": "No outcomes differ in colour or shape: all nine terminal leaves stacked on the right—Board approval, Security review, Legal review, Trial licence, Refusal, Self-install, Approved tool, Purchase order, and Manager approval—use the exact same sky-blue sharp-cornered rectangle."
+          }
+        },
+        "editorial": {
+          "dtree-outcomes-explained": {
+            "answer": "n/a",
+            "evidence": "No colour or shape variation distinguishes outcomes: every right-hand leaf bar from Board approval and Legal review through Refusal and Purchase order renders as an identical flat tan-terracotta rectangle branching off sand-beige Yes/No question boxes."
+          }
+        },
+        "technical": {
+          "dtree-outcomes-explained": {
+            "answer": "n/a",
+            "evidence": "No differing outcome colours or shapes appear: all nine end strips along the right edge—covering approval paths like Board approval and Manager approval alongside Trial licence, Refusal, and Self-install—share one uniform steel-blue bar style."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "dtree-outcomes-explained",
+          "reasons": ["branch polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "dtree-outcomes-explained",
+          "reasons": ["branch polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "dtree-outcomes-explained",
+          "reasons": ["branch polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        }
+      ]
     }
-  }
+  ]
 }

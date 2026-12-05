@@ -111,7 +111,8 @@ export const decisionTree = defineBlock({
     ),
   },
   variants: [],
-  build: ({ question, answers: first }, kit) => {
+  forms: ["default", "compact"],
+  build: ({ question, answers: first }, kit, form) => {
     if (question.trim() === "")
       throw new BlockPropertyError("question", "decision-tree: ask the first question the tree answers")
     const all = placed(question, first)
@@ -162,6 +163,8 @@ export const decisionTree = defineBlock({
         }),
       )
     })
+    const compact = form === "compact"
+    const decisionShare = kit.number("{layout.region.decisionTree.decisionShare}")
     return {
       type: "frame",
       name: "Decision tree",
@@ -173,10 +176,10 @@ export const decisionTree = defineBlock({
           direction: "right",
           arrange: "tree",
           ranks: [
-            ...Array.from({ length: ranks }, () => ({ fr: kit.number("{layout.region.decisionTree.decisionShare}") })),
-            { fr: kit.number("{layout.region.decisionTree.outcomeShare}") },
+            ...Array.from({ length: ranks }, () => ({ fr: decisionShare })),
+            { fr: compact ? kit.number("{layout.region.decisionTree.outcomeShare}") : decisionShare },
           ],
-          rankGap: "{space.300}",
+          rankGap: compact ? "{space.300}" : "{space.500}",
           gap: "{space.100}",
           padding: { t: 0, r: 0, b: 0, l: 0 },
         },
