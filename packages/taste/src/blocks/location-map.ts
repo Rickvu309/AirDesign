@@ -1,6 +1,14 @@
 import { BlockPropertyError, keysOf, names, text, counts } from "../block-props.js"
 import { fixedFacts } from "../fixed-facts.js"
-import type { Child, LayoutFrame, LayoutProps, PartNode } from "../block-tree.js"
+import {
+  columnFrame,
+  originBox,
+  rowFrame,
+  type Child,
+  type LayoutFrame,
+  type LayoutProps,
+  type PartNode,
+} from "../block-tree.js"
 import {
   type MapBounds,
   type MapRegion,
@@ -18,6 +26,8 @@ import { chartHeader, subtitleMeaning, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 
 const rules = counts({ most: 12, keyColumn: 6 })
+const pinWidth = "layout.region.locationMap.pin.w"
+const pinHeight = "layout.region.locationMap.pin.h"
 const flat = { t: 0, r: 0, b: 0, l: 0 }
 const guidance =
   "Use separate location maps for the regional overview and detail, or the comparison block for a site list."
@@ -234,6 +244,7 @@ export const locationMap = defineBlock({
     compact: { w: "{sizing.locationMap.minimum.w}", h: "{sizing.locationMap.minimum.compact.h}" },
   },
   forms: ["default", "compact"],
+  partBindings: { "part.map-pin.width": pinWidth, "part.map-pin.height": pinHeight },
   props: {
     title: text("Four depots span southern Britain", titleMeaning),
     subtitle: text("Southern Britain, November 2026 · Illustrative sites", subtitleMeaning),
@@ -297,8 +308,8 @@ export const locationMap = defineBlock({
     const pinRoom = {
       sides: padding.sides,
       band: kit.number("{layout.region.locationMap.plot.pinClearance}"),
-      pinWidth: kit.number("{part.map-pin.width}"),
-      pinHeight: kit.number("{part.map-pin.height}"),
+      pinWidth: kit.number(`{${pinWidth}}`),
+      pinHeight: kit.number(`{${pinHeight}}`),
     }
     const plotHeight = kit.number(
       compact ? "{layout.region.locationMap.plot.compact.h}" : "{layout.region.locationMap.plot.h}",
@@ -385,45 +396,23 @@ export const locationMap = defineBlock({
               ],
             },
           ]
-    const exhibit: LayoutFrame = {
-      type: "frame",
-      name: "Map exhibit",
-      props: {
-        sizing: { w: "fill", h: "hug" },
-        layout: { mode: "row", gap: "{gap.related}", align: "top-left", padding: flat },
-      },
-      children: [
+    const exhibit = rowFrame("Map exhibit", { sizing: { w: "fill", h: "hug" }, gap: "{gap.related}" }, [
+      rowFrame(
+        "Map views",
         {
-          type: "frame",
-          name: "Map views",
-          props: {
-            box: { ...box, w: "{layout.region.locationMap.views.w}", h: 0 },
-            sizing: { w: "fixed", h: "hug" },
-            layout: {
-              mode: "row",
-              gap: "{space.300}",
-              align: "top-left",
-              padding: flat,
-            },
-          },
-          children: [map, ...insetFrame],
+          box: originBox("{layout.region.locationMap.views.w}", 0),
+          sizing: { w: "fixed", h: "hug" },
+          gap: "{space.300}",
         },
-        {
-          type: "frame",
-          name: "Site list",
-          props: {
-            sizing: { w: "fill", h: "hug" },
-            layout: { mode: "column", gap: "{gap.related}", align: "top-left", padding: flat },
-          },
-          children: [
-            ...(key === undefined ? [] : [key]),
-            ...(unmapped.length === 0
-              ? []
-              : [kit.part("label", { name: "Unmapped", text: `Unmapped: ${unmapped.join(", ")}`, size: "caption" })]),
-          ],
-        },
-      ],
-    }
+        [map, ...insetFrame],
+      ),
+      columnFrame("Site list", { sizing: { w: "fill", h: "hug" }, gap: "{gap.related}" }, [
+        ...(key === undefined ? [] : [key]),
+        ...(unmapped.length === 0
+          ? []
+          : [kit.part("label", { name: "Unmapped", text: `Unmapped: ${unmapped.join(", ")}`, size: "caption" })]),
+      ]),
+    ])
     return {
       type: "frame",
       name: "Location map",

@@ -51,6 +51,8 @@
     "layout.region.locationMap.inset.gap": 24,
     "layout.region.locationMap.inset.heightShare": 0.5,
     "layout.region.locationMap.inset.w": 180,
+    "layout.region.locationMap.pin.h": "{size.32}",
+    "layout.region.locationMap.pin.w": "{size.24}",
     "layout.region.locationMap.plot.compact.h": 192,
     "layout.region.locationMap.plot.h": 460,
     "layout.region.locationMap.plot.landClearance": 4,
