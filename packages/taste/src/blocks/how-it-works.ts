@@ -1,10 +1,9 @@
 import { BlockPropertyError, type Item, items, keysOf, counts } from "../block-props.js"
-import type { Child, LayoutProps } from "../block-tree.js"
+import { type Child, type LayoutProps, noPadding, originBox, rowFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
 
 const rules = counts({ fewest: 3, most: 5 })
-const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const iconName = /^([a-z0-9-]+\/)?[a-z0-9-]{1,60}$/
 
 type Step = Item<"label" | "caption", "icon">
@@ -48,33 +47,33 @@ function placesOf(form: Form, count: number): Places {
           columns: Array.from({ length: count }, () => ({ fr: 1 })),
           rows: ["hug", "hug"],
           gap: "{gap.related}",
-          padding: flat,
+          padding: noPadding,
         },
       },
       step: (at) => ({
         cell: { row: 0, col: at },
-        layout: { mode: "column", gap: "{space.300}", padding: { ...flat, r: "{space.400}" }, align: "top-left" },
+        layout: { mode: "column", gap: "{space.300}", padding: { ...noPadding, r: "{space.400}" }, align: "top-left" },
       }),
       note: (at) => ({
         cell: { row: 1, col: at },
-        layout: { mode: "column", gap: 0, padding: { ...flat, r: "{space.400}" }, align: "top-left" },
+        layout: { mode: "column", gap: 0, padding: { ...noPadding, r: "{space.400}" }, align: "top-left" },
       }),
       direction: "right",
     }
   return {
-    root: { layout: { mode: "grid", columns: [{ fr: 1 }], rows: ["hug"], gap: "{gap.related}", padding: flat } },
+    root: { layout: { mode: "grid", columns: [{ fr: 1 }], rows: ["hug"], gap: "{gap.related}", padding: noPadding } },
     step: (at, row) => ({
       cell: { row, col: 0 },
       layout: {
         mode: "row",
         gap: "{space.250}",
-        padding: { ...flat, t: at === 0 ? 0 : "{gap.group}" },
+        padding: { ...noPadding, t: at === 0 ? 0 : "{gap.group}" },
         align: "center-left",
       },
     }),
     note: (_, row) => ({
       cell: { row, col: 0 },
-      layout: { mode: "column", gap: 0, padding: { ...flat, l: "{space.800}" }, align: "top-left" },
+      layout: { mode: "column", gap: 0, padding: { ...noPadding, l: "{space.800}" }, align: "top-left" },
     }),
     direction: "down",
   }
@@ -83,15 +82,10 @@ function placesOf(form: Form, count: number): Places {
 function titleOf(kit: Kit, n: string, label: string, icon: string): Child {
   const named = kit.part("label", { name: `Label: ${n}`, text: label, size: "subheading" })
   if (icon === "") return named
-  return {
-    type: "frame",
-    name: `Title: ${n}`,
-    props: {
-      sizing: { w: "fill", h: "hug" },
-      layout: { mode: "row", gap: "{gap.related}", padding: flat, align: "center-left" },
-    },
-    children: [kit.part("icon-badge", { name: `Icon: ${n}`, icon, size: "small" }), named],
-  }
+  return rowFrame(`Title: ${n}`, { sizing: { w: "fill", h: "hug" }, gap: "{gap.related}", align: "center-left" }, [
+    kit.part("icon-badge", { name: `Icon: ${n}`, icon, size: "small" }),
+    named,
+  ])
 }
 
 export const howItWorks = defineBlock({
@@ -157,7 +151,7 @@ export const howItWorks = defineBlock({
       type: "frame",
       name: "How it works",
       props: {
-        box: { x: 0, y: 0, w: "{layout.region.body.w}", h: 0, rotation: 0, flipH: false, flipV: false },
+        box: originBox("{layout.region.body.w}", 0),
         sizing: { w: "fixed", h: "hug" },
         ...places.root,
       },

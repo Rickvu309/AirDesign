@@ -1,11 +1,10 @@
 import { BlockPropertyError, items, keysOf, counts } from "../block-props.js"
-import type { Child } from "../block-tree.js"
+import { type Child, columnFrame, originBox } from "../block-tree.js"
 import { defineBlock } from "./define-block.js"
 import { gridOf, ruledRows, shared, stacked } from "./table.js"
 
 const rules = counts({ most: 5 })
 const sides = ["Myth", "Fact"] as const
-const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const hugged = { sizing: { w: "fill", h: "hug" } } as const
 
 export const mythAndFact = defineBlock({
@@ -65,23 +64,16 @@ export const mythAndFact = defineBlock({
       b: "{space.150}",
       l: 0,
     }))
-    const factOf = (fact: string, reason: string): Child => ({
-      type: "frame",
-      name: sides[1],
-      props: {
-        sizing: { w: "fill", h: "hug" },
-        layout: { mode: "column", gap: "{space.100}", padding: flat, align: "top-left" },
-      },
-      children: [
+    const factOf = (fact: string, reason: string): Child =>
+      columnFrame(sides[1], { sizing: { w: "fill", h: "hug" }, gap: "{space.100}" }, [
         kit.part("cell", { name: "Words", text: fact.trim(), weight: "bold" }, hugged),
         kit.part("cell", { name: "Reason", text: reason.trim() }, hugged),
-      ],
-    })
+      ])
     return {
       type: "frame",
       name: "Myth and fact",
       props: {
-        box: { x: 0, y: 0, w: "{layout.region.body.w}", h: 0, rotation: 0, flipH: false, flipV: false },
+        box: originBox("{layout.region.body.w}", 0),
         sizing: { w: "fixed", h: "hug" },
         layout: stacked,
       },

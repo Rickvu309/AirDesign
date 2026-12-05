@@ -1,11 +1,10 @@
 import { itemOrder, type ListMarker, BlockPropertyError, filled, keysOf, list, counts } from "../block-props.js"
-import type { Child } from "../block-tree.js"
+import { type Child, noPadding, originBox, rowFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
 
 const rules = counts({ mostPerBucket: 8 })
-const flat = { t: 0, r: 0, b: 0, l: 0 } as const
-const stacked = (gap: `{${string}}`) => ({ mode: "column", gap, padding: flat, align: "top-left" }) as const
+const stacked = (gap: `{${string}}`) => ({ mode: "column", gap, padding: noPadding, align: "top-left" }) as const
 const quoted = (said: string) => JSON.stringify(said)
 
 const buckets = [
@@ -93,21 +92,17 @@ export const priorityBuckets = defineBlock({
       type: "frame",
       name: "Priority buckets",
       props: {
-        box: { x: 0, y: 0, w: "{layout.region.body.w}", h: 0, rotation: 0, flipH: false, flipV: false },
+        box: originBox("{layout.region.body.w}", 0),
         sizing: { w: "fixed", h: "hug" },
         layout: stacked("{gap.group}"),
       },
       children: [
         kit.part("label", { name: "Scope", text: scope, size: "small", emphasis: "muted" }),
-        {
-          type: "frame",
-          name: "Buckets",
-          props: {
-            sizing: { w: "fill", h: "hug" },
-            layout: { mode: "row", gap: "{gap.group}", padding: flat, align: "top-left" },
-          },
-          children: buckets.map(({ prop, title }) => bucketOf(kit, title, given[prop], prop, marker)),
-        },
+        rowFrame(
+          "Buckets",
+          { sizing: { w: "fill", h: "hug" }, gap: "{gap.group}" },
+          buckets.map(({ prop, title }) => bucketOf(kit, title, given[prop], prop, marker)),
+        ),
         ...(pending.length === 0
           ? []
           : [

@@ -1,11 +1,9 @@
 import { BlockPropertyError, type Item, items, keysOf, text, counts } from "../block-props.js"
-import type { Child } from "../block-tree.js"
+import { type Child, columnFrame, gridFrame, originBox } from "../block-tree.js"
 import { titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 
 export const iconGridRules = counts({ fewest: 3, oneRow: 7, most: 16, words: 5, narrowColumns: 3, rowsWhenMany: 2 })
-
-const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const iconName = /^([a-z0-9-]+\/)?[a-z0-9-]{1,60}$/
 const forms = ["wide", "narrow"] as const
 const roles = ["icon", "label", "detail"] as const
@@ -122,33 +120,23 @@ export const iconGrid = defineBlock({
       })
     }
     const rows = Math.ceil(features.length / columns) * parts
-    return {
-      type: "frame",
-      name: "Icon grid",
-      props: {
-        box: { x: 0, y: 0, w: "{layout.region.body.w}", h: 0, rotation: 0, flipH: false, flipV: false },
-        sizing: { w: "fixed", h: "hug" },
-        layout: { mode: "column", gap: "{gap.section}", padding: flat, align: "top-left" },
-      },
-      children: [
+    return columnFrame(
+      "Icon grid",
+      { box: originBox("{layout.region.body.w}", 0), sizing: { w: "fixed", h: "hug" }, gap: "{gap.section}" },
+      [
         ...(title.trim() === "" ? [] : [kit.part("header", { name: "Title", text: title, size: "small" })]),
-        {
-          type: "frame",
-          name: "Items",
-          props: {
+        gridFrame(
+          "Items",
+          {
             sizing: { w: "fill", h: "hug" },
-            layout: {
-              mode: "grid",
-              columns: Array.from({ length: columns }, () => ({ fr: 1 })),
-              rows: Array.from({ length: rows }, () => "hug" as const),
-              gap: "{part.icon-with-text.near}",
-              padding: flat,
-            },
+            columns: Array.from({ length: columns }, () => ({ fr: 1 })),
+            rows: Array.from({ length: rows }, () => "hug" as const),
+            gap: "{part.icon-with-text.near}",
           },
-          children: features.flatMap(cellsOf),
-        },
+          features.flatMap(cellsOf),
+        ),
       ],
-    }
+    )
   },
   advice: "Use fewer items or shorter details, or a wider box.",
 })

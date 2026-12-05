@@ -1,11 +1,9 @@
 import { choice, emphases, emphasis, items, keysOf, text, type Emphasis, type Item } from "../block-props.js"
-import type { PartNode, Place } from "../block-tree.js"
+import { type PartNode, type Place, gridFrame, noPadding, originBox } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
 
 type Figure = Item<"value" | "label" | "reference">
-
-const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 
 function metric(
   kit: Kit,
@@ -22,7 +20,7 @@ function metric(
     { name },
     {
       ...at,
-      layout: { mode: "column", gap: "{space.100}", padding: { ...flat, t: "{inset.card}" }, align: "top-left" },
+      layout: { mode: "column", gap: "{space.100}", padding: { ...noPadding, t: "{inset.card}" }, align: "top-left" },
       children: [
         keyed(kit.part("big-number", { name: "Number", text: value, emphasis })),
         keyed(kit.part("label", { name: "Measure", text: label })),
@@ -70,27 +68,22 @@ export const kpi = defineBlock({
         { value, label, reference },
         emphasis,
         {
-          box: { x: 0, y: 0, w: "{layout.region.kpi.w}", h: 0, rotation: 0, flipH: false, flipV: false },
+          box: originBox("{layout.region.kpi.w}", 0),
           sizing: { w: "fixed", h: "hug" },
         },
         label.trim() || undefined,
       )
     const keys = keysOf(figures.map((figure) => figure.label))
-    return {
-      type: "frame",
-      name: "KPI row",
-      props: {
-        box: { x: 0, y: 0, w: "{layout.region.body.w}", h: 0, rotation: 0, flipH: false, flipV: false },
+    return gridFrame(
+      "KPI row",
+      {
+        box: originBox("{layout.region.body.w}", 0),
         sizing: { w: "fixed", h: "hug" },
-        layout: {
-          mode: "grid",
-          columns: figures.map(() => ({ fr: 1 })),
-          rows: ["hug"],
-          gap: "{gap.group}",
-          padding: flat,
-        },
+        columns: figures.map(() => ({ fr: 1 })),
+        rows: ["hug"],
+        gap: "{gap.group}",
       },
-      children: figures.map((figure, col) => {
+      figures.map((figure, col) => {
         const label = figure.label.trim()
         const key =
           label !== "" && figures.filter((other) => other.label.trim() === label).length === 1 ? label : undefined
@@ -103,6 +96,6 @@ export const kpi = defineBlock({
           key,
         )
       }),
-    }
+    )
   },
 })

@@ -1,5 +1,5 @@
 import { BlockPropertyError, type Item, items, keysOf, counts } from "../block-props.js"
-import type { Child, LayoutFrame } from "../block-tree.js"
+import { type Child, type LayoutFrame, columnFrame, gridFrame, noPadding, originBox, rowFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
 
@@ -7,8 +7,6 @@ const rules = counts({ fewest: 2, most: 5, mostParts: 5, groups: 3 })
 
 type Band = Item<"name" | "parts" | "gives">
 type Group = Item<"name" | "from" | "to">
-
-const none = { t: 0, r: 0, b: 0, l: 0 } as const
 const inset = { t: "{inset.text}", r: "{inset.card}", b: "{inset.text}", l: "{inset.card}" } as const
 const empty = "Nothing at this level yet"
 
@@ -49,16 +47,8 @@ function checked(bands: readonly Band[], groups: readonly Group[]) {
   })
 }
 
-const middle = (name: string, child: Child, cell: { readonly row: number; readonly col: number }): LayoutFrame => ({
-  type: "frame",
-  name,
-  props: {
-    sizing: { w: "fill", h: "fill" },
-    cell,
-    layout: { mode: "column", gap: 0, padding: none, align: "center-left" },
-  },
-  children: [child],
-})
+const middle = (name: string, child: Child, cell: { readonly row: number; readonly col: number }): LayoutFrame =>
+  columnFrame(name, { sizing: { w: "fill", h: "fill" }, cell, align: "center-left" }, [child])
 
 function band(kit: Kit, { name, gives, ...rest }: Band, key: string, at: number): Child {
   const parts = partsOf({ name, gives, ...rest })
@@ -66,20 +56,10 @@ function band(kit: Kit, { name, gives, ...rest }: Band, key: string, at: number)
   const held: Child =
     parts.length === 0
       ? kit.part("caption", { name: `Parts: ${key}`, text: empty, emphasis: "muted" })
-      : {
-          type: "frame",
-          name: `Parts: ${key}`,
-          props: {
-            sizing: { w: "fill", h: "hug" },
-            layout: {
-              mode: "grid",
-              columns: parts.map(() => ({ fr: 1 })),
-              rows: ["hug"],
-              gap: "{space.150}",
-              padding: none,
-            },
-          },
-          children: parts.map((part, each) =>
+      : gridFrame(
+          `Parts: ${key}`,
+          { sizing: { w: "fill", h: "hug" }, columns: parts.map(() => ({ fr: 1 })), rows: ["hug"], gap: "{space.150}" },
+          parts.map((part, each) =>
             kit.part(
               "node",
               {
@@ -92,7 +72,7 @@ function band(kit: Kit, { name, gives, ...rest }: Band, key: string, at: number)
               { sizing: { w: "fill", h: "fill" } },
             ),
           ),
-        }
+        )
   return kit.part(
     "card",
     { name: `Band: ${key}` },
@@ -107,16 +87,16 @@ function band(kit: Kit, { name, gives, ...rest }: Band, key: string, at: number)
         padding: inset,
       },
       children: [
-        {
-          type: "frame",
-          name: `Name: ${key}`,
-          props: {
+        columnFrame(
+          `Name: ${key}`,
+          {
             sizing: { w: "fill", h: "fill" },
             cell: { row: 0, col: 0 },
-            layout: { mode: "column", gap: 0, padding: { ...none, r: "{gap.group}" }, align: "center-left" },
+            padding: { ...noPadding, r: "{gap.group}" },
+            align: "center-left",
           },
-          children: [kit.part("label", { name: `Band name: ${key}`, text: name, size: "heading-compact" })],
-        },
+          [kit.part("label", { name: `Band name: ${key}`, text: name, size: "heading-compact" })],
+        ),
         middle(`Held: ${key}`, held, { row: 0, col: 1 }),
         ...(gives.trim() === ""
           ? []
@@ -173,39 +153,36 @@ export const layers = defineBlock({
     const brackets = checked(bands, groups)
     const keys = keysOf(bands.map(({ name }) => name))
     const groupKeys = keysOf(brackets.map(({ name }) => name))
-    return {
-      type: "frame",
-      name: "Layers",
-      props: {
-        box: { x: 0, y: 0, w: "{layout.region.body.w}", h: 0, rotation: 0, flipH: false, flipV: false },
+    return gridFrame(
+      "Layers",
+      {
+        box: originBox("{layout.region.body.w}", 0),
         sizing: { w: "fixed", h: "hug" },
-        layout: {
-          mode: "grid",
-          columns:
-            brackets.length === 0
-              ? [{ fr: 1 }]
-              : [{ fr: "{layout.region.layers.stackShare}" }, { fr: "{layout.region.layers.bracketShare}" }],
-          rows: bands.map(() => "hug"),
-          gap: "{space.100}",
-          padding: none,
-        },
+        columns:
+          brackets.length === 0
+            ? [{ fr: 1 }]
+            : [{ fr: "{layout.region.layers.stackShare}" }, { fr: "{layout.region.layers.bracketShare}" }],
+        rows: bands.map(() => "hug"),
+        gap: "{space.100}",
       },
-      children: [
+      [
         ...bands.map((each, at) => band(kit, each, keys[at]!, at)),
-        ...brackets.map(({ name, top, rows }, at): LayoutFrame => ({
-          type: "frame",
-          name: `Group: ${groupKeys[at]!}`,
-          props: {
-            sizing: { w: "fill", h: "fill" },
-            cell: { row: top, col: 1, rowSpan: rows },
-            layout: { mode: "row", gap: "{gap.related}", padding: none, align: "center-left" },
-          },
-          children: [
-            kit.part("bracket", { name: `Bracket: ${groupKeys[at]!}` }),
-            kit.part("caption", { name: `Group name: ${groupKeys[at]!}`, text: name }),
-          ],
-        })),
+        ...brackets.map(({ name, top, rows }, at): LayoutFrame =>
+          rowFrame(
+            `Group: ${groupKeys[at]!}`,
+            {
+              sizing: { w: "fill", h: "fill" },
+              cell: { row: top, col: 1, rowSpan: rows },
+              gap: "{gap.related}",
+              align: "center-left",
+            },
+            [
+              kit.part("bracket", { name: `Bracket: ${groupKeys[at]!}` }),
+              kit.part("caption", { name: `Group name: ${groupKeys[at]!}`, text: name }),
+            ],
+          ),
+        ),
       ],
-    }
+    )
   },
 })

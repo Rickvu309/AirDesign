@@ -1,13 +1,11 @@
 import { BlockPropertyError, type Item, items, keysOf, text, counts } from "../block-props.js"
-import type { Child, LayoutFrame } from "../block-tree.js"
+import { type Child, type LayoutFrame, columnFrame, gridFrame, originBox, rowFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
 
 const rules = counts({ fewest: 3, most: 6, stepRows: 2 })
 
 type Level = Item<"name" | "description" | "next">
-
-const none = { t: 0, r: 0, b: 0, l: 0 } as const
 const inset = { t: "{inset.text}", r: "{inset.text}", b: "{inset.text}", l: "{inset.text}" } as const
 const toBeDefined = "To be defined"
 
@@ -66,44 +64,31 @@ function step(
   marked: { readonly now: number; readonly aim: number },
 ): LayoutFrame {
   const focus = at === marked.now
-  return {
-    type: "frame",
-    name: `Level: ${key}`,
-    props: {
+  return gridFrame(
+    `Level: ${key}`,
+    {
       sizing: { w: "fill", h: "fill" },
       cell: { row: count - 1 - at, col: at, rowSpan: rules.stepRows },
-      layout: { mode: "grid", columns: [{ fr: 1 }], rows: [{ fr: 1 }], gap: 0, padding: none },
+      columns: [{ fr: 1 }],
+      rows: [{ fr: 1 }],
     },
-    children: [
+    [
       kit.part("tier", { name: `Step: ${key}`, emphasis: "muted" }, { cell: { row: 0, col: 0 } }),
       ...(focus
         ? [kit.part("highlight", { name: `Focus: ${key}`, look: "ring", round: "none" }, { cell: { row: 0, col: 0 } })]
         : []),
-      {
-        type: "frame",
-        name: `Says: ${key}`,
-        props: {
-          sizing: { w: "fill", h: "fill" },
-          cell: { row: 0, col: 0 },
-          layout: { mode: "column", gap: "{gap.related}", padding: inset, align: "top-left" },
-        },
-        children: [
-          {
-            type: "frame",
-            name: `Head: ${key}`,
-            props: {
-              sizing: { w: "fill", h: "hug" },
-              layout: { mode: "row", gap: "{gap.related}", padding: none, align: "center-left" },
-            },
-            children: [
-              kit.part("marker-number", {
-                name: `Number: ${key}`,
-                number: at + 1,
-                emphasis: focus ? "emphasised" : "default",
-              }),
-              kit.part("header", { name: `Name: ${key}`, text: name, size: "smaller" }),
-            ],
-          },
+      columnFrame(
+        `Says: ${key}`,
+        { sizing: { w: "fill", h: "fill" }, cell: { row: 0, col: 0 }, gap: "{gap.related}", padding: inset },
+        [
+          rowFrame(`Head: ${key}`, { sizing: { w: "fill", h: "hug" }, gap: "{gap.related}", align: "center-left" }, [
+            kit.part("marker-number", {
+              name: `Number: ${key}`,
+              number: at + 1,
+              emphasis: focus ? "emphasised" : "default",
+            }),
+            kit.part("header", { name: `Name: ${key}`, text: name, size: "smaller" }),
+          ]),
           kit.part("caption", {
             name: `Description: ${key}`,
             text: description.trim() === "" ? toBeDefined : description,
@@ -112,23 +97,18 @@ function step(
           }),
           ...standingOf(kit, key, at, marked),
         ],
-      },
+      ),
     ],
-  }
+  )
 }
 
 function moveUp(kit: Kit, { next }: Level, key: string, at: number, count: number): readonly Child[] {
   if (at === count - 1) return []
   return [
-    {
-      type: "frame",
-      name: `Rise: ${key}`,
-      props: {
-        sizing: { w: "fill", h: "fill" },
-        cell: { row: 0, col: at, rowSpan: count - 1 - at },
-        layout: { mode: "column", gap: 0, padding: none, align: "bottom-left" },
-      },
-      children: [
+    columnFrame(
+      `Rise: ${key}`,
+      { sizing: { w: "fill", h: "fill" }, cell: { row: 0, col: at, rowSpan: count - 1 - at }, align: "bottom-left" },
+      [
         kit.part("label", {
           name: `Next: ${key}`,
           text: `**To move up:** ${next.trim() === "" ? toBeDefined : next.trim()}`,
@@ -136,7 +116,7 @@ function moveUp(kit: Kit, { next }: Level, key: string, at: number, count: numbe
           emphasis: "muted",
         }),
       ],
-    },
+    ),
   ]
 }
 
@@ -179,32 +159,19 @@ export const maturityLadder = defineBlock({
     const marked = checked(levels, current, target)
     const keys = keysOf(levels.map(({ name }) => name))
     const count = levels.length
-    return {
-      type: "frame",
-      name: "Maturity ladder",
-      props: {
-        box: {
-          x: 0,
-          y: 0,
-          w: "{layout.region.body.w}",
-          h: "{layout.region.body.h}",
-          rotation: 0,
-          flipH: false,
-          flipV: false,
-        },
+    return gridFrame(
+      "Maturity ladder",
+      {
+        box: originBox("{layout.region.body.w}", "{layout.region.body.h}"),
         sizing: { w: "fixed", h: "fixed" },
-        layout: {
-          mode: "grid",
-          columns: levels.map(() => ({ fr: 1 })),
-          rows: Array.from({ length: count - 1 + rules.stepRows }, () => ({ fr: 1 })),
-          gap: "{space.200}",
-          padding: none,
-        },
+        columns: levels.map(() => ({ fr: 1 })),
+        rows: Array.from({ length: count - 1 + rules.stepRows }, () => ({ fr: 1 })),
+        gap: "{space.200}",
       },
-      children: levels.flatMap((level, at) => [
+      levels.flatMap((level, at) => [
         ...moveUp(kit, level, keys[at]!, at, count),
         step(kit, level, keys[at]!, at, count, marked),
       ]),
-    }
+    )
   },
 })

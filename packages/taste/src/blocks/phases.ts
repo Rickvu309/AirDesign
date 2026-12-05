@@ -1,12 +1,10 @@
 import { numberVariable, type Resolved } from "@airdesign/doom"
 import { itemOrder, type ListMarker, BlockPropertyError, focusIn, items, text, keysOf, counts } from "../block-props.js"
-import { type Child, drawBlock, type LayoutFrame } from "../block-tree.js"
+import { type Child, drawBlock, type LayoutFrame, columnFrame, noPadding, originBox } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock, type Laid } from "./define-block.js"
-
-const flat = { t: 0, r: 0, b: 0, l: 0 } as const
-const band = { mode: "row", gap: "{gap.related}", padding: flat, align: "top-left" } as const
-const under = { mode: "column", gap: "{gap.related}", padding: flat, align: "top-left" } as const
+const band = { mode: "row", gap: "{gap.related}", padding: noPadding, align: "top-left" } as const
+const under = { mode: "column", gap: "{gap.related}", padding: noPadding, align: "top-left" } as const
 
 const rules = counts({ nameLines: 2 })
 
@@ -115,15 +113,10 @@ export const phases = defineBlock({
     const now = names.indexOf(focusIn("phases", focus, names))
     const dated = phases.some(({ dates }) => dates.trim() !== "")
     const keys = keysOf(names)
-    return {
-      type: "frame",
-      name: "Phases",
-      props: {
-        box: { x: 0, y: 0, w: "{layout.region.body.w}", h: 0, rotation: 0, flipH: false, flipV: false },
-        sizing: { w: "fixed", h: "hug" },
-        layout: { mode: "column", gap: "{gap.group}", padding: flat, align: "top-left" },
-      },
-      children: [
+    return columnFrame(
+      "Phases",
+      { box: originBox("{layout.region.body.w}", 0), sizing: { w: "fixed", h: "hug" }, gap: "{gap.group}" },
+      [
         rowOf(
           "Band",
           phases.map(({ name }, at) => {
@@ -146,7 +139,7 @@ export const phases = defineBlock({
           phases.map((phase, at) => detail(phase, keys[at]!, { dated, state: stateOf(at, now), marker }, kit)),
         ),
       ],
-    }
+    )
   },
   fit: fitPhases,
 })

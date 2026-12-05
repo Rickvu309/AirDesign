@@ -1,11 +1,10 @@
-import type { LayoutFrame } from "../block-tree.js"
+import { type LayoutFrame, columnFrame, gridFrame, originBox, rowFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import type { stepStates } from "../parts/status-mark.js"
 import { BlockPropertyError, filled, keysOf, names, text, counts } from "../block-props.js"
 import { defineBlock } from "./define-block.js"
 
 const trackerRules = counts({ fewest: 3, most: 7 })
-const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const stepName = filled("")
 
 type Stage = (typeof stepStates)[number]
@@ -42,24 +41,14 @@ function stepIndicator(kit: Kit, labels: readonly string[], at: number): LayoutF
     const step = index + 1
     const stage = stageOf(step)
     const key = keys[index]!
-    return {
-      type: "frame",
-      name: `${name} step: ${key}`,
-      props: {
-        cell: { row: 0, col: index },
-        sizing: { w: "fill", h: "hug" },
-        layout: { mode: "column", gap: space, padding: flat, align: "top-left" },
-      },
-      children: [
-        {
-          type: "frame",
-          name: `${name} track: ${key}`,
-          props: {
-            sizing: { w: "fill", h: "hug" },
-            layout: { mode: "row", gap: space, padding: flat, align: "center-left" },
-          },
-          children: [markOf(step), ...(step < steps ? [rail(step)] : [])],
-        },
+    return columnFrame(
+      `${name} step: ${key}`,
+      { cell: { row: 0, col: index }, sizing: { w: "fill", h: "hug" }, gap: space },
+      [
+        rowFrame(`${name} track: ${key}`, { sizing: { w: "fill", h: "hug" }, gap: space, align: "center-left" }, [
+          markOf(step),
+          ...(step < steps ? [rail(step)] : []),
+        ]),
         kit.part("label", {
           name: `${name} name: ${key}`,
           text: label,
@@ -68,34 +57,16 @@ function stepIndicator(kit: Kit, labels: readonly string[], at: number): LayoutF
         }),
         kit.part("label", { name: `${name} stage: ${key}`, text: stages[stage], size: "small", emphasis: "muted" }),
       ],
-    }
+    )
   }
-  return {
-    type: "frame",
-    name,
-    props: {
-      sizing: { w: "fill", h: "hug" },
-      layout: { mode: "column", gap, padding: flat, align: "top-left" },
-    },
-    children: [
-      position,
-      {
-        type: "frame",
-        name: `${name} marks`,
-        props: {
-          sizing: { w: "fill", h: "hug" },
-          layout: {
-            mode: "grid",
-            columns: labels.map(() => ({ fr: 1 })),
-            rows: ["hug"],
-            gap: space,
-            padding: flat,
-          },
-        },
-        children: labels.map(column),
-      },
-    ],
-  }
+  return columnFrame(name, { sizing: { w: "fill", h: "hug" }, gap }, [
+    position,
+    gridFrame(
+      `${name} marks`,
+      { sizing: { w: "fill", h: "hug" }, columns: labels.map(() => ({ fr: 1 })), rows: ["hug"], gap: space },
+      labels.map(column),
+    ),
+  ])
 }
 
 export const progressTracker = defineBlock({
@@ -133,16 +104,9 @@ export const progressTracker = defineBlock({
         "labels",
         "step-indicator: labels must be a name for each step, set under its mark with whether it is done; left empty, the marks follow the words in one row",
       )
-    return {
-      type: "frame",
-      name: "Progress",
-      props: {
-        box: { x: 0, y: 0, w: "{layout.region.body.w}", h: 0, rotation: 0, flipH: false, flipV: false },
-        sizing: { w: "fixed", h: "hug" },
-        layout: { mode: "column", gap: 0, padding: flat, align: "top-left" },
-      },
-      children: [stepIndicator(kit, steps, at + 1)],
-    }
+    return columnFrame("Progress", { box: originBox("{layout.region.body.w}", 0), sizing: { w: "fixed", h: "hug" } }, [
+      stepIndicator(kit, steps, at + 1),
+    ])
   },
   advice: "Group the steps into fewer stages.",
 })

@@ -2,6 +2,7 @@ import { BlockPropertyError, filled, items, keysOf, list, counts } from "../bloc
 import { defineBlock } from "./define-block.js"
 import { flat, scaleColumn } from "./scale-track.js"
 import { type Column, gridOf, ruledRows } from "./table.js"
+import { columnFrame } from "../block-tree.js"
 
 const rules = counts({ least: 2, most: 7, levels: 5 })
 const advice = "Split by capability domain, or use maturity ladder to explain the model."
@@ -63,120 +64,107 @@ export const maturityAssessment = defineBlock({
     const levelKeys = keysOf(levels)
     return scaleColumn("Maturity assessment", "{layout.region.maturity.w}", "{layout.region.maturity.h}", [
       kit.part("label", { name: "Finding", text: title, emphasis: "emphasised" }),
-      {
-        type: "frame",
-        name: "Assessment",
-        props: {
-          sizing: { w: "fill", h: "hug" },
-          layout: { mode: "column", gap: 0, padding: flat, align: "top-left" },
-        },
-        children: [
-          ...ruledRows(kit, {
-            grid,
-            total: false,
-            rowNames: keys.map((key) => `Row: ${key}`),
-            header: [
+      columnFrame("Assessment", { sizing: { w: "fill", h: "hug" }, padding: flat }, [
+        ...ruledRows(kit, {
+          grid,
+          total: false,
+          rowNames: keys.map((key) => `Row: ${key}`),
+          header: [
+            kit.part(
+              "label",
+              { name: "Model", text: model, size: "small", emphasis: "muted" },
+              { cell: { row: 0, col: 0 } },
+            ),
+            ...levels.map((name, index) =>
               kit.part(
                 "label",
-                { name: "Model", text: model, size: "small", emphasis: "muted" },
-                { cell: { row: 0, col: 0 } },
-              ),
-              ...levels.map((name, index) =>
-                kit.part(
-                  "label",
-                  {
-                    name: `Level: ${levelKeys[index]!}`,
-                    text: `${String(index + 1)}\n${name}`,
-                    size: "caption",
-                    align: "center",
-                  },
-                  { cell: { row: 0, col: index + 1 } },
-                ),
-              ),
-            ],
-            body: areas.map(({ name, current, target }, index) => {
-              if (name.trim() === "") throw new BlockPropertyError("areas", "maturity-assessment: name each capability")
-              const key = keys[index]!
-              const now = indexOf(current, "current")
-              const aim = indexOf(target, "target")
-              const missing = [now === null ? "Not assessed" : "", aim === null ? "Target unset" : ""]
-                .filter(Boolean)
-                .join(" · ")
-              const tags =
-                now === aim
-                  ? [{ level: now, label: "Both" }]
-                  : [
-                      { level: now, label: "Current" },
-                      { level: aim, label: "Target" },
-                    ]
-              return [
                 {
-                  type: "frame",
-                  name: `Capability: ${key}`,
-                  props: {
-                    cell: { row: 0, col: 0 },
-                    sizing: { w: "fill", h: "fill", minH: "{sizing.maturityCell}" },
-                    layout: {
-                      mode: "column",
-                      gap: 0,
-                      padding: flat,
-                      align: "center-left",
-                    },
-                  },
-                  children: [
-                    kit.part("label", { name: `Name: ${key}`, text: name, size: "small" }),
-                    ...(missing === ""
-                      ? []
-                      : [
-                          kit.part("label", {
-                            name: `Missing: ${key}`,
-                            text: missing,
-                            size: "caption",
-                            emphasis: "muted",
-                          }),
-                        ]),
-                  ],
+                  name: `Level: ${levelKeys[index]!}`,
+                  text: `${String(index + 1)}\n${name}`,
+                  size: "caption",
+                  align: "center",
                 },
-                ...tags.flatMap(({ level, label }) =>
-                  level === null
+                { cell: { row: 0, col: index + 1 } },
+              ),
+            ),
+          ],
+          body: areas.map(({ name, current, target }, index) => {
+            if (name.trim() === "") throw new BlockPropertyError("areas", "maturity-assessment: name each capability")
+            const key = keys[index]!
+            const now = indexOf(current, "current")
+            const aim = indexOf(target, "target")
+            const missing = [now === null ? "Not assessed" : "", aim === null ? "Target unset" : ""]
+              .filter(Boolean)
+              .join(" · ")
+            const tags =
+              now === aim
+                ? [{ level: now, label: "Both" }]
+                : [
+                    { level: now, label: "Current" },
+                    { level: aim, label: "Target" },
+                  ]
+            return [
+              columnFrame(
+                `Capability: ${key}`,
+                {
+                  cell: { row: 0, col: 0 },
+                  sizing: { w: "fill", h: "fill", minH: "{sizing.maturityCell}" },
+                  padding: flat,
+                  align: "center-left",
+                },
+                [
+                  kit.part("label", { name: `Name: ${key}`, text: name, size: "small" }),
+                  ...(missing === ""
                     ? []
                     : [
-                        {
-                          type: "frame" as const,
-                          name: `Slot ${label}: ${key}`,
-                          props: {
-                            cell: { row: 0, col: level + 1 },
-                            sizing: {
-                              w: "fill" as const,
-                              h: "fill" as const,
-                              minH: "{sizing.maturityCell}" as const,
-                            },
-                            layout: { mode: "row" as const, gap: 0, padding: flat, align: "center-center" as const },
+                        kit.part("label", {
+                          name: `Missing: ${key}`,
+                          text: missing,
+                          size: "caption",
+                          emphasis: "muted",
+                        }),
+                      ]),
+                ],
+              ),
+              ...tags.flatMap(({ level, label }) =>
+                level === null
+                  ? []
+                  : [
+                      {
+                        type: "frame" as const,
+                        name: `Slot ${label}: ${key}`,
+                        props: {
+                          cell: { row: 0, col: level + 1 },
+                          sizing: {
+                            w: "fill" as const,
+                            h: "fill" as const,
+                            minH: "{sizing.maturityCell}" as const,
                           },
-                          children: [
-                            kit.part("point", {
-                              treatment: "label",
-                              name: `${label}: ${key}`,
-                              text: label,
-                              emphasis: label === "Current" ? "muted" : "emphasised",
-                            }),
-                          ],
+                          layout: { mode: "row" as const, gap: 0, padding: flat, align: "center-center" as const },
                         },
-                      ],
-                ),
-              ]
-            }),
+                        children: [
+                          kit.part("point", {
+                            treatment: "label",
+                            name: `${label}: ${key}`,
+                            text: label,
+                            emphasis: label === "Current" ? "muted" : "emphasised",
+                          }),
+                        ],
+                      },
+                    ],
+              ),
+            ]
           }),
-          kit.part("label", {
-            name: "Assessment period",
-            text: areas.some(({ current, target }) => current.trim() !== "" && Number(current) === Number(target))
-              ? `${period} · Both = current and target`
-              : period,
-            size: "caption",
-            emphasis: "muted",
-          }),
-        ],
-      },
+        }),
+        kit.part("label", {
+          name: "Assessment period",
+          text: areas.some(({ current, target }) => current.trim() !== "" && Number(current) === Number(target))
+            ? `${period} · Both = current and target`
+            : period,
+          size: "caption",
+          emphasis: "muted",
+        }),
+      ]),
     ])
   },
   advice,

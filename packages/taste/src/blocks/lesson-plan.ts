@@ -2,6 +2,7 @@ import { BlockPropertyError, filled, keysOf, list, reference, text, type Propert
 import { subtitleMeaning, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 import { gridOf, none, ruledRows, stacked } from "./table.js"
+import { originBox } from "../block-tree.js"
 
 const rules = counts({ fewest: 2, most: 8 })
 const advice =
@@ -78,15 +79,7 @@ export const lessonPlan = defineBlock({
       type: "frame",
       name: "Lesson plan",
       props: {
-        box: {
-          x: 0,
-          y: 0,
-          w: "{sizing.lessonPlan.w}",
-          h: "{sizing.lessonPlan.minimum.h}",
-          rotation: 0,
-          flipH: false,
-          flipV: false,
-        },
+        box: originBox("{sizing.lessonPlan.w}", "{sizing.lessonPlan.minimum.h}"),
         sizing: { w: "fixed", h: "hug" },
         layout: stacked,
       },

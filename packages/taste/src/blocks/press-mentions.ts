@@ -9,16 +9,13 @@ import {
   text,
   counts,
 } from "../block-props.js"
-import type { Child } from "../block-tree.js"
+import { type Child, columnFrame, gridFrame, originBox, rowFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 
 const pressRules = counts({ fewest: 3, oneColumn: 4, most: 8, mostWords: 23, listed: 17 })
 const pictureRatio = aspect(1)
-
-const flat = { t: 0, r: 0, b: 0, l: 0 } as const
-
 type Mention = { readonly publication: string; readonly line: string; readonly picture: string; readonly ratio: number }
 
 const refuse = (field: string, note: string): never => {
@@ -54,15 +51,15 @@ function mentionsOf(mentions: readonly Entry[]): readonly Mention[] {
 
 function mentionOf(kit: Kit, mention: Mention, key: string, at: number, columns: number): Child {
   const name = `Mention: ${key}`
-  return {
-    type: "frame",
+  return rowFrame(
     name,
-    props: {
+    {
       cell: { row: Math.floor(at / columns), col: at % columns },
       sizing: { w: "fill", h: "hug" },
-      layout: { mode: "row", gap: "{gap.group}", padding: flat, align: "center-left" },
+      gap: "{gap.group}",
+      align: "center-left",
     },
-    children: [
+    [
       kit.part("logo", {
         name: `${name} masthead`,
         company: mention.publication,
@@ -77,7 +74,7 @@ function mentionOf(kit: Kit, mention: Mention, key: string, at: number, columns:
         treatment: "excerpt",
       }),
     ],
-  }
+  )
 }
 
 export const pressMentions = defineBlock({
@@ -126,33 +123,23 @@ export const pressMentions = defineBlock({
     const columns = shown.length <= pressRules.oneColumn ? 1 : 2
     const rows = Math.ceil(shown.length / columns)
     const keys = keysOf(shown.map(({ publication }) => publication))
-    return {
-      type: "frame",
-      name: "Press mentions",
-      props: {
-        box: { x: 0, y: 0, w: "{layout.region.body.w}", h: 0, rotation: 0, flipH: false, flipV: false },
-        sizing: { w: "fixed", h: "hug" },
-        layout: { mode: "column", gap: "{gap.group}", padding: flat, align: "top-left" },
-      },
-      children: [
+    return columnFrame(
+      "Press mentions",
+      { box: originBox("{layout.region.body.w}", 0), sizing: { w: "fixed", h: "hug" }, gap: "{gap.group}" },
+      [
         ...(title.trim() === "" ? [] : [kit.part("header", { name: "Title", text: title, size: "small" })]),
-        {
-          type: "frame",
-          name: "Mentions",
-          props: {
+        gridFrame(
+          "Mentions",
+          {
             sizing: { w: "fill", h: "hug" },
-            layout: {
-              mode: "grid",
-              columns: Array.from({ length: columns }, () => ({ fr: 1 })),
-              rows: Array.from({ length: rows }, () => "hug" as const),
-              gap: "{gap.group}",
-              padding: flat,
-            },
+            columns: Array.from({ length: columns }, () => ({ fr: 1 })),
+            rows: Array.from({ length: rows }, () => "hug" as const),
+            gap: "{gap.group}",
           },
-          children: shown.map((mention, at) => mentionOf(kit, mention, keys[at]!, at, columns)),
-        },
+          shown.map((mention, at) => mentionOf(kit, mention, keys[at]!, at, columns)),
+        ),
       ],
-    }
+    )
   },
   advice: "Keep fewer mentions, or cut each line to its headline.",
 })

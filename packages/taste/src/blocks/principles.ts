@@ -8,13 +8,11 @@ import {
   keysOf,
   counts,
 } from "../block-props.js"
-import type { Child } from "../block-tree.js"
+import { type Child, columnFrame, gridFrame, originBox, rowFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
 
 const rules = counts({ fewest: 2, most: 9, nameWords: 6, points: 3 })
-const flat = { t: 0, r: 0, b: 0, l: 0 } as const
-
 type Principle = Item<"name" | "explanation">
 
 const wordsIn = (said: string) => said.split(/\s+/).filter((word) => word !== "").length
@@ -61,35 +59,14 @@ const markerOf = (kit: Kit, key: string, at: number, marker: string): readonly C
 const nameOf = (kit: Kit, key: string, name: string) =>
   kit.part("header", { name: `Name: ${key}`, text: name.trim(), size: "smaller", lastWords: "together" })
 
-const row = (
-  name: string,
-  children: readonly Child[],
-  cell: { readonly row: number; readonly col: number },
-): Child => ({
-  type: "frame",
-  name,
-  props: {
-    sizing: { w: "fill", h: "hug" },
-    cell,
-    layout: { mode: "row", gap: "{space.200}", padding: flat, align: "top-left" },
-  },
-  children,
-})
+const row = (name: string, children: readonly Child[], cell: { readonly row: number; readonly col: number }): Child =>
+  rowFrame(name, { sizing: { w: "fill", h: "hug" }, cell, gap: "{space.200}" }, children)
 
 const column = (
   name: string,
   children: readonly Child[],
   cell: { readonly row: number; readonly col: number },
-): Child => ({
-  type: "frame",
-  name,
-  props: {
-    sizing: { w: "fill", h: "hug" },
-    cell,
-    layout: { mode: "column", gap: 0, padding: flat, align: "top-left" },
-  },
-  children,
-})
+): Child => columnFrame(name, { sizing: { w: "fill", h: "hug" }, cell }, children)
 
 export const principles = defineBlock({
   name: "principles",
@@ -139,21 +116,16 @@ export const principles = defineBlock({
         column(`Meaning: ${key}`, [meaningOf(kit, key, explanation, marker)], { row: at, col: 1 }),
       ]
     })
-    return {
-      type: "frame",
-      name: "Principles",
-      props: {
-        box: { x: 0, y: 0, w: "{layout.region.body.w}", h: 0, rotation: 0, flipH: false, flipV: false },
+    return gridFrame(
+      "Principles",
+      {
+        box: originBox("{layout.region.body.w}", 0),
         sizing: { w: "fixed", h: "hug" },
-        layout: {
-          mode: "grid",
-          columns: [{ fr: "{layout.region.principles.nameShare}" }, { fr: "{layout.region.principles.meaningShare}" }],
-          rows: given.map(() => "hug" as const),
-          gap: "{gap.section}",
-          padding: flat,
-        },
+        columns: [{ fr: "{layout.region.principles.nameShare}" }, { fr: "{layout.region.principles.meaningShare}" }],
+        rows: given.map(() => "hug" as const),
+        gap: "{gap.section}",
       },
-      children: rows,
-    }
+      rows,
+    )
   },
 })

@@ -1,12 +1,11 @@
 import { BlockPropertyError, names, text, counts } from "../block-props.js"
 import { measures } from "../measure-property.js"
-import type { Child, LayoutFrame } from "../block-tree.js"
+import { type Child, type LayoutFrame, columnFrame, gridFrame, originBox, rowFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
 import { attentionKey, type History, readHistories } from "./measure-history.js"
 
 const rules = counts({ fewest: 3, most: 8, nameLines: 2, widest: 4, rows: 2 })
-const none = { t: 0, r: 0, b: 0, l: 0 } as const
 const inset = { t: "{space.300}", r: "{space.300}", b: "{space.300}", l: "{space.300}" } as const
 
 type Cell = { readonly row: number; readonly col: number }
@@ -26,43 +25,27 @@ function tileOf(history: History, periods: readonly string[], cell: Cell, kit: K
       layout: { mode: "column", gap: "{space.100}", padding: inset, align: "bottom-left" },
       children: [
         kit.part("label", { name: "Name", text: name, size: "small", lines: rules.nameLines }),
-        {
-          type: "frame",
-          name: "Figure",
-          props: {
-            sizing: { w: "fill", h: "hug" },
-            layout: { mode: "row", gap: "{space.150}", padding: none, align: "center-left" },
-          },
-          children: [
-            latest === undefined
-              ? kit.part("label", { name: "Number", text: `No data for ${periods.at(-1)!}`, emphasis: "muted" })
-              : kit.part("big-number", { name: "Number", text: latest, size: "small" }),
-            ...(misses ? [kit.part("status-mark", { name: "Status", state: "caution" })] : []),
-          ],
-        },
+        rowFrame("Figure", { sizing: { w: "fill", h: "hug" }, gap: "{space.150}", align: "center-left" }, [
+          latest === undefined
+            ? kit.part("label", { name: "Number", text: `No data for ${periods.at(-1)!}`, emphasis: "muted" })
+            : kit.part("big-number", { name: "Number", text: latest, size: "small" }),
+          ...(misses ? [kit.part("status-mark", { name: "Status", state: "caution" })] : []),
+        ]),
         ...(change === undefined
           ? []
           : [
-              {
-                type: "frame",
-                name: "Change",
-                props: {
-                  sizing: { w: "fill", h: "hug" },
-                  layout: { mode: "row", gap: "{space.150}", padding: none, align: "top-left" },
-                },
-                children: [
-                  kit.part("delta", {
-                    name: "Delta",
-                    value: change.size,
-                    direction: change.direction,
-                    better,
-                    mark: "sign",
-                    size: "small",
-                    emphasis: misses ? "default" : "muted",
-                  }),
-                  kit.part("label", { name: "Against", text: against, size: "small", emphasis: "muted" }),
-                ],
-              } satisfies LayoutFrame,
+              rowFrame("Change", { sizing: { w: "fill", h: "hug" }, gap: "{space.150}" }, [
+                kit.part("delta", {
+                  name: "Delta",
+                  value: change.size,
+                  direction: change.direction,
+                  better,
+                  mark: "sign",
+                  size: "small",
+                  emphasis: misses ? "default" : "muted",
+                }),
+                kit.part("label", { name: "Against", text: against, size: "small", emphasis: "muted" }),
+              ]) satisfies LayoutFrame,
             ]),
         ...(trend === undefined
           ? []
@@ -166,46 +149,28 @@ export const kpiDashboard = defineBlock({
     })
     const across = acrossFor(given.length)
     const down = Math.ceil(given.length / across)
-    return {
-      type: "frame",
-      name: "KPI dashboard",
-      props: {
-        box: {
-          x: 0,
-          y: 0,
-          w: "{layout.region.body.w}",
-          h: 0,
-          rotation: 0,
-          flipH: false,
-          flipV: false,
-        },
-        sizing: { w: "fixed", h: "hug" },
-        layout: { mode: "column", gap: "{gap.group}", padding: none, align: "top-left" },
-      },
-      children: [
-        {
-          type: "frame",
-          name: "Tiles",
-          props: {
+    return columnFrame(
+      "KPI dashboard",
+      { box: originBox("{layout.region.body.w}", 0), sizing: { w: "fixed", h: "hug" }, gap: "{gap.group}" },
+      [
+        gridFrame(
+          "Tiles",
+          {
             sizing: { w: "fill", h: "hug" },
-            layout: {
-              mode: "grid",
-              columns: Array.from({ length: across }, () => ({ fr: 1 })),
-              rows: Array.from({ length: down }, () => "hug" as const),
-              gap: "{gap.group}",
-              padding: none,
-            },
+            columns: Array.from({ length: across }, () => ({ fr: 1 })),
+            rows: Array.from({ length: down }, () => "hug" as const),
+            gap: "{gap.group}",
           },
-          children: histories.map((history, at) =>
+          histories.map((history, at) =>
             tileOf(history, periods, { row: Math.floor(at / across), col: at % across }, kit),
           ),
-        },
+        ),
         attentionKey(
           histories,
           `Figures for ${periods.at(-1)!}${asOf.trim() === "" ? "" : `, as of ${asOf.trim()}`}; trends since ${periods[0]!}, each on its own scale, with the target in grey.`,
           kit,
         ),
       ],
-    }
+    )
   },
 })

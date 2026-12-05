@@ -1,5 +1,5 @@
 import { BlockPropertyError, filled, keysOf, reference, rows, text, type Row, counts } from "../block-props.js"
-import type { Child } from "../block-tree.js"
+import { type Child, originBox } from "../block-tree.js"
 import { defineBlock } from "./define-block.js"
 import { scaleColumn, scaleTrack, trackCentre } from "./scale-track.js"
 
@@ -126,15 +126,7 @@ export const peerStrip = defineBlock({
               "reference-line",
               { name: "Benchmark rule", orientation: "vertical" },
               {
-                box: {
-                  x: 0,
-                  y: 0,
-                  w: "{part.reference-line.weight}",
-                  h: "{sizing.peerBenchmark}",
-                  rotation: 0,
-                  flipH: false,
-                  flipV: false,
-                },
+                box: originBox("{part.reference-line.weight}", "{sizing.peerBenchmark}"),
                 sizing: { w: "fixed", h: "fixed" },
                 plot: { x: benchmark, y: trackCentre },
               },

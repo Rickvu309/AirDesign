@@ -7,6 +7,7 @@ import {
   counts as itemCounts,
 } from "../block-props.js"
 import { defineBlock } from "./define-block.js"
+import { columnFrame, originBox } from "../block-tree.js"
 
 const counts = itemCounts({ fewest: 2, most: 7 })
 
@@ -59,20 +60,15 @@ export const list = defineBlock({
         "items",
         `list: give two to seven items, not ${String(items.length)}. ${items.length < counts.fewest ? "One point belongs in a statement block." : "Group the items under headings or split them across two slides."}`,
       )
-    return {
-      type: "frame",
-      name: "List",
-      props: {
-        box: { x: 0, y: 0, w: "{layout.region.statement.w}", h: 0, rotation: 0, flipH: false, flipV: false },
-        sizing: { w: "fixed", h: "hug" },
-        layout: { mode: "column", gap: "{gap.group}", padding: { t: 0, r: 0, b: 0, l: 0 }, align: "top-left" },
-      },
-      children: [
+    return columnFrame(
+      "List",
+      { box: originBox("{layout.region.statement.w}", 0), sizing: { w: "fixed", h: "hug" }, gap: "{gap.group}" },
+      [
         ...(heading.trim() === ""
           ? []
           : [kit.part("header", { name: "Heading", text: heading.trim(), lastWords: "together" })]),
         kit.part("list-item", { name: "Items", text: itemLines(items, marker), marker }),
       ],
-    }
+    )
   },
 })

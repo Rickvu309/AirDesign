@@ -1,7 +1,6 @@
 import { choice, filled, picture, text } from "../block-props.js"
 import { defineBlock } from "./define-block.js"
-
-const flat = { t: 0, r: 0, b: 0, l: 0 }
+import { columnFrame, noPadding, originBox, rowFrame } from "../block-tree.js"
 
 export const pictureWithCaption = defineBlock({
   name: "picture-with-caption",
@@ -20,39 +19,22 @@ export const pictureWithCaption = defineBlock({
     shape: choice(["rectangle", "rounded"], "rectangle"),
   },
   variants: [],
-  build: ({ title, picture, caption, shape }, kit) => ({
-    type: "frame",
-    name: "Evidence",
-    props: {
-      sizing: { w: "fixed", h: "fixed" },
-      layout: { mode: "column", gap: "{part.picture-with-caption.gap}", padding: flat, align: "top-left" },
-      box: {
-        x: 0,
-        y: 0,
-        w: "{layout.region.picture.w}",
-        h: "{layout.region.picture.h}",
-        rotation: 0,
-        flipH: false,
-        flipV: false,
-      },
-    },
-    children: [
-      ...(title.trim() === "" ? [] : [kit.part("header", { name: "Evidence title", text: title })]),
-      kit.part("picture-mask", { name: "Evidence picture", picture, shape }),
+  build: ({ title, picture, caption, shape }, kit) =>
+    columnFrame(
+      "Evidence",
       {
-        type: "frame",
-        name: "Evidence caption room",
-        props: {
-          sizing: { w: "fill", h: "hug" },
-          layout: {
-            mode: "row",
-            gap: 0,
-            padding: { ...flat, r: "{part.picture-with-caption.room}" },
-            align: "top-left",
-          },
-        },
-        children: [kit.part("caption", { name: "Evidence caption", text: caption })],
+        sizing: { w: "fixed", h: "fixed" },
+        box: originBox("{layout.region.picture.w}", "{layout.region.picture.h}"),
+        gap: "{part.picture-with-caption.gap}",
       },
-    ],
-  }),
+      [
+        ...(title.trim() === "" ? [] : [kit.part("header", { name: "Evidence title", text: title })]),
+        kit.part("picture-mask", { name: "Evidence picture", picture, shape }),
+        rowFrame(
+          "Evidence caption room",
+          { sizing: { w: "fill", h: "hug" }, padding: { ...noPadding, r: "{part.picture-with-caption.room}" } },
+          [kit.part("caption", { name: "Evidence caption", text: caption })],
+        ),
+      ],
+    ),
 })

@@ -1,9 +1,8 @@
 import { BlockPropertyError, choice, focusIn, items, keysOf, text, counts } from "../block-props.js"
-import { drawBlock, type Child } from "../block-tree.js"
+import { drawBlock, type Child, columnFrame, noPadding, originBox } from "../block-tree.js"
 import { defineBlock } from "./define-block.js"
 
-const row = (gap: `{${string}}`) =>
-  ({ mode: "row", gap, padding: { t: 0, r: 0, b: 0, l: 0 }, align: "top-left" }) as const
+const row = (gap: `{${string}}`) => ({ mode: "row", gap, padding: noPadding, align: "top-left" }) as const
 
 const rules = counts({ roomySteps: 4 })
 
@@ -40,15 +39,10 @@ export const processFlow = defineBlock({
     const chevrons = variant === "chevron"
     const between = row(chevrons ? "{space.050}" : roomy ? "{space.1400}" : "{space.900}")
     const keys = keysOf(names)
-    return {
-      type: "frame",
-      name: "Process flow",
-      props: {
-        box: { x: 0, y: 0, w: "{layout.region.body.w}", h: 0, rotation: 0, flipH: false, flipV: false },
-        sizing: { w: "fixed", h: "hug" },
-        layout: { mode: "column", gap: "{gap.group}", padding: { t: 0, r: 0, b: 0, l: 0 }, align: "top-left" },
-      },
-      children: [
+    return columnFrame(
+      "Process flow",
+      { box: originBox("{layout.region.body.w}", 0), sizing: { w: "fixed", h: "hug" }, gap: "{gap.group}" },
+      [
         {
           type: "frame",
           name: "Steps",
@@ -92,24 +86,15 @@ export const processFlow = defineBlock({
           children: steps.map(({ how }, at): Child => {
             const caption = kit.part("caption", { name: `${keys[at]!} how`, text: how })
             return chevrons
-              ? {
-                  type: "frame",
-                  name: `${keys[at]!} detail`,
-                  props: {
-                    sizing: { w: "fill", h: "hug" },
-                    layout: {
-                      mode: "column",
-                      gap: 0,
-                      padding: { t: 0, r: "{space.200}", b: 0, l: 0 },
-                      align: "top-left",
-                    },
-                  },
-                  children: [caption],
-                }
+              ? columnFrame(
+                  `${keys[at]!} detail`,
+                  { sizing: { w: "fill", h: "hug" }, padding: { t: 0, r: "{space.200}", b: 0, l: 0 } },
+                  [caption],
+                )
               : caption
           }),
         },
       ],
-    }
+    )
   },
 })

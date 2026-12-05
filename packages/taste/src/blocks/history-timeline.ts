@@ -1,6 +1,6 @@
 import { BlockPropertyError, type Item, items, keysOf, text, counts } from "../block-props.js"
 import { fixedFacts } from "../fixed-facts.js"
-import type { Child, LayoutFrame } from "../block-tree.js"
+import { type Child, type LayoutFrame, columnFrame, originBox, rowFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
 import { calendar, type Dated, insetOf, monthOrQuarter, type Room, roomGrid, roomsOf } from "./time-rooms.js"
@@ -8,7 +8,6 @@ import { calendar, type Dated, insetOf, monthOrQuarter, type Room, roomGrid, roo
 const rules = counts({ fewest: 3, most: 12 })
 const yearPattern = /^(\d{4})$/
 const decadePattern = /^(\d{3}0)s$/
-const none = { t: 0, r: 0, b: 0, l: 0 } as const
 const formats = "a year such as 2018, a quarter such as 2018-Q2, a month such as 2018-03, or a decade such as 1990s"
 
 type Event = Item<"date" | "event" | "change">
@@ -138,58 +137,43 @@ export const historyTimeline = defineBlock({
       const rooms = roomsOf(own, span)
       return [
         roomGrid(under ? "Below" : "Above", rooms, span, kit, (cell) =>
-          rooms.map((room, index): LayoutFrame => ({
-            type: "frame",
-            name: `Words: ${own[index]!.key}`,
-            props: {
-              cell: cell(room.room),
-              sizing: { w: "fill", h: under ? "hug" : "fill" },
-              layout: {
-                mode: "column",
+          rooms.map((room, index): LayoutFrame =>
+            columnFrame(
+              `Words: ${own[index]!.key}`,
+              {
+                cell: cell(room.room),
+                sizing: { w: "fill", h: under ? "hug" : "fill" },
                 gap: "{space.050}",
                 padding: insetOf(room),
                 align: under ? "top-left" : "bottom-left",
               },
-            },
-            children: wordsOf(kit, own[index]!, room, under),
-          })),
+              wordsOf(kit, own[index]!, room, under),
+            ),
+          ),
         ),
       ]
     }
 
     const places = roomsOf(happened, span)
     const markers = roomGrid("Markers", places, span, kit, (cell) => [
-      {
-        type: "frame",
-        name: "Rail",
-        props: {
-          cell: cell({ from: 0, to: span }),
-          sizing: { w: "fill", h: "fill" },
-          layout: { mode: "column", gap: 0, padding: none, align: "center-left" },
-        },
-        children: [kit.part("time-axis", { name: "Axis" })],
-      },
-      ...places.map((place, index): LayoutFrame => ({
-        type: "frame",
-        name: `Point: ${happened[index]!.key}`,
-        props: {
-          cell: cell(place.room),
-          sizing: { w: "fill", h: "fill" },
-          layout: { mode: "row", gap: 0, padding: none, align: `center-${place.align}` },
-        },
-        children: [kit.part("milestone", { name: `Marker: ${happened[index]!.key}` })],
-      })),
+      columnFrame(
+        "Rail",
+        { cell: cell({ from: 0, to: span }), sizing: { w: "fill", h: "fill" }, align: "center-left" },
+        [kit.part("time-axis", { name: "Axis" })],
+      ),
+      ...places.map((place, index): LayoutFrame =>
+        rowFrame(
+          `Point: ${happened[index]!.key}`,
+          { cell: cell(place.room), sizing: { w: "fill", h: "fill" }, align: `center-${place.align}` },
+          [kit.part("milestone", { name: `Marker: ${happened[index]!.key}` })],
+        ),
+      ),
     ])
 
-    return {
-      type: "frame",
-      name: "History timeline",
-      props: {
-        box: { x: 0, y: 0, w: "{layout.region.body.w}", h: 0, rotation: 0, flipH: false, flipV: false },
-        sizing: { w: "fixed", h: "hug" },
-        layout: { mode: "column", gap: "{space.200}", padding: none, align: "top-left" },
-      },
-      children: [...wordsRow("above"), markers, ...wordsRow("below")],
-    }
+    return columnFrame(
+      "History timeline",
+      { box: originBox("{layout.region.body.w}", 0), sizing: { w: "fixed", h: "hug" }, gap: "{space.200}" },
+      [...wordsRow("above"), markers, ...wordsRow("below")],
+    )
   },
 })

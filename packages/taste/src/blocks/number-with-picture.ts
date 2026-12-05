@@ -1,27 +1,17 @@
 import { items, picture, text, keysOf } from "../block-props.js"
-import type { LayoutFrame } from "../block-tree.js"
+import { type LayoutFrame, columnFrame, gridFrame, originBox } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
-
-const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 
 function fact(
   kit: Kit,
   { figure, label }: { readonly figure: string; readonly label: string },
   key: string,
 ): LayoutFrame {
-  return {
-    type: "frame",
-    name: `Fact: ${key}`,
-    props: {
-      sizing: { w: "fill", h: "hug" },
-      layout: { mode: "column", gap: "{space.100}", padding: flat, align: "top-left" },
-    },
-    children: [
-      kit.part("big-number", { name: `Figure: ${key}`, text: figure }),
-      kit.part("label", { name: `Label: ${key}`, text: label }),
-    ],
-  }
+  return columnFrame(`Fact: ${key}`, { sizing: { w: "fill", h: "hug" }, gap: "{space.100}" }, [
+    kit.part("big-number", { name: `Figure: ${key}`, text: figure }),
+    kit.part("label", { name: `Label: ${key}`, text: label }),
+  ])
 }
 
 export const numberWithPicture = defineBlock({
@@ -44,37 +34,26 @@ export const numberWithPicture = defineBlock({
     credit: text("Photo: Alf van Beem, CC0, via Wikimedia Commons", 'text crediting the photo, or "" for your own'),
   },
   variants: [],
-  build: ({ picture, figures, credit }, kit) => ({
-    type: "frame",
-    name: "Number with picture",
-    props: {
-      box: { x: 0, y: 0, w: "{layout.region.body.w}", h: 0, rotation: 0, flipH: false, flipV: false },
-      sizing: { w: "fixed", h: "hug", minH: "{layout.region.figurePicture.h}" },
-      layout: { mode: "grid", columns: [{ fr: 1 }, { fr: 1 }], rows: [{ fr: 1 }], gap: "{gap.group}", padding: flat },
-    },
-    children: [
-      kit.part("picture-mask", { name: "Picture", picture }, { cell: { row: 0, col: 0 } }),
+  build: ({ picture, figures, credit }, kit) =>
+    gridFrame(
+      "Number with picture",
       {
-        type: "frame",
-        name: "Words",
-        props: {
-          sizing: { w: "fill", h: "fill" },
-          cell: { row: 0, col: 1 },
-          layout: { mode: "column", gap: "{gap.group}", padding: flat, align: "top-left" },
-        },
-        children: [
-          {
-            type: "frame",
-            name: "Figures",
-            props: {
-              sizing: { w: "fill", h: "fill" },
-              layout: { mode: "column", gap: "{gap.group}", padding: flat, align: "center-left" },
-            },
-            children: keysOf(figures.map(({ label }) => label)).map((key, at) => fact(kit, figures[at]!, key)),
-          },
-          ...(credit === "" ? [] : [kit.part("caption", { name: "Credit", text: credit })]),
-        ],
+        box: originBox("{layout.region.body.w}", 0),
+        sizing: { w: "fixed", h: "hug", minH: "{layout.region.figurePicture.h}" },
+        columns: [{ fr: 1 }, { fr: 1 }],
+        rows: [{ fr: 1 }],
+        gap: "{gap.group}",
       },
-    ],
-  }),
+      [
+        kit.part("picture-mask", { name: "Picture", picture }, { cell: { row: 0, col: 0 } }),
+        columnFrame("Words", { sizing: { w: "fill", h: "fill" }, cell: { row: 0, col: 1 }, gap: "{gap.group}" }, [
+          columnFrame(
+            "Figures",
+            { sizing: { w: "fill", h: "fill" }, gap: "{gap.group}", align: "center-left" },
+            keysOf(figures.map(({ label }) => label)).map((key, at) => fact(kit, figures[at]!, key)),
+          ),
+          ...(credit === "" ? [] : [kit.part("caption", { name: "Credit", text: credit })]),
+        ]),
+      ],
+    ),
 })
