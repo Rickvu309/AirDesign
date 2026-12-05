@@ -1,10 +1,5 @@
 import { barSigned, countersignBody, countersignFor, postFault, verifierSteps } from "./countersign.mjs"
-
-const same = (name, actual, expected) => {
-  if (JSON.stringify(actual) !== JSON.stringify(expected)) {
-    throw new Error(`${name}\n${JSON.stringify(actual)}\n${JSON.stringify(expected)}`)
-  }
-}
+import { same } from "./same.mjs"
 
 const head = "a".repeat(40)
 const older = "b".repeat(40)

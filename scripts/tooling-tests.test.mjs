@@ -3,12 +3,7 @@ import fs from "node:fs"
 import os from "node:os"
 import path from "node:path"
 import { ciSecondsLimit, limitFor, runToolingTests, timed, toolingTests } from "./tooling-tests.mjs"
-
-const same = (name, actual, expected) => {
-  if (JSON.stringify(actual) !== JSON.stringify(expected)) {
-    throw new Error(`${name}\n${JSON.stringify(actual)}\n${JSON.stringify(expected)}`)
-  }
-}
+import { same } from "./same.mjs"
 
 const root = fs.mkdtempSync(path.join(os.tmpdir(), "airdesign-tooling-tests-"))
 execFileSync("git", ["init", "-q"], { cwd: root })

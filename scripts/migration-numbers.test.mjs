@@ -1,10 +1,6 @@
 import { migrationFault, takenNumbers } from "./migration-numbers.mjs"
+import { same } from "./same.mjs"
 
-const same = (what, actual, expected) => {
-  if (JSON.stringify(actual) !== JSON.stringify(expected)) {
-    throw new Error(`${what}\n${JSON.stringify(actual)}\n${JSON.stringify(expected)}`)
-  }
-}
 const upTo = (count) => Array.from({ length: count }, (_, at) => ({ id: at + 1, sha256: `hash-${at + 1}` }))
 
 const main = [...upTo(8), { id: 9, sha256: "the-connected-agents-migration" }]

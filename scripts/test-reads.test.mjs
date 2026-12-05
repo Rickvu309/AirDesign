@@ -5,14 +5,9 @@ import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { proofPlan } from "../.agents/skills/verify-airdesign/bin/prove-plan.mjs"
 import { readersOf, testReads } from "./test-reads.mjs"
+import { same } from "./same.mjs"
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
-
-const same = (name, actual, expected) => {
-  if (JSON.stringify(actual) !== JSON.stringify(expected)) {
-    throw new Error(`${name}\n${JSON.stringify(actual)}\n${JSON.stringify(expected)}`)
-  }
-}
 
 const folder = fs.mkdtempSync(path.join(os.tmpdir(), "airdesign-test-reads-"))
 try {

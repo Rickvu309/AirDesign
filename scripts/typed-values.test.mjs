@@ -4,14 +4,10 @@ import { tmpdir } from "node:os"
 import path from "node:path"
 
 import { guideValues, kitValues, typedValues } from "./typed-values.mjs"
+import { same } from "./same.mjs"
 
 const plantedHex = ["#", "16191d"].join("")
 
-const same = (what, actual, expected) => {
-  if (JSON.stringify(actual) !== JSON.stringify(expected)) {
-    throw new Error(`${what}\n${JSON.stringify(actual)}\n${JSON.stringify(expected)}`)
-  }
-}
 const it = (what, run) => {
   try {
     run(what)

@@ -3,12 +3,7 @@ import fs from "node:fs"
 import os from "node:os"
 import path from "node:path"
 import { behindMain, changedOnBranch, conflictsWithMain, dirtyFiles, runner } from "./land-git.mjs"
-
-const same = (what, actual, expected) => {
-  if (JSON.stringify(actual) !== JSON.stringify(expected)) {
-    throw new Error(`${what}\n${JSON.stringify(actual)}\n${JSON.stringify(expected)}`)
-  }
-}
+import { same } from "./same.mjs"
 
 const folder = fs.mkdtempSync(path.join(os.tmpdir(), "land-git-"))
 process.on("exit", () => fs.rmSync(folder, { recursive: true, force: true }))

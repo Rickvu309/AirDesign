@@ -4,12 +4,8 @@ import os from "node:os"
 import path from "node:path"
 import { sweep, sweepPull } from "./sweep.mjs"
 import { findStale, idleBefore, recentFor } from "./worktrees.mjs"
+import { same } from "./same.mjs"
 
-const same = (name, actual, expected) => {
-  if (JSON.stringify(actual) !== JSON.stringify(expected)) {
-    throw new Error(`${name}\n${JSON.stringify(actual)}\n${JSON.stringify(expected)}`)
-  }
-}
 const repo = fs.mkdtempSync(path.join(os.tmpdir(), "sweep-pull-"))
 process.on("exit", () => fs.rmSync(repo, { recursive: true, force: true }))
 const configured = (key) => {

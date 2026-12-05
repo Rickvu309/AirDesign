@@ -3,15 +3,10 @@ import fs from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { parse } from "yaml"
+import { same } from "./same.mjs"
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
 const workflowFile = path.join(root, ".github/workflows/ci.yml")
-
-const same = (name, actual, expected) => {
-  if (JSON.stringify(actual) !== JSON.stringify(expected)) {
-    throw new Error(`${name}\n${JSON.stringify(actual)}\n${JSON.stringify(expected)}`)
-  }
-}
 
 const workflow = parse(fs.readFileSync(workflowFile, "utf8"))
 const mutation = workflow.jobs.mutation.steps.find((step) => (step.run ?? "").includes("scripts/check-mutation.mjs"))

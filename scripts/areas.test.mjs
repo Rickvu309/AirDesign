@@ -1,11 +1,6 @@
 import fs from "node:fs"
 import { areaMap, areasOf } from "./areas.mjs"
-
-const same = (name, actual, expected) => {
-  if (JSON.stringify(actual) !== JSON.stringify(expected)) {
-    throw new Error(`${name}\n${JSON.stringify(actual)}\n${JSON.stringify(expected)}`)
-  }
-}
+import { same } from "./same.mjs"
 
 const cases = [
   ["apps/web/src/thin-deck.tsx", ["editor"]],

@@ -3,15 +3,10 @@ import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { judges } from "./bar-files.mjs"
 import { authored, tokenLimit, tokensOf } from "./file-size.mjs"
+import { same } from "./same.mjs"
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
 const read = (file) => fs.readFileSync(path.join(root, file), "utf8")
-
-const same = (name, actual, expected) => {
-  if (JSON.stringify(actual) !== JSON.stringify(expected)) {
-    throw new Error(`${name}\n${JSON.stringify(actual)}\n${JSON.stringify(expected)}`)
-  }
-}
 
 const agents = read("AGENTS.md")
 const table = read("CHECKS.md")

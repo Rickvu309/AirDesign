@@ -5,17 +5,12 @@ import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { changedTables, ruleFileFor, ruleRowFaults, ruleRows } from "./rule-rows.mjs"
 import { readRule, rules } from "./rules.mjs"
+import { same } from "./same.mjs"
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
 const read = (file) => fs.readFileSync(path.join(root, file), "utf8")
 const tracked = execFileSync("git", ["-C", root, "ls-files"], { encoding: "utf8" }).split("\n")
 const commands = JSON.parse(read("package.json")).scripts
-
-const same = (name, actual, expected) => {
-  if (JSON.stringify(actual) !== JSON.stringify(expected)) {
-    throw new Error(`${name}\n${JSON.stringify(actual)}\n${JSON.stringify(expected)}`)
-  }
-}
 
 const checks = read("CHECKS.md")
 const withRow = (row) => ({ file: "CHECKS.md", before: checks, after: `${checks}${row}\n` })

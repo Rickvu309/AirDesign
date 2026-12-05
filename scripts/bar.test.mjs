@@ -20,16 +20,12 @@ import {
   verdict,
 } from "./bar.mjs"
 import { workingTree } from "./checked.mjs"
+import { same } from "./same.mjs"
 
 const metrics = {
   "known-failures": { goal: 0 },
   "checked-contracts": { now: 2, goal: 20 },
   "ci-duration": { limit: 40 },
-}
-const same = (name, actual, expected) => {
-  if (JSON.stringify(actual) !== JSON.stringify(expected)) {
-    throw new Error(`${name}\n${JSON.stringify(actual)}\n${JSON.stringify(expected)}`)
-  }
 }
 const texts = (change) =>
   ownerReasons({ baseMetrics: metrics, headMetrics: metrics, changedFiles: [], changedScripts: [], ...change }).map(

@@ -3,6 +3,7 @@ import fs from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { deckIdFor, smoke, studio } from "./smoke.mjs"
+import { same } from "./same.mjs"
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
 const token = "secret-token-for-the-fake"
@@ -10,12 +11,6 @@ const cookieValue = "airdesign.session=secret-cookie-for-the-fake"
 const settled = "a".repeat(40)
 const newer = "c".repeat(40)
 const clock = 1_800_000_000_000
-
-const same = (name, actual, expected) => {
-  if (JSON.stringify(actual) !== JSON.stringify(expected)) {
-    throw new Error(`${name}\n${JSON.stringify(actual)}\n${JSON.stringify(expected)}`)
-  }
-}
 
 function fakeGit({ listed = settled, listStatus = 0, known = [], afterFetch = [], ancestor = 0 } = {}) {
   const calls = []

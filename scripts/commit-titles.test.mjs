@@ -4,12 +4,7 @@ import os from "node:os"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { commitTitle, titleLines } from "./commit-titles.mjs"
-
-const same = (name, actual, expected) => {
-  if (JSON.stringify(actual) !== JSON.stringify(expected)) {
-    throw new Error(`${name}\n${JSON.stringify(actual)}\n${JSON.stringify(expected)}`)
-  }
-}
+import { same } from "./same.mjs"
 
 same("the title is the first line", commitTitle("Add undo\n\nThe body.\n"), "Add undo")
 same("a message of one line is its title", commitTitle("Add undo\n"), "Add undo")

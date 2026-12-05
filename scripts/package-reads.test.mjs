@@ -2,15 +2,10 @@ import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { buildPathFaults, packageExports, packageReadFaults, readFaults } from "./package-reads.mjs"
 import { packageBuild } from "./package-build.mjs"
+import { same } from "./same.mjs"
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
 const exportsOf = packageExports(root)
-
-const same = (name, actual, expected) => {
-  if (JSON.stringify(actual) !== JSON.stringify(expected)) {
-    throw new Error(`${name}\n${JSON.stringify(actual)}\n${JSON.stringify(expected)}`)
-  }
-}
 
 same(
   "replaying look/doom-deck.mjs before 59690055a names the build it reached into by path",

@@ -1,11 +1,6 @@
 import { versionOf } from "./deploy-commit.mjs"
 import { deployedCommit, parseWait } from "./production-commit.mjs"
-
-const same = (name, actual, expected) => {
-  if (JSON.stringify(actual) !== JSON.stringify(expected)) {
-    throw new Error(`${name}\n${JSON.stringify(actual)}\n${JSON.stringify(expected)}`)
-  }
-}
+import { same } from "./same.mjs"
 
 const older = "a".repeat(40)
 const wanted = "b".repeat(40)

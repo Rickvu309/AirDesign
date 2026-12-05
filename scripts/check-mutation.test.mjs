@@ -1,11 +1,6 @@
 import { execFileSync } from "node:child_process"
 import { changedSources, holdsNoCode, linkedPaths, survivorLines, totalLine } from "./check-mutation.mjs"
-
-const same = (name, actual, expected) => {
-  if (JSON.stringify(actual) !== JSON.stringify(expected)) {
-    throw new Error(`${name}\n${JSON.stringify(actual)}\n${JSON.stringify(expected)}`)
-  }
-}
+import { same } from "./same.mjs"
 
 same("a changed package source is chosen", changedSources("M\tpackages/document/src/limits.ts\n"), [
   "packages/document/src/limits.ts",
