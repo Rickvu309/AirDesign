@@ -84,6 +84,17 @@ async function opened(deck: string) {
 }
 
 describe("removing deleted layers no undo can reach", () => {
+  it("refuses a removal age shorter than undo reaches", async () => {
+    for (const days of [0, -1, doom.limits.undoDays - 1]) {
+      await expect(decks.query("select deck.remove_deleted_layers($1, 10)", [days])).rejects.toThrow(
+        /undo reaches back 7 days/,
+      )
+    }
+    await expect(decks.query("select deck.remove_deleted_layers_any_age($1, 10)", [7])).rejects.toThrow(
+      /permission denied/,
+    )
+  })
+
   it("removes layers deleted 8 days ago, keeps 6-day ones, and refuses only the 8-day undo", async () => {
     const client = new McpClient({ name: "airdesign-test", version: "0.0.0" })
     await client.connect(
