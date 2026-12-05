@@ -1,56 +1,103 @@
 {
   "block": "press-mentions",
-  "definition": "sha256:06a0431a5a2e177879cd4d4b433b93c8069be36867522a9f16f28feebd785be9",
+  "definition": "sha256:c3e577775162c414659e547b26d1ac4b1844a1f7d085a8a48059223ffb896ff1",
   "checklist": "sha256:196f4b7266154ebf15c5a6e3a4c7df48ada09ee055e0d0b8da35738bdf648755",
   "judge": {
     "vendor": "google",
     "model": "gemini-4-hydrogen-high"
   },
-  "date": "2026-12-03",
-  "images": {
-    "clinical": "sha256:e8119ed800204542cecfc1d6f94480e6591d117e26f805542784a2435bd7002b",
-    "consulting": "sha256:a74a7533903de845c1e1028d54d5efdd21bb5171a72c9237c932531c4ef7cba6",
-    "editorial": "sha256:3e581946c04b6d74578f929afc87af7dcaad93a01af446b4b9c3e617f796f7ad",
-    "midnight": "sha256:25d63d9d143750482c21c83513e8798e1996e957fde892419a4a6a237b4c146e",
-    "neutral": "sha256:7f572c2a03daeb0bae6d8b307ec196ff1818f31f4fac93f369c5e27de4d10bfe",
-    "technical": "sha256:fefc036f3df90c004eb9b1060c72a28fbacc1399bc175d7b538d821dd69f22ee"
-  },
-  "answers": {
-    "clinical": {
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "On white, seven news outlet names sit beside quoted Artemis II headlines in two columns, with no horizontal bars."
-      }
-    },
-    "consulting": {
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "With a serif headline on white, seven publication labels pair with quoted headlines across two columns, with no horizontal bars."
-      }
-    },
-    "editorial": {
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "On warm cream, seven bold outlet names sit left of quoted press headlines, with no horizontal bars."
-      }
-    },
-    "midnight": {
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "On dark navy, seven white rounded outlet badges sit beside white quoted headlines in two columns, with no horizontal bars."
-      }
-    },
-    "neutral": {
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "On white, bold outlet labels align beside seven quoted Artemis II headlines, with no horizontal bars."
-      }
-    },
-    "technical": {
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "On cool off-white, dark-slate outlet names pair with quoted headlines across two columns, with no horizontal bars."
-      }
+  "date": "2026-12-05",
+  "images": {},
+  "answers": {},
+  "history": [
+    {
+      "definition": "sha256:06a0431a5a2e177879cd4d4b433b93c8069be36867522a9f16f28feebd785be9",
+      "checklist": "sha256:196f4b7266154ebf15c5a6e3a4c7df48ada09ee055e0d0b8da35738bdf648755",
+      "images": {
+        "clinical": "sha256:e8119ed800204542cecfc1d6f94480e6591d117e26f805542784a2435bd7002b",
+        "consulting": "sha256:a74a7533903de845c1e1028d54d5efdd21bb5171a72c9237c932531c4ef7cba6",
+        "editorial": "sha256:3e581946c04b6d74578f929afc87af7dcaad93a01af446b4b9c3e617f796f7ad",
+        "midnight": "sha256:25d63d9d143750482c21c83513e8798e1996e957fde892419a4a6a237b4c146e",
+        "neutral": "sha256:7f572c2a03daeb0bae6d8b307ec196ff1818f31f4fac93f369c5e27de4d10bfe",
+        "technical": "sha256:fefc036f3df90c004eb9b1060c72a28fbacc1399bc175d7b538d821dd69f22ee"
+      },
+      "date": "2026-12-05",
+      "answers": {
+        "clinical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "On white, seven news outlet names sit beside quoted Artemis II headlines in two columns, with no horizontal bars."
+          }
+        },
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "With a serif headline on white, seven publication labels pair with quoted headlines across two columns, with no horizontal bars."
+          }
+        },
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "On warm cream, seven bold outlet names sit left of quoted press headlines, with no horizontal bars."
+          }
+        },
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "On dark navy, seven white rounded outlet badges sit beside white quoted headlines in two columns, with no horizontal bars."
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "On white, bold outlet labels align beside seven quoted Artemis II headlines, with no horizontal bars."
+          }
+        },
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "On cool off-white, dark-slate outlet names pair with quoted headlines across two columns, with no horizontal bars."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        }
+      ]
     }
-  }
+  ]
 }

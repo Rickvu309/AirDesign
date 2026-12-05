@@ -51,22 +51,34 @@ function mentionsOf(mentions: readonly Entry[]): readonly Mention[] {
 
 function mentionOf(kit: Kit, mention: Mention, key: string, at: number, columns: number): Child {
   const name = `Mention: ${key}`
+  const masthead = `${name} masthead`
+  const mastheadWidth = kit.number("{part.logo.large.w}") + kit.number("{space.400}")
   return rowFrame(
     name,
     {
       cell: { row: Math.floor(at / columns), col: at % columns },
       sizing: { w: "fill", h: "hug" },
-      gap: "{gap.group}",
+      gap: "{gap.related}",
       align: "center-left",
     },
     [
-      kit.part("logo", {
-        name: `${name} masthead`,
-        company: mention.publication,
-        picture: mention.picture,
-        ratio: mention.ratio,
-        padding: "tight",
-      }),
+      rowFrame(
+        masthead,
+        { sizing: { w: "hug", h: "hug" }, padding: { t: "{space.100}", r: 0, b: "{space.100}", l: 0 } },
+        [
+          kit.part(
+            "logo",
+            {
+              name: `${masthead} logo`,
+              company: mention.publication,
+              picture: mention.picture,
+              ratio: mention.ratio,
+              align: "left",
+            },
+            { box: originBox(mastheadWidth, "{part.logo.size}") },
+          ),
+        ],
+      ),
       kit.part("quote", {
         name: `${name} line`,
         words: mention.line,
@@ -85,7 +97,7 @@ export const pressMentions = defineBlock({
   layout: "grid",
   minimum: { w: "{sizing.pressMentions.minimum.w}" },
   props: {
-    title: text("Seven outlets called Artemis II a historic, record-breaking flight", titleMeaning),
+    title: text("Seven outlets covered the Artemis II moon mission", titleMeaning),
     mentions: records(
       {
         publication: filled("NPR"),
@@ -134,7 +146,7 @@ export const pressMentions = defineBlock({
             sizing: { w: "fill", h: "hug" },
             columns: Array.from({ length: columns }, () => ({ fr: 1 })),
             rows: Array.from({ length: rows }, () => "hug" as const),
-            gap: "{gap.group}",
+            gap: "{space.200}",
           },
           shown.map((mention, at) => mentionOf(kit, mention, keys[at]!, at, columns)),
         ),

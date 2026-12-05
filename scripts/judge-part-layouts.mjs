@@ -79,6 +79,7 @@ const layouts = new Map([
     },
   ],
   ["list-item", captionSizes],
+  ["logo", { emptyTitle: "No artwork", specimenScales: [0.7, 1, 1.25] }],
   [
     "marker-number",
     {

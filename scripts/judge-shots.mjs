@@ -1,6 +1,7 @@
 import { mkdirSync, writeFileSync } from "node:fs"
 import path from "node:path"
 
+import { layoutFor } from "./judge-part-layouts.mjs"
 import { partCatalog, partPage } from "./judge-parts.mjs"
 import { packageBuild } from "./package-build.mjs"
 
@@ -19,7 +20,7 @@ const loaded = (box) =>
     }),
   ).then(() => new Promise((painted) => requestAnimationFrame(() => requestAnimationFrame(painted))))
 
-const fitSpecimens = (slide, { specimens, part }) => {
+const fitSpecimens = (slide, { specimens, part, specimenScales }) => {
   for (const [cell, sample, column] of specimens) {
     const viewport = slide.querySelector(`[data-node="${cell}"]`).getBoundingClientRect()
     const art = slide.querySelector(`[data-node="${sample}"]`)
@@ -32,7 +33,9 @@ const fitSpecimens = (slide, { specimens, part }) => {
     const top = Math.min(...ink.map(({ top }) => top))
     const width = Math.max(...ink.map(({ right }) => right)) - left
     const height = Math.max(...ink.map(({ bottom }) => bottom)) - top
-    const specimenScale = part === "tag" || part === "operator" ? [0.75, 1, 1.35][column] : part === "avatar" ? 0.75 : 1
+    const specimenScale =
+      specimenScales?.[column] ??
+      (part === "tag" || part === "operator" ? [0.75, 1, 1.35][column] : part === "avatar" ? 0.75 : 1)
     const scale = Math.min(specimenScale, (viewport.width - 12) / width, (viewport.height - 12) / height)
     const leftAligned = part === "quote" || part === "key-value"
     const x = (leftAligned ? 12 : (viewport.width - width * scale) / 2) - (left - origin.left) * scale
@@ -247,7 +250,8 @@ export default async function drive(kit) {
           box && [box.x % 1, box.y % 1, box.width, box.height],
           `${image}: slide paint must align to whole CSS pixels at its native size`,
         ).toEqual([0, 0, slideSize.width, slideSize.height])
-        if (specimens && part !== "kicker") await paint.evaluate(fitSpecimens, { specimens, part })
+        if (specimens && part !== "kicker")
+          await paint.evaluate(fitSpecimens, { specimens, part, specimenScales: layoutFor(part).specimenScales })
         writeFileSync(path.join(out, image), await paint.screenshot({ scale: "css", animations: "disabled" }))
       }
       note(`${style}: deck ${deck}, ${String(slides.length)} slides`)
