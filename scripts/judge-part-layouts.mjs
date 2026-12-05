@@ -46,6 +46,7 @@ const layouts = new Map([
     },
   ],
   ["delta", { ...byColumn, ...wideRegular }],
+  ["equation", { ...byColumn, ...equalColumns, explicitHardCases: true, sizes: ["Body", "Heading", "Title"] }],
   ["flow-arrow", arrow],
   ["heat-cell", { ...byColumn, ...equalColumns }],
   [
