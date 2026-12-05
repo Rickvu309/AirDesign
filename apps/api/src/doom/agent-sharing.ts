@@ -1,9 +1,10 @@
 import type { Shared } from "@airdesign/agent"
-import type { DeckId, ShareAsk } from "@airdesign/catalog"
+import { type DeckId, type ShareAsk, presentPagePath } from "@airdesign/catalog"
 
 import type { OriginalStore } from "../platform/original-store.js"
 import type { Sql } from "../platform/pool.js"
 import { type PeopleOf, type Tell, deckPeople, linkDeck, shareDeck, unshareDeck } from "./deck-share.js"
+import { presentLink } from "./present-link.js"
 import {
   type RedactTemplate,
   makeTemplate,
@@ -22,6 +23,7 @@ export type SharingDeps = {
   readonly originals: OriginalStore | undefined
   readonly mint: () => string
   readonly redact: RedactTemplate
+  readonly origin: string
 }
 
 const known = ["deck", "owner", "missing", "limit", "field"] as const
@@ -73,6 +75,13 @@ export async function agentSharing(ask: ShareAsk, deps: SharingDeps): Promise<Sh
               redact: deps.redact,
             }),
           )
+    case "presentLink": {
+      if (deck === undefined) return shared({ ok: false, refusal: "field" })
+      const link = await presentLink(db, { deck, on: ask.on }, email)
+      if (!link.ok) return shared(link)
+      const url = link.token === null ? null : `${deps.origin}${presentPagePath(link.token)}`
+      return { ok: true, value: { token: link.token, url } }
+    }
     case "publishTemplate":
       return shared(
         await publishTemplate(

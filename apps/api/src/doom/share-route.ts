@@ -51,7 +51,7 @@ type Route<Visit> = {
   readonly serve: (visit: Visit) => Promise<void>
 }
 
-const pictureHeaders = {
+export const pictureHeaders = {
   "cache-control": "private, max-age=31536000, immutable",
   "x-content-type-options": "nosniff",
   "content-security-policy": "default-src 'none'; sandbox",

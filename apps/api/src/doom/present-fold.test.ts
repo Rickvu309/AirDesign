@@ -1,0 +1,75 @@
+import * as doom from "@airdesign/doom"
+import { expect, it } from "vitest"
+
+import { startEdit, startIds } from "./doom-start.js"
+import { presentFold } from "./present-fold.js"
+
+const first = doom.orderKeyBetween(null, null)
+const later = (at: doom.OrderKey) => doom.orderKeyBetween(at, null)
+const notes = {
+  chars: "Only the presenter reads this",
+  spans: [],
+  paras: [{}],
+  style: "body",
+  resize: "height",
+  alignV: "top",
+}
+
+function landed(source: doom.Doom, writes: readonly doom.Write[]): doom.Doom {
+  const next = doom.applyEdit(source, {
+    once: `w${String(source.rev)}`,
+    author: { kind: "person", id: "test" },
+    writes,
+    rev: doom.rev(Number(source.rev) + 1),
+  })
+  if (doom.isRefusal(next)) throw new Error(JSON.stringify(next))
+  return next
+}
+
+function deck(): doom.Doom {
+  const started = landed(doom.emptyDoom, startEdit().writes)
+  const node = (id: string) => doom.nodeId(id)
+  let at = first
+  const slide = (id: string, extra: readonly doom.Write[] = []): doom.Write[] => {
+    at = later(at)
+    return [
+      { node: node(id), prop: "type", value: "slide" },
+      { node: node(id), prop: "parent", value: { id: startIds.row, at } },
+      ...extra,
+    ]
+  }
+  return landed(started, [
+    { node: startIds.slide, prop: "notes", value: notes },
+    { node: node("h:1"), prop: "type", value: "shape" },
+    { node: node("h:1"), prop: "parent", value: { id: startIds.slide, at: first } },
+    { node: node("h:1"), prop: "hidden", value: true },
+    ...slide("k:1", [{ node: node("k:1"), prop: "skipped", value: true }]),
+    ...slide("k:2", [{ node: node("k:2"), prop: "hidden", value: true }]),
+    ...slide("k:3"),
+    { node: node("r:2"), prop: "type", value: "slideRow" },
+    { node: node("r:2"), prop: "parent", value: { id: startIds.deck, at: later(first) } },
+    { node: node("r:2"), prop: "hidden", value: true },
+    { node: node("k:4"), prop: "type", value: "slide" },
+    { node: node("k:4"), prop: "parent", value: { id: node("r:2"), at: first } },
+    { node: startIds.subtitle, prop: "parent", value: null },
+  ])
+}
+
+it("keeps the shown slides and what paints them, nothing a presenter alone sees", () => {
+  const source = deck()
+  const shown = presentFold(source)!
+  expect(doom.slidesOf(shown).map((slide) => slide.id)).toEqual([startIds.slide, "k:3"])
+  expect([...shown.nodes.keys()]).toEqual(expect.arrayContaining([startIds.deck, startIds.row, startIds.title]))
+  for (const gone of ["h:1", "k:1", "k:2", "r:2", "k:4", startIds.subtitle])
+    expect(shown.nodes.has(gone as never)).toBe(false)
+  expect(doom.propOf(shown.nodes.get(startIds.slide), "notes")).toBeUndefined()
+  expect(JSON.stringify(doom.foldToJson(shown))).not.toContain(notes.chars)
+  expect(shown.revs.size).toBe(0)
+  expect(shown.onces.size).toBe(0)
+  expect(shown.runs.size).toBe(0)
+  expect(shown.nodes.get(startIds.title)).toEqual(source.nodes.get(startIds.title))
+})
+
+it("answers nothing for a fold with no deck", () => {
+  expect(presentFold(doom.emptyDoom)).toBeUndefined()
+})

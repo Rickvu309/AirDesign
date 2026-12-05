@@ -21,7 +21,6 @@ import { EditorToolbar } from "./editor-toolbar"
 import { EditorToaster } from "./editor-toast"
 import { ThinNoticeView, type ThinNotice } from "./thin-notice"
 import { SlideScreenshots } from "@/editing/use-slide-screenshots"
-import { PresentButton } from "@/present/present-button"
 import { usePresentKeys } from "@/present/present-keys"
 import { cn } from "@/lib/class-names"
 import { percentOf, scaleOf, type Zoom } from "./canvas-view"
@@ -37,6 +36,7 @@ import { SlideNotes } from "./notes"
 import { useGridShown } from "./grid-shown"
 import { useViewOnly, ViewedSidebar, ViewedSlide, ViewOnlyMark } from "./view-only"
 import { DeckPresentLayer, useDeckPresent } from "./deck-present"
+import { PresentSplit } from "./present-menu"
 import { Thumb } from "./thumb"
 import { typingPreview } from "./typing-preview"
 import { noSelection, type Selection } from "./selection"
@@ -238,7 +238,7 @@ function Editing({
       ) : (
         <PanelToggle open={open} working={airaWorking} onOpen={openPanel} />
       )}
-      <PresentButton ref={presentButton} onClick={() => present.start(strip.current)} />
+      <PresentSplit ref={presentButton} deck={id} start={present.start} at={strip.current} />
       <ExportControl flow={exporting} deck={id} live={shareLive} start={start} onMakeTemplate={mode.fromShare} />
     </span>
   )

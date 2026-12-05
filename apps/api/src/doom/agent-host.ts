@@ -144,6 +144,7 @@ export type AgentHostDeps = {
   readonly tell: Tell
   readonly mint: () => string
   readonly redact: RedactTemplate
+  readonly origin: string
   readonly fonts: FontSource
   readonly originals?: OriginalStore
   readonly imageNet?: PinnedNet
@@ -206,6 +207,7 @@ export function agentHost(deps: AgentHostDeps): Omit<DeckHost, "admit" | "sendFe
           originals: deps.originals,
           mint: deps.mint,
           redact: deps.redact,
+          origin: deps.origin,
         })
       } catch {
         return { ok: false, refusal: "server" }

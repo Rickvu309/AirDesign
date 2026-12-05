@@ -128,6 +128,10 @@ export {
 
 export {
   creatorRoutes,
+  presentFoldPath,
+  presentMediaPath,
+  presentPagePath,
+  presentRoutes,
   shareRoutes,
   templateLimits,
   templateMediaPath,

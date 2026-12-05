@@ -25,7 +25,7 @@ const full = `This has reached the most people it can be shared with: ${String(t
 
 function aimed(ask: ShareAsk, open: DeckId | undefined): ShareAsk | string {
   if (ask.verb === "templateAccess" || ask.verb === "publishTemplate") return ask
-  if (ask.verb === "makeTemplate") {
+  if (ask.verb === "makeTemplate" || ask.verb === "presentLink") {
     const deck = ask.deck ?? open
     return deck === undefined ? needsDeck : { ...ask, deck }
   }

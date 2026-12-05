@@ -33,6 +33,8 @@ const triggerLook = {
   default: undefined,
   "field-end":
     "flex w-6 shrink-0 items-center justify-center rounded-r-[var(--shape-control)] border-l border-background text-foreground outline-none",
+  "split-end":
+    "flex h-8 w-4.5 shrink-0 items-center justify-center rounded-r-lg text-foreground outline-none transition-colors hover:bg-muted aria-expanded:bg-primary/15 aria-expanded:text-[var(--tint-text)]",
   "account-avatar":
     "flex size-11 touch-manipulation items-center justify-center rounded-full select-none [-webkit-tap-highlight-color:transparent] active:bg-line",
 }
@@ -122,7 +124,7 @@ function DropdownMenuItem({
   ...props
 }: MenuPrimitive.Item.Props & {
   inset?: boolean
-  variant?: "default" | "destructive" | "editor"
+  variant?: "default" | "destructive" | "editor" | "editor-tall"
 }) {
   return (
     <MenuPrimitive.Item
@@ -131,7 +133,8 @@ function DropdownMenuItem({
       data-variant={variant}
       className={cn(
         "group/dropdown-menu-item relative flex cursor-default items-center gap-1.5 rounded-md px-1.5 py-1 text-sm outline-hidden select-none focus:bg-accent focus:text-accent-foreground not-data-[variant=destructive]:focus:**:text-accent-foreground data-inset:pl-7 data-[variant=destructive]:text-danger-text data-[variant=destructive]:focus:bg-destructive/10 data-[variant=destructive]:focus:text-danger-text dark:data-[variant=destructive]:focus:bg-destructive/20 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 data-[variant=destructive]:*:[svg]:text-danger-text",
-        variant === "editor" && editorRow,
+        (variant === "editor" || variant === "editor-tall") && editorRow,
+        variant === "editor-tall" && "h-auto items-start py-1.5",
         className,
       )}
       {...props}

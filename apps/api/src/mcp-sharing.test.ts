@@ -78,6 +78,25 @@ describe("an agent shares a deck through airdesign_execute", () => {
     expect((await stack.post(doomRoutes.open.path, { deck }, stranger)).ok).toBe(false)
   })
 
+  it("gets the deck's present link, the same one twice, and turns it off; others are refused", async () => {
+    const deck = await stack.deckOf(owner)
+    const execute = await agentOf(owner)
+    const on = await execute("presentLink({ on: true })", deck)
+    expect(on).toMatchObject({ ok: true, result: { token: expect.stringMatching(/^[\w-]{22}$/) } })
+    expect(on.result.url).toBe(`https://app.example/p/${String(on.result.token)}`)
+    expect((await execute("presentLink({ on: true })", deck)).result.token).toBe(on.result.token)
+    await stack.post(shareRoutes.share.path, { deck, email: viewer.email, role: "can-edit" }, owner)
+    const other = await agentOf(viewer)
+    for (const script of ["presentLink({ on: true })", "presentLink({ on: false })"])
+      expect(await other(script, deck)).toMatchObject({ ok: false, refusal: "owner" })
+    expect((await stack.post(shareRoutes.people.path, { deck }, owner)).present).toBe(on.result.token)
+    expect(await execute("presentLink({ on: false })", deck)).toMatchObject({
+      ok: true,
+      result: { token: null, url: null },
+    })
+    expect((await stack.post(shareRoutes.people.path, { deck }, owner)).present).toBeNull()
+  })
+
   it("refuses sharing changes from anyone but the owner, and changes nothing", async () => {
     const deck = await stack.deckOf(owner)
     const own = await agentOf(owner)
