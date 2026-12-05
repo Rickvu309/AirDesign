@@ -37,7 +37,7 @@ export function captionSpecimens(kit) {
 export function valueLabelSpecimens(kit) {
   const cases = [
     ...["default", "emphasised", "muted"].map((emphasis) => ({ text: "+12.4 pts", emphasis })),
-    { hard: "Long text", text: "£1,248.75 per household per year" },
+    { hard: "Long text", text: "£1,248.75 per year" },
     { hard: "Empty text", text: "" },
     { hard: "Number text", text: "1,248.75" },
   ]
