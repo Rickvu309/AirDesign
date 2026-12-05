@@ -99,6 +99,12 @@ describe("the delta", () => {
     for (const value of ["-3%", "+12%", "▲ 4", "", "12%\nup"])
       expect(refusal("delta", { value })).toMatchObject({ field: "value" })
   })
+
+  it("uses a caption for a small comparison", () => {
+    const comparison = "+6 pts vs 35% target"
+    const drawn = drawnPart((kit) => kit.part("delta", { name: "Change", comparison, size: "small" }), looks[0]!)
+    expect(textOf(drawn.layer("Change").stored).style).toBe("caption")
+  })
 })
 
 describe("the key-value pair", () => {

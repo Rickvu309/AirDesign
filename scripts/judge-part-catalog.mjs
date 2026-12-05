@@ -18,6 +18,8 @@ import {
   titledBoxSpecimens,
 } from "./judge-part-specimens.mjs"
 
+import { deltaSpecimens } from "./judge-delta-specimens.mjs"
+
 export { textCases }
 
 export async function partCatalog(repo, wanted = []) {
@@ -359,6 +361,9 @@ export async function partCatalog(repo, wanted = []) {
   }
   if (specimens.has("status-mark")) {
     specimens.set("status-mark", statusMarkSpecimens(kitFor({ name: "part page" }, { theme, variables })))
+  }
+  if (specimens.has("delta")) {
+    specimens.set("delta", deltaSpecimens(kitFor({ name: "part page" }, { theme, variables })))
   }
   for (const name of ["header-row", "cell"]) {
     if (specimens.has(name))

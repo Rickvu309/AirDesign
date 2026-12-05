@@ -28,7 +28,7 @@ export const delta = definePart({
   },
   variants: emphases,
   settings: {
-    comparison: { style: "body2", color: { var: "text2" } },
+    comparison: { styles: { regular: "body2", small: "caption" }, color: { var: "text2" } },
     table: { style: "body2", fill: true, alignV: "top" },
     missing: "—",
     styles: { regular: "body", small: "label" },
@@ -43,7 +43,8 @@ export const delta = definePart({
         { name, text: wording.trim() === "" ? missing : wording, emphasis: "default", align },
         { ...table, bold: emphasis === "emphasised", ...(align === "right" ? { figures: "tabular" } : {}) },
       )
-    if (comparison !== "") return textLayer({ name, text: comparison, emphasis }, look)
+    if (comparison !== "")
+      return textLayer({ name, text: comparison, emphasis }, { style: look.styles[size], color: look.color })
     const chars = `${marks[mark][direction]}${value}`
     const meaning = direction === "flat" || emphasis === "muted" ? "neutral" : direction === better ? "good" : "bad"
     return {

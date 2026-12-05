@@ -300,7 +300,7 @@ function sampleFor(part, catalog, samples, height) {
 
 const treatmentFor = ({ name, props }, samples, base, column) => {
   if (name === "big-number") return samples.find((sample) => sample.props.size === bigNumberSizes[column]) ?? base
-  if (name === "milestone") return samples.find((sample) => sample.column === column) ?? base
+  if (name === "delta" || name === "milestone") return samples.find((sample) => sample.column === column) ?? base
   if (name === "marker-number") {
     const treatment = column === 0 ? "axis" : "badge"
     const size = column === 2 ? "large" : "regular"
@@ -347,7 +347,7 @@ export function partPage(catalog, name) {
   const pageSizes =
     name === "list-item" || name === "titled-box"
       ? ["Caption", "Small", "Regular"]
-      : name === "note"
+      : name === "delta" || name === "note"
         ? ["Small", "Regular", "Regular (wide)"]
         : name === "marker-number"
           ? ["Plain number", "Regular badge", "Large badge"]
