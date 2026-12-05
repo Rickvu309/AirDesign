@@ -8,7 +8,6 @@ import {
   type TreeNode,
   type Variables,
   boundValue,
-  doomFromTree,
   measureWith,
   numberVariable,
   propOf,
@@ -26,6 +25,7 @@ import { newDeckTheme } from "../styles.js"
 import { baseVariables, variablesOf } from "../variables.js"
 import { definitions } from "./block-list.js"
 import { guideVariantMinimums, resolvedMinimum } from "./block-minimums.js"
+import { laidOut } from "./laid-out.js"
 import type { Laid, Room } from "./define-block.js"
 import { jobsOf } from "./slide-jobs.js"
 import { keepTableSlots } from "./table-rebuild.js"
@@ -345,7 +345,7 @@ function faultIn(
 function measured(tree: TreeNode, room: Room, { theme, size, free }: Deck, definition: Definition): Measured {
   const props = tree.props as Settable
   const placed = { ...tree, props: { ...props, box: { ...props.box!, x: 0, y: 0, ...room } } }
-  const { doom: fold, slides } = doomFromTree({ theme, size, slides: [{ name: "Room", children: [placed] }] })
+  const { doom: fold, slides } = laidOut(definition.name, placed, { theme, size })
   const [drawn] = resolveSlide(fold, slides[0]!, estimate)
   const laid = { doom: fold, drawn: drawn!, variables: variablesOf(theme, size) }
   return { ...laid, fault: faultIn(laid, slides[0]!, definition, free) }

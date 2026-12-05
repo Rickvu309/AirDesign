@@ -311,6 +311,19 @@ export const emphases = ["default", "emphasised", "muted"] as const
 export type Emphasis = (typeof emphases)[number]
 export const emphasis = choice(emphases, "default")
 
+const numberLimit =
+  ". Keep every number within ±1e15 and, unless it is zero, at least 1e-12 in size; for other figures use another unit, such as trillions or millionths, and name it in the subtitle"
+
+const unprintable = (value: number) =>
+  !(Math.abs(value) <= fixedFacts.chartAxisLimit) || (value !== 0 && Math.abs(value) < fixedFacts.chartPrecisionFloor)
+
+function numbersIn(value: unknown): readonly number[] {
+  if (typeof value === "number") return [value]
+  if (Array.isArray(value)) return value.flatMap(numbersIn)
+  if (typeof value === "object" && value !== null) return Object.values(value).flatMap(numbersIn)
+  return []
+}
+
 export function readProps<S extends Schema>(name: string, schema: S, props: unknown): Values<S> {
   if (typeof props !== "object" || props === null || Array.isArray(props))
     throw new BlockPropertyError("props", `${name}: props must be an object`)
@@ -321,6 +334,8 @@ export function readProps<S extends Schema>(name: string, schema: S, props: unkn
     Object.entries(schema).map(([key, property]) => {
       const value = Object.hasOwn(given, key) ? given[key] : property.default
       if (!property.accepts(value)) throw new BlockPropertyError(key, `${name}: ${key} must be ${property.type}`)
+      const odd = numbersIn(value).find(unprintable)
+      if (odd !== undefined) throw new BlockPropertyError(key, `${name}: ${key} holds ${String(odd)}${numberLimit}`)
       return [key, value]
     }),
   ) as Values<S>

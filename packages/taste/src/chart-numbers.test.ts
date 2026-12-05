@@ -63,6 +63,30 @@ describe("values a chart cannot draw", () => {
     expect(line).toMatchObject({ field: "series", message: expect.stringMatching(/unit/u) })
   })
 
+  it("are refused by field when a value is too small to print, asking for another unit", () => {
+    for (const tiny of [1e-101, 1e-30])
+      expect(
+        refusal("bar", {
+          rows: [
+            ["A", tiny],
+            ["B", 2],
+          ],
+          focus: "",
+        }),
+      ).toMatchObject({
+        field: "rows",
+        message: expect.stringMatching(/unit/u),
+      })
+  })
+
+  it("are refused by field when the axis built around them passes the plot scale", () => {
+    const columns = [["Revenue, $M", [412, 455, 398, 486, 571, 634, 702, 768].map((value) => value * 1e12)]]
+    expect(refusal("column-with-line", { columns })).toMatchObject({
+      field: "columns",
+      message: expect.stringMatching(/unit/u),
+    })
+  })
+
   it("are refused by field when one series has no value at all", () => {
     expect(
       refusal("bump-chart", {
