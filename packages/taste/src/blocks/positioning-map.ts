@@ -1,5 +1,5 @@
 import { BlockPropertyError, filled, keysOf, text, counts } from "../block-props.js"
-import type { Child, LayoutFrame } from "../block-tree.js"
+import { type Child, type LayoutFrame, columnFrame, originBox, rowFrame } from "../block-tree.js"
 import { niceTicks, type Ticks } from "../nice-ticks.js"
 import { type Plotted, plotted } from "../plotted-property.js"
 import type { Kit } from "../parts/define-part.js"
@@ -9,7 +9,6 @@ import { sourceProperty } from "./source-line.js"
 import { measurePlot } from "./two-measures.js"
 
 const rules = counts({ least: 4, most: 11, slots: 9 })
-const flat = { t: 0, r: 0, b: 0, l: 0 }
 type Known = readonly [name: string, x: number, y: number]
 type Position = { readonly x: number; readonly y: number }
 
@@ -147,76 +146,51 @@ export const positioningMap = defineBlock({
       }),
       ...markers(groups, xs, ys, focal, kit),
     ])
-    const axes: LayoutFrame = {
-      type: "frame",
-      name: "Map axes",
-      props: {
-        sizing: { w: "fill", h: "fill" },
-        layout: { mode: "column", gap: "{gap.related}", padding: flat, align: "top-left" },
-      },
-      children: [
-        kit.part("label", { name: "Up title", text: up, size: "caption", emphasis: "muted" }),
-        plot,
-        kit.part("label", { name: "Across title", text: across, size: "caption", align: "right", emphasis: "muted" }),
-      ],
-    }
+    const axes: LayoutFrame = columnFrame("Map axes", { sizing: { w: "fill", h: "fill" }, gap: "{gap.related}" }, [
+      kit.part("label", { name: "Up title", text: up, size: "caption", emphasis: "muted" }),
+      plot,
+      kit.part("label", { name: "Across title", text: across, size: "caption", align: "right", emphasis: "muted" }),
+    ])
     return chartFrame(
       "Positioning map",
       "{layout.region.positioningMap.w}",
       { title, subtitle, source },
-      {
-        type: "frame",
-        name: "Map and player key",
-        props: {
-          sizing: { w: "fill", h: "fill" },
-          layout: { mode: "row", gap: "{gap.group}", padding: flat, align: "top-left" },
-        },
-        children: [
-          axes,
+      rowFrame("Map and player key", { sizing: { w: "fill", h: "fill" }, gap: "{gap.group}" }, [
+        axes,
+        columnFrame(
+          "Player key",
           {
-            type: "frame",
-            name: "Player key",
-            props: {
-              box: {
-                x: 0,
-                y: 0,
-                w: "{layout.region.positioningMap.key.w}",
-                h: 0,
-                rotation: 0,
-                flipH: false,
-                flipV: false,
-              },
-              sizing: { w: "fixed", h: "hug" },
-              layout: { mode: "column", gap: "{space.050}", padding: flat, align: "top-left" },
-            },
-            children: [
-              kit.part("label", { name: "Key heading", text: "**Offerings**", size: "caption" }),
-              ...items.flatMap(([name]) => {
-                const number = numbers.get(name)
-                if (number === undefined) return []
-                const line = `${String(number)}  ${name}`
-                return [
-                  kit.part("label", {
-                    name: `Player: ${keys.get(name)!}`,
-                    text: name === focal ? `**${line}**` : line,
-                    size: "caption",
-                  }),
-                ]
-              }),
-              ...(unplotted.length === 0
-                ? []
-                : [
-                    kit.part("label", {
-                      name: "Unplotted",
-                      text: `Unplotted: ${unplotted.join(", ")}${unplotted.includes(focal) ? ` (focal: ${focal})` : ""}`,
-                      size: "caption",
-                      emphasis: "muted",
-                    }),
-                  ]),
-            ],
+            box: originBox("{layout.region.positioningMap.key.w}", 0),
+            sizing: { w: "fixed", h: "hug" },
+            gap: "{space.050}",
           },
-        ],
-      },
+          [
+            kit.part("label", { name: "Key heading", text: "**Offerings**", size: "caption" }),
+            ...items.flatMap(([name]) => {
+              const number = numbers.get(name)
+              if (number === undefined) return []
+              const line = `${String(number)}  ${name}`
+              return [
+                kit.part("label", {
+                  name: `Player: ${keys.get(name)!}`,
+                  text: name === focal ? `**${line}**` : line,
+                  size: "caption",
+                }),
+              ]
+            }),
+            ...(unplotted.length === 0
+              ? []
+              : [
+                  kit.part("label", {
+                    name: "Unplotted",
+                    text: `Unplotted: ${unplotted.join(", ")}${unplotted.includes(focal) ? ` (focal: ${focal})` : ""}`,
+                    size: "caption",
+                    emphasis: "muted",
+                  }),
+                ]),
+          ],
+        ),
+      ]),
       kit,
     )
   },

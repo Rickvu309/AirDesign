@@ -1,5 +1,5 @@
 import { BlockPropertyError, keysOf, names, series, type Series } from "../block-props.js"
-import type { LayoutFrame, PartNode } from "../block-tree.js"
+import { type LayoutFrame, type PartNode, plotFrame } from "../block-tree.js"
 import { fixedFacts } from "../fixed-facts.js"
 import type { Kit } from "../parts/define-part.js"
 import type { LegendAnchor } from "../parts/legend.js"
@@ -19,8 +19,6 @@ export const barSeries = series(
   { min: 2, max: 4 },
   "2 to 4 [series name, [values]] pairs, one value per category, or null if unavailable",
 )
-
-const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const half = 1 / 2
 const [lightest, light, , dark, darkest] = rampSteps
 const ramps = [darkest, light, dark, lightest].map((step) => rampFill("sequential", step))
@@ -335,24 +333,19 @@ export function seriesBars(
     ]
   })
   return {
-    plot: {
-      type: "frame",
-      name: "Plot",
-      props: {
+    plot: plotFrame(
+      "Plot",
+      {
         sizing: {
           w: "fill",
           h: "fill",
           ...(preferredPlot === undefined ? {} : { maxW: plotWidth }),
         },
-        layout: {
-          mode: "plot",
-          x: vertical ? band : scale,
-          y: vertical ? scale : band,
-          padding: flat,
-        },
+        x: vertical ? band : scale,
+        y: vertical ? scale : band,
       },
-      children: [...children, zeroAxis(kit, vertical ? "horizontal" : "vertical"), ...labels],
-    } satisfies LayoutFrame,
+      [...children, zeroAxis(kit, vertical ? "horizontal" : "vertical"), ...labels],
+    ) satisfies LayoutFrame,
     key,
   }
 }

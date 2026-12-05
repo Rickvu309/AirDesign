@@ -1,6 +1,6 @@
 import { BlockPropertyError, keysOf, type Point, counts } from "../block-props.js"
 import type { Measure } from "../measure-property.js"
-import type { LayoutFrame } from "../block-tree.js"
+import { type LayoutFrame, rowFrame } from "../block-tree.js"
 import type { directions } from "../parts/delta.js"
 import type { Kit } from "../parts/define-part.js"
 import { digitsOf, shown } from "./chart.js"
@@ -85,32 +85,22 @@ export function readHistories(
   })
 }
 
-const flat = { t: 0, r: 0, b: 0, l: 0 } as const
-
 export function attentionKey(histories: readonly History[], note: string, kit: Kit): LayoutFrame {
   const flagged = histories.some(({ misses }) => misses)
-  return {
-    type: "frame",
-    name: "Key",
-    props: {
-      sizing: { w: "fill", h: "hug" },
-      layout: { mode: "row", gap: "{gap.group}", padding: flat, align: "center-left", wrap: true },
-    },
-    children: [
-      ...(flagged
-        ? [
-            kit.part(
-              "legend",
-              {
-                name: "Caution key",
-                sampleSize: "native",
-                entries: [{ part: "status-mark", words: "Misses its target", props: { state: "caution" } }],
-              },
-              { sizing: { w: "hug", h: "hug" } },
-            ),
-          ]
-        : []),
-      kit.part("label", { name: "Note", text: note, size: "caption", emphasis: "muted" }),
-    ],
-  }
+  return rowFrame("Key", { sizing: { w: "fill", h: "hug" }, gap: "{gap.group}", align: "center-left", wrap: true }, [
+    ...(flagged
+      ? [
+          kit.part(
+            "legend",
+            {
+              name: "Caution key",
+              sampleSize: "native",
+              entries: [{ part: "status-mark", words: "Misses its target", props: { state: "caution" } }],
+            },
+            { sizing: { w: "hug", h: "hug" } },
+          ),
+        ]
+      : []),
+    kit.part("label", { name: "Note", text: note, size: "caption", emphasis: "muted" }),
+  ])
 }

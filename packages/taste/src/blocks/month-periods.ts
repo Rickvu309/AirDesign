@@ -1,6 +1,6 @@
 import { BlockPropertyError, counts } from "../block-props.js"
 import { fixedFacts } from "../fixed-facts.js"
-import type { Child, LayoutFrame } from "../block-tree.js"
+import { type Child, type LayoutFrame, gridFrame, noPadding } from "../block-tree.js"
 import { type Places, type Span, timeColumns } from "./time-columns.js"
 
 const rules = {
@@ -15,7 +15,6 @@ export type Period = (typeof periods)[number]
 
 const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 const monthPattern = /^(\d{4})-(0[1-9]|1[0-2])$/
-const none = { t: 0, r: 0, b: 0, l: 0 } as const
 
 export function monthOf(block: string, field: string, date: string): number {
   const found = monthPattern.exec(date.trim())
@@ -82,31 +81,17 @@ export function timeGrid(
   ticks: readonly number[] = [],
 ): LayoutFrame {
   const { columns, places } = timeColumns(spans, total, ticks)
-  return {
-    type: "frame",
+  return gridFrame(
     name,
-    props: {
-      sizing: { w: "fill", h: "hug" },
-      layout: { mode: "grid", columns, rows: ["hug"], gap: 0, padding: { ...none, t: top } },
-    },
-    children: fill(places),
-  }
+    { sizing: { w: "fill", h: "hug" }, columns, rows: ["hug"], padding: { ...noPadding, t: top } },
+    fill(places),
+  )
 }
 
 export function periodGrid(name: string, count: number, children: readonly Child[]): LayoutFrame {
-  return {
-    type: "frame",
+  return gridFrame(
     name,
-    props: {
-      sizing: { w: "fill", h: "hug" },
-      layout: {
-        mode: "grid",
-        columns: Array.from({ length: count }, () => ({ fr: 1 })),
-        rows: ["hug"],
-        gap: 0,
-        padding: none,
-      },
-    },
+    { sizing: { w: "fill", h: "hug" }, columns: Array.from({ length: count }, () => ({ fr: 1 })), rows: ["hug"] },
     children,
-  }
+  )
 }

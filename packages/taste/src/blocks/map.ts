@@ -1,5 +1,5 @@
 import { BlockPropertyError, counts } from "../block-props.js"
-import type { Child, LayoutFrame } from "../block-tree.js"
+import { type Child, type LayoutFrame, columnFrame, plotFrame, rowFrame } from "../block-tree.js"
 import { type MapRegion, ukMapAttribution, ukRegions, worldCountries } from "../map-geography.js"
 import type { Kit } from "../parts/define-part.js"
 import type { RampFill } from "../ramps.js"
@@ -55,21 +55,17 @@ export function mapPlot(extent: Extent, children: readonly Child[]): LayoutFrame
   const { west, south, east, north, w, h, inset, acrossInset, scale } = extent
   const margin = inset / scale
   const acrossMargin = acrossInset / scale
-  return {
-    type: "frame",
-    name: "Map",
-    props: {
+  return plotFrame(
+    "Map",
+    {
       box: { ...atOrigin, w: w + 2 * acrossInset, h: h + 2 * inset },
       sizing: fixed,
-      layout: {
-        mode: "plot",
-        x: { kind: "linear", min: west - acrossMargin, max: east + acrossMargin },
-        y: { kind: "linear", min: south - margin, max: north + margin },
-        padding: flat,
-      },
+      x: { kind: "linear", min: west - acrossMargin, max: east + acrossMargin },
+      y: { kind: "linear", min: south - margin, max: north + margin },
+      padding: flat,
     },
     children,
-  }
+  )
 }
 
 export function regionMark(region: MapRegion, fill: "land" | "missing" | RampFill | "diverging lower", kit: Kit) {
@@ -103,10 +99,9 @@ export function mapFrame(
     geography === "uk"
       ? ukMapAttribution.replace(/^Source: /u, "Boundaries: ").replace(". Contains", ".\nContains")
       : "Boundaries: Natural Earth."
-  return {
-    type: "frame",
+  return columnFrame(
     name,
-    props: {
+    {
       box: {
         ...atOrigin,
         x: "{layout.margin.side}",
@@ -115,37 +110,28 @@ export function mapFrame(
         h: "{layout.region.body.h}",
       },
       sizing: fixed,
-      layout: { mode: "column", gap: "{space.150}", padding: flat, align: "top-left" },
+      gap: "{space.150}",
+      padding: flat,
     },
-    children: [
+    [
       chartHeader(header, kit),
-      {
-        type: "frame",
-        name: "Map and key",
-        props: {
+      rowFrame(
+        "Map and key",
+        {
           sizing: { w: "fill", h: "fill" },
-          layout: {
-            mode: "row",
-            gap: keyFirst ? "{space.350}" : "{space.200}",
-            padding: flat,
-            align: keyFirst ? "center-left" : "center-center",
-          },
+          gap: keyFirst ? "{space.350}" : "{space.200}",
+          padding: flat,
+          align: keyFirst ? "center-left" : "center-center",
         },
-        children: keyFirst
+        keyFirst
           ? [
               key,
-              {
-                type: "frame",
-                name: "Map column",
-                props: {
-                  sizing: { w: "fill", h: "fill" },
-                  layout: { mode: "row", gap: 0, padding: flat, align: "center-center" },
-                },
-                children: [map],
-              },
+              rowFrame("Map column", { sizing: { w: "fill", h: "fill" }, padding: flat, align: "center-center" }, [
+                map,
+              ]),
             ]
           : [map, key],
-      },
+      ),
       !keyFirst && cited !== ""
         ? kit.part("source-line", { text: cited, boundaryCredit: attribution })
         : sourcePart && cited !== ""
@@ -157,5 +143,5 @@ export function mapFrame(
               emphasis: "muted",
             }),
     ],
-  }
+  )
 }

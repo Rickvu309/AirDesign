@@ -10,7 +10,7 @@ import {
   text,
   counts,
 } from "../block-props.js"
-import type { Child } from "../block-tree.js"
+import { type Child, columnFrame, originBox, plotFrame } from "../block-tree.js"
 import { digitsOf, shown } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 import { gridOf, none, ruledHeading, ruledRows } from "./table.js"
@@ -130,45 +130,33 @@ export const resourcePlan = defineBlock({
         weight: bold ? "bold" : "regular",
       })
     const max = Math.max(0, ...totals.map((total) => total ?? 0))
-    const barStrip = (col: number, value: number): Child => ({
-      type: "frame",
-      name: `Demand plot: ${dates[col]}`,
-      props: {
-        cell: { row: 0, col: col + 1 },
-        box: { x: 0, y: 0, w: 0, h: "{sizing.resourcePlan.bar}", rotation: 0, flipH: false, flipV: false },
-        sizing: { w: "fill", h: "fixed" },
-        layout: {
-          mode: "plot",
+    const barStrip = (col: number, value: number): Child =>
+      plotFrame(
+        `Demand plot: ${dates[col]}`,
+        {
+          cell: { row: 0, col: col + 1 },
+          box: originBox(0, "{sizing.resourcePlan.bar}"),
+          sizing: { w: "fill", h: "fixed" },
           x: { kind: "linear", min: 0, max },
           y: { kind: "band", count: 1, share: 1 },
           padding: none,
         },
-      },
-      children: [
-        kit.part(
-          "bar",
-          { name: `Demand: ${dates[col]}`, tone: peaks[col] ? "accent" : "total" },
-          { plot: { x: [0, value], y: 0 } },
-        ),
-      ],
-    })
-    return {
-      type: "frame",
-      name: "Resource plan",
-      props: {
-        box: {
-          x: 0,
-          y: 0,
-          w: "{sizing.resourcePlan.w}",
-          h: "{sizing.resourcePlan.minimum.h}",
-          rotation: 0,
-          flipH: false,
-          flipV: false,
-        },
+        [
+          kit.part(
+            "bar",
+            { name: `Demand: ${dates[col]}`, tone: peaks[col] ? "accent" : "total" },
+            { plot: { x: [0, value], y: 0 } },
+          ),
+        ],
+      )
+    return columnFrame(
+      "Resource plan",
+      {
+        box: originBox("{sizing.resourcePlan.w}", "{sizing.resourcePlan.minimum.h}"),
         sizing: { w: "fixed", h: "hug" },
-        layout: { mode: "column", gap: 0, padding: none, align: "top-left" },
+        padding: none,
       },
-      children: [
+      [
         ...(title.trim() === "" ? [] : [kit.part("label", { name: "Title", text: `**${title}**`, size: "regular" })]),
         ...ruledRows(kit, {
           header: [
@@ -200,25 +188,17 @@ export const resourcePlan = defineBlock({
           : []),
         ...(notes.length > 0
           ? [
-              {
-                type: "frame",
-                name: "Notes",
-                props: {
-                  sizing: { w: "fill", h: "hug" },
-                  layout: { mode: "column", gap: 0, padding: { ...none, t: "{space.200}" }, align: "top-left" },
-                },
-                children: [
-                  kit.part("label", {
-                    name: "Table notes",
-                    text: notes.join(" "),
-                    size: "caption",
-                    emphasis: "muted",
-                  }),
-                ],
-              } satisfies Child,
+              columnFrame("Notes", { sizing: { w: "fill", h: "hug" }, padding: { ...none, t: "{space.200}" } }, [
+                kit.part("label", {
+                  name: "Table notes",
+                  text: notes.join(" "),
+                  size: "caption",
+                  emphasis: "muted",
+                }),
+              ]) satisfies Child,
             ]
           : []),
       ],
-    }
+    )
   },
 })

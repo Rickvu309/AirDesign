@@ -1,4 +1,4 @@
-import type { Child, LayoutFrame } from "../block-tree.js"
+import { type Child, type LayoutFrame, columnFrame, originBox, plotFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 
 export const trackCentre = 1 / 2
@@ -11,21 +11,17 @@ export function scaleTrack(
   height: `{${string}}`,
   marks: readonly Child[],
 ): LayoutFrame {
-  return {
-    type: "frame",
-    name: "Scale",
-    props: {
-      box: { x: 0, y: 0, w: 0, h: height, rotation: 0, flipH: false, flipV: false },
+  return plotFrame(
+    "Scale",
+    {
+      box: originBox(0, height),
       sizing: { w: "fill", h: "fixed" },
-      layout: {
-        mode: "plot",
-        x: { kind: "linear", ...x },
-        y: { kind: "linear", min: 0, max: 1 },
-        padding: flat,
-      },
+      x: { kind: "linear", ...x },
+      y: { kind: "linear", min: 0, max: 1 },
+      padding: flat,
     },
-    children: [kit.part("track", { name: "Track", emphasis: "muted" }, { plot: { y: trackCentre } }), ...marks],
-  }
+    [kit.part("track", { name: "Track", emphasis: "muted" }, { plot: { y: trackCentre } }), ...marks],
+  )
 }
 
 export function scaleColumn(
@@ -34,14 +30,9 @@ export function scaleColumn(
   height: `{${string}}`,
   children: readonly Child[],
 ): LayoutFrame {
-  return {
-    type: "frame",
+  return columnFrame(
     name,
-    props: {
-      box: { x: 0, y: 0, w: width, h: height, rotation: 0, flipH: false, flipV: false },
-      sizing: { w: "fixed", h: "hug" },
-      layout: { mode: "column", gap: "{space.200}", padding: flat, align: "top-left" },
-    },
+    { box: originBox(width, height), sizing: { w: "fixed", h: "hug" }, gap: "{space.200}", padding: flat },
     children,
-  }
+  )
 }

@@ -1,7 +1,7 @@
 import type { LegendAnchor } from "../parts/legend.js"
 import { BlockPropertyError, choice, keysOf, names, series, text, counts } from "../block-props.js"
 import { fixedFacts } from "../fixed-facts.js"
-import type { LayoutFrame } from "../block-tree.js"
+import { type LayoutFrame, plotFrame } from "../block-tree.js"
 import { isStrong, rampFill, rampSteps } from "../ramps.js"
 import { chartFrame, plotLabelHeight, digitsOf, shown, subtitleMeaning, suffixMeaning, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
@@ -118,19 +118,15 @@ export const mekko = defineBlock({
     })
     const { key, labels, group: namedGroup } = kit.legendNames(entries, anchors)
     let left = 0
-    const plot = {
-      type: "frame",
-      name: "Plot",
-      props: {
+    const plot = plotFrame(
+      "Plot",
+      {
         sizing: { w: "fill", h: "fill" },
-        layout: {
-          mode: "plot",
-          x: { kind: "linear", min: ticks.low, max: ticks.high },
-          y: { kind: "linear", min: ticks.low, max: ticks.high },
-          padding: { l: 0, r: 0, t: 0, b: 0 },
-        },
+        x: { kind: "linear", min: ticks.low, max: ticks.high },
+        y: { kind: "linear", min: ticks.low, max: ticks.high },
+        padding: { l: 0, r: 0, t: 0, b: 0 },
       },
-      children: [
+      [
         ...ordered.flatMap(({ name, amounts, total: group }, i) => {
           const from = left
           left = i === ordered.length - 1 ? 1 : from + group / total
@@ -193,7 +189,7 @@ export const mekko = defineBlock({
           emphasis: "muted",
         }),
       ],
-    } satisfies LayoutFrame
+    ) satisfies LayoutFrame
     const frame = chartFrame("Mekko", "{layout.region.stack.w}", { title, subtitle, source }, plot, kit, "", key)
     const box = frame.props?.box
     if (typeof box !== "object") throw new Error("mekko: the chart frame needs a box")
