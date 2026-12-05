@@ -88,7 +88,12 @@ function creationWrites(created: Created, draft: doom.Text): readonly doom.Write
   ]
 }
 
-export function useTextSession(client: EditorClient, view: doom.Doom, measure: doom.Measure | null): TextSession {
+export function useTextSession(
+  client: EditorClient,
+  view: doom.Doom,
+  measure: doom.Measure | null,
+  slide: doom.NodeId,
+): TextSession {
   const [session, setState] = useState<Session | null>(null)
   const ref = useRef<Session | null>(null)
   const pushed = useRef<string>("")
@@ -203,6 +208,13 @@ export function useTextSession(client: EditorClient, view: doom.Doom, measure: d
       document.removeEventListener("visibilitychange", hidden)
     }
   }, [client])
+
+  const shownSlide = useRef(slide)
+  useEffect(() => {
+    if (shownSlide.current === slide) return
+    shownSlide.current = slide
+    if (ref.current !== null) finish()
+  }, [slide])
 
   useEffect(
     () => () => {

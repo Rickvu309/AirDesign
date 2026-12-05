@@ -327,6 +327,30 @@ test("leaving a slide while typing keeps the typed words in its thumbnail every 
   expect((await frames()).filter((shown) => !shown)).toHaveLength(0)
 })
 
+test("choosing another slide in the filmstrip ends the text session and removes the box it emptied", async ({
+  page,
+  context,
+  stack,
+}) => {
+  const opened = await openEditor(page, context, stack)
+  await page.getByRole("button", { name: slideListCopy.addSlide }).click()
+  await page.locator("[data-slide-entry='1']").click()
+  await page.keyboard.press("t")
+  await clickSlide(page, 300, 700)
+  await page.keyboard.type("Gone")
+  await page.keyboard.press("Escape")
+  const [id] = await selectedIds(page)
+  await expect.poll(async () => (await textOf(stack, opened, id ?? ""))?.chars).toBe("Gone")
+  await page.keyboard.press("Enter")
+  await expect(editor(page)).toBeFocused()
+  await page.keyboard.press("ControlOrMeta+a")
+  await page.keyboard.press("Backspace")
+  await page.locator("[data-slide-entry='2']").click()
+  await expect(page.locator("[data-slide-entry='2']")).toHaveAttribute("aria-current", "true")
+  await expect(editor(page)).toHaveCount(0)
+  await expect.poll(async () => (await savedNode(stack, opened, id ?? ""))?.parent).toBeNull()
+})
+
 test("the caret crosses an uncovered grapheme in one step and keeps the next keystroke", async ({
   page,
   context,
