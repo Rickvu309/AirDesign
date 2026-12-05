@@ -124,8 +124,8 @@ it("never takes a layer off the deck that the step neither made nor brought, nor
       }
       for (const id of now.nodes.keys()) {
         const here = parentOf(now.nodes.get(id))?.id
-        const strayed = here !== parentOf(stepped.doom.nodes.get(id))?.id
-        if (!strayed || parentOf(after.nodes.get(id))?.id !== here) continue
+        const measuredThere = here === parentOf(grown.doom.nodes.get(id))?.id
+        if (measuredThere || parentOf(after.nodes.get(id))?.id !== here) continue
         const box = propOf(now.nodes.get(id), "box")
         const left = propOf(after.nodes.get(id), "box")
         expect({ x: left?.x, y: left?.y }, `${id} moved in the frame it stays in`).toEqual({ x: box?.x, y: box?.y })
