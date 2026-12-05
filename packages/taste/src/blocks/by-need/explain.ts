@@ -3,6 +3,7 @@ import { authFlow } from "../auth-flow.js"
 import { bpmnProcess } from "../bpmn-process.js"
 import { businessModelCanvas } from "../business-model-canvas.js"
 import { cachePattern } from "../cache-pattern.js"
+import { capabilityMap } from "../capability-map.js"
 import { causalLoop } from "../causal-loop.js"
 import { causeAndEffect } from "../cause-and-effect.js"
 import { classDiagram } from "../class-diagram.js"
@@ -58,6 +59,7 @@ export const explain = [
   bpmnProcess,
   businessModelCanvas,
   cachePattern,
+  capabilityMap,
   causalLoop,
   causeAndEffect,
   classDiagram,

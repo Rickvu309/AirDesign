@@ -1,0 +1,165 @@
+{
+  "name": "capability-map",
+  "kind": "block",
+  "exhibits": ["technical-figure"],
+  "layout": "grid",
+  "job": "Use this map to show what an enterprise can do as domain groups with capabilities and subcapabilities nested inside them. A keyed categorical status may be applied to tiles. Use heat-map for scores on two independent axes, maturity-assessment for maturity steps, and system-landscape for actual software systems.",
+  "references": [
+    {
+      "title": "Capstera, Capability heat map: a retail example",
+      "url": "https://capstera.com/knowledge-hub/articles/business-capability-heatmaps",
+      "what was measured": "1300 × 1150 PNG × 0.939. Customer Acquisition first-line name ink. Customer Management to Product Management frame gap ≈ 22 px horizontally. Customer Management left border to its first tile ≈ 14 px. Four peer groups and status coding with a key, but only one capability tier inside each group.",
+      "measurements at 1920x1080 px": {
+        "element name ink height": 14,
+        "clear gap between parts": 22,
+        "zone inset": 14
+      }
+    },
+    {
+      "title": "AWS Cloud Adoption Framework, Foundational capabilities",
+      "url": "https://docs.aws.amazon.com/whitepapers/latest/overview-aws-cloud-adoption-framework/foundational-capabilities.html",
+      "what was measured": "977 × 583 PNG × 1.852. Strategy Management first-line name ink. Business to People group gap ≈ 26 px horizontally. Business group left border to Strategy Management ≈ 21 px. Six conceptual perspectives, with fill identifying perspective rather than status.",
+      "measurements at 1920x1080 px": {
+        "element name ink height": 20,
+        "clear gap between parts": 26,
+        "zone inset": 21
+      }
+    },
+    {
+      "title": "SAP, Business Capability Scoping example",
+      "url": "https://learning.sap.com/courses/intelligent-enterprise-architecture-fundamentals/defining-business-architecture",
+      "what was measured": "1600 × 808 PNG × 1.2. Asset Information Management first-line name ink. Asset Management to Data Management group gap ≈ 15 px horizontally. Child cards run flush to the group’s left edge (≈ 0 px). Category legend with commodity, differentiation and innovation. Two visible nesting levels in this specimen.",
+      "measurements at 1920x1080 px": {
+        "element name ink height": 13,
+        "clear gap between parts": 15,
+        "zone inset": 0
+      }
+    },
+    {
+      "title": "SAP, Business Capability levels and nesting, Marketing",
+      "url": "https://learning.sap.com/courses/intelligent-enterprise-architecture-fundamentals/defining-business-architecture",
+      "what was measured": "1600 × 697 PNG × 1.2. Marketing Strategy Management first-line name ink ≈ 10 px within y≈126–139. Marketing Strategy and Planning to Marketing Execution group gap ≈ 24 px horizontally. Planning group left border to first child ≈ 23 px. Callouts identify the domain, area and capability levels without a status overlay.",
+      "measurements at 1920x1080 px": {
+        "element name ink height": 10,
+        "clear gap between parts": 24,
+        "zone inset": 23
+      }
+    },
+    {
+      "title": "SAP, Business Capability Model example: Supply–Fulfill Demand",
+      "url": "https://learning.sap.com/courses/intelligent-enterprise-architecture-fundamentals/defining-business-architecture",
+      "what was measured": "1600 × 870 PNG × 1.2. Gate Processing name ink. Gate Processing to Goods Receipt Management tile gap ≈ 18 px horizontally, and the highlighted domain frame to the first top-level area at left is ≈ 34 px. Four enterprise headings, one expanded domain, six top-level areas, five intermediary subdivisions and 28 leaf capability cards. A dense zoomable reference for the poster’s leaf count.",
+      "measurements at 1920x1080 px": {
+        "element name ink height": 13,
+        "clear gap between parts": 18,
+        "zone inset": 34
+      }
+    }
+  ],
+  "rules": [
+    {
+      "id": "capability-map-abilities",
+      "rule": "Do the tiles read as abilities the enterprise can perform, using business language that remains meaningful across changes in systems or suppliers?",
+      "source": {
+        "id": "G4-ESTATE-SAP-BUSINESS",
+        "section": "Business Capability Map: capabilities define what the business does, independently of software"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "capability-map-three-levels",
+      "rule": "Can the reader follow three levels of enclosure from each named domain through a capability to its nested subcapabilities?",
+      "source": {
+        "id": "G4-ESTATE-SAP-BUSINESS",
+        "section": "Business Capability Map: SAP’s three-level hierarchy uses domain, area and capability; AirDesign names the bottom two levels capability and subcapability."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "capability-map-unique-parent",
+      "rule": "Does every visible subcapability have one clear parent in the map?",
+      "source": {
+        "id": "G4-ESTATE-SAP-BUSINESS",
+        "section": "Business Capability Map: hierarchical membership and mutually exclusive grouping"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "capability-map-scoped-selection",
+      "rule": "Does the title or subtitle name the capability scope represented by the domain groups?",
+      "source": {
+        "id": "G4-ESTATE-SAP-BUSINESS",
+        "section": "Identify Business Capabilities offer: scope relevant capabilities via the enterprise domain and focus on the customer context"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "capability-map-single-status",
+      "rule": "If the map shades tiles by status, is the meaning of one status dimension stated and does the same named category have the same appearance across groups?",
+      "source": {
+        "id": "G4-ESTATE-SAP-BUSINESS",
+        "section": "Heat mapping of business capabilities: make the context and colour coding explicit. AirDesign’s A1 variant uses one categorical status overlay."
+      },
+      "basis": "convention",
+      "when": "tiles shaded or marked by status"
+    },
+    {
+      "id": "capability-map-status-key",
+      "rule": "Does the key explain every line style, border and mark the diagram uses, and repeat nothing already labelled in place? An icon inside a card that names its service is labelled by that card.",
+      "source": {
+        "id": "FIELD-azure-well-architected-architecture-design-diagrams",
+        "section": "Diagramming practices / Provide a legend and Design for accessibility"
+      },
+      "basis": "standard",
+      "when": "tiles shaded or marked by status"
+    }
+  ],
+  "range": [
+    {
+      "case": "Smallest box, 840 × 580 px (estimate)",
+      "expected": "Two domain slots of 366 px with a 24 px gutter (inside the measured 15-26 px gap) and 48 px margins: 804 px, rounded to 840 px. “Relationship Management” is 292 px in Geist at 24 px; the subcapability tile’s text box is 366 − 2 × 16 − 2 × 12 − 2 × 12 = 286 px, so it wraps to two lines, which the 56 px row cannot hold at 30 px leading: rows that wrap grow to 76 px. Each domain takes two capability tiles with two subcapability rows in each. Two 214 px capability tiles, 16 px between them, a 44 px domain heading, 32 px domain padding and a 50 px key use 570 px. Refuse a smaller box and name the minimum."
+    },
+    {
+      "case": "Two subcapabilities",
+      "expected": "Use two domains, each containing a named capability and one child subcapability. Keep the three levels visible even in this small case."
+    },
+    {
+      "case": "Most parts on a slide",
+      "expected": "16:9: up to four domains, eight capabilities and 16 subcapability tiles (two per capability): 4 × 366 + 3 × 24 + 48 = 1584 px, and about 570 px of the 680 px body with 28 px domain names and 24 px tile text. 4:3: three domains (1146 px). Split by domain when longer labels need a taller layout (estimate)."
+    },
+    {
+      "case": "Poster at 1920 × 1080 (24 px floor, G4-7)",
+      "expected": "Up to four domain zones, 12 capability tiles and 24 subcapability tiles (three capabilities of two per domain), with every text at 24 px or more (estimate). The poster body is taken as 1760 × 880 px (40 px margins less than the slide, a 120 px title band; an estimate until layout.region.poster.* exists). 4 × 366 + 3 × 24 = 1536 px wide; 44 + 3 × (44 + 2 × 64 + 16) + 2 × 16 + 32 + 56 = 728 px tall. Evidence: SAP’s Supply–Fulfill Demand exhibit shows four domain headings, six areas, five intermediate subdivisions and 28 leaf cards at about 13 px name ink (≈ 18 px nominal by ink ÷ 0.72) on a 1920 × 1044 fit. Scaled to 24 px by area ((18/24)² × page-area ratio 0.77) it holds about 12 leaves and 4 areas in one domain, no more than the slide, because SAP expands one domain; it does not bind, so the grid sets the limit. A third subcapability row per capability overflows: split into domains."
+    },
+    {
+      "case": "Long tile labels",
+      "expected": "Wrap a title at word boundaries to two lines and expand the whole tile rank together. If a name needs more than two lines, give a short business name and put the long form in accompanying detail."
+    },
+    {
+      "case": "Missing status or wrong view",
+      "expected": "An unassessed item uses a named Unassessed state in the key when the map shows status. If there is no status data, draw the hierarchy without a status overlay. Ask for the missing grouping when only a flat list is provided. Use heat-map for two numeric axes, maturity-assessment for maturity steps or system-landscape for systems."
+    }
+  ],
+  "measures": [
+    {
+      "id": "capability-map-part-gap",
+      "what": "Clear gap between the indicated parts",
+      "how": "Measure the nearest clear distance between the sampled facing box or icon edges along their shared axis after fitting the figure. The references name the sampled parts and axis.",
+      "min": 15,
+      "max": 26,
+      "unit": "px",
+      "basis": "Measured, no published source. Approximate observations in reference order, omitting inapplicable specimens: 22, 26, 15, 24, 18. These ranges describe the sampled figures. Slide and poster fit limits are stated in the range cases."
+    },
+    {
+      "id": "capability-map-zone-inset",
+      "what": "Clear inset from a zone to a contained part",
+      "how": "Measure a single side-to-side inset from the named zone border to the nearest edge of the sampled child on the indicated side after fitting the figure.",
+      "min": 0,
+      "max": 34,
+      "unit": "px",
+      "basis": "Measured, no published source. Approximate observations in reference order, omitting inapplicable specimens: 14, 21, 0, 23, 34. These ranges describe the sampled figures. Slide and poster fit limits are stated in the range cases."
+    }
+  ],
+  "evidence limitations": "SAP publishes the three levels and richer categorical examples, but the examples with three levels and those with status differ. AWS and Capstera measure two tiers. There is no measured poster that fully expands several peer domains with the same status overlay. The element-name ink measure was dropped: its maximum is under the 24-25 px ink of a 28 px Geist name with descenders, so our own drawing could never meet it. The ink figures stay in the references. Our geometry sits inside the part-gap (15-26 px: 16 px tile gaps, 24 px domain gutter) and zone-inset (0-34 px: 16 px) ranges.",
+  "instead": ["legend-only-if-needed"]
+}

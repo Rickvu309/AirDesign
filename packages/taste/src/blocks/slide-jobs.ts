@@ -156,7 +156,10 @@ export const jobEvidence: Readonly<Record<SlideJob, readonly EvidenceGroup[]>> =
       evidence: "A model and facts for each of its parts",
       blocks: ["framework", "swot", "business-model-canvas", "five-forces"],
     },
-    { evidence: "Nested, stacked or ranked levels", blocks: ["layers", "pyramid", "concentric-circles"] },
+    {
+      evidence: "Nested, stacked or ranked levels",
+      blocks: ["layers", "pyramid", "concentric-circles", "capability-map"],
+    },
     {
       evidence: "A distribution, crossed categories or cohort retention",
       blocks: ["histogram", "heat-map", "cohort-table"],
