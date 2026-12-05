@@ -191,6 +191,7 @@ export const jobEvidence: Readonly<Record<SlideJob, readonly EvidenceGroup[]>> =
       evidence: "Data entities, how their records relate or how they are partitioned",
       blocks: ["entity-relationship", "data-partitioning", "data-flow"],
     },
+    { evidence: "Security threats where data crosses a trust boundary", blocks: ["threat-model"] },
     { evidence: "Code classes and how they relate", blocks: ["class-diagram"] },
     { evidence: "Git branches, merges and release tags", blocks: ["git-graph"] },
     { evidence: "One object's states and the events that change them", blocks: ["state-machine"] },
