@@ -1,0 +1,608 @@
+{
+  "block": "dynamic-view",
+  "definition": "sha256:11a796a46c6d73f22f5b27f8de3c4f78bb54a40146a59fa97566d2842eb498a4",
+  "checklist": "sha256:1cdc44f28bd713fc3ab5238e19cb92966c67a04abb9e86c6ba06380d20e01872",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-05",
+  "images": {
+    "clinical": "sha256:6d769aa58f914c5ba0764eb441d1d5be92c3d2322fccb8f9754bb814ec02cf59",
+    "consulting": "sha256:008ba23407208181abd39921232d0428588ddf280b5595c214383e19d6694bd3",
+    "editorial": "sha256:1ed148f42610e4491e7dc215b57fb756898a151bda2d827eed5eabc3a442c3b8",
+    "midnight": "sha256:41d97b765761c502daa8946789eb21d04b149b70d92f8ed8e9e6cd462975591e",
+    "neutral": "sha256:67a469a961a3d3abd5abfc67f90dbb9533cbd59e248063b28f5661b817b7aa67",
+    "technical": "sha256:48c3207500431fecb02e212a38ba24402046303ff5751d32467fbb57e86e0e99"
+  },
+  "answers": {
+    "clinical": {
+      "dynamic-view-scenario": {
+        "answer": "yes",
+        "evidence": "Headline 'Balances load only after Cognito verifies sign-in' plus caption 'Sign in · Internet banking dynamic view (containers)' names the Sign in scenario and the Internet banking system, on a white slide."
+      },
+      "dynamic-view-static-topology": {
+        "answer": "yes",
+        "evidence": "Blue numbered arrows 1-4 run on links between Customer, Banking web, Amazon Cognito, Accounts API and Accounts store; each box appears once and the thin grey Banking web to Profile service link is the subordinate inactive context."
+      },
+      "dynamic-view-level": {
+        "answer": "yes",
+        "evidence": "Participants are one person (Customer), one software system (Amazon Cognito) and four containers (React, Go, Node runtime, Aurora) inside the Internet banking boundary; no components are drawn."
+      },
+      "dynamic-view-story-order": {
+        "answer": "yes",
+        "evidence": "Blue badges read 1 Customer to Banking web, 2 Banking web to Cognito, 3 Banking web to Accounts API, 4 Accounts API to Accounts store; the step list below matches (Submit credentials, Verify sign-in, Request account summary, Read balances), and no relationship is reused."
+      },
+      "dynamic-view-activity-key": {
+        "answer": "yes",
+        "evidence": "Bottom key shows a thick blue arrow 'Numbered route', a thin grey arrow 'Background link' and a dashed box 'System or container boundary', covering all three styles used."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Every grey box carries a bold name: Customer, Amazon Cognito, Banking web, Accounts store, Profile service, Accounts API."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "Each box has a bracketed type line such as [Person: Web], [Software system: AWS] and [Container: Aurora]."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "Each box ends with a short responsibility line: Signs in, Verifies sign-in, Shows balances, Stores balances, Serves profiles, Serves balances."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "Containers name technology in brackets: React, Go, Node runtime, Aurora; the Cognito system shows AWS."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "All nodes are identical plain grey rectangles so shape and size carry no hidden meaning; the only border-style meaning, dashed boundaries, is explained in the key."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "All six nodes use the same pale grey fill with dark text; no node colour implies a different type, and only the Cognito box adds a small red logo."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black bold and regular text on pale grey (#f0f3f4-like) boxes is well above 4.5:1; slate boundary labels on white also pass."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Link labels HTTPS and SQL sit inline on each arrow, and the step captions below name each numbered action, so each label clearly names its link."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Labels HTTPS and SQL are the same terms used in the container descriptions, and step captions use plain words like 'Read balances' that match 'Stores balances' and 'Serves balances' on the nodes."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: this is a box-and-arrow dynamic view with grey node boxes and blue routes."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only standard terms HTTPS, SQL, API and AWS appear, all common in the container descriptions; no invented short forms."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "HTTPS and SQL labels are dark text on a white gap in the blue lines, and step captions are dark on white, giving high contrast."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Caption 'Sign in · Internet banking dynamic view (containers)' states the diagram type (dynamic view), scope (Internet banking) and level (containers)."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black headline and caption on a plain white background, large and clearly above 4.5:1."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "The three-entry key is needed because blue route, grey background link and dashed boundary are style distinctions not nameable by direct labels; it is compact at the bottom."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack: the key lists three line styles in a single row (route, background link, boundary), not stacked segments."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Key entries sit loose on the white slide with no enclosing frame; the only box is the small dashed sample swatch."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Entries differ by line weight, arrowhead size and a dashed outline, and numbered badges plus step text tie routes to the list, so colour is not the only cue."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Dark key text on white; the blue and grey line samples are clearly visible."
+      }
+    },
+    "consulting": {
+      "dynamic-view-scenario": {
+        "answer": "yes",
+        "evidence": "Title 'Balances load only after Cognito verifies sign-in' and caption 'Sign in · Internet banking dynamic view (containers)' pin one story and its system, on a white slide."
+      },
+      "dynamic-view-static-topology": {
+        "answer": "yes",
+        "evidence": "Bright blue steps 1-4 sit on the links among six single boxes; the thin grey Banking web to Profile service arrow stays visibly quieter as inactive context."
+      },
+      "dynamic-view-level": {
+        "answer": "yes",
+        "evidence": "Shows a Person, a software system (Amazon Cognito) and containers (React, Go, Node runtime, Aurora) within the Internet banking boundary; nothing at component level."
+      },
+      "dynamic-view-story-order": {
+        "answer": "yes",
+        "evidence": "Royal-blue badges run 1 to 4 in sequence: credentials, sign-in check by Cognito, account summary request, balance read; captions below repeat that order and no link is used twice."
+      },
+      "dynamic-view-activity-key": {
+        "answer": "yes",
+        "evidence": "Key row has a thick blue arrow 'Numbered route', thin grey arrow 'Background link' and dashed swatch 'System or container boundary'."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Each light-grey box starts with a bold name (Customer, Amazon Cognito, Banking web, Accounts store, Profile service, Accounts API)."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "Bracketed lines give type: [Person: Web], [Software system: AWS], [Container: React], [Container: Go], [Container: Aurora]."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "Third line in each box states the job, e.g. 'Verifies sign-in' on Cognito and 'Serves balances' on Accounts API."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "Container boxes name React, Go, Node runtime and Aurora inside their brackets."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "Every node is the same neutral grey rectangle, so no shape meaning needs decoding; dashed borders are covered by the key."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "All nodes share one light-grey fill (no logo on Cognito here), so colour is consistent and implies nothing different between types."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Black text on light grey boxes is far above 4.5:1; boundary labels in mid-grey on white are around 5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "HTTPS and SQL labels break each blue line near its arrowhead, and the numbered captions say what each step does, so targets are clear."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Protocol labels HTTPS and SQL match the technology wording, and step captions reuse node terms like 'balances' and 'sign-in'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars; the slide holds grey boxes joined by blue elbow arrows."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only familiar HTTPS, SQL, API, AWS are used; none were invented to fit."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Link labels are dark text over white line gaps, and captions are dark on white."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Sub-caption reads 'Sign in · Internet banking dynamic view (containers)', giving type and scope."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Heavy near-black title and caption on white, comfortably above AA."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "The key is warranted: it decodes route weight, the grey background link and dashed boundaries, which direct labels cannot name; it stays one slim row."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack: the key is a single row of three line-style samples."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "No frame or panel around the key; entries float on the white background."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Samples differ by thickness, arrowhead and dashed outline, not just blue versus grey."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Black key text on white with clearly visible bright blue and grey samples."
+      }
+    },
+    "editorial": {
+      "dynamic-view-scenario": {
+        "answer": "yes",
+        "evidence": "On the cream slide, headline 'Balances load only after Cognito verifies sign-in' and caption 'Sign in · Internet banking dynamic view (containers)' name one scenario and its system."
+      },
+      "dynamic-view-static-topology": {
+        "answer": "yes",
+        "evidence": "Rust-coloured steps 1-4 are on links between six beige boxes, each shown once; the thin grey-brown Banking web to Profile service line is the background context."
+      },
+      "dynamic-view-level": {
+        "answer": "yes",
+        "evidence": "One person, one external software system and four containers inside the Internet banking boundary; no component boxes appear."
+      },
+      "dynamic-view-story-order": {
+        "answer": "yes",
+        "evidence": "Terracotta circles 1, 2, 3, 4 follow credentials, Cognito check, summary request, balance read, matching the captions beneath; no link repeats."
+      },
+      "dynamic-view-activity-key": {
+        "answer": "yes",
+        "evidence": "Key row shows a thick rust arrow 'Numbered route', thin brown arrow 'Background link' and a dashed swatch 'System or container boundary'."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "All six beige boxes lead with a bold name such as Customer, Banking web, Accounts store."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "Types are bracketed on every box: [Person: Web], [Software system: AWS], [Container: React], [Container: Aurora]."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "Each box closes with a verb phrase: Signs in, Verifies sign-in, Shows balances, Stores balances, Serves profiles, Serves balances."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "Containers state React, Go, Node runtime and Aurora in brackets."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "All nodes are the same plain beige rectangle, so shape carries no meaning; the dashed boundary style is in the key."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "One beige fill on all nodes with no logo variation; rust is reserved for routes and badges, never nodes."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black text on beige boxes is high contrast; the brown boundary labels on cream are around 5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "HTTPS and SQL labels sit on the rust lines next to each arrowhead, and the numbered captions name each step."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "HTTPS and SQL match the container technology language, and captions reuse 'sign-in' and 'balances' from the boxes."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars; only beige boxes and rust connectors on a cream background."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "HTTPS, SQL, API and AWS are the only short forms, all standard; none appear invented."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark label text sits on cream gaps in the lines; captions are dark on cream."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "'Sign in · Internet banking dynamic view (containers)' gives diagram type, scope and level."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black bold headline on off-white cream, well above 4.5:1."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "The key is useful since rust route, thin background link and dashed boundary are style-only distinctions; it is a small single row."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack: the key is one horizontal row of three samples."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Key items sit directly on the cream background with no enclosing panel."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Samples vary by line weight, arrowhead and dashed outline in addition to rust versus grey-brown."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Dark key text on cream; rust and brown line samples remain clearly visible."
+      }
+    },
+    "midnight": {
+      "dynamic-view-scenario": {
+        "answer": "yes",
+        "evidence": "White headline on navy 'Balances load only after Cognito verifies sign-in' with caption 'Sign in · Internet banking dynamic view (containers)' names the scenario and system."
+      },
+      "dynamic-view-static-topology": {
+        "answer": "yes",
+        "evidence": "Periwinkle steps 1-4 run on links among six dark boxes shown once each; the dim thin Banking web to Profile service arrow is the quiet background link."
+      },
+      "dynamic-view-level": {
+        "answer": "yes",
+        "evidence": "Customer person, Amazon Cognito system and four containers inside the Internet banking boundary; no components."
+      },
+      "dynamic-view-story-order": {
+        "answer": "yes",
+        "evidence": "Light-blue badges 1 to 4 run in order of the sign-in flow, matching the captions beneath; no relationship is used twice."
+      },
+      "dynamic-view-activity-key": {
+        "answer": "yes",
+        "evidence": "Key row: thick blue arrow 'Numbered route', thin grey arrow 'Background link', dashed swatch 'System or container boundary'."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Bold white names head all six dark navy boxes, from Customer to Accounts API."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "Each box has a bracketed type: [Person: Web], [Software system: AWS], [Container: Go] and so on."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "Last line of every box states its role, e.g. 'Stores balances' on Accounts store and 'Verifies sign-in' on Cognito."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "React, Go, Node runtime and Aurora appear in the container brackets."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "All nodes are identical dark rectangles so no shape meaning exists to decode; dashed boundaries are explained in the key."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "One dark navy fill across all nodes; only the Cognito box adds a small red logo tile, so node colour is consistent."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "White text on dark navy boxes is very high contrast, and the muted blue-grey boundary labels on the near-black background still exceed 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "HTTPS and SQL labels sit on the blue lines by each arrowhead and the numbered captions say what each step is."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "HTTPS and SQL echo the technologies on the nodes, and captions reuse the same words as the box text."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: dark node boxes and blue elbow arrows on a navy slide."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only standard HTTPS, SQL, API and AWS are used; nothing was shortened to fit."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Light label text on the dark background gap in each line and light captions on navy."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Caption 'Sign in · Internet banking dynamic view (containers)' gives diagram type and scope."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold white headline and light caption on near-black navy, very high contrast."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "The three-sample key is warranted because blue route, grey background link and dashed boundary need decoding; it is one slim row."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack: the key is a single row of three line samples on the dark background."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Key entries sit directly on the navy slide with no panel around them."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Weight, arrowhead size and dashed outline separate the entries beyond blue versus grey."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Light key text on navy; the pale blue and grey samples are clearly visible."
+      }
+    },
+    "neutral": {
+      "dynamic-view-scenario": {
+        "answer": "yes",
+        "evidence": "Black title 'Balances load only after Cognito verifies sign-in' with caption 'Sign in · Internet banking dynamic view (containers)' names the Sign in scenario and Internet banking system."
+      },
+      "dynamic-view-static-topology": {
+        "answer": "yes",
+        "evidence": "Cobalt steps 1-4 lie on the links among six lavender-grey boxes, each appearing once; the thin grey Profile service link recedes as context."
+      },
+      "dynamic-view-level": {
+        "answer": "yes",
+        "evidence": "Person, one external software system and four containers, all inside or beside the Internet banking boundary; nothing deeper."
+      },
+      "dynamic-view-story-order": {
+        "answer": "yes",
+        "evidence": "Badges 1, 2, 3, 4 follow the story from credentials to Cognito verification to summary request to balance read; captions beneath match and no link repeats."
+      },
+      "dynamic-view-activity-key": {
+        "answer": "yes",
+        "evidence": "Key shows a thick cobalt arrow 'Numbered route', a thin grey arrow 'Background link' and a dashed swatch 'System or container boundary'."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Every pale box has a bold name: Customer, Amazon Cognito, Banking web, Accounts store, Profile service, Accounts API."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "Bracketed types on all boxes, e.g. [Person: Web], [Software system: AWS], [Container: React]."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "Each box ends with its job: Signs in, Verifies sign-in, Shows balances, Stores balances, Serves profiles, Serves balances."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "React, Go, Node runtime and Aurora are named in the container brackets."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "All nodes are identical plain rectangles, so shape carries no meaning needing a key entry; dashed borders are keyed."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "Uniform pale lavender-grey fill on every node, with only the Cognito red logo tile as an accent, so colour use is consistent."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Black text on pale lavender-grey boxes is far above 4.5:1; mid-grey boundary labels on white are about 5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "HTTPS and SQL labels are placed on each arrow just before the head, and numbered captions name each step."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Protocol labels agree with the technology wording in the boxes, and captions reuse 'sign-in' and 'balances'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: the neutral slide shows six lavender-grey node boxes joined by cobalt elbow arrows and numbered badges."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only standard HTTPS, SQL, API, AWS appear; no new shortening."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark link labels sit on white gaps in the lines; captions are dark on white."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "'Sign in · Internet banking dynamic view (containers)' names type, scope and level."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Black bold headline on white, very high contrast."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "The key is needed to decode route, background link and dashed boundary styles; it is a compact single row."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack: the key is just three line-style samples in a row."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Key items sit loose on the white slide with no enclosing box."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Line thickness, arrowhead and dashed outline distinguish entries as well as cobalt versus grey."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Black key text on white; cobalt and grey samples are clearly visible."
+      }
+    },
+    "technical": {
+      "dynamic-view-scenario": {
+        "answer": "yes",
+        "evidence": "Navy title 'Balances load only after Cognito verifies sign-in' and caption 'Sign in · Internet banking dynamic view (containers)' name one scenario and system on the pale blue-white slide."
+      },
+      "dynamic-view-static-topology": {
+        "answer": "yes",
+        "evidence": "Deep-blue steps 1-4 sit on links between six boxes shown once; the thin grey Banking web to Profile service arrow is clearly subordinate."
+      },
+      "dynamic-view-level": {
+        "answer": "yes",
+        "evidence": "Person Customer, system Amazon Cognito and containers React, Go, Node runtime and Aurora inside the boundary; no components."
+      },
+      "dynamic-view-story-order": {
+        "answer": "yes",
+        "evidence": "Navy badges 1 to 4 go credentials, Cognito verification, account summary, balance read, in line with the captions; no relationship needs a second number."
+      },
+      "dynamic-view-activity-key": {
+        "answer": "yes",
+        "evidence": "Key row defines a thick navy arrow 'Numbered route', thin grey arrow 'Background link' and dashed swatch 'System or container boundary'."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Each light blue-grey box has a bold name from Customer to Accounts API."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "Type brackets on every node: [Person: Web], [Software system: AWS], [Container: Go], [Container: Aurora]."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "Closing line in each box gives the role, such as 'Serves profiles' and 'Stores balances'."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "Containers list React, Go, Node runtime and Aurora in brackets."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "All nodes are the same plain rectangle, so shape encodes nothing; dashed boundary meaning is in the key."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "One pale blue-grey fill for every node with only the Cognito logo tile in red; colour use is uniform."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black text on pale blue-grey boxes is well above 4.5:1; slate-blue boundary labels on near-white pass as well."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "HTTPS and SQL labels are on the navy arrows next to their heads, and the numbered captions name each step."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "HTTPS and SQL match the node technology language, and captions repeat 'sign-in' and 'balances' from the boxes."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars; only pale boxes with navy elbow arrows."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only established HTTPS, SQL, API and AWS appear; none invented for fit."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark labels on the pale background gaps in the lines; captions dark on near-white."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Caption 'Sign in · Internet banking dynamic view (containers)' states type and scope."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy bold headline on near-white, strong contrast."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "The key is needed to explain navy route, grey background link and dashed boundary; it is one low-key row."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack: the key is a single row of three line samples."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Key entries sit directly on the pale slide with no enclosing frame."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Entries differ by stroke weight, arrowhead and dashed outline, not only navy versus grey."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Dark key text on near-white and clearly visible navy and grey samples."
+      }
+    }
+  }
+}

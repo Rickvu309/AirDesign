@@ -1,0 +1,608 @@
+{
+  "block": "dynamic-view",
+  "definition": "sha256:11a796a46c6d73f22f5b27f8de3c4f78bb54a40146a59fa97566d2842eb498a4",
+  "checklist": "sha256:1cdc44f28bd713fc3ab5238e19cb92966c67a04abb9e86c6ba06380d20e01872",
+  "judge": {
+    "vendor": "xai",
+    "model": "grok-4.7"
+  },
+  "date": "2026-12-05",
+  "images": {
+    "clinical": "sha256:6d769aa58f914c5ba0764eb441d1d5be92c3d2322fccb8f9754bb814ec02cf59",
+    "consulting": "sha256:008ba23407208181abd39921232d0428588ddf280b5595c214383e19d6694bd3",
+    "editorial": "sha256:1ed148f42610e4491e7dc215b57fb756898a151bda2d827eed5eabc3a442c3b8",
+    "midnight": "sha256:41d97b765761c502daa8946789eb21d04b149b70d92f8ed8e9e6cd462975591e",
+    "neutral": "sha256:67a469a961a3d3abd5abfc67f90dbb9533cbd59e248063b28f5661b817b7aa67",
+    "technical": "sha256:48c3207500431fecb02e212a38ba24402046303ff5751d32467fbb57e86e0e99"
+  },
+  "answers": {
+    "clinical": {
+      "dynamic-view-scenario": {
+        "answer": "yes",
+        "evidence": "The bold sentence is 'Balances load only after Cognito verifies sign-in', and the line beneath it names the container: 'Sign in · Internet banking dynamic view (containers)'."
+      },
+      "dynamic-view-static-topology": {
+        "answer": "yes",
+        "evidence": "Blue discs 1 to 4 sit on the HTTPS and SQL arrows among the six cards, each card once; the only unused stroke, Banking web to Profile service, is the thin gray arrow."
+      },
+      "dynamic-view-level": {
+        "answer": "yes",
+        "evidence": "The scope line says containers, and the cards stop at one person, Amazon Cognito as a software system, and four containers; nothing inside a card is a class or module."
+      },
+      "dynamic-view-story-order": {
+        "answer": "yes",
+        "evidence": "Disc 1 is the credential arrow into Banking web, 2 the return arrow into Cognito, 3 the elbow into Accounts API, and 4 the SQL arrow into Accounts store, in that story order, with no arrow numbered twice."
+      },
+      "dynamic-view-activity-key": {
+        "answer": "yes",
+        "evidence": "The bottom key shows a blue arrow for 'Numbered route', a gray arrow for 'Background link', and a dashed rectangle for 'System or container boundary'."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "The first line of each pale card reads Customer, Amazon Cognito, Banking web, Profile service, Accounts store, or Accounts API."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "The bracket line names the type on every card: Person on Customer, Software system on Cognito, and Container on the four banking cards."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "A third line states the duty: Signs in, Verifies sign-in, Shows balances, Serves profiles, Stores balances, and Serves balances."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "The container brackets name the technology: React on Banking web, Go on Profile service, Aurora on Accounts store, and Node runtime on Accounts API."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "All six cards share one pale rectangle; the dashed Internet banking and Account services outlines are the border that means a boundary, and the key names that dash."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "Every participant card uses the same pale fill; blue is kept for the numbered arrows and discs, and the small red tile sits only on the Cognito card."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Card lettering is near-black on the pale card fill, about 13:1, including the '[Container: React]' and 'Shows balances' lines on Banking web."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "HTTPS and SQL sit on the arrow they describe, each card name is inside its card, and the bottom phrases '1. Submit credentials' through '4. Read balances' repeat the disc numbers."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The header's words sign-in, Cognito, balances, and Internet banking are the same words printed on the Cognito card, the balance cards, and the dashed system outline."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: the left column is the Customer and Cognito cards, and '4. Read balances' is a step caption under that column."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Cards spell Profile service and Accounts store in full; HTTPS on the credential arrow and SQL on the store arrow are protocol words, not a clip of the sign-in title."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The HTTPS word beside disc 1 is near-black on the white field, about 15:1, and the slate zone label 'Outside the bank' is about 6.4:1."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The header's second line reads 'Sign in · Internet banking dynamic view (containers)', which names a dynamic view and the Internet banking scope."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The scenario title and the 'Sign in · Internet banking dynamic view (containers)' line are near-black on the white page, about 14.5:1."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "The key stays because the step captions name only the numbered discs, while the gray HTTPS stroke into Profile service and the dashed outlines are otherwise unnamed."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack and no stack key: the sign-in steps are four separate blue arrows, and the key lists numbered route, background link, and boundary."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The key is one loose row under the step captions, swatches then words, with no rectangle drawn around that row."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Numbered routes carry a disc as well as the blue shaft, the background link is the disc-less gray shaft, and the boundary sample is a dashed box."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "The key words 'Numbered route', 'Background link', and 'System or container boundary' are near-black on white, about 14.5:1."
+      }
+    },
+    "consulting": {
+      "dynamic-view-scenario": {
+        "answer": "yes",
+        "evidence": "A charcoal headline states the one story, balances loading only after Cognito verifies sign-in, and the smaller line under it ties that story to the Internet banking container view."
+      },
+      "dynamic-view-static-topology": {
+        "answer": "yes",
+        "evidence": "The bright-blue numbered shafts join the cards, and Cognito's card is plain, with no extra mark; Profile service is reached only by the gray unnumbered shaft from Banking web."
+      },
+      "dynamic-view-level": {
+        "answer": "yes",
+        "evidence": "Inside the Internet banking dash the boxes are containers (Banking web, Accounts store, Profile service, Accounts API); Customer and Cognito stay outside as person and software system."
+      },
+      "dynamic-view-story-order": {
+        "answer": "yes",
+        "evidence": "The captions run Submit credentials, Verify sign-in, Request account summary, then Read balances, and the discs follow that same 1-2-3-4 path without a second number on any shaft."
+      },
+      "dynamic-view-activity-key": {
+        "answer": "yes",
+        "evidence": "Under the captions, a bright-blue arrow is labeled Numbered route, a gray arrow Background link, and a dashed square System or container boundary."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Cognito's card, which has no icon above the title, still leads with the words Amazon Cognito, as the other five cards lead with their own names."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "Cognito's second line reads '[Software system: AWS]', Customer's reads '[Person: Web]', and the inner cards read '[Container: …]'."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "Cognito's card ends with 'Verifies sign-in', Banking web with 'Shows balances', and Accounts API with 'Serves balances', each duty on the card itself."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "Banking web's bracket says React, Profile service's says Go, Accounts store's says Aurora, and Accounts API's says Node runtime."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "Cognito's card is the same flat gray rectangle as Customer; the meaning of the dash around Internet banking and Account services is written in the key."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "Person, software system, and container cards all share one gray fill, so card colour is not used to split types; the bright blue is only on the numbered shafts and discs."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Banking web's name and duty are charcoal, about #041C2C, on the gray card fill #F0F0F0, near 15:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Disc 2 hangs on the shaft that points back into the plain Cognito card, and the caption '2. Verify sign-in' uses that same number."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The headline's 'verifies sign-in' matches Cognito's duty line 'Verifies sign-in', and 'Internet banking' is both in the scope line and on the outer dash."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: disc 2 and the words Verify sign-in sit with the Cognito return arrow, not beside a bar."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The duty lines stay in full words, 'Shows balances' and 'Serves profiles'; the short tokens are HTTPS on the shafts and SQL into the store."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The zone words 'Outside the bank' are mid-gray on white, about 5.8:1, and the HTTPS label by disc 1 is charcoal at about 17:1."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The smaller header line says the picture is an Internet banking dynamic view at container level, next to the sign-in scenario."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The charcoal headline on the white page is about 17:1, and the scope line uses that same charcoal."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "Direct captions cover the four steps, but they never say what the gray shaft or the Account services dash means, so the key names those two strokes."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack with a separate key: the bright-blue routes are side-by-side arrows, and the key's three entries are route, background link, and boundary."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The three swatches sit in open white space along the bottom, with no frame around the words Numbered route or Background link."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "A reader can match the key by the disc on the bright-blue shafts, the missing disc on the gray shaft, and the dashed square sample for the zones."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Key lettering is the same charcoal as the headline, about 17:1 on the white bottom margin."
+      }
+    },
+    "editorial": {
+      "dynamic-view-scenario": {
+        "answer": "yes",
+        "evidence": "On the cream page the headline tells a single story, balances after Cognito's sign-in check, and the subline places that story in the Internet banking dynamic view."
+      },
+      "dynamic-view-static-topology": {
+        "answer": "yes",
+        "evidence": "Rust discs mark the four scenario shafts; Profile service's incoming stroke is the only gray one, and Cognito appears as a single warm card with no second copy."
+      },
+      "dynamic-view-level": {
+        "answer": "yes",
+        "evidence": "Account services is only a dashed zone around two containers, Profile service and Accounts API; the cards are not broken into components."
+      },
+      "dynamic-view-story-order": {
+        "answer": "yes",
+        "evidence": "The rust path is credential submission, then sign-in verification, then the account-summary request, then the balance read, numbered 1 then 2 then 3 then 4."
+      },
+      "dynamic-view-activity-key": {
+        "answer": "yes",
+        "evidence": "The cream margin's key pairs a rust arrow with Numbered route, a gray arrow with Background link, and a dashed outline with the boundary label."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Warm cards are titled Customer, Amazon Cognito, Banking web, Profile service, Accounts store, and Accounts API, each title visible in the card."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "Type sits in brackets under those titles, including '[Person: Web]' on Customer and '[Container: Aurora]' on Accounts store."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "Accounts store's card says 'Stores balances' and Profile service's says 'Serves profiles', a one-line duty on each warm card."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "Aurora, React, Go, and Node runtime are written in the container brackets on the four cards inside and beside the Internet banking dash."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "The warm cards are one rectangle size and shape; Cognito has no separate tile, and the dashed zone border is the style the key explains."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "Person, system, and container cards share the same warm fill; rust is used on the numbered shafts and discs, not as a second card colour for one type."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Card text is dark brown on the warm fill, about #201C1C on #ECE8DC, near 14:1, on the Banking web card as on the others."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The rust elbow marked 3 points into Accounts API and is glossed '3. Request account summary', while SQL sits on the shaft into Accounts store."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Read balances' in the caption and 'Stores balances' on the store card use balances the same way the headline does."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: step text such as '3. Request account summary' sits under the rust arrows on the cream page."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No coined shortening replaces Internet banking or Account services; the arrow tags remain the words HTTPS and SQL."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "HTTPS by the first rust shaft is dark brown on the cream page, about 16:1, and the olive zone label is about 6.1:1."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The subline on the cream page says 'Internet banking dynamic view (containers)', so both the diagram type and the system scope are in the header."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The headline ink is dark brown on the cream page, about #201C1C on #FBF8F3, near 16:1."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "The four step captions do not name the gray stroke or the dashed Account services zone, which is why those two styles remain in the key."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack with a separate key: rust arrows stay separate, and the key orders route, background link, and boundary rather than segments of a stack."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "On the cream margin the key swatches and their words sit without an enclosing rectangle."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "The rust shafts also carry discs, the background shaft does not, and the boundary entry is drawn as a dashed rectangle rather than a third colour of arrow."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Key text is dark brown on the cream margin, the same ink as the headline, about 16:1."
+      }
+    },
+    "midnight": {
+      "dynamic-view-scenario": {
+        "answer": "yes",
+        "evidence": "Ice-white type on the navy page gives the scenario 'Balances load only after Cognito verifies sign-in' and the scope 'Internet banking dynamic view (containers)'."
+      },
+      "dynamic-view-static-topology": {
+        "answer": "yes",
+        "evidence": "Light-blue discs sit on the scenario shafts between the dark cards; the Profile service shaft is the dimmer unnumbered one, and each of the six cards appears once."
+      },
+      "dynamic-view-level": {
+        "answer": "yes",
+        "evidence": "The dark cards are a person, an external software system, and containers of Internet banking; the Account services dash does not contain a deeper component card."
+      },
+      "dynamic-view-story-order": {
+        "answer": "yes",
+        "evidence": "Navy digits 1, 2, 3, and 4 run from the credential shaft, to the Cognito return, to the Accounts API elbow, to the SQL shaft, matching the four captions."
+      },
+      "dynamic-view-activity-key": {
+        "answer": "yes",
+        "evidence": "Against the navy margin the key shows a light-blue arrow, a gray arrow, and a dashed box, labeled numbered route, background link, and boundary."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Ice-white names on the dark cards read Customer, Amazon Cognito, Banking web, Profile service, Accounts store, and Accounts API."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "Under the ice-white names, brackets still say Person, Software system, or Container, readable on the dark card fill."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "Each dark card carries a duty in the same ice-white, from Customer's 'Signs in' to Accounts store's 'Stores balances'."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "The container lines on the dark cards include React, Go, Aurora, and Node runtime, so each container names a technology."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "The dark cards are one rectangle; the red tile on Cognito sits inside that rectangle, and the dashed zone, not the tile, is the border style the key defines."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "All six cards use the same dark-blue fill on the navy page; light blue marks routes, and the red tile is not reused as a fill on another card."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Ice-white card text, about #F4F4F8, on the dark card fill #182438 is about 14:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The navy digit inside the light-blue disc 4 sits by the SQL shaft into Accounts store, and '4. Read balances' repeats that digit."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The ice headline says Cognito and sign-in, and the dark Cognito card says Amazon Cognito and Verifies sign-in, the same terms."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: the navy page shows dark cards and light-blue arrows, with step captions under the diagram."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The dark cards do not invent a short name for Internet banking; HTTPS and SQL remain the labels on the light-blue and gray shafts."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The navy digit on the light-blue disc is about 6.7:1, the HTTPS word is ice-white on navy at about 16:1, and 'Outside the bank' is about 7.3:1."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The ice subline on the navy page reads 'Sign in · Internet banking dynamic view (containers)', covering type and scope."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The ice headline on the navy page, about #F4F4F8 on #0C1424, is about 17:1."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "The step captions name the discs, but the dim shaft into Profile service and the dashed zones are identified only by the key on the navy margin."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack with a separate key: the light-blue routes are individual arrows on the navy page, and the key is route, background link, and boundary."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The key row lies directly on the navy background, with no lighter panel or box behind the three swatches."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Discs distinguish the light-blue routes from the gray background shaft, and the boundary key entry is a dashed rectangle."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Key words are ice-white on the navy margin, about 17:1, the same ink as the headline."
+      }
+    },
+    "neutral": {
+      "dynamic-view-scenario": {
+        "answer": "yes",
+        "evidence": "Black type gives one scenario in the headline about Cognito and sign-in, and the following line names the Internet banking container view that carries it."
+      },
+      "dynamic-view-static-topology": {
+        "answer": "yes",
+        "evidence": "Four blue numbered arrows link the cards; Cognito, despite the red tile, is drawn once, and Profile service is tied in only by the gray background arrow."
+      },
+      "dynamic-view-level": {
+        "answer": "yes",
+        "evidence": "The dashed Internet banking outline holds containers only, while Customer and Cognito stand outside it as person and software system, with no class-level boxes."
+      },
+      "dynamic-view-story-order": {
+        "answer": "yes",
+        "evidence": "Number 1 leaves Customer, 2 enters Cognito, 3 enters Accounts API, and 4 enters Accounts store, the same order as the four captions beneath."
+      },
+      "dynamic-view-activity-key": {
+        "answer": "yes",
+        "evidence": "The key under the captions decodes the blue arrow, the gray arrow, and the dashed rectangle into numbered route, background link, and boundary."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Even with the red tile above the words, the Cognito card's visible name is Amazon Cognito, and the other cards show their names the same way."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "The line under Amazon Cognito reads '[Software system: AWS]', and each other card has its own bracketed type."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "Beneath the type line, Cognito says 'Verifies sign-in' and Accounts API says 'Serves balances', so the duty is on the card."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "Container technology is in the brackets: React, Go, Aurora, and Node runtime on Banking web, Profile service, Accounts store, and Accounts API."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "The red tile does not change Cognito's rectangle, which matches the other cards; the key is what assigns meaning to the dashed boundary."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "Cards of every type share one pale fill; blue is only the route colour, and the red tile is not a fill repeated on a different card type."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Card ink is near-black, about #14181C, on the pale fill, about 16:1, on the Banking web lines as on Customer."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "'Outside the bank' sits over the Customer and Cognito pair, 'Account services' sits in the inner dash, and HTTPS sits on the arrow under disc 1."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The scope line and the outer dash both say Internet banking, and the headline's balances wording returns on the store and API cards."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: 'Outside the bank' is a zone caption over two stacked cards, not a bar label."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Account services and Internet banking are written out; the arrow text is HTTPS or SQL, not a new clip made to fit the card."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "'Outside the bank' is gray on white at about 5.9:1, and the HTTPS word by disc 1 is near-black at about 18:1."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The line directly under the headline says the drawing is a dynamic view of Internet banking and marks the level as containers."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The black headline on the white page is about 17:1, and the scope line uses that same ink."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "Step captions identify discs 1 to 4, while the key is what tells the gray Profile service arrow from those discs and names the dashes."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack with a separate key: blue arrows are not stacked segments, and the key does not list stack categories."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The key's blue arrow, gray arrow, and dashed square sit in a row on the white margin with no box around the row."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Discs plus the blue shaft match 'Numbered route'; the gray shaft has no disc; the boundary sample is dashed, not merely another blue."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "The key's words are near-black on white, about 17:1, matching the headline ink."
+      }
+    },
+    "technical": {
+      "dynamic-view-scenario": {
+        "answer": "yes",
+        "evidence": "On the cool pale page the headline is the sign-in scenario about Cognito, and the subline names the system whose container view is drawn: Internet banking."
+      },
+      "dynamic-view-static-topology": {
+        "answer": "yes",
+        "evidence": "Steel-blue numbered arrows carry the steps between single cards; the background link is the gray HTTPS stroke that alone reaches Profile service."
+      },
+      "dynamic-view-level": {
+        "answer": "yes",
+        "evidence": "The view's cards are Customer, Cognito, and the four containers; the cool cards do not nest a component inside Banking web or the API."
+      },
+      "dynamic-view-story-order": {
+        "answer": "yes",
+        "evidence": "Steel-blue discs increase along the execution path: credentials, verification, account summary, then the SQL read, with one number per arrow."
+      },
+      "dynamic-view-activity-key": {
+        "answer": "yes",
+        "evidence": "The key on the pale page explains the steel-blue arrow, the gray arrow, and the dashed rectangle as route, background link, and boundary."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "The cool cards are named in full, including Accounts API under its red tile's neighbour card and Amazon Cognito under the red tile itself."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "Bracketed types remain on the cool cards, '[Container: Node runtime]' on Accounts API and '[Software system: AWS]' on Cognito."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "Accounts API's cool card says 'Serves balances' and Banking web's says 'Shows balances', each duty readable on the card."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "Node runtime, React, Go, and Aurora are the technologies printed in the four container brackets on the cool cards."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "Cognito's red tile is inside a rectangle that matches Profile service and the other cards; the key explains the dashed border used for Internet banking and Account services."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "Every cool card shares one blue-gray fill; steel blue is the route colour, and the red tile is not applied as the fill of a second card."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Card text is dark navy, about #141830, on the cool fill #ECF0F8, about 15:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "SQL is printed on the steel-blue shaft that enters Accounts store at disc 4, and 'Internet banking' is printed inside the outer dash."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The subline's 'Sign in' and the caption '2. Verify sign-in' use the same sign-in wording as Cognito's duty line."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: '1. Submit credentials' is a caption under the steel-blue credential arrow, on a page of cards rather than bars."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The cool cards spell Banking web and Profile service without a made-up short form; HTTPS and SQL are the stroke labels."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The HTTPS word near disc 1 is dark navy on the pale page, about 16:1, and the zone label is about 7.3:1."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The header subline on the cool page identifies both a dynamic view and the Internet banking scope, with containers in parentheses."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The dark-navy headline on the pale page, about #141830 on #F8FAFF, is about 16:1."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "Captions name the four steel-blue steps, but only the key states that the gray stroke is a background link and that the dash is a boundary."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack with a separate key: the steel-blue steps are separate arrows, and the key entries are not ordered stack segments."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The key sits on the open pale margin, the steel-blue sample and the gray sample free of any drawn frame."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "The numbered-route sample matches shafts that also bear discs; the background sample matches the disc-less gray shaft; the boundary sample is a dashed box."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Key lettering is dark navy on the pale margin, about 16:1, in line with the headline."
+      }
+    }
+  }
+}

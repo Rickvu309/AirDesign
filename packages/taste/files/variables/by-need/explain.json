@@ -1,5 +1,12 @@
 {
   "base": {
+    "sizing.authFlow.minimum.w": 1216,
+    "sizing.authFlow.minimum.h": 640,
+    "sizing.authFlow.linkGap": 176,
+    "sizing.authFlow.fourRankGap": 156,
+    "sizing.dynamicView.minimum.w": 1224,
+    "sizing.dynamicView.minimum.h": 680,
+    "sizing.dynamicView.linkGap": 200,
     "part.worked-example.marker-number.ink.muted": "text2",
     "part.keycap.size": "{space.600}",
     "part.keycap.inset": "{space.150}",

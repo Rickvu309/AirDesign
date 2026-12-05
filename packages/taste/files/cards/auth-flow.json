@@ -1,0 +1,145 @@
+{
+  "name": "auth-flow",
+  "kind": "block",
+  "exhibits": ["architecture-diagram", "technical-figure"],
+  "layout": "graph",
+  "job": "Use an auth flow to show one token or assertion lifecycle across trust boundaries, from issuance to presentation and validation and through refresh when it occurs. Use sequence-diagram for message order alone and dynamic-view for a scenario on an existing topology.",
+  "references": [
+    {
+      "title": "Azure Architecture Center, Gateway solution with an external identity provider",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/generative-ai-gateway-custom-authentication",
+      "what was measured": "Solution SVG viewBox 507.685 × 294.803; measured in a 1200 × 697 px rendition, fit at 1.5495. Gateway label ink 22 px (34.1 fitted), authored size 10 SVG units (36.6 fitted at SVG scale). Gateway icon to adjacent managed identity icon about 54 px at 880 px preview width (114.1 fitted). Resource-group left border to Gateway icon about 76 px in that view (160.6 fitted). Group clearance is a layout observation, and the resource group is an Azure resource boundary. JWT and Validate JWT are visible."
+    },
+    {
+      "title": "Azure Architecture Center, Enhanced-security hybrid messaging infrastructure for web access",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/hybrid/secure-hybrid-messaging-web",
+      "what was measured": "Architecture SVG viewBox 810 × 625.5; rendered 1200 × 927 px, fit at 1.1650. Microsoft Entra ID name ink 11 px (12.8 fitted), authored size 10 SVG units (17.3 fitted at SVG scale). Active Directory icon bottom to AD FS icon top about 79 px in a 600 px-high measurement view (142.2 fitted). On-premises and online are distinguished by placement and names, so there is no enclosing zone padding to measure. Numbering repeats across the two scenarios."
+    },
+    {
+      "title": "AWS re:Invent, SaaS tenant isolation patterns: Dynamically generated policies",
+      "url": "https://d1.awsstatic.com/events/reinvent/2019/SaaS_tenant_isolation_patterns_ARC372-P.pdf",
+      "what was measured": "PDF page 1152 × 648 pt, fit at 1.6667 px/pt. Token vending machine 24 pt (40.0 px nominal), leading capital ink 28.3 px fitted. Its box bottom to Token generator top is about 103 px in an 880 px-wide measurement view (224.7 fitted). No enclosing zones. Seven numbered issuance and exchange steps. Validation and audience are outside this slide’s scope.",
+      "page": 13
+    }
+  ],
+  "rules": [
+    {
+      "id": "auth-flow-trust-boundaries",
+      "rule": "Do the numbered token steps make the client, issuer and receiving party distinguishable, with each actual trust-domain change shown crossing a named boundary?",
+      "source": {
+        "id": "FIELD-azure-well-architected-architecture-design-diagrams",
+        "section": "Other specialized diagrams, Identity & access flow diagram (\"Identify where token issuance occurs, where trust boundaries change\"). Diagramming practices, Label everything clearly."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "auth-flow-token-actions",
+      "rule": "Can you follow each numbered step as issuance, presentation, validation or refresh, with the token or assertion type identifiable directly or through the key?",
+      "source": {
+        "id": "G4-CARD-RFC6749-OAUTH",
+        "section": "§1.5 Figure 2 and accompanying steps distinguish issuance, presentation, validation and refresh. The per-step phase tag is an AirDesign convention."
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "auth-flow-lifecycle-order",
+      "rule": "Can you read the steps in the order the credential is issued, presented and validated, with the recipient's accept-or-reject check shown as its own step?",
+      "source": {
+        "id": "G4-CARD-RFC6749-OAUTH",
+        "section": "§1.5 Refresh Token, Figure 2 steps (A)-(D): issue, present, then \"The resource server validates the access token, and if valid, serves the request\"."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "auth-flow-jwt-verifier",
+      "rule": "For a JWT access token, does the receiving resource server visibly validate it against the named issuer and intended API audience, and identify the issuer’s verification material by name?",
+      "source": {
+        "id": "G4-CARD-RFC9068-JWT",
+        "section": "§2.2 Data Structure (iss and aud REQUIRED) and §4 Validating JWT Access Tokens (issuer \"MUST exactly match\" iss; aud must name the resource server; \"MUST use the keys provided by the authorization server\")."
+      },
+      "basis": "standard",
+      "when": "A JWT access token is shown."
+    },
+    {
+      "id": "auth-flow-oidc-verifier",
+      "rule": "For an OpenID Connect ID token, does the diagram identify the client as its audience and show the client validating the issuer and audience?",
+      "source": {
+        "id": "G4-CARD-OIDC-CORE",
+        "section": "§2 ID Token and §3.1.3.7 ID Token Validation."
+      },
+      "basis": "standard",
+      "when": "An OpenID Connect ID token is shown."
+    },
+    {
+      "id": "auth-flow-saml-verifier",
+      "rule": "For a SAML assertion, does the service provider's assertion consumer endpoint check the signature from the named identity provider and the intended service-provider audience?",
+      "source": {
+        "id": "G4-CARD-GOOGLE-SAML-SSO",
+        "section": "SSO process: \"The ACS endpoint verifies the digital signature of the SAML assertion\" … \"which includes verifying its audience information\"."
+      },
+      "basis": "standard",
+      "when": "A SAML assertion is shown."
+    },
+    {
+      "id": "auth-flow-refresh-endpoint",
+      "rule": "When the OAuth flow refreshes an access token, does the refresh token go only to the authorization server, which issues the replacement access token, and never to the resource server?",
+      "source": {
+        "id": "G4-CARD-RFC6749-OAUTH",
+        "section": "§1.5 Refresh Token (\"never sent to resource servers\"), Figure 2 steps (G)-(H), and §6 Refreshing an Access Token."
+      },
+      "basis": "standard",
+      "when": "OAuth token refresh is shown."
+    },
+    {
+      "id": "auth-flow-token-key",
+      "rule": "Does a token key distinguish the displayed credential types, name the issuer and intended audience or recipient for each, and explain the trust-boundary and token-route styles used?",
+      "source": {
+        "id": "FIELD-azure-well-architected-architecture-design-diagrams",
+        "section": "Diagramming practices / Provide a legend. Extending the key with token, issuer and audience is the AirDesign convention from A1."
+      },
+      "basis": "convention"
+    }
+  ],
+  "range": [
+    {
+      "case": "The smallest box",
+      "expected": "Declare 1208 × 624 px (estimate from Geist widths, not rendered). Three 248 px participant cards, two 176 px connector bands and 56 px per side: 744 + 352 + 112 = 1208. A 152 px participant rank, two 124 px interaction bands, 42 px boundary headings, a 104 px token and style key and 76 px of padding: 152 + 248 + 222 = 622, rounded to 624. Authorization Server is 269 px at 28 px in Geist and wraps to Authorization (176 px) inside the 224 px text column. 3. Present access token is 268 px at 24 px and takes two lines in a 176 px band. Refuse a smaller box and name the minimum."
+    },
+    {
+      "case": "Two participants",
+      "expected": "Allow a direct issuer-to-recipient assertion exchange across one boundary, with issuance, presentation and local validation visible. If a client must relay the assertion, show it as a third participant."
+    },
+    {
+      "case": "Longest slide case",
+      "expected": "Up to four participants, eight numbered steps and three trust domains on a wide slide (estimate). Four 248 px cards, three 176 px connector bands and 112 px of outer room use 1632 px of the 1680 px body. Three 96 px step bands (two 24 px label lines each), a 152 px participant rank, 44 px headings, a 112 px key and 72 px of padding use 668 px of the 680 px body. Split independent authentication and refresh paths into separate cards if this does not fit."
+    },
+    {
+      "case": "Long names and token values",
+      "expected": "Wrap long issuer or audience names at word or identifier boundaries. Use stable display labels with the issuer and audience role in the key."
+    },
+    {
+      "case": "Missing audience or validation step",
+      "expected": "Ask which recipient is intended and what validates the credential. An opaque access token can name the intended resource and its validation mechanism without implying JWT claims. Refuse if the minimum lifecycle facts remain unknown. Use sequence-diagram for message order alone or dynamic-view for topology sequencing."
+    }
+  ],
+  "measures": [
+    {
+      "id": "auth-flow-name-ink",
+      "what": "Representative participant-name ink height",
+      "how": "Fit the whole source slide or figure inside 1920 × 1080 without cropping or stretching. Measure the ink height of a representative participant-name line, using the capital or ascender band where the source crop isolates it. For laid-out text use the corresponding glyph bounds of the chosen name line. Raster ink height is separate from the nominal font size.",
+      "min": 12,
+      "max": 35,
+      "unit": "px",
+      "basis": "Measured from the named source labels after fitting to 1920 × 1080, rounded out. Where the source exposes font size, that size is recorded separately in the reference note."
+    },
+    {
+      "id": "auth-flow-adjacent-gap",
+      "what": "Clear gap on a token-related participant link",
+      "how": "For adjacent linked participants on the same row or column, measure the clear distance between the sampled icon or box outlines on the connection axis.",
+      "min": 114,
+      "max": 225,
+      "unit": "px",
+      "basis": "Measured on the named pairs in the references after contain-fitting to 1920 × 1080. The limits round out from the observations and apply to the matched layout, with room to place other parts as needed."
+    }
+  ]
+}

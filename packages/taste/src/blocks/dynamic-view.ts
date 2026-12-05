@@ -1,0 +1,163 @@
+import { choice, counts, filled, items } from "../block-props.js"
+import { defineBlock } from "./define-block.js"
+import { checkStepInput, checkSteps, refusal, stepRoute } from "./step-route.js"
+
+const refuse = refusal("dynamic-view")
+const alternatives =
+  "For message order between lifelines with no topology, use sequence-diagram. For per-hop latency, use request-path."
+const limits = counts({ most: 3, across: 2, parts: 6, links: 8, steps: 8, zones: 4 })
+const c4Types = ["Person", "Software system", "Container", "Component"]
+
+function latencyField(value: unknown): string | undefined {
+  if (value === null || typeof value !== "object") return undefined
+  for (const [field, entry] of Object.entries(value)) {
+    if (
+      /(?:^ms$|[ _-]ms$|milliseconds?|latency|duration|timing)/i.test(field) ||
+      field.endsWith("Ms") ||
+      (typeof entry === "string" && /\d\s*(?:ms\b|milliseconds?\b)/i.test(entry))
+    )
+      return field
+    const nested = latencyField(entry)
+    if (nested !== undefined) return nested
+  }
+  return undefined
+}
+
+export const dynamicView = defineBlock({
+  name: "dynamic-view",
+  need: "explain",
+  family: "architecture-diagrams",
+  checkLines: true,
+  layout: "graph",
+  purpose: "Trace a named scenario on the links of a C4 view.",
+  guidance:
+    "Name the system or container in view and label each part Person, Software system, Container or Component. Put components inside the named container in a component view. Use parts and zones from the static view. Each numbered step repeats an existing link’s from and to. Include a return on the same link if it represents the whole exchange. For timed hops, use request-path.",
+  minimum: { w: "{sizing.dynamicView.minimum.w}", h: "{sizing.dynamicView.minimum.h}" },
+  checkInput(raw) {
+    const timed = latencyField(raw)
+    if (timed !== undefined) refuse(timed, "use request-path for measurements in milliseconds")
+    checkStepInput(raw, refuse, `give at least one numbered step. ${alternatives}`)
+  },
+  props: {
+    title: filled("Balances load only after Cognito verifies sign-in"),
+    scenario: filled("Sign in"),
+    view: filled("Internet banking"),
+    scope: choice(["container", "component"], "container"),
+    parts: items(
+      ["name", "layer", "type", "technology", "does"],
+      [
+        {
+          name: "Customer",
+          layer: "Outside the bank",
+          type: "Person",
+          technology: "Web",
+          does: "Signs in",
+        },
+        {
+          name: "Amazon Cognito",
+          layer: "Outside the bank",
+          type: "Software system",
+          technology: "AWS",
+          does: "Verifies sign-in",
+          icon: "aws/cognito",
+        },
+        {
+          name: "Banking web",
+          layer: "Internet banking",
+          type: "Container",
+          technology: "React",
+          does: "Shows balances",
+        },
+        {
+          name: "Accounts store",
+          layer: "Internet banking",
+          type: "Container",
+          technology: "Aurora",
+          does: "Stores balances",
+        },
+        {
+          name: "Profile service",
+          layer: "Account services",
+          type: "Container",
+          technology: "Go",
+          does: "Serves profiles",
+        },
+        {
+          name: "Accounts API",
+          layer: "Account services",
+          type: "Container",
+          technology: "Node runtime",
+          does: "Serves balances",
+        },
+      ],
+      { min: 2, max: limits.parts },
+      ["icon"],
+    ),
+    zones: items(
+      ["name", "icon"],
+      [
+        { name: "Internet banking", icon: "" },
+        { name: "Account services", within: "Internet banking", icon: "" },
+      ],
+      { min: 0, max: limits.zones },
+      ["within"],
+    ),
+    links: items(
+      ["from", "to", "over"],
+      [
+        { from: "Customer", to: "Banking web", over: "HTTPS" },
+        { from: "Banking web", to: "Amazon Cognito", over: "HTTPS" },
+        { from: "Banking web", to: "Profile service", over: "HTTPS" },
+        { from: "Banking web", to: "Accounts API", over: "HTTPS" },
+        { from: "Accounts API", to: "Accounts store", over: "SQL" },
+      ],
+      { min: 0, max: limits.links },
+      ["says"],
+    ),
+    steps: items(
+      ["from", "to", "does"],
+      [
+        { from: "Customer", to: "Banking web", does: "Submit credentials" },
+        { from: "Banking web", to: "Amazon Cognito", does: "Verify sign-in" },
+        { from: "Banking web", to: "Accounts API", does: "Request account summary" },
+        { from: "Accounts API", to: "Accounts store", does: "Read balances" },
+      ],
+      { min: 0, max: limits.steps },
+    ),
+  },
+  variants: [],
+  advice: "Shorten step labels or split the view by scenario.",
+  build: ({ parts, zones, links, steps, scenario, view, scope, title }, kit) => {
+    checkSteps(steps, links, refuse, alternatives)
+    const outer = new Map(zones.map(({ name, within }) => [name.trim(), within?.trim()]))
+    for (const { name, type, layer } of parts) {
+      const kind = c4Types.find((label) => label.toLowerCase() === type.trim().toLowerCase())
+      if (kind === undefined || (kind === "Component" && scope === "container"))
+        refuse(
+          "parts",
+          `${name} is outside the C4 ${scope} view. Use Person, Software system or Container, or choose a component view for its own components.`,
+        )
+      if (kind === "Component") {
+        const visited = new Set<string>()
+        for (let at: string | undefined = layer.trim(); at !== undefined && !visited.has(at); at = outer.get(at))
+          visited.add(at)
+        if (!visited.has(view.trim())) refuse("parts", `place ${name} inside the named ${view} container`)
+      }
+    }
+    return stepRoute(
+      {
+        parts,
+        zones,
+        links,
+        steps,
+        limits,
+        refuse,
+        title,
+        caption: `**${scenario}** · ${view} dynamic view (${scope}s)`,
+        boundary: "System or container boundary",
+        gap: kit.number("{sizing.dynamicView.linkGap}"),
+      },
+      kit,
+    )
+  },
+})

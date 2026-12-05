@@ -1,4 +1,5 @@
 import { architecture } from "../architecture.js"
+import { authFlow } from "../auth-flow.js"
 import { businessModelCanvas } from "../business-model-canvas.js"
 import { causalLoop } from "../causal-loop.js"
 import { causeAndEffect } from "../cause-and-effect.js"
@@ -10,6 +11,7 @@ import { dataPartitioning } from "../data-partitioning.js"
 import { decisionTree } from "../decision-tree.js"
 import { dependencyMap } from "../dependency-map.js"
 import { driverEquation } from "../driver-equation.js"
+import { dynamicView } from "../dynamic-view.js"
 import { entityRelationship } from "../entity-relationship.js"
 import { fishbone } from "../fishbone.js"
 import { fiveForces } from "../five-forces.js"
@@ -45,6 +47,7 @@ import { workedExample } from "../worked-example.js"
 
 export const explain = [
   architecture,
+  authFlow,
   businessModelCanvas,
   causalLoop,
   causeAndEffect,
@@ -56,6 +59,7 @@ export const explain = [
   decisionTree,
   dependencyMap,
   driverEquation,
+  dynamicView,
   entityRelationship,
   fishbone,
   fiveForces,
