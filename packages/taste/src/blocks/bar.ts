@@ -29,9 +29,9 @@ const seriesPlot = (kit: Kit) => ({
 export const bar = defineBlock({
   name: "bar",
   need: "prove",
-  purpose: "Compare values across categories with horizontal bars.",
+  purpose: "Rank categories. Compare multiple series across categories with horizontal bars.",
   guidance:
-    "Use `single` to rank one value per category, `grouped` to compare series within each category, `stacked` to compare totals and their components, and `100%` to compare component shares. Give multiple series 2 to 8 categories and 2 to 4 series, with one value or null per category in each series. Use `grouped` for negative values. A zero or incomplete total has no percentage bar. Use short row names and give multiple series the full body width. Shorten labels or split a crowded chart. The single-series chart leaves room beside it for a takeaway or a second exhibit. Use a table when exact values matter more than the visual comparison.",
+    "Use `single` to rank one value per category, `grouped` to compare series within each category, `stacked` to compare totals and their components, and `100%` to compare component shares. Give `rows` for `single`. For the other variants, give 2 to 8 categories and 2 to 4 series, with one value or null per category in each series. Use `grouped` for negative values. A zero or incomplete total has no percentage bar. Use short row names and give multiple series the full body width. Shorten labels or split a crowded chart. The single-series chart leaves room beside it for a takeaway or a second exhibit. Use a table when exact values matter more than the visual comparison.",
   layout: "plot",
   minimum: ({ variant, categories, series, suffix }, _form, kit) => {
     const w = "{sizing.bar.minimum.w}"

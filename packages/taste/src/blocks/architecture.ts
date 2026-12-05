@@ -247,7 +247,7 @@ export const architecture = defineBlock({
   guidance: [
     "Use `system-context` to show the system boundary and its external actors. Use `sequence-diagram` to show messages in order, with separate calls and replies.",
     `List two to ${String(rules.layers)} layers in request order, or up to ${String(rules.zoned)} with zones. Give each layer up to ${String(rules.across)} cards and the whole diagram up to ${String(rules.elements)}. Give each part a short name, a type, a technology and its job. Keep neighbouring layers together inside each zone. Split the system at a boundary if links or captions crowd the slide.`,
-    'Join each pair of parts in neighbouring layers with one link from caller to receiver. Give the protocol in `over`. Without zones, say what the link does in two words or more in `says` and include any reply in that label, such as "Charges cards, gets receipts". Supply both `elements` and `links` for a new system. Set `path: []` or list the parts of one linked route in order.',
+    'Link only neighbouring layers. Keep one link per pair, from caller to receiver. Give the protocol in `over`. Without zones, say what the link does in two words or more in `says` and include any reply in that label, such as "Charges cards, gets receipts". Supply both `elements` and `links` for a new system. Set `path: []` or list the parts of one linked route in order.',
     architectureZones,
     architectureIcons,
   ].join("\n\n"),
