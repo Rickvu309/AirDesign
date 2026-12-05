@@ -1,6 +1,6 @@
 import { BlockPropertyError, filled, keysOf, rows, series, text, counts } from "../block-props.js"
 import { fixedFacts } from "../fixed-facts.js"
-import type { Child } from "../block-tree.js"
+import { type Child, originBox, plotFrame } from "../block-tree.js"
 import { niceTicks } from "../nice-ticks.js"
 import {
   chartFrame,
@@ -156,7 +156,7 @@ export const controlChart = defineBlock({
                   "threshold-label",
                   { name: `${name} label`, text: words[k], tone: "plain", side: "right" },
                   {
-                    box: { x: 0, y: 0, w: gutter, h: 0, rotation: 0, flipH: false, flipV: false },
+                    box: originBox(gutter, 0),
                     sizing: { w: "fixed", h: "hug" },
                     plot: { x: "end", y: value },
                   },
@@ -189,19 +189,14 @@ export const controlChart = defineBlock({
       "Control chart",
       "{layout.region.body.w}",
       { title, subtitle, source },
-      {
-        type: "frame",
-        name: "Plot",
-        props: {
+      plotFrame(
+        "Plot",
+        {
           sizing: { w: "fill", h: "fill" },
-          layout: {
-            mode: "plot",
-            x: { kind: "linear", min: 0, max: last },
-            y: { kind: "linear", min: ticks.low, max: ticks.high },
-            padding: { t: 0, r: 0, b: 0, l: 0 },
-          },
+          x: { kind: "linear", min: 0, max: last },
+          y: { kind: "linear", min: ticks.low, max: ticks.high },
         },
-        children: [
+        [
           chartValueAxis(ticks, kit),
           ...periodLabels(periods, ticks.low, kit),
           ...phases
@@ -246,7 +241,7 @@ export const controlChart = defineBlock({
                 }),
               ]),
         ],
-      },
+      ),
       kit,
       foot,
     )

@@ -1,7 +1,7 @@
 import type { LegendAnchor } from "../parts/legend.js"
 import { BlockPropertyError, choice, keysOf, names, type Series, series, text } from "../block-props.js"
 import { fixedFacts } from "../fixed-facts.js"
-import type { Child } from "../block-tree.js"
+import { type Child, plotFrame } from "../block-tree.js"
 import { isStrong, rampFill, type RampStep, rampSteps } from "../ramps.js"
 import { chartFrame, digitsOf, shown, subtitleMeaning, suffixMeaning, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
@@ -223,19 +223,14 @@ export const divergingBar = defineBlock({
       "Diverging bar chart",
       "{layout.region.body.w}",
       { title, subtitle, source, sourceBeforeNote: true },
-      {
-        type: "frame",
-        name: "Plot",
-        props: {
+      plotFrame(
+        "Plot",
+        {
           sizing: { w: "fill", h: "fill" },
-          layout: {
-            mode: "plot",
-            x: { kind: "linear", min: smallest, max: smallest + span },
-            y: { kind: "band", count: rows.length, share: "{chart.divergingShare}", max: "{chart.barMax}" },
-            padding: { t: 0, r: 0, b: 0, l: 0 },
-          },
+          x: { kind: "linear", min: smallest, max: smallest + span },
+          y: { kind: "band", count: rows.length, share: "{chart.divergingShare}", max: "{chart.barMax}" },
         },
-        children: [
+        [
           ...rows.map(([name], i) =>
             kit.part(
               "label",
@@ -253,7 +248,7 @@ export const divergingBar = defineBlock({
           ...(total === "" ? [] : [kit.part("gridline", { name: "Total rule" }, { plot: { y: half } })]),
           ...labels,
         ],
-      },
+      ),
       kit,
       sums ? rounding : "",
       key,

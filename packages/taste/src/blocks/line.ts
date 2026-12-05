@@ -15,6 +15,7 @@ import {
 } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 import { sourceProperty } from "./source-line.js"
+import { plotFrame } from "../block-tree.js"
 
 export const line = defineBlock({
   name: "line",
@@ -72,19 +73,14 @@ export const line = defineBlock({
       "Line chart",
       "{layout.region.body.w}",
       { title, subtitle, source },
-      {
-        type: "frame",
-        name: "Plot",
-        props: {
+      plotFrame(
+        "Plot",
+        {
           sizing: { w: "fill", h: "fill" },
-          layout: {
-            mode: "plot",
-            x: { kind: "linear", min: 0, max: last },
-            y: { kind: "linear", min: ticks.low, max: ticks.high },
-            padding: { t: 0, r: 0, b: 0, l: 0 },
-          },
+          x: { kind: "linear", min: 0, max: last },
+          y: { kind: "linear", min: ticks.low, max: ticks.high },
         },
-        children: [
+        [
           chartValueAxis(ticks, kit),
           kit.part("value-axis", {
             side: "bottom",
@@ -158,7 +154,7 @@ export const line = defineBlock({
                 ),
               ]),
         ],
-      },
+      ),
       kit,
     )
   },

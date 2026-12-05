@@ -10,7 +10,7 @@ import {
   text,
   counts,
 } from "../block-props.js"
-import type { Child, LayoutFrame } from "../block-tree.js"
+import { type Child, type LayoutFrame, columnFrame, originBox, rowFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { rampFill } from "../ramps.js"
 import { chartFrame, digitsOf, noteMeaning, shown, subtitleMeaning, suffixMeaning, titleMeaning } from "./chart.js"
@@ -77,21 +77,16 @@ const named = (words: string, lit: boolean, faded: boolean) => ({
 })
 
 function header(kit: Kit, key: string, col: number, words: ReturnType<typeof named>, apart: boolean, look: Look) {
-  return {
-    type: "frame",
-    name: `Column: ${key}`,
-    props: {
+  return columnFrame(
+    `Column: ${key}`,
+    {
       cell: { row: 0, col },
       sizing: { w: "fill", h: "fill" },
-      layout: {
-        mode: "column",
-        gap: 0,
-        padding: apart ? { ...flat, l: "{gap.group}" } : { ...flat, l: "{space.050}", r: "{space.050}" },
-        align: "bottom-center",
-      },
+      padding: apart ? { ...flat, l: "{gap.group}" } : { ...flat, l: "{space.050}", r: "{space.050}" },
+      align: "bottom-center",
     },
-    children: [kit.part("label", { name: `Name: ${key}`, size: look.names, align: "center", ...words })],
-  } satisfies LayoutFrame
+    [kit.part("label", { name: `Name: ${key}`, size: look.names, align: "center", ...words })],
+  ) satisfies LayoutFrame
 }
 
 export const heatMap = defineBlock({
@@ -198,32 +193,30 @@ export const heatMap = defineBlock({
         })
         const total = apartAt === -1 ? undefined : given[apartAt]
         return [
-          {
-            type: "frame",
-            name: `Row: ${key}`,
-            props: {
+          rowFrame(
+            `Row: ${key}`,
+            {
               cell: { row, col: 0 },
-              box: { x: 0, y: 0, w: "{layout.region.barNames.w}", h: 0, rotation: 0, flipH: false, flipV: false },
+              box: originBox("{layout.region.barNames.w}", 0),
               sizing: { w: "fixed", h: "fill" },
-              layout: { mode: "row", gap: 0, padding: { ...flat, r: "{space.150}" }, align: "center-left" },
+              padding: { ...flat, r: "{space.150}" },
+              align: "center-left",
             },
-            children: [
-              kit.part("label", { name: `Name: ${key}`, size: look.names, ...named(name, lit.has(name), faded(name)) }),
-            ],
-          },
+            [kit.part("label", { name: `Name: ${key}`, size: look.names, ...named(name, lit.has(name), faded(name)) })],
+          ),
           ...cells,
           ...(apartAt === -1
             ? []
             : [
-                {
-                  type: "frame",
-                  name: `Apart: ${key}`,
-                  props: {
+                rowFrame(
+                  `Apart: ${key}`,
+                  {
                     cell: { row, col: last },
                     sizing: { w: "fill", h: "fill" },
-                    layout: { mode: "row", gap: 0, padding: { ...flat, l: "{gap.group}" }, align: "center-center" },
+                    padding: { ...flat, l: "{gap.group}" },
+                    align: "center-center",
                   },
-                  children: [
+                  [
                     kit.part(
                       "value-label",
                       {
@@ -236,20 +229,22 @@ export const heatMap = defineBlock({
                       { sizing: { w: "hug", h: "hug" } },
                     ),
                   ],
-                } satisfies LayoutFrame,
+                ) satisfies LayoutFrame,
               ]),
         ]
       },
     })
-    const frame = chartFrame("Heat map", "{layout.region.body.w}", { title, subtitle }, grid, kit, note, {
-      type: "frame",
-      name: "Key",
-      props: {
-        sizing: { w: "fill", h: "hug" },
-        layout: { mode: "row", gap: 0, padding: flat, align: "top-left" },
-      },
-      children: [kit.part("color-scale", { ramp, labels: "steps", ranges: ranges.map(range) })],
-    })
+    const frame = chartFrame(
+      "Heat map",
+      "{layout.region.body.w}",
+      { title, subtitle },
+      grid,
+      kit,
+      note,
+      rowFrame("Key", { sizing: { w: "fill", h: "hug" }, padding: flat }, [
+        kit.part("color-scale", { ramp, labels: "steps", ranges: ranges.map(range) }),
+      ]),
+    )
     return {
       ...frame,
       props: { ...frame.props, sizing: { w: "fixed", h: "hug" } },

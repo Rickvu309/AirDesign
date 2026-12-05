@@ -1,6 +1,6 @@
 import { BlockPropertyError, counts } from "../block-props.js"
 import { fixedFacts } from "../fixed-facts.js"
-import type { Child, LayoutFrame } from "../block-tree.js"
+import { type Child, type LayoutFrame, columnFrame, noPadding, plotFrame } from "../block-tree.js"
 import { niceTicks, type Ticks } from "../nice-ticks.js"
 import type { Kit } from "../parts/define-part.js"
 import { axisTicks, chartFrame, type ExhibitText } from "./chart.js"
@@ -43,19 +43,15 @@ export function groupPlot(
   },
   kit: Kit,
 ): LayoutFrame {
-  return {
-    type: "frame",
-    name: "Plot",
-    props: {
+  return plotFrame(
+    "Plot",
+    {
       sizing: { w: "fill", h: "fill" },
-      layout: {
-        mode: "plot",
-        x: { kind: "band", count: groups.length, share },
-        y: { kind: "linear", min: ticks.low, max: ticks.high },
-        padding: { t: 0, r: "{space.400}", b: 0, l: 0 },
-      },
+      x: { kind: "band", count: groups.length, share },
+      y: { kind: "linear", min: ticks.low, max: ticks.high },
+      padding: { t: 0, r: "{space.400}", b: 0, l: 0 },
     },
-    children: [
+    [
       kit.part("value-axis", { ticks: axisTicks(labelledTicks(ticks)), emphasis: "muted" }),
       kit.part("value-axis", {
         ticks: ticks.at.slice(1).map((at) => ({ at, text: null, gridlineName: `Gridline: ${String(at)}` })),
@@ -69,31 +65,28 @@ export function groupPlot(
         baselineName: "Baseline",
       }),
       ...marks,
-      ...groups.map(({ name, key, sampleSize }, at): LayoutFrame => ({
-        type: "frame",
-        name: `Group label: ${key}`,
-        props: {
-          sizing: { w: "fill", h: "hug" },
-          layout: {
-            mode: "column",
-            gap: 0,
+      ...groups.map(({ name, key, sampleSize }, at): LayoutFrame =>
+        columnFrame(
+          `Group label: ${key}`,
+          {
+            sizing: { w: "fill", h: "hug" },
+            plot: { x: [at - half, at + half], y: ticks.low, align: "top-center" },
             padding: { t: "{space.250}", r: 0, b: 0, l: 0 },
             align: "top-center",
           },
-          plot: { x: [at - half, at + half], y: ticks.low, align: "top-center" },
-        },
-        children: [
-          kit.part("label", {
-            name: `Name: ${key}`,
-            text: sampleSize === undefined ? name : `${name}\n${sampleSize}`,
-            size,
-            align: "center",
-            ...(sampleSize === undefined ? { lines: 2 } : {}),
-          }),
-        ],
-      })),
+          [
+            kit.part("label", {
+              name: `Name: ${key}`,
+              text: sampleSize === undefined ? name : `${name}\n${sampleSize}`,
+              size,
+              align: "center",
+              ...(sampleSize === undefined ? { lines: 2 } : {}),
+            }),
+          ],
+        ),
+      ),
     ],
-  }
+  )
 }
 
 export function groupChart(name: string, exhibit: ExhibitText, plot: LayoutFrame, note: string, kit: Kit): LayoutFrame {
@@ -102,7 +95,7 @@ export function groupChart(name: string, exhibit: ExhibitText, plot: LayoutFrame
     ...frame,
     props: {
       ...frame.props,
-      layout: { mode: "column", gap: "{gap.related}", padding: { t: 0, r: 0, b: 0, l: 0 }, align: "top-left" },
+      layout: { mode: "column", gap: "{gap.related}", padding: noPadding, align: "top-left" },
     },
   }
 }
