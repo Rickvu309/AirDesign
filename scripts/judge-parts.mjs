@@ -312,6 +312,7 @@ const treatmentFor = ({ name, props }, samples, base, column) => {
   if (
     name === "delta" ||
     name === "milestone" ||
+    name === "set" ||
     name === "track" ||
     name === "tile" ||
     name === "callout" ||

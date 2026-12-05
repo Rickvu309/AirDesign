@@ -7,18 +7,24 @@ const rules = counts({ fewest: 2, most: 3, nameChars: 12, zoneChars: 14, sideCha
 
 type Spot = readonly [number, number]
 type Layout = {
-  readonly height: `{${string}}`
+  readonly diameter: number
+  readonly width: number
+  readonly height: number | `{${string}}`
   readonly domain: Spot
   readonly centres: readonly Spot[]
   readonly own: readonly Spot[]
   readonly shared: Readonly<Record<string, Spot>>
 }
 
-const pair = (kit: Kit): Layout => {
+const pair = (kit: Kit, compact: boolean): Layout => {
   const middle = kit.number("{layout.region.venn.pair.middle}")
+  const wide = kit.number("{layout.region.venn.pair.wide}")
+  const diameter = compact ? kit.number("{part.set.size}") : kit.number("{sizing.venn.w}") / wide
   return {
-    height: "{sizing.set}",
-    domain: [kit.number("{layout.region.venn.pair.wide}"), kit.number("{layout.region.venn.pair.high}")],
+    diameter,
+    width: diameter * wide,
+    height: diameter,
+    domain: [wide, kit.number("{layout.region.venn.pair.high}")],
     centres: [
       [kit.number("{layout.region.venn.pair.left}"), middle],
       [kit.number("{layout.region.venn.pair.right}"), middle],
@@ -35,9 +41,13 @@ const trio = (kit: Kit): Layout => {
   const centre = kit.number("{layout.region.venn.trio.centre}")
   const low = kit.number("{layout.region.venn.trio.low}")
   const pairHeight = kit.number("{layout.region.venn.trio.pair}")
+  const wide = kit.number("{layout.region.venn.trio.wide}")
+  const diameter = kit.number("{part.set.size}")
   return {
+    diameter,
+    width: wide * diameter,
     height: "{sizing.venn.h}",
-    domain: [kit.number("{layout.region.venn.trio.wide}"), kit.number("{layout.region.venn.trio.high}")],
+    domain: [wide, kit.number("{layout.region.venn.trio.high}")],
     centres: [
       [centre, kit.number("{layout.region.venn.trio.top}")],
       [kit.number("{layout.region.venn.trio.left}"), low],
@@ -68,12 +78,16 @@ const refuse = (field: string, note: string): never => {
 
 const at = ([x, y]: Spot, [, high]: Spot) => ({ plot: { x, y: high - y } })
 
-function zoneLabel(kit: Kit, name: string, text: string, bold: boolean, spot: Spot, domain: Spot): Child {
-  return kit.part(
-    "label",
-    { name, text: bold ? `**${text}**` : text, size: "caption", align: "center", fit: "hug" },
-    at(spot, domain),
-  )
+function zoneLabel(
+  kit: Kit,
+  name: string,
+  text: string,
+  weight: "regular" | "bold",
+  spot: Spot,
+  domain: Spot,
+  size: "caption" | "heading-compact" = "caption",
+): Child {
+  return kit.part("label", { name, text, weight, size, align: "center", fit: "hug" }, at(spot, domain))
 }
 
 export const venn = defineBlock({
@@ -82,7 +96,10 @@ export const venn = defineBlock({
   purpose: "Show what two or three groups share.",
   guidance: `Name two or three sets, each in a few words, and say in zones what sits where they overlap: in names the sets, joined by " + ", such as "Online + In store". A zone you leave out reads None. Keep set names to ${String(rules.nameChars)} characters and zone words short; with three sets a zone between two of them holds about ${String(rules.sideChars)} characters. Use a two-by-two for two yes-or-no criteria.`,
   layout: "graph",
-  minimum: { w: "{sizing.venn.minimum.w}" },
+  forms: ["default", "compact"],
+  minimum: ({ sets }, form) => ({
+    w: sets.length === rules.fewest && form === "default" ? "{sizing.venn.w}" : "{sizing.venn.minimum.w}",
+  }),
   props: {
     sets: items(
       ["name"],
@@ -94,7 +111,7 @@ export const venn = defineBlock({
     zones: items(["in", "says"], [{ in: "Buy online + Buy in store", says: "41% buy both" }], { min: 0, max: 4 }),
   },
   variants: [],
-  build: ({ sets, zones }, kit) => {
+  build: ({ sets, zones }, kit, form) => {
     const named = sets.map(({ name }: Set) => name.trim())
     named.forEach((name, place) => {
       if (name === "") refuse("sets", "name every set")
@@ -102,7 +119,7 @@ export const venn = defineBlock({
       if (name.length > rules.nameChars)
         refuse("sets", `"${name}" is longer than ${String(rules.nameChars)} characters; name the set in fewer words`)
     })
-    const layout = named.length === rules.most ? trio(kit) : pair(kit)
+    const layout = named.length === rules.most ? trio(kit) : pair(kit, form === "compact")
     const said = new Map<string, string>()
     for (const { in: inside, says } of zones as readonly Zone[]) {
       const members = inside.split("+").map((each) => each.trim())
@@ -134,7 +151,7 @@ export const venn = defineBlock({
             box: {
               x: 0,
               y: 0,
-              w: "{sizing.venn.w}",
+              w: layout.width,
               h: layout.height,
               rotation: 0,
               flipH: false,
@@ -150,24 +167,35 @@ export const venn = defineBlock({
           },
           children: [
             ...layout.centres.map((centre, place) =>
-              kit.part("set", { name: `Set: ${keys[place]!}` }, at(centre, domain)),
+              kit.part(
+                "set",
+                { name: `Set: ${keys[place]!}` },
+                {
+                  ...at(centre, domain),
+                  box: { x: 0, y: 0, w: layout.diameter, h: layout.diameter, rotation: 0, flipH: false, flipV: false },
+                },
+              ),
             ),
             ...layout.own.map((spot, place) =>
-              zoneLabel(kit, `Name: ${keys[place]!}`, named[place]!, true, spot, domain),
+              zoneLabel(kit, `Name: ${keys[place]!}`, named[place]!, "bold", spot, domain),
             ),
-            ...Object.entries(layout.shared).map(([key, spot]) =>
-              zoneLabel(
+            ...Object.entries(layout.shared).map(([key, spot]) => {
+              const text = said.get(key) ?? none
+              const mainOverlap = named.length === rules.fewest && text !== none
+              const fits = mainOverlap && kit.labelSize(`**${text}**`, "body").w <= layout.diameter / 2
+              return zoneLabel(
                 kit,
                 `Zone: ${key
                   .split("+")
                   .map((place) => keys[Number(place)]!)
                   .join(" + ")}`,
-                said.get(key) ?? none,
-                false,
+                text,
+                mainOverlap ? "bold" : "regular",
                 spot,
                 domain,
-              ),
-            ),
+                fits ? "heading-compact" : "caption",
+              )
+            }),
           ],
         },
       ],

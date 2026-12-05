@@ -1,274 +1,14 @@
 {
   "block": "venn",
-  "definition": "sha256:fc4c30d58697835846470c8a70394b363d6a9b072c583bdb2994861c4a803441",
+  "definition": "sha256:6914ed8b35d540bce0e26279156bf5dd7acf7d2be1da6d3ac5c620de0c27a482",
   "checklist": "sha256:5c64b20c1a2eace1beee9a3e40fb644ce91b1fcd79b60e42f106b4313e53998e",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-03",
-  "images": {
-    "clinical": "sha256:89500736d5c54aa61515986be372f0277816fb0ac6c114cae9917d82ebe923b3",
-    "consulting": "sha256:45d17f69073e3866fcc3be8bf17084c2b43ebb17b5b40cba2dc36a38a0f102d8",
-    "editorial": "sha256:5de0d3a9c138d5bfc8b8c6bbbe94b382a6cc6ae5cd9b20f7b012c298a58d80d2",
-    "midnight": "sha256:e967cead492fbc0bb82c1c798a74e422c70b599240666ad8f6a5429302fbcfb9",
-    "neutral": "sha256:a2bfa4530cab2f35aceb41e20777c6b143567da1882a9979afb0c3f597b752f8",
-    "technical": "sha256:ef6d16a5aa079750b13414db154dabe10c21d89ad76b7cda686e68f36abc7ae8"
-  },
-  "answers": {
-    "clinical": {
-      "venn-two-or-three-sets": {
-        "answer": "yes",
-        "evidence": "Two circles side by side on a white slide, one left and one right."
-      },
-      "venn-every-zone-real": {
-        "answer": "yes",
-        "evidence": "Three zones (online only, both, store only) all plausible for shoppers, and no empty or impossible combination is drawn."
-      },
-      "venn-sets-named": {
-        "answer": "yes",
-        "evidence": "Left circle holds bold 'Buy online' and right circle holds bold 'Buy in store'."
-      },
-      "venn-overlap-is-the-point": {
-        "answer": "yes",
-        "evidence": "The darker lens in the middle carries '41% buy both', so the overlap states the message."
-      },
-      "venn-equal-circles": {
-        "answer": "yes",
-        "evidence": "Both circles span the same roughly 400 px height and width, and the slide states no size-as-quantity."
-      },
-      "venn-fill-explained": {
-        "answer": "yes",
-        "evidence": "Overlap is a darker blue and is labelled '41% buy both'; the two single-set crescents share a pale blue and carry their own names, so colour is not the only cue."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each label sits inside the zone it names, so it is clear which circle or overlap it refers to."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black text on pale blue (#cde0f0-ish) and mid-blue (#a2c4e6-ish) fills is far above 4.5:1."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Two overlapping blue circles, 'Buy online' and 'Buy in store', overlap labelled '41% buy both'; no horizontal bars."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The overlap reads '41% buy both', reusing the circle labels' verb and nouns ('Buy online', 'Buy in store') with plain 'both' rather than a technical term like intersection."
-      }
-    },
-    "consulting": {
-      "venn-two-or-three-sets": {
-        "answer": "yes",
-        "evidence": "Two periwinkle circles overlapping horizontally on a white slide."
-      },
-      "venn-every-zone-real": {
-        "answer": "yes",
-        "evidence": "Online only, both and store only are all real groups; no impossible zone is drawn."
-      },
-      "venn-sets-named": {
-        "answer": "yes",
-        "evidence": "Bold 'Buy online' inside the left circle and bold 'Buy in store' inside the right circle."
-      },
-      "venn-overlap-is-the-point": {
-        "answer": "yes",
-        "evidence": "The deeper-blue lens is labelled '41% buy both', so the shared zone carries the figure."
-      },
-      "venn-equal-circles": {
-        "answer": "yes",
-        "evidence": "The two circles have identical diameters of about 400 px."
-      },
-      "venn-fill-explained": {
-        "answer": "yes",
-        "evidence": "Darker overlap carries '41% buy both' and each pale crescent carries its set name, so no zone relies on colour alone."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Labels are placed inside the zones they describe, so the target is obvious."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark navy text on pale periwinkle (#d3dcff-ish) and deeper periwinkle (#aebfff-ish) is well above 4.5:1."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Two periwinkle circles with a darker lens in the middle; labels sit inside circles, not beside bars."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Violet-tinted circles say 'Buy online' and 'Buy in store' and the lens says '41% buy both', so the shared region uses the same plain 'buy' wording as the two sets."
-      }
-    },
-    "editorial": {
-      "venn-two-or-three-sets": {
-        "answer": "yes",
-        "evidence": "Two terracotta-tinted circles overlap on a warm off-white slide."
-      },
-      "venn-every-zone-real": {
-        "answer": "yes",
-        "evidence": "The three zones are online only, both and store only; all can exist and none is drawn as impossible."
-      },
-      "venn-sets-named": {
-        "answer": "yes",
-        "evidence": "'Buy online' is bold in the left circle and 'Buy in store' is bold in the right circle."
-      },
-      "venn-overlap-is-the-point": {
-        "answer": "yes",
-        "evidence": "The darker tan lens reads '41% buy both', so the overlap is named and quantified."
-      },
-      "venn-equal-circles": {
-        "answer": "yes",
-        "evidence": "Both circles are the same size, about 400 px across."
-      },
-      "venn-fill-explained": {
-        "answer": "yes",
-        "evidence": "The darker overlap is labelled '41% buy both' and each lighter crescent is labelled by set, so meaning is not left to colour alone."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each label is inside the zone it names, so a reader sees which group it describes."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black text on light tan (#e8d5cb-ish) and darker tan (#dab8a8-ish) comfortably exceeds 4.5:1."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Terracotta circles carry Buy online and Buy in store, and the lens says 41% buy both; the same plain verb is used throughout."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Terracotta two-circle Venn on cream with the overlap text '41% buy both'; no bars."
-      }
-    },
-    "midnight": {
-      "venn-two-or-three-sets": {
-        "answer": "yes",
-        "evidence": "Two outlined circles overlap on a dark navy slide."
-      },
-      "venn-every-zone-real": {
-        "answer": "yes",
-        "evidence": "Online only, both and store only are all real; no impossible combination is shown."
-      },
-      "venn-sets-named": {
-        "answer": "yes",
-        "evidence": "White bold 'Buy online' sits in the left circle and 'Buy in store' in the right circle."
-      },
-      "venn-overlap-is-the-point": {
-        "answer": "yes",
-        "evidence": "The lighter lens in the middle reads '41% buy both', naming the shared zone."
-      },
-      "venn-equal-circles": {
-        "answer": "yes",
-        "evidence": "Both circles measure the same, about 400 px in diameter."
-      },
-      "venn-fill-explained": {
-        "answer": "yes",
-        "evidence": "Overlap has a lighter blue fill and the text '41% buy both'; the single-set crescents have their set names, so colour alone does not carry meaning."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Labels are placed within their own zones, so each clearly names its circle or overlap."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "White and near-white text on dark navy circle fills (#1f3050-ish and #2c4275-ish) is well above 4.5:1."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "On the dark slide the circles read Buy online and Buy in store and the overlap 41% buy both, one plain-language vocabulary with no different term elsewhere."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Dark slide with two translucent blue circles and light text inside; no horizontal bars."
-      }
-    },
-    "neutral": {
-      "venn-two-or-three-sets": {
-        "answer": "yes",
-        "evidence": "Two lavender-blue circles overlapping on a white slide."
-      },
-      "venn-every-zone-real": {
-        "answer": "yes",
-        "evidence": "The three visible zones (online only, both, store only) all stand for real shopper groups; nothing impossible is drawn."
-      },
-      "venn-sets-named": {
-        "answer": "yes",
-        "evidence": "Left circle is named 'Buy online' and right circle 'Buy in store' in bold inside each."
-      },
-      "venn-overlap-is-the-point": {
-        "answer": "yes",
-        "evidence": "The deeper lavender lens carries '41% buy both', so the overlap is the labelled message."
-      },
-      "venn-equal-circles": {
-        "answer": "yes",
-        "evidence": "Circles are visibly identical in size at about 400 px."
-      },
-      "venn-fill-explained": {
-        "answer": "yes",
-        "evidence": "Darker overlap is labelled '41% buy both' and each pale crescent has its set name, so the fill is explained in words."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each label sits inside the zone it names so there is no doubt what it refers to."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black text on pale lavender (#d6defa-ish) and deeper lavender (#b3c2ee-ish) is far above 4.5:1."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Two overlapping lavender circles with centred text; nothing is a bar with a category label."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Bold 'Buy online' and 'Buy in store' sit in the outer crescents while the centre's regular-weight '41% buy both' continues the same everyday phrasing."
-      }
-    },
-    "technical": {
-      "venn-two-or-three-sets": {
-        "answer": "yes",
-        "evidence": "Two grey-blue circles overlap on a very pale blue slide."
-      },
-      "venn-every-zone-real": {
-        "answer": "yes",
-        "evidence": "Online only, both and store only are all plausible; no impossible zone is drawn."
-      },
-      "venn-sets-named": {
-        "answer": "yes",
-        "evidence": "Bold 'Buy online' is inside the left circle and bold 'Buy in store' inside the right circle."
-      },
-      "venn-overlap-is-the-point": {
-        "answer": "yes",
-        "evidence": "The darker overlap carries '41% buy both', so the shared zone is named."
-      },
-      "venn-equal-circles": {
-        "answer": "yes",
-        "evidence": "The two circles are the same size, about 400 px across."
-      },
-      "venn-fill-explained": {
-        "answer": "yes",
-        "evidence": "Overlap is a darker grey-blue with '41% buy both', and the two lighter crescents each carry their set name, so colour is not the sole signal."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Every label is inside its own zone, so which thing it names is clear."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark navy text on grey-blue (#cdd8ea-ish) and darker overlap (#aabbdd-ish) is well above 4.5:1."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Blue-grey circles name the sets Buy online and Buy in store and the intersection 41% buy both; the plain buy terms are consistent and no other text on the slide renames them."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Navy-outlined pair of circles with an overlap region labelled '41% buy both'; no bars."
-      }
-    }
-  },
+  "date": "2026-12-05",
+  "images": {},
+  "answers": {},
   "history": [
     {
       "definition": "sha256:fc4c30d58697835846470c8a70394b363d6a9b072c583bdb2994861c4a803441",
@@ -524,50 +264,679 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:fc4c30d58697835846470c8a70394b363d6a9b072c583bdb2994861c4a803441",
+      "checklist": "sha256:5c64b20c1a2eace1beee9a3e40fb644ce91b1fcd79b60e42f106b4313e53998e",
+      "images": {
+        "clinical": "sha256:89500736d5c54aa61515986be372f0277816fb0ac6c114cae9917d82ebe923b3",
+        "consulting": "sha256:45d17f69073e3866fcc3be8bf17084c2b43ebb17b5b40cba2dc36a38a0f102d8",
+        "editorial": "sha256:5de0d3a9c138d5bfc8b8c6bbbe94b382a6cc6ae5cd9b20f7b012c298a58d80d2",
+        "midnight": "sha256:e967cead492fbc0bb82c1c798a74e422c70b599240666ad8f6a5429302fbcfb9",
+        "neutral": "sha256:a2bfa4530cab2f35aceb41e20777c6b143567da1882a9979afb0c3f597b752f8",
+        "technical": "sha256:ef6d16a5aa079750b13414db154dabe10c21d89ad76b7cda686e68f36abc7ae8"
+      },
+      "imageDiffs": {
+        "clinical": {
+          "judgedHash": "sha256:89500736d5c54aa61515986be372f0277816fb0ac6c114cae9917d82ebe923b3",
+          "freshHash": "sha256:89500736d5c54aa61515986be372f0277816fb0ac6c114cae9917d82ebe923b3",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "consulting": {
+          "judgedHash": "sha256:45d17f69073e3866fcc3be8bf17084c2b43ebb17b5b40cba2dc36a38a0f102d8",
+          "freshHash": "sha256:45d17f69073e3866fcc3be8bf17084c2b43ebb17b5b40cba2dc36a38a0f102d8",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "editorial": {
+          "judgedHash": "sha256:5de0d3a9c138d5bfc8b8c6bbbe94b382a6cc6ae5cd9b20f7b012c298a58d80d2",
+          "freshHash": "sha256:5de0d3a9c138d5bfc8b8c6bbbe94b382a6cc6ae5cd9b20f7b012c298a58d80d2",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "midnight": {
+          "judgedHash": "sha256:e967cead492fbc0bb82c1c798a74e422c70b599240666ad8f6a5429302fbcfb9",
+          "freshHash": "sha256:e967cead492fbc0bb82c1c798a74e422c70b599240666ad8f6a5429302fbcfb9",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "neutral": {
+          "judgedHash": "sha256:a2bfa4530cab2f35aceb41e20777c6b143567da1882a9979afb0c3f597b752f8",
+          "freshHash": "sha256:a2bfa4530cab2f35aceb41e20777c6b143567da1882a9979afb0c3f597b752f8",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "technical": {
+          "judgedHash": "sha256:ef6d16a5aa079750b13414db154dabe10c21d89ad76b7cda686e68f36abc7ae8",
+          "freshHash": "sha256:ef6d16a5aa079750b13414db154dabe10c21d89ad76b7cda686e68f36abc7ae8",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        }
+      },
+      "date": "2026-12-05",
+      "answers": {
+        "clinical": {
+          "venn-two-or-three-sets": {
+            "answer": "yes",
+            "evidence": "Two circles side by side on a white slide, one left and one right."
+          },
+          "venn-every-zone-real": {
+            "answer": "yes",
+            "evidence": "Three zones (online only, both, store only) all plausible for shoppers, and no empty or impossible combination is drawn."
+          },
+          "venn-sets-named": {
+            "answer": "yes",
+            "evidence": "Left circle holds bold 'Buy online' and right circle holds bold 'Buy in store'."
+          },
+          "venn-overlap-is-the-point": {
+            "answer": "yes",
+            "evidence": "The darker lens in the middle carries '41% buy both', so the overlap states the message."
+          },
+          "venn-equal-circles": {
+            "answer": "yes",
+            "evidence": "Both circles span the same roughly 400 px height and width, and the slide states no size-as-quantity."
+          },
+          "venn-fill-explained": {
+            "answer": "yes",
+            "evidence": "Overlap is a darker blue and is labelled '41% buy both'; the two single-set crescents share a pale blue and carry their own names, so colour is not the only cue."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each label sits inside the zone it names, so it is clear which circle or overlap it refers to."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black text on pale blue (#cde0f0-ish) and mid-blue (#a2c4e6-ish) fills is far above 4.5:1."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Two overlapping blue circles, 'Buy online' and 'Buy in store', overlap labelled '41% buy both'; no horizontal bars."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The overlap reads '41% buy both', reusing the circle labels' verb and nouns ('Buy online', 'Buy in store') with plain 'both' rather than a technical term like intersection."
+          }
+        },
+        "consulting": {
+          "venn-two-or-three-sets": {
+            "answer": "yes",
+            "evidence": "Two periwinkle circles overlapping horizontally on a white slide."
+          },
+          "venn-every-zone-real": {
+            "answer": "yes",
+            "evidence": "Online only, both and store only are all real groups; no impossible zone is drawn."
+          },
+          "venn-sets-named": {
+            "answer": "yes",
+            "evidence": "Bold 'Buy online' inside the left circle and bold 'Buy in store' inside the right circle."
+          },
+          "venn-overlap-is-the-point": {
+            "answer": "yes",
+            "evidence": "The deeper-blue lens is labelled '41% buy both', so the shared zone carries the figure."
+          },
+          "venn-equal-circles": {
+            "answer": "yes",
+            "evidence": "The two circles have identical diameters of about 400 px."
+          },
+          "venn-fill-explained": {
+            "answer": "yes",
+            "evidence": "Darker overlap carries '41% buy both' and each pale crescent carries its set name, so no zone relies on colour alone."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Labels are placed inside the zones they describe, so the target is obvious."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy text on pale periwinkle (#d3dcff-ish) and deeper periwinkle (#aebfff-ish) is well above 4.5:1."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Two periwinkle circles with a darker lens in the middle; labels sit inside circles, not beside bars."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Violet-tinted circles say 'Buy online' and 'Buy in store' and the lens says '41% buy both', so the shared region uses the same plain 'buy' wording as the two sets."
+          }
+        },
+        "editorial": {
+          "venn-two-or-three-sets": {
+            "answer": "yes",
+            "evidence": "Two terracotta-tinted circles overlap on a warm off-white slide."
+          },
+          "venn-every-zone-real": {
+            "answer": "yes",
+            "evidence": "The three zones are online only, both and store only; all can exist and none is drawn as impossible."
+          },
+          "venn-sets-named": {
+            "answer": "yes",
+            "evidence": "'Buy online' is bold in the left circle and 'Buy in store' is bold in the right circle."
+          },
+          "venn-overlap-is-the-point": {
+            "answer": "yes",
+            "evidence": "The darker tan lens reads '41% buy both', so the overlap is named and quantified."
+          },
+          "venn-equal-circles": {
+            "answer": "yes",
+            "evidence": "Both circles are the same size, about 400 px across."
+          },
+          "venn-fill-explained": {
+            "answer": "yes",
+            "evidence": "The darker overlap is labelled '41% buy both' and each lighter crescent is labelled by set, so meaning is not left to colour alone."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each label is inside the zone it names, so a reader sees which group it describes."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black text on light tan (#e8d5cb-ish) and darker tan (#dab8a8-ish) comfortably exceeds 4.5:1."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Terracotta circles carry Buy online and Buy in store, and the lens says 41% buy both; the same plain verb is used throughout."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Terracotta two-circle Venn on cream with the overlap text '41% buy both'; no bars."
+          }
+        },
+        "midnight": {
+          "venn-two-or-three-sets": {
+            "answer": "yes",
+            "evidence": "Two outlined circles overlap on a dark navy slide."
+          },
+          "venn-every-zone-real": {
+            "answer": "yes",
+            "evidence": "Online only, both and store only are all real; no impossible combination is shown."
+          },
+          "venn-sets-named": {
+            "answer": "yes",
+            "evidence": "White bold 'Buy online' sits in the left circle and 'Buy in store' in the right circle."
+          },
+          "venn-overlap-is-the-point": {
+            "answer": "yes",
+            "evidence": "The lighter lens in the middle reads '41% buy both', naming the shared zone."
+          },
+          "venn-equal-circles": {
+            "answer": "yes",
+            "evidence": "Both circles measure the same, about 400 px in diameter."
+          },
+          "venn-fill-explained": {
+            "answer": "yes",
+            "evidence": "Overlap has a lighter blue fill and the text '41% buy both'; the single-set crescents have their set names, so colour alone does not carry meaning."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Labels are placed within their own zones, so each clearly names its circle or overlap."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "White and near-white text on dark navy circle fills (#1f3050-ish and #2c4275-ish) is well above 4.5:1."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "On the dark slide the circles read Buy online and Buy in store and the overlap 41% buy both, one plain-language vocabulary with no different term elsewhere."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Dark slide with two translucent blue circles and light text inside; no horizontal bars."
+          }
+        },
+        "neutral": {
+          "venn-two-or-three-sets": {
+            "answer": "yes",
+            "evidence": "Two lavender-blue circles overlapping on a white slide."
+          },
+          "venn-every-zone-real": {
+            "answer": "yes",
+            "evidence": "The three visible zones (online only, both, store only) all stand for real shopper groups; nothing impossible is drawn."
+          },
+          "venn-sets-named": {
+            "answer": "yes",
+            "evidence": "Left circle is named 'Buy online' and right circle 'Buy in store' in bold inside each."
+          },
+          "venn-overlap-is-the-point": {
+            "answer": "yes",
+            "evidence": "The deeper lavender lens carries '41% buy both', so the overlap is the labelled message."
+          },
+          "venn-equal-circles": {
+            "answer": "yes",
+            "evidence": "Circles are visibly identical in size at about 400 px."
+          },
+          "venn-fill-explained": {
+            "answer": "yes",
+            "evidence": "Darker overlap is labelled '41% buy both' and each pale crescent has its set name, so the fill is explained in words."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each label sits inside the zone it names so there is no doubt what it refers to."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black text on pale lavender (#d6defa-ish) and deeper lavender (#b3c2ee-ish) is far above 4.5:1."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Two overlapping lavender circles with centred text; nothing is a bar with a category label."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Bold 'Buy online' and 'Buy in store' sit in the outer crescents while the centre's regular-weight '41% buy both' continues the same everyday phrasing."
+          }
+        },
+        "technical": {
+          "venn-two-or-three-sets": {
+            "answer": "yes",
+            "evidence": "Two grey-blue circles overlap on a very pale blue slide."
+          },
+          "venn-every-zone-real": {
+            "answer": "yes",
+            "evidence": "Online only, both and store only are all plausible; no impossible zone is drawn."
+          },
+          "venn-sets-named": {
+            "answer": "yes",
+            "evidence": "Bold 'Buy online' is inside the left circle and bold 'Buy in store' inside the right circle."
+          },
+          "venn-overlap-is-the-point": {
+            "answer": "yes",
+            "evidence": "The darker overlap carries '41% buy both', so the shared zone is named."
+          },
+          "venn-equal-circles": {
+            "answer": "yes",
+            "evidence": "The two circles are the same size, about 400 px across."
+          },
+          "venn-fill-explained": {
+            "answer": "yes",
+            "evidence": "Overlap is a darker grey-blue with '41% buy both', and the two lighter crescents each carry their set name, so colour is not the sole signal."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Every label is inside its own zone, so which thing it names is clear."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy text on grey-blue (#cdd8ea-ish) and darker overlap (#aabbdd-ish) is well above 4.5:1."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Blue-grey circles name the sets Buy online and Buy in store and the intersection 41% buy both; the plain buy terms are consistent and no other text on the slide renames them."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Navy-outlined pair of circles with an overlap region labelled '41% buy both'; no bars."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "venn-two-or-three-sets",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "venn-every-zone-real",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "venn-sets-named",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "venn-overlap-is-the-point",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "venn-equal-circles",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "venn-fill-explained",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-identifies-target",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-plain-terms",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "venn-two-or-three-sets",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "venn-every-zone-real",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "venn-sets-named",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "venn-overlap-is-the-point",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "venn-equal-circles",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "venn-fill-explained",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-identifies-target",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-plain-terms",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "venn-two-or-three-sets",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "venn-every-zone-real",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "venn-sets-named",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "venn-overlap-is-the-point",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "venn-equal-circles",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "venn-fill-explained",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-identifies-target",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-plain-terms",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "venn-two-or-three-sets",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "venn-every-zone-real",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "venn-sets-named",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "venn-overlap-is-the-point",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "venn-equal-circles",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "venn-fill-explained",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-identifies-target",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-plain-terms",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "venn-two-or-three-sets",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "venn-every-zone-real",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "venn-sets-named",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "venn-overlap-is-the-point",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "venn-equal-circles",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "venn-fill-explained",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-identifies-target",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-plain-terms",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "venn-two-or-three-sets",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "venn-every-zone-real",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "venn-sets-named",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "venn-overlap-is-the-point",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "venn-equal-circles",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "venn-fill-explained",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-identifies-target",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-plain-terms",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        }
+      ]
     }
-  ],
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:89500736d5c54aa61515986be372f0277816fb0ac6c114cae9917d82ebe923b3",
-      "freshHash": "sha256:89500736d5c54aa61515986be372f0277816fb0ac6c114cae9917d82ebe923b3",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:45d17f69073e3866fcc3be8bf17084c2b43ebb17b5b40cba2dc36a38a0f102d8",
-      "freshHash": "sha256:45d17f69073e3866fcc3be8bf17084c2b43ebb17b5b40cba2dc36a38a0f102d8",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:5de0d3a9c138d5bfc8b8c6bbbe94b382a6cc6ae5cd9b20f7b012c298a58d80d2",
-      "freshHash": "sha256:5de0d3a9c138d5bfc8b8c6bbbe94b382a6cc6ae5cd9b20f7b012c298a58d80d2",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:e967cead492fbc0bb82c1c798a74e422c70b599240666ad8f6a5429302fbcfb9",
-      "freshHash": "sha256:e967cead492fbc0bb82c1c798a74e422c70b599240666ad8f6a5429302fbcfb9",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "neutral": {
-      "judgedHash": "sha256:a2bfa4530cab2f35aceb41e20777c6b143567da1882a9979afb0c3f597b752f8",
-      "freshHash": "sha256:a2bfa4530cab2f35aceb41e20777c6b143567da1882a9979afb0c3f597b752f8",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:ef6d16a5aa079750b13414db154dabe10c21d89ad76b7cda686e68f36abc7ae8",
-      "freshHash": "sha256:ef6d16a5aa079750b13414db154dabe10c21d89ad76b7cda686e68f36abc7ae8",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    }
-  }
+  ]
 }

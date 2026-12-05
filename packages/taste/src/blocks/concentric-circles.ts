@@ -1,5 +1,5 @@
 import { BlockPropertyError, type Item, items, keysOf, text, counts } from "../block-props.js"
-import type { Child } from "../block-tree.js"
+import { type Child, drawBlock } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
 
@@ -27,30 +27,34 @@ function ring(
   const lit = name.trim() === focus
   const words = [`**${name.trim()}**`, ...(valued ? [value.trim() === "" ? notEstimated : value.trim()] : [])]
   const core = at === rings.length - 1
-  return kit.part(
-    "set",
-    { name: `Ring: ${keys[at]!}`, emphasis: lit ? "emphasised" : "default" },
-    {
+  return drawBlock({
+    type: "frame",
+    name: `Ring: ${keys[at]!}`,
+    props: {
       box: { x: 0, y: 0, w: sizes[at]!, h: sizes[at]!, rotation: 0, flipH: false, flipV: false },
       sizing: { w: "fixed", h: "fixed" },
+      radius: "{radius.full}",
+      fills: [{ kind: "solid", color: { var: "accent1" }, opacity: lit ? "{opacity.300}" : "{opacity.200}" }],
+      strokes: [{ kind: "solid", color: { var: "accent1" } }],
+      stroke: { weight: lit ? "{stroke.heavy}" : "{stroke.thin}", align: "inside", dash: "solid" },
       layout: {
         mode: "column",
         gap: "{space.200}",
         padding: { t: 0, r: 0, b: 0, l: 0 },
         align: core ? "center-center" : "bottom-center",
       },
-      children: [
-        kit.part("label", {
-          name: `Name: ${keys[at]!}`,
-          text: [...words, ...(lit ? ["Our focus"] : [])].join("\n"),
-          size: "caption",
-          align: "center",
-          fit: "hug",
-        }),
-        ...(core ? [] : [ring(kit, rings, keys, at + 1, focus, valued)]),
-      ],
     },
-  )
+    children: [
+      kit.part("label", {
+        name: `Name: ${keys[at]!}`,
+        text: [...words, ...(lit ? ["Our focus"] : [])].join("\n"),
+        size: "caption",
+        align: "center",
+        fit: "hug",
+      }),
+      ...(core ? [] : [ring(kit, rings, keys, at + 1, focus, valued)]),
+    ],
+  })
 }
 
 export const concentricCircles = defineBlock({

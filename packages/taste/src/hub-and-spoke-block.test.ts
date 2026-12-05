@@ -57,7 +57,20 @@ describe("hub-and-spoke", () => {
   })
 
   it("draws its default without a problem", () => {
-    expect(drawn({}).problems()).toEqual([])
+    const drawing = drawn({})
+    const hub = drawing.box("Hub")
+    const port = (name: string) => drawing.box(`Hub port: ${name}`)
+    for (const [left, right] of [
+      ["Marketing", "Finance"],
+      ["Sales", "Stores"],
+      ["Service", "Logistics"],
+    ] as const) {
+      expect(port(left).y).toBeCloseTo(port(right).y)
+      expect(port(left).x + port(right).x).toBeCloseTo(2 * hub.x + hub.w)
+    }
+    expect(port("Marketing").y).toBeLessThan(port("Sales").y)
+    expect(port("Service").y).toBeGreaterThan(port("Sales").y)
+    expect(drawing.problems()).toEqual([])
   })
 
   const refused = (props: object) => () => block("hub-and-spoke", props, { theme, size })
