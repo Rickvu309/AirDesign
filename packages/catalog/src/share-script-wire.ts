@@ -1,9 +1,8 @@
 import * as z from "zod/v4"
 
-import { deckRoles, linkAccesses, templateLimits, templateVisibilities } from "./share-wire.js"
-import { storableText } from "./storable-text.js"
+import { deckRoles, linkAccesses, templateLimits, templateVisibilities, text } from "./share-wire.js"
 import { templateIdInput } from "./template-script-wire.js"
-import { deckInput, emailInput, fieldRefusal, readInput, recordOf } from "./wire.js"
+import { deckInput, emailInput, fieldRefusalOf, readInput } from "./wire.js"
 
 export const shareVerbs = [
   "people",
@@ -32,24 +31,7 @@ const forms = {
   on: "true answers the deck's present link; false turns it off.",
 } as const
 
-type Field = keyof typeof forms
-
-function fieldOf(issues: readonly z.core.$ZodIssue[], raw: unknown) {
-  const extra = issues.find((issue) => issue.code === "unrecognized_keys")
-  if (extra !== undefined && extra.code === "unrecognized_keys")
-    return { ...fieldRefusal, field: String(extra.keys[0]), fault: "unknown" as const }
-  const field = issues.find((issue) => issue.path.length > 0)?.path[0]
-  if (typeof field !== "string" || !Object.hasOwn(forms, field)) return fieldRefusal
-  const fault = Object.hasOwn(recordOf(raw) ?? {}, field) ? ("form" as const) : ("missing" as const)
-  return { ...fieldRefusal, field, fault, form: forms[field as Field] }
-}
-
-const text = (most: number) =>
-  z
-    .string()
-    .refine(storableText)
-    .transform((raw) => raw.trim())
-    .refine((trimmed) => [...trimmed].length <= most)
+const fieldOf = fieldRefusalOf(forms)
 
 const deck = deckInput.exactOptional()
 const template = templateIdInput.exactOptional()

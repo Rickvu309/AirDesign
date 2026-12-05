@@ -1,7 +1,7 @@
 import * as z from "zod/v4"
 
 import { templateScopes } from "./share-wire.js"
-import { deckPattern, fieldRefusal, readInput, recordOf } from "./wire.js"
+import { deckPattern, fieldRefusalOf, readInput } from "./wire.js"
 
 export const agentTemplateScopes = [...templateScopes, "all"] as const
 export const agentTemplateLimits = { query: 80, page: 20, shown: 10, outline: 40 } as const
@@ -15,17 +15,7 @@ const forms = {
   id: "A template id that templates() answered or a /t/<id> link named.",
 } as const
 
-type Field = keyof typeof forms
-
-function fieldOf(issues: readonly z.core.$ZodIssue[], raw: unknown) {
-  const extra = issues.find((issue) => issue.code === "unrecognized_keys")
-  if (extra !== undefined && extra.code === "unrecognized_keys")
-    return { ...fieldRefusal, field: String(extra.keys[0]), fault: "unknown" as const }
-  const field = issues.find((issue) => issue.path.length > 0)?.path[0]
-  if (typeof field !== "string" || !Object.hasOwn(forms, field)) return fieldRefusal
-  const fault = Object.hasOwn(recordOf(raw) ?? {}, field) ? ("form" as const) : ("missing" as const)
-  return { ...fieldRefusal, field, fault, form: forms[field as Field] }
-}
+const fieldOf = fieldRefusalOf(forms)
 
 export const templateIdInput = z.string().regex(deckPattern)
 
