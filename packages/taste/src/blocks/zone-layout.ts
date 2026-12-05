@@ -356,12 +356,19 @@ export function zoneLayout(
   const bands = bandsOf(parts, zones, layers, rankOf, refuse)
   const columnZones = zones.filter(({ name }) => !bands.some((band) => band.name === name.trim()))
   const stacked =
-    bands.length > 0 || links.some(({ from, to }) => rankOf.has(from) && rankOf.get(from) === rankOf.get(to))
+    form === "slide" &&
+    (bands.length > 0 || links.some(({ from, to }) => rankOf.has(from) && rankOf.get(from) === rankOf.get(to)))
   const ordered = stacked ? columnOrder(parts, layers, bands) : []
   const next = new Map(
     ordered.flatMap((column) => column.slice(1).map((name, index) => [column[index]!, name] as const)),
   )
-  checkLinks(links, rankOf, { zoned: true, neighboursOnly, next, sameLayer: form === "poster", refuse })
+  checkLinks(links, rankOf, {
+    zoned: form === "slide" || zones.length > 0,
+    neighboursOnly,
+    next,
+    sameLayer: form === "poster",
+    refuse,
+  })
   checkPath(path, links, refuse)
   const zoned = zonesOf(
     columnZones,
