@@ -60,10 +60,11 @@ import { segmentSpecimens } from "./judge-segment-specimens.mjs"
 import { timeAxisSpecimens } from "./judge-time-axis-specimens.mjs"
 import { sourceLineSpecimens } from "./judge-source-line-specimens.mjs"
 import { rowSpecimens } from "./judge-row-specimens.mjs"
+import { legendSpecimens } from "./judge-legend-specimens.mjs"
+import { barSpecimens } from "./judge-bar-specimens.mjs"
 
 import {
   arrowSpecimens,
-  barSpecimens,
   captionSpecimens,
   valueLabelSpecimens,
   listItemSpecimens,
@@ -85,6 +86,7 @@ export const specimenRegistry = {
   bar: barSpecimens,
   bubble: bubbleSpecimens,
   line: lineSpecimens,
+  legend: legendSpecimens,
   "leader-line": leaderLineSpecimens,
   milestone: milestoneSpecimens,
   branch: branchSpecimens,

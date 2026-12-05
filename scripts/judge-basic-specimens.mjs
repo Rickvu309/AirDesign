@@ -13,13 +13,6 @@ export function arrowSpecimens(kit) {
   })
 }
 
-export function barSpecimens(kit) {
-  return ["default", "emphasised", "muted"].map((emphasis) => {
-    const props = { emphasis }
-    return { props, node: kit.part("bar", props) }
-  })
-}
-
 export function captionSpecimens(kit) {
   const samples = [
     { text: "Volume by region", emphasis: "default", ink: "inherit" },

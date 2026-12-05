@@ -81,22 +81,22 @@ for (const [index, heading] of page.children.slice(1, 4).entries()) {
 }
 
 const bar = { name: "bar", variants: ["default", "emphasised", "muted"], group: "mark" }
-const bars = bar.variants.map((emphasis) => ({
-  props: { emphasis },
-  node: { type: "shape", name: "Bar", props: { fills: [{ kind: "solid", color: { var: "accent1" } }] } },
-}))
+const painted = (name) => ({
+  type: "shape",
+  name,
+  props: { fills: [{ kind: "solid", color: { var: "accent1" } }] },
+})
+const bars = bar.variants.flatMap((emphasis) =>
+  [0, 1, 2].map((column) => ({ props: { emphasis }, column, node: painted(`${emphasis}-${column}`) })),
+)
 const barPage = partPage({ ...pageCatalog, parts: [bar], specimens: new Map([[bar.name, bars]]) }, bar.name)
-const barSizes = (row) =>
+const barCells = (row) =>
   barPage.children
     .filter(({ name }) => name.startsWith(`Cell ${row}.`))
-    .map(({ children: [specimen] }) => specimen.children[0].props.box)
-const sizes = barSizes(1)
-assert.equal(sizes.length, 3)
-for (const [index, size] of sizes.slice(1).entries()) {
-  assert.ok(size.w > sizes[index].w && size.h > sizes[index].h)
-}
-assert.deepEqual(barSizes(2), sizes)
-assert.deepEqual(barSizes(3), sizes)
+    .map(({ children: [specimen] }) => specimen.children[0].name)
+assert.deepEqual(barCells(1), ["Cell 1.1 default-0", "Cell 1.2 default-1", "Cell 1.3 default-2"])
+assert.deepEqual(barCells(2), ["Cell 2.1 emphasised-0", "Cell 2.2 emphasised-1", "Cell 2.3 emphasised-2"])
+assert.deepEqual(barCells(3), ["Cell 3.1 muted-0", "Cell 3.2 muted-1", "Cell 3.3 muted-2"])
 
 const sizedPart = { ...part, props: { size: { options: ["small", "regular", "large"], default: "regular" } } }
 const sizedSamples = [
