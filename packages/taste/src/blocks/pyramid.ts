@@ -108,6 +108,13 @@ function note(kit: Kit, caption: string, key: string, at: number): readonly Chil
       },
       children: [kit.part("caption", { name: `Caption: ${key}`, text: caption })],
     },
+    kit.part("leader-line", {
+      name: `Tier guide: ${key}`,
+      from: `Tier: ${key}`,
+      fromSite: "r",
+      to: `Note: ${key}`,
+      toSite: "l",
+    }),
   ]
 }
 

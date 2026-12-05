@@ -1,56 +1,397 @@
 {
   "block": "funnel",
-  "definition": "sha256:6cd6eade122b906502c3fd55d91ef42591c6c84ee3193a447704225dd17a9361",
+  "definition": "sha256:2f63404c2199abaa36e2ba7cc676ccb2f04a18425dc9c88833f344bd1fdf05ca",
   "checklist": "sha256:45630a13f6d6bded2abf8a890b63247650b6b36330b4ab55abe2c49290e3f3a1",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
-  "date": "2026-12-03",
+  "date": "2026-12-05",
   "images": {
-    "clinical": "sha256:cc0a71a0813edd9b868ab900d49d2164466a0c9b9d0bbd3ee000d037daf90d2b",
-    "consulting": "sha256:07afaf5d25121aeb9f4f0353b989f38731fa5532ad3079ed208c39edb1f97f86",
-    "editorial": "sha256:2cf888c9c86b6c87698565cab985271bea63b39b7e442b63de384d4fa83ff7a2",
-    "midnight": "sha256:a068ecbcf0009fbad6053d800389683f03848b049503c3d5d51caf2c2d9e6fe4",
-    "neutral": "sha256:3d93f562e569d985c31a2eb936753ddfad42807d22cd4a579240c15fe420354d",
-    "technical": "sha256:2cf1264af1e81d230cc5572a8f71278cb60f38ecd7ba6aece89480421762f03a"
+    "clinical": "sha256:da7536036bfda1a549cc5f03593b9b9d28ce9427cd4e0c7cb47c85ae996268b6",
+    "consulting": "sha256:e3dfa62817cb0a20276c30f90354b3387a4337de0a4000b2b7fbaddf53b5c472",
+    "editorial": "sha256:9bc1b51c9a42073aa69f1999b64a79b80e5dde8007368b6f79f3514f4dec63df",
+    "midnight": "sha256:7f5b4850da6869a54257f3b70fa0c6a7c999a53a0e658926497817118ecbeb1c",
+    "neutral": "sha256:8e06e1328138c20a336602c05261cbdd3ea396f6da8fe5d6d537414e06ec2857",
+    "technical": "sha256:30d79d0a5b672cf37d4b53f53daeb3047e77cca6b21ae317fb8cb92642c8ee0f"
   },
   "answers": {
     "clinical": {
+      "funnel-subset-order": {
+        "answer": "yes",
+        "evidence": "The widest tier starts at Leads, then narrows through Qualified leads and Proposals sent to Deals won. Subtracting the first 8,680 losses leaves the 3,720 qualified leads shown."
+      },
+      "funnel-count-each-stage": {
+        "answer": "yes",
+        "evidence": "The blue tiers each have a centered white count, reading 12,400, 3,720, 890 and 214 on the way down."
+      },
+      "funnel-loss-stated": {
+        "answer": "yes",
+        "evidence": "The notes by the three seams pair −8,680 with target-segment mismatch, −2,830 with no budget this year, and −676 with no agreement on price or timing."
+      },
+      "funnel-colour-key": {
+        "answer": "yes",
+        "evidence": "A single solid blue fill connects the intake tier to the neck. The white seams and the written stage names distinguish the stages."
+      },
+      "funnel-width-is-shape": {
+        "answer": "yes",
+        "evidence": "The top edges step inward by even amounts through the four rows. The Qualified leads tier still opens almost as wide as Leads even though the count is only 3,720 of 12,400."
+      },
+      "funnel-three-stages": {
+        "answer": "yes",
+        "evidence": "Qualified leads and Proposals sent occupy two distinct tiers between Leads and Deals won, for four stages."
+      },
+      "funnel-equal-depth": {
+        "answer": "yes",
+        "evidence": "The four blue bands each occupy about the same vertical span, with slim white cuts at the three transitions."
+      },
+      "funnel-neck-keeps-its-label": {
+        "answer": "yes",
+        "evidence": "Deals won stays full-size on its left leader and the bold 214 in the neck matches the digit height of 890."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The leader from Qualified leads ends just left of the blue second tier at the same height as 3,720."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The chart calls the work Leads, Qualified leads, Proposals sent and Deals won. The adjacent loss copy explains the same progression in ordinary terms such as fit and budget."
+      },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "There are no category labels beside horizontal bars. The left-hand Leads label names the broad funnel mouth with 12,400 centered between its sloping sides."
+        "evidence": "There are no labels beside horizontal bars. Here the names sit to the left of a stack of sloped blue tiers with center-height leader lines."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The near-black stage names and the slate reason text such as No budget this year both read clearly against white."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The white 12,400 is crisp on the solid blue upper tier, and the slate −8,680 remains distinct on the white next to it."
       }
     },
     "consulting": {
+      "funnel-subset-order": {
+        "answer": "yes",
+        "evidence": "The top begins with all leads. Qualification reduces that set, and the bottom two bands show the proposals and the deals won from them, with 890 going to 214 after a loss of 676."
+      },
+      "funnel-count-each-stage": {
+        "answer": "yes",
+        "evidence": "The two middle stages show 3,720 and 890 individually. The wider entry and narrowed closing stage have their own 12,400 and 214."
+      },
+      "funnel-loss-stated": {
+        "answer": "yes",
+        "evidence": "A right column follows the tier boundaries and gives all three deductions (8,680, 2,830, 676) with a short reason underneath each, ending with the price-or-timing note."
+      },
+      "funnel-colour-key": {
+        "answer": "yes",
+        "evidence": "Leads, Qualified leads, Proposals sent and Deals won share the same electric-blue swatch. Each band is identified by its own external name and internal count."
+      },
+      "funnel-width-is-shape": {
+        "answer": "yes",
+        "evidence": "Successive leading corners are evenly inset. The 890 tier retains much more than a quarter of the preceding band's width, while its written count is under a quarter of 3,720."
+      },
+      "funnel-three-stages": {
+        "answer": "yes",
+        "evidence": "Three white separators divide the blue silhouette into four named stages."
+      },
+      "funnel-equal-depth": {
+        "answer": "yes",
+        "evidence": "The first band and the Deals won band take up the same height despite the dramatic change in their horizontal span."
+      },
+      "funnel-neck-keeps-its-label": {
+        "answer": "yes",
+        "evidence": "A long gray leader gives Deals won enough room to match the Proposals sent lettering. The 214 still uses the full bold counter style."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Proposals sent sits on the same horizontal guide as the middle of the third band and the 890 printed there."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Proposals sent followed by Deals won describes the outcome in the same everyday vocabulary as the explanation about reaching agreement on price or timing."
+      },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No category labels sit beside horizontal bars. Qualified leads names the second trapezoid of a centered funnel, with the 8,680 loss called out to the right of the seam above it."
+        "evidence": "No horizontal bars with category labels appear. The gray strokes beside the left-side names are leaders toward a four-part funnel."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The dark Leads and Qualified leads names and the gray No fit with the target segment on white have well-defined letterforms."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Bold white 3,720 and 890 stand out against the saturated electric blue. The gray deduction figures stand out on the white area."
       }
     },
     "editorial": {
+      "funnel-subset-order": {
+        "answer": "yes",
+        "evidence": "The terracotta shape runs from Leads at the broad mouth to Qualified leads and Proposals sent, finishing with Deals won. The 2,830 deduction accounts for the move from 3,720 qualified leads to 890 proposals."
+      },
+      "funnel-count-each-stage": {
+        "answer": "yes",
+        "evidence": "The intake reads 12,400 and the neck reads 214, with a separate 3,720 on the qualification band and 890 on the proposal band."
+      },
+      "funnel-loss-stated": {
+        "answer": "yes",
+        "evidence": "The three right-hand blocks put each reason on a line under its loss number: segment fit under −8,680, budget under −2,830, and price or timing under −676."
+      },
+      "funnel-colour-key": {
+        "answer": "yes",
+        "evidence": "Terracotta is used continuously as the stage fill. The cream gaps mark progression and Leads through Deals won give the bands their individual meanings."
+      },
+      "funnel-width-is-shape": {
+        "answer": "yes",
+        "evidence": "The cream breaks pick out regularly inset tier openings. Deals won still has a substantial neck although 214 is a tiny fraction of the entry count of 12,400."
+      },
+      "funnel-three-stages": {
+        "answer": "yes",
+        "evidence": "Four terracotta blocks are separately labeled on the cream left margin, from Leads to Deals won."
+      },
+      "funnel-equal-depth": {
+        "answer": "yes",
+        "evidence": "Proposals sent and Deals won have the same depth as each other and as the two blocks above, with their leaders centered at even vertical intervals."
+      },
+      "funnel-neck-keeps-its-label": {
+        "answer": "yes",
+        "evidence": "The cream 214 has the same bold digit height as the row above. Deals won is written at regular stage-name size in the left margin."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The longest brown leader comes from Deals won and aims at the midline of the bottom terracotta block, where 214 is set."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Qualified leads uses the same word leads as the stage above it. The target-segment explanation beside their seam gives the qualification criterion in plain language."
+      },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "The categories do not label horizontal bars. Proposals sent sits left of the rust-colored 890 funnel tier, whose sides converge toward the 214 neck."
+        "evidence": "This exhibit has no horizontal bars. Its outside category names lead into terracotta trapezoids with inward-sloping edges."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Deals won appears nearly black on cream. The warmer brown of No agreement on price or timing remains clearly distinct from that same cream."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The pale 890 reads cleanly in the solid terracotta third band. The adjacent loss numerals use a darker ink on cream."
       }
     },
     "midnight": {
+      "funnel-subset-order": {
+        "answer": "yes",
+        "evidence": "The broad first band contains all 12,400 leads. Each step down keeps only the next sales-stage group, reaching 214 won deals in the last and narrowest band."
+      },
+      "funnel-count-each-stage": {
+        "answer": "yes",
+        "evidence": "Each blue area has its own dark centered number. The qualification count of 3,720 and proposal count of 890 sit between 12,400 and 214."
+      },
+      "funnel-loss-stated": {
+        "answer": "yes",
+        "evidence": "Light-blue-gray callouts by the dark gaps give −8,680 for lack of segment fit, −2,830 for no budget, and −676 for failure to agree on price or timing."
+      },
+      "funnel-colour-key": {
+        "answer": "yes",
+        "evidence": "The same periwinkle fill carries all counts from the widest block to the neck. The navy seams and left labels tell the stages apart."
+      },
+      "funnel-width-is-shape": {
+        "answer": "yes",
+        "evidence": "The inset corners draw the funnel at roughly regular width steps. The first count falls by 70%, but the second band still has most of the width of the first."
+      },
+      "funnel-three-stages": {
+        "answer": "yes",
+        "evidence": "On the navy field the four light-blue bands are separated by three clearly visible dark seams."
+      },
+      "funnel-equal-depth": {
+        "answer": "yes",
+        "evidence": "The dark cut lines are spaced so that the narrow blue foot gets roughly the same vertical room as the widest opening."
+      },
+      "funnel-neck-keeps-its-label": {
+        "answer": "yes",
+        "evidence": "Deals won uses the same light text height as Qualified leads, and the bottom 214 matches the dark bold number style of 3,720."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The pale leaders from Leads and Proposals sent aim toward their respective blue bands at the height of each band's count."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The left reads Proposals sent and then Deals won. The nearby phrase about agreement on price or timing explains in plain words why some proposals failed to become deals."
+      },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "There are no labels for horizontal bars. Deals won labels the terminal neck of a funnel, with 214 in dark type and a narrow navy seam separating it from the tier above."
+        "evidence": "No horizontal-bar categories are present. White sales-stage names are placed along the navy margin next to an inverted stack of filled stages."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The stage names are nearly white on navy, and even the smaller steel-blue No budget this year remains clear on that dark field."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The 214 is rendered in dark ink on a medium-light blue fill. The light −676 sits separately on navy with clear contrast."
       }
     },
     "neutral": {
+      "funnel-subset-order": {
+        "answer": "yes",
+        "evidence": "The width and labeling descend from 12,400 Leads to 3,720 Qualified leads and 890 Proposals sent, ending with the 214 Deals won that survive the final deduction."
+      },
+      "funnel-count-each-stage": {
+        "answer": "yes",
+        "evidence": "Reading the four white numbers down the single centerline gives one value per named stage, from 12,400 at the mouth to 214 at the exit."
+      },
+      "funnel-loss-stated": {
+        "answer": "yes",
+        "evidence": "The first right-side note names segment fit and −8,680 near the first division. The next divisions likewise carry no budget and −2,830, then price or timing and −676."
+      },
+      "funnel-colour-key": {
+        "answer": "yes",
+        "evidence": "A uniform royal-blue silhouette contains the four counts. White cuts and the four leaders supply the grouping and identification."
+      },
+      "funnel-width-is-shape": {
+        "answer": "yes",
+        "evidence": "The evenly offset top edges draw the taper. The last tier still has a wide enough face for its count although 214 represents less than a quarter of the preceding 890."
+      },
+      "funnel-three-stages": {
+        "answer": "yes",
+        "evidence": "All four labels on the left align to separate filled faces, including both Proposals sent and Deals won."
+      },
+      "funnel-equal-depth": {
+        "answer": "yes",
+        "evidence": "Comparing the second and third spans between white seams, the heights look equal, and the mouth and neck repeat that depth."
+      },
+      "funnel-neck-keeps-its-label": {
+        "answer": "yes",
+        "evidence": "The bottom number stays bold and the same height as 12,400. Deals won has room for a full-size caption outside the narrowing shape."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The short line by Leads points to the top stage. The progressively longer lines put subsequent names at the centers of the narrower bands."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Leads and Qualified leads repeat the same category noun, and the no-budget note beside Proposals sent gives the reason in the same plain register as the stage names."
+      },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "The categories name funnel tiers rather than horizontal bars. The 3,720 and 890 figures stack on the same centerline, with the 2,830 budget-loss note off to their right."
+        "evidence": "No bars have category boxes beside them. The right-aligned words on the left identify tiers of a centered taper."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Black Proposals sent and dark gray No fit with the target segment each sit on an uninterrupted near-white background."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The white 12,400 and 214 both sit on deep royal blue, and the dark −2,830 reads clearly against the pale canvas."
       }
     },
     "technical": {
+      "funnel-subset-order": {
+        "answer": "yes",
+        "evidence": "The 12,400 starting leads sit in the widest navy tier. Below are the qualified group, sent proposals, and the won deals, with 890 minus the displayed 676 leaving 214."
+      },
+      "funnel-count-each-stage": {
+        "answer": "yes",
+        "evidence": "The centered counters show 12,400 for Leads, 3,720 for Qualified leads, 890 for Proposals sent, and 214 for Deals won."
+      },
+      "funnel-loss-stated": {
+        "answer": "yes",
+        "evidence": "At each of the three joins the right margin lists a numeric deduction and its cause. The last one pairs −676 with No agreement on price or timing."
+      },
+      "funnel-colour-key": {
+        "answer": "yes",
+        "evidence": "The same deep-blue fill is present on both sides of every pale divider. Each stage's own name and number communicate its role."
+      },
+      "funnel-width-is-shape": {
+        "answer": "yes",
+        "evidence": "The lip of each trapezoid is inset by the same visible step. The count change from 12,400 to 3,720 is far bigger proportionally than the first step in width."
+      },
+      "funnel-three-stages": {
+        "answer": "yes",
+        "evidence": "There are four centered values on four separate navy bands, with the stage names spelled out to the left."
+      },
+      "funnel-equal-depth": {
+        "answer": "yes",
+        "evidence": "The neck extends from the last pale separator to the base about as far as the 890 tier extends between its two separators."
+      },
+      "funnel-neck-keeps-its-label": {
+        "answer": "yes",
+        "evidence": "The 214 in the smallest band uses the same large white figures as the other counters, while Deals won on the left is as tall as Leads."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The line from Deals won runs level with the bottom counter, and the line from Qualified leads runs level with the second counter."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The labels name successive sales actions in everyday words, including Proposals sent. Next to that step, No budget this year uses equally direct wording about the drop-off."
+      },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No category labels accompany horizontal bars. The 890 tier narrows to the width of the 214 funnel outlet, and the price-or-timing loss note sits outside that join."
+        "evidence": "The slide contains no horizontal data bars with side labels. Instead the leader strokes are attached to stage names outside the funnel's sloped sides."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The light cool-gray field leaves a clear edge around the dark Qualified leads label and the blue-gray notes on the other side."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The bottom two white counts 890 and 214 have strong contrast on dark navy-blue. The blue-gray deductions are on the much lighter background."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:6cd6eade122b906502c3fd55d91ef42591c6c84ee3193a447704225dd17a9361",
+      "checklist": "sha256:45630a13f6d6bded2abf8a890b63247650b6b36330b4ab55abe2c49290e3f3a1",
+      "images": {
+        "clinical": "sha256:cc0a71a0813edd9b868ab900d49d2164466a0c9b9d0bbd3ee000d037daf90d2b",
+        "consulting": "sha256:07afaf5d25121aeb9f4f0353b989f38731fa5532ad3079ed208c39edb1f97f86",
+        "editorial": "sha256:2cf888c9c86b6c87698565cab985271bea63b39b7e442b63de384d4fa83ff7a2",
+        "midnight": "sha256:a068ecbcf0009fbad6053d800389683f03848b049503c3d5d51caf2c2d9e6fe4",
+        "neutral": "sha256:3d93f562e569d985c31a2eb936753ddfad42807d22cd4a579240c15fe420354d",
+        "technical": "sha256:2cf1264af1e81d230cc5572a8f71278cb60f38ecd7ba6aece89480421762f03a"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no category labels beside horizontal bars. The left-hand Leads label names the broad funnel mouth with 12,400 centered between its sloping sides."
+          }
+        },
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category labels sit beside horizontal bars. Qualified leads names the second trapezoid of a centered funnel, with the 8,680 loss called out to the right of the seam above it."
+          }
+        },
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The categories do not label horizontal bars. Proposals sent sits left of the rust-colored 890 funnel tier, whose sides converge toward the 214 neck."
+          }
+        },
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no labels for horizontal bars. Deals won labels the terminal neck of a funnel, with 214 in dark type and a narrow navy seam separating it from the tier above."
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The categories name funnel tiers rather than horizontal bars. The 3,720 and 890 figures stack on the same centerline, with the 2,830 budget-loss note off to their right."
+          }
+        },
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category labels accompany horizontal bars. The 890 tier narrows to the width of the 214 funnel outlet, and the price-or-timing loss note sits outside that join."
+          }
+        }
+      }
+    }
+  ]
 }

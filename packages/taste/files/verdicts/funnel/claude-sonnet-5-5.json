@@ -1,346 +1,14 @@
 {
   "block": "funnel",
-  "definition": "sha256:6cd6eade122b906502c3fd55d91ef42591c6c84ee3193a447704225dd17a9361",
+  "definition": "sha256:2f63404c2199abaa36e2ba7cc676ccb2f04a18425dc9c88833f344bd1fdf05ca",
   "checklist": "sha256:45630a13f6d6bded2abf8a890b63247650b6b36330b4ab55abe2c49290e3f3a1",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-03",
-  "images": {
-    "clinical": "sha256:cc0a71a0813edd9b868ab900d49d2164466a0c9b9d0bbd3ee000d037daf90d2b",
-    "consulting": "sha256:07afaf5d25121aeb9f4f0353b989f38731fa5532ad3079ed208c39edb1f97f86",
-    "editorial": "sha256:2cf888c9c86b6c87698565cab985271bea63b39b7e442b63de384d4fa83ff7a2",
-    "midnight": "sha256:a068ecbcf0009fbad6053d800389683f03848b049503c3d5d51caf2c2d9e6fe4",
-    "neutral": "sha256:3d93f562e569d985c31a2eb936753ddfad42807d22cd4a579240c15fe420354d",
-    "technical": "sha256:2cf1264af1e81d230cc5572a8f71278cb60f38ecd7ba6aece89480421762f03a"
-  },
-  "answers": {
-    "clinical": {
-      "funnel-three-stages": {
-        "answer": "yes",
-        "evidence": "Four stages are drawn: Leads, Qualified leads, Proposals sent, Deals won."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Stage names are plain terms (Leads, Qualified leads, Proposals sent, Deals won), used once with no conflicting synonyms in the notes."
-      },
-      "funnel-subset-order": {
-        "answer": "yes",
-        "evidence": "Four tiers top to bottom Leads 12,400, Qualified leads 3,720, Proposals sent 890, Deals won 214, each smaller than the one above and each a subset of it; the losses (8,680, 2,830, 676) subtract exactly."
-      },
-      "funnel-count-each-stage": {
-        "answer": "yes",
-        "evidence": "Every tier carries its own bold white count centred inside it: 12,400, 3,720, 890 and 214."
-      },
-      "funnel-loss-stated": {
-        "answer": "yes",
-        "evidence": "Grey notes sit on the right at each step boundary: −8,680 No fit with the target segment, −2,830 No budget this year, −676 No agreement on price or timing; reason and number are both given."
-      },
-      "funnel-colour-key": {
-        "answer": "yes",
-        "evidence": "All four tiers use the same single mid-blue fill, so no colour difference needs explaining; meaning is carried by the left-hand names and the counts."
-      },
-      "funnel-width-is-shape": {
-        "answer": "yes",
-        "evidence": "Tier widths shrink by a steady linear taper (about 690 px at top to a 277 px rectangle at the neck) while the values drop from 12,400 to 214, so size is read from the numbers, not the width."
-      },
-      "funnel-equal-depth": {
-        "answer": "yes",
-        "evidence": "Each tier is about 165 px tall with thin white gaps between, so the narrow Deals won block is no more squeezed than Leads."
-      },
-      "funnel-neck-keeps-its-label": {
-        "answer": "yes",
-        "evidence": "The neck tier shows 214 in the same bold size as 12,400 and the name Deals won is the same size as the other left labels."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Names Leads, Qualified leads, Proposals sent, Deals won sit level with the centre of their own tier, so each clearly names its tier."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The four category labels beside the horizontal tiers are right-aligned and share one right edge at about x=490."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black label text on a white slide, well above 4.5:1; the grey loss notes (about #55606c) on white are roughly 6:1."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "White bold counts on the deep clinical blue (about #005EB8) give roughly 6.4:1, above 4.5:1 even at the small 214 and 890 sizes."
-      }
-    },
-    "consulting": {
-      "funnel-subset-order": {
-        "answer": "yes",
-        "evidence": "Leads 12,400 narrowing to Qualified leads 3,720, Proposals sent 890 and Deals won 214 in pass-through order, widest first; each count equals the previous minus the stated loss."
-      },
-      "funnel-count-each-stage": {
-        "answer": "yes",
-        "evidence": "Each of the four bright-blue tiers has its white bold count inside: 12,400, 3,720, 890, 214."
-      },
-      "funnel-loss-stated": {
-        "answer": "yes",
-        "evidence": "Right column gives −8,680 No fit with the target segment, −2,830 No budget this year, −676 No agreement on price or timing, each placed between the two tiers where the drop happens."
-      },
-      "funnel-colour-key": {
-        "answer": "yes",
-        "evidence": "All tiers share one saturated royal blue, so there is no colour difference needing a key; stage meaning comes from the names at left."
-      },
-      "funnel-width-is-shape": {
-        "answer": "yes",
-        "evidence": "Sides taper straight and evenly from a wide top to a narrow rectangular neck, clearly not scaled to 12,400 versus 214, so the figures must be read from the labels."
-      },
-      "funnel-three-stages": {
-        "answer": "yes",
-        "evidence": "Four tiers are present, from Leads down to Deals won."
-      },
-      "funnel-equal-depth": {
-        "answer": "yes",
-        "evidence": "All four tiers are equal height (about 165 px) separated by narrow white seams."
-      },
-      "funnel-neck-keeps-its-label": {
-        "answer": "yes",
-        "evidence": "214 in the neck block is the same large bold white type as the counts above, and Deals won matches the other stage names in size."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Stage names are aligned vertically with the centre of each tier at left, so each name plainly points to its own tier."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Stage names and loss reasons use simple business wording (Qualified leads, No budget this year) consistently, with no alternate terms for the same thing."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "Leads, Qualified leads, Proposals sent and Deals won end at a common right edge near x=490 beside the tiers."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black navy stage names on white far exceed 4.5:1; mid-grey loss notes on white are still about 5.5:1 or better."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "White counts on the vivid blue (about #2450FF) measure around 5.7:1, passing 4.5:1, including the 214 in the neck."
-      }
-    },
-    "editorial": {
-      "funnel-subset-order": {
-        "answer": "yes",
-        "evidence": "Rust-brown tiers run Leads 12,400, Qualified leads 3,720, Proposals sent 890, Deals won 214 from widest to narrowest, each a remainder of the one above after the listed losses."
-      },
-      "funnel-count-each-stage": {
-        "answer": "yes",
-        "evidence": "Each rust tier holds its own white semibold number in the middle: 12,400, 3,720, 890, 214."
-      },
-      "funnel-loss-stated": {
-        "answer": "yes",
-        "evidence": "Warm-grey notes in the right column state −8,680 with No fit with the target segment, −2,830 with No budget this year, and −676 with No agreement on price or timing, at the seams between tiers."
-      },
-      "funnel-colour-key": {
-        "answer": "yes",
-        "evidence": "Every tier is the same terracotta fill on a cream ground, so there is no colour variation to key; the left names and inner counts identify the stages."
-      },
-      "funnel-width-is-shape": {
-        "answer": "yes",
-        "evidence": "The straight-sided taper ends in a squared neck about 40 percent of the top width, far wider than 214/12,400 would be, so widths are decorative and the numbers carry the size."
-      },
-      "funnel-three-stages": {
-        "answer": "yes",
-        "evidence": "There are four stacked stages, Leads through Deals won."
-      },
-      "funnel-equal-depth": {
-        "answer": "yes",
-        "evidence": "Tiers are evenly deep, each roughly 165 px with cream gaps, including the short neck block."
-      },
-      "funnel-neck-keeps-its-label": {
-        "answer": "yes",
-        "evidence": "The neck shows 214 at the same semibold size as 12,400, and Deals won is set in the same size as the other left labels."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each left label sits on the horizontal centre line of its own tier, so Qualified leads obviously names the second tier."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Plain words throughout: Leads, Qualified leads, Proposals sent, Deals won, with loss reasons in everyday language and no term used for two different things."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The four stage names are right-aligned to one shared edge at about x=490, just left of the tiers."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black labels on the cream background are far above 4.5:1, and the brownish-grey loss notes still measure about 5.5:1."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "White numbers on rust (about #A64D26) come to roughly 5.7:1, passing AA at every tier including the 214 neck."
-      }
-    },
-    "midnight": {
-      "funnel-subset-order": {
-        "answer": "yes",
-        "evidence": "Light-blue tiers on navy read Leads 12,400, Qualified leads 3,720, Proposals sent 890, Deals won 214, widest first, and each count equals the previous count minus the loss beside it."
-      },
-      "funnel-count-each-stage": {
-        "answer": "yes",
-        "evidence": "Each pale-blue tier carries its own dark bold count: 12,400, 3,720, 890, 214."
-      },
-      "funnel-loss-stated": {
-        "answer": "yes",
-        "evidence": "Grey-lilac notes at right give −8,680 No fit with the target segment, −2,830 No budget this year, −676 No agreement on price or timing, one beside each transition."
-      },
-      "funnel-colour-key": {
-        "answer": "yes",
-        "evidence": "All tiers share one periwinkle fill on the dark navy ground, so nothing differs in colour that would need a key."
-      },
-      "funnel-width-is-shape": {
-        "answer": "yes",
-        "evidence": "The tiers narrow by an even straight taper to a rectangular neck, unrelated to the drop from 12,400 to 214, so the reader takes size from the printed counts."
-      },
-      "funnel-three-stages": {
-        "answer": "yes",
-        "evidence": "Four tiers are shown, Leads, Qualified leads, Proposals sent and Deals won."
-      },
-      "funnel-equal-depth": {
-        "answer": "yes",
-        "evidence": "Each tier is about the same 165 px depth separated by thin navy seams; the neck is not squeezed."
-      },
-      "funnel-neck-keeps-its-label": {
-        "answer": "yes",
-        "evidence": "214 in the neck is the same size and weight as 12,400 in the top tier, with Deals won matching the other white stage names."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "White stage names at left align with each tier's midline, so a reader links Proposals sent to the third tier at once."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The labels are plain sales terms and the loss reasons repeat the same plain register without clashing names for the same step."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "Stage names are right-aligned and end together at about x=490, beside the tier edges."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "White stage names on near-black navy exceed 15:1; the dimmer blue-grey loss notes on navy are about 7:1."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark navy counts on the pale periwinkle tier (about #6C9BFF) give roughly 6.7:1, above 4.5:1 for all four numbers."
-      }
-    },
-    "neutral": {
-      "funnel-subset-order": {
-        "answer": "yes",
-        "evidence": "Cobalt tiers on white are ordered Leads 12,400, Qualified leads 3,720, Proposals sent 890, Deals won 214, each narrower than the last and each equal to the prior count less the loss between them."
-      },
-      "funnel-count-each-stage": {
-        "answer": "yes",
-        "evidence": "Every cobalt tier has its own count inside it in bold white: 12,400, 3,720, 890, 214."
-      },
-      "funnel-loss-stated": {
-        "answer": "yes",
-        "evidence": "The right-hand column pairs each loss figure with a reason: −8,680 No fit with the target segment, −2,830 No budget this year, −676 No agreement on price or timing, aligned to the tier gaps."
-      },
-      "funnel-colour-key": {
-        "answer": "yes",
-        "evidence": "One cobalt fill is used on all four tiers on a plain white slide, so no differing colour exists that would need explaining."
-      },
-      "funnel-width-is-shape": {
-        "answer": "yes",
-        "evidence": "Sides slope at one constant angle from the top edge down to a flat-sided neck block, so tier width does not track the counts; the numbers inside are what the reader uses."
-      },
-      "funnel-three-stages": {
-        "answer": "yes",
-        "evidence": "Four stage tiers are shown, which is more than the three required."
-      },
-      "funnel-equal-depth": {
-        "answer": "yes",
-        "evidence": "All four tiers measure about 165 px in depth with identical white seams, so the 214 neck has as much height as Leads."
-      },
-      "funnel-neck-keeps-its-label": {
-        "answer": "yes",
-        "evidence": "214 sits in the neck at the same bold size as the 12,400 above, and Deals won is the same size as the other stage names."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Black stage names line up with the vertical middle of each tier, so Leads clearly labels the top tier and Deals won the neck."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Stage names and loss reasons use ordinary words and the same noun forms (leads, proposals, deals), with no differing term for any one thing."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "Leads, Qualified leads, Proposals sent and Deals won all end flush on the same right edge near x=490."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Black labels on pure white give about 18:1, and the mid-grey loss notes on white remain near 6:1."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "White counts on the cobalt blue (about #325CD4) reach roughly 5.8:1, above the 4.5:1 line for all four numbers."
-      }
-    },
-    "technical": {
-      "funnel-subset-order": {
-        "answer": "yes",
-        "evidence": "Deep-blue tiers on a faint blue-white slide go Leads 12,400, Qualified leads 3,720, Proposals sent 890, Deals won 214, widest to narrowest, with each count the previous one minus the stated loss."
-      },
-      "funnel-count-each-stage": {
-        "answer": "yes",
-        "evidence": "Each indigo tier shows its own white bold figure: 12,400, 3,720, 890 and 214."
-      },
-      "funnel-loss-stated": {
-        "answer": "yes",
-        "evidence": "Slate-grey annotations on the right read −8,680 No fit with the target segment, −2,830 No budget this year, −676 No agreement on price or timing, each beside a step boundary."
-      },
-      "funnel-colour-key": {
-        "answer": "yes",
-        "evidence": "All four tiers are the same dark blue, so no key is needed; stages are told apart by name and count."
-      },
-      "funnel-width-is-shape": {
-        "answer": "yes",
-        "evidence": "The tiers taper at a constant slope into a straight-sided neck block, not scaled to the 12,400 to 214 ratio, so numbers rather than widths convey size."
-      },
-      "funnel-three-stages": {
-        "answer": "yes",
-        "evidence": "Four stages appear: Leads, Qualified leads, Proposals sent, Deals won."
-      },
-      "funnel-equal-depth": {
-        "answer": "yes",
-        "evidence": "Each stage is the same height, about 165 px, with the neck block as tall as the top tier."
-      },
-      "funnel-neck-keeps-its-label": {
-        "answer": "yes",
-        "evidence": "The neck holds 214 in the same bold size as the other counts, with Deals won set at the same size as the labels above it."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Dark stage names sit level with their tier's centre line at left, making each name's tier unambiguous."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The same plain sales vocabulary is used for labels and loss notes, with no synonym drift between a tier name and its note."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The four stage names share one right edge at about x=490 adjacent to the tiers."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark navy labels on the near-white slide exceed 15:1, and the slate loss notes reach roughly 7:1."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "White counts on the deep blue (about #254F9C) give roughly 7.8:1, comfortably above 4.5:1, even at the 890 and 214 tiers."
-      }
-    }
-  },
+  "date": "2026-12-05",
+  "images": {},
+  "answers": {},
   "history": [
     {
       "definition": "sha256:6cd6eade122b906502c3fd55d91ef42591c6c84ee3193a447704225dd17a9361",
@@ -1243,6 +911,815 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:6cd6eade122b906502c3fd55d91ef42591c6c84ee3193a447704225dd17a9361",
+      "checklist": "sha256:45630a13f6d6bded2abf8a890b63247650b6b36330b4ab55abe2c49290e3f3a1",
+      "images": {
+        "clinical": "sha256:cc0a71a0813edd9b868ab900d49d2164466a0c9b9d0bbd3ee000d037daf90d2b",
+        "consulting": "sha256:07afaf5d25121aeb9f4f0353b989f38731fa5532ad3079ed208c39edb1f97f86",
+        "editorial": "sha256:2cf888c9c86b6c87698565cab985271bea63b39b7e442b63de384d4fa83ff7a2",
+        "midnight": "sha256:a068ecbcf0009fbad6053d800389683f03848b049503c3d5d51caf2c2d9e6fe4",
+        "neutral": "sha256:3d93f562e569d985c31a2eb936753ddfad42807d22cd4a579240c15fe420354d",
+        "technical": "sha256:2cf1264af1e81d230cc5572a8f71278cb60f38ecd7ba6aece89480421762f03a"
+      },
+      "date": "2026-12-05",
+      "answers": {
+        "clinical": {
+          "funnel-three-stages": {
+            "answer": "yes",
+            "evidence": "Four stages are drawn: Leads, Qualified leads, Proposals sent, Deals won."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Stage names are plain terms (Leads, Qualified leads, Proposals sent, Deals won), used once with no conflicting synonyms in the notes."
+          },
+          "funnel-subset-order": {
+            "answer": "yes",
+            "evidence": "Four tiers top to bottom Leads 12,400, Qualified leads 3,720, Proposals sent 890, Deals won 214, each smaller than the one above and each a subset of it; the losses (8,680, 2,830, 676) subtract exactly."
+          },
+          "funnel-count-each-stage": {
+            "answer": "yes",
+            "evidence": "Every tier carries its own bold white count centred inside it: 12,400, 3,720, 890 and 214."
+          },
+          "funnel-loss-stated": {
+            "answer": "yes",
+            "evidence": "Grey notes sit on the right at each step boundary: −8,680 No fit with the target segment, −2,830 No budget this year, −676 No agreement on price or timing; reason and number are both given."
+          },
+          "funnel-colour-key": {
+            "answer": "yes",
+            "evidence": "All four tiers use the same single mid-blue fill, so no colour difference needs explaining; meaning is carried by the left-hand names and the counts."
+          },
+          "funnel-width-is-shape": {
+            "answer": "yes",
+            "evidence": "Tier widths shrink by a steady linear taper (about 690 px at top to a 277 px rectangle at the neck) while the values drop from 12,400 to 214, so size is read from the numbers, not the width."
+          },
+          "funnel-equal-depth": {
+            "answer": "yes",
+            "evidence": "Each tier is about 165 px tall with thin white gaps between, so the narrow Deals won block is no more squeezed than Leads."
+          },
+          "funnel-neck-keeps-its-label": {
+            "answer": "yes",
+            "evidence": "The neck tier shows 214 in the same bold size as 12,400 and the name Deals won is the same size as the other left labels."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Names Leads, Qualified leads, Proposals sent, Deals won sit level with the centre of their own tier, so each clearly names its tier."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The four category labels beside the horizontal tiers are right-aligned and share one right edge at about x=490."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black label text on a white slide, well above 4.5:1; the grey loss notes (about #55606c) on white are roughly 6:1."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "White bold counts on the deep clinical blue (about #005EB8) give roughly 6.4:1, above 4.5:1 even at the small 214 and 890 sizes."
+          }
+        },
+        "consulting": {
+          "funnel-subset-order": {
+            "answer": "yes",
+            "evidence": "Leads 12,400 narrowing to Qualified leads 3,720, Proposals sent 890 and Deals won 214 in pass-through order, widest first; each count equals the previous minus the stated loss."
+          },
+          "funnel-count-each-stage": {
+            "answer": "yes",
+            "evidence": "Each of the four bright-blue tiers has its white bold count inside: 12,400, 3,720, 890, 214."
+          },
+          "funnel-loss-stated": {
+            "answer": "yes",
+            "evidence": "Right column gives −8,680 No fit with the target segment, −2,830 No budget this year, −676 No agreement on price or timing, each placed between the two tiers where the drop happens."
+          },
+          "funnel-colour-key": {
+            "answer": "yes",
+            "evidence": "All tiers share one saturated royal blue, so there is no colour difference needing a key; stage meaning comes from the names at left."
+          },
+          "funnel-width-is-shape": {
+            "answer": "yes",
+            "evidence": "Sides taper straight and evenly from a wide top to a narrow rectangular neck, clearly not scaled to 12,400 versus 214, so the figures must be read from the labels."
+          },
+          "funnel-three-stages": {
+            "answer": "yes",
+            "evidence": "Four tiers are present, from Leads down to Deals won."
+          },
+          "funnel-equal-depth": {
+            "answer": "yes",
+            "evidence": "All four tiers are equal height (about 165 px) separated by narrow white seams."
+          },
+          "funnel-neck-keeps-its-label": {
+            "answer": "yes",
+            "evidence": "214 in the neck block is the same large bold white type as the counts above, and Deals won matches the other stage names in size."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Stage names are aligned vertically with the centre of each tier at left, so each name plainly points to its own tier."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Stage names and loss reasons use simple business wording (Qualified leads, No budget this year) consistently, with no alternate terms for the same thing."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "Leads, Qualified leads, Proposals sent and Deals won end at a common right edge near x=490 beside the tiers."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black navy stage names on white far exceed 4.5:1; mid-grey loss notes on white are still about 5.5:1 or better."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "White counts on the vivid blue (about #2450FF) measure around 5.7:1, passing 4.5:1, including the 214 in the neck."
+          }
+        },
+        "editorial": {
+          "funnel-subset-order": {
+            "answer": "yes",
+            "evidence": "Rust-brown tiers run Leads 12,400, Qualified leads 3,720, Proposals sent 890, Deals won 214 from widest to narrowest, each a remainder of the one above after the listed losses."
+          },
+          "funnel-count-each-stage": {
+            "answer": "yes",
+            "evidence": "Each rust tier holds its own white semibold number in the middle: 12,400, 3,720, 890, 214."
+          },
+          "funnel-loss-stated": {
+            "answer": "yes",
+            "evidence": "Warm-grey notes in the right column state −8,680 with No fit with the target segment, −2,830 with No budget this year, and −676 with No agreement on price or timing, at the seams between tiers."
+          },
+          "funnel-colour-key": {
+            "answer": "yes",
+            "evidence": "Every tier is the same terracotta fill on a cream ground, so there is no colour variation to key; the left names and inner counts identify the stages."
+          },
+          "funnel-width-is-shape": {
+            "answer": "yes",
+            "evidence": "The straight-sided taper ends in a squared neck about 40 percent of the top width, far wider than 214/12,400 would be, so widths are decorative and the numbers carry the size."
+          },
+          "funnel-three-stages": {
+            "answer": "yes",
+            "evidence": "There are four stacked stages, Leads through Deals won."
+          },
+          "funnel-equal-depth": {
+            "answer": "yes",
+            "evidence": "Tiers are evenly deep, each roughly 165 px with cream gaps, including the short neck block."
+          },
+          "funnel-neck-keeps-its-label": {
+            "answer": "yes",
+            "evidence": "The neck shows 214 at the same semibold size as 12,400, and Deals won is set in the same size as the other left labels."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each left label sits on the horizontal centre line of its own tier, so Qualified leads obviously names the second tier."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Plain words throughout: Leads, Qualified leads, Proposals sent, Deals won, with loss reasons in everyday language and no term used for two different things."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The four stage names are right-aligned to one shared edge at about x=490, just left of the tiers."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black labels on the cream background are far above 4.5:1, and the brownish-grey loss notes still measure about 5.5:1."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "White numbers on rust (about #A64D26) come to roughly 5.7:1, passing AA at every tier including the 214 neck."
+          }
+        },
+        "midnight": {
+          "funnel-subset-order": {
+            "answer": "yes",
+            "evidence": "Light-blue tiers on navy read Leads 12,400, Qualified leads 3,720, Proposals sent 890, Deals won 214, widest first, and each count equals the previous count minus the loss beside it."
+          },
+          "funnel-count-each-stage": {
+            "answer": "yes",
+            "evidence": "Each pale-blue tier carries its own dark bold count: 12,400, 3,720, 890, 214."
+          },
+          "funnel-loss-stated": {
+            "answer": "yes",
+            "evidence": "Grey-lilac notes at right give −8,680 No fit with the target segment, −2,830 No budget this year, −676 No agreement on price or timing, one beside each transition."
+          },
+          "funnel-colour-key": {
+            "answer": "yes",
+            "evidence": "All tiers share one periwinkle fill on the dark navy ground, so nothing differs in colour that would need a key."
+          },
+          "funnel-width-is-shape": {
+            "answer": "yes",
+            "evidence": "The tiers narrow by an even straight taper to a rectangular neck, unrelated to the drop from 12,400 to 214, so the reader takes size from the printed counts."
+          },
+          "funnel-three-stages": {
+            "answer": "yes",
+            "evidence": "Four tiers are shown, Leads, Qualified leads, Proposals sent and Deals won."
+          },
+          "funnel-equal-depth": {
+            "answer": "yes",
+            "evidence": "Each tier is about the same 165 px depth separated by thin navy seams; the neck is not squeezed."
+          },
+          "funnel-neck-keeps-its-label": {
+            "answer": "yes",
+            "evidence": "214 in the neck is the same size and weight as 12,400 in the top tier, with Deals won matching the other white stage names."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "White stage names at left align with each tier's midline, so a reader links Proposals sent to the third tier at once."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The labels are plain sales terms and the loss reasons repeat the same plain register without clashing names for the same step."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "Stage names are right-aligned and end together at about x=490, beside the tier edges."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "White stage names on near-black navy exceed 15:1; the dimmer blue-grey loss notes on navy are about 7:1."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy counts on the pale periwinkle tier (about #6C9BFF) give roughly 6.7:1, above 4.5:1 for all four numbers."
+          }
+        },
+        "neutral": {
+          "funnel-subset-order": {
+            "answer": "yes",
+            "evidence": "Cobalt tiers on white are ordered Leads 12,400, Qualified leads 3,720, Proposals sent 890, Deals won 214, each narrower than the last and each equal to the prior count less the loss between them."
+          },
+          "funnel-count-each-stage": {
+            "answer": "yes",
+            "evidence": "Every cobalt tier has its own count inside it in bold white: 12,400, 3,720, 890, 214."
+          },
+          "funnel-loss-stated": {
+            "answer": "yes",
+            "evidence": "The right-hand column pairs each loss figure with a reason: −8,680 No fit with the target segment, −2,830 No budget this year, −676 No agreement on price or timing, aligned to the tier gaps."
+          },
+          "funnel-colour-key": {
+            "answer": "yes",
+            "evidence": "One cobalt fill is used on all four tiers on a plain white slide, so no differing colour exists that would need explaining."
+          },
+          "funnel-width-is-shape": {
+            "answer": "yes",
+            "evidence": "Sides slope at one constant angle from the top edge down to a flat-sided neck block, so tier width does not track the counts; the numbers inside are what the reader uses."
+          },
+          "funnel-three-stages": {
+            "answer": "yes",
+            "evidence": "Four stage tiers are shown, which is more than the three required."
+          },
+          "funnel-equal-depth": {
+            "answer": "yes",
+            "evidence": "All four tiers measure about 165 px in depth with identical white seams, so the 214 neck has as much height as Leads."
+          },
+          "funnel-neck-keeps-its-label": {
+            "answer": "yes",
+            "evidence": "214 sits in the neck at the same bold size as the 12,400 above, and Deals won is the same size as the other stage names."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Black stage names line up with the vertical middle of each tier, so Leads clearly labels the top tier and Deals won the neck."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Stage names and loss reasons use ordinary words and the same noun forms (leads, proposals, deals), with no differing term for any one thing."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "Leads, Qualified leads, Proposals sent and Deals won all end flush on the same right edge near x=490."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Black labels on pure white give about 18:1, and the mid-grey loss notes on white remain near 6:1."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "White counts on the cobalt blue (about #325CD4) reach roughly 5.8:1, above the 4.5:1 line for all four numbers."
+          }
+        },
+        "technical": {
+          "funnel-subset-order": {
+            "answer": "yes",
+            "evidence": "Deep-blue tiers on a faint blue-white slide go Leads 12,400, Qualified leads 3,720, Proposals sent 890, Deals won 214, widest to narrowest, with each count the previous one minus the stated loss."
+          },
+          "funnel-count-each-stage": {
+            "answer": "yes",
+            "evidence": "Each indigo tier shows its own white bold figure: 12,400, 3,720, 890 and 214."
+          },
+          "funnel-loss-stated": {
+            "answer": "yes",
+            "evidence": "Slate-grey annotations on the right read −8,680 No fit with the target segment, −2,830 No budget this year, −676 No agreement on price or timing, each beside a step boundary."
+          },
+          "funnel-colour-key": {
+            "answer": "yes",
+            "evidence": "All four tiers are the same dark blue, so no key is needed; stages are told apart by name and count."
+          },
+          "funnel-width-is-shape": {
+            "answer": "yes",
+            "evidence": "The tiers taper at a constant slope into a straight-sided neck block, not scaled to the 12,400 to 214 ratio, so numbers rather than widths convey size."
+          },
+          "funnel-three-stages": {
+            "answer": "yes",
+            "evidence": "Four stages appear: Leads, Qualified leads, Proposals sent, Deals won."
+          },
+          "funnel-equal-depth": {
+            "answer": "yes",
+            "evidence": "Each stage is the same height, about 165 px, with the neck block as tall as the top tier."
+          },
+          "funnel-neck-keeps-its-label": {
+            "answer": "yes",
+            "evidence": "The neck holds 214 in the same bold size as the other counts, with Deals won set at the same size as the labels above it."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Dark stage names sit level with their tier's centre line at left, making each name's tier unambiguous."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The same plain sales vocabulary is used for labels and loss notes, with no synonym drift between a tier name and its note."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The four stage names share one right edge at about x=490 adjacent to the tiers."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy labels on the near-white slide exceed 15:1, and the slate loss notes reach roughly 7:1."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "White counts on the deep blue (about #254F9C) give roughly 7.8:1, comfortably above 4.5:1, even at the 890 and 214 tiers."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "funnel-three-stages",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-plain-terms",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "funnel-subset-order",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "funnel-count-each-stage",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "funnel-loss-stated",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "funnel-colour-key",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "funnel-width-is-shape",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "funnel-equal-depth",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "funnel-neck-keeps-its-label",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-identifies-target",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "funnel-subset-order",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "funnel-count-each-stage",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "funnel-loss-stated",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "funnel-colour-key",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "funnel-width-is-shape",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "funnel-three-stages",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "funnel-equal-depth",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "funnel-neck-keeps-its-label",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-identifies-target",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-plain-terms",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "funnel-subset-order",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "funnel-count-each-stage",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "funnel-loss-stated",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "funnel-colour-key",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "funnel-width-is-shape",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "funnel-three-stages",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "funnel-equal-depth",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "funnel-neck-keeps-its-label",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-identifies-target",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-plain-terms",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "funnel-subset-order",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "funnel-count-each-stage",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "funnel-loss-stated",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "funnel-colour-key",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "funnel-width-is-shape",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "funnel-three-stages",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "funnel-equal-depth",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "funnel-neck-keeps-its-label",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-identifies-target",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-plain-terms",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "funnel-subset-order",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "funnel-count-each-stage",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "funnel-loss-stated",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "funnel-colour-key",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "funnel-width-is-shape",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "funnel-three-stages",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "funnel-equal-depth",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "funnel-neck-keeps-its-label",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-identifies-target",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-plain-terms",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "funnel-subset-order",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "funnel-count-each-stage",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "funnel-loss-stated",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "funnel-colour-key",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "funnel-width-is-shape",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "funnel-three-stages",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "funnel-equal-depth",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "funnel-neck-keeps-its-label",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-identifies-target",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-plain-terms",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        }
+      ]
     }
   ]
 }
