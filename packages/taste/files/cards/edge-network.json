@@ -1,0 +1,146 @@
+{
+  "name": "edge-network",
+  "kind": "block",
+  "exhibits": ["architecture-diagram", "technical-figure"],
+  "layout": "graph",
+  "job": "Use an edge network map to show a geographic route between typed viewers, points of presence and origins. Draw at least one route leg on the basemap. Use location-map for pins only, or request-path for a hop-by-hop latency budget without geography.",
+  "references": [
+    {
+      "title": "RIPE SEE 8, Analysing Global CDN Performance using RIPE Atlas",
+      "url": "https://www.ripe.net/participate/forms/uploads/fobi_plugins/file/see8/Analysing%20Global%20CDN%20Performance%20using%20RIPE%20Atlas_91c6593a-3aed-4f5f-bbed-499af31374d3.pdf#page=11",
+      "page": 11,
+      "what was measured": "SEE 8 slide “CDNs”: geographic paths join user, CDN server and origin marks over a world basemap. Source 720 × 405 pt, fitted to 1920 × 1080 without cropping. Element-name ink height: 15 px (User role in the map key; in-map marker IDs are smaller). Gap: 116 px (clear separation on the northwestern North America viewer-to-CDN leg). Zone padding: 55 px (map panel top to first interior coastline)."
+    },
+    {
+      "title": "AWS, Amazon CloudFront features, global edge network map",
+      "url": "https://aws.amazon.com/cloudfront/features/",
+      "what was measured": "Amazon CloudFront global edge network map. Three marker types and a key; no viewer, origin or route legs. Source 3001 × 1701 px, fitted to 1920 × 1080 without cropping. Element-name ink height: 18 px (Edge Locations key label per line; markers are anonymous). Gap: not applicable to this figure. Zone padding: 53 px (upper frame edge to first coastline)."
+    },
+    {
+      "title": "Amazon CloudFront Developer Guide, How CloudFront delivers content",
+      "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/HowCloudFrontWorks.html",
+      "what was measured": "How CloudFront delivers content, edge locations and regional edge caches. Viewer, edge and origin tiers drawn on a schematic. Source 974 × 594 px, fitted to 1920 × 1080 without cropping. Element-name ink height: 39 px (Viewers). Gap: 286 px (horizontal gap between a PoP icon and its linked regional cache edge). Zone padding: 184 px (rightmost regional cache icon to CloudFront boundary)."
+    },
+    {
+      "title": "Google Cloud, Network Service Tiers overview",
+      "url": "https://docs.cloud.google.com/network-tiers/docs/overview",
+      "what was measured": "Premium Tier routing schematic. A cloud platform region, Google backbone, PoP, ISP and end user. Source 1472 × 600 px SVG raster, fitted to 1920 × 1080 without cropping. Element-name ink height: 23 px (PoP). Gap: 108 px (gap from the right edge of the PoP mark to the left edge of the ISP mark). Zone padding: not applicable to this figure."
+    }
+  ],
+  "rules": [
+    {
+      "id": "edge-network-map-with-route",
+      "rule": "Does the diagram draw at least one geographic path leg on the basemap, between actual mapped endpoints?",
+      "source": {
+        "id": "G4-ARC-RIPE-CDN",
+        "section": "PDF p. 11, CDNs: user-to-CDN-server and CDN-server-to-origin arrows over a world map. Only this reference draws legs on a map; requiring one is the settled A1 signature (Grok)."
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "edge-network-typed-endpoints",
+      "rule": "Can you tell viewers, points of presence and origins apart as three roles, by their marks and labels?",
+      "source": {
+        "id": "G4-ARC-CLOUDFRONT-DELIVERY",
+        "section": "How CloudFront delivers content to your users: 'DNS routes the request to the CloudFront POP (edge location) that can best serve the request' and the POP sends a 'request to your origin server'. RIPE p. 11's key draws the same three roles (Origin Server, CDN Server, User)."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "edge-network-serving-path",
+      "rule": "Does the illustrated request reach a serving edge from a viewer and show an origin-facing leg when origin fetch is part of the scenario?",
+      "source": {
+        "id": "G4-ARC-CLOUDFRONT-DELIVERY",
+        "section": "How CloudFront delivers content to your users: 'CloudFront checks its cache for the requested object. If the object is in the cache, CloudFront returns it to the user. If the object is not in the cache, CloudFront … [sends a] request to your origin server'."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "edge-network-path-direction",
+      "rule": "Can the reader follow the chosen traffic direction using route marks or a path key?",
+      "source": {
+        "id": "FIELD-azure-well-architected-architecture-design-diagrams",
+        "section": "Diagramming practices / Avoid ambiguous lines: 'Lines without arrows make relationships unclear. Always use arrows'."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "edge-network-role-key",
+      "rule": "Does the key explain every line style, border and mark the diagram uses, and repeat nothing already labelled in place?",
+      "source": {
+        "id": "C4C",
+        "section": "General: 'Does the diagram have a key/legend?'; Elements: 'Do you understand the meaning of all shapes used?' and icons."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "edge-network-regional-cache",
+      "rule": "When a regional edge cache is drawn, does the route pass through it between the point of presence and the origin?",
+      "source": {
+        "id": "G4-ARC-CLOUDFRONT-DELIVERY",
+        "section": "How CloudFront works with regional edge caches: 'They’re located between your origin server and the POPs—global edge locations that serve content directly to viewers.'"
+      },
+      "basis": "standard",
+      "when": "A regional edge cache is drawn."
+    }
+  ],
+  "range": [
+    {
+      "case": "Smallest box, 1120 × 540 px (estimate)",
+      "expected": "Allow 828 px for a regional basemap (414 px high at 2:1), 220 px for the viewer, PoP and origin key and 72 px of margins and gutter: 1120 px. Geist: 'São Paulo origin' is 210 px at 28 px and 180 px at 24 px; key entries ('Regional edge cache' 231 px at 24 px) wrap in the 188 px beside a 24 px swatch, or the key drops below the map. Place labels at 24 px or more. Below this minimum, ask for a box of at least 1120 × 540 px."
+    },
+    {
+      "case": "Two plotted locations",
+      "expected": "A viewer and a serving PoP can share a city when co-location is factual; keep the viewer and PoP markers explicit and connect to a distinct origin. Otherwise use three locations for the three roles."
+    },
+    {
+      "case": "Most on one slide",
+      "expected": "Use up to eight named points and six route legs in one geographic view. A 584 px high map is 1168 px wide at 2:1, plus the 220 px key and margins: 1460 of 1680 px, with 96 px of height left for the key and margins. Each 24 px place label is about 160–210 px wide, so clustered places (for example several European PoPs) need a regional crop or short point IDs matched to a list beside the map."
+    },
+    {
+      "case": "Long place or origin name",
+      "expected": "Wrap a nearby callout to two lines or match a short point ID to a full place name beside the map."
+    },
+    {
+      "case": "Missing position or route endpoint",
+      "expected": "Ask for an unambiguous place, or an agreed regional coordinate, and identify the route endpoints."
+    },
+    {
+      "case": "Outside the range",
+      "expected": "Use linked regional views for more paths. Use location-map for pins without legs and request-path for a timed hop list without a map."
+    }
+  ],
+  "measures": [
+    {
+      "id": "edge-network-element-name-ink",
+      "what": "Visible height of an element name",
+      "how": "Fit the full source exhibit proportionally on 1920 × 1080. Measure vertical bounds of the visible glyphs of the sampled line in the element name. Use rendered ink height, not nominal font size.",
+      "min": 15,
+      "max": 39,
+      "unit": "px",
+      "basis": "Observed approximate min–max from 4 annotated reference measurements. References mark inapplicable geometry explicitly. These are observed drawing values."
+    },
+    {
+      "id": "edge-network-sampled-gap",
+      "what": "Clear gap between the indicated marks",
+      "how": "Measure clear space along the selected drawn leg between its endpoints; use the indicated schematic equivalent where the source is not geographic. Measure at the proportional 1920 × 1080 fit.",
+      "min": 108,
+      "max": 286,
+      "unit": "px",
+      "basis": "Observed approximate min–max from 3 annotated reference measurements. References mark inapplicable geometry explicitly. These are observed drawing values."
+    },
+    {
+      "id": "edge-network-zone-inset",
+      "what": "Inward distance from an enclosing boundary",
+      "how": "Measure the sampled gap from the map frame to coast content, or from the provider-zone frame to its contained edge mark. Measure at the proportional 1920 × 1080 fit.",
+      "min": 53,
+      "max": 184,
+      "unit": "px",
+      "basis": "Observed approximate min–max from 3 annotated reference measurements. References mark inapplicable geometry explicitly. These are observed drawing values."
+    }
+  ],
+  "evidenceNotes": [
+    "RIPE SEE 8 supplies one full-form map. CloudFront’s footprint map supports geography and role keys, and vendor network schematics support viewer-to-edge and origin-facing paths."
+  ],
+  "instead": ["legend-only-if-needed"]
+}

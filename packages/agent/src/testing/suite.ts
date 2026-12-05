@@ -7,6 +7,7 @@ import { swatch } from "./suite-art.js"
 import { heldRun, noteTouched, runningWith, stoppedRun } from "./suite-changed-decks.js"
 import { type Attempt, type Reason, type Step, type Task, edit, estimate, read, run, stop } from "./score.js"
 import { architectureRows } from "./suite-architecture.js"
+import { edgeNetworkRow } from "./suite-edge-network.js"
 import { logoRows } from "./suite-logos.js"
 import { templateRows } from "./suite-templates.js"
 
@@ -513,6 +514,7 @@ export const suite: readonly SuiteRow[] = [
   ...templateRows,
   ...logoRows,
   ...architectureRows,
+  edgeNetworkRow,
   {
     task: {
       id: "board-brief",
