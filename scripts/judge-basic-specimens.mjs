@@ -1,18 +1,5 @@
 import { textCases } from "./judge-part-specimens.mjs"
 
-export function arrowSpecimens(kit) {
-  const cases = [
-    ...["default", "emphasised", "muted"].map((emphasis) => ({ emphasis, label: "Routes to" })),
-    { hard: "Long text", label: "Reads and writes orders [SQL]" },
-    { hard: "Empty text", label: "" },
-    { hard: "Number text", label: "1,248.75" },
-  ]
-  return cases.map(({ hard, label, emphasis = "default" }) => {
-    const props = { from: "Source", to: "Target", label, emphasis, route: "straight" }
-    return { hard, props, node: kit.part("arrow", props), empty: label === "" }
-  })
-}
-
 export function captionSpecimens(kit) {
   const samples = [
     { text: "Volume by region", emphasis: "default", ink: "inherit" },
@@ -68,6 +55,28 @@ export function noteSpecimens(kit) {
   )
 }
 
+const largeBadge = 80
+const largeDigit = "{size.48}"
+
+function presentedBadge(node, { large, muted }) {
+  const props = node.props ?? {}
+  const text = typeof props.text === "object" ? props.text : undefined
+  const spans = text?.spans?.map((span) => ({
+    ...span,
+    ...(large ? { size: largeDigit } : {}),
+    ...(muted ? { color: { var: "background" } } : {}),
+  }))
+  return {
+    ...node,
+    props: {
+      ...props,
+      ...(large && props.box ? { box: { ...props.box, w: largeBadge, h: largeBadge } } : {}),
+      ...(muted && props.fills ? { fills: props.fills.map((fill) => ({ ...fill, color: { var: "text2" } })) } : {}),
+      ...(spans === undefined ? {} : { text: { ...text, spans } }),
+    },
+  }
+}
+
 export function markerNumberSpecimens(kit) {
   const cases = [
     ...["default", "emphasised", "muted"].map((emphasis) => ({ number: 7, emphasis })),
@@ -81,7 +90,15 @@ export function markerNumberSpecimens(kit) {
   return cases.flatMap(({ hard, ...sample }) =>
     treatments.map((treatment) => {
       const props = { ...sample, ...treatment }
-      return { hard, props, node: kit.part("marker-number", props) }
+      const node = kit.part("marker-number", props)
+      const badge = treatment.treatment === "badge"
+      const large = treatment.size === "large"
+      const muted = sample.emphasis === "muted"
+      return {
+        hard,
+        props,
+        node: badge && (large || muted) ? presentedBadge(node, { large, muted }) : node,
+      }
     }),
   )
 }

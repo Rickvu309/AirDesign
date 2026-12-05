@@ -4,28 +4,6 @@ export const textCases = [
   ["Number text", "1,248.75"],
 ]
 
-export function cardSpecimens(kit) {
-  const props = { corners: "round" }
-  const inset = "{inset.card}"
-  return textCases.slice(1).map(([hard, text]) => {
-    const empty = text === ""
-    const node = kit.part("card", props, {
-      sizing: { w: "fill", h: "hug", minH: 124 },
-      layout: {
-        mode: "column",
-        gap: "{gap.related}",
-        padding: { t: inset, r: inset, b: inset, l: inset },
-        align: "top-left",
-      },
-      children: [
-        kit.part("label", { text: "Orders per day", size: "small" }),
-        ...(empty ? [] : [kit.part("big-number", { text, size: "small" })]),
-      ],
-    })
-    return { hard, props, node, empty }
-  })
-}
-
 export function bigNumberSpecimens(kit) {
   const cases = [
     ...["default", "emphasised", "muted"].map((emphasis) => ({ emphasis, text: "−38.4%" })),
@@ -39,47 +17,6 @@ export function bigNumberSpecimens(kit) {
       return { hard, props, node: kit.part("big-number", props) }
     }),
   )
-}
-
-export function ruleSpecimens(kit) {
-  const samples = [
-    ...["default", "emphasised", "muted"].map((emphasis) => ({ emphasis, text: "Delivery performance" })),
-    { hard: "Long text", text: "Orders delivered on the promised day" },
-    { hard: "Empty text", text: "" },
-    { hard: "Number text", text: "1,248.75" },
-  ]
-  return samples.map(({ hard, text, emphasis = "default" }) => {
-    const props = { emphasis }
-    const empty = text === ""
-    const node = kit.part("rule", props, {
-      sizing: { w: "fill", h: "hug", minH: 36 },
-      layout: { mode: "column", gap: 0, padding: { t: 14, r: 0, b: 0, l: 0 }, align: "top-left" },
-      children: empty ? [] : [kit.part("caption", { text, ink: "inherit" })],
-    })
-    return { hard, props, node, empty }
-  })
-}
-
-export function pointSpecimens(kit) {
-  const diameter = kit.number("{part.point.size}")
-  const cases = [
-    { fill: "ring" },
-    { emphasis: "emphasised" },
-    { emphasis: "muted" },
-    { hard: "Long text", text: "Manual identity checks pending" },
-    { hard: "Empty text", text: "" },
-    { hard: "Number text", text: "1,248.75" },
-  ]
-  return cases.map(({ hard, ...sample }) => {
-    const props = { ...sample, treatment: hard === undefined ? "dot" : "label" }
-    return {
-      props,
-      hard,
-      node: kit.part("point", props),
-      empty: hard === "Empty text",
-      diameter: sample.text ? undefined : diameter,
-    }
-  })
 }
 
 export function tableSpecimens(kit, name) {
