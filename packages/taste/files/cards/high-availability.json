@@ -1,0 +1,139 @@
+{
+  "name": "high-availability",
+  "kind": "block",
+  "exhibits": ["architecture-diagram", "technical-figure"],
+  "layout": "graph",
+  "job": "Use high-availability to show how one region continues serving after the loss of a named availability zone: simultaneously serving mirrored zones, a group spanning them, health-based routing and the surviving route. Use architecture for fewer than two mirrored zones, multi-region-failover for failover between regions, or cell-architecture for containment by a cell routing key.",
+  "references": [
+    {
+      "title": "Google Cloud Architecture Center, Regional deployment on Compute Engine",
+      "url": "https://docs.cloud.google.com/architecture/regional-deployment-compute-engine",
+      "what was measured": "Regional deployment architecture. SVG artboard 830 × 1221.9, fit 0.884×. Element name Compute Engine on the web tier (11.4 px ink): 15.9 px. Gap regional load balancer to centre web replica, vertical: about 66 px. Zone padding web-tier regional MIG left to first replica card: about 12 px. An illustration of spanning groups; outage behaviour appears in the text."
+    },
+    {
+      "title": "Google Cloud Architecture Center, Regional deployment archetype",
+      "url": "https://docs.cloud.google.com/architecture/deployment-archetypes/regional",
+      "what was measured": "Single-region diagram. SVG artboard 498.2 × 768, fit 1.406×. Element name Frontend (19.1 px ink): 26.5 px. Gap external load balancer to centre frontend, vertical: about 54 px. Zone padding region left edge to first frontend card: about 26 px."
+    },
+    {
+      "title": "AWS Builder’s Library, Static stability using Availability Zones",
+      "url": "https://builder.aws.com/content/3K9SiqiJ369TGkkGzqPM95BuYWI/static-stability-using-availability-zones",
+      "what was measured": "Application Load Balancer and three availability zones. 974 × 547 WebP, fit 1.971×. Element name EC2 Instances (15.8 px ink): 21.9 px. Gap load balancer to centre instance stack, vertical: about 110 px. Zone padding Auto Scaling group left to first EC2 stack: about 58 px."
+    },
+    {
+      "title": "AWS Reference Architecture Diagrams, Web Application Architecture on AWS",
+      "url": "https://docs.aws.amazon.com/pdfs/reference-architecture-diagrams/latest/web-application-architecture/web-application-architecture.pdf",
+      "page": 4,
+      "what was measured": "Single-region web application; official PDF, physical p. 4. Embedded raster 1013 × 575, fit 1.878×. Element name EC2 Instances (16.9 px ink): 23.5 px. Gap Route 53 to WAF, vertical: about 96 px. Zone padding public subnet left to NAT gateway icon: about 82 px. Count 18 topology parts and 15 named frames; the small web-server role label is about 11.3 px ink, nominally 15.7 px."
+    },
+    {
+      "title": "AWS re:Invent 2024 ARC334, Building resilient applications on AWS with Capital One",
+      "url": "https://d1.awsstatic.com/onedam/marketing-channels/website/aws/en_US/events/approved/reinvent-2025/reinvent/2024/slides/arc/ARC334_Building-resilient-applications-on-AWS-with-Capital-One.pdf",
+      "page": 97,
+      "what was measured": "Route 53 ARC zonal shift, physical p. 97. Source page 960 × 540 pt, fit 2 px/pt. Instances is 11.04 pt, fitted to 22.1 px. Gap 118 px from the left load balancer icon bottom at y≈249 pt to the EC2 stack top at y≈308 pt. Padding 16 px from the top of AZ 1 at y≈208 pt to the top of its load balancer at y≈216 pt. Shows a zonal shift out of AZ 3 with an unavailable-load-balancer mark, although its original branch remains drawn."
+    }
+  ],
+  "rules": [
+    {
+      "id": "high-availability-one-region",
+      "rule": "Does one named region contain at least two named availability zones, each shown accepting production traffic in the normal state?",
+      "source": {
+        "id": "G4-NET-AWS-STATIC",
+        "section": "Static stability patterns / Active-active on Availability Zones example: A load-balanced service"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "high-availability-mirrored-roles",
+      "rule": "Can the reader pair each critical serving role with its same-role replica in another zone?",
+      "source": {
+        "id": "G4-NET-GCP-REGIONAL",
+        "section": "Architecture / Single-region figure and its description of frontend and backend components in three zones"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "high-availability-shared-group",
+      "rule": "Does a named serving group visibly span its member zones, with the scope of the shared load balancer clear?",
+      "source": {
+        "id": "G4-NET-AWS-STATIC",
+        "section": "Static stability patterns / Active-active on Availability Zones example: “an Auto Scaling group that spans the three Availability Zones” behind one Application Load Balancer"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "high-availability-health-and-route",
+      "rule": "Does the named zone-loss case identify which zone is unhealthy, relate the health signal to the routing decision and show traffic continuing through the corresponding healthy replicas?",
+      "source": {
+        "id": "G4-NET-AWS-STATIC",
+        "section": "Static stability patterns / Active-active example, paragraph after the figure on failed health checks and traffic shifting. AWS ARC334, PDF p. 97, illustrates visible impairment in one AZ and the surviving AZs. A1 requires the named case and explicit remaining route."
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "high-availability-scoped-path",
+      "rule": "Does the diagram stay at the serving tier and replica level, with data-role differences called out only where they affect the surviving route?",
+      "source": {
+        "id": "FIELD-azure-well-architected-architecture-design-diagrams",
+        "section": "Diagramming practices / Layer, don’t overload; Google regional archetype distinguishes database main and replicas"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "high-availability-key",
+      "rule": "Does the key explain every line style, border and mark the diagram uses, and repeat nothing already labelled in place? An icon inside a card that names its service is labelled by that card.",
+      "source": {
+        "id": "C4C",
+        "section": "Elements and Relationships (meaning of visual encodings), and Notation / Diagrams (key or legend) in C4N"
+      },
+      "basis": "standard"
+    }
+  ],
+  "range": [
+    {
+      "case": "Smallest box, 912 × 536 px",
+      "expected": "Estimate, not rendered. Parts are cards 248 px wide and 88 px tall: a bold 24 px name of up to 224 px and one 24 px detail line at 1.3 leading, with 12 px insets. A name that wraps adds 32 px. Width: two 304 px zone columns (card plus 2 × 16 px zone inset), a 192 px routing aisle and 112 px of side insets. Height for one mirrored role row: 48 px heading, 88 px load balancer, 56 px routing, a 168 px zone frame (56 px heading and insets, a 96 px row, 16 px inset), 40 px group label, 72 px for state and key and 32 px outer insets, which is 504 px; “Application replica” is 226 px at 24 px bold and wraps, so 536 px. The load balancer sits 112 px above the first replica, inside the measured 54-118 px link gap. Each further role row adds 144 px: a 48 px gap and a 96 px row, so linked cards in neighbouring rows are 56 px apart, also inside it. Refuse smaller boxes and state the minimum."
+    },
+    {
+      "case": "Two serving replicas in two zones",
+      "expected": "Show one replica per zone, under one spanning group with a shared load balancer and the health signal. Name one failed zone and show the remaining route to the surviving replica."
+    },
+    {
+      "case": "Largest slide case",
+      "expected": "Use up to three serving availability zones, eight parts and five named frames. Two mirrored role rows take the smallest box plus 144 px, 680 px, the whole slide body; three zone columns need 1216 px of width."
+    },
+    {
+      "case": "Poster range",
+      "expected": "Four to fourteen named frames and up to seventeen topology parts, recomputed for 24 px text. The AWS web application PDF p. 4 has eighteen parts and fifteen frames with element names at about 23.5 px nominal; the area ratio (23.5 / 24)² = 0.96 gives seventeen parts and fourteen frames. Its smallest readable line (“web servers”, about 15.7 px nominal) is recorded only: no text on the poster is under 24 px. Beyond this, refuse with “split it” (G4-7: no larger page)."
+    },
+    {
+      "case": "Long zone or replica names",
+      "expected": "Wrap to two lines using measured widths, preserving the same role order in each zone. Put a longer failure description next to the scenario label."
+    },
+    {
+      "case": "Missing health mechanism, failing zone or surviving path",
+      "expected": "Refuse the availability claim and identify the missing input. For a single zone or unpaired serving roles use architecture. For a region loss use multi-region-failover. For routing-key isolation use cell-architecture."
+    }
+  ],
+  "measures": [
+    {
+      "id": "high-availability-link-gap",
+      "what": "Clear span sampled between linked elements",
+      "how": "After the same fit, measure the facing bounds of the named linked shapes on the sampled axis. Use icon outlines when the reference has no element boxes. For a routed path, use the straight projection on the stated axis.",
+      "min": 54,
+      "max": 118,
+      "unit": "px",
+      "basis": "Observed min–max from 5 of 5 references, rounded outward. The bounds describe the sampled spans. Our boxes sit inside it: 112 px from load balancer to replica and 56 px between linked role rows."
+    },
+    {
+      "id": "high-availability-zone-padding",
+      "what": "Inside inset of the sampled zone",
+      "how": "After the same fit, measure from the named zone boundary to the nearest edge of the named interior shape along the stated side. Skip figures that have no zone boundary.",
+      "min": 12,
+      "max": 82,
+      "unit": "px",
+      "basis": "Observed min–max from 5 of 5 references, rounded outward. The bounds describe the sampled spans."
+    }
+  ],
+  "instead": ["legend-only-if-needed"]
+}
