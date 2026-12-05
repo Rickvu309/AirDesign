@@ -15,13 +15,15 @@ import { kitFor } from "./parts/index.js"
 import { variablesOf } from "./variables.js"
 import { block, blockDefinitions, linkedTree } from "./blocks/index.js"
 
-function withRefit(tree: TreeNode, node: Node, box: Props["box"]): TreeNode {
+const boxSides = ["x", "y", "w", "h"] as const
+
+function withRefit(tree: TreeNode, node: Node, box: Props["box"], keepWidth = false): TreeNode {
   const props = typeof tree.props === "function" ? undefined : tree.props
   if (props?.box === undefined) return tree
   const bound = propOf(node, "bound")
   const kept = Object.fromEntries(
-    (["x", "y", "w", "h"] as const).flatMap((side) =>
-      bound?.[`box.${side}`] === undefined ? [[side, box[side]]] : [],
+    boxSides.flatMap((side) =>
+      bound?.[`box.${side}`] === undefined && (side !== "w" || !keepWidth) ? [[side, box[side]]] : [],
     ),
   )
   return { ...tree, props: { ...props, box: { ...props.box, ...kept } } }
@@ -56,22 +58,32 @@ export const restyledBlocks: NonNullable<PlacementRules["restyle"]> = function* 
     if (definition === undefined) continue
     const form =
       origin.form !== undefined && definition.forms.includes(origin.form) ? origin.form : definition.forms[0]!
+    const held = propOf(node, "box")
+    const fitWidth = definition.fitWidth === true
     let was: ReturnType<typeof definition.build>
     try {
-      was = definition.build(origin.props, kitFor(definition, { theme: before.theme, variables: prior }), form)
+      was = definition.build(
+        origin.props,
+        kitFor(definition, { theme: before.theme, variables: prior }),
+        form,
+        fitWidth ? held?.w : undefined,
+      )
     } catch (error) {
       if (error instanceof BlockPropertyError) continue
       throw error
     }
-    const room = refitBox(node, variables, before.size, size)
-    const held = propOf(node, "box")
+    const fitted = refitBox(node, variables, before.size, size)
+    const bodyWidth = "layout.region.body.w"
+    const body = Number(variables[bodyWidth])
+    const room =
+      resized && fitWidth && fitted !== undefined && held !== undefined && held.w === prior[bodyWidth]
+        ? { ...fitted, w: body, x: held.x === (before.size.w - held.w) / 2 ? (size.w - body) / 2 : fitted.x }
+        : fitted
     const refit =
       resized &&
       room !== undefined &&
       held !== undefined &&
-      (["x", "y", "w", "h"] as const).some(
-        (side) => propOf(node, "bound")?.[`box.${side}`] === undefined && room[side] !== held[side],
-      )
+      boxSides.some((side) => propOf(node, "bound")?.[`box.${side}`] === undefined && room[side] !== held[side])
     let nextForm = form
     if (definition.forms.length > 1) {
       try {
@@ -82,7 +94,12 @@ export const restyledBlocks: NonNullable<PlacementRules["restyle"]> = function* 
         if (!(error instanceof BlockPropertyError)) throw error
       }
     }
-    const next = definition.build(origin.props, kitFor(definition, { theme, variables }), nextForm)
+    const next = definition.build(
+      origin.props,
+      kitFor(definition, { theme, variables }),
+      nextForm,
+      fitWidth ? room?.w : undefined,
+    )
     const same = form === nextForm && sameValue(was.frame, next.frame)
     if (same && !monoChanged && !refit) continue
     const base = linkedTree(definition, was, form, prior)
@@ -93,7 +110,7 @@ export const restyledBlocks: NonNullable<PlacementRules["restyle"]> = function* 
       op: "rebuild",
       target: node.id,
       base: refit ? withRefit(legacyBase, node, held) : legacyBase,
-      next: refit ? withRefit(rebuilt, node, room) : rebuilt,
+      next: refit ? withRefit(rebuilt, node, room, fitWidth) : rebuilt,
     }
   }
 }

@@ -1,0 +1,464 @@
+{
+  "block": "data-pipeline",
+  "definition": "sha256:e1d625a73b920275caf6fce354a0d72dce44418669d1f7b61ab028de38363567",
+  "checklist": "sha256:794e3e9f4e8e13b742dce2ee02b0d721fd302edabfa2dbadd6d5a47f9aa3aba3",
+  "judge": {
+    "vendor": "xai",
+    "model": "grok-4.7"
+  },
+  "date": "2026-12-05",
+  "images": {
+    "clinical": "sha256:7c1501a1dfa8647abacd305c4833af1fa5a7794152a9c7ac0aa8a8af8e2131c5",
+    "consulting": "sha256:51e42835a5fd4c29296a0642f9496c8c8c7d4edfc1a0f61f71d321f0ce4abfcb",
+    "editorial": "sha256:61fdd0f51bba1f93b75dd5216f75245a1add2a5cac1b1e04abba213c1f1449c4",
+    "midnight": "sha256:2c4125861be4574c2aa6a21f064d369ad08cfeb4d7b73157324f3efca7d0a11d",
+    "neutral": "sha256:e8cec628c51742aba02ec178ce0bc02fa9365b6d84c0ff0efe62f1f6b4daf4ab",
+    "technical": "sha256:39908511f4849e7aee0e2a640992443f38eb8d1f48b313b0a286e8f3313271d2"
+  },
+  "answers": {
+    "clinical": {
+      "data-pipeline-titled-path": {
+        "answer": "yes",
+        "evidence": "The centered title on the white page reads “Tax events enrich point-of-sale orders,” naming the enrichment outcome the sky-blue orders and tax cards follow."
+      },
+      "data-pipeline-stage-semantics": {
+        "answer": "yes",
+        "evidence": "Dashed columns read Bronze intake, Quality checks, then Silver storage: two S3 stores, then the Glue and Glue Spark jobs, then two cleaned S3 stores, left to right."
+      },
+      "data-pipeline-lineage": {
+        "answer": "yes",
+        "evidence": "orders_raw’s slate shaft reaches Order schema and continues to orders_clean; tax_raw’s elbow reaches Order schema while its lower shaft reaches Duplicate removal and then tax_clean, stores drawn apart from the pale job cards."
+      },
+      "data-pipeline-fan-in-out": {
+        "answer": "yes",
+        "evidence": "Each dashed column holds two named cards; Order schema takes both the Raw orders shaft and the tax elbow, tax_raw also branches to Duplicate removal, and Bronze intake sits apart from Silver storage."
+      },
+      "data-pipeline-transform-purpose": {
+        "answer": "yes",
+        "evidence": "The purple-funnel Order schema card says “Enforces order schema,” and the orange-comet Duplicate removal card says “Drops duplicate tax events.”"
+      },
+      "data-pipeline-one-level": {
+        "answer": "yes",
+        "evidence": "Every routed card is an S3 dataset or a Glue or Glue Spark job; the slate [S3] shafts and dashed stage frames do not drop into tables or tasks."
+      },
+      "data-pipeline-notation-key": {
+        "answer": "yes",
+        "evidence": "The unboxed key shows a sky-blue Dataset swatch, a pale Transform job swatch, a dashed Stage box, and a slate “Lineage: data [transport]” arrow; the bucket, funnel, and comet sit on cards that already name Amazon S3, Glue, and Glue Spark."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "The six cards read orders_raw, tax_raw, Order schema, Duplicate removal, orders_clean, and tax_clean, each with a green bucket or a job glyph inside the named card."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black “orders_raw” and “Raw orders” sit on the light blue fill, and the same near-black job titles sit on the pale gray job cards, both well above a 4.5:1 reading."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "“Raw orders [S3]” sits on the shaft into Order schema, each “Tax events [S3]” sits on its own elbow or lower shaft, and the right-hand shafts carry “Clean orders [S3]” and “Unique tax events [S3]” into the silver cards."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Arrow captions repeat the card lines “Raw orders,” “Tax events,” “Clean orders,” and “Unique tax events,” and the [S3] token matches the Amazon S3 wording on those same sky-blue cards."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: the left gap is three slate shafts, Raw orders into Order schema and two Tax events shafts leaving the tax_raw card."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The only short token is [S3], already spelled inside “Amazon S3” on orders_raw; Glue and Glue Spark are written in full on the job cards, and the title says point-of-sale rather than a new short form."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "“Raw orders [S3]” and both “Tax events [S3]” lines are near-black on the white gap, far above 4.5:1, as are the clean-orders and unique-tax captions on the right."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stacked bar with a separate key: the footer is a sky-blue Dataset swatch, a pale job swatch, a dashed Stage sample, and one slate lineage arrow."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Dataset, Transform job, Stage, and the lineage arrow sit in an open row on the white footer; the dashed lines above that row are the bottoms of the three stage frames, not a box around the key."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "The Stage sample is a dashed outline and the lineage entry is an arrow, while Dataset versus Transform job is also written on the cards as “[Dataset: Amazon S3]” and “[Job: Glue].”"
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "The footer words “Dataset,” “Transform job,” “Stage,” and “Lineage: data [transport]” are dark slate on white, comfortably above 4.5:1."
+      }
+    },
+    "consulting": {
+      "data-pipeline-titled-path": {
+        "answer": "yes",
+        "evidence": "A heavy navy title, “Tax events enrich point-of-sale orders,” names the enrichment the icon-free periwinkle order and tax cards carry."
+      },
+      "data-pipeline-stage-semantics": {
+        "answer": "yes",
+        "evidence": "Bronze intake holds the two cobalt-rimmed S3 cards, Quality checks holds the two pale jobs, and Silver storage holds the two cleaned S3 cards, in that left-to-right order."
+      },
+      "data-pipeline-lineage": {
+        "answer": "yes",
+        "evidence": "A straight shaft leaves the periwinkle orders_raw card for Order schema and then orders_clean; tax_raw sends an elbow up into Order schema and a lower shaft through Duplicate removal into tax_clean."
+      },
+      "data-pipeline-fan-in-out": {
+        "answer": "yes",
+        "evidence": "All three columns contain two named cards; Order schema is entered by the Raw orders shaft and the tax elbow, tax_raw also splits downward to Duplicate removal, and the bronze cards are a tier apart from the silver cards."
+      },
+      "data-pipeline-transform-purpose": {
+        "answer": "yes",
+        "evidence": "Icon-free Order schema reads “Enforces order schema,” and the pale Duplicate removal card reads “Drops duplicate tax events.”"
+      },
+      "data-pipeline-one-level": {
+        "answer": "yes",
+        "evidence": "The route stays on Amazon S3 dataset cards and Glue or Glue Spark job cards; nothing inside the cobalt frames is a column, file, or task."
+      },
+      "data-pipeline-notation-key": {
+        "answer": "yes",
+        "evidence": "With no glyphs on the cards, the open key accounts for the periwinkle Dataset fill and cobalt rim, the pale Transform job fill, the dashed Stage frame, and the arrow labelled “Lineage: data [transport].”"
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "orders_raw, tax_raw, Order schema, Duplicate removal, orders_clean, and tax_clean are printed on the six cards; no unnamed extra node sits on the white page."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Navy “orders_raw,” “[Dataset: Amazon S3],” and “Raw orders” are dark on the bright periwinkle fill, and the same navy type sits on the near-white job cards, both above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "On the white gap, “Raw orders [S3]” rides the upper shaft into Order schema, one “Tax events [S3]” rides the elbow, and the other rides the lower shaft into Duplicate removal."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The shafts use “Raw orders,” “Tax events,” “Clean orders,” and “Unique tax events,” the same captions printed under the periwinkle and pale cards, with [S3] standing for the Amazon S3 line already on each store."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: cobalt-rimmed orders_raw and tax_raw cards feed three arrow shafts across a white gap."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "[S3] is the short form of “Amazon S3” already printed on the periwinkle stores; the jobs spell Glue and Glue Spark, and the title does not coin a shorter name."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Navy “Raw orders [S3]” and “Tax events [S3]” sit on the white gap between the cobalt stage frames, well above 4.5:1."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stacked bar with a separate key: the footer swatches are a cobalt-rimmed periwinkle Dataset, a pale Transform job, a dashed Stage, and a lineage arrow."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The four key entries sit loose on the white footer under the stage frames, with no rectangle drawn around the swatches."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Stage is a dashed rectangle and lineage is an arrowhead, and the periwinkle cards themselves say “[Dataset: Amazon S3]” while the pale cards say “[Job: Glue]” or “[Job: Glue Spark].”"
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Footer labels “Dataset,” “Transform job,” “Stage,” and “Lineage: data [transport]” are navy on white, above 4.5:1."
+      }
+    },
+    "editorial": {
+      "data-pipeline-titled-path": {
+        "answer": "yes",
+        "evidence": "On the ivory page the title “Tax events enrich point-of-sale orders” names the enrichment that runs from the clay order and tax cards to the silver stores."
+      },
+      "data-pipeline-stage-semantics": {
+        "answer": "yes",
+        "evidence": "Bronze intake groups the two rust-rimmed S3 stores, Quality checks groups the two oatmeal jobs, and Silver storage groups the two cleaned S3 stores, in story order."
+      },
+      "data-pipeline-lineage": {
+        "answer": "yes",
+        "evidence": "Brown shafts run from clay orders_raw through Order schema to orders_clean, and from tax_raw both up the elbow into Order schema and straight through Duplicate removal into tax_clean."
+      },
+      "data-pipeline-fan-in-out": {
+        "answer": "yes",
+        "evidence": "Two clay or oatmeal cards sit in every column; Order schema receives the Raw orders shaft and the tax elbow, tax_raw also branches to Duplicate removal, and bronze stores are tiered apart from silver stores."
+      },
+      "data-pipeline-transform-purpose": {
+        "answer": "yes",
+        "evidence": "The oatmeal Order schema card says “Enforces order schema,” and Duplicate removal says “Drops duplicate tax events,” with no icon in either card."
+      },
+      "data-pipeline-one-level": {
+        "answer": "yes",
+        "evidence": "Clay cards are Amazon S3 datasets and oatmeal cards are Glue or Glue Spark jobs; the brown [S3] shafts do not open into columns or code."
+      },
+      "data-pipeline-notation-key": {
+        "answer": "yes",
+        "evidence": "The open key’s rust-rimmed clay Dataset swatch, oatmeal Transform job swatch, dashed Stage sample, and brown “Lineage: data [transport]” arrow cover the fills, rims, dashes, and shafts actually drawn."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "orders_raw and tax_raw are named on the clay cards, Order schema and Duplicate removal on the oatmeal cards, and orders_clean and tax_clean on the right-hand clay cards."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark brown “orders_raw” and “Raw orders” read clearly on the clay fill, and the same dark brown job titles read on the oatmeal cards, above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "“Raw orders [S3]” is on the shaft leaving the upper clay card, the elbow’s “Tax events [S3]” points into Order schema, and the lower “Tax events [S3]” points into Duplicate removal."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Shaft text copies the clay-card captions “Raw orders” and “Tax events” and the silver captions “Clean orders” and “Unique tax events,” while [S3] echoes “Amazon S3” on each store."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: rust-rimmed clay cards connect by brown arrow shafts labelled Raw orders and Tax events."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "[S3] abbreviates the “Amazon S3” already set on the clay cards; Glue and Glue Spark are not shortened, and the ivory title spells point-of-sale in full."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark brown “Raw orders [S3]” and “Tax events [S3]” sit on the ivory gap, above 4.5:1, matching the dark captions on the right-hand shafts."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stacked bar with a separate key: the ivory footer shows a rust-rimmed clay Dataset swatch, an oatmeal job swatch, a dashed Stage, and a brown lineage arrow."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Those four swatches sit in a free row on the ivory footer, with empty page around them rather than a drawn legend frame."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "The Stage swatch is dashed and the lineage swatch is an arrow, and each clay card prints “[Dataset: Amazon S3]” while each oatmeal card prints “[Job: Glue]” or “[Job: Glue Spark].”"
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "“Dataset,” “Transform job,” “Stage,” and “Lineage: data [transport]” are dark brown on ivory, above 4.5:1."
+      }
+    },
+    "midnight": {
+      "data-pipeline-titled-path": {
+        "answer": "yes",
+        "evidence": "White title text on the navy page, “Tax events enrich point-of-sale orders,” names the enrichment the steel-blue stores and dark job cards follow."
+      },
+      "data-pipeline-stage-semantics": {
+        "answer": "yes",
+        "evidence": "Light dashed frames step from Bronze intake’s two steel-blue S3 cards, through Quality checks’ two near-black jobs, to Silver storage’s two cleaned S3 cards."
+      },
+      "data-pipeline-lineage": {
+        "answer": "yes",
+        "evidence": "Pale shafts run from orders_raw into the dark Order schema card and on to orders_clean, while tax_raw elbows into Order schema and also runs through the dark Duplicate removal card to tax_clean."
+      },
+      "data-pipeline-fan-in-out": {
+        "answer": "yes",
+        "evidence": "Each navy stage frame holds two named cards; the dark Order schema card takes two incoming pale shafts, tax_raw branches to Duplicate removal, and the bronze steel-blue stores are tiered from the silver ones."
+      },
+      "data-pipeline-transform-purpose": {
+        "answer": "yes",
+        "evidence": "White type on the dark Order schema card says “Enforces order schema” under the purple funnel, and Duplicate removal says “Drops duplicate tax events” under the orange comet."
+      },
+      "data-pipeline-one-level": {
+        "answer": "yes",
+        "evidence": "Cards stay at Amazon S3 datasets and Glue or Glue Spark jobs on the navy page; the pale [S3] shafts are the transports between those cards, not a finer layer."
+      },
+      "data-pipeline-notation-key": {
+        "answer": "yes",
+        "evidence": "The footer key shows a blue-rimmed Dataset swatch, a near-black Transform job swatch, a light dashed Stage, and a pale “Lineage: data [transport]” arrow; the bucket, funnel, and comet are on cards that already name Amazon S3, Glue, and Glue Spark."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "White names orders_raw, tax_raw, Order schema, Duplicate removal, orders_clean, and tax_clean are visible on all six cards against the navy page."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "White “orders_raw” and “Raw orders” on the steel-blue cards, and white “Order schema” on the near-black job card, both clear the 4.5:1 mark."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Pale-gap labels put “Raw orders [S3]” on the shaft into Order schema, “Tax events [S3]” on the elbow and again on the shaft into Duplicate removal, then “Clean orders [S3]” and “Unique tax events [S3]” on the outbound shafts."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Those shaft captions match the white card lines “Raw orders,” “Tax events,” “Clean orders,” and “Unique tax events,” and [S3] matches “Amazon S3” on the steel-blue stores."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: pale shafts cross the navy gap from the steel-blue orders_raw and tax_raw cards into the dark jobs."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "[S3] is taken from “Amazon S3” printed in white on the steel-blue cards; Glue and Glue Spark stay fully written, and the white title does not invent a shorter outcome name."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White and light “Raw orders [S3]” and “Tax events [S3]” sit on the deep navy gap, above 4.5:1."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stacked bar with a separate key: the navy footer’s key is a blue Dataset swatch, a near-black job swatch, a dashed Stage, and a pale lineage arrow."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The four key samples sit directly on the navy footer with no enclosing panel; only the stage frames’ dashed bottoms pass above them."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Stage is shown as a dashed outline and lineage as an arrow, and the steel-blue cards print “[Dataset: Amazon S3]” while the dark cards print “[Job: Glue]” and “[Job: Glue Spark].”"
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Light footer words “Dataset,” “Transform job,” “Stage,” and “Lineage: data [transport]” read on the navy ground above 4.5:1."
+      }
+    },
+    "neutral": {
+      "data-pipeline-titled-path": {
+        "answer": "yes",
+        "evidence": "Near-black title text “Tax events enrich point-of-sale orders” names the enrichment running through the cornflower orders_raw and tax_raw cards."
+      },
+      "data-pipeline-stage-semantics": {
+        "answer": "yes",
+        "evidence": "Bronze intake’s two cornflower S3 cards lead to Quality checks’ two pale jobs and then to Silver storage’s two cleaned S3 cards."
+      },
+      "data-pipeline-lineage": {
+        "answer": "yes",
+        "evidence": "orders_raw flows by a gray shaft into Order schema and on to orders_clean; tax_raw’s elbow joins Order schema and its lower shaft passes through Duplicate removal to tax_clean, stores kept off the job cards."
+      },
+      "data-pipeline-fan-in-out": {
+        "answer": "yes",
+        "evidence": "Two named cards occupy each column; Order schema shows a fan-in of Raw orders and the tax elbow, tax_raw branches to Duplicate removal, and the cornflower bronze cards are a store tier apart from the silver cards."
+      },
+      "data-pipeline-transform-purpose": {
+        "answer": "yes",
+        "evidence": "Under the purple funnel, Order schema says “Enforces order schema”; under the orange comet, Duplicate removal says “Drops duplicate tax events.”"
+      },
+      "data-pipeline-one-level": {
+        "answer": "yes",
+        "evidence": "The cornflower cards are Amazon S3 datasets and the pale cards are Glue and Glue Spark jobs, with gray [S3] shafts between them and no table or task nodes."
+      },
+      "data-pipeline-notation-key": {
+        "answer": "yes",
+        "evidence": "The open key pairs a blue-rimmed cornflower Dataset swatch, a pale Transform job swatch, a dashed Stage, and “Lineage: data [transport]”; the green bucket, purple funnel, and orange comet stay on cards that name Amazon S3, Glue, and Glue Spark."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "orders_raw, tax_raw, Order schema, Duplicate removal, orders_clean, and tax_clean are each printed in near-black on their own card."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black “orders_raw” and “Raw orders” on the cornflower fill, and near-black job titles on the pale cards, sit above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "“Raw orders [S3]” is tied to the shaft from orders_raw, the two “Tax events [S3]” captions sit on the elbow and the lower tax shaft, and the outbound captions name the shafts into orders_clean and tax_clean."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The gray-shaft captions reuse “Raw orders,” “Tax events,” “Clean orders,” and “Unique tax events” from the cards, and [S3] restates the Amazon S3 service named on the cornflower stores."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: cornflower orders_raw and tax_raw cards with green buckets send gray shafts into the pale jobs."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "[S3] is the service short name already visible in “Amazon S3” on the cornflower cards; Glue, Glue Spark, and point-of-sale are not newly shortened."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black “Raw orders [S3]” and “Tax events [S3]” on the white gap between the dashed frames are above 4.5:1."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stacked bar with a separate key: the white footer shows a cornflower Dataset swatch, a pale job swatch, a dashed Stage sample, and a gray lineage arrow."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The key is a single open row of swatches on white, not wrapped in a legend rectangle."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "A dashed Stage sample and an arrowhead lineage sample add shape, and the cornflower cards print “[Dataset: Amazon S3]” beside the pale cards’ “[Job: Glue]” and “[Job: Glue Spark].”"
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Dark footer text “Dataset,” “Transform job,” “Stage,” and “Lineage: data [transport]” on white is above 4.5:1."
+      }
+    },
+    "technical": {
+      "data-pipeline-titled-path": {
+        "answer": "yes",
+        "evidence": "Navy title text on the mist page, “Tax events enrich point-of-sale orders,” names the enrichment the gray-blue order and tax stores follow."
+      },
+      "data-pipeline-stage-semantics": {
+        "answer": "yes",
+        "evidence": "Bronze intake groups the two gray-blue S3 cards, Quality checks groups the ice-gray Glue and Glue Spark jobs, and Silver storage groups the two cleaned S3 cards, left to right."
+      },
+      "data-pipeline-lineage": {
+        "answer": "yes",
+        "evidence": "Slate shafts carry orders_raw through Order schema to orders_clean, and carry tax_raw up an elbow into Order schema as well as through Duplicate removal to tax_clean."
+      },
+      "data-pipeline-fan-in-out": {
+        "answer": "yes",
+        "evidence": "Every mist-page column has two named cards; Order schema takes the Raw orders shaft plus the tax elbow, tax_raw branches to Duplicate removal, and bronze gray-blue stores are tiered from the silver stores."
+      },
+      "data-pipeline-transform-purpose": {
+        "answer": "yes",
+        "evidence": "The ice-gray Order schema card, under its purple funnel, says “Enforces order schema,” and Duplicate removal says “Drops duplicate tax events.”"
+      },
+      "data-pipeline-one-level": {
+        "answer": "yes",
+        "evidence": "Gray-blue cards are Amazon S3 datasets and ice-gray cards are Glue and Glue Spark jobs; the slate [S3] shafts stay at that same service grain."
+      },
+      "data-pipeline-notation-key": {
+        "answer": "yes",
+        "evidence": "On the mist footer the key shows a slate-blue Dataset swatch, an ice Transform job swatch, a dashed Stage, and “Lineage: data [transport]”; bucket, funnel, and comet glyphs sit inside cards that already name Amazon S3, Glue, and Glue Spark."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Navy names orders_raw, tax_raw, Order schema, Duplicate removal, orders_clean, and tax_clean appear on the six cards."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Navy “orders_raw” and “Raw orders” on the gray-blue fill, and navy “Order schema” on the ice-gray job card, are above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "“Raw orders [S3]” labels the shaft from the upper gray-blue card into Order schema, each “Tax events [S3]” labels one tax_raw shaft, and the right-hand shafts are captioned into orders_clean and tax_clean."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Shaft wording matches the card captions “Raw orders,” “Tax events,” “Clean orders,” and “Unique tax events,” and [S3] matches “Amazon S3” on the gray-blue stores."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: the mist gap holds slate shafts from the gray-blue orders_raw and tax_raw cards, each card topped by a green bucket."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "[S3] is already part of “Amazon S3” on the gray-blue cards; the ice-gray jobs spell Glue and Glue Spark, and the navy title spells point-of-sale."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Navy “Raw orders [S3]” and “Tax events [S3]” on the pale mist gap are above 4.5:1."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stacked bar with a separate key: the mist footer is a slate-blue Dataset swatch, an ice job swatch, a dashed Stage, and a slate lineage arrow."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The four key entries rest in an open row on the mist footer, with no drawn box around them."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Stage is a dashed outline and lineage is an arrow, and the gray-blue cards say “[Dataset: Amazon S3]” while the ice-gray cards say “[Job: Glue]” and “[Job: Glue Spark].”"
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Navy footer words “Dataset,” “Transform job,” “Stage,” and “Lineage: data [transport]” on the mist ground are above 4.5:1."
+      }
+    }
+  }
+}

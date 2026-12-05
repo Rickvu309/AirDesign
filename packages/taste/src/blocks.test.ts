@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest"
 
 import { checkLayout, isPart, partNamesOf, type TemplateNode } from "./block-tree.js"
 import { definitions } from "./blocks/block-list.js"
+import { blockDefinitions } from "./blocks/index.js"
 import { block, blockOf, blocks, formats, rebuildOf, style, styles, variablesOf } from "./index.js"
 import { partVariablesByName } from "./part-variables.js"
 import type { Kit } from "./parts/define-part.js"
@@ -69,7 +70,8 @@ describe("blocks and parts", () => {
         it(`draws every ${name} layout with no problems at its minimum in ${id} / ${format}`, () => {
           const { origin } = block(name, {}, { theme, size }).props as Props
           for (const { form, minimum } of forms) {
-            const { base } = rebuildOf({ ...origin, form }, {}, { theme, size, room: {} })
+            const room = blockDefinitions.get(name)?.fitWidth === true ? minimum : {}
+            const { base } = rebuildOf({ ...origin, form }, {}, { theme, size, room })
             const props = base.props as Props
             const shrunk = { ...base, props: { ...props, box: { ...props.box, x: 0, y: 0, ...minimum } } }
             const { doom } = doomFromTree({ theme, size, slides: [{ children: [shrunk] }] })

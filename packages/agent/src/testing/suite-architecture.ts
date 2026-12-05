@@ -3,6 +3,7 @@ import { themeProblems } from "@airdesign/doom/testing"
 import { iconProblems, lineProblems, problemRules, style } from "@airdesign/taste"
 
 import { bpmnProcess } from "./bpmn-scenario.js"
+import { dataPipelineScenario } from "./data-pipeline-example.js"
 import { numberedRouteScenarios } from "./numbered-route-scenarios.js"
 import { cachePatternScenario, requestPathScenario } from "./request-cache-scenarios.js"
 import { type Attempt, type Reason, run } from "./score.js"
@@ -438,6 +439,7 @@ export const architectureScenarios: readonly Scenario[] = [
   stateMachineScenario,
   containerView,
   hybridConnectivityScenario,
+  dataPipelineScenario,
 ]
 
 const classDiagram: Scenario = {

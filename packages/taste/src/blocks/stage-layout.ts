@@ -1,0 +1,424 @@
+import type { LayoutFrame, Place } from "../block-tree.js"
+import type { Kit } from "../parts/define-part.js"
+import { keysFor, layersOf, type ZonePart } from "./zone-layout.js"
+import { type Channel, laneArrow, type ZoneLink } from "./zone-links.js"
+
+type Refuse = (field: string, note: string) => never
+type CardStyle = {
+  readonly tone?: "quiet" | "plain" | "light"
+  readonly outline?: "solid" | "dashed"
+  readonly emphasis?: "default" | "emphasised"
+}
+
+export type StageLayoutInput = {
+  readonly parts: readonly ZonePart[]
+  readonly links: readonly ZoneLink[]
+  readonly refuse: Refuse
+  readonly width?: number
+  readonly limits?: Parameters<typeof layersOf>[1]
+  readonly cardStyle?: (part: ZonePart) => CardStyle
+}
+
+export type StageLayout = {
+  readonly child: LayoutFrame & { readonly props: { readonly box: ReturnType<typeof place>["box"] } }
+  readonly lanes: ReadonlyMap<string, readonly Channel[]>
+}
+
+type Cell = { readonly stage: number; readonly row: number; readonly slot: number; readonly part: ZonePart }
+type Link = {
+  readonly name: string
+  readonly from: Cell
+  readonly to: Cell
+  readonly says: string
+  readonly over: string
+}
+type Wire = Link & { readonly start: number; readonly end: number }
+
+const fixed = { w: "fixed", h: "fixed" } satisfies Place["sizing"]
+
+function place(x: number, y: number, w: number, h: number) {
+  return { box: { x, y, w, h, rotation: 0, flipH: false, flipV: false }, sizing: fixed, absolute: true }
+}
+
+function labelIn({ says, over }: Link, width: number, kit: Kit): string | undefined {
+  const lines: string[] = []
+  let line = ""
+  for (const word of [...says.split(/\s+/), `[${over}]`]) {
+    const joined = line === "" ? word : `${line} ${word}`
+    if (kit.labelSize(joined).w <= width) {
+      line = joined
+      continue
+    }
+    if (
+      line === "" ||
+      lines.length + 1 === kit.number("{sizing.stageLayout.labelLines}") ||
+      kit.labelSize(word).w > width
+    )
+      return undefined
+    lines.push(line)
+    line = word
+  }
+  return [...lines, line].join("\n")
+}
+
+function spread({
+  width,
+  fixedWidth,
+  stages,
+  card,
+  gutters,
+  gutterLimit,
+  growth,
+}: {
+  readonly width: number
+  readonly fixedWidth: number
+  readonly stages: number
+  readonly card: number
+  readonly gutters: readonly number[]
+  readonly gutterLimit: number
+  readonly growth: number
+}) {
+  const gapAt = (gap: number, scale: number) => Math.min(gutterLimit, gap * scale)
+  const fits = (scale: number) =>
+    fixedWidth + stages * card * scale + gutters.reduce((sum, gap) => sum + gapAt(gap, scale), 0) <= width
+  let lower = 1
+  let upper = growth
+  if (fits(upper)) lower = upper
+  while ((upper - lower) * card >= 1) {
+    const middle = (lower + upper) / 2
+    if (fits(middle)) lower = middle
+    else upper = middle
+  }
+  return { cardWidth: Math.floor(card * lower), gaps: gutters.map((gap) => Math.floor(gapAt(gap, lower))) }
+}
+
+function drawWire(
+  wire: Wire,
+  keyFor: ReturnType<typeof keysFor>,
+  label: string,
+  channels: readonly Channel[],
+  labelAt: number,
+  kit: Kit,
+) {
+  const arrow = kit.part("arrow", {
+    name: wire.name,
+    from: keyFor(wire.from.part.name),
+    to: keyFor(wire.to.part.name),
+    direction: channels[0]?.axis === "y" ? "down-down" : "right",
+    label,
+  })
+  return laneArrow(arrow, channels, { from: wire.start, to: wire.end, labelAt })
+}
+
+function forwardWires(links: readonly Link[], y: (cell: Cell) => number): readonly Wire[] {
+  const port = (link: Link, side: "from" | "to", other: "from" | "to") => {
+    const sharing = links.filter((each) => each[side] === link[side]).sort((a, b) => y(a[other]) - y(b[other]))
+    return sharing.length === 1 ? undefined : (sharing.indexOf(link) + 1 / 2) / sharing.length
+  }
+  return links.map((link) => {
+    const start = port(link, "from", "to")
+    const end = port(link, "to", "from")
+    const straight = y(link.from) === y(link.to)
+    return {
+      ...link,
+      start: start ?? (straight ? end : undefined) ?? 1 / 2,
+      end: end ?? (straight ? start : undefined) ?? 1 / 2,
+    }
+  })
+}
+
+function gutterLanes(wires: readonly Wire[], y: (cell: Cell) => number, height: number, refuse: Refuse) {
+  const ends = (line: Wire) => [y(line.from) + height * line.start, y(line.to) + height * line.end]
+  const between = (at: number, a: number, b: number) => Math.min(a, b) < at && at < Math.max(a, b)
+  const mustFollow = (a: Wire, b: Wire) => {
+    const [start, end] = ends(a)
+    const [before, after] = ends(b)
+    return between(end!, before!, after!) || between(before!, start!, end!)
+  }
+  const remaining = [...wires]
+  const ordered: Wire[] = []
+  while (remaining.length > 0) {
+    const ready = remaining.findIndex((a) => !remaining.some((b) => a !== b && mustFollow(a, b)))
+    if (ready === -1)
+      refuse("links", `${remaining[0]!.name} crosses another link: reorder the parts in its stages, or split the flow`)
+    ordered.push(...remaining.splice(ready, 1))
+  }
+  return ordered
+}
+
+function returnWires(loops: readonly Link[], x: (cell: Cell, port: number) => number, refuse: Refuse) {
+  const port = (link: Link, cell: Cell) => {
+    const leaving = loops.filter(({ from }) => from === cell).sort((a, b) => b.to.stage - a.to.stage)
+    const entering = loops.filter(({ to }) => to === cell).sort((a, b) => b.from.stage - a.from.stage)
+    const ports = [...leaving, ...entering]
+    return (ports.indexOf(link) + 1) / (ports.length + 1)
+  }
+  const returns = loops
+    .map((link) => {
+      const start = port(link, link.from)
+      const end = port(link, link.to)
+      return { ...link, start, end, left: x(link.to, end), right: x(link.from, start) }
+    })
+    .sort((a, b) => a.right - a.left - (b.right - b.left))
+  for (const one of returns)
+    if (returns.some((other) => one.left < other.left && other.left < one.right && one.right < other.right))
+      refuse("links", `${one.name} would cross another return: split the feedback paths over two slides`)
+  return returns
+}
+
+export function stageLayout(
+  {
+    parts: source,
+    links,
+    refuse,
+    width: available,
+    limits = { most: source.length, across: source.length },
+    cardStyle = () => ({}),
+  }: StageLayoutInput,
+  kit: Kit,
+): StageLayout {
+  const parts = kit.number("{sizing.stageLayout.icons}") === 0 ? source.map((part) => ({ ...part, icon: "" })) : source
+  const width = available ?? kit.number("{layout.region.body.w}")
+  const stages = layersOf(parts, limits, refuse)
+  const rows = [...new Set(parts.map(({ lane }) => lane?.trim() ?? ""))]
+  const namedRows = rows.some((row) => row !== "")
+  const rowNames = rows.map((row) => row || "Unassigned")
+  const keyFor = keysFor(parts, stages)
+  const cells = stages.map((stage, column) =>
+    rows.map((row, lane) =>
+      parts
+        .filter((part) => part.layer.trim() === stage && (part.lane?.trim() ?? "") === row)
+        .map((part, slot): Cell => ({ stage: column, row: lane, slot, part })),
+    ),
+  )
+  const byName = new Map(cells.flat(2).map((cell) => [cell.part.name.trim(), cell]))
+  const cellOf = (name: string) =>
+    byName.get(name.trim()) ?? refuse("links", `${name} is no part: add it to elements, or fix its spelling`)
+  const joined = new Set<string>()
+  const edges = links.map(({ from: source, to: target, says = "", over }): Link => {
+    const from = cellOf(source)
+    const to = cellOf(target)
+    const name = `${keyFor(source)} to ${keyFor(target)}`
+    if (joined.has(name)) refuse("links", `${name} is linked twice: say both in one label`)
+    joined.add(name)
+    if (to.stage === from.stage || to.stage > from.stage + 1)
+      refuse("links", `${name} must join neighbouring stages: move a part or connect through the intervening stage`)
+    if (to.stage < from.stage)
+      for (const { stage, row, slot, part } of [from, to]) {
+        const column = cells[stage]!
+        if (slot < column[row]!.length - 1 || column.slice(row + 1).some((cell) => cell.length > 0))
+          refuse("links", `${name}: move ${part.name} to the bottom of its stage so the return clears the cards`)
+      }
+    if (says.trim().split(/\s+/).length < 2)
+      refuse("links", `${name}: use two words or more in says to name what moves or changes, such as "Reads sales"`)
+    if (over.trim() === "") refuse("links", `${name}: use over to name how it travels, such as S3 or SQL`)
+    return { name, from, to, says: says.trim(), over: over.trim() }
+  })
+  const gutters = stages
+    .slice(1)
+    .map((_, rank) => edges.filter(({ from, to }) => from.stage === rank && to.stage > rank))
+  const loops = edges.filter(({ from, to }) => from.stage > to.stage)
+  const inset = kit.number("{sizing.stageLayout.inset}")
+  const ownInset = kit.number("{part.boundary.zone.inset}")
+  const extra = inset - ownInset
+  const gap = kit.number("{sizing.stageLayout.rowGap}")
+  const gutterFloor = kit.number("{sizing.stageLayout.gutter}")
+  const gutterLimit = kit.number("{sizing.stageLayout.gutter.max}")
+  const laneStep = kit.number("{sizing.stageLayout.laneStep}")
+  const clearance = kit.number("{sizing.stageLayout.labelClearance}")
+  const floor = kit.number("{sizing.serviceCard.w}")
+  const growth = kit.number("{sizing.stageLayout.growth}")
+  const rowHeading = namedRows
+    ? Math.ceil(Math.max(...rowNames.map((name) => kit.labelSize(name, "label").w))) + gap
+    : 0
+  const headings = stages.map((stage) =>
+    Math.ceil(Math.max(kit.number("{part.boundary.zone.icon}"), kit.labelSize(keyFor(stage), "label").h)),
+  )
+  const fixedWidth = rowHeading + stages.length * 2 * inset
+  const gutterRoom = width - fixedWidth - stages.length * floor
+  const maxGutter = Math.min(gutterLimit, gutterRoom - (gutters.length - 1) * gutterFloor)
+  const shorten = (link: Link, room: number) =>
+    refuse(
+      "links",
+      `shorten says on ${link.name} to fit ${String(kit.number("{sizing.stageLayout.labelLines}"))} lines in ${String(Math.max(0, Math.floor(room)))} px. Keep how it travels in over`,
+    )
+  const spaces = gutters.map((group) => clearance + Math.max(0, group.length - 1) * laneStep)
+  const compact = gutters.map((group, index) => {
+    const space = spaces[index]!
+    const long = group.find((link) => labelIn(link, maxGutter - space, kit) === undefined)
+    if (long !== undefined) shorten(long, maxGutter - space)
+    let low = gutterFloor
+    let high = Math.floor(maxGutter)
+    while (low < high) {
+      const middle = Math.floor((low + high) / 2)
+      if (group.every((link) => labelIn(link, middle - space, kit) !== undefined)) high = middle
+      else low = middle + 1
+    }
+    return low
+  })
+  const gutterWidth = compact.reduce((sum, next) => sum + next, 0)
+  if (gutterWidth > gutterRoom) {
+    const widest = compact.indexOf(Math.max(...compact))
+    const long = gutters[widest]!.find(
+      (link) => labelIn(link, compact[widest]! - spaces[widest]! - 1, kit) === undefined,
+    )
+    if (long !== undefined) shorten(long, compact[widest]! - spaces[widest]! - (gutterWidth - gutterRoom))
+    refuse(
+      "elements",
+      `the stage columns need ${String(Math.ceil(width + gutterWidth - gutterRoom))} px: split the flow`,
+    )
+  }
+  const { cardWidth, gaps } = spread({
+    width,
+    fixedWidth,
+    stages: stages.length,
+    card: floor,
+    gutters: compact,
+    gutterLimit,
+    growth,
+  })
+  const titleWidth = (stage: string) => kit.labelSize(keyFor(stage), "label").w
+  const longStage = stages.find((stage) => titleWidth(stage) > cardWidth)
+  if (longStage !== undefined) refuse("elements", `shorten the stage name ${longStage} to fit its column`)
+  const columnWidth = cardWidth + 2 * inset
+  const xs = stages.map(
+    (_, column) => rowHeading + column * columnWidth + gaps.slice(0, column).reduce((sum, next) => sum + next, 0),
+  )
+  const labels = gutters.map((group, index) => {
+    const room = gaps[index]! - spaces[index]!
+    return new Map(group.map((link) => [link.name, labelIn(link, room, kit) ?? shorten(link, room)]))
+  })
+  const tallestLabel = Math.max(
+    0,
+    ...labels.flatMap((group) => [...group.values()].map((label) => kit.labelSize(label).h)),
+  )
+  const portClearance = tallestLabel + 2 * clearance
+  const cardInset = kit.number("{part.node.inset.compact}")
+  const cardHeight = Math.ceil(
+    Math.max(
+      portClearance,
+      ...parts.map(({ name, type, technology, does, icon }) => {
+        const detail = [type, technology].filter(Boolean).join(": ")
+        const caption = [`**${name.trim()}**`, detail === "" ? "" : `[${detail}]`, does].filter(Boolean).join("\n")
+        const iconHeight = icon ? kit.number("{part.node.icon}") + kit.number("{part.node.icon.gap}") : 0
+        return kit.labelSize(caption, "caption", cardWidth - 2 * cardInset).h + 2 * cardInset + iconHeight
+      }),
+    ),
+  )
+  const headingGap = kit.number("{part.boundary.zone.gap}")
+  const top = inset + Math.max(...headings) + headingGap
+  const placeRows = (rowGap: number) => {
+    const heights = rows.map(
+      (_, row) => Math.max(...cells.map((column) => column[row]!.length)) * (cardHeight + rowGap),
+    )
+    const starts = rows.map((_, row) => top + heights.slice(0, row).reduce((sum, next) => sum + next, 0))
+    const at = ({ row, slot }: Cell) => starts[row]! + slot * (cardHeight + rowGap)
+    return { rowY: starts, y: at, height: top + heights.reduce((sum, next) => sum + next, 0) - rowGap + inset }
+  }
+  const labelRun = kit.number("{sizing.stageLayout.labelRun}")
+  const shortfall = (rowAt: (cell: Cell) => number) =>
+    Math.max(
+      0,
+      ...gutters.flatMap((group, column) =>
+        forwardWires(group, rowAt).map((wire) => {
+          const rise = Math.abs(rowAt(wire.from) + cardHeight * wire.start - rowAt(wire.to) - cardHeight * wire.end)
+          if (rise === 0) return 0
+          return kit.labelSize(labels[column]!.get(wire.name)!).h + clearance + 2 * labelRun - rise
+        }),
+      ),
+    )
+  const { rowY, y, height: diagramHeight } = placeRows(gap + Math.ceil(shortfall(placeRows(gap).y)))
+  const children = stages.map((stage, column) => {
+    const title = keyFor(stage)
+    const contentY = ownInset + headings[column]! + headingGap
+    const cards = cells[column]!.flat().map((cell) => {
+      const { name, type, technology, does, icon } = cell.part
+      return kit.part(
+        "node",
+        {
+          name: keyFor(name),
+          text: name,
+          type,
+          technology,
+          does,
+          icon: icon ?? "",
+          size: "detail",
+          inset: "compact",
+          align: "center",
+          ...cardStyle(cell.part),
+        },
+        {
+          ...place(extra, y(cell) - contentY, cardWidth, cardHeight),
+          sizing: { ...fixed, minH: cardHeight, maxH: cardHeight },
+        },
+      )
+    })
+    return kit.part(
+      "boundary",
+      { name: title, outline: "zone" },
+      {
+        ...place(xs[column]!, 0, columnWidth, diagramHeight),
+        children: [
+          {
+            type: "frame",
+            name: `${title} column`,
+            props: {
+              ...place(0, 0, columnWidth - 2 * ownInset, diagramHeight - contentY - ownInset),
+              absolute: false,
+              layout: { mode: "none" },
+            },
+            children: cards,
+          },
+        ],
+      },
+    )
+  })
+  const laneNames = namedRows
+    ? rowNames.map((name, row) =>
+        kit.part(
+          "label",
+          { name: `Lane ${String(row + 1)}`, text: name, size: "small", weight: "bold", alignV: "center" },
+          place(0, rowY[row]!, rowHeading - gap, cardHeight),
+        ),
+      )
+    : []
+  const lanes = new Map<string, readonly Channel[]>()
+  const arrows = gutters.flatMap((group, column) => {
+    const wires = gutterLanes(forwardWires(group, y), y, cardHeight, refuse)
+    return wires.map((wire, index) => {
+      const offset = (index - (wires.length - 1) / 2) * laneStep
+      const at = xs[column]! + columnWidth + gaps[column]! / 2 + offset
+      const channels: readonly Channel[] = [{ axis: "x", at }]
+      lanes.set(wire.name, channels)
+      const dy = Math.abs(y(wire.from) + cardHeight * wire.start - y(wire.to) - cardHeight * wire.end)
+      const labelAt = 1 / 2 + (dy === 0 ? 0 : offset / (gaps[column]! + 2 * inset + dy))
+      return drawWire(wire, keyFor, labels[column]!.get(wire.name)!, channels, labelAt, kit)
+    })
+  })
+  const bodyWidth = xs.at(-1)! + columnWidth
+  const loopClearance = kit.number("{sizing.stageLayout.loopClearance}")
+  let bottom = diagramHeight
+  const x = (cell: Cell, port: number) => xs[cell.stage]! + inset + cardWidth * port
+  const loopArrows = returnWires(loops, x, refuse).map((wire) => {
+    const dx = wire.right - wire.left
+    const label = labelIn(wire, dx - clearance, kit) ?? shorten(wire, dx - clearance)
+    const { h } = kit.labelSize(label)
+    const at = bottom + loopClearance + h / 2
+    const channels: readonly Channel[] = [{ axis: "y", at }]
+    lanes.set(wire.name, channels)
+    bottom = at + h / 2 + loopClearance
+    const from = at - y(wire.from) - cardHeight
+    const to = at - y(wire.to) - cardHeight
+    const labelAt = (from + dx / 2) / (from + dx + to)
+    return drawWire(wire, keyFor, label, channels, labelAt, kit)
+  })
+  return {
+    child: {
+      type: "frame",
+      name: "System",
+      props: { ...place(0, 0, bodyWidth, Math.ceil(bottom)), absolute: false, layout: { mode: "none" } },
+      children: [...children, ...laneNames, ...arrows, ...loopArrows],
+    },
+    lanes,
+  }
+}

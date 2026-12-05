@@ -13,6 +13,7 @@ import { containerView } from "../container-view.js"
 import { cycle } from "../cycle.js"
 import { dataFlow } from "../data-flow.js"
 import { dataPartitioning } from "../data-partitioning.js"
+import { dataPipeline } from "../data-pipeline.js"
 import { decisionTree } from "../decision-tree.js"
 import { dependencyMap } from "../dependency-map.js"
 import { driverEquation } from "../driver-equation.js"
@@ -70,6 +71,7 @@ export const explain = [
   cycle,
   dataFlow,
   dataPartitioning,
+  dataPipeline,
   decisionTree,
   dependencyMap,
   driverEquation,

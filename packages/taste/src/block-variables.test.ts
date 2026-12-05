@@ -10,6 +10,7 @@ import { blockVariablesByNeed } from "./variables.js"
 const blockNeeds = new Map<string, string>(
   definitions.map(({ name, need }) => [name === "30-60-90" ? "thirty-sixty-ninety.ts" : `${name}.ts`, need]),
 )
+blockNeeds.set("stage-layout.ts", "explain")
 const readers = new Map<string, Set<string>>()
 
 const needFolder = "../files/variables/by-need/"
