@@ -10,7 +10,7 @@ import { changeMap, readChangeGraph } from "./change-map.mjs"
 import { run, runCheck, spawnGroup, stopEveryGroup } from "./check.mjs"
 import { checkSteps } from "./check-steps.mjs"
 import { changedFiles, worktreeFiles } from "./git-files.mjs"
-import { stampChecked, workingTree } from "./checked.mjs"
+import { fetchMainOnce, stampChecked, workingTree } from "./checked.mjs"
 import { blockScopeFor, qualityCardTestIn, testsNamingBlocks } from "./gate-block-scope.mjs"
 import { timeMetric } from "./metrics.mjs"
 import { unrecordedSeconds } from "./spec-seconds.mjs"
@@ -259,6 +259,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     })
   }
   const tree = workingTree(root)
+  fetchMainOnce(root)
   ownTemp = fs.mkdtempSync(path.join(os.tmpdir(), "gate-"))
   const previousTemp = process.env.TMPDIR
   process.env.TMPDIR = ownTemp

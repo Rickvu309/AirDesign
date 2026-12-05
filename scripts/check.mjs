@@ -23,6 +23,11 @@ export const keepSteps = (chosen, keep) =>
     )
     .filter((stage) => stage.length > 0)
 
+export const localRefusal = (chosen, ci) =>
+  !ci && chosen.some((stage) => stage.some((entry) => stepsOf(entry).some(([name]) => name === "unit-tests")))
+    ? "pnpm check runs every unit test, which only ci does. Run pnpm gate here."
+    : undefined
+
 export const runCheck = async ({ chosen, lock, run, all = false, eventName = "", failedFiles = new Set() }) => {
   const failed = []
   let hung = false
@@ -169,6 +174,12 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const ci = onCi(process.env)
   const eventName = process.env.GITHUB_EVENT_NAME
   const part = partOf(process.argv)
+  const chosen = checkSteps.stagesFor(part, ci, shardOf(process.argv), changesFrom(process.env))
+  const refused = localRefusal(chosen, ci)
+  if (refused !== undefined) {
+    console.error(refused)
+    process.exit(1)
+  }
   const ownTemp = fs.mkdtempSync(path.join(os.tmpdir(), "check-"))
   const previousTemp = process.env.TMPDIR
   process.env.TMPDIR = ownTemp
@@ -178,7 +189,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   try {
     result = await runCheck({
       eventName,
-      chosen: checkSteps.stagesFor(part, ci, shardOf(process.argv), changesFrom(process.env)),
+      chosen,
       all: process.argv.includes("--all"),
       failedFiles,
       run: stepRunner({ limitOf: (name) => checkSteps.stepLimit(name, ci), eventName, failedFiles, live: ci }),
