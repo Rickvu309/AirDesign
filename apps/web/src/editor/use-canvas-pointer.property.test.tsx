@@ -1,0 +1,219 @@
+import * as doom from "@airdesign/doom"
+import fc from "fast-check"
+import { act, useRef, type PointerEvent as ReactPointerEvent } from "react"
+import type { Root } from "react-dom/client"
+import { afterAll, beforeAll, expect, it, vi } from "vitest"
+import type { CanvasPan } from "./use-canvas-pan"
+import type { EditorClient } from "./use-deck"
+import { grow, paint, spot } from "./testing/doom-fixtures"
+import { noSelection } from "./selection"
+import { useCanvasPointer } from "./use-canvas-pointer"
+
+type Pointer = ReturnType<typeof useCanvasPointer>
+
+type Op =
+  | { readonly kind: "down"; readonly at: number }
+  | { readonly kind: "move"; readonly x: number; readonly y: number }
+  | { readonly kind: "up" | "cancel" | "blur" | "lost" | "escape" }
+
+let createRoot: typeof import("react-dom/client").createRoot
+let close: () => void
+
+beforeAll(async () => {
+  const name = "jsdom"
+  const { JSDOM } = (await import(name)) as {
+    JSDOM: new (html: string, options: { url: string }) => { window: Window & typeof globalThis }
+  }
+  const { window } = new JSDOM("<!doctype html><html><body></body></html>", { url: "http://localhost/" })
+  close = () => window.close()
+  for (const [key, value] of Object.entries({
+    window,
+    document: window.document,
+    HTMLElement: window.HTMLElement,
+    Element: window.Element,
+    Node: window.Node,
+    Event: window.Event,
+    KeyboardEvent: window.KeyboardEvent,
+    MouseEvent: window.MouseEvent,
+    IS_REACT_ACT_ENVIRONMENT: true,
+  }))
+    vi.stubGlobal(key, value)
+  createRoot = (await import("react-dom/client")).createRoot
+})
+
+afterAll(() => {
+  close()
+  vi.unstubAllGlobals()
+})
+
+const deck = grow([
+  { type: "shape", props: { box: spot(100, 100, 300, 200), fills: paint } },
+  { type: "shape", props: { box: spot(800, 500, 300, 200), fills: paint } },
+])
+const presses = [
+  { x: 250, y: 200 },
+  { x: 950, y: 600 },
+  { x: 1500, y: 950 },
+]
+
+const ops: fc.Arbitrary<Op> = fc.oneof(
+  fc.record({ kind: fc.constant("down" as const), at: fc.nat(presses.length - 1) }),
+  fc.record({
+    kind: fc.constant("move" as const),
+    x: fc.integer({ min: 0, max: 1920 }),
+    y: fc.integer({ min: 0, max: 1080 }),
+  }),
+  fc.constantFrom(
+    { kind: "up" as const },
+    { kind: "cancel" as const },
+    { kind: "blur" as const },
+    { kind: "lost" as const },
+    { kind: "escape" as const },
+  ),
+)
+
+const pressed = 7
+
+function pointed(x: number, y: number, target: EventTarget, buttons: number) {
+  return {
+    button: 0,
+    buttons,
+    pointerId: pressed,
+    clientX: x,
+    clientY: y,
+    ctrlKey: false,
+    shiftKey: false,
+    altKey: false,
+    metaKey: false,
+    target,
+    preventDefault: () => {},
+    getModifierState: () => false,
+  } as unknown as ReactPointerEvent<HTMLElement>
+}
+
+async function mounted() {
+  const host = document.createElement("div")
+  document.body.append(host)
+  const frames: FrameRequestCallback[] = []
+  vi.stubGlobal("requestAnimationFrame", (callback: FrameRequestCallback) => frames.push(callback))
+  vi.stubGlobal("cancelAnimationFrame", (id: number) => {
+    frames[id - 1] = () => {}
+  })
+  const writes = { count: 0 }
+  const counted = <T,>(value: T | null) => {
+    if (value !== null) writes.count += 1
+  }
+  const client = {
+    view: () => deck.view,
+    mint: () => doom.nodeId(`m:${String(writes.count)}`),
+    push: (pushed: readonly doom.Write[]) => {
+      writes.count += pushed.length
+      return { ok: true }
+    },
+  } as unknown as EditorClient
+  const pan = { position: () => ({ x: 0, y: 0 }), moveTo: () => {} } as unknown as CanvasPan
+  const out: { pointer: Pointer | null; stage: HTMLDivElement | null } = { pointer: null, stage: null }
+  function Harness() {
+    const stage = useRef<HTMLDivElement | null>(null)
+    const slideBox = useRef<HTMLDivElement | null>(null)
+    out.pointer = useCanvasPointer({
+      stage,
+      pan,
+      slideBox,
+      client,
+      view: deck.view,
+      geometry: deck.geometry,
+      measure: deck.measure,
+      selection: noSelection,
+      onSelection: () => {},
+      scale: 1,
+      size: { w: 1920, h: 1080 },
+      panning: false,
+      texting: false,
+      onTextEnd: () => {},
+      onTextEdit: () => {},
+      onDraw: () => null,
+      tool: "move",
+      setPreview: counted,
+      setMarquee: counted,
+      setHover: () => {},
+      crop: null,
+      onCrop: () => {},
+      onCropEnd: () => {},
+      slide: deck.slides[0]!,
+      setFlight: counted,
+    })
+    return (
+      <div
+        ref={(element) => {
+          stage.current = element
+          out.stage = element
+          if (element === null) return
+          let captured: number | null = null
+          element.setPointerCapture = (id) => {
+            captured = id
+          }
+          element.hasPointerCapture = (id) => captured === id
+          element.releasePointerCapture = (id) => {
+            if (captured !== id) return
+            captured = null
+            element.dispatchEvent(Object.assign(new Event("lostpointercapture"), { pointerId: id }))
+          }
+        }}
+      >
+        <div ref={slideBox} />
+      </div>
+    )
+  }
+  const root: Root = createRoot(host)
+  await act(async () => root.render(<Harness />))
+  const flush = () => {
+    for (const frame of frames.splice(0)) frame(0)
+  }
+  return {
+    pointer: out.pointer!,
+    stage: out.stage!,
+    writes,
+    flush,
+    unmount: async () => {
+      await act(async () => root.unmount())
+      host.remove()
+    },
+  }
+}
+
+it("ends every gesture on release, cancel, a lost window, a lost capture or Escape, and a later move writes nothing", async () => {
+  await fc.assert(
+    fc.asyncProperty(fc.array(ops, { minLength: 1, maxLength: 12 }), async (sequence) => {
+      const { pointer, stage, writes, flush, unmount } = await mounted()
+      try {
+        let at = { x: 0, y: 0 }
+        for (const op of sequence) {
+          if (op.kind === "down") {
+            at = presses[op.at]!
+            pointer.down(pointed(at.x, at.y, stage, 1))
+          } else if (op.kind === "move") {
+            at = { x: op.x, y: op.y }
+            pointer.move(pointed(op.x, op.y, stage, pointer.dragging() ? 1 : 0))
+            flush()
+          } else {
+            if (op.kind === "up") pointer.up(pointed(at.x, at.y, stage, 0))
+            else if (op.kind === "cancel") pointer.cancel()
+            else if (op.kind === "blur") window.dispatchEvent(new Event("blur"))
+            else if (op.kind === "lost") stage.releasePointerCapture(pressed)
+            else pointer.cancelDrag()
+            expect(pointer.dragging()).toBe(false)
+            const before = writes.count
+            pointer.move(pointed(at.x + 200, at.y + 120, stage, 0))
+            flush()
+            expect(pointer.dragging()).toBe(false)
+            expect(writes.count).toBe(before)
+          }
+        }
+      } finally {
+        await unmount()
+      }
+    }),
+    { numRuns: 150 },
+  )
+})

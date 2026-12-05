@@ -221,6 +221,60 @@ test("Escape during an Alt-drag drops the copy and keeps the original selected",
   expect(await selectedIds(page)).toEqual(["t:1"])
 })
 
+for (const [ending, end] of [
+  ["a lost window", (page: Page) => page.evaluate(() => window.dispatchEvent(new Event("blur")))],
+  [
+    "a lost pointer capture",
+    (page: Page) =>
+      page.evaluate(() => {
+        const stage = document.querySelector("[data-canvas-stage]")!
+        const pointer = Number(stage.getAttribute("data-pressed"))
+        stage.releasePointerCapture(pointer)
+      }),
+  ],
+] as const) {
+  test(`${ending} ends a layer drag and the layer stays where it was`, async ({ page, context, stack }) => {
+    covers("move")
+    const opened = await openEditor(page, context, stack)
+    await landNodes(stack, opened, [
+      { id: "t:1", type: "shape", parent: opened.slide, props: { box: spot(200, 600, 300, 150), fills: accent } },
+    ])
+    const layer = page.locator('[data-slide-box] [data-node="t:1"]')
+    await expect(layer).toBeVisible()
+    const still = (await layer.boundingBox())!
+    await page.evaluate(() => {
+      const stage = document.querySelector("[data-canvas-stage]")!
+      stage.addEventListener(
+        "pointerdown",
+        (event) => stage.setAttribute("data-pressed", String((event as PointerEvent).pointerId)),
+        {
+          capture: true,
+        },
+      )
+    })
+    const from = await slidePoint(page, 350, 675)
+    const to = await slidePoint(page, 450, 800)
+    const later = await slidePoint(page, 700, 900)
+    await page.mouse.move(from.x, from.y)
+    await page.mouse.down()
+    await page.mouse.move(to.x, to.y, { steps: 8 })
+    await expect.poll(async () => (await layer.boundingBox())!.x).toBeGreaterThan(still.x + 20)
+    await end(page)
+    const device = await context.newCDPSession(page)
+    await device.send("Input.dispatchMouseEvent", {
+      type: "mouseMoved",
+      x: later.x,
+      y: later.y,
+      buttons: 0,
+    })
+    await expect.poll(async () => (await layer.boundingBox())!.x).toBeCloseTo(still.x, 0)
+    await page.mouse.move(later.x, later.y, { steps: 4 })
+    await page.mouse.up()
+    expect((await layer.boundingBox())!.x).toBeCloseTo(still.x, 0)
+    expect((await savedNode(stack, opened, "t:1"))?.box).toMatchObject(spot(200, 600, 300, 150))
+  })
+}
+
 test("a drag snaps a layer's edge to another's, and holding Ctrl stops the snap", async ({ page, context, stack }) => {
   covers("move", "snap-off")
   const opened = await openEditor(page, context, stack)
