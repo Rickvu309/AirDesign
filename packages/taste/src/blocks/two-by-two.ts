@@ -1,6 +1,7 @@
 import { focusIn, items, text } from "../block-props.js"
 import { titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
+import { columnFrame, gridFrame, originBox, rowFrame } from "../block-tree.js"
 
 const quadrants = ["Top left", "Top right", "Bottom left", "Bottom right"]
 const looks = {
@@ -48,105 +49,66 @@ export const twoByTwo = defineBlock({
     )
     const titled = title.trim() !== ""
     const up = kit.part("label", { name: "Y name", text: yAxis, size: "small", emphasis: "muted" })
-    return {
-      type: "frame",
-      name: "Two by two",
-      props: {
-        box: {
-          x: 0,
-          y: 0,
-          w: "{layout.region.matrix.w}",
-          h: "{layout.region.body.h}",
-          rotation: 0,
-          flipH: false,
-          flipV: false,
-        },
+    return columnFrame(
+      "Two by two",
+      {
+        box: originBox("{layout.region.matrix.w}", "{layout.region.body.h}"),
         sizing: { w: "fixed", h: "fixed" },
-        layout: {
-          mode: "column",
-          gap: titled ? "{space.100}" : "{gap.related}",
-          padding: { t: 0, r: 0, b: 0, l: 0 },
-          align: "top-left",
-        },
+        gap: titled ? "{space.100}" : "{gap.related}",
       },
-      children: [
+      [
         !titled
           ? up
-          : {
-              type: "frame",
-              name: "Heading",
-              props: {
-                sizing: { w: "fill", h: "hug" },
-                layout: { mode: "column", gap: "{gap.group}", padding: { t: 0, r: 0, b: 0, l: 0 }, align: "top-left" },
-              },
-              children: [kit.part("header", { name: "Title", text: title, size }), up],
-            },
-        {
-          type: "frame",
-          name: "Chart",
-          props: {
-            sizing: { w: "fill", h: "fill" },
-            layout: { mode: "column", gap: 0, padding: { t: 0, r: 0, b: 0, l: 0 }, align: "top-left" },
-          },
-          children: [
-            {
-              type: "frame",
-              name: "Upper",
-              props: {
+          : columnFrame("Heading", { sizing: { w: "fill", h: "hug" }, gap: "{gap.group}" }, [
+              kit.part("header", { name: "Title", text: title, size }),
+              up,
+            ]),
+        columnFrame("Chart", { sizing: { w: "fill", h: "fill" } }, [
+          rowFrame("Upper", { sizing: { w: "fill", h: "fill" } }, [
+            kit.part("axis", { name: "Y axis", direction: "up" }),
+            gridFrame(
+              "Quadrants",
+              {
                 sizing: { w: "fill", h: "fill" },
-                layout: { mode: "row", gap: 0, padding: { t: 0, r: 0, b: 0, l: 0 }, align: "top-left" },
-              },
-              children: [
-                kit.part("axis", { name: "Y axis", direction: "up" }),
-                {
-                  type: "frame",
-                  name: "Quadrants",
-                  props: {
-                    sizing: { w: "fill", h: "fill" },
-                    layout: {
-                      mode: "grid",
-                      columns: [{ fr: 1 }, { fr: 1 }],
-                      rows: [{ fr: 1 }, { fr: 1 }],
-                      gap: "{space.200}",
-                      padding: {
-                        ...(titled ? { t: "{space.050}", b: "{space.050}" } : { t: "{space.100}", b: "{space.200}" }),
-                        r: 0,
-                        l: "{space.200}",
-                      },
-                    },
-                  },
-                  children: given.map(({ action, members }, at) =>
-                    kit.part(
-                      "cell",
-                      {
-                        role: "quadrant",
-                        name: quadrants[at] ?? "",
-                        emphasis: action === lit ? "emphasised" : "default",
-                      },
-                      {
-                        sizing: { w: "fill", h: "fill" },
-                        cell: { row: Math.floor(at / 2), col: at % 2 },
-                        layout: {
-                          mode: "column",
-                          gap: "{gap.related}",
-                          padding: { t: inset, r: inset, b: inset, l: inset },
-                          align: "top-left",
-                        },
-                        children: [
-                          kit.part("header", { name: `Action: ${labels[at]!}`, text: action, size }),
-                          kit.part("caption", { name: `Members: ${labels[at]!}`, text: members }),
-                        ],
-                      },
-                    ),
-                  ),
+                columns: [{ fr: 1 }, { fr: 1 }],
+                rows: [{ fr: 1 }, { fr: 1 }],
+                gap: "{space.200}",
+                padding: {
+                  ...(titled ? { t: "{space.050}", b: "{space.050}" } : { t: "{space.100}", b: "{space.200}" }),
+                  r: 0,
+                  l: "{space.200}",
                 },
-              ],
-            },
-            kit.part("axis", { name: "X axis", direction: "right" }),
-          ],
-        },
+              },
+              given.map(({ action, members }, at) =>
+                kit.part(
+                  "cell",
+                  {
+                    role: "quadrant",
+                    name: quadrants[at] ?? "",
+                    emphasis: action === lit ? "emphasised" : "default",
+                  },
+                  {
+                    sizing: { w: "fill", h: "fill" },
+                    cell: { row: Math.floor(at / 2), col: at % 2 },
+                    layout: {
+                      mode: "column",
+                      gap: "{gap.related}",
+                      padding: { t: inset, r: inset, b: inset, l: inset },
+                      align: "top-left",
+                    },
+                    children: [
+                      kit.part("header", { name: `Action: ${labels[at]!}`, text: action, size }),
+                      kit.part("caption", { name: `Members: ${labels[at]!}`, text: members }),
+                    ],
+                  },
+                ),
+              ),
+            ),
+          ]),
+          kit.part("axis", { name: "X axis", direction: "right" }),
+        ]),
         kit.part("label", { name: "X name", text: xAxis, size: "small", emphasis: "muted", align: "right" }),
       ],
-    }
+    )
   },
 })

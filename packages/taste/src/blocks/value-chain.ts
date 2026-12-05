@@ -9,7 +9,7 @@ import {
   text,
   counts,
 } from "../block-props.js"
-import { type Child, drawBlock, type LayoutFrame } from "../block-tree.js"
+import { type Child, drawBlock, type LayoutFrame, columnFrame, gridFrame, originBox, rowFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
 
@@ -17,7 +17,6 @@ const rules = counts({ fewest: 3, most: 10, roomyStages: 4 })
 const heights = { "one line": "short", "two lines": "regular" } as const
 
 type Stage = Item<"name" | "detail" | "value">
-const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const gutter = { t: 0, r: "{gap.group}", b: 0, l: 0 } as const
 const inset = { t: "{inset.text}", r: "{inset.text}", b: "{inset.text}", l: "{inset.text}" } as const
 const headerInset = {
@@ -51,15 +50,8 @@ function checked(stages: readonly Stage[]) {
   return names
 }
 
-const rowOf = (name: string, children: readonly Child[]): LayoutFrame => ({
-  type: "frame",
-  name,
-  props: {
-    sizing: { w: "fill", h: "hug" },
-    layout: { mode: "row", gap: "{gap.related}", padding: flat, align: "top-left" },
-  },
-  children,
-})
+const rowOf = (name: string, children: readonly Child[]): LayoutFrame =>
+  rowFrame(name, { sizing: { w: "fill", h: "hug" }, gap: "{gap.related}" }, children)
 
 function header(
   kit: Kit,
@@ -91,15 +83,10 @@ function header(
       ...chevron,
       props: { ...chevron.props, geometry: { kind: "preset", name: first ? "homePlate" : "chevron" } },
     }),
-    {
-      type: "frame",
-      name: `Stage header: ${key}`,
-      props: {
-        cell,
-        sizing: { w: "fill", h: "fill" },
-        layout: { mode: "row", gap: "{part.chevron.inset}", padding, align: "center-left" },
-      },
-      children: [
+    rowFrame(
+      `Stage header: ${key}`,
+      { cell, sizing: { w: "fill", h: "fill" }, gap: "{part.chevron.inset}", padding, align: "center-left" },
+      [
         kit.part("marker-number", { name: `Stage number: ${key}`, number: at + 1, treatment: "axis", on }),
         kit.part(
           "label",
@@ -107,35 +94,27 @@ function header(
           { sizing: { w: "fill", h: "fill" } },
         ),
       ],
-    },
+    ),
   ]
 }
 
 function detail(kit: Kit, { detail: said, value }: Stage, key: string, valued: boolean, marker: ListMarker): Child {
-  return {
-    type: "frame",
-    name: `Detail: ${key}`,
-    props: {
-      sizing: { w: "fill", h: "hug" },
-      layout: { mode: "column", gap: "{gap.related}", padding: gutter, align: "top-left" },
-    },
-    children: [
-      ...(valued
-        ? [
-            kit.part("caption", {
-              name: `Value: ${key}`,
-              text: value.trim() === "" ? notMeasured : value,
-              ink: "inherit",
-              weight: "bold",
-              emphasis: value.trim() === "" ? "muted" : "default",
-            }),
-          ]
-        : []),
-      ...(said.trim() === ""
-        ? []
-        : [kit.part("list-item", { name: `Activities: ${key}`, text: said, size: "caption", marker })]),
-    ],
-  }
+  return columnFrame(`Detail: ${key}`, { sizing: { w: "fill", h: "hug" }, gap: "{gap.related}", padding: gutter }, [
+    ...(valued
+      ? [
+          kit.part("caption", {
+            name: `Value: ${key}`,
+            text: value.trim() === "" ? notMeasured : value,
+            ink: "inherit",
+            weight: "bold",
+            emphasis: value.trim() === "" ? "muted" : "default",
+          }),
+        ]
+      : []),
+    ...(said.trim() === ""
+      ? []
+      : [kit.part("list-item", { name: `Activities: ${key}`, text: said, size: "caption", marker })]),
+  ])
 }
 
 export const valueChain = defineBlock({
@@ -201,42 +180,32 @@ export const valueChain = defineBlock({
               },
             ),
           ]
-    return {
-      type: "frame",
-      name: "Value chain",
-      props: {
-        box: { x: 0, y: 0, w: "{layout.region.body.w}", h: 0, rotation: 0, flipH: false, flipV: false },
-        sizing: { w: "fixed", h: "hug" },
-        layout: { mode: "column", gap: "{gap.group}", padding: flat, align: "top-left" },
-      },
-      children: [
+    return columnFrame(
+      "Value chain",
+      { box: originBox("{layout.region.body.w}", 0), sizing: { w: "fixed", h: "hug" }, gap: "{gap.group}" },
+      [
         ...band,
-        {
-          type: "frame",
-          name: "Chain",
-          props: {
+        gridFrame(
+          "Chain",
+          {
             sizing: { w: "fill", h: "hug" },
-            layout: {
-              mode: "grid",
-              columns: names.map(() => ({ fr: 1 })),
-              rows: ["hug"],
-              gap: "{gap.related}",
-              padding: flat,
-            },
+            columns: names.map(() => ({ fr: 1 })),
+            rows: ["hug"],
+            gap: "{gap.related}",
           },
-          children: names.flatMap((name, at) =>
+          names.flatMap((name, at) =>
             header(kit, name, keys[at]!, at, {
               lit: name === lit,
               height: heights[form],
               wideStages: names.length <= rules.roomyStages,
             }),
           ),
-        },
+        ),
         rowOf(
           "Details",
           stages.map((stage, at) => detail(kit, stage, keys[at]!, valued, marker)),
         ),
       ],
-    }
+    )
   },
 })

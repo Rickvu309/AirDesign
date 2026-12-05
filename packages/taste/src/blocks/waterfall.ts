@@ -2,6 +2,7 @@ import { BlockPropertyError, row, rows, text, keysOf } from "../block-props.js"
 import { chartFrame, zeroAxis, digitsOf, shown, signed, subtitleMeaning, suffixMeaning, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 import { sourceProperty } from "./source-line.js"
+import { plotFrame } from "../block-tree.js"
 
 const half = 1 / 2
 
@@ -67,19 +68,14 @@ export const waterfall = defineBlock({
       "Waterfall chart",
       "{layout.region.body.w}",
       { title, subtitle, source },
-      {
-        type: "frame",
-        name: "Plot",
-        props: {
+      plotFrame(
+        "Plot",
+        {
           sizing: { w: "fill", h: "fill" },
-          layout: {
-            mode: "plot",
-            x: { kind: "band", count: bars.length, share: "{chart.barShare}", max: "{chart.columnMax}" },
-            y: { kind: "linear", min: low, max: high > low ? high : low + 1 },
-            padding: { t: 0, r: 0, b: 0, l: 0 },
-          },
+          x: { kind: "band", count: bars.length, share: "{chart.barShare}", max: "{chart.columnMax}" },
+          y: { kind: "linear", min: low, max: high > low ? high : low + 1 },
         },
-        children: [
+        [
           ...bars
             .slice(1)
             .map((_, i) =>
@@ -122,7 +118,7 @@ export const waterfall = defineBlock({
           }),
           zeroAxis(kit, "horizontal"),
         ],
-      },
+      ),
       kit,
     )
   },

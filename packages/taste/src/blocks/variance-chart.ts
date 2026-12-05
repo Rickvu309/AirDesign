@@ -1,11 +1,10 @@
 import { BlockPropertyError, choice, keysOf, rows, text, counts } from "../block-props.js"
-import type { Child } from "../block-tree.js"
+import { type Child, gridFrame, originBox, plotFrame } from "../block-tree.js"
 import { chartFrame, zeroAxis, digitsOf, order, signed, suffixMeaning, titleMeaning, valueScale } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 import { sourceProperty } from "./source-line.js"
 
 const rules = counts({ fewest: 2, most: 30 })
-const none = { t: 0, r: 0, b: 0, l: 0 } as const
 const noValue = "n/a"
 
 const subtitleMeaning =
@@ -91,47 +90,33 @@ export const varianceChart = defineBlock({
       "Variance chart",
       "{layout.region.body.w}",
       { title, subtitle, source },
-      {
-        type: "frame",
-        name: "Chart",
-        props: {
-          sizing: { w: "fill", h: "fill" },
-          layout: { mode: "grid", columns: ["hug", { fr: 1 }], rows: [{ fr: 1 }], gap: "{gap.section}", padding: none },
-        },
-        children: [
-          {
-            type: "frame",
-            name: "Names",
-            props: {
+      gridFrame(
+        "Chart",
+        { sizing: { w: "fill", h: "fill" }, columns: ["hug", { fr: 1 }], rows: [{ fr: 1 }], gap: "{gap.section}" },
+        [
+          plotFrame(
+            "Names",
+            {
               cell: { row: 0, col: 0 },
-              box: { x: 0, y: 0, w: "{layout.region.barNames.w}", h: 0, rotation: 0, flipH: false, flipV: false },
+              box: originBox("{layout.region.barNames.w}", 0),
               sizing: { w: "fixed", h: "fill" },
-              layout: {
-                mode: "plot",
-                x: { kind: "linear", min: 0, max: 1 },
-                y: { kind: "band", count: shown.length, share: 1 },
-                padding: none,
-              },
+              x: { kind: "linear", min: 0, max: 1 },
+              y: { kind: "band", count: shown.length, share: 1 },
             },
-            children: names,
-          },
-          {
-            type: "frame",
-            name: "Plot",
-            props: {
+            names,
+          ),
+          plotFrame(
+            "Plot",
+            {
               cell: { row: 0, col: 1 },
               sizing: { w: "fill", h: "fill" },
-              layout: {
-                mode: "plot",
-                x: valueScale(shown),
-                y: { kind: "band", count: shown.length, share: "{chart.barShare}", max: "{chart.barMax}" },
-                padding: none,
-              },
+              x: valueScale(shown),
+              y: { kind: "band", count: shown.length, share: "{chart.barShare}", max: "{chart.barMax}" },
             },
-            children: [...marks, zeroAxis(kit, "vertical")],
-          },
+            [...marks, zeroAxis(kit, "vertical")],
+          ),
         ],
-      },
+      ),
       kit,
     )
   },

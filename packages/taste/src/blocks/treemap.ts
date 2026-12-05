@@ -13,6 +13,7 @@ import {
 import { defineBlock } from "./define-block.js"
 import { orderedStrips } from "./ordered-strips.js"
 import { sourceProperty } from "./source-line.js"
+import { plotFrame } from "../block-tree.js"
 
 const rules = counts({ fewest: 4, most: 15 })
 const inset = { t: "{space.150}", r: "{space.150}", b: "{space.150}", l: "{space.150}" } as const
@@ -101,19 +102,14 @@ export const treemap = defineBlock({
       "Treemap",
       "{layout.region.body.w}",
       { title, subtitle, source },
-      {
-        type: "frame",
-        name: "Plot",
-        props: {
+      plotFrame(
+        "Plot",
+        {
           sizing: { w: "fill", h: "fill" },
-          layout: {
-            mode: "plot",
-            x: { kind: "linear", min: 0, max: aspect },
-            y: { kind: "linear", min: 0, max: 1 },
-            padding: { t: 0, r: 0, b: 0, l: 0 },
-          },
+          x: { kind: "linear", min: 0, max: aspect },
+          y: { kind: "linear", min: 0, max: 1 },
         },
-        children: parts.map(([name, value], at) => {
+        parts.map(([name, value], at) => {
           const { x, y, w, h } = areas[at]!
           const emphasis = light.mark(name)
           const on = emphasis === "muted" ? "page" : "accent"
@@ -131,7 +127,7 @@ export const treemap = defineBlock({
             },
           )
         }),
-      },
+      ),
       kit,
       note.trim() === "" ? totalLine : `${totalLine}. ${note.trim()}`,
     )

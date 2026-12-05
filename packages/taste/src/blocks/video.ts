@@ -1,8 +1,6 @@
-import { drawBlock } from "../block-tree.js"
+import { drawBlock, columnFrame, noPadding, originBox } from "../block-tree.js"
 import { address, BlockPropertyError, filled, picture, text } from "../block-props.js"
 import { defineBlock } from "./define-block.js"
-
-const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const clipLength = /^(\d{1,2}:)?\d{1,2}:\d{2}$/
 
 function clipFrame(poster: string, clip: string) {
@@ -11,21 +9,13 @@ function clipFrame(poster: string, clip: string) {
     type: "frame",
     name: "Frame",
     props: {
-      box: {
-        x: 0,
-        y: 0,
-        w: "{layout.region.video.w}",
-        h: "{layout.region.video.h}",
-        rotation: 0,
-        flipH: false,
-        flipV: false,
-      },
+      box: originBox("{layout.region.video.w}", "{layout.region.video.h}"),
       sizing: { w: "fixed", h: "fixed" },
       layout: {
         mode: "plot",
         x: { kind: "linear", min: 0, max: 1 },
         y: { kind: "linear", min: 0, max: 1 },
-        padding: flat,
+        padding: noPadding,
       },
       ...(clip === "" ? {} : { link: clip }),
     },
@@ -48,12 +38,12 @@ function clipFrame(poster: string, clip: string) {
         type: "frame",
         name: "Frame play",
         props: {
-          box: { x: 0, y: 0, w: side, h: side, rotation: 0, flipH: false, flipV: false },
+          box: originBox(side, side),
           sizing: { w: "fixed", h: "fixed" },
           plot: { x: 1 / 2, y: 1 / 2, align: "center-center" },
           radius: "{part.video-placeholder.radius}",
           fills: [{ kind: "solid", color: "{part.video-placeholder.disc.default}" }],
-          layout: { mode: "row", gap: 0, padding: flat, align: "center-center" },
+          layout: { mode: "row", gap: 0, padding: noPadding, align: "center-center" },
         },
         children: [
           {
@@ -91,38 +81,28 @@ export const video = defineBlock({
     const time = length.trim()
     if (time !== "" && !clipLength.test(time))
       throw new BlockPropertyError("length", "video: give length as minutes and seconds, such as 2:06.")
-    return {
-      type: "frame",
-      name: "Video",
-      props: {
-        box: { x: 0, y: 0, w: "{layout.slide.w}", h: "{layout.slide.h}", rotation: 0, flipH: false, flipV: false },
+    return columnFrame(
+      "Video",
+      {
+        box: originBox("{layout.slide.w}", "{layout.slide.h}"),
         sizing: { w: "fixed", h: "fixed" },
-        layout: {
-          mode: "column",
-          gap: 0,
-          padding: { ...flat, t: "{space.1200}" },
-          align: "top-center",
-        },
+        padding: { ...noPadding, t: "{space.1200}" },
+        align: "top-center",
       },
-      children: [
-        {
-          type: "frame",
-          name: "Clip",
-          props: {
-            box: { x: 0, y: 0, w: "{layout.region.video.w}", h: 0, rotation: 0, flipH: false, flipV: false },
-            sizing: { w: "fixed", h: "hug" },
-            layout: { mode: "column", gap: "{gap.related}", padding: flat, align: "top-left" },
-          },
-          children: [
+      [
+        columnFrame(
+          "Clip",
+          { box: originBox("{layout.region.video.w}", 0), sizing: { w: "fixed", h: "hug" }, gap: "{gap.related}" },
+          [
             clipFrame(poster, clip),
             kit.part("caption", {
               name: "Caption",
               text: time === "" ? caption : `${caption.trim()}\u00a0·\u00a0${time}`,
             }),
           ],
-        },
+        ),
       ],
-    }
+    )
   },
   advice: "Shorten the caption to the sentence that names the clip.",
 })
