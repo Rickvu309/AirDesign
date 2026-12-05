@@ -226,11 +226,14 @@ function definitionOf(name: unknown): Definition {
 
 function resolvedWith(owner: string, frame: TemplateNode, variables: Variables): TreeNode {
   checkJoins(frame)
+  const partBindings: Readonly<Record<string, string | undefined>> | undefined =
+    blockDefinitions.get(owner)?.partBindings
   return resolved(frame, (key, field) => {
     const path = field.join(".")
     if (path === "text.chars") return { name: key, value: `{${key}}` }
-    const local = key.startsWith("part.") ? `part.${owner}.${key.slice("part.".length)}` : key
-    const name = Object.hasOwn(variables, local) ? local : key
+    const binding = partBindings?.[key] ?? key
+    const local = binding.startsWith("part.") ? `part.${owner}.${binding.slice("part.".length)}` : binding
+    const name = Object.hasOwn(variables, local) ? local : binding
     const problem = bindingProblem(name, field)
     if (problem !== undefined) throw new Error(`${owner} ${field.join(".")}: ${problem}`)
     const value = boundValue(variables, name, path)
