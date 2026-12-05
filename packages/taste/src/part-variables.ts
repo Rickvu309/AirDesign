@@ -73,7 +73,11 @@ import tile from "../files/variables/by-part/tile.json" with { type: "json" }
 import timeAxis from "../files/variables/by-part/time-axis.json" with { type: "json" }
 import titledBox from "../files/variables/by-part/titled-box.json" with { type: "json" }
 import track from "../files/variables/by-part/track.json" with { type: "json" }
+import umlActor from "../files/variables/by-part/uml-actor.json" with { type: "json" }
+import umlCondition from "../files/variables/by-part/uml-condition.json" with { type: "json" }
 import umlEnd from "../files/variables/by-part/uml-end.json" with { type: "json" }
+import umlGoal from "../files/variables/by-part/uml-goal.json" with { type: "json" }
+import umlSubject from "../files/variables/by-part/uml-subject.json" with { type: "json" }
 import valueAxis from "../files/variables/by-part/value-axis.json" with { type: "json" }
 import valueLabel from "../files/variables/by-part/value-label.json" with { type: "json" }
 import whisker from "../files/variables/by-part/whisker.json" with { type: "json" }
@@ -152,7 +156,11 @@ export const partVariablesByName: Readonly<Record<string, VariableLayer>> = {
   "time-axis": timeAxis,
   "titled-box": titledBox,
   track,
+  "uml-actor": umlActor,
+  "uml-condition": umlCondition,
   "uml-end": umlEnd,
+  "uml-goal": umlGoal,
+  "uml-subject": umlSubject,
   "value-axis": valueAxis,
   "value-label": valueLabel,
   whisker,

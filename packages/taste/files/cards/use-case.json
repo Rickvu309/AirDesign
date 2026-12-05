@@ -1,0 +1,139 @@
+{
+  "name": "use-case",
+  "kind": "block",
+  "layout": "graph",
+  "exhibits": ["architecture-diagram", "technical-figure"],
+  "job": "Show the goals actors can achieve with one named system, using actor associations, use-case ellipses and genuine «include» and «extend» relationships. Use system-context for systems and neighbours or sequence-diagram for the messages in one scenario.",
+  "references": [
+    {
+      "title": "Object Management Group, UML 2.5.1, formal/2017-12-05 (clauses cited in class, state machine and use case cards) — Fig. 18.10, ATM system and actors",
+      "url": "https://www.omg.org/spec/UML/2.5.1/PDF",
+      "page": 687,
+      "what was measured": "Fit the 595 × 792 pt page at 1.3636 px/pt. Withdraw name ink 10.5 px in the 604 × 359 px embedded raster. Customer stick figure right edge to Withdraw left edge has 125.1 px horizontal clearance. System border to Withdraw has 85.5 px left inset and 16.3 px top inset. Actor associations are visible, with separate figures used below for include and extend."
+    },
+    {
+      "title": "Object Management Group, UML 2.5.1, formal/2017-12-05 (clauses cited in class, state machine and use case cards) — Fig. 18.4, Example Include",
+      "url": "https://www.omg.org/spec/UML/2.5.1/PDF",
+      "page": 686,
+      "what was measured": "Same PDF scale. Withdraw name ink 9.7 px. Withdraw to Card Identification ellipse gap 117.3 px horizontally. The relation fragment has no system boundary."
+    },
+    {
+      "title": "Object Management Group, UML 2.5.1, formal/2017-12-05 (clauses cited in class, state machine and use case cards) — Fig. 18.3, Example Extend",
+      "url": "https://www.omg.org/spec/UML/2.5.1/PDF",
+      "page": 685,
+      "what was measured": "Same PDF scale. On-line Help label 8.67 pt, or 11.8 px nominal text size. Gap between the ellipse extents is 171.8 px horizontally across the dashed left-pointing extend arrow. This relation fragment has no system boundary."
+    },
+    {
+      "title": "Sparx Systems, UML 2 Tutorial: Use Case Diagram — System Boundary section, ATM",
+      "url": "https://sparxsystems.org/resources/tutorials/uml2/use-case-diagram.html",
+      "what was measured": "Fit the 325 × 240 px original at 4.5. Withdraw name ink 31.5 px. Customer figure to Withdraw ellipse is 468 px horizontally, with a 220.5 px left inset within the ATM boundary. This is a small raster shown at slide scale."
+    }
+  ],
+  "rules": [
+    {
+      "id": "use-case-subject",
+      "rule": "Are the use-case ellipses inside one system rectangle named at the top left, with actors outside it?",
+      "source": {
+        "id": "G4-NOTATION-UML",
+        "section": "§18.1.4 Use Cases / Notation and Fig. 18.10. The optional UML boundary is required by the block."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "use-case-actor-goals",
+      "rule": "Do the named actors describe roles and connect to use cases that represent outcomes those roles can achieve with the subject?",
+      "source": {
+        "id": "G4-NOTATION-UML",
+        "section": "§18.1.3.1 Use Cases and Actors, and Fig. 18.10, PDF pp. 681–682, 687."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "use-case-include",
+      "rule": "Does each dashed «include» arrow point from the base use case to the behaviour it includes?",
+      "source": {
+        "id": "G4-NOTATION-UML",
+        "section": "§§18.1.3.3 and 18.1.4, Fig. 18.4."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "use-case-extend",
+      "rule": "Does each dashed «extend» arrow point from supplementary behaviour to the base use case it extends, with the base still meaningful on its own?",
+      "source": {
+        "id": "G4-NOTATION-UML",
+        "section": "§§18.1.3.2 and 18.1.4, Fig. 18.3."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "use-case-both-relations",
+      "rule": "Can the reader point to both an included behaviour and an extension in the pictured subject?",
+      "source": {
+        "id": "G4-NOTATION-UML",
+        "section": "§§18.1.3.2–18.1.3.3 define distinct semantics. Showing both is the A1 use-case signature."
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "use-case-level",
+      "rule": "Does the view stay at actor-goal and shared or supplementary behaviour level, with no ordered interaction sequence among the ellipses?",
+      "source": {
+        "id": "G4-NOTATION-UML",
+        "section": "§18.1.4: detailed behaviours use a separate diagram or textual description."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "use-case-notation-key",
+      "rule": "Does the key explain the meaning of each connector, marker, border and colour used by this view?",
+      "source": {
+        "id": "C4C",
+        "section": "Review checklist / General, Elements and Relationships: key, colours, borders, arrowheads and line styles. Applied as diagram guidance."
+      },
+      "basis": "standard"
+    }
+  ],
+  "range": [
+    {
+      "case": "Smallest box, 1080 × 440 px (estimate)",
+      "expected": "Hold one actor, a base use case, an included one and an extension. One 160 px actor column (“Administrator” is 154 px at 24 px Geist, so 128 px is too narrow), a 56 px association bay, two 48 px boundary insets, two 280 px ellipse columns, a 150 px relation bay (inside the measured 117-172 px and wide enough for the 107 px «include» keyword) and two 24 px margins: 1070 px. Two 96 px ellipse rows, a 32 px gap, 48 px of inset, a 56 px subject header, a 64 px key and 48 px of margin: 440 px. A second actor column adds 216 px (1296 px), so it needs a 16:9 slide. Refuse a smaller box naming the minimum."
+    },
+    {
+      "case": "Two goal ellipses",
+      "expected": "Refuse a pair that cannot express both relations without circular or invented behaviour. Supply a base, an included behaviour and a genuine extension. Use system-context if the input only identifies the subject and neighbours."
+    },
+    {
+      "case": "Most items on a slide",
+      "expected": "On a 16:9 slide, fit at most six ellipses in two columns of three and three actors in two outer columns: about 1290 × 570 px. On a 4:3 slide keep actors in one column. Split larger sets by actor goal group and retain the subject name."
+    },
+    {
+      "case": "Long actor or use-case labels",
+      "expected": "Wrap actor roles and goals to two lines in their own columns. Geist measures “Confirm replacement” at 237 px at 24 px, wider than the usable centre of a 280 px ellipse, so break it at the space. Actor associations may stay unlabelled (decision G4-12); «include» and «extend» keep their UML keywords."
+    },
+    {
+      "case": "Missing actor goal, relation or condition",
+      "expected": "Ask for an actual goal or relationship if the required structure is absent. If only an optional extend condition is unspecified, keep the genuine extend arrow and omit its optional condition note."
+    }
+  ],
+  "measures": [
+    {
+      "id": "use-case-name-ink",
+      "what": "Sample use-case name ink height",
+      "how": "Fit the original image or PDF page proportionally inside 1920 × 1080, then apply that scale to the diagram element. Read the height of the visible glyphs in one sample element name, excluding its icon, ID and second line. This is ink height.",
+      "min": 9.6,
+      "max": 31.5,
+      "unit": "px",
+      "basis": "Measured, no published source. OMG Withdraw samples 10.47 and 9.67 px, Sparx Withdraw 31.50 px. Fig. 18.3 has a nominal PDF font size, excluded from this ink-height range. Bounds describe these exhibits at 1920 × 1080 and are distinct from the slide type sizes used to estimate the minimum box."
+    },
+    {
+      "id": "use-case-relation-gap",
+      "what": "Gap between the two use-case ellipses joined by an «include» or «extend» arrow",
+      "how": "Fit the original PDF page proportionally inside 1920 × 1080, then apply that scale. Take the clear horizontal distance between the two ellipse outlines joined by the include or extend arrow, ignoring the arrow stroke and its keyword.",
+      "min": 117.3,
+      "max": 171.8,
+      "unit": "px",
+      "basis": "Measured, no published source. OMG Fig. 18.4 Withdraw to Card Identification 117.3 px (include) and Fig. 18.3 extend fragment 171.8 px, both at the 1.3636 px/pt page fit recorded in the references. Replaces the boundary-inset measure: the same OMG figure gives a 85.5 px left inset and a 16.3 px top inset, so a one-sided inset is not a stable measure."
+    }
+  ]
+}

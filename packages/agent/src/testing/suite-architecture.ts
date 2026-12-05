@@ -4,6 +4,7 @@ import { iconProblems, lineProblems, problemRules, style } from "@airdesign/tast
 
 import { type Attempt, type Reason, run } from "./score.js"
 import type { SuiteRow } from "./suite.js"
+import { useCase } from "./use-case-scenario.js"
 
 const estimate = doom.measureWith({})
 
@@ -457,4 +458,4 @@ const classDiagram: Scenario = {
   reason: "tool",
 }
 
-export const architectureRows: readonly SuiteRow[] = [...architectureScenarios, classDiagram].map(diagramRow)
+export const architectureRows: readonly SuiteRow[] = [...architectureScenarios, classDiagram, useCase].map(diagramRow)

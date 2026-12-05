@@ -79,7 +79,11 @@ import { tile } from "./tile.js"
 import { timeAxis } from "./time-axis.js"
 import { titledBox } from "./titled-box.js"
 import { track } from "./track.js"
+import { umlActor } from "./uml-actor.js"
+import { umlCondition } from "./uml-condition.js"
 import { umlEnd } from "./uml-end.js"
+import { umlGoal } from "./uml-goal.js"
+import { umlSubject } from "./uml-subject.js"
 import { valueAxis } from "./value-axis.js"
 import { valueLabel } from "./value-label.js"
 import { whisker } from "./whisker.js"
@@ -164,7 +168,11 @@ export const parts: readonly Part[] = [
   timeAxis,
   titledBox,
   track,
+  umlActor,
+  umlCondition,
   umlEnd,
+  umlGoal,
+  umlSubject,
   valueAxis,
   valueLabel,
   whisker,
