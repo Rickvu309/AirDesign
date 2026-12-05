@@ -1,63 +1,110 @@
 {
   "block": "stage-gate",
-  "definition": "sha256:c2c98f389064efa2c06b11dc77b220369c540498fe800d095fe6c57dd59f5cae",
+  "definition": "sha256:35c353c54d6fbdcc2d08ba886e0c098c7aefc1ecd1da1fb47b68b540118ecc95",
   "checklist": "sha256:8f31f774c5127c26e9d9c507e00813748d06d04740c1465e0660bf8193ef1f2d",
   "judge": {
     "vendor": "xai",
     "model": "grok-4.7"
   },
-  "date": "2026-12-04",
-  "images": {
-    "clinical": "sha256:76dd9bb8e95e5d114e4131f902897b37d6e4cbb221d896c6542199ee1c3d7315",
-    "consulting": "sha256:32ff71978c13d0de7c3be5d21514b1d8a901f710741bdb46f9e233b909f5d6c9",
-    "editorial": "sha256:7fbc984046a411b3a9a5a0a0980c9391cbeb2d030aa202641a0569db963ce290",
-    "midnight": "sha256:ad357ac4763d0f249c1ceb04f0aff14ffef969c44cdf6592c6cbec99df2e4ff3",
-    "neutral": "sha256:44b3c4e73b3292c98f453770b2889e2096820502687c576098feb1fc686a5a50",
-    "technical": "sha256:a6bc2bfaab30a0942a69561df5246425e48e32d0dbcb43c24fd67c4347a0d1e1"
-  },
-  "answers": {
-    "clinical": {
-      "list-item-terminators": {
-        "answer": "n/a",
-        "evidence": "No bullet items. The Plan column, tagged Done beside a solid diamond, numbers its tasks 1 Define the service need, 2 Screen three route options, 3 Estimate the cost within 30%."
-      }
-    },
-    "consulting": {
-      "list-item-terminators": {
-        "answer": "n/a",
-        "evidence": "No bullet items. The Design column, tagged Now on the bright chevron, numbers its tasks 1 Survey the chosen route, 2 Complete the detailed design, 3 Fix the budget within 10%."
-      }
-    },
-    "editorial": {
-      "list-item-terminators": {
-        "answer": "n/a",
-        "evidence": "No bullet items. The Build column, tagged Later after the open diamond, numbers its tasks 1 Tender the main contract, 2 Lay and test the track, 3 Train the operating staff."
-      }
-    },
-    "midnight": {
-      "list-item-terminators": {
-        "answer": "n/a",
-        "evidence": "No bullet items. The Operate column, tagged Later on the dark sheet, numbers its tasks 1 Run the first year of service, 2 Settle the final accounts, 3 Publish the lessons learned."
-      }
-    },
-    "neutral": {
-      "list-item-terminators": {
-        "answer": "n/a",
-        "evidence": "No bullet items. Gate 1 sits over a filled diamond and reads Passed, Budget approval, Go when the business case returns $1.50 per $1 spent. Stage tasks below use numerals 1 2 3."
-      }
-    },
-    "technical": {
-      "list-item-terminators": {
-        "answer": "n/a",
-        "evidence": "No bullet items. Gate 3 sits over an open diamond. Its heading is Hand-over approval. Its criterion is Go when the safety tests pass plus staff are trained. Operate below numbers 1 Run the first year of service."
-      }
+  "date": "2026-12-05",
+  "images": {},
+  "answers": {},
+  "history": [
+    {
+      "definition": "sha256:c2c98f389064efa2c06b11dc77b220369c540498fe800d095fe6c57dd59f5cae",
+      "checklist": "sha256:8f31f774c5127c26e9d9c507e00813748d06d04740c1465e0660bf8193ef1f2d",
+      "images": {
+        "clinical": "sha256:76dd9bb8e95e5d114e4131f902897b37d6e4cbb221d896c6542199ee1c3d7315",
+        "consulting": "sha256:32ff71978c13d0de7c3be5d21514b1d8a901f710741bdb46f9e233b909f5d6c9",
+        "editorial": "sha256:7fbc984046a411b3a9a5a0a0980c9391cbeb2d030aa202641a0569db963ce290",
+        "midnight": "sha256:ad357ac4763d0f249c1ceb04f0aff14ffef969c44cdf6592c6cbec99df2e4ff3",
+        "neutral": "sha256:44b3c4e73b3292c98f453770b2889e2096820502687c576098feb1fc686a5a50",
+        "technical": "sha256:a6bc2bfaab30a0942a69561df5246425e48e32d0dbcb43c24fd67c4347a0d1e1"
+      },
+      "decisions": {
+        "list-item-terminators": {
+          "decidedBy": "majority",
+          "judges": ["claude-opus-5-5", "gpt-6.2-sol", "grok-4.7"],
+          "reason": "third judge on a yes/n-a split"
+        }
+      },
+      "date": "2026-12-05",
+      "answers": {
+        "clinical": {
+          "list-item-terminators": {
+            "answer": "n/a",
+            "evidence": "No bullet items. The Plan column, tagged Done beside a solid diamond, numbers its tasks 1 Define the service need, 2 Screen three route options, 3 Estimate the cost within 30%."
+          }
+        },
+        "consulting": {
+          "list-item-terminators": {
+            "answer": "n/a",
+            "evidence": "No bullet items. The Design column, tagged Now on the bright chevron, numbers its tasks 1 Survey the chosen route, 2 Complete the detailed design, 3 Fix the budget within 10%."
+          }
+        },
+        "editorial": {
+          "list-item-terminators": {
+            "answer": "n/a",
+            "evidence": "No bullet items. The Build column, tagged Later after the open diamond, numbers its tasks 1 Tender the main contract, 2 Lay and test the track, 3 Train the operating staff."
+          }
+        },
+        "midnight": {
+          "list-item-terminators": {
+            "answer": "n/a",
+            "evidence": "No bullet items. The Operate column, tagged Later on the dark sheet, numbers its tasks 1 Run the first year of service, 2 Settle the final accounts, 3 Publish the lessons learned."
+          }
+        },
+        "neutral": {
+          "list-item-terminators": {
+            "answer": "n/a",
+            "evidence": "No bullet items. Gate 1 sits over a filled diamond and reads Passed, Budget approval, Go when the business case returns $1.50 per $1 spent. Stage tasks below use numerals 1 2 3."
+          }
+        },
+        "technical": {
+          "list-item-terminators": {
+            "answer": "n/a",
+            "evidence": "No bullet items. Gate 3 sits over an open diamond. Its heading is Hand-over approval. Its criterion is Go when the safety tests pass plus staff are trained. Operate below numbers 1 Run the first year of service."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "list-item-terminators",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "list-item-terminators",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "list-item-terminators",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "list-item-terminators",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "list-item-terminators",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "list-item-terminators",
+          "reasons": ["goal 3 part polish redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        }
+      ]
     }
-  },
-  "decisions": {
-    "list-item-terminators": {
-      "decidedBy": "majority",
-      "judges": ["claude-opus-5-5", "gpt-6.2-sol", "grok-4.7"],
-      "reason": "third judge on a yes/n-a split"
-    }
-  }
+  ]
 }

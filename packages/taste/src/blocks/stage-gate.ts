@@ -64,7 +64,7 @@ function gateWords(kit: Kit, { name, criteria }: Gate, key: string, at: number, 
     props: {
       cell: { row: 0, col: gateColumn(at) - 1, colSpan: rules.perStage },
       sizing: { w: "fill", h: "fill" },
-      layout: { mode: "column", gap: "{space.050}", padding: { ...flat, b: "{space.150}" }, align: "bottom-center" },
+      layout: { mode: "column", gap: "{space.050}", padding: { ...flat, b: "{space.400}" }, align: "bottom-center" },
     },
     children: [
       kit.part("label", {
