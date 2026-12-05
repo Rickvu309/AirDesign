@@ -1,5 +1,6 @@
 import { expect, type Page } from "@playwright/test"
 import * as doom from "../../packages/doom/src/index.ts"
+import { agentRunsCopy } from "../../apps/web/src/copy/agent-runs-copy.ts"
 import { airaCopy } from "../../apps/web/src/copy/aira-copy.ts"
 import { productCopy } from "../../apps/web/src/copy/product-copy.ts"
 import { test, type Stack } from "./api-stack"
@@ -52,4 +53,31 @@ test("Undo takes an agent's run back after the tab reloaded, reading only that r
   await expect
     .poll(async () => (await saved(stack, opened)).children.get(opened.slide as doom.NodeId)?.length)
     .toBe(before)
+})
+
+test("Undo leaves a run the server refuses as too old, saying why once", async ({ page, context, stack }) => {
+  const { doomRoutes } = await import("../../packages/catalog/src/index.ts")
+  const opened = await openEditor(page, context, stack)
+  const base = (await saved(stack, opened)).rev
+  const side = page.locator("[data-editor-panel]")
+  const canvas = page.locator("[data-slide-box]")
+  stack.aira(
+    { name: "add-results-grid.sse", fill: { deck: opened.deck, base: String(base), slide: opened.slide } },
+    { name: "added-results-grid.sse" },
+  )
+  await expect(side.getByText(airaCopy.welcome)).toBeVisible()
+  await ask(page, asked)
+  await expect(canvas.getByText("$4.2M", { exact: true })).toBeVisible()
+  await expect(side.getByRole("button", { name: "Stop" })).toHaveCount(0)
+
+  await page.reload()
+  await page.route(`**${doomRoutes.run.path}`, async (route) => {
+    await route.fulfill({ json: { ok: false, refusal: "expired" } })
+  })
+  await expect(canvas.getByText("$4.2M", { exact: true })).toBeVisible()
+  const log = side.getByRole("log")
+  await log.getByRole("button", { name: productCopy.undo, exact: true }).click()
+  await expect(log.getByText(agentRunsCopy.undoTooOld(doom.limits.undoDays))).toBeVisible()
+  await expect(log.getByRole("button", { name: productCopy.undo, exact: true })).toHaveCount(0)
+  await expect(canvas.getByText("$4.2M", { exact: true })).toBeVisible()
 })
