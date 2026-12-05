@@ -88,7 +88,7 @@ export const screenshot = defineBlock({
             ...callouts.map(({ text: words, x, y }, at) =>
               kit.part(
                 "callout",
-                { name: `Callout ${String(at + 1)}`, text: words, x, y },
+                { name: `Callout ${String(at + 1)}`, text: words, x, y, emphasis: "emphasised" },
                 { plot: { x: [0, 1], y: [0, 1] } },
               ),
             ),

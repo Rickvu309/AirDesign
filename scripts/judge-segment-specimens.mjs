@@ -1,9 +1,9 @@
 import { packageBuild } from "./package-build.mjs"
 
 const sizes = [
-  { width: 216, height: 28 },
-  { width: 324, height: 44 },
-  { width: 432, height: 60 },
+  { width: 360, height: 64 },
+  { width: 408, height: 80 },
+  { width: 456, height: 104 },
 ]
 const cases = [
   { emphasis: "default" },

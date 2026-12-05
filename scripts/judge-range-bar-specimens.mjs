@@ -22,9 +22,10 @@ export function rangeBarSpecimens(kit) {
   const tickWidth = kit.number("{part.reference-line.weight}")
   return cases.flatMap(({ hard, label, emphasis = "default", ends }) =>
     sizes.map(({ width, thickness }, column) => {
-      const mid = label ? 84 : 49
-      const labelY = mid + 32
-      const barBottom = mid + thickness / 2 - gap
+      const top = label ? 78 : 0
+      const marks = ends.length > 0
+      const fillTop = top + (marks ? 40 : 0)
+      const fillBottom = fillTop + thickness - 2 * gap
       const inset = 12
       const span = width - 2 * inset
       const props = { emphasis, edges: "flush" }
@@ -34,30 +35,30 @@ export function rangeBarSpecimens(kit) {
         hard,
         column,
         props,
-        empty: ends.length === 0,
+        empty: !marks,
         node: {
           type: "frame",
           name: "Interval with endpoint marks",
-          props: { box: box(0, 0, width, labelY + 28), sizing: fixed },
+          props: { box: box(0, 0, width, fillTop + thickness), sizing: fixed },
           children: [
             ...(label ? [caption("Range name", label, inset, 2, span, 56)] : []),
-            kit.part("range-bar", props, at(inset, mid - thickness / 2, span, thickness)),
-            ...[inset, width - inset - tickWidth].map((x, index) =>
-              kit.part(
-                "reference-line",
-                { name: index === 0 ? "Start tick" : "End tick", orientation: "vertical", treatment: "axis" },
-                at(x, barBottom, tickWidth, labelY - barBottom - 4),
-              ),
-            ),
             ...ends.map((text, index) =>
               caption(
                 index === 0 ? "Low endpoint" : "High endpoint",
                 text,
                 inset + (index * span) / 2,
-                labelY,
+                top + 2,
                 span / 2,
                 28,
                 index === 0 ? "left" : "right",
+              ),
+            ),
+            kit.part("range-bar", props, at(inset, fillTop - gap, span, thickness)),
+            ...(marks ? [inset, width - inset - tickWidth] : []).map((x, index) =>
+              kit.part(
+                "reference-line",
+                { name: index === 0 ? "Start tick" : "End tick", orientation: "vertical", treatment: "axis" },
+                at(x, top + 32, tickWidth, fillBottom - top - 32),
               ),
             ),
           ],

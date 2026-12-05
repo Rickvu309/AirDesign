@@ -124,9 +124,20 @@ const layouts = new Map([
     },
   ],
   ["operator", { emptyTitle: "Figures only" }],
+  ["picture-mask", { ...byColumn, explicitHardCases: true }],
   ["point", { ...byColumn, explicitHardCases: true }],
   ["progress-bar", { ...byColumn, explicitHardCases: true, sizes: ["Thin", "Small", "Regular"] }],
-  ["range-bar", { ...byColumn, ...equalColumns, explicitHardCases: true, rowExtras: { "Long text": 30 } }],
+  [
+    "range-bar",
+    {
+      ...byColumn,
+      ...equalColumns,
+      explicitHardCases: true,
+      rowExtras: { "Long text": 30 },
+      ink: { top: 4 },
+      emptyHeight: 64,
+    },
+  ],
   [
     "quote",
     {
@@ -218,8 +229,8 @@ const layouts = new Map([
   ["tier", byColumn],
   ["tile", byColumn],
   ["titled-box", { ...captionSizes, emptyHeight: 128, rowExtras: { "Long text": 14 }, specimenScales: [1, 1, 0.97] }],
-  ["time-axis", { ...byColumn, explicitHardCases: true, emptyTitle: "No dates" }],
-  ["track", byColumn],
+  ["time-axis", { ...byColumn, explicitHardCases: true, emptyTitle: "No dates", emptyHeight: 64 }],
+  ["track", { ...byColumn, ink: { top: 24 }, emptyHeight: 64, rowExtras: { "Long text": 16, "Number text": 32 } }],
   ["value-axis", { plotAxis: true }],
   ["value-label", { sampleSizes: ["regular", "large", "headline"], requiredSize: "headline", explicitHardCases: true }],
   ["whisker", { ...byColumn, ...equalColumns, explicitHardCases: true }],

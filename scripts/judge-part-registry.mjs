@@ -63,6 +63,7 @@ import { rowSpecimens } from "./judge-row-specimens.mjs"
 import { legendSpecimens } from "./judge-legend-specimens.mjs"
 import { barSpecimens } from "./judge-bar-specimens.mjs"
 import { arrowSpecimens } from "./judge-arrow-specimens.mjs"
+import { pictureMaskSpecimens } from "./judge-picture-mask-specimens.mjs"
 
 import {
   captionSpecimens,
@@ -96,6 +97,7 @@ export const specimenRegistry = {
   "list-item": listItemSpecimens,
   note: noteSpecimens,
   point: pointSpecimens,
+  "picture-mask": pictureMaskSpecimens,
   "big-number": bigNumberSpecimens,
   "marker-number": markerNumberSpecimens,
   tick: tickSpecimens,

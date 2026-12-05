@@ -56,7 +56,7 @@ export const callout = definePart({
           kit.part("tag", {
             name: `${name} tag`,
             text: words,
-            emphasis: emphasis === "muted" ? "default" : "emphasised",
+            emphasis,
           }),
         ],
       ),
@@ -67,7 +67,7 @@ export const callout = definePart({
         fromSite: "c",
         toSite: rightward ? "l" : "r",
         start: "dot",
-        emphasis: emphasis === "muted" ? "default" : "emphasised",
+        emphasis,
       }),
     ])
   },
