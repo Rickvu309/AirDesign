@@ -25,7 +25,7 @@ export function PresentLayer({
 }) {
   const { show } = present
   if (show === null || size === null) return null
-  const shown = { title, count, size, paint }
+  const shown = { title, count, size, paint, kept: present.kept }
   const moves = {
     onPrevious: () => present.step("previous"),
     onNext: () => present.step("next"),

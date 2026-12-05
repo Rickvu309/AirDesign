@@ -17,6 +17,7 @@ export type PresenterViewProps = {
   readonly notes: string
   readonly elapsed: number
   readonly running: boolean
+  readonly kept?: boolean
   readonly onPrevious?: () => void
   readonly onNext?: () => void
   readonly onStop?: () => void
@@ -75,7 +76,7 @@ export function PresenterView(props: PresenterViewProps) {
         </div>
         <div className="flex items-center justify-end gap-2">
           <StageTextButton label={presentCopy.audience} {...on(props.onAudience)} />
-          <StageTextButton label={presentCopy.stop} {...on(props.onStop)} />
+          {props.kept === true ? null : <StageTextButton label={presentCopy.stop} {...on(props.onStop)} />}
         </div>
       </header>
       <div className="grid min-h-0 flex-1 auto-rows-max grid-cols-1 gap-4 overflow-auto p-4 md:auto-rows-auto md:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)] md:gap-8 md:p-6">

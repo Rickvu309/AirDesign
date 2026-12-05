@@ -13,8 +13,10 @@ export function useDeckPresent(
   slides: readonly doom.NodeId[],
   current: number,
   onLand: (at: number) => void,
+  kept = false,
 ) {
   return usePresent({
+    kept,
     count: slides.length,
     current,
     shows: () => showsOf(client.view(), slides),

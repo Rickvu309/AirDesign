@@ -18,6 +18,7 @@ export type PresentShowProps = {
   readonly controls: boolean
   readonly typed: string
   readonly ended: boolean
+  readonly kept?: boolean
   readonly onPrevious?: () => void
   readonly onNext?: () => void
   readonly onStop?: () => void
@@ -32,7 +33,7 @@ function held(event: MouseEvent) {
   event.stopPropagation()
 }
 
-export function EndOfDeck({ small = false }: { small?: boolean }) {
+export function EndOfDeck({ small = false, kept = false }: { small?: boolean; kept?: boolean }) {
   return (
     <div data-present-end className="flex flex-col items-center justify-center gap-1.5 text-center">
       <p
@@ -44,7 +45,9 @@ export function EndOfDeck({ small = false }: { small?: boolean }) {
         {presentCopy.end}
       </p>
       {small ? null : (
-        <p className="text-[length:var(--type-dense)] text-[var(--stage-quiet)]">{presentCopy.endHint}</p>
+        <p className="text-[length:var(--type-dense)] text-[var(--stage-quiet)]">
+          {kept ? presentCopy.restartHint : presentCopy.endHint}
+        </p>
       )}
     </div>
   )
@@ -85,12 +88,14 @@ function ShowControls(props: PresentShowProps) {
         keys="P"
         {...(props.onPresenter === undefined ? {} : { onClick: props.onPresenter })}
       />
-      <StageButton
-        icon="x"
-        label={presentCopy.stop}
-        keys="Esc"
-        {...(props.onStop === undefined ? {} : { onClick: props.onStop })}
-      />
+      {props.kept === true ? null : (
+        <StageButton
+          icon="x"
+          label={presentCopy.stop}
+          keys="Esc"
+          {...(props.onStop === undefined ? {} : { onClick: props.onStop })}
+        />
+      )}
     </div>
   )
 }
@@ -160,7 +165,7 @@ export function PresentShow(props: PresentShowProps) {
       </FittedSlide>
       {props.ended ? (
         <div className="absolute inset-0 z-10 flex items-center justify-center bg-stage">
-          <EndOfDeck />
+          <EndOfDeck kept={props.kept === true} />
         </div>
       ) : null}
       {props.ended ? <ShowControls {...props} /> : null}

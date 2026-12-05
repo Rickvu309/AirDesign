@@ -74,30 +74,30 @@ it("shows a dark page while the deck loads, then a plain line when the link is o
   }
 })
 
-it("stages the first slide with the deck name and plays, then returns to the stage to play again", async () => {
+const key = (name: string) =>
+  act(async () => {
+    window.dispatchEvent(new window.KeyboardEvent("keydown", { key: name, bubbles: true, cancelable: true }))
+  })
+const said = () => window.document.querySelector("[data-present-show] [aria-live]")?.textContent
+
+it("opens straight into the show at slide 1, keeps it on Esc and starts over after the end", async () => {
   answer = async () => ({ status: 200, json: async () => ({ ok: true, name: "Board update", rev: 3, fold }) })
   const view = await shown()
   try {
     await settle()
-    expect(view.state()).toBe("stage")
+    expect(view.state()).toBe("show")
     expect(window.document.title).toBe("Board update")
-    expect(view.host.textContent).toContain("Board update")
-    expect(view.host.textContent).toContain(presentCopy.slides(2))
-    const play = view.host.querySelector<HTMLElement>("[data-present-play]")!
-    expect(play.textContent).toBe(presentCopy.play)
-    await act(async () => play.click())
-    expect(window.document.querySelector("[data-present-show]")).not.toBeNull()
-    expect(view.host.querySelector("main")?.hasAttribute("inert")).toBe(true)
-    await act(async () => {
-      window.dispatchEvent(new window.KeyboardEvent("keydown", { key: "Escape", bubbles: true, cancelable: true }))
-    })
-    expect(window.document.querySelector("[data-present-show]")).toBeNull()
-    expect(view.state()).toBe("stage")
-    expect(view.host.querySelector("[data-present-play]")?.textContent).toBe(presentCopy.playAgain)
-    await act(async () => {
-      window.dispatchEvent(new window.KeyboardEvent("keydown", { key: " ", bubbles: true, cancelable: true }))
-    })
-    expect(window.document.querySelector("[data-present-show]")).not.toBeNull()
+    expect(said()).toBe(presentCopy.position(1, 2))
+    expect(window.document.querySelector(`[aria-label="${presentCopy.stop}"]`)).toBeNull()
+    await key("ArrowRight")
+    expect(said()).toBe(presentCopy.position(2, 2))
+    await key("Escape")
+    expect(said()).toBe(presentCopy.position(2, 2))
+    await key("ArrowRight")
+    const end = window.document.querySelector("[data-present-end]")
+    expect(end?.textContent).toContain(presentCopy.restartHint)
+    await act(async () => window.document.querySelector<HTMLElement>("[data-present-show]")!.click())
+    expect(said()).toBe(presentCopy.position(1, 2))
   } finally {
     await view.close()
   }
