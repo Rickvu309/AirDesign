@@ -42,16 +42,16 @@ const { w, h } = get({ target: view }).box
 move({ targets: [view], box: { x: v["layout.margin.side"] + (v["layout.region.body.w"] - w) / 2, y: v["layout.region.body.y"] + (v["layout.region.body.h"] - h) / 2 } })
 void 0`
 
-type Placed = { readonly node: doom.Node; readonly text: string; readonly line: boolean; readonly icon: boolean }
+export type Placed = { readonly node: doom.Node; readonly text: string; readonly line: boolean; readonly icon: boolean }
 
-const placedOf = (end: doom.Doom): readonly Placed[] =>
+export const placedOf = (end: doom.Doom): readonly Placed[] =>
   [...end.nodes.values()].flatMap((node) => {
     if (!doom.onDeck(end.nodes, node.id) || node.type === "deck" || node.type === "slide") return []
     const kind = doom.propOf(node, "geometry")?.kind
     return [{ node, text: doom.propOf(node, "text")?.chars ?? "", line: kind === "line", icon: kind === "icon" }]
   })
 
-function depthOf(end: doom.Doom, id: doom.NodeId): number {
+export function depthOf(end: doom.Doom, id: doom.NodeId): number {
   let depth = 0
   for (let at = doom.parentOf(end.nodes.get(id))?.id; at !== undefined; at = doom.parentOf(end.nodes.get(at))?.id) {
     const holder = end.nodes.get(at)
