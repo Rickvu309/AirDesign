@@ -71,6 +71,19 @@ test("the Text tool places a text layer, typing and Ctrl+B write it, and Escape 
   await expect(page.locator("[data-slide-box] [data-line]").filter({ hasText: "Hello world" })).toHaveCount(1)
 })
 
+test("text typed just before a reload is kept", async ({ page, context, stack }) => {
+  covers("tool-text")
+  const opened = await openEditor(page, context, stack)
+  await page.keyboard.press("t")
+  await clickSlide(page, 300, 700)
+  await expect(editor(page)).toBeFocused()
+  await page.keyboard.type("Kept on reload")
+  await page.reload()
+  await page.locator("[data-editor-ready]").waitFor()
+  await expect(page.locator("[data-slide-box] [data-line]").filter({ hasText: "Kept on reload" })).toHaveCount(1)
+  await expect.poll(async () => JSON.stringify(await savedFold(stack, opened)).includes("Kept on reload")).toBe(true)
+})
+
 test("Escape while an IME composes, as it cancels a Japanese conversion, keeps the text box open, and the committed Vietnamese word is kept", async ({
   page,
   context,

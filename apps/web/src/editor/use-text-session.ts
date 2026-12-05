@@ -190,6 +190,20 @@ export function useTextSession(client: EditorClient, view: doom.Doom, measure: d
     return () => clearTimeout(timer.current)
   }, [session?.draft])
 
+  useEffect(() => {
+    const hidden = () => {
+      if (document.visibilityState === "hidden") flush()
+    }
+    window.addEventListener("beforeunload", flush)
+    window.addEventListener("pagehide", flush)
+    document.addEventListener("visibilitychange", hidden)
+    return () => {
+      window.removeEventListener("beforeunload", flush)
+      window.removeEventListener("pagehide", flush)
+      document.removeEventListener("visibilitychange", hidden)
+    }
+  }, [client])
+
   useEffect(
     () => () => {
       clearTimeout(timer.current)
