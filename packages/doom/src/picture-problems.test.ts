@@ -4,6 +4,12 @@ import { block, label, measure, plainTheme, spot } from "./testing/doom-fixtures
 import { type TreeNode, doomFromTree } from "./doom-tree.js"
 import type { ImagePaint, Paint } from "./paint.js"
 import { pictureProblems } from "./picture-problems.js"
+import type { NodeId } from "./ids.js"
+import type { Doom } from "./doom.js"
+import { resolveSlide } from "./resolve-slide.js"
+
+const laid = (doom: Doom, slides: readonly NodeId[]) =>
+  new Map(slides.map((slide) => [slide, resolveSlide(doom, slide, measure)] as const))
 
 const sharp = { ...rules, imageScale: 1.25 }
 const grey: Paint = { kind: "solid", color: { var: "background2" } }
@@ -23,7 +29,7 @@ const slot = (fills: readonly Paint[], type: "shape" | "frame" = "shape"): TreeN
 function found(children: readonly TreeNode[], width = 400, height = 300) {
   const grown = doomFromTree({ theme: plainTheme, slides: [{ children }] })
   const pictures = new Map([["photo", { width, height }]])
-  return { ids: grown.ids, problems: pictureProblems(grown.doom, grown.slides, measure, pictures, sharp) }
+  return { ids: grown.ids, problems: pictureProblems(grown.doom, laid(grown.doom, grown.slides), pictures, sharp) }
 }
 
 describe("picture problems: what a slide's pictures lack", () => {
@@ -50,12 +56,12 @@ describe("picture problems: what a slide's pictures lack", () => {
   it("leaves alone an image within the scale that stays sharp, and one whose pixels no one measured", () => {
     expect(found([slot([image("fill")])], 500, 340).problems).toEqual([])
     const grown = doomFromTree({ theme: plainTheme, slides: [{ children: [slot([image("fill")])] }] })
-    expect(pictureProblems(grown.doom, grown.slides, measure, new Map(), sharp)).toEqual([])
+    expect(pictureProblems(grown.doom, laid(grown.doom, grown.slides), new Map(), sharp)).toEqual([])
   })
 
   it("leaves alone an SVG drawn far past its own pixels, since a vector stays sharp", () => {
     const grown = doomFromTree({ theme: plainTheme, slides: [{ children: [slot([image("fit")])] }] })
     const svg = new Map([["photo", { width: 24, height: 15, vector: true }]])
-    expect(pictureProblems(grown.doom, grown.slides, measure, svg, sharp)).toEqual([])
+    expect(pictureProblems(grown.doom, laid(grown.doom, grown.slides), svg, sharp)).toEqual([])
   })
 })

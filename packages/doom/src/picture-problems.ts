@@ -3,9 +3,7 @@ import type { Doom } from "./doom.js"
 import { type NodeId, readNodeId } from "./ids.js"
 import type { Natural } from "./intent-draft.js"
 import type { ProblemRules } from "./layout-problems.js"
-import type { Measure } from "./measure.js"
 import type { ImagePaint } from "./paint.js"
-import { resolveSlide } from "./resolve-slide.js"
 import type { Resolved } from "./resolved.js"
 
 export type PictureProblem = { readonly node: NodeId } & (
@@ -25,8 +23,7 @@ function scaleOf({ fit, crop }: ImagePaint, natural: Natural, box: Resolved["box
 
 export function pictureProblems(
   doom: Doom,
-  slides: readonly NodeId[],
-  measure: Measure,
+  laid: ReadonlyMap<NodeId, readonly Resolved[]>,
   pictures: ReadonlyMap<string, Natural>,
   { imageScale }: ProblemRules,
 ): readonly PictureProblem[] {
@@ -47,7 +44,6 @@ export function pictureProblems(
       found.push({ code: "low-resolution", node: id, scale: Math.round(scale * 100) / 100, max: imageScale })
     for (const child of node.children) judge(child, alpha)
   }
-  for (const slide of slides)
-    if (doom.nodes.get(slide)?.type === "slide") for (const top of resolveSlide(doom, slide, measure)) judge(top, 1)
+  for (const layers of laid.values()) for (const top of layers) judge(top, 1)
   return found
 }

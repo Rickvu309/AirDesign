@@ -100,18 +100,22 @@ export async function layoutOf(
     const measured = await host.measure([fold])
     if (typeof measured === "string") return { problems: offStyle, layout: measured }
     const { measure, missing } = measured
-    const boxes = new Map(slides.flatMap((slide) => [...doom.solveLayout(fold, slide, measure)]))
+    const solved = new Map(slides.map((slide) => [slide, doom.solveLayout(fold, slide, measure)] as const))
+    const boxes = new Map([...solved.values()].flatMap((each) => [...each]))
     const unread = doom.unmeasuredTexts(fold, slides, missing)
     const pictures = await pictureSizes(host, deck, fold, slides)
-    const laidOut = slides.flatMap((slide) => {
-      if (fold.nodes.get(slide)?.type !== "slide") return []
-      const layers = doom.resolveSlide(fold, slide, measure)
-      return [
-        ...doom.slideLayoutProblems(fold, slide, layers, measure, problemRules, missing),
-        ...lineProblems(fold, layers),
-      ]
-    })
-    const pictured = doom.pictureProblems(fold, slides, measure, pictures, problemRules)
+    const laid = new Map(
+      [...solved].flatMap(([slide, each]) =>
+        fold.nodes.get(slide)?.type === "slide"
+          ? [[slide, doom.resolveSlide(fold, slide, measure, each)] as const]
+          : [],
+      ),
+    )
+    const laidOut = [...laid].flatMap(([slide, layers]) => [
+      ...doom.slideLayoutProblems(fold, slide, layers, measure, problemRules, missing),
+      ...lineProblems(fold, layers),
+    ])
+    const pictured = doom.pictureProblems(fold, laid, pictures, problemRules)
     return {
       problems: [...worded(fold, [...laidOut, ...pictured]), ...offStyle],
       layout: "measured",

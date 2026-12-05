@@ -197,7 +197,17 @@ function twoLineWidth(glyphs: readonly Glyph[]): number {
 
 const alignOf = (para: Para | undefined) => para?.align ?? "left"
 
+const facesOf = new WeakMap<Text, { readonly theme: Theme; readonly found: ReadonlyMap<string, ReadonlySet<string>> }>()
+
 export function charsByFace(text: Text, theme: Theme): ReadonlyMap<string, ReadonlySet<string>> {
+  const held = facesOf.get(text)
+  if (held?.theme === theme) return held.found
+  const found = facesFound(text, theme)
+  facesOf.set(text, { theme, found })
+  return found
+}
+
+function facesFound(text: Text, theme: Theme): ReadonlyMap<string, ReadonlySet<string>> {
   const base = baseLook(text, theme)
   const looks = (text.spans.length === 0 ? [undefined] : text.spans).map((span) => lookOf(span, base, theme))
   const found = new Map<string, Set<string>>()

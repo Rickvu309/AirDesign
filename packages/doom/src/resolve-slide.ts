@@ -313,7 +313,12 @@ function nodesOf(context: Context, parent: NodeId, matrix: Matrix): readonly Res
   })
 }
 
-export function resolveSlide(doom: Doom, slide: NodeId, measure: Measure): readonly Resolved[] {
+export function resolveSlide(
+  doom: Doom,
+  slide: NodeId,
+  measure: Measure,
+  boxes: ReadonlyMap<NodeId, LayoutBox> = solveLayout(doom, slide, measure),
+): readonly Resolved[] {
   const { theme } = deckOf(doom)
   let sources: StrokeSource[] | undefined
   const barsByAngle = new Map<string, readonly Bar[]>()
@@ -323,7 +328,7 @@ export function resolveSlide(doom: Doom, slide: NodeId, measure: Measure): reado
     doom,
     theme,
     measure,
-    boxes: solveLayout(doom, slide, measure),
+    boxes,
     routes: new Map(),
     plates: [],
     blocks: () => (blocks ??= blockSources(context, slide, identity)),
