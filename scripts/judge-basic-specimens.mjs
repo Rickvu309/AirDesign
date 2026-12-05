@@ -1,18 +1,5 @@
 import { textCases } from "./judge-part-specimens.mjs"
 
-export function arrowSpecimens(kit) {
-  const cases = [
-    ...["default", "emphasised", "muted"].map((emphasis) => ({ emphasis, label: "Routes to" })),
-    { hard: "Long text", label: "Reads and writes orders [SQL]" },
-    { hard: "Empty text", label: "" },
-    { hard: "Number text", label: "1,248.75" },
-  ]
-  return cases.map(({ hard, label, emphasis = "default" }) => {
-    const props = { from: "Source", to: "Target", label, emphasis, route: "straight" }
-    return { hard, props, node: kit.part("arrow", props), empty: label === "" }
-  })
-}
-
 export function barSpecimens(kit) {
   return ["default", "emphasised", "muted"].map((emphasis) => {
     const props = { emphasis }

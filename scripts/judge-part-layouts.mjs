@@ -10,7 +10,7 @@ const padding = (t, r = t, b = t, l = r) => ({ t, r, b, l })
 
 const layouts = new Map([
   ["area", { ...byColumn, explicitHardCases: true, emptyTitle: "Missing interval" }],
-  ["arrow", arrow],
+  ["arrow", { ...byColumn, explicitHardCases: true, columns: [234, 730, 1270], widths: [480, 516, 572] }],
   ["axis", { ...byColumn, ...equalColumns, explicitHardCases: true, sizes: ["Short", "Medium", "Long"] }],
   [
     "bar",

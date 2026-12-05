@@ -59,9 +59,9 @@ import { segmentSpecimens } from "./judge-segment-specimens.mjs"
 import { timeAxisSpecimens } from "./judge-time-axis-specimens.mjs"
 import { sourceLineSpecimens } from "./judge-source-line-specimens.mjs"
 import { rowSpecimens } from "./judge-row-specimens.mjs"
+import { arrowSpecimens } from "./judge-arrow-specimens.mjs"
 
 import {
-  arrowSpecimens,
   barSpecimens,
   captionSpecimens,
   valueLabelSpecimens,
