@@ -31,6 +31,7 @@ import { trackSpecimens } from "./judge-track-specimens.mjs"
 import { codeMarkSpecimens, codeSnippetSpecimens } from "./judge-code-specimens.mjs"
 import { keyValueSpecimens } from "./judge-key-value-specimens.mjs"
 import { definitionSpecimens } from "./judge-definition-specimens.mjs"
+import { equationSpecimens } from "./judge-equation-specimens.mjs"
 
 import {
   arrowSpecimens,
@@ -79,6 +80,7 @@ export const specimenRegistry = {
   "code-snippet": codeSnippetSpecimens,
   "key-value": keyValueSpecimens,
   definition: definitionSpecimens,
+  equation: equationSpecimens,
   tier: tierSpecimens,
   "header-row": (kit) => tableSpecimens(kit, "header-row"),
   cell: (kit) => tableSpecimens(kit, "cell"),
