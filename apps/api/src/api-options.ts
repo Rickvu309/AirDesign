@@ -1,3 +1,4 @@
+import type { Draw } from "@airdesign/doom"
 import type { LayoutComparison } from "@airdesign/fonts"
 
 import type { FeedbackSender } from "./account/linear-feedback.js"
@@ -23,6 +24,7 @@ export type ApiOptions = {
   readonly cookieDomain?: string
   readonly now?: () => number
   readonly mint?: () => string
+  readonly draw?: Draw
   readonly hosts?: readonly string[]
   readonly resource: string
   readonly commit?: string
