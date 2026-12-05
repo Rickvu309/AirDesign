@@ -354,6 +354,20 @@ const coordinatedGrids: Readonly<Record<string, () => void>> = {
     const after = rebuilt(typedOver(before, "141", "140"), reversed)
     expect(textsOf(after)).toEqual(textsOf(fresh))
   },
+  "data-partitioning": () => {
+    const name = "data-partitioning"
+    const before = placed(name, {})
+    const root = rootOf(before)
+    const props = doom.propOf(root, "origin")?.props
+    const ranges = props?.ranges
+    if (!Array.isArray(ranges)) throw new Error("The partition sample needs ordered ranges")
+    const update = { ranges: ranges.filter((_, index) => index !== 2) }
+    const { w, h } = doom.propOf(root, "box")!
+    const words = "Bucket 060–079"
+    const after = rebuilt(typedOver(before, words, typedWords), update)
+    const fresh = typedOver(placed(name, { ...props, ...update }, { w, h }), words, typedWords)
+    expect(textsOf(after)).toEqual(textsOf(fresh))
+  },
   kpi: () => {
     const props = sampleOf("kpi", "row")
     const figures = props.figures

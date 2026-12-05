@@ -296,6 +296,47 @@ const classScript = (slide: string, classifiers: typeof paymentClasses) => `
 const v = variables({})
 insert({ kind: "block", block: "class-diagram", parent: "${slide}", box: { x: v["layout.margin.side"], y: v["layout.region.body.y"] }, heading: "Card payments implement the payment contract", classifiers: ${JSON.stringify(classifiers)}, links: ${JSON.stringify(paymentLinks)} })`
 
+const partitionHosts = ["East", "West"]
+const partitionBands = ["00–19", "20–39", "40–59", "60–79", "80–99"]
+const partitionShards = partitionBands.map((_, index) => `Shard ${String(index + 1)}`)
+const partitionReplicas = partitionShards.flatMap((shard) =>
+  partitionHosts.map((layer) => ({
+    name: `${shard} ${layer}`,
+    type: "replica",
+    layer,
+    role: layer === "East" ? "Leader" : "Follower",
+    technology: "",
+    does: "",
+  })),
+)
+const partitionProps = {
+  title: "Each Orders shard has a follower in West",
+  scope: "Orders table · East and West database hosts",
+  key: "accountId",
+  strategy: "hash",
+  ranges: partitionBands.map((label, index) => ({ label, shard: partitionShards[index]! })),
+  parts: [
+    ...partitionShards.map((name) => ({
+      name,
+      layer: "Orders",
+      type: "shard",
+      technology: "Cosmos DB",
+      does: "",
+      icon: "azure/cosmos-db",
+    })),
+    ...partitionReplicas,
+  ],
+  zones: partitionHosts.map((name) => ({ name, icon: "" })),
+  links: partitionReplicas.map(({ name }, index) => ({
+    from: partitionShards[Math.floor(index / partitionHosts.length)],
+    to: name,
+    over: "Replica group",
+  })),
+}
+const partitionScript = (slide: string, props: Readonly<Record<string, unknown>>) => `
+const v = variables({})
+insert({ kind: "block", block: "data-partitioning", parent: "${slide}", box: { x: v["layout.margin.side"], y: v["layout.region.body.y"] }, ...${JSON.stringify(props)} })`
+
 export const architectureScenarios: readonly Scenario[] = [
   {
     id: "architecture-aws-serverless",
@@ -361,6 +402,27 @@ export const architectureScenarios: readonly Scenario[] = [
       labels(end).length === 3,
     wrong: (_, script) => script.replace(', { icon: { stroke: "text" } }', ""),
     reason: "landed",
+  },
+  {
+    id: "data-partitioning-orders-hash",
+    prompt:
+      "Show how the Orders table in Cosmos DB is partitioned. Hash accountId into buckets 00–19, 20–39, 40–59, 60–79 and 80–99. In order these go to Shards 1 through 5. Each shard has a leader on East and a follower on West. Leave load out of the drawing.",
+    theme: "technical",
+    script: (slide) => partitionScript(slide, partitionProps),
+    landed: (end) => {
+      const words = looksOf(end).map(({ text }) => text)
+      return (
+        words.some((text) => text.includes("accountId") && text.includes("Hash")) &&
+        partitionBands.every((band) => words.includes(band)) &&
+        words.filter((text) => text.includes("Follower") && text.includes("West")).length === 5 &&
+        looksOf(end).filter(
+          ({ node }) =>
+            doom.propOf(node, "geometry")?.kind === "line" && doom.propOf(node, "name")?.startsWith("Assign "),
+        ).length === 5
+      )
+    },
+    wrong: (slide) => partitionScript(slide, { ...partitionProps, key: undefined, strategy: undefined }),
+    reason: "tool",
   },
 ]
 

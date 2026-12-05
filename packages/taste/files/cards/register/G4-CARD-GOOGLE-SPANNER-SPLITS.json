@@ -1,0 +1,7 @@
+{
+  "id": "G4-CARD-GOOGLE-SPANNER-SPLITS",
+  "title": "Google Cloud Spanner, Schemas overview: Database splits and load-based splitting",
+  "url": "https://docs.cloud.google.com/spanner/docs/schema-and-data-model#database-splits",
+  "tier": 1,
+  "read": "summary"
+}

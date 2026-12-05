@@ -174,6 +174,7 @@ export const jobBlocks = {
     "class-diagram",
     "code-block",
     "cycle",
+    "data-partitioning",
     "decision-tree",
     "definition",
     "dependency-map",

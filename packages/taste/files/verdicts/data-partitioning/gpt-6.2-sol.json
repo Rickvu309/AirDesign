@@ -1,0 +1,440 @@
+{
+  "block": "data-partitioning",
+  "definition": "sha256:c2efc5c7707dda6cc2f07b3ff7ba1aa1c3cd1445a075c2a0c223c740f3b49c73",
+  "checklist": "sha256:adcd7d38eecad607ef8dca7e853ebf64322279491a610009ff76e4b34c6fbb3a",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-12-05",
+  "images": {
+    "clinical": "sha256:7089c26decb135035c2f25ff5c14e498a487e930890d6965b6265d1b88b2f801",
+    "consulting": "sha256:391b8ae6b46f8602b198256bcbccab997b4fddb43b92688e7787d2cbceaa5e96",
+    "editorial": "sha256:9d88f452e061c500851607bd87dc4f01cff34888bc9f508e04a800028a640e56",
+    "midnight": "sha256:fe8258a3a96d6d4f33beee845a8a326087cea2a59bdd5a65a871f4e1d419ef40",
+    "neutral": "sha256:786e4595a60b424263b9103131b6b7f61f937e8ae473dcd1591170b59a76c399",
+    "technical": "sha256:2e58e395b83f69fd80fc9e191c5dde172c8cb4156e58783c371a861d6e01f198"
+  },
+  "answers": {
+    "clinical": {
+      "data-partitioning-key-axis": {
+        "answer": "yes",
+        "evidence": "The line above the band names customerId and Hash. The band runs from the 000 endpoint below its first bucket to 079 below its fourth, with each intermediate interval labelled in place."
+      },
+      "data-partitioning-assignment": {
+        "answer": "yes",
+        "evidence": "Four elbows terminate on the dashed groups in the order Shard 1, Shard 2, Shard 2, Shard 3. The group headings carry planet icons and shard numbers, while placement letters A, B and C appear beside the replica roles inside."
+      },
+      "data-partitioning-replica-roles": {
+        "answer": "yes",
+        "evidence": "The Shard 1 border contains Leader A, Follower B and Follower C. The other two borders repeat the three zones with B leading in Shard 2 and C leading in Shard 3."
+      },
+      "data-partitioning-hotspot": {
+        "answer": "yes",
+        "evidence": "The blue stroke encloses the full 020–039 cell in the axis, and the text 34% of writes sits inside it just above the outgoing arrow."
+      },
+      "data-partitioning-mapping-key": {
+        "answer": "yes",
+        "evidence": "The first key symbol copies the arrowhead on the bucket connectors. The middle dashed sample matches the shard grouping borders, and the solid outlined sample matches the cell containing the write percentage."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The 34% line is tucked immediately under Bucket 020–039 inside the same cell. Each shard name is beside the planet symbol at the upper left of its own dashed rectangle."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The title calls the item a hash bucket and its cell reads Bucket 020–039. Both the title and the line inside that cell say 34% of writes."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels sit beside horizontal bars. Bucket 000–019 is centered inside the first key-space cell, with an assignment arrow descending from that cell."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The subtitle introduces Cosmos DB by its product name and identifies zones A–C before the letters recur in the shard boxes. Leader and Follower are spelled out."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The dark Bucket 000–019 text on the pale cell measures about 13.0:1. The quieter blue-gray 000 endpoint on white still measures about 6.4:1."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Shard 1, Shard 2 and Shard 3 are printed next to the planet marks, every upper cell prints its bucket interval, and the role rows identify copies by their zone letters."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "The muted Shard 2 heading measures about 6.4:1 against the white inside its box. The Leader B row uses darker text at about 14.4:1."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "The three-item key explains marks used repeatedly across the exhibit. The dashed boxes alone do not say that they enclose copies of a shard, so the Shard and its replicas entry supplies that meaning."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack with a separate key appears. The left-to-right strip is indexed by hash intervals, and the key below explains arrow and outline shapes."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Starting flush with the left edge of Shard 1, the arrow sample, dashed square and hotspot sample sit directly on the white canvas with open space around the row."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "The hotspot and assignment use the same blue, but the former is a closed rectangle around a bucket and the latter ends in a triangular arrowhead. The replica enclosure adds a dashed stroke."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Key-to-shard assignment is printed in dark text on the white canvas at about 14.4:1, with the same lettering treatment on the two outline entries."
+      }
+    },
+    "consulting": {
+      "data-partitioning-key-axis": {
+        "answer": "yes",
+        "evidence": "Partition key customerId and Strategy Hash sit under the serif heading. The strip lists 000–019, 020–039, 040–059 and 060–079 in ascending order between the 000 and 079 endpoint labels."
+      },
+      "data-partitioning-assignment": {
+        "answer": "yes",
+        "evidence": "The center shard receives a pair of inward-bending links from 020–039 and 040–059. The outside links land on Shards 1 and 3 respectively, and the A–C zone letters sit in role rows below the numbered shard headings."
+      },
+      "data-partitioning-replica-roles": {
+        "answer": "yes",
+        "evidence": "Shard 2 lists Leader B above Follower A and Follower C. The adjacent dashed groups make A and C the leaders of their own groups and mark the two other entries in each as followers."
+      },
+      "data-partitioning-hotspot": {
+        "answer": "yes",
+        "evidence": "The second gray tile has a bright blue rectangular border. Its two lines put the extra write share directly below its 020–039 interval label."
+      },
+      "data-partitioning-mapping-key": {
+        "answer": "yes",
+        "evidence": "Under the shard row, Key-to-shard assignment is paired with an arrow, Shard and its replicas with a dashed border, and Hot spot with the solid border used around the second tile."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The left arrow lands inside the width of the box headed Shard 1. Within that box, the two Follower labels sit on the same lines as B and C, so each role has a clear target."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The text beside Strategy says Hash and the tile nouns say Bucket, matching the hash bucket wording in the headline. The inset percentage uses writes, the same measure as the headline."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are no category labels beside horizontal bars. The equal-width cells hold centered hash interval labels, and the three shard labels head boxes below the strip."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The A beside Leader in Shard 1 is a zone identifier already covered by zones A–C in the subtitle. The key spells out assignment and replicas, and the strategy is written as Hash."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark bucket lettering on the gray strip measures about 15.2:1, and the lighter endpoint label on white measures about 5.8:1."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Each plain dashed rectangle starts with a written Shard heading and its number. The four source cells are named by interval, and each replica row names its zone."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "The gray shard headings on white measure about 5.8:1. The heavier role lettering within the same boxes measures about 17.4:1."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "The arrow links in the drawing carry no text of their own. A single arrow sample names the shared assignment meaning for four links, and the remaining samples decode the two enclosure types."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack with a separate key is used. Two neighboring interval cells feed one shard through arrows, and the entries underneath describe connector and outline types."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The key floats under the three gray dashed groups. Its small replica-border sample is an individual mark, and white space surrounds the row of three entries."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "The key uses a pointed line, a dashed rectangle and a solid-edged rectangle. Those shapes correspond to the links, the replica groups and the highlighted cell even with the hues ignored."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "The legend wording, including the short Hot spot label after the outlined tile sample, uses very dark lettering on white at about 17.4:1."
+      }
+    },
+    "editorial": {
+      "data-partitioning-key-axis": {
+        "answer": "yes",
+        "evidence": "The header identifies customerId as the partition key and Hash as the strategy. Four tan sections ordered from 000–019 to 060–079 form the axis, with 000 and 079 set just under the ends."
+      },
+      "data-partitioning-assignment": {
+        "answer": "yes",
+        "evidence": "The rust connectors put 000–019 in Shard 1, 020–039 and 040–059 in Shard 2, and 060–079 in Shard 3. Numbered shard enclosures distinguish the owning groups from the letters attached to copies within them."
+      },
+      "data-partitioning-replica-roles": {
+        "answer": "yes",
+        "evidence": "The far-right box has Leader C and Followers A and B. Reading across the other enclosures puts A at the head of Shard 1 and B at the head of Shard 2, each with two explicitly marked followers."
+      },
+      "data-partitioning-hotspot": {
+        "answer": "yes",
+        "evidence": "The rust frame follows the edges of one tan cell between 000–019 and 040–059. The 34% of writes annotation shares that frame with 020–039."
+      },
+      "data-partitioning-mapping-key": {
+        "answer": "yes",
+        "evidence": "The key calls the open-ended link with a triangular tip an assignment and the dashed contour a shard with its replicas. The remaining closed solid contour is labelled Hot spot, matching the second bucket."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Bucket names are centered in their own tan cells, and 079 tucks under the right edge of the final cell. Shard 3 sits just inside the upper left of the group reached by the rightmost arrow."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The headline says hash bucket, which the strategy line and Bucket captions express using the same two terms. The highlighted caption repeats writes for the traffic stated in the subtitle."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels sit next to horizontal bars. The four tan tiles are fixed key intervals whose names go inside the strip, with a separate row of replica groups below."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The subtitle already reads Cosmos DB orders and zones A–C. The role captions use the full words Leader and Follower beside those letter identifiers."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The body of a bucket caption is near-black on tan at about 13.4:1, while the brownish-gray endpoint text on the cream page is about 6.0:1."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "All three dashed groups have visible headings from Shard 1 to Shard 3. Every connector starts under a cell bearing its bucket name, and a zone letter identifies each replica within its group."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "The brown-gray shard headings maintain about 6.0:1 on cream. The near-black replicas within those enclosures have about 15.4:1 on the same ground."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "The legend tells the reader what the rust marks do when the same hue appears on a routing link and on the busy cell. Its captions describe the mark semantics beyond the text identifying each shard or bucket."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "There is no stack with a separate key. The shaded strip advances from 000 to 079 by hash interval, and the samples beneath the shard boxes refer to a link and two boundary types."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The legend row is set on the cream background just below the dashed shard borders. Only the individual membership and hot-spot samples have contours."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "The pointed assignment swatch and closed hot-spot swatch are both rust, so their silhouettes distinguish them. Dash marks tie the middle swatch to the replica grouping boxes."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "The Shard and its replicas caption spans the cream ground in the same near-black ink as its neighbors. The sampled legend text gives about 15.4:1."
+      }
+    },
+    "midnight": {
+      "data-partitioning-key-axis": {
+        "answer": "yes",
+        "evidence": "The line above the navy strip states Partition key customerId and Strategy Hash. The first interval begins at the left-hand 000 marker, and the final 060–079 interval ends at the right-hand 079 marker."
+      },
+      "data-partitioning-assignment": {
+        "answer": "yes",
+        "evidence": "Each of the four light-blue arrowheads meets a dashed shard group. The center group takes both central intervals, the outer groups each take their nearest interval, and the zone placements are lettered on the replica rows inside the groups."
+      },
+      "data-partitioning-replica-roles": {
+        "answer": "yes",
+        "evidence": "The three bright role lists are separated by dashed frames. Zone A is explicitly Leader in the first list and Follower in both later lists, and B and C each have their own leadership row."
+      },
+      "data-partitioning-hotspot": {
+        "answer": "yes",
+        "evidence": "A bright outline identifies the high-write cell on the navy band itself, surrounding the 020–039 name and its 34% figure on two lines."
+      },
+      "data-partitioning-mapping-key": {
+        "answer": "yes",
+        "evidence": "The key on the dark canvas decodes its solid arrow as routing to a shard, the dashed enclosure as shard plus copies, and the solid square as the high-write highlight on the axis."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The pale Shard 2 caption sits by the planet icon inside the only frame that receives two arrows. Its Leader and Follower labels line up with one zone letter per row."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The light headline describes a hash bucket and its write share. The framed interval below uses Bucket and the matching phrase 34% of writes, while the setup line calls the strategy Hash."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars are shown. The band has four indexed cells with their captions inside them, and arrows extend downward to shard groups."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The subtitle gives the product name Cosmos DB and the zone range A–C. The letters in the dark replica panels use that range and appear beside fully written role labels."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-white Bucket text on the raised navy band measures about 14.3:1. The more muted end ticks still reach about 7.4:1 against the darker canvas."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "The node reached by the rightmost arrow shows Shard 3 in text beside its icon, just as the left and middle panels show their shard numbers. The sources and role rows have interval and zone labels."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Slate-blue shard titles give about 7.4:1 on the almost-black panel background. The near-white copy role text rises to about 16.7:1 there."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "The labels inside the cells and boxes give names and roles, while the compact key explains why the eye should read the directional blue connectors differently from the closed blue frame and dashed group boundaries."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "There is no stack with a separate key. The upper row is a dark hash interval strip, and the bottom key explains routing, group membership and a hotspot outline."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "All three captions sit below the groups on open navy canvas. The dashed rectangle between the first and second captions is the replica swatch itself."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "The center legend mark is dashed like the replica boxes. The other two marks can be matched by their arrowhead and solid four-sided outline even though they share the blue highlight."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "White legend lettering below the dashed groups gives about 16.7:1 on navy, including the text beside the small closed hot-spot sample."
+      }
+    },
+    "neutral": {
+      "data-partitioning-key-axis": {
+        "answer": "yes",
+        "evidence": "The metadata immediately over the key space identifies customerId and Hash. The equal cells show increasing bucket indices, with 000 printed under the left edge and 079 under the right."
+      },
+      "data-partitioning-assignment": {
+        "answer": "yes",
+        "evidence": "Following the elbows from left to right gives 000–019 to the planet-labelled Shard 1, both middle buckets to Shard 2 and 060–079 to Shard 3. The A, B and C placements are separately shown beside roles."
+      },
+      "data-partitioning-replica-roles": {
+        "answer": "yes",
+        "evidence": "Each numbered panel has a single bold Leader line and two bold Follower lines with distinct zone letters. The leaders progress A, B, C across the three enclosures."
+      },
+      "data-partitioning-hotspot": {
+        "answer": "yes",
+        "evidence": "The outline touches the edge of the second pale gray tile. Its 34% of writes caption is centered within that tile directly below Bucket 020–039."
+      },
+      "data-partitioning-mapping-key": {
+        "answer": "yes",
+        "evidence": "The row below the diagram reproduces the routed arrow as Key-to-shard assignment, the dashed group edge as Shard and its replicas, and the blue-edged tile as Hot spot."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The numeric axis endpoints align to the extremes of the pale strip. Each bucket name falls between its cell edges, and each shard caption is anchored to its own icon and enclosure."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The subtitle names writes and the active tile reads 34% of writes. The Bucket labels use the noun from the headline and the strategy line retains its Hash descriptor."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are no category labels beside horizontal bars. The labels occupy the four axis tiles, and the text below the arrows names shard groups and their replicas."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The product name containing DB is in the subtitle, along with zones A–C. The diagram then writes Shard, Leader and Follower in full and uses those stated zones as copy identifiers."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The black bucket caption over the light gray band samples at about 16.0:1. The gray 000 label immediately beneath it samples at about 6.0:1 on white."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "The central group reached by a pair of arrows is headed Shard 2, with equally explicit Shard 1 and Shard 3 headings on either side. Each arrow source prints its range."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "The gray Shard 2 caption beside the blue planet measures about 6.0:1 on white. The dark role text below it is about 17.6:1."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "There is one explanation for each of the arrow, dashed contour and solid emphasis contour repeated in the drawing. The direct text names intervals and copy roles, leaving the key to explain those symbols."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "The separate key does not describe any stack. It starts with a connector sample and ends with a border sample, while the diagram places hash interval cells side by side."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Below the left portion of the diagram, three swatches and labels share a baseline on white, with a clean gap separating the row from the dashed boxes above."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "A triangular tip identifies the assignment sample. The two rectangle samples can be matched by their strokes, dashed for the shard group and continuous for the active bucket."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "The key uses the same nearly black lettering throughout. On the white space below Shards 1 and 2 the text measures about 17.6:1."
+      }
+    },
+    "technical": {
+      "data-partitioning-key-axis": {
+        "answer": "yes",
+        "evidence": "The centered Partition key customerId and Strategy Hash line sits directly above the progression 000–019, 020–039, 040–059 and 060–079. The two extreme values appear under the strip as endpoints."
+      },
+      "data-partitioning-assignment": {
+        "answer": "yes",
+        "evidence": "The two interior lines turn toward one another into Shard 2, while the first and last lines go to Shards 1 and 3. A–C appear after role names within the numbered frames, distinct from the arrow targets."
+      },
+      "data-partitioning-replica-roles": {
+        "answer": "yes",
+        "evidence": "The short role rows under the planet-marked titles make each group explicit. Shard 2 names Leader B and Followers A and C, with different leader letters in the boxes to either side."
+      },
+      "data-partitioning-hotspot": {
+        "answer": "yes",
+        "evidence": "A solid dark-blue rectangle encloses the 020–039 bucket in the axis, with 34% of writes printed above the origin of that bucket's elbow connector."
+      },
+      "data-partitioning-mapping-key": {
+        "answer": "yes",
+        "evidence": "The dark-blue arrow sample names the directed assignments, and the dashed swatch names the enclosures around the copies. The filled tile with the continuous blue edge matches the busy bucket."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The technical field name customerId follows Partition key on the setup line. Farther down, each role word is immediately followed by its zone letter within the appropriate dashed shard box."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The headline and second bucket both use the phrase 34% of writes. Bucket is retained on all four intervals and Hash appears in the strategy field as it does in the headline wording."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels are placed beside horizontal bars. The pale strip is divided into labelled hash cells, and the next row is a set of dashed replica enclosures."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The subtitle provides zones A–C for the copy identifiers. The field is visibly named customerId, and the legend writes Key-to-shard assignment and Shard and its replicas in full."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The navy text inside the pale interval tiles is about 14.8:1. The more subdued 000 and 079 text sits on the lighter canvas at about 7.2:1."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "The dashes contain printed Shard 1 through Shard 3 names above the copy identifiers. The bold source labels contain the word Bucket and the bounds of each interval."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "The blue-gray shard name at the top of a panel is about 7.2:1 on the pale blue ground. The dark Leader and Follower lettering is about 15.9:1."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "The key names the arrow as the assignment and the dashed contour as the grouping of three replica rows. The third entry explains the solid highlight around the bucket identified by its interval and write share."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack with a separate key appears. The numbered strip progresses horizontally by bucket and the key applies to the arrows and outlines across both rows of the diagram."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The arrow begins at the left alignment of the diagram and the row ends after Hot spot. The pale background continues uninterrupted around the full set of legend entries."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "The replica symbol uses short dashes that recur on the three group frames. The hot-spot sample is a closed unbroken box and the assignment sample has a pointed tip."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "The dark navy Key-to-shard assignment caption shares the pale canvas with the two other entries. The sampled text-to-canvas ratio is about 15.9:1."
+      }
+    }
+  }
+}
