@@ -1,0 +1,249 @@
+import { type Child, drawBlock, type Place } from "../block-tree.js"
+import type { Kit } from "../parts/define-part.js"
+import type { Refuse, Zone, ZonePart } from "./zone-layout.js"
+import type { Cable, Gutter } from "./zone-links.js"
+
+type Band = {
+  readonly name: string
+  readonly icon: string
+  readonly within: string
+  readonly low: number
+  readonly high: number
+}
+
+type BandFrame = Band & { readonly y: number; readonly h: number }
+type LinkLabel = Cable & {
+  readonly down: boolean
+  readonly y: number
+  readonly w: number
+  readonly h: number
+}
+
+export type StackRows = {
+  readonly height: number
+  readonly cards: ReadonlyMap<string, number>
+  readonly bands: readonly BandFrame[]
+  readonly links: readonly LinkLabel[]
+}
+
+function bandName({ zone }: ZonePart) {
+  return zone?.trim() ?? ""
+}
+
+export function bandsOf(
+  parts: readonly ZonePart[],
+  zones: readonly Zone[],
+  layers: readonly string[],
+  rankOf: ReadonlyMap<string, number>,
+  refuse: Refuse,
+): readonly Band[] {
+  const ranksByBand = new Map<string, Set<number>>()
+  const named = zones.map(({ name }) => name.trim())
+  for (const part of parts) {
+    const name = bandName(part)
+    if (name === "") continue
+    if (!named.includes(name))
+      refuse("elements", `${part.name} names an unknown zone "${name}": add it to zones, or fix its spelling`)
+    const ranks = ranksByBand.get(name) ?? new Set()
+    ranks.add(rankOf.get(part.name)!)
+    ranksByBand.set(name, ranks)
+  }
+  return zones.flatMap(({ name: raw, icon, within: parent }, index) => {
+    const name = raw.trim()
+    const ranks = ranksByBand.get(name)
+    if (ranks === undefined) return []
+    if (named.indexOf(name) !== index) refuse("zones", `two zones are named "${name}"; give each its own name`)
+    if (parts.some((part) => part.name.trim() === name))
+      refuse("zones", `"${name}" names a part and a zone; name the zone apart from its parts`)
+    if (layers.includes(name)) refuse("zones", `${name} is a band and a layer: give the band its own name`)
+    if (zones.some(({ within }) => within?.trim() === name))
+      refuse("zones", `${name} is a band: move its child zones within a column zone, or leave their within empty`)
+    const low = Math.min(...ranks)
+    const high = Math.max(...ranks)
+    if (ranks.size !== high - low + 1)
+      refuse(
+        "zones",
+        `${name} needs contiguous columns: put a part in the band in each intervening column, or reorder the layers`,
+      )
+    for (const [other, held] of ranksByBand) {
+      const first = Math.min(...held)
+      const last = Math.max(...held)
+      if (named.indexOf(other) > index && low <= last && first <= high && (low !== first || high !== last))
+        refuse("zones", `${name} and ${other} overlap: give them the same columns, or make their ranges disjoint`)
+    }
+    return [{ name, icon: icon.trim(), within: parent?.trim() ?? "", low, high }]
+  })
+}
+
+export function columnOrder(parts: readonly ZonePart[], layers: readonly string[], bands: readonly Band[]) {
+  const order = new Map([...bands.map(({ name }, index) => [name, index] as const), ["", bands.length]])
+  return layers.map((layer) =>
+    parts
+      .filter((part) => part.layer.trim() === layer)
+      .toSorted((a, b) => order.get(bandName(a))! - order.get(bandName(b))!)
+      .map(({ name }) => name),
+  )
+}
+
+type StackInput = {
+  readonly parts: readonly ZonePart[]
+  readonly bands: readonly Band[]
+  readonly ordered: readonly (readonly string[])[]
+  readonly next: ReadonlyMap<string, string>
+  readonly vertical: readonly Cable[]
+  readonly card: number
+  readonly height: number
+}
+
+export function stackRows({ parts, bands, ordered, next, vertical, card, height }: StackInput, kit: Kit): StackRows {
+  const inset = kit.number("{part.boundary.zone.inset}")
+  const icon = kit.number("{part.boundary.zone.icon}")
+  const headingGap = kit.number("{part.boundary.zone.gap}")
+  const groupGap = kit.number("{gap.group}")
+  const bandGap = kit.number("{space.500}")
+  const pad = kit.number("{space.100}")
+  const labelWidth = card / 2 - pad
+  const zoneOf = new Map(parts.map((part) => [part.name, bandName(part)]))
+  const inBand = (column: readonly string[], band: string) => column.filter((name) => zoneOf.get(name) === band)
+  const links = new Map(
+    vertical.map((cable) => {
+      const down = next.get(cable.from) === cable.to
+      return [
+        down ? cable.from : cable.to,
+        { ...cable, down, w: labelWidth, h: Math.ceil(kit.labelSize(cable.label, "caption", labelWidth).h) },
+      ] as const
+    }),
+  )
+  const cards = new Map<string, number>()
+  const labels: LinkLabel[] = []
+  const placed: BandFrame[] = []
+  const stack = (columns: readonly (readonly string[])[], top: number) => {
+    let y = top
+    for (let row = 0; columns.some((column) => row < column.length); row += 1) {
+      const cells = columns.flatMap((column) => column[row] ?? [])
+      cells.forEach((name) => cards.set(name, y))
+      y += height
+      if (!columns.some((column) => row + 1 < column.length)) break
+      const joined = columns.flatMap((column) => {
+        const link = links.get(column[row] ?? "")
+        return link !== undefined && row + 1 < column.length ? [link] : []
+      })
+      const gap = Math.max(groupGap, ...joined.map(({ h }) => h + 2 * pad))
+      labels.push(...joined.map((link) => ({ ...link, y: y + (gap - link.h) / 2 })))
+      y += gap
+    }
+    return y
+  }
+  const after = (names: readonly string[], end: number) => {
+    const joined = names.flatMap((name) => {
+      const link = links.get(name)
+      return link === undefined ? [] : [link]
+    })
+    const gap = Math.max(bandGap, ...joined.map(({ h }) => h + 2 * pad))
+    labels.push(...joined.map((link) => ({ ...link, y: end + (gap - link.h) / 2 })))
+    return end + gap
+  }
+  const ends = new Map<number, number>()
+  for (const [index, band] of bands.entries()) {
+    const y = ends.get(band.low) ?? 0
+    const columns = ordered.slice(band.low, band.high + 1).map((column) => inBand(column, band.name))
+    const heading = Math.max(icon, kit.labelSize(band.name, "label").h)
+    const end = stack(columns, y + inset + heading + headingGap) + inset
+    placed.push({ ...band, y, h: end - y })
+    const last = columns.flatMap((column) => column.at(-1) ?? [])
+    const moreBands = bands.slice(index + 1).some(({ low }) => low === band.low)
+    const hasLink = last.some((name) => links.has(name))
+    const nextTop = moreBands || hasLink ? after(last, end) : end + groupGap
+    for (let rank = band.low; rank <= band.high; rank += 1) ends.set(rank, nextTop)
+  }
+  const bandHeight = Math.max(0, ...placed.map(({ y, h }) => y + h))
+  const columnEnds = ordered.map((column, rank) => {
+    const unbanded = inBand(column, "")
+    if (unbanded.length === 0) return 0
+    return stack([unbanded], ends.get(rank) ?? 0)
+  })
+  const middle = Math.max(bandHeight, ...columnEnds.filter((_, rank) => !ends.has(rank))) / 2
+  const bandOffset = bands.length === 0 ? 0 : middle - bandHeight / 2
+  const shift = columnEnds.map((end, rank) => (bands.length === 0 ? 0 : ends.has(rank) ? bandOffset : middle - end / 2))
+  const aligned = new Map(
+    ordered.flatMap((column, rank) => column.map((name) => [name, cards.get(name)! + shift[rank]!] as const)),
+  )
+  return {
+    height: Math.max(bandHeight + bandOffset, ...columnEnds.map((end, rank) => end + shift[rank]!)),
+    cards: aligned,
+    bands: placed.map((band) => ({ ...band, y: band.y + bandOffset })),
+    links: labels.map((link) => ({ ...link, y: link.y + shift[link.start]! })),
+  }
+}
+
+const at = (x: number, y: number, w: number, h: number): Place => ({
+  box: { x, y, w, h, rotation: 0, flipH: false, flipV: false },
+  sizing: { w: "fixed", h: "fixed" },
+  absolute: true,
+})
+
+export function bandFrames(
+  bands: readonly BandFrame[],
+  columns: ReadonlyMap<number, Gutter>,
+  top: number,
+  keyFor: (name: string) => string,
+  kit: Kit,
+): readonly Child[] {
+  const overhang = kit.number("{space.100}")
+  return bands.flatMap(({ name, icon, low, high, y, h }) => {
+    const key = keyFor(name)
+    const x = columns.get(low)!.left - overhang
+    const w = columns.get(high)!.right + overhang - x
+    const frame = kit.part("boundary", { name: key, outline: "zone", icon }, at(x, y + top, w, h))
+    const { strokes, stroke, ...props } = frame.props ?? {}
+    const edges = [
+      { name: "top", d: "M0 0 H1", box: at(x, y + top, w, 0) },
+      { name: "bottom", d: "M0 0 H1", box: at(x, y + top + h, w, 0) },
+      { name: "left", d: "M0 0 V1", box: at(x, y + top, 0, h) },
+      { name: "right", d: "M0 0 V1", box: at(x + w, y + top, 0, h) },
+    ]
+    return [
+      ...edges.map((edge) =>
+        drawBlock({
+          type: "shape",
+          name: `${key} ${edge.name}`,
+          props: {
+            ...edge.box,
+            geometry: { kind: "path", d: edge.d },
+            ...(strokes === undefined ? {} : { strokes }),
+            ...(stroke === undefined ? {} : { stroke }),
+          },
+        }),
+      ),
+      drawBlock({ type: frame.type, name: key, props, children: frame.children ?? [] }),
+    ]
+  })
+}
+
+export function verticalLinks(
+  links: readonly LinkLabel[],
+  columns: ReadonlyMap<number, Gutter>,
+  top: number,
+  keyFor: (name: string) => string,
+  kit: Kit,
+): readonly Child[] {
+  const pad = kit.number("{space.100}")
+  return links.flatMap(({ from, to, down, label, start, y, w, h }) => {
+    const name = `${keyFor(from)} to ${keyFor(to)}`
+    const { left, right } = columns.get(start)!
+    return [
+      kit.part("arrow", {
+        name,
+        from: keyFor(from),
+        to: keyFor(to),
+        route: "straight",
+        direction: down ? "down" : "up",
+      }),
+      kit.part(
+        "label",
+        { name: `${name} label`, text: label, size: "caption", emphasis: "muted" },
+        at((left + right) / 2 + pad, top + y, w, h),
+      ),
+    ]
+  })
+}

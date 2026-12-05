@@ -2,12 +2,13 @@ import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 import { checkLayout } from "./block-tree.js"
 import { block, resolvedTree } from "./blocks/index.js"
-import { zoneLayout } from "./blocks/zone-layout.js"
+import { zoneLayout, type ZonePart } from "./blocks/zone-layout.js"
 import { lineProblems } from "./line-problems.js"
 import { kitFor } from "./parts/index.js"
 import { sampleOf } from "./testing/samples.js"
 import { formats, variablesOf } from "./variables.js"
 import { styles } from "./styles.js"
+import { problemRules } from "./problem-rules.js"
 
 const parts = [
   { name: "Client", layer: "Edge" },
@@ -44,8 +45,14 @@ function drawing(
   theme: doom.Theme = styles[0]!.theme,
   size = formats[0]!.size,
   measureText = measure,
+  input: Partial<Parameters<typeof zoneLayout>[0]> = {},
+  width?: number,
 ) {
-  const kit = kitFor({ name: "zone-fixture" }, { theme, variables: variablesOf(theme, size) })
+  const variables = variablesOf(theme, size)
+  const kit = kitFor(
+    { name: "zone-fixture" },
+    { theme, variables: width === undefined ? variables : { ...variables, "layout.region.body.w": width } },
+  )
   const { child, lanes } = zoneLayout(
     {
       parts,
@@ -54,6 +61,7 @@ function drawing(
       limits: { most: 4, across: 3 },
       growth: 1.5,
       routing,
+      ...input,
       refuse: (field, note) => {
         throw new Error(`${field}: ${note}`)
       },
@@ -73,7 +81,12 @@ function drawing(
       const content = { x: at.x - (box.fit?.origin.x ?? 0), y: at.y - (box.fit?.origin.y ?? 0) }
       return [{ name, box: { ...box, ...at }, content, geometry: node.geometry }, ...visit(node.children, content)]
     })
-  return { layers: visit(layers, { x: 0, y: 0 }), lanes, problems: lineProblems(grown.doom, layers) }
+  return {
+    layers: visit(layers, { x: 0, y: 0 }),
+    lanes,
+    problems: lineProblems(grown.doom, layers),
+    layoutProblems: doom.slideLayoutProblems(grown.doom, grown.slides[0]!, layers, measureText, problemRules),
+  }
 }
 
 type Layer = {
@@ -190,4 +203,183 @@ describe("labelled architecture zones", () => {
       expect(line.box.x + geometry.label.x + geometry.label.w).toBeLessThan(end)
     },
   )
+})
+
+const service = (name: string, layer: string, zone?: string): ZonePart => ({
+  name,
+  layer,
+  ...(zone === undefined ? {} : { zone }),
+  type: "Service",
+  technology: "AWS",
+  does: "Serves requests",
+})
+
+const availability = {
+  parts: [
+    service("Load balancer", "Edge"),
+    service("Web a", "Web", "Zone A"),
+    service("Web monitor", "Web", "Zone A"),
+    service("App a", "App", "Zone A"),
+    service("Primary", "Database", "Zone A"),
+    service("Web b", "Web", "Zone B"),
+    service("App b", "App", "Zone B"),
+    service("Standby", "Database", "Zone B"),
+  ],
+  zones: [
+    { name: "Zone A", icon: "aws/cloud" },
+    { name: "Zone B", icon: "aws/cloud" },
+    { name: "Database", icon: "" },
+  ],
+  links: [
+    { from: "Load balancer", to: "Web a", over: "TLS" },
+    { from: "Load balancer", to: "Web b", over: "TLS" },
+    { from: "Web a", to: "App a", over: "TLS" },
+    { from: "Web b", to: "App b", over: "TLS" },
+    { from: "App a", to: "Primary", over: "SQL" },
+    { from: "App b", to: "Standby", over: "SQL" },
+    { from: "Primary", to: "Standby", says: "Copies writes", over: "WAL" },
+  ],
+  neighboursOnly: true,
+}
+
+const spokes = {
+  parts: [
+    service("Branch A", "West", "West A"),
+    service("Hub router", "Transit"),
+    service("Branch C", "East", "East A"),
+    service("Branch B", "West", "West B"),
+    service("Branch D", "East", "East B"),
+  ],
+  zones: ["West A", "East A", "West B", "East B"].map((name) => ({ name, icon: "" })),
+  links: [
+    { from: "Branch A", to: "Hub router", over: "VPN" },
+    { from: "Branch B", to: "Hub router", over: "VPN" },
+    { from: "Hub router", to: "Branch C", over: "VPN" },
+    { from: "Hub router", to: "Branch D", over: "VPN" },
+  ],
+  neighboursOnly: true,
+}
+
+const bottom = ({ y, h }: doom.Box) => y + h
+const center = ({ y, h }: doom.Box) => y + h / 2
+
+describe("stacked zones", () => {
+  it.each([1144, 1680, 2520])("aligns availability zones in %i pixels of room", (width) => {
+    const size = { ...formats[0]!.size, w: Math.max(formats[0]!.size.w, width) }
+    const { layers, problems, layoutProblems } = drawing("lanes", undefined, size, measure, availability, width)
+    expect(problems).toEqual([])
+    expect(layoutProblems).toEqual([])
+    const layer = (name: string) => layers.find((each) => each.name === name)!
+    const box = (name: string) => layer(name).box
+    expect(box("System").w).toBeLessThanOrEqual(width)
+    expect(box("Web a").y).toBe(box("App a").y)
+    expect(box("Primary").y).toBe(box("App a").y)
+    expect(box("Web b").y).toBe(box("App b").y)
+    expect(box("Standby").y).toBe(box("App b").y)
+    expect(box("Web monitor").y).toBeGreaterThan(bottom(box("Web a")))
+    expect(bottom(box("Web monitor"))).toBeLessThan(bottom(box("Zone A")))
+    expect(box("Database").y).toBeLessThan(box("Zone A").y)
+    expect(bottom(box("Database"))).toBeGreaterThanOrEqual(bottom(box("Zone B")))
+    expect(center(box("Load balancer"))).toBeCloseTo((box("Zone A").y + bottom(box("Zone B"))) / 2)
+    const link = layer("Primary to Standby")
+    expect(link.geometry).toMatchObject({ kind: "line", route: "straight" })
+    if (link.geometry?.kind !== "line") throw new Error("Expected a replication line")
+    expect(link.geometry.points).toHaveLength(2)
+    expect(link.geometry.points[0]!.x).toBeCloseTo(link.geometry.points[1]!.x)
+    const label = box("Primary to Standby label")
+    expect(label.x).toBeGreaterThan(link.box.x + link.geometry.points[0]!.x)
+    expect(label.y).toBeGreaterThanOrEqual(bottom(box("Zone A")))
+    expect(bottom(label)).toBeLessThanOrEqual(box("Zone B").y)
+  })
+
+  it.each([1144, 1680, 2520])("centres the hub between two independent stacks in %i pixels of room", (width) => {
+    const size = { ...formats[0]!.size, w: Math.max(formats[0]!.size.w, width) }
+    const { layers, problems, layoutProblems } = drawing("lanes", undefined, size, measure, spokes, width)
+    expect(problems).toEqual([])
+    expect(layoutProblems).toEqual([])
+    const box = (name: string) => layers.find((each) => each.name === name)!.box
+    expect(box("Branch A").y).toBe(box("Branch C").y)
+    expect(box("Branch B").y).toBe(box("Branch D").y)
+    expect(box("West B").y).toBeGreaterThan(bottom(box("West A")))
+    expect(box("East B").y).toBeGreaterThan(bottom(box("East A")))
+    expect(center(box("Hub router"))).toBeCloseTo((box("West A").y + bottom(box("West B"))) / 2)
+  })
+
+  it("allows a band inside a column zone that holds every crossed column", () => {
+    const within = "Region"
+    const input = {
+      ...availability,
+      zones: [
+        { name: "Region", icon: "" },
+        ...["Edge", "Web", "App", "Database"].map((name) => ({ name, within, icon: "" })),
+        ...availability.zones.slice(0, 2).map((zone) => ({ ...zone, within })),
+      ],
+    }
+    const { layers, problems, layoutProblems } = drawing("lanes", undefined, undefined, measure, input)
+    expect(problems).toEqual([])
+    expect(layoutProblems).toEqual([])
+    const box = (name: string) => layers.find((each) => each.name === name)!.box
+    expect(box("Zone A").y).toBeGreaterThan(box("Region").y)
+    expect(bottom(box("Zone B"))).toBeLessThanOrEqual(bottom(box("Region")))
+  })
+
+  it("centres a single band against a taller unbanded column", () => {
+    const input = {
+      parts: [
+        service("First", "Loose"),
+        service("Second", "Loose"),
+        service("Third", "Loose"),
+        service("Alone", "Banded", "Band"),
+      ],
+      zones: [{ name: "Band", icon: "" }],
+      links: [],
+    }
+    const { layers, problems, layoutProblems } = drawing("lanes", undefined, undefined, measure, input)
+    expect(problems).toEqual([])
+    expect(layoutProblems).toEqual([])
+    const box = (name: string) => layers.find((each) => each.name === name)!.box
+    expect(center(box("Band"))).toBeCloseTo((box("First").y + bottom(box("Third"))) / 2)
+  })
+
+  it("refuses a band parent that holds only part of its range", () => {
+    const input = {
+      ...availability,
+      zones: availability.zones.map((zone) => (zone.name === "Zone A" ? { ...zone, within: "Database" } : zone)),
+    }
+    expect(() => drawing("lanes", undefined, undefined, measure, input)).toThrow(
+      /Zone A.*Database.*hold all its columns/,
+    )
+  })
+
+  it("draws a straight upward link between adjacent cards without bands", () => {
+    const input = { zones: [], links: [{ from: "Console", to: "Client", says: "Opens view", over: "TLS" }] }
+    const { layers, problems, layoutProblems } = drawing("automatic", undefined, undefined, measure, input)
+    expect(problems).toEqual([])
+    expect(layoutProblems).toEqual([])
+    const route = layers.find(({ name }) => name === "Console to Client")?.geometry
+    if (route?.kind !== "line") throw new Error("Expected a stacked link")
+    expect(route.route).toBe("straight")
+    expect(route.points[0]!.y).toBeGreaterThan(route.points.at(-1)!.y)
+  })
+
+  it("refuses a band that skips a column", () => {
+    const input = {
+      ...availability,
+      parts: availability.parts.map((part) => (part.name === "App a" ? { ...part, zone: "" } : part)),
+    }
+    expect(() => drawing("lanes", undefined, undefined, measure, input)).toThrow(/Zone A.*contiguous/)
+  })
+
+  it("refuses bands that overlap across different column ranges", () => {
+    const input = {
+      ...availability,
+      parts: availability.parts.map((part) => (part.name === "Web b" ? { ...part, zone: "" } : part)),
+    }
+    expect(() => drawing("lanes", undefined, undefined, measure, input)).toThrow(/Zone A.*Zone B.*same columns/)
+  })
+
+  it("refuses a same-column link when another card sits between the endpoints", () => {
+    const input = { links: [{ from: "Client", to: "Monitor", over: "TLS" }] }
+    expect(() => drawing("lanes", undefined, undefined, measure, input)).toThrow(/must join neighbouring layers/)
+  })
 })
