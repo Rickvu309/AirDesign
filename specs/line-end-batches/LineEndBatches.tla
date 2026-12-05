@@ -9,8 +9,9 @@
 \* name the last batch, got says whether the server landed it, and agrees whether the server's partial fold left what
 \* the whole deck's fold leaves.
 \* The server judges a batch over a partial fold: the nodes the batch writes, the shapes their ends name, the lines
-\* that name a shape the batch takes off the deck when it loads them, and the lines inside a frame the batch brings
-\* back to the deck when it reads them.
+\* that name a shape the batch takes off the deck when it loads them, the layers under a node the batch takes off or
+\* brings back (partSql in apps/api/src/doom/doom-edit-part.ts), and the lines inside a frame the batch brings back to
+\* the deck when it reads them.
 \* Under Rule "refuseChecked", the deck refuses a batch that writes a parent and leaves an end it checks on a shape
 \* off the deck: a line whose end named a shape the batch takes off the deck, or a line the batch creates or moves.
 \* Under Rule "freeEvery", every batch lands. The deck frees each end on a shape off the deck of a line the batch

@@ -10,6 +10,7 @@ const steps = {
   WriteA: "run a writes one property",
   WriteB: "run b writes the text",
   UndoA: "the person undoes run a",
+  UndoAExpired: "the person undoes run a after the undo reach",
 }
 
 const guarded = (v) =>
@@ -33,7 +34,13 @@ export const state = (v) =>
     guarded(v).length === 0 ? null : `protected: ${guarded(v).join(", ")}`,
     wrote("a", v.wa, v.ka),
     wrote("b", v.wb, "T"),
-    v.ua === "none" ? null : v.ua === "landed" ? "the undo of run a landed" : "the undo of run a found nothing",
+    v.ua === "none"
+      ? null
+      : v.ua === "landed"
+        ? "the undo of run a landed"
+        : v.ua === "expired"
+          ? "the undo of run a was refused as expired"
+          : "the undo of run a found nothing",
   ]
     .filter(Boolean)
     .join("; ")

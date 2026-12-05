@@ -8,6 +8,7 @@ import { edgesBySource, parseDot } from "./spec-graph.js"
 
 const author: doom.Author = { kind: "person", id: "tab-a" }
 const writer: doom.Author = { kind: "person", id: "tab-b" }
+const agent: doom.Author = { kind: "agent", id: "aira", run: "r1" }
 const [deck, row, slide, block, group, cell, sibling] = [
   doom.nodeId("deck:1"),
   doom.nodeId("row:1"),
@@ -47,7 +48,7 @@ it("replays both landing orders of a calendar undo and the second tab's text edi
   const start = [...graph.states].find(([, state]) => state.undo === "pending" && state.edit === "pending")
   if (start === undefined) throw new Error("no pending undo and cell edit")
 
-  const before = land(doom.emptyDoom, {
+  const opened = land(doom.emptyDoom, {
     author,
     once: "start",
     writes: [
@@ -58,6 +59,7 @@ it("replays both landing orders of a calendar undo and the second tab's text edi
       { node: slide, prop: "parent", value: at(row) },
     ],
   })
+  const before = land(opened, { author: agent, once: "run-start", phase: "start", writes: [] })
   const step: doom.Landed = {
     author,
     once: "insert",
@@ -76,6 +78,7 @@ it("replays both landing orders of a calendar undo and the second tab's text edi
     ],
   }
   const inserted = land(before, step)
+  expect([...(inserted.runs.get("r1")?.guarded ?? [])].sort()).toEqual([block, cell, group, sibling].sort())
   const by = { author, once: "undo", measure, owned: new Set<doom.Rev>() }
   const run = [{ ...step, replaced: doom.replacedBy(before, step) }]
   const undo = doom.undo(inserted, { step, before }, by)
@@ -139,6 +142,9 @@ it("replays both landing orders of a calendar undo and the second tab's text edi
       expect(untouched === undefined ? "absent" : doom.parentOf(untouched) === null ? "removed" : "live").toBe(
         next.sibling,
       )
+      const guarded = saved.runs.get("r1")?.guarded ?? new Set()
+      expect(guarded.has(block), edge.action).toBe(next.guarded)
+      for (const id of guarded) expect(saved.nodes.has(id), `${edge.action} guards ${id}`).toBe(true)
       for (const node of saved.nodes.values()) {
         const parent = doom.parentOf(node)
         if (parent != null) expect(saved.nodes.has(parent.id), node.id).toBe(true)
