@@ -153,17 +153,26 @@ export const harness = (options = {}) => {
     throw new Error(`unexpected ${command.join(" ")}`)
   }
   let clock = 0
+  let tree = "gated-tree"
+  const stamped = []
   const context = {
     args: parseArgs(args),
     git,
     gh,
     read: () => pullReads(),
-    check: async () => checkRuns[Math.min(checkAt++, checkRuns.length - 1)],
+    tree: () => tree,
+    check: async () => {
+      if (options.editDuringCheck) tree = "edited-tree"
+      return checkRuns[Math.min(checkAt++, checkRuns.length - 1)]
+    },
     rerun: async (file) => {
       log.push(`rerun ${file}`)
       return alone
     },
-    stamp: () => log.push("stamp"),
+    stamp: (stampedTree) => {
+      log.push("stamp")
+      stamped.push(stampedTree)
+    },
     recheck: async (asked) => {
       log.push(`recheck ${asked.number} ${asked.head}`)
       return recheck(asked)
@@ -191,5 +200,5 @@ export const harness = (options = {}) => {
     if (handEdit !== undefined) throw new Error(`land told the agent to run gh by hand: ${handEdit}`)
     return code
   }
-  return { context, log, said, edits, raised, swept, run }
+  return { context, log, said, edits, raised, swept, stamped, run }
 }

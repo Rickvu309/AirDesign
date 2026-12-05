@@ -192,6 +192,10 @@ same(
 )
 same("and the commit is stamped by land", raced.log.includes("stamp"), true)
 
+const editedDuringGate = harness({ checkRuns: [failedRace], alone: { status: 0, output: "" }, editDuringCheck: true })
+same("a file edited while the gate ran still lands the judged commit", await editedDuringGate.run(), 0)
+same("and land stamps the tree the gate read, not the edited one", editedDuringGate.stamped, ["gated-tree"])
+
 const unrecorded = harness({ checkRuns: [failedRace], issues: { status: 1, stdout: "", stderr: "HTTP 503" } })
 same("a race that cannot be recorded stops the push", await unrecorded.run(), 1)
 same("and stamps nothing", unrecorded.log.includes("stamp"), false)

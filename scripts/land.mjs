@@ -264,6 +264,7 @@ export const land = async (ctx) => {
     line("markers", "no conflict marker in the commit")
     line("gate", "running pnpm gate: the cheap checks, then the build and the tests this diff reaches")
     const commit = succeeds(git(["rev-parse", "HEAD"]), "could not read HEAD").trim()
+    const tree = ctx.tree()
     const verdict = await judgeCheck({
       ...(await ctx.check()),
       rerun: ctx.rerun,
@@ -281,7 +282,7 @@ export const land = async (ctx) => {
       say: (text) => line("gate", text),
     })
     if (!verdict.passed) stop("gate", verdict.how)
-    ctx.stamp()
+    ctx.stamp(tree)
     line("gate", `${verdict.how}; the commit is stamped for the push guard, and ci runs every step of pnpm check`)
     if (args.checkOnly) return 0
     const late = markerFault(filesWithMarkers(git))
@@ -388,7 +389,8 @@ if (process.argv[1] && path.resolve(process.argv[1]) === self) {
         await release({ status, file, tree })
       }
     },
-    stamp: () => stampChecked(root),
+    tree: () => workingTree(root),
+    stamp: (tree) => stampChecked(root, tree),
     recheck: ({ head, repository }) => premergeRecheck({ git, gh, repository, head, gate: scratchGate({ git }) }),
     countersign: ({ number, repository }) => {
       const read = readLocal(root)
