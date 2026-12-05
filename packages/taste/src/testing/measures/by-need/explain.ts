@@ -12,6 +12,7 @@ import { componentView } from "../component-view.js"
 import { concentricCircles } from "../concentric-circles.js"
 import { conceptMap } from "../concept-map.js"
 import { containerView } from "../container-view.js"
+import { contextMap } from "../context-map.js"
 import { cycle } from "../cycle.js"
 import { dataFlow } from "../data-flow.js"
 import { dataMesh } from "../data-mesh.js"
@@ -88,6 +89,7 @@ export const explain = {
   "concentric-circles": concentricCircles,
   "concept-map": conceptMap,
   "container-view": containerView,
+  "context-map": contextMap,
   cycle,
   "data-flow": dataFlow,
   "data-mesh": dataMesh,

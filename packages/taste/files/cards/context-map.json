@@ -1,0 +1,123 @@
+{
+  "name": "context-map",
+  "kind": "block",
+  "exhibits": ["architecture-diagram", "technical-figure"],
+  "layout": "graph",
+  "job": "Use a context map to explain how named DDD bounded contexts integrate and where the model or contract changes hands. Choose system-landscape or dependency-map for ordinary inter-system links.",
+  "references": [
+    {
+      "title": "Context Mapper, Examples",
+      "url": "https://contextmapper.org/docs/examples/",
+      "what was measured": "Insurance Company hand-drawn context map, six named bounded contexts. Source 1600 × 735 px, fitted to 1920 × 1080 without cropping. Element-name ink height: 35 px (Policy Management). Gap: 419 px (horizontal endpoint gap on Partnership between Risk and Policy Management). Zone padding: not applicable to this figure."
+    },
+    {
+      "title": "Context Mapper, Examples",
+      "url": "https://contextmapper.org/docs/examples/",
+      "what was measured": "Cargo DDD Sample map, three named contexts. Source 1200 × 698 px, fitted to 1920 × 1080 without cropping. Element-name ink height: 74 px (Cargo Booking). Gap: 304 px (vertical gap on Shared Kernel from Cargo Booking to Voyage Planning). Zone padding: not applicable to this figure."
+    },
+    {
+      "title": "Microsoft Azure Architecture Center, Use domain analysis to model microservices",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/microservices/model/domain-analysis",
+      "what was measured": "Drone-delivery bounded-context map under Define bounded contexts. Source 1800 × 990 px SVG raster, fitted to 1920 × 1080 without cropping. Element-name ink height: 30 px (Drone management). Gap: 227 px (horizontal Shipping to Third-party transportation outline gap). Zone padding: 26 px (top domain border to the nearest content outline)."
+    }
+  ],
+  "rules": [
+    {
+      "id": "context-map-context-boundaries",
+      "rule": "Can you identify each named bounded context by its own outline at the same level of detail?",
+      "source": {
+        "id": "G4-ARC-AZ-DOMAIN",
+        "section": "Define bounded contexts; drone-delivery context-map figure"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "context-map-typed-pattern",
+      "rule": "Does each relationship visibly carry a recognized DDD relationship pattern, in a link label, endpoint tag, or shared boundary?",
+      "source": {
+        "id": "G4-ARC-CM-NOTATION",
+        "section": "Relationships (Partnership, Shared Kernel, Upstream-Downstream, Customer-Supplier) and Relationship Roles (OHS, PL, CF, ACL)."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "context-map-directional-roles",
+      "rule": "For each asymmetric relationship, can you identify which endpoint is upstream and which is downstream?",
+      "source": {
+        "id": "G4-ARC-CM-NOTATION",
+        "section": "Relationship Roles; Customer/Supplier"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "context-map-symmetric",
+      "rule": "Are Partnership and Shared Kernel shown as mutually dependent relationships without upstream or downstream role marks?",
+      "source": {
+        "id": "G4-ARC-CM-NOTATION",
+        "section": "Relationships (\"we support the following symmetric relationships: Partnership (P), Shared Kernel (SK)\"; \"The asymmetric relationships are\" Upstream-Downstream and Customer-Supplier)."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "context-map-pattern-side",
+      "rule": "When an anticorruption layer is shown, is it attached to the downstream context?",
+      "source": {
+        "id": "G4-ARC-DDD-CREW",
+        "section": "Anticorruption Layer (\"As a downstream client, create an isolating layer\"). Context Mapper Relationship Roles agrees: \"Downstream roles are Conformist (CF) and Anticorruption Layer (ACL)\"."
+      },
+      "basis": "standard",
+      "when": "An anticorruption layer is shown."
+    },
+    {
+      "id": "context-map-pattern-key",
+      "rule": "Does the key explain every line style, border and mark the diagram uses, and repeat nothing already labelled in place? An icon inside a card that names its service is labelled by that card.",
+      "source": {
+        "id": "C4C",
+        "section": "General (\"Does the diagram have a key/legend?\") and Elements (\"Do you understand the meaning of all acronyms and abbreviations used?\")."
+      },
+      "basis": "standard"
+    }
+  ],
+  "range": [
+    {
+      "case": "Smallest box, 880 × 400 px (estimate)",
+      "expected": "Two 248 px context cards, a 256 px relationship channel and 64 px margins on each side: 496 + 256 + 128 = 880. Geist at 28 px measures Customer Management at 307 px, so it wraps to Customer / Management (172 px) inside the 224 px text column. Customer/Supplier is 214 px at 24 px and fits the channel with its U and D or role tags at the card edges. Below this minimum, ask for a box of at least 880 × 400 px."
+    },
+    {
+      "case": "Two contexts",
+      "expected": "Show one typed relationship. For Customer/Supplier show both endpoints; for Shared Kernel use one symmetric pattern mark."
+    },
+    {
+      "case": "Most on one slide",
+      "expected": "Use up to 6 contexts, 7 relationships and two rows (estimate). Three 248 px columns, two 256 px channels and 128 px of margins use 1384 px of the 1680 px body. Two 152 px rows, a 232 px channel between them (inside the measured 227-419 px gap) and 120 px for the key and margins use 656 px of the 680 px body."
+    },
+    {
+      "case": "Long context or pattern name",
+      "expected": "Wrap context names to two lines at word boundaries. Use an established pattern code with a full expansion in the key."
+    },
+    {
+      "case": "Missing relationship pattern or role",
+      "expected": "Ask which DDD pattern applies or which endpoint is upstream. A symmetric pattern has no upstream/downstream role to supply."
+    },
+    {
+      "case": "Outside the range",
+      "expected": "Split around the maps’ integration questions and repeat shared context names. Route an untyped estate to system-landscape or dependency-map."
+    }
+  ],
+  "measures": [
+    {
+      "id": "context-map-sampled-gap",
+      "what": "Clear gap between the indicated marks",
+      "how": "Measure clear distance between visible linked context outlines on the indicated axis. Measure at the proportional 1920 × 1080 fit.",
+      "min": 227,
+      "max": 419,
+      "unit": "px",
+      "basis": "Observed approximate min–max from 3 annotated reference measurements. References mark inapplicable geometry explicitly. These are observed drawing values."
+    }
+  ],
+  "evidenceNotes": [
+    "The insurance and cargo figures are different scenarios from one publisher. Microsoft’s third example supports grouping and scale only. The notation sources supply the pattern and role rules.",
+    "Review 12-05: the element-name ink measure (30-74 px) was dropped because its floor is above the ink of our 24-28 px names (Geist cap height 0.71 em, about 20 px at 28 px), and the references are explainer figures, not slides. The zone-inset measure was dropped because it rested on one observation and A1's scope draws no enclosing domain zone. Their figures stay in the reference notes."
+  ],
+  "instead": ["legend-only-if-needed"]
+}

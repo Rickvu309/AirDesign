@@ -8,6 +8,7 @@ import { heldRun, noteTouched, runningWith, stoppedRun } from "./suite-changed-d
 import { type Attempt, type Reason, type Step, type Task, edit, estimate, read, run, stop } from "./score.js"
 import { architectureRows } from "./suite-architecture.js"
 import { capabilityMapRow } from "./capability-map-scenarios.js"
+import { contextMapRow } from "./context-map-scenarios.js"
 import { dataMeshRow } from "./data-mesh-scenarios.js"
 import { gridRows } from "./grid-blocks-scenarios.js"
 import { landingZoneRow } from "./landing-zone-scenarios.js"
@@ -522,6 +523,7 @@ export const suite: readonly SuiteRow[] = [
   capabilityMapRow,
   landingZoneRow,
   dataMeshRow,
+  contextMapRow,
   ...gridRows,
   {
     task: {
