@@ -22,7 +22,7 @@ function ClosedDeck({ signIn }: { readonly signIn: string }) {
       <AirdesignMark size={40} />
       <h1 className="mt-5 text-2xl font-semibold tracking-page-title">{sharedDeckCopy.closedTitle}</h1>
       <a href={signIn} className={buttonVariants({ variant: "signature", size: "dialog", className: "mt-6" })}>
-        {sharedDeckCopy.closedSignIn}
+        {sharedDeckCopy.signIn}
       </a>
     </main>
   )
