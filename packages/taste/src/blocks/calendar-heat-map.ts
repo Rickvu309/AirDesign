@@ -1,7 +1,7 @@
 import { BlockPropertyError, filled, series, text, counts } from "../block-props.js"
 import { number } from "../number-property.js"
 import { fixedFacts } from "../fixed-facts.js"
-import { type LayoutFrame, rowFrame } from "../block-tree.js"
+import { type LayoutFrame, rowFrame, gridFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { rampFill } from "../ramps.js"
 import { chartHeader, subtitleMeaning, titleMeaning } from "./chart.js"
@@ -111,29 +111,33 @@ function strip(
   const starts = days.flatMap((day, at) =>
     day.getUTCDate() === 1 ? [{ month: monthName.format(day), week: weekOf(at) }] : [],
   )
-  const weeks = Array.from({ length: rules.weeks }, (_, week): LayoutFrame => ({
-    type: "frame",
-    name: `Week: ${year} · ${String(week + 1)}`,
-    props: {
-      box: { ...box, w: dayWidth, h: gridHeight },
-      sizing: { w: "fixed", h: "fixed" },
-      layout: { mode: "grid", columns, rows: dayRows, gap, padding: none },
-    },
-    children: days.slice(Math.max(0, week * rules.days - offset), (week + 1) * rules.days - offset).map((day) => {
-      const at = (day.getTime() - days[0]!.getTime()) / rules.dayMillis
-      const value = values[at] ?? null
-      const marker = marks.get(day.getTime())
-      return kit.part(
-        "heat-cell",
-        {
-          name: `Day: ${day.toISOString().slice(0, rules.dateLength)}`,
-          fill: value === null ? "empty" : rampFill(scale.ramp, scale.stepOf(value)),
-          ...(marker === undefined ? {} : { marker }),
-        },
-        { cell: { row: day.getUTCDay(), col: 0 } },
-      )
-    }),
-  }))
+  const weeks = Array.from({ length: rules.weeks }, (_, week): LayoutFrame =>
+    gridFrame(
+      `Week: ${year} · ${String(week + 1)}`,
+      {
+        box: { ...box, w: dayWidth, h: gridHeight },
+        sizing: { w: "fixed", h: "fixed" },
+        columns,
+        rows: dayRows,
+        gap,
+        padding: none,
+      },
+      days.slice(Math.max(0, week * rules.days - offset), (week + 1) * rules.days - offset).map((day) => {
+        const at = (day.getTime() - days[0]!.getTime()) / rules.dayMillis
+        const value = values[at] ?? null
+        const marker = marks.get(day.getTime())
+        return kit.part(
+          "heat-cell",
+          {
+            name: `Day: ${day.toISOString().slice(0, rules.dateLength)}`,
+            fill: value === null ? "empty" : rampFill(scale.ramp, scale.stepOf(value)),
+            ...(marker === undefined ? {} : { marker }),
+          },
+          { cell: { row: day.getUTCDay(), col: 0 } },
+        )
+      }),
+    ),
+  )
   const across = { mode: "row", gap, padding: none, align: "top-left" } as const
   const grid: LayoutFrame = {
     type: "frame",
@@ -154,41 +158,33 @@ function strip(
       ],
     })),
   }
-  return {
-    type: "frame",
-    name: `Year: ${year}`,
-    props: {
-      sizing: { w: "fill", h: "hug" },
-      layout: { mode: "row", gap: "{space.150}", padding: none, align: "top-left" },
-    },
-    children: [
-      {
-        type: "frame",
-        name: `Weekday gutter: ${year}`,
-        props: { box: { ...box, w: gutter, h: 0 }, sizing: { w: "fixed", h: "hug" }, layout: stacked },
-        children: [
-          kit.part("label", { name: `Year label: ${year}`, text: `**${year}**`, size: "caption" }),
-          {
-            type: "frame",
-            name: `Weekday order: ${year}`,
-            props: { box: { ...box, w: gutter, h: gridHeight }, sizing: { w: "fixed", h: "fixed" }, layout: stacked },
-            children: weekdays.map((day, at) =>
-              kit.part(
-                "label",
-                { name: `Weekday: ${year} ${day}`, text: day, size: "caption", emphasis: "muted" },
-                {
-                  box: { ...box, y: labelOffsets[at]!, w: gutter, h: 0 },
-                  absolute: true,
-                  sizing: { w: "fixed", h: "hug" },
-                },
-              ),
+  return rowFrame(`Year: ${year}`, { sizing: { w: "fill", h: "hug" }, gap: "{space.150}", padding: none }, [
+    {
+      type: "frame",
+      name: `Weekday gutter: ${year}`,
+      props: { box: { ...box, w: gutter, h: 0 }, sizing: { w: "fixed", h: "hug" }, layout: stacked },
+      children: [
+        kit.part("label", { name: `Year label: ${year}`, text: `**${year}**`, size: "caption" }),
+        {
+          type: "frame",
+          name: `Weekday order: ${year}`,
+          props: { box: { ...box, w: gutter, h: gridHeight }, sizing: { w: "fixed", h: "fixed" }, layout: stacked },
+          children: weekdays.map((day, at) =>
+            kit.part(
+              "label",
+              { name: `Weekday: ${year} ${day}`, text: day, size: "caption", emphasis: "muted" },
+              {
+                box: { ...box, y: labelOffsets[at]!, w: gutter, h: 0 },
+                absolute: true,
+                sizing: { w: "fixed", h: "hug" },
+              },
             ),
-          },
-        ],
-      },
-      grid,
-    ],
-  }
+          ),
+        },
+      ],
+    },
+    grid,
+  ])
 }
 
 export const calendarHeatMap = defineBlock({
@@ -310,14 +306,16 @@ export const calendarHeatMap = defineBlock({
         ...strips.map(({ year, days, values }) => strip(year, days, values, scale, marks, kit, looks[form])),
         notes.length === 0
           ? key
-          : {
-              type: "frame",
-              name: "Calendar footer",
-              props: {
+          : gridFrame(
+              "Calendar footer",
+              {
                 sizing: { w: "fill", h: "hug" },
-                layout: { mode: "grid", columns: [{ fr: 1 }, "hug"], rows: ["hug"], gap: "{gap.group}", padding: none },
+                columns: [{ fr: 1 }, "hug"],
+                rows: ["hug"],
+                gap: "{gap.group}",
+                padding: none,
               },
-              children: [
+              [
                 { ...key, props: { ...key.props, cell: { row: 0, col: 1 } } },
                 {
                   type: "frame",
@@ -330,7 +328,7 @@ export const calendarHeatMap = defineBlock({
                   children: notes,
                 },
               ],
-            },
+            ),
       ],
     }
   },

@@ -1,5 +1,5 @@
 import { items, text, counts } from "../block-props.js"
-import type { Child, LayoutFrame } from "../block-tree.js"
+import { type Child, type LayoutFrame, columnFrame, gridFrame, originBox, rowFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
 import { flat, networkRules } from "./network.js"
@@ -77,16 +77,11 @@ function routes(
 }
 
 function inCell(name: string, cell: Slot, ...children: readonly Child[]): LayoutFrame {
-  return {
-    type: "frame",
+  return columnFrame(
     name,
-    props: {
-      cell,
-      sizing: { w: "fill", h: "fill" },
-      layout: { mode: "column", gap: "{space.0}", padding: flat, align: "center-center" },
-    },
+    { cell, sizing: { w: "fill", h: "fill" }, gap: "{space.0}", padding: flat, align: "center-center" },
     children,
-  }
+  )
 }
 
 function variable(kit: Kit, { key, name }: Variable, cell: Slot) {
@@ -126,22 +121,18 @@ function curve(kit: Kit, edge: Link, direction: string, ports: { departure?: str
 
 function grid(name: string, columns: number, children: readonly Child[], compact = false): LayoutFrame {
   const inset = compact ? "{space.300}" : "{space.800}"
-  return {
-    type: "frame",
+  return gridFrame(
     name,
-    props: {
+    {
       sizing: { w: "fill", h: "fixed" },
-      box: { x: 0, y: 0, w: 0, h: "{sizing.causalLoop.ring}", rotation: 0, flipH: false, flipV: false },
-      layout: {
-        mode: "grid",
-        columns: Array.from({ length: columns }, () => ({ fr: 1 })),
-        rows: [{ fr: 1 }, { fr: 1 }, { fr: 1 }],
-        gap: compact ? "{space.200}" : "{space.300}",
-        padding: { t: "{space.300}", r: inset, b: "{space.300}", l: inset },
-      },
+      box: originBox(0, "{sizing.causalLoop.ring}"),
+      columns: Array.from({ length: columns }, () => ({ fr: 1 })),
+      rows: [{ fr: 1 }, { fr: 1 }, { fr: 1 }],
+      gap: compact ? "{space.200}" : "{space.300}",
+      padding: { t: "{space.300}", r: inset, b: "{space.300}", l: inset },
     },
     children,
-  }
+  )
 }
 
 function ring(kit: Kit, loop: Loop, compact: boolean): LayoutFrame {
@@ -305,33 +296,27 @@ export const causalLoop = defineBlock({
     const placed = placeTogether
       ? [sharedRings(kit, first!, second!, shared[0]!)]
       : marked.map((loop) => ring(kit, loop, marked.length > 1))
-    return {
-      type: "frame",
-      name: "Causal loop",
-      props: {
-        box: {
-          x: 0,
-          y: 0,
-          w: "{layout.region.body.w}",
-          h: "{layout.region.causalLoop.h}",
-          rotation: 0,
-          flipH: false,
-          flipV: false,
-        },
+    return columnFrame(
+      "Causal loop",
+      {
+        box: originBox("{layout.region.body.w}", "{layout.region.causalLoop.h}"),
         sizing: { w: "fixed", h: "hug" },
-        layout: { mode: "column", gap: "{gap.group}", padding: flat, align: "top-center" },
+        gap: "{gap.group}",
+        padding: flat,
+        align: "top-center",
       },
-      children: [
+      [
         kit.part("header", { name: "Feedback topic", text: topic, size: "regular", align: "center" }),
-        {
-          type: "frame",
-          name: "Feedback rings",
-          props: {
+        rowFrame(
+          "Feedback rings",
+          {
             sizing: { w: "fill", h: "hug", maxW: "{sizing.causalLoop.width}" },
-            layout: { mode: "row", gap: "{gap.group}", padding: flat, align: "top-center" },
+            gap: "{gap.group}",
+            padding: flat,
+            align: "top-center",
           },
-          children: placed,
-        },
+          placed,
+        ),
         kit.part("label", {
           name: "Feedback key",
           text: "**R** reinforcing loop · **B** balancing loop\n**+** same direction · **−** opposite direction",
@@ -340,6 +325,6 @@ export const causalLoop = defineBlock({
           emphasis: "muted",
         }),
       ],
-    }
+    )
   },
 })

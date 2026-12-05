@@ -14,14 +14,13 @@ import {
   counts,
 } from "../block-props.js"
 import { fixedFacts } from "../fixed-facts.js"
-import type { Child } from "../block-tree.js"
+import { type Child, columnFrame, noPadding, originBox, plotFrame, rowFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { cardColumns } from "./card-columns.js"
 import { chartHeader, digitsOf, shown, signed, subtitleMeaning, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 
 const rules = counts({ guardrails: 2 })
-const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const arms = ["Control", "Treatment"] as const
 
 function orderedInterval(values: readonly (number | null)[], effect: number | null): Point | undefined {
@@ -48,28 +47,16 @@ function intervalOf(kit: Kit, [lower, upper]: Point, effect: number): Child {
   const plotWidth = kit.number("{layout.region.testResult.interval.w}") - 2 * inset
   const span = ((upper - lower) / (largest - smallest + 2 * pad)) * plotWidth
   const labelsFit = span >= (kit.labelSize(lowerLabel).w + kit.labelSize(upperLabel).w) / 2 + inset
-  return {
-    type: "frame",
-    name: "Effect plot",
-    props: {
-      box: {
-        x: 0,
-        y: 0,
-        w: "{layout.region.testResult.interval.w}",
-        h: "{layout.region.testResult.interval.h}",
-        rotation: 0,
-        flipH: false,
-        flipV: false,
-      },
+  return plotFrame(
+    "Effect plot",
+    {
+      box: originBox("{layout.region.testResult.interval.w}", "{layout.region.testResult.interval.h}"),
       sizing: { w: "fixed", h: "fixed" },
-      layout: {
-        mode: "plot",
-        x: { kind: "linear", min: smallest - pad, max: largest + pad },
-        y: { kind: "linear", min: 0, max: 2 },
-        padding: { ...flat, l: "{space.200}", r: "{space.200}" },
-      },
+      x: { kind: "linear", min: smallest - pad, max: largest + pad },
+      y: { kind: "linear", min: 0, max: 2 },
+      padding: { ...noPadding, l: "{space.200}", r: "{space.200}" },
     },
-    children: [
+    [
       kit.part(
         "reference-line",
         { name: "No change", orientation: "vertical" },
@@ -101,7 +88,7 @@ function intervalOf(kit: Kit, [lower, upper]: Point, effect: number): Child {
         { plot: { x: upper, y: boundsLine } },
       ),
     ],
-  }
+  )
 }
 
 function readGuardrails(rows: readonly Series[]) {
@@ -210,15 +197,7 @@ export const testResult = defineBlock({
                           "picture-mask",
                           { name: "Screenshot", picture, fit: "fit" },
                           {
-                            box: {
-                              x: 0,
-                              y: 0,
-                              w: 0,
-                              h: "{layout.region.testResult.picture.h}",
-                              rotation: 0,
-                              flipH: false,
-                              flipV: false,
-                            },
+                            box: originBox(0, "{layout.region.testResult.picture.h}"),
                             sizing: { w: "fill", h: "fixed" },
                           },
                         ),
@@ -258,28 +237,20 @@ export const testResult = defineBlock({
       effect === null || invalid
         ? []
         : [
-            {
-              type: "frame",
-              name: "Difference",
-              props: {
-                sizing: { w: "hug", h: "hug" },
-                layout: { mode: "column", gap: "{space.100}", padding: flat, align: "top-left" },
-              },
-              children: [
-                kit.part("label", { name: "Comparison", text: "Treatment vs control", size: "small", fit: "hug" }),
-                effect === 0
-                  ? kit.part("label", { name: "Effect", text: shown(effect, digits, effectUnit) })
-                  : kit.part("delta", {
-                      name: "Effect",
-                      value: shown(Math.abs(effect), digits, effectUnit),
-                      direction: effect > 0 ? "up" : "down",
-                      better,
-                      mark: "sign",
-                      size: "small",
-                      emphasis: bounds === undefined || (bounds[0] <= 0 && bounds[1] >= 0) ? "muted" : "emphasised",
-                    }),
-              ],
-            },
+            columnFrame("Difference", { sizing: { w: "hug", h: "hug" }, gap: "{space.100}" }, [
+              kit.part("label", { name: "Comparison", text: "Treatment vs control", size: "small", fit: "hug" }),
+              effect === 0
+                ? kit.part("label", { name: "Effect", text: shown(effect, digits, effectUnit) })
+                : kit.part("delta", {
+                    name: "Effect",
+                    value: shown(Math.abs(effect), digits, effectUnit),
+                    direction: effect > 0 ? "up" : "down",
+                    better,
+                    mark: "sign",
+                    size: "small",
+                    emphasis: bounds === undefined || (bounds[0] <= 0 && bounds[1] >= 0) ? "muted" : "emphasised",
+                  }),
+            ]),
             ...(bounds === undefined
               ? [
                   kit.part("label", {
@@ -290,23 +261,10 @@ export const testResult = defineBlock({
                   }),
                 ]
               : [
-                  {
-                    type: "frame",
-                    name: "Precision",
-                    props: {
-                      box: {
-                        x: 0,
-                        y: 0,
-                        w: "{layout.region.testResult.interval.w}",
-                        h: 0,
-                        rotation: 0,
-                        flipH: false,
-                        flipV: false,
-                      },
-                      sizing: { w: "fixed", h: "hug" },
-                      layout: { mode: "column", gap: 0, padding: flat, align: "top-left" },
-                    },
-                    children: [
+                  columnFrame(
+                    "Precision",
+                    { box: originBox("{layout.region.testResult.interval.w}", 0), sizing: { w: "fixed", h: "hug" } },
+                    [
                       kit.part("label", {
                         name: "Confidence",
                         text: `${confidence} confidence interval`,
@@ -315,42 +273,25 @@ export const testResult = defineBlock({
                       }),
                       intervalOf(kit, bounds, effect),
                     ],
-                  } satisfies Child,
+                  ) satisfies Child,
                 ]),
           ]
-    return {
-      type: "frame",
-      name: "Test result",
-      props: {
-        box: {
-          x: 0,
-          y: 0,
-          w: "{layout.region.testResult.w}",
-          h: "{layout.region.testResult.h}",
-          rotation: 0,
-          flipH: false,
-          flipV: false,
-        },
+    return columnFrame(
+      "Test result",
+      {
+        box: originBox("{layout.region.testResult.w}", "{layout.region.testResult.h}"),
         sizing: { w: "fixed", h: "hug" },
-        layout: { mode: "column", gap: "{gap.group}", padding: flat, align: "top-left" },
+        gap: "{gap.group}",
       },
-      children: [
+      [
         chartHeader({ title: headline, subtitle: `${measure} · ${subtitle}` }, kit),
         { ...cards, props: { ...cards.props, sizing: { w: "fill", h: "hug" } } },
-        {
-          type: "frame",
-          name: "Outcome",
-          props: {
-            sizing: { w: "fill", h: "hug" },
-            layout: { mode: "row", gap: "{gap.group}", padding: flat, align: "center-left", wrap: true },
-          },
-          children: [
-            ...(invalid ? [kit.part("tag", { name: "Validity", text: "Sample ratio mismatch" })] : []),
-            ...(bounds !== undefined && effect !== null && effect > 0 ? estimate.toReversed() : estimate),
-          ],
-        },
+        rowFrame("Outcome", { sizing: { w: "fill", h: "hug" }, gap: "{gap.group}", align: "center-left", wrap: true }, [
+          ...(invalid ? [kit.part("tag", { name: "Validity", text: "Sample ratio mismatch" })] : []),
+          ...(bounds !== undefined && effect !== null && effect > 0 ? estimate.toReversed() : estimate),
+        ]),
         kit.part("caption", { name: "End of test", text: ended }),
       ],
-    }
+    )
   },
 })

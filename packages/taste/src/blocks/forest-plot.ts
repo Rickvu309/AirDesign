@@ -1,7 +1,7 @@
 import { BlockPropertyError, filled, keysOf, list, type Property, text, counts, whole } from "../block-props.js"
 import { number } from "../number-property.js"
 import { fixedFacts } from "../fixed-facts.js"
-import type { Child, LayoutFrame } from "../block-tree.js"
+import { type Child, type LayoutFrame, noPadding, originBox, plotFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { chartFrame, shown, subtitleMeaning, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
@@ -110,7 +110,6 @@ const minimumHeights = [
 ] as const
 const advice =
   "Split the results across slides and repeat the scale and direction labels, or report one estimate in text."
-const flat = { t: 0, r: 0, b: 0, l: 0 }
 const pair = 2
 const half = 1 / 2
 const nameOf = filled("")
@@ -215,7 +214,7 @@ function estimate(kit: Kit, key: string, result: Interval, y: number, of: (ratio
           "point",
           { name: `Estimate: ${key}`, shape: "square", emphasis: "emphasised" },
           {
-            box: { x: 0, y: 0, w: square, h: square, rotation: 0, flipH: false, flipV: false },
+            box: originBox(square, square),
             sizing: { w: "fixed", h: "fixed" },
             plot,
           },
@@ -330,19 +329,14 @@ export const forestPlot = defineBlock({
         ? "{layout.region.forestPlot.directionGap}"
         : "{layout.region.forestPlot.compact.directionGap}",
     )
-    const plot: LayoutFrame = {
-      type: "frame",
-      name: "Rows",
-      props: {
+    const plot: LayoutFrame = plotFrame(
+      "Rows",
+      {
         sizing: { w: "fill", h: "fill", maxW: "{sizing.forestPlot.table}" },
-        layout: {
-          mode: "plot",
-          x: { kind: "linear", min: 0, max: 1 },
-          y: { kind: "band", count: count + Math.ceil(longRows) + rules.axisRows, share: 1 },
-          padding: flat,
-        },
+        x: { kind: "linear", min: 0, max: 1 },
+        y: { kind: "band", count: count + Math.ceil(longRows) + rules.axisRows, share: 1 },
       },
-      children: [
+      [
         rowText(kit, "Study heading", "**Study**", [0, nameEnd], 0),
         rowText(kit, "Effect heading", "**Hazard ratio**", [valueStart, 1], 0),
         kit.part(
@@ -389,7 +383,7 @@ export const forestPlot = defineBlock({
           ),
         ),
       ],
-    }
+    )
     const note = [
       "Whiskers show 95% confidence intervals.",
       orderNote,
@@ -403,7 +397,7 @@ export const forestPlot = defineBlock({
       ...frame,
       props: {
         ...frame.props,
-        layout: { mode: "column", gap: "{space.100}", padding: flat, align: "top-left" },
+        layout: { mode: "column", gap: "{space.100}", padding: noPadding, align: "top-left" },
       },
     }
   },

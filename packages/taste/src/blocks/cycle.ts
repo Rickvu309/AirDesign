@@ -1,5 +1,5 @@
 import { BlockPropertyError, keysOf, names, text, counts } from "../block-props.js"
-import type { LayoutFrame } from "../block-tree.js"
+import { type LayoutFrame, columnFrame, gridFrame, originBox } from "../block-tree.js"
 import { defineBlock } from "./define-block.js"
 
 const rules = counts({ fewest: 3, most: 10, listed: 12, smallRing: 8, columns: 3, wideColumns: 4 })
@@ -32,8 +32,6 @@ function ringOf(count: number): { readonly columns: number; readonly slots: read
   })
   return { columns, slots: taken.toSorted((one, two) => angleOf(one, columns) - angleOf(two, columns)) }
 }
-
-const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 
 const refuse = (note: string): never => {
   throw new BlockPropertyError("steps", `cycle: ${note}`)
@@ -75,20 +73,15 @@ export const cycle = defineBlock({
     const keys = keysOf(named, (at) => `Step ${String(at + 1)}`, ["Hub"])
     const { columns, slots } = ringOf(named.length)
     const sized = { w: "fill", h: "fill", minH: "{sizing.cycle.step.h}" } as const
-    const ring: LayoutFrame = {
-      type: "frame",
-      name: "Cycle",
-      props: {
+    const ring: LayoutFrame = gridFrame(
+      "Cycle",
+      {
         sizing: { w: "fill", h: "hug", maxW: "{layout.region.cycle.ring.w}" },
-        layout: {
-          mode: "grid",
-          columns: Array.from({ length: columns }, () => ({ fr: 1 })),
-          rows: ["hug", "hug", "hug"],
-          gap: "{space.400}",
-          padding: flat,
-        },
+        columns: Array.from({ length: columns }, () => ({ fr: 1 })),
+        rows: ["hug", "hug", "hug"],
+        gap: "{space.400}",
       },
-      children: [
+      [
         ...named.map((name, at) =>
           kit.part(
             "node",
@@ -122,16 +115,16 @@ export const cycle = defineBlock({
           })
         }),
       ],
-    }
-    return {
-      type: "frame",
-      name: "Cycle layout",
-      props: {
-        box: { x: 0, y: 0, w: "{layout.region.cycle.w}", h: 0, rotation: 0, flipH: false, flipV: false },
+    )
+    return columnFrame(
+      "Cycle layout",
+      {
+        box: originBox("{layout.region.cycle.w}", 0),
         sizing: { w: "fixed", h: "hug" },
-        layout: { mode: "column", align: "top-center", gap: "{space.0}", padding: flat },
+        align: "top-center",
+        gap: "{space.0}",
       },
-      children: [ring],
-    }
+      [ring],
+    )
   },
 })

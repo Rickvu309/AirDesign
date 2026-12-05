@@ -1,9 +1,9 @@
 import { BlockPropertyError, filled, type Item, items, reference, text, counts } from "../block-props.js"
 import { fixedFacts } from "../fixed-facts.js"
 import { defineBlock } from "./define-block.js"
+import { columnFrame, noPadding, originBox, rowFrame } from "../block-tree.js"
 
 const rules = counts({ most: 12, lanes: 3, standardRanks: 5, ranks: 6, idLength: 6 })
-const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const advice =
   "Show the driving path to one finish and put the detailed schedule on another slide. Use a Gantt to compare planned dates."
 
@@ -158,23 +158,14 @@ export const criticalPath = defineBlock({
         to,
         emphasis: path === "critical" ? "emphasised" : path === "near" ? "muted" : "default",
       })
-    return {
-      type: "frame",
-      name: "Critical path",
-      props: {
-        box: {
-          x: 0,
-          y: 0,
-          w: "{layout.region.body.w}",
-          h: "{sizing.criticalPath.h}",
-          rotation: 0,
-          flipH: false,
-          flipV: false,
-        },
+    return columnFrame(
+      "Critical path",
+      {
+        box: originBox("{layout.region.body.w}", "{sizing.criticalPath.h}"),
         sizing: { w: "fixed", h: "fixed" },
-        layout: { mode: "column", gap: "{gap.related}", padding: flat, align: "top-left" },
+        gap: "{gap.related}",
       },
-      children: [
+      [
         kit.part("header", { name: "Heading", text: heading, size: "regular" }),
         {
           type: "frame",
@@ -188,7 +179,7 @@ export const criticalPath = defineBlock({
               ranks: [...Array.from({ length: ranks }, () => ({ fr: 1 })), "hug"],
               gap: lanes < rules.lanes ? "{space.400}" : "{space.300}",
               rankGap: ranks < rules.standardRanks && lanes < rules.lanes ? "{space.400}" : "{space.150}",
-              padding: flat,
+              padding: noPadding,
             },
           },
           children: [
@@ -212,20 +203,10 @@ export const criticalPath = defineBlock({
                     at,
                   )
             }),
-            {
-              type: "frame",
-              name: "Finish rank",
-              props: {
-                graph: { rank: ranks },
-                sizing: { w: "hug", h: "hug" },
-                layout: {
-                  mode: "row",
-                  gap: 0,
-                  padding: { ...flat, l: "{space.125}" },
-                  align: "top-left",
-                },
-              },
-              children: [
+            rowFrame(
+              "Finish rank",
+              { graph: { rank: ranks }, sizing: { w: "hug", h: "hug" }, padding: { ...noPadding, l: "{space.125}" } },
+              [
                 kit.part(
                   "node",
                   {
@@ -238,20 +219,12 @@ export const criticalPath = defineBlock({
                     align: "center",
                   },
                   {
-                    box: {
-                      x: 0,
-                      y: 0,
-                      w: "{sizing.criticalPath.finish}",
-                      h: 0,
-                      rotation: 0,
-                      flipH: false,
-                      flipV: false,
-                    },
+                    box: originBox("{sizing.criticalPath.finish}", 0),
                     sizing: { ...finishSizing, w: "fixed" },
                   },
                 ),
               ],
-            },
+            ),
             ...ordered.flatMap((task) =>
               task.after.map((id) => {
                 const predecessor = byId.get(id)!
@@ -261,42 +234,34 @@ export const criticalPath = defineBlock({
             ...terminalTasks.map((task) => line(nameOf(task), finishNode, state(task.finish))),
           ],
         },
-        {
-          type: "frame",
-          name: "Schedule notes",
-          props: {
-            sizing: { w: "fill", h: "hug" },
-            layout: { mode: "row", gap: "{gap.group}", padding: flat, align: "center-left" },
-          },
-          children: [
-            kit.part(
-              "legend",
-              {
-                sampleSize: "diagram",
-                entries: [
-                  { part: "swatch", props: { mark: "highlighted-node" }, words: "Critical path" },
-                  ...(near === null
-                    ? []
-                    : [
-                        {
-                          part: "swatch",
-                          props: { mark: "group" },
-                          words: `Near-critical · Up to ${daysOf(near)} of float`,
-                        },
-                      ]),
-                ],
-              },
-              { sizing: { w: "fill", h: "hug" } },
-            ),
-            kit.part("label", {
-              name: "Schedule basis",
-              text: `From start · Working days (${calendar.trim()})`,
-              size: "caption",
-              fit: "hug",
-            }),
-          ],
-        },
+        rowFrame("Schedule notes", { sizing: { w: "fill", h: "hug" }, gap: "{gap.group}", align: "center-left" }, [
+          kit.part(
+            "legend",
+            {
+              sampleSize: "diagram",
+              entries: [
+                { part: "swatch", props: { mark: "highlighted-node" }, words: "Critical path" },
+                ...(near === null
+                  ? []
+                  : [
+                      {
+                        part: "swatch",
+                        props: { mark: "group" },
+                        words: `Near-critical · Up to ${daysOf(near)} of float`,
+                      },
+                    ]),
+              ],
+            },
+            { sizing: { w: "fill", h: "hug" } },
+          ),
+          kit.part("label", {
+            name: "Schedule basis",
+            text: `From start · Working days (${calendar.trim()})`,
+            size: "caption",
+            fit: "hug",
+          }),
+        ]),
       ],
-    }
+    )
   },
 })
