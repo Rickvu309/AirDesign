@@ -1,0 +1,50 @@
+import type * as doom from "@airdesign/doom"
+import fc from "fast-check"
+import { expect, it } from "vitest"
+
+import { blockDefinitions } from "./blocks/index.js"
+import { BlockPropertyError, block, blocks, formats, style } from "./index.js"
+
+const { theme } = style("consulting")!
+const size = formats[0]!.size
+const marker = "Zqxmarker"
+const notText = /color|icon|logo|form|style|shape|unit|align|kind|side|focus/i
+
+const droppedToday = new Set([
+  "forest-plot.pooledMethod",
+  "waffle.rest",
+  "pipeline.transfer",
+  "api-example.requestField",
+  "api-example.responseField",
+  "location-map.insetTitle",
+])
+
+const textFields = blocks().flatMap(({ name }) =>
+  Object.entries(blockDefinitions.get(name)!.props)
+    .filter(([field, prop]) => typeof prop.default === "string" && prop.type !== "picture" && !notText.test(field))
+    .map(([field]) => `${name}.${field}`),
+)
+
+const drawnText = (node: doom.TreeNode): string[] => {
+  const own = (node.props as { text?: { chars?: string } | string }).text
+  const chars = typeof own === "string" ? own : own?.chars
+  return [...(chars ? [chars] : []), ...((node.children ?? []) as doom.TreeNode[]).flatMap(drawnText)]
+}
+
+it("draws or refuses any text an agent gives a block, never drops it", () => {
+  fc.assert(
+    fc.property(fc.constantFrom(...textFields), (named) => {
+      const [name, field] = named.split(".") as [string, string]
+      let drawn: boolean
+      try {
+        drawn = drawnText(block(name, { [field]: marker }, { theme, size })).some((text) => text.includes(marker))
+      } catch (error) {
+        if (error instanceof BlockPropertyError) return
+        throw error
+      }
+      expect(drawn || droppedToday.has(named), `${named} was neither drawn nor refused`).toBe(true)
+    }),
+    { numRuns: 150 },
+  )
+  expect(textFields.length).toBeGreaterThan(500)
+}, 60_000)
