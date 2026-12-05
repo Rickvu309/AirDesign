@@ -5,6 +5,7 @@ import {
   cardSpecimens,
   leaderLineSpecimens,
   bigNumberSpecimens,
+  flowArrowSpecimens,
   lineSpecimens,
   milestoneSpecimens,
   nodeSpecimens,
@@ -202,6 +203,9 @@ export async function partCatalog(repo, wanted = []) {
         return { hard, props, node: kit.part("arrow", props), empty: label === "" }
       }),
     )
+  }
+  if (specimens.has("flow-arrow")) {
+    specimens.set("flow-arrow", flowArrowSpecimens(kitFor({ name: "part page" }, { theme, variables })))
   }
   if (specimens.has("bar")) {
     const kit = kitFor({ name: "part page" }, { theme, variables })

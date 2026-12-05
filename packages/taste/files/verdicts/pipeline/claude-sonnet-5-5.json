@@ -1,226 +1,14 @@
 {
   "block": "pipeline",
-  "definition": "sha256:fdb5bc5ad454393f9830e9a75532467be6659f771da4e786bd4859830965ef54",
+  "definition": "sha256:42a3f9bb1298238ec0901b40b119a1a2aee7ace8d1fc62f49bfa5853b01f4000",
   "checklist": "sha256:e720bcc2d8c0b5f1bc0ddf48deef1efc4421c64b6f3558ea849d60db55a0d0b9",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-03",
-  "images": {
-    "clinical": "sha256:cb95ea5eb600e7ba3b93dd8a4cc1f85e48e39aaa4771bc0983fa67a7109f8c73",
-    "consulting": "sha256:f4b61003577d7e14205a3d582de7d03d0995578b988a52de0cc0615dbcdd49c0",
-    "editorial": "sha256:b173c7af894885fc519d49828572a65c3b483ca05f1fcc311c1a7b578c70e24f",
-    "midnight": "sha256:6e9bb1d5743426a0f134221c037a08103436e690fc147ddc59e373fd1ecd1b93",
-    "neutral": "sha256:9270f25f90fc7a4fddedf0a95b88e82c2feeabdcd6158c7b49261781cb3ba7fb",
-    "technical": "sha256:535b075bcbf1b2330d760c2e807d9154b015db5067658ba0dbe8623cf3b1bf68"
-  },
-  "answers": {
-    "clinical": {
-      "pipeline-endpoints": {
-        "answer": "yes",
-        "evidence": "Source Claims portal enters, Sort claims processes, Destination Claims ledger receives the result."
-      },
-      "pipeline-branch-meaning": {
-        "answer": "yes",
-        "evidence": "Routine claims go to Check receipts, Flagged claims to Review exceptions, both rejoining at Post decisions."
-      },
-      "pipeline-read-order": {
-        "answer": "yes",
-        "evidence": "Arrows run left to right from Source to Destination."
-      },
-      "pipeline-single-level": {
-        "answer": "yes",
-        "evidence": "Each box is one step and no route has more than 5 stages."
-      },
-      "pipeline-focus": {
-        "answer": "yes",
-        "evidence": "The emphasised Check receipts box carries its own annotation 'Match receipts to policy'."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Dark slate title on white."
-      },
-      "node-contrast": {
-        "answer": "yes",
-        "evidence": "Dark text on pale grey and on light blue focus fill."
-      },
-      "pipeline-parallel": {
-        "answer": "yes",
-        "evidence": "Sort claims is the single shared input fanning by elbow arrows into two named branches (Routine claims, Check receipts and Flagged claims, Review exceptions), which both rejoin at Post decisions and then Claims ledger, so each branch destination is clear."
-      }
-    },
-    "consulting": {
-      "pipeline-endpoints": {
-        "answer": "yes",
-        "evidence": "Source Claims portal to Destination Claims ledger with processing between."
-      },
-      "pipeline-branch-meaning": {
-        "answer": "yes",
-        "evidence": "Routine claims and Flagged claims routes are labelled and converge at Post decisions."
-      },
-      "pipeline-read-order": {
-        "answer": "yes",
-        "evidence": "Left-to-right arrows."
-      },
-      "pipeline-single-level": {
-        "answer": "yes",
-        "evidence": "One step per box, at most 5 stages on a route."
-      },
-      "pipeline-focus": {
-        "answer": "yes",
-        "evidence": "Blue emphasised box states 'Check receipts / Match receipts to policy'."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Dark title on white."
-      },
-      "node-contrast": {
-        "answer": "yes",
-        "evidence": "Dark text on light grey and periwinkle focus fill."
-      },
-      "pipeline-parallel": {
-        "answer": "yes",
-        "evidence": "Claims portal feeds Sort claims, which splits into highlighted Routine claims and grey Flagged claims lanes; both converge on Post decisions then Claims ledger, naming the shared input and each branch's destination."
-      }
-    },
-    "editorial": {
-      "pipeline-endpoints": {
-        "answer": "yes",
-        "evidence": "Claims portal to Claims ledger with Sort claims and Post decisions between."
-      },
-      "pipeline-branch-meaning": {
-        "answer": "yes",
-        "evidence": "Routine and Flagged branches named and merged at Post decisions."
-      },
-      "pipeline-read-order": {
-        "answer": "yes",
-        "evidence": "Arrows run left to right."
-      },
-      "pipeline-single-level": {
-        "answer": "yes",
-        "evidence": "One step per box, 5 stages at most."
-      },
-      "pipeline-focus": {
-        "answer": "yes",
-        "evidence": "Salmon focus box is annotated 'Check receipts / Match receipts to policy'."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Dark title on cream."
-      },
-      "node-contrast": {
-        "answer": "yes",
-        "evidence": "Dark text on beige and salmon fills."
-      },
-      "pipeline-parallel": {
-        "answer": "yes",
-        "evidence": "Sort claims on the cream slide branches to a terracotta Routine claims lane and a beige Flagged claims lane, each labelled, and both merge into Post decisions leading to Claims ledger."
-      }
-    },
-    "midnight": {
-      "pipeline-endpoints": {
-        "answer": "yes",
-        "evidence": "Source Claims portal to Destination Claims ledger, processing steps between."
-      },
-      "pipeline-branch-meaning": {
-        "answer": "yes",
-        "evidence": "Routine and Flagged routes labelled and rejoined at Post decisions."
-      },
-      "pipeline-read-order": {
-        "answer": "yes",
-        "evidence": "Left-to-right arrows."
-      },
-      "pipeline-single-level": {
-        "answer": "yes",
-        "evidence": "One step per box, 5 stages at most."
-      },
-      "pipeline-focus": {
-        "answer": "yes",
-        "evidence": "Blue-outlined box reads 'Check receipts / Match receipts to policy'."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "White title on dark navy."
-      },
-      "node-contrast": {
-        "answer": "yes",
-        "evidence": "White text on dark and mid-blue fills."
-      },
-      "pipeline-parallel": {
-        "answer": "yes",
-        "evidence": "On the navy slide one Sort claims box feeds two labelled lanes (Routine claims / Check receipts, Flagged claims / Review exceptions) whose light arrows both land on Post decisions."
-      }
-    },
-    "neutral": {
-      "pipeline-endpoints": {
-        "answer": "yes",
-        "evidence": "Source Claims portal to Destination Claims ledger with steps between."
-      },
-      "pipeline-branch-meaning": {
-        "answer": "yes",
-        "evidence": "Routine and Flagged routes labelled, merging at Post decisions."
-      },
-      "pipeline-read-order": {
-        "answer": "yes",
-        "evidence": "Arrows run left to right."
-      },
-      "pipeline-single-level": {
-        "answer": "yes",
-        "evidence": "One step per box, 5 stages at most."
-      },
-      "pipeline-focus": {
-        "answer": "yes",
-        "evidence": "Blue focus box carries 'Match receipts to policy'."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Black title on white."
-      },
-      "node-contrast": {
-        "answer": "yes",
-        "evidence": "Dark text on pale grey and light blue."
-      },
-      "pipeline-parallel": {
-        "answer": "yes",
-        "evidence": "Source Claims portal and Sort claims are the shared input; two labelled branches, Routine claims (periwinkle) and Flagged claims, run in parallel and converge on Post decisions and Destination Claims ledger."
-      }
-    },
-    "technical": {
-      "pipeline-endpoints": {
-        "answer": "yes",
-        "evidence": "Source Claims portal in, Claims ledger out, steps between."
-      },
-      "pipeline-branch-meaning": {
-        "answer": "yes",
-        "evidence": "Routine and Flagged routes labelled, converging at Post decisions."
-      },
-      "pipeline-read-order": {
-        "answer": "yes",
-        "evidence": "Left to right."
-      },
-      "pipeline-single-level": {
-        "answer": "yes",
-        "evidence": "One step per box, 5 stages at most."
-      },
-      "pipeline-focus": {
-        "answer": "yes",
-        "evidence": "Blue-outlined box annotated 'Match receipts to policy'."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Navy title on near-white."
-      },
-      "node-contrast": {
-        "answer": "yes",
-        "evidence": "Dark text on pale and steel-blue fills."
-      },
-      "pipeline-parallel": {
-        "answer": "yes",
-        "evidence": "Navy elbow connectors split Sort claims into Routine claims and Flagged claims lanes and rejoin at Post decisions, ending at the Claims ledger destination, so shared input and branch endpoints are explicit."
-      }
-    }
-  },
+  "date": "2026-12-05",
+  "images": {},
+  "answers": {},
   "history": [
     {
       "definition": "sha256:fdb5bc5ad454393f9830e9a75532467be6659f771da4e786bd4859830965ef54",
@@ -866,50 +654,559 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:fdb5bc5ad454393f9830e9a75532467be6659f771da4e786bd4859830965ef54",
+      "checklist": "sha256:e720bcc2d8c0b5f1bc0ddf48deef1efc4421c64b6f3558ea849d60db55a0d0b9",
+      "images": {
+        "clinical": "sha256:cb95ea5eb600e7ba3b93dd8a4cc1f85e48e39aaa4771bc0983fa67a7109f8c73",
+        "consulting": "sha256:f4b61003577d7e14205a3d582de7d03d0995578b988a52de0cc0615dbcdd49c0",
+        "editorial": "sha256:b173c7af894885fc519d49828572a65c3b483ca05f1fcc311c1a7b578c70e24f",
+        "midnight": "sha256:6e9bb1d5743426a0f134221c037a08103436e690fc147ddc59e373fd1ecd1b93",
+        "neutral": "sha256:9270f25f90fc7a4fddedf0a95b88e82c2feeabdcd6158c7b49261781cb3ba7fb",
+        "technical": "sha256:535b075bcbf1b2330d760c2e807d9154b015db5067658ba0dbe8623cf3b1bf68"
+      },
+      "imageDiffs": {
+        "clinical": {
+          "judgedHash": "sha256:cb95ea5eb600e7ba3b93dd8a4cc1f85e48e39aaa4771bc0983fa67a7109f8c73",
+          "freshHash": "sha256:cb95ea5eb600e7ba3b93dd8a4cc1f85e48e39aaa4771bc0983fa67a7109f8c73",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "consulting": {
+          "judgedHash": "sha256:f4b61003577d7e14205a3d582de7d03d0995578b988a52de0cc0615dbcdd49c0",
+          "freshHash": "sha256:f4b61003577d7e14205a3d582de7d03d0995578b988a52de0cc0615dbcdd49c0",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "editorial": {
+          "judgedHash": "sha256:b173c7af894885fc519d49828572a65c3b483ca05f1fcc311c1a7b578c70e24f",
+          "freshHash": "sha256:b173c7af894885fc519d49828572a65c3b483ca05f1fcc311c1a7b578c70e24f",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "midnight": {
+          "judgedHash": "sha256:6e9bb1d5743426a0f134221c037a08103436e690fc147ddc59e373fd1ecd1b93",
+          "freshHash": "sha256:6e9bb1d5743426a0f134221c037a08103436e690fc147ddc59e373fd1ecd1b93",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "neutral": {
+          "judgedHash": "sha256:9270f25f90fc7a4fddedf0a95b88e82c2feeabdcd6158c7b49261781cb3ba7fb",
+          "freshHash": "sha256:9270f25f90fc7a4fddedf0a95b88e82c2feeabdcd6158c7b49261781cb3ba7fb",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "technical": {
+          "judgedHash": "sha256:535b075bcbf1b2330d760c2e807d9154b015db5067658ba0dbe8623cf3b1bf68",
+          "freshHash": "sha256:535b075bcbf1b2330d760c2e807d9154b015db5067658ba0dbe8623cf3b1bf68",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        }
+      },
+      "date": "2026-12-05",
+      "answers": {
+        "clinical": {
+          "pipeline-endpoints": {
+            "answer": "yes",
+            "evidence": "Source Claims portal enters, Sort claims processes, Destination Claims ledger receives the result."
+          },
+          "pipeline-branch-meaning": {
+            "answer": "yes",
+            "evidence": "Routine claims go to Check receipts, Flagged claims to Review exceptions, both rejoining at Post decisions."
+          },
+          "pipeline-read-order": {
+            "answer": "yes",
+            "evidence": "Arrows run left to right from Source to Destination."
+          },
+          "pipeline-single-level": {
+            "answer": "yes",
+            "evidence": "Each box is one step and no route has more than 5 stages."
+          },
+          "pipeline-focus": {
+            "answer": "yes",
+            "evidence": "The emphasised Check receipts box carries its own annotation 'Match receipts to policy'."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Dark slate title on white."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text on pale grey and on light blue focus fill."
+          },
+          "pipeline-parallel": {
+            "answer": "yes",
+            "evidence": "Sort claims is the single shared input fanning by elbow arrows into two named branches (Routine claims, Check receipts and Flagged claims, Review exceptions), which both rejoin at Post decisions and then Claims ledger, so each branch destination is clear."
+          }
+        },
+        "consulting": {
+          "pipeline-endpoints": {
+            "answer": "yes",
+            "evidence": "Source Claims portal to Destination Claims ledger with processing between."
+          },
+          "pipeline-branch-meaning": {
+            "answer": "yes",
+            "evidence": "Routine claims and Flagged claims routes are labelled and converge at Post decisions."
+          },
+          "pipeline-read-order": {
+            "answer": "yes",
+            "evidence": "Left-to-right arrows."
+          },
+          "pipeline-single-level": {
+            "answer": "yes",
+            "evidence": "One step per box, at most 5 stages on a route."
+          },
+          "pipeline-focus": {
+            "answer": "yes",
+            "evidence": "Blue emphasised box states 'Check receipts / Match receipts to policy'."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Dark title on white."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text on light grey and periwinkle focus fill."
+          },
+          "pipeline-parallel": {
+            "answer": "yes",
+            "evidence": "Claims portal feeds Sort claims, which splits into highlighted Routine claims and grey Flagged claims lanes; both converge on Post decisions then Claims ledger, naming the shared input and each branch's destination."
+          }
+        },
+        "editorial": {
+          "pipeline-endpoints": {
+            "answer": "yes",
+            "evidence": "Claims portal to Claims ledger with Sort claims and Post decisions between."
+          },
+          "pipeline-branch-meaning": {
+            "answer": "yes",
+            "evidence": "Routine and Flagged branches named and merged at Post decisions."
+          },
+          "pipeline-read-order": {
+            "answer": "yes",
+            "evidence": "Arrows run left to right."
+          },
+          "pipeline-single-level": {
+            "answer": "yes",
+            "evidence": "One step per box, 5 stages at most."
+          },
+          "pipeline-focus": {
+            "answer": "yes",
+            "evidence": "Salmon focus box is annotated 'Check receipts / Match receipts to policy'."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Dark title on cream."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text on beige and salmon fills."
+          },
+          "pipeline-parallel": {
+            "answer": "yes",
+            "evidence": "Sort claims on the cream slide branches to a terracotta Routine claims lane and a beige Flagged claims lane, each labelled, and both merge into Post decisions leading to Claims ledger."
+          }
+        },
+        "midnight": {
+          "pipeline-endpoints": {
+            "answer": "yes",
+            "evidence": "Source Claims portal to Destination Claims ledger, processing steps between."
+          },
+          "pipeline-branch-meaning": {
+            "answer": "yes",
+            "evidence": "Routine and Flagged routes labelled and rejoined at Post decisions."
+          },
+          "pipeline-read-order": {
+            "answer": "yes",
+            "evidence": "Left-to-right arrows."
+          },
+          "pipeline-single-level": {
+            "answer": "yes",
+            "evidence": "One step per box, 5 stages at most."
+          },
+          "pipeline-focus": {
+            "answer": "yes",
+            "evidence": "Blue-outlined box reads 'Check receipts / Match receipts to policy'."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "White title on dark navy."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "White text on dark and mid-blue fills."
+          },
+          "pipeline-parallel": {
+            "answer": "yes",
+            "evidence": "On the navy slide one Sort claims box feeds two labelled lanes (Routine claims / Check receipts, Flagged claims / Review exceptions) whose light arrows both land on Post decisions."
+          }
+        },
+        "neutral": {
+          "pipeline-endpoints": {
+            "answer": "yes",
+            "evidence": "Source Claims portal to Destination Claims ledger with steps between."
+          },
+          "pipeline-branch-meaning": {
+            "answer": "yes",
+            "evidence": "Routine and Flagged routes labelled, merging at Post decisions."
+          },
+          "pipeline-read-order": {
+            "answer": "yes",
+            "evidence": "Arrows run left to right."
+          },
+          "pipeline-single-level": {
+            "answer": "yes",
+            "evidence": "One step per box, 5 stages at most."
+          },
+          "pipeline-focus": {
+            "answer": "yes",
+            "evidence": "Blue focus box carries 'Match receipts to policy'."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Black title on white."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text on pale grey and light blue."
+          },
+          "pipeline-parallel": {
+            "answer": "yes",
+            "evidence": "Source Claims portal and Sort claims are the shared input; two labelled branches, Routine claims (periwinkle) and Flagged claims, run in parallel and converge on Post decisions and Destination Claims ledger."
+          }
+        },
+        "technical": {
+          "pipeline-endpoints": {
+            "answer": "yes",
+            "evidence": "Source Claims portal in, Claims ledger out, steps between."
+          },
+          "pipeline-branch-meaning": {
+            "answer": "yes",
+            "evidence": "Routine and Flagged routes labelled, converging at Post decisions."
+          },
+          "pipeline-read-order": {
+            "answer": "yes",
+            "evidence": "Left to right."
+          },
+          "pipeline-single-level": {
+            "answer": "yes",
+            "evidence": "One step per box, 5 stages at most."
+          },
+          "pipeline-focus": {
+            "answer": "yes",
+            "evidence": "Blue-outlined box annotated 'Match receipts to policy'."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Navy title on near-white."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text on pale and steel-blue fills."
+          },
+          "pipeline-parallel": {
+            "answer": "yes",
+            "evidence": "Navy elbow connectors split Sort claims into Routine claims and Flagged claims lanes and rejoin at Post decisions, ending at the Claims ledger destination, so shared input and branch endpoints are explicit."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "pipeline-endpoints",
+          "reasons": ["flow-arrow polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "pipeline-branch-meaning",
+          "reasons": ["flow-arrow polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "pipeline-read-order",
+          "reasons": ["flow-arrow polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "pipeline-single-level",
+          "reasons": ["flow-arrow polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "pipeline-focus",
+          "reasons": ["flow-arrow polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-contrast",
+          "reasons": ["flow-arrow polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "node-contrast",
+          "reasons": ["flow-arrow polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "pipeline-parallel",
+          "reasons": ["flow-arrow polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "pipeline-endpoints",
+          "reasons": ["flow-arrow polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "pipeline-branch-meaning",
+          "reasons": ["flow-arrow polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "pipeline-read-order",
+          "reasons": ["flow-arrow polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "pipeline-single-level",
+          "reasons": ["flow-arrow polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "pipeline-focus",
+          "reasons": ["flow-arrow polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-contrast",
+          "reasons": ["flow-arrow polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "node-contrast",
+          "reasons": ["flow-arrow polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "pipeline-parallel",
+          "reasons": ["flow-arrow polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "pipeline-endpoints",
+          "reasons": ["flow-arrow polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "pipeline-branch-meaning",
+          "reasons": ["flow-arrow polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "pipeline-read-order",
+          "reasons": ["flow-arrow polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "pipeline-single-level",
+          "reasons": ["flow-arrow polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "pipeline-focus",
+          "reasons": ["flow-arrow polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-contrast",
+          "reasons": ["flow-arrow polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "node-contrast",
+          "reasons": ["flow-arrow polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "pipeline-parallel",
+          "reasons": ["flow-arrow polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "pipeline-endpoints",
+          "reasons": ["flow-arrow polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "pipeline-branch-meaning",
+          "reasons": ["flow-arrow polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "pipeline-read-order",
+          "reasons": ["flow-arrow polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "pipeline-single-level",
+          "reasons": ["flow-arrow polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "pipeline-focus",
+          "reasons": ["flow-arrow polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-contrast",
+          "reasons": ["flow-arrow polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "node-contrast",
+          "reasons": ["flow-arrow polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "pipeline-parallel",
+          "reasons": ["flow-arrow polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "pipeline-endpoints",
+          "reasons": ["flow-arrow polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "pipeline-branch-meaning",
+          "reasons": ["flow-arrow polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "pipeline-read-order",
+          "reasons": ["flow-arrow polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "pipeline-single-level",
+          "reasons": ["flow-arrow polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "pipeline-focus",
+          "reasons": ["flow-arrow polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-contrast",
+          "reasons": ["flow-arrow polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "node-contrast",
+          "reasons": ["flow-arrow polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "pipeline-parallel",
+          "reasons": ["flow-arrow polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "pipeline-endpoints",
+          "reasons": ["flow-arrow polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "pipeline-branch-meaning",
+          "reasons": ["flow-arrow polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "pipeline-read-order",
+          "reasons": ["flow-arrow polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "pipeline-single-level",
+          "reasons": ["flow-arrow polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "pipeline-focus",
+          "reasons": ["flow-arrow polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-contrast",
+          "reasons": ["flow-arrow polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "node-contrast",
+          "reasons": ["flow-arrow polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "pipeline-parallel",
+          "reasons": ["flow-arrow polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        }
+      ]
     }
-  ],
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:cb95ea5eb600e7ba3b93dd8a4cc1f85e48e39aaa4771bc0983fa67a7109f8c73",
-      "freshHash": "sha256:cb95ea5eb600e7ba3b93dd8a4cc1f85e48e39aaa4771bc0983fa67a7109f8c73",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:f4b61003577d7e14205a3d582de7d03d0995578b988a52de0cc0615dbcdd49c0",
-      "freshHash": "sha256:f4b61003577d7e14205a3d582de7d03d0995578b988a52de0cc0615dbcdd49c0",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:b173c7af894885fc519d49828572a65c3b483ca05f1fcc311c1a7b578c70e24f",
-      "freshHash": "sha256:b173c7af894885fc519d49828572a65c3b483ca05f1fcc311c1a7b578c70e24f",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:6e9bb1d5743426a0f134221c037a08103436e690fc147ddc59e373fd1ecd1b93",
-      "freshHash": "sha256:6e9bb1d5743426a0f134221c037a08103436e690fc147ddc59e373fd1ecd1b93",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "neutral": {
-      "judgedHash": "sha256:9270f25f90fc7a4fddedf0a95b88e82c2feeabdcd6158c7b49261781cb3ba7fb",
-      "freshHash": "sha256:9270f25f90fc7a4fddedf0a95b88e82c2feeabdcd6158c7b49261781cb3ba7fb",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:535b075bcbf1b2330d760c2e807d9154b015db5067658ba0dbe8623cf3b1bf68",
-      "freshHash": "sha256:535b075bcbf1b2330d760c2e807d9154b015db5067658ba0dbe8623cf3b1bf68",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    }
-  }
+  ]
 }
