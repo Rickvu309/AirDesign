@@ -260,6 +260,7 @@ const spokes = {
   neighboursOnly: true,
 }
 
+const right = ({ x, w }: doom.Box) => x + w
 const bottom = ({ y, h }: doom.Box) => y + h
 const center = ({ y, h }: doom.Box) => y + h / 2
 
@@ -279,7 +280,15 @@ describe("stacked zones", () => {
     expect(box("Web monitor").y).toBeGreaterThan(bottom(box("Web a")))
     expect(bottom(box("Web monitor"))).toBeLessThan(bottom(box("Zone A")))
     expect(box("Database").y).toBeLessThan(box("Zone A").y)
-    expect(bottom(box("Database"))).toBeGreaterThanOrEqual(bottom(box("Zone B")))
+    const inset = doom.numberVariable(variablesOf(styles[0]!.theme, size), "part.boundary.zone.inset")
+    const database = box("Database")
+    for (const name of ["Zone A", "Zone B"]) {
+      const band = box(name)
+      expect(right(band) - right(database)).toBeGreaterThanOrEqual(inset)
+      expect(Math.abs(band.x - database.x)).toBeGreaterThanOrEqual(inset)
+      expect(band.y - database.y).toBeGreaterThanOrEqual(inset)
+    }
+    expect(bottom(box("Zone B")) - bottom(database)).toBeGreaterThanOrEqual(inset)
     expect(center(box("Load balancer"))).toBeCloseTo((box("Zone A").y + bottom(box("Zone B"))) / 2)
     const link = layer("Primary to Standby")
     expect(link.geometry).toMatchObject({ kind: "line", route: "straight" })
@@ -319,8 +328,17 @@ describe("stacked zones", () => {
     expect(problems).toEqual([])
     expect(layoutProblems).toEqual([])
     const box = (name: string) => layers.find((each) => each.name === name)!.box
-    expect(box("Zone A").y).toBeGreaterThan(box("Region").y)
-    expect(bottom(box("Zone B"))).toBeLessThanOrEqual(bottom(box("Region")))
+    const inset = doom.numberVariable(variablesOf(styles[0]!.theme, formats[0]!.size), "part.boundary.zone.inset")
+    const region = box("Region")
+    for (const name of ["Zone A", "Zone B"]) {
+      const band = box(name)
+      expect(band.x - region.x).toBeGreaterThanOrEqual(inset)
+      expect(right(region) - right(band)).toBeGreaterThanOrEqual(inset)
+      expect(box("Web").x - band.x).toBeGreaterThanOrEqual(inset)
+      expect(right(band) - right(box("Database"))).toBeGreaterThanOrEqual(inset)
+      expect(band.y - region.y).toBeGreaterThanOrEqual(inset)
+      expect(bottom(region) - bottom(band)).toBeGreaterThanOrEqual(inset)
+    }
   })
 
   it("centres a single band against a taller unbanded column", () => {
