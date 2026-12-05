@@ -52,3 +52,13 @@ export const editorCopy = {
   },
   percent: (value: number) => `${String(value)}%`,
 } as const
+
+const counted = new Intl.NumberFormat("en")
+
+export const refusalCopy = {
+  layerLimit: (limit: number) => `A deck can have up to ${counted.format(limit)} layers.`,
+  tooLarge: "Unable to make this change. It is too large to save.",
+  cycle: "Unable to put a layer inside itself.",
+  stale: "Unable to make this change. The deck changed, so try again.",
+  refused: "Unable to make this change.",
+} as const

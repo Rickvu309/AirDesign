@@ -2,7 +2,6 @@ import * as doom from "@airdesign/doom"
 import { gestureFor } from "@/lib/gestures"
 import { slideNumber } from "@/lib/slide-numbering"
 import { useCallback, useRef, type KeyboardEvent } from "react"
-import { toast } from "@/components/ui/toast"
 import { editorCopy } from "@/copy/editor-copy"
 import { slideListCopy } from "@/copy/slide-list-copy"
 import { slideThumbWidth, type SlideStrip } from "@/editor/slide-sidebar"
@@ -15,6 +14,7 @@ import {
   moveSlides,
   neighbourAfterDelete,
 } from "./slide-intents"
+import { refusalText, tellRefusal } from "./refusal-told"
 import { skipSaid, skipWrites } from "./slide-skip"
 import { useDeckSize, type EditorClient } from "./use-deck"
 import { sameIds, useDoomSlice } from "@/lib/doom-slice"
@@ -52,14 +52,9 @@ export function useSlideStrip(props: {
   const index = current === undefined ? 0 : Math.max(0, slides.indexOf(current))
   const mint = () => client.mint()
   const pick = (held: readonly number[]) => held.flatMap((at) => slides[at] ?? [])
-  const refused = (refusal: doom.Refusal) => {
-    if (refusal.refused === "limit") toast.refusal(slideListCopy.slideLimit(doom.limits.slides))
-  }
-  const landed = (writes: readonly doom.Write[], options?: Parameters<EditorClient["push"]>[1]): boolean => {
-    const pushed = client.push(writes, options)
-    if (!pushed.ok) refused(pushed.refused)
-    return pushed.ok
-  }
+  const refused = (refusal: doom.Refusal) => tellRefusal(refusalText(client.view(), refusal))
+  const landed = (writes: readonly doom.Write[], options?: Parameters<EditorClient["push"]>[1]): boolean =>
+    client.push(writes, options).ok
   const remove = (removed: readonly doom.NodeId[]): "removed" | "last-slide" | "refused" => {
     const now = client.view()
     const writes = deleteSlides(now, removed)
@@ -115,7 +110,6 @@ export function useSlideStrip(props: {
       const slide = slides[at]
       if (slide === undefined) return
       const removed = remove([slide])
-      if (removed === "last-slide") say.current(slideListCopy.lastSlide)
       if (removed === "removed") say.current(slideListCopy.deleted(at + 1))
     },
     onMove: (from, to) => {
@@ -145,7 +139,6 @@ export function useSlideStrip(props: {
     onChangeSet: (change, held) => {
       if (change === "remove") {
         const removed = remove(pick(held))
-        if (removed === "last-slide") toast.refusal(slideListCopy.lastSlide)
         if (removed !== "removed") return null
         return { picked: [], order: doom.slidesOf(client.view()).map((each) => each.id) }
       }

@@ -12,6 +12,7 @@ import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "
 import { useDoomSlice, type LiveView } from "@/lib/doom-slice"
 import { discardOpening } from "@/decks/discard-opening"
 import { clearOpeningDeck, noteOpeningDeck } from "@/lib/first-request"
+import { toldDeck } from "./refusal-told"
 
 export type EditorClient = Pick<
   DoomDeck,
@@ -91,7 +92,7 @@ export function useDoomDeck(id: string | null, options: OpenOptions = {}): Openi
       void opened.deck.follow(stop.signal).then((followed) => {
         if (current && followed === "gone") setOpening({ status: "missing" })
       })
-      setOpening({ status: "ready", deck: opened.deck, id: deck })
+      setOpening({ status: "ready", deck: toldDeck(opened.deck), id: deck })
     })
     return () => {
       current = false

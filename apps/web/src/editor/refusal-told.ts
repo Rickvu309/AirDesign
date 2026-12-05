@@ -1,0 +1,47 @@
+import * as doom from "@airdesign/doom"
+import type { DoomDeck } from "@airdesign/live"
+import { toast } from "@/components/ui/toast"
+import { refusalCopy } from "@/copy/editor-copy"
+import { slideListCopy } from "@/copy/slide-list-copy"
+
+export function refusalText(view: doom.Doom, refusal: doom.Refusal): string {
+  switch (refusal.refused) {
+    case "limit":
+      if (refusal.node !== undefined) return refusalCopy.tooLarge
+      return doom.slidesOf(view).length >= doom.limits.slides
+        ? slideListCopy.slideLimit(doom.limits.slides)
+        : refusalCopy.layerLimit(doom.limits.elements)
+    case "last-slide":
+      return slideListCopy.lastSlide
+    case "cycle":
+      return refusalCopy.cycle
+    case "stale":
+      return refusalCopy.stale
+    default:
+      return refusalCopy.refused
+  }
+}
+
+export const tellRefusal = (text: string) => toast.refusal(text, { id: "edit-refused" })
+
+export function toldDeck(deck: DoomDeck, tell: (text: string) => void = tellRefusal): DoomDeck {
+  const told = (refusal: doom.Refusal) => tell(refusalText(deck.view(), refusal))
+  return {
+    ...deck,
+    push(writes, options) {
+      const pushed = deck.push(writes, options)
+      if (!pushed.ok) told(pushed.refused)
+      return pushed
+    },
+    undo() {
+      const turned = deck.undo()
+      if (!turned.ok && turned.reason === "refused") told(turned.refused)
+      return turned
+    },
+    redo() {
+      const turned = deck.redo()
+      if (!turned.ok && turned.reason === "refused") told(turned.refused)
+      return turned
+    },
+  }
+}
