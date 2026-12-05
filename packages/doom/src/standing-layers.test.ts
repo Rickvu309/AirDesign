@@ -10,6 +10,14 @@ function step(doom: Doom, writes: readonly Write[]) {
   return { before: doom, after, edit }
 }
 
+const lineOf = (start: unknown) => ({
+  kind: "line",
+  start,
+  end: { x: 10, y: 10 },
+  route: "straight",
+  arrows: ["none", "none"],
+})
+
 describe("an undo that leaves a layer in its new frame", () => {
   it("puts back a flip the step gave a layer it leaves in its new frame", () => {
     const { before, after, edit } = step(sampleDeck(), [
@@ -132,13 +140,6 @@ describe("an undo that leaves a layer in its new frame", () => {
   it("keeps the end a line has when the shape it was attached to would draw that end somewhere else", () => {
     const line = nodeId("t:10")
     const anchor = nodeId("t:11")
-    const lineOf = (start: unknown) => ({
-      kind: "line",
-      start,
-      end: { x: 10, y: 10 },
-      route: "straight",
-      arrows: ["none", "none"],
-    })
     const deck = land(sampleDeck(), [
       ...create(anchor, "shape", ids.slide, { node: anchor, prop: "box", value: box(0) }),
       ...create(line, "shape", ids.card, { node: line, prop: "geometry", value: lineOf({ node: anchor, site: "r" }) }),
@@ -157,13 +158,6 @@ describe("an undo that leaves a layer in its new frame", () => {
   it("keeps the end a line has when another person deleted the shape it was attached to and the frame the step moved it out of", () => {
     const line = nodeId("t:10")
     const anchor = nodeId("t:11")
-    const lineOf = (start: unknown) => ({
-      kind: "line",
-      start,
-      end: { x: 10, y: 10 },
-      route: "straight",
-      arrows: ["none", "none"],
-    })
     const deck = land(sampleDeck(), [
       ...create(anchor, "shape", ids.slide, { node: anchor, prop: "box", value: box(0) }),
       ...create(line, "shape", ids.card, { node: line, prop: "geometry", value: lineOf({ node: anchor, site: "r" }) }),
@@ -182,13 +176,6 @@ describe("an undo that leaves a layer in its new frame", () => {
   it("keeps the end a line has when another person moved the line and deleted the shape it was attached to since the step freed that end", () => {
     const line = nodeId("t:10")
     const anchor = nodeId("t:11")
-    const lineOf = (start: unknown) => ({
-      kind: "line",
-      start,
-      end: { x: 10, y: 10 },
-      route: "straight",
-      arrows: ["none", "none"],
-    })
     const deck = land(sampleDeck(), [
       ...create(anchor, "shape", ids.slide, { node: anchor, prop: "box", value: box(0) }),
       ...create(line, "shape", ids.card, { node: line, prop: "geometry", value: lineOf({ node: anchor, site: "r" }) }),
@@ -206,13 +193,6 @@ describe("an undo that leaves a layer in its new frame", () => {
     const anchor = nodeId("t:11")
     const wrap = nodeId("t:12")
     const other = nodeId("t:13")
-    const lineOf = (start: unknown) => ({
-      kind: "line",
-      start,
-      end: { x: 10, y: 10 },
-      route: "straight",
-      arrows: ["none", "none"],
-    })
     const hide = (node: NodeId): Write => ({ node, prop: "hidden", value: true })
     for (const takeAway of [
       [hide(anchor)],
@@ -242,13 +222,6 @@ describe("an undo that leaves a layer in its new frame", () => {
     const line = nodeId("t:10")
     const anchor = nodeId("t:11")
     const wrap = nodeId("t:12")
-    const lineOf = (start: unknown) => ({
-      kind: "line",
-      start,
-      end: { x: 10, y: 10 },
-      route: "straight",
-      arrows: ["none", "none"],
-    })
     const deck = land(sampleDeck(), [
       ...create(wrap, "frame", ids.slide, { node: wrap, prop: "box", value: box(0) }),
       ...create(anchor, "shape", wrap, { node: anchor, prop: "box", value: box(0) }),
@@ -271,13 +244,6 @@ describe("an undo that leaves a layer in its new frame", () => {
   it("keeps the end a line has when the undo itself shows the shape it was attached to again", () => {
     const line = nodeId("t:10")
     const anchor = nodeId("t:11")
-    const lineOf = (start: unknown) => ({
-      kind: "line",
-      start,
-      end: { x: 10, y: 10 },
-      route: "straight",
-      arrows: ["none", "none"],
-    })
     const deck = land(sampleDeck(), [
       ...create(anchor, "shape", ids.slide, { node: anchor, prop: "box", value: box(0) }),
       ...create(line, "shape", ids.card, { node: line, prop: "geometry", value: lineOf({ node: anchor, site: "r" }) }),
@@ -296,13 +262,6 @@ describe("an undo that leaves a layer in its new frame", () => {
   it("keeps the end a line has once the shape it was attached to shows on the line's slide again", () => {
     const line = nodeId("t:10")
     const anchor = nodeId("t:11")
-    const lineOf = (start: unknown) => ({
-      kind: "line",
-      start,
-      end: { x: 10, y: 10 },
-      route: "straight",
-      arrows: ["none", "none"],
-    })
     const deck = land(sampleDeck(), [
       ...create(anchor, "shape", ids.slide, { node: anchor, prop: "box", value: box(0) }),
       ...create(line, "shape", ids.card, { node: line, prop: "geometry", value: lineOf({ node: anchor, site: "r" }) }),

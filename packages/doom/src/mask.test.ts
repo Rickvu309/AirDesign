@@ -19,16 +19,8 @@ import { agent, once } from "./sample-deck.js"
 import { placement } from "./testing/placement-rules.js"
 import { starts } from "./testing/start-rules.js"
 import { testTheme } from "./testing/theme.js"
+import { spot } from "./testing/doom-fixtures-art.js"
 
-const spot = (x: number, y: number, w: number, h: number) => ({
-  x,
-  y,
-  w,
-  h,
-  rotation: 0,
-  flipH: false,
-  flipV: false,
-})
 const fill = (name: "accent1" | "accent2" | "accent3") => [{ kind: "solid" as const, color: { var: name } }]
 
 function group(children: readonly TreeNode[]) {
