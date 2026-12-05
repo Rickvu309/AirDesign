@@ -1,4 +1,5 @@
 import * as doom from "@airdesign/doom"
+import { keepMedia, readMedia } from "@airdesign/live"
 import type { GestureId } from "@/lib/gestures"
 import { flipIntents, ungrouped, wrapped } from "./arrange-intents"
 import { intentWrites, removeIntents } from "./editor-intents"
@@ -6,6 +7,7 @@ import { toggleIntents } from "./toggle-intents"
 import { noSelection, type Selection } from "./selection"
 import type { SlideGeometry } from "@/editing/slide-geometry"
 import type { EditorClient } from "./use-deck"
+import { flushPictures } from "./use-media-flush"
 
 export type ArrangeContext = {
   readonly client: EditorClient
@@ -17,7 +19,7 @@ export type ArrangeContext = {
   readonly onSelection: (next: Selection) => void
 }
 
-type Held = doom.Clipboard & { readonly mark: string; marked: boolean }
+type Held = doom.Clipboard & { readonly deck: string; readonly mark: string; marked: boolean }
 
 let held: Held | null = null
 let marking = false
@@ -32,10 +34,38 @@ export function markCopy(data: DataTransfer): boolean {
   return true
 }
 
-function pasteHeld(context: ArrangeContext, copy: Held): void {
+function pictures(copy: Held): readonly string[] {
+  const found = new Set<string>()
+  for (const root of copy.roots) {
+    const node = copy.view.nodes.get(root)
+    for (const each of node === undefined ? [] : [node, ...doom.descendantsOf(copy.view, root)]) {
+      const painted = each as { readonly fills?: readonly doom.Paint[]; readonly strokes?: readonly doom.Paint[] }
+      for (const paint of [...(painted.fills ?? []), ...(painted.strokes ?? [])])
+        if (paint.kind === "image") found.add(paint.asset)
+    }
+  }
+  return [...found]
+}
+
+async function carried(from: string, into: string, assets: readonly string[]): Promise<void> {
+  const found = await readMedia(from, assets)
+  for (const bytes of found.values()) await keepMedia(into, bytes)
+  void flushPictures(into)
+}
+
+function pasteNow(context: ArrangeContext, copy: Held): void {
   const { client, view, selection, slide } = context
   const copies = doom.pasteWrites(copy, view, pasteTarget(view, selection, slide), client.mint)
   landed(context, copies.writes, copies.roots)
+}
+
+function pasteHeld(context: ArrangeContext, copy: Held): void {
+  const into = context.client.deck
+  const assets = copy.deck === into ? [] : pictures(copy)
+  if (assets.length === 0) return pasteNow(context, copy)
+  void carried(copy.deck, into, assets)
+    .catch(() => undefined)
+    .then(() => pasteNow({ ...context, view: context.client.view() }, copy))
 }
 
 export function pastedLayers(context: ArrangeContext, data: DataTransfer | null): boolean {
@@ -75,7 +105,7 @@ export function arranged(gesture: GestureId | null, context: ArrangeContext): bo
     case "cut": {
       const roots = ids.filter((id) => view.nodes.has(id))
       if (roots.length > 0) {
-        held = { view, roots, mark: crypto.randomUUID(), marked: false }
+        held = { view, roots, deck: client.deck, mark: crypto.randomUUID(), marked: false }
         marking = true
         setTimeout(() => {
           marking = false
