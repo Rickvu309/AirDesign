@@ -1,0 +1,7 @@
+{
+  "id": "G4-NET-AZ-HUB",
+  "title": "Azure Architecture Center, Hub-spoke network topology in Azure",
+  "url": "https://learn.microsoft.com/en-us/azure/architecture/networking/architecture/hub-spoke",
+  "tier": 1,
+  "read": "summary"
+}

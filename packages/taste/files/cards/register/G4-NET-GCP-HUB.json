@@ -1,0 +1,7 @@
+{
+  "id": "G4-NET-GCP-HUB",
+  "title": "Google Cloud Architecture Center, Hub-and-spoke network architecture",
+  "url": "https://docs.cloud.google.com/architecture/deploy-hub-spoke-vpc-network-topology",
+  "tier": 1,
+  "read": "summary"
+}

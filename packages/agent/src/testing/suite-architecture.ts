@@ -16,6 +16,7 @@ import { containerView } from "./suite-container-view.js"
 import { dataFlow } from "./suite-data-flow.js"
 import { microservicesMapScenario, systemLandscapeScenario } from "./suite-estate-maps.js"
 import { highAvailabilityScenario } from "./suite-high-availability.js"
+import { hubAndSpokeNetworkScenario } from "./suite-hub-and-spoke-network.js"
 import { hybridConnectivityScenario } from "./suite-hybrid-connectivity.js"
 import { threatModel } from "./suite-threat-model.js"
 import type { SuiteRow } from "./suite.js"
@@ -446,6 +447,7 @@ export const architectureScenarios: readonly Scenario[] = [
   highAvailabilityScenario,
   multiRegionFailoverScenario,
   componentView,
+  hubAndSpokeNetworkScenario,
 ]
 
 export const architectureRows: readonly SuiteRow[] = [
