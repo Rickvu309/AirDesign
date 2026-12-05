@@ -33,12 +33,12 @@ it("refuses a block whose values Doom cannot draw by field, never as an internal
     `insert({ kind: "block", block: "waterfall", parent: "${slide}", ...${JSON.stringify(outgrown)} })`,
   )
   expect(inserted.ok).toBe(false)
-  expect(inserted.fields).toMatchObject({ field: "block", note: expect.stringMatching(/waterfall: .*larger unit/u) })
+  expect(inserted.fields).toMatchObject({ field: "steps", note: expect.stringMatching(/waterfall: .*larger unit/u) })
 
   const placed = await call(`insert({ kind: "block", block: "waterfall", parent: "${slide}" })`)
   expect(placed.ok, JSON.stringify(placed.fields)).toBe(true)
   const target = (placed.fields as { result: string }).result
   const updated = await call(`update({ target: "${target}", props: ${JSON.stringify(outgrown)} })`)
   expect(updated.ok).toBe(false)
-  expect(updated.fields).toMatchObject({ field: "props", note: expect.stringMatching(/waterfall: .*larger unit/u) })
+  expect(updated.fields).toMatchObject({ field: "steps", note: expect.stringMatching(/waterfall: .*larger unit/u) })
 })
