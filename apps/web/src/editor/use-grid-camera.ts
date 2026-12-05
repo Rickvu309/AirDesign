@@ -27,6 +27,7 @@ import {
   type GridView,
 } from "@/editing/grid-camera"
 import { typing } from "./use-canvas-keys"
+import { composing } from "@/lib/composing"
 
 const settleAfter = 180
 
@@ -349,7 +350,7 @@ export function useGridCamera({
       setSpace(false)
     }
     const down = (event: KeyboardEvent) => {
-      if (event.isComposing || typing(event.target)) return
+      if (composing(event) || typing(event.target)) return
       const gesture = gestureFor(event, "editor")
       if (gesture === "tool-hand" || gesture === "tool-move") {
         if (!editorOwnsKey(event)) return

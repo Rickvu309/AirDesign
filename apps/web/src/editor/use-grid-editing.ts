@@ -21,6 +21,7 @@ import { aroundPlaced, geometryOf, type SlideGeometry } from "@/editing/slide-ge
 import { gestureFor } from "@/lib/gestures"
 import type { CanvasHandoff } from "./canvas"
 import { typing } from "./use-canvas-keys"
+import { composing } from "@/lib/composing"
 
 export type GridElementFrame = { readonly index: number; readonly bounds: GridRect }
 
@@ -170,7 +171,7 @@ export function useGridEditing({
   }
 
   function escape(event: KeyboardEvent<HTMLDivElement>) {
-    if (event.nativeEvent.isComposing || !editorOwnsKey(event)) return
+    if (composing(event) || !editorOwnsKey(event)) return
     if (gestureFor(event.nativeEvent, "grid") !== "deselect") return
     if (handoff.current?.cancel() === true) {
       event.preventDefault()

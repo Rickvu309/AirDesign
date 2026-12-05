@@ -11,6 +11,7 @@ import { allIn, noSelection, steppedIn, steppedOut, type Selection } from "./sel
 import type { SlideGeometry } from "@/editing/slide-geometry"
 import type { Tool } from "./use-canvas-pointer"
 import type { EditorClient } from "./use-deck"
+import { composing } from "@/lib/composing"
 
 export type KeyArgs = {
   readonly client: EditorClient
@@ -64,7 +65,7 @@ export function useCanvasKeys(args: KeyArgs) {
   })
   useEffect(() => {
     function down(event: KeyboardEvent) {
-      if (event.isComposing || typing(event.target) || !editorOwnsKey(event)) return
+      if (composing(event) || typing(event.target) || !editorOwnsKey(event)) return
       const a = live(latest.current)
       const zoom = zoomKey({
         key: event.key,
