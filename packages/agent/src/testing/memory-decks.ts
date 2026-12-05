@@ -1,6 +1,6 @@
 import { readDeckId, type DeckId, type DoomRefusal, type TemplateSummary } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
-import { starts } from "@airdesign/doom/testing"
+import { starts, testTheme } from "@airdesign/doom/testing"
 
 import type { DeckHost, Landed } from "../deck-host.js"
 import { shortHash } from "../once-ids.js"
@@ -194,4 +194,18 @@ export function memoryDecks(
 function deckNode(fold: doom.Doom): doom.NodeId {
   for (const node of fold.nodes.values()) if (node.type === "deck") return node.id
   throw new Error("a deck has a deck node")
+}
+
+export function started(): doom.Doom {
+  return doom.doomFromTree({
+    theme: testTheme,
+    slides: [
+      {
+        name: "Title",
+        children: [
+          { type: "shape", name: "Title", props: { role: "title", text: doom.textFromMarkdown("Untitled", "title") } },
+        ],
+      },
+    ],
+  }).doom
 }
