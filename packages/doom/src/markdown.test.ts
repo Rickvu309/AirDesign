@@ -267,4 +267,47 @@ describe("markdown round trip", () => {
       }),
     )
   })
+
+  it("gives back the same markdown for numbered lists that start at any number, nested or between paragraphs", () => {
+    const words = fc.constantFrom("Plan", "Revenue up", "Hire two")
+    const item = fc.record({
+      words,
+      nested: fc.option(fc.record({ start: fc.integer({ min: 1, max: 40 }), count: fc.integer({ min: 1, max: 3 }) }), {
+        nil: undefined,
+      }),
+    })
+    const block = fc.oneof(
+      words.map((line) => [line]),
+      fc.constant([""]),
+      fc
+        .record({ start: fc.integer({ min: 1, max: 40 }), items: fc.array(item, { minLength: 1, maxLength: 3 }) })
+        .map(({ start, items }) =>
+          items.flatMap((each, at) => [
+            `${String(start + at)}. ${each.words}`,
+            ...(each.nested === undefined
+              ? []
+              : Array.from(
+                  { length: each.nested.count },
+                  (_, inner) => `  ${String(each.nested!.start + inner)}. ${each.words}`,
+                )),
+          ]),
+        ),
+    )
+    fc.assert(
+      fc.property(fc.array(block, { minLength: 1, maxLength: 4 }), (blocks) => {
+        const lines = blocks.flat()
+        fc.pre(lines[0] !== "" && lines.at(-1) !== "")
+        const listed = (line: string | undefined) => line !== undefined && /^ *\d/.test(line)
+        fc.pre(
+          lines.every(
+            (line, at) => line !== "" || (lines[at - 1] !== "" && !(listed(lines[at - 1]) && listed(lines[at + 1]))),
+          ),
+        )
+        fc.pre(blocks.every((each, at) => at === 0 || !/^\d/.test(each[0]!) || !/^ *\d/.test(blocks[at - 1]!.at(-1)!)))
+        const markdown = lines.join("\n")
+        expect(textToMarkdown(textFromMarkdown(markdown, "body"))).toBe(markdown)
+      }),
+      { numRuns: 300 },
+    )
+  })
 })
