@@ -1,6 +1,7 @@
 import { BlockPropertyError, counts, items, names, text, type Item } from "../block-props.js"
 import type { Kit } from "../parts/define-part.js"
 import type { LegendEntry } from "../parts/legend.js"
+import { protocolWord, type CardText } from "./card-labels.js"
 import { titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 import { zoneLayout, type ZonePart } from "./zone-layout.js"
@@ -12,6 +13,7 @@ const onPremises = /\b(?:on[-\s‐‑–]prem(?:ises)?|data[-\s‐‑–]cent(?:
 const cloud = /\b(?:cloud|AWS|Azure|GCP|VPC|VNet)\b/i
 const gateway = /\b(?:gateway|router|VPN device)\b/i
 const bandwidth = /\b[1-9]\d*(?:\.\d+)?\s*[MG]bps\b|\b0\.\d*[1-9]\d*\s*[MG]bps\b/i
+const cards: CardText = "labelled"
 const alternative = "Use hub-and-spoke-network for peered spokes or architecture for several clouds."
 
 type Zone = Item<"name" | "icon", "within">
@@ -25,7 +27,7 @@ const elements = [
     name: "Core router",
     layer: "On-premises",
     type: "Router",
-    technology: "Cisco ASR 1001-X",
+    technology: "Cisco ASR",
     does: "",
     icon: "router",
   },
@@ -33,7 +35,7 @@ const elements = [
     name: "VPN device",
     layer: "On-premises",
     type: "Gateway",
-    technology: "FortiGate 100F",
+    technology: "FortiGate",
     does: "",
     icon: "shield",
   },
@@ -41,7 +43,7 @@ const elements = [
     name: "Transit gateway",
     layer: "AWS Cloud",
     type: "Gateway",
-    technology: "AWS Transit Gateway",
+    technology: "AWS",
     does: "",
     icon: "aws/transit-gateway",
   },
@@ -49,7 +51,7 @@ const elements = [
     name: "VPN gateway",
     layer: "AWS Cloud",
     type: "Gateway",
-    technology: "AWS virtual private gateway",
+    technology: "AWS",
     does: "",
     icon: "aws/site-to-site-vpn",
   },
@@ -159,16 +161,15 @@ function isSingle({
   return elements.length === limits.estates && zones.length === limits.estates && links.length === 1
 }
 
-function keyOf(kit: Kit, highlighted: boolean, icons: boolean) {
+function keyOf(kit: Kit, highlighted: boolean) {
   const routes: LegendEntry[] = [
     { part: "swatch", props: { mark: "path" }, words: "Normal route" },
     { part: "swatch", props: { mark: "part" }, words: "Backup" },
   ]
   const entries: LegendEntry[] = [
-    { part: "arrow", words: "Transport, capacity" },
+    { part: "arrow", words: protocolWord("Transport, capacity", cards) },
     ...(highlighted ? routes : []),
     { part: "swatch", props: { mark: "group" }, words: "Estate edge" },
-    ...(icons ? [{ part: "text", key: "Icons", words: "Icon: device, site" } satisfies LegendEntry] : []),
   ]
   return kit.part("legend", { name: "Key", entries, sampleSize: "diagram" }, { sizing: { w: "hug", h: "hug" } })
 }
@@ -178,6 +179,7 @@ export const hybridConnectivity = defineBlock({
   need: "explain",
   family: "architecture-diagrams",
   checkLines: true,
+  cards,
   purpose: "Show the circuits and gateways between on-premises and cloud estates.",
   guidance:
     "Name two top-level zones, one On-premises and one Cloud. Give each estate one layer with up to two parts. Give up to two transport links. Set each endpoint’s type to Gateway, Router or VPN device. Put the circuit or tunnel, provider location if known, and bandwidth in Mbps or Gbps in over. With several links, give the two normal-route gateways in path and use says to name the traffic on the normal link and the condition on the backup.",
@@ -226,6 +228,7 @@ export const hybridConnectivity = defineBlock({
         growth: isSingle({ elements, zones, links }) ? 1 : kit.number("{sizing.hybridConnectivity.growth}"),
         neighboursOnly: true,
         routing: "lanes",
+        cards,
         refuse,
       },
       kit,
@@ -249,7 +252,7 @@ export const hybridConnectivity = defineBlock({
       children: [
         ...(title.trim() === "" ? [] : [kit.part("header", { name: "Title", text: title, size: "small" })]),
         child,
-        keyOf(kit, path.length === limits.path, showIcons && [...parts, ...zones].some(({ icon }) => icon?.trim())),
+        keyOf(kit, path.length === limits.path),
       ],
     }
   },

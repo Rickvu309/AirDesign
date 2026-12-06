@@ -2,6 +2,7 @@ import { BlockPropertyError, counts, items, names, text } from "../block-props.j
 import type { Child } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import type { LegendEntry } from "../parts/legend.js"
+import { type CardText } from "./card-labels.js"
 import { titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 import { zoneLayout, type ZonePart } from "./zone-layout.js"
@@ -11,17 +12,19 @@ const limits = counts({ layers: 3, parts: 6, across: 2, spokes: 4, links: 6, pat
 const flat = { t: 0, r: 0, b: 0, l: 0 }
 const forwarding = /\b(?:firewall|transit gateway|network virtual appliance|virtual appliance|router)\b/i
 const onPremises = /\b(?:on[-\s‐‑–]prem(?:ises)?|data[-\s‐‑–]cent(?:er|re)|branch office)\b/i
+const cards: CardText = "labelled"
 const cidr = /\b\d{1,3}(?:\.\d{1,3}){3}\/\d{1,2}\b/
 
-type Part = Omit<ZonePart, "icon">
+type Part = ZonePart
 
 function refuse(field: string, note: string): never {
   throw new BlockPropertyError(field, `hub-and-spoke-network: ${note}`)
 }
 
-const part = (name: string, layer: string, zone: string, type: string): Part => ({
+const part = (name: string, layer: string, zone: string, type: string, icon: string): Part => ({
   name,
   layer,
+  icon,
   ...(zone === "" ? {} : { zone }),
   type,
   technology: "",
@@ -29,11 +32,11 @@ const part = (name: string, layer: string, zone: string, type: string): Part => 
 })
 
 const elements: readonly Part[] = [
-  part("Web app", "Front end", "Web 10.1.0.0/16", "App service"),
-  part("Admin portal", "Front end", "Admin 10.3.0.0/16", "App service"),
-  part("Azure Firewall", "Hub", "Hub 10.0.0.0/16", "Firewall"),
-  part("Shop API", "Back end", "Shop 10.2.0.0/16", "Kubernetes"),
-  part("Azure SQL", "Back end", "Data 10.4.0.0/16", "Database"),
+  part("Web app", "Front end", "Web 10.1.0.0/16", "App service", "azure/app-service"),
+  part("Admin portal", "Front end", "Admin 10.3.0.0/16", "App service", "azure/app-service"),
+  part("Azure Firewall", "Hub", "Hub 10.0.0.0/16", "Firewall", "azure/firewall"),
+  part("Shop API", "Back end", "Shop 10.2.0.0/16", "Kubernetes", "azure/aks"),
+  part("Azure SQL", "Back end", "Data 10.4.0.0/16", "Database", "azure/sql-database"),
 ]
 
 const links: readonly ZoneLink[] = [
@@ -124,6 +127,7 @@ export const hubAndSpokeNetwork = defineBlock({
   need: "explain",
   family: "architecture-diagrams",
   checkLines: true,
+  cards,
   purpose: "Show spokes that reach each other through a hub firewall or gateway.",
   guidance: [
     "Use `hub-and-spoke` for a generic hub with no network content and `hybrid-connectivity` for links to on-premises sites.",
@@ -137,7 +141,7 @@ export const hubAndSpokeNetwork = defineBlock({
       ["name", "layer", "type", "technology", "does"],
       elements,
       { min: 3, max: limits.parts },
-      ["zone"],
+      ["zone", "icon"],
       "Split it across slides if there are more parts.",
     ),
     links: items(["from", "to", "over"], links, { min: 2, max: limits.links }, ["says"]),
@@ -159,6 +163,7 @@ export const hubAndSpokeNetwork = defineBlock({
         neighboursOnly: true,
         routing: "lanes",
         emphasisePath: true,
+        cards,
         refuse,
       },
       kit,

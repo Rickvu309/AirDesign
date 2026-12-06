@@ -22,8 +22,8 @@ export const hybridConnectivityScenario: Scenario = {
       .filter((node) => doom.propOf(node, "geometry")?.kind === "line")
       .map((node) => doom.propOf(node, "text")?.chars ?? "")
     return (
-      labels.some((label) => /Normal traffic \[Direct Connect, Equinix DC2,\s+10\s+Gbps\]/.test(label)) &&
-      labels.some((label) => /Takes over on failure \[IPsec VPN,\s+1\.25\s+Gbps\/tunnel\]/.test(label))
+      labels.some((label) => /Normal traffic Direct Connect, Equinix DC2,\s+10\s+Gbps/.test(label)) &&
+      labels.some((label) => /Takes over on failure IPsec VPN,\s+1\.25\s+Gbps\/tunnel/.test(label))
     )
   },
   wrong: (slide) =>
