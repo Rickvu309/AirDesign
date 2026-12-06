@@ -155,7 +155,20 @@ const layouts = new Map([
     },
   ],
   ["leader-line", { ...leftHeadings, ink: { left: 12 }, emptyHeight: 64 }],
-  ["legend", { explicitHardCases: true, content: { padding: padding(16, 8, 0), align: "top-left" } }],
+  [
+    "legend",
+    {
+      ...equalColumns,
+      ...leftHeadings,
+      explicitHardCases: true,
+      content: { align: "top-left" },
+      ink: { left: 12, top: 8 },
+      specimenScales: [0.8, 1, 1.16],
+      emptyTitle: "No heading",
+      emptyHeight: 64,
+      rowExtras: { "Long text": 54, "Number text": 66 },
+    },
+  ],
   ["list-item", { ...captionSizes, ink: { left: 12 }, emptyTitle: "No text", emptyHeight: 64 }],
   ["logo", { emptyTitle: "No artwork", specimenScales: [0.8, 0.95, 1.25] }],
   [
