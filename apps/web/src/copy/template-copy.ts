@@ -101,7 +101,6 @@ export const templateCopy = {
   exportAllSlides: (count: number) => (count > 0 ? `All (${String(count)})` : "All"),
   exportCurrentSlide: "Current",
   exportRangeSlides: "Range",
-  formatComingSoon: (format: string) => `${format} export is coming soon.`,
   accessDescriptions: {
     restricted: "Only you and people you invite can view and use this template.",
     everyone: "Anyone with the link can view and use this template. Not listed in Community.",

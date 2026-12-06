@@ -46,7 +46,12 @@ function useFlowState(target: ExportTarget, start: ExportStart | undefined) {
   function print(next: ExportChoice) {
     const chosen = chosenSlides(next, target.slides.length, target.current)
     if (chosen === null) return
-    const pages = pagesToPrint(target.slides, chosen, target.skipped, next.slides === "current")
+    const pages = pagesToPrint(
+      target.slides,
+      chosen,
+      target.skipped,
+      next.slides === "current" || next.format === "pptx",
+    )
     if (pages === null) return
     runs.current += 1
     setFailed(false)
@@ -107,11 +112,12 @@ function useFlowState(target: ExportTarget, start: ExportStart | undefined) {
     setChoice,
     print,
     dismissExported: () => setExported(false),
-    openDialog: (nextTab: "share" | "export" = "share") => {
+    openDialog: (nextTab: "share" | "export" = "share", format?: ExportFormat) => {
       setTab(nextTab)
+      if (format !== undefined) setChoice((was) => ({ ...was, format }))
       if (open) return
       setFailed(false)
-      setChoice(firstChoice(target.slides.length, choice.format))
+      setChoice(firstChoice(target.slides.length, format ?? choice.format))
       setOpen(true)
     },
     close: () => {

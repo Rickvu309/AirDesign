@@ -15,7 +15,7 @@ const refusal = (value: unknown): value is string => typeof value === "string" &
 const allowed = {
   signed_up: {},
   deck_created: { source: (value: unknown) => value === "web" || value === "mcp" || value === "aira" },
-  deck_exported: { slides: number },
+  deck_exported: { slides: number, format: (value: unknown) => value === "pdf" || value === "pptx" },
   aira_turn_completed: { outcome: text, cost_cents: number, latency_ms: number, model: text },
   aira_limit_reached: {},
   credits_waitlist_joined: {},

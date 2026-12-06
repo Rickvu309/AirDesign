@@ -141,7 +141,7 @@ function events(
   )
 }
 
-it("reports only the slide count for a signed-in PDF print session", async () => {
+it("reports only the slide count and format for a signed-in export", async () => {
   const email = "exporter@example.com"
   const cookie = await sign(email)
 
@@ -150,10 +150,15 @@ it("reports only the slide count for a signed-in PDF print session", async () =>
     expect((await post(deckExportRoute, cookie, body)).status).toBe(400)
   }
   expect((await post(deckExportRoute, cookie, { slides: 3, title: "Private" })).status).toBe(400)
+  expect((await post(deckExportRoute, cookie, { slides: 3, format: "key" })).status).toBe(400)
   events("deck_exported", email, [])
 
   expect((await post(deckExportRoute, cookie, { slides: 3 })).status).toBe(200)
-  events("deck_exported", email, [{ slides: 3 }])
+  expect((await post(deckExportRoute, cookie, { slides: 2, format: "pptx" })).status).toBe(200)
+  events("deck_exported", email, [
+    { slides: 3, format: "pdf" },
+    { slides: 2, format: "pptx" },
+  ])
 })
 
 it("counts the first verified code as a signup, once across sign-ins", async () => {

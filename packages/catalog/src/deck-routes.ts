@@ -176,7 +176,10 @@ export const deckRoutes = {
 export const deckExportRoute = {
   path: "/decks/export",
   method: "POST",
-  read: readInput(z.strictObject({ slides: z.number().int().min(1).max(limits.slides) }), () => fieldRefusal),
+  read: readInput(
+    z.strictObject({ slides: z.number().int().min(1).max(limits.slides), format: z.enum(["pdf", "pptx"]).optional() }),
+    () => fieldRefusal,
+  ),
 } as const
 
 export const airaRoutes = {

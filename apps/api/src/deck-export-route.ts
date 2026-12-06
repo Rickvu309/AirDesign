@@ -18,7 +18,10 @@ export function exportRoute({ signedJson, sendJson }: JsonHttp<Visit>): Route {
         sendJson(visit.res, 400, parsed)
         return
       }
-      visit.options.track(signed.email, { event: "deck_exported", properties: { slides: parsed.slides } })
+      visit.options.track(signed.email, {
+        event: "deck_exported",
+        properties: { slides: parsed.slides, format: parsed.format ?? "pdf" },
+      })
       sendJson(visit.res, 200, { ok: true })
     },
   }

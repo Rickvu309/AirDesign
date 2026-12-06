@@ -99,7 +99,7 @@ export type CanvasProps = {
   readonly notice: ThinNotice | null
   readonly onTryAgain: (notice: ThinNotice) => void
   readonly onTyping?: (writes: readonly doom.Write[], slide: doom.NodeId | undefined) => void
-  readonly onExport: () => void
+  readonly onExport: (format: "pdf" | "pptx") => void
   readonly onWords?: (words: CaretWords | null) => void
   readonly cropping: doom.NodeId | null
   readonly onCropping: (id: doom.NodeId | null) => void
@@ -327,7 +327,7 @@ export function DoomCanvas(props: CanvasProps) {
       picture: (file: File, name?: string) => latestInserts.current.picture(file, name),
       stored: () => latestInserts.current.stored(),
       reuse: (asset: string, name: string) => latestInserts.current.reuse(asset, name),
-      exportPdf: () => latestExport.current(),
+      exportAs: (format: "pdf" | "pptx") => latestExport.current(format),
     }),
     [],
   )

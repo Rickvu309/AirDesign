@@ -3,7 +3,7 @@ import { slideIndexOf } from "@/lib/slide-numbering"
 
 export type SlideChoice = "all" | "current" | "range"
 
-export type ExportFormat = "pdf" | "png"
+export type ExportFormat = "pdf" | "png" | "pptx"
 
 export type ExportChoice = {
   readonly format: ExportFormat
@@ -38,6 +38,7 @@ export function problemOn(choice: ExportChoice, count: number, skipped: readonly
 export function choiceProblem(choice: ExportChoice, count: number, skipped: readonly boolean[]): string | null {
   const chosen = chosenSlides(choice, count, 0)
   if (chosen === null) return exportCopy.rangeOf(count)
-  if (choice.slides === "current" || !chosen.every((at) => skipped[at] === true)) return null
+  if (choice.format === "pptx" || choice.slides === "current" || !chosen.every((at) => skipped[at] === true))
+    return null
   return choice.slides === "all" ? exportCopy.allSkipped : exportCopy.rangeSkipped
 }

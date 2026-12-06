@@ -126,7 +126,7 @@ test("counts each PDF export whose print dialog closes, including Cancel, and ke
 
   const pages = pdfPages(await page.pdf({ preferCSSPageSize: true }))
   expect(pages).toHaveLength(2)
-  await expect.poll(() => reports).toEqual([{ slides: 2 }])
+  await expect.poll(() => reports).toEqual([{ slides: 2, format: "pdf" }])
   await expect(printPages(page)).toHaveCount(0)
   await page.evaluate(() => window.dispatchEvent(new Event("afterprint")))
 
@@ -135,10 +135,15 @@ test("counts each PDF export whose print dialog closes, including Cancel, and ke
   await choose(page, templateCopy.exportCurrentSlide)
   await dialog(page).getByRole("button", { name: exportCopy.action }).click()
   await expect.poll(() => printTitles(page)).toHaveLength(2)
-  expect(reports).toEqual([{ slides: 2 }])
+  expect(reports).toEqual([{ slides: 2, format: "pdf" }])
 
   await page.evaluate(() => window.dispatchEvent(new Event("afterprint")))
-  await expect.poll(() => reports).toEqual([{ slides: 2 }, { slides: 1 }])
+  await expect
+    .poll(() => reports)
+    .toEqual([
+      { slides: 2, format: "pdf" },
+      { slides: 1, format: "pdf" },
+    ])
   await expect(printPages(page)).toHaveCount(0)
   await expect(page.getByRole("alert")).toHaveCount(0)
   expect(errors).toEqual([])

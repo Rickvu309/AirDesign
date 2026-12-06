@@ -22,7 +22,7 @@ it("hands other packs only the Doom names they import", () => {
     Draw Edit Effect End Expectation Face FaceNeeds FadeLevel FadeStep FontFace FontWidths Geometry Grown Hex ImageCrop ImagePaint
     Intent IntentEdit IntentRefusal IntentSession IntentWrites LandBy Landed Landing LayerPositions Layout
     LayoutProblem Matrix Measure MeasureLayout MeasureProbe MediaType Misbinding MissingGlyphs Natural Node NodeId
-    NodeKind NodeType OrderKey Outline Paint Para Paragraphs PictureProblem PixelSize PlacedBox PlaceholderVocabulary
+    NodeKind NodeType OrderKey Outline Paint Para Paragraphs PathSegment PictureProblem PixelSize PlacedBox PlaceholderVocabulary
     Placeholders PlacementRules Point Pressed ProblemRules PropName Props RedactName RedactText Redactable Refusal
     Replaced Resolved ResolvedEffect ResolvedFace ResolvedLine ResolvedPaint ResolvedRun Rev RevisionKey RunEdit Secrets Sides
     Site SlideContent SlideStart Span StaleBinding StartRules StrokeStyle Text TextPatch TextStyleName Theme
@@ -37,7 +37,7 @@ it("hands other packs only the Doom names they import", () => {
     lookFieldsOf lookNames lookWrite lostBy mayLeaveDeck measureWith measureWithLayout mediaAlpha mediaSize
     mediaTypeOf mediaTypes misbinding missingGlyphsIn moveToSlide namedColor noPlaceholders nodeId nodeKinds
     numberVariable oldVariableNames onDeck onTop orderKeyBetween outlineOf paintedFace
-    paletteColorVars paraWrite paragraphAligns parentOf parseTheme pasteWrites pathFadeSteps pictureFit pictureProblems
+    paletteColorVars paraWrite paragraphAligns parentOf parseTheme pasteWrites pathFadeSteps pathSegments pictureFit pictureProblems
     placeArrowheads placeBox presetHolds presetOutline propOf props readColor readEdit readFold
     readIntent readLanded readLinkAddress readNodeId readRunEdit readRuns readStoredNode readableAccent redactDeck redactable
     refitBox refusalKinds reorderWrites replacedBy resolveColor resolveRoleTarget resolveSlide resolveVariables returningRoots

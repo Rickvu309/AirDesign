@@ -59,7 +59,7 @@ const buttonVariants = cva(
         "notice-dismiss":
           "rounded-full border-0 bg-white/90 text-muted-foreground shadow-[var(--shadow-notice-chip)] backdrop-blur-xs hover:bg-white hover:text-foreground active:translate-y-0 active:scale-[0.94] motion-reduce:transition-none",
         choice:
-          "rounded-[var(--shape-control)] bg-clip-border font-normal tabular-nums text-quiet transition-[background-color,color,box-shadow,opacity] duration-150 ease-out hover:text-foreground active:not-aria-[haspopup]:translate-y-0 aria-checked:bg-white aria-checked:font-medium aria-checked:text-foreground aria-checked:shadow-[var(--shadow-choice)] data-coming-soon:cursor-pointer data-coming-soon:text-faint data-coming-soon:opacity-65 data-coming-soon:hover:text-faint data-coming-soon:hover:opacity-85",
+          "rounded-[var(--shape-control)] bg-clip-border font-normal tabular-nums text-quiet transition-[background-color,color,box-shadow,opacity] duration-150 ease-out hover:text-foreground active:not-aria-[haspopup]:translate-y-0 aria-checked:bg-white aria-checked:font-medium aria-checked:text-foreground aria-checked:shadow-[var(--shadow-choice)]",
         tab: "relative rounded-none border-0 font-normal text-muted-foreground transition-colors duration-150 ease-out hover:text-foreground active:not-aria-[haspopup]:translate-y-0 aria-selected:font-medium aria-selected:text-foreground",
         quiet: "border-0 text-quiet hover:bg-canvas hover:text-foreground",
         muted: "border-0 text-muted-foreground hover:bg-canvas hover:text-foreground",
