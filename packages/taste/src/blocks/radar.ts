@@ -14,7 +14,7 @@ import {
   counts,
 } from "../block-props.js"
 import { drawBlock, type LayoutFrame, columnFrame, noPadding, originBox } from "../block-tree.js"
-import type { LegendAnchor, LegendGroups } from "../parts/legend.js"
+import type { LegendAnchor } from "../parts/legend.js"
 import { styles } from "../styles.js"
 import { chartFrame, subtitleMeaning, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
@@ -317,7 +317,7 @@ export const radar = defineBlock({
         h: roomHeight,
       }
     }
-    const groups = (): LegendGroups => {
+    const groups = (): readonly (readonly ProfileAnchor[])[] => {
       const [first, second] = edges
       if (first === undefined) return []
       if (second === undefined) {
@@ -372,7 +372,42 @@ export const radar = defineBlock({
           }),
         )
     }
-    const { key, labels } = kit.legendNames(entries, form === "legend" ? [] : groups(), "diagram")
+    const named = form === "legend" ? [] : groups()
+    const { key, labels, group } = kit.legendNames(entries, named, "diagram")
+    const taken = [...spokes.map(({ box }) => box), ...(group === undefined ? [] : named[group]!.map(({ box }) => box))]
+    const step = (2 * Math.PI) / criteria.length
+    const ringValues = rings.map((_, at) => String(Number(((scaleMax * (at + 1)) / rules.rings).toFixed(1))))
+    const ringLabelsAt = (angle: number, turn: number) =>
+      ringValues.map((text, at) => {
+        const reach = (((at + 1) / rules.rings) * Math.cos(step / 2)) / Math.cos(step * (turn - middle))
+        const [x, y] = spot(angle + step * turn, reach)
+        const { w, h } = labelSize(text)
+        const box = { x: x * dialWidth - w / 2, y: y * dialHeight - h / 2, w, h }
+        const clear =
+          profilePoints.every((points) => points.every((point) => distanceToBox(box, point) >= pointRadius)) &&
+          edges.every((line) => line.every((edge) => edge === undefined || lineClearance(edge, box) >= strokeRadius)) &&
+          taken.every((other) => distanceBetween(box, other) >= labelGap) &&
+          spokes.every(({ x, y }) => lineClearance([pixels([middle, middle]), pixels([x, y])], box) >= spokeGap)
+        return { text, x, y, box, clear }
+      })
+    const turns = Array.from({ length: segmentDivisions * 2 - 1 }, (_, at) => (at + 1) / (segmentDivisions * 2))
+    const spots = angles
+      .flatMap((angle) =>
+        turns.map((turn) => ({ placed: ringLabelsAt(angle, turn), angle: angle + step * turn, turn })),
+      )
+      .toSorted(
+        (a, b) => Math.sin(a.angle) - Math.sin(b.angle) || Math.abs(a.turn - middle) - Math.abs(b.turn - middle),
+      )
+    const apart = (placed: readonly { readonly box: LabelBox }[]) =>
+      placed.every(({ box }, at) => placed.slice(at + 1).every((other) => distanceBetween(box, other.box) > 0))
+    const ringLabels =
+      [() => true, (at: number) => (at + 1) % 2 === 0]
+        .map((shown) =>
+          spots
+            .map(({ placed }) => placed.filter((_, at) => shown(at)))
+            .find((placed) => placed.every(({ clear }) => clear) && apart(placed)),
+        )
+        .find((placed) => placed !== undefined) ?? []
     const plot = { mode: "plot", x: unit, y: unit, padding: noPadding } as const
     const marks: LayoutFrame = {
       type: "frame",
@@ -417,7 +452,25 @@ export const radar = defineBlock({
         sizing: { w: "fixed", h: "fixed" },
         layout: plot,
       },
-      children: [marks, ...labels],
+      children: [
+        marks,
+        ...ringLabels.map(({ text, x, y }) =>
+          kit.part(
+            "label",
+            {
+              name: `Scale: ${text}`,
+              text,
+              size: "caption",
+              emphasis: "muted",
+              side: "inside",
+              fit: "hug",
+              backdrop: "page",
+            },
+            { plot: { x, y: 1 - y } },
+          ),
+        ),
+        ...labels,
+      ],
     }
     return chartFrame(
       "Radar",

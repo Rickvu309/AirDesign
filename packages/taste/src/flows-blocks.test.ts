@@ -154,6 +154,17 @@ describe("radar", () => {
     }
   })
 
+  it("numbers its rings on the score scale where the profiles leave them clear", () => {
+    const chart = drawn("radar", {})
+    expect(chart.text("Scale: 50").chars).toBe("50")
+    expect(chart.text("Scale: 100").chars).toBe("100")
+    expect(chart.problems()).toEqual([])
+    const crowded = drawn("radar", { criteria: ["A", "B", "C"], profiles: [["N", [3, 3, 3]]], scaleMax: 10 })
+    expect(crowded.text("Scale: 5").chars).toBe("5")
+    expect(crowded.text("Scale: 10").chars).toBe("10")
+    expect(crowded.has("Scale: 2.5")).toBe(false)
+  })
+
   it("keeps a direct name near its outermost point when the spoke labels are clear", () => {
     const chart = drawn("radar", { profiles: [["N", [10, 0, 0, 0, 0, 0]]] })
     expect(chart.has("Key")).toBe(false)
