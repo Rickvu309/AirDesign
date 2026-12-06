@@ -1,4 +1,4 @@
-const widths = [352, 416, 480]
+const widths = [416, 448, 480]
 
 const cases = [
   { low: "Low", high: "High" },

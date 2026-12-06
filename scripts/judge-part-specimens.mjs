@@ -107,87 +107,6 @@ export function titledBoxSpecimens(kit) {
   )
 }
 
-export function branchSpecimens(kit) {
-  const axis = { kind: "linear", min: 0, max: 1 }
-  const cases = [
-    ...["default", "emphasised", "muted"].map((emphasis) => ({ emphasis, label: "Approved" })),
-    { hard: "Long text", label: "Await address\napproval by QA" },
-    { hard: "Empty text", label: "", route: "elbow" },
-    {
-      hard: "Number text",
-      label: "1,248.75",
-      weight: "cardinality",
-      dash: "dash",
-      fromCardinality: "exactly-one",
-      toCardinality: "zero-or-many",
-    },
-  ]
-  return cases.map(({ hard, route = "straight", ...sample }) => {
-    const cardinality = sample.weight === "cardinality"
-    const props = { from: cardinality ? "Cart" : "Plan", to: cardinality ? "Item" : "Ship", route, ...sample }
-    const elbow = route === "elbow"
-    const endpoint = (name, x, y) =>
-      kit.part("node", { name, text: name, size: "detail", inset: "compact", align: "center" }, { plot: { x, y } })
-    return {
-      hard,
-      props,
-      empty: sample.label === "",
-      node: {
-        type: "frame",
-        name: "Branch and endpoints",
-        props: {
-          box: { x: 0, y: 0, w: 0, h: 112, rotation: 0, flipH: false, flipV: false },
-          sizing: { w: "fill", h: "fixed" },
-          layout: { mode: "plot", x: axis, y: axis, padding: { t: 0, r: 0, b: 0, l: 0 } },
-        },
-        children: [
-          endpoint(props.from, [0, 0.2], elbow ? 0.31 : 0.5),
-          endpoint(props.to, [0.8, 1], elbow ? 0.69 : 0.5),
-          kit.part("branch", props),
-        ],
-      },
-    }
-  })
-}
-
-export function avatarSpecimens(kit, { person, picture }) {
-  const cases = [
-    ...["default", "emphasised", "muted"].map((emphasis) => ({ emphasis, person })),
-    { hard: "Long text", person: "Alexandria Morgan Montgomery" },
-    { hard: "Empty text", person, appearance: "person" },
-    { hard: "Number text", person: "1,248.75" },
-  ]
-  return cases.flatMap(({ hard, emphasis = "default", person, appearance = "initials" }) =>
-    ["small", "medium", "large"].map((size) => {
-      const props = { emphasis, person, size }
-      const avatar = kit.part("avatar", { ...props, appearance, name: "Fallback" })
-      if (hard === "Empty text") return { hard, props, node: avatar, empty: true }
-      const example =
-        hard === undefined
-          ? kit.part("avatar", { ...props, picture, name: "Photo" })
-          : kit.part("caption", { name: "Input", text: person, size: "compact" }, { sizing: { w: "hug", h: "hug" } })
-      return {
-        hard,
-        props,
-        node: {
-          type: "frame",
-          name: "Avatar comparison",
-          props: {
-            sizing: { w: "hug", h: "hug" },
-            layout: {
-              mode: "row",
-              gap: 24,
-              padding: { t: 0, r: 0, b: 0, l: 0 },
-              align: "center-center",
-            },
-          },
-          children: hard === undefined ? [example, avatar] : [avatar, example],
-        },
-      }
-    }),
-  )
-}
-
 export function statusMarkSpecimens(kit) {
   const signals = [
     ["positive", "On track"],
@@ -272,18 +191,4 @@ export function statusMarkSpecimens(kit) {
       }
     }),
   )
-}
-
-export function flowArrowSpecimens(kit) {
-  const cases = [
-    ...["default", "emphasised", "muted"].map((emphasis) => ({ emphasis, label: "Hands off to" })),
-    { hard: "Long text", label: "Route after the review closes" },
-    { hard: "Empty text", label: "" },
-    { hard: "Number text", label: "1,248.75" },
-  ]
-  return cases.map(({ hard, label, emphasis = "default" }) => {
-    const route = label === "" ? "elbow" : "straight"
-    const props = { from: "Source", to: "Target", route, label, emphasis }
-    return { hard, props, node: kit.part("flow-arrow", props), empty: label === "" }
-  })
 }

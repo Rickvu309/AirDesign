@@ -1,9 +1,9 @@
+import { avatarSpecimens } from "./judge-avatar-specimens.mjs"
+import { branchSpecimens } from "./judge-branch-specimens.mjs"
+import { flowArrowSpecimens } from "./judge-flow-arrow-specimens.mjs"
 import {
-  avatarSpecimens,
-  branchSpecimens,
   leaderLineSpecimens,
   bigNumberSpecimens,
-  flowArrowSpecimens,
   lineSpecimens,
   statusMarkSpecimens,
   titledBoxSpecimens,

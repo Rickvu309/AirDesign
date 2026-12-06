@@ -3,7 +3,7 @@ export function calloutSpecimens(kit) {
   const padding = { t: 0, r: 0, b: 0, l: 0 }
   const anchor = 0.31
   const charts = [352, 448, 608]
-  const longCharts = [576, 576, 608]
+  const longCharts = [512, 512, 512]
   const cases = [
     ...["default", "emphasised", "muted"].map((emphasis) => ({ emphasis, text: "Awaiting pickup" })),
     { hard: "Long text", text: "Still waiting for inspection" },
@@ -22,7 +22,7 @@ export function calloutSpecimens(kit) {
           { sizing: { w: "fill", h: "fill" }, plot: { x: [0, end], y: [y - 0.06, y + 0.06] } },
         )
       const props = empty
-        ? { emphasis, treatment: "anchored", from: "Arrow tail", to: feature, toSite: "r", end: "arrow" }
+        ? { emphasis, treatment: "anchored", from: feature, fromSite: "r", to: "Leader end", start: "dot" }
         : { emphasis, text, x, y: 0.5 }
       return {
         hard,
@@ -45,11 +45,11 @@ export function calloutSpecimens(kit) {
               ? [
                   {
                     type: "frame",
-                    name: props.from,
+                    name: props.to,
                     props: {
                       box: { x: 0, y: 0, w: 0, h: 0, rotation: 0, flipH: false, flipV: false },
                       sizing: { w: "fixed", h: "fixed" },
-                      plot: { x: x + 0.19, y: 0.5 },
+                      plot: { x: x + 48 / w, y: 0.5 },
                     },
                     children: [],
                   },

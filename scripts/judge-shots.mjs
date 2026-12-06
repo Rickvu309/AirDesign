@@ -41,7 +41,7 @@ const fitSpecimens = (slide, { specimens, part, specimenScales, ink: place }) =>
     let y = (place?.top ?? (viewport.height - height * scale) / 2) - (top - origin.top) * scale
     if (part === "header-row" || part === "cell") {
       const middle = viewport.height / 2
-      const baseline = part === "header-row" ? middle + 24 : middle + (height * scale) / 2
+      const baseline = part === "header-row" ? viewport.height - 16 : middle + (height * scale) / 2
       y = baseline - (top + height - origin.top) * scale
     }
     art.style.transformOrigin = "0 0"
