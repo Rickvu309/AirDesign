@@ -11,18 +11,27 @@ const cases = [
 
 const box = (x, y, w, h) => ({ x, y, w, h, rotation: 0, flipH: false, flipV: false })
 const fixed = { w: "fixed", h: "fixed" }
+const ringAt = (inset, diameter) => ({ absolute: true, box: box(inset, inset, diameter, diameter), sizing: fixed })
 
 export function sliceSpecimens(kit) {
-  return cases.flatMap(({ hard, label, to, turn = "full", emphasis = "default" }) =>
+  return cases.flatMap(({ hard, label, to, emphasis = "default" }) =>
     diameters.map((diameter, column) => {
-      const props = { to, turn, hole, emphasis }
-      const height = turn === "half" ? diameter / 2 : diameter
-      const position = { absolute: true, box: box(0, 0, diameter, height), sizing: fixed }
+      const props = { to, hole, emphasis }
+      const ringWidth = (diameter * (1 - hole)) / 2
+      const trackInset = ringWidth / 4
+      const trackDiameter = diameter - 2 * trackInset
+      const trackHole = (diameter * hole + 2 * trackInset) / trackDiameter
       const chart = [
         ...(to < 1
-          ? [kit.part("slice", { name: "Remainder", from: to, to: 1, hole, turn, shade: "lightest" }, position)]
+          ? [
+              kit.part(
+                "slice",
+                { name: "Remainder", from: to, to: 1, hole: trackHole, shade: "lightest" },
+                ringAt(trackInset, trackDiameter),
+              ),
+            ]
           : []),
-        kit.part("slice", { name: "Share", ...props }, position),
+        kit.part("slice", { name: "Share", ...props }, ringAt(0, diameter)),
       ]
       return {
         hard,
@@ -41,7 +50,7 @@ export function sliceSpecimens(kit) {
             {
               type: "frame",
               name: "Chart",
-              props: { box: box(0, 0, diameter, height), sizing: fixed },
+              props: { box: box(0, 0, diameter, diameter), sizing: fixed },
               children: chart,
             },
             ...(label === ""
