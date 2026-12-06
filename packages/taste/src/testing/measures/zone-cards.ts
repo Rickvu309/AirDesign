@@ -47,3 +47,19 @@ export function zonePadding(layers: readonly Layer[]): readonly number[] {
     return holder === undefined ? [] : [Math.min(box.x - holder.x, holder.x + holder.w - box.x - box.w)]
   })
 }
+
+export function zoneInsets(layers: readonly Layer[]): readonly number[] {
+  const zones = zoneBoxes(layers)
+  const cards = new Set(linkedCards(layers).flat())
+  const nearest = new Map<Box, number>()
+  for (const { box } of cards) {
+    const holder = zones.filter((zone) => holds(zone, box)).toSorted((one, two) => one.w * one.h - two.w * two.h)[0]
+    if (holder === undefined) continue
+    const inset = Math.min(box.x - holder.x, holder.x + holder.w - box.x - box.w)
+    nearest.set(holder, Math.min(nearest.get(holder) ?? Infinity, inset))
+  }
+  return [...nearest.values()]
+}
+
+export const posterInsets = (layers: readonly Layer[]) =>
+  layers.some(({ name }) => name.endsWith(" poster")) ? zoneInsets(layers) : zonePadding(layers)

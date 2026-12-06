@@ -1,14 +1,17 @@
-import { BlockPropertyError, counts, items, names, text } from "../block-props.js"
+import { BlockPropertyError, choice, counts, items, names, text } from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import type { LegendEntry } from "../parts/legend.js"
 import { linkKey, type CardText } from "./card-labels.js"
 import { titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
+import { failoverPoster } from "./failover-poster.js"
 import { zoneLayout, type ZonePart } from "./zone-layout.js"
 import type { ZoneLink } from "./zone-links.js"
 
 const limits = counts({ layers: 3, parts: 6, links: 8, path: 3 })
+const poster = counts({ layers: 4, across: 4, parts: 10, links: 14, path: 4 })
+const sizes = ["auto", "slide", "poster"] as const
 const flat = { t: 0, r: 0, b: 0, l: 0 }
 const duration = /^\s*(?:<\s*)?\d+(?:\.\d+)?\s*(?:ms|s|sec|seconds?|min|minutes?|h|hours?)\s*$/i
 const cards: CardText = "labelled"
@@ -87,6 +90,24 @@ function failover(
   if (!duration.test(rpo)) refuse("rpo", "give the recovery point objective as a duration with units, such as 5 s")
 }
 
+type Counts = {
+  readonly size: (typeof sizes)[number]
+  readonly elements: readonly Part[]
+  readonly links: readonly unknown[]
+  readonly path: readonly string[]
+}
+
+const fitsSlide = ({ elements, links, path }: Counts) =>
+  elements.length <= limits.parts &&
+  new Set(elements.map(({ layer }) => layer.trim())).size <= limits.layers &&
+  links.length <= limits.links &&
+  path.length <= limits.path
+
+function formOf(input: Counts) {
+  if (input.size === "poster") return "poster"
+  return input.size === "auto" && !fitsSlide(input) ? "poster" : undefined
+}
+
 function keyOf(kit: Kit): Child {
   const entries: LegendEntry[] = [
     { part: "arrow", words: linkKey("Link: when", "protocol or delay", cards) },
@@ -106,33 +127,70 @@ export const multiRegionFailover = defineBlock({
   purpose: "Show how traffic fails over from a primary region to a standby region.",
   guidance: [
     "Use `high-availability` for zones in one region and `architecture` for regions with no failover case.",
-    `Name the active region in \`primary\` and the passive one in \`standby\`. Give each tier a layer, with one part per region and that region in \`zone\`. Put the global traffic switch, such as Front Door, Route 53 or Cloud DNS, in the first layer with no zone, linked to both regions. Link the primary store to the standby store to show replication. Give the failover route in \`path\`, the \`trigger\` that starts it as a short noun phrase, and \`rto\` and \`rpo\` as durations with units. Up to ${String(limits.layers)} layers and ${String(limits.parts)} parts; split it beyond that.`,
+    `Name the active region in \`primary\` and the passive one in \`standby\`. Give each tier a layer, with one part per region and that region in \`zone\`. Put the global traffic switch, such as Front Door, Route 53 or Cloud DNS, in the first layer with no zone, linked to both regions. Link the primary store to the standby store to show replication. Give the failover route in \`path\`, the \`trigger\` that starts it as a short noun phrase, and \`rto\` and \`rpo\` as durations with units. Up to ${String(limits.layers)} layers and ${String(limits.parts)} parts on a slide. Size auto moves a larger system to a wide-slide poster of up to ${String(poster.layers)} layers and ${String(poster.parts)} parts; give each part a does line and write the says of the failover-route links as verb phrases.`,
   ].join("\n\n"),
   layout: "graph",
-  minimum: { w: "{sizing.multiRegionFailover.minimum.w}", h: "{sizing.multiRegionFailover.minimum.h}" },
+  formOf,
+  minimum: (props) =>
+    formOf(props) === "poster"
+      ? { w: "{sizing.zonePoster.w}", h: "{sizing.zonePoster.h}" }
+      : { w: "{sizing.multiRegionFailover.minimum.w}", h: "{sizing.multiRegionFailover.minimum.h}" },
   props: {
+    size: choice(sizes, "auto"),
     title: text("Shop traffic moves to West US 2 when East US 2 fails", titleMeaning),
     primary: text("East US 2"),
     standby: text("West US 2"),
     elements: items(
       ["name", "layer", "type", "technology", "does"],
       elements,
-      { min: 3, max: limits.parts },
+      { min: 3, max: poster.parts, deferMax: true },
       ["zone", "icon"],
       "Split it across slides if there are more parts.",
     ),
-    links: items(["from", "to", "over"], links, { min: 3, max: limits.links }, ["says"]),
-    path: names(["Front Door", "Shop West", "Azure SQL West"], { min: 2, max: limits.path }),
+    links: items(["from", "to", "over"], links, { min: 3, max: poster.links, deferMax: true }, ["says"]),
+    path: names(["Front Door", "Shop West", "Azure SQL West"], { min: 2, max: poster.path, deferMax: true }),
     trigger: text("3 failed probes"),
     rto: text("5 min"),
     rpo: text("5 s"),
   },
   variants: [],
   advice: "Use shorter link labels, fewer parts, or split it across slides.",
-  build: ({ title, primary, standby, elements, links, path, trigger, rto, rpo }, kit) => {
+  build: (input, kit) => {
+    const { title, primary, standby, elements, links, path, trigger, rto, rpo } = input
     const regions = [primary.trim(), standby.trim()] as const
+    const onPoster = formOf(input) === "poster"
+    if (!onPoster && !fitsSlide(input)) refuse("size", "use auto or poster for a larger system")
     failover(elements, regions, links, path, { trigger, rto, rpo })
     const drawn = (zone: string) => regionName(zone, zone === regions[0] ? trigger.trim() : undefined)
+    if (onPoster) {
+      const layers = new Set(elements.map(({ layer }) => layer.trim())).size
+      const cut = (field: string, note: string) =>
+        refuse(
+          field,
+          `${note}. To fit it, split it into two diagrams, one per group of tiers, and repeat the traffic switch in both`,
+        )
+      if (layers > poster.layers) cut("elements", `the poster takes up to ${String(poster.layers)} layers`)
+      if (elements.length > poster.parts) cut("elements", `the poster takes up to ${String(poster.parts)} parts`)
+      if (links.length > poster.links) cut("links", `the poster takes up to ${String(poster.links)} links`)
+      return failoverPoster(
+        {
+          name: "Multi-region failover poster",
+          title,
+          note: `Recovery time objective (RTO) ${rto.trim()} · Recovery point objective (RPO) ${rpo.trim()}`,
+          parts: elements.map((part) => (zoneOf(part) === "" ? part : { ...part, zone: drawn(zoneOf(part)) })),
+          bands: regions.map(drawn),
+          links,
+          path,
+          limits: poster,
+          frame: "Dashed frame: region",
+          route: "Numbered step on the failover route, as in Steps",
+          job: "Serves shop traffic",
+          split: "split it into two diagrams, one per group of tiers, and repeat the traffic switch in both",
+        },
+        refuse,
+        kit,
+      )
+    }
     const { child } = zoneLayout(
       {
         parts: elements.map((part) => (zoneOf(part) === "" ? part : { ...part, zone: drawn(zoneOf(part)) })),

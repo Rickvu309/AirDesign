@@ -7,15 +7,19 @@ import { problemRules } from "./problem-rules.js"
 import { styles } from "./styles.js"
 import type { Sample } from "./testing/fixture-variants.js"
 import { hubAndSpokeNetworkPoster } from "./testing/hub-and-spoke-network-poster-sample.js"
+import { highAvailabilityPoster } from "./testing/high-availability-poster-sample.js"
 import { hybridConnectivityPoster } from "./testing/hybrid-connectivity-poster-sample.js"
+import { multiRegionFailoverPoster } from "./testing/multi-region-failover-poster-sample.js"
 import { formats, variablesOf } from "./variables.js"
 
 const [wide, standard] = formats
 const measure = doom.measureWith({})
-const names = ["hybrid-connectivity", "hub-and-spoke-network"] as const
+const names = ["hybrid-connectivity", "hub-and-spoke-network", "high-availability", "multi-region-failover"] as const
 const samples: Readonly<Record<(typeof names)[number], Sample>> = {
   "hybrid-connectivity": hybridConnectivityPoster,
   "hub-and-spoke-network": hubAndSpokeNetworkPoster,
+  "high-availability": highAvailabilityPoster,
+  "multi-region-failover": multiRegionFailoverPoster,
 }
 const sample = (name: (typeof names)[number]): Sample => samples[name]
 const auto = (name: (typeof names)[number]) => ({ ...sample(name), size: "auto" })
@@ -178,5 +182,79 @@ describe("hub-and-spoke-network poster limits", () => {
       link.from === "Web app" ? { ...link, says: "" } : link,
     )
     expect(() => laid("hub-and-spoke-network", { ...props, links })).toThrow(/use says to name what Web app/)
+  })
+})
+
+describe("high-availability poster limits", () => {
+  const props = sample("high-availability")
+  const elements = props.elements as readonly Record<string, string>[]
+
+  it("offers a cut past the poster's zones", () => {
+    const fourth = elements
+      .filter(({ zone }) => zone === "eu-west-1c")
+      .map((part) => ({
+        ...part,
+        name: part.name!.replace("1c", "1d"),
+        zone: "eu-west-1d",
+      }))
+    expect(() =>
+      laid("high-availability", {
+        ...props,
+        zones: [...(props.zones as readonly string[]), "eu-west-1d"],
+        elements: [...elements, ...fourth],
+        links: [
+          ...(props.links as readonly object[]),
+          { from: "Checkout balancer", to: "Web 1d", says: "If alive", over: "HTTP" },
+        ],
+      }),
+    ).toThrow(/up to 3 zones.*one per group of tiers, and repeat the load balancer in both/)
+  })
+
+  it("asks for a verb phrase on each hop of the surviving route", () => {
+    const links = (props.links as readonly Record<string, string>[]).map((link) =>
+      link.says === "Routes to the healthy zone" ? { ...link, says: "" } : link,
+    )
+    expect(() => laid("high-availability", { ...props, links })).toThrow(/use says to name what Checkout balancer/)
+  })
+
+  it("draws the health condition on a link off the route", () => {
+    const labels = textsNamed(laid("high-availability", props), /protocol$/).map((label) => label.replaceAll("\n", " "))
+    expect(labels).toContain("If alive HTTP")
+  })
+})
+
+describe("multi-region-failover poster limits", () => {
+  const props = sample("multi-region-failover")
+  const elements = props.elements as readonly Record<string, string>[]
+
+  it("offers a cut past the poster's layers", () => {
+    const extra = ["East US 2", "West US 2"].map((zone, at) => ({
+      ...elements[1]!,
+      name: `Extra ${String(at)}`,
+      layer: "Extra tier",
+      zone,
+    }))
+    expect(() => laid("multi-region-failover", { ...props, elements: [...elements, ...extra] })).toThrow(
+      /up to 4 layers.*one per group of tiers, and repeat the traffic switch in both/,
+    )
+  })
+
+  it("asks for a verb phrase on each hop of the failover route", () => {
+    const links = (props.links as readonly Record<string, string>[]).map((link) =>
+      link.says === "Sends shop traffic west" ? { ...link, says: "" } : link,
+    )
+    expect(() => laid("multi-region-failover", { ...props, links })).toThrow(/use says to name what Front Door/)
+  })
+
+  it("draws the failover condition on a link off the route", () => {
+    const labels = textsNamed(laid("multi-region-failover", props), /protocol$/).map((label) =>
+      label.replaceAll("\n", " "),
+    )
+    expect(labels).toContain("Shop traffic HTTPS")
+  })
+
+  it("states the recovery objectives under the finding", () => {
+    const notes = textsNamed(laid("multi-region-failover", props), /^Route policy$/)
+    expect(notes).toEqual(["Recovery time objective (RTO) 5 min · Recovery point objective (RPO) 5 s"])
   })
 })
