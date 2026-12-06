@@ -26,7 +26,7 @@ export type ZonePart = Item<
   "name" | "layer" | "type" | "technology" | "does",
   "icon" | "number" | "zone" | "lane" | "text"
 >
-export type Zone = Item<"name" | "icon", "within" | "does">
+export type Zone = Item<"name" | "icon", "within" | "does" | "kind">
 
 export type Refuse = (field: string, note: string) => never
 export type LayerLimits = { readonly most: number; readonly across: number }

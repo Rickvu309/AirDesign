@@ -1,0 +1,536 @@
+{
+  "block": "component-view",
+  "definition": "sha256:3b2cb126f757e9cd775dbffaea82121da3953fc590d8e5a7303406114f1b4d7e",
+  "checklist": "sha256:40a3d87b18a03d2ff93808b98ad709b788356a05d741ddff027e8f5dd9f1c8f1",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-06",
+  "images": {
+    "clinical": "sha256:1bda6aee2311812a0fb9385c6399cbce35b1507309c39ae8f01b94281485cd80",
+    "consulting": "sha256:5a88bbf7563aba98fb61880b7c8db9b8507ce787a238736335d3359f7de4fe63",
+    "editorial": "sha256:7cd8dc2f90f9e36264ced326392b5e144445c85b25d0428e86e7f1f7b405cb96",
+    "midnight": "sha256:45edee4f6bde1092213f4d5b5de8018bb770bb0b0014c261bb40edea8f6a5002",
+    "neutral": "sha256:c4cb65a113f70977f80e5e037e20aa7ddfbaa37d3965bdb89aa5d17fea1de097",
+    "technical": "sha256:ad7885766a9796d03be8186be3bc845b71a49fd57c6aef001d5edf64e8257c68"
+  },
+  "answers": {
+    "clinical": {
+      "component-view-one-expanded-container": {
+        "answer": "yes",
+        "evidence": "One slate dashed frame headed by a Spring leaf and 'Order service' with 'CONTAINER · SPRING BOOT' opens into four pale blue component cards."
+      },
+      "component-view-component-level": {
+        "answer": "yes",
+        "evidence": "Inside cards are Stock check, Order intake, Price rules and Order store, each 'COMPONENT · JAVA' with a Java cup icon and a duty line."
+      },
+      "component-view-opaque-collaborators": {
+        "answer": "yes",
+        "evidence": "Web shop (CONTAINER · REACT) and Order database (CONTAINER · POSTGRES) sit right of the frame as single grey cards with no inner parts."
+      },
+      "component-view-interfaces": {
+        "answer": "yes",
+        "evidence": "At the boundary calls, Order intake shows 'Provides: Orders' where the HTTPS arrow from Web shop lands and Order store shows 'Requires: Storage' where the SQL arrow leaves."
+      },
+      "component-view-scope-title": {
+        "answer": "yes",
+        "evidence": "Bold title 'Order service component diagram · Every order is checked before it is saved' names the component level and the Order service container."
+      },
+      "component-view-type-and-role": {
+        "answer": "yes",
+        "evidence": "Each card opens with COMPONENT or CONTAINER plus technology and gives a role, e.g. Price rules 'Prices orders', Web shop 'Sells online'."
+      },
+      "component-view-key": {
+        "answer": "yes",
+        "evidence": "Two-line key covers dashed frame, tinted card, plain card, arrow and bold protocol words plus HTTPS and SQL; the Java, React and Postgres icons are already named by JAVA/REACT/POSTGRES on their cards and are not repeated."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Bold names on every node: Stock check, Order intake, Price rules, Order store, Web shop, Order database, and the frame's 'Order service'."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "Caps prefixes state type: four 'COMPONENT · JAVA', two outside 'CONTAINER', and 'CONTAINER · SPRING BOOT' under the frame name."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "Duty lines read 'Checks stock', 'Accepts orders', 'Saves orders', 'Holds orders', and the frame says 'Accepts, checks, prices and saves orders'."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "Every component names JAVA; outside containers name REACT and POSTGRES; the opened container names SPRING BOOT."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "The single coded border is the dashed container frame, decoded in the key as 'Dashed frame: container'; all cards share one rectangle shape."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "Pale blue fill appears on all four components only; light grey on the two outside containers only, matching 'Tinted card: component · Plain card: outside the container'."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black text on pale blue and pale grey cards is strong; the slate 'CONTAINER · SPRING BOOT' line on white is dark enough for AA."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "'Prices orders Method call' sits in the gap of the vertical arrow from Stock check down to Price rules."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Saves orders' on the arrows matches Order store's own duty 'Saves orders'; 'Checks stock' matches Stock check's duty."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the slide shows six cards inside and beside a dashed frame joined by captioned arrows."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only HTTPS and SQL are abbreviated and both are defined in the key ('HTTPS: secure web · SQL: database queries')."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Arrow captions like bold 'Method call' and 'Places orders' are near-black on white."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Title begins 'Order service component diagram', giving type and scope."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black title on the white page."
+      }
+    },
+    "consulting": {
+      "component-view-one-expanded-container": {
+        "answer": "yes",
+        "evidence": "A grey dashed box with the green Spring mark and grey 'Order service' title expands that single container into four lavender component cards."
+      },
+      "component-view-component-level": {
+        "answer": "yes",
+        "evidence": "Lavender cards are responsibilities (Stock check, Order intake, Price rules, Order store), each labelled 'COMPONENT · JAVA' beside a Java icon."
+      },
+      "component-view-opaque-collaborators": {
+        "answer": "yes",
+        "evidence": "The two grey cards right of the dashed box, Web shop and Order database, appear as whole containers with only type, name and duty."
+      },
+      "component-view-interfaces": {
+        "answer": "yes",
+        "evidence": "Order intake's last line 'Provides: Orders' meets the incoming HTTPS call, and Order store's 'Requires: Storage' meets the outgoing SQL call."
+      },
+      "component-view-scope-title": {
+        "answer": "yes",
+        "evidence": "The header 'Order service component diagram' states component level and the one container opened."
+      },
+      "component-view-type-and-role": {
+        "answer": "yes",
+        "evidence": "Order database is 'CONTAINER · POSTGRES' with role 'Holds orders'; Stock check is 'COMPONENT · JAVA' with 'Checks stock'."
+      },
+      "component-view-key": {
+        "answer": "yes",
+        "evidence": "Key explains the grey dashed frame, lavender tinted card, grey plain card, arrow and bold protocol, and glosses HTTPS and SQL; logos are named on their cards so are rightly absent."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "All six cards carry a bold name, e.g. 'Order intake' top middle and 'Order database' bottom right."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "Type is written in caps first on every card: COMPONENT · JAVA inside, CONTAINER · REACT and CONTAINER · POSTGRES outside."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "Each card's duty is short: 'Accepts orders', 'Prices orders', 'Sells online', 'Holds orders'."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "Technology follows each type: JAVA for all four components, REACT and POSTGRES for the neighbours, SPRING BOOT for the frame."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "Only the dashed outline varies border style and the key reads 'Dashed frame: container'."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "Lavender is reserved for the four components and flat grey for the two outside containers, used consistently."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Black text on lavender and grey cards is high contrast; grey 'Order service' and Spring Boot lines on white are mid-dark grey and legible."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "'Checks stock Method call' sits on the leftward arrow between Order intake and Stock check."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Arrow caption 'Prices orders' repeats Price rules' duty 'Prices orders' word for word."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bar chart: the exhibit is lavender and grey cards with grey arrows and captions."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "HTTPS and SQL are the only short forms, both expanded in the key's second line."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Black captions such as 'Saves orders SQL' sit on white page space."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "'Order service component diagram' names type and scope in the header."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Header is bold dark navy on white."
+      }
+    },
+    "editorial": {
+      "component-view-one-expanded-container": {
+        "answer": "yes",
+        "evidence": "One brown dashed frame on cream, titled 'Order service' with 'CONTAINER · SPRING BOOT', is the only container opened into rose component cards."
+      },
+      "component-view-component-level": {
+        "answer": "yes",
+        "evidence": "The four rose cards are named responsibilities, each 'COMPONENT · JAVA' with an orange Java cup."
+      },
+      "component-view-opaque-collaborators": {
+        "answer": "yes",
+        "evidence": "Beige Web shop and Order database cards outside the frame show no internals, only type, name and one duty line."
+      },
+      "component-view-interfaces": {
+        "answer": "yes",
+        "evidence": "'Provides: Orders' on Order intake faces the Web shop HTTPS arrow; 'Requires: Storage' on Order store faces the Order database SQL arrow."
+      },
+      "component-view-scope-title": {
+        "answer": "yes",
+        "evidence": "Dark title 'Order service component diagram · Every order is checked before it is saved' names the level and the container."
+      },
+      "component-view-type-and-role": {
+        "answer": "yes",
+        "evidence": "Web shop reads 'CONTAINER · REACT' and 'Sells online'; Order store reads 'COMPONENT · JAVA' and 'Saves orders'."
+      },
+      "component-view-key": {
+        "answer": "yes",
+        "evidence": "Key under the frame lists dashed frame, tinted card, plain card, arrow, bold word, HTTPS and SQL, covering every line and border on the cream slide."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Every rose and beige card shows a bold dark name such as 'Price rules' or 'Web shop'."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "Upper-case type words on each card: COMPONENT · JAVA four times, CONTAINER · REACT and CONTAINER · POSTGRES once each."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "Third lines give the job, e.g. 'Checks stock' on Stock check and 'Holds orders' on Order database."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "JAVA, REACT, POSTGRES and SPRING BOOT appear after each type word."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "The dashed brown border is the only coded border style and is defined in the key as the container."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "Rose fill marks all four components and beige marks both outside containers, consistently."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark brown-black text on rose and beige fills reads clearly; the warm grey Spring Boot subtitle on cream is still dark enough."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "'Places orders HTTPS' sits on the arrow from Web shop pointing into Order intake."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Checks stock' on the arrow repeats Stock check's duty line; 'Saves orders' repeats Order store's."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars; the cream slide shows component cards and arrows with relationship captions."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "HTTPS and SQL are defined in the key; card text uses full words like 'Order database'."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Edge captions such as 'Method call' are dark brown-black on cream."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Title names 'component diagram' and 'Order service'."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black title on cream background."
+      }
+    },
+    "midnight": {
+      "component-view-one-expanded-container": {
+        "answer": "yes",
+        "evidence": "On the navy page a single pale dashed frame titled 'Order service' with 'CONTAINER · SPRING BOOT' holds four blue component cards."
+      },
+      "component-view-component-level": {
+        "answer": "yes",
+        "evidence": "The four lighter blue cards are components, each headed 'COMPONENT · JAVA' in white with a Java cup at left."
+      },
+      "component-view-opaque-collaborators": {
+        "answer": "yes",
+        "evidence": "Darker slate cards Web shop and Order database sit right of the frame as closed boxes with type, name and duty only."
+      },
+      "component-view-interfaces": {
+        "answer": "yes",
+        "evidence": "White lines 'Provides: Orders' on Order intake and 'Requires: Storage' on Order store mark the interfaces at the HTTPS and SQL boundary calls."
+      },
+      "component-view-scope-title": {
+        "answer": "yes",
+        "evidence": "White bold title 'Order service component diagram' states the level and container."
+      },
+      "component-view-type-and-role": {
+        "answer": "yes",
+        "evidence": "Order intake shows 'COMPONENT · JAVA' then 'Accepts orders'; Order database shows 'CONTAINER · POSTGRES' then 'Holds orders'."
+      },
+      "component-view-key": {
+        "answer": "yes",
+        "evidence": "White key text names the pale dashed frame, tinted vs plain cards, arrows and bold protocol words, and expands HTTPS and SQL; nothing on the slide goes unexplained."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Bold white names on all cards, e.g. 'Stock check', 'Order store', 'Web shop'."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "Every card begins with a white caps type: COMPONENT · JAVA or CONTAINER · REACT / POSTGRES."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "White duty lines like 'Prices orders' on Price rules and 'Sells online' on Web shop."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "JAVA on all four components, REACT and POSTGRES outside, SPRING BOOT on the frame subtitle."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "The pale dashed frame is the only coded border and the key decodes it as 'Dashed frame: container'."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "The lighter steel-blue fill is on components only and the darker slate fill on outside containers only."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "White text on dark blue cards is very high contrast; the light grey frame subtitle on navy also reads well."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "'Saves orders SQL' sits on the pale arrow from Order store out to Order database."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Accepts orders' style wording carries through: the 'Saves orders' arrow matches Order store's duty 'Saves orders'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: this navy slide has six cards with pale arrows captioned like 'Places orders HTTPS'."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "HTTPS and SQL, the only abbreviations, are spelled out in the white key."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White captions such as 'Checks stock Method call' stand on the dark navy page."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "'Order service component diagram' gives both type and scope."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White bold header on near-black navy."
+      }
+    },
+    "neutral": {
+      "component-view-one-expanded-container": {
+        "answer": "yes",
+        "evidence": "One grey dashed frame with the Spring leaf and 'Order service' heading encloses four periwinkle component cards and no other container."
+      },
+      "component-view-component-level": {
+        "answer": "yes",
+        "evidence": "The periwinkle cards are components with JAVA technology, each describing one duty such as 'Checks stock' or 'Saves orders'."
+      },
+      "component-view-opaque-collaborators": {
+        "answer": "yes",
+        "evidence": "The light grey Web shop and Order database cards right of the frame are shown whole, without any inner components."
+      },
+      "component-view-interfaces": {
+        "answer": "yes",
+        "evidence": "Order intake's 'Provides: Orders' receives the HTTPS call from Web shop; Order store's 'Requires: Storage' sends the SQL call to Order database."
+      },
+      "component-view-scope-title": {
+        "answer": "yes",
+        "evidence": "Black bold header 'Order service component diagram' then 'Every order is checked before it is saved'."
+      },
+      "component-view-type-and-role": {
+        "answer": "yes",
+        "evidence": "Price rules reads 'COMPONENT · JAVA' with 'Prices orders'; Web shop reads 'CONTAINER · REACT' with 'Sells online'."
+      },
+      "component-view-key": {
+        "answer": "yes",
+        "evidence": "The key's two lines cover the dashed frame, periwinkle tinted cards, grey plain cards, arrows, bold protocol and the HTTPS/SQL meanings, with no repeat of in-card logos."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Bold black names on every card: Stock check, Order intake, Price rules, Order store, Web shop, Order database."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "First line on each card names the type, COMPONENT for inner cards and CONTAINER for outer ones."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "Duty lines appear under each name, e.g. 'Accepts orders' and 'Holds orders'."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "JAVA on components, REACT and POSTGRES on neighbour containers, and SPRING BOOT for the opened one."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "Only the dashed outline differs in border style and the key names it 'Dashed frame: container'."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "Periwinkle fill is used on the four components only and pale grey on the two outsiders only."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Black text on periwinkle and pale grey is strong; the grey 'Order service' heading on white is mid-dark and legible."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "'Saves orders Method call' sits in the gap of the arrow from Price rules right to Order store."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The 'Places orders' arrow and 'Accepts orders' duty both use 'orders', the title's term."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars on this slide; it shows a dashed container frame with four cards and two neighbour cards."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The key defines HTTPS and SQL; no other abbreviation appears on the cards."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Black arrow captions such as 'Checks stock' on white."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Header names 'component diagram' and 'Order service'."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Black bold title on white page."
+      }
+    },
+    "technical": {
+      "component-view-one-expanded-container": {
+        "answer": "yes",
+        "evidence": "A slate dashed frame with a bold slate 'Order service' tag and 'CONTAINER · SPRING BOOT' line is the one container expanded into steel-blue component cards."
+      },
+      "component-view-component-level": {
+        "answer": "yes",
+        "evidence": "Steel-blue cards show components Stock check, Order intake, Price rules and Order store, each 'COMPONENT · JAVA' with a Java icon."
+      },
+      "component-view-opaque-collaborators": {
+        "answer": "yes",
+        "evidence": "Very pale Web shop and Order database cards outside the frame stay single boxes without internals."
+      },
+      "component-view-interfaces": {
+        "answer": "yes",
+        "evidence": "'Provides: Orders' on Order intake and 'Requires: Storage' on Order store sit at the ends of the HTTPS and SQL boundary arrows."
+      },
+      "component-view-scope-title": {
+        "answer": "yes",
+        "evidence": "Dark slate title 'Order service component diagram' names level and container."
+      },
+      "component-view-type-and-role": {
+        "answer": "yes",
+        "evidence": "Stock check shows 'COMPONENT · JAVA' and 'Checks stock'; Order database shows 'CONTAINER · POSTGRES' and 'Holds orders'."
+      },
+      "component-view-key": {
+        "answer": "yes",
+        "evidence": "Key explains the slate dashed frame, steel-blue tinted and pale plain cards, arrows, bold protocol words, HTTPS and SQL; logos are labelled in-card and not listed."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Each card has a bold dark name, e.g. 'Order store' beside its Java cup and 'Web shop' beside the React atom."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "Caps type headers on each card: COMPONENT · JAVA inside, CONTAINER · REACT and CONTAINER · POSTGRES outside."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "Duty lines like 'Saves orders' and 'Sells online' explain each node's purpose."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "Technology appears on each card's type line: JAVA, REACT, POSTGRES; frame shows SPRING BOOT."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "Only the dashed slate frame uses a distinct border and the key explains it."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "Steel-blue fill on every component and pale grey on both neighbour containers, applied consistently."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark slate text on steel-blue and pale fills is high contrast; slate subtitle on the near-white page is dark enough."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "'Checks stock Method call' sits on the leftward arrow from Order intake to Stock check."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Prices orders' on the vertical arrow is the same phrase as Price rules' duty line."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the exhibit is a component diagram of steel-blue and pale cards with slate arrows."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "HTTPS and SQL are defined in the key line 'HTTPS: secure web · SQL: database queries'."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark slate captions such as 'Places orders HTTPS' on the pale page are clearly legible."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Title states 'Order service component diagram', type plus scope."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold dark slate title on near-white background."
+      }
+    }
+  }
+}

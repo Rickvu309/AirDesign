@@ -246,7 +246,8 @@ export function rowsLayout(
     const outerWidth = span(count)
     if (headingWidth > outerWidth - 2 * inset)
       refuse("zones", `give "${zone.name}" a shorter display name for the boundary`)
-    const job = zone.does?.trim() ?? ""
+    const kind = cardText === "labelled" ? (zone.kind?.trim().toUpperCase() ?? "") : ""
+    const job = [kind, zone.does?.trim() ?? ""].filter(Boolean).join("\n")
     const jobSize = kit.labelSize(job, "caption", space(count))
     const jobHeight = job ? Math.ceil(jobSize.h) : 0
     const lead = job ? jobHeight + Math.ceil(zoneGap / 2) : 0

@@ -129,7 +129,7 @@ describe("component-view signature", () => {
       ...sample,
       zones: [{ ...sample.zones[0]!, does: "Reads and writes statements" }],
     }))()
-    expect(JSON.stringify(drawing)).toContain('"chars":"Reads and writes statements"')
+    expect(JSON.stringify(drawing)).toContain('"chars":"CONTAINER · SPRING BOOT\\nReads and writes statements"')
   })
 
   it("sends a whole system with no opened container to container-view", () => {
@@ -265,7 +265,7 @@ describe("component-view key", () => {
   it.each(everyLook)("never breaks inside a key entry at the minimum, default and 1.5x in %s", (_, size, theme) => {
     for (const props of [sampleOf("component-view"), smallest]) {
       const own = keyOf(props, size, theme, props === smallest ? { w: 1010, h: 640 } : undefined)
-      expect(own.chars.split("\n")).toHaveLength(props === smallest ? 1 : 2)
+      expect(own.chars.split("\n")).toHaveLength(2)
       const wider = Math.min((own.box?.w ?? 0) * 1.5, size.w)
       for (const room of [undefined, { w: wider, h: size.h }]) {
         const { chars, starts } = keyOf(props, size, theme, room)

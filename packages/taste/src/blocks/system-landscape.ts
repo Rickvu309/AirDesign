@@ -129,6 +129,7 @@ function drawing(input: Input, form: RowsForm, kit: Kit) {
   const graph = rowsLayout(
     {
       parts,
+      cards: "labelled",
       zones: input.zones.map(({ name, icon = "" }) => ({ name, icon: icons ? icon : "" })),
       links: input.links,
       limits: { across: 1, cardWidth: v("card.w") },
@@ -149,9 +150,10 @@ function drawing(input: Input, form: RowsForm, kit: Kit) {
   const marks = wholeEntries([
     "Dashed frame: business domain",
     ...(outside ? ["Tinted card: system in the estate", "Plain card: outside the estate"] : []),
-    "Arrow: flow [protocol]",
+    ...(graph.icons ? ["Icon: main technology"] : []),
+    "Arrow: flow",
   ])
-  const key = keyLines(`**Key** · ${marks}`, protocolKey(input.links))
+  const key = keyLines(`**Key** · ${marks}`, protocolKey(input.links, true))
   const heading = `${input.estate.trim()} system landscape · ${input.finding.trim()}`
   const width = Math.max(graph.width, kit.number("{sizing.systemLandscape.minimum.w}"))
   const gap = kit.number("{gap.related}")
@@ -168,6 +170,7 @@ export const systemLandscape = defineBlock({
   need: "explain",
   family: "architecture-diagrams",
   checkLines: true,
+  cards: "labelled",
   layout: "graph",
   purpose: "Show an estate's business domains, the systems each owns and the flows between them.",
   guidance: `List two or more business domains in zones. Put each software system in its owning domain with layer and give it an owner; a blank owner reads "${unowned}". Keep systems whole. Leave layer empty for a Person or an outside system. Link at least two systems in different domains. Use says for what crosses and over for the protocol, and protocolMeaning to explain a protocol in the key. Name a finding the map shows. Size auto uses the slide limits first. ${neighbours}`,
@@ -193,14 +196,23 @@ export const systemLandscape = defineBlock({
       [
         {
           name: "Customer portal",
+          type: "Software System",
           layer: "Sales",
           does: "Takes bookings",
           owner: "Digital team",
           icon: "tech/react",
         },
-        { name: "Quote engine", layer: "Sales", does: "Prices quotes", owner: "Pricing team", icon: "aws/lambda" },
+        {
+          name: "Quote engine",
+          type: "Software System",
+          layer: "Sales",
+          does: "Prices quotes",
+          owner: "Pricing team",
+          icon: "aws/lambda",
+        },
         {
           name: "Shipment tracker",
+          type: "Software System",
           layer: "Operations",
           does: "Tracks shipments",
           owner: "Freight team",
@@ -208,13 +220,28 @@ export const systemLandscape = defineBlock({
         },
         {
           name: "Warehouse system",
+          type: "Software System",
           layer: "Operations",
           does: "Plans picking",
           owner: "Stock team",
           icon: "aws/ec2",
         },
-        { name: "Billing system", layer: "Finance", does: "Issues invoices", owner: "Finance team", icon: "tech/java" },
-        { name: "General ledger", layer: "Finance", does: "Books revenue", owner: "Finance team", icon: "aws/rds" },
+        {
+          name: "Billing system",
+          type: "Software System",
+          layer: "Finance",
+          does: "Issues invoices",
+          owner: "Finance team",
+          icon: "tech/java",
+        },
+        {
+          name: "General ledger",
+          type: "Software System",
+          layer: "Finance",
+          does: "Books revenue",
+          owner: "Finance team",
+          icon: "aws/rds",
+        },
       ],
       { min: 2, max: poster.domains * poster.perDomain + poster.outside, deferMax: true },
       ["type", "owner", "icon"],

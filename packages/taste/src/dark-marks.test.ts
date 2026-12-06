@@ -71,7 +71,11 @@ describe("dark marks", () => {
   it("names exactly the pack marks under 3:1 on every dark style's cards", () => {
     expect(dark.map(({ id }) => id)).toEqual(["midnight"])
     for (const { theme } of dark) {
-      const cards = new Set(marks("microservices-map", theme).map(({ card }) => card.join()))
+      const cards = new Set(
+        marks("microservices-map", theme)
+          .filter(({ ink }) => ink === null)
+          .map(({ card }) => card.join()),
+      )
       expect(cards.size).toBe(2)
       const failing = [...cards].flatMap((card) =>
         [...inks.keys()].filter(
@@ -85,7 +89,7 @@ describe("dark marks", () => {
   it.each(styles.map(({ id, theme }) => [id, theme] as const))(
     "plates each dark mark to at least 3:1 and leaves the others in their vendor inks in %s",
     (id, theme) => {
-      for (const name of ["system-landscape", "microservices-map"]) {
+      for (const name of ["system-landscape", "microservices-map", "container-view", "component-view"]) {
         const drawn = marks(name, theme)
         const lines = drawn.map(({ icon, card, ink }) => {
           const ratio = ink === null ? best(icon, card) : contrast(ink, card)

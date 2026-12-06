@@ -144,6 +144,7 @@ function drawing(input: Input, form: RowsForm, kit: Kit) {
   const graph = rowsLayout(
     {
       parts: ordered,
+      cards: "labelled",
       zones: input.zones.map((zone) => ({ name: laneName(zone), icon: icons ? (zone.icon ?? "") : "" })),
       links,
       limits: { across: 2, cardWidth: v("card.w") },
@@ -169,10 +170,10 @@ function drawing(input: Input, form: RowsForm, kit: Kit) {
     "Dashed frame: domain lane and its owning team",
     "Card beside a service: its own store",
     "Plain card: shared by all lanes",
-    ...(calls.has("call") ? ["Solid arrow: synchronous call [protocol]"] : []),
-    ...(calls.has("event") ? ["Dashed arrow: asynchronous event [protocol]"] : []),
+    ...(calls.has("call") ? ["Solid arrow: synchronous call"] : []),
+    ...(calls.has("event") ? ["Dashed arrow: asynchronous event"] : []),
   ])
-  const protocols = protocolKey(input.links)
+  const protocols = protocolKey(input.links, true)
   const key = `**Key** · ${marks}${protocols === "" ? "" : ` · ${wholeEntries(protocols.split(" · "))}`}`
   const heading = `${input.product.trim()} microservices map · ${input.finding.trim()}`
   const width = Math.max(graph.width, kit.number("{sizing.microservicesMap.minimum.w}"))
@@ -191,6 +192,7 @@ export const microservicesMap = defineBlock({
   need: "explain",
   family: "architecture-diagrams",
   checkLines: true,
+  cards: "labelled",
   layout: "graph",
   purpose: "Show one product's services in team lanes, their stores, calls and events.",
   guidance: `Give each domain lane a name and its owning team in zones. Put one service and the store it owns in each lane with layer; the lane pairs them, so leave the store unlinked. Add one shared gateway (type Gateway) or event bus (type Message bus) with layer empty, linked to services in two or more lanes. Give every link kind call or event, the operation or event contract in says and the protocol in over. Use protocolMeaning to explain a protocol in the key. Name a finding the map shows. Size auto uses the slide limits first. ${neighbours}`,
@@ -228,13 +230,13 @@ export const microservicesMap = defineBlock({
         {
           name: "Order store",
           layer: "Ordering",
-          type: "Database",
+          type: "Store",
           technology: "Aurora",
           does: "Holds orders",
           icon: "aws/aurora",
         },
         {
-          name: "Payment service",
+          name: "Charges",
           layer: "Payments",
           type: "Service",
           technology: "Java",
@@ -242,9 +244,9 @@ export const microservicesMap = defineBlock({
           icon: "tech/java",
         },
         {
-          name: "Payment ledger",
+          name: "Ledger",
           layer: "Payments",
-          type: "Database",
+          type: "Store",
           technology: "MySQL",
           does: "Holds charges",
           icon: "tech/mysql",
@@ -267,19 +269,18 @@ export const microservicesMap = defineBlock({
       [
         {
           from: "Order service",
-          to: "Payment service",
+          to: "Charges",
           says: "POST /charges",
           over: "HTTPS",
           kind: "call",
           protocolMeaning: "secure web",
         },
         {
-          from: "Payment service",
+          from: "Charges",
           to: "Event bus",
           says: "Publishes PaymentMade",
           over: "Kafka",
           kind: "event",
-          protocolMeaning: "event stream",
         },
         { from: "Event bus", to: "Order service", says: "Delivers PaymentMade", over: "Kafka", kind: "event" },
       ],

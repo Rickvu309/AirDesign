@@ -72,9 +72,9 @@ export const containerView: Scenario = {
     return (
       icons.length === 2 &&
       icons.every(({ node }) => depthOf(end, node.id) === 1) &&
-      placed.some(({ node, text }) => text.includes("[Person]") && depthOf(end, node.id) === 0) &&
+      placed.some(({ node, text }) => text.includes("PERSON") && depthOf(end, node.id) === 0) &&
       placed.some(({ node, text }) => text.includes("Mail relay") && depthOf(end, node.id) === 0) &&
-      ["[HTTPS]", "[SQL]", "[SMTP]"].every((protocol) => labels.some(({ text }) => text.includes(protocol)))
+      ["HTTPS", "SQL", "SMTP"].every((protocol) => labels.some(({ text }) => text.includes(protocol)))
     )
   },
   wrong: (_, script) => script.replace('"technology":"Cloud Run"', '"technology":""'),
