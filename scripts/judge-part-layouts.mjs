@@ -165,7 +165,14 @@ const layouts = new Map([
   ["operator", { emptyTitle: "Figures only" }],
   [
     "panel",
-    { ...byColumn, explicitHardCases: true, emptyTitle: "No title", emptyHeight: 112, rowExtras: { "Long text": 36 } },
+    {
+      ...byColumn,
+      explicitHardCases: true,
+      emptyTitle: "No title",
+      emptyHeight: 112,
+      rowExtras: { "Long text": 36 },
+      specimenScales: [1, 0.92, 0.92],
+    },
   ],
   ["picture-mask", { ...byColumn, explicitHardCases: true, ink: { top: 16 } }],
   ["point", { ...byColumn, explicitHardCases: true }],
