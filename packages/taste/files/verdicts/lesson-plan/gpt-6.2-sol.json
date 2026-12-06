@@ -1,367 +1,367 @@
 {
   "block": "lesson-plan",
-  "definition": "sha256:11166972aad5d50d7b78505079d889013d8f7be7348b84c44d8b57b6281b824d",
-  "checklist": "sha256:ff047dbeefcaf1dacd234e55126ffb3d3875ac854a407d1e3b5225bdc2583371",
+  "definition": "sha256:abec7b2b4074b5ffa8e091b462f05deb8a63c0ec95a2a685f0af82d9bce443fa",
+  "checklist": "sha256:824f7040635542d0299cb0ef34f750cb3d5c0a87d7f2d9d100e9993c209f7b73",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
-  "date": "2026-12-04",
+  "date": "2026-12-06",
   "images": {
-    "clinical": "sha256:f076612f13e63818651f695408d723196bbc2d95898cfabd02c0fd343f27a782",
-    "consulting": "sha256:f7b000aafc336d5d42495826cfc18a0aa8fefa7373d9a5f311c820b4b84e7765",
-    "editorial": "sha256:9ee0e2837c95385685e8f92d8e166b33ecfbf346f8ea180a94a20a89e780124b",
-    "midnight": "sha256:db5326e01152fdfc669d92540a7b1bf6161b37f3aef3271f954a1801830a0ce6",
-    "neutral": "sha256:f7c5b9806d122e482a6caa3f9d21f8e3947e5a1a356799ea21cee51f83534487",
-    "technical": "sha256:61bad8ea91755c08a36466be58dfcd698adf50454b898c06d5efd600b5a385f6"
+    "clinical": "sha256:6ac86a9017b74fa9b1c88ca665df8509f16be1361a53b1d28f04ddb8e702505b",
+    "consulting": "sha256:24104e903a6638833d6a43e3b25e4729f2b56d18eddd68102eb0d55601cad9d7",
+    "editorial": "sha256:efe0c71025c3a958effb00bf36af6175fadcaad99c94a2ca622a357768da6efc",
+    "midnight": "sha256:7c5cd5a82234554d07c52e868db9415c377030b1aee4eff2139ca3ca6097093e",
+    "neutral": "sha256:71e1486624733731613ca92c49531743b1ee849b05459f50a684953dbd215aac",
+    "technical": "sha256:454601272ffc8c63991025124aebad6c766f45f0c79b344fecb8978de14f1eaa"
   },
   "answers": {
     "clinical": {
       "lesson-plan-sequence": {
         "answer": "yes",
-        "evidence": "The first row introduces the model, the next two demonstrate and practice it, and the exit ticket and recap finish the sequence."
+        "evidence": "The first row introduces the model, the next two demonstrate and practice it, and the exit ticket leads into a recap on the final activity line."
       },
       "lesson-plan-duration": {
         "answer": "yes",
-        "evidence": "Each of the five rows has a right-aligned minute count under Duration, including the bold 25 min beside the paired conversation."
+        "evidence": "Each learning activity shares a row with a right-aligned minute value. The third row is 25 min and the other four read 5 min."
       },
       "lesson-plan-activities": {
         "answer": "yes",
-        "evidence": "The rows describe doing things, from introducing the model and modeling a conversation to practicing it, submitting a ticket and recapping the model."
+        "evidence": "Introduce, Model, Practice, Submit and Recap tell the instructor or learners what to do in all five rows."
       },
       "lesson-plan-checks": {
         "answer": "yes",
-        "evidence": "Just below the paired exercise, the slide asks learners to submit an exit ticket with feedback for a new case."
+        "evidence": "The fourth row asks participants to submit an exit ticket with feedback for a new case, giving them a way to demonstrate application."
       },
       "lesson-plan-time-scales": {
         "answer": "n/a",
-        "evidence": "There are no clock times or elapsed checkpoints beside the activity lengths. The right column shows the five durations and a separate 45 min total."
+        "evidence": "No clock or cumulative time is displayed beside the activity lengths. The right column gives individual minute values and a separate session total underneath."
       },
       "lesson-plan-session": {
         "answer": "yes",
-        "evidence": "The bold 45 min total follows the recap, and the individual durations of 5, 5, 25, 5 and 5 minutes add up to it."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The dark headline is crisp on white, and the smaller blue-gray Toronto subtitle and Duration heading are distinct on the same surface."
-      },
-      "cell-spacers": {
-        "answer": "yes",
-        "evidence": "Fine rules and padding separate the modeled conversation and paired conversation rows, each of which contains an activity and a duration."
-      },
-      "cell-contrast": {
-        "answer": "yes",
-        "evidence": "The exit-ticket sentence and its aligned 5 min are both set in dark regular type on white."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Learning activity sits directly over the descriptions and Duration over the right-aligned minute counts."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The headline calls it paired practice and the highlighted activity describes the same exercise as practicing a feedback conversation in pairs."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No category labels sit beside horizontal bars. Under Learning activity, each action begins at the left edge of a text row."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Learning activity and Duration are darker blue-gray than the white field above the table rule."
+        "evidence": "The 45 min total below the bottom rule matches ten minutes of introduction and modeling, 25 of paired practice and ten for the exit ticket and recap."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "The heavy 25 min and 45 min total are dark and readily visible on the white right-hand side."
+        "evidence": "The regular 5 min values and bold 25 min are dark against white, with a similarly strong 45 min total below."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The paired-practice headline is near-black on white, and the compact Learning activity and Duration headers use a clearly darker slate."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Fine rules run below the introduction, demonstration, practice and exit ticket. All five activity rows contain both a name and time."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Even the regular-weight Submit an exit ticket line reads sharply in dark ink across the white row, alongside its dark 5 min value."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Duration shares its right edge with the column of minute values, and Learning activity sits just above the action text."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The headline's paired practice corresponds directly to the bold practice-in-pairs line, while Duration matches the displayed minute lengths."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "The slide has no horizontal bars or bar categories. Learning activity labels the text column of a workshop table."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The Duration label is a dark blue-gray just above a dark rule, both on the white field."
       }
     },
     "consulting": {
       "lesson-plan-sequence": {
         "answer": "yes",
-        "evidence": "Under the header rule, the instructor introduces the model and models the conversation before paired practice. The last action is a recap and next step after the exit ticket."
+        "evidence": "Introduce the feedback model appears just below the header rule, followed by the worked conversation and bold practice row. Recap comes after the exit ticket."
       },
       "lesson-plan-duration": {
         "answer": "yes",
-        "evidence": "The right-hand column specifies 5 min for the introduction, demonstration, exit ticket and recap, and 25 min for paired practice."
+        "evidence": "Five values are stacked along the right edge. A bold 25 min is centered between two 5 min rows above and two below."
       },
       "lesson-plan-activities": {
         "answer": "yes",
-        "evidence": "Introduce, Model, Practice, Submit and Recap start the five rows and tell participants what will be done with the feedback material."
+        "evidence": "Rows ask for concrete tasks like modeling a feedback conversation, practicing it in pairs and naming a next step in the recap."
       },
       "lesson-plan-checks": {
         "answer": "yes",
-        "evidence": "The penultimate line assigns a five-minute exercise in which learners submit feedback on a new case as an exit ticket."
+        "evidence": "Immediately below paired practice, learners get five minutes to submit an exit ticket that applies feedback to a new case."
       },
       "lesson-plan-time-scales": {
         "answer": "n/a",
-        "evidence": "The table has no clock times or elapsed positions. The bold 25 min is an activity length under Duration and 45 min total is the workshop length below it."
+        "evidence": "There is no start clock or elapsed-time column. The table gives lengths in minutes, and Toronto · 2026 is context in the subtitle."
       },
       "lesson-plan-session": {
         "answer": "yes",
-        "evidence": "The emphasized practice takes 25 minutes, and the four other entries add 20 more, matching the workshop total below the last rule."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The near-black paired-practice claim stands out from white, and the slate Feedback workshop line remains clear underneath."
-      },
-      "cell-spacers": {
-        "answer": "yes",
-        "evidence": "The thin separators enclose complete activity and time pairs, with a wide open gutter leading to the right-hand durations."
-      },
-      "cell-contrast": {
-        "answer": "yes",
-        "evidence": "The near-black text for Model a feedback conversation and its 5 min is readily legible across the white row."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "The Duration label is set directly above the right edge of the times, while Learning activity aligns with the verbs on the left."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The paired practice named in the opening sentence is described using those same terms in the bold row, Practice a feedback conversation in pairs."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "There are no horizontal bars with category labels. The introduction and model demonstration are written at the left of two ruled rows."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "The smaller slate Duration and Learning activity labels stay clear against the white area before the dark header rule."
+        "evidence": "Paired practice uses 25 of the 45 minutes. The two setup activities and the two closing activities each use five, accounting for the other 20."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "The regular 5 min across from Submit and the bold 25 min above it are both dark on white and easy to distinguish."
+        "evidence": "The right-column minutes are nearly black on white, including the smaller regular-weight 5 min beside Model a feedback conversation."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The large, heavy workshop claim reads in dark ink on white, and the gray headings above the thin rule are likewise easy to distinguish."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "The activity rows have even vertical breathing room between hairlines. The wide interval before the minute values is the space between two useful columns."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "The bold practice activity and the normal-weight recap and timing copy use strong dark strokes against a clean white table area."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Learning activity begins above Introduce the feedback model, and the Duration header traces the common right edge of the five times."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Duration and 45 min total describe how long the activities and workshop take using time words consistent with the cells."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No plotted bars have category labels. The five activities are ruled text rows with their times at the far right."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The compact gray Learning activity lettering is clearly darker than the white immediately around it."
       }
     },
     "editorial": {
       "lesson-plan-sequence": {
         "answer": "yes",
-        "evidence": "The cream exhibit leads from introducing the model to modeling and rehearsing a conversation, then moves through the exit ticket to a closing recap."
+        "evidence": "The table moves from an introduction to a demonstration to a practice conversation, then asks for a submitted response before the final recap."
       },
       "lesson-plan-duration": {
         "answer": "yes",
-        "evidence": "The minutes align on the right side of all five activities. The pair exercise has a bold 25 min between regular 5 min entries."
+        "evidence": "The right-hand Duration column shows both the 25 minutes for the bold middle task and a five-minute value for each of the remaining rows."
       },
       "lesson-plan-activities": {
         "answer": "yes",
-        "evidence": "Each line specifies an action. The middle row asks participants to practice a conversation in pairs and the closing row asks for a recap and a next step."
+        "evidence": "The opening names introducing a feedback model and showing a conversation. The subsequent rows tell participants to practice, submit and recap."
       },
       "lesson-plan-checks": {
         "answer": "yes",
-        "evidence": "The line after the emphasized practice requires a submitted exit ticket containing feedback for a case learners have yet to address."
+        "evidence": "The entry between paired practice and Recap specifies submitting an exit ticket containing feedback for a new case."
       },
       "lesson-plan-time-scales": {
         "answer": "n/a",
-        "evidence": "No elapsed checkpoints or clock readings accompany the durations. The displayed time information is the minute count against each activity and the bold workshop total."
+        "evidence": "No clock or running elapsed times are listed. The cream table contains only the activity lengths, including the bold 25 min for practice."
       },
       "lesson-plan-session": {
         "answer": "yes",
-        "evidence": "Two five-minute entries lead into 25 minutes of practice and two more follow it, equaling the 45 min total at the lower right."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The dark heavy opening line and warm gray text specifying Feedback workshop, Toronto and 2026 read cleanly on cream."
-      },
-      "cell-spacers": {
-        "answer": "yes",
-        "evidence": "Horizontal separators divide the filled rows, including the rule between the exit ticket and recap, with no empty row inserted."
-      },
-      "cell-contrast": {
-        "answer": "yes",
-        "evidence": "Both the long exit-ticket instruction and the 5 min at its far right use sharply visible dark type on the cream row."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "The brown-gray Learning activity and Duration headers share a rule and sit over the text instructions and minute values respectively."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The claim about paired practice reappears as the action to practice in pairs in the middle row of the workshop table."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "There are no category labels beside horizontal bars. The longest table label describes submitting an exit ticket with feedback for a new case."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "The warm gray heading Duration remains clear against cream directly above the darker horizontal line."
+        "evidence": "The footer says 45 min total. Four five-minute rows contribute 20 minutes and the highlighted pairs row contributes the remaining 25."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "The bold 45 min total and the regular 5 min in the row just above have dark strokes on the same cream background."
+        "evidence": "The 25 min label and 45 min total are heavy black text on cream, and the four 5 min labels also have distinct dark strokes."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The bold black headline stands clear on cream. The smaller brown-gray Duration and Learning activity headings are also sufficiently dark by eye."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "A fine line follows Model a feedback conversation and the next occupied row immediately begins with the bold practice action. The same rhythm continues down the table."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Regular black copy such as Introduce the feedback model and the right-aligned 5 min reads clearly on the light warm canvas."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The bold 45 min total sits at the bottom of the timing column below the darker closing rule, visually tying it to that column."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Paired practice in the headline has a direct counterpart in Practice a feedback conversation in pairs, with the activity named in plain language."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels stand beside horizontal bars. The cream exhibit pairs a text activity with a number of minutes on each line."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The warm-gray Duration label sits on uninterrupted cream and is dark enough to stand apart from the surface."
       }
     },
     "midnight": {
       "lesson-plan-sequence": {
         "answer": "yes",
-        "evidence": "On the navy slide the model is introduced, demonstrated and practiced in that order before an exit ticket and then a next-step recap."
+        "evidence": "On the dark slide the first two white rows introduce and model the method, the bold middle row runs practice, and exit ticket and recap close the session."
       },
       "lesson-plan-duration": {
         "answer": "yes",
-        "evidence": "The dark table supplies one light minute figure per activity, with the pair practice showing 25 min and all other lines 5 min."
+        "evidence": "Every row ends in a visible white minute value, including 5 min for the exit ticket and 25 min for the emphasized paired exercise."
       },
       "lesson-plan-activities": {
         "answer": "yes",
-        "evidence": "The light entries specify introducing the model, modeling a conversation, practicing in pairs, submitting new-case feedback and naming a next step."
+        "evidence": "The verbs progress through introducing, modeling, practicing a conversation in pairs, submitting an exit ticket and recapping with a next step."
       },
       "lesson-plan-checks": {
         "answer": "yes",
-        "evidence": "Learners submit feedback for a new case in the five-minute exit-ticket row above the closing recap."
+        "evidence": "The white line immediately below the bold practice row requires an exit ticket with feedback for a new case, a concrete learner submission."
       },
       "lesson-plan-time-scales": {
         "answer": "n/a",
-        "evidence": "There are no time-of-day or elapsed markers. The light entries at the right are the labeled activity durations and a single session total below."
+        "evidence": "No clock or cumulative timestamps accompany the lengths. The Duration column lists 5 min or 25 min per activity, and the footer supplies the total."
       },
       "lesson-plan-session": {
         "answer": "yes",
-        "evidence": "The right column's four 5 min amounts plus the emphasized 25 min fill the 45 min total printed below them."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The white headline is bright on the dark slide, and the quieter blue-gray subtitle and column headings still stand out from navy."
-      },
-      "cell-spacers": {
-        "answer": "yes",
-        "evidence": "Faint horizontal dividers separate adjoining entries. The bright paired-practice line is followed directly by the complete exit-ticket line."
-      },
-      "cell-contrast": {
-        "answer": "yes",
-        "evidence": "Both pieces of the closing activity row, the recap text and the 5 min at right, are white on uninterrupted dark navy."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "The right-aligned Duration header gives a referent to the column of light 5 min and 25 min figures beneath it."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The large paired practice message points to the bold feedback conversation to be practiced in pairs within the same exhibit."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No category labels adjoin horizontal bars. A light text column names activities and is separated by open space from the minute values."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Learning activity appears in light blue-gray above the white rule, with its letterforms clear on the navy field."
+        "evidence": "The white 45 min total below the rule agrees with 5, 5, 25, 5 and 5 minutes listed from top to bottom."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "The light 25 min is prominent against deep navy, and the ordinary 5 min directly below also remains clear."
+        "evidence": "The normal-weight 5 min values are bright white on navy, and the bold 25 min and total use that same high-contrast treatment."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The workshop headline is white and the two headers are light slate, both with clear separation against the navy backdrop."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "The bright top and bottom rules frame five filled rows. Subtle dividers create breathing room without adding a blank row between practice and the exit ticket."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "The white task descriptions and minutes stay crisp on the dark background, including the long regular-weight exit-ticket line."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The slate Duration label is above the right-aligned white minutes, directly identifying the figures along the right edge of the table."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Learning activity is a plain description of the action rows from Introduce to Recap, and Duration describes their timings."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bar categories appear. The white horizontal marks are dividers around an activity-and-duration table."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Learning activity and Duration are lighter blue-gray against dark navy, and 45 min total has strong white-on-navy contrast."
       }
     },
     "neutral": {
       "lesson-plan-sequence": {
         "answer": "yes",
-        "evidence": "The top-to-bottom progression introduces the feedback model, demonstrates a conversation, practices it in pairs, checks a new case and ends with a recap."
+        "evidence": "The reading order builds from introducing a model to seeing it used, practicing it, showing understanding on an exit ticket and choosing a next step in the recap."
       },
       "lesson-plan-duration": {
         "answer": "yes",
-        "evidence": "Each named activity gets a minute value on its own line, including the last recap at 5 min before the separate total."
+        "evidence": "The introduction, modeled conversation, exit ticket and recap all show 5 min at right. The paired practice row shows 25 min."
       },
       "lesson-plan-activities": {
         "answer": "yes",
-        "evidence": "The left cells give concrete instructions, such as modeling a feedback conversation and submitting a ticket with feedback, alongside the introduction, paired exercise and recap."
+        "evidence": "From Introduce the feedback model to Recap the model and name a next step, the lines specify work people will do in the session."
       },
       "lesson-plan-checks": {
         "answer": "yes",
-        "evidence": "The fourth row makes the check observable by asking for an exit ticket that applies the feedback to a new case."
+        "evidence": "The exit-ticket row calls for feedback on a new case, showing what learners turn in to demonstrate they can use the model."
       },
       "lesson-plan-time-scales": {
         "answer": "n/a",
-        "evidence": "The lesson plan has no clock schedule or elapsed timeline. There is one column marked Duration for the 5 min and 25 min amounts."
+        "evidence": "No time of day or row-by-row elapsed time appears. The five activities have lengths under Duration, followed by an overall total."
       },
       "lesson-plan-session": {
         "answer": "yes",
-        "evidence": "The displayed 45 min session accommodates 10 min before practice, 25 min for practice, then 5 min each for the exit ticket and recap."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The nearly black workshop claim and dark gray 2026 subtitle remain easy to read against the white background."
-      },
-      "cell-spacers": {
-        "answer": "yes",
-        "evidence": "The thin divider between the introduction and modeling line is followed by normal row padding, with content on both sides of the separator."
-      },
-      "cell-contrast": {
-        "answer": "yes",
-        "evidence": "The introduce line is near-black on white and its minute amount reads in the same dark color."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "The left column names the learning activity over descriptions ending in a recap, while the Duration header directly tops the numbers for those activities."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Paired practice in the title uses the same terms as Practice a feedback conversation in pairs, the row highlighted with a 25 min duration."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The names are not beside horizontal bars. The bold practice instruction occupies the third row of a two-column schedule."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "The gray column labels are clearly readable above the dark rule on white, with Learning activity starting at the far left."
+        "evidence": "The two five-minute activities before paired practice and two after use 20 minutes together. Adding 25 matches the bold footer's 45 min total."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "The near-black 5 min opposite the recap and the larger-weight 45 min total below are clearly visible on white."
+        "evidence": "The 25 min figure is heavy near-black against off-white, and the 5 min figures before and after it remain dark and legible."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The headline is bold near-black against off-white, while the smaller gray headers retain dark outlines just above the top rule."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "The first and second activities are separated by a light line. Matching light rules divide the other populated rows, with the total below the final dark rule."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "The contrast of Recap the model and name a next step against the off-white row matches that of its dark 5 min value."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The left header Learning activity aligns with the flush-left action statements, and the right header aligns with the time figures."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The headline says paired practice and the bold line says practice a feedback conversation in pairs, using consistent everyday language for the same exercise."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars or associated category boxes appear. The slide uses text entries and minute values separated by rules."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The gray semibold Duration label is distinct from the white field at the upper right of the table."
       }
     },
     "technical": {
       "lesson-plan-sequence": {
         "answer": "yes",
-        "evidence": "The compact plan starts by introducing and modeling feedback, sets paired practice in the middle, then calls for an exit ticket and a final recap."
+        "evidence": "Below the navy rule, Introduce and Model precede the emphasized Practice line. The new-case submission and Recap close out the table in that order."
       },
       "lesson-plan-duration": {
         "answer": "yes",
-        "evidence": "A right-aligned 5 min is shown for both opening rows and both closing rows, with 25 min attached to the highlighted middle activity."
+        "evidence": "The condensed five-row layout keeps each duration beside its named activity, with the 25 min bold value at the same height as practice in pairs."
       },
       "lesson-plan-activities": {
         "answer": "yes",
-        "evidence": "The verbs Introduce, Model, Practice, Submit and Recap each precede a named object or deliverable in the pale-blue table."
+        "evidence": "Each entry prescribes behavior, including modeling a conversation, providing feedback on a new case and naming a next step."
       },
       "lesson-plan-checks": {
         "answer": "yes",
-        "evidence": "After paired practice, the activity text requires a submitted exit ticket containing feedback for another case."
+        "evidence": "The five-minute exit ticket asks the learner to submit feedback for a new case, directly testing transfer from the model and practice."
       },
       "lesson-plan-time-scales": {
         "answer": "n/a",
-        "evidence": "No clock or elapsed times are displayed alongside the lengths. The pale-blue table contains a Duration column and summarizes it at the bottom as 45 min total."
+        "evidence": "There are no clock labels or cumulative readings. A right-aligned Duration column shows individual lengths and ends with 45 min total."
       },
       "lesson-plan-session": {
         "answer": "yes",
-        "evidence": "The 25 min in the emphasized row leaves 20 minutes out of the displayed 45, precisely the four other 5 min slots."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The headline uses dark navy and the accompanying workshop location and year use blue-gray, both distinct from the cool light surface."
-      },
-      "cell-spacers": {
-        "answer": "yes",
-        "evidence": "The tightly spaced model and practice rows are divided by a thin gray rule, and the right column is occupied on each activity line."
-      },
-      "cell-contrast": {
-        "answer": "yes",
-        "evidence": "The long instruction about a new case stays dark and legible across its pale row, with a clear 5 min at the opposite edge."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Learning activity is aligned with the introduction and later instructions, while Duration is anchored above the recurring minute readings."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The wording paired practice in the headline corresponds directly to the row's instruction to practice the feedback conversation in pairs."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No labels sit alongside horizontal bars. Model a feedback conversation and the other activities are written on ruled lines with minute counts."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "The blue-gray Duration label has clearly defined dark strokes against the pale blue-white surface."
+        "evidence": "The four five-minute slots visible around the 25-minute practice add up to the scheduled 45-minute workshop."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "The introductory 5 min and the bold 25 min for the third line stand out in navy on the light right-hand side."
+        "evidence": "The dark navy numeric column stands out against light blue-gray, including the strong 45 min total tucked under the closing rule."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The navy headline and lower slate-blue column titles have visibly dark type against the light cool canvas."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "In the compact table, light dividers and consistent padding separate populated activity rows. The total below the bottom rule contains information rather than serving as empty spacing."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "The navy Introduce and Model cells stay crisp on pale blue-gray, and the same treatment makes the minutes visible at the right."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Duration ends at the same right edge as the five values and the footer, identifying the time column at a glance."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The Duration heading matches the minute units used in the individual entries and the plain-language total."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bar categories are shown. The pale slide presents a compact two-column workshop plan with horizontal row rules."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The dark slate Learning activity label on the left reads clearly on the pale blue-gray surrounding it."
       }
     }
   },
@@ -1387,6 +1387,369 @@
           "value-label-contrast": {
             "answer": "yes",
             "evidence": "The minute labels and total are dark against near-white."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:11166972aad5d50d7b78505079d889013d8f7be7348b84c44d8b57b6281b824d",
+      "checklist": "sha256:ff047dbeefcaf1dacd234e55126ffb3d3875ac854a407d1e3b5225bdc2583371",
+      "images": {
+        "clinical": "sha256:f076612f13e63818651f695408d723196bbc2d95898cfabd02c0fd343f27a782",
+        "consulting": "sha256:f7b000aafc336d5d42495826cfc18a0aa8fefa7373d9a5f311c820b4b84e7765",
+        "editorial": "sha256:9ee0e2837c95385685e8f92d8e166b33ecfbf346f8ea180a94a20a89e780124b",
+        "midnight": "sha256:db5326e01152fdfc669d92540a7b1bf6161b37f3aef3271f954a1801830a0ce6",
+        "neutral": "sha256:f7c5b9806d122e482a6caa3f9d21f8e3947e5a1a356799ea21cee51f83534487",
+        "technical": "sha256:61bad8ea91755c08a36466be58dfcd698adf50454b898c06d5efd600b5a385f6"
+      },
+      "date": "2026-12-04",
+      "answers": {
+        "clinical": {
+          "lesson-plan-sequence": {
+            "answer": "yes",
+            "evidence": "The first row introduces the model, the next two demonstrate and practice it, and the exit ticket and recap finish the sequence."
+          },
+          "lesson-plan-duration": {
+            "answer": "yes",
+            "evidence": "Each of the five rows has a right-aligned minute count under Duration, including the bold 25 min beside the paired conversation."
+          },
+          "lesson-plan-activities": {
+            "answer": "yes",
+            "evidence": "The rows describe doing things, from introducing the model and modeling a conversation to practicing it, submitting a ticket and recapping the model."
+          },
+          "lesson-plan-checks": {
+            "answer": "yes",
+            "evidence": "Just below the paired exercise, the slide asks learners to submit an exit ticket with feedback for a new case."
+          },
+          "lesson-plan-time-scales": {
+            "answer": "n/a",
+            "evidence": "There are no clock times or elapsed checkpoints beside the activity lengths. The right column shows the five durations and a separate 45 min total."
+          },
+          "lesson-plan-session": {
+            "answer": "yes",
+            "evidence": "The bold 45 min total follows the recap, and the individual durations of 5, 5, 25, 5 and 5 minutes add up to it."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The dark headline is crisp on white, and the smaller blue-gray Toronto subtitle and Duration heading are distinct on the same surface."
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "Fine rules and padding separate the modeled conversation and paired conversation rows, each of which contains an activity and a duration."
+          },
+          "cell-contrast": {
+            "answer": "yes",
+            "evidence": "The exit-ticket sentence and its aligned 5 min are both set in dark regular type on white."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Learning activity sits directly over the descriptions and Duration over the right-aligned minute counts."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The headline calls it paired practice and the highlighted activity describes the same exercise as practicing a feedback conversation in pairs."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category labels sit beside horizontal bars. Under Learning activity, each action begins at the left edge of a text row."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Learning activity and Duration are darker blue-gray than the white field above the table rule."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "The heavy 25 min and 45 min total are dark and readily visible on the white right-hand side."
+          }
+        },
+        "consulting": {
+          "lesson-plan-sequence": {
+            "answer": "yes",
+            "evidence": "Under the header rule, the instructor introduces the model and models the conversation before paired practice. The last action is a recap and next step after the exit ticket."
+          },
+          "lesson-plan-duration": {
+            "answer": "yes",
+            "evidence": "The right-hand column specifies 5 min for the introduction, demonstration, exit ticket and recap, and 25 min for paired practice."
+          },
+          "lesson-plan-activities": {
+            "answer": "yes",
+            "evidence": "Introduce, Model, Practice, Submit and Recap start the five rows and tell participants what will be done with the feedback material."
+          },
+          "lesson-plan-checks": {
+            "answer": "yes",
+            "evidence": "The penultimate line assigns a five-minute exercise in which learners submit feedback on a new case as an exit ticket."
+          },
+          "lesson-plan-time-scales": {
+            "answer": "n/a",
+            "evidence": "The table has no clock times or elapsed positions. The bold 25 min is an activity length under Duration and 45 min total is the workshop length below it."
+          },
+          "lesson-plan-session": {
+            "answer": "yes",
+            "evidence": "The emphasized practice takes 25 minutes, and the four other entries add 20 more, matching the workshop total below the last rule."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The near-black paired-practice claim stands out from white, and the slate Feedback workshop line remains clear underneath."
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "The thin separators enclose complete activity and time pairs, with a wide open gutter leading to the right-hand durations."
+          },
+          "cell-contrast": {
+            "answer": "yes",
+            "evidence": "The near-black text for Model a feedback conversation and its 5 min is readily legible across the white row."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The Duration label is set directly above the right edge of the times, while Learning activity aligns with the verbs on the left."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The paired practice named in the opening sentence is described using those same terms in the bold row, Practice a feedback conversation in pairs."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no horizontal bars with category labels. The introduction and model demonstration are written at the left of two ruled rows."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The smaller slate Duration and Learning activity labels stay clear against the white area before the dark header rule."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "The regular 5 min across from Submit and the bold 25 min above it are both dark on white and easy to distinguish."
+          }
+        },
+        "editorial": {
+          "lesson-plan-sequence": {
+            "answer": "yes",
+            "evidence": "The cream exhibit leads from introducing the model to modeling and rehearsing a conversation, then moves through the exit ticket to a closing recap."
+          },
+          "lesson-plan-duration": {
+            "answer": "yes",
+            "evidence": "The minutes align on the right side of all five activities. The pair exercise has a bold 25 min between regular 5 min entries."
+          },
+          "lesson-plan-activities": {
+            "answer": "yes",
+            "evidence": "Each line specifies an action. The middle row asks participants to practice a conversation in pairs and the closing row asks for a recap and a next step."
+          },
+          "lesson-plan-checks": {
+            "answer": "yes",
+            "evidence": "The line after the emphasized practice requires a submitted exit ticket containing feedback for a case learners have yet to address."
+          },
+          "lesson-plan-time-scales": {
+            "answer": "n/a",
+            "evidence": "No elapsed checkpoints or clock readings accompany the durations. The displayed time information is the minute count against each activity and the bold workshop total."
+          },
+          "lesson-plan-session": {
+            "answer": "yes",
+            "evidence": "Two five-minute entries lead into 25 minutes of practice and two more follow it, equaling the 45 min total at the lower right."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The dark heavy opening line and warm gray text specifying Feedback workshop, Toronto and 2026 read cleanly on cream."
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "Horizontal separators divide the filled rows, including the rule between the exit ticket and recap, with no empty row inserted."
+          },
+          "cell-contrast": {
+            "answer": "yes",
+            "evidence": "Both the long exit-ticket instruction and the 5 min at its far right use sharply visible dark type on the cream row."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The brown-gray Learning activity and Duration headers share a rule and sit over the text instructions and minute values respectively."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The claim about paired practice reappears as the action to practice in pairs in the middle row of the workshop table."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no category labels beside horizontal bars. The longest table label describes submitting an exit ticket with feedback for a new case."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The warm gray heading Duration remains clear against cream directly above the darker horizontal line."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "The bold 45 min total and the regular 5 min in the row just above have dark strokes on the same cream background."
+          }
+        },
+        "midnight": {
+          "lesson-plan-sequence": {
+            "answer": "yes",
+            "evidence": "On the navy slide the model is introduced, demonstrated and practiced in that order before an exit ticket and then a next-step recap."
+          },
+          "lesson-plan-duration": {
+            "answer": "yes",
+            "evidence": "The dark table supplies one light minute figure per activity, with the pair practice showing 25 min and all other lines 5 min."
+          },
+          "lesson-plan-activities": {
+            "answer": "yes",
+            "evidence": "The light entries specify introducing the model, modeling a conversation, practicing in pairs, submitting new-case feedback and naming a next step."
+          },
+          "lesson-plan-checks": {
+            "answer": "yes",
+            "evidence": "Learners submit feedback for a new case in the five-minute exit-ticket row above the closing recap."
+          },
+          "lesson-plan-time-scales": {
+            "answer": "n/a",
+            "evidence": "There are no time-of-day or elapsed markers. The light entries at the right are the labeled activity durations and a single session total below."
+          },
+          "lesson-plan-session": {
+            "answer": "yes",
+            "evidence": "The right column's four 5 min amounts plus the emphasized 25 min fill the 45 min total printed below them."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The white headline is bright on the dark slide, and the quieter blue-gray subtitle and column headings still stand out from navy."
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "Faint horizontal dividers separate adjoining entries. The bright paired-practice line is followed directly by the complete exit-ticket line."
+          },
+          "cell-contrast": {
+            "answer": "yes",
+            "evidence": "Both pieces of the closing activity row, the recap text and the 5 min at right, are white on uninterrupted dark navy."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The right-aligned Duration header gives a referent to the column of light 5 min and 25 min figures beneath it."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The large paired practice message points to the bold feedback conversation to be practiced in pairs within the same exhibit."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category labels adjoin horizontal bars. A light text column names activities and is separated by open space from the minute values."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Learning activity appears in light blue-gray above the white rule, with its letterforms clear on the navy field."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "The light 25 min is prominent against deep navy, and the ordinary 5 min directly below also remains clear."
+          }
+        },
+        "neutral": {
+          "lesson-plan-sequence": {
+            "answer": "yes",
+            "evidence": "The top-to-bottom progression introduces the feedback model, demonstrates a conversation, practices it in pairs, checks a new case and ends with a recap."
+          },
+          "lesson-plan-duration": {
+            "answer": "yes",
+            "evidence": "Each named activity gets a minute value on its own line, including the last recap at 5 min before the separate total."
+          },
+          "lesson-plan-activities": {
+            "answer": "yes",
+            "evidence": "The left cells give concrete instructions, such as modeling a feedback conversation and submitting a ticket with feedback, alongside the introduction, paired exercise and recap."
+          },
+          "lesson-plan-checks": {
+            "answer": "yes",
+            "evidence": "The fourth row makes the check observable by asking for an exit ticket that applies the feedback to a new case."
+          },
+          "lesson-plan-time-scales": {
+            "answer": "n/a",
+            "evidence": "The lesson plan has no clock schedule or elapsed timeline. There is one column marked Duration for the 5 min and 25 min amounts."
+          },
+          "lesson-plan-session": {
+            "answer": "yes",
+            "evidence": "The displayed 45 min session accommodates 10 min before practice, 25 min for practice, then 5 min each for the exit ticket and recap."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The nearly black workshop claim and dark gray 2026 subtitle remain easy to read against the white background."
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "The thin divider between the introduction and modeling line is followed by normal row padding, with content on both sides of the separator."
+          },
+          "cell-contrast": {
+            "answer": "yes",
+            "evidence": "The introduce line is near-black on white and its minute amount reads in the same dark color."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The left column names the learning activity over descriptions ending in a recap, while the Duration header directly tops the numbers for those activities."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Paired practice in the title uses the same terms as Practice a feedback conversation in pairs, the row highlighted with a 25 min duration."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The names are not beside horizontal bars. The bold practice instruction occupies the third row of a two-column schedule."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The gray column labels are clearly readable above the dark rule on white, with Learning activity starting at the far left."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "The near-black 5 min opposite the recap and the larger-weight 45 min total below are clearly visible on white."
+          }
+        },
+        "technical": {
+          "lesson-plan-sequence": {
+            "answer": "yes",
+            "evidence": "The compact plan starts by introducing and modeling feedback, sets paired practice in the middle, then calls for an exit ticket and a final recap."
+          },
+          "lesson-plan-duration": {
+            "answer": "yes",
+            "evidence": "A right-aligned 5 min is shown for both opening rows and both closing rows, with 25 min attached to the highlighted middle activity."
+          },
+          "lesson-plan-activities": {
+            "answer": "yes",
+            "evidence": "The verbs Introduce, Model, Practice, Submit and Recap each precede a named object or deliverable in the pale-blue table."
+          },
+          "lesson-plan-checks": {
+            "answer": "yes",
+            "evidence": "After paired practice, the activity text requires a submitted exit ticket containing feedback for another case."
+          },
+          "lesson-plan-time-scales": {
+            "answer": "n/a",
+            "evidence": "No clock or elapsed times are displayed alongside the lengths. The pale-blue table contains a Duration column and summarizes it at the bottom as 45 min total."
+          },
+          "lesson-plan-session": {
+            "answer": "yes",
+            "evidence": "The 25 min in the emphasized row leaves 20 minutes out of the displayed 45, precisely the four other 5 min slots."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The headline uses dark navy and the accompanying workshop location and year use blue-gray, both distinct from the cool light surface."
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "The tightly spaced model and practice rows are divided by a thin gray rule, and the right column is occupied on each activity line."
+          },
+          "cell-contrast": {
+            "answer": "yes",
+            "evidence": "The long instruction about a new case stays dark and legible across its pale row, with a clear 5 min at the opposite edge."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Learning activity is aligned with the introduction and later instructions, while Duration is anchored above the recurring minute readings."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The wording paired practice in the headline corresponds directly to the row's instruction to practice the feedback conversation in pairs."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No labels sit alongside horizontal bars. Model a feedback conversation and the other activities are written on ruled lines with minute counts."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The blue-gray Duration label has clearly defined dark strokes against the pale blue-white surface."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "The introductory 5 min and the bold 25 min for the third line stand out in navy on the light right-hand side."
           }
         }
       }

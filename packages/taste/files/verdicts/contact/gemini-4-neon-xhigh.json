@@ -1,42 +1,77 @@
 {
   "block": "contact",
-  "definition": "sha256:327492fc01b34127f10971be54b0fbf2d303ac782d005b700a21811384e06e6b",
+  "definition": "sha256:908bf1703249cdd6484ab78b6931511e397f0a18f5b634c759b82d721412163b",
   "checklist": "sha256:a602d6d86a8dd24e7c3940dd41e47a1061e22b4d22dbe103a4eeda7c570589f1",
   "judge": {
     "vendor": "google",
     "model": "gemini-4-neon-xhigh"
   },
-  "date": "2026-12-03",
-  "images": {
-    "editorial": "sha256:3b3a7f0158ca388797a59578fe9d78002ca8f7238fe5bbf73c4d305aa5d9af58",
-    "consulting": "sha256:fbd15d4e6cea3a03128c9028c179cc58df895c42419003bb5c312ab7e1310eac",
-    "midnight": "sha256:e3df4ad6266283ba62c99be7569e47dce811b7e7f1c0e47a7513bec5fac2c798",
-    "technical": "sha256:b1b73af3c0785fba298c440333c916ac01d81134b147374e28502cf074c3cd67"
-  },
-  "answers": {
-    "consulting": {
-      "label-plain-terms": {
-        "answer": "n/a",
-        "evidence": "No exhibit with labels is shown: the slide holds only three unlabelled contact entries (Maya Chen, Sam Okafor, and Lena Berg) listing name, role, bare UK phone number, and email with no chart labels or accompanying prose."
-      }
-    },
-    "editorial": {
-      "contact-real-portrait": {
-        "answer": "n/a",
-        "evidence": "No photos are shown: all three contacts (Maya Chen, Sam Okafor, and Lena Berg) use circular monogram circles bearing the initials MC, SO, and LB instead of portraits."
-      }
-    },
-    "midnight": {
-      "label-plain-terms": {
-        "answer": "n/a",
-        "evidence": "No exhibit shows labels here: on the dark canvas, three people's contact blocks pair MC, SO, and LB monogram badges with plain role titles, phone numbers, and fathom.example addresses without field prefixes or explanatory text."
-      }
-    },
-    "technical": {
-      "label-plain-terms": {
-        "answer": "n/a",
-        "evidence": "No exhibit or labels appear on this slide: it renders a standalone three-column contact strip (Engagement partner, Operations lead, and Finance lead beside initial circles) with no caption, heading, or labelled graphic."
-      }
+  "date": "2026-12-06",
+  "images": {},
+  "answers": {},
+  "history": [
+    {
+      "definition": "sha256:327492fc01b34127f10971be54b0fbf2d303ac782d005b700a21811384e06e6b",
+      "checklist": "sha256:a602d6d86a8dd24e7c3940dd41e47a1061e22b4d22dbe103a4eeda7c570589f1",
+      "images": {
+        "editorial": "sha256:3b3a7f0158ca388797a59578fe9d78002ca8f7238fe5bbf73c4d305aa5d9af58",
+        "consulting": "sha256:fbd15d4e6cea3a03128c9028c179cc58df895c42419003bb5c312ab7e1310eac",
+        "midnight": "sha256:e3df4ad6266283ba62c99be7569e47dce811b7e7f1c0e47a7513bec5fac2c798",
+        "technical": "sha256:b1b73af3c0785fba298c440333c916ac01d81134b147374e28502cf074c3cd67"
+      },
+      "date": "2026-12-06",
+      "answers": {
+        "consulting": {
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "No exhibit with labels is shown: the slide holds only three unlabelled contact entries (Maya Chen, Sam Okafor, and Lena Berg) listing name, role, bare UK phone number, and email with no chart labels or accompanying prose."
+          }
+        },
+        "editorial": {
+          "contact-real-portrait": {
+            "answer": "n/a",
+            "evidence": "No photos are shown: all three contacts (Maya Chen, Sam Okafor, and Lena Berg) use circular monogram circles bearing the initials MC, SO, and LB instead of portraits."
+          }
+        },
+        "midnight": {
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "No exhibit shows labels here: on the dark canvas, three people's contact blocks pair MC, SO, and LB monogram badges with plain role titles, phone numbers, and fathom.example addresses without field prefixes or explanatory text."
+          }
+        },
+        "technical": {
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "No exhibit or labels appear on this slide: it renders a standalone three-column contact strip (Engagement partner, Operations lead, and Finance lead beside initial circles) with no caption, heading, or labelled graphic."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "consulting",
+          "rule": "label-plain-terms",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "contact-real-portrait",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-plain-terms",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-plain-terms",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        }
+      ]
     }
-  }
+  ]
 }

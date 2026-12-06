@@ -1,8 +1,8 @@
 import { BlockPropertyError, filled, keysOf, list, reference, text, type Property, counts } from "../block-props.js"
 import { subtitleMeaning, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
-import { gridOf, none, ruledRows, stacked } from "./table.js"
-import { originBox } from "../block-tree.js"
+import { gridOf, none, ruledRows } from "./table.js"
+import { columnFrame, originBox } from "../block-tree.js"
 
 const rules = counts({ fewest: 2, most: 8 })
 const advice =
@@ -75,59 +75,60 @@ export const lessonPlan = defineBlock({
       t: kind === "head" ? 0 : "{space.150}",
       b: kind === "head" ? "{space.075}" : "{space.150}",
     }))
-    return {
-      type: "frame",
-      name: "Lesson plan",
-      props: {
-        box: originBox("{sizing.lessonPlan.w}", "{sizing.lessonPlan.minimum.h}"),
-        sizing: { w: "fixed", h: "hug" },
-        layout: stacked,
-      },
-      children: [
-        ...(title === "" ? [] : [kit.part("header", { name: "Title", text: title, size: "smaller" })]),
+    const totalRow = complete
+      ? [
+          kit.part(
+            "value-label",
+            {
+              name: "Lesson total",
+              text:
+                sessionMinutes === null || sessionMinutes === total
+                  ? `${total} min total`
+                  : `${total} min of ${sessionMinutes} min session`,
+              weight: "bold",
+              align: "right",
+              table: "body",
+            },
+            { cell: { row: 0, col: 0, colSpan: 2 } },
+          ),
+        ]
+      : []
+    return columnFrame(
+      "Lesson plan",
+      { box: originBox("{sizing.lessonPlan.w}", "{sizing.lessonPlan.minimum.h}"), sizing: { w: "fixed", h: "hug" } },
+      [
+        ...(title === "" ? [] : [kit.part("header", { name: "Title", text: title, size: "small" })]),
         ...(subtitle === "" ? [] : [kit.part("caption", { name: "Subtitle", text: subtitle })]),
-        {
-          type: "frame",
-          name: "Lesson activities",
-          props: { sizing: { w: "fill", h: "hug" }, layout: { ...stacked, padding: { ...none, t: "{space.200}" } } },
-          children: ruledRows(kit, {
+        columnFrame(
+          "Lesson activities",
+          { sizing: { w: "fill", h: "hug" }, padding: { ...none, t: "{space.200}" } },
+          ruledRows(kit, {
             header: [
               kit.part("cell", { name: "Activity header", text: "Learning activity", role: "head" }),
               kit.part("cell", { name: "Duration header", text: "Duration", role: "head", align: "end" }),
             ],
-            body: activities.map(({ activity, minutes }) => {
-              const weight = complete && minutes !== null && minutes > total / 2 ? "bold" : "regular"
-              return [
-                kit.part("label", { name: "Activity", text: activity, table: "body", weight }),
-                kit.part("value-label", {
-                  name: "Duration",
-                  text: minutes === null ? "Time TBD" : `${minutes} min`,
-                  align: "right",
-                  table: "body",
-                  weight,
-                }),
-              ]
-            }),
-            rowNames: keysOf(activities.map(({ activity }) => `Lesson: ${activity}`)),
-            total: false,
+            body: [
+              ...activities.map(({ activity, minutes }) => {
+                const weight = complete && minutes !== null && minutes > total / 2 ? "bold" : "regular"
+                return [
+                  kit.part("label", { name: "Activity", text: activity, table: "body", weight }),
+                  kit.part("value-label", {
+                    name: "Duration",
+                    text: minutes === null ? "Time TBD" : `${minutes} min`,
+                    align: "right",
+                    table: "body",
+                    weight,
+                  }),
+                ]
+              }),
+              ...(complete ? [totalRow] : []),
+            ],
+            rowNames: [...keysOf(activities.map(({ activity }) => `Lesson: ${activity}`)), "Total"],
+            total: complete,
             grid,
           }),
-        },
-        ...(complete
-          ? [
-              kit.part("value-label", {
-                name: "Lesson total",
-                text:
-                  sessionMinutes === null || sessionMinutes === total
-                    ? `${total} min total`
-                    : `${total} min of ${sessionMinutes} min session`,
-                weight: "bold",
-                align: "right",
-                table: "body",
-              }),
-            ]
-          : []),
+        ),
       ],
-    }
+    )
   },
 })

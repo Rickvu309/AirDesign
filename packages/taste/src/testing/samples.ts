@@ -3,6 +3,7 @@ import { blocks } from "../blocks/index.js"
 import { orgChartComparisonSample } from "../org-chart-comparison-sample.js"
 import { compareSamples } from "./compare-samples.js"
 import { fixtureVariants, type Sample } from "./fixture-variants.js"
+import { iconGridSample } from "./icon-grid-sample.js"
 import { samplePictures } from "./sample-pictures.js"
 import { proveChartSamples, proveChartVariantSamples } from "./prove-chart-samples.js"
 import { stateSamples, stateVariantSamples } from "./state-samples.js"
@@ -76,6 +77,7 @@ const samples: Readonly<Record<string, Sample>> = {
   "benchmark-table": { title: "North East has the most GP visits per person" },
   "competitor-grid": { title: "We offer self-serve in the EU and US" },
   "cost-benefit": { title: "Estimated benefits exceed costs by £4.1m over ten years" },
+  milestones: { title: "The board decides on Germany after the Benelux rollout" },
   "do-and-dont": { title: "Make the finding clear and the numbers easy to check" },
   "myth-and-fact": { title: "What to know about flu and vaccination" },
   ...compareSamples,
@@ -253,20 +255,7 @@ const samples: Readonly<Record<string, Sample>> = {
     ],
   },
   "hero-picture": { picture: samplePictures["hamburg-terminal-at-night.jpg"] },
-  "icon-grid": {
-    items: [
-      { label: "Book a gate slot", detail: "Pick a 30-minute window up to two days ahead.", icon: "calendar-clock" },
-      { label: "See the live queue", detail: "Wait times refresh every minute at both gates.", icon: "hourglass" },
-      {
-        label: "Check the box is ready",
-        detail: "Know it is released before leaving the depot.",
-        icon: "package-check",
-      },
-      { label: "Send customs papers", detail: "Upload them once; the gate reads them on arrival.", icon: "file-check" },
-      { label: "Find the pickup bay", detail: "The app shows the bay and the road to it.", icon: "map-pin" },
-      { label: "Get delay alerts", detail: "A message arrives when a crane falls behind.", icon: "bell-ring" },
-    ],
-  },
+  "icon-grid": iconGridSample,
   "rollout-map": {
     sites: [["London", -0.128, 51.507]],
     source: "UK outpatient letters rollout schedule (AirDesign demo, 2027)",

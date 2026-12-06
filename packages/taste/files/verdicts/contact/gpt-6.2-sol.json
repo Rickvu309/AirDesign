@@ -1,45 +1,295 @@
 {
   "block": "contact",
-  "definition": "sha256:327492fc01b34127f10971be54b0fbf2d303ac782d005b700a21811384e06e6b",
+  "definition": "sha256:908bf1703249cdd6484ab78b6931511e397f0a18f5b634c759b82d721412163b",
   "checklist": "sha256:a602d6d86a8dd24e7c3940dd41e47a1061e22b4d22dbe103a4eeda7c570589f1",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
-  "date": "2026-12-03",
+  "date": "2026-12-06",
   "images": {
-    "clinical": "sha256:2a66d8ce75357e6e7c3e5780ec91fc8e68a60ef652dd85b072238d8cec00d572",
-    "consulting": "sha256:fbd15d4e6cea3a03128c9028c179cc58df895c42419003bb5c312ab7e1310eac",
-    "technical": "sha256:b1b73af3c0785fba298c440333c916ac01d81134b147374e28502cf074c3cd67",
-    "neutral": "sha256:a9dda53fa8163d18448620c4024180b4e5a12366ef0d0810ee0d95dcbab65862"
+    "clinical": "sha256:0bb3d014c950baad35db65bb30bc3cbc64dfdc501e50216bb689fee983805b58",
+    "consulting": "sha256:eb3f9dcaa9151d3c61e743e18b3d6abe30d51f711ce2ec78fda64b61a1969594",
+    "editorial": "sha256:ae9633157584aaae030f44ec11218c54aa97b6e2f234610db31e2e1f7c1317a8",
+    "midnight": "sha256:576ccfa8321f3287ced46f3e6106b85a562086d8795b624c086b41df1b4e8f40",
+    "neutral": "sha256:26d169325e757845fb47e112777047ed3b34de03ae828835ecbd3b7f754da32b",
+    "technical": "sha256:5e1e6dbfded0aca136c7cc6ebcc99299ccb869ccfd345e9ffd034bb8033e1935"
   },
   "answers": {
     "clinical": {
-      "label-plain-terms": {
-        "answer": "no",
-        "evidence": "The slide stacks roles such as Engagement partner above a bare phone number and email address. It has no field label and accompanying exhibit text that name the same item."
+      "contact-reachable": {
+        "answer": "yes",
+        "evidence": "Maya, Sam and Lena each have a plain-text +44 number and a full email address printed to the right of their initial badges."
+      },
+      "contact-same-order": {
+        "answer": "yes",
+        "evidence": "In all three columns the phone line appears just below a gap after the role, and the email is the last line."
+      },
+      "contact-phone-style": {
+        "answer": "yes",
+        "evidence": "The numbers all use spaced groups and begin with +44 20 7946, ending in 0321, 0784 and 0562 on their own lines."
       },
       "contact-real-portrait": {
         "answer": "n/a",
-        "evidence": "There are no photos. The three pale disks in the contact row carry the monograms MC, SO, and LB beside each person's details."
+        "evidence": "No photos appear. Maya’s card has dark blue-gray MC initials centered in a pale circle, and Sam and Lena have the same treatment with their own initials."
+      },
+      "contact-name-first": {
+        "answer": "yes",
+        "evidence": "The bold full names begin the text beside each circle. The smaller lines below each name show its role, phone and then email."
+      },
+      "contact-equal-cards": {
+        "answer": "yes",
+        "evidence": "Three same-length top rules mark equal columns, each with a same-size circle and a four-line contact block at the same inset."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "‘Contact the team’ is dark navy in a large bold sans serif on the white canvas. Its strokes are much darker than the nearby rules."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "MC is paired directly with Maya Chen at left, and ‘Engagement partner’ sits under her name in the same contact block."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The person labels use full names such as ‘Lena Berg’, with ‘Finance lead’ spelled out beneath and Lena repeated in her email."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are no category labels beside horizontal bars. The thin horizontal rules sit above the three contact columns."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The role ‘Engagement partner’ reads in dark blue-gray against white. ‘MC’ is clearly darker than the pale circle behind it."
       }
     },
     "consulting": {
+      "contact-reachable": {
+        "answer": "yes",
+        "evidence": "The row provides sam@fathom.example in the middle and matching written email addresses for Maya and Lena. Each also has a telephone line."
+      },
+      "contact-same-order": {
+        "answer": "yes",
+        "evidence": "Maya’s and Lena’s entries bracket Sam’s, and every column places a role under the name, a phone under the role and an email at the bottom."
+      },
+      "contact-phone-style": {
+        "answer": "yes",
+        "evidence": "Sam’s +44 20 7946 0784 uses the same four space-separated groups as the numbers on either side. The addresses shown are emails on separate rows."
+      },
       "contact-real-portrait": {
         "answer": "n/a",
-        "evidence": "No photos appear anywhere in the row. Sam Okafor's center entry pairs a gray SO disk with the Operations lead title, flanked by MC and LB disks."
+        "evidence": "The row has no photos. The middle gray avatar is a centered ‘SO’ monogram, with matching initials-only avatars for the other two people."
+      },
+      "contact-name-first": {
+        "answer": "yes",
+        "evidence": "‘Sam Okafor’ sits at the top of the middle stack in its largest bold text just as the other two full names do. The role leads the smaller details below."
+      },
+      "contact-equal-cards": {
+        "answer": "yes",
+        "evidence": "The first and last contact columns mirror the center one in span and height, with a gray circle, aligned name and role, and the two channel rows."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The dark serif ‘Contact the team’ headline reads clearly against white, and the three bold sans-serif names below have similarly high contrast."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "‘Operations lead’ is directly below Sam Okafor to the right of SO, and the gutter keeps that group separate from Maya and Lena."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The name ‘Sam Okafor’ plainly identifies the person reached at sam@fathom.example, and ‘Operations lead’ is written in full under his name."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars have category labels. Under the serif title, the names label person columns with monograms and contact details."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The letters ‘SO’ are dark gray against the light gray avatar in the middle, and the smaller operations-role text sits on plain white."
+      }
+    },
+    "editorial": {
+      "contact-reachable": {
+        "answer": "yes",
+        "evidence": "All three cream-background entries include two typeset contact lines. Lena’s give +44 20 7946 0562 and lena@fathom.example in full."
+      },
+      "contact-same-order": {
+        "answer": "yes",
+        "evidence": "Across the row, the warm-gray role labels occupy the same line under the names. Every phone follows their role and precedes the corresponding email."
+      },
+      "contact-phone-style": {
+        "answer": "yes",
+        "evidence": "The three number rows use a plus sign for the country code and one space between digit groups. The email for each is on the next line by itself."
+      },
+      "contact-real-portrait": {
+        "answer": "n/a",
+        "evidence": "The three cards show no photos. Beside Lena Berg, the beige circle contains the letters ‘LB’, with matching initials beside Maya and Sam."
+      },
+      "contact-name-first": {
+        "answer": "yes",
+        "evidence": "‘Lena Berg’ leads the right-hand stack in the largest weight and size, above ‘Finance lead’, her number and her email. The other two stacks follow that hierarchy."
+      },
+      "contact-equal-cards": {
+        "answer": "yes",
+        "evidence": "The beige disks have the same diameter across three equal spans. Each text stack lines up on the same name, role, number and address rows."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The near-black serif heading has a clean warm-white field behind it, and the bold names below retain the same strong separation from that field."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The brown LB initials sit beside the Lena Berg text. ‘Finance lead’ aligns with her full name rather than crossing into either of the other entries."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The left column uses ‘Maya Chen’ and the full role ‘Engagement partner’, with ‘maya’ visible again in the address for that entry."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "The slide has no labeled horizontal bars. The three upper hairlines divide off a row of people whose names start beside beige circles."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "‘Finance lead’ is dark warm gray against cream, and the warm gray LB initials remain distinct on their slightly deeper beige circle."
+      }
+    },
+    "midnight": {
+      "contact-reachable": {
+        "answer": "yes",
+        "evidence": "Each of the three dark entries has both phone and email written out in bright text, from +44 20 7946 0321 for Maya to lena@fathom.example for Lena."
+      },
+      "contact-same-order": {
+        "answer": "yes",
+        "evidence": "The white names and muted role labels head each stack, and the two white channel lines always put the number above the email."
+      },
+      "contact-phone-style": {
+        "answer": "yes",
+        "evidence": "Each number displays the same spaced +44 20 7946 pattern and ends in a four-digit group. Those three numbers occupy their own row above the emails."
+      },
+      "contact-real-portrait": {
+        "answer": "n/a",
+        "evidence": "No photo appears on the dark slide. Its avatar shapes are navy disks with pale MC, SO and LB letters."
+      },
+      "contact-name-first": {
+        "answer": "yes",
+        "evidence": "The first and largest type in Maya’s, Sam’s and Lena’s entries is the bright full name. Below it are a subdued role line and the two smaller contact lines."
+      },
+      "contact-equal-cards": {
+        "answer": "yes",
+        "evidence": "Three equal-width groups repeat the same dark disk and details layout. The upper rules, name baselines and final email baselines line up across the slide."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "A white ‘Contact the team’ title stands out against the near-black navy canvas. Each contact name also uses bright lettering against that navy."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The first white name ‘Maya Chen’ is next to the MC disk and immediately above the ‘Engagement partner’ label and Maya’s channels."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The card headings give the people’s full names, with everyday role labels such as ‘Finance lead’ under Lena Berg and the corresponding first name in the email."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are no category labels next to horizontal bars. The marks beside the text are round avatars, with three faint rules above them."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The blue-gray ‘Operations lead’ line reads clearly on the inky canvas, and the similarly pale SO initials are legible within their navy disk."
       }
     },
     "neutral": {
+      "contact-reachable": {
+        "answer": "yes",
+        "evidence": "Maya, Sam and Lena each have a number and a full @fathom.example address as visible text below the role. Maya’s address begins ‘maya@’."
+      },
+      "contact-same-order": {
+        "answer": "yes",
+        "evidence": "The same text order repeats left to right. The roles form the first smaller row, the three phone numbers align one row above the three email addresses."
+      },
+      "contact-phone-style": {
+        "answer": "yes",
+        "evidence": "The numbers for Maya, Sam and Lena all begin +44 20 7946 and use a final spaced four-digit group. Each phone has a separate line from the email."
+      },
       "contact-real-portrait": {
         "answer": "n/a",
-        "evidence": "There are no photos. The left contact for Engagement partner Maya Chen has MC in a flat circle, and the other two entries use the same circle treatment for their initials."
+        "evidence": "The panel contains no people photos. Next to the full names are cool-gray circles with centered initials as identifiers."
+      },
+      "contact-name-first": {
+        "answer": "yes",
+        "evidence": "Full names such as ‘Maya Chen’ are the biggest text within their own columns, above the smaller role wording, phone number and email."
+      },
+      "contact-equal-cards": {
+        "answer": "yes",
+        "evidence": "The three light-gray circles begin at evenly spaced column starts, with equal-looking spans and the same four lines at the same offset to the right."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The large sans-serif header is nearly black on bright white, matching the strong dark-on-white treatment of the names below."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "‘Finance lead’ is underneath Lena Berg within the right-hand column and shares a left edge with her two contact lines."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The roles are written in full, from ‘Engagement partner’ at the left to ‘Finance lead’ at the right, and appear under the full names used to identify each entry."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are no horizontal bar categories. The equal-width columns are introduced by gray rules and hold names beside circular badges."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The slate-colored ‘Finance lead’ and the darker Lena Berg above it remain clear on white. The LB lettering has its own light-gray background."
       }
     },
     "technical": {
+      "contact-reachable": {
+        "answer": "yes",
+        "evidence": "Beneath the blue-gray role line in each column are a written UK number and an email. The center entry shows +44 20 7946 0784 and sam@fathom.example."
+      },
+      "contact-same-order": {
+        "answer": "yes",
+        "evidence": "Each left-aligned name is followed by a role and then, after a gap, the telephone and email rows in that same order."
+      },
+      "contact-phone-style": {
+        "answer": "yes",
+        "evidence": "All three numbers use the international +44 prefix, spaces rather than punctuation between groups, and a four-digit ending. The emails sit below them."
+      },
       "contact-real-portrait": {
         "answer": "n/a",
-        "evidence": "No photos appear in this blue-gray contact strip. Lena Berg's right-hand block starts with an LB circle and then lists her Finance lead role, phone, and email."
+        "evidence": "No photos appear. On the pale blue slide, the three avatar disks are a little darker than the page and contain only MC, SO and LB."
+      },
+      "contact-name-first": {
+        "answer": "yes",
+        "evidence": "The dark, large names begin each entry at the top edge of the text stack, with the smaller role, phone and email in the next three positions."
+      },
+      "contact-equal-cards": {
+        "answer": "yes",
+        "evidence": "Equal-width rules mark the three contact areas. The pale disks and the four details use matching positions and heights from Maya at left to Lena at right."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The dark navy ‘Contact the team’ heading is strongly separated from the pale blue page. The bold contact names share that foreground treatment."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Sam Okafor’s full name heads the center set of contact details beside the SO circle, with his operations role immediately below."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "‘Maya Chen’ identifies the same contact whose email starts with ‘maya’, and the adjacent ‘Engagement partner’ label uses full words."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No labels sit beside horizontal bars. The blue-gray hairlines are dividers above the initials and written contact details."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "‘Engagement partner’ is dark blue-gray on the cool near-white page, and the MC initials have distinct dark strokes against their light-blue disk."
       }
     }
   },
@@ -57,6 +307,47 @@
           "contact-real-portrait": {
             "answer": "yes",
             "evidence": "The cool-grey circle beside Maya Chen’s bold name shows MC. Sam and Lena also have lettered circles, so the row uses initials for every contact."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:327492fc01b34127f10971be54b0fbf2d303ac782d005b700a21811384e06e6b",
+      "checklist": "sha256:a602d6d86a8dd24e7c3940dd41e47a1061e22b4d22dbe103a4eeda7c570589f1",
+      "images": {
+        "clinical": "sha256:2a66d8ce75357e6e7c3e5780ec91fc8e68a60ef652dd85b072238d8cec00d572",
+        "consulting": "sha256:fbd15d4e6cea3a03128c9028c179cc58df895c42419003bb5c312ab7e1310eac",
+        "technical": "sha256:b1b73af3c0785fba298c440333c916ac01d81134b147374e28502cf074c3cd67",
+        "neutral": "sha256:a9dda53fa8163d18448620c4024180b4e5a12366ef0d0810ee0d95dcbab65862"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-plain-terms": {
+            "answer": "no",
+            "evidence": "The slide stacks roles such as Engagement partner above a bare phone number and email address. It has no field label and accompanying exhibit text that name the same item."
+          },
+          "contact-real-portrait": {
+            "answer": "n/a",
+            "evidence": "There are no photos. The three pale disks in the contact row carry the monograms MC, SO, and LB beside each person's details."
+          }
+        },
+        "consulting": {
+          "contact-real-portrait": {
+            "answer": "n/a",
+            "evidence": "No photos appear anywhere in the row. Sam Okafor's center entry pairs a gray SO disk with the Operations lead title, flanked by MC and LB disks."
+          }
+        },
+        "neutral": {
+          "contact-real-portrait": {
+            "answer": "n/a",
+            "evidence": "There are no photos. The left contact for Engagement partner Maya Chen has MC in a flat circle, and the other two entries use the same circle treatment for their initials."
+          }
+        },
+        "technical": {
+          "contact-real-portrait": {
+            "answer": "n/a",
+            "evidence": "No photos appear in this blue-gray contact strip. Lena Berg's right-hand block starts with an LB circle and then lists her Finance lead role, phone, and email."
           }
         }
       }

@@ -1,298 +1,14 @@
 {
   "block": "contact",
-  "definition": "sha256:327492fc01b34127f10971be54b0fbf2d303ac782d005b700a21811384e06e6b",
+  "definition": "sha256:908bf1703249cdd6484ab78b6931511e397f0a18f5b634c759b82d721412163b",
   "checklist": "sha256:a602d6d86a8dd24e7c3940dd41e47a1061e22b4d22dbe103a4eeda7c570589f1",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-03",
-  "images": {
-    "clinical": "sha256:2a66d8ce75357e6e7c3e5780ec91fc8e68a60ef652dd85b072238d8cec00d572",
-    "consulting": "sha256:fbd15d4e6cea3a03128c9028c179cc58df895c42419003bb5c312ab7e1310eac",
-    "editorial": "sha256:3b3a7f0158ca388797a59578fe9d78002ca8f7238fe5bbf73c4d305aa5d9af58",
-    "midnight": "sha256:e3df4ad6266283ba62c99be7569e47dce811b7e7f1c0e47a7513bec5fac2c798",
-    "neutral": "sha256:a9dda53fa8163d18448620c4024180b4e5a12366ef0d0810ee0d95dcbab65862",
-    "technical": "sha256:b1b73af3c0785fba298c440333c916ac01d81134b147374e28502cf074c3cd67"
-  },
-  "answers": {
-    "clinical": {
-      "contact-reachable": {
-        "answer": "yes",
-        "evidence": "Maya, Sam and Lena each have a +44 number and a fathom.example email set as text."
-      },
-      "contact-same-order": {
-        "answer": "yes",
-        "evidence": "All three columns run name, role, phone, email."
-      },
-      "contact-phone-style": {
-        "answer": "yes",
-        "evidence": "0321, 0784 and 0562 all follow '+44 20 7946 xxxx'; no address is given."
-      },
-      "contact-name-first": {
-        "answer": "yes",
-        "evidence": "Bold names top each text stack and are largest, over grey role then phone and email."
-      },
-      "contact-equal-cards": {
-        "answer": "yes",
-        "evidence": "Three evenly spaced columns, each with an equal circle and four text lines."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Dark slate names and blue-grey roles read clearly on white."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each initials circle sits beside its own name, so MC, SO and LB are unambiguous."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Slate initials on pale circles and dark contact lines on white are legible."
-      },
-      "contact-real-portrait": {
-        "answer": "no",
-        "evidence": "All three people (Maya Chen, Sam Okafor, Lena Berg) have a pale grey-green circle holding the initials MC, SO, LB instead of a portrait, so the portrait slot has no real photo."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Roles are plain words, 'Engagement partner', 'Operations lead', 'Finance lead', with bare phone numbers and emails beneath; no jargon and no conflicting term elsewhere on the slide."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Three light-grey initial circles with name, role, phone and email; no horizontal bars."
-      }
-    },
-    "consulting": {
-      "contact-reachable": {
-        "answer": "yes",
-        "evidence": "Every column lists a phone number and an email address as text."
-      },
-      "contact-same-order": {
-        "answer": "yes",
-        "evidence": "Order is name, role, phone, email for Maya, Sam and Lena alike."
-      },
-      "contact-phone-style": {
-        "answer": "yes",
-        "evidence": "Three numbers share the +44 20 7946 grouping; no address appears."
-      },
-      "contact-name-first": {
-        "answer": "yes",
-        "evidence": "Navy bold name is top and biggest; grey role, then number and email below."
-      },
-      "contact-equal-cards": {
-        "answer": "yes",
-        "evidence": "Identical circle sizes, column pitch and parts across the row."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black navy and mid-grey text on white are clearly readable."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Initials match the adjacent name in each column."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark grey initials on light grey circles remain distinct."
-      },
-      "contact-real-portrait": {
-        "answer": "no",
-        "evidence": "The three avatar circles are neutral light grey with grey initials MC, SO, LB; no real portrait is shown for any of the three people."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Grey initial discs MC, SO, LB with contact lines beside them; no bars."
-      },
-      "label-plain-terms": {
-        "answer": "n/a",
-        "evidence": "No exhibit with labels: it shows three grey-circle contact cards (Maya Chen, Sam Okafor, Lena Berg) with role lines and phone/email, no chart or diagram to label."
-      }
-    },
-    "editorial": {
-      "contact-reachable": {
-        "answer": "yes",
-        "evidence": "Phone and email text appear under all three names on the cream ground."
-      },
-      "contact-same-order": {
-        "answer": "yes",
-        "evidence": "Phone comes before email in every column, after name and role."
-      },
-      "contact-phone-style": {
-        "answer": "yes",
-        "evidence": "All numbers are spaced as +44 20 7946 plus four digits; no address."
-      },
-      "contact-name-first": {
-        "answer": "yes",
-        "evidence": "Large bold near-black names lead, followed by brown-grey role, phone, email."
-      },
-      "contact-equal-cards": {
-        "answer": "yes",
-        "evidence": "The three entries are the same size with circle, name, role, phone and email."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Black names and brown-grey roles stand out well on cream."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each circle's initials agree with the name to its right."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "'Engagement partner' and the lead roles are plain; nothing else names them differently."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Brown-grey initials on beige discs are readable, as are the dark contact lines."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Cream slide with beige initial circles and contact text; no horizontal bars."
-      },
-      "contact-real-portrait": {
-        "answer": "n/a",
-        "evidence": "The three contacts (Maya Chen, Sam Okafor, Lena Berg) are represented by beige circles with initials MC, SO, LB; no photos are shown."
-      }
-    },
-    "midnight": {
-      "contact-reachable": {
-        "answer": "yes",
-        "evidence": "White phone and email text is given for each of the three people."
-      },
-      "contact-same-order": {
-        "answer": "yes",
-        "evidence": "Every stack reads name, role, number, email."
-      },
-      "contact-phone-style": {
-        "answer": "yes",
-        "evidence": "Numbers 0321, 0784, 0562 are written identically; no address."
-      },
-      "contact-name-first": {
-        "answer": "yes",
-        "evidence": "Bold white name is first and largest over muted role and white contact lines."
-      },
-      "contact-equal-cards": {
-        "answer": "yes",
-        "evidence": "Three equal columns with same disc diameter and same four lines."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "White names and light blue-grey roles are clear on dark navy."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Initials sit next to the person they abbreviate."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Light blue-grey initials show clearly on the slightly lighter navy discs."
-      },
-      "contact-real-portrait": {
-        "answer": "n/a",
-        "evidence": "Three contact entries (Maya Chen, Sam Okafor, Lena Berg) use dark circles with initials MC, SO, LB; no photos are shown."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Dark slide with initial discs beside name, role, phone and email; no horizontal bars."
-      },
-      "label-plain-terms": {
-        "answer": "n/a",
-        "evidence": "No exhibit showing labels here: three navy-circle contact cards with white names, grey roles like Finance lead, and plain phone and email lines."
-      }
-    },
-    "neutral": {
-      "contact-reachable": {
-        "answer": "yes",
-        "evidence": "Each person shows both a telephone number and an email in text."
-      },
-      "contact-same-order": {
-        "answer": "yes",
-        "evidence": "Name, role, phone, email repeats unchanged across the three."
-      },
-      "contact-phone-style": {
-        "answer": "yes",
-        "evidence": "Consistent international +44 spacing on all three numbers; no address shown."
-      },
-      "contact-name-first": {
-        "answer": "yes",
-        "evidence": "Bold black name heads each column at the largest size, role and contacts beneath."
-      },
-      "contact-equal-cards": {
-        "answer": "yes",
-        "evidence": "Columns match in width, avatar size and content."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Black and medium-grey text on pure white is easy to read."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "MC, SO and LB each pair with the adjacent full name."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Job titles are plain and not duplicated in other terms."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Grey initials on very pale discs are readable."
-      },
-      "contact-real-portrait": {
-        "answer": "no",
-        "evidence": "Each person has a very pale lavender-grey circle with the initials MC, SO or LB in place of a photo; no person has a real portrait."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Pale grey initial avatars with name, role and contact details; no bars."
-      }
-    },
-    "technical": {
-      "contact-reachable": {
-        "answer": "yes",
-        "evidence": "Maya, Sam and Lena each have a typed phone number and email."
-      },
-      "contact-same-order": {
-        "answer": "yes",
-        "evidence": "The number precedes the email in all three, after name and role."
-      },
-      "contact-phone-style": {
-        "answer": "yes",
-        "evidence": "Uniform '+44 20 7946' blocks on every line; no address."
-      },
-      "contact-name-first": {
-        "answer": "yes",
-        "evidence": "Bold navy name tops the stack and outsizes the slate role and contact lines."
-      },
-      "contact-equal-cards": {
-        "answer": "yes",
-        "evidence": "Three same-sized entries evenly placed with identical parts."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Navy names and slate roles are distinct on the blue-white ground."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Disc initials correspond to the name immediately right."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Slate initials on pale grey-blue discs and navy contact text read clearly."
-      },
-      "contact-real-portrait": {
-        "answer": "no",
-        "evidence": "Three pale blue-grey circles carry only the initials MC, SO and LB beside Maya, Sam and Lena; none shows a real portrait."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Blue-tinted initial circles with contact entries; no horizontal bars."
-      },
-      "label-plain-terms": {
-        "answer": "n/a",
-        "evidence": "No labelled exhibit: just three pale lavender-circle contact cards on an off-white slide, each pairing initials, a name, a role and contact details."
-      }
-    }
-  },
+  "date": "2026-12-06",
+  "images": {},
+  "answers": {},
   "history": [
     {
       "definition": "sha256:327492fc01b34127f10971be54b0fbf2d303ac782d005b700a21811384e06e6b",
@@ -728,50 +444,739 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:327492fc01b34127f10971be54b0fbf2d303ac782d005b700a21811384e06e6b",
+      "checklist": "sha256:a602d6d86a8dd24e7c3940dd41e47a1061e22b4d22dbe103a4eeda7c570589f1",
+      "images": {
+        "clinical": "sha256:2a66d8ce75357e6e7c3e5780ec91fc8e68a60ef652dd85b072238d8cec00d572",
+        "consulting": "sha256:fbd15d4e6cea3a03128c9028c179cc58df895c42419003bb5c312ab7e1310eac",
+        "editorial": "sha256:3b3a7f0158ca388797a59578fe9d78002ca8f7238fe5bbf73c4d305aa5d9af58",
+        "midnight": "sha256:e3df4ad6266283ba62c99be7569e47dce811b7e7f1c0e47a7513bec5fac2c798",
+        "neutral": "sha256:a9dda53fa8163d18448620c4024180b4e5a12366ef0d0810ee0d95dcbab65862",
+        "technical": "sha256:b1b73af3c0785fba298c440333c916ac01d81134b147374e28502cf074c3cd67"
+      },
+      "imageDiffs": {
+        "clinical": {
+          "judgedHash": "sha256:2a66d8ce75357e6e7c3e5780ec91fc8e68a60ef652dd85b072238d8cec00d572",
+          "freshHash": "sha256:2a66d8ce75357e6e7c3e5780ec91fc8e68a60ef652dd85b072238d8cec00d572",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "consulting": {
+          "judgedHash": "sha256:fbd15d4e6cea3a03128c9028c179cc58df895c42419003bb5c312ab7e1310eac",
+          "freshHash": "sha256:fbd15d4e6cea3a03128c9028c179cc58df895c42419003bb5c312ab7e1310eac",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "editorial": {
+          "judgedHash": "sha256:3b3a7f0158ca388797a59578fe9d78002ca8f7238fe5bbf73c4d305aa5d9af58",
+          "freshHash": "sha256:3b3a7f0158ca388797a59578fe9d78002ca8f7238fe5bbf73c4d305aa5d9af58",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "midnight": {
+          "judgedHash": "sha256:e3df4ad6266283ba62c99be7569e47dce811b7e7f1c0e47a7513bec5fac2c798",
+          "freshHash": "sha256:e3df4ad6266283ba62c99be7569e47dce811b7e7f1c0e47a7513bec5fac2c798",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "neutral": {
+          "judgedHash": "sha256:a9dda53fa8163d18448620c4024180b4e5a12366ef0d0810ee0d95dcbab65862",
+          "freshHash": "sha256:a9dda53fa8163d18448620c4024180b4e5a12366ef0d0810ee0d95dcbab65862",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "technical": {
+          "judgedHash": "sha256:b1b73af3c0785fba298c440333c916ac01d81134b147374e28502cf074c3cd67",
+          "freshHash": "sha256:b1b73af3c0785fba298c440333c916ac01d81134b147374e28502cf074c3cd67",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        }
+      },
+      "date": "2026-12-06",
+      "answers": {
+        "clinical": {
+          "contact-reachable": {
+            "answer": "yes",
+            "evidence": "Maya, Sam and Lena each have a +44 number and a fathom.example email set as text."
+          },
+          "contact-same-order": {
+            "answer": "yes",
+            "evidence": "All three columns run name, role, phone, email."
+          },
+          "contact-phone-style": {
+            "answer": "yes",
+            "evidence": "0321, 0784 and 0562 all follow '+44 20 7946 xxxx'; no address is given."
+          },
+          "contact-name-first": {
+            "answer": "yes",
+            "evidence": "Bold names top each text stack and are largest, over grey role then phone and email."
+          },
+          "contact-equal-cards": {
+            "answer": "yes",
+            "evidence": "Three evenly spaced columns, each with an equal circle and four text lines."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Dark slate names and blue-grey roles read clearly on white."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each initials circle sits beside its own name, so MC, SO and LB are unambiguous."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Slate initials on pale circles and dark contact lines on white are legible."
+          },
+          "contact-real-portrait": {
+            "answer": "no",
+            "evidence": "All three people (Maya Chen, Sam Okafor, Lena Berg) have a pale grey-green circle holding the initials MC, SO, LB instead of a portrait, so the portrait slot has no real photo."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Roles are plain words, 'Engagement partner', 'Operations lead', 'Finance lead', with bare phone numbers and emails beneath; no jargon and no conflicting term elsewhere on the slide."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Three light-grey initial circles with name, role, phone and email; no horizontal bars."
+          }
+        },
+        "consulting": {
+          "contact-reachable": {
+            "answer": "yes",
+            "evidence": "Every column lists a phone number and an email address as text."
+          },
+          "contact-same-order": {
+            "answer": "yes",
+            "evidence": "Order is name, role, phone, email for Maya, Sam and Lena alike."
+          },
+          "contact-phone-style": {
+            "answer": "yes",
+            "evidence": "Three numbers share the +44 20 7946 grouping; no address appears."
+          },
+          "contact-name-first": {
+            "answer": "yes",
+            "evidence": "Navy bold name is top and biggest; grey role, then number and email below."
+          },
+          "contact-equal-cards": {
+            "answer": "yes",
+            "evidence": "Identical circle sizes, column pitch and parts across the row."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black navy and mid-grey text on white are clearly readable."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Initials match the adjacent name in each column."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark grey initials on light grey circles remain distinct."
+          },
+          "contact-real-portrait": {
+            "answer": "no",
+            "evidence": "The three avatar circles are neutral light grey with grey initials MC, SO, LB; no real portrait is shown for any of the three people."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Grey initial discs MC, SO, LB with contact lines beside them; no bars."
+          },
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "No exhibit with labels: it shows three grey-circle contact cards (Maya Chen, Sam Okafor, Lena Berg) with role lines and phone/email, no chart or diagram to label."
+          }
+        },
+        "editorial": {
+          "contact-reachable": {
+            "answer": "yes",
+            "evidence": "Phone and email text appear under all three names on the cream ground."
+          },
+          "contact-same-order": {
+            "answer": "yes",
+            "evidence": "Phone comes before email in every column, after name and role."
+          },
+          "contact-phone-style": {
+            "answer": "yes",
+            "evidence": "All numbers are spaced as +44 20 7946 plus four digits; no address."
+          },
+          "contact-name-first": {
+            "answer": "yes",
+            "evidence": "Large bold near-black names lead, followed by brown-grey role, phone, email."
+          },
+          "contact-equal-cards": {
+            "answer": "yes",
+            "evidence": "The three entries are the same size with circle, name, role, phone and email."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Black names and brown-grey roles stand out well on cream."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each circle's initials agree with the name to its right."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "'Engagement partner' and the lead roles are plain; nothing else names them differently."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Brown-grey initials on beige discs are readable, as are the dark contact lines."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Cream slide with beige initial circles and contact text; no horizontal bars."
+          },
+          "contact-real-portrait": {
+            "answer": "n/a",
+            "evidence": "The three contacts (Maya Chen, Sam Okafor, Lena Berg) are represented by beige circles with initials MC, SO, LB; no photos are shown."
+          }
+        },
+        "midnight": {
+          "contact-reachable": {
+            "answer": "yes",
+            "evidence": "White phone and email text is given for each of the three people."
+          },
+          "contact-same-order": {
+            "answer": "yes",
+            "evidence": "Every stack reads name, role, number, email."
+          },
+          "contact-phone-style": {
+            "answer": "yes",
+            "evidence": "Numbers 0321, 0784, 0562 are written identically; no address."
+          },
+          "contact-name-first": {
+            "answer": "yes",
+            "evidence": "Bold white name is first and largest over muted role and white contact lines."
+          },
+          "contact-equal-cards": {
+            "answer": "yes",
+            "evidence": "Three equal columns with same disc diameter and same four lines."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "White names and light blue-grey roles are clear on dark navy."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Initials sit next to the person they abbreviate."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Light blue-grey initials show clearly on the slightly lighter navy discs."
+          },
+          "contact-real-portrait": {
+            "answer": "n/a",
+            "evidence": "Three contact entries (Maya Chen, Sam Okafor, Lena Berg) use dark circles with initials MC, SO, LB; no photos are shown."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Dark slide with initial discs beside name, role, phone and email; no horizontal bars."
+          },
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "No exhibit showing labels here: three navy-circle contact cards with white names, grey roles like Finance lead, and plain phone and email lines."
+          }
+        },
+        "neutral": {
+          "contact-reachable": {
+            "answer": "yes",
+            "evidence": "Each person shows both a telephone number and an email in text."
+          },
+          "contact-same-order": {
+            "answer": "yes",
+            "evidence": "Name, role, phone, email repeats unchanged across the three."
+          },
+          "contact-phone-style": {
+            "answer": "yes",
+            "evidence": "Consistent international +44 spacing on all three numbers; no address shown."
+          },
+          "contact-name-first": {
+            "answer": "yes",
+            "evidence": "Bold black name heads each column at the largest size, role and contacts beneath."
+          },
+          "contact-equal-cards": {
+            "answer": "yes",
+            "evidence": "Columns match in width, avatar size and content."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Black and medium-grey text on pure white is easy to read."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "MC, SO and LB each pair with the adjacent full name."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Job titles are plain and not duplicated in other terms."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Grey initials on very pale discs are readable."
+          },
+          "contact-real-portrait": {
+            "answer": "no",
+            "evidence": "Each person has a very pale lavender-grey circle with the initials MC, SO or LB in place of a photo; no person has a real portrait."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Pale grey initial avatars with name, role and contact details; no bars."
+          }
+        },
+        "technical": {
+          "contact-reachable": {
+            "answer": "yes",
+            "evidence": "Maya, Sam and Lena each have a typed phone number and email."
+          },
+          "contact-same-order": {
+            "answer": "yes",
+            "evidence": "The number precedes the email in all three, after name and role."
+          },
+          "contact-phone-style": {
+            "answer": "yes",
+            "evidence": "Uniform '+44 20 7946' blocks on every line; no address."
+          },
+          "contact-name-first": {
+            "answer": "yes",
+            "evidence": "Bold navy name tops the stack and outsizes the slate role and contact lines."
+          },
+          "contact-equal-cards": {
+            "answer": "yes",
+            "evidence": "Three same-sized entries evenly placed with identical parts."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Navy names and slate roles are distinct on the blue-white ground."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Disc initials correspond to the name immediately right."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Slate initials on pale grey-blue discs and navy contact text read clearly."
+          },
+          "contact-real-portrait": {
+            "answer": "no",
+            "evidence": "Three pale blue-grey circles carry only the initials MC, SO and LB beside Maya, Sam and Lena; none shows a real portrait."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Blue-tinted initial circles with contact entries; no horizontal bars."
+          },
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "No labelled exhibit: just three pale lavender-circle contact cards on an off-white slide, each pairing initials, a name, a role and contact details."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "contact-reachable",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "contact-same-order",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "contact-phone-style",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "contact-name-first",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "contact-equal-cards",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-contrast",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-identifies-target",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-contrast",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "contact-real-portrait",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-plain-terms",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "contact-reachable",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "contact-same-order",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "contact-phone-style",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "contact-name-first",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "contact-equal-cards",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-contrast",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-identifies-target",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-contrast",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "contact-real-portrait",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-plain-terms",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "contact-reachable",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "contact-same-order",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "contact-phone-style",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "contact-name-first",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "contact-equal-cards",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-contrast",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-identifies-target",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-plain-terms",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-contrast",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "contact-real-portrait",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "contact-reachable",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "contact-same-order",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "contact-phone-style",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "contact-name-first",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "contact-equal-cards",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-contrast",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-identifies-target",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-contrast",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "contact-real-portrait",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-plain-terms",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "contact-reachable",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "contact-same-order",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "contact-phone-style",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "contact-name-first",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "contact-equal-cards",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-contrast",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-identifies-target",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-plain-terms",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-contrast",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "contact-real-portrait",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "contact-reachable",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "contact-same-order",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "contact-phone-style",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "contact-name-first",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "contact-equal-cards",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-contrast",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-identifies-target",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-contrast",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "contact-real-portrait",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-plain-terms",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        }
+      ]
     }
-  ],
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:2a66d8ce75357e6e7c3e5780ec91fc8e68a60ef652dd85b072238d8cec00d572",
-      "freshHash": "sha256:2a66d8ce75357e6e7c3e5780ec91fc8e68a60ef652dd85b072238d8cec00d572",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:fbd15d4e6cea3a03128c9028c179cc58df895c42419003bb5c312ab7e1310eac",
-      "freshHash": "sha256:fbd15d4e6cea3a03128c9028c179cc58df895c42419003bb5c312ab7e1310eac",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:3b3a7f0158ca388797a59578fe9d78002ca8f7238fe5bbf73c4d305aa5d9af58",
-      "freshHash": "sha256:3b3a7f0158ca388797a59578fe9d78002ca8f7238fe5bbf73c4d305aa5d9af58",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:e3df4ad6266283ba62c99be7569e47dce811b7e7f1c0e47a7513bec5fac2c798",
-      "freshHash": "sha256:e3df4ad6266283ba62c99be7569e47dce811b7e7f1c0e47a7513bec5fac2c798",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "neutral": {
-      "judgedHash": "sha256:a9dda53fa8163d18448620c4024180b4e5a12366ef0d0810ee0d95dcbab65862",
-      "freshHash": "sha256:a9dda53fa8163d18448620c4024180b4e5a12366ef0d0810ee0d95dcbab65862",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:b1b73af3c0785fba298c440333c916ac01d81134b147374e28502cf074c3cd67",
-      "freshHash": "sha256:b1b73af3c0785fba298c440333c916ac01d81134b147374e28502cf074c3cd67",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    }
-  }
+  ]
 }
