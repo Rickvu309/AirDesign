@@ -1,13 +1,8 @@
 export function tileSpecimens(kit) {
-  const metric = [
-    { w: 248, h: 108, inset: "{space.200}" },
-    { w: 312, h: 120, inset: "{space.250}" },
-    { w: 520, h: 124, inset: "{space.200}", dial: true },
-  ]
-  const long = [
-    { w: 248, h: 96, inset: "{space.200}", label: "small" },
-    { w: 456, h: 96, inset: "{space.200}", label: "small" },
-    { w: 640, h: 112, inset: "{space.200}", label: "regular" },
+  const sizes = [
+    { w: 248, h: 108, inset: "{space.200}", label: "small" },
+    { w: 312, h: 120, inset: "{space.250}", label: "small" },
+    { w: 672, h: 188, inset: "{space.300}", label: "regular", dial: true },
   ]
   const cases = [
     { surface: "neutral", label: "Clothing", value: "126" },
@@ -18,11 +13,12 @@ export function tileSpecimens(kit) {
     { hard: "Number text", surface: "neutral", label: "Net sales ($)", value: "1,248.75" },
   ]
   return cases.flatMap(({ hard, surface = "filled", emphasis = "default", label, value, long: sentence }) =>
-    (sentence ? long : metric).map(({ w, h, inset, dial, label: labelSize = "small" }, column) => {
+    sizes.map(({ w, h, inset, dial, label: labelSize }, column) => {
       const props = { surface, emphasis }
       const on = emphasis === "emphasised" ? "accent" : "page"
       const ink = emphasis === "muted" ? "muted" : "default"
-      const children = label ? [kit.part("label", { text: label, size: labelSize, emphasis: ink, on })] : []
+      const caption = sentence && dial ? "heading" : labelSize
+      const children = label ? [kit.part("label", { text: label, size: caption, emphasis: ink, on })] : []
       if (value)
         children.push(
           dial
