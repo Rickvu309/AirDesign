@@ -302,6 +302,7 @@ export function verticalLinks(
   keyFor: (name: string) => string,
   kit: Kit,
   plain = false,
+  emphasised: readonly string[] = [],
 ): readonly Child[] {
   const pad = kit.number("{space.100}")
   return links.flatMap(({ from, to, down, label, start, y, w, h }) => {
@@ -314,6 +315,9 @@ export function verticalLinks(
         to: keyFor(to),
         route: "straight",
         direction: down ? "down" : "up",
+        ...(emphasised.some((each, at) => each === to && emphasised[at - 1] === from)
+          ? { emphasis: "emphasised" }
+          : {}),
       }),
       kit.part(
         "label",
