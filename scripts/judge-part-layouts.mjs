@@ -351,7 +351,7 @@ const layouts = new Map([
   ],
   ["tier", byColumn],
   ["tile", byColumn],
-  ["titled-box", { ...captionSizes, emptyHeight: 128, rowExtras: { "Long text": 14 }, specimenScales: [1, 1, 0.97] }],
+  ["titled-box", { ...captionSizes, emptyHeight: 96, rowExtras: { "Long text": 30 }, specimenScales: [1, 1, 0.97] }],
   ["time-axis", { ...byColumn, explicitHardCases: true, emptyTitle: "No dates", emptyHeight: 64 }],
   ["track", { ...byColumn, explicitHardCases: true, emptyHeight: 112, ink: { top: 56 } }],
   ["value-axis", { plotAxis: true }],

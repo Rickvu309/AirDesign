@@ -1,13 +1,8 @@
 import { avatarSpecimens } from "./judge-avatar-specimens.mjs"
 import { branchSpecimens } from "./judge-branch-specimens.mjs"
 import { flowArrowSpecimens } from "./judge-flow-arrow-specimens.mjs"
-import {
-  leaderLineSpecimens,
-  bigNumberSpecimens,
-  lineSpecimens,
-  statusMarkSpecimens,
-  titledBoxSpecimens,
-} from "./judge-part-specimens.mjs"
+import { leaderLineSpecimens, bigNumberSpecimens, lineSpecimens, statusMarkSpecimens } from "./judge-part-specimens.mjs"
+import { titledBoxSpecimens } from "./judge-titled-box-specimens.mjs"
 import { nodeSpecimens } from "./judge-node-specimens.mjs"
 import { cardSpecimens } from "./judge-card-specimens.mjs"
 import { ruleSpecimens } from "./judge-rule-specimens.mjs"
