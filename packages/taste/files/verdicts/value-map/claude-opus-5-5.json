@@ -1,6 +1,6 @@
 {
   "block": "value-map",
-  "definition": "sha256:308d0134c55f88699a3c58d7dee210054954589b25ac00b4ad46161416b30cd3",
+  "definition": "sha256:bb29b6202e87eb629ee9308e0fb7da5b609dfc89d779c04180fa263a1be057a6",
   "checklist": "sha256:f607ddfd8c93b0fbfbfaae16c8feb69368fd453791eb0bb1539a140306df136f",
   "judge": {
     "vendor": "anthropic",
@@ -8,528 +8,528 @@
   },
   "date": "2026-12-06",
   "images": {
-    "clinical": "sha256:7dffacc4f94b05cc095202fa027831abcdcdb2a475ff85ad81c013a1daefce7b",
-    "consulting": "sha256:26e9bd8417e36bef32933bc817ff4f87bfbc2ae4a41679ecea2d1b64b86379d8",
-    "editorial": "sha256:da184dfdc9a4a09ff30f669c2058305eaecf18ae7c9fe55dd89fb1255ca718b8",
-    "midnight": "sha256:fa580b1b9d1cf85ab16c9de5a8efaf310fc49b0ad7f355602f4eca7564ee6013",
-    "neutral": "sha256:05b68f7616c2e5856c6f6c05fed2919aad3d0fbaa7ae35ddd2ed64b51784432c",
-    "technical": "sha256:1de823b1d1bdc588964ddfd89522b45cb27de302ed0f0469d5947dbf7e68a3a5"
+    "clinical": "sha256:63b8d4bb3a0dcfa95389e6e3ab71ce43d2b34b39cead918677d2d832d33593e6",
+    "consulting": "sha256:8baeafcd06412efad96ece5f10e3afe0508abaa2a093768617fbd22f7940aebb",
+    "editorial": "sha256:f47c15e6411006beac53ea93cc7ec7dde97378f40f758f86b3952ae67fc1e152",
+    "midnight": "sha256:b86f3754f16096ec34b28a139ac0af6046b92f26166b50d998b4e6ad40abdb48",
+    "neutral": "sha256:c3c1ab909aa3cff036a8c153854782513fbab8fc47456baf322d022dcabe160f",
+    "technical": "sha256:a7fdd41c99d8fb4f595592fa515b3663c712193bb8410fc96118a83e8b999c4b"
   },
   "answers": {
     "clinical": {
       "value-map-place": {
         "answer": "yes",
-        "evidence": "Title 'Working from home peaks in South East England' names where the share runs highest, and the deep navy block south of London on the map shows it."
+        "evidence": "Headline 'Working from home peaks in South East England' names the place, and the darkest navy region sits on the south coast while Wales and Yorkshire stay palest."
       },
       "value-map-rate": {
         "answer": "yes",
-        "evidence": "Subtitle ends with '%' and the key is headed 'Employees, %', so each region carries a share of employees, not a headcount."
+        "evidence": "Subtitle ends in '%' and key title reads 'Employees, %', so each region shows a share of employees, not a head count."
       },
       "value-map-bands": {
         "answer": "yes",
-        "evidence": "Key lists five ordered steel-blue swatches from 15.0 to 19.9% up to 35.0 to 40.0%, plus a dashed 'No data' box."
+        "evidence": "Key lists five ordered bins from 15.0 to 19.9% up to 35.0 to 40.0%, each a single swatch, plus a dashed No data box."
       },
       "value-map-midpoint": {
         "answer": "n/a",
-        "evidence": "No diverging colour scale: a single-hue run from pale powder blue (15.0 to 19.9%) to dark navy (35.0 to 40.0%)."
+        "evidence": "No diverging colour scale: one sequential ramp runs from pale sky at 15.0 to 19.9% up to deep navy at 35.0 to 40.0%."
       },
       "value-map-one-period-change": {
         "answer": "n/a",
-        "evidence": "No two periods compared: the subtitle names only 2025 and the key holds levels of the share, not a change."
+        "evidence": "No two periods compared: the subtitle gives the single year 2025 and the map shows levels for that year only."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Bold dark heading 'Working from home peaks in South East England' sits top left above the map."
+        "evidence": "Bold dark title 'Working from home peaks in South East England' sits top left above the map at about y=300."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The heading's claim matches the exhibit: South East England is the only region in the darkest navy band, and the callout reads 'Highest · 36.4%'."
+        "evidence": "The headline claims the South East peak, matching the navy South East region and its 'Highest · 36.4%' callout."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "The headline has eight words, well under fifteen."
+        "evidence": "The headline has eight words: Working, from, home, peaks, in, South, East, England."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "It opens with the topic 'Working from home peaks' and ends on the place, with no preamble."
+        "evidence": "The title opens with the topic 'Working from home' and then the finding 'peaks in South East England' with no preamble."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle 'Employees mainly working from home by United Kingdom region, 2025, %' gives the measure, UK regional coverage and the year."
+        "evidence": "Subtitle 'Employees mainly working from home by United Kingdom region, 2025, %' names measure, UK coverage and the 2025 period."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Near-black heading and mid-grey subtitle in a humanist sans on a plain white slide read clearly, comfortably above 4.5:1."
+        "evidence": "Near-black bold title and slate-grey subtitle on a plain white page both read as high contrast, well above 4.5:1."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Callout 'Highest · 36.4% South East (England)' names the region, which is the one dark navy area on the south coast; legend labels sit right of each swatch."
+        "evidence": "A thin grey leader runs from the navy south-coast region to 'Highest · 36.4% / South East (England)', so the callout clearly names that region."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Callout says 'South East (England)', the same plain region name the headline uses as 'South East England'."
+        "evidence": "Callout 'South East (England)' uses the same region name as the headline 'South East England'; key 'Employees, %' echoes the subtitle's 'Employees'."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "Legend band labels, the 'No data' entry and the callout are all set level; nothing is rotated."
+        "evidence": "The callout, key title and all six key rows are set horizontally; nothing is rotated along region outlines."
       },
       "label-long-category": {
         "answer": "n/a",
-        "evidence": "No very long category name: the longest label is 'South East (England)', short enough to sit on one line under the callout."
+        "evidence": "No very long category name: the only region label is the short 'South East (England)' and key rows are short ranges like '20.0 to 24.9%'."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: the exhibit is a filled regional map of the UK with a swatch key to its right."
+        "evidence": "No horizontal bars: the exhibit is a UK choropleth with a swatch key to the right of the map."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Legend labels like '30.0 to 34.9%' are dark grey on white beside their swatches, clearly legible."
+        "evidence": "Callout text in dark grey and the bold 'Highest · 36.4%' sit on white, giving strong contrast; key range labels are equally dark."
       },
       "source-line-specific": {
         "answer": "yes",
-        "evidence": "Source line names 'AirDesign worked example: employees working from home by UK region (simulated)' and the ONS boundary file under the Open Government Licence."
+        "evidence": "Source names 'AirDesign worked example: employees working from home by UK region (simulated)' and the ONS boundary file under OGL v3.0."
       },
       "source-line-below": {
         "answer": "yes",
-        "evidence": "The three-line source block starts just beneath the Cornwall tip of the map, directly under the chart."
+        "evidence": "The three source lines start at about y=880, right beneath the Cornwall tip of the map, with nothing between them."
       },
       "source-line-left-aligned": {
         "answer": "yes",
-        "evidence": "All three source lines start at the same left edge as the headline, around x=120."
+        "evidence": "All three source lines start at the same x=120 left edge as the title and subtitle."
       },
       "source-line-contrast": {
         "answer": "yes",
-        "evidence": "Source text is a medium grey on white at body size, readable and above 4.5:1."
+        "evidence": "Source lines are mid-grey on white; the grey is dark enough to read clearly, comfortably above 4.5:1."
       }
     },
     "consulting": {
       "value-map-place": {
         "answer": "yes",
-        "evidence": "Headline says working from home 'peaks in South East England', and the map's royal-to-indigo darkest fill sits exactly on that region."
+        "evidence": "Title says the peak is in South East England, and the map shows the deep indigo patch on the southern coast against lighter northern regions."
       },
       "value-map-rate": {
         "answer": "yes",
-        "evidence": "Mapped value is a percentage of employees: key header 'Employees, %' and band labels in percent."
+        "evidence": "Values are percentages of employees ('Employees, %' key; callout 36.4%), a share rather than a raw total."
       },
       "value-map-bands": {
         "answer": "yes",
-        "evidence": "Five discrete periwinkle-to-indigo steps run 15.0 to 19.9% through 35.0 to 40.0%, each 5 points wide, with a separate dashed no-data entry."
+        "evidence": "Five discrete periwinkle-to-indigo swatches step in 5-point bins from 15.0 to 40.0%, ordered top to bottom."
       },
       "value-map-midpoint": {
         "answer": "n/a",
-        "evidence": "No diverging colours: one blue hue deepening from lavender-blue to deep indigo, with no neutral centre."
+        "evidence": "No diverging colours: the ramp goes light lavender to vivid royal blue to dark indigo in one direction only."
       },
       "value-map-one-period-change": {
         "answer": "n/a",
-        "evidence": "No two periods compared: the subtitle gives the single year 2025, and the indigo key bands are levels of the share from 15.0% to 40.0%."
+        "evidence": "No comparison of periods: one year (2025) of working-from-home shares is mapped, with no change measure in the key."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Large heavy navy-black title runs across the top left, slightly bigger than in a plain report style."
+        "evidence": "A large bold headline at top left reads 'Working from home peaks in South East England'."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The title's 'peaks in South East England' is borne out by the 'Highest · 36.4% South East (England)' note and the darkest indigo fill."
+        "evidence": "The finding in the headline matches the exhibit: South East is the only region in the darkest bin and is called out as highest."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "Eight words: 'Working from home peaks in South East England'."
+        "evidence": "Eight-word headline, well under the 15-word limit, fitting on one line ending near x=885."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "Subject and verb come first ('Working from home peaks'), location follows; no lead-in words."
+        "evidence": "'Working from home' leads, then 'peaks in South East England' - subject and finding are both in the opening words."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Grey subtitle states the measure (employees mainly working from home), coverage (United Kingdom region), period (2025) and unit (%)."
+        "evidence": "The grey subtitle line gives the measure (employees mainly working from home), coverage (United Kingdom region) and period (2025)."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Very dark navy title on white is high contrast; the grey subtitle is still clearly legible at its large size."
+        "evidence": "Very dark navy title on white is near maximal contrast; the lighter grey subtitle is still clearly readable at body size."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The 'Highest' note names 'South East (England)', matching the single deep indigo region beside London; band labels sit next to their swatches."
+        "evidence": "The 'Highest · 36.4%' callout is tied by a short leader to the indigo South East shape; London inside it is a separate bright blue blob."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The note's region name 'South East (England)' uses the same words as the title's 'South East England'."
+        "evidence": "'South East (England)' in the callout matches 'South East England' in the headline; percentages share the key's % unit."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "Every key label from '15.0 to 19.9%' down to 'South East (England)' reads left to right on a level baseline."
+        "evidence": "Every text element including the two-line callout and the 'No data' key row reads left to right horizontally."
       },
       "label-long-category": {
         "answer": "n/a",
-        "evidence": "No very long category: labels are short percentage ranges and a three-word region name."
+        "evidence": "No long category name appears; labels are brief bins like '30.0 to 34.9%' and the three-word region name in the callout."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No bars of any kind: it is a choropleth of UK nations and English regions with a vertical key."
+        "evidence": "No bar chart: regions are filled map shapes, and labels sit in a legend column at x≈983, not beside bars."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Key text is dark on white next to small periwinkle swatches; '35.0 to 40.0%' and 'No data' read clearly."
+        "evidence": "Callout and key text are dark navy on white; the bright blue swatch sits beside its label, but the label itself is dark."
       },
       "source-line-specific": {
         "answer": "yes",
-        "evidence": "Footer cites the specific simulated AirDesign worked example on home working by UK region and ONS boundaries with OS data copyright."
+        "evidence": "The source line identifies the specific simulated worked-example dataset by UK region, plus ONS boundaries and OS copyright 2025."
       },
       "source-line-below": {
         "answer": "yes",
-        "evidence": "Source footer starts right under the map's south-west tip, below the exhibit."
+        "evidence": "Source text sits immediately under the map block, beginning a few pixels below the southwest peninsula."
       },
       "source-line-left-aligned": {
         "answer": "yes",
-        "evidence": "Footer lines are flush left, sharing the left margin of title and subtitle."
+        "evidence": "The source lines are flush left, sharing the left margin of the headline rather than being centred under the map."
       },
       "source-line-contrast": {
         "answer": "yes",
-        "evidence": "Grey footer on white at roughly body size has enough contrast to read without strain."
+        "evidence": "Medium grey source text on the white slide reads clearly; it is lighter than the title but not faint."
       }
     },
     "editorial": {
       "value-map-place": {
         "answer": "yes",
-        "evidence": "The headline points at South East England as the peak, and the map's dark chocolate-brown region there carries that message."
+        "evidence": "The headline locates the peak in South East England; the near-brown southern region stands out against blush-coloured Wales and northern England."
       },
       "value-map-rate": {
         "answer": "yes",
-        "evidence": "Values are shares ('Employees, %'), shown as percentage ranges in terracotta tones, not totals of workers."
+        "evidence": "Key header 'Employees, %' and subtitle '%': each region carries a percentage share, not a count of workers."
       },
       "value-map-bands": {
         "answer": "yes",
-        "evidence": "The key steps through five ordered tan-to-brown breaks, 15.0 to 19.9% up to 35.0 to 40.0%, then a dashed 'No data' square."
+        "evidence": "Five terracotta bins run from pale blush (15.0 to 19.9%) to chocolate brown (35.0 to 40.0%), in order, then No data."
       },
       "value-map-midpoint": {
         "answer": "n/a",
-        "evidence": "No diverging scale: a sequential warm ramp from pale blush through rust to deep brown."
+        "evidence": "Not diverging: a single warm brown sequence darkens steadily; there is no neutral centre colour or second hue."
       },
       "value-map-one-period-change": {
         "answer": "n/a",
-        "evidence": "No two-period comparison: one year, 2025, with level bands of the share in the key."
+        "evidence": "Two periods are not compared: the subtitle names the single year 2025 and the key bins give share levels from 15.0 to 40.0%."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "A bold near-black grotesque title sits above the map on the cream page."
+        "evidence": "The title 'Working from home peaks in South East England' is set in bold black type on the cream background at top left."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The title's finding (peak in South East England) matches the only darkest-brown region and the 'Highest · 36.4%' callout."
+        "evidence": "The stated peak matches the darkest brown region on the south coast and the '36.4%' highest callout."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "The title is eight words long."
+        "evidence": "At eight words the headline is short and sits on one line."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "'Working from home peaks' leads, so the subject and finding come before the place name."
+        "evidence": "The key subject 'Working from home' starts the line, followed by where it peaks."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle in warm grey names the measure, United Kingdom regions, 2025 and percent."
+        "evidence": "Subtitle reads 'Employees mainly working from home by United Kingdom region, 2025, %' - measure, geography and year all present."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Black title on off-white cream is high contrast; warm grey subtitle is large and legible."
+        "evidence": "Black title on off-white cream is strongly legible; the warm grey subtitle also reads clearly against the cream."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "'Highest · 36.4%' with 'South East (England)' below it identifies the dark brown region; range labels pair with swatches."
+        "evidence": "A leader line from the dark brown South East shape points to the right-side callout naming 'South East (England)' at 36.4%."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Region label 'South East (England)' matches the headline's 'South East England' wording."
+        "evidence": "The callout region name matches the headline's 'South East England'; no jargon or code names are used."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All legend and callout text runs horizontally in the right-hand column."
+        "evidence": "All labels - callout, key rows and legend title - are horizontal type, none angled."
       },
       "label-long-category": {
         "answer": "n/a",
-        "evidence": "No very long category name: the key holds compact ranges like '25.0 to 29.9%' and 'No data'."
+        "evidence": "No very long category: the only named region is 'South East (England)' and bins are compact ranges."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: brown-shaded regional map with a stacked swatch legend."
+        "evidence": "No bars on this slide; the data is shown as shaded map regions with a stacked swatch legend."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark legend text on the cream background beside the tan swatches reads clearly."
+        "evidence": "Key and callout labels are near-black on the cream page and read clearly; the rust 30.0 to 34.9% swatch does not carry text."
       },
       "source-line-specific": {
         "answer": "yes",
-        "evidence": "Source names the simulated AirDesign worked example of employees working from home by UK region, plus the ONS boundaries and OS data notice."
+        "evidence": "It names the specific AirDesign simulated worked example of home working by UK region, and the ONS boundaries under OGL v3.0."
       },
       "source-line-below": {
         "answer": "yes",
-        "evidence": "Attribution lines sit immediately under the map, starting just below the Cornish peninsula."
+        "evidence": "The source block begins at about y=878, directly under the map with no other element in between."
       },
       "source-line-left-aligned": {
         "answer": "yes",
-        "evidence": "Source text aligns to the same left margin as the title on the cream slide."
+        "evidence": "Source text lines are left-aligned on the same x=120 margin as the headline."
       },
       "source-line-contrast": {
         "answer": "yes",
-        "evidence": "Warm grey source text on cream at body size still reads well, above 4.5:1."
+        "evidence": "Warm grey source type on cream remains readable; it is a mid-dark grey, not a pale tint."
       }
     },
     "midnight": {
       "value-map-place": {
         "answer": "yes",
-        "evidence": "Headline names South East England as the peak; on the dark slide that region glows in the palest ice-blue, standing out from the slate-blue rest."
+        "evidence": "The headline names South East England, and on this dark slide that region is the one lit in pale ice blue while Scotland and Wales stay dark slate."
       },
       "value-map-rate": {
         "answer": "yes",
-        "evidence": "Key header 'Employees, %' and percentage bands show a share of employees per region."
+        "evidence": "The mapped value is 'Employees, %', a share of employees per region (callout 36.4%)."
       },
       "value-map-bands": {
         "answer": "yes",
-        "evidence": "Five ordered breaks from 15.0 to 19.9% (dark slate) to 35.0 to 40.0% (pale ice-blue), with 'No data' as a white dashed box."
+        "evidence": "Five discrete bins are listed in order, though the two lowest swatches (15.0 to 19.9% and 20.0 to 24.9%) are both dark slate and hard to tell apart."
       },
       "value-map-midpoint": {
         "answer": "n/a",
-        "evidence": "No diverging scale: lightness rises in one blue hue toward the top band on the navy background, no neutral middle."
+        "evidence": "No diverging colour scale: the single ramp brightens from dark slate at the low bins to pale ice blue at 35.0 to 40.0%."
       },
       "value-map-one-period-change": {
         "answer": "n/a",
-        "evidence": "No two periods: the subtitle gives only 2025 and the bands are levels."
+        "evidence": "No two-period comparison: the subtitle states 2025 alone and the key shows level bins, not change."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "White bold title 'Working from home peaks in South East England' at top left of the navy slide."
+        "evidence": "A bold white headline 'Working from home peaks in South East England' tops the slide on the navy background."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The brightest region is South East England and the callout reads 'Highest · 36.4%', matching the title's claim."
+        "evidence": "The headline's South East peak matches the brightest region and the 'Highest · 36.4%' annotation."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "Eight-word headline, under the fifteen-word limit."
+        "evidence": "The headline's eight words sit on one line ending near x=835."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "The title starts with 'Working from home peaks' before naming the region."
+        "evidence": "The title begins with the topic 'Working from home' and then states the peak location."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Light grey-blue subtitle names the measure, United Kingdom region coverage, 2025 and %."
+        "evidence": "Light grey-blue subtitle names employees mainly working from home, United Kingdom regions, 2025 and the % unit."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "White title and pale grey-blue subtitle on near-black navy are strongly legible."
+        "evidence": "White title on near-black navy is very high contrast; the blue-grey subtitle is lighter than the ground and still readable."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The callout names 'South East (England)', the one ice-blue region on the south coast; each white range label sits beside its swatch."
+        "evidence": "A white leader from the ice-blue South East region points to 'Highest · 36.4% / South East (England)'."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "'South East (England)' in the callout matches 'South East England' in the white headline."
+        "evidence": "'South East (England)' in the callout matches 'South East England' in the title."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "White legend ranges and the 'Highest · 36.4%' callout run left to right on level baselines beside the dark map."
+        "evidence": "Callout lines and legend rows are horizontal white text; nothing follows a curve or angle."
       },
       "label-long-category": {
         "answer": "n/a",
-        "evidence": "No very long category name: the white key shows short ranges such as '30.0 to 34.9%' and the callout's three-word 'South East (England)'."
+        "evidence": "No long category name: the region label is three words, and key rows are short ranges plus 'No data' with a white dashed box."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: a dark-themed choropleth with slate-to-ice fills."
+        "evidence": "No horizontal bars; the slide is a dark-themed choropleth with a legend column to the right."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Legend labels are white on the dark navy page, well above 4.5:1."
+        "evidence": "Legend labels and the callout are white on the dark navy ground, giving strong contrast."
       },
       "source-line-specific": {
         "answer": "yes",
-        "evidence": "Grey footer cites the simulated AirDesign worked example by UK region and the ONS Open Government Licence boundaries."
+        "evidence": "The source names the AirDesign worked example (simulated) of employees working from home by UK region and the ONS/OS boundary data."
       },
       "source-line-below": {
         "answer": "yes",
-        "evidence": "Source footer begins directly under the map's south-west corner."
+        "evidence": "Source lines start just under the map's southwest tip at about y=878."
       },
       "source-line-left-aligned": {
         "answer": "yes",
-        "evidence": "Footer lines start at the title's left margin on the navy slide."
+        "evidence": "The three grey source lines align left with the title at the x=120 margin."
       },
       "source-line-contrast": {
         "answer": "yes",
-        "evidence": "Light grey source text on very dark navy reads clearly, comfortably above 4.5:1."
+        "evidence": "Source text is a light grey on dark navy, reading clearly; it is noticeably brighter than the background."
       }
     },
     "neutral": {
       "value-map-place": {
         "answer": "yes",
-        "evidence": "Title states the peak is in South East England, where the map shows the single deep cobalt-navy region."
+        "evidence": "The headline says where working from home peaks, and the darkest navy fill is the South East, with pale fills in Wales, the North East and Yorkshire."
       },
       "value-map-rate": {
         "answer": "yes",
-        "evidence": "The measure is the percentage of employees mainly working from home, keyed as 'Employees, %'."
+        "evidence": "Subtitle measure is a percentage of employees; key 'Employees, %' and the callout '36.4%' confirm a share."
       },
       "value-map-bands": {
         "answer": "yes",
-        "evidence": "Key has five ordered cornflower-to-navy breaks, 15.0 to 19.9% through 35.0 to 40.0%, and a 'No data' dashed square."
+        "evidence": "The key steps through five equal 5-point bins (15.0 to 40.0%) in light-to-dark cornflower to navy, ordered."
       },
       "value-map-midpoint": {
         "answer": "n/a",
-        "evidence": "No diverging scale: sequential blue from pale lilac-blue to navy, no neutral midpoint colour."
+        "evidence": "No diverging scale: one cornflower-to-navy ramp, darkest at the high end, with no neutral midpoint."
       },
       "value-map-one-period-change": {
         "answer": "n/a",
-        "evidence": "No two-period comparison: a single 2025 snapshot of shares."
+        "evidence": "No two periods compared: the map shows 2025 levels per region, with the South East at 36.4% in the top bin."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Black bold sans title spans the top left over a white background."
+        "evidence": "Bold black title at top left: 'Working from home peaks in South East England'."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The headline finding matches the map: only South East England reaches the navy 35.0 to 40.0% band, noted as 'Highest · 36.4%'."
+        "evidence": "The claim of a South East peak is visible: that region alone is navy and labelled 'Highest · 36.4%'."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "The headline counts eight words."
+        "evidence": "Headline is eight words long, comfortably within 15."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "Opens directly on the subject and its peak, then the region."
+        "evidence": "Topic and finding come in order at the start: 'Working from home peaks...'."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Grey subtitle gives measure, 'United Kingdom region', '2025' and '%'."
+        "evidence": "Subtitle gives measure (employees mainly working from home), coverage (United Kingdom region) and time (2025), plus unit %."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Black title on white is maximal contrast; mid-grey subtitle at large size is easily readable."
+        "evidence": "Black title and dark grey subtitle on white both meet AA easily."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "'Highest · 36.4%' over 'South East (England)' clearly points to the navy region; range text sits next to each cornflower swatch."
+        "evidence": "The callout at right is connected by a thin line to the navy South East, naming it 'South East (England)'."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The callout region 'South East (England)' uses the headline's plain term."
+        "evidence": "Same plain region name in callout and headline; the key title reuses 'Employees' from the subtitle."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "Key ranges, 'No data' and the highest-value note are all set horizontally."
+        "evidence": "All text, including the key's six rows and the callout pair, is set horizontally."
       },
       "label-long-category": {
         "answer": "n/a",
-        "evidence": "No very long category: the key's entries are short, like '20.0 to 24.9%'."
+        "evidence": "No very long category: the longest label is 'South East (England)' beside short bin ranges."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: UK regional fill map with a legend column."
+        "evidence": "No category labels beside horizontal bars: regions are filled map polygons, and Northern Ireland is a dashed outline marked in the key."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Black legend text on white beside the swatches is fully legible."
+        "evidence": "Key range text and callout are black on white, clearly above 4.5:1."
       },
       "source-line-specific": {
         "answer": "yes",
-        "evidence": "Footer names the AirDesign simulated worked example dataset and the Office for National Statistics boundary source."
+        "evidence": "The source cites the simulated AirDesign worked-example dataset by UK region and the ONS boundaries licence."
       },
       "source-line-below": {
         "answer": "yes",
-        "evidence": "Source sits right under the map, starting at the level of Cornwall's tip."
+        "evidence": "Source starts at about y=882 directly below the map's lowest point."
       },
       "source-line-left-aligned": {
         "answer": "yes",
-        "evidence": "Source lines are flush with the title's left edge."
+        "evidence": "Source lines begin at the left margin shared by the title, not centred."
       },
       "source-line-contrast": {
         "answer": "yes",
-        "evidence": "Medium grey on white footer text, adequate contrast at body size."
+        "evidence": "Mid-dark grey source type on white reads clearly."
       }
     },
     "technical": {
       "value-map-place": {
         "answer": "yes",
-        "evidence": "Headline names South East England as the peak and the map marks it in the darkest dusky navy against greyish-blue neighbours."
+        "evidence": "Headline names South East England as the peak; on the map that southern region is dark navy while Wales and North East are pale grey-blue."
       },
       "value-map-rate": {
         "answer": "yes",
-        "evidence": "Key titled 'Employees, %' shows percent bands of the employee share, not counts."
+        "evidence": "The value is the percent of employees mainly working from home ('Employees, %'), a share."
       },
       "value-map-bands": {
         "answer": "yes",
-        "evidence": "Five discrete muted-blue steps from 15.0 to 19.9% to 35.0 to 40.0% in a tighter-tracked key, plus 'No data'."
+        "evidence": "Five dusty-blue to navy swatches list bins 15.0 to 19.9% through 35.0 to 40.0% in order, then a dashed No data swatch."
       },
       "value-map-midpoint": {
         "answer": "n/a",
-        "evidence": "No diverging colour scale: greyed slate-blue deepening to dark navy in one direction."
+        "evidence": "No diverging colour scale: one muted steel-blue sequence darkens step by step to navy for the 35.0 to 40.0% bin."
       },
       "value-map-one-period-change": {
         "answer": "n/a",
-        "evidence": "No two periods: the subtitle names 2025 only and Northern Ireland is a dashed outline."
+        "evidence": "No two periods: the subtitle fixes the year at 2025 and the bins show levels."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Dark navy bold title in a geometric sans at top left on the faint blue-white page."
+        "evidence": "The bold title 'Working from home peaks in South East England' sits at the top left of the pale grey-white slide."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The title's 'peaks in South East England' agrees with the darkest-band region and 'Highest · 36.4%' note."
+        "evidence": "The headline's finding matches the single navy South East region and its highest-value callout."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "Eight words in the headline."
+        "evidence": "Eight words in a single headline line."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "'Working from home peaks' comes first, then 'in South East England'."
+        "evidence": "'Working from home' comes first, immediately followed by the peak location."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Slate subtitle spells out measure, United Kingdom region, 2025 and %, running wider than the title."
+        "evidence": "The slate subtitle names the employees measure, United Kingdom regions, year 2025 and %."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy title and slate-grey subtitle on near-white read with strong contrast."
+        "evidence": "Dark navy title and slate subtitle on the very light grey-blue background are clearly legible."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Callout 'South East (England)' under 'Highest · 36.4%' names the dark navy region; each range label adjoins its slate swatch."
+        "evidence": "A short angled leader links the navy South East to 'Highest · 36.4%' and 'South East (England)' set at y≈755-785."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The callout uses 'South East (England)', the headline's same region name."
+        "evidence": "The callout's 'South East (England)' uses the headline's region name."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All key and callout labels are horizontal in the right column."
+        "evidence": "Callout and legend text run horizontally; the leader line is angled but the text is not."
       },
       "label-long-category": {
         "answer": "n/a",
-        "evidence": "No very long category name: ranges like '30.0 to 34.9%' and the short region callout."
+        "evidence": "No very long category: labels are bin ranges and the short region name 'South East (England)'."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: muted-blue choropleth with a swatch key."
+        "evidence": "No horizontal bars; the exhibit is a map of UK regions with a vertical swatch key."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark slate legend text on the pale page reads clearly next to the swatches."
+        "evidence": "Dark navy legend and callout text on the near-white background give strong contrast."
       },
       "source-line-specific": {
         "answer": "yes",
-        "evidence": "Source footer cites the simulated AirDesign worked example by UK region and ONS boundaries with OS Crown copyright."
+        "evidence": "Source names 'AirDesign worked example: employees working from home by UK region (simulated)' plus ONS boundaries and OS data."
       },
       "source-line-below": {
         "answer": "yes",
-        "evidence": "The footer begins just below the map's southern edge."
+        "evidence": "The source block begins at about y=885, directly below the map."
       },
       "source-line-left-aligned": {
         "answer": "yes",
-        "evidence": "Footer lines align to the left margin shared with the title."
+        "evidence": "Source lines start flush at the same left margin as the headline."
       },
       "source-line-contrast": {
         "answer": "yes",
-        "evidence": "Slate-grey footer text on the near-white page is legible above 4.5:1."
+        "evidence": "Slate-grey source lines on the pale background read clearly, darker than a light tint."
       }
     }
   },
@@ -1121,6 +1121,537 @@
           "source-line-contrast": {
             "answer": "yes",
             "evidence": "Technical source is dark slate on near-white, readable above 4.5:1."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:308d0134c55f88699a3c58d7dee210054954589b25ac00b4ad46161416b30cd3",
+      "checklist": "sha256:f607ddfd8c93b0fbfbfaae16c8feb69368fd453791eb0bb1539a140306df136f",
+      "images": {
+        "clinical": "sha256:7dffacc4f94b05cc095202fa027831abcdcdb2a475ff85ad81c013a1daefce7b",
+        "consulting": "sha256:26e9bd8417e36bef32933bc817ff4f87bfbc2ae4a41679ecea2d1b64b86379d8",
+        "editorial": "sha256:da184dfdc9a4a09ff30f669c2058305eaecf18ae7c9fe55dd89fb1255ca718b8",
+        "midnight": "sha256:fa580b1b9d1cf85ab16c9de5a8efaf310fc49b0ad7f355602f4eca7564ee6013",
+        "neutral": "sha256:05b68f7616c2e5856c6f6c05fed2919aad3d0fbaa7ae35ddd2ed64b51784432c",
+        "technical": "sha256:1de823b1d1bdc588964ddfd89522b45cb27de302ed0f0469d5947dbf7e68a3a5"
+      },
+      "date": "2026-12-06",
+      "answers": {
+        "clinical": {
+          "value-map-place": {
+            "answer": "yes",
+            "evidence": "Title 'Working from home peaks in South East England' names where the share runs highest, and the deep navy block south of London on the map shows it."
+          },
+          "value-map-rate": {
+            "answer": "yes",
+            "evidence": "Subtitle ends with '%' and the key is headed 'Employees, %', so each region carries a share of employees, not a headcount."
+          },
+          "value-map-bands": {
+            "answer": "yes",
+            "evidence": "Key lists five ordered steel-blue swatches from 15.0 to 19.9% up to 35.0 to 40.0%, plus a dashed 'No data' box."
+          },
+          "value-map-midpoint": {
+            "answer": "n/a",
+            "evidence": "No diverging colour scale: a single-hue run from pale powder blue (15.0 to 19.9%) to dark navy (35.0 to 40.0%)."
+          },
+          "value-map-one-period-change": {
+            "answer": "n/a",
+            "evidence": "No two periods compared: the subtitle names only 2025 and the key holds levels of the share, not a change."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold dark heading 'Working from home peaks in South East England' sits top left above the map."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The heading's claim matches the exhibit: South East England is the only region in the darkest navy band, and the callout reads 'Highest · 36.4%'."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The headline has eight words, well under fifteen."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "It opens with the topic 'Working from home peaks' and ends on the place, with no preamble."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle 'Employees mainly working from home by United Kingdom region, 2025, %' gives the measure, UK regional coverage and the year."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black heading and mid-grey subtitle in a humanist sans on a plain white slide read clearly, comfortably above 4.5:1."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Callout 'Highest · 36.4% South East (England)' names the region, which is the one dark navy area on the south coast; legend labels sit right of each swatch."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Callout says 'South East (England)', the same plain region name the headline uses as 'South East England'."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Legend band labels, the 'No data' entry and the callout are all set level; nothing is rotated."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long category name: the longest label is 'South East (England)', short enough to sit on one line under the callout."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: the exhibit is a filled regional map of the UK with a swatch key to its right."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Legend labels like '30.0 to 34.9%' are dark grey on white beside their swatches, clearly legible."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Source line names 'AirDesign worked example: employees working from home by UK region (simulated)' and the ONS boundary file under the Open Government Licence."
+          },
+          "source-line-below": {
+            "answer": "yes",
+            "evidence": "The three-line source block starts just beneath the Cornwall tip of the map, directly under the chart."
+          },
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "All three source lines start at the same left edge as the headline, around x=120."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Source text is a medium grey on white at body size, readable and above 4.5:1."
+          }
+        },
+        "consulting": {
+          "value-map-place": {
+            "answer": "yes",
+            "evidence": "Headline says working from home 'peaks in South East England', and the map's royal-to-indigo darkest fill sits exactly on that region."
+          },
+          "value-map-rate": {
+            "answer": "yes",
+            "evidence": "Mapped value is a percentage of employees: key header 'Employees, %' and band labels in percent."
+          },
+          "value-map-bands": {
+            "answer": "yes",
+            "evidence": "Five discrete periwinkle-to-indigo steps run 15.0 to 19.9% through 35.0 to 40.0%, each 5 points wide, with a separate dashed no-data entry."
+          },
+          "value-map-midpoint": {
+            "answer": "n/a",
+            "evidence": "No diverging colours: one blue hue deepening from lavender-blue to deep indigo, with no neutral centre."
+          },
+          "value-map-one-period-change": {
+            "answer": "n/a",
+            "evidence": "No two periods compared: the subtitle gives the single year 2025, and the indigo key bands are levels of the share from 15.0% to 40.0%."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Large heavy navy-black title runs across the top left, slightly bigger than in a plain report style."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The title's 'peaks in South East England' is borne out by the 'Highest · 36.4% South East (England)' note and the darkest indigo fill."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Eight words: 'Working from home peaks in South East England'."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Subject and verb come first ('Working from home peaks'), location follows; no lead-in words."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Grey subtitle states the measure (employees mainly working from home), coverage (United Kingdom region), period (2025) and unit (%)."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Very dark navy title on white is high contrast; the grey subtitle is still clearly legible at its large size."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The 'Highest' note names 'South East (England)', matching the single deep indigo region beside London; band labels sit next to their swatches."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The note's region name 'South East (England)' uses the same words as the title's 'South East England'."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Every key label from '15.0 to 19.9%' down to 'South East (England)' reads left to right on a level baseline."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long category: labels are short percentage ranges and a three-word region name."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars of any kind: it is a choropleth of UK nations and English regions with a vertical key."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Key text is dark on white next to small periwinkle swatches; '35.0 to 40.0%' and 'No data' read clearly."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Footer cites the specific simulated AirDesign worked example on home working by UK region and ONS boundaries with OS data copyright."
+          },
+          "source-line-below": {
+            "answer": "yes",
+            "evidence": "Source footer starts right under the map's south-west tip, below the exhibit."
+          },
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "Footer lines are flush left, sharing the left margin of title and subtitle."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Grey footer on white at roughly body size has enough contrast to read without strain."
+          }
+        },
+        "editorial": {
+          "value-map-place": {
+            "answer": "yes",
+            "evidence": "The headline points at South East England as the peak, and the map's dark chocolate-brown region there carries that message."
+          },
+          "value-map-rate": {
+            "answer": "yes",
+            "evidence": "Values are shares ('Employees, %'), shown as percentage ranges in terracotta tones, not totals of workers."
+          },
+          "value-map-bands": {
+            "answer": "yes",
+            "evidence": "The key steps through five ordered tan-to-brown breaks, 15.0 to 19.9% up to 35.0 to 40.0%, then a dashed 'No data' square."
+          },
+          "value-map-midpoint": {
+            "answer": "n/a",
+            "evidence": "No diverging scale: a sequential warm ramp from pale blush through rust to deep brown."
+          },
+          "value-map-one-period-change": {
+            "answer": "n/a",
+            "evidence": "No two-period comparison: one year, 2025, with level bands of the share in the key."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "A bold near-black grotesque title sits above the map on the cream page."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The title's finding (peak in South East England) matches the only darkest-brown region and the 'Highest · 36.4%' callout."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The title is eight words long."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "'Working from home peaks' leads, so the subject and finding come before the place name."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle in warm grey names the measure, United Kingdom regions, 2025 and percent."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Black title on off-white cream is high contrast; warm grey subtitle is large and legible."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "'Highest · 36.4%' with 'South East (England)' below it identifies the dark brown region; range labels pair with swatches."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Region label 'South East (England)' matches the headline's 'South East England' wording."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All legend and callout text runs horizontally in the right-hand column."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long category name: the key holds compact ranges like '25.0 to 29.9%' and 'No data'."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: brown-shaded regional map with a stacked swatch legend."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark legend text on the cream background beside the tan swatches reads clearly."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Source names the simulated AirDesign worked example of employees working from home by UK region, plus the ONS boundaries and OS data notice."
+          },
+          "source-line-below": {
+            "answer": "yes",
+            "evidence": "Attribution lines sit immediately under the map, starting just below the Cornish peninsula."
+          },
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "Source text aligns to the same left margin as the title on the cream slide."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Warm grey source text on cream at body size still reads well, above 4.5:1."
+          }
+        },
+        "midnight": {
+          "value-map-place": {
+            "answer": "yes",
+            "evidence": "Headline names South East England as the peak; on the dark slide that region glows in the palest ice-blue, standing out from the slate-blue rest."
+          },
+          "value-map-rate": {
+            "answer": "yes",
+            "evidence": "Key header 'Employees, %' and percentage bands show a share of employees per region."
+          },
+          "value-map-bands": {
+            "answer": "yes",
+            "evidence": "Five ordered breaks from 15.0 to 19.9% (dark slate) to 35.0 to 40.0% (pale ice-blue), with 'No data' as a white dashed box."
+          },
+          "value-map-midpoint": {
+            "answer": "n/a",
+            "evidence": "No diverging scale: lightness rises in one blue hue toward the top band on the navy background, no neutral middle."
+          },
+          "value-map-one-period-change": {
+            "answer": "n/a",
+            "evidence": "No two periods: the subtitle gives only 2025 and the bands are levels."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "White bold title 'Working from home peaks in South East England' at top left of the navy slide."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The brightest region is South East England and the callout reads 'Highest · 36.4%', matching the title's claim."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Eight-word headline, under the fifteen-word limit."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The title starts with 'Working from home peaks' before naming the region."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Light grey-blue subtitle names the measure, United Kingdom region coverage, 2025 and %."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "White title and pale grey-blue subtitle on near-black navy are strongly legible."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The callout names 'South East (England)', the one ice-blue region on the south coast; each white range label sits beside its swatch."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "'South East (England)' in the callout matches 'South East England' in the white headline."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "White legend ranges and the 'Highest · 36.4%' callout run left to right on level baselines beside the dark map."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long category name: the white key shows short ranges such as '30.0 to 34.9%' and the callout's three-word 'South East (England)'."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: a dark-themed choropleth with slate-to-ice fills."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Legend labels are white on the dark navy page, well above 4.5:1."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Grey footer cites the simulated AirDesign worked example by UK region and the ONS Open Government Licence boundaries."
+          },
+          "source-line-below": {
+            "answer": "yes",
+            "evidence": "Source footer begins directly under the map's south-west corner."
+          },
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "Footer lines start at the title's left margin on the navy slide."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Light grey source text on very dark navy reads clearly, comfortably above 4.5:1."
+          }
+        },
+        "neutral": {
+          "value-map-place": {
+            "answer": "yes",
+            "evidence": "Title states the peak is in South East England, where the map shows the single deep cobalt-navy region."
+          },
+          "value-map-rate": {
+            "answer": "yes",
+            "evidence": "The measure is the percentage of employees mainly working from home, keyed as 'Employees, %'."
+          },
+          "value-map-bands": {
+            "answer": "yes",
+            "evidence": "Key has five ordered cornflower-to-navy breaks, 15.0 to 19.9% through 35.0 to 40.0%, and a 'No data' dashed square."
+          },
+          "value-map-midpoint": {
+            "answer": "n/a",
+            "evidence": "No diverging scale: sequential blue from pale lilac-blue to navy, no neutral midpoint colour."
+          },
+          "value-map-one-period-change": {
+            "answer": "n/a",
+            "evidence": "No two-period comparison: a single 2025 snapshot of shares."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Black bold sans title spans the top left over a white background."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The headline finding matches the map: only South East England reaches the navy 35.0 to 40.0% band, noted as 'Highest · 36.4%'."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The headline counts eight words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Opens directly on the subject and its peak, then the region."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Grey subtitle gives measure, 'United Kingdom region', '2025' and '%'."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Black title on white is maximal contrast; mid-grey subtitle at large size is easily readable."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "'Highest · 36.4%' over 'South East (England)' clearly points to the navy region; range text sits next to each cornflower swatch."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The callout region 'South East (England)' uses the headline's plain term."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Key ranges, 'No data' and the highest-value note are all set horizontally."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long category: the key's entries are short, like '20.0 to 24.9%'."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: UK regional fill map with a legend column."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Black legend text on white beside the swatches is fully legible."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Footer names the AirDesign simulated worked example dataset and the Office for National Statistics boundary source."
+          },
+          "source-line-below": {
+            "answer": "yes",
+            "evidence": "Source sits right under the map, starting at the level of Cornwall's tip."
+          },
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "Source lines are flush with the title's left edge."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Medium grey on white footer text, adequate contrast at body size."
+          }
+        },
+        "technical": {
+          "value-map-place": {
+            "answer": "yes",
+            "evidence": "Headline names South East England as the peak and the map marks it in the darkest dusky navy against greyish-blue neighbours."
+          },
+          "value-map-rate": {
+            "answer": "yes",
+            "evidence": "Key titled 'Employees, %' shows percent bands of the employee share, not counts."
+          },
+          "value-map-bands": {
+            "answer": "yes",
+            "evidence": "Five discrete muted-blue steps from 15.0 to 19.9% to 35.0 to 40.0% in a tighter-tracked key, plus 'No data'."
+          },
+          "value-map-midpoint": {
+            "answer": "n/a",
+            "evidence": "No diverging colour scale: greyed slate-blue deepening to dark navy in one direction."
+          },
+          "value-map-one-period-change": {
+            "answer": "n/a",
+            "evidence": "No two periods: the subtitle names 2025 only and Northern Ireland is a dashed outline."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Dark navy bold title in a geometric sans at top left on the faint blue-white page."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The title's 'peaks in South East England' agrees with the darkest-band region and 'Highest · 36.4%' note."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Eight words in the headline."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "'Working from home peaks' comes first, then 'in South East England'."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Slate subtitle spells out measure, United Kingdom region, 2025 and %, running wider than the title."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy title and slate-grey subtitle on near-white read with strong contrast."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Callout 'South East (England)' under 'Highest · 36.4%' names the dark navy region; each range label adjoins its slate swatch."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The callout uses 'South East (England)', the headline's same region name."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All key and callout labels are horizontal in the right column."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long category name: ranges like '30.0 to 34.9%' and the short region callout."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: muted-blue choropleth with a swatch key."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark slate legend text on the pale page reads clearly next to the swatches."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Source footer cites the simulated AirDesign worked example by UK region and ONS boundaries with OS Crown copyright."
+          },
+          "source-line-below": {
+            "answer": "yes",
+            "evidence": "The footer begins just below the map's southern edge."
+          },
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "Footer lines align to the left margin shared with the title."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Slate-grey footer text on the near-white page is legible above 4.5:1."
           }
         }
       }

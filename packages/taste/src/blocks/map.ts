@@ -93,7 +93,14 @@ export function mapFrame(
   {
     keySide = "right",
     sourcePart = false,
-  }: { readonly keySide?: "left" | "right"; readonly sourcePart?: boolean } = {},
+    rightInset = 0,
+    leader,
+  }: {
+    readonly keySide?: "left" | "right"
+    readonly sourcePart?: boolean
+    readonly rightInset?: number | `{${string}}`
+    readonly leader?: Child
+  } = {},
 ): LayoutFrame {
   const keyFirst = keySide === "left"
   const cited = source
@@ -125,7 +132,7 @@ export function mapFrame(
         {
           sizing: { w: "fill", h: "fill" },
           gap: keyFirst ? "{space.350}" : "{space.200}",
-          padding: flat,
+          padding: { ...flat, r: rightInset },
           align: keyFirst ? "center-left" : "center-center",
         },
         keyFirst
@@ -135,7 +142,7 @@ export function mapFrame(
                 map,
               ]),
             ]
-          : [map, key],
+          : [map, key, ...(leader === undefined ? [] : [leader])],
       ),
       !keyFirst && cited !== ""
         ? kit.part("source-line", { text: cited, boundaryCredit: attribution })
