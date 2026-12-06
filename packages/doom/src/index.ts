@@ -78,6 +78,7 @@ export {
   charsByFace,
   measureWith,
   measureWithLayout,
+  textLooks,
 } from "./measure.js"
 export { solveLayout } from "./solve-layout.js"
 export { fontSamples, graphemes } from "./graphemes.js"

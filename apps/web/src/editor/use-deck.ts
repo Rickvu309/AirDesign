@@ -7,7 +7,7 @@ import {
   type DoomStorage,
 } from "@airdesign/live"
 import * as doom from "@airdesign/doom"
-import { sameSlideView } from "@airdesign/render"
+import { sameSlideView, warmDoomFonts } from "@airdesign/render"
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react"
 import { useDoomSlice, type LiveView } from "@/lib/doom-slice"
 import { discardOpening } from "@/decks/discard-opening"
@@ -54,6 +54,7 @@ export type OpenOptions = {
 }
 
 const sharedRemote = httpDoomRemote()
+const openingFontWait = 1_000
 
 export function useDoomDeck(id: string | null, options: OpenOptions = {}): Opening {
   const [opening, setOpening] = useState<Opening>({ status: "loading" })
@@ -75,7 +76,7 @@ export function useDoomDeck(id: string | null, options: OpenOptions = {}): Openi
       ...(source === undefined ? {} : { source }),
       measure: () => latest.current.measure?.() ?? null,
     }
-    void (fresh ? createDoomDeck(remote, deck, kept) : openDoomDeck(remote, deck, kept)).then((opened) => {
+    void (fresh ? createDoomDeck(remote, deck, kept) : openDoomDeck(remote, deck, kept)).then(async (opened) => {
       if (!current) {
         if (fresh) void discardOpening(deck)
         return
@@ -89,9 +90,16 @@ export function useDoomDeck(id: string | null, options: OpenOptions = {}): Openi
         clearOpeningDeck()
       }
       void opened.deck.sync()
+      let gone = false
       void opened.deck.follow(stop.signal).then((followed) => {
-        if (current && followed === "gone") setOpening({ status: "missing" })
+        if (followed !== "gone") return
+        gone = true
+        if (current) setOpening({ status: "missing" })
       })
+      const view = opened.deck.view()
+      const slides = doom.slidesOf(view).map((slide) => slide.id)
+      await warmDoomFonts(document, view, slides, openingFontWait).catch(() => undefined)
+      if (!current || gone) return
       setOpening({ status: "ready", deck: toldDeck(opened.deck), id: deck })
     })
     return () => {

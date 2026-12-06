@@ -198,9 +198,13 @@ export function charsByFace(text: Text, theme: Theme): ReadonlyMap<string, Reado
   return found
 }
 
-function facesFound(text: Text, theme: Theme): ReadonlyMap<string, ReadonlySet<string>> {
+export function textLooks(text: Text, theme: Theme): readonly CasedLook[] {
   const base = baseLook(text, theme)
-  const looks = (text.spans.length === 0 ? [undefined] : text.spans).map((span) => lookOf(span, base, theme))
+  return (text.spans.length === 0 ? [undefined] : text.spans).map((span) => lookOf(span, base, theme))
+}
+
+function facesFound(text: Text, theme: Theme): ReadonlyMap<string, ReadonlySet<string>> {
+  const looks = textLooks(text, theme)
   const found = new Map<string, Set<string>>()
   for (const item of styledChars(text)) {
     if (item === "break") continue
