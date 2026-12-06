@@ -184,6 +184,7 @@ const layouts = new Map([
   [
     "quote",
     {
+      sizes: ["Small", "Default", "Large (pull quote)"],
       columns: [234, 661, 1238],
       widths: [410, 560, 604],
       content: { padding: padding(10, 16), align: "top-left" },
