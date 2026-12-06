@@ -1,6 +1,7 @@
 export const resultChars = 20_000
 export const shotsPerCall = 4
 export const readBytes = 24_000
+export const skillBytes = 12_000
 export const foundLines = 400
 export const shownProblems = 10
 export const namedIds = 5

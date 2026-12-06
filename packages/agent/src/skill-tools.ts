@@ -1,6 +1,9 @@
 import { guide, guides, styles, styleText } from "@airdesign/taste"
 
+import { bytesOf } from "@airdesign/doom"
+
 import { answered, refused, type Answer } from "./answer.js"
+import { skillBytes } from "./budget.js"
 
 function readOptionalName(
   raw: unknown,
@@ -35,7 +38,7 @@ function skillIndex() {
   const markdown = [
     "# AirDesign skills",
     "",
-    "Call `airdesign_read_skill` with a skill name to read its guide. Start with `air-mode`; it names every other guide.",
+    "Call `airdesign_read_skill` with a skill name to read its guide, or several names separated by commas to read them in one call. Start with `air-mode`; it names every other guide.",
     "",
     ...entries.map((entry) => `- \`${entry.name}\`: ${entry.when}`),
   ].join("\n")
@@ -53,13 +56,37 @@ export function readSkillTool(raw: unknown): Answer {
       text: index.markdown,
     })
   }
-  const found = guide(nameIn(parsed.name))
-  if (found === undefined) {
+  const asked = [
+    ...new Set(
+      parsed.name
+        .split(",")
+        .map(nameIn)
+        .filter((name) => name !== ""),
+    ),
+  ]
+  const missing = asked.filter((name) => guide(name) === undefined)
+  if (asked.length === 0 || missing.length > 0) {
     const available = guides().map((entry) => entry.name)
-    const note = `No skill named "${parsed.name}". Available skills: ${available.join(", ")}.`
+    const note = `No skill named ${missing.map((name) => `"${name}"`).join(", ") || `"${parsed.name}"`}. Available skills: ${available.join(", ")}.`
     return refused("field", { field: "name", available, note })
   }
-  return answered(`Skill ${found.name}.`, { ok: true, name: found.name, text: found.markdown })
+  const read: { readonly name: string; readonly markdown: string }[] = []
+  let bytes = 0
+  for (const name of asked) {
+    const found = guide(name)!
+    if (read.length > 0 && bytes + bytesOf(found.markdown) > skillBytes) break
+    read.push(found)
+    bytes += bytesOf(found.markdown)
+  }
+  const rest = asked.slice(read.length)
+  if (asked.length === 1)
+    return answered(`Skill ${read[0]!.name}.`, { ok: true, name: read[0]!.name, text: read[0]!.markdown })
+  const more = rest.length === 0 ? "" : ` Read ${rest.join(", ")} in another call.`
+  return answered(`Skills ${read.map(({ name }) => name).join(", ")}.${more}`, {
+    ok: true,
+    names: read.map(({ name }) => name),
+    text: read.map(({ markdown }) => markdown).join("\n\n"),
+  })
 }
 
 export function getStyleTool(raw: unknown): Answer {

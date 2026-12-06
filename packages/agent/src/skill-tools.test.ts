@@ -217,3 +217,28 @@ describe("airdesign_read_skill and airdesign_get_style", () => {
     })
   })
 })
+
+describe("several guides in one call", () => {
+  it("reads guides named with commas in one answer, in the order asked", () => {
+    const answer = readSkillTool({ name: "outline, check-slide,kit" })
+    expect(answer.ok).toBe(true)
+    expect(answer.fields.names).toEqual(["outline", "check-slide", "kit"])
+    const text = String(answer.fields.text)
+    expect(text.indexOf("# Outline")).toBeLessThan(text.indexOf("# Check a slide"))
+  })
+
+  it("names every guide it does not hold", () => {
+    const answer = readSkillTool({ name: "outline, nope, nada" })
+    expect(answer.ok).toBe(false)
+    expect(String(answer.fields.note)).toContain('No skill named "nope", "nada".')
+  })
+
+  it("stops before the answer grows past its size and names the guides left for the next call", () => {
+    const asked = ["execute", "kit", "kit/jobs/comparison", "kit/jobs/trend"]
+    const answer = readSkillTool({ name: asked.join(", ") })
+    const read = answer.fields.names as string[]
+    expect(read[0]).toBe("execute")
+    expect(read.length).toBeLessThan(asked.length)
+    expect(String(answer.fields.note)).toContain(`Read ${asked.slice(read.length).join(", ")} in another call.`)
+  })
+})

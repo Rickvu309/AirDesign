@@ -13,54 +13,42 @@ description: "Run before your first `airdesign_execute` call: how to read and ch
 
 To start a new deck, omit `deck` and `runId` and send the script `createDeck({ name: "Quarterly review", style: "neutral" })`, once per script. Fields are optional; `format` is `"standard"` for 4:3 or `"wide"` for 16:9, and defaults to the person's slide size. The answer gives the new deck id and its first slide id for later calls. Read the `air-mode` guide before designing.
 
-## Start from a template
+## Templates and sharing
 
-A template is a deck someone published for reuse. These calls work with or without `deck`:
-
-- `templates({ query?, scope?, limit? })` lists templates as `{ id, name, description, tags, author, visibility, slides, uses, mine, published }`. `scope` is `mine`, `shared` (invited by their owner), `community` or `all` (the default, all three). `query` finds words in the name, description or tags. `limit` is 1 to 20, 10 by default.
-- `template({ id })` reads one, adding its slide titles as `outline` and its `fonts`, `colors` and `size`. A template shared with Everyone opens by the id in its `/t/<id>` link.
-- `createDeck({ template, name? })` copies a template and its images into a new deck of your own. The template brings its own style and slide size, so `style` and `format` are refused beside it. A template you cannot open, one not yet published, or one whose images are missing is refused, and no deck is made.
-
-One script can find and use a template: `const [found] = templates({ query: "pitch", scope: "community" }); createDeck({ template: found.id, name: "Acme seed pitch" })`. Then change the copy's words to the person's content.
-
-## Share
-
-Owner only; `deck` defaults to the open deck: `people({ deck? })`, `share({ deck?, email, role })` with `role` `can-view` or `can-edit`, `shareLink({ deck?, access, role })` with `access` `restricted` or `everyone`, `unshare({ deck?, email })`, `presentLink({ deck?, on })`: `true` answers `{ url }`, where anyone watches the slideshow without signing in; `false` turns it off. For a template: `people({ template })`, `share({ template, email })`, `unshare({ template, email })`, `templateAccess({ template, visibility })`, `publishTemplate({ template, name?, description?, tags?, visibility? })`; `makeTemplate({ deck?, keepImages? })` copies the deck as a private template with placeholder words. Edits stay private until the next publish.
+To find or start from a template, read `templates`. To share a deck, publish a template or make a present link, read `share`.
 
 ## The script
 
 - Each operation below is a global function that takes one object of fields and answers at once. `insert` returns the new id, so one script can add a slide, fill it, measure it and fix it.
-- Compute sizes and positions with arithmetic, such as a bar's width from its value, instead of guessing. Take margins, regions, gaps, corners and strokes from `variables({})` by name instead of typing pixels.
+- Build exhibits from blocks: they place and size their own parts. When you place layers yourself, take margins, regions, gaps, corners and strokes from `variables({})` by name and compute positions with arithmetic instead of guessing.
 - `print(...)` or `console.log(...)` adds a line to the answer's `logs`, up to 50. The value of the last expression comes back as `result`, cut at 20,000 characters.
 - A refused operation throws an Error naming the operation's number and what to fix. Uncaught, no edit lands and the answer gives the line. An edit script may catch it and continue. A failed operation in a creation script creates no deck.
 - The sandbox has no network, files, modules, timers or `await`. A script runs at most 20 seconds and 64 MB, is at most 100,000 characters, and makes at most 100 changes. Split bigger work over several calls.
 
 ```js
 const v = variables({})
-const left = v["layout.margin.side"]
-const width = v["layout.region.body.w"]
-const lineH = (style) => Math.ceil(v[`text.${style}`].fontSize * v[`text.${style}`].lineHeight)
+const body = {
+  x: v["layout.margin.side"],
+  y: v["layout.region.body.y"],
+  w: v["layout.region.body.w"],
+  h: v["layout.region.body.h"],
+}
 const s = insert({ kind: "slide" })
-const text = (textStyle, text, box, alignV = "top") => insert({ parent: s, kind: "text", textStyle, text, alignV, box })
-const across = (y, h) => ({ x: left, y, w: width, h })
-text("title", "Enterprise drove most of the growth", across(v["layout.region.title.y"], lineH("title") * 2))
-const labels = ["Enterprise", "Mid-market", "SMB"]
-const values = [18.6, 14.9, 7.9]
-const most = Math.max(...values)
-const gap = v["gap.group"]
-const inset = v["space.600"]
-const labelW = Math.round(width / 5)
-const rowH = Math.round(v["layout.region.body.h"] / 4)
-const track = width - 2 * (labelW + gap)
-values.forEach((value, i) => {
-  const y = v["layout.region.body.y"] + i * rowH
-  const w = Math.round((track * value) / most)
-  text("body", labels[i], { x: left, y, w: labelW, h: rowH }, "center")
-  const bar = { x: left + labelW + gap, y: y + inset, w, h: rowH - 2 * inset }
-  insert({ parent: s, kind: "shape", shape: "rect", fill: i === 0 ? "accent1" : "background2", box: bar })
-  text("body", `$${value}M`, { x: left + labelW + 2 * gap + w, y, w: labelW, h: rowH }, "center")
+insert({ parent: s, kind: "text", textStyle: "title", text: "Enterprise drove most of the growth" })
+insert({
+  parent: s,
+  kind: "block",
+  block: "bar",
+  box: body,
+  rows: [
+    ["Enterprise", 18.6],
+    ["Mid-market", 14.9],
+    ["SMB", 7.9],
+  ],
+  focus: "Enterprise",
+  suffix: "M",
+  source: "FY26 segment report",
 })
-text("caption", "Source: FY26 segment report", across(v["layout.region.source.y"], lineH("caption")))
 screenshot({ target: s })
 get({ target: s }).problems
 ```
@@ -104,6 +92,7 @@ Sizes are pixels on a 1920 by 1080 slide. Name the deck's own colours and text s
 - `advice`: design advice in the same form; it never blocks.
 - `look`: each touched slide's reading order, focal layer and body share.
 - `result`, `logs` and `screenshots` hold what the script returned, printed and asked to see.
+- No need to read a slide back after an edit: `problems` and `look` cover each slide the call touched.
 - Send `runId` with every later call in your turn, and to `airdesign_stop_run` when you are done.
 
 ## Refusals

@@ -5,7 +5,7 @@ description: "AirDesign's way of making slides. Read it before any deck work: it
 
 # Air mode
 
-Read a guide with `airdesign_read_skill({ name })` when its trigger below fires, not all of them up front.
+Read a guide with `airdesign_read_skill({ name })` when its trigger below fires, not all of them up front. Name several guides at once, separated by commas, to read them in one call: `{ name: "new-deck, outline, choose-style, kit" }`.
 
 ## Non-negotiables
 
@@ -20,6 +20,7 @@ Read a guide with `airdesign_read_skill({ name })` when its trigger below fires,
 - A chart → `zero-baseline`, `one-accent`. A claim that one thing caused another → `control-comparison`.
 - A slide to build → `block-first`, `kit`. A logo, photo, screen or service the material names → `show-the-real-thing`.
 - A deck the person already made → `keep-the-persons-work`.
+- A deck to share, a present link or a template to publish → `share`.
 
 ## Principles
 
@@ -45,6 +46,8 @@ Steps, with the reference they use.
 - `kit`: a slide's job and evidence pick a block, then `kit/<block>` gives its properties.
 - `execute`: how to write an `airdesign_execute` script. `look`: every look field.
 - `test-the-numbers`: test the material's figures before a slide relies on them.
+- `templates`: find, read and start from a published template.
+- `share`: share a deck, make a present link, publish a template.
 - `check-slide`: read the slide's problems after each block, and its picture once it is built, then fix them.
 - `final-check`: read the whole deck's problems and fix them before finishing.
 

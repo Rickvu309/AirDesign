@@ -8,7 +8,7 @@ import {
   toolInputSchema,
 } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
-import { guide, guides } from "@airdesign/taste"
+import { blockOf, guide, guides } from "@airdesign/taste"
 import ts from "typescript-api"
 import { expect, it } from "vitest"
 
@@ -41,6 +41,18 @@ function nodesOf(code: string) {
   return nodes
 }
 
+function blockNamed(input: ts.ObjectLiteralExpression): string | undefined {
+  for (const property of input.properties)
+    if (
+      ts.isPropertyAssignment(property) &&
+      ts.isIdentifier(property.name) &&
+      property.name.text === "block" &&
+      ts.isStringLiteral(property.initializer)
+    )
+      return property.initializer.text
+  return undefined
+}
+
 function checkCalls(code: string, guide: string, getFields: (targeted: boolean) => readonly unknown[]) {
   const nodes = nodesOf(code)
   const locals = new Set(
@@ -63,7 +75,9 @@ function checkCalls(code: string, guide: string, getFields: (targeted: boolean) 
             name !== undefined && (ts.isIdentifier(name) || ts.isStringLiteral(name)) ? [name.text] : [],
           )
         : []
-    for (const field of supplied) expect(allowed, `${guide}: ${op} input`).toContain(field)
+    const named = input !== undefined && ts.isObjectLiteralExpression(input) ? blockNamed(input) : undefined
+    const blockProps = named === undefined ? [] : Object.keys(blockOf(named)?.props ?? {})
+    for (const field of supplied) expect([...allowed, ...blockProps], `${guide}: ${op} input`).toContain(field)
     if (op === "get" && ts.isPropertyAccessExpression(node.parent) && node.parent.expression === node)
       expect(getFields(supplied.includes("target")), `${guide}: get answer`).toContain(node.parent.name.text)
   }

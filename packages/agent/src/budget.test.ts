@@ -13,5 +13,6 @@ it("holds every cap on what one call answers in one place", () => {
     scriptLimits: { ms: 20_000, memory: 64 * 1024 * 1024, stack: 1024 * 1024, logs: 50 },
     shotsPerCall: 4,
     shownProblems: 10,
+    skillBytes: 12_000,
   })
 })
