@@ -62,6 +62,7 @@ export function cardsFor(
   kit: Kit,
   cards: CardText = "bracketed",
   cardWidth?: number,
+  shaded: readonly string[] = [],
 ) {
   return (layer: string, offset = 0) =>
     parts
@@ -90,7 +91,8 @@ export function cardsFor(
               : { type, technology, does }),
             size: "detail",
             align: beside ? "left" : "center",
-            emphasis: path.includes(name) ? "emphasised" : "default",
+            emphasis: path.includes(name) || shaded.includes(name) ? "emphasised" : "default",
+            ...(shaded.includes(name) ? { tone: "light" } : {}),
             icon: icon.trim(),
           },
           typeof place === "function" ? place(name, offset) : place,

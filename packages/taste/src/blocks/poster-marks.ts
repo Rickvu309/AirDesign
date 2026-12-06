@@ -1,6 +1,7 @@
 import { textFromMarkdown } from "@airdesign/doom"
 import { drawBlock, type Child, type LayoutFrame, type Place, noPadding } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
+import { lightNode } from "../parts/node.js"
 import type { Rect } from "./poster-routes.js"
 
 type Ink = `{${string}}` | { readonly var: "text" | "background" }
@@ -103,6 +104,11 @@ export type CardLook = {
   readonly stroke?: { readonly weight: `{${string}}`; readonly align: "inside"; readonly dash: "solid" }
 }
 const plainCard: CardLook = { fills: [{ kind: "solid", color: { var: "background2" } }] }
+export const shadedCard: CardLook = {
+  fills: [{ kind: "solid", color: { var: lightNode.color }, opacity: lightNode.opacity }],
+  strokes: [{ kind: "solid", color: { var: lightNode.color } }],
+  stroke: { weight: lightNode.weight, align: "inside", dash: "solid" },
+}
 
 export function posterCard(
   key: string,
