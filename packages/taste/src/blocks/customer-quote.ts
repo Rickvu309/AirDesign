@@ -51,17 +51,30 @@ export const customerQuote = defineBlock({
     if (logo !== "" && (!named || firm === ""))
       refuse("logo", "a logo needs the person quoted and their company. Give person and company, or leave logo empty.")
     const byline = [role.trim(), firm].filter((part) => part !== "").join(", ")
-    const quote = kit.part("quote", { name: "Quote", words, person, role: byline, size: "large", attribution: "label" })
+    const quote = kit.part(
+      "quote",
+      { name: "Quote", words, person, role: byline, size: "large", attribution: "label" },
+      picture === "" ? undefined : { sizing: { w: "fill", h: "hug", maxW: "{layout.region.customerQuote.words.w}" } },
+    )
+    const portrait = "{layout.region.customerQuote.portrait}"
     const voice: Child =
       picture === ""
         ? quote
-        : rowFrame("Voice", { sizing: { w: "fill", h: "hug" }, gap: "{space.400}" }, [
-            kit.part("avatar", { name: "Photo", person, picture, size: "large" }),
+        : rowFrame("Voice", { sizing: { w: "fill", h: "hug" }, gap: "{space.500}", align: "center-center" }, [
+            kit.part(
+              "avatar",
+              { name: "Photo", person, picture, size: "large" },
+              { box: originBox(portrait, portrait) },
+            ),
             quote,
           ])
     return columnFrame(
       "Customer quote",
-      { box: originBox("{layout.region.statement.w}", 0), sizing: { w: "fixed", h: "hug" }, gap: "{gap.related}" },
+      {
+        box: originBox("{layout.region.statement.w}", 0),
+        sizing: { w: "fixed", h: "hug" },
+        gap: picture === "" ? "{gap.related}" : "{space.600}",
+      },
       [
         ...(title.trim() === "" ? [] : [kit.part("header", { name: "Title", text: title, size: "small" })]),
         ...(logo !== ""

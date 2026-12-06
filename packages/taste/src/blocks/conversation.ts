@@ -58,13 +58,15 @@ export const conversation = defineBlock({
     const identifiers = turns.map(({ words, key }) => key?.trim() || words.trim())
     const keys = keysOf(identifiers)
     const focused = identifiers.indexOf(focus.trim())
+    const brief = turns.length < limit.wrapped
+    const turnInset = brief ? "{space.100}" : "{space.050}"
     return columnFrame(
       "Conversation",
       {
         box: originBox("{layout.region.conversation.w}", "{layout.region.conversation.h}"),
         sizing: { w: "fixed", h: "hug" },
         gap: "{space.150}",
-        padding: none,
+        align: "top-center",
       },
       [
         columnFrame(
@@ -95,12 +97,12 @@ export const conversation = defineBlock({
                     layout: {
                       mode: "column",
                       gap: 0,
-                      padding: { t: "{space.050}", b: "{space.050}", l: "{space.250}", r: "{space.250}" },
+                      padding: { t: turnInset, b: turnInset, l: "{space.200}", r: "{space.200}" },
                       align: "top-left",
                     },
                     children: [
                       kit.part("label", { name: "Speaker", text: `**${speakers[at]!}**`, size: "caption" }),
-                      kit.part("label", { name: "Speech", text: words.trim(), size: "minor" }),
+                      kit.part("label", { name: "Speech", text: words.trim(), size: "minor", lastWords: "together" }),
                       ...(note?.trim()
                         ? [
                             kit.part("label", {
