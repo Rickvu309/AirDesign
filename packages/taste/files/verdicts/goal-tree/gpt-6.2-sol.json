@@ -1,223 +1,223 @@
 {
   "block": "goal-tree",
-  "definition": "sha256:acb4a7250652dcf5bc6d273f4be0b86028d883ce8e4385eca17539d18e419b71",
+  "definition": "sha256:213de174d26f23b440a03ce76ba47d7b8fee5c42c0892788c862f814afceecd4",
   "checklist": "sha256:52c23b5c0e535232df5ce550fda5f141870fe88fc988d49e74ecded9dea541d0",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
-  "date": "2026-12-05",
+  "date": "2026-12-06",
   "images": {
-    "clinical": "sha256:ebee20aca13effddb29ac9f8640a0f2ebdbacbfd4ace94b944381844fc8abb44",
-    "consulting": "sha256:4aaf40eb3bc3883829816f2945929827d27e31c76490e633d8bcb20ec21bce75",
-    "editorial": "sha256:26c118a2c26368f0a1e407a0b534c59c3524954b37ab998bd270fdd4efa87860",
-    "midnight": "sha256:c714ce152aa53f3aff363a63007eddfa506145fab99d597e07174b3ef5cda45b",
-    "neutral": "sha256:cae2818dbc6b055908582ca14dd84f7e40a5a5c3de86414a0e8f70cc80aabc46",
-    "technical": "sha256:617e30e6c08b7542812d18bd36604b3d95768765388243955c2ad61a89403f17"
+    "clinical": "sha256:59fdc3b624ba3fd84718422cdd7f76e8fe34209354e8941ffc339f1d7f30d59f",
+    "consulting": "sha256:7fafc7679e6e32f12a38349bc880a6336bb78c9ead309c9906dc63a6e6df73d0",
+    "editorial": "sha256:47a580f58c49cbf8c7a2bd31c1f38148a12656ec1f2b8f54080e90c26d15ea2e",
+    "midnight": "sha256:f5c96921907137c9828ae927079bf024bb139d6e46d0e137d4e9ed0ec253d082",
+    "neutral": "sha256:129f2265d5d96f3f4f66c5e8df92ac6d5ae89dbdad4697296048969cd2e0da09",
+    "technical": "sha256:4e0fd5c8c86ff1028faa0e9d5f948bf85eee4c32fe17e3c43fbba0b40b5e104b"
   },
   "answers": {
     "clinical": {
       "goal-root-measurable": {
         "answer": "yes",
-        "evidence": "The outlined left card says 'Cut operating costs by 2027' and specifies €48M as the target, with the €60M current cost on its own line."
+        "evidence": "The leftmost blue card sets a €48M operating-cost target by 2027 and gives €60M as the current cost."
       },
       "goal-every-node-measured": {
         "answer": "yes",
-        "evidence": "Each of the seven sub-goals prints a target and current value. The uppermost leaf uses 35 and 40 GWh/yr, and the leaf below uses €0.20 and €0.30/kWh."
+        "evidence": "Every child box has a target/now pair. Energy, logistics and overhead use euro amounts, and the four leaves use GWh/yr, €/kWh and two trip-cost pairs."
       },
       "goal-change-words": {
         "answer": "yes",
-        "evidence": "The root says Cut and the goal cards say Reduce or Lower. The two top leaves name changes in power use and energy unit price."
+        "evidence": "The root asks to cut operating costs, its three children say Reduce and the branches keep that outcome wording, including Lower the energy unit price."
       },
       "goal-children-account": {
         "answer": "yes",
-        "evidence": "Plus signs join energy, logistics and overhead, whose targets of €7M, €16M and €25M total €48M. Multiplying 35 GWh/yr by €0.20/kWh gives the €7M energy target, and the two trip costs add to €16M."
+        "evidence": "The root's three plus-marked branches total €48M in targets and €60M now. The two energy links use × on consumption and price, while two plus signs combine the loaded and empty trip costs."
       },
       "goal-one-direction": {
         "answer": "yes",
-        "evidence": "The compact outlined card is at left, the three annual cost cards share a middle left edge, and both pairs of driver cards start at the same right-hand position."
+        "evidence": "The connector leaves the blue root to the right. Energy, logistics and overhead start at the same middle x-position and the four endpoint boxes form a right-hand column."
       },
       "goal-balancing-shown": {
         "answer": "yes",
-        "evidence": "A bold blue-grey Balancing measure label below the root leads directly into the written requirement to keep shelf availability at 97% or above."
+        "evidence": "A blue-gray line under the lowest row labels shelf availability of 97% or above as the balancing measure for the cost cuts."
       },
       "goal-status-not-colour": {
         "answer": "yes",
-        "evidence": "The energy-cost card writes the comparison as 'target €7M, now €12M' directly below its heading, so the overshoot is visible in the figures."
+        "evidence": "The root writes target €48M and now €60M in its own body text. The top-right card similarly writes target 35 GWh/yr and now 40 GWh/yr."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "The store-power figures give 13.02:1 against their pale card. The balancing sentence gives 6.37:1 on white, and the operator glyph gives 14.42:1 on white."
+        "evidence": "Charcoal text reaches 10.57:1 on the blue root and 13.02:1 on the gray cards. The smaller balancing line on white reaches 6.37:1."
       }
     },
     "consulting": {
       "goal-root-measurable": {
         "answer": "yes",
-        "evidence": "Inside the bright blue outline, the heading supplies 2027 and the operating-cost line supplies a €48M target against €60M now."
+        "evidence": "Cut operating costs by 2027 is the single bold heading inside the lavender root, and the next lines quantify the planned move from €60M to €48M."
       },
       "goal-every-node-measured": {
         "answer": "yes",
-        "evidence": "All seven cards beyond the root have a numeric detail line. The three middle cards pair annual cost targets with current costs, and the loaded-trip leaf adds an 80% versus 62% truck-fill comparison."
+        "evidence": "The middle cards give annual target and current costs. Their four children carry numerical pairs too, including €11M and €13M for loaded trips and €5M and €7M for empty returns."
       },
       "goal-change-words": {
         "answer": "yes",
-        "evidence": "The seven sub-goal headings call for reductions or a lower price. The logistics branch names lower costs for both loaded trips and empty returns."
+        "evidence": "The headlines name movements in costs, power use and unit price. For example, Reduce cost of empty return trips names a change in trip cost, with empty miles shown on its own detail line."
       },
       "goal-children-account": {
         "answer": "yes",
-        "evidence": "The marked logistics sum is €11M plus €5M at target and €13M plus €7M now, matching its €16M and €20M. Multiplication marks connect power use and price, and all three cost groups sum to the root."
+        "evidence": "At the first split, + marks the cost categories whose €7M, €16M and €25M targets sum to the root. The energy offshoot shows × for volume and rate. The logistics fork adds €11M and €5M."
       },
       "goal-one-direction": {
         "answer": "yes",
-        "evidence": "The grey connector from the outlined root branches into an aligned column of category cards, with an aligned column of four driver cards one step farther right."
+        "evidence": "The tree's gray trunk extends from the root's right edge to three children with a shared left edge. The two rightward forks enter another shared column."
       },
       "goal-balancing-shown": {
         "answer": "yes",
-        "evidence": "Below the bottom overhead card, a separate grey line begins at the root's left edge and specifies a shelf-availability floor of 97%."
+        "evidence": "A gray note starts under the left edge of the root and calls out keeping shelf availability at 97% or above as a balancing measure."
       },
       "goal-status-not-colour": {
         "answer": "yes",
-        "evidence": "The loaded-trip card states €11M target and €13M now and spells out 80% versus 62% fill in parentheses. Its figures convey progress in the same ink as the surrounding text."
+        "evidence": "The logistics card prints target €16M and now €20M. The loaded-trip card also states the current/target cost and a numeric 80% versus 62% truck-fill comparison."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Body text on the grey cards gives 15.24:1. The grey availability text gives 5.83:1 on the white canvas, and the navy operators give 17.37:1."
+        "evidence": "Deep navy lettering on the lavender root gives 12.78:1. The navy on gray goal cards gives 15.24:1, and gray balancing text on white gives 5.83:1."
       }
     },
     "editorial": {
       "goal-root-measurable": {
         "answer": "yes",
-        "evidence": "The rust-framed operating-cost card names a single reduction, from the printed €60M current level to €48M by 2027."
+        "evidence": "The peach root keeps the 2027 deadline in the headline and wraps the €48M target and €60M current operating costs inside the same box."
       },
       "goal-every-node-measured": {
         "answer": "yes",
-        "evidence": "The beige sub-goal cards each give target and current numbers. Overhead reads €25M and €28M, while empty return trips read €5M and €7M plus associated mileage."
+        "evidence": "All seven beige descendant cards provide a measure and include both target and current values, down to the energy price change from €0.30/kWh to €0.20/kWh."
       },
       "goal-change-words": {
         "answer": "yes",
-        "evidence": "'Cut operating costs' heads the tree. Below it, verbs such as Reduce for store power use and Lower for energy unit price describe changes to the stated measures."
+        "evidence": "Cut, Reduce and Lower start the card headings and point to measured outcomes. The energy branch, for example, asks to reduce power use and lower the rate."
       },
       "goal-children-account": {
         "answer": "yes",
-        "evidence": "The two upper × branches multiply 40 GWh/yr by €0.30/kWh to explain the current €12M energy cost. The trip-cost + marks explain logistics, and the three current cost categories total the €60M root."
+        "evidence": "The plus joins combine energy, logistics and overhead into operating cost, and break logistics into loaded and empty costs. The × joins imply 35 GWh/yr at €0.20/kWh gives €7M/yr after converting to kWh."
       },
       "goal-one-direction": {
         "answer": "yes",
-        "evidence": "The three beige category cards share a middle alignment. The energy and logistics pairs extend right to a common left edge despite their different card heights."
+        "evidence": "The peach root joins a middle tier of three beige boxes stacked on one vertical edge. The × and + forks then move to four boxes sharing another edge farther right."
       },
       "goal-balancing-shown": {
         "answer": "yes",
-        "evidence": "The cream space below the diagram carries a separate brown line that limits the cost-cutting goal by requiring shelf availability of at least 97%."
+        "evidence": "Below the cream tree, a bold Balancing measure label precedes the written 97% minimum for shelf availability."
       },
       "goal-status-not-colour": {
         "answer": "yes",
-        "evidence": "The empty-return card writes the €5M target and €7M current cost and gives the mileage comparison in parentheses, wrapping the current mileage onto the last line."
+        "evidence": "The right-hand empty-trip card spells out target €5M, now €7M, with a separate text comparison of empty miles. Status is legible from the written figures."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Brown-black measurement text gives 13.44:1 on the beige panels. The lighter brown balancing sentence gives 5.98:1 against cream, and the adjoining operators give 15.44:1 against cream."
+        "evidence": "The dark warm text measures 11.55:1 on the peach root and 13.44:1 on the beige descendants. The brown-gray availability note measures 5.98:1 on cream."
       }
     },
     "midnight": {
       "goal-root-measurable": {
         "answer": "yes",
-        "evidence": "The light-blue-bordered root prints the deadline in its bold first line, 'Cut operating costs by 2027', with €48M target and €60M now below it."
+        "evidence": "The brighter navy root gives the operative measure as operating costs and sets a €48M endpoint by 2027 against a current €60M."
       },
       "goal-every-node-measured": {
         "answer": "yes",
-        "evidence": "Each child in the dark panels includes a target and a present value. The logistics parent says €16M and €20M, and both its right-hand trip cards give the equivalent breakdown."
+        "evidence": "The three middle cards show explicit €M targets and current amounts. The four end cards include both readings for each measure, such as 35 versus 40 GWh/yr in the top leaf."
       },
       "goal-change-words": {
         "answer": "yes",
-        "evidence": "The category headings all ask to reduce a cost, and the leaves name reductions in trip cost and electricity use along with a lower unit price."
+        "evidence": "Each white headline specifies a direction of change, from Cut operating costs to Reduce logistics costs and Lower the energy unit price."
       },
       "goal-children-account": {
         "answer": "yes",
-        "evidence": "All three joins display their operations in light ink. The root uses + on energy, logistics and overhead, the energy branch uses × on GWh and price, and the logistics branch uses + on loaded and empty trips. The targets reconcile to €48M, €7M and €16M respectively."
+        "evidence": "The × marks beside the power-use and unit-price cards reconstruct €12M now from 40 GWh at €0.30/kWh. The plus joins sum the two trip costs to logistics and sum the three expense categories to operating cost."
       },
       "goal-one-direction": {
         "answer": "yes",
-        "evidence": "The bright outline identifies the start at left. The middle cost cards align horizontally by their left edges, and the four far-right cards align as a third column."
+        "evidence": "From the left root, thin light connectors progress to a fixed column of three cost drivers, then to fixed right-hand positions for the two pairs of leaves."
       },
       "goal-balancing-shown": {
         "answer": "yes",
-        "evidence": "Outside the dark cards, a muted blue-grey caption along the lower left names the balancing measure and spells out 'Keep shelf availability at 97% or above'."
+        "evidence": "The separate muted line below the lowest cost card states Keep shelf availability at 97% or above."
       },
       "goal-status-not-colour": {
         "answer": "yes",
-        "evidence": "Against the dark fill, the power-use card writes 'Target 35 GWh/yr, now 40 GWh/yr' under its heading, exposing the gap through text."
+        "evidence": "The energy card spells out target €7M, now €12M in its white text, with the unit-price leaf separately giving target €0.20/kWh and current €0.30/kWh."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Light detail text measures 14.34:1 on the navy cards. The muted shelf-availability note gives 7.35:1 on the canvas, and the operation marks give 16.71:1."
+        "evidence": "Off-white text has 12.11:1 on the lighter navy root and 14.34:1 on the darker child panels. The muted availability note still reaches 7.35:1 on the canvas."
       }
     },
     "neutral": {
       "goal-root-measurable": {
         "answer": "yes",
-        "evidence": "The only outlined box targets operating costs of €48M by 2027 and explicitly states the current €60M alongside that goal."
+        "evidence": "The one lavender node on the left gives a deadline of 2027 in its heading and identifies €48M as the operating-cost target, compared with €60M now."
       },
       "goal-every-node-measured": {
         "answer": "yes",
-        "evidence": "Seven goal cards follow the root and all show numbers under their headings. The loaded and empty trip leaves use €11M versus €13M and €5M versus €7M respectively."
+        "evidence": "Targets and current readings are printed in each middle tier and all leaves. The overhead card has €25M and €28M, and the empty-return leaf has a €5M target and €7M current cost."
       },
       "goal-change-words": {
         "answer": "yes",
-        "evidence": "The target headings specify changes in operating cost, the three category costs and four drivers. In particular, 'Lower the energy unit price' names the per-kWh measure to change."
+        "evidence": "The headings call for changes to operating costs, three cost components and the four supporting measures. Reduce store power use makes the outcome explicit above its GWh/yr pair."
       },
       "goal-children-account": {
         "answer": "yes",
-        "evidence": "The root’s + signs match €7M + €16M + €25M to €48M at target. The upper × fork yields €7M from 35 GWh/yr and €0.20/kWh, and the lower + fork yields €16M from €11M and €5M."
+        "evidence": "The €12M, €20M and €28M current figures add to the €60M root via the plus-marked split. The trip costs also join with + and the upper fork multiplies power use by unit price."
       },
       "goal-one-direction": {
         "answer": "yes",
-        "evidence": "Each succeeding level occupies a fixed position farther right. The overhead card ends at the middle rank, while the energy and logistics branches both continue into the same final rank."
+        "evidence": "The overhead card stops at the middle x-position, aligned with the first two cost cards. The branches that continue from there reach the further right column of leaves."
       },
       "goal-balancing-shown": {
         "answer": "yes",
-        "evidence": "The condition on cutting costs is printed beneath the connector and overhead panel in grey text, with a bold lead-in and a 97% minimum for shelf availability."
+        "evidence": "The gray note on the white field below the root and overhead card calls for shelf availability of at least 97%."
       },
       "goal-status-not-colour": {
         "answer": "yes",
-        "evidence": "The overhead card prints 'target €25M, now €28M' on its second line. The black figures on the light card make the difference readable directly."
+        "evidence": "The overhead goal shows target €25M, now €28M below the bold heading. Its values are distinguished by words even though they share the same ink."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "The black figures on the cool grey panel measure 16.00:1. The greyer caption measures 5.96:1 on white and the black connector operators measure 17.63:1 on white."
+        "evidence": "Near-black text on the lavender root reaches 13.11:1. It reaches 16.00:1 on the light gray child boxes, and the balancing measure uses gray on white at 5.96:1."
       }
     },
     "technical": {
       "goal-root-measurable": {
         "answer": "yes",
-        "evidence": "The narrow, dark-blue-framed root states the operating-cost target and horizon across three lines, with 2027 in the heading and the €48M target followed by €60M now."
+        "evidence": "The slate-blue root says Cut operating costs by 2027, with target €48M and now €60M printed directly beneath the heading."
       },
       "goal-every-node-measured": {
         "answer": "yes",
-        "evidence": "Each category or driver has its own numeric line. The unit-price leaf specifies €0.20/kWh target and €0.30/kWh now, and the travel leaves retain values even where the details wrap onto a second line."
+        "evidence": "Each child card has a numerical target and now measurement. The middle tier gives three annual expenses, and the leaves quantify price, power use and the two kinds of trip costs."
       },
       "goal-change-words": {
         "answer": "yes",
-        "evidence": "Every bold goal heading uses Cut, Reduce or Lower, including 'Reduce cost of empty return trips' above the leaf's cost and mileage figures."
+        "evidence": "Both trip headings ask to reduce cost, the power leaf asks to reduce use, and the price leaf asks to lower a rate. The root and cost branches likewise state desired reductions."
       },
       "goal-children-account": {
         "answer": "yes",
-        "evidence": "The middle logistics card reconciles to both right-hand trip cards using +, with 11 + 5 at target and 13 + 7 now in millions. The indicated energy product and three-category root sum also match their parent figures."
+        "evidence": "Loaded and empty trips show €13M and €7M now, which the + connectors sum to €20M logistics cost. Another + split combines the cost categories, and × marks the relationship between power use and energy price."
       },
       "goal-one-direction": {
         "answer": "yes",
-        "evidence": "The root branches right into three stacked cost categories. The two pairs of linked leaves sit at a shared farther-right edge, with the lowest category ending in its own column."
+        "evidence": "The root connects into a single middle column with energy above logistics and overhead below. Both pairs of end nodes begin at the same x-position to its right."
       },
       "goal-balancing-shown": {
         "answer": "yes",
-        "evidence": "The availability line sits in the pale margin below the lowest card and gives the numerical guardrail '97% or above' in written form."
+        "evidence": "The single note along the lower left names the balancing measure and states its threshold as 97% shelf availability or above."
       },
       "goal-status-not-colour": {
         "answer": "yes",
-        "evidence": "The energy-price leaf writes €0.20/kWh next to Target and €0.30/kWh next to now. Those labels and figures show the remaining price difference in plain text."
+        "evidence": "The energy unit-price card uses target and now next to €0.20/kWh and €0.30/kWh. The logistics leaves likewise print their cost comparisons beneath their titles."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Navy measurement text gives 14.79:1 on the blue-grey cards. The availability note gives 7.22:1 on the pale canvas and the dark operators give 15.91:1 there."
+        "evidence": "The navy lettering measures 11.58:1 on the deeper blue-gray root and 14.79:1 on the paler nodes. The shelf-availability line has 7.22:1 on the surrounding canvas."
       }
     }
   },
@@ -987,6 +987,515 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:acb4a7250652dcf5bc6d273f4be0b86028d883ce8e4385eca17539d18e419b71",
+      "checklist": "sha256:52c23b5c0e535232df5ce550fda5f141870fe88fc988d49e74ecded9dea541d0",
+      "images": {
+        "clinical": "sha256:ebee20aca13effddb29ac9f8640a0f2ebdbacbfd4ace94b944381844fc8abb44",
+        "consulting": "sha256:4aaf40eb3bc3883829816f2945929827d27e31c76490e633d8bcb20ec21bce75",
+        "editorial": "sha256:26c118a2c26368f0a1e407a0b534c59c3524954b37ab998bd270fdd4efa87860",
+        "midnight": "sha256:c714ce152aa53f3aff363a63007eddfa506145fab99d597e07174b3ef5cda45b",
+        "neutral": "sha256:cae2818dbc6b055908582ca14dd84f7e40a5a5c3de86414a0e8f70cc80aabc46",
+        "technical": "sha256:617e30e6c08b7542812d18bd36604b3d95768765388243955c2ad61a89403f17"
+      },
+      "date": "2026-12-06",
+      "answers": {
+        "clinical": {
+          "goal-root-measurable": {
+            "answer": "yes",
+            "evidence": "The outlined left card says 'Cut operating costs by 2027' and specifies €48M as the target, with the €60M current cost on its own line."
+          },
+          "goal-every-node-measured": {
+            "answer": "yes",
+            "evidence": "Each of the seven sub-goals prints a target and current value. The uppermost leaf uses 35 and 40 GWh/yr, and the leaf below uses €0.20 and €0.30/kWh."
+          },
+          "goal-change-words": {
+            "answer": "yes",
+            "evidence": "The root says Cut and the goal cards say Reduce or Lower. The two top leaves name changes in power use and energy unit price."
+          },
+          "goal-children-account": {
+            "answer": "yes",
+            "evidence": "Plus signs join energy, logistics and overhead, whose targets of €7M, €16M and €25M total €48M. Multiplying 35 GWh/yr by €0.20/kWh gives the €7M energy target, and the two trip costs add to €16M."
+          },
+          "goal-one-direction": {
+            "answer": "yes",
+            "evidence": "The compact outlined card is at left, the three annual cost cards share a middle left edge, and both pairs of driver cards start at the same right-hand position."
+          },
+          "goal-balancing-shown": {
+            "answer": "yes",
+            "evidence": "A bold blue-grey Balancing measure label below the root leads directly into the written requirement to keep shelf availability at 97% or above."
+          },
+          "goal-status-not-colour": {
+            "answer": "yes",
+            "evidence": "The energy-cost card writes the comparison as 'target €7M, now €12M' directly below its heading, so the overshoot is visible in the figures."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "The store-power figures give 13.02:1 against their pale card. The balancing sentence gives 6.37:1 on white, and the operator glyph gives 14.42:1 on white."
+          }
+        },
+        "consulting": {
+          "goal-root-measurable": {
+            "answer": "yes",
+            "evidence": "Inside the bright blue outline, the heading supplies 2027 and the operating-cost line supplies a €48M target against €60M now."
+          },
+          "goal-every-node-measured": {
+            "answer": "yes",
+            "evidence": "All seven cards beyond the root have a numeric detail line. The three middle cards pair annual cost targets with current costs, and the loaded-trip leaf adds an 80% versus 62% truck-fill comparison."
+          },
+          "goal-change-words": {
+            "answer": "yes",
+            "evidence": "The seven sub-goal headings call for reductions or a lower price. The logistics branch names lower costs for both loaded trips and empty returns."
+          },
+          "goal-children-account": {
+            "answer": "yes",
+            "evidence": "The marked logistics sum is €11M plus €5M at target and €13M plus €7M now, matching its €16M and €20M. Multiplication marks connect power use and price, and all three cost groups sum to the root."
+          },
+          "goal-one-direction": {
+            "answer": "yes",
+            "evidence": "The grey connector from the outlined root branches into an aligned column of category cards, with an aligned column of four driver cards one step farther right."
+          },
+          "goal-balancing-shown": {
+            "answer": "yes",
+            "evidence": "Below the bottom overhead card, a separate grey line begins at the root's left edge and specifies a shelf-availability floor of 97%."
+          },
+          "goal-status-not-colour": {
+            "answer": "yes",
+            "evidence": "The loaded-trip card states €11M target and €13M now and spells out 80% versus 62% fill in parentheses. Its figures convey progress in the same ink as the surrounding text."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Body text on the grey cards gives 15.24:1. The grey availability text gives 5.83:1 on the white canvas, and the navy operators give 17.37:1."
+          }
+        },
+        "editorial": {
+          "goal-root-measurable": {
+            "answer": "yes",
+            "evidence": "The rust-framed operating-cost card names a single reduction, from the printed €60M current level to €48M by 2027."
+          },
+          "goal-every-node-measured": {
+            "answer": "yes",
+            "evidence": "The beige sub-goal cards each give target and current numbers. Overhead reads €25M and €28M, while empty return trips read €5M and €7M plus associated mileage."
+          },
+          "goal-change-words": {
+            "answer": "yes",
+            "evidence": "'Cut operating costs' heads the tree. Below it, verbs such as Reduce for store power use and Lower for energy unit price describe changes to the stated measures."
+          },
+          "goal-children-account": {
+            "answer": "yes",
+            "evidence": "The two upper × branches multiply 40 GWh/yr by €0.30/kWh to explain the current €12M energy cost. The trip-cost + marks explain logistics, and the three current cost categories total the €60M root."
+          },
+          "goal-one-direction": {
+            "answer": "yes",
+            "evidence": "The three beige category cards share a middle alignment. The energy and logistics pairs extend right to a common left edge despite their different card heights."
+          },
+          "goal-balancing-shown": {
+            "answer": "yes",
+            "evidence": "The cream space below the diagram carries a separate brown line that limits the cost-cutting goal by requiring shelf availability of at least 97%."
+          },
+          "goal-status-not-colour": {
+            "answer": "yes",
+            "evidence": "The empty-return card writes the €5M target and €7M current cost and gives the mileage comparison in parentheses, wrapping the current mileage onto the last line."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Brown-black measurement text gives 13.44:1 on the beige panels. The lighter brown balancing sentence gives 5.98:1 against cream, and the adjoining operators give 15.44:1 against cream."
+          }
+        },
+        "midnight": {
+          "goal-root-measurable": {
+            "answer": "yes",
+            "evidence": "The light-blue-bordered root prints the deadline in its bold first line, 'Cut operating costs by 2027', with €48M target and €60M now below it."
+          },
+          "goal-every-node-measured": {
+            "answer": "yes",
+            "evidence": "Each child in the dark panels includes a target and a present value. The logistics parent says €16M and €20M, and both its right-hand trip cards give the equivalent breakdown."
+          },
+          "goal-change-words": {
+            "answer": "yes",
+            "evidence": "The category headings all ask to reduce a cost, and the leaves name reductions in trip cost and electricity use along with a lower unit price."
+          },
+          "goal-children-account": {
+            "answer": "yes",
+            "evidence": "All three joins display their operations in light ink. The root uses + on energy, logistics and overhead, the energy branch uses × on GWh and price, and the logistics branch uses + on loaded and empty trips. The targets reconcile to €48M, €7M and €16M respectively."
+          },
+          "goal-one-direction": {
+            "answer": "yes",
+            "evidence": "The bright outline identifies the start at left. The middle cost cards align horizontally by their left edges, and the four far-right cards align as a third column."
+          },
+          "goal-balancing-shown": {
+            "answer": "yes",
+            "evidence": "Outside the dark cards, a muted blue-grey caption along the lower left names the balancing measure and spells out 'Keep shelf availability at 97% or above'."
+          },
+          "goal-status-not-colour": {
+            "answer": "yes",
+            "evidence": "Against the dark fill, the power-use card writes 'Target 35 GWh/yr, now 40 GWh/yr' under its heading, exposing the gap through text."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Light detail text measures 14.34:1 on the navy cards. The muted shelf-availability note gives 7.35:1 on the canvas, and the operation marks give 16.71:1."
+          }
+        },
+        "neutral": {
+          "goal-root-measurable": {
+            "answer": "yes",
+            "evidence": "The only outlined box targets operating costs of €48M by 2027 and explicitly states the current €60M alongside that goal."
+          },
+          "goal-every-node-measured": {
+            "answer": "yes",
+            "evidence": "Seven goal cards follow the root and all show numbers under their headings. The loaded and empty trip leaves use €11M versus €13M and €5M versus €7M respectively."
+          },
+          "goal-change-words": {
+            "answer": "yes",
+            "evidence": "The target headings specify changes in operating cost, the three category costs and four drivers. In particular, 'Lower the energy unit price' names the per-kWh measure to change."
+          },
+          "goal-children-account": {
+            "answer": "yes",
+            "evidence": "The root’s + signs match €7M + €16M + €25M to €48M at target. The upper × fork yields €7M from 35 GWh/yr and €0.20/kWh, and the lower + fork yields €16M from €11M and €5M."
+          },
+          "goal-one-direction": {
+            "answer": "yes",
+            "evidence": "Each succeeding level occupies a fixed position farther right. The overhead card ends at the middle rank, while the energy and logistics branches both continue into the same final rank."
+          },
+          "goal-balancing-shown": {
+            "answer": "yes",
+            "evidence": "The condition on cutting costs is printed beneath the connector and overhead panel in grey text, with a bold lead-in and a 97% minimum for shelf availability."
+          },
+          "goal-status-not-colour": {
+            "answer": "yes",
+            "evidence": "The overhead card prints 'target €25M, now €28M' on its second line. The black figures on the light card make the difference readable directly."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "The black figures on the cool grey panel measure 16.00:1. The greyer caption measures 5.96:1 on white and the black connector operators measure 17.63:1 on white."
+          }
+        },
+        "technical": {
+          "goal-root-measurable": {
+            "answer": "yes",
+            "evidence": "The narrow, dark-blue-framed root states the operating-cost target and horizon across three lines, with 2027 in the heading and the €48M target followed by €60M now."
+          },
+          "goal-every-node-measured": {
+            "answer": "yes",
+            "evidence": "Each category or driver has its own numeric line. The unit-price leaf specifies €0.20/kWh target and €0.30/kWh now, and the travel leaves retain values even where the details wrap onto a second line."
+          },
+          "goal-change-words": {
+            "answer": "yes",
+            "evidence": "Every bold goal heading uses Cut, Reduce or Lower, including 'Reduce cost of empty return trips' above the leaf's cost and mileage figures."
+          },
+          "goal-children-account": {
+            "answer": "yes",
+            "evidence": "The middle logistics card reconciles to both right-hand trip cards using +, with 11 + 5 at target and 13 + 7 now in millions. The indicated energy product and three-category root sum also match their parent figures."
+          },
+          "goal-one-direction": {
+            "answer": "yes",
+            "evidence": "The root branches right into three stacked cost categories. The two pairs of linked leaves sit at a shared farther-right edge, with the lowest category ending in its own column."
+          },
+          "goal-balancing-shown": {
+            "answer": "yes",
+            "evidence": "The availability line sits in the pale margin below the lowest card and gives the numerical guardrail '97% or above' in written form."
+          },
+          "goal-status-not-colour": {
+            "answer": "yes",
+            "evidence": "The energy-price leaf writes €0.20/kWh next to Target and €0.30/kWh next to now. Those labels and figures show the remaining price difference in plain text."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Navy measurement text gives 14.79:1 on the blue-grey cards. The availability note gives 7.22:1 on the pale canvas and the dark operators give 15.91:1 there."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "goal-root-measurable",
+          "reasons": ["Superseded by a new review of the softened goal-tree drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "goal-every-node-measured",
+          "reasons": ["Superseded by a new review of the softened goal-tree drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "goal-change-words",
+          "reasons": ["Superseded by a new review of the softened goal-tree drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "goal-children-account",
+          "reasons": ["Superseded by a new review of the softened goal-tree drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "goal-one-direction",
+          "reasons": ["Superseded by a new review of the softened goal-tree drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "goal-balancing-shown",
+          "reasons": ["Superseded by a new review of the softened goal-tree drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "goal-status-not-colour",
+          "reasons": ["Superseded by a new review of the softened goal-tree drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "node-contrast",
+          "reasons": ["Superseded by a new review of the softened goal-tree drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "goal-root-measurable",
+          "reasons": ["Superseded by a new review of the softened goal-tree drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "goal-every-node-measured",
+          "reasons": ["Superseded by a new review of the softened goal-tree drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "goal-change-words",
+          "reasons": ["Superseded by a new review of the softened goal-tree drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "goal-children-account",
+          "reasons": ["Superseded by a new review of the softened goal-tree drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "goal-one-direction",
+          "reasons": ["Superseded by a new review of the softened goal-tree drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "goal-balancing-shown",
+          "reasons": ["Superseded by a new review of the softened goal-tree drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "goal-status-not-colour",
+          "reasons": ["Superseded by a new review of the softened goal-tree drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "node-contrast",
+          "reasons": ["Superseded by a new review of the softened goal-tree drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "goal-root-measurable",
+          "reasons": ["Superseded by a new review of the softened goal-tree drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "goal-every-node-measured",
+          "reasons": ["Superseded by a new review of the softened goal-tree drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "goal-change-words",
+          "reasons": ["Superseded by a new review of the softened goal-tree drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "goal-children-account",
+          "reasons": ["Superseded by a new review of the softened goal-tree drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "goal-one-direction",
+          "reasons": ["Superseded by a new review of the softened goal-tree drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "goal-balancing-shown",
+          "reasons": ["Superseded by a new review of the softened goal-tree drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "goal-status-not-colour",
+          "reasons": ["Superseded by a new review of the softened goal-tree drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "node-contrast",
+          "reasons": ["Superseded by a new review of the softened goal-tree drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "goal-root-measurable",
+          "reasons": ["Superseded by a new review of the softened goal-tree drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "goal-every-node-measured",
+          "reasons": ["Superseded by a new review of the softened goal-tree drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "goal-change-words",
+          "reasons": ["Superseded by a new review of the softened goal-tree drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "goal-children-account",
+          "reasons": ["Superseded by a new review of the softened goal-tree drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "goal-one-direction",
+          "reasons": ["Superseded by a new review of the softened goal-tree drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "goal-balancing-shown",
+          "reasons": ["Superseded by a new review of the softened goal-tree drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "goal-status-not-colour",
+          "reasons": ["Superseded by a new review of the softened goal-tree drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "node-contrast",
+          "reasons": ["Superseded by a new review of the softened goal-tree drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "goal-root-measurable",
+          "reasons": ["Superseded by a new review of the softened goal-tree drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "goal-every-node-measured",
+          "reasons": ["Superseded by a new review of the softened goal-tree drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "goal-change-words",
+          "reasons": ["Superseded by a new review of the softened goal-tree drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "goal-children-account",
+          "reasons": ["Superseded by a new review of the softened goal-tree drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "goal-one-direction",
+          "reasons": ["Superseded by a new review of the softened goal-tree drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "goal-balancing-shown",
+          "reasons": ["Superseded by a new review of the softened goal-tree drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "goal-status-not-colour",
+          "reasons": ["Superseded by a new review of the softened goal-tree drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "node-contrast",
+          "reasons": ["Superseded by a new review of the softened goal-tree drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "goal-root-measurable",
+          "reasons": ["Superseded by a new review of the softened goal-tree drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "goal-every-node-measured",
+          "reasons": ["Superseded by a new review of the softened goal-tree drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "goal-change-words",
+          "reasons": ["Superseded by a new review of the softened goal-tree drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "goal-children-account",
+          "reasons": ["Superseded by a new review of the softened goal-tree drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "goal-one-direction",
+          "reasons": ["Superseded by a new review of the softened goal-tree drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "goal-balancing-shown",
+          "reasons": ["Superseded by a new review of the softened goal-tree drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "goal-status-not-colour",
+          "reasons": ["Superseded by a new review of the softened goal-tree drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "node-contrast",
+          "reasons": ["Superseded by a new review of the softened goal-tree drawing."],
+          "settledBy": []
+        }
+      ]
     }
   ]
 }

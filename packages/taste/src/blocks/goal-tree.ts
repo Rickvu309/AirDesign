@@ -9,6 +9,7 @@ const unmeasured = "Measure to be set"
 const operators = { plus: "+", times: "×", none: "" } as const
 
 type Placed = { readonly goal: SubGoal; readonly depth: number; readonly parent?: number }
+const trailingComparison = / (?=\([^()\n]+\)$)/u
 
 const refuse = (note: string): never => {
   throw new BlockPropertyError("subgoals", `goal-tree: ${note}`)
@@ -87,22 +88,23 @@ export const goalTree = defineBlock({
     const levels = Math.max(...all.map(({ depth }) => depth))
     const keys = keysOf(all.map(({ goal: each }) => each.goal))
     const compact = form === "compact"
-    const nodes = all.map(({ goal: each, depth }, at): Child =>
-      kit.part(
+    const nodes = all.map(({ goal: each, depth }, at): Child => {
+      const measure = each.measure?.trim() || unmeasured
+      return kit.part(
         "node",
         {
           name: keys[at]!,
           text: each.goal,
           textPart: "label",
           detailPart: "value-label",
-          does: (each.measure ?? "").trim() === "" ? unmeasured : each.measure,
+          does: compact ? measure : measure.replace(trailingComparison, "\n"),
           size: "detail",
           inset: compact ? "compact" : "default",
-          emphasis: depth === 0 ? "emphasised" : "default",
+          tone: depth === 0 ? "soft" : "quiet",
         },
         { sizing: { w: "fill", h: "hug" }, graph: { rank: depth } },
-      ),
-    )
+      )
+    })
     const lines = all.flatMap(({ parent }, at) =>
       parent === undefined
         ? []
