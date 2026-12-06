@@ -2,6 +2,7 @@ import { BlockPropertyError, counts, items, names, text } from "../block-props.j
 import type { Child } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import type { LegendEntry } from "../parts/legend.js"
+import { linkKey, type CardText } from "./card-labels.js"
 import { titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 import { zoneLayout, type ZonePart } from "./zone-layout.js"
@@ -10,17 +11,19 @@ import type { ZoneLink } from "./zone-links.js"
 const limits = counts({ layers: 3, parts: 6, links: 8, path: 3 })
 const flat = { t: 0, r: 0, b: 0, l: 0 }
 const duration = /^\s*(?:<\s*)?\d+(?:\.\d+)?\s*(?:ms|s|sec|seconds?|min|minutes?|h|hours?)\s*$/i
+const cards: CardText = "labelled"
 const availabilityZone = /\b(?:availability zones?|AZs?)\b|\d[a-f]$/i
 
-type Part = Omit<ZonePart, "icon">
+type Part = ZonePart
 
 function refuse(field: string, note: string): never {
   throw new BlockPropertyError(field, `multi-region-failover: ${note}`)
 }
 
-const part = (name: string, layer: string, zone: string, type: string): Part => ({
+const part = (name: string, layer: string, zone: string, type: string, icon: string): Part => ({
   name,
   layer,
+  icon,
   ...(zone === "" ? {} : { zone }),
   type,
   technology: "",
@@ -28,18 +31,18 @@ const part = (name: string, layer: string, zone: string, type: string): Part => 
 })
 
 const elements: readonly Part[] = [
-  part("Front Door", "Global routing", "", "Load balancer"),
-  part("Kubernetes East", "Web tier", "East US 2", "Web server"),
-  part("Kubernetes West", "Web tier", "West US 2", "Web server"),
-  part("Azure SQL East", "Data tier", "East US 2", "Database"),
-  part("Azure SQL West", "Data tier", "West US 2", "Database"),
+  part("Front Door", "Global routing", "", "Load balancer", "azure/front-door"),
+  part("Shop East", "Web tier", "East US 2", "Kubernetes", "azure/aks"),
+  part("Shop West", "Web tier", "West US 2", "Kubernetes", "azure/aks"),
+  part("Azure SQL East", "Data tier", "East US 2", "Database", "azure/sql-database"),
+  part("Azure SQL West", "Data tier", "West US 2", "Database", "azure/sql-database"),
 ]
 
 const links: readonly ZoneLink[] = [
-  { from: "Front Door", to: "Kubernetes East", says: "Shop traffic", over: "HTTPS" },
-  { from: "Front Door", to: "Kubernetes West", says: "After failover", over: "HTTPS" },
-  { from: "Kubernetes East", to: "Azure SQL East", over: "SQL" },
-  { from: "Kubernetes West", to: "Azure SQL West", over: "SQL" },
+  { from: "Front Door", to: "Shop East", says: "Shop traffic", over: "HTTPS" },
+  { from: "Front Door", to: "Shop West", says: "On failover", over: "HTTPS" },
+  { from: "Shop East", to: "Azure SQL East", over: "SQL" },
+  { from: "Shop West", to: "Azure SQL West", over: "SQL" },
   { from: "Azure SQL East", to: "Azure SQL West", says: "Copies writes", over: "delayed" },
 ]
 
@@ -86,7 +89,7 @@ function failover(
 
 function keyOf(kit: Kit): Child {
   const entries: LegendEntry[] = [
-    { part: "arrow", words: "Link [how]; what or when" },
+    { part: "arrow", words: linkKey("Link: when", "protocol or delay", cards) },
     { part: "text", key: "Normal route", words: "Plain card: normal route" },
     { part: "swatch", props: { mark: "path" }, words: "Failover route" },
     { part: "swatch", props: { mark: "group" }, words: "Region" },
@@ -99,6 +102,7 @@ export const multiRegionFailover = defineBlock({
   need: "explain",
   family: "architecture-diagrams",
   checkLines: true,
+  cards,
   purpose: "Show how traffic fails over from a primary region to a standby region.",
   guidance: [
     "Use `high-availability` for zones in one region and `architecture` for regions with no failover case.",
@@ -114,11 +118,11 @@ export const multiRegionFailover = defineBlock({
       ["name", "layer", "type", "technology", "does"],
       elements,
       { min: 3, max: limits.parts },
-      ["zone"],
+      ["zone", "icon"],
       "Split it across slides if there are more parts.",
     ),
     links: items(["from", "to", "over"], links, { min: 3, max: limits.links }, ["says"]),
-    path: names(["Front Door", "Kubernetes West", "Azure SQL West"], { min: 2, max: limits.path }),
+    path: names(["Front Door", "Shop West", "Azure SQL West"], { min: 2, max: limits.path }),
     trigger: text("3 failed probes"),
     rto: text("5 min"),
     rpo: text("5 s"),
@@ -139,6 +143,7 @@ export const multiRegionFailover = defineBlock({
         growth: kit.number("{sizing.multiRegionFailover.growth}"),
         neighboursOnly: true,
         routing: "lanes",
+        cards,
         refuse,
       },
       kit,

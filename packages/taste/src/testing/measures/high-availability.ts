@@ -3,7 +3,9 @@ import { linkedCards, zonePadding } from "./zone-cards.js"
 
 const said = (layers: readonly Layer[]) =>
   new Set(
-    layers.filter(({ ends, chars }) => ends !== undefined && chars?.includes("[")).map(({ ends }) => ends!.join()),
+    layers
+      .filter(({ ends, chars }) => ends !== undefined && chars !== undefined && /\s/u.test(chars.trim()))
+      .map(({ ends }) => ends!.join()),
   )
 
 export const highAvailability = {

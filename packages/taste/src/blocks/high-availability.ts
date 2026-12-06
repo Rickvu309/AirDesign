@@ -2,6 +2,7 @@ import { BlockPropertyError, counts, items, names, text } from "../block-props.j
 import type { Child } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import type { LegendEntry } from "../parts/legend.js"
+import { linkKey, type CardText } from "./card-labels.js"
 import { titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 import { zoneLayout, type ZonePart } from "./zone-layout.js"
@@ -11,35 +12,37 @@ const limits = counts({ zones: 2, layers: 3, parts: 6, links: 8, path: 3 })
 const flat = { t: 0, r: 0, b: 0, l: 0 }
 const regional = /\bregions?\b/i
 const cellular = /\bcells?\b/i
+const cards: CardText = "labelled"
 
-type Part = Omit<ZonePart, "icon">
+type Part = ZonePart
 
 function refuse(field: string, note: string): never {
   throw new BlockPropertyError(field, `high-availability: ${note}`)
 }
 
-const part = (name: string, layer: string, zone: string, type: string): Part => ({
+const part = (name: string, layer: string, zone: string, type: string, icon: string, technology = ""): Part => ({
   name,
   layer,
+  icon,
   ...(zone === "" ? {} : { zone }),
   type,
-  technology: "",
+  technology,
   does: "",
 })
 
 const elements: readonly Part[] = [
-  part("Checkout ALB", "Load balancing", "", "Load balancer"),
-  part("EC2 1a", "Auto Scaling group", "eu-west-1a", "Web server"),
-  part("EC2 1b", "Auto Scaling group", "eu-west-1b", "Web server"),
-  part("RDS old primary", "RDS Multi-AZ", "eu-west-1a", "Database"),
-  part("RDS new primary", "RDS Multi-AZ", "eu-west-1b", "Database"),
+  part("Checkout ALB", "Load balancing", "", "Load balancer", "aws/elb"),
+  part("EC2 1a", "Auto Scaling group", "eu-west-1a", "Web server", "aws/ec2"),
+  part("EC2 1b", "Auto Scaling group", "eu-west-1b", "Web server", "aws/ec2"),
+  part("Old primary", "RDS Multi-AZ", "eu-west-1a", "Database", "aws/rds", "RDS"),
+  part("New primary", "RDS Multi-AZ", "eu-west-1b", "Database", "aws/rds", "RDS"),
 ]
 
 const links: readonly ZoneLink[] = [
-  { from: "Checkout ALB", to: "EC2 1a", says: "If healthy", over: "HTTPS" },
-  { from: "Checkout ALB", to: "EC2 1b", says: "If healthy", over: "HTTPS" },
-  { from: "EC2 1a", to: "RDS old primary", over: "SQL" },
-  { from: "EC2 1b", to: "RDS new primary", over: "SQL" },
+  { from: "Checkout ALB", to: "EC2 1a", says: "If alive", over: "HTTP" },
+  { from: "Checkout ALB", to: "EC2 1b", says: "If alive", over: "HTTP" },
+  { from: "EC2 1a", to: "Old primary", over: "SQL" },
+  { from: "EC2 1b", to: "New primary", over: "SQL" },
 ]
 
 const zoneOf = ({ zone }: Part) => zone?.trim() ?? ""
@@ -89,7 +92,7 @@ function availability(
 
 function keyOf(kit: Kit): Child {
   const entries: LegendEntry[] = [
-    { part: "arrow", words: "Link [how]; what or when" },
+    { part: "arrow", words: linkKey("Link: when", "protocol", cards) },
     { part: "swatch", props: { mark: "path" }, words: "Surviving route" },
     { part: "swatch", props: { mark: "group" }, words: "Region, zone or group" },
   ]
@@ -101,6 +104,7 @@ export const highAvailability = defineBlock({
   need: "explain",
   family: "architecture-diagrams",
   checkLines: true,
+  cards,
   purpose: "Show how one region keeps serving after it loses an availability zone.",
   guidance: [
     "Use `architecture` for fewer than two mirrored zones, `multi-region-failover` when regions fail over, and `cell-architecture` when routing keys contain a failure.",
@@ -115,13 +119,13 @@ export const highAvailability = defineBlock({
       ["name", "layer", "type", "technology", "does"],
       elements,
       { min: 3, max: limits.parts },
-      ["zone"],
+      ["zone", "icon"],
       "Split it across slides if there are more parts.",
     ),
     zones: names(["eu-west-1a", "eu-west-1b"], { min: 2, max: limits.zones }),
     lost: text("eu-west-1a"),
     links: items(["from", "to", "over"], links, { min: 2, max: limits.links }, ["says"]),
-    path: names(["Checkout ALB", "EC2 1b", "RDS new primary"], { min: 2, max: limits.path }),
+    path: names(["Checkout ALB", "EC2 1b", "New primary"], { min: 2, max: limits.path }),
   },
   variants: [],
   advice: "Use shorter link labels, fewer parts, or split it across slides.",
@@ -148,6 +152,7 @@ export const highAvailability = defineBlock({
         growth: kit.number("{sizing.highAvailability.growth}"),
         neighboursOnly: true,
         routing: "lanes",
+        cards,
         refuse,
       },
       inner,

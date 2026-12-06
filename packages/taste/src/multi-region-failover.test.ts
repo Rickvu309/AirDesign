@@ -46,7 +46,7 @@ it("asks for replication from the primary to the standby", () => {
 })
 
 it("keeps the failover route out of the primary region", () => {
-  expect(() => block(name, { path: ["Front Door", "Kubernetes East"] }, deck)).toThrow(/failover route.*West US 2/)
+  expect(() => block(name, { path: ["Front Door", "Shop East"] }, deck)).toThrow(/failover route.*West US 2/)
 })
 
 it("sends zones in one region to high-availability", () => {
