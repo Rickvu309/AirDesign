@@ -1,8 +1,10 @@
 import { BlockPropertyError, choice, counts, filled, items, text } from "../block-props.js"
-import { type LayoutFrame, noPadding } from "../block-tree.js"
+import { drawBlock, type LayoutFrame, noPadding } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { joinLastWords } from "../last-words.js"
+import { linkKey } from "./card-labels.js"
 import { defineBlock } from "./define-block.js"
+import { type IconEntry, iconKey } from "./icon-key.js"
 import { place } from "./poster-marks.js"
 import type { Rect } from "./poster-routes.js"
 import { stageBands } from "./stage-bands.js"
@@ -11,19 +13,70 @@ import type { ZonePart } from "./zone-layout.js"
 import type { ZoneLink } from "./zone-links.js"
 
 const parts = [
-  { name: "Planning lead", layer: "Orchestration", type: "Orchestrator", technology: "", does: "" },
+  {
+    name: "Planning lead",
+    layer: "Orchestration",
+    type: "Orchestrator",
+    technology: "",
+    does: "",
+    icon: "gcp/vertex-ai",
+  },
   {
     name: "Demand analyst",
     layer: "Demand",
     type: "Specialist agent",
     technology: "",
     does: "Builds the sales forecast",
+    icon: "gcp/vertex-ai",
   },
-  { name: "Stock planner", layer: "Stock", type: "Specialist agent", technology: "", does: "Finds stock gaps" },
-  { name: "Task ledger", layer: "Shared state", type: "Shared memory", technology: "", does: "" },
+  {
+    name: "Stock planner",
+    layer: "Stock",
+    type: "Specialist agent",
+    technology: "",
+    does: "Finds stock gaps",
+    icon: "gcp/vertex-ai",
+  },
+  {
+    name: "Task ledger",
+    layer: "Shared state",
+    type: "Shared memory",
+    technology: "",
+    does: "",
+    icon: "gcp/firestore",
+  },
 ] satisfies readonly ZonePart[]
 
-const runtime = "Runs on Vertex AI Agent Engine: Gemini agents, Agent2Agent handoffs, Firestore ledger"
+const runtime = ""
+
+const iconWords: Readonly<Record<string, string>> = {
+  "gcp/vertex-ai": "Vertex AI agent",
+  "gcp/firestore": "Firestore task ledger",
+}
+
+const iconRow = (
+  icons: readonly IconEntry[],
+  kit: Kit,
+  box: Rect & { rotation: number; flipH: boolean; flipV: boolean },
+) =>
+  drawBlock({
+    type: "frame",
+    name: "Icon key",
+    props: {
+      box,
+      sizing: { w: "fixed", h: "hug" },
+      layout: { mode: "row", gap: kit.number("{part.legend.gap}"), padding: noPadding, align: "center-center" },
+    },
+    children: iconKey(kit, icons, kit.number("{part.legend.near}")),
+  })
+
+function iconEntries(elements: readonly ZonePart[], flows: readonly ZoneLink[]): readonly IconEntry[] {
+  const { lead, store } = roles(elements, flows)
+  const icons = [lead.icon, store.icon].map((icon) => icon?.trim() ?? "")
+  return [...new Set(icons)].flatMap((icon) =>
+    iconWords[icon] === undefined ? [] : [{ icon, words: iconWords[icon] }],
+  )
+}
 
 const links = [
   { from: "Planning lead", to: "Demand analyst", says: "Sales forecast request", over: "task" },
@@ -117,6 +170,7 @@ function system(elements: readonly ZonePart[], flows: readonly ZoneLink[], width
       cardStyle,
       gutterLimit: kit.number("{sizing.multiAgentSystem.gutter.max}"),
       cardFloor: kit.number("{sizing.multiAgentSystem.card}"),
+      cards: "labelled",
       reply,
       refuse,
     },
@@ -130,7 +184,7 @@ const posterEntries = [
   { part: "arrow", props: { message: "reply" }, words: "Returned result" },
 ] as const
 
-function posterKey(kit: Kit, at: Rect): LayoutFrame {
+function posterKey(kit: Kit, at: Rect, icons: readonly IconEntry[]): LayoutFrame {
   const sample = kit.number("{part.legend.swatch}") + kit.number("{part.legend.near}")
   const entry = (words: string) => sample + kit.labelSize(words, "caption").w
   const w = Math.ceil(
@@ -140,7 +194,15 @@ function posterKey(kit: Kit, at: Rect): LayoutFrame {
   return {
     type: "frame",
     name: "Key row",
-    props: { ...place(at), layout: { mode: "row", gap: 0, padding: noPadding, align: "center-right" } },
+    props: {
+      ...place(at),
+      layout: {
+        mode: "row",
+        gap: icons.length === 0 ? 0 : kit.number("{part.legend.gap}"),
+        padding: noPadding,
+        align: "center-right",
+      },
+    },
     children: [
       kit.part(
         "legend",
@@ -151,6 +213,7 @@ function posterKey(kit: Kit, at: Rect): LayoutFrame {
         },
         { box: { x: 0, y: 0, w, h: 0, rotation: 0, flipH: false, flipV: false }, sizing: { w: "fixed", h: "hug" } },
       ),
+      ...iconKey(kit, icons, kit.number("{part.legend.near}")),
     ],
   }
 }
@@ -175,10 +238,11 @@ function posterOf(
       bands: { above: lead, below: store, reply },
       limits: { most: poster.lanes, across: 1 },
       cardStyle,
+      cards: "labelled",
       look: { outline: false },
       refuse,
       split,
-      key: (at) => posterKey(kit, at),
+      key: (at) => posterKey(kit, at, iconEntries(elements, links)),
     },
     kit,
   )
@@ -189,6 +253,7 @@ export const multiAgentSystem = defineBlock({
   need: "explain",
   family: "architecture-diagrams",
   checkLines: true,
+  cards: "labelled",
   purpose: "Show an orchestrator, specialist agents in lanes, their results and shared memory.",
   guidance:
     "Use for several independently deciding agents. Give one part type Orchestrator, one store type Shared memory, and each specialist type Specialist agent in its own layer, which names its lane; put roles and duties on the cards and name products once in runtime. Link the orchestrator to each specialist with the work asked in says, link each specialist back with its result, and link at least two agents to the shared memory. Use the same nouns in duties, requests and results. Use two words or more in says, and over for the kind of exchange, such as task, result or write. Size auto turns up to four specialist lanes into a poster on a wide slide that numbers each handoff and lists its says in Steps; write says there as a verb phrase. For one agent's internals, use agent-architecture. Write the finding in title.",
@@ -222,10 +287,16 @@ export const multiAgentSystem = defineBlock({
       sizing: { w: "fixed", h: "hug" },
     } satisfies Parameters<Kit["part"]>[2]
     const heading = kit.part("label", { name: "Finding", text: title, size: "heading", align: "center" }, aligned)
-    const subtitle =
+    const footnote =
       note.trim() === ""
         ? []
-        : [kit.part("label", { name: "Runtime", text: note, size: "small", align: "center" }, aligned)]
+        : [
+            kit.part(
+              "label",
+              { name: "Runtime", text: note, size: "caption", emphasis: "muted", align: "center" },
+              aligned,
+            ),
+          ]
     const key = kit.part(
       "legend",
       {
@@ -233,12 +304,14 @@ export const multiAgentSystem = defineBlock({
         sampleSize: "diagram",
         entries: [
           { part: "swatch", props: { mark: "group" }, words: "Lane" },
-          { part: "arrow", words: "Work or data [how]" },
-          { part: "arrow", props: { message: "reply" }, words: "Result [how]" },
+          { part: "arrow", words: linkKey("Work or data,", "kind in bold", "labelled") },
+          { part: "arrow", props: { message: "reply" }, words: linkKey("Result,", "kind in bold", "labelled") },
         ],
       },
       aligned,
     )
+    const icons = iconEntries(elements, links)
+    const iconLine = icons.length === 0 ? [] : [iconRow(icons, kit, aligned.box)]
     return {
       type: "frame",
       name: "Multi-agent system",
@@ -247,7 +320,7 @@ export const multiAgentSystem = defineBlock({
         sizing: { w: "fixed", h: "fixed" },
         layout: { mode: "column", gap: "{space.150}", padding: { t: 0, r: 0, b: 0, l: 0 }, align: "center-center" },
       },
-      children: [heading, ...subtitle, child, key],
+      children: [heading, child, key, ...iconLine, ...footnote],
     }
   },
 })

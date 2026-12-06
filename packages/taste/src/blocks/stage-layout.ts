@@ -33,6 +33,7 @@ export type StageLayoutInput = {
   readonly labelLines?: number
   readonly inset?: number
   readonly laneStep?: number
+  readonly labelRun?: number
   readonly endLabels?: boolean
   readonly turns?: boolean
   readonly cards?: CardText
@@ -175,8 +176,8 @@ export function stageLayout(
     inset = kit.number("{sizing.stageLayout.inset}"),
     laneStep = kit.number("{sizing.stageLayout.laneStep}"),
     endLabels = false,
+    labelRun = kit.number("{sizing.stageLayout.labelRun}"),
   } = sizes
-  const labelRun = kit.number("{sizing.stageLayout.labelRun}")
   const width = available ?? kit.number("{layout.region.body.w}")
   const headIcon = (stage: string) =>
     kit.number("{sizing.stageLayout.icons}") === 0 ? "" : (icons.get(stage)?.trim() ?? "")

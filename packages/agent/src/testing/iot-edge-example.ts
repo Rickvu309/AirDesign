@@ -18,10 +18,10 @@ export const iotEdgeScenario: Scenario = {
   wrong: (slide) => blockInsert("iot-edge", slide, noGateway()),
   landed: (end) =>
     ["Vibration sensors", "Temperature sensors", "Line 3 gateway", "AWS IoT Core"].every((name) =>
-      texts(end).some((text) => text.startsWith(name)),
+      texts(end).some((text) => text.includes(name)),
     ) &&
     ["Devices", "Plant edge", "AWS Cloud"].every((stage) => texts(end).includes(stage)) &&
     lineLabels(end).length === 3 &&
-    lineLabels(end).some((label) => label.replaceAll("\n", " ") === "Reading batches [MQTT]"),
+    lineLabels(end).some((label) => label.replaceAll("\n", " ") === "Reading batches MQTT"),
   reason: "tool",
 }

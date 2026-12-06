@@ -1,6 +1,13 @@
 import type { Sample } from "./fixture-variants.js"
 
-const agent = (name: string, layer: string) => ({ name, layer, type: "Specialist agent", technology: "", does: "" })
+const agent = (name: string, layer: string, does: string) => ({
+  name,
+  layer,
+  type: "Specialist agent",
+  technology: "",
+  does,
+  icon: "gcp/vertex-ai",
+})
 const handoffs = (name: string, ask: string, result: string, write: string) => [
   { from: "Planning lead", to: name, says: ask, over: "task" },
   { from: name, to: "Task ledger", says: write, over: "write" },
@@ -9,15 +16,28 @@ const handoffs = (name: string, ask: string, result: string, write: string) => [
 
 export const multiAgentSystemPoster: Sample = {
   size: "poster",
-  runtime: "Runs on Vertex AI Agent Engine: Gemini agents, Agent2Agent handoffs, Firestore ledger",
   title: "Planning lead splits restocking across four agents that share one task ledger",
   elements: [
-    { name: "Planning lead", layer: "Orchestration", type: "Orchestrator", technology: "", does: "" },
-    agent("Demand analyst", "Demand"),
-    agent("Stock planner", "Stock"),
-    agent("Supplier scout", "Supply"),
-    agent("Price checker", "Pricing"),
-    { name: "Task ledger", layer: "Shared state", type: "Shared memory", technology: "", does: "" },
+    {
+      name: "Planning lead",
+      layer: "Orchestration",
+      type: "Orchestrator",
+      technology: "",
+      does: "",
+      icon: "gcp/vertex-ai",
+    },
+    agent("Demand analyst", "Demand", "Builds the sales forecast"),
+    agent("Stock planner", "Stock", "Finds stock gaps"),
+    agent("Supplier scout", "Supply", "Quotes new suppliers"),
+    agent("Price checker", "Pricing", "Checks price margins"),
+    {
+      name: "Task ledger",
+      layer: "Shared state",
+      type: "Shared memory",
+      technology: "",
+      does: "",
+      icon: "gcp/firestore",
+    },
   ],
   links: [
     ...handoffs("Demand analyst", "Requests forecast", "Returns forecast", "Writes forecast"),

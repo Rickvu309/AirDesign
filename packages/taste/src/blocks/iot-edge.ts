@@ -2,6 +2,7 @@ import { BlockPropertyError, choice, counts, filled, items, text } from "../bloc
 import { type LayoutFrame, noPadding } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { joinLastWords } from "../last-words.js"
+import { linkKey } from "./card-labels.js"
 import { defineBlock } from "./define-block.js"
 import { place } from "./poster-marks.js"
 import type { Rect } from "./poster-routes.js"
@@ -17,7 +18,7 @@ const parts = [
     type: "Device group",
     technology: "",
     does: "On 12 pumps",
-    icon: "",
+    icon: "lucide/activity",
   },
   {
     name: "Temperature sensors",
@@ -25,15 +26,15 @@ const parts = [
     type: "Device group",
     technology: "",
     does: "On 8 motors",
-    icon: "",
+    icon: "lucide/thermometer",
   },
   {
     name: "Line 3 gateway",
     layer: "Plant edge",
     type: "Gateway",
-    technology: "Greengrass",
-    does: "Buffers 24 hours of readings",
-    icon: "",
+    technology: "",
+    does: "Buffers 24 hours",
+    icon: "lucide/router",
   },
   {
     name: "AWS IoT Core",
@@ -130,6 +131,7 @@ function system(elements: readonly ZonePart[], flows: readonly ZoneLink[], width
       },
       cardStyle,
       gutterLimit: kit.number("{sizing.iotEdge.gutter.max}"),
+      cards: "labelled",
       refuse,
     },
     kit,
@@ -182,6 +184,7 @@ function posterOf(title: string, elements: readonly ZonePart[], links: readonly 
       links: links.map((link) => ({ ...link, says: joinLastWords(link.says?.trim() ?? "") })),
       limits: { most: poster.stages, across: poster.across },
       cardStyle,
+      cards: "labelled",
       look: { outline: false, focusWeight: "{stroke.heavy}" },
       inputOrder: true,
       firstLine: true,
@@ -198,6 +201,7 @@ export const iotEdge = defineBlock({
   need: "explain",
   family: "architecture-diagrams",
   checkLines: true,
+  cards: "labelled",
   purpose: "Show device groups feeding a buffering edge gateway, then its uplink to cloud ingestion.",
   guidance:
     "Use for fleet telemetry that passes an edge gateway. List stages left to right through elements.layer: devices, then the edge, then the cloud, and name the edge and cloud stages so the boundary between them reads. Give each device group type Device group, the gateway type Gateway with what it buffers in does, and the cloud entry point type Ingestion. Link at least two device groups to the gateway with the device protocol in over, and the gateway to the ingestion part with the uplink in over. Use two words or more in says to name what moves. Use up to three stages on a 4:3 slide and four on a wide slide. Size auto turns a larger fleet, up to four stages and 12 parts, into a poster on a wide slide that numbers each link in the order listed and lists its says in Steps; write says there as a verb phrase. For a device-to-cloud chain with no gateway, use streaming-pipeline; for on-premises to cloud circuits, use hybrid-connectivity. Define the uplink protocol in subtitle on a slide, and in its says on a poster, such as Uploads batches over MQTT (publish and subscribe). Write the finding in title.",
@@ -248,7 +252,7 @@ export const iotEdge = defineBlock({
           { part: "swatch", props: { mark: "highlighted-node" }, words: "Edge gateway, heavy outline" },
           { part: "swatch", props: { mark: "part" }, words: "Part" },
           { part: "swatch", props: { mark: "group" }, words: "Stage" },
-          { part: "arrow", words: "Link: what moves [how]" },
+          { part: "arrow", words: linkKey("Link: what moves,", "protocol in bold", "labelled") },
         ],
       },
       aligned,

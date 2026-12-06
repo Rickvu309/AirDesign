@@ -16,10 +16,10 @@ export const ragPipelineScenario: Scenario = {
     }),
   landed: (end) =>
     ["Policies", "Indexing job", "Policy index", "Query service", "Answer model"].every((name) =>
-      texts(end).some((text) => text.startsWith(name)),
+      texts(end).some((text) => text.includes(name)),
     ) &&
     ["Index", "Query"].every((lane) => texts(end).includes(lane)) &&
     lineLabels(end).length === 6 &&
-    lineLabels(end).some((label) => label.replaceAll("\n", " ") === "Query and chunks [prompt]"),
+    lineLabels(end).some((label) => label.replaceAll("\n", " ") === "Query and chunks prompt"),
   reason: "tool",
 }

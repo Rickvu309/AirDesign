@@ -1,0 +1,464 @@
+{
+  "block": "multi-agent-system",
+  "definition": "sha256:62e932dd2ea58a9747f26348815fcb5eaa891fb3e656456512f076b3ecfd97f8",
+  "checklist": "sha256:8e2197b833d27ec845f23cc3f32a252ca9b4c196ae4265636ffd4673465f04e7",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-06",
+  "images": {
+    "clinical": "sha256:e78b5700a69627909b8cb996de40642684f2dd4fe13e379893baf82461db3c8d",
+    "consulting": "sha256:d5884f358a8c9c504e4ab0ea0a8f2a3a6edd1ccbbe7237112b32ec373f930e3f",
+    "editorial": "sha256:c3bae7d2b4b2f255514f648ee8929f1691d8750ce9f966c0407e295ad541eb61",
+    "midnight": "sha256:eb825548c796af58e0303c0f400b17aff3b2a77aef01dd8c8cf29f6698252b7b",
+    "neutral": "sha256:ca3e866dbe3ac97f0ce7cb6a383b5258b4801fc727a49c59ca833af171445432",
+    "technical": "sha256:aa1227a0254f116afcb6833dbdf9cc6ea02542ee5a89b50d28a0eefb40bdbf36"
+  },
+  "answers": {
+    "clinical": {
+      "multi-agent-system-roles-and-lanes": {
+        "answer": "yes",
+        "evidence": "Top band ORCHESTRATOR 'Planning lead'; two dashed lanes 'Demand' and 'Stock' each hold a specialist, Demand analyst 'Builds the sales forecast' and Stock planner 'Finds stock gaps'."
+      },
+      "multi-agent-system-delegated-work": {
+        "answer": "yes",
+        "evidence": "Solid down arrows are captioned 'Sales forecast request task' into the Demand lane and 'Stock gap request task' into the Stock lane."
+      },
+      "multi-agent-system-returned-results": {
+        "answer": "yes",
+        "evidence": "Dashed lines with open chevrons climb from each specialist card back into the Planning lead band, captioned 'Sales forecast result' and 'Stock gaps result'."
+      },
+      "multi-agent-system-shared-memory": {
+        "answer": "yes",
+        "evidence": "One full-width SHARED MEMORY band 'Task ledger' at the bottom receives 'Sales forecast write' from Demand analyst and 'Stock gaps write' from Stock planner."
+      },
+      "multi-agent-system-focus": {
+        "answer": "yes",
+        "evidence": "The slate-grey diagram shows only roles and handoffs for restocking; Vertex AI and Firestore appear only as icon entries in the key row, not on the path."
+      },
+      "multi-agent-system-notation-key": {
+        "answer": "yes",
+        "evidence": "Key explains the dashed Lane box, solid 'Work or data' arrow, dashed 'Result' arrow, and the two product icons, none of which the cards name in place."
+      },
+      "multi-agent-system-step-order": {
+        "answer": "n/a",
+        "evidence": "No numbered steps: the clinical slide captions each arrow with words such as 'Stock gap request task' instead of step numbers."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Each node carries a bold name: Planning lead, Demand analyst, Stock planner, Task ledger, with lane titles Demand and Stock."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black names and grey-black descriptions on the very light grey bands and cards read far above 4.5:1; slate lane titles on white also pass."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Every caption sits directly on its line, e.g. 'Sales forecast write' on the stub between the Demand card and the ledger."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Arrow words match card words: 'Sales forecast' with 'Builds the sales forecast', 'Stock gaps' with 'Finds stock gaps'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the clinical slide is an orchestrator band, two dashed lanes and a ledger band joined by vertical arrows."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations appear in the captions; only the established 'AI' in the key's 'Vertex AI agent'."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Captions such as 'Stock gap request task' are dark charcoal on white, well over 4.5:1."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack: the key under the ledger lists Lane, two arrow kinds and two service icons for a lane diagram."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The two key rows sit open on white beneath the Task ledger band with no frame around them."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Work and Result arrows are told apart by solid versus dashed stroke and filled versus open head, and the icons are matched by shape."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Key words like 'Firestore task ledger' are dark grey on white, passing AA."
+      }
+    },
+    "consulting": {
+      "multi-agent-system-roles-and-lanes": {
+        "answer": "yes",
+        "evidence": "Below the serif title, the grey ORCHESTRATOR band names Planning lead, and the Demand and Stock dashed lanes each hold a named specialist with its job line."
+      },
+      "multi-agent-system-delegated-work": {
+        "answer": "yes",
+        "evidence": "The two solid grey handoffs read 'Sales forecast request task' and 'Stock gap request task', naming the work each specialist gets."
+      },
+      "multi-agent-system-returned-results": {
+        "answer": "yes",
+        "evidence": "Grey dashed return lines from the Demand analyst and Stock planner cards end in chevrons on the orchestrator band, labelled with bold 'result'."
+      },
+      "multi-agent-system-shared-memory": {
+        "answer": "yes",
+        "evidence": "The single grey 'Task ledger' band marked SHARED MEMORY is written by both specialists via the 'write' arrows beneath each lane."
+      },
+      "multi-agent-system-focus": {
+        "answer": "yes",
+        "evidence": "Only agent roles and their task, result and write links are drawn; runtime products are confined to the icon key below."
+      },
+      "multi-agent-system-notation-key": {
+        "answer": "yes",
+        "evidence": "The key covers the dashed lane outline, both arrow styles and the Vertex AI and Firestore icons, without restating card names."
+      },
+      "multi-agent-system-step-order": {
+        "answer": "n/a",
+        "evidence": "No numbered steps on the consulting slide: arrows carry worded captions like 'Sales forecast result'."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Names visible on every node: 'Planning lead', 'Demand analyst', 'Stock planner', 'Task ledger'."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Black text on the light grey bands and cards is high contrast; the mid-grey lane titles Demand and Stock on white remain readable at AA."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "'Stock gaps result' sits on the dashed line above the Stock lane and 'Stock gaps write' on the stub below it."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The captions reuse 'sales forecast' and 'stock gaps' exactly as the specialist descriptions say them."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the consulting slide shows grey bands and dashed lanes linked by vertical connectors."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Captions are spelled out ('request task', 'result', 'write'); no coined short forms."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Black sans captions with bold kind words sit on white, clearly above AA."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stacked segments: the consulting key maps lane border, arrow styles and product icons."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Key entries run in two centred lines on white beneath the ledger, not inside a box."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "The key's arrow samples differ by dash pattern and arrowhead shape, matching the solid and dashed lines in the lanes."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Key text 'Work or data, kind in bold' is near-black on white."
+      }
+    },
+    "editorial": {
+      "multi-agent-system-roles-and-lanes": {
+        "answer": "yes",
+        "evidence": "On cream, the beige orchestrator band names Planning lead, and beige specialist cards sit in separate dashed Demand and Stock lanes with distinct jobs."
+      },
+      "multi-agent-system-delegated-work": {
+        "answer": "yes",
+        "evidence": "Brown solid arrows down into each lane are captioned 'Sales forecast request task' and 'Stock gap request task'."
+      },
+      "multi-agent-system-returned-results": {
+        "answer": "yes",
+        "evidence": "Brown dashed lines rise from each specialist to the Planning lead band with 'Sales forecast result' and 'Stock gaps result'."
+      },
+      "multi-agent-system-shared-memory": {
+        "answer": "yes",
+        "evidence": "The beige SHARED MEMORY 'Task ledger' band is the single store, reached by both specialists' brown 'write' arrows."
+      },
+      "multi-agent-system-focus": {
+        "answer": "yes",
+        "evidence": "The editorial layout stays at role level for the restocking split; no runtime detail is on the arrows, only in the icon key."
+      },
+      "multi-agent-system-notation-key": {
+        "answer": "yes",
+        "evidence": "The key defines the dashed Lane, solid and dashed arrows, and the two product icons, which the beige cards do not name."
+      },
+      "multi-agent-system-step-order": {
+        "answer": "n/a",
+        "evidence": "No numbered steps here: each brown connector carries a phrase like 'Stock gaps write'."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Bold names appear on every beige node: Planning lead, Demand analyst, Stock planner, Task ledger."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark brown-black text on beige bands reads well above 4.5:1; taupe lane titles on cream are bold and legible."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "'Sales forecast request task' sits on the solid brown line entering the Demand lane, distinct from 'Sales forecast result' on the dashed line beside it."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Caption terms 'Sales forecast' and 'Stock gaps' are the same words the specialist cards use."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the editorial slide is cream with beige bands and dashed lanes joined by brown arrows."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No invented abbreviations; all captions are full words."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Charcoal captions on the cream ground stay well above AA."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack: the editorial key explains lanes, brown arrow styles and two icons."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The key sits loose on the cream page beneath the ledger band, unframed."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "The solid versus dashed brown arrow samples and distinct icon shapes let entries be matched without hue."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Key text in dark grey on cream passes 4.5:1."
+      }
+    },
+    "midnight": {
+      "multi-agent-system-roles-and-lanes": {
+        "answer": "yes",
+        "evidence": "On dark navy, the ORCHESTRATOR band names Planning lead, and the Demand and Stock dashed lanes hold Demand analyst and Stock planner with white job lines."
+      },
+      "multi-agent-system-delegated-work": {
+        "answer": "yes",
+        "evidence": "Light grey solid arrows carry white captions 'Sales forecast request task' and 'Stock gap request task'."
+      },
+      "multi-agent-system-returned-results": {
+        "answer": "yes",
+        "evidence": "Light dashed lines with open chevrons rise from both specialist cards to the Planning lead band, labelled 'result' in bold white."
+      },
+      "multi-agent-system-shared-memory": {
+        "answer": "yes",
+        "evidence": "One dark 'Task ledger' band, SHARED MEMORY, takes 'Sales forecast write' and 'Stock gaps write' from both specialists."
+      },
+      "multi-agent-system-focus": {
+        "answer": "yes",
+        "evidence": "The midnight slide depicts only roles and handoffs; Vertex AI and Firestore sit in the key, off the focal path."
+      },
+      "multi-agent-system-notation-key": {
+        "answer": "yes",
+        "evidence": "Key on navy defines the dashed Lane, both arrow styles and the two service icons, with no duplication of card names."
+      },
+      "multi-agent-system-step-order": {
+        "answer": "n/a",
+        "evidence": "No numbered steps: the midnight arrows use white worded captions instead of numbers."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "White bold names label each dark node: Planning lead, Demand analyst, Stock planner, Task ledger."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "White text on the dark slate bands and cards is high contrast; grey lane titles on navy are still above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "'Stock gap request task' is set on the solid arrow into the Stock lane and 'Stock gaps result' on its dashed twin to the right."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Sales forecast' and 'Stock gaps' in captions match the card descriptions word for word."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the midnight slide shows dark bands and lanes with light vertical arrows."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Captions avoid short forms; only 'AI' in the key, a standard term."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White captions on the dark navy background are far above AA."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack: the midnight key lists lane, arrow kinds and icons for a lane diagram."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Key items sit directly on the navy ground under the ledger with no enclosing panel."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Light solid versus dashed arrow samples and the distinct agent and ledger icon shapes provide non-colour matching."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "White key text on near-black clears 4.5:1 easily."
+      }
+    },
+    "neutral": {
+      "multi-agent-system-roles-and-lanes": {
+        "answer": "yes",
+        "evidence": "The pale grey orchestrator band labels Planning lead; Demand and Stock dashed lanes each enclose a specialist card with a role line."
+      },
+      "multi-agent-system-delegated-work": {
+        "answer": "yes",
+        "evidence": "Dark grey solid arrows into the lanes read 'Sales forecast request task' and 'Stock gap request task'."
+      },
+      "multi-agent-system-returned-results": {
+        "answer": "yes",
+        "evidence": "Dashed grey returns with open heads go from Demand analyst and Stock planner up to Planning lead, captioned 'Sales forecast result' and 'Stock gaps result'."
+      },
+      "multi-agent-system-shared-memory": {
+        "answer": "yes",
+        "evidence": "A single 'Task ledger' SHARED MEMORY band is written to by both specialists through the two 'write' arrows."
+      },
+      "multi-agent-system-focus": {
+        "answer": "yes",
+        "evidence": "The neutral view keeps to roles and task, result and write flows; product names live only in the icon key."
+      },
+      "multi-agent-system-notation-key": {
+        "answer": "yes",
+        "evidence": "Every mark used (dashed lane, solid arrow, dashed arrow, two icons) has a key entry, and no entry repeats a card label."
+      },
+      "multi-agent-system-step-order": {
+        "answer": "n/a",
+        "evidence": "No numbered steps on the neutral slide: connectors are labelled with phrases like 'Sales forecast write'."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Every band and card has a bold black name: Planning lead, Demand analyst, Stock planner, Task ledger."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Black text on the faint grey cards is very high contrast; grey lane titles on white pass AA."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Captions sit in line with their own arrows, e.g. 'Stock gaps write' directly on the stub from Stock planner to the ledger."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The words 'sales forecast' and 'stock gaps' recur unchanged between captions and card text."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the neutral slide is a lane diagram with vertical grey arrows."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No short forms were invented; captions read in full words."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Black captions on white background are well above 4.5:1."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stacked bar: the neutral key explains Lane, Work or data, Result and two icons."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The key's two rows sit freely on white under the ledger band without a border."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Entries are matched by stroke style (solid vs dashed), arrowhead shape and icon form rather than colour."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Key words such as 'Result, kind in bold' are near-black on white."
+      }
+    },
+    "technical": {
+      "multi-agent-system-roles-and-lanes": {
+        "answer": "yes",
+        "evidence": "On the pale blue-grey page, the orchestrator band names Planning lead and the separate Demand and Stock lanes hold Demand analyst and Stock planner with their jobs."
+      },
+      "multi-agent-system-delegated-work": {
+        "answer": "yes",
+        "evidence": "Navy solid handoffs are captioned 'Sales forecast request task' and 'Stock gap request task'."
+      },
+      "multi-agent-system-returned-results": {
+        "answer": "yes",
+        "evidence": "Navy dashed lines return from both specialist cards to the Planning lead band, labelled 'Sales forecast result' and 'Stock gaps result'."
+      },
+      "multi-agent-system-shared-memory": {
+        "answer": "yes",
+        "evidence": "The one SHARED MEMORY band 'Task ledger' is fed by both lanes' navy 'write' arrows."
+      },
+      "multi-agent-system-focus": {
+        "answer": "yes",
+        "evidence": "The technical slide shows agent roles only; runtimes appear solely as key icons."
+      },
+      "multi-agent-system-notation-key": {
+        "answer": "yes",
+        "evidence": "The key explains the dashed lane, solid and dashed navy arrows and the Vertex AI and Firestore icons, with no repeats of in-place labels."
+      },
+      "multi-agent-system-step-order": {
+        "answer": "n/a",
+        "evidence": "No numbered steps: the technical slide labels navy arrows with phrases like 'Stock gap request task'."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "All nodes carry bold navy-black names: Planning lead, Demand analyst, Stock planner, Task ledger."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy text on the light blue-grey bands stays well above 4.5:1; slate lane titles also pass."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "'Sales forecast result' sits on the dashed navy line rising out of the Demand lane, separate from the solid request arrow."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Captions share the cards' plain words 'sales forecast' and 'stock gaps'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the technical slide is bands and lanes with navy vertical connectors."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Captions contain no abbreviations; the key uses the standard 'AI'."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark captions on the very light blue-grey page exceed AA."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack: the technical key covers lane outline, navy arrow styles and two icons."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The key rows rest on the pale page beneath the ledger without an enclosing box."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Navy solid and dashed arrow samples plus the two distinct icon shapes match the marks without relying on colour."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Key text is dark navy on the pale ground, above 4.5:1."
+      }
+    }
+  }
+}

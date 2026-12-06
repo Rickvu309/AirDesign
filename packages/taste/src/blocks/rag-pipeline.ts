@@ -2,6 +2,7 @@ import { BlockPropertyError, choice, counts, filled, items } from "../block-prop
 import { type LayoutFrame, noPadding } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { joinLastWords } from "../last-words.js"
+import { linkKey } from "./card-labels.js"
 import { defineBlock } from "./define-block.js"
 import { place } from "./poster-marks.js"
 import type { Rect } from "./poster-routes.js"
@@ -44,7 +45,7 @@ const parts = [
     lane: "Query",
     type: "Service",
     technology: "Lambda",
-    does: "Builds the prompt",
+    does: "Builds prompt",
     icon: "aws/lambda",
   },
   {
@@ -53,7 +54,7 @@ const parts = [
     lane: "Index",
     type: "Store",
     technology: "Aurora",
-    does: "Policy vectors",
+    does: "Chunk vectors",
     icon: "aws/aurora",
   },
   {
@@ -62,7 +63,7 @@ const parts = [
     lane: "Query",
     type: "Model",
     technology: "Claude",
-    does: "Grounds answers",
+    does: "Cites sources",
     icon: "aws/bedrock",
   },
 ] satisfies readonly ZonePart[]
@@ -164,7 +165,9 @@ function system(elements: readonly ZonePart[], flows: readonly ZoneLink[], width
       },
       cardStyle,
       gutterLimit: kit.number("{sizing.ragPipeline.gutter.max}"),
-
+      labelRun: kit.number("{sizing.ragPipeline.labelRun}"),
+      labelLines: kit.number("{sizing.ragPipeline.labelLines}"),
+      cards: "labelled",
       refuse,
     },
     kit,
@@ -213,6 +216,7 @@ function posterOf(title: string, elements: readonly ZonePart[], links: readonly 
       links: links.map((link) => ({ ...link, says: joinLastWords(link.says?.trim() ?? "") })),
       limits: { most: poster.stages, across: poster.across },
       cardStyle,
+      cards: "labelled",
       look: { outline: false, focusWeight: "{stroke.heavy}" },
       returnsAnywhere: true,
       inputOrder: true,
@@ -230,6 +234,7 @@ export const ragPipeline = defineBlock({
   need: "explain",
   family: "architecture-diagrams",
   checkLines: true,
+  cards: "labelled",
   purpose: "Show how indexing and query lanes meet at one retrieval store for a grounded answer.",
   guidance:
     "Use for retrieval-augmented generation. Put each part in one of two lanes through elements.lane: the indexing lane first, then the query lane. Give the indexed documents type Corpus, the indexing job that chunks and embeds them type Job, the one shared store type Store and the answering model type Model. Link the corpus to the indexer, the indexer to the store, a query-lane part to the store, and the retrieved chunks into the model. Return the answer from the model to the asking app as a return link. Use two words or more in says and over for how it travels. Size auto turns a larger system, up to five stages and 15 parts, into a poster on a wide slide that numbers each link in the order listed and lists its says in Steps; list links in the order they happen and write says there as a verb phrase. For a tool-and-model chain with no indexed corpus, use agent-architecture. Write the finding in title.",
@@ -275,7 +280,7 @@ export const ragPipeline = defineBlock({
           { part: "swatch", props: { mark: "highlighted-node" }, words: "Shared store" },
           { part: "swatch", props: { mark: "part" }, words: "Part" },
           { part: "swatch", props: { mark: "group" }, words: "Stage" },
-          { part: "arrow", words: "Link: what moves [how]" },
+          { part: "arrow", words: linkKey("Link: what moves,", "protocol in bold", "labelled") },
         ],
       },
       aligned,
