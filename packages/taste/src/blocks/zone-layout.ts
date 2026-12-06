@@ -15,6 +15,7 @@ import {
 } from "./zone-bands.js"
 import { type Member, roomFor, type Row, type Sides, zoneBottoms } from "./zone-column-room.js"
 import { cardHeightOf, cardsFor } from "./zone-node-cards.js"
+import { dashedLines } from "./zone-dashes.js"
 import { posterLayout } from "./zone-poster.js"
 import { type Channel, connect, type Gutter, linkRoom, zoneArrows, type ZoneLink } from "./zone-links.js"
 
@@ -316,6 +317,7 @@ export function zoneLayout(
     form = "slide",
     emphasisePath = false,
     plainLabels = false,
+    dashed = () => false,
     refuse,
   }: {
     readonly parts: readonly ZonePart[]
@@ -329,6 +331,7 @@ export function zoneLayout(
     readonly form?: "slide" | "poster"
     readonly emphasisePath?: boolean
     readonly plainLabels?: boolean
+    readonly dashed?: (link: ZoneLink) => boolean
     readonly refuse: Refuse
   },
   kit: Kit,
@@ -473,10 +476,18 @@ export function zoneLayout(
     roomy = widerRoom(roomy, laid.short)
     laid = pass(roomy)
   }
-  const { stacks, child, columns, zoneSides, cardTop, lines, lanes } = laid
+  const { stacks, child, columns, zoneSides, cardTop, lanes } = laid
+  const dashes = new Set(links.filter(dashed).map(({ from, to }) => `${keyFor(from)} to ${keyFor(to)}`))
+  const lines = dashedLines(laid.lines, dashes)
   const frames =
     stacks === undefined ? [] : bandFrames(stacks.bands, columns, zoneSides, ancestors, cardTop, keyFor, kit)
-  const upright = stacks === undefined ? [] : verticalLinks(stacks.links, columns, cardTop, keyFor, kit, plainLabels)
+  const upright =
+    stacks === undefined
+      ? []
+      : dashedLines(
+          verticalLinks(stacks.links, columns, cardTop, keyFor, kit, plainLabels, emphasisePath ? path : []),
+          dashes,
+        )
   const drawing: LayoutFrame =
     bands.length === 0
       ? { ...child, children: [...child.children, ...lines, ...upright] }
