@@ -66,12 +66,16 @@ async function largestAnswers(kitPageNames: Iterable<string>): Promise<{
 }
 
 const statedBytes = {
-  airdesign_execute: 20_000,
+  airdesign_execute: 24_000,
   airdesign_get_app_state: 1_000,
   airdesign_get_style: 8_000,
   airdesign_read_skill: 24_000,
   airdesign_stop_run: 1_000,
   airdesign_undo_run: 1_000,
+}
+
+const capReasons: Readonly<Record<string, string>> = {
+  airdesign_execute: "labelled architecture cards draw 3 layers per card (frame, icon, text), so a large get() grows",
 }
 
 const warnedShare = 0.9
@@ -147,7 +151,10 @@ it("keeps the largest answer of each tool on the eval decks under its stated siz
         `${tool} ${input} answers ${String(size)} bytes, ${String(Math.round((100 * size) / stated))}% of its ${String(stated)}-byte cap.`,
       )
     }
-    expect(size, tool).toBeLessThanOrEqual(stated)
+    expect(
+      size,
+      `${tool} over its ${String(stated)}-byte cap${tool in capReasons ? `: ${capReasons[tool]}` : ""}`,
+    ).toBeLessThanOrEqual(stated)
   }
 })
 
