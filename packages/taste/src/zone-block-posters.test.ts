@@ -95,7 +95,10 @@ describe.each(names)("%s at poster size", (name) => {
 describe.each(stepped)("%s poster steps", (name) => {
   it("keeps the key to the marks nothing labels in place", () => {
     const keys = textsNamed(laid(name, sample(name)), /^Key words \d+$/)
-    expect(keys).toEqual([expect.stringMatching(/^Dashed frame: /), expect.stringMatching(/^Numbered step /)])
+    expect(keys.filter((words) => !words.startsWith("Unlabelled line: "))).toEqual([
+      expect.stringMatching(/^Dashed frame: /),
+      expect.stringMatching(/^Numbered step /),
+    ])
   })
 
   it("writes each Steps entry from its link's action and how it travels", () => {
@@ -184,7 +187,7 @@ describe("hub-and-spoke-network poster limits", () => {
     const keys = textsNamed(laid("hub-and-spoke-network", props), /^Key words \d+$/)
     expect(keys).toEqual([
       expect.stringMatching(/^Dashed frame: /),
-      expect.stringMatching(/^Line: /),
+      "Unlabelled line: VNet peering",
       expect.stringMatching(/^Thick line: /),
     ])
   })

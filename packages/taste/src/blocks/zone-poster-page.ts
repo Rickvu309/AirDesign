@@ -92,6 +92,13 @@ function keyRow(kit: Kit, marks: readonly PosterMark[]): LayoutFrame {
   }
 }
 
+export function sharedTransport(links: readonly { readonly over: string }[]): string | undefined {
+  const counts = new Map<string, number>()
+  for (const { over } of links) counts.set(over.trim(), (counts.get(over.trim()) ?? 0) + 1)
+  const [first, second] = [...counts].toSorted((one, two) => two[1] - one[1])
+  return first !== undefined && first[1] > 1 && (second === undefined || second[1] < first[1]) ? first[0] : undefined
+}
+
 export function zonePosterPage(
   kit: Kit,
   name: string,

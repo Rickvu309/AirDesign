@@ -266,6 +266,7 @@ export function posterRouter(
     label: { readonly w: number; readonly h: number },
     onLine = false,
     strict = true,
+    clear = 0,
   ) => {
     let best: { readonly route: Route; readonly cost: number; readonly marker: Rect } | undefined
     const blocked = [...obstacles, ...markers, from, to]
@@ -346,7 +347,8 @@ export function posterRouter(
     )
     if (best === undefined) return undefined
     used.push(...best.route.segments)
-    markers.push(best.marker)
+    const { marker } = best
+    markers.push({ x: marker.x - clear, y: marker.y - clear, w: marker.w + 2 * clear, h: marker.h + 2 * clear })
     return { ...best.route, marker: best.marker }
   }
 }
@@ -370,11 +372,13 @@ export function routeLinks<L extends PosterLink>(
     emphasised = [],
     faded = [],
     labelsOnLine = false,
+    unlabelled,
     keyFor,
     refuse,
   }: {
     readonly faded?: readonly string[]
     readonly labelsOnLine?: boolean
+    readonly unlabelled?: string
     readonly links: readonly L[]
     readonly cards: ReadonlyMap<string, Boxed>
     readonly boundaries: readonly Boxed[]
@@ -429,15 +433,22 @@ export function routeLinks<L extends PosterLink>(
         }),
       ].map(({ at }) => at)
       const plate = kit.number("{space.100}")
+      const silent = number === 0 && over.trim() === unlabelled
       const labelSize =
-        number > 0 ? { w: badgeSide, h: badgeSide } : { w: Math.ceil(w) + labelInset, h: Math.ceil(h) + rim }
-      const lineSize = number > 0 ? labelSize : { w: Math.ceil(w) + 2 * plate, h: Math.ceil(h) + 2 * plate }
+        number > 0
+          ? { w: badgeSide, h: badgeSide }
+          : silent
+            ? { w: 0, h: 0 }
+            : { w: Math.ceil(w) + labelInset, h: Math.ceil(h) + rim }
+      const lineSize = number > 0 || silent ? labelSize : { w: Math.ceil(w) + 2 * plate, h: Math.ceil(h) + 2 * plate }
       const around = [...obstacles, ...headings]
       const routed =
-        ((number > 0 || labelsOnLine) && onLine ? route(start.at, end.at, around, lineSize, true) : undefined) ??
+        ((number > 0 || labelsOnLine) && onLine
+          ? route(start.at, end.at, around, lineSize, true, true, number > 0 || silent ? 0 : plate)
+          : undefined) ??
         route(start.at, end.at, around, labelSize) ??
         route(start.at, end.at, around, labelSize, false, false)
-      return { link, label, number, routed }
+      return { link, label, number, routed, silent }
     })
     return planned
   }
@@ -468,10 +479,10 @@ export function routeLinks<L extends PosterLink>(
   const onLine = settled(true)
   const beside = crossingsOf(onLine) === 0 ? onLine : settled(false)
   const planned = crossingsOf(beside) < crossingsOf(onLine) ? beside : onLine
-  const arrows = planned.flatMap(({ link: { from, to }, label, number, routed }) => {
+  const arrows = planned.flatMap(({ link: { from, to }, label, number, routed, silent }) => {
     if (routed === undefined) return refuse("links", `no two-bend gutter route from ${from} to ${to}`)
     const name = `${keyFor(from)} to ${keyFor(to)}`
-    const share = labelsOnLine && number === 0 ? shareAt(routed.segments, routed.marker) : undefined
+    const share = labelsOnLine && number === 0 && !silent ? shareAt(routed.segments, routed.marker) : undefined
     const carried = share !== undefined
     const arrow = kit.part("arrow", {
       name,
@@ -510,7 +521,7 @@ export function routeLinks<L extends PosterLink>(
           : {}),
       },
     }
-    if (carried) return [drawBlock(node)]
+    if (carried || silent) return [drawBlock(node)]
     const mark =
       number > 0
         ? badge(`${name} step ${String(number)}`, number, routed.marker, badgeColors, text)
