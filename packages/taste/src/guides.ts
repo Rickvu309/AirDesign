@@ -1,5 +1,6 @@
 import { familyGuide, needGuide, needMap } from "./blocks/catalog-guides.js"
 import { blockGuide } from "./blocks/index.js"
+import { exhibitSheet } from "./exhibit-sheet.js"
 import { jobGuide } from "./job-guides.js"
 import { jobMap } from "./blocks/slide-jobs.js"
 import { filesDir, fs, nodePath } from "./package-files.js"
@@ -15,6 +16,7 @@ export type Guide = {
   readonly name: string
   readonly description: string
   readonly markdown: string
+  readonly written: string
   readonly files: readonly GuideFile[]
   readonly folder: string
   readonly listed: boolean
@@ -60,12 +62,17 @@ function readFolder(root: string, folderPath: string): Guide {
     throw new Error(`${folderPath}/${manifest} must open with "name: ${name}" and a quoted description.`)
   }
   const body = text.slice(matched[0].length).trim()
-  const markdown = name === "kit" ? body.replace("{{jobs}}", jobMap).replace("{{needs}}", needMap) : body
-  if (name === "kit") files[0] = guideFile(manifest, new TextEncoder().encode(matched[0] + "\n" + markdown + "\n"))
+  const markdown =
+    name === "kit"
+      ? body.replace("{{jobs}}", jobMap).replace("{{needs}}", needMap)
+      : body.replace("{{exhibits}}", exhibitSheet())
+  if (name === "kit" || markdown !== body)
+    files[0] = guideFile(manifest, new TextEncoder().encode(matched[0] + "\n" + markdown + "\n"))
   return {
     name,
     description: JSON.parse(matched[2]!) as string,
     markdown,
+    written: body,
     files,
     folder: folderPath.split("/")[0]!,
     listed: listedFolders.includes(folderPath.split("/")[0]!),
@@ -80,7 +87,29 @@ export function guides(): readonly Guide[] {
     .sort((a, b) => (a.name < b.name ? -1 : 1))
   const twice = read.find((each, index) => index > 0 && read[index - 1]!.name === each.name)
   if (twice !== undefined) throw new Error(`Two guides are named "${twice.name}"; each folder name must be unique.`)
-  return read
+  const bodies = new Map(read.map((each) => [each.name, each.written]))
+  return read.map((each) => withEmbeds(each, bodies))
+}
+
+const embed = /\{\{guide:([a-z0-9-]+)\}\}/g
+
+export function embedded(markdown: string, bodies: ReadonlyMap<string, string>): string {
+  return markdown.replace(embed, (_, name: string) => {
+    const body = bodies.get(name)
+    if (body === undefined) throw new Error(`No guide named "${name}" to embed.`)
+    const [heading, ...rest] = body.split("\n")
+    return `**${heading!.replace(/^#\s+/, "")}.** ${rest.join("\n").trim()}`
+  })
+}
+
+function withEmbeds(each: Guide, bodies: ReadonlyMap<string, string>): Guide {
+  if (!embed.test(each.written)) return each
+  embed.lastIndex = 0
+  const markdown = embedded(each.markdown, bodies)
+  const manifestText = new TextDecoder().decode(each.files[0]!.bytes)
+  const front = manifestText.slice(0, manifestText.indexOf("\n---\n", 4) + 5)
+  const files = [guideFile(manifest, new TextEncoder().encode(`${front}\n${markdown}\n`)), ...each.files.slice(1)]
+  return { ...each, markdown, files }
 }
 
 function pieceGuide(name: string) {
@@ -113,6 +142,7 @@ export function guide(name: string): Guide | undefined {
     name,
     description,
     markdown,
+    written: markdown,
     files: [guideFile(manifest, new TextEncoder().encode(text))],
     folder: "kit",
     listed: false,

@@ -65,11 +65,17 @@ function colorsOf(write: Write): readonly Placed[] {
   return []
 }
 
+export const posterSteps = [1.5, 2, 3] as const
+
 export function themeProblems(after: Doom, writes: readonly Write[]): readonly ThemeProblem[] {
   const deck = deckNode(after)
   const theme = deck === undefined ? undefined : propOf(deck, "theme")
   if (theme === undefined) return []
-  const scale = new Set(textStyleNames.map((name) => theme.textStyles[name].size))
+  const display = theme.textStyles.display.size
+  const scale = new Set([
+    ...textStyleNames.map((name) => theme.textStyles[name].size),
+    ...posterSteps.map((step) => display * step),
+  ])
   const palette = new Set(colorVars.map((name) => theme.colors[name].toLowerCase()))
   const families = new Set([theme.fonts.heading, theme.fonts.body])
   const ownFamilies = new Set([...families].map(familyOf))

@@ -14,7 +14,7 @@ it("sends the agent to air-mode before it designs, and the guide opens", () => {
   const line = instructions
     .split("\n")
     .find((each) => each.includes("airdesign_read_skill") && each.includes("`air-mode`"))
-  expect(line).toContain("Before designing, read the `air-mode` guide with airdesign_read_skill")
+  expect(line).toContain("read the `air-mode` guide with airdesign_read_skill")
   expect(guide("air-mode")?.markdown).toContain("# Air mode")
 })
 

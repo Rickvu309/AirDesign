@@ -3,7 +3,8 @@ import * as doom from "@airdesign/doom"
 import { style, styles } from "@airdesign/taste"
 
 import { answered, doomRefused, hostRefused, refused, told, unadmitted, type Answer } from "./answer.js"
-import { resultChars, scriptLimits, shotsPerCall } from "./budget.js"
+import { resultChars, scriptLimits } from "./budget.js"
+import { screenshots } from "./execute-shots.js"
 import { readAnswer } from "./deck-read.js"
 import type { DeckHost, Opened } from "./deck-host.js"
 import { OpRefused, newPlan, opRefusal, runOperation, type Plan } from "./execute-ops.js"
@@ -122,45 +123,6 @@ function landRefused(plan: Plan, refusal: doom.IntentRefusal, rev: number): Answ
   return nothingLanded(
     operation === undefined ? answer.fields : opRefusal(plan, operation.op, operation.verb, answer.fields).fields,
   )
-}
-
-async function screenshots(plan: Plan, host: DeckHost) {
-  const images: string[] = []
-  const shown: string[] = []
-  const notes: string[] = []
-  if (plan.shots.length === 0) return { images, shown, notes }
-  const now = await host.open(plan.opened.deck)
-  if (!now.ok || host.screenshots === undefined)
-    return { images, shown, notes: ["No screenshots: the deck could not be painted."] }
-  const wanted = plan.shots.slice(0, shotsPerCall)
-  const shots = await host.screenshots(now.deck, now.fold, wanted)
-  if (shots === "no painter")
-    return {
-      images,
-      shown,
-      status: "no-painter",
-      notes: [
-        "No screenshots: screenshots come from an AirDesign tab with this deck open, and none is open. Use get for measured boxes and problems, or ask the person to open the deck.",
-      ],
-    }
-  const waiting: string[] = []
-  for (const slide of wanted) {
-    const shot = shots.get(slide)
-    if (typeof shot === "string") {
-      images.push(shot)
-      shown.push(slide)
-    } else if (shot === undefined) waiting.push(slide)
-    else notes.push(`A font could not load for ${slide}, so it has no screenshot.`)
-  }
-  if (waiting.length > 0)
-    notes.push(
-      `No screenshot of ${waiting.join(", ")} yet: the open AirDesign tab did not paint it in time. Use get for measured boxes and problems.`,
-    )
-  if (plan.shots.length > wanted.length)
-    notes.push(
-      `Screenshots of the first ${String(shotsPerCall)} slides asked for only. Ask for the rest in another call.`,
-    )
-  return { images, shown, notes, rev: now.rev }
 }
 
 function resultOf(end: Extract<ScriptEnd, { ok: true }>): { readonly result?: unknown; readonly cut?: string } {
@@ -319,6 +281,21 @@ export async function executeTool(
   }
 }
 
+const composeRefusedNote = (count: number) =>
+  `${String(count)} compose ${count === 1 ? "call was" : "calls were"} refused and the rest landed: fix each one in refused and compose it again with its after.`
+
+async function stopAfterLanding(plan: Plan, host: DeckHost, agent: Agent): Promise<boolean> {
+  const stopped = await host
+    .edit(plan.opened.deck, {
+      once: `${plan.run}:stop`,
+      author: { kind: "agent", id: agent.id, run: plan.run },
+      writes: [],
+      phase: "stop",
+    })
+    .catch(() => undefined)
+  return stopped?.ok === true
+}
+
 async function executeOn(
   opened: Opened,
   input: Extract<ReturnType<typeof readExecute>, { readonly ok: true }>,
@@ -363,15 +340,26 @@ async function executeOn(
   const sent = compiled === undefined ? undefined : await landEdit(opened, compiled, host, lastRead ?? opened.fold.rev)
   if (sent !== undefined && !("landed" in sent)) return nothingLanded(sent.fields)
   const landed = sent
+  const stoppedRun =
+    landed !== undefined && plan.stopAfter === true ? await stopAfterLanding(plan, host, agent) : undefined
   const shots = await screenshots(plan, host)
   const slide = compiled === undefined || shots.shown.length > 0 ? undefined : lastEditedSlide(plan, compiled)
   const rev = landed?.rev ?? opened.rev
   const runId = landed === undefined || landed.unchanged === true ? input.runId : plan.run
+  const stopNote =
+    stoppedRun === undefined
+      ? []
+      : [stoppedRun ? "The run has stopped." : "The run did not stop: call airdesign_stop_run."]
+  const composeRefused = plan.composeRefusals.length === 0 ? [] : [composeRefusedNote(plan.composeRefusals.length)]
   const kept = resultOf(end)
   const note = [
+    ...composeRefused,
     leadOf(landed, plan.shared === true),
     ...(landed === undefined ? [] : problemsNote(landed.problems)),
-    ...(runId === undefined ? [] : ["Send runId with your next call, and to airdesign_stop_run when you are done."]),
+    ...stopNote,
+    ...(runId === undefined || stoppedRun === true
+      ? []
+      : ["Send runId with your next call, and to airdesign_stop_run when you are done."]),
     ...shots.notes,
     ...(kept.cut === undefined ? [] : [kept.cut]),
   ].join(" ")
@@ -383,6 +371,8 @@ async function executeOn(
       ...(runId === undefined ? {} : { runId }),
       ...(plan.names.size === 0 ? {} : { names: Object.fromEntries(plan.names) }),
       problems: landed === undefined ? [] : listed(landed.problems.problems),
+      ...(plan.composeRefusals.length === 0 ? {} : { refused: plan.composeRefusals }),
+      ...(plan.composeSparse.length === 0 ? {} : { sparse: plan.composeSparse }),
       ...(landed?.unchanged === true ? { unchanged: true } : {}),
       ...(landed === undefined || landed.bakedLayouts.length === 0 ? {} : { bakedLayouts: landed.bakedLayouts }),
       ...(kept.result === undefined ? {} : { result: kept.result }),

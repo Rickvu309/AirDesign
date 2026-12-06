@@ -28,8 +28,8 @@ it("hands other packs only the Doom names they import", () => {
     Site SlideContent SlideStart Span StaleBinding StartRules StrokeStyle Text TextPatch TextStyleName Theme
     ThemeProblem TreeNode TreeRefused TreeSlide UndoBy Undoable Undoing Undone VariableLayer Variables Write WriteKey
     accentContrast accentRatios acceptedMedia adjustDefaults applyEdit applyMatrix arrowhead artMatrix bakeLayout bakeTextLayers bindable
-    boundValue brandColor bytesOf categoryOf charsByFace childrenOf cleanedMedia colorVariable contentAreaOf
-    copiedMove countsOf coverCrop cropSides deckName deckNameFollows deckNode deckOf deckPictures deckTexts descendantsOf
+    boundValue brandColor bytesOf categoryOf channels charsByFace childrenOf cleanedMedia colorVariable contentAreaOf
+    contrastRatio copiedMove countsOf coverCrop cropSides deckName deckNameFollows deckNode deckOf deckPictures deckTexts descendantsOf
     doomFaces doomFromTree duplicateWrites ellipsePath emptyDoom familyOf fitShift flows foldToJson fontFace fontSamples
     freedEnds graphemes hasDeck holdsLineEnd holdsText identityMatrix imageAssets inkBox inkDrawSize
     intentSession intentWrites intentsSchema invertMatrix isCardinality isLaidOut isLive isRefusal labelStyle land

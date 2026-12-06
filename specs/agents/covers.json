@@ -10,14 +10,14 @@
     {
       "file": "apps/api/src/server.ts",
       "names": ["caller", "mcpRoute"],
-      "digest": "832931923ded",
-      "blob": "a4bb6c838656f3c55a9c7a5ebf7d67910528a6df"
+      "digest": "8439025af64f",
+      "blob": "6a2ed089f77ac09f66a8f5a174409eff5be1ac95"
     },
     {
       "file": "packages/agent/src/execute-tool.ts",
       "names": ["executeTool"],
       "digest": "619405c6be47",
-      "blob": "0508833f84a81ff2c9c34346abeae55d168cca84"
+      "blob": "f13091eb83afeab0aff47c30fe2f07d579252fb4"
     },
     {
       "file": "packages/agent/src/stop-tool.ts",
@@ -28,8 +28,8 @@
     {
       "file": "packages/doom/src/apply-edit.ts",
       "names": ["guardRun", "landEdit", "protect"],
-      "digest": "5bedccc92737",
-      "blob": "083e95de49d711ce2353dbdd1aea6dee17474a9c"
+      "digest": "01c297bd9246",
+      "blob": "735268ea111c162f420ec0bbcd62ec58e3fc442d"
     },
     {
       "file": "apps/api/src/account/admit.ts",
@@ -45,21 +45,27 @@
     },
     {
       "file": "packages/agent/src/execute-ops.ts",
-      "names": ["runOperation", "newPlan"],
-      "digest": "791e5ffb5988",
-      "blob": "3853eb19263b0b839770c363d9a8774893a79d13"
+      "names": ["runOperation"],
+      "digest": "f0b19a22dd44",
+      "blob": "6dfbe7e9902382b567d5cfcb6e0fb246af377251"
+    },
+    {
+      "file": "packages/agent/src/execute-plan.ts",
+      "names": ["newPlan"],
+      "digest": "3bc16e402a88",
+      "blob": "17d987c152fc62155fa36ca41f6f74039ee02258"
     },
     {
       "file": "apps/api/src/doom/doom-deck.ts",
       "names": ["lastAgentRead", "personRevs", "rememberAgentRead"],
       "digest": "8337baa545dc",
-      "blob": "66deb09e19fa0e922b54ba76f59c71c6bb710259"
+      "blob": "a351d3c8a2be2c718f116a2f3e36e322c52cfaf7"
     },
     {
       "file": "apps/api/src/doom/agent-host.ts",
       "names": ["agentHost"],
-      "digest": "08ce26ce3a32",
-      "blob": "0c2872a2ea7be51d983e5069b492057f4f57c35b"
+      "digest": "4b5d401e472c",
+      "blob": "78655d0748ab63cbb609df887d53fad220c1ad61"
     },
     {
       "file": "packages/agent/src/call-tool.ts",
