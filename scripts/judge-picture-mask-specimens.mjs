@@ -2,29 +2,20 @@ const box = (w, h) => ({ x: 0, y: 0, w, h, rotation: 0, flipH: false, flipV: fal
 const fixed = { w: "fixed", h: "fixed" }
 const sides = (t, r = t, b = t, l = r) => ({ t, r, b, l })
 
-const carrierSizes = [
-  [352, 264],
-  [464, 348],
-  [576, 432],
-]
+const widths = [364, 464, 552]
+const photoHeight = 416
 
-const harbourSizes = [
-  [352, 432],
-  [464, 432],
-  [576, 432],
-]
-
-function mask(kit, name, picture, w, h, children) {
+function mask(kit, name, picture, width, children) {
   return kit.part(
     "picture-mask",
     { name, picture, treatment: "backdrop", fit: "fill" },
     {
-      box: box(w, h),
+      box: box(width, photoHeight),
       sizing: fixed,
       clip: true,
       ...(children
         ? {
-            layout: { mode: "column", gap: 0, padding: sides(16), align: "bottom-left" },
+            layout: { mode: "column", gap: 0, padding: sides(0, 0, 28), align: "bottom-center" },
             children,
           }
         : {}),
@@ -32,15 +23,15 @@ function mask(kit, name, picture, w, h, children) {
   )
 }
 
-function caption(kit, width) {
+function caption(kit) {
   return [
     kit.part(
       "card",
       { name: "Caption" },
       {
-        box: box(width - 32, 0),
+        box: box(324, 0),
         sizing: { w: "fixed", h: "hug" },
-        layout: { mode: "column", gap: 4, padding: sides(8, 12), align: "top-left" },
+        layout: { mode: "column", gap: 6, padding: sides(14, 18), align: "top-left" },
         children: [
           kit.part("kicker", { name: "Kicker", text: "Hamburg terminal visit", emphasis: "emphasised" }),
           kit.part("header", {
@@ -58,16 +49,16 @@ export function pictureMaskSpecimens(kit, { sampleOf }) {
   const carrier = sampleOf("number-with-picture").picture
   const harbour = sampleOf("hero-picture").picture
   return [
-    ...carrierSizes.map(([w, h], column) => ({
+    ...widths.map((width, column) => ({
       column,
       props: { emphasis: "default" },
-      node: mask(kit, "Carrier", carrier, w, h),
+      node: mask(kit, "Carrier", carrier, width),
     })),
-    ...harbourSizes.map(([w, h], column) => ({
+    ...widths.map((width, column) => ({
       column,
       hard: "Long text",
       props: { emphasis: "default" },
-      node: mask(kit, "Harbour", harbour, w, h, caption(kit, w)),
+      node: mask(kit, "Harbour", harbour, width, caption(kit)),
     })),
   ]
 }
