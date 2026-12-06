@@ -81,6 +81,7 @@ describe("a map derived from another", () => {
         model = new Map(was)
       } else if (op === "read" && older.length > 0) {
         const version = older[value % older.length]!
+        if (key % 2 === 0) expect([...version[0]]).toEqual([...version[1]])
         for (const probe of [key, ...probes]) same(version, probe)
       } else if (op === "swap" && older.length > 0) {
         const parked: Version = [derived, model]
@@ -111,8 +112,12 @@ describe("a map derived from another", () => {
   }
 
   it("answers get, has, size and its entries in order like a plain map with the same history, and leaves older versions alone", () => {
-    const ops = ["set", "delete", "derive", "branch", "iterate"] as const
-    const commands = fc.array(command(fc.nat(9), ops, [1, 1, 1, 1, 1]), { minLength: 20, maxLength: 120, size: "max" })
+    const ops = ["set", "delete", "derive", "branch", "iterate", "read"] as const
+    const commands = fc.array(command(fc.nat(9), ops, [1, 1, 1, 1, 1, 1]), {
+      minLength: 20,
+      maxLength: 120,
+      size: "max",
+    })
     const probes = Array.from({ length: 10 }, (_, key) => key)
     fc.assert(fc.property(commands, (list: readonly Command[]) => replay([], list, probes)))
   })

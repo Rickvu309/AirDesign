@@ -57,6 +57,7 @@ class DeltaMap<K, V extends {} | null> implements Map<K, V> {
   }
 
   has(key: K): boolean {
+    if (this.#flat !== undefined) return this.#flat.has(key)
     const head = this.#log.entries.get(key)
     if (head === undefined) {
       if (this.#frozen === undefined) return this.#base.has(key)
@@ -67,6 +68,7 @@ class DeltaMap<K, V extends {} | null> implements Map<K, V> {
   }
 
   get(key: K): V | undefined {
+    if (this.#flat !== undefined) return this.#flat.get(key)
     const head = this.#log.entries.get(key)
     if (head === undefined) {
       if (this.#frozen === undefined) return this.#base.get(key)
