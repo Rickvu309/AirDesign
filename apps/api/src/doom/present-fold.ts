@@ -14,13 +14,19 @@ export function presentFold(source: doom.Doom): doom.Doom | undefined {
   const deck = [...source.nodes.values()].find((node) => node.type === "deck")
   if (deck === undefined) return undefined
   const nodes = new Map<doom.NodeId, doom.Node>([[deck.id, deck]])
+  const children = new Map<doom.NodeId, doom.NodeId[]>()
   const walk = (parent: doom.NodeId) => {
-    for (const child of doom.childrenOf(source, parent)) {
-      if (!shown(child)) continue
+    const kept = doom.childrenOf(source, parent).filter(shown)
+    if (kept.length > 0)
+      children.set(
+        parent,
+        kept.map((child) => child.id),
+      )
+    for (const child of kept) {
       nodes.set(child.id, painted(child))
       walk(child.id)
     }
   }
   walk(deck.id)
-  return doom.readFold({ rev: source.rev, nodes: Object.fromEntries(nodes), revs: {}, onces: {}, runs: {} })
+  return { rev: source.rev, nodes, children, revs: new Map(), onces: new Map(), runs: new Map() }
 }

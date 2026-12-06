@@ -38,12 +38,9 @@ export async function readTemplate(template: string): Promise<TemplateSummary | 
   return answer?.ok === true ? answer.template : undefined
 }
 
-function foldOf(answer: { readonly ok: boolean; readonly fold?: unknown } | undefined): doom.Doom | undefined {
-  return answer?.ok === true ? doom.readFold(answer.fold) : undefined
-}
-
 export async function readPublished(template: string): Promise<doom.Doom | undefined> {
-  return foldOf(await ask(templateApi.published, { template }))
+  const answer = await ask(templateApi.published, { template })
+  return answer?.ok === true ? answer.fold : undefined
 }
 
 const fontsKey = "airdesign.template-fonts"
