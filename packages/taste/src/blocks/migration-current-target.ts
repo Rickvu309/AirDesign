@@ -1,16 +1,19 @@
-import { BlockPropertyError, counts, type Item, items, names, text } from "../block-props.js"
+import { BlockPropertyError, choice, counts, type Item, items, names, text } from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import type { LegendEntry } from "../parts/legend.js"
 import { titleMeaning } from "./chart.js"
 import type { CardText } from "./card-labels.js"
 import { defineBlock } from "./define-block.js"
+import { migrationPoster, poster } from "./migration-current-target-poster.js"
 import { zoneLayout, type ZonePart } from "./zone-layout.js"
+import type { PosterMark } from "./zone-poster-page.js"
 
 const limits = counts({ zones: 4, standardZones: 3, id: 4 })
 const flat = { t: 0, r: 0, b: 0, l: 0 }
 const cards: CardText = "labelled"
 const panels = ["Current", "Target"] as const
+const sizes = ["auto", "slide", "poster"] as const
 const statuses = ["Kept", "Moved", "Replaced", "Added", "Removed"] as const
 const route = /\b(?:cutover|cut over|replicat\w*|migration tool|database migration service|azure migrate)\b/i
 
@@ -79,7 +82,11 @@ export type Pairing = {
   readonly used: readonly Status[]
 }
 
-export function pairingOf(zones: readonly string[], byPanel: Readonly<Record<Panel, readonly Appearance[]>>): Pairing {
+export function pairingOf(
+  zones: readonly string[],
+  byPanel: Readonly<Record<Panel, readonly Appearance[]>>,
+  most = 1,
+): Pairing {
   const named = zones.map((zone) => zone.trim())
   const words = panels.flatMap((panel) =>
     byPanel[panel].flatMap(({ name, type, technology }) => [name, type, technology]),
@@ -172,14 +179,32 @@ export function pairingOf(zones: readonly string[], byPanel: Readonly<Record<Pan
   for (const panel of panels)
     for (const zone of named) {
       const held = byPanel[panel].filter((part) => part.zone.trim() === zone).length
-      if (held !== 1)
+      if (held < 1 || held > most)
         refuse(
           panel.toLowerCase(),
-          `${panel} holds ${String(held)} parts in ${zone}: give each zone one part in each panel, or split it by zone`,
+          `${panel} holds ${String(held)} parts in ${zone}: give each zone ${most === 1 ? "one part" : `one to ${String(most)} parts`} in each panel, or split it by zone`,
         )
     }
   const used = statuses.filter((status) => [...marked.values()].some(({ marks }) => marks.includes(status)))
   return { parts, used }
+}
+
+type Counts = {
+  readonly size: (typeof sizes)[number]
+  readonly zones: readonly string[]
+  readonly current: readonly Appearance[]
+  readonly target: readonly Appearance[]
+}
+
+const fitsSlide = ({ zones, current, target }: Counts) =>
+  zones.length <= limits.zones &&
+  current.length <= limits.zones &&
+  target.length <= limits.zones &&
+  zones.length >= Math.max(current.length, target.length)
+
+function formOf(input: Counts) {
+  if (input.size === "poster") return "poster"
+  return input.size === "auto" && !fitsSlide(input) ? "poster" : undefined
 }
 
 function keysOf(used: readonly Status[], kit: Kit): readonly Child[] {
@@ -215,35 +240,58 @@ export const migrationCurrentTarget = defineBlock({
   purpose: "Compare current and target architecture by stable part IDs and change marks.",
   guidance: [
     "Use `before-and-after` for two views with no part mapping and `migration-flow` for the route of the move and its cutover.",
-    `Name the functional zones in \`zones\`; they become columns shared by the Current and Target bands. Give each zone one part in \`current\` and one in \`target\`. Give every part a short stable \`id\`, such as 1, that stays the same across both panels even when its name changes, and a \`status\`: Kept, Moved, Replaced, Added or Removed, or "Moved, replaced" when it changes both zone and service. Added parts go only in target and Removed parts only in current. Up to ${String(limits.zones)} zones on a wide slide and ${String(limits.standardZones)} on a 4:3 slide; split it by zone beyond that.`,
+    `Name the functional zones in \`zones\`; they become columns shared by the Current and Target bands. Give each zone one part in \`current\` and one in \`target\`. Give every part a short stable \`id\`, such as 1, that stays the same across both panels even when its name changes, and a \`status\`: Kept, Moved, Replaced, Added or Removed, or "Moved, replaced" when it changes both zone and service. Added parts go only in target and Removed parts only in current. Up to ${String(limits.zones)} zones on a wide slide and ${String(limits.standardZones)} on a 4:3 slide. Size auto moves a larger comparison to a wide-slide poster of up to ${String(poster.zones)} zones with one part in each zone of each panel.`,
   ].join("\n\n"),
   layout: "graph",
+  formOf,
   minimum: (props) =>
-    props.zones.length > limits.standardZones
-      ? { w: "{sizing.migrationCurrentTarget.four.w}", h: "{sizing.migrationCurrentTarget.minimum.h}" }
-      : { w: "{sizing.migrationCurrentTarget.minimum.w}", h: "{sizing.migrationCurrentTarget.minimum.h}" },
+    formOf(props) === "poster"
+      ? { w: "{sizing.zonePoster.w}", h: "{sizing.zonePoster.h}" }
+      : props.zones.length > limits.standardZones
+        ? { w: "{sizing.migrationCurrentTarget.four.w}", h: "{sizing.migrationCurrentTarget.minimum.h}" }
+        : { w: "{sizing.migrationCurrentTarget.minimum.w}", h: "{sizing.migrationCurrentTarget.minimum.h}" },
   props: {
+    size: choice(sizes, "auto"),
     title: text("Azure keeps the order database and retires the nightly export", titleMeaning),
-    zones: names(["Web", "Services", "Data"], { min: 1, max: limits.zones }),
+    zones: names(["Web", "Services", "Data"], { min: 1, max: poster.zones, deferMax: true }),
     current: items(
       ["id", "zone", "name", "type", "technology", "status"],
       current,
-      { min: 1, max: limits.zones },
+      { min: 1, max: poster.panel, deferMax: true },
       ["icon"],
       "Split it by zone if there are more parts.",
     ),
     target: items(
       ["id", "zone", "name", "type", "technology", "status"],
       target,
-      { min: 1, max: limits.zones },
+      { min: 1, max: poster.panel, deferMax: true },
       ["icon"],
       "Split it by zone if there are more parts.",
     ),
   },
   variants: [],
   advice: "Use shorter names, fewer zones, or split it by zone.",
-  build: ({ title, zones, current, target }, kit) => {
-    const { parts, used } = pairingOf(zones, { Current: current, Target: target })
+  build: (input, kit) => {
+    const { title, zones, current, target } = input
+    const onPoster = formOf(input) === "poster"
+    if (!onPoster && !fitsSlide(input)) refuse("size", "use auto or poster for a larger comparison")
+    const { parts, used } = pairingOf(zones, { Current: current, Target: target }, onPoster ? poster.perZone : 1)
+    if (onPoster) {
+      const cut = (field: string, note: string) =>
+        refuse(
+          field,
+          `${note}. To fit it, split it by functional zone and repeat the aligned Current and Target layout`,
+        )
+      if (zones.length > poster.zones) cut("zones", `the poster takes up to ${String(poster.zones)} zones`)
+      if (current.length > poster.panel) cut("current", `the poster takes up to ${String(poster.panel)} parts a panel`)
+      if (target.length > poster.panel) cut("target", `the poster takes up to ${String(poster.panel)} parts a panel`)
+      const marks: readonly PosterMark[] = [
+        { mark: "frame", words: "Dashed frame: state" },
+        { mark: "words", words: "ID: one part in both states" },
+        ...used.map((status) => ({ mark: "words" as const, words: `${status}: ${meaning[status]}` })),
+      ]
+      return migrationPoster({ title, parts, panels, marks }, refuse, kit)
+    }
     const { child } = zoneLayout(
       {
         parts,
