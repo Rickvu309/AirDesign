@@ -22,26 +22,26 @@ it("hands other packs only the Doom names they import", () => {
     Draw Edit Effect End Expectation Face FaceNeeds FontFace FontWidths Geometry Grown Hex ImageCrop ImagePaint
     Intent IntentEdit IntentRefusal IntentSession IntentWrites LandBy Landed Landing LayerPositions Layout
     LayoutProblem Matrix Measure MeasureLayout MeasureProbe MediaType Misbinding MissingGlyphs Natural Node NodeId
-    NodeKind NodeType OrderKey Paint Para Paragraphs PictureProblem PixelSize PlacedBox PlaceholderVocabulary
+    NodeKind NodeType OrderKey Outline Paint Para Paragraphs PictureProblem PixelSize PlacedBox PlaceholderVocabulary
     Placeholders PlacementRules Point Pressed ProblemRules PropName Props RedactName RedactText Redactable Refusal
-    Replaced Resolved ResolvedEffect ResolvedLine ResolvedPaint ResolvedRun Rev RevisionKey RunEdit Secrets Sides
+    Replaced Resolved ResolvedEffect ResolvedFace ResolvedLine ResolvedPaint ResolvedRun Rev RevisionKey RunEdit Secrets Sides
     Site SlideContent SlideStart Span StaleBinding StartRules StrokeStyle Text TextPatch TextStyleName Theme
     ThemeProblem TreeNode TreeRefused TreeSlide UndoBy Undoable Undoing Undone VariableLayer Variables Write WriteKey
     accentContrast accentRatios acceptedMedia adjustDefaults applyEdit applyMatrix arrowhead artMatrix bakeLayout bakeTextLayers bindable
     boundValue brandColor bytesOf categoryOf charsByFace childrenOf cleanedMedia colorVariable contentAreaOf
     copiedMove countsOf coverCrop cropSides deckName deckNameFollows deckOf deckPictures deckTexts descendantsOf
-    doomFaces doomFromTree duplicateWrites emptyDoom familyOf fitShift flows foldToJson fontFace fontSamples
+    doomFaces doomFromTree duplicateWrites ellipsePath emptyDoom familyOf fitShift flows foldToJson fontFace fontSamples
     freedEnds graphemes hasDeck holdsLineEnd holdsText identityMatrix imageAssets inkBox inkDrawSize
     intentSession intentWrites intentsSchema invertMatrix isCardinality isLaidOut isLive isRefusal labelStyle land
     landEdit layerKind layoutProblems leaks leavingRoots limits lineArrowheads lineIcon liveClone liveRuns lockedIn
     lookFieldsOf lookNames lookWrite lostBy mayLeaveDeck measureWith measureWithLayout mediaAlpha mediaSize
     mediaTypeOf mediaTypes misbinding missingGlyphsIn moveToSlide namedColor noPlaceholders nodeId nodeKinds
-    numberVariable oldVariableNames onDeck onTop orderKeyBetween paintedFace
+    numberVariable oldVariableNames onDeck onTop orderKeyBetween outlineOf paintedFace
     paletteColorVars paraWrite paragraphAligns parentOf parseTheme pasteWrites pictureFit pictureProblems
     placeArrowheads placeBox presetHolds presetOutline propOf props readColor readEdit readFold
     readIntent readLanded readLinkAddress readNodeId readRunEdit readRuns readStoredNode readableAccent redactDeck redactable
     refitBox refusalKinds reorderWrites replacedBy resolveColor resolveRoleTarget resolveSlide resolveVariables returningRoots
-    rev revsToJson routeDistance routeSpots runsToJson sameColor sameValue shapeNames siblingOrder siteSpot slideBackground
+    rev revsToJson roundedRectPath routeDistance routeSpots runsToJson sameColor sameValue shapeNames siblingOrder siteSpot slideBackground
     slideClone slideGroups slideKeyText slideLayoutProblems slideOf slideStartWrites slideStarts slidesOf
     solveLayout spotAlong staleBindings storedFace strokeDash styleWrite svgToInk textArea textFont
     textFromMarkdown textLimits textToMarkdown themeVariables tinted titleSlideWrites touchedSlides undo
