@@ -20,7 +20,7 @@ const part = (
 
 export const migrationCurrentTargetPoster: Sample = {
   size: "poster",
-  title: "The shop moves to Azure, replacing its web, report and monitoring tiers and keeping its orders database",
+  title: "Azure replaces the shop's web, report and monitoring tiers and keeps its orders database",
   zones: ["Web", "Services", "Data", "Reports", "Operations"],
   current: [
     part("1", "Web", "Storefront", "Web server", "Nginx", "Replaced", "tech/nginx"),
