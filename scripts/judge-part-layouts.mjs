@@ -61,9 +61,12 @@ const layouts = new Map([
   [
     "card",
     {
+      ...byColumn,
       explicitHardCases: true,
-      emptyHeight: 116,
-      rowExtras: { Default: 40, Emphasised: 40, "Long text": 28 },
+      columns: [234, 659, 1184],
+      widths: [408, 508, 640],
+      emptyHeight: 88,
+      rowExtras: { Default: 64, Emphasised: 64, "Number text": 24 },
       ink: { top: 8 },
     },
   ],
