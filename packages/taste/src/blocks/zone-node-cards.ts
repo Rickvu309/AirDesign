@@ -12,6 +12,8 @@ import {
 } from "./card-labels.js"
 import type { KeyFor, ZonePart } from "./zone-layout.js"
 
+export const shownName = ({ name, text = "" }: ZonePart) => (text.trim() === "" ? name : text)
+
 export function cardHeightOf(
   parts: readonly ZonePart[],
   cardWidth: number,
@@ -23,7 +25,9 @@ export function cardHeightOf(
   const iconSize = kit.number("{part.node.icon}")
   const iconGap = kit.number("{part.node.icon.gap}")
   return Math.max(
-    ...parts.map(({ name, type, technology, does, icon = "" }) => {
+    ...parts.map((part) => {
+      const { type, technology, does, icon = "" } = part
+      const name = shownName(part)
       if (labelled(cards))
         return besideHeight(
           labelledCaption(
@@ -62,16 +66,18 @@ export function cardsFor(
   return (layer: string, offset = 0) =>
     parts
       .filter((each) => each.layer.trim() === layer)
-      .map(({ name, type, technology, does, icon = "" }) => {
+      .map((part) => {
+        const { name, type, technology, does, icon = "" } = part
+        const shown = shownName(part)
         const beside = labelled(cards)
         const node = kit.part(
           "node",
           {
             name: keyFor(name),
-            text: name,
+            text: shown,
             ...(beside
               ? labelledWords(
-                  { name, type, technology, does, icon },
+                  { name: shown, type, technology, does, icon },
                   cardWidth === undefined
                     ? undefined
                     : cardRoom(

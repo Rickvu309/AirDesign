@@ -8,6 +8,7 @@ import { type CardText, labelledWords } from "./card-labels.js"
 import type { Channel, ZoneLink } from "./zone-links.js"
 import type { Member } from "./zone-column-room.js"
 import type { Refuse, ZonePart } from "./zone-layout.js"
+import { shownName } from "./zone-node-cards.js"
 import { bandedLayout, bandMarks, type Layout, type PosterNode, type Tile } from "./zone-poster-bands.js"
 
 type KeyFor = (name: string) => string
@@ -18,8 +19,9 @@ const none = { mode: "none" } as const
 function cardWords(part: ZonePart, kit: Kit, { cardWidth, cardHeight, inset, iconSide }: PosterSizes, cards: CardText) {
   const icon = part.icon?.trim() ? iconSide + inset / 2 : 0
   const width = cardWidth - inset - icon
-  const kind = cards === "labelled" ? labelledWords(part, { kit, width }).context : ""
-  const name = kind === "" ? `**${part.name.trim()}**` : `${kind}\n**${part.name.trim()}**`
+  const shown = shownName(part).trim()
+  const kind = cards === "labelled" ? labelledWords({ ...part, name: shown }, { kit, width }).context : ""
+  const name = kind === "" ? `**${shown}**` : `${kind}\n**${shown}**`
   const job = part.does.trim()
   const words = `${name}\n${job}`
   const needed = kit.labelSize(words, "caption", width).h
