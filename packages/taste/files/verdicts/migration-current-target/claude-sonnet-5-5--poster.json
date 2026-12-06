@@ -1,0 +1,321 @@
+{
+  "block": "migration-current-target",
+  "variant": "poster",
+  "definition": "sha256:af8b18a1d4d94b96f03c2830154038d775b8450959a38a4c50e1ac63d100e025",
+  "checklist": "sha256:73f02f18ef571707b6a452fedc12682f85faa27f68ef71c43eb5088f637d8d7e",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-06",
+  "images": {
+    "clinical": "sha256:e61e34a35620fc74926cfe19ebcf164d365e284a5b74b968a92f58ebd0789e78",
+    "consulting": "sha256:f7ec705feb78260037de0333598a697fd19ae513cc9a7a75f0da3d3ddd966d30",
+    "editorial": "sha256:209aa2f48d8176e5a6d94061ccb17826a09d9636296705ca10862b270504a734",
+    "midnight": "sha256:386089e7a2b2ad002996ecf1c2cae1d0d0beebd3da662ac0286d52276e56c882",
+    "neutral": "sha256:2e507dfe0424dfefa97624ce19058fb283c0e92283eea98ed1a1dbe6fb9b100d",
+    "technical": "sha256:6fa9933157a1f5d163dc9d67f73dd6cee5df6c1dbf997f2752a0835ac55c1170"
+  },
+  "answers": {
+    "clinical": {
+      "migration-current-target-one-workload": {
+        "answer": "yes",
+        "evidence": "Title names the shop's web, report and monitoring tiers and orders database; both panels carry the same five zone cards, each as a name, service and ID line, on pale grey-teal cards."
+      },
+      "migration-current-target-paired-zones": {
+        "answer": "yes",
+        "evidence": "Separate Current and Target frames share column headers Web, Services, Data, Reports, Operations, so Orders sits under Data in both."
+      },
+      "migration-current-target-part-identity": {
+        "answer": "yes",
+        "evidence": "Storefront is ID 1 in WEB SERVER NGINX and WEB APP APP SERVICE, Reports is ID 4 JasperReports to Power BI, Monitoring is ID 5 Prometheus to Azure Monitor, Orders is ID 3 in both."
+      },
+      "migration-current-target-delta-meaning": {
+        "answer": "yes",
+        "evidence": "Every card ends with an ID line carrying a word: Replaced, Removed, Kept or Added, for example 'ID 2 · Removed' and 'ID 6 · Added'."
+      },
+      "migration-current-target-added-and-removed": {
+        "answer": "yes",
+        "evidence": "Export job (ID 2 · Removed) is only in the Current frame; Events on Service Bus (ID 6 · Added) is only in the Target frame."
+      },
+      "migration-current-target-delta-readable": {
+        "answer": "yes",
+        "evidence": "The marks are plain words in each card (Kept, Replaced), with no colour fill needed; cards are the same pale grey."
+      },
+      "migration-current-target-notation-key": {
+        "answer": "yes",
+        "evidence": "Key lists the dashed frame (state), ID, Kept, Replaced, Added and Removed; the only line style is the dashed frame, and no icon is repeated."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each card has a type line (WEB SERVER), product line (NGINX) and bold role (Storefront), so the text sits on the thing it names."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Storefront, Orders, Reports and Monitoring use the same role word in both panels and match the title's 'web, report and monitoring tiers'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the poster is two frames of five cards each, in a grid of columns."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only ID, defined in the key as 'one part in both states', and product names such as Power BI and PostgreSQL, all written in full."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark slate text on pale grey-teal cards and white, well above 4.5:1; bold role lines are heavier still."
+      }
+    },
+    "consulting": {
+      "migration-current-target-one-workload": {
+        "answer": "yes",
+        "evidence": "Serif title names the shop's web, report and monitoring tiers and orders database; five cards per panel with equal detail (type, service, role, ID) on neutral grey."
+      },
+      "migration-current-target-paired-zones": {
+        "answer": "yes",
+        "evidence": "Current and Target are separate dashed frames under one header row of Web, Services, Data, Reports, Operations; Services holds Batch job above and Queue below."
+      },
+      "migration-current-target-part-identity": {
+        "answer": "yes",
+        "evidence": "Matching IDs across the frames: 1 Storefront, 3 Orders, 4 Reports, 5 Monitoring; the service name changes (NGINX to App Service) while the ID stays."
+      },
+      "migration-current-target-delta-meaning": {
+        "answer": "yes",
+        "evidence": "Each of the ten cards has an ID line with Replaced, Removed, Kept or Added, for example 'ID 3 · Kept' on both Orders cards."
+      },
+      "migration-current-target-added-and-removed": {
+        "answer": "yes",
+        "evidence": "'ID 2 · Removed' sits only in the Current frame at Services; 'ID 6 · Added' sits only in the Target frame at the same column."
+      },
+      "migration-current-target-delta-readable": {
+        "answer": "yes",
+        "evidence": "Greyscale cards, all identical in fill, so the status comes from the printed word and not from colour."
+      },
+      "migration-current-target-notation-key": {
+        "answer": "yes",
+        "evidence": "Key under the panels explains the dashed frame, ID and the four statuses; there are no other line styles or borders on the cards."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Stacked caps type and product line plus bold role (Export job, Events) inside each card say which part is meant."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Role words Storefront, Export job, Orders, Reports, Monitoring match the title's tier wording and repeat unchanged between panels."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bar chart present; the exhibit is a two-row architecture grid of cards."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The only short form is ID, glossed in the key; PostgreSQL, JasperReports and Power BI are product names."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black text on light grey cards and white page, far above 4.5:1; frame headings are bold black."
+      }
+    },
+    "editorial": {
+      "migration-current-target-one-workload": {
+        "answer": "yes",
+        "evidence": "Serif title on cream names the shop's tiers and orders database; both beige panels hold five cards with the same four lines of detail."
+      },
+      "migration-current-target-paired-zones": {
+        "answer": "yes",
+        "evidence": "Column headers Web to Operations run over two separately titled frames, Current and Target; Data holds the Orders card in each."
+      },
+      "migration-current-target-part-identity": {
+        "answer": "yes",
+        "evidence": "IDs 1, 3, 4, 5 appear in both frames with the same role names; ID 4 shows JasperReports changing to Power BI under Reports."
+      },
+      "migration-current-target-delta-meaning": {
+        "answer": "yes",
+        "evidence": "All beige cards show a word after the ID: Replaced on 1, 4, 5, Kept on 3, Removed on 2 and Added on 6."
+      },
+      "migration-current-target-added-and-removed": {
+        "answer": "yes",
+        "evidence": "Batch job 'ID 2 · Removed' exists only on the Current side and Service Bus 'ID 6 · Added' only on the Target side."
+      },
+      "migration-current-target-delta-readable": {
+        "answer": "yes",
+        "evidence": "Every card has the same beige fill, so the printed status words carry the meaning with no colour dependence."
+      },
+      "migration-current-target-notation-key": {
+        "answer": "yes",
+        "evidence": "Two key rows define dashed frame, ID, Kept, Replaced, Added and Removed; nothing else on the poster needs one."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each card's three text tiers (type, product, bold role) are inside the card they label, and icons sit beside the product name."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Orders, Reports and Monitoring read the same in both panels and in the title's 'orders database' and 'monitoring tiers'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars on this poster; it shows cards inside two dashed frames."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only ID, which the key spells out; BI is part of the product name Power BI."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark brown-black text on cream and beige is well above 4.5:1, including the key lines at the bottom."
+      }
+    },
+    "midnight": {
+      "migration-current-target-one-workload": {
+        "answer": "yes",
+        "evidence": "Navy slide, white title naming the shop's tiers and orders database; both panels show five dark-navy cards with equal detail."
+      },
+      "migration-current-target-paired-zones": {
+        "answer": "yes",
+        "evidence": "Header row Web, Services, Data, Reports, Operations over separate Current and Target frames; each zone stays in the same column in both."
+      },
+      "migration-current-target-part-identity": {
+        "answer": "yes",
+        "evidence": "IDs 1, 3, 4, 5 are shown in both frames, including the Storefront switch from NGINX to App Service; ID 2 and ID 6 each appear once."
+      },
+      "migration-current-target-delta-meaning": {
+        "answer": "yes",
+        "evidence": "Each card carries 'ID n · status' in white text, such as 'ID 5 · Replaced' on both Monitoring cards."
+      },
+      "migration-current-target-added-and-removed": {
+        "answer": "yes",
+        "evidence": "Removed Export job appears only in the upper Current frame; Added Events appears only in the lower Target frame."
+      },
+      "migration-current-target-delta-readable": {
+        "answer": "yes",
+        "evidence": "All cards are the same dark navy; the status is a printed word, so removing fill colour loses nothing."
+      },
+      "migration-current-target-notation-key": {
+        "answer": "yes",
+        "evidence": "White-on-navy key explains the dashed frame, ID and the Kept, Replaced, Added, Removed words; nothing else is drawn."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Uppercase type, product name and bold role are inside each dark card beside a service icon, so each label names its own card."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The roles Storefront, Orders, Reports, Monitoring are repeated word for word between panels and follow the title."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars here; the exhibit is dark cards in two frames on a navy background."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "ID is explained in the key; Power BI and PostgreSQL are product names, not invented clips."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White and near-white text on navy and dark-navy cards gives very high contrast, over 12:1."
+      }
+    },
+    "neutral": {
+      "migration-current-target-one-workload": {
+        "answer": "yes",
+        "evidence": "Bold sans title names the shop's web, report and monitoring tiers and the orders database; each panel holds five light grey-blue cards with the same detail."
+      },
+      "migration-current-target-paired-zones": {
+        "answer": "yes",
+        "evidence": "Current and Target are titled in their own dashed frames, under shared Web, Services, Data, Reports, Operations headings."
+      },
+      "migration-current-target-part-identity": {
+        "answer": "yes",
+        "evidence": "Storefront is ID 1 in both, Orders ID 3, Reports ID 4, Monitoring ID 5; Services pair ID 2 Export job and ID 6 Events carry distinct IDs."
+      },
+      "migration-current-target-delta-meaning": {
+        "answer": "yes",
+        "evidence": "The last line of each card is ID plus Replaced, Removed, Kept or Added; for example ID 3 reads Kept in both frames."
+      },
+      "migration-current-target-added-and-removed": {
+        "answer": "yes",
+        "evidence": "'Removed' shows only on the Current Batch job card; 'Added' only on the Target Queue Service Bus card."
+      },
+      "migration-current-target-delta-readable": {
+        "answer": "yes",
+        "evidence": "Status is a printed word on identical pale cards; no fill colour distinguishes cards."
+      },
+      "migration-current-target-notation-key": {
+        "answer": "yes",
+        "evidence": "Key defines the dashed frame, ID and the four statuses used; no solid borders or other line styles exist to explain."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each card has a type heading, product line and bold role, with the icon beside the product, so the label sits on the named part."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain role names such as Storefront and Orders repeat exactly across panels and the title."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bar chart; the exhibit is a card grid in two dashed frames on white."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "ID is the only shortening and it is defined in the key; the rest are full product names."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black text on pale grey-blue cards and white is far above 4.5:1."
+      }
+    },
+    "technical": {
+      "migration-current-target-one-workload": {
+        "answer": "yes",
+        "evidence": "Navy-blue title names the shop's tiers and orders database; panels are taller than in other styles but hold the same five cards with matching detail."
+      },
+      "migration-current-target-paired-zones": {
+        "answer": "yes",
+        "evidence": "Taller Current and Target frames carry the same zone headings Web to Operations; Reports sits in column four in both."
+      },
+      "migration-current-target-part-identity": {
+        "answer": "yes",
+        "evidence": "IDs 1, 3, 4 and 5 link the cards across frames, with service names changing on 1, 4, 5; ID 2 is current-only and ID 6 target-only."
+      },
+      "migration-current-target-delta-meaning": {
+        "answer": "yes",
+        "evidence": "Each card ends in 'ID n · word' with Replaced, Removed, Kept or Added, for instance 'ID 2 · Removed' on Batch job."
+      },
+      "migration-current-target-added-and-removed": {
+        "answer": "yes",
+        "evidence": "Removed sits only in the upper Current frame (Batch job), Added only in the lower Target frame (Service Bus)."
+      },
+      "migration-current-target-delta-readable": {
+        "answer": "yes",
+        "evidence": "Cards share one pale lavender-grey fill; the words carry status, so greyscale printing keeps it readable."
+      },
+      "migration-current-target-notation-key": {
+        "answer": "yes",
+        "evidence": "Key explains the dashed frame, ID and the four status words, and repeats no in-place labels."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Type, product and bold role lines are stacked beside each icon within the card, naming that exact part."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Storefront, Export job, Events, Orders, Reports and Monitoring use the same words as the title and in both frames."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are no bars; the poster is two dashed frames of cards."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "ID is defined in the key; every other name is a full product name such as Azure Monitor."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark slate text on near-white lavender cards is well above 4.5:1; the title is dark navy on off-white."
+      }
+    }
+  }
+}

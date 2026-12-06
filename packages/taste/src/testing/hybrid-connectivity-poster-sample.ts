@@ -13,7 +13,6 @@ export const hybridConnectivityPoster: Sample = {
   size: "poster",
   title: "Direct Connect carries 10 Gbps; the virtual private network (VPN) is the backup",
   elements: [
-    part("Application servers", "On-premises", "Servers", "VMware", "Run the shop", "server"),
     part("Core router", "On-premises", "Router", "Cisco ASR", "Primary edge", "router"),
     part("VPN device", "On-premises", "Gateway", "FortiGate", "Backup edge", "shield"),
     part("Direct Connect router", "Equinix DC2", "Router", "Equinix", "Hands off to AWS", "router"),
@@ -31,7 +30,6 @@ export const hybridConnectivityPoster: Sample = {
     { name: "Workloads", icon: "", within: "AWS Cloud" },
   ],
   links: [
-    { from: "Application servers", to: "Core router", says: "Send traffic to the cloud", over: "Campus network" },
     {
       from: "Core router",
       to: "Direct Connect router",
