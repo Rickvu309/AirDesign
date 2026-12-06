@@ -92,7 +92,7 @@
     },
     {
       "id": "auth-flow-token-key",
-      "rule": "Does a token key distinguish the displayed credential types, name the issuer and intended audience or recipient for each, and explain the trust-boundary and token-route styles used?",
+      "rule": "Does the key explain every line style, border and mark the diagram uses, and repeat nothing already labelled in place? An icon inside a card that names its service is labelled by that card.",
       "source": {
         "id": "FIELD-azure-well-architected-architecture-design-diagrams",
         "section": "Diagramming practices / Provide a legend. Extending the key with token, issuer and audience is the AirDesign convention from A1."
@@ -141,5 +141,6 @@
       "unit": "px",
       "basis": "Measured on the named pairs in the references after contain-fitting to 1920 × 1080. The limits round out from the observations and apply to the matched layout, with room to place other parts as needed."
     }
-  ]
+  ],
+  "instead": ["legend-only-if-needed"]
 }

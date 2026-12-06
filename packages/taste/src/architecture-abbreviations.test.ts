@@ -3,6 +3,7 @@ import type * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
 import { blockDefinitions } from "./blocks/index.js"
+import { checkoutSample } from "./request-path-sample.js"
 import { block, blocks, formats, style } from "./index.js"
 import { labelledWords } from "./blocks/card-labels.js"
 import {
@@ -32,13 +33,18 @@ const isKind = (value: unknown): value is Parameters<typeof inAuthorCasing>[1][n
   value !== null &&
   ["name", "type", "technology", "does"].every((key) => typeof (value as Record<string, unknown>)[key] === "string")
 
-const partsOf = (name: string, props: object) =>
-  Object.values({
+const sampled = (name: string): Parameters<typeof inAuthorCasing>[1] =>
+  name === "request-path" ? [...checkoutSample.standard.elements, ...checkoutSample.wide.elements] : []
+
+const partsOf = (name: string, props: object) => [
+  ...sampled(name),
+  ...Object.values({
     ...Object.fromEntries(
       Object.entries(blockDefinitions.get(name)!.props).map(([key, { default: value }]) => [key, value]),
     ),
     ...props,
-  }).flatMap((value) => (Array.isArray(value) ? value.filter(isKind) : []))
+  }).flatMap((value) => (Array.isArray(value) ? value.filter(isKind) : [])),
+]
 
 const sampleText = (name: string, props: object = {}) =>
   inAuthorCasing(drawnText(block(name, props, { theme, size })).join("\n"), partsOf(name, props))

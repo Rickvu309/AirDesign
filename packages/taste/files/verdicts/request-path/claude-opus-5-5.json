@@ -1,0 +1,320 @@
+{
+  "block": "request-path",
+  "definition": "sha256:7de73dc075152831ea30ad87c8cc29754962bad214230aff1ed9f996aeffcf36",
+  "checklist": "sha256:a46728588fba06756527c205324c15fef8a146086c1ba106c21c412f592763a2",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-06",
+  "images": {
+    "clinical": "sha256:8938f156b58324052fd9b0695d2d2d0ceb21f33c60e71dc7debf0437924e13f4",
+    "consulting": "sha256:8fd79f527cadf8d723c71876b89cf174a2a599c74d0af6df5054ec6bf02f40a6",
+    "editorial": "sha256:0f8460099a75eae1ef0c2d5dd54dc32fd658d14825a899364708949ceceab176",
+    "midnight": "sha256:13bd410c4dbf7363ae85f82a85abd86b556b316d8341d55864df1f63571f6582",
+    "neutral": "sha256:874302ba815b248057a386e6917bb32a5ad08366ede701ff9b72250ee3a16852",
+    "technical": "sha256:36669a20bfb9a6d2acba7a000567755faf94750b973e932a6a6b2b819f91859f"
+  },
+  "answers": {
+    "clinical": {
+      "request-path-request-scope": {
+        "answer": "yes",
+        "evidence": "Title names the checkout budget; the four pale grey-green tiles (Edge 'Receives checkout', Load balancer 'Routes checkout', Checkout API 'Prices the cart', Orders store 'Reads order data') all serve that one checkout request."
+      },
+      "request-path-request-order": {
+        "answer": "yes",
+        "evidence": "Slate arrows run left to right Edge -HTTPS-> Load balancer -HTTPS-> Checkout API -SQL-> Orders store; the CloudFront edge is the request's entry, no DNS hop is drawn."
+      },
+      "request-path-hop-allocation": {
+        "answer": "yes",
+        "evidence": "Bold 20, 20, 80, 150 ms sit centred under each tile, and the stacked strip under them spans x 182-1738, the same width as the tile row."
+      },
+      "request-path-end-to-end-budget": {
+        "answer": "yes",
+        "evidence": "'Checkout budget (99th percentile) · 300 ms' heads the strip, and a separate royal-blue segment and legend entry name 'Network transit · 30 ms'."
+      },
+      "request-path-timing-meaning": {
+        "answer": "n/a",
+        "evidence": "No measured timings: only planned allocations (20/20/80/150 ms plus 30 ms transit) adding to the 300 ms budget, with no observed spans."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each tile's bold name sits beside its icon, protocol words sit on the arrows between tiles, and each ms figure is directly under its tile."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Title's 'orders store' and 'checkout budget' reappear exactly as the tile 'Orders store' and the strip heading 'Checkout budget'; legend names match tile names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: one stacked strip with a three-column swatch legend set below it in grey and blue."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only standard terms appear (HTTPS, SQL, AWS, API, ms); the percentile is spelled out as '99th percentile' rather than shortened to p99."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black body text on the white page and on the very light grey-green tiles, and dark legend text on white, are all well above 4.5:1."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "All four tiles carry a bold name: Edge, Load balancer, Checkout API, Orders store, above a caps kind/vendor line such as 'DATABASE AURORA'."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark charcoal tile text on the pale #f0f3f3-like fill reads strongly; descriptions such as 'Prices the cart' are the same dark tone."
+      }
+    },
+    "consulting": {
+      "request-path-request-scope": {
+        "answer": "yes",
+        "evidence": "Heavier navy title 'The orders store takes half the checkout budget'; every neutral-grey tile is a stage of that checkout call, from 'Receives checkout' to 'Reads order data'."
+      },
+      "request-path-request-order": {
+        "answer": "yes",
+        "evidence": "Grey connectors labelled HTTPS, HTTPS, SQL lead Edge to Load balancer to Checkout API to Orders store in reading order, starting at the CloudFront edge."
+      },
+      "request-path-hop-allocation": {
+        "answer": "yes",
+        "evidence": "Large navy figures 20 ms, 20 ms, 80 ms, 150 ms line up under the four tiles; the segmented bar below runs the full width of the tile chain."
+      },
+      "request-path-end-to-end-budget": {
+        "answer": "yes",
+        "evidence": "One heading 'Checkout budget (99th percentile) · 300 ms' covers the bar; the final electric-blue segment is separately named 'Network transit · 30 ms' in the legend."
+      },
+      "request-path-timing-meaning": {
+        "answer": "n/a",
+        "evidence": "No measured spans shown; the slide is plan-only, four hop allocations and a transit reserve in grey shades and electric blue."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Names sit inside their tiles next to the icons, HTTPS/SQL sit mid-arrow, and legend swatches tie each label to a matching bar shade."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Orders store' in the tile and legend matches the title's 'orders store'; 'Checkout API' is the same in tile and legend."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: a single stacked bar with legend swatches arranged in rows beneath, not left-hand row labels."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Abbreviations limited to established HTTPS, SQL, AWS, API and ms; no coined short forms in tiles or legend."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Navy-black text on white and on the light grey tiles gives high contrast; legend text in dark grey on white also clears 4.5:1."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Bold labels Edge, Load balancer, Checkout API and Orders store name each grey tile, with icons in purple, orange and magenta."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Tile text is dark navy on a light #f0f0f0-style grey fill, clearly readable at normal size."
+      }
+    },
+    "editorial": {
+      "request-path-request-scope": {
+        "answer": "yes",
+        "evidence": "On the cream page, the four beige tiles are the hops of the single checkout request the title names: edge, load balancer, checkout API, orders store."
+      },
+      "request-path-request-order": {
+        "answer": "yes",
+        "evidence": "Warm brown-grey arrows carry HTTPS, HTTPS and SQL from left to right, so the reader follows Edge first and Orders store last."
+      },
+      "request-path-hop-allocation": {
+        "answer": "yes",
+        "evidence": "20 ms, 20 ms, 80 ms and 150 ms sit under each beige tile, and the warm-grey stacked strip spans the full chain width beneath."
+      },
+      "request-path-end-to-end-budget": {
+        "answer": "yes",
+        "evidence": "'Checkout budget (99th percentile) · 300 ms' labels the strip; a rust-orange end segment is named 'Network transit · 30 ms'."
+      },
+      "request-path-timing-meaning": {
+        "answer": "n/a",
+        "evidence": "No measured timings: the strip shows planned allocations only, warm greys for hops and a rust transit reserve, nothing observed."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Names like 'Load balancer' sit in their own tile beside the icon; the ms figures and legend swatches point unambiguously at hops and segments."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Title phrase 'orders store' matches the tile 'Orders store' and legend 'Orders store · 150 ms'; 'checkout budget' matches the strip heading."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: one warm-grey and rust stacked strip whose legend sits below in three columns."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Uses only HTTPS, SQL, AWS FARGATE, API and ms; 'Routes checkout' and '99th percentile' are written out in full."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark brown-black text on the cream page and on the beige tiles contrasts strongly; legend text is the same dark tone."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Each beige tile has a bold name (Edge, Load balancer, Checkout API, Orders store) under caps kind and vendor lines."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black text on the light beige #efe9df-like tile fill reads clearly, including the wrapped 'Routes / checkout' description."
+      }
+    },
+    "midnight": {
+      "request-path-request-scope": {
+        "answer": "yes",
+        "evidence": "On the dark navy slide, the four slate tiles are all stages of the one checkout request in the white title."
+      },
+      "request-path-request-order": {
+        "answer": "yes",
+        "evidence": "Light grey arrows labelled HTTPS, HTTPS, SQL run left to right from Edge through Load balancer and Checkout API to Orders store."
+      },
+      "request-path-hop-allocation": {
+        "answer": "yes",
+        "evidence": "White 20, 20, 80, 150 ms figures sit under each dark tile, and the stacked strip of slate shades plus light blue spans the chain."
+      },
+      "request-path-end-to-end-budget": {
+        "answer": "yes",
+        "evidence": "White heading 'Checkout budget (99th percentile) · 300 ms' over the strip; the light-blue final segment is named 'Network transit · 30 ms'."
+      },
+      "request-path-timing-meaning": {
+        "answer": "n/a",
+        "evidence": "No measured timings: only plan allocations on a dark strip, slate segments per hop and a sky-blue transit reserve."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "White names sit inside their own slate tiles next to coloured icons; protocol words sit on the connecting arrows."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Orders store' and 'Checkout budget' use the title's words; legend 'Load balancer · 20 ms' matches the tile name."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: one stacked strip on navy with its swatch legend in rows underneath."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only common abbreviations HTTPS, SQL, AWS, API, ms appear in white text; nothing newly shortened to fit the tiles."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White and off-white text on the near-black navy page and on the dark slate tiles exceeds 4.5:1, legend text included."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Each slate tile shows a bold white name: Edge, Load balancer, Checkout API, Orders store."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "White tile text on the dark #1c2538-like slate fill reads crisply; caps lines like 'AWS FARGATE' are equally light."
+      }
+    },
+    "neutral": {
+      "request-path-request-scope": {
+        "answer": "yes",
+        "evidence": "Cool light-grey tiles on white show only checkout hops: edge receiving checkout, load balancer routing it, API pricing the cart, store reading order data."
+      },
+      "request-path-request-order": {
+        "answer": "yes",
+        "evidence": "Dark grey arrows with HTTPS, HTTPS, SQL step through the tiles left to right in the request's own sequence, edge first."
+      },
+      "request-path-hop-allocation": {
+        "answer": "yes",
+        "evidence": "Bold 20 ms, 20 ms, 80 ms, 150 ms under each tile; the grey and cobalt stacked strip extends edge to edge under the chain."
+      },
+      "request-path-end-to-end-budget": {
+        "answer": "yes",
+        "evidence": "Strip heading 'Checkout budget (99th percentile) · 300 ms'; a cobalt-blue last segment and legend entry name 'Network transit · 30 ms'."
+      },
+      "request-path-timing-meaning": {
+        "answer": "n/a",
+        "evidence": "No measured timings: the cobalt and grey strip only partitions the planned 300 ms, with no actual span overlay."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Every label is inside or directly beside its target: tile names by icons, HTTPS/SQL mid-connector, ms figures under tiles."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Title 'orders store' equals tile and legend 'Orders store'; 'Checkout API' and 'Edge' are worded the same in tiles and legend."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: the single grey/cobalt strip has a legend grid below it instead."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Standard HTTPS, SQL, AWS and API only; descriptions 'Prices the cart' and 'Reads order data' are full words."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Black sans text on white and on the faint cool-grey tiles has very high contrast; legend text is dark grey on white."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Bold black names Edge, Load balancer, Checkout API, Orders store label each cool-grey tile."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Black text on the #f3f4f7-like tile fill is far above 4.5:1, including the wrapped two-line descriptions."
+      }
+    },
+    "technical": {
+      "request-path-request-scope": {
+        "answer": "yes",
+        "evidence": "On the faint blue-white page, the four blue-grey tiles are hops of the single checkout request named in the title."
+      },
+      "request-path-request-order": {
+        "answer": "yes",
+        "evidence": "Navy-grey arrows marked HTTPS, HTTPS, SQL lead left to right from the CloudFront Edge to the Aurora Orders store."
+      },
+      "request-path-hop-allocation": {
+        "answer": "yes",
+        "evidence": "Navy 20, 20, 80, 150 ms figures sit under the tiles and the blue-grey stacked strip spans the whole tile row."
+      },
+      "request-path-end-to-end-budget": {
+        "answer": "yes",
+        "evidence": "'Checkout budget (99th percentile) · 300 ms' over the strip; a deep navy-blue tail segment is named 'Network transit · 30 ms'."
+      },
+      "request-path-timing-meaning": {
+        "answer": "n/a",
+        "evidence": "No measured timings: the blue-grey strip shows only allocated time per hop plus a navy transit reserve."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Tile names sit beside each icon, protocols sit on the arrows, and legend swatches in blue-grey shades map to strip segments."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Orders store' and 'Checkout budget' repeat the title's wording; legend names copy the tile names exactly."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: a single blue-grey stacked strip whose legend sits below in rows."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only established HTTPS, SQL, AWS, API and ms; the latency target is written '99th percentile', not p99."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy text on the blue-white page and on the light blue-grey tiles contrasts well above 4.5:1."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Bold navy names Edge, Load balancer, Checkout API and Orders store appear in each blue-grey tile."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Navy tile text on the #eef1f7-like blue-grey fill reads clearly, including 'Prices the cart' and 'Reads order data'."
+      }
+    }
+  }
+}

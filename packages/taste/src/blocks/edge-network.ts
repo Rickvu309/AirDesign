@@ -5,6 +5,7 @@ import type { MapBounds, MapRegion } from "../map-geography.js"
 import { clipMapRegions, worldCountriesFor } from "../map-outlines.js"
 import type { Kit } from "../parts/define-part.js"
 import { subtitleMeaning, titleMeaning } from "./chart.js"
+import { linkKey } from "./card-labels.js"
 import { defineBlock } from "./define-block.js"
 import { keyOf, nextRoles, roles, roleMarks, serviceMark, type Role, type ServiceBadge } from "./edge-key.js"
 import { arrangeLabels, crosses, overlaps, type Point, type Rect, type Size } from "./edge-labels.js"
@@ -319,9 +320,7 @@ function markedSites(
     const { leg, start: a, end: b, direction, fetch } = route
     const x = b.x - a.x
     const y = b.y - a.y
-    const protocol = leg.over.trim()
-    const says = leg.says?.trim()
-    const text = says ? `${says} · ${protocol}` : protocol
+    const text = linkKey(leg.says?.trim() ?? "", leg.over, "labelled").trim()
     const w = Math.min(nameWidth, kit.labelSize(text, "caption").w + textRoom)
     const { h } = kit.labelSize(text, "caption", w)
     const name = names[index]!
@@ -337,7 +336,11 @@ function markedSites(
       })),
     )
     labelAt(candidates, { w, h }, "links", name, (place) =>
-      kit.part("label", { name: `Protocol: ${name}`, text, size: "caption", align: "center", backdrop: "page" }, place),
+      kit.part(
+        "label",
+        { name: `Protocol: ${name}`, text, size: "caption", align: "center", backdrop: "page", emphasis: "muted" },
+        place,
+      ),
     )
     return kit.part("arrow", {
       name: `Leg: ${name}`,
@@ -380,6 +383,7 @@ export const edgeNetwork = defineBlock({
   purpose: "Map a request from viewers through edge sites to its origin.",
   guidance,
   checkLines: true,
+  cards: "labelled",
   checkInput,
   forms: ["default", "compact"],
   minimum: {

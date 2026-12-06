@@ -14,7 +14,7 @@ const parts = [
   {
     name: "Catalogue",
     layer: "application",
-    type: "App",
+    type: "Web app",
     technology: "App Service",
     does: "Serves product pages",
     icon: "azure/app-service",
@@ -166,6 +166,7 @@ export const cachePattern = defineBlock({
   need: "explain",
   family: "architecture-diagrams",
   checkLines: true,
+  cards: "labelled",
   purpose: "Show one cache policy’s hit, miss, fill and write routes.",
   guidance:
     "Choose cache-aside, read-through or write-behind. Use one element in each layer: application, cache and store. Name element endpoints in routes and give each route a kind (hit, miss, fill, write or persist) and a short action in says. List writes in order. For cache-aside, show the app reading the store, then filling the cache. For read-through, the cache fetches and retains the row. Use a second fill route to show its return to the application. For write-behind, the cache saves the write later.",

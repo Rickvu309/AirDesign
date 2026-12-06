@@ -208,6 +208,7 @@ export const requestPath = defineBlock({
   need: "explain",
   family: "architecture-diagrams",
   checkLines: true,
+  cards: "labelled",
   purpose: "Show a request’s hop timings and end-to-end budget.",
   guidance:
     "Order the elements from ingress to data, one per layer. Join consecutive hops with links. Give each hop an allocation in hops using its exact element name and ms. Name the end-to-end budget and any separate transit or post-processing allowance. Wide slides fit four hops and standard slides fit three.",
