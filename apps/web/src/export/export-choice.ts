@@ -3,14 +3,17 @@ import { slideIndexOf } from "@/lib/slide-numbering"
 
 export type SlideChoice = "all" | "current" | "range"
 
+export type ExportFormat = "pdf" | "png"
+
 export type ExportChoice = {
+  readonly format: ExportFormat
   readonly slides: SlideChoice
   readonly from: string
   readonly to: string
 }
 
-export function firstChoice(count: number): ExportChoice {
-  return { slides: "all", from: "1", to: String(count) }
+export function firstChoice(count: number, format: ExportFormat = "pdf"): ExportChoice {
+  return { format, slides: "all", from: "1", to: String(count) }
 }
 
 function slideAt(text: string, count: number): number | null {

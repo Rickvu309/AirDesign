@@ -24,7 +24,11 @@ export async function encodeScreenshot(
   return null
 }
 
-export async function jpegOf(image: CanvasImageSource, width: number, height: number): Promise<string | null> {
+export async function whiteCanvas(
+  image: CanvasImageSource,
+  width: number,
+  height: number,
+): Promise<OffscreenCanvas | null> {
   const canvas = new OffscreenCanvas(width, height)
   const context = canvas.getContext("2d")
   if (context === null) return null
@@ -35,5 +39,5 @@ export async function jpegOf(image: CanvasImageSource, width: number, height: nu
   await paintFrames()
   context.fillRect(0, 0, width, height)
   context.drawImage(image, 0, 0, width, height)
-  return encodeScreenshot(canvas)
+  return canvas
 }

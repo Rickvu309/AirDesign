@@ -63,7 +63,7 @@ export function ExportControl({
         {...(onMakeTemplate === undefined ? {} : { onMakeTemplate })}
         onClose={flow.control.close}
       />
-      {printing === null ? null : (
+      {printing === null || printing.format !== "pdf" ? null : (
         <PrintSheet
           key={printing.run}
           view={printing.view}

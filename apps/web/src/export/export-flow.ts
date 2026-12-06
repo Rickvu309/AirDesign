@@ -1,8 +1,9 @@
 import type * as doom from "@airdesign/doom"
 import { gestureFor } from "@/lib/gestures"
 import { useEffect, useRef, useState } from "react"
-import { chosenSlides, firstChoice, type ExportChoice } from "@/export/export-choice"
+import { chosenSlides, firstChoice, type ExportChoice, type ExportFormat } from "@/export/export-choice"
 import { pagesToPrint } from "@/export/printed-slides"
+import { pngDownload, pngName, saveFile, slidePngs } from "@/export/slide-pngs"
 import type { LiveView } from "@/lib/doom-slice"
 
 export type ExportTarget = {
@@ -16,7 +17,12 @@ export type ExportTarget = {
 
 export type ExportStart = "choosing" | "failed" | "share"
 
-type Printing = { readonly view: doom.Doom; readonly slides: readonly doom.NodeId[]; readonly run: number }
+type Printing = {
+  readonly view: doom.Doom
+  readonly slides: readonly doom.NodeId[]
+  readonly run: number
+  readonly format: ExportFormat
+}
 
 export type ExportFlow = {
   readonly failed: false | "paint" | "fonts" | "capacity"
@@ -34,6 +40,8 @@ function useFlowState(target: ExportTarget, start: ExportStart | undefined) {
   const [failed, setFailed] = useState<ExportFlow["failed"]>(start === "failed" ? "paint" : false)
   const [exported, setExported] = useState(false)
   const runs = useRef(0)
+  const saving = useRef<AbortController | null>(null)
+  useEffect(() => () => saving.current?.abort(), [])
 
   function print(next: ExportChoice) {
     const chosen = chosenSlides(next, target.slides.length, target.current)
@@ -42,11 +50,49 @@ function useFlowState(target: ExportTarget, start: ExportStart | undefined) {
     if (pages === null) return
     runs.current += 1
     setFailed(false)
-    setPrinting({
-      view: target.live.view(),
-      slides: pages,
-      run: runs.current,
-    })
+    const started = { view: target.live.view(), slides: pages, run: runs.current, format: next.format }
+    setPrinting(started)
+    if (next.format === "png") void savePng(started)
+  }
+
+  async function savePng({ view, slides, run }: Printing) {
+    const stop = new AbortController()
+    saving.current = stop
+    const count = target.slides.length
+    const named = slides.map((id) => ({ id, name: pngName(target.name, target.slides.indexOf(id) + 1, count) }))
+    try {
+      const made = await slidePngs(view, named, target.assetUrl, stop.signal)
+      if (stop.signal.aborted) return
+      if (typeof made === "string") {
+        fail(run, made)
+        return
+      }
+      const saved = await pngDownload(target.name, made)
+      if (stop.signal.aborted || !ready(run)) return
+      saveFile(saved)
+      printed(run)
+    } catch {
+      if (!stop.signal.aborted) fail(run, "paint")
+    }
+  }
+
+  function ready(run: number) {
+    if (runs.current !== run) return false
+    setOpen(false)
+    return true
+  }
+
+  function printed(run: number) {
+    if (runs.current !== run) return
+    setPrinting(null)
+    setExported(true)
+  }
+
+  function fail(run: number, reason: "paint" | "fonts" | "capacity") {
+    if (runs.current !== run) return
+    setPrinting(null)
+    setOpen(false)
+    setFailed(reason)
   }
 
   return {
@@ -65,29 +111,17 @@ function useFlowState(target: ExportTarget, start: ExportStart | undefined) {
       setTab(nextTab)
       if (open) return
       setFailed(false)
-      setChoice(firstChoice(target.slides.length))
+      setChoice(firstChoice(target.slides.length, choice.format))
       setOpen(true)
     },
     close: () => {
+      saving.current?.abort()
       setPrinting(null)
       setOpen(false)
     },
-    ready: (run: number) => {
-      if (runs.current !== run) return false
-      setOpen(false)
-      return true
-    },
-    printed: (run: number) => {
-      if (runs.current !== run) return
-      setPrinting(null)
-      setExported(true)
-    },
-    fail: (run: number, reason: "paint" | "fonts" | "capacity") => {
-      if (runs.current !== run) return
-      setPrinting(null)
-      setOpen(false)
-      setFailed(reason)
-    },
+    ready,
+    printed,
+    fail,
   }
 }
 
