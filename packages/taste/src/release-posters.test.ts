@@ -12,6 +12,8 @@ const size = formats[0]!.size
 
 type Placed = {
   readonly name: string
+  readonly fills?: unknown | undefined
+  readonly text?: string | undefined
   readonly box: { readonly x: number; readonly y: number; readonly w: number; readonly h: number }
   readonly points: readonly { readonly x: number; readonly y: number }[]
 }
@@ -26,7 +28,13 @@ function placed(name: string, props: object, look = theme): readonly Placed[] {
     const points =
       layer.geometry?.kind === "line" ? layer.geometry.points.map((at) => ({ x: box.x + at.x, y: box.y + at.y })) : []
     return [
-      { name: doom.propOf(node, "name") ?? "", box, points },
+      {
+        name: doom.propOf(node, "name") ?? "",
+        fills: doom.propOf(node, "fills"),
+        text: doom.propOf(node, "text")?.chars,
+        box,
+        points,
+      },
       ...layer.children.flatMap((child) => walk(child, box.x, box.y)),
     ]
   }
@@ -127,5 +135,70 @@ describe("ci-cd-pipeline slide", () => {
     const [build] = drawn.filter(({ name }) => name === "Build")
     expect(staging!.x + staging!.w).toBeLessThanOrEqual(build!.box.x)
     expect(production!.y).toBeGreaterThan(staging!.y)
+  })
+})
+
+describe("ci-cd-pipeline poster with a registry", () => {
+  const parts = ciCdPoster.elements as readonly { readonly name: string; readonly layer: string }[]
+  const registry = {
+    ...ciCdPoster,
+    elements: [
+      ...parts.filter(({ layer }) => layer !== "Test gates" && layer !== "Deploy"),
+      parts.find(({ name }) => name === "Unit tests")!,
+      {
+        name: "Harbor",
+        layer: "Registry",
+        lane: "Staging",
+        type: "Registry",
+        technology: "Harbor registry",
+        does: "Stores cart:2.4",
+        icon: "tech/docker",
+      },
+      ...parts.filter(({ layer }) => layer === "Deploy"),
+    ],
+    links: [
+      { from: "cart", to: "Image build", says: "Starts on push", over: "webhook" },
+      { from: "Image build", to: "Unit tests", says: "Tests cart:2.4", over: "Jenkins" },
+      { from: "Unit tests", to: "Harbor", says: "Pushes cart:2.4", over: "docker push" },
+      { from: "Harbor", to: "Staging", says: "Pulls cart:2.4", over: "Argo CD" },
+      { from: "Staging", to: "Argo canary", says: "Sends 5% to cart:2.4", over: "Argo Rollouts" },
+      { from: "Argo canary", to: "Production", says: "Promotes cart:2.4", over: "Argo CD" },
+    ],
+  }
+  const drawn = placed("ci-cd-pipeline", registry)
+
+  it("draws the registry in its own stage between the gates and the deploy", () => {
+    const stages = ["Source", "Build", "Test gates", "Registry", "Deploy"].map(
+      (stage) => drawn.find(({ name, box }) => name === stage && box.h > 100)!.box,
+    )
+    for (const [left, right] of stages.slice(1).map((stage, index) => [stages[index]!, stage] as const))
+      expect(left.x + left.w).toBeLessThan(right.x)
+  })
+
+  it("fills a test gate card like every other card", () => {
+    const fills = ["Unit tests", "Argo canary", "Image build", "Harbor", "Production"].map((card) =>
+      JSON.stringify(drawn.find(({ name, box }) => name === card && box.h < 400)!.fills),
+    )
+    expect(new Set(fills).size).toBe(1)
+  })
+})
+
+describe("ci-cd-pipeline cards", () => {
+  const parts = ciCdPoster.elements as readonly { readonly name: string; readonly layer: string }[]
+  const kinds = (props: object) => {
+    const drawn = placed("ci-cd-pipeline", props)
+    return parts.flatMap(({ name, layer }) => {
+      const label = drawn.find((each) => each.name === `${name} label` || each.name === `${name} words`)
+      return label === undefined ? [] : [{ layer, kind: label.text!.split("\n")[0]!.toLowerCase() }]
+    })
+  }
+
+  it.each([
+    ["poster", ciCdPoster],
+    ["slide", {}],
+  ] as const)("keeps a kind word its stage already names off the %s cards", (_, props) => {
+    const shown = kinds(props)
+    expect(shown.length).toBeGreaterThan(0)
+    for (const { layer, kind } of shown) expect(layer.toLowerCase().startsWith(kind.split(" · ")[0]!)).toBe(false)
   })
 })

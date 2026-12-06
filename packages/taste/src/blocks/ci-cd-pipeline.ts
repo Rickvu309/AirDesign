@@ -50,6 +50,8 @@ const least = counts({ lanes: 2 })
 const versioned = /[a-z][\w.-]*:v?\d+(?:\.\d+)+\b/gi
 const gate = (part: ZonePart) => /\btest gate\b/i.test(part.type)
 const build = (part: ZonePart) => /^build$/i.test(part.type.trim())
+const headed = ({ type, layer }: ZonePart) =>
+  type.trim() !== "" && layer.trim().toLowerCase().startsWith(type.trim().toLowerCase())
 
 function release(elements: readonly ZonePart[], flows: readonly ZoneLink[]) {
   if (elements.some(({ name, type }) => /\bmodel\b/i.test(`${name} ${type}`)))
@@ -126,11 +128,10 @@ function folding(
   }
 }
 
-const highlighted = { tone: "light", emphasis: "emphasised" } as const
 const quiet = { tone: "quiet" } as const
 
 const slide = counts({ stages: 4, across: 2, elements: 10, links: 12 })
-const poster = counts({ stages: 4, across: 4, elements: 16, links: 20, zones: 7 })
+const poster = counts({ stages: 5, across: 4, elements: 16, links: 20, zones: 8 })
 
 const spec: StageBlock = {
   frame: "Release pipeline",
@@ -139,7 +140,7 @@ const spec: StageBlock = {
   poster,
   splitBy: () =>
     "To fit it, split it into two views at an environment, repeating the artifact and its version at the handoff",
-  cardStyle: (part) => (gate(part) ? highlighted : quiet),
+  cardStyle: () => quiet,
   key: [
     { part: "swatch", props: { mark: "group" }, words: "Stage" },
     { part: "arrow", props: { heads: "none" }, words: "Lane boundary" },
@@ -177,7 +178,7 @@ export const ciCdPipeline = defineBlock({
   checkLines: true,
   purpose: "Follow one versioned artifact through test gates and promotion across environment lanes.",
   guidance:
-    "Use to show how a commit becomes a running release. Put stages in order through elements.layer: Source, Build, Test gates and Deploy, and name the tool on each part in technology. Put each part in a lane, one per deployment environment, such as Staging and Production; the source, build and gates sit in the first lane. Set type to Build on the part that produces the artifact and Test gate on each check, and say what each gate checks in its does. Name one versioned artifact, such as cart:2.4, in the says of the build output and of every link that crosses into another lane. A link may drop straight down to the next card in its own stage to promote the release into the lane below. Use two words or more in says, and use over for the tool that moves it. On a slide the source folds into the build card; the poster keeps it. Size auto turns more than ten parts into a poster on a wide slide, up to three lanes and 16 parts. For generic stages use pipeline; for go/no-go criteria alone use stage-gate; for a model release use mlops-lifecycle. Write the finding the release shows in title.",
+    "Use to show how a commit becomes a running release. Put stages in order through elements.layer: Source, Build, Test gates and Deploy, with an image registry in its own stage, such as Publish, before Deploy, and name the tool on each part in technology. Put each part in a lane, one per deployment environment, such as Staging and Production; the source, build and gates sit in the first lane. Set type to Build on the part that produces the artifact and Test gate on each check, and say what each gate checks in its does. Name one versioned artifact, such as cart:2.4, in the says of the build output and of every link that crosses into another lane. A link may drop straight down to the next card in its own stage to promote the release into the lane below. Use two words or more in says, and use over for the tool that moves it. On a slide the source folds into the build card; the poster keeps it. Size auto turns more than ten parts into a poster on a wide slide, up to three lanes and 16 parts. For generic stages use pipeline; for go/no-go criteria alone use stage-gate; for a model release use mlops-lifecycle. Write the finding the release shows in title.",
   layout: "graph",
   fitWidth: true,
   formOf,
@@ -199,18 +200,12 @@ export const ciCdPipeline = defineBlock({
   build: (input, kit, _form, width) => {
     release(input.elements, input.links)
     const details = kit.number("{sizing.ciCdPipeline.details}") > 0
-    const gates = new Set(input.elements.filter(gate).map(({ name }) => name.trim()))
     const folded = folding(input, kit.number("{sizing.ciCdPipeline.stages}"), details)
     const elements = folded.elements.map((part) => ({
       ...part,
+      ...(headed(part) ? { type: "" } : {}),
       ...(details || folded.triggered.has(part.name.trim()) ? {} : { does: "" }),
     }))
-    const cardStyle = (part: ZonePart) => (gates.has(part.name.trim()) ? highlighted : quiet)
-    return buildStageBlock(
-      { ...spec, cardStyle },
-      { ...input, elements, links: folded.links } as StageInput,
-      kit,
-      width,
-    )
+    return buildStageBlock(spec, { ...input, elements, links: folded.links } as StageInput, kit, width)
   },
 })
