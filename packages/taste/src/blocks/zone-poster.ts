@@ -3,16 +3,13 @@ import { joinLastWords } from "../last-words.js"
 import type { Kit } from "../parts/define-part.js"
 import { place, posterCard, posterIcon, posterSizes, posterText, stepsPanel, type PosterSizes } from "./poster-marks.js"
 import { routeLinks, type Boxed, type Rect } from "./poster-routes.js"
+import type { Band } from "./zone-bands.js"
 import type { Channel, ZoneLink } from "./zone-links.js"
 import type { Member } from "./zone-column-room.js"
 import type { Refuse, ZonePart } from "./zone-layout.js"
+import { bandedLayout, bandMarks, type Layout, type PosterNode, type Tile } from "./zone-poster-bands.js"
 
 type KeyFor = (name: string) => string
-type Layout = { readonly w: number; readonly h: number; readonly nodes: readonly Tile[] }
-type Tile = { readonly at: Rect; readonly node: PosterNode }
-type PosterNode =
-  | { readonly kind: "card"; readonly part: ZonePart; readonly words: string }
-  | { readonly kind: "zone"; readonly name: string; readonly icon: string; readonly inner: Layout }
 
 const fixed = { w: "fixed", h: "fixed" } as const
 const none = { mode: "none" } as const
@@ -163,12 +160,16 @@ export function posterLayout(
   {
     members,
     parts,
+    bands = [],
+    within = new Map(),
     links,
     path,
     keyFor,
     refuse,
   }: {
     readonly members: readonly Member[]
+    readonly bands?: readonly Band[]
+    readonly within?: ReadonlyMap<string, string>
     readonly parts: readonly ZonePart[]
     readonly links: readonly ZoneLink[]
     readonly path: readonly string[]
@@ -182,10 +183,28 @@ export function posterLayout(
   const steps = pathSteps(path, links, refuse)
   const width = steps.length === 0 ? page.w : page.w - stepsWidth - gap
   const room = { x: 0, y: 0, w: width, h: page.h }
-  const layout = layOut(members, parts, width, kit, sizes)
+  const banded =
+    bands.length === 0
+      ? undefined
+      : bandedLayout(
+          { members, parts, bands, within, room, shaped: (part) => cardWords(part, kit, sizes), refuse },
+          kit,
+          sizes,
+        )
+  const layout = banded?.layout ?? layOut(members, parts, width, kit, sizes)
   if (layout.h > page.h)
     refuse("elements", `these zones need ${String(layout.h)} px of height and the poster has ${String(page.h)}`)
-  const { drawing, cards, boundaries, headings } = compose(layout, kit, keyFor, sizes)
+  const composed = compose(layout, kit, keyFor, sizes)
+  const marked = banded && bandMarks(banded.placed, banded.sides, keyFor, kit, sizes, refuse)
+  const cards = new Map(
+    [...composed.cards].map(([name, { at, inside }]) => {
+      const band = parts.find((part) => part.name === name)?.zone?.trim() ?? ""
+      return [name, { at, inside: band === "" || marked === undefined ? inside : [...inside, keyFor(band)] }]
+    }),
+  )
+  const drawing = [...composed.drawing, ...(marked?.marks ?? [])]
+  const boundaries = [...composed.boundaries, ...(marked?.boundaries ?? [])]
+  const headings = [...composed.headings, ...(marked?.headings ?? [])]
   const { arrows, lanes } = routeLinks(
     { links, cards, boundaries, headings, room, numberOf: (link) => steps.indexOf(link) + 1, keyFor, refuse },
     kit,

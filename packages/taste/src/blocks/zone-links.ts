@@ -208,19 +208,30 @@ export function zoneArrows(
         const rise = Math.abs(departing - arriving)
         const outside = (lane: number) =>
           Math.max(0, gutter.left - (lane - plate.w / 2), lane + plate.w / 2 - gutter.right)
+        const across = bands.filter(({ x, w }) => x <= gutter.left && x + w >= gutter.right)
+        const beside = bands.filter((band) => !across.includes(band))
         const placeAt = (lane: number) => {
           const first = Math.abs(lane - fromX)
           const last = Math.abs(toX - lane)
           const length = first + rise + last
           const along = clearOfBands({ lane, from: departing, to: arriving, plate, bands, inset, step })
           if (along !== undefined) return { labelAt: (first + along) / length, missing: outside(lane) }
+          const middle = (departing + arriving) * fixedFacts.half
+          if (bandShortfall({ lane, at: middle, plate, bands: across, inset }) > 0) {
+            const early = plate.w + clear - first
+            const late = plate.w + clear + head - last
+            return early <= late
+              ? { labelAt: (first * fixedFacts.half) / length, missing: Math.max(0, Math.ceil(early)), side: step }
+              : {
+                  labelAt: (length - (last + head) * fixedFacts.half) / length,
+                  missing: Math.max(0, Math.ceil(late)),
+                  side: step,
+                }
+          }
           if (rise >= words.h + clear)
             return {
               labelAt: (first + rise * fixedFacts.half) / length,
-              missing: Math.max(
-                outside(lane),
-                bandShortfall({ lane, at: (departing + arriving) * fixedFacts.half, plate, bands, inset }),
-              ),
+              missing: Math.max(outside(lane), bandShortfall({ lane, at: middle, plate, bands: beside, inset })),
             }
           if (first >= words.w + clear) return { labelAt: (first * fixedFacts.half) / length, missing: 0 }
           return { labelAt: (length - (last + head) * fixedFacts.half) / length, missing: 0 }
@@ -233,9 +244,10 @@ export function zoneArrows(
               ? []
               : each.flatMap(({ axis, at }) => (axis === "x" && at > gutter.left && at < gutter.right ? [at] : [])),
           )
+          const side = "side" in placed ? placed.side : plate.w / 2
           const fits = (at: number) =>
-            at - plate.w / 2 >= gutter.left &&
-            at + plate.w / 2 <= gutter.right &&
+            at - side >= gutter.left &&
+            at + side <= gutter.right &&
             others.every((other) => Math.abs(other - at) >= step && (other - lane) * (other - at) > 0) &&
             placeAt(at).missing === 0
           const moved = [lane - placed.missing, lane + placed.missing].find(fits)

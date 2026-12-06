@@ -177,3 +177,31 @@ it.each(looks)("keeps each fan-out label inside its gutter, clear of the source 
     expect(line.box.x + line.geometry.label.x, `${to} label`).toBeGreaterThanOrEqual(source)
   }
 })
+
+const backLink = {
+  parts: [
+    service("checkout", "Services", "shop"),
+    service("payments", "Services", "pay"),
+    service("checkout Pods", "General nodes", "shop"),
+    service("payments Pods", "General nodes", "pay"),
+  ],
+  zones: [
+    { name: "shop", icon: "" },
+    { name: "pay", icon: "" },
+  ],
+  links: [
+    { from: "checkout", to: "checkout Pods", over: "selects" },
+    { from: "payments", to: "payments Pods", over: "selects" },
+    { from: "checkout Pods", to: "payments", says: "Charges cards", over: "gRPC" },
+  ],
+}
+
+it.each(looks)("widens a gutter a back link crosses between bands only by its label in %s", (_, theme, size) => {
+  const { layers, box, problems } = drawing(theme, size, backLink)
+  expect(problems).toEqual([])
+
+  const line = layers.find((each) => each.name === "checkout Pods to payments")!
+  if (line.geometry?.kind !== "line" || line.geometry.label === undefined) throw new Error("the back link has no label")
+  const gutter = box("checkout Pods").x - right(box("checkout"))
+  expect(gutter).toBeLessThanOrEqual(1.6 * line.geometry.label.w)
+})
