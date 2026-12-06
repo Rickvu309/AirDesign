@@ -1,56 +1,103 @@
 {
   "block": "journey-map",
-  "definition": "sha256:6fc94d90902df5a1ad692dc5a70c4296e9594364b9f29e2ca97230b35ffcb5da",
+  "definition": "sha256:209b0ecb1e809eb3ee41e4dfeff9b74f4faaafb1268e992eff464379456ec072",
   "checklist": "sha256:ee8f451712c361c4578f8e0490b7ace307644a09fbe7f52a384b19f017d790be",
   "judge": {
     "vendor": "google",
     "model": "gemini-4-hydrogen-high"
   },
-  "date": "2026-12-03",
-  "images": {
-    "clinical": "sha256:74a825399f1e95f4ba5fb7f7860de5bbc336830bc1dc4c2ddd30dbfa7253d8b3",
-    "consulting": "sha256:369de6d6e6db95f3bd033101a744e9a8a99a51ddfb0c16a00bd5060708126a9a",
-    "editorial": "sha256:c200bafb4615eb4c5b123b502d37e32a3739dda3109da89daa852c7227d42c73",
-    "midnight": "sha256:d52426c7bcbf7c9bce11ada7901405603711da94d99b50d9957426807446c693",
-    "neutral": "sha256:643ecd3be80e364f410d317178dde5e445993e8b1e07abd2c506b7194544844a",
-    "technical": "sha256:3f17068d6392d7e16a13a40b2eb7d2bc9339a6503c56481d7700957e3e265aff"
-  },
-  "answers": {
-    "clinical": {
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars with category labels appear; the white slide renders a five-column table (`Find grants` to `See award`) with `Actions`, `Thoughts`, a clinical-blue `Feeling` line plot, `Why`, and `Improve` rows."
-      }
-    },
-    "consulting": {
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars or beside-bar category labels are present; the white consulting slide plots a bright-blue `Feeling` trajectory across the five grant-application columns."
-      }
-    },
-    "editorial": {
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars with category labels exist; the warm-cream slide displays a five-stage journey grid with a terracotta `Feeling` line (`Better` to `Worse`) and `Low point` annotation."
-      }
-    },
-    "midnight": {
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars with category labels appear; the deep-navy slide draws a periwinkle-blue `Feeling` line across five grant stages with white table text."
-      }
-    },
-    "neutral": {
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars with category labels are shown; the white slide renders a five-column journey matrix with a royal-blue `Feeling` curve and `Improve` row."
-      }
-    },
-    "technical": {
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars with category labels exist; the pale cool-gray slide plots a deep-navy `Feeling` line across `Find grants` through `See award`."
-      }
+  "date": "2026-12-06",
+  "images": {},
+  "answers": {},
+  "history": [
+    {
+      "definition": "sha256:6fc94d90902df5a1ad692dc5a70c4296e9594364b9f29e2ca97230b35ffcb5da",
+      "checklist": "sha256:ee8f451712c361c4578f8e0490b7ace307644a09fbe7f52a384b19f017d790be",
+      "images": {
+        "clinical": "sha256:74a825399f1e95f4ba5fb7f7860de5bbc336830bc1dc4c2ddd30dbfa7253d8b3",
+        "consulting": "sha256:369de6d6e6db95f3bd033101a744e9a8a99a51ddfb0c16a00bd5060708126a9a",
+        "editorial": "sha256:c200bafb4615eb4c5b123b502d37e32a3739dda3109da89daa852c7227d42c73",
+        "midnight": "sha256:d52426c7bcbf7c9bce11ada7901405603711da94d99b50d9957426807446c693",
+        "neutral": "sha256:643ecd3be80e364f410d317178dde5e445993e8b1e07abd2c506b7194544844a",
+        "technical": "sha256:3f17068d6392d7e16a13a40b2eb7d2bc9339a6503c56481d7700957e3e265aff"
+      },
+      "date": "2026-12-06",
+      "answers": {
+        "clinical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars with category labels appear; the white slide renders a five-column table (`Find grants` to `See award`) with `Actions`, `Thoughts`, a clinical-blue `Feeling` line plot, `Why`, and `Improve` rows."
+          }
+        },
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars or beside-bar category labels are present; the white consulting slide plots a bright-blue `Feeling` trajectory across the five grant-application columns."
+          }
+        },
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars with category labels exist; the warm-cream slide displays a five-stage journey grid with a terracotta `Feeling` line (`Better` to `Worse`) and `Low point` annotation."
+          }
+        },
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars with category labels appear; the deep-navy slide draws a periwinkle-blue `Feeling` line across five grant stages with white table text."
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars with category labels are shown; the white slide renders a five-column journey matrix with a royal-blue `Feeling` curve and `Improve` row."
+          }
+        },
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars with category labels exist; the pale cool-gray slide plots a deep-navy `Feeling` line across `Find grants` through `See award`."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        }
+      ]
     }
-  }
+  ]
 }

@@ -1,322 +1,14 @@
 {
   "block": "journey-map",
-  "definition": "sha256:6fc94d90902df5a1ad692dc5a70c4296e9594364b9f29e2ca97230b35ffcb5da",
+  "definition": "sha256:209b0ecb1e809eb3ee41e4dfeff9b74f4faaafb1268e992eff464379456ec072",
   "checklist": "sha256:ee8f451712c361c4578f8e0490b7ace307644a09fbe7f52a384b19f017d790be",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-03",
-  "images": {
-    "clinical": "sha256:74a825399f1e95f4ba5fb7f7860de5bbc336830bc1dc4c2ddd30dbfa7253d8b3",
-    "consulting": "sha256:369de6d6e6db95f3bd033101a744e9a8a99a51ddfb0c16a00bd5060708126a9a",
-    "editorial": "sha256:c200bafb4615eb4c5b123b502d37e32a3739dda3109da89daa852c7227d42c73",
-    "midnight": "sha256:d52426c7bcbf7c9bce11ada7901405603711da94d99b50d9957426807446c693",
-    "neutral": "sha256:643ecd3be80e364f410d317178dde5e445993e8b1e07abd2c506b7194544844a",
-    "technical": "sha256:3f17068d6392d7e16a13a40b2eb7d2bc9339a6503c56481d7700957e3e265aff"
-  },
-  "answers": {
-    "clinical": {
-      "journey-map-lens": {
-        "answer": "yes",
-        "evidence": "Subtitle names the small-business owner applying for a grant, above the stages."
-      },
-      "journey-map-phases": {
-        "answer": "yes",
-        "evidence": "Find grants, Qualify, Get files, Apply online, See award in chronological order."
-      },
-      "journey-map-aligned-lanes": {
-        "answer": "yes",
-        "evidence": "Actions, thoughts, feeling and why sit under each phase from the owner's view."
-      },
-      "journey-map-feeling": {
-        "answer": "yes",
-        "evidence": "Line falls to its lowest point at Get files, labelled Low point File list is unclear."
-      },
-      "journey-map-opportunity": {
-        "answer": "yes",
-        "evidence": "Improve items Add a sales example and Name the files sit under Threshold is unclear and the low point."
-      },
-      "journey-map-known-gap": {
-        "answer": "yes",
-        "evidence": "Apply online has no dot, line breaks and why says Not yet researched."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Lane labels at left clearly name each row."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Lane names Better and Worse and Low point are plain and consistent."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark text on white; grey Not yet researched still readable."
-      },
-      "cell-spacers": {
-        "answer": "yes",
-        "evidence": "Rules between lanes, no spacer rows."
-      },
-      "cell-contrast": {
-        "answer": "yes",
-        "evidence": "Dark text on white."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Journey grid with row labels (Actions, Thoughts, Feeling, Why, Improve) and a dotted feeling line; there are no horizontal bars."
-      }
-    },
-    "consulting": {
-      "journey-map-lens": {
-        "answer": "yes",
-        "evidence": "Subtitle states small-business owner applying for a grant."
-      },
-      "journey-map-phases": {
-        "answer": "yes",
-        "evidence": "Five phases in chronological order."
-      },
-      "journey-map-aligned-lanes": {
-        "answer": "yes",
-        "evidence": "Lane content under each phase column."
-      },
-      "journey-map-feeling": {
-        "answer": "yes",
-        "evidence": "Dip to Get files matched with Low point label."
-      },
-      "journey-map-opportunity": {
-        "answer": "yes",
-        "evidence": "Improve text sits under Qualify and Get files pain points."
-      },
-      "journey-map-known-gap": {
-        "answer": "yes",
-        "evidence": "No dot at Apply online and Not yet researched shown."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Lane names clear."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Plain consistent terms."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark navy on white; grey lane labels adequate."
-      },
-      "cell-spacers": {
-        "answer": "yes",
-        "evidence": "No spacer rows."
-      },
-      "cell-contrast": {
-        "answer": "yes",
-        "evidence": "Dark on white."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Five-stage journey table with a blue feeling line chart between Better and Worse; the line is not a bar and no bars exist."
-      }
-    },
-    "editorial": {
-      "journey-map-lens": {
-        "answer": "yes",
-        "evidence": "Actor and scenario given in the subtitle."
-      },
-      "journey-map-phases": {
-        "answer": "yes",
-        "evidence": "Phases run Find grants to See award."
-      },
-      "journey-map-aligned-lanes": {
-        "answer": "yes",
-        "evidence": "Each lane's content sits under its phase."
-      },
-      "journey-map-feeling": {
-        "answer": "yes",
-        "evidence": "Low point at Get files with reason given in Why lane."
-      },
-      "journey-map-opportunity": {
-        "answer": "yes",
-        "evidence": "Improvements beneath Qualify and Get files tie to stated pain."
-      },
-      "journey-map-known-gap": {
-        "answer": "yes",
-        "evidence": "Apply online has no dot or line, Not yet researched."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Lane labels clear."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Plain terms."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark text on cream; brownish grey lane labels adequate."
-      },
-      "cell-spacers": {
-        "answer": "yes",
-        "evidence": "No spacer rows."
-      },
-      "cell-contrast": {
-        "answer": "yes",
-        "evidence": "Dark on cream."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Cream journey map with rust line and dots for feeling; row labels sit beside text cells, not bars."
-      }
-    },
-    "midnight": {
-      "journey-map-lens": {
-        "answer": "yes",
-        "evidence": "Subtitle names the applicant and scenario."
-      },
-      "journey-map-phases": {
-        "answer": "yes",
-        "evidence": "Five phases in time order."
-      },
-      "journey-map-aligned-lanes": {
-        "answer": "yes",
-        "evidence": "Lane content aligned under phases."
-      },
-      "journey-map-feeling": {
-        "answer": "yes",
-        "evidence": "Low point at Get files with reason."
-      },
-      "journey-map-opportunity": {
-        "answer": "yes",
-        "evidence": "Improve items under matching pain points."
-      },
-      "journey-map-known-gap": {
-        "answer": "yes",
-        "evidence": "No dot at Apply online, Not yet researched."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Lane labels clear."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Plain terms."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Light text on navy; muted grey lane labels still legible."
-      },
-      "cell-spacers": {
-        "answer": "yes",
-        "evidence": "No spacer rows."
-      },
-      "cell-contrast": {
-        "answer": "yes",
-        "evidence": "Light on dark navy."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Dark journey map; the Feeling row is a polyline with dots, no horizontal bars."
-      }
-    },
-    "neutral": {
-      "journey-map-lens": {
-        "answer": "yes",
-        "evidence": "Subtitle gives actor and scenario."
-      },
-      "journey-map-phases": {
-        "answer": "yes",
-        "evidence": "Chronological phases."
-      },
-      "journey-map-aligned-lanes": {
-        "answer": "yes",
-        "evidence": "Lane content under the right phase."
-      },
-      "journey-map-feeling": {
-        "answer": "yes",
-        "evidence": "Low point at Get files with reason."
-      },
-      "journey-map-opportunity": {
-        "answer": "yes",
-        "evidence": "Improvements sit under related pain points."
-      },
-      "journey-map-known-gap": {
-        "answer": "yes",
-        "evidence": "No dot at Apply online, labelled Not yet researched."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Clear lane labels."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Plain terms."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark on white; grey lane labels adequate."
-      },
-      "cell-spacers": {
-        "answer": "yes",
-        "evidence": "No spacer rows."
-      },
-      "cell-contrast": {
-        "answer": "yes",
-        "evidence": "Dark on white."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Grey journey table with a blue feeling curve; labelled rows contain text, not bars."
-      }
-    },
-    "technical": {
-      "journey-map-lens": {
-        "answer": "yes",
-        "evidence": "Subtitle names applicant and scenario; title is slightly small but visible."
-      },
-      "journey-map-phases": {
-        "answer": "yes",
-        "evidence": "Five phases in time order."
-      },
-      "journey-map-aligned-lanes": {
-        "answer": "yes",
-        "evidence": "Lane content aligned under phases."
-      },
-      "journey-map-feeling": {
-        "answer": "yes",
-        "evidence": "Low point at Get files with reason."
-      },
-      "journey-map-opportunity": {
-        "answer": "yes",
-        "evidence": "Improve items tie to Threshold and File list pain."
-      },
-      "journey-map-known-gap": {
-        "answer": "yes",
-        "evidence": "No dot at Apply online, Not yet researched."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Lane labels clear."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Plain terms."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark navy on near-white; lane labels slate blue legible."
-      },
-      "cell-spacers": {
-        "answer": "yes",
-        "evidence": "No spacer rows."
-      },
-      "cell-contrast": {
-        "answer": "yes",
-        "evidence": "Dark on near-white."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Journey grid with navy feeling line and dots; no label-and-bar rows."
-      }
-    }
-  },
+  "date": "2026-12-06",
+  "images": {},
+  "answers": {},
   "history": [
     {
       "definition": "sha256:6fc94d90902df5a1ad692dc5a70c4296e9594364b9f29e2ca97230b35ffcb5da",
@@ -603,50 +295,799 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:6fc94d90902df5a1ad692dc5a70c4296e9594364b9f29e2ca97230b35ffcb5da",
+      "checklist": "sha256:ee8f451712c361c4578f8e0490b7ace307644a09fbe7f52a384b19f017d790be",
+      "images": {
+        "clinical": "sha256:74a825399f1e95f4ba5fb7f7860de5bbc336830bc1dc4c2ddd30dbfa7253d8b3",
+        "consulting": "sha256:369de6d6e6db95f3bd033101a744e9a8a99a51ddfb0c16a00bd5060708126a9a",
+        "editorial": "sha256:c200bafb4615eb4c5b123b502d37e32a3739dda3109da89daa852c7227d42c73",
+        "midnight": "sha256:d52426c7bcbf7c9bce11ada7901405603711da94d99b50d9957426807446c693",
+        "neutral": "sha256:643ecd3be80e364f410d317178dde5e445993e8b1e07abd2c506b7194544844a",
+        "technical": "sha256:3f17068d6392d7e16a13a40b2eb7d2bc9339a6503c56481d7700957e3e265aff"
+      },
+      "imageDiffs": {
+        "clinical": {
+          "judgedHash": "sha256:74a825399f1e95f4ba5fb7f7860de5bbc336830bc1dc4c2ddd30dbfa7253d8b3",
+          "freshHash": "sha256:74a825399f1e95f4ba5fb7f7860de5bbc336830bc1dc4c2ddd30dbfa7253d8b3",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "consulting": {
+          "judgedHash": "sha256:369de6d6e6db95f3bd033101a744e9a8a99a51ddfb0c16a00bd5060708126a9a",
+          "freshHash": "sha256:369de6d6e6db95f3bd033101a744e9a8a99a51ddfb0c16a00bd5060708126a9a",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "editorial": {
+          "judgedHash": "sha256:c200bafb4615eb4c5b123b502d37e32a3739dda3109da89daa852c7227d42c73",
+          "freshHash": "sha256:c200bafb4615eb4c5b123b502d37e32a3739dda3109da89daa852c7227d42c73",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "midnight": {
+          "judgedHash": "sha256:d52426c7bcbf7c9bce11ada7901405603711da94d99b50d9957426807446c693",
+          "freshHash": "sha256:d52426c7bcbf7c9bce11ada7901405603711da94d99b50d9957426807446c693",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "neutral": {
+          "judgedHash": "sha256:643ecd3be80e364f410d317178dde5e445993e8b1e07abd2c506b7194544844a",
+          "freshHash": "sha256:643ecd3be80e364f410d317178dde5e445993e8b1e07abd2c506b7194544844a",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "technical": {
+          "judgedHash": "sha256:3f17068d6392d7e16a13a40b2eb7d2bc9339a6503c56481d7700957e3e265aff",
+          "freshHash": "sha256:3f17068d6392d7e16a13a40b2eb7d2bc9339a6503c56481d7700957e3e265aff",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        }
+      },
+      "date": "2026-12-06",
+      "answers": {
+        "clinical": {
+          "journey-map-lens": {
+            "answer": "yes",
+            "evidence": "Subtitle names the small-business owner applying for a grant, above the stages."
+          },
+          "journey-map-phases": {
+            "answer": "yes",
+            "evidence": "Find grants, Qualify, Get files, Apply online, See award in chronological order."
+          },
+          "journey-map-aligned-lanes": {
+            "answer": "yes",
+            "evidence": "Actions, thoughts, feeling and why sit under each phase from the owner's view."
+          },
+          "journey-map-feeling": {
+            "answer": "yes",
+            "evidence": "Line falls to its lowest point at Get files, labelled Low point File list is unclear."
+          },
+          "journey-map-opportunity": {
+            "answer": "yes",
+            "evidence": "Improve items Add a sales example and Name the files sit under Threshold is unclear and the low point."
+          },
+          "journey-map-known-gap": {
+            "answer": "yes",
+            "evidence": "Apply online has no dot, line breaks and why says Not yet researched."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Lane labels at left clearly name each row."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Lane names Better and Worse and Low point are plain and consistent."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text on white; grey Not yet researched still readable."
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "Rules between lanes, no spacer rows."
+          },
+          "cell-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text on white."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Journey grid with row labels (Actions, Thoughts, Feeling, Why, Improve) and a dotted feeling line; there are no horizontal bars."
+          }
+        },
+        "consulting": {
+          "journey-map-lens": {
+            "answer": "yes",
+            "evidence": "Subtitle states small-business owner applying for a grant."
+          },
+          "journey-map-phases": {
+            "answer": "yes",
+            "evidence": "Five phases in chronological order."
+          },
+          "journey-map-aligned-lanes": {
+            "answer": "yes",
+            "evidence": "Lane content under each phase column."
+          },
+          "journey-map-feeling": {
+            "answer": "yes",
+            "evidence": "Dip to Get files matched with Low point label."
+          },
+          "journey-map-opportunity": {
+            "answer": "yes",
+            "evidence": "Improve text sits under Qualify and Get files pain points."
+          },
+          "journey-map-known-gap": {
+            "answer": "yes",
+            "evidence": "No dot at Apply online and Not yet researched shown."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Lane names clear."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Plain consistent terms."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy on white; grey lane labels adequate."
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "No spacer rows."
+          },
+          "cell-contrast": {
+            "answer": "yes",
+            "evidence": "Dark on white."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Five-stage journey table with a blue feeling line chart between Better and Worse; the line is not a bar and no bars exist."
+          }
+        },
+        "editorial": {
+          "journey-map-lens": {
+            "answer": "yes",
+            "evidence": "Actor and scenario given in the subtitle."
+          },
+          "journey-map-phases": {
+            "answer": "yes",
+            "evidence": "Phases run Find grants to See award."
+          },
+          "journey-map-aligned-lanes": {
+            "answer": "yes",
+            "evidence": "Each lane's content sits under its phase."
+          },
+          "journey-map-feeling": {
+            "answer": "yes",
+            "evidence": "Low point at Get files with reason given in Why lane."
+          },
+          "journey-map-opportunity": {
+            "answer": "yes",
+            "evidence": "Improvements beneath Qualify and Get files tie to stated pain."
+          },
+          "journey-map-known-gap": {
+            "answer": "yes",
+            "evidence": "Apply online has no dot or line, Not yet researched."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Lane labels clear."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Plain terms."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text on cream; brownish grey lane labels adequate."
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "No spacer rows."
+          },
+          "cell-contrast": {
+            "answer": "yes",
+            "evidence": "Dark on cream."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Cream journey map with rust line and dots for feeling; row labels sit beside text cells, not bars."
+          }
+        },
+        "midnight": {
+          "journey-map-lens": {
+            "answer": "yes",
+            "evidence": "Subtitle names the applicant and scenario."
+          },
+          "journey-map-phases": {
+            "answer": "yes",
+            "evidence": "Five phases in time order."
+          },
+          "journey-map-aligned-lanes": {
+            "answer": "yes",
+            "evidence": "Lane content aligned under phases."
+          },
+          "journey-map-feeling": {
+            "answer": "yes",
+            "evidence": "Low point at Get files with reason."
+          },
+          "journey-map-opportunity": {
+            "answer": "yes",
+            "evidence": "Improve items under matching pain points."
+          },
+          "journey-map-known-gap": {
+            "answer": "yes",
+            "evidence": "No dot at Apply online, Not yet researched."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Lane labels clear."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Plain terms."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Light text on navy; muted grey lane labels still legible."
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "No spacer rows."
+          },
+          "cell-contrast": {
+            "answer": "yes",
+            "evidence": "Light on dark navy."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Dark journey map; the Feeling row is a polyline with dots, no horizontal bars."
+          }
+        },
+        "neutral": {
+          "journey-map-lens": {
+            "answer": "yes",
+            "evidence": "Subtitle gives actor and scenario."
+          },
+          "journey-map-phases": {
+            "answer": "yes",
+            "evidence": "Chronological phases."
+          },
+          "journey-map-aligned-lanes": {
+            "answer": "yes",
+            "evidence": "Lane content under the right phase."
+          },
+          "journey-map-feeling": {
+            "answer": "yes",
+            "evidence": "Low point at Get files with reason."
+          },
+          "journey-map-opportunity": {
+            "answer": "yes",
+            "evidence": "Improvements sit under related pain points."
+          },
+          "journey-map-known-gap": {
+            "answer": "yes",
+            "evidence": "No dot at Apply online, labelled Not yet researched."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Clear lane labels."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Plain terms."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark on white; grey lane labels adequate."
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "No spacer rows."
+          },
+          "cell-contrast": {
+            "answer": "yes",
+            "evidence": "Dark on white."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Grey journey table with a blue feeling curve; labelled rows contain text, not bars."
+          }
+        },
+        "technical": {
+          "journey-map-lens": {
+            "answer": "yes",
+            "evidence": "Subtitle names applicant and scenario; title is slightly small but visible."
+          },
+          "journey-map-phases": {
+            "answer": "yes",
+            "evidence": "Five phases in time order."
+          },
+          "journey-map-aligned-lanes": {
+            "answer": "yes",
+            "evidence": "Lane content aligned under phases."
+          },
+          "journey-map-feeling": {
+            "answer": "yes",
+            "evidence": "Low point at Get files with reason."
+          },
+          "journey-map-opportunity": {
+            "answer": "yes",
+            "evidence": "Improve items tie to Threshold and File list pain."
+          },
+          "journey-map-known-gap": {
+            "answer": "yes",
+            "evidence": "No dot at Apply online, Not yet researched."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Lane labels clear."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Plain terms."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy on near-white; lane labels slate blue legible."
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "No spacer rows."
+          },
+          "cell-contrast": {
+            "answer": "yes",
+            "evidence": "Dark on near-white."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Journey grid with navy feeling line and dots; no label-and-bar rows."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "journey-map-lens",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "journey-map-phases",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "journey-map-aligned-lanes",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "journey-map-feeling",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "journey-map-opportunity",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "journey-map-known-gap",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-identifies-target",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-plain-terms",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-contrast",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "cell-spacers",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "cell-contrast",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "journey-map-lens",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "journey-map-phases",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "journey-map-aligned-lanes",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "journey-map-feeling",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "journey-map-opportunity",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "journey-map-known-gap",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-identifies-target",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-plain-terms",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-contrast",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "cell-spacers",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "cell-contrast",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "journey-map-lens",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "journey-map-phases",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "journey-map-aligned-lanes",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "journey-map-feeling",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "journey-map-opportunity",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "journey-map-known-gap",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-identifies-target",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-plain-terms",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-contrast",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "cell-spacers",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "cell-contrast",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "journey-map-lens",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "journey-map-phases",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "journey-map-aligned-lanes",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "journey-map-feeling",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "journey-map-opportunity",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "journey-map-known-gap",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-identifies-target",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-plain-terms",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-contrast",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "cell-spacers",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "cell-contrast",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "journey-map-lens",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "journey-map-phases",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "journey-map-aligned-lanes",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "journey-map-feeling",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "journey-map-opportunity",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "journey-map-known-gap",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-identifies-target",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-plain-terms",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-contrast",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "cell-spacers",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "cell-contrast",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "journey-map-lens",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "journey-map-phases",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "journey-map-aligned-lanes",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "journey-map-feeling",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "journey-map-opportunity",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "journey-map-known-gap",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-identifies-target",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-plain-terms",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-contrast",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "cell-spacers",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "cell-contrast",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        }
+      ]
     }
-  ],
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:74a825399f1e95f4ba5fb7f7860de5bbc336830bc1dc4c2ddd30dbfa7253d8b3",
-      "freshHash": "sha256:74a825399f1e95f4ba5fb7f7860de5bbc336830bc1dc4c2ddd30dbfa7253d8b3",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:369de6d6e6db95f3bd033101a744e9a8a99a51ddfb0c16a00bd5060708126a9a",
-      "freshHash": "sha256:369de6d6e6db95f3bd033101a744e9a8a99a51ddfb0c16a00bd5060708126a9a",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:c200bafb4615eb4c5b123b502d37e32a3739dda3109da89daa852c7227d42c73",
-      "freshHash": "sha256:c200bafb4615eb4c5b123b502d37e32a3739dda3109da89daa852c7227d42c73",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:d52426c7bcbf7c9bce11ada7901405603711da94d99b50d9957426807446c693",
-      "freshHash": "sha256:d52426c7bcbf7c9bce11ada7901405603711da94d99b50d9957426807446c693",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "neutral": {
-      "judgedHash": "sha256:643ecd3be80e364f410d317178dde5e445993e8b1e07abd2c506b7194544844a",
-      "freshHash": "sha256:643ecd3be80e364f410d317178dde5e445993e8b1e07abd2c506b7194544844a",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:3f17068d6392d7e16a13a40b2eb7d2bc9339a6503c56481d7700957e3e265aff",
-      "freshHash": "sha256:3f17068d6392d7e16a13a40b2eb7d2bc9339a6503c56481d7700957e3e265aff",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    }
-  }
+  ]
 }

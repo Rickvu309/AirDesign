@@ -1,56 +1,103 @@
 {
   "block": "issue-tree",
-  "definition": "sha256:f5c98d327e7b03dac1fd6b8ed1ee9275779ed04b078ca90aadff3febeccf07b2",
+  "definition": "sha256:7b0e0bd59493fe64dd456ef5c72680833a6810fe8b5d13e88154523f9749c457",
   "checklist": "sha256:96c97551452011d5a6daf4994f952345eacda6148f256f555beb78a97a6b29cf",
   "judge": {
     "vendor": "google",
     "model": "gemini-4-hydrogen-high"
   },
-  "date": "2026-12-03",
-  "images": {
-    "clinical": "sha256:7da72150804fd5cc9ea8ee6edb692676a7971a9c0f4d4fc3b31a82d729b7225a",
-    "consulting": "sha256:0061223cf1d1d47b3787d3b4ab011a9e5ca99bf97f2693fa4f8104404a08e139",
-    "editorial": "sha256:aff8afd72a503c3bb7c4ac65abb6c7b94d720360ff838882c917215ba6729540",
-    "midnight": "sha256:4f58daa01c1531e8c0acfcf0af1bbc84d2da7535fd72ea053e6ba231d4a8bd59",
-    "neutral": "sha256:b5a108b4d33001d02e159d83941f68315a6cff24076b05f6c64230946e296a00",
-    "technical": "sha256:26080351cbd1d3d368a60ce0b18f3d72e5682f0866721a2d4f5a8cfc9dbac8e8"
-  },
-  "answers": {
-    "clinical": {
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars with category labels appear; the white slide draws a left-to-right issue tree from `Why did operating profit fall 12% in Q3?` (with clinical-blue borders on `Revenue fell` and `Volume fell`) to a right-hand column of `Disproven`/`Proven`/`Open` statuses."
-      }
-    },
-    "consulting": {
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars or beside-bar category labels are present; the white consulting slide traces vivid-blue-outlined `Revenue fell` and `Volume fell` branches to six leaf hypotheses and status words."
-      }
-    },
-    "editorial": {
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars with category labels exist; the warm-cream slide renders warm-tan boxes with terracotta borders on the `Revenue fell` -> `Volume fell` -> `Proven` path."
-      }
-    },
-    "midnight": {
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars with category labels appear; the deep-navy slide highlights the root and `Revenue fell` -> `Volume fell` boxes with periwinkle borders leading to `Proven`."
-      }
-    },
-    "neutral": {
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars with category labels are drawn; the crisp white slide branches from a bright-blue-bordered root box to six leaf tests with right-aligned status labels."
-      }
-    },
-    "technical": {
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars with category labels exist; the pale cool-gray slide connects deep-navy-bordered `Revenue fell` and `Volume fell` nodes to the six leaf diagnoses."
-      }
+  "date": "2026-12-06",
+  "images": {},
+  "answers": {},
+  "history": [
+    {
+      "definition": "sha256:f5c98d327e7b03dac1fd6b8ed1ee9275779ed04b078ca90aadff3febeccf07b2",
+      "checklist": "sha256:96c97551452011d5a6daf4994f952345eacda6148f256f555beb78a97a6b29cf",
+      "images": {
+        "clinical": "sha256:7da72150804fd5cc9ea8ee6edb692676a7971a9c0f4d4fc3b31a82d729b7225a",
+        "consulting": "sha256:0061223cf1d1d47b3787d3b4ab011a9e5ca99bf97f2693fa4f8104404a08e139",
+        "editorial": "sha256:aff8afd72a503c3bb7c4ac65abb6c7b94d720360ff838882c917215ba6729540",
+        "midnight": "sha256:4f58daa01c1531e8c0acfcf0af1bbc84d2da7535fd72ea053e6ba231d4a8bd59",
+        "neutral": "sha256:b5a108b4d33001d02e159d83941f68315a6cff24076b05f6c64230946e296a00",
+        "technical": "sha256:26080351cbd1d3d368a60ce0b18f3d72e5682f0866721a2d4f5a8cfc9dbac8e8"
+      },
+      "date": "2026-12-06",
+      "answers": {
+        "clinical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars with category labels appear; the white slide draws a left-to-right issue tree from `Why did operating profit fall 12% in Q3?` (with clinical-blue borders on `Revenue fell` and `Volume fell`) to a right-hand column of `Disproven`/`Proven`/`Open` statuses."
+          }
+        },
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars or beside-bar category labels are present; the white consulting slide traces vivid-blue-outlined `Revenue fell` and `Volume fell` branches to six leaf hypotheses and status words."
+          }
+        },
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars with category labels exist; the warm-cream slide renders warm-tan boxes with terracotta borders on the `Revenue fell` -> `Volume fell` -> `Proven` path."
+          }
+        },
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars with category labels appear; the deep-navy slide highlights the root and `Revenue fell` -> `Volume fell` boxes with periwinkle borders leading to `Proven`."
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars with category labels are drawn; the crisp white slide branches from a bright-blue-bordered root box to six leaf tests with right-aligned status labels."
+          }
+        },
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars with category labels exist; the pale cool-gray slide connects deep-navy-bordered `Revenue fell` and `Volume fell` nodes to the six leaf diagnoses."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        }
+      ]
     }
-  }
+  ]
 }
