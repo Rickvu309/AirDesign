@@ -1,7 +1,7 @@
 import { BlockPropertyError, choice, filled, keysOf, list, reference, text, whole, counts } from "../block-props.js"
-import { type LayoutFrame, columnFrame, gridFrame, originBox } from "../block-tree.js"
+import { columnFrame, gridFrame, originBox, plotFrame } from "../block-tree.js"
 import { defineBlock } from "./define-block.js"
-import { flat, scaleColumn, scaleTrack, trackCentre } from "./scale-track.js"
+import { flat, scaleTrack, trackCentre } from "./scale-track.js"
 
 const rules = counts({ named: 5, points: 7 })
 const advice = "Use an options table for more choices or a two-by-two for two dimensions."
@@ -36,16 +36,20 @@ export const tradeOffScale = defineBlock<typeof props>({
   }),
   props,
   variants: [],
-  build: ({ left, right, points, labels, levels, position, selected, rationale }, kit) => {
+  fitWidth: true,
+  build: ({ left, right, points, labels, levels, position, selected, rationale }, kit, _form, width) => {
     if (levels.length === 1)
       throw new BlockPropertyError("levels", "trade-off-scale: give both poles or leave levels empty")
     const count = levels.length || points
     if (position !== null && (!Number.isInteger(position) || position < 1 || position > count))
       throw new BlockPropertyError("position", "trade-off-scale: choose a whole number within the scale, or use null")
     const named = levels.length > 0
+    const numbered = !named && labels === "numbered"
+    const compact = named || numbered || (width !== undefined && width < kit.number("{layout.region.tradeOff.w}"))
     const at = (index: number) => (named ? (index + trackCentre) / count : index / (count - 1))
     const selectedAt = position === null ? null : at(position - 1)
-    const track = scaleTrack(kit, { min: 0, max: 1 }, "{layout.region.tradeTrack.h}", [
+    const trackHeight = compact ? "{layout.region.tradeTrack.compact.h}" : "{layout.region.tradeTrack.h}"
+    const track = scaleTrack(kit, { min: 0, max: 1 }, trackHeight, [
       ...Array.from({ length: count }, (_, index) =>
         selectedAt === at(index)
           ? []
@@ -75,41 +79,36 @@ export const tradeOffScale = defineBlock<typeof props>({
     ])
     const poleLabels = named ? levels : [left, right]
     const levelKeys = keysOf(levels)
-    const pointNumbers: LayoutFrame[] =
-      !named && labels === "numbered"
-        ? [
+    const pointNumbers = numbered
+      ? [
+          plotFrame(
+            "Point numbers",
             {
-              type: "frame" as const,
-              name: "Point numbers",
-              props: {
-                box: originBox(0, "{sizing.marker}"),
-                sizing: { w: "fill" as const, h: "fixed" as const },
-                layout: {
-                  mode: "plot" as const,
-                  x: { kind: "linear" as const, min: 0, max: 1 },
-                  y: { kind: "linear" as const, min: 0, max: 1 },
-                  padding: flat,
-                },
-              },
-              children: Array.from({ length: count }, (_, index) =>
-                kit.part(
-                  "marker-number",
-                  {
-                    name: `Number: ${String(index + 1)}`,
-                    number: index + 1,
-                    treatment: "axis",
-                  },
-                  { plot: { x: at(index), y: trackCentre } },
-                ),
-              ),
+              box: originBox(0, "{sizing.marker}"),
+              sizing: { w: "fill", h: "fixed" },
+              x: { kind: "linear", min: 0, max: 1 },
+              y: { kind: "linear", min: 0, max: 1 },
+              padding: flat,
             },
-          ]
-        : []
-    return scaleColumn("Trade-off scale", "{layout.region.tradeOff.w}", "{layout.region.tradeOff.h}", [
+            Array.from({ length: count }, (_, index) =>
+              kit.part(
+                "marker-number",
+                {
+                  name: `Number: ${String(index + 1)}`,
+                  number: index + 1,
+                  treatment: "axis",
+                },
+                { plot: { x: at(index), y: trackCentre } },
+              ),
+            ),
+          ),
+        ]
+      : []
+    const content = [
       kit.part("header", {
         name: "Choice",
         text: position === null ? "Decision pending" : selected,
-        size: "small",
+        size: compact ? "small" : "regular",
       }),
       columnFrame("Exhibit", { sizing: { w: "fill", h: "hug" }, padding: flat }, [
         track,
@@ -139,7 +138,25 @@ export const tradeOffScale = defineBlock<typeof props>({
         ...pointNumbers,
       ]),
       ...(position === null || rationale === "" ? [] : [kit.part("note", { name: "Trade-off", text: rationale })]),
-    ])
+    ]
+    return columnFrame(
+      "Trade-off scale",
+      {
+        box: originBox("{layout.region.body.w}", "{layout.region.tradeOff.h}"),
+        sizing: { w: "fixed", h: "hug" },
+        align: "top-center",
+      },
+      [
+        columnFrame(
+          "Choice and scale",
+          {
+            sizing: { w: "fill", h: "hug", maxW: "{layout.region.tradeOff.w}" },
+            gap: compact ? "{space.200}" : "{gap.group}",
+          },
+          content,
+        ),
+      ],
+    )
   },
   advice,
 })

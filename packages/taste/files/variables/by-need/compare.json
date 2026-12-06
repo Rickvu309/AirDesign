@@ -25,6 +25,7 @@
     "layout.region.headToHead.h": 320,
     "layout.region.headToHead.labelBandShare": 0.28,
     "layout.region.headToHead.labelEdge": 0.25,
+    "layout.region.matrix.field.w": 760,
     "layout.region.maturity.h": 360,
     "layout.region.maturity.w": 1216,
     "layout.region.maturityAssessment.nameShare": 2,
@@ -60,7 +61,8 @@
     "layout.region.tiers.gutterShare": 0.06,
     "layout.region.tradeOff.h": 330,
     "layout.region.tradeOff.w": 1100,
-    "layout.region.tradeTrack.h": 76,
+    "layout.region.tradeTrack.compact.h": 76,
+    "layout.region.tradeTrack.h": 144,
     "layout.region.vendorShortlist.gutterShare": 0.1,
     "layout.region.vendorShortlist.h": 416,
     "layout.region.vendorShortlist.w": 1024,
@@ -137,7 +139,7 @@
     "layout.region.gapAnalysis.name.w": 238,
     "layout.region.gapAnalysis.w": 1120,
     "layout.region.headToHead.w": "{layout.region.body.w}",
-    "layout.region.matrix.w": 760,
+    "layout.region.matrix.w": 1280,
     "layout.region.maturity.w": 1344,
     "layout.region.mythAndFact.w": 1408,
     "layout.region.peerStrip.w": 1344,
@@ -149,7 +151,7 @@
     "layout.region.riskMatrix.w": 1200,
     "layout.region.scorecard.nameShare": 1.5,
     "layout.region.scorecard.w": "{layout.region.body.w}",
-    "layout.region.vendorShortlist.w": 1344
+    "layout.region.vendorShortlist.w": "{layout.region.body.w}"
   },
   "standard": {
     "layout.region.equation.h": 320,
