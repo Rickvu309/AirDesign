@@ -167,6 +167,7 @@ export function posterLayout(
     within = new Map(),
     links,
     path,
+    spread = false,
     keyFor,
     cards: cardText = "bracketed",
     refuse,
@@ -178,6 +179,7 @@ export function posterLayout(
     readonly parts: readonly ZonePart[]
     readonly links: readonly ZoneLink[]
     readonly path: readonly string[]
+    readonly spread?: boolean
     readonly keyFor: KeyFor
     readonly refuse: Refuse
   },
@@ -189,7 +191,7 @@ export function posterLayout(
   const width = steps.length === 0 ? page.w : page.w - stepsWidth - gap
   const room = { x: 0, y: 0, w: width, h: page.h }
   const banded =
-    bands.length === 0
+    bands.length === 0 && !spread
       ? undefined
       : bandedLayout(
           { members, parts, bands, within, room, shaped: (part) => cardWords(part, kit, sizes, cardText), refuse },
@@ -200,7 +202,8 @@ export function posterLayout(
   if (layout.h > page.h)
     refuse("elements", `these zones need ${String(layout.h)} px of height and the poster has ${String(page.h)}`)
   const composed = compose(layout, kit, keyFor, sizes)
-  const marked = banded && bandMarks(banded.placed, banded.sides, keyFor, kit, sizes, refuse)
+  const marked =
+    banded && bands.length > 0 ? bandMarks(banded.placed, banded.sides, keyFor, kit, sizes, refuse) : undefined
   const cards = new Map(
     [...composed.cards].map(([name, { at, inside }]) => {
       const band = parts.find((part) => part.name === name)?.zone?.trim() ?? ""

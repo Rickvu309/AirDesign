@@ -45,6 +45,9 @@ function columnsOf(
   return { columns, zones, width: walk(members, 0) }
 }
 
+const gapsOf = (members: readonly Member[]): number =>
+  members.reduce((sum, member) => sum + (member.kind === "zone" ? gapsOf(member.children) : 0), members.length - 1)
+
 const depthOf = (members: readonly Member[]): number =>
   Math.max(0, ...members.map((member) => (member.kind === "zone" ? 1 + depthOf(member.children) : 0)))
 
@@ -72,10 +75,11 @@ export function bandedLayout(
   const { gap, inset, heading, cardWidth } = sizes
   const overhang = kit.number("{space.200}")
   const parents = new Set(bands.flatMap(({ within: at }) => (at === "" ? [] : [at])))
-  const least = gap + 2 * (inset + overhang)
+  const clear = bands.length === 0 ? 0 : 2 * (inset + overhang)
+  const least = gap + clear
   const trial = columnsOf(members, least, kit, sizes, parents)
-  const gaps = Math.max(1, trial.columns.size + trial.zones.length - 1)
-  const spread = Math.min(cardWidth, least + Math.max(0, room.w - trial.width - 2 * (least - gap)) / gaps)
+  const gaps = Math.max(1, gapsOf(members))
+  const spread = Math.min(cardWidth, least + Math.max(0, room.w - trial.width - 2 * clear) / gaps)
   const { columns, zones } = columnsOf(members, spread, kit, sizes, parents)
   const ancestors = (band: Band) => {
     const found = new Set<string>()

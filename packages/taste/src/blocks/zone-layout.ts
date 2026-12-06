@@ -320,6 +320,7 @@ export function zoneLayout(
     plainLabels = false,
     dashed = () => false,
     cards = "bracketed",
+    spread = false,
     refuse,
   }: {
     readonly parts: readonly ZonePart[]
@@ -335,6 +336,7 @@ export function zoneLayout(
     readonly plainLabels?: boolean
     readonly dashed?: (link: ZoneLink) => boolean
     readonly cards?: CardText
+    readonly spread?: boolean
     readonly refuse: Refuse
   },
   kit: Kit,
@@ -384,6 +386,7 @@ export function zoneLayout(
         within: zoned.within,
         links,
         path,
+        spread,
         keyFor,
         cards,
         refuse,
