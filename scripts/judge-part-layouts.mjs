@@ -142,6 +142,7 @@ const layouts = new Map([
         { treatment: "badge", size: "regular" },
         { treatment: "badge", size: "large" },
       ],
+      ink: { top: 48 },
     },
   ],
   ["map-pin", { ...byColumn, ...equalColumns }],
@@ -163,7 +164,7 @@ const layouts = new Map([
     "panel",
     { ...byColumn, explicitHardCases: true, emptyTitle: "No title", emptyHeight: 112, rowExtras: { "Long text": 36 } },
   ],
-  ["picture-mask", { ...byColumn, explicitHardCases: true }],
+  ["picture-mask", { ...byColumn, explicitHardCases: true, ink: { top: 16 } }],
   ["point", { ...byColumn, explicitHardCases: true }],
   ["progress-bar", { ...byColumn, explicitHardCases: true, sizes: ["Thin", "Small", "Regular"], emptyHeight: 64 }],
   [

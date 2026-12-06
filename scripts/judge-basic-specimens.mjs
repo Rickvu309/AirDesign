@@ -80,7 +80,7 @@ function presentedBadge(node, { large, muted }) {
 export function markerNumberSpecimens(kit) {
   const cases = [
     ...["default", "emphasised", "muted"].map((emphasis) => ({ number: 7, emphasis })),
-    { hard: "Number text", number: 99, emphasis: "muted" },
+    { hard: "Number text", number: 99, emphasis: "default" },
   ]
   const treatments = [
     { treatment: "axis", size: "regular" },
