@@ -19,6 +19,15 @@ export type ResolvedFace = {
   readonly variations: string
 }
 
+export type ResolvedGlyph = {
+  readonly id: number
+  readonly cluster: number
+  readonly x: Px
+  readonly advance: Px
+  readonly dx: Px
+  readonly dy: Px
+}
+
 export type ResolvedRun = {
   readonly text: string
   readonly size: Px
@@ -33,6 +42,7 @@ export type ResolvedRun = {
   readonly link?: string
   readonly face?: ResolvedFace
   readonly display?: string
+  readonly glyphs?: readonly ResolvedGlyph[]
 }
 
 export type ResolvedLine = {
@@ -42,6 +52,7 @@ export type ResolvedLine = {
   readonly y: Px
   readonly w: Px
   readonly h: Px
+  readonly baseline?: Px
   readonly ink: Px
   readonly align: "left" | "center" | "right" | "justify"
   readonly runs: readonly ResolvedRun[]

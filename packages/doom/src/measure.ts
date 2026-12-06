@@ -13,7 +13,17 @@ import { paintedFace } from "./painted-face.js"
 import { listNumbers } from "./list-numbers.js"
 import { resolveColor } from "./color.js"
 import type { Px } from "./paint.js"
-import type { ResolvedFace, ResolvedLine, ResolvedRun } from "./resolved.js"
+import { lineBaseline } from "./line-baseline.js"
+import type { ResolvedLine } from "./resolved.js"
+import {
+  type Cased,
+  type CasedLook,
+  type MeasureParagraph,
+  type ProbedRun,
+  type ShapedParagraph,
+  type Styled,
+  shapedRuns,
+} from "./shaped-runs.js"
 import type { Para, Span, Text } from "./text.js"
 import { estimateAdvance } from "./text-estimate.js"
 import { type Theme, textFont } from "./theme.js"
@@ -27,41 +37,11 @@ export type Measured = {
 }
 export type Measure = (text: Text, theme: Theme, width: Px | null, fit?: "two-lines") => Measured
 
-type ProbedRun = Pick<ResolvedRun, "font" | "bold" | "italic" | "size" | "tracking" | "figures"> & {
-  readonly range: { readonly start: number; readonly end: number }
-}
-
-type MeasureParagraph = {
-  readonly locale?: string
-  readonly text: string
-  readonly runs: readonly ProbedRun[]
-  readonly sourceOffsetByTextOffset: readonly number[]
-  readonly width: number
-}
-
 export type MeasureProbe = (
   paragraph: MeasureParagraph & {
     readonly lines: readonly Pick<ResolvedLine, "start" | "end" | "ink">[]
   },
 ) => void
-
-type ShapedParagraph = {
-  readonly locale?: string
-  readonly direction: "ltr" | "rtl"
-  readonly pending?: true
-  readonly twoLineWidth?: number
-  readonly lines: readonly {
-    readonly start: number
-    readonly end: number
-    readonly advance: number
-    readonly faces: readonly {
-      readonly start: number
-      readonly end: number
-      readonly face: ResolvedFace
-    }[]
-    readonly display?: string
-  }[]
-}
 
 export type MeasureLayout = (
   paragraph: MeasureParagraph & {
@@ -76,10 +56,6 @@ const listStep = 1.2
 const bulletMarks = ["•", "–"] as const
 const space = " "
 
-type Look = Omit<ResolvedRun, "text">
-type Cased = "upper" | "lower" | "title" | null
-
-type CasedLook = Look & { readonly case: Cased }
 type Base = CasedLook & { readonly lineHeight: number; readonly styleWeight: number; readonly styleFont: string }
 
 const baseLook = (text: Text, theme: Theme): Base => {
@@ -133,8 +109,6 @@ function cased(char: string, mode: Cased, after: string | undefined): string {
           : char
   return [...turned].length === [...char].length ? turned : char
 }
-
-type Styled = { readonly char: string; readonly at: number; readonly end: number; readonly run: number }
 
 function styledChars(text: Text): readonly (Styled | "break")[] {
   const out: (Styled | "break")[] = []
@@ -256,38 +230,6 @@ function paragraphOf(
   return { text, runs, sourceOffsetByTextOffset: offsets, width }
 }
 
-function shapedRuns(
-  paragraph: MeasureParagraph,
-  line: ShapedParagraph["lines"][number],
-  looks: readonly CasedLook[],
-  chars: readonly Styled[],
-): ResolvedRun[] {
-  const runs: ResolvedRun[] = []
-  let style = 0
-  let face = 0
-  let lookAt = 0
-  for (let start = line.start; start < line.end;) {
-    while (paragraph.runs[style]!.range.end <= start) style++
-    while (line.faces[face] !== undefined && line.faces[face]!.end <= start) face++
-    const used = line.faces[face]
-    const end = Math.min(line.end, paragraph.runs[style]!.range.end, used?.end ?? line.end)
-    const source = paragraph.sourceOffsetByTextOffset[start]!
-    while (chars[lookAt]!.end <= source) lookAt++
-    const { case: _case, ...paint } = looks[chars[lookAt]!.run]!
-    const text = paragraph.text.slice(start, end)
-    const display = line.display?.slice(start - line.start, end - line.start)
-    const assigned = used?.face ?? runs.at(-1)?.face
-    runs.push({
-      ...paint,
-      text,
-      ...(assigned === undefined ? {} : { face: assigned }),
-      ...(display === undefined ? {} : { display: display + text.slice(display.length) }),
-    })
-    start = end
-  }
-  return runs
-}
-
 function measureOnce(widths: FontWidths, probe: MeasureProbe | undefined, layout?: MeasureLayout): Measure {
   return (text, theme, width, fit) => {
     const words = text.wrap === "words" || fit === "two-lines"
@@ -402,10 +344,15 @@ function measureOnce(widths: FontWidths, probe: MeasureProbe | undefined, layout
               twoLines: false,
             })
       const labelFace = labelLayout?.lines[0]?.faces[0]?.face
+      const labelGlyphs = labelLayout?.pending === true ? undefined : labelLayout?.lines[0]?.glyphs
       const greedy = (): readonly LineSpan[] => spansOf(glyphs, room, room, words)
       const spans = shaped?.lines ?? (para?.wrap === "pretty" ? keepLastWordCompany(greedy(), glyphs, room) : greedy())
       for (const [spanIndex, span] of spans.entries()) {
-        const runs = "advance" in span && paragraph !== undefined ? shapedRuns(paragraph, span, looks, chars) : []
+        const shapedLine =
+          "advance" in span && paragraph !== undefined
+            ? shapedRuns(paragraph, span, looks, chars, shaped?.pending !== true)
+            : undefined
+        const runs = shapedLine?.runs ?? []
         for (let at = span.start; !("advance" in span) && at < span.end; at += 1) {
           const glyph = glyphs[at]!
           const look = looks[glyph.run]!
@@ -422,6 +369,11 @@ function measureOnce(widths: FontWidths, probe: MeasureProbe | undefined, layout
               (span.end < glyphs.length ? (glyphs[span.end - 1]?.hyphen ?? 0) : 0)
         widest = Math.max(widest, indent + lineWidth)
         const h = (runs.length === 0 ? base.size : Math.max(...runs.map((run) => run.size))) * lineScale
+        const boxes = shapedLine?.boxes ?? []
+        const baseline =
+          shaped?.pending !== true && boxes.length > 0 && boxes.every((box) => box !== undefined)
+            ? lineBaseline(boxes, h)
+            : undefined
         const start =
           ("advance" in span ? paragraph?.sourceOffsetByTextOffset[span.start] : chars[span.start]?.at) ?? paragraphEnd
         const end =
@@ -433,6 +385,7 @@ function measureOnce(widths: FontWidths, probe: MeasureProbe | undefined, layout
           y,
           w: 0,
           h,
+          ...(baseline === undefined ? {} : { baseline }),
           ink: lineWidth,
           align: alignOf(para),
           runs,
@@ -452,7 +405,12 @@ function measureOnce(widths: FontWidths, probe: MeasureProbe | undefined, layout
             ? {
                 label: {
                   x: padding.l + level * step,
-                  run: { ...labelLook, text: label, ...(labelFace === undefined ? {} : { face: labelFace }) },
+                  run: {
+                    ...labelLook,
+                    text: label,
+                    ...(labelFace === undefined ? {} : { face: labelFace }),
+                    ...(labelFace === undefined || labelGlyphs === undefined ? {} : { glyphs: labelGlyphs }),
+                  },
                 },
               }
             : {}),

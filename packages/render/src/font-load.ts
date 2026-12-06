@@ -1,4 +1,4 @@
-import { fallbackFont, fontRoutes, servedFontAlias, type ServedFace } from "@airdesign/fonts"
+import { exactFamily, fallbackFont, fontRoutes, servedFontAlias, type ServedFace } from "@airdesign/fonts"
 
 const outputFontWait = 10_000
 
@@ -77,8 +77,6 @@ export function readServedFile(url: string): Promise<Uint8Array<ArrayBuffer>> {
   }
   return pending
 }
-
-export const exactFamily = (url: string): string => `airdesign-face-${encodeURIComponent(url)}`
 
 export async function installExactFace(doc: Document, file: Face, bytes: Uint8Array<ArrayBuffer>): Promise<void> {
   const family = exactFamily(file.url)
