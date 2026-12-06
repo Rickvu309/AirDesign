@@ -201,7 +201,6 @@ const refusing = new Set([
   "migration-flow",
   "mlops-lifecycle",
   "multi-agent-system",
-  "multi-region-failover",
   "observability-pipeline",
   "request-path",
   "service-mesh",
