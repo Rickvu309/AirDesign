@@ -82,6 +82,10 @@
     "sizing.maturityAssessment.minimum.h": 360,
     "sizing.maturityAssessment.minimum.w": 1216,
     "sizing.maturityCell": 52,
+    "sizing.migrationCurrentTarget.four.w": 1680,
+    "sizing.migrationCurrentTarget.growth": 1.6,
+    "sizing.migrationCurrentTarget.minimum.h": 680,
+    "sizing.migrationCurrentTarget.minimum.w": 1248,
     "sizing.mythAndFact.minimum.w": 1120,
     "sizing.optionsTable.minimum.w": 944,
     "sizing.peerBenchmark": 28,
@@ -124,6 +128,7 @@
     "sizing.weightedScoring.minimum.w": 1000
   },
   "wide": {
+    "sizing.migrationCurrentTarget.minimum.w": 1360,
     "sizing.tenancyModel.minimum.w": 1360,
     "layout.region.equation.h": 360,
     "layout.region.gapAnalysis.name.w": 238,

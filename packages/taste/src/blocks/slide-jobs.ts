@@ -115,6 +115,10 @@ export const jobEvidence: Readonly<Record<SlideJob, readonly EvidenceGroup[]>> =
     { evidence: "Paired examples of behaviour or beliefs to correct", blocks: ["do-and-dont", "myth-and-fact"] },
     { evidence: "Membership shared by two or three groups", blocks: ["venn"] },
     { evidence: "Tenants and the resources they share or own at each tier", blocks: ["tenancy-model"] },
+    {
+      evidence: "Current and target architecture with stable part IDs and change marks",
+      blocks: ["migration-current-target"],
+    },
     { evidence: "Named risks with likelihood and impact", blocks: ["risk-matrix"] },
     { evidence: "Rates or shares by region", blocks: ["value-map"] },
     { evidence: "Predicted and actual class counts", blocks: ["confusion-matrix"] },

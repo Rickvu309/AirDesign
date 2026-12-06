@@ -8,6 +8,7 @@ import { featureMatrix } from "../feature-matrix.js"
 import { gapAnalysis } from "../gap-analysis.js"
 import { headToHead } from "../head-to-head.js"
 import { maturityAssessment } from "../maturity-assessment.js"
+import { migrationCurrentTarget } from "../migration-current-target.js"
 import { mythAndFact } from "../myth-and-fact.js"
 import { optionsTable } from "../options-table.js"
 import { peerStrip } from "../peer-strip.js"
@@ -39,6 +40,7 @@ export const compare = [
   gapAnalysis,
   headToHead,
   maturityAssessment,
+  migrationCurrentTarget,
   mythAndFact,
   optionsTable,
   peerStrip,

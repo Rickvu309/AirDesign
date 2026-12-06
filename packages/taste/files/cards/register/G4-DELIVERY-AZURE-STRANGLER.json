@@ -1,0 +1,7 @@
+{
+  "id": "G4-DELIVERY-AZURE-STRANGLER",
+  "title": "Azure Architecture Center, Strangler Fig pattern",
+  "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/strangler-fig",
+  "tier": 2,
+  "read": "summary"
+}
