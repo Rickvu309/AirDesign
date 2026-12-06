@@ -143,13 +143,25 @@ const layouts = new Map([
       sizes: ["Browser", "Laptop", "Phone", "None"],
       columns: [234, 618, 1062, 1458],
       widths: [372, 432, 384, 384],
-      emptyHeight: 156,
+      emptyHeight: 190,
     },
   ],
   ["delta", { ...byColumn, ...wideRegular }],
   ["equation", { ...byColumn, ...equalColumns, explicitHardCases: true, sizes: ["Body", "Heading", "Title"] }],
   ["flow-arrow", flowArrow],
+  ["gridline", { ...byColumn, ...equalColumns, explicitHardCases: true, sizes: ["Horizontal", "Vertical", "Gap"] }],
   ["heat-cell", { ...byColumn, ...equalColumns }],
+  [
+    "header",
+    {
+      ...byColumn,
+      ...leftHeadings,
+      explicitHardCases: true,
+      ink: { left: 12 },
+      emptyHeight: 64,
+      rowExtras: { "Long text": 90 },
+    },
+  ],
   ["header-row", { ...byColumn, explicitHardCases: true, emptyHeight: 120 }],
   [
     "icon-badge",
@@ -414,7 +426,17 @@ const layouts = new Map([
     "tick-box",
     { ...equalColumns, ...byColumn, explicitHardCases: true, content: { align: "center-left" }, ink: { left: 40 } },
   ],
-  ["target-mark", { ...byColumn, ...equalColumns, explicitHardCases: true, emptyTitle: "No label", emptyHeight: 64 }],
+  [
+    "target-mark",
+    {
+      ...byColumn,
+      ...equalColumns,
+      explicitHardCases: true,
+      emptyTitle: "No label",
+      emptyHeight: 64,
+      rowExtras: { "Number text": 48 },
+    },
+  ],
   [
     "threshold-label",
     {
