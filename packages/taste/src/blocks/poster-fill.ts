@@ -5,8 +5,10 @@ const wide = "{sizing.zonePoster.card.w}"
 const grown = new Set([
   "{sizing.zonePoster.card.h}",
   "{sizing.zonePoster.icon}",
+  "{sizing.zonePoster.iconAbove}",
   "{sizing.zonePoster.badge}",
   "{layout.zonePoster.gap}",
+  "{layout.zonePoster.numberedGap}",
   "{layout.zonePoster.inset}",
   "{layout.zonePoster.heading}",
   "{layout.zonePoster.stepGutter}",

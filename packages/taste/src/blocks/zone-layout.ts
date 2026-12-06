@@ -18,7 +18,8 @@ import type { CardText } from "./card-labels.js"
 import { cardHeightOf, cardsFor } from "./zone-node-cards.js"
 import { layerClash } from "./layer-clash.js"
 import { type Dash, dashedLines } from "./zone-dashes.js"
-import { posterLayout } from "./zone-poster.js"
+import { posterLayout, type PosterOptions } from "./zone-poster.js"
+import { checkPath } from "./zone-path.js"
 import { type Channel, connect, type Gutter, linkRoom, zoneArrows, type ZoneLink } from "./zone-links.js"
 
 export type { ZoneLink } from "./zone-links.js"
@@ -99,14 +100,6 @@ export function checkLinks(
       refuse("links", `${from} to ${to}: say what the link does in two words or more, such as "Places orders"`)
     if (over.trim() === "") refuse("links", `${from} to ${to}: name how it travels, such as HTTPS, SQL or events`)
   }
-}
-
-export function checkPath(path: readonly string[], links: readonly ZoneLink[], refuse: Refuse): void {
-  const steps = path.slice(1).map((name, at) => `${path[at]!} to ${name}`)
-  const linked = new Set(links.map(({ from, to }) => `${from} to ${to}`))
-  const missing = steps.find((step) => !linked.has(step))
-  if (missing !== undefined)
-    refuse("path", `the path takes ${missing}, which no link joins: add the link, or fix the path`)
 }
 
 export function ranksOf(parts: readonly ZonePart[], layers: readonly string[]): ReadonlyMap<string, number> {
@@ -327,8 +320,10 @@ export function zoneLayout(
     spread = false,
     shaded = [],
     frame,
+    poster = {},
     refuse,
   }: {
+    readonly poster?: PosterOptions
     readonly parts: readonly ZonePart[]
     readonly zones: readonly Zone[]
     readonly links: readonly ZoneLink[]
@@ -397,6 +392,7 @@ export function zoneLayout(
     return posterLayout(
       {
         ...(framed === undefined ? {} : { frame: framed }),
+        ...poster,
         members: membersOf(zoned, columnZones, layers),
         parts,
         bands,

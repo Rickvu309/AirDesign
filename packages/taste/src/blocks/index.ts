@@ -21,6 +21,7 @@ import { problemRules } from "../problem-rules.js"
 import { newDeckTheme } from "../styles.js"
 import { baseVariables, variablesOf } from "../variables.js"
 import { firstFilled, fitsRoom } from "./fill-levels.js"
+import { widthThatFits } from "./width-that-fits.js"
 import { definitions } from "./block-list.js"
 import { guideOf } from "./block-guide.js"
 import { resolvedMinimum } from "./block-minimums.js"
@@ -271,7 +272,7 @@ function drawing(definition: Definition, raw: unknown, deck: Deck, by = 1): Draw
 }
 
 type Measured = Laid & { readonly fault: string | undefined }
-type Choice = { readonly tree: TreeNode; readonly laid?: Measured }
+type Choice = { readonly tree: TreeNode; readonly laid?: Measured; readonly level?: number }
 
 function fillsOf(tree: TreeNode, definition: Definition) {
   return (tree.props as Settable).origin?.form === "poster" ? "slide" : definition.fills
@@ -340,28 +341,6 @@ function chooser(definition: Definition, draw: Draw, deck: Deck) {
     const across = room.w === undefined ? {} : { w: room.w }
     return fitsRoom(tree, across) ? { tree, laid: measured(tree, across, deck, definition) } : { tree }
   }
-}
-
-function widthThatFits(
-  choose: (room: Room) => Choice,
-  room: Room,
-  from: number,
-  widest: number,
-  { step, halvings }: { readonly step: number; readonly halvings: number },
-) {
-  const fits = (w: number) => {
-    const { laid } = choose({ ...room, w })
-    return laid !== undefined && laid.fault === undefined
-  }
-  if (from >= widest || !fits(widest)) return undefined
-  let [short, enough] = [from, widest]
-  const stopAt = Math.max(1, step)
-  for (let left = halvings; left > 0 && enough - short > stopAt; left -= 1) {
-    const middle = Math.round((short + enough) / 2)
-    if (fits(middle)) enough = middle
-    else short = middle
-  }
-  return enough
 }
 
 function tightened(definition: Definition, raw: unknown, room: Room, deck: Deck, fault: string) {
@@ -460,6 +439,22 @@ export function picturesOf(name: unknown, raw: unknown, assets: ReadonlyMap<stri
     Object.entries(raw).map(([key, value]) => [key, schema[key]?.pictures?.(value, key, swap) ?? value]),
   )
   return { named, props }
+}
+
+export function filledKit(
+  definition: Definition,
+  raw: unknown,
+  { room = {}, ...deck }: Deck & { readonly room?: Room },
+) {
+  const kit = kitFor(definition, { theme: deck.theme, variables: variablesOf(deck.theme, deck.size) })
+  const kits = [...definition.fillsOf(raw, kit), kit]
+  if (kits.length === 1) return kit
+  try {
+    return kits[chooser(definition, drawing(definition, raw, deck), deck)(room).level ?? kits.length - 1]!
+  } catch (error) {
+    if (error instanceof BlockPropertyError) return kit
+    throw error
+  }
 }
 
 export function block(name: unknown, raw: unknown, { room = {}, ...deck }: Deck & { readonly room?: Room }): TreeNode {

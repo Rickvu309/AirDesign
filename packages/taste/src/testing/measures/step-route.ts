@@ -7,7 +7,10 @@ const capitalC = new Map([
 ])
 
 export const nameInk = (layers: readonly Layer[], name: string, slide: { readonly h: number }) => {
-  const text = layers.find((layer) => (layer.name === `${name} words` || layer.name === name) && isText(layer))
+  const text = layers.find(
+    (layer) =>
+      (layer.name === `${name} words` || layer.name === `${name} label` || layer.name === name) && isText(layer),
+  )
   const named = text?.chars?.split("\n").includes(name) === true
   if (text?.fontFamily === undefined || text.fontSize === undefined || !named || !name.startsWith("C")) return []
   const height = capitalC.get(text.fontFamily)

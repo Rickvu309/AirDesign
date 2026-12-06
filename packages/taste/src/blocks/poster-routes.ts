@@ -368,9 +368,11 @@ export function routeLinks<L extends PosterLink>(
     routeApart = false,
     numberOf,
     emphasised = [],
+    faded = [],
     keyFor,
     refuse,
   }: {
+    readonly faded?: readonly string[]
     readonly links: readonly L[]
     readonly cards: ReadonlyMap<string, Boxed>
     readonly boundaries: readonly Boxed[]
@@ -483,6 +485,7 @@ export function routeLinks<L extends PosterLink>(
     )
       throw new Error("A poster link needs attached line geometry")
     lanes.set(name, routed.channels)
+    const stroke = typeof arrow.props?.stroke === "object" ? arrow.props.stroke : undefined
     const node: TemplateNode = {
       type: arrow.type,
       name,
@@ -494,6 +497,9 @@ export function routeLinks<L extends PosterLink>(
           end: { ...geometry.end, site: routed.end.site, along: routed.end.along },
           channels: routed.channels,
         },
+        ...(stroke !== undefined && (faded.includes(from) || faded.includes(to))
+          ? { stroke: { ...stroke, dash: "dash" } }
+          : {}),
       },
     }
     const mark =

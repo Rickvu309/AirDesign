@@ -6,10 +6,11 @@ const dashed = (layer: Layer | undefined) => layer?.dash === "dash"
 
 export function zoneBoxes(layers: readonly Layer[]): readonly Box[] {
   const byName = new Map(layers.map((layer) => [layer.name, layer]))
-  return layers.flatMap(({ name, box, dash }) => {
+  return layers.flatMap(({ name, box, dash, filled }) => {
     if (box.w === 0 || box.h === 0) return []
     const edged = dashed(byName.get(`${name} left`)) && dashed(byName.get(`${name} top`))
-    return dash === "dash" || edged ? [box] : []
+    const tinted = filled === true && dash === undefined && byName.has(`${name} heading`)
+    return dash === "dash" || edged || tinted ? [box] : []
   })
 }
 

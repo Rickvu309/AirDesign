@@ -53,7 +53,7 @@ function testMeasures(name: string, all: ReturnType<typeof cards>, look?: Style)
               `${id} has no code in src/testing/measures/${name}.ts. Write it from its how, or fix the how: ${how}`,
             ]
           return examples.flatMap(({ style, format, variant, layers }) => {
-            if (applicability !== undefined && (variant === undefined || !applicability.includes(variant))) return []
+            if (applicability !== undefined && !applicability.includes(variant ?? "default")) return []
             const sheet = [style, format.name, variant].filter(Boolean).join(" ")
             const values = measure(layers, format.size)
             if (values.length === 0) return [`${id} measured nothing in ${sheet}`]

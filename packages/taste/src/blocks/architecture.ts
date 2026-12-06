@@ -3,17 +3,9 @@ import { type Child, columnFrame, noPadding, originBox, rowFrame } from "../bloc
 import type { Kit } from "../parts/define-part.js"
 import { architectureIcons, architectureZones } from "./architecture-icons.js"
 import { defineBlock } from "./define-block.js"
-import {
-  checkLinks,
-  checkPath,
-  keysFor,
-  layersOf,
-  ranksOf,
-  zoneLayout,
-  type Zone,
-  type ZonePart,
-} from "./zone-layout.js"
+import { checkLinks, keysFor, layersOf, ranksOf, zoneLayout, type Zone, type ZonePart } from "./zone-layout.js"
 import { cardHeightOf, cardsFor } from "./zone-node-cards.js"
+import { checkPath } from "./zone-path.js"
 
 const rules = counts({ layers: 3, zoned: 4, across: 3, elements: 9, links: 12, path: 6, zones: 6 })
 

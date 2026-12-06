@@ -193,7 +193,9 @@ export function parseCard(name: string, raw: unknown, register: ReadonlyMap<stri
       !(
         Array.isArray(applicability) &&
         applicability.length > 0 &&
-        applicability.every((variant) => typeof variant === "string" && variantsOf(name).includes(variant))
+        applicability.every(
+          (variant) => typeof variant === "string" && (variant === "default" || variantsOf(name).includes(variant)),
+        )
       )
     )
       throw new CardError(`${name} ${measure.id}: measure applicability must name at least one renderable variant`)

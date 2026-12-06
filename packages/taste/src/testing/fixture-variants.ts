@@ -2,6 +2,7 @@ import { cellArchitecturePoster } from "./cell-architecture-poster-sample.js"
 import { ciCdPoster } from "./ci-cd-poster-sample.js"
 import { dataPipelinePoster } from "./data-pipeline-poster-sample.js"
 import { deploymentViewPoster } from "./deployment-view-poster-sample.js"
+import { dynamicViewPoster } from "./dynamic-view-poster-sample.js"
 import { hpcClusterPoster } from "./hpc-cluster-poster-sample.js"
 import { eventDrivenPoster } from "./event-driven-poster-sample.js"
 import { iotEdgePoster } from "./iot-edge-poster-sample.js"
@@ -48,6 +49,7 @@ export const fixtureVariants: Readonly<Record<string, Readonly<Record<string, Sa
   "data-pipeline": { poster: dataPipelinePoster },
   "cell-architecture": { poster: cellArchitecturePoster },
   "deployment-view": { poster: deploymentViewPoster },
+  "dynamic-view": { poster: dynamicViewPoster },
   "hpc-cluster": { poster: hpcClusterPoster },
   "iot-edge": { poster: iotEdgePoster },
   "kubernetes-cluster": { poster: kubernetesClusterPoster },

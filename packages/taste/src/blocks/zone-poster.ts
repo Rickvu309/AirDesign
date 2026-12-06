@@ -1,5 +1,6 @@
 import { drawBlock, type Child, type LayoutFrame } from "../block-tree.js"
 import { joinLastWords } from "../last-words.js"
+import { lightNode } from "../parts/node.js"
 import type { Kit } from "../parts/define-part.js"
 import {
   place,
@@ -8,6 +9,7 @@ import {
   posterSizes,
   posterText,
   shadedCard,
+  tintedCard,
   stepsPanel,
   type PosterSizes,
 } from "./poster-marks.js"
@@ -25,8 +27,18 @@ type KeyFor = (name: string) => string
 const fixed = { w: "fixed", h: "fixed" } as const
 const none = { mode: "none" } as const
 
-function cardWords(part: ZonePart, kit: Kit, { cardWidth, cardHeight, inset, iconSide }: PosterSizes, cards: CardText) {
-  const icon = part.icon?.trim() ? iconSide + inset / 2 : 0
+type Shape = (part: ZonePart) => { readonly words: string; readonly height: number }
+
+function cardWords(
+  part: ZonePart,
+  kit: Kit,
+  { cardWidth, cardHeight, inset, iconSide, iconAbove }: PosterSizes,
+  cards: CardText,
+  above: boolean,
+) {
+  const marked = (part.icon?.trim() ?? "") !== ""
+  const top = above && marked ? iconAbove + inset : 0
+  const icon = marked && !above ? iconSide + inset / 2 : 0
   const width = cardWidth - inset - icon
   const shown = shownName(part).trim()
   const kind = cards === "labelled" ? labelledWords({ ...part, name: shown }, { kit, width }).context : ""
@@ -38,18 +50,17 @@ function cardWords(part: ZonePart, kit: Kit, { cardWidth, cardHeight, inset, ico
   const job = part.does.trim()
   const words = `${name}\n${job}`
   const needed = kit.labelSize(words, "caption", width).h
-  if (needed <= cardHeight) return { words, height: cardHeight }
+  if (needed + top <= cardHeight) return { words, height: cardHeight }
   const wrapped = `${name}\n${joinLastWords(job)}`
-  return { words: wrapped, height: Math.ceil(kit.labelSize(wrapped, "caption", width).h + inset) }
+  return { words: wrapped, height: Math.ceil(kit.labelSize(wrapped, "caption", width).h + inset + top) }
 }
 
 function layOut(
   members: readonly Member[],
   parts: readonly ZonePart[],
   width: number,
-  kit: Kit,
   sizes: PosterSizes,
-  cards: CardText,
+  shape: Shape,
 ): Layout {
   const { gap, inset, heading, cardWidth } = sizes
   let x = 0
@@ -81,12 +92,12 @@ function layOut(
     prior = member.kind
     if (member.kind === "layer") {
       for (const part of parts.filter(({ layer }) => layer.trim() === member.name)) {
-        const { words, height } = cardWords(part, kit, sizes, cards)
+        const { words, height } = shape(part)
         add({ kind: "card", part, words }, { w: cardWidth, h: height })
       }
       continue
     }
-    const inner = layOut(member.children, parts, (separate ? branchWidth : width) - 2 * inset, kit, sizes, cards)
+    const inner = layOut(member.children, parts, (separate ? branchWidth : width) - 2 * inset, sizes, shape)
     add(
       { kind: "zone", name: member.name, icon: member.icon, inner },
       {
@@ -98,13 +109,21 @@ function layOut(
   return { w, h: y + row, nodes }
 }
 
-function compose(layout: Layout, kit: Kit, keyFor: KeyFor, sizes: PosterSizes, shaded: readonly string[]) {
+function compose(
+  layout: Layout,
+  kit: Kit,
+  keyFor: KeyFor,
+  sizes: PosterSizes,
+  shaded: readonly string[],
+  above: boolean,
+  tinted: ReadonlySet<string>,
+) {
   const { inset, heading, iconSide, clearance, labelInset, text } = sizes
   const cards = new Map<string, Boxed>()
   const boundaries: Boxed[] = []
   const headings: Rect[] = []
   const move = (at: Rect, x: number, y: number): Rect => ({ ...at, x: at.x + x, y: at.y + y })
-  const walk = (row: Layout, x: number, y: number, inside: readonly string[]): readonly Child[] =>
+  const walk = (row: Layout, x: number, y: number, inside: readonly string[], onTint = false): readonly Child[] =>
     row.nodes.map(({ at, node }) => {
       const area = move(at, x, y)
       if (node.kind === "card") {
@@ -114,7 +133,12 @@ function compose(layout: Layout, kit: Kit, keyFor: KeyFor, sizes: PosterSizes, s
         return posterCard(
           key,
           at,
-          { icon, words: node.words, ...(shaded.includes(name) ? { look: shadedCard } : {}) },
+          {
+            icon,
+            words: node.words,
+            above,
+            ...(shaded.includes(name) ? { look: shadedCard } : onTint ? { look: tintedCard } : {}),
+          },
           sizes,
         )
       }
@@ -135,8 +159,12 @@ function compose(layout: Layout, kit: Kit, keyFor: KeyFor, sizes: PosterSizes, s
         props: {
           ...place(at),
           layout: none,
-          strokes: [{ kind: "solid", color: { var: "text2" } }],
-          stroke: { weight: "{stroke.hairline}", dash: "dash", align: "inside" },
+          ...(tinted.has(node.name)
+            ? { fills: [{ kind: "solid", color: { var: lightNode.color }, opacity: "{opacity.100}" }] }
+            : {
+                strokes: [{ kind: "solid", color: { var: "text2" } }],
+                stroke: { weight: "{stroke.hairline}", dash: "dash", align: "inside" },
+              }),
         },
         children: [
           ...(node.icon === ""
@@ -155,7 +183,13 @@ function compose(layout: Layout, kit: Kit, keyFor: KeyFor, sizes: PosterSizes, s
             { x: inset + iconSpace, y: inset / 2, w: at.w - 2 * inset - iconSpace, h: heading },
             { size: text },
           ),
-          ...walk(node.inner, area.x + inset, area.y + heading + inset, descendants).map((child) => {
+          ...walk(
+            node.inner,
+            area.x + inset,
+            area.y + heading + inset,
+            descendants,
+            onTint || tinted.has(node.name),
+          ).map((child) => {
             const rect = child.props?.box
             if (typeof rect !== "object" || typeof rect.x !== "number" || typeof rect.y !== "number") return child
             return drawBlock({
@@ -179,6 +213,14 @@ function pathSteps(path: readonly string[], links: readonly ZoneLink[], refuse: 
   })
 }
 
+export type PosterOptions = {
+  readonly numbered?: readonly ZoneLink[]
+  readonly stepColumns?: number
+  readonly iconsAbove?: boolean
+  readonly columnGap?: number
+  readonly faded?: readonly string[]
+}
+
 export function posterLayout(
   {
     members,
@@ -193,8 +235,13 @@ export function posterLayout(
     cards: cardText = "labelled",
     shaded = [],
     frame,
+    numbered,
+    stepColumns,
+    iconsAbove = false,
+    columnGap,
+    faded = [],
     refuse,
-  }: {
+  }: PosterOptions & {
     readonly cards?: CardText
     readonly shaded?: readonly string[]
     readonly frame?: string
@@ -213,9 +260,17 @@ export function posterLayout(
 ): { readonly child: LayoutFrame; readonly lanes: ReadonlyMap<string, readonly Channel[]> } {
   const sizes = posterSizes(kit)
   const { page, gap, stepsWidth } = sizes
-  const steps = emphasise ? [] : pathSteps(path, links, refuse)
-  const width = steps.length === 0 ? page.w : page.w - stepsWidth - gap
-  const room = { x: 0, y: 0, w: width, h: page.h }
+  const steps = numbered ?? (emphasise ? [] : pathSteps(path, links, refuse))
+  const shapeOf = (part: ZonePart) => cardWords(part, kit, sizes, cardText, iconsAbove)
+  const tallest = iconsAbove ? Math.max(...parts.map((part) => shapeOf(part).height)) : 0
+  const shape: Shape = (part) => (iconsAbove ? { ...shapeOf(part), height: tallest } : shapeOf(part))
+  const below = stepColumns !== undefined && steps.length > 0
+  const width = steps.length === 0 || below ? page.w : page.w - stepsWidth - gap
+  const listed = below
+    ? stepsPanel(steps, { x: 0, y: 0, w: page.w, h: page.h, columns: stepColumns, titled: false }, kit, refuse, sizes)
+        .height + gap
+    : 0
+  const room = { x: 0, y: 0, w: width, h: page.h - listed }
   const offset = frame === undefined ? { x: 0, y: 0 } : { x: sizes.inset, y: sizes.heading + sizes.inset }
   const inner = { w: room.w - 2 * offset.x, h: room.h - offset.y - offset.x }
   const banded =
@@ -228,13 +283,14 @@ export function posterLayout(
             bands,
             within,
             room: inner,
-            shaped: (part) => cardWords(part, kit, sizes, cardText),
+            shaped: shape,
+            ...(columnGap === undefined ? {} : { columnGap }),
             refuse,
           },
           kit,
           sizes,
         )
-  const drawn = banded?.layout ?? layOut(members, parts, inner.w, kit, sizes, cardText)
+  const drawn = banded?.layout ?? layOut(members, parts, inner.w, sizes, shape)
   const layout: Layout =
     frame === undefined
       ? drawn
@@ -248,9 +304,9 @@ export function posterLayout(
             },
           ],
         }
-  if (layout.h > page.h)
-    refuse("elements", `these zones need ${String(layout.h)} px of height and the poster has ${String(page.h)}`)
-  const composed = compose(layout, kit, keyFor, sizes, shaded)
+  if (layout.h > room.h)
+    refuse("elements", `these zones need ${String(layout.h)} px of height and the poster has ${String(room.h)}`)
+  const composed = compose(layout, kit, keyFor, sizes, shaded, iconsAbove, banded?.crossed ?? new Set())
   const labelRoom =
     cardText === "labelled" ? { ...sizes, labelInset: sizes.labelInset + kit.number("{space.200}") } : sizes
   const shifted = banded && {
@@ -277,6 +333,7 @@ export function posterLayout(
       room,
       numberOf: (link) => steps.indexOf(link) + 1,
       emphasised: emphasise ? path : [],
+      faded,
       keyFor,
       refuse,
     },
@@ -293,7 +350,17 @@ export function posterLayout(
         ...arrows,
         ...(steps.length === 0
           ? []
-          : [stepsPanel(steps, { x: width + gap, y: 0, w: stepsWidth, h: page.h }, kit, refuse, sizes).frame]),
+          : [
+              stepsPanel(
+                steps,
+                below
+                  ? { x: 0, y: layout.h + gap, w: page.w, h: page.h, columns: stepColumns, titled: false }
+                  : { x: width + gap, y: 0, w: stepsWidth, h: page.h },
+                kit,
+                refuse,
+                sizes,
+              ).frame,
+            ]),
       ],
     },
     lanes,

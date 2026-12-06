@@ -59,8 +59,10 @@ export function bandedLayout(
     within,
     room,
     shaped,
+    columnGap,
     refuse,
   }: {
+    readonly columnGap?: number
     readonly members: readonly Member[]
     readonly parts: readonly ZonePart[]
     readonly bands: readonly Band[]
@@ -71,12 +73,17 @@ export function bandedLayout(
   },
   kit: Kit,
   sizes: PosterSizes,
-): { readonly layout: Layout; readonly placed: readonly Placed[]; readonly sides: (band: Band) => readonly number[] } {
+): {
+  readonly layout: Layout
+  readonly placed: readonly Placed[]
+  readonly sides: (band: Band) => readonly number[]
+  readonly crossed: ReadonlySet<string>
+} {
   const { gap, inset, heading, cardWidth } = sizes
   const overhang = kit.number("{space.200}")
   const parents = new Set(bands.flatMap(({ within: at }) => (at === "" ? [] : [at])))
   const clear = bands.length === 0 ? 0 : 2 * (inset + overhang)
-  const least = gap + clear
+  const least = (columnGap ?? gap) + clear
   const trial = columnsOf(members, least, kit, sizes, parents)
   const gaps = Math.max(1, gapsOf(members))
   const spread = Math.min(cardWidth, least + Math.max(0, room.w - trial.width - 2 * clear) / gaps)
@@ -179,6 +186,11 @@ export function bandedLayout(
     layout: { w: right + shift, h: height, nodes: tiles(members, 0, 0, 0) },
     placed: placed.map((band) => ({ ...band, x: band.x + shift })),
     sides: (band) => sides(band).map((edge) => edge + shift),
+    crossed: new Set(
+      zones
+        .filter(({ x, w }) => placed.some((band) => band.x < x + w && x < band.x + band.w))
+        .map(({ member }) => member.name),
+    ),
   }
 }
 

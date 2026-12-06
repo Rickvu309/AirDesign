@@ -194,6 +194,10 @@ export const highAvailability = defineBlock({
           job: "Serves checkout",
           split: "split it into two diagrams, one per group of tiers, and repeat the load balancer in both",
           snug: true,
+          traced: {
+            route: "Surviving route",
+            faded: elements.filter((part) => zoneOf(part) === failed).map(({ name }) => name),
+          },
         },
         refuse,
         kit,
