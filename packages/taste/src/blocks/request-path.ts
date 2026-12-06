@@ -14,6 +14,7 @@ import {
 } from "../request-path-sample.js"
 import { defineBlock } from "./define-block.js"
 import { rowBox, rowFrame, rowPlace, rowRoute, serviceRow } from "./service-row.js"
+import { longest, twoWords } from "./stage-wires.js"
 import { checkLinks, checkPath, layersOf, ranksOf, type ZoneLink, type ZonePart } from "./zone-layout.js"
 
 type Budget = Time & { readonly allowance?: Time }
@@ -44,6 +45,7 @@ const noHops = () => refuse("hops", "no latency data: use dynamic-view")
 const noBudget = () => refuse("budget", "message order only: use sequence-diagram")
 
 const columns = counts({ key: 3 }).key
+const spare = counts({ spare: 3 }).spare
 
 const wideSample = (kit: Kit) => kit.number("{sizing.requestPath.hopLimit}") === sizes.most
 
@@ -275,6 +277,20 @@ export const requestPath = defineBlock({
     const segments = segmentsOf(path, timings, plan)
     const layout = dimensions(elements, segments, kit)
     const { row, gap, inset, top, allocations, h } = layout
+    const room = (label: string) => kit.labelSize(label).w + 2 * kit.number("{space.150}") <= gap
+    for (const { from, to, says = "", over } of links) {
+      const words = says.trim()
+      if (room(words || over.trim())) continue
+      const name = `${from} to ${to}`
+      const charRoom = longest((length) => room(words.slice(0, length).trim()), words.length)
+      const overRoom = longest((length) => room(over.trim().slice(0, length).trim()), over.trim().length)
+      refuse(
+        "links",
+        words === ""
+          ? `shorten over "${over.trim()}" on ${name} to ${String(overRoom)} characters or fewer so its label fits the lane between cards`
+          : `shorten "${words}" on ${name} to ${String(Math.max(twoWords.length, charRoom - spare))} characters or fewer in total, spaces included, such as "${twoWords}", so its label fits the lane between cards`,
+      )
+    }
     const labels = path.map((name, at) =>
       kit.part(
         "label",

@@ -107,6 +107,7 @@ export const hpcCluster = defineBlock({
     ]),
   },
   variants: [],
+  fitNotes: ['With 2 access parts and 3 partitions, set `title` to "" and let the slide title state the finding.'],
   advice: "Use shorter names, fewer partitions, or split the cluster by partition family.",
   build: (input, kit) => {
     const { title, access, partitions, fabric, storage } = input

@@ -6,13 +6,17 @@ type Drop = { readonly name: string; readonly from: Cell; readonly to: Cell }
 
 export function checkDrop({ name, from, to }: Drop, cells: readonly (readonly (readonly Cell[])[])[], refuse: Refuse) {
   const column = cells[from.stage]!.flat(1)
-  if (column[column.indexOf(from) + 1] !== to)
-    refuse(
-      "links",
-      `${name}: a link inside one stage joins a card to the card straight below it. Move ${to.part.name} under ${from.part.name}`,
-    )
-  if (to.row === from.row)
-    refuse("links", `${name}: a link inside one stage moves to the lane below. Put ${to.part.name} in the next lane`)
+  if (column[column.indexOf(from) + 1] === to && to.row !== from.row) return
+  const lane = cells
+    .map((rows) => rows[from.row + 1]?.[0]?.part.lane?.trim())
+    .find((each) => each !== undefined && each !== "")
+  const leave = `leave ${to.part.name} out, with every link to it, and name it in the does of ${from.part.name}`
+  refuse(
+    "links",
+    lane === undefined
+      ? `${name}: a link inside one stage joins a card to the card straight below it, and ${from.part.name} has no lane below. Best: ${leave}. Or put ${to.part.name} in the next stage`
+      : `${name}: a link inside one stage joins a card to the card straight below it. Best: ${leave}. Or put ${to.part.name} in lane ${lane}, the lane after ${from.part.name}, listed before the other parts of that lane in elements`,
+  )
 }
 
 export function dropRoom<D extends Drop>(

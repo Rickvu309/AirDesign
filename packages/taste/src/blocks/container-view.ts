@@ -176,6 +176,9 @@ export const containerView = defineBlock({
   layout: "graph",
   purpose: "Show a C4 system's deployable applications, stores and external collaborators.",
   guidance: `Give one system boundary in zones. Match a container's layer to that name. Leave layer empty for a Person or an external software system. Give each container a technology or write "Technology undecided". Link each outsider directly to a container. Use says for the action and over for the protocol. Name a finding the diagram shows. Size auto moves past six containers to the poster, up to nine. ${neighbours}`,
+  fitNotes: [
+    "List parts in the order the main flow runs. Cards fill each boundary left to right, then wrap; outside parts sit to the right and people above. A link must join cards that sit side by side or one above the other. A link that skips a card, or crosses a wrapped row, is refused with the order to use. Keep `says` to 10 characters or fewer here.",
+  ],
   advice: split,
   formOf,
   bodyWidthAdvice: { field: "elements", note: "Use up to four containers, two per row, on a 4:3 slide." },

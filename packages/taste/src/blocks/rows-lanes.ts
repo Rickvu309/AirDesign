@@ -4,6 +4,7 @@ import { fixedFacts } from "../fixed-facts.js"
 import type { Kit } from "../parts/define-part.js"
 import { protocolWord } from "./card-labels.js"
 import type { RowsInput } from "./rows-layout.js"
+import { reorderable } from "./rows-order.js"
 import { longest, longestWords, twoWords } from "./stage-wires.js"
 
 type Line = Extract<Geometry, { kind: "line" }>
@@ -111,7 +112,19 @@ function gutterLimit(name: string, says: string, over: string, laneFor: (what: s
     return `shorten "${says}" on ${name} to two words of ${String(twoWords.length)} characters or fewer, such as "${twoWords}", so its label fits a clear gutter`
   return overRoom > 0
     ? `shorten over "${over}" on ${name} to ${String(overRoom)} characters or fewer so its label fits a clear gutter and says keeps two words`
-    : `there is no clear gutter for "${name}". Put the linked containers closer or split the view`
+    : undefined
+}
+
+export class NoGutter extends Error {
+  readonly from: string
+  readonly to: string
+  readonly cards: ReadonlyMap<string, Rect>
+  constructor(from: string, to: string, cards: ReadonlyMap<string, Rect>) {
+    super(`there is no clear gutter for "${from} to ${to}"`)
+    this.from = from
+    this.to = to
+    this.cards = cards
+  }
 }
 
 function labelSpots(segments: readonly Segment[], words: Pick<Rect, "w" | "h">, padding: number, step: number) {
@@ -290,6 +303,22 @@ function laneArrow(name: string, from: string, to: string, route: Route, dashed:
   })
 }
 
+function noRoute(
+  from: string,
+  to: string,
+  note: string | undefined,
+  cards: ReadonlyMap<string, Rect>,
+  refuse: RowsInput["refuse"],
+): never {
+  if (note === undefined) throw new NoGutter(from, to, cards)
+  try {
+    return refuse("links", note)
+  } catch (refusal) {
+    if (refusal instanceof Error) reorderable.set(refusal, "label")
+    throw refusal
+  }
+}
+
 export function rowsLanes(
   {
     links,
@@ -340,7 +369,7 @@ export function rowsLanes(
       })
     const route =
       laneFor(says.trim(), over.trim()) ??
-      refuse("links", gutterLimit(`${start} to ${end}`, says.trim(), over.trim(), laneFor))
+      noRoute(start, end, gutterLimit(`${start} to ${end}`, says.trim(), over.trim(), laneFor), cardBoxes, refuse)
     used.push(route)
     const name = `${key(start)} to ${key(end)}`
     lanes.set(name, [route.channel])

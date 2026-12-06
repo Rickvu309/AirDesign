@@ -129,7 +129,7 @@ describe("stage columns", () => {
   it("refuses a drop inside one lane", () => {
     const stacked = [...parts, { ...parts[0]!, name: "Refunds" }]
     expect(() => stageLayout({ parts: stacked, links: [link("Orders", "Refunds")], refuse, drops: true }, kit)).toThrow(
-      "Orders to Refunds: a link inside one stage moves to the lane below",
+      "Orders to Refunds: a link inside one stage joins a card to the card straight below it. Best: leave Refunds out, with every link to it, and name it in the does of Orders. Or put Refunds in lane Secondary, the lane after Orders",
     )
   })
 

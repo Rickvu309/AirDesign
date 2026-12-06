@@ -194,6 +194,9 @@ export const microservicesMap = defineBlock({
   layout: "graph",
   purpose: "Show one product's services in team lanes, their stores, calls and events.",
   guidance: `Give each domain lane a name and its owning team in zones. Put one service and the store it owns in each lane with layer; the lane pairs them, so leave the store unlinked. Add one shared gateway (type Gateway) or event bus (type Message bus) with layer empty, linked to services in two or more lanes. Give every link kind call or event, the operation or event contract in says and the protocol in over. Use protocolMeaning to explain a protocol in the key. Name a finding the map shows. Size auto uses the slide limits first. ${neighbours}`,
+  fitNotes: [
+    "List parts in the order the main flow runs. Cards fill each boundary left to right, then wrap; outside parts sit to the right and people above. A link must join cards that sit side by side or one above the other. A link that skips a card, or crosses a wrapped row, is refused with the order to use. Keep `says` to 10 characters or fewer here.",
+  ],
   advice: split,
   formOf,
   minimum: (props, _form, kit) => {
