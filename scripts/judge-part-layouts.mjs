@@ -56,7 +56,17 @@ const layouts = new Map([
       emptyHeight: 120,
     },
   ],
-  ["callout", { ...byColumn, columns: [234, 775, 1316], widths: [526, 526, 526], ink: { left: 7 } }],
+  [
+    "callout",
+    {
+      ...equalColumns,
+      explicitHardCases: true,
+      widths: [526, 526, 526],
+      ink: { left: 7 },
+      emptyHeight: 104,
+      specimenScales: [0.82, 1, 1.18],
+    },
+  ],
   [
     "caption",
     {
