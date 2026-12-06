@@ -1,295 +1,295 @@
 {
   "block": "head-to-head",
-  "definition": "sha256:ad2ad699ad44c951eeb8e862327853d05a6c787ef4868f2cf987e9f4dd28a875",
+  "definition": "sha256:c48f79dc903684696d54666771e48b451d9c506d6eacb25daef4a4bf6ad1943c",
   "checklist": "sha256:6a99d751393bff461e4dd7028367e8a9d23beb8519f6123d3edad864b7d692eb",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
-  "date": "2026-12-04",
+  "date": "2026-12-06",
   "images": {
-    "clinical": "sha256:a3e7c319abd3ea0e06ad768e989476292438b8ca0979dba3f86267c37128bb38",
-    "consulting": "sha256:1e8f2da1495f2b453717a726194aad07be79b0f347f41691bd24b213abc7a55e",
-    "editorial": "sha256:6ec310cf7374d98eef85713865d0cee840f2ed382b065e6fd6eb3e882f834d4f",
-    "midnight": "sha256:70f9a4c3498bfe96a7a1ef36344f669855b05e4b044d667a8cf7841c50be6ce7",
-    "neutral": "sha256:6beff39d078b276971ffedab928531e2b4deaab3f5699c9aab6ac6e1ab918fb5",
-    "technical": "sha256:5899a943ac671bb83a2b3dff00dc0aa00a57e6f23f48c923401d6e9c7bf7e846"
+    "clinical": "sha256:c4f45f0a2b20bf8c5e08cb59ec4efb76e4e60ed3d4f3ec2479526e18a30ebc5e",
+    "consulting": "sha256:7597e3c6a0850b765e52b2621e1da89e20789f9ae3a4c4e4941da5414d3643ca",
+    "editorial": "sha256:6000cea38ae0751d3e16cce304d044044f31a31f8fc2f95670ade19dab77f20e",
+    "midnight": "sha256:9daef5be8c1e2d0f51561d3687f31a5c34b5e29212243030535c814a50601043",
+    "neutral": "sha256:4144adaf1fa899d0db9e194120f17bbce8125f9588c558d5b0c4ad5b10c69181",
+    "technical": "sha256:1a44c88221514ba43fc43bae148d909d7b1c75c597ccbb08839005224293cbd2"
   },
   "answers": {
     "clinical": {
       "head-to-head-01": {
         "answer": "yes",
-        "evidence": "In the claims row both bars labeled 6 extend equally far from opposite edges of the middle band. In the first row 91 is slightly shorter than 97 on that row's mirrored scale."
+        "evidence": "The bars for 6 claims are equal in length and extend from the two flanks of the centre. In the first row 97 extends slightly farther than 91 using the same mirrored geometry."
       },
       "head-to-head-02": {
         "answer": "yes",
-        "evidence": "A blue set of four Cedar Parcel bars grows left and a dark green set of four Moorland Freight bars grows right, with the measure names between them."
+        "evidence": "Four blue Cedar bars run left from the measure band and four green Moorland bars run right. Every measure has one bar for each of these two rivals."
       },
       "head-to-head-03": {
         "answer": "yes",
-        "evidence": "Cedar Parcel appears once above the entire left column, and Moorland Freight above the entire right column, with all four measures aligned underneath."
+        "evidence": "Cedar Parcel heads the column with 97 and 2.1, while Moorland Freight heads the one with 91 and 3.4. That left-right assignment continues to renewals and claims."
       },
       "head-to-head-04": {
         "answer": "yes",
-        "evidence": "The center labels identify % for on-time deliveries and renewals, days for transit and claims per 1,000 parcels. Each label sits level with its own two values."
+        "evidence": "The middle labels distinguish percent, transit days and claims per 1,000 parcels. The note under the chart says the percent rows share a scale and the other bars should be compared within their row."
       },
       "head-to-head-05": {
         "answer": "yes",
-        "evidence": "The faster-delivery claim can be read directly from Transit days (lower), with 2.1 for Cedar and 3.4 for Moorland. Renewals is explicitly marked higher."
+        "evidence": "The headline credits Cedar for speed and renewals. Transit days is marked lower next to 2.1 vs 3.4, and Renewals is marked higher next to 92 vs 81."
       },
       "head-to-head-06": {
         "answer": "yes",
-        "evidence": "Transit days (lower) sits between the opposing bars. Its 2.1 appears left of the left tip and 3.4 right of the right tip."
+        "evidence": "On-time deliveries is centered between the bars, with 97 outside the blue bar’s left tip and 91 outside the green bar’s right tip. The other three measures repeat that placement."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The headline is dark and bold on white, and the blue-grey UK parcel delivery line is also on the clear white above the rival headings."
+        "evidence": "The title and rival headings have heavy dark lettering on white, and the smaller UK and Q2 2026 subtitle uses readable slate on white."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "On the top row 97 is just outside the blue bar beneath Cedar Parcel and 91 is just outside the green bar beneath Moorland Freight, both aligned with On-time deliveries."
+        "evidence": "The central Transit days label aligns with one pair only, and the nearby 2.1 and 3.4 clearly belong to the left and right bar tips on that line."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The subtitle refers to claims and the last row repeats Claims while making its denominator explicit as per 1,000 parcels."
+        "evidence": "The subtitle says claims and contract renewals, and the rows use the same words in Claims per 1,000 parcels and Renewals (%)."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The central dark bold ‘Claims per 1,000 parcels (lower)’ has an unfilled white band behind it, and the company labels use the same dark-on-white treatment."
+        "evidence": "The bold central wording, including the per-1,000 denominator, is dark on white in the open band between the bars."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "The two 6 labels flank the final pair in near-black ink on white, with a small gap separating each digit from its colored rectangle."
+        "evidence": "The small decimal labels 2.1 and 3.4 sit beyond their colored rectangles in high-contrast dark text on white."
       }
     },
     "consulting": {
       "head-to-head-01": {
         "answer": "yes",
-        "evidence": "The 2.1 day bar is a bit over half as long as the opposing 3.4 day bar, both starting at the center band. The two bottom bars labeled 6 reach equal distances outward."
+        "evidence": "The claims pair mirrors the same length for both 6s. The inner edges line up with the other rows, and the 2.1-to-3.4 transit pair grows outward in proportion to those values."
       },
       "head-to-head-02": {
         "answer": "yes",
-        "evidence": "There are two columns only, with cobalt on the left and navy on the right, and each of the four pairs points outward from a named measure."
+        "evidence": "The two sets are bright blue Cedar on the left and deep blue Moorland on the right. In rows such as Renewals the bars extend in opposing directions from the centre band."
       },
       "head-to-head-03": {
         "answer": "yes",
-        "evidence": "Cedar Parcel heads the bright-blue column and Moorland Freight the navy one. The transit and renewal pairs remain beneath those same names."
+        "evidence": "The left heading names Cedar Parcel over the brighter column from On-time deliveries through Claims. Moorland Freight names the darker column throughout."
       },
       "head-to-head-04": {
         "answer": "yes",
-        "evidence": "The middle row labels distinguish Transit days from Renewals (%) and Claims per 1,000 parcels, each lying on the same line as its two bar-end figures."
+        "evidence": "The on-time and renewal names contain %, Transit names days, and Claims names its per-1,000 basis. The footer asks for row-local comparisons outside the percent rows."
       },
       "head-to-head-05": {
         "answer": "yes",
-        "evidence": "Cedar's 92 versus 81 is interpreted with ‘higher’ in the renewal label, and its 2.1 versus 3.4 with ‘lower’ in the transit label."
+        "evidence": "For the headline’s speed result, the row explicitly pairs 2.1 and 3.4 with Transit days (lower). Its other cited result is labeled Renewals (%, higher)."
       },
       "head-to-head-06": {
         "answer": "yes",
-        "evidence": "Renewals (%, higher) is centered with 92 outside the left end of its cobalt bar and 81 beyond the navy bar's right end."
+        "evidence": "The longest middle label, Claims per 1,000 parcels (lower), remains between the bars. Both 6s sit beyond the outside tips, with all other numbers following the same arrangement."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The large Cedar title is nearly black and the subtitle ending Q2 2026 is dark grey, both printed directly on white."
+        "evidence": "The large dark Cedar finding is set directly on white. So are the two company names and the muted but still clearly defined geographic and time line."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The top row connects 97 and 91 to On-time deliveries by placing each number beside its own tip and keeping both on the measure's baseline."
+        "evidence": "Renewals sits level with 92 and 81, each number tucked just beyond the corresponding bright or deep blue tip on its side."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "‘Renewals (%, higher)’ repeats the renewal wording from the headline and contract renewals from the subtitle while giving the unit."
+        "evidence": "Renewals in the middle band uses the same everyday term as the headline’s renewal rate, with % added to give the unit. Claims retains the word used in the subtitle."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The rival headings and the middle Transit days text are black on white, with no colored bar behind those words."
+        "evidence": "The row names and parenthetical directions are dark and bold in the unfilled white strip between the two blues."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "The dark 2.1 and 3.4 sit in white space at the two outside ends of the transit row."
+        "evidence": "The dark 97 and 91 can be read against white because both are beyond the outer ends of their first-row bars, as are the remaining digits."
       }
     },
     "editorial": {
       "head-to-head-01": {
         "answer": "yes",
-        "evidence": "The opposing rust and olive tips align symmetrically around the middle in the 6-versus-6 claims row. In the renewal row the 81 bar is proportionately shorter than the 92 bar."
+        "evidence": "The two 6 bars make a symmetrical bottom pair. Above them the inner edge of the rust set and the inner edge of the olive set hold steady while the outer tips change with the values."
       },
       "head-to-head-02": {
         "answer": "yes",
-        "evidence": "The comparison has a single rust left-hand set and a single olive right-hand set. The bars extend away from each other across an open strip of row names."
+        "evidence": "The rust bars belong to Cedar and extend left of the gap, and the olive bars belong to Moorland and extend right. Those are the only two sets across the four measures."
       },
       "head-to-head-03": {
         "answer": "yes",
-        "evidence": "The rust column stays beneath Cedar Parcel and the olive column stays beneath Moorland Freight from the first on-time row to the final claims row."
+        "evidence": "The bold company names sit above their own sides at the top. Tracing downward keeps Cedar over the 97, 2.1, 92 and 6 column and Moorland over the other four values."
       },
       "head-to-head-04": {
         "answer": "yes",
-        "evidence": "The center strip gives days alongside the 2.1 and 3.4 pair, percentages for the two rate rows, and a per-1,000-parcel denominator for the bottom pair of sixes."
+        "evidence": "Days in the second row and per 1,000 parcels in the last row distinguish the unlike units from the two % measures. The note on the cream below the bars tells readers when to stay in one row."
       },
       "head-to-head-05": {
         "answer": "yes",
-        "evidence": "The central Transit days label says lower, so Cedar's shorter rust bar at 2.1 supports the faster claim. The renewal line separately says higher."
+        "evidence": "The word lower resolves the speed comparison despite Cedar having the shorter transit bar. The renewal direction says higher, which matches the headline’s claim about Cedar’s 92 against 81."
       },
       "head-to-head-06": {
         "answer": "yes",
-        "evidence": "The wide claims caption remains fully in the center strip, and the 6 on each side is placed on cream just beyond its bar's outer edge."
+        "evidence": "Transit days sits in the open central corridor. Its 2.1 is printed just before the left rust tip and its 3.4 just after the right olive tip, like the other pairs."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The black headline and deeper brown-grey subtitle are placed on plain cream above the column headings."
+        "evidence": "The large finding and the centered rival names use nearly black ink over cream. The context line under the finding is a darker warm gray on that same surface."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The 2.1 beside the short rust bar and the 3.4 by the longer olive bar sit opposite the centered Transit days label on the same row."
+        "evidence": "The label On-time deliveries (%, higher) is centered on the first pair and the numbers 97 and 91 align to the outer tips of that pair."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The claims row uses the same word as the subtitle and extends it to Claims per 1,000 parcels, giving a plain description of what the sixes measure."
+        "evidence": "The subtitle discusses parcel delivery and claims. The central row names retain deliveries and claims and spell out the measurement basis in ordinary words."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "On-time deliveries and the adjacent measure labels show in thick dark ink over a cream center column, with the same contrast for the two rival names."
+        "evidence": "The central labels, including the % and higher in the first row, appear in near-black against uninterrupted cream."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "The 97 and 91 at the outside ends of the first pair are nearly black on cream and separated cleanly from both fills."
+        "evidence": "The 92 and 81 are dark ink on cream immediately past their colored ends. The remaining number pairs use that same light space outside the bars."
       }
     },
     "midnight": {
       "head-to-head-01": {
         "answer": "yes",
-        "evidence": "The matching 6 values at the bottom have equally long blue and teal bars growing from the edges of the center band. In transit the 2.1 bar covers about three fifths of the distance of the opposing 3.4."
+        "evidence": "The equal pair of 6s extends the same distance from either boundary of the central strip. The 92 and 81 pair extends proportionally from the same respective left and right starts."
       },
       "head-to-head-02": {
         "answer": "yes",
-        "evidence": "All blue Cedar bars run toward the left and all teal Moorland bars run toward the right. Those two sets are the only rivals shown."
+        "evidence": "The chart draws one periwinkle bar to the left and one teal bar to the right on each level, corresponding to the only two named rivals."
       },
       "head-to-head-03": {
         "answer": "yes",
-        "evidence": "White headings name Cedar Parcel over the blue bars and Moorland Freight over the teal bars. The 97 and 91 pair and the later 92 and 81 pair keep that left-to-right assignment."
+        "evidence": "The white Cedar Parcel heading is directly over the periwinkle side and Moorland Freight is directly over the teal side. Their bars keep those positions from first row to last."
       },
       "head-to-head-04": {
         "answer": "yes",
-        "evidence": "The central captions spell out days and claims per 1,000 parcels and give % for both rates. Each caption and its blue and teal values share a horizontal lane."
+        "evidence": "The dark-slide label band includes both % markers, Transit days and Claims per 1,000 parcels. The blue-gray footer expressly confines comparisons of the other bars to the same row."
       },
       "head-to-head-05": {
         "answer": "yes",
-        "evidence": "The title's faster and higher-renewal claims correspond to ‘Transit days (lower)’ and ‘Renewals (%, higher)’ between the bars."
+        "evidence": "The two rows behind the headline explicitly say lower for Transit days and higher for Renewals, explaining why Cedar leads with 2.1 days and 92% respectively."
       },
       "head-to-head-06": {
         "answer": "yes",
-        "evidence": "On-time deliveries occupies the central navy band. The 97 and 91 are set in the navy margins outside the outer tips."
+        "evidence": "The measure names run down the clear dark middle. On the Renewals line, 92 and 81 sit on the dark field beyond the blue left tip and teal right tip respectively."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The white Cedar headline is easy to distinguish on navy, and the slate-blue line containing UK and Q2 2026 remains clearly visible underneath."
+        "evidence": "The headline and company names are near-white in the navy header region, with a clearly visible lighter slate UK parcel delivery subtitle."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The 92 at the left blue tip and the 81 at the right teal tip are vertically aligned with Renewals in the middle and sit under their respective company headings."
+        "evidence": "The Claims per 1,000 parcels label anchors the bottom pair and both white 6s attach visually to their respective colored tips on the same line."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Renewals in the center repeats the contract renewals named in the subtitle, and the percent unit expresses the rate called out in the headline."
+        "evidence": "The center uses Transit days to express the speed described in the headline and repeats the subtitle’s renewals and claims vocabulary in the lower rows."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "White Transit days and Claims per 1,000 parcels have clear separation from the dark strip between the saturated fills."
+        "evidence": "Each central measure is set boldly in white. The parentheticals have the same weight and strong contrast over navy as the rest of each label."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "The white 2.1 and 3.4 are positioned over unfilled navy beyond the left blue and right teal tips."
+        "evidence": "The 6 on each side of the last row is bright on dark navy with a gap between digit and fill. The other values are also outside their bars on navy."
       }
     },
     "neutral": {
       "head-to-head-01": {
         "answer": "yes",
-        "evidence": "The bottom 6 and 6 bars are equal in length, and the first-row 97 extends slightly farther left than 91 extends right. Both sides start from the corresponding edge of the central band."
+        "evidence": "The two sides share symmetric origins beside the label band. The matched claims lengths visibly confirm the equal scale for 6, and the higher on-time value of 97 reaches farther than 91."
       },
       "head-to-head-02": {
         "answer": "yes",
-        "evidence": "One blue rival gets the left direction and one teal rival gets the right direction across all four pairs, leaving the measure labels between the two."
+        "evidence": "The only bars are Cedar’s blue group to the left and Moorland’s green group to the right. Each row leaves the measure label between the opposing directions."
       },
       "head-to-head-03": {
         "answer": "yes",
-        "evidence": "Cedar Parcel is centered above the left bar area and Moorland Freight above the right. The names apply through the bottom row, where both sides show 6."
+        "evidence": "Cedar Parcel appears above every left-side reading through the claims tie, and Moorland Freight appears above the entire right-side column."
       },
       "head-to-head-04": {
         "answer": "yes",
-        "evidence": "On-time deliveries and Renewals carry % in their captions. The other captions give days and claims per 1,000 parcels, with matched amounts flanking each measure."
+        "evidence": "The labels distinguish the delivery and renewal percentages from days and claims per 1,000 parcels. The sentence below the chart states which rows share a scale and directs readers to compare others within their row."
       },
       "head-to-head-05": {
         "answer": "yes",
-        "evidence": "The shorter blue transit bar can be read as favorable because the middle label specifies lower. The renewal label says higher beside the blue 92 and teal 81."
+        "evidence": "The speed claim corresponds to a Transit days label that says lower beside the shorter Cedar bar. The label for the higher renewal result explicitly includes higher."
       },
       "head-to-head-06": {
         "answer": "yes",
-        "evidence": "The Transit days caption occupies the middle, while Cedar's 2.1 faces outward on the left and Moorland's 3.4 sits past the right tip."
+        "evidence": "The top 97 lies immediately to the left of the blue tip and 91 to the right of the green tip. All four measure names are in the centre and the other values follow the same outer placement."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The title is set in heavy near-black type on white and the UK, claims and renewals subtitle is distinct in dark grey below it."
+        "evidence": "The finding and rival headings use near-black lettering on white, and the gray Q2 2026 context line has clear contrast against that same background."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The two 6s tie unambiguously to the Claims per 1,000 parcels row because each is immediately beyond the bar on its side of that label."
+        "evidence": "The 2.1 and 3.4 lie directly on the Transit days line and tightly adjoin the relevant tips, while On-time deliveries is visibly attached to a separate pair above."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The title's ‘higher renewal rate’ maps directly to the plain caption ‘Renewals (%, higher)’ in the third row."
+        "evidence": "Claims per 1,000 parcels expands the subtitle’s claims into a plain measurement and Renewals keeps the term used in the title and subtitle."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The black rival headings and black central row names sit against open white, including the parenthetical ‘lower’ on the last row."
+        "evidence": "The 1,000 in the claims label and the short word lower are dark and crisp in the unfilled white centre band."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "The 92 and 81 values beyond the blue and teal renewal bars use dark ink against the white outside margins."
+        "evidence": "The 81 to the right of the green renewal bar reads almost black on white, like the 92 across from it and the rest of the value labels."
       }
     },
     "technical": {
       "head-to-head-01": {
         "answer": "yes",
-        "evidence": "The identical claims values draw equal-length marks off the middle band, while on renewals the 81 mark ends a little closer inward than the opposing 92 mark."
+        "evidence": "The inward edges align consistently for all four measure rows. The 6-to-6 comparison gives equally long bars and the 2.1-to-3.4 comparison has outward lengths consistent with that row’s ratio."
       },
       "head-to-head-02": {
         "answer": "yes",
-        "evidence": "The cool pale slide depicts two opponents, with navy marks extending left from the measure area and dark teal marks extending right."
+        "evidence": "One dark blue Cedar set stretches outward to the left of the measure names and one dark teal Moorland set stretches outward to the right. There are exactly two bars in each pair."
       },
       "head-to-head-03": {
         "answer": "yes",
-        "evidence": "Cedar Parcel is printed above every navy measure position at left and Moorland Freight above the teal column at right. Nothing changes sides between on-time deliveries and claims."
+        "evidence": "Each group has exactly one company name over it. Cedar Parcel sits above the left cluster of blue bars and Moorland Freight above the right teal cluster for all rows."
       },
       "head-to-head-04": {
         "answer": "yes",
-        "evidence": "The printed 2.1 and 3.4 flank a single Transit days caption. The adjoining rows separately identify their own units as % or claims per 1,000 parcels."
+        "evidence": "The row text explicitly names days, percent, or claims per 1,000 parcels. The note under the 6-to-6 pair says to compare nonpercentage bars within the row."
       },
       "head-to-head-05": {
         "answer": "yes",
-        "evidence": "Transit days explicitly says lower and Renewals says higher, indicating why Cedar's 2.1 and 92 support the two comparisons in the headline."
+        "evidence": "Cedar’s 2.1 is presented with Transit days (lower), and its 92 is presented with Renewals (%, higher). Both preferences are printed in the row labels supporting the finding."
       },
       "head-to-head-06": {
         "answer": "yes",
-        "evidence": "In the renewal lane, the name is centered between the two inner bar edges, and 92 and 81 appear outboard of the marks rather than in that middle space."
+        "evidence": "The claims measure fits entirely in the pale central band and both 6s appear just past the outward ends. The decimal and percent values are also placed outside their bars."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The navy title and the smaller slate UK parcel delivery subtitle are clearly delineated against the pale blue-grey ground."
+        "evidence": "Dark navy dominates the headline and two company titles against the pale blue-gray field. The date and coverage line appears in a lighter but still dark slate."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The 97 and 91 are adjacent to different colored tips in the same On-time deliveries row, directly below the appropriate rival names."
+        "evidence": "The centered Renewals (%, higher) label sits between the third-row bars. Reading along it leads to 92 at the left tip and 81 at the right tip."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The subtitle names claims in ordinary language, and the fourth row preserves that term with the more specific Claims per 1,000 parcels."
+        "evidence": "The descriptive row names carry through the exhibit’s wording, including the term claims from the subtitle and renewals from the headline, with their units appended."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The bold central On-time deliveries and the two company headings use dark navy text on the unfilled pale area."
+        "evidence": "The bold navy labels read cleanly on pale blue-gray between the bar groups, including the full text of On-time deliveries (%, higher)."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "The 2.1 and 3.4 numerals are dark on cool light space to the left and right of their respective transit marks."
+        "evidence": "The dark 3.4 is printed in open pale space beyond the teal tip, as is the 2.1 outside the opposite bar. The other number pairs use the same high-contrast placement."
       }
     }
   },
@@ -984,6 +984,297 @@
           "value-label-contrast": {
             "answer": "yes",
             "evidence": "Each dark value is on the pale background beyond a colored bar."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:ad2ad699ad44c951eeb8e862327853d05a6c787ef4868f2cf987e9f4dd28a875",
+      "checklist": "sha256:6a99d751393bff461e4dd7028367e8a9d23beb8519f6123d3edad864b7d692eb",
+      "images": {
+        "clinical": "sha256:a3e7c319abd3ea0e06ad768e989476292438b8ca0979dba3f86267c37128bb38",
+        "consulting": "sha256:1e8f2da1495f2b453717a726194aad07be79b0f347f41691bd24b213abc7a55e",
+        "editorial": "sha256:6ec310cf7374d98eef85713865d0cee840f2ed382b065e6fd6eb3e882f834d4f",
+        "midnight": "sha256:70f9a4c3498bfe96a7a1ef36344f669855b05e4b044d667a8cf7841c50be6ce7",
+        "neutral": "sha256:6beff39d078b276971ffedab928531e2b4deaab3f5699c9aab6ac6e1ab918fb5",
+        "technical": "sha256:5899a943ac671bb83a2b3dff00dc0aa00a57e6f23f48c923401d6e9c7bf7e846"
+      },
+      "date": "2026-12-04",
+      "answers": {
+        "clinical": {
+          "head-to-head-01": {
+            "answer": "yes",
+            "evidence": "In the claims row both bars labeled 6 extend equally far from opposite edges of the middle band. In the first row 91 is slightly shorter than 97 on that row's mirrored scale."
+          },
+          "head-to-head-02": {
+            "answer": "yes",
+            "evidence": "A blue set of four Cedar Parcel bars grows left and a dark green set of four Moorland Freight bars grows right, with the measure names between them."
+          },
+          "head-to-head-03": {
+            "answer": "yes",
+            "evidence": "Cedar Parcel appears once above the entire left column, and Moorland Freight above the entire right column, with all four measures aligned underneath."
+          },
+          "head-to-head-04": {
+            "answer": "yes",
+            "evidence": "The center labels identify % for on-time deliveries and renewals, days for transit and claims per 1,000 parcels. Each label sits level with its own two values."
+          },
+          "head-to-head-05": {
+            "answer": "yes",
+            "evidence": "The faster-delivery claim can be read directly from Transit days (lower), with 2.1 for Cedar and 3.4 for Moorland. Renewals is explicitly marked higher."
+          },
+          "head-to-head-06": {
+            "answer": "yes",
+            "evidence": "Transit days (lower) sits between the opposing bars. Its 2.1 appears left of the left tip and 3.4 right of the right tip."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The headline is dark and bold on white, and the blue-grey UK parcel delivery line is also on the clear white above the rival headings."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "On the top row 97 is just outside the blue bar beneath Cedar Parcel and 91 is just outside the green bar beneath Moorland Freight, both aligned with On-time deliveries."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The subtitle refers to claims and the last row repeats Claims while making its denominator explicit as per 1,000 parcels."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The central dark bold ‘Claims per 1,000 parcels (lower)’ has an unfilled white band behind it, and the company labels use the same dark-on-white treatment."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "The two 6 labels flank the final pair in near-black ink on white, with a small gap separating each digit from its colored rectangle."
+          }
+        },
+        "consulting": {
+          "head-to-head-01": {
+            "answer": "yes",
+            "evidence": "The 2.1 day bar is a bit over half as long as the opposing 3.4 day bar, both starting at the center band. The two bottom bars labeled 6 reach equal distances outward."
+          },
+          "head-to-head-02": {
+            "answer": "yes",
+            "evidence": "There are two columns only, with cobalt on the left and navy on the right, and each of the four pairs points outward from a named measure."
+          },
+          "head-to-head-03": {
+            "answer": "yes",
+            "evidence": "Cedar Parcel heads the bright-blue column and Moorland Freight the navy one. The transit and renewal pairs remain beneath those same names."
+          },
+          "head-to-head-04": {
+            "answer": "yes",
+            "evidence": "The middle row labels distinguish Transit days from Renewals (%) and Claims per 1,000 parcels, each lying on the same line as its two bar-end figures."
+          },
+          "head-to-head-05": {
+            "answer": "yes",
+            "evidence": "Cedar's 92 versus 81 is interpreted with ‘higher’ in the renewal label, and its 2.1 versus 3.4 with ‘lower’ in the transit label."
+          },
+          "head-to-head-06": {
+            "answer": "yes",
+            "evidence": "Renewals (%, higher) is centered with 92 outside the left end of its cobalt bar and 81 beyond the navy bar's right end."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The large Cedar title is nearly black and the subtitle ending Q2 2026 is dark grey, both printed directly on white."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The top row connects 97 and 91 to On-time deliveries by placing each number beside its own tip and keeping both on the measure's baseline."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "‘Renewals (%, higher)’ repeats the renewal wording from the headline and contract renewals from the subtitle while giving the unit."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The rival headings and the middle Transit days text are black on white, with no colored bar behind those words."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "The dark 2.1 and 3.4 sit in white space at the two outside ends of the transit row."
+          }
+        },
+        "editorial": {
+          "head-to-head-01": {
+            "answer": "yes",
+            "evidence": "The opposing rust and olive tips align symmetrically around the middle in the 6-versus-6 claims row. In the renewal row the 81 bar is proportionately shorter than the 92 bar."
+          },
+          "head-to-head-02": {
+            "answer": "yes",
+            "evidence": "The comparison has a single rust left-hand set and a single olive right-hand set. The bars extend away from each other across an open strip of row names."
+          },
+          "head-to-head-03": {
+            "answer": "yes",
+            "evidence": "The rust column stays beneath Cedar Parcel and the olive column stays beneath Moorland Freight from the first on-time row to the final claims row."
+          },
+          "head-to-head-04": {
+            "answer": "yes",
+            "evidence": "The center strip gives days alongside the 2.1 and 3.4 pair, percentages for the two rate rows, and a per-1,000-parcel denominator for the bottom pair of sixes."
+          },
+          "head-to-head-05": {
+            "answer": "yes",
+            "evidence": "The central Transit days label says lower, so Cedar's shorter rust bar at 2.1 supports the faster claim. The renewal line separately says higher."
+          },
+          "head-to-head-06": {
+            "answer": "yes",
+            "evidence": "The wide claims caption remains fully in the center strip, and the 6 on each side is placed on cream just beyond its bar's outer edge."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The black headline and deeper brown-grey subtitle are placed on plain cream above the column headings."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The 2.1 beside the short rust bar and the 3.4 by the longer olive bar sit opposite the centered Transit days label on the same row."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The claims row uses the same word as the subtitle and extends it to Claims per 1,000 parcels, giving a plain description of what the sixes measure."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "On-time deliveries and the adjacent measure labels show in thick dark ink over a cream center column, with the same contrast for the two rival names."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "The 97 and 91 at the outside ends of the first pair are nearly black on cream and separated cleanly from both fills."
+          }
+        },
+        "midnight": {
+          "head-to-head-01": {
+            "answer": "yes",
+            "evidence": "The matching 6 values at the bottom have equally long blue and teal bars growing from the edges of the center band. In transit the 2.1 bar covers about three fifths of the distance of the opposing 3.4."
+          },
+          "head-to-head-02": {
+            "answer": "yes",
+            "evidence": "All blue Cedar bars run toward the left and all teal Moorland bars run toward the right. Those two sets are the only rivals shown."
+          },
+          "head-to-head-03": {
+            "answer": "yes",
+            "evidence": "White headings name Cedar Parcel over the blue bars and Moorland Freight over the teal bars. The 97 and 91 pair and the later 92 and 81 pair keep that left-to-right assignment."
+          },
+          "head-to-head-04": {
+            "answer": "yes",
+            "evidence": "The central captions spell out days and claims per 1,000 parcels and give % for both rates. Each caption and its blue and teal values share a horizontal lane."
+          },
+          "head-to-head-05": {
+            "answer": "yes",
+            "evidence": "The title's faster and higher-renewal claims correspond to ‘Transit days (lower)’ and ‘Renewals (%, higher)’ between the bars."
+          },
+          "head-to-head-06": {
+            "answer": "yes",
+            "evidence": "On-time deliveries occupies the central navy band. The 97 and 91 are set in the navy margins outside the outer tips."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The white Cedar headline is easy to distinguish on navy, and the slate-blue line containing UK and Q2 2026 remains clearly visible underneath."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The 92 at the left blue tip and the 81 at the right teal tip are vertically aligned with Renewals in the middle and sit under their respective company headings."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Renewals in the center repeats the contract renewals named in the subtitle, and the percent unit expresses the rate called out in the headline."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "White Transit days and Claims per 1,000 parcels have clear separation from the dark strip between the saturated fills."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "The white 2.1 and 3.4 are positioned over unfilled navy beyond the left blue and right teal tips."
+          }
+        },
+        "neutral": {
+          "head-to-head-01": {
+            "answer": "yes",
+            "evidence": "The bottom 6 and 6 bars are equal in length, and the first-row 97 extends slightly farther left than 91 extends right. Both sides start from the corresponding edge of the central band."
+          },
+          "head-to-head-02": {
+            "answer": "yes",
+            "evidence": "One blue rival gets the left direction and one teal rival gets the right direction across all four pairs, leaving the measure labels between the two."
+          },
+          "head-to-head-03": {
+            "answer": "yes",
+            "evidence": "Cedar Parcel is centered above the left bar area and Moorland Freight above the right. The names apply through the bottom row, where both sides show 6."
+          },
+          "head-to-head-04": {
+            "answer": "yes",
+            "evidence": "On-time deliveries and Renewals carry % in their captions. The other captions give days and claims per 1,000 parcels, with matched amounts flanking each measure."
+          },
+          "head-to-head-05": {
+            "answer": "yes",
+            "evidence": "The shorter blue transit bar can be read as favorable because the middle label specifies lower. The renewal label says higher beside the blue 92 and teal 81."
+          },
+          "head-to-head-06": {
+            "answer": "yes",
+            "evidence": "The Transit days caption occupies the middle, while Cedar's 2.1 faces outward on the left and Moorland's 3.4 sits past the right tip."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The title is set in heavy near-black type on white and the UK, claims and renewals subtitle is distinct in dark grey below it."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The two 6s tie unambiguously to the Claims per 1,000 parcels row because each is immediately beyond the bar on its side of that label."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The title's ‘higher renewal rate’ maps directly to the plain caption ‘Renewals (%, higher)’ in the third row."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The black rival headings and black central row names sit against open white, including the parenthetical ‘lower’ on the last row."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "The 92 and 81 values beyond the blue and teal renewal bars use dark ink against the white outside margins."
+          }
+        },
+        "technical": {
+          "head-to-head-01": {
+            "answer": "yes",
+            "evidence": "The identical claims values draw equal-length marks off the middle band, while on renewals the 81 mark ends a little closer inward than the opposing 92 mark."
+          },
+          "head-to-head-02": {
+            "answer": "yes",
+            "evidence": "The cool pale slide depicts two opponents, with navy marks extending left from the measure area and dark teal marks extending right."
+          },
+          "head-to-head-03": {
+            "answer": "yes",
+            "evidence": "Cedar Parcel is printed above every navy measure position at left and Moorland Freight above the teal column at right. Nothing changes sides between on-time deliveries and claims."
+          },
+          "head-to-head-04": {
+            "answer": "yes",
+            "evidence": "The printed 2.1 and 3.4 flank a single Transit days caption. The adjoining rows separately identify their own units as % or claims per 1,000 parcels."
+          },
+          "head-to-head-05": {
+            "answer": "yes",
+            "evidence": "Transit days explicitly says lower and Renewals says higher, indicating why Cedar's 2.1 and 92 support the two comparisons in the headline."
+          },
+          "head-to-head-06": {
+            "answer": "yes",
+            "evidence": "In the renewal lane, the name is centered between the two inner bar edges, and 92 and 81 appear outboard of the marks rather than in that middle space."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The navy title and the smaller slate UK parcel delivery subtitle are clearly delineated against the pale blue-grey ground."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The 97 and 91 are adjacent to different colored tips in the same On-time deliveries row, directly below the appropriate rival names."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The subtitle names claims in ordinary language, and the fourth row preserves that term with the more specific Claims per 1,000 parcels."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The bold central On-time deliveries and the two company headings use dark navy text on the unfilled pale area."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "The 2.1 and 3.4 numerals are dark on cool light space to the left and right of their respective transit marks."
           }
         }
       }

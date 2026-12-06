@@ -1,6 +1,6 @@
 {
   "block": "head-to-head",
-  "definition": "sha256:ad2ad699ad44c951eeb8e862327853d05a6c787ef4868f2cf987e9f4dd28a875",
+  "definition": "sha256:c48f79dc903684696d54666771e48b451d9c506d6eacb25daef4a4bf6ad1943c",
   "checklist": "sha256:6a99d751393bff461e4dd7028367e8a9d23beb8519f6123d3edad864b7d692eb",
   "judge": {
     "vendor": "anthropic",

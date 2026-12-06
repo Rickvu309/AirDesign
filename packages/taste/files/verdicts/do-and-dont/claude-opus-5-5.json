@@ -1,0 +1,272 @@
+{
+  "block": "do-and-dont",
+  "definition": "sha256:f3aebeb053001005f30fe7d09e3aaf755117eaa055b99db0bfb4c8f74236fd6e",
+  "checklist": "sha256:4a4abc42e9741bbc302d0f8cd0f8ca87dd7e725fc83052ccca53f1345c50d8a7",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-06",
+  "images": {
+    "clinical": "sha256:fc4d912d8bec6b9815543a8e36d431e37e968ffefdf48aa98232206947c82016",
+    "consulting": "sha256:94eb23690c0c59bff33bb28a51f8212748471e316266f00667f73b17a8399a7f",
+    "editorial": "sha256:7644e5dcfe276e7b759ca6c3654832a7e20247ba9914bd8a3abf6aa27ab7a8cc",
+    "midnight": "sha256:c47c07a949b9a58912459089ab9043e96e10291ba784a2a6b1b901f84469e84c",
+    "neutral": "sha256:d4bf963342550774dde168b2cf1f522743c4f8e63eb085ea202afeb0b57815cc",
+    "technical": "sha256:af83ad973d9a92388d890b6c7c2375054ffa0feb27b97e95b2f41334e78a3027"
+  },
+  "answers": {
+    "clinical": {
+      "do-and-dont-paired-subject": {
+        "answer": "yes",
+        "evidence": "Each row pairs one subject: row 2 'Round to what the decision needs: $4.2M' faces 'Print every digit: $4,213,587.62', both about number precision."
+      },
+      "do-and-dont-sides-named": {
+        "answer": "yes",
+        "evidence": "Bold column headings 'Do' at left and 'Don't' at x~985 sit above a dark rule and name each side."
+      },
+      "do-and-dont-mark-pair": {
+        "answer": "n/a",
+        "evidence": "No marks carry the sides: there are no tick or cross icons, only the bold text headings 'Do' and 'Don't' over two text columns."
+      },
+      "do-and-dont-not-colour-alone": {
+        "answer": "yes",
+        "evidence": "Both columns are the same dark grey on white; only the words 'Do' and 'Don't' in the header row tell them apart, so colour plays no part."
+      },
+      "do-and-dont-names-the-fault": {
+        "answer": "yes",
+        "evidence": "Every don't states its fault in words, e.g. 'Leave numbers unsourced: the board cannot check them' and 'a 3% change looks like 30%'."
+      },
+      "do-and-dont-do-first": {
+        "answer": "yes",
+        "evidence": "The Do column starts at the left margin (x~120) and the Don't column sits to its right, so do reads first in each row."
+      },
+      "do-and-dont-text-stands-alone": {
+        "answer": "yes",
+        "evidence": "The table is all text in four rows; each sentence carries the full guidance itself, e.g. 'Start bars at zero so their lengths compare' and its reason."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Four rows are separated by thin light-grey hairlines and even padding; no blank spacer row or empty column appears between them."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Cell text is near-black Source Sans on a pure white slide, well above 4.5:1."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Title 'Make the finding clear and the numbers easy to check' is bold near-black on white, far beyond 3:1 for large text."
+      }
+    },
+    "consulting": {
+      "do-and-dont-paired-subject": {
+        "answer": "yes",
+        "evidence": "Row 3 pairs 'Start bars at zero so their lengths compare' with 'Cut the axis to stretch a gap', the same axis-baseline subject; the other three rows pair likewise."
+      },
+      "do-and-dont-sides-named": {
+        "answer": "yes",
+        "evidence": "The header row reads 'Do' and 'Don't' in bold dark-navy type, sitting about y=372 above a heavy navy rule."
+      },
+      "do-and-dont-mark-pair": {
+        "answer": "n/a",
+        "evidence": "Sides are carried by the word headings 'Do' and 'Don't', not by marks; no check, cross or symbol appears next to any item."
+      },
+      "do-and-dont-not-colour-alone": {
+        "answer": "yes",
+        "evidence": "Both columns use the identical navy-black body text; the side is told only by the heading words, readable in greyscale."
+      },
+      "do-and-dont-names-the-fault": {
+        "answer": "yes",
+        "evidence": "'Use a topic title: \"Churn update\" leaves out what changed' names the fault after the colon; the precision row says it 'hides the size behind its precision'."
+      },
+      "do-and-dont-do-first": {
+        "answer": "yes",
+        "evidence": "Do occupies the left half from x=120 to ~900 and Don't begins at x=985, so the approved version is read first."
+      },
+      "do-and-dont-text-stands-alone": {
+        "answer": "yes",
+        "evidence": "Text only, no imagery: 'Name the source and its date under each chart' gives the full instruction by itself."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Rows at y~451, 530, 608, 687 are divided by pale grey rules with padding, and no empty row or gutter column is inserted."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Body cells are dark navy-black text on white, comfortably above 4.5:1."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The larger bold navy title and the 'Do'/'Don't' headings sit on white at very high contrast."
+      }
+    },
+    "editorial": {
+      "do-and-dont-paired-subject": {
+        "answer": "yes",
+        "evidence": "Row 4 matches 'Name the source and its date under each chart' with 'Leave numbers unsourced', both about sourcing; every don't mirrors the do beside it."
+      },
+      "do-and-dont-sides-named": {
+        "answer": "yes",
+        "evidence": "Column headings 'Do' and 'Don't' in a bold grotesque sit over a black rule on the cream page."
+      },
+      "do-and-dont-mark-pair": {
+        "answer": "n/a",
+        "evidence": "No marks are used: no tick or cross glyphs, the cream table relies on the two heading words 'Do' and 'Don't'."
+      },
+      "do-and-dont-not-colour-alone": {
+        "answer": "yes",
+        "evidence": "All text is the same warm near-black on cream; the heading words, not any colour, separate do from don't."
+      },
+      "do-and-dont-names-the-fault": {
+        "answer": "yes",
+        "evidence": "'Cut the axis to stretch a gap: a 3% change looks like 30%' spells out the distortion in words rather than showing a cut chart."
+      },
+      "do-and-dont-do-first": {
+        "answer": "yes",
+        "evidence": "'Do' heads the left column at the margin; 'Don't' heads the right column beginning near mid-slide."
+      },
+      "do-and-dont-text-stands-alone": {
+        "answer": "yes",
+        "evidence": "Items are written sentences on cream; 'Lead with the finding: \"New onboarding cut churn by 4 points\"' gives the instruction and a worked example in words."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Thin beige-grey hairlines split the four rows; spacing comes from padding with no blank cream spacer rows."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black cell text on the off-white cream background is well over 4.5:1."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold black title on the cream ground at large size is clearly above 3:1."
+      }
+    },
+    "midnight": {
+      "do-and-dont-paired-subject": {
+        "answer": "yes",
+        "evidence": "On the dark slide each don't answers its do: '$4.2M' rounding against '$4,213,587.62', topic title against finding title, sourced against unsourced."
+      },
+      "do-and-dont-sides-named": {
+        "answer": "yes",
+        "evidence": "White bold headings 'Do' and 'Don't' top the two columns above a white rule on the navy background."
+      },
+      "do-and-dont-mark-pair": {
+        "answer": "n/a",
+        "evidence": "There are no marks carrying the sides; the dark table names them with the white text headings 'Do' and 'Don't' only."
+      },
+      "do-and-dont-not-colour-alone": {
+        "answer": "yes",
+        "evidence": "Every item is the same white type on navy; the words in the header row are the only distinction, so no colour cue is needed."
+      },
+      "do-and-dont-names-the-fault": {
+        "answer": "yes",
+        "evidence": "Each right-hand item has a colon clause naming the harm, e.g. 'the board cannot check them' in the last row."
+      },
+      "do-and-dont-do-first": {
+        "answer": "yes",
+        "evidence": "Do is the left column starting at x=120; Don't follows to the right at x~985."
+      },
+      "do-and-dont-text-stands-alone": {
+        "answer": "yes",
+        "evidence": "Pure text cells in white on navy, no illustrations; 'Round to what the decision needs: $4.2M' carries the guidance itself."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Dim slate dividers between the four rows provide separation; there is no empty navy row or blank column between cells."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "White body text on very dark navy (#111827-like) exceeds 4.5:1 by a wide margin."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The white bold title and white 'Do'/'Don't' headings on the near-black navy are strongly legible."
+      }
+    },
+    "neutral": {
+      "do-and-dont-paired-subject": {
+        "answer": "yes",
+        "evidence": "The first row sets 'Lead with the finding' against 'Use a topic title', both about what a headline should say; rows 2-4 also share one subject each."
+      },
+      "do-and-dont-sides-named": {
+        "answer": "yes",
+        "evidence": "Bold black 'Do' (x=120) and 'Don't' (x=985) headings name the columns above a black divider rule at y~404."
+      },
+      "do-and-dont-mark-pair": {
+        "answer": "n/a",
+        "evidence": "No marks are present: this neutral white table has only the bold heading words to name the two sides, no icon per item."
+      },
+      "do-and-dont-not-colour-alone": {
+        "answer": "yes",
+        "evidence": "Black text on white throughout; a reader distinguishes sides from the 'Do' and 'Don't' headings, not hue."
+      },
+      "do-and-dont-names-the-fault": {
+        "answer": "yes",
+        "evidence": "'Print every digit: $4,213,587.62 hides the size behind its precision' states why it is wrong; the other three don'ts each carry a reason clause too."
+      },
+      "do-and-dont-do-first": {
+        "answer": "yes",
+        "evidence": "The do column is on the left, so in each of the four rows the good practice is read before the bad one."
+      },
+      "do-and-dont-text-stands-alone": {
+        "answer": "yes",
+        "evidence": "Each black-on-white cell is a complete instruction in words, such as 'Name the source and its date under each chart', readable on its own."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Light grey hairlines at roughly y=482, 560, 638 separate rows; no empty row or empty column is used as a spacer."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Black sans text on pure white, far above 4.5:1."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The bold black title at the top-left reads against white at maximum contrast."
+      }
+    },
+    "technical": {
+      "do-and-dont-paired-subject": {
+        "answer": "yes",
+        "evidence": "Row 2 (taller, the don't wraps onto 'its precision') still pairs rounding '$4.2M' with every-digit '$4,213,587.62'; all four rows share a subject across."
+      },
+      "do-and-dont-sides-named": {
+        "answer": "yes",
+        "evidence": "Dark slate bold headings 'Do' and 'Don't' sit above a navy rule on the pale blue-white slide."
+      },
+      "do-and-dont-mark-pair": {
+        "answer": "n/a",
+        "evidence": "No marks carry the sides; the technical table uses heading words 'Do' and 'Don't' and plain text items without icons."
+      },
+      "do-and-dont-not-colour-alone": {
+        "answer": "yes",
+        "evidence": "Both columns share the same dark slate text; only the header words differentiate them, so colour is not relied upon."
+      },
+      "do-and-dont-names-the-fault": {
+        "answer": "yes",
+        "evidence": "Wrapped cell 'hides the size behind / its precision' and 'a 3% change looks like 30%' put each fault into words."
+      },
+      "do-and-dont-do-first": {
+        "answer": "yes",
+        "evidence": "Do column is leftmost from x=120; Don't column starts at x~985 to its right."
+      },
+      "do-and-dont-text-stands-alone": {
+        "answer": "yes",
+        "evidence": "The wording carries the guidance: 'Cut the axis to stretch a gap: a 3% change looks like 30%' states both the act and its effect in text."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Rows are split by faint grey rules, with the wrapped second row simply growing taller; no empty spacer rows or columns are inserted."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Dark slate text on the very light blue-white background is well over 4.5:1."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The large bold slate title reads strongly against the pale background, above 3:1."
+      }
+    }
+  }
+}

@@ -2,6 +2,7 @@ import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
 import { block, blocks, formats, style, variablesOf } from "./index.js"
+import { sampleOf } from "./testing/samples.js"
 
 const estimate = doom.measureWith({})
 const least = blocks().find(({ name }) => name === "do-and-dont")!.minimum.w
@@ -18,7 +19,9 @@ function drawn(props: object, w?: number) {
   const [root] = doom.resolveSlide(fold, slides[0]!, estimate)
   const nameOf = (node: doom.Resolved) => doom.propOf(fold.nodes.get(node.id as doom.NodeId), "name")
   const textOf = (node: doom.Resolved) => doom.propOf(fold.nodes.get(node.id as doom.NodeId), "text")?.chars
-  return { rows: root!.children, nameOf, textOf }
+  const [first, contents] = root!.children
+  const titled = nameOf(first!) === "Title"
+  return { rows: titled ? contents!.children : root!.children, title: titled ? textOf(first!) : "", nameOf, textOf }
 }
 
 const refusal = (props: object, w?: number) => {
@@ -34,12 +37,13 @@ const pair = (right: string, wrong: string) => ({ do: right, dont: wrong })
 
 describe("do and don't", () => {
   it("heads the do side left of the don't side and gives each pair one row, its two halves level", () => {
-    const { rows, nameOf, textOf } = drawn({})
+    const { rows, title, nameOf, textOf } = drawn(sampleOf("do-and-dont"))
+    expect(title).toBe("Make the finding clear and the numbers easy to check")
     const [header, ...pairs] = rows
     expect(header!.children.map(nameOf)).toEqual(["Do", "Don’t"])
     expect(header!.children.map(textOf)).toEqual(["Do", "Don’t"])
     expect(pairs.map(nameOf)).toEqual([
-      "Pair: State the finding in the title: “Churn fell 4 points after t",
+      "Pair: Lead with the finding: “New onboarding cut churn by 4 points",
       "Pair: Round to what the decision needs: $4.2M",
       "Pair: Start bars at zero so their lengths compare",
       "Pair: Name the source and its date under each chart",
@@ -50,6 +54,12 @@ describe("do and don't", () => {
       expect(right!.box.y).toBe(wrong!.box.y)
       expect(right!.box.w).toBe(wrong!.box.w)
     }
+  })
+
+  it("can sit beneath a slide title without drawing a second title", () => {
+    const { rows, title } = drawn({ title: "" })
+    expect(title).toBe("")
+    expect(rows).toHaveLength(5)
   })
 
   it("keeps a long half and its partner in one row, so the next pair starts level", () => {

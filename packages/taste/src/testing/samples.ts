@@ -74,6 +74,7 @@ const samples: Readonly<Record<string, Sample>> = {
   ...stateSamples,
   "benchmark-table": { title: "North East has the most GP visits per person" },
   comparison: { title: "Building saves $2.7M over three years" },
+  "do-and-dont": { title: "Make the finding clear and the numbers easy to check" },
   "scenario-comparison": { title: "2028 operating profit ranges from $31m to $62m" },
   "two-by-two": { title: "Invest in the Nordics and Benelux" },
   "annotated-picture": {
