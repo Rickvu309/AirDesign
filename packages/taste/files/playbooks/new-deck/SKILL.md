@@ -12,6 +12,7 @@ description: "Read when the person asks for a new deck from a brief, notes, data
 3. Run `choose-style` and apply it with `variables({ style, variant })` in `execute`.
 4. For each slide, apply `block-first`: find the block in `kit` by its job and evidence, read `kit/<block>`, and place it with `insert({ kind: "block", ... })`.
 5. Run `check-slide` on each slide as you build it.
-6. Read the deck once more as its reader: the titles alone, then each exhibit against its title.
+6. Read the deck once more as its reader: the titles alone, then each exhibit against its title. Fix what you find.
+7. Run `final-check`.
 
 **Reply:** the deck's one point, one line per slide with its title and block, and any gap in the material.

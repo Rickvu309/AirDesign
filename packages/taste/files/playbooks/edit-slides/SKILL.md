@@ -10,6 +10,7 @@ description: "Read when the person asks to change one or more named slides."
 1. Read the named slides with `get()` and apply `keep-the-persons-work`.
 2. Make the change asked. A new exhibit goes through `add-exhibit`. A new title follows `action-title`.
 3. Keep the slide's style and its figures unless the change is to them.
-4. Run `check-slide` on each slide you changed.
+4. Run `check-slide` on each slide you change.
+5. Run `final-check`.
 
 **Reply:** each slide you changed and what changed on it.
