@@ -58,6 +58,7 @@ import { pyramid } from "../pyramid.js"
 import { queueWorkers } from "../queue-workers.js"
 import { rack } from "../rack.js"
 import { ragPipeline } from "../rag-pipeline.js"
+import { referenceStack } from "../reference-stack.js"
 import { requestPath } from "../request-path.js"
 import { sequenceDiagram } from "../sequence-diagram.js"
 import { sharedResponsibility } from "../shared-responsibility.js"
@@ -138,6 +139,7 @@ export const explain = {
   "queue-workers": queueWorkers,
   rack,
   "rag-pipeline": ragPipeline,
+  "reference-stack": referenceStack,
   "request-path": requestPath,
   "sequence-diagram": sequenceDiagram,
   "shared-responsibility": sharedResponsibility,

@@ -1,6 +1,6 @@
 import { isText, type Layer } from "../layers.js"
 
-const capitalInk: Readonly<Record<string, Readonly<Record<"L" | "C", number>>>> = {
+export const capitalInk: Readonly<Record<string, Readonly<Record<"L" | "C", number>>>> = {
   Geist: { L: 0.71, C: 0.742 },
   Inter: { L: 0.7275390625, C: 0.7509765625 },
   "Source Sans 3": { L: 0.6517601465, C: 0.6757601465 },

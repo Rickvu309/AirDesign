@@ -1,0 +1,147 @@
+{
+  "name": "reference-stack",
+  "kind": "block",
+  "exhibits": ["architecture-diagram", "technical-figure"],
+  "layout": "grid",
+  "instead": ["legend-only-if-needed"],
+  "job": "Use a reference stack to explain reusable levels of capability or technology and at least two named concerns that apply to every band. Draw each concern as a separate parallel full-height rail. Use layers for bands, chips or a single bracket.",
+  "references": [
+    {
+      "title": "Oracle, ITSO Introduction & Overview, Oracle Reference Architecture",
+      "url": "https://www.oracle.com/ocom/groups/public/%40otn/documents/webcontent/186147.pdf#page=14",
+      "page": 14,
+      "what was measured": "Oracle Reference Architecture, Security slide; seven horizontal bands and three full-height rails. Typical band names are 9.96 pt, or 19.9 normalized px nominal. Source 720 × 540 pt, fitted to 1920 × 1080 without cropping. Element-name ink height: 17 px (Business Services). Gap: 12 px (vertical separation between Business Processes and Business Services bands). Zone padding: 12 px (gap from the inset outer stack panel to the first rail)."
+    },
+    {
+      "title": "NIST SP 1500-6r2, Big Data Interoperability Framework Volume 6 – Reference Architecture",
+      "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.1500-6r2.pdf#page=21",
+      "page": 21,
+      "what was measured": "Figure 3, NIST Big Data Reference Architecture. Security and Privacy and Management are nested fabrics with parallel labeled vertical extents beside the stack. Source 612 × 792 pt, fitted to 1920 × 1080 without cropping. Element-name ink height: 12 px (Big Data Application Provider raster label). Gap: 22 px (vertical separation between Orchestrator and Application Provider bands). Zone padding: 24 px (framework enclosure left edge to first contained activity band)."
+    },
+    {
+      "title": "Cloud Security Alliance, Trusted Cloud Initiative Reference Architecture V2.0 poster",
+      "url": "https://csrc.nist.gov/csrc/media/Projects/cloud-forensics/documents/TCI-Reference-Architecture-v2.0.pdf#page=1",
+      "page": 1,
+      "what was measured": "Version 2.0, poster. Four central services bands with three full-height columns. Central band names are 38 pt or 19 normalized px nominal; the prominent in-band capability labels sampled are 24 pt or 12 normalized px nominal. Source 3024.75 × 2160.75 pt, fitted to 1920 × 1080 without cropping. Element-name ink height: 14 px (Presentation Services). Gap: 10 px (vertical gap from Presentation Services frame to Application Services frame). Zone padding: 16 px (left edge of Presentation Services frame to first inset capability block). Poster figures are recorded only (decision G4-7); its 12 px labels are below Doom's 24 px floor."
+    }
+  ],
+  "rules": [
+    {
+      "id": "reference-stack-band-levels",
+      "rule": "Does each band name one level of the stack, all bands at the same level of detail, with finer capabilities drawn as chips inside a band?",
+      "source": {
+        "id": "G4-ARC-ORACLE-RA",
+        "section": "Security, PDF p. 14: Interaction, Application Infrastructure, Information Management and Shared Infrastructure bands, with Business Processes, Business Services and Information Assets nested inside them. NIST Figure 3 (five components) and the CSA poster (four services bands) do the same."
+      },
+      "basis": "references"
+    },
+    {
+      "id": "reference-stack-two-concerns",
+      "rule": "Are at least two cross-cutting concerns drawn as separately named rails, apart from the bands?",
+      "source": {
+        "id": "G4-ARC-NIST-BDRA",
+        "section": "§3 NBDRA Conceptual Model, p. 11: 'Two fabrics envelop the components, representing the interwoven nature of management and security and privacy with all five of the components.' Oracle draws three rails and the CSA poster three columns. At least two is the settled A1 signature."
+      },
+      "basis": "references"
+    },
+    {
+      "id": "reference-stack-full-height",
+      "rule": "Does every rail run parallel to the others and span every band, from the top band to the bottom one?",
+      "source": {
+        "id": "G4-ARC-NIST-BDRA",
+        "section": "§3, Security and Privacy Fabric, p. 11: 'Security and privacy issues affect all other components of the NBDRA.' Oracle's Enterprise Development, Security and Management rails and the CSA poster's BOSS, ITOS and Security and Risk Management columns each span every band."
+      },
+      "basis": "references"
+    },
+    {
+      "id": "reference-stack-levels-and-concerns",
+      "rule": "Can you tell the capabilities inside a band apart from the concerns that apply across the stack?",
+      "source": {
+        "id": "G4-ARC-CSA-POSTER",
+        "section": "Poster p. 1: capability blocks inside Presentation, Application, Information and Infrastructure Services, and separate full-height BOSS, ITOS and Security and Risk Management columns."
+      },
+      "basis": "references"
+    },
+    {
+      "id": "reference-stack-read-direction",
+      "rule": "Do the bands run in one direction, from the user-facing level to shared infrastructure, so the order reads the same beside every rail?",
+      "source": {
+        "id": "G4-ARC-ORACLE-RA",
+        "section": "Security, PDF p. 14: Interaction at the top to Shared Infrastructure at the bottom. CSA runs Presentation to Infrastructure Services, and NIST puts the Application Provider above the Framework Provider."
+      },
+      "basis": "references"
+    },
+    {
+      "id": "reference-stack-key",
+      "rule": "Does the key explain every line style, border and mark the diagram uses, and repeat nothing already labelled in place? An icon inside a card that names its service is labelled by that card.",
+      "source": {
+        "id": "C4C",
+        "section": "General: 'Does the diagram have a key/legend?'; Elements: meaning of colours, shapes and border styles."
+      },
+      "basis": "standard",
+      "when": "Meaning is encoded in multiple styles."
+    }
+  ],
+  "range": [
+    {
+      "case": "Smallest box, 1064 × 400 px (estimate)",
+      "expected": "Two bands and two rails. Width: 24 px margin, a 580 px band area (a 210 px band-name column, one 241 px chip and insets), a 16 px gap, two 200 px rails with a 16 px gap and a 24 px margin: 1060 px. Geist at 28 px: 'Application Infrastructure' is 336 px and wraps to 'Application' (147) and 'Infrastructure' (182) in the name column; a rail named 'Traffic Management' wraps to 'Traffic' (86) and 'Management' (172), so a rail needs 200 px with 12 px insets, not 180. A chip label at 24 px ('Identity and access', 217 px) needs 241 px. Height: two 100 px band rows, 48 px key, 48 px margins and headroom: 400 px. Below this minimum, ask for a box of at least 1064 × 400 px."
+    },
+    {
+      "case": "Two bands",
+      "expected": "Draw at least two capability bands and two independently named rails that span both bands."
+    },
+    {
+      "case": "Most on one slide",
+      "expected": "Up to five bands, three rails and fifteen chips. A chip with its 48 px service icon beside a one-line label is 64 px tall, so a band needs 80 px; five bands, drawn about 98 px tall at a 111 px pitch, plus the title and key fit the 680 px body. Rail names sit at 24 px like chips, so a rail with its icon beside its name is its widest word plus 88 px (48 px icon, 8 px gap, 16 px insets, 16 px room for browser text widths): 220 px for 'Governance'. Three such rails with 12 px gaps take 696 px of the 1680 px body; a 216 px name column, three 220 px chips with 8 px gaps and 24 px insets use 912 px with a 12 px gap, so fifteen chips fit at 1680 px. Styles without icons keep 200 px rails and 241 px chips, and a 4:3 slide draws no icons. Keep band names at 28 px and chip and rail labels at 24 px."
+    },
+    {
+      "case": "Poster range, 1920 × 1080, nothing under 24 px (G4-7)",
+      "expected": "Recorded, not used as a limit: the CSA TCI poster p. 1 fits 4 band zones, 3 rail zones and 26 in-band capability labels with 12 px nominal labels (24 pt × 0.4998). At 24 px the same area holds (12/24)² = 1/4 of those parts, 26 × 0.25 = 6.5, so 6 parts: fewer than the slide case, so the poster limits come from our own 24 px geometry. Poster form (estimate): a body of about 1824 × 900 px, bands at the slide's 100 px pitch and a 48 px key give up to 8 bands. Three 224 px rail columns leave a 1152 px band area: a 260 px name column and three 248 px chips per band, so up to 24 chips. With four rails, two chips per band (16 chips). Measured with the 48 px service icon beside each chip and rail label: three 224 px rails and a 260 px name column leave 248 px chips, a 160 px label, about ten letters at 24 px bold. With one-line chip names a band needs 72 px, and eight bands drawn 83 px tall with 11 px gaps fill the 734 to 745 px stack; a two-line chip name makes a band need 86 px, so eight bands need 768 px and seven fit. Limits: 8 bands, 4 rails (12 zones), 24 chips; band names at 28 px, chip and rail labels at 24 px. A larger model is refused with 'split it'."
+    },
+    {
+      "case": "Long band or concern name",
+      "expected": "Wrap names to two lines while leaving rail extents equal. Use a keyed short label only where the full name appears alongside the stack."
+    },
+    {
+      "case": "Missing concern scope",
+      "expected": "Ask which concern spans the full stack. Send a concern that applies to a contiguous subset to a bracket in layers."
+    },
+    {
+      "case": "Outside the range",
+      "expected": "Move capability inventories to band-specific detail. Use layers if there is only one rail or if the cross-cutting concern does not span the stack."
+    }
+  ],
+  "measures": [
+    {
+      "id": "reference-stack-element-name-ink",
+      "what": "Visible height of an element name",
+      "how": "Fit the full source exhibit proportionally on 1920 × 1080. Measure vertical bounds of the visible glyphs of the sampled line in the element name. Use rendered ink height, not nominal font size.",
+      "min": 12,
+      "max": 18,
+      "unit": "px",
+      "basis": "Observed min–max from 3 references (Oracle 17, NIST 12, CSA 14 px). Reference observations only: at our 24 px floor Geist cap ink is 17 px. Card error (goal 4 R5): at the 24 px floor the drawn cap ink is 15.6 px in Source Sans 3, 17.0 px in Geist and 17.5 px in Inter, so the observed 17 px ceiling fails every Inter and Geist drawing; the ceiling is set to 18 px, the smallest whole value the floor can meet."
+    },
+    {
+      "id": "reference-stack-sampled-gap",
+      "what": "Clear gap between the indicated marks",
+      "how": "Measure the open separation between two adjacent capability bands. Measure at the proportional 1920 × 1080 fit.",
+      "min": 10,
+      "max": 22,
+      "unit": "px",
+      "basis": "Observed approximate min–max from 3 annotated reference measurements. References mark inapplicable geometry explicitly. These are observed drawing values."
+    },
+    {
+      "id": "reference-stack-zone-inset",
+      "what": "Inward distance from an enclosing boundary",
+      "how": "Measure the named inset from the enclosing boundary to a rail or a contained capability group. Measure at the proportional 1920 × 1080 fit.",
+      "min": 12,
+      "max": 24,
+      "unit": "px",
+      "basis": "Observed approximate min–max from 3 annotated reference measurements. References mark inapplicable geometry explicitly. These are observed drawing values."
+    }
+  ],
+  "evidenceNotes": [
+    "Oracle is the closest slide-size match. NIST uses nested fabrics with full-height extents. The CSA poster adds a guiding-principles column and a bottom overview outside the counted stack; its 12 px capability labels give only 6 parts at 24 px, so the poster range is computed from our type sizes."
+  ]
+}

@@ -1,0 +1,465 @@
+{
+  "block": "reference-stack",
+  "variant": "poster",
+  "definition": "sha256:20b9a6e35a1f45b17d28426b3d14729ce863569fa408d9895d454f24a88160a9",
+  "checklist": "sha256:4acac4c801e9227289ec55d860c8c5e0834dd2a285736ed5f1e6efec59086abe",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-neon-xhigh"
+  },
+  "date": "2026-12-06",
+  "images": {
+    "clinical": "sha256:8b4cc02095f910069234c36887e9ec2a4b523f21c5226b7a1a73e954100a5cbf",
+    "consulting": "sha256:853dad326e253d0bc7def51dfc09f7a2500c1a814182056b870e2860b5cfd00e",
+    "editorial": "sha256:245b774da23af645d0ebded51b9614863a6ef3ad6d4e701f532f67d0240cbb44",
+    "midnight": "sha256:7c6705c78f022278092223ec7de7b50f0110cdfe5d48850f503cc787d9c60e82",
+    "neutral": "sha256:d2222da16bdbb4bbbc7f7d7549dc043d45fafc852f4f5d9ee0252c2af69b619e",
+    "technical": "sha256:0f7655f97bff1a4505fd7bf90e819d33474a9dd66df5fe39d8f8c57ca198b571"
+  },
+  "answers": {
+    "clinical": {
+      "reference-stack-band-levels": {
+        "answer": "yes",
+        "evidence": "Eight horizontal pale-grey bands each name one tier of the insurance platform from Channels to Infrastructure at matching abstraction, with three icon-paired capability chips inside every band."
+      },
+      "reference-stack-two-concerns": {
+        "answer": "yes",
+        "evidence": "Security, Governance and Operations stand apart on the right as three individually named sky-blue vertical rails separated from the eight horizontal tiers."
+      },
+      "reference-stack-full-height": {
+        "answer": "yes",
+        "evidence": "All three blue-bordered concern columns run parallel across the entire eight-band span, flush with the top of Channels and the bottom of Infrastructure."
+      },
+      "reference-stack-levels-and-concerns": {
+        "answer": "yes",
+        "evidence": "Compact white capability chips arranged three abreast inside borderless grey rows read unmistakably differently from the tall, sky-blue, outlined vertical concern columns."
+      },
+      "reference-stack-read-direction": {
+        "answer": "yes",
+        "evidence": "The eight bands progress consistently top to bottom from customer-facing Channels through Processes, Services, Integration, Information, Applications and Data platform to shared Infrastructure beside every rail."
+      },
+      "reference-stack-key": {
+        "answer": "yes",
+        "evidence": "The footer key defines both container styles—borderless horizontal Band and blue-outlined vertical Rail—without repeating in-place tier titles or service icons like the React atom on Web portal."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark-slate title lettering announcing all eight insurance platform levels sits on pure white at about 14.4:1 contrast."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "All eight band titles anchor the left of their rows, all twenty-four capability names sit inside their individual white cards beside icons, and each concern title sits inside its own vertical column."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The title mentions Security, governance and operations across all eight levels, matching the three rail names and clear insurance-domain wording like Quotes, Claims, Billing and Policies."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars with adjacent category labels: this eight-tier insurance architecture poster places left-aligned stratum headings inside equal-width rows alongside three columns of capability chips."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Every band, capability and rail label—from Integration, Applications and Data platform to Scheduler and Backups—uses full standard words with no newly coined abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark-slate labels comfortably clear WCAG AA across all surfaces: about 13.0:1 on pale-grey rows, 14.4:1 inside white cards, and 7.5:1 on the sky-blue rails."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "All twenty-four capability chips from Web portal to Backups, all eight horizontal tiers, and all three vertical rails display complete, unclipped titles."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Essential text in every band, card and rail stays well above 4.5:1, measuring 14.4:1 on white cards, 13.0:1 on bands and 7.5:1 against the sky-blue rails."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stacked bar or area segments keyed by category order: all eight insurance tiers and three cross-cutting rails are named directly in place, while the key explains Band versus Rail shapes."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The Band and Rail legend items sit freely on the open white bottom margin below the eight-tier stack with no enclosing frame."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Shape and border differences (wide borderless swatch versus tall blue-outlined swatch), alignment beneath the bands versus rails, and explicit directional labels reinforce colour."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Dark-slate footer key captions read against pure white at roughly 14.4:1 contrast, far above WCAG AA."
+      }
+    },
+    "consulting": {
+      "reference-stack-band-levels": {
+        "answer": "yes",
+        "evidence": "Eight uniform light-grey rows name single architectural layers from Channels down to Infrastructure, each containing three centered white capability cards such as Customers, Pricing and Documents."
+      },
+      "reference-stack-two-concerns": {
+        "answer": "yes",
+        "evidence": "Three cross-cutting concerns—Security, Governance and Operations—are drawn as separate periwinkle vertical columns spaced clearly to the right of the eight horizontal bands."
+      },
+      "reference-stack-full-height": {
+        "answer": "yes",
+        "evidence": "The three parallel vertical rails span all eight insurance layers evenly, aligning flush with the top edge of Channels and the bottom edge of Infrastructure."
+      },
+      "reference-stack-levels-and-concerns": {
+        "answer": "yes",
+        "evidence": "Horizontal text-only white capability cards nested inside borderless grey strips contrast sharply with the tall, royal-blue-outlined vertical concern columns."
+      },
+      "reference-stack-read-direction": {
+        "answer": "yes",
+        "evidence": "Layers descend monotonically from user-facing Channels through business Processes, Services, Integration, Information, Applications and Data platform to Infrastructure, reading the same beside every rail."
+      },
+      "reference-stack-key": {
+        "answer": "yes",
+        "evidence": "The bottom key documents the borderless grey horizontal Band and the royal-blue-bordered vertical Rail without duplicating any already-labelled layer or capability."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Deep navy headline text spanning the top of the eight-layer poster reaches roughly 17.4:1 contrast against pure white."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each of the eight tier headings sits cleanly at the left of its row, each of the twenty-four capability titles centers inside its white card, and each concern title centers inside its vertical column."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Security, governance and operations in the headline match the three rail titles word for word, paired with clear insurance terms such as Event bus, Ledger, Containers and Search."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal data bars with adjacent category labels: this consulting-styled poster stacks eight equal-width grey architecture rows housing centered text cards next to three tall rails."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "All thirty-five layer, chip and concern names—including Processes, Workflows, Databases and Governance—appear as full plain words without invented abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Deep navy labels exceed WCAG AA on every surface: roughly 15.2:1 on grey rows, 17.4:1 on white capability cards, and 9.1:1 on the periwinkle vertical rails."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Every centered capability card across all eight rows, every tier heading and all three concern rails displays a sharp, legible name with generous padding."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "All node text uses dark navy ink that stays well above 4.5:1 throughout, from 9.1:1 inside the periwinkle rails to 17.4:1 inside the white cards."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stacked chart segments needing category-ordered legend entries: every tier and concern is directly named in place, and the bottom key defines Band versus Rail container styles."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The two legend captions and swatches sit directly on the open white canvas below the stack with no surrounding container box."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Readers distinguish key entries beyond colour via wide borderless versus tall outlined swatch geometry, spatial alignment beneath bands versus rails, and explicit top-to-bottom versus left-to-right text."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Deep navy legend text sits directly on pure white at about 17.4:1 contrast, well above WCAG AA."
+      }
+    },
+    "editorial": {
+      "reference-stack-band-levels": {
+        "answer": "yes",
+        "evidence": "Eight warm-beige horizontal tiers name single insurance-platform levels at consistent granularity, each enclosing three centered cream capability cards such as Policies, Ledger and Warehouse inside Information."
+      },
+      "reference-stack-two-concerns": {
+        "answer": "yes",
+        "evidence": "Three separately titled vertical concern rails—Security, Governance and Operations—occupy terracotta-filled columns separated by clean ivory gaps to the right of the eight bands."
+      },
+      "reference-stack-full-height": {
+        "answer": "yes",
+        "evidence": "Security, Governance and Operations run as parallel full-height columns whose rust borders extend cleanly from the top edge of Channels down to the bottom of Infrastructure."
+      },
+      "reference-stack-levels-and-concerns": {
+        "answer": "yes",
+        "evidence": "Centered cream capability cards nested within borderless sand-toned rows are effortlessly distinguishable from the tall clay-filled, rust-outlined concern columns."
+      },
+      "reference-stack-read-direction": {
+        "answer": "yes",
+        "evidence": "Bands flow strictly downward from customer-facing Channels through Processes, Services, Integration, Information, Applications and Data platform to shared Infrastructure alongside every rail."
+      },
+      "reference-stack-key": {
+        "answer": "yes",
+        "evidence": "The footer key maps the borderless warm-beige horizontal swatch to Band and the rust-framed vertical clay swatch to Rail, repeating none of the already-labelled tiers or capabilities."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark espresso headline lettering on the warm cream canvas achieves approximately 15.4:1 contrast, far above WCAG AA."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Tier titles sit cleanly inside the left side of each beige row, all twenty-four capability labels center within their own cream boxes, and each concern name centers within its terracotta rail."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The headline refers to Security, governance and operations across all eight levels, aligning verbatim with the rail headings and plain domain terms like Claims, Adapters and Archive."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal chart bars: this editorial poster displays eight full-width warm-beige architectural tiers containing centered capability cards beside three vertical rails."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Every heading and card across all eight tiers—such as Integration, Information, Applications, Functions and Infrastructure—uses full, unabbreviated words."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark espresso text clears WCAG AA everywhere: roughly 13.4:1 on warm beige bands, 15.4:1 on cream capability cards, and 8.6:1 against the terracotta rails."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "All twenty-four centered capability cards, all eight left-aligned stratum rows, and all three tall concern columns show clear, unclipped names."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Espresso text inside every node delivers strong readability well above 4.5:1, measuring 8.6:1 on terracotta rails, 13.4:1 on bands and 15.4:1 on cream cards."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stacked bar or area segments encoded by an ordered category legend: every insurance tier and vertical concern is directly labelled on the diagram, while the key explains Band and Rail shapes."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Both footer key items sit directly on the open ivory-cream background below the diagram without any decorative enclosing border."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Beyond colour, the wide borderless horizontal strip under the bands and the tall rust-bordered vertical bar under the rails pair orientation, outline, placement and direct text."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Espresso legend captions on the warm ivory background achieve about 15.4:1 contrast, cleanly passing WCAG AA."
+      }
+    },
+    "midnight": {
+      "reference-stack-band-levels": {
+        "answer": "yes",
+        "evidence": "Eight dark-slate horizontal tiers—from Channels down to Infrastructure—represent uniform architectural levels, each holding three deeper-navy icon chips like Containers, Functions and Scheduler inside Applications."
+      },
+      "reference-stack-two-concerns": {
+        "answer": "yes",
+        "evidence": "Three separately labelled steel-blue vertical rails—Security, Governance and Operations—stand apart to the right of the eight dark horizontal bands."
+      },
+      "reference-stack-full-height": {
+        "answer": "yes",
+        "evidence": "The three cornflower-outlined columns run in parallel across all eight tiers, matching the exact top line of Channels and the bottom edge of Infrastructure."
+      },
+      "reference-stack-levels-and-concerns": {
+        "answer": "yes",
+        "evidence": "Deep-navy horizontal capability cards tucked inside dark-slate rows stand clearly apart from the brighter steel-blue, cornflower-bordered vertical concern columns."
+      },
+      "reference-stack-read-direction": {
+        "answer": "yes",
+        "evidence": "The eight tiers descend in one unbroken sequence from user-facing Channels down through business and runtime tiers to Infrastructure, reading identically alongside every vertical rail."
+      },
+      "reference-stack-key": {
+        "answer": "yes",
+        "evidence": "The footer key defines both visual structures—borderless dark-slate horizontal Band and blue-bordered vertical Rail—without duplicating card names or service icons like the Postgres elephant on Ledger."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Crisp off-white headline text over the deep midnight-navy canvas achieves roughly 16.7:1 contrast, well above WCAG AA."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "White stratum headings sit at the left end of each dark-slate row, twenty-four white capability names sit next to colourful icons inside their own inset cards, and three concern titles sit inside their rails."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Security, governance and operations in the slide title match the three rail names exactly, alongside clear insurance capabilities such as Quotes, Policies, Databases and Servers."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars paired with external category labels: this dark-theme poster arranges eight equal-width slate architectural rows with three icon cards per row beside three vertical rails."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Every tier, capability and rail caption—including Channels, Workflows, Containers, Data platform and Operations—uses complete standard English words with no coined abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Off-white lettering exceeds WCAG AA across every dark surface: roughly 14.3:1 on dark-slate bands, 16.7:1 inside deep-navy cards, and 8.0:1 on the steel-blue rails."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "All twenty-four dark-navy capability chips, all eight tier bands and all three vertical rails carry crisp, fully visible off-white titles."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "White node labels stay well above 4.5:1 everywhere, achieving 16.7:1 inside inset capability chips, 14.3:1 on band titles and 8.0:1 on the steel-blue vertical rails."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stacked bar or area segments relying on an ordered category legend: every architectural tier and concern is named in place, while the two-entry footer key distinguishes Band from Rail forms."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Both off-white key captions and swatches rest directly on the dark midnight canvas beneath the diagram without any surrounding box or border."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "A borderless wide horizontal swatch beneath the bands and a bright-outlined tall vertical swatch beneath the rails combine shape, border, placement and explicit wording beyond colour."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Off-white key text on the deep midnight-navy background reads at approximately 16.7:1 contrast, easily clearing WCAG AA."
+      }
+    },
+    "neutral": {
+      "reference-stack-band-levels": {
+        "answer": "yes",
+        "evidence": "Eight light-grey horizontal bands each represent one insurance-platform level at consistent granularity, containing three white icon-paired chips such as Event bus, Workflows and Adapters in Integration."
+      },
+      "reference-stack-two-concerns": {
+        "answer": "yes",
+        "evidence": "Security, Governance and Operations appear apart on the right as three individually named lavender-blue vertical rails separated cleanly from the eight horizontal rows."
+      },
+      "reference-stack-full-height": {
+        "answer": "yes",
+        "evidence": "All three cobalt-outlined vertical columns stand parallel at equal height, spanning seamlessly from the top edge of Channels down to the bottom of Infrastructure."
+      },
+      "reference-stack-levels-and-concerns": {
+        "answer": "yes",
+        "evidence": "White capability chips grouped horizontally in rows inside borderless light-grey tiers read clearly apart from the tall lavender-filled, cobalt-bordered concern rails."
+      },
+      "reference-stack-read-direction": {
+        "answer": "yes",
+        "evidence": "The eight tiers descend in one clear order from customer-facing Channels through business, integration, information, runtime and data tiers down to Infrastructure beside every vertical rail."
+      },
+      "reference-stack-key": {
+        "answer": "yes",
+        "evidence": "The bottom legend explains the borderless light-grey horizontal Band and the cobalt-outlined vertical Rail without repeating already-titled chips or service icons such as the orange lambda on Functions."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black neo-grotesque title text against pure white achieves roughly 17.6:1 contrast, far above WCAG AA thresholds."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Eight layer headings anchor the left of their rows, twenty-four capability titles sit beside icons inside distinct white cards, and three concern labels sit beside icons inside their vertical rails."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The headline names Security, governance and operations across all eight insurance levels, matching the three rail headings and plain terms like Web portal, Billing, Search and Networks."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars with external category labels: this neutral eight-band architecture poster places left-aligned tier titles inside equal-width rows beside three capability cards per tier."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Every band, capability and rail caption—from Processes, Customers and Documents to Infrastructure and Governance—uses full standard words with no newly coined abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black labels maintain high contrast across all surfaces: around 16.0:1 on light-grey bands, 17.6:1 inside white chips, and 9.5:1 on the lavender-blue concern columns."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Every one of the twenty-four capability cards, eight horizontal tier rows and three vertical concern rails displays a sharp, unobstructed name."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Essential text in every node comfortably exceeds WCAG AA, measuring 17.6:1 inside white capability cards, 16.0:1 on band titles and 9.5:1 against the lavender-blue rails."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stacked chart segments matched to ordered legend categories: all eight insurance tiers and three cross-cutting rails are labelled in place, and the footer key defines Band versus Rail shapes."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The Band and Rail legend items sit directly on the open white bottom canvas below the stack with no enclosing rectangle or border."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Wide borderless horizontal versus tall cobalt-bordered vertical swatches, direct alignment below bands versus rails, and explicit directional text distinguish both entries without relying on colour alone."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black key captions sit directly on pure white at roughly 17.6:1 contrast, well above WCAG AA."
+      }
+    },
+    "technical": {
+      "reference-stack-band-levels": {
+        "answer": "yes",
+        "evidence": "Eight cool blue-grey horizontal tiers each name one insurance-platform level at consistent granularity, housing three pale ice-white icon chips such as Databases, Search and Archive in Data platform."
+      },
+      "reference-stack-two-concerns": {
+        "answer": "yes",
+        "evidence": "Three separately titled cross-cutting concerns—Security, Governance and Operations—occupy slate-blue vertical rails set apart to the right of the eight horizontal bands."
+      },
+      "reference-stack-full-height": {
+        "answer": "yes",
+        "evidence": "The three navy-outlined vertical columns stand parallel at matching height, extending seamlessly from the top edge of Channels down to the bottom edge of Infrastructure."
+      },
+      "reference-stack-levels-and-concerns": {
+        "answer": "yes",
+        "evidence": "Ice-white capability cards arranged three across inside borderless blue-grey rows read clearly apart from the tall slate-blue, navy-outlined vertical concern columns."
+      },
+      "reference-stack-read-direction": {
+        "answer": "yes",
+        "evidence": "Layers progress monotonically downward from customer-facing Channels through Processes, Services, Integration, Information, Applications and Data platform to shared Infrastructure beside all three rails."
+      },
+      "reference-stack-key": {
+        "answer": "yes",
+        "evidence": "The bottom key explains both visual styles—borderless blue-grey horizontal Band and navy-outlined vertical Rail—without repeating in-place tier headings or service icons like the CPU chip on Servers."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Deep blue-black title lettering over the faint ice-blue canvas reaches about 15.9:1 contrast, easily satisfying WCAG AA."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each of the eight tier headings sits inside the left end of its blue-grey row, each of the twenty-four capability titles sits beside its icon inside its own card, and each rail title sits inside its column."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The slide title’s wording for Security, governance and operations across all eight levels matches the rail labels verbatim alongside clear domain capabilities like Email, Pricing and Backups."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars paired with outside category labels: this technical poster stacks eight equal-width blue-grey architecture bands containing three icon chips per band beside three tall rails."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "All thirty-five tier, chip and rail names—including Services, Integration, Applications, Scheduler and Operations—are written out in full words without coined abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Deep slate-navy text meets WCAG AA across every surface: roughly 14.8:1 on blue-grey bands, 15.9:1 on ice-white chips, and 8.1:1 against the slate-blue rails."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "All twenty-four icon-paired capability cards, all eight horizontal layer bands, and all three vertical rails display complete, unclipped labels."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark blue-black text inside every node stays comfortably above 4.5:1, from 8.1:1 on the slate-blue rails to 14.8:1 on bands and 15.9:1 on ice-white cards."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stacked bar or area segments mapped to category legend entries: every insurance tier and vertical concern is directly titled on the diagram, while the footer key explains Band and Rail conventions."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Both Band and Rail key entries rest freely on the open pale ice-blue bottom margin without any decorative container box."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Horizontal borderless versus tall navy-outlined swatch shapes, direct alignment under the bands versus rails, and explicit orientation descriptions allow matching beyond colour alone."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Deep slate-navy key text on the pale ice-blue canvas delivers roughly 15.9:1 contrast, well over the 4.5:1 WCAG AA requirement."
+      }
+    }
+  }
+}
