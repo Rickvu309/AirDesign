@@ -203,12 +203,6 @@ export function ExportForm({
             ))}
           </div>
         </OptionRow>
-
-        {choice.format === "pdf" ? (
-          <p className="text-pretty text-[length:var(--type-caption)] leading-[1.45] text-muted-foreground">
-            {exportCopy.printWindow}
-          </p>
-        ) : null}
       </div>
       <div className="flex h-15 items-center justify-end gap-2 border-t border-line px-5">
         {exporting ? (
