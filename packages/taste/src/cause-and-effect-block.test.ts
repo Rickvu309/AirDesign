@@ -54,8 +54,9 @@ describe("cause and effect", () => {
       expect(geometry?.kind === "line" && geometry.arrows, name).toEqual(["none", "triangle"])
       expect(drawing.box(name).x + drawing.box(name).w).toBeLessThan(drawing.box("Effect").x)
     }
-    expect(doom.propOf(drawing.node("Effect"), "strokes")).toHaveLength(1)
-    expect(doom.propOf(drawing.node(sample.causes[1]!.name), "strokes")).toEqual([])
+    expect(doom.propOf(drawing.node("Effect"), "fills")).not.toEqual(
+      doom.propOf(drawing.node(sample.causes[1]!.name), "fills"),
+    )
     expect(drawing.problems()).toEqual([])
   })
 

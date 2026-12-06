@@ -17,7 +17,6 @@
     "layout.region.gapAnalysis.barHalfThickness": 0.1,
     "layout.region.gapAnalysis.differenceHalfThickness": 0.025,
     "layout.region.gapAnalysis.differenceLine": 0.5,
-    "layout.region.gapAnalysis.leftLabelRoom": 0.3,
     "layout.region.gapAnalysis.rowPitch": 70,
     "layout.region.gapAnalysis.trackGap": 24,
     "layout.region.gapAnalysis.valueOutset": 0.04,

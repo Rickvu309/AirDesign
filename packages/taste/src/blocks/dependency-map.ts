@@ -116,6 +116,8 @@ export const dependencyMap = defineBlock({
       const outer = targetRank.length > 1 ? targetRank : rank
       const near = targetRank.length > 1 ? target : source
       const bypass = outer.indexOf(near) < (outer.length - 1) / 2 ? "left-left" : "right-right"
+      const openRankGap =
+        Math.abs(step) === 1 && (rank.length === 1 || targetRank.length === 1) && !groupOf(source) && !groupOf(target)
       const direction =
         Math.abs(step) > 1
           ? bypass
@@ -133,7 +135,7 @@ export const dependencyMap = defineBlock({
           to: end,
           direction,
           heads: edgeList.some((edge) => edge.from === to && edge.to === from) ? "both" : "one",
-          ends: "clear",
+          route: openRankGap ? "straight" : "elbow",
         }),
       ]
     })

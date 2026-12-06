@@ -122,7 +122,7 @@ export const causeAndEffect = defineBlock({
       {
         box: originBox("{layout.region.body.w}", 0),
         sizing: { w: "fixed", h: "hug" },
-        gap: "{space.1600}",
+        gap: "{space.1200}",
         align: "center-left",
       },
       [
@@ -133,7 +133,7 @@ export const causeAndEffect = defineBlock({
         ),
         kit.part(
           "node",
-          { name: "Effect", textPart: "label", text: result, tone: "light", emphasis: "emphasised", align: "center" },
+          { name: "Effect", textPart: "label", text: result, tone: "soft", align: "center" },
           { sizing: { w: "fill", h: "hug", minH: "{sizing.step}" } },
         ),
         ...links,

@@ -144,15 +144,15 @@ describe("gap analysis", () => {
       ["D", 4, 4],
     ]
     const labels = words("gap-analysis", { rows, better: "lower", suffix: "" })
-    expect(labels.get("Current value: A")).toBe("0")
+    expect(labels.get("Current value: A")).toBe("Current 0")
     expect(labels.get("Gap: A")).toContain("Ahead")
     expect(labels.get("Gap: B")).toContain("Shortfall")
-    expect(labels.get("Current value: C")).toBe("x")
+    expect(labels.get("Current value: C")).toBe("Current x")
     expect(labels.get("Gap: C")).toBe("Not comparable")
     expect(labels.get("Gap: D")).toContain("Met")
   })
 
-  it("puts gap labels on the difference track, outside the endpoint in the direction of change", () => {
+  it("puts gap labels outside the differences and beside missing values", () => {
     const layers = layersOf("gap-analysis", theme, formats[0]!)
     const box = (name: string) => layers.find((layer) => layer.name === name)!.box
     const harbor = box("Difference: Harbor")
@@ -165,14 +165,16 @@ describe("gap analysis", () => {
       expect(label.y + label.h / 2).toBeCloseTo(mark.y + mark.h / 2)
     }
     expect(box("Gap: Harbor").x).toBeCloseTo(harbor.x + harbor.w)
-    expect(box("Gap: North").x + box("Gap: North").w).toBeCloseTo(north.x)
+    expect(box("Gap: North").x).toBeCloseTo(north.x + north.w)
     for (const depot of ["Central", "East"]) {
       const current = box(`Current value: ${depot}`)
       const target = box(`Target value: ${depot}`)
       const label = box(`Gap: ${depot}`)
       expect(label.y + label.h / 2).toBeCloseTo((current.y + current.h / 2 + target.y + target.h / 2) / 2)
-      expect(label.x).toBeCloseTo(box(`Target bar: ${depot}`).x + box(`Target bar: ${depot}`).w)
     }
+    const centralTarget = box("Target bar: Central")
+    expect(box("Gap: Central").x).toBeCloseTo(centralTarget.x + centralTarget.w)
+    expect(box("Gap: East").x).toBeCloseTo(box("Current value: East").x)
   })
 
   it("centres depot names and leaves more space between depots than between paired bars", () => {
