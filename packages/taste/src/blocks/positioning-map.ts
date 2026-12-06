@@ -146,7 +146,7 @@ export const positioningMap = defineBlock({
       }),
       ...markers(groups, xs, ys, focal, kit),
     ])
-    const axes: LayoutFrame = columnFrame("Map axes", { sizing: { w: "fill", h: "fill" }, gap: "{gap.related}" }, [
+    const axes: LayoutFrame = columnFrame("Map axes", { sizing: { w: "fill", h: "fill" } }, [
       kit.part("label", { name: "Up title", text: up, size: "caption", emphasis: "muted" }),
       plot,
       kit.part("label", { name: "Across title", text: across, size: "caption", align: "right", emphasis: "muted" }),
@@ -155,7 +155,7 @@ export const positioningMap = defineBlock({
       "Positioning map",
       "{layout.region.positioningMap.w}",
       { title, subtitle, source },
-      rowFrame("Map and player key", { sizing: { w: "fill", h: "fill" }, gap: "{gap.group}" }, [
+      rowFrame("Map and player key", { sizing: { w: "fill", h: "fill" }, gap: "{space.400}" }, [
         axes,
         columnFrame(
           "Player key",
@@ -165,7 +165,7 @@ export const positioningMap = defineBlock({
             gap: "{space.050}",
           },
           [
-            kit.part("label", { name: "Key heading", text: "**Offerings**", size: "caption" }),
+            kit.part("label", { name: "Key heading", text: "**Offerings**", size: "body2" }),
             ...items.flatMap(([name]) => {
               const number = numbers.get(name)
               if (number === undefined) return []
@@ -174,7 +174,7 @@ export const positioningMap = defineBlock({
                 kit.part("label", {
                   name: `Player: ${keys.get(name)!}`,
                   text: name === focal ? `**${line}**` : line,
-                  size: "caption",
+                  size: "body2",
                 }),
               ]
             }),

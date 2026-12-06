@@ -1,7 +1,7 @@
 import { itemOrder, type ListMarker, BlockPropertyError, names, text, counts } from "../block-props.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
-import { columnFrame, gridFrame, originBox } from "../block-tree.js"
+import { columnFrame, gridFrame, noPadding, originBox } from "../block-tree.js"
 
 const sideRules = counts({ most: 6 })
 export const nothingFound = "None identified"
@@ -12,20 +12,36 @@ export const pointsOf = (words: string) =>
     .map((line) => line.trim())
     .filter((line) => line !== "")
 
-function side(kit: Kit, name: string, heading: string, points: readonly string[], marker: ListMarker) {
+function side(
+  kit: Kit,
+  name: string,
+  heading: string,
+  points: readonly string[],
+  marker: ListMarker,
+  compact: boolean,
+) {
   return kit.part(
     "titled-box",
     { name, title: heading, size: "small" },
     {
       sizing: { w: "fill", h: "fill" },
       children: [
-        kit.part("list-item", {
-          name: `${name} points`,
-          marker,
-          text: points.length === 0 ? nothingFound : points.join("\n"),
-          emphasis: points.length === 0 ? "muted" : "default",
-          size: "small",
-        }),
+        columnFrame(
+          `${name} list`,
+          {
+            sizing: { w: "fill", h: "hug" },
+            padding: compact ? noPadding : { ...noPadding, t: "{space.100}", b: "{space.050}" },
+          },
+          [
+            kit.part("list-item", {
+              name: `${name} points`,
+              marker,
+              text: points.length === 0 ? nothingFound : points.join("\n"),
+              emphasis: points.length === 0 ? "muted" : "default",
+              size: compact ? "small" : "regular",
+            }),
+          ],
+        ),
       ],
     },
   )
@@ -38,7 +54,11 @@ export const prosAndCons = defineBlock({
   guidance:
     'One subject, its points for on the left and against on the right, one point per line, at most six a side. Name the subject once: in subject, or in the slide title with subject set to "". Keep the headings a matched pair such as Advantages and Disadvantages. A side with no points reads None identified. Several options scored on shared criteria go to the options table; advice on what to do goes to do and don\'t.',
   layout: "grid",
-  minimum: { w: "{sizing.prosAndCons.minimum.w}" },
+  minimum: {
+    regular: { w: "{sizing.prosAndCons.minimum.regular.w}" },
+    compact: { w: "{sizing.prosAndCons.minimum.w}" },
+  },
+  forms: ["regular", "compact"],
   props: {
     subject: text(
       "Moving every service to one cloud provider",
@@ -56,7 +76,7 @@ export const prosAndCons = defineBlock({
     marker: itemOrder(),
   },
   variants: [],
-  build: ({ subject, headings, pros, cons, marker }, kit) => {
+  build: ({ subject, headings, pros, cons, marker }, kit, form) => {
     const sides = { pros: pointsOf(pros), cons: pointsOf(cons) }
     if (sides.pros.length === 0 && sides.cons.length === 0)
       throw new BlockPropertyError("pros", "pros-and-cons: give at least one point, for or against.")
@@ -68,15 +88,23 @@ export const prosAndCons = defineBlock({
         )
     const [forHeading = "", againstHeading = ""] = headings
     const named = subject.trim()
+    const compact = form === "compact"
     return columnFrame(
       "Pros and cons",
-      { box: originBox("{layout.region.body.w}", 0), sizing: { w: "fixed", h: "hug" }, gap: "{gap.related}" },
+      {
+        box: originBox("{layout.region.body.w}", 0),
+        sizing: { w: "fixed", h: "hug" },
+        gap: compact ? "{gap.related}" : "{space.500}",
+      },
       [
         ...(named === "" ? [] : [kit.part("header", { name: "Subject", text: named })]),
         gridFrame(
           "Sides",
           { sizing: { w: "fill", h: "hug" }, columns: [{ fr: 1 }, { fr: 1 }], rows: ["hug"], gap: "{space.400}" },
-          [side(kit, "For", forHeading, sides.pros, marker), side(kit, "Against", againstHeading, sides.cons, marker)],
+          [
+            side(kit, "For", forHeading, sides.pros, marker, compact),
+            side(kit, "Against", againstHeading, sides.cons, marker, compact),
+          ],
         ),
       ],
     )

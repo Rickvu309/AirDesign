@@ -1,13 +1,13 @@
-import { BlockPropertyError, filled, items, keysOf, counts } from "../block-props.js"
-import { type Child, originBox } from "../block-tree.js"
+import { BlockPropertyError, filled, items, keysOf, counts, text } from "../block-props.js"
+import { type Child, columnFrame, originBox, rowFrame } from "../block-tree.js"
+import { titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
-import { gridOf, ruledRows, stacked, underRule } from "./table.js"
+import { gridOf, ruledRows, underRule } from "./table.js"
 
 const rules = counts({ fewest: 3, most: 12 })
 const band = "{space.150}"
 const gutter = "{space.200}"
 const columns = ["Rank", "Name", "Value", "Change"] as const
-const rankBox = { x: 0, y: 0, w: "{sizing.rank}", h: 0, rotation: 0, flipH: false, flipV: false } as const
 const moved = /^([+\-−])?\s*(\d+)$/u
 const fresh = /^new$/iu
 const marks = { up: "▲", down: "▼", flat: "▶" } as const
@@ -40,8 +40,13 @@ export const rankingTable = defineBlock({
   guidance:
     "Items in rank order, first place first, each with the value its rank rests on and its change in places since the previous edition: +3 for up three, −2 for down two, 0 for no change, new for an item not ranked before. Name the measure with its unit in measure and the edition the change counts from in change. Equal values share a rank and skip the next (3, 3, 5). A missing value reads as a dash and keeps its row. With no earlier edition use the ranked list; for ranks over three or more periods use the bump chart.",
   layout: "grid",
-  minimum: { w: "{sizing.rankingTable.minimum.w}" },
+  minimum: {
+    regular: { w: "{sizing.rankingTable.minimum.regular.w}" },
+    compact: { w: "{sizing.rankingTable.minimum.w}" },
+  },
+  forms: ["regular", "compact"],
   props: {
+    title: text("", titleMeaning),
     name: filled("Store", "the heading of the names column"),
     measure: filled("Net sales 2025, £M", "the measure the rank rests on, with its unit"),
     change: filled("Places since 2024", "the heading of the change column, naming the edition it counts from"),
@@ -61,7 +66,7 @@ export const rankingTable = defineBlock({
     ),
   },
   variants: [],
-  build: ({ name, measure, change: since, items: ranked }, kit) => {
+  build: ({ title, name, measure, change: since, items: ranked }, kit, form) => {
     const block = "ranking-table"
     const values = ranked.map(({ value }) => amountOf(value))
     if (!ordered(values))
@@ -82,23 +87,19 @@ export const rankingTable = defineBlock({
       ["Header"],
     )
     const aligns = { Rank: "left", Name: "left", Value: "right", Change: "left" } as const
-    const holder = (column: (typeof columns)[number], kind: "head" | "body", children: readonly Child[]): Child => ({
-      type: "frame",
-      name: column,
-      props: {
-        cell: { row: 0, col: columns.indexOf(column) },
-        ...(column === "Rank"
-          ? { box: rankBox, sizing: { w: "fixed", h: "fill" } }
-          : { sizing: { w: "fill", h: "fill" } }),
-        layout: {
-          mode: "row",
-          gap: 0,
+    const holder = (column: (typeof columns)[number], kind: "head" | "body", children: readonly Child[]) =>
+      rowFrame(
+        column,
+        {
+          cell: { row: 0, col: columns.indexOf(column) },
+          ...(column === "Rank"
+            ? { box: originBox("{sizing.rank}", 0), sizing: { w: "fixed", h: "fill" } }
+            : { sizing: { w: "fill", h: "fill" } }),
           padding: { t: kind === "head" ? gutter : band, r: gutter, b: band, l: column === "Change" ? gutter : 0 },
           align: `${kind === "head" ? "bottom" : "top"}-${aligns[column]}`,
         },
-      },
-      children,
-    })
+        children,
+      )
     const heading = (column: (typeof columns)[number], said: string) =>
       holder(column, "head", [
         kit.part("label", { name: "Name", text: said, size: "small", align: aligns[column], emphasis: "muted" }),
@@ -117,32 +118,45 @@ export const rankingTable = defineBlock({
       holder("Value", "body", [kit.part("value-label", { name: "Value", text: value, align: "right", table: "body" })]),
       holder("Change", "body", [changeOf(change)]),
     ]
+    const compact = form === "compact"
     const grid = gridOf(
       [
         "hug",
-        { fr: "{layout.region.rankingTable.nameShare}" },
+        { fr: compact ? "{layout.region.rankingTable.compact.nameShare}" : "{layout.region.rankingTable.nameShare}" },
         { fr: 1 },
-        { fr: "{layout.region.rankingTable.changeShare}" },
+        {
+          fr: compact ? "{layout.region.rankingTable.compact.changeShare}" : "{layout.region.rankingTable.changeShare}",
+        },
       ],
       0,
       underRule,
     )
-    return {
-      type: "frame",
-      name: "Ranking table",
-      props: {
-        box: originBox("{layout.region.body.w}", 0),
+    const rows = ruledRows(kit, {
+      header: [heading("Rank", "Rank"), heading("Name", name), heading("Value", measure), heading("Change", since)],
+      body: ranked.map(row),
+      rowNames: keys.map((key) => `Item: ${key}`),
+      total: false,
+      grid,
+    })
+    return columnFrame(
+      "Ranking table",
+      {
+        box: originBox(compact ? "{layout.region.body.w}" : "{layout.region.rankingTable.w}", 0),
         sizing: { w: "fixed", h: "hug" },
-        layout: stacked,
       },
-      children: ruledRows(kit, {
-        header: [heading("Rank", "Rank"), heading("Name", name), heading("Value", measure), heading("Change", since)],
-        body: ranked.map(row),
-        rowNames: keys.map((key) => `Item: ${key}`),
-        total: false,
-        grid,
-      }),
-    }
+      [
+        ...(title.trim() === ""
+          ? []
+          : [
+              columnFrame(
+                "Heading",
+                { sizing: { w: "fill", h: "hug" }, padding: { t: 0, r: 0, b: "{gap.group}", l: 0 } },
+                [kit.part("header", { name: "Title", text: title, size: "small" })],
+              ),
+            ]),
+        ...rows,
+      ],
+    )
   },
   advice: "Show a stated top ten and give the field's size in the measure, such as Top 10 of 48 stores.",
 })

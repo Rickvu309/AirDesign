@@ -13,6 +13,7 @@ export { type Companion, companionOf } from "./companions.js"
 
 const samples: Readonly<Record<string, Sample>> = {
   ...requestCacheSamples,
+  "ranking-table": { title: "Leeds Briggate climbs two places to lead store sales" },
   "30-60-90": {
     title: "The new operations lead brings two-day delivery to three stores by day 90",
     windows: [
