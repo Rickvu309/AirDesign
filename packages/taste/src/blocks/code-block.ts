@@ -6,6 +6,7 @@ import {
   type LayoutFrame,
   type PartNode,
   columnFrame,
+  noPadding,
   originBox,
   rowFrame,
 } from "../block-tree.js"
@@ -13,6 +14,7 @@ import { codeExcerpt, codeLines } from "../code-property.js"
 import { defineBlock } from "./define-block.js"
 
 const limits = counts({ lines: 12, columns: 80, notes: 2 })
+const listingInset = "{space.300}"
 const sample = [
   "function readyJobs(queue) {",
   "  const ready = queue.filter(job => {",
@@ -40,12 +42,16 @@ function footnote(number: number, text: string) {
   )
 }
 
-function besideListing(snippet: PartNode, notes: ReadonlyMap<number, Child>, lines: readonly string[]): LayoutFrame {
-  return rowFrame("Annotated listing", { sizing: { w: "fill", h: "hug" }, gap: "{gap.related}" }, [
-    snippet,
+function besideListing(listing: PartNode, notes: ReadonlyMap<number, Child>, lines: readonly string[]): LayoutFrame {
+  return rowFrame("Annotated listing", { sizing: { w: "fill", h: "hug" }, gap: "{gap.group}" }, [
+    listing,
     columnFrame(
       "Line notes",
-      { box: originBox("{sizing.codeBlock.notes}", 0), sizing: { w: "fixed", h: "hug" } },
+      {
+        box: originBox("{sizing.codeBlock.notes}", 0),
+        sizing: { w: "fixed", h: "hug" },
+        padding: { ...noPadding, t: listingInset },
+      },
       lines.map((_, at) => {
         const number = at + 1
         const note = notes.get(number)
@@ -67,6 +73,7 @@ export const codeBlock = defineBlock({
     'Introduce the excerpt with one sentence that says what to look for. Use a language or file name as the code label. Preserve indentation and show omissions with a comment in the language’s syntax. Break lines at syntactically valid points before they reach 80 characters or run past the box. Give up to two notes, each with its visible line number as text, such as { line: "8", text: "Low numbers first." }.',
   layout: "sequence",
   forms: ["beside", "below"],
+  partBindings: { "part.code-snippet.height": "layout.region.codeBlock.line.h" },
   minimum: { w: "{sizing.codeBlock.minimum.w}", h: "{sizing.codeBlock.minimum.h}" },
   props: {
     introduction: filled("the function returns ready jobs in ascending priority order."),
@@ -112,14 +119,23 @@ export const codeBlock = defineBlock({
       throw new BlockPropertyError("notes", "code-block: give each noted line one explanation.")
 
     const beside = form === "beside" && annotations.length > 0
+    const heading = `In ${file}, ${introduction}`
     const snippet = kit.part("code-snippet", { code, highlights: annotations.map(({ number }) => number) })
     const notesByLine = new Map(annotations.map(({ number, text }) => [number, footnote(number, text)]))
-    const listing = kit.part(
-      "panel",
-      { name: "Listing", title: "" },
-      { children: beside ? [besideListing(snippet, notesByLine, lines)] : [snippet] },
-    )
-    const listingInset = "{space.300}"
+    const listing = kit.part("panel", { name: "Listing", title: "" }, { children: [snippet] })
+    const sideInset = beside ? 0 : listingInset
+    const paddedListing = {
+      ...listing,
+      props: {
+        ...listing.props,
+        layout: {
+          mode: "column",
+          gap: "{part.panel.gap}",
+          padding: { t: listingInset, r: sideInset, b: listingInset, l: sideInset },
+          align: "top-left",
+        },
+      },
+    } satisfies PartNode
 
     return columnFrame(
       "Code block",
@@ -129,26 +145,24 @@ export const codeBlock = defineBlock({
         gap: beside ? "{space.400}" : "{gap.related}",
       },
       [
-        kit.part("code-mark", {
+        drawBlock({
+          type: "shape",
           name: "Introduction",
-          before: "In ",
-          code: file,
-          after: `, ${introduction}`,
-          emphasis: "emphasised",
-        }),
-        {
-          ...listing,
           props: {
-            ...listing.props,
-            layout: {
-              mode: "column",
-              gap: "{part.panel.gap}",
-              padding: { t: listingInset, r: listingInset, b: listingInset, l: listingInset },
-              align: "top-left",
+            geometry: { kind: "rect" },
+            sizing: { w: "fill", h: "hug" },
+            text: {
+              chars: heading,
+              spans: [{ end: heading.length, bold: true, color: { var: "text" } }],
+              paras: [{}],
+              style: "body2",
+              resize: "height",
+              alignV: "top",
+              wrap: "words",
             },
           },
-        },
-        ...(beside ? [] : notesByLine.values()),
+        }),
+        ...(beside ? [besideListing(paddedListing, notesByLine, lines)] : [paddedListing, ...notesByLine.values()]),
       ],
     )
   },
