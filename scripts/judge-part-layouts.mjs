@@ -100,12 +100,14 @@ const layouts = new Map([
   [
     "definition",
     {
+      ...equalColumns,
       ...leftHeadings,
       explicitHardCases: true,
-      content: { padding: padding(10, 12, 0), align: "top-left" },
+      content: { padding: padding(10, 76, 0, 12), align: "top-left" },
       emptyHeight: 80,
-      rowExtras: { Default: 40 },
+      rowExtras: { Default: 50, "Long text": 44 },
       ink: { left: 12, top: 10 },
+      specimenScales: [0.85, 1, 1.2],
     },
   ],
   [
