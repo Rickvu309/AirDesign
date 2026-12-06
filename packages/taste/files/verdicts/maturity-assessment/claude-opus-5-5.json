@@ -1,35 +1,280 @@
 {
   "block": "maturity-assessment",
-  "definition": "sha256:f8fbd255d02c5623abab1a9e9ad93f67ccd8155a197894b1ff25b963d8c1f136",
+  "definition": "sha256:055f760aa11fb585c1b1803b3d5546781052832c21f0958d441a3679b5977c7e",
   "checklist": "sha256:cfecc6ba8305ae850958b5676a3e8234ff92693639c417326721329a9bfbd518",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"
   },
-  "date": "2026-12-03",
+  "date": "2026-12-06",
   "images": {
-    "consulting": "sha256:977d0ab22a33960e2cb8fa7bd675bec7c1835e7462df186eb30c13f681cd5265",
-    "midnight": "sha256:316485a09bcbd06565ab64c4880908784a526b2bc96371e392e6e07d9c960abd",
-    "technical": "sha256:525c842bb82bceeecbe26b14409eeaceb6b86678e5c7b58bd02f3b67c6feadcc"
+    "clinical": "sha256:4dfe8846a5d96ff4f92e97f8db91540192d5672abc704baaafe9ebee34350099",
+    "consulting": "sha256:8250313176ce5c2ae896d8a4b3b02eaedb3c5636f00f829fcab89e96009655ca",
+    "editorial": "sha256:886419eecee74cc90a61f3bf0526433d7fbfd339213c9c46f7421d1733ae7e47",
+    "midnight": "sha256:b39e7cb34bb88f43faa5119268cee7304a72abdfe28e8a2332515338aa16207a",
+    "neutral": "sha256:d82d17768b1d0edeb435421234076fc7eb326d3b7cbe6137da3a2a4a0ad6b8e0",
+    "technical": "sha256:a86d2f6be3feefdb8c08aa0bc58c6ee7908c0cbf33a033f9177d389b9e5bdb93"
   },
   "answers": {
-    "consulting": {
+    "clinical": {
+      "maturity-assessment-01": {
+        "answer": "yes",
+        "evidence": "Each of seven rows holds a pale grey square Current chip and a navy Target chip in level columns, e.g. Release checks Current under 1 Ad hoc and Target under 4 Monitored."
+      },
+      "maturity-assessment-02": {
+        "answer": "yes",
+        "evidence": "One header row names 1 Ad hoc, 2 Repeatable, 3 Standardized, 4 Monitored, 5 Adaptive left to right above a dark rule, and every row reuses those five columns."
+      },
+      "maturity-assessment-03": {
+        "answer": "yes",
+        "evidence": "Chips carry the words Current and Target; Service ownership, where they coincide, shows one navy chip reading Both, explained in the footnote."
+      },
+      "maturity-assessment-04": {
+        "answer": "yes",
+        "evidence": "Levels are column positions holding word chips, with no bars, lengths, gap numbers or averages, so no row implies a measured distance."
+      },
+      "maturity-assessment-05": {
+        "answer": "yes",
+        "evidence": "Top-left header names Platform operations maturity model; the grey footnote reads Q3 2026 assessment and Q1 2027 targets."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Bold area names such as Incident response sit at the left of each ruled row, and each chip sits under its named level column."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Chip words Current, Target and Both match the footnote's wording 'Both = current and target' and the Q1 2027 targets note."
+      },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: a maturity table with seven practice rows across levels 1 Ad hoc to 5 Adaptive. Grey 'Current' tags and bright blue 'Target'/'Both' tags sit in the level columns."
+        "evidence": "No horizontal bars: the exhibit is a ruled grid where small square word chips sit in five level columns beside left-aligned area names."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black row names on white, white text on navy Target chips, and mid-grey Current text on a pale grey chip all read clearly at body size."
+      }
+    },
+    "consulting": {
+      "maturity-assessment-01": {
+        "answer": "yes",
+        "evidence": "Rows pair a light grey Current box with a bright royal blue Target box on the same line, e.g. Service monitoring Current at 4 Monitored and Target at 5 Adaptive."
+      },
+      "maturity-assessment-02": {
+        "answer": "yes",
+        "evidence": "The numbered ladder 1 Ad hoc through 5 Adaptive appears once across the top under a black rule, and all seven rows use those same columns."
+      },
+      "maturity-assessment-03": {
+        "answer": "yes",
+        "evidence": "The words Current and Target label each box; Service ownership shows a single bright blue Both box at 3 Standardized."
+      },
+      "maturity-assessment-04": {
+        "answer": "yes",
+        "evidence": "No bars or computed gaps: each level is shown only by which column a labelled box occupies, keeping the ladder ordinal."
+      },
+      "maturity-assessment-05": {
+        "answer": "yes",
+        "evidence": "Grey header text names the Platform operations maturity model and the footer states Q3 2026 assessment · Q1 2027 targets."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each area name, e.g. Capacity planning, sits on the same ruled row as its two boxes, and boxes sit directly under level headings."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Boxes use Current, Target and Both, the same terms the footer defines as current and target."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: rectangular Current and Target boxes are placed in level columns of a table, with area names left-aligned at x=120."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Black area names on white, white Target text on saturated royal blue, and dark grey Current text on light grey boxes are all clearly legible."
+      }
+    },
+    "editorial": {
+      "maturity-assessment-01": {
+        "answer": "yes",
+        "evidence": "On the cream page each row shows a beige Current tag and a rust-red Target tag side by side, e.g. Access reviews Current at 2 and Target at 3."
+      },
+      "maturity-assessment-02": {
+        "answer": "yes",
+        "evidence": "Ladder 1 Ad hoc, 2 Repeatable, 3 Standardized, 4 Monitored, 5 Adaptive is printed once in the header and shared by every row."
+      },
+      "maturity-assessment-03": {
+        "answer": "yes",
+        "evidence": "Tags are worded Current and Target; where they coincide Service ownership has one rust tag reading Both."
+      },
+      "maturity-assessment-04": {
+        "answer": "yes",
+        "evidence": "Positions are column slots with word tags only; there are no filled bars, scores or gap arithmetic between levels."
+      },
+      "maturity-assessment-05": {
+        "answer": "yes",
+        "evidence": "Header reads Platform operations maturity model; footer reads Q3 2026 assessment · Q1 2027 targets · Both = current and target."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Spaced dark row names like Recovery drills align with their tags on thin ruled rows, and level names head each column."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Tag words Current, Target, Both match the footer's 'Both = current and target' and 'Q1 2027 targets'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: rust and beige rectangular tags sit in a five-column level grid on a cream background."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White text on deep rust Target tags, warm grey-brown Current text on beige tags, and near-black row names on cream all read clearly."
       }
     },
     "midnight": {
+      "maturity-assessment-01": {
+        "answer": "yes",
+        "evidence": "On the dark navy slide each row has a dark slate Current pill and a light blue Target pill, e.g. Incident response Current at 3 and Target at 4."
+      },
+      "maturity-assessment-02": {
+        "answer": "yes",
+        "evidence": "White header names the five levels once, 1 Ad hoc to 5 Adaptive, above a light rule, and every row uses the same columns."
+      },
+      "maturity-assessment-03": {
+        "answer": "yes",
+        "evidence": "Pills read Current and Target; Service ownership shows one light blue rounded pill reading Both."
+      },
+      "maturity-assessment-04": {
+        "answer": "yes",
+        "evidence": "Rounded pills only mark a column; there are no bars, scores or distances, so the ladder stays ordinal."
+      },
+      "maturity-assessment-05": {
+        "answer": "yes",
+        "evidence": "Slate-blue header names Platform operations maturity model; grey footer names Q3 2026 assessment and Q1 2027 targets."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "White bold area names such as Service monitoring sit on each faint-ruled row beside their pills under level headings."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Pill words Current, Target, Both match the footer key 'Both = current and target'."
+      },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: on dark navy, rounded pills mark each row, dark 'Current' pills and periwinkle 'Target' pills (e.g. Service monitoring at 4 and 5). Row labels are white bold text."
+        "evidence": "No horizontal bars: rounded word pills sit in level columns of a dark table beside white area names."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White row names on near-black navy, dark navy text on light blue Target pills, and light grey Current text on slate pills stay legible."
+      }
+    },
+    "neutral": {
+      "maturity-assessment-01": {
+        "answer": "yes",
+        "evidence": "Each row puts a light grey rounded Current pill and a cobalt Target pill on one line, e.g. Recovery drills Current at 2 Repeatable and Target at 4 Monitored."
+      },
+      "maturity-assessment-02": {
+        "answer": "yes",
+        "evidence": "The levels 1 Ad hoc through 5 Adaptive are named once in the top row in reading order and reused by all rows."
+      },
+      "maturity-assessment-03": {
+        "answer": "yes",
+        "evidence": "Pills are labelled Current or Target in words; Service ownership has a single cobalt Both pill at 3 Standardized."
+      },
+      "maturity-assessment-04": {
+        "answer": "yes",
+        "evidence": "No bar lengths or numeric gaps appear; levels are only column placements of labelled pills."
+      },
+      "maturity-assessment-05": {
+        "answer": "yes",
+        "evidence": "Grey header names Platform operations maturity model; footer states Q3 2026 assessment · Q1 2027 targets."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Black area names like Access reviews start each ruled row, with pills in the column of the level they mark."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Current, Target and Both on the pills match the footnote terms current and target."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: fully rounded pills mark levels in a grid on a white background."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White on cobalt Target pills, dark grey Current text on very light grey pills, and black row names on white all meet a clear reading level."
       }
     },
     "technical": {
+      "maturity-assessment-01": {
+        "answer": "yes",
+        "evidence": "On a pale blue-white page each row shows a pale grey Current chip next to a dark navy rounded Target chip, e.g. Release checks at 1 and 4."
+      },
+      "maturity-assessment-02": {
+        "answer": "yes",
+        "evidence": "Header row names 1 Ad hoc, 2 Repeatable, 3 Standardized, 4 Monitored, 5 Adaptive once, and all seven rows share these columns."
+      },
+      "maturity-assessment-03": {
+        "answer": "yes",
+        "evidence": "Chips carry the words Current and Target; the coinciding Service ownership row has one navy chip reading Both."
+      },
+      "maturity-assessment-04": {
+        "answer": "yes",
+        "evidence": "There are no bars or computed gaps; each level is an ordinal column slot holding a word chip."
+      },
+      "maturity-assessment-05": {
+        "answer": "yes",
+        "evidence": "Slate header text names Platform operations maturity model; the footer gives Q3 2026 assessment · Q1 2027 targets."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Dark bold names such as Capacity planning anchor each ruled row, with chips aligned under the level headers."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Chip words Current, Target, Both are the same terms defined in the footer 'Both = current and target'."
+      },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: a level grid with pale 'Current' chips and navy 'Target' chips, e.g. Release checks Current at 1 Ad hoc and Target at 4 Monitored, with the footnote 'Both = current and target'."
+        "evidence": "No horizontal bars: slightly rounded navy and grey chips sit in a five-level table beside left-aligned row names."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White on dark navy Target chips, slate Current text on pale grey chips, and near-black names on the pale blue-white page all read clearly."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:f8fbd255d02c5623abab1a9e9ad93f67ccd8155a197894b1ff25b963d8c1f136",
+      "checklist": "sha256:cfecc6ba8305ae850958b5676a3e8234ff92693639c417326721329a9bfbd518",
+      "images": {
+        "consulting": "sha256:977d0ab22a33960e2cb8fa7bd675bec7c1835e7462df186eb30c13f681cd5265",
+        "midnight": "sha256:316485a09bcbd06565ab64c4880908784a526b2bc96371e392e6e07d9c960abd",
+        "technical": "sha256:525c842bb82bceeecbe26b14409eeaceb6b86678e5c7b58bd02f3b67c6feadcc"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: a maturity table with seven practice rows across levels 1 Ad hoc to 5 Adaptive. Grey 'Current' tags and bright blue 'Target'/'Both' tags sit in the level columns."
+          }
+        },
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: on dark navy, rounded pills mark each row, dark 'Current' pills and periwinkle 'Target' pills (e.g. Service monitoring at 4 and 5). Row labels are white bold text."
+          }
+        },
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: a level grid with pale 'Current' chips and navy 'Target' chips, e.g. Release checks Current at 1 Ad hoc and Target at 4 Monitored, with the footnote 'Both = current and target'."
+          }
+        }
+      }
+    }
+  ]
 }

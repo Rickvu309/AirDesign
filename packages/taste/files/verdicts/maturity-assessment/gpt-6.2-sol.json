@@ -1,268 +1,248 @@
 {
   "block": "maturity-assessment",
-  "definition": "sha256:f8fbd255d02c5623abab1a9e9ad93f67ccd8155a197894b1ff25b963d8c1f136",
+  "definition": "sha256:055f760aa11fb585c1b1803b3d5546781052832c21f0958d441a3679b5977c7e",
   "checklist": "sha256:cfecc6ba8305ae850958b5676a3e8234ff92693639c417326721329a9bfbd518",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
-  "date": "2026-12-02",
+  "date": "2026-12-06",
+  "images": {
+    "clinical": "sha256:4dfe8846a5d96ff4f92e97f8db91540192d5672abc704baaafe9ebee34350099",
+    "consulting": "sha256:8250313176ce5c2ae896d8a4b3b02eaedb3c5636f00f829fcab89e96009655ca",
+    "editorial": "sha256:886419eecee74cc90a61f3bf0526433d7fbfd339213c9c46f7421d1733ae7e47",
+    "midnight": "sha256:b39e7cb34bb88f43faa5119268cee7304a72abdfe28e8a2332515338aa16207a",
+    "neutral": "sha256:d82d17768b1d0edeb435421234076fc7eb326d3b7cbe6137da3a2a4a0ad6b8e0",
+    "technical": "sha256:a86d2f6be3feefdb8c08aa0bc58c6ee7908c0cbf33a033f9177d389b9e5bdb93"
+  },
   "answers": {
     "clinical": {
       "maturity-assessment-01": {
         "answer": "yes",
-        "evidence": "Release checks marks 1 and 4 on one row."
+        "evidence": "Each named area gets its own ruled row. Release checks shows Current at 1 and Target at 4 on the same line, while Service ownership shows a single Both badge at 3."
       },
       "maturity-assessment-02": {
         "answer": "yes",
-        "evidence": "One header names stages 1 to 5."
+        "evidence": "A single header names Ad hoc, Repeatable, Standardized, Monitored and Adaptive from left to right. The badges below align to those header centers across all seven rows."
       },
       "maturity-assessment-03": {
         "answer": "yes",
-        "evidence": "Badges say Current, Target or Both."
+        "evidence": "The badges spell out Current and Target for Release checks. Service ownership uses the word Both, expanded in the footer as current and target."
       },
       "maturity-assessment-04": {
         "answer": "yes",
-        "evidence": "Marks occupy ordered stages without arithmetic gaps."
+        "evidence": "In Release checks, two separate tags identify Ad hoc and Monitored with the intervening cells empty. No filled span or numerical difference is drawn between them."
       },
       "maturity-assessment-05": {
         "answer": "yes",
-        "evidence": "Platform operations maturity model and Q3 2026 are stated."
+        "evidence": "The two-line label over the left column names the Platform operations maturity model. The line directly below Recovery drills dates the assessment to Q3 2026 and the targets to Q1 2027."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Row and stage headings locate every badge."
+        "evidence": "The Service monitoring label anchors the row with Current directly below Monitored and Target directly below Adaptive. Fine rules keep these badges out of the rows above and below."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The footer defines Both as current and target."
+        "evidence": "The headline's Release checks appears verbatim as the first row name. The footer uses current and target, the two words printed in the badges on that row."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are no category labels beside horizontal bars. Incident response is a left-hand row name followed by separate tags in the Standardized and Monitored columns."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark text sits on white and white Target text sits on blue."
+        "evidence": "The slate Current text against its very pale chip measures about 5.75:1, white Target text against its blue chip 6.38:1, and the slate period note against white 6.37:1."
       }
     },
     "consulting": {
       "maturity-assessment-01": {
         "answer": "yes",
-        "evidence": "Recovery drills shows Current at 2 and Target at 4."
+        "evidence": "The bottom Recovery drills line runs from a Current badge in Repeatable to a Target badge in Monitored. The other areas use the same within-row placement, with Both on the coincident row."
       },
       "maturity-assessment-02": {
         "answer": "yes",
-        "evidence": "Ad hoc through Adaptive are named once."
+        "evidence": "Five numbers sit above five stage names on the single header line. The two Target badges in the first two rows both sit under 4 Monitored despite different starting stages."
       },
       "maturity-assessment-03": {
         "answer": "yes",
-        "evidence": "Service ownership says Both for its shared stage."
+        "evidence": "Incident response has two worded badges, Current and Target. The blue badge one row down reads Both, and the note explains its double role."
       },
       "maturity-assessment-04": {
         "answer": "yes",
-        "evidence": "Badges occupy named levels without a numeric gap."
+        "evidence": "Access reviews and Capacity planning each mark Repeatable and Standardized with the same fixed-size status badges used elsewhere. The marks designate stages, with no measured units or calculated gap."
       },
       "maturity-assessment-05": {
         "answer": "yes",
-        "evidence": "The model is named and the assessment dated Q3 2026."
+        "evidence": "Platform operations maturity model is set above the strong top rule. Below the last blue Target badge, the footer gives Q3 2026 for assessment and Q1 2027 for targets."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Incident response aligns with Standardized and Monitored."
+        "evidence": "The Access reviews name sits between the same row rules as its gray Current and blue Target, whose centers line up with the Repeatable and Standardized headings."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Release checks appears unchanged in heading and row."
+        "evidence": "Both on the Service ownership badge expands to current and target in the footer, using the same two status words as the separate badges used for Incident response."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "The area labels do not sit beside horizontal bars. Thin gray lines separate table rows, and Service ownership contains a compact Both block at level 3 only."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Near-black sits on white and white sits on vivid blue."
+        "evidence": "The gray badge lettering on pale gray has about 5.11:1 contrast. The white letters on vivid blue reach 5.69:1, and the dark area names on white reach 17.37:1."
       }
     },
     "editorial": {
       "maturity-assessment-01": {
         "answer": "yes",
-        "evidence": "Access reviews has both stages on one row."
+        "evidence": "Service monitoring has its beige Current at 4 and rust Target at 5 within the same ruled band. The seven area names each have a comparable pair or a Both tag where the levels match."
       },
       "maturity-assessment-02": {
         "answer": "yes",
-        "evidence": "Ad hoc to Adaptive form a shared header."
+        "evidence": "The numbered rank captions run once across the cream header, beginning with 1 Ad hoc and ending with 5 Adaptive. Release checks uses the first column and Service monitoring uses the last without either row repeating the ladder."
       },
       "maturity-assessment-03": {
         "answer": "yes",
-        "evidence": "The rust Both badge explicitly marks the coincidence."
+        "evidence": "The square-cornered tags carry the words Current or Target. At the Service ownership overlap, the tag says Both and the small print gives the words it stands for."
       },
       "maturity-assessment-04": {
         "answer": "yes",
-        "evidence": "The marks show stages without arithmetic differences."
+        "evidence": "The square-edged Service ownership badge occupies one named stage. When levels differ, as in Service monitoring, the marks still denote stages with discrete boxes and do not give a numeric delta."
       },
       "maturity-assessment-05": {
         "answer": "yes",
-        "evidence": "The named model and Q3 2026 appear in header and footer."
+        "evidence": "The brown caption at the left of the level names identifies the Platform operations maturity model. The bottom line supplies Q3 2026 assessment and Q1 2027 targets."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Recovery drills has identifiable badges at 2 and 4."
+        "evidence": "Capacity planning lines up with a square Current tag beneath Repeatable and a square Target tag beneath Standardized. The named row and common stage headings resolve both targets of the labels."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Current and Target recur in the footer definition."
+        "evidence": "The rust tags say Target, the same word used for the Q1 2027 targets in the note. Both is defined there using the printed Current and Target terms."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels are beside horizontal bars. The cream table uses category rows such as Access reviews, with individual square-cornered badges under named stages."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark labels sit on cream and white on rust."
+        "evidence": "Brown Current lettering on beige reads at about 5.21:1 and the light Target lettering on rust at 5.31:1. The brown bottom note against the cream canvas measures 5.98:1."
       }
     },
     "midnight": {
       "maturity-assessment-01": {
         "answer": "yes",
-        "evidence": "Service monitoring shows Current at 4 and Target at 5."
+        "evidence": "On the dark table, Incident response puts its two badges on one baseline at Standardized and Monitored. The shaded row rules preserve that pairing down to Recovery drills, with Both marking the shared level for Service ownership."
       },
       "maturity-assessment-02": {
         "answer": "yes",
-        "evidence": "Every row uses the header from Ad hoc to Adaptive."
+        "evidence": "One line of five light stage names, ordered 1 to 5, sits above the bright divider. In the body, Service ownership's Both and Access reviews' Target share the same Standardized column."
       },
       "maturity-assessment-03": {
         "answer": "yes",
-        "evidence": "Pills say Current, Target or Both."
+        "evidence": "Dark and light pills also spell out their meanings. Access reviews can be read as Current at 2 and Target at 3 from their words, and the footer decodes Both on the row above."
       },
       "maturity-assessment-04": {
         "answer": "yes",
-        "evidence": "Stages are ordinal columns with no delta measure."
+        "evidence": "Recovery drills has two unconnected pills under Repeatable and Monitored. The gap includes an empty Standardized cell and is expressed through ordered category positions without an amount or distance label."
       },
       "maturity-assessment-05": {
         "answer": "yes",
-        "evidence": "Platform operations maturity model and Q3 2026 are given."
+        "evidence": "At the left of the white stage headers, the blue-gray two-line label names the Platform operations maturity model. The light text below the table supplies the Q3 2026 assessment and Q1 2027 target periods."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Access reviews aligns with its two pills."
+        "evidence": "The bright Both pill is directly on the Service ownership line and centered under 3 Standardized. There are no competing pills within that row."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The footer uses Current and Target to define Both."
+        "evidence": "The top line's Release checks is the same phrase used at the left of the first data row. The footer definition repeats the literal pill words current and target."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "The left-hand area names have no horizontal bars alongside them. The dark canvas shows a category grid with muted row separators and individual rounded status pills."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Light slate and white sit on navy and blue pills use dark text."
+        "evidence": "The lighter Current lettering on its dark pill measures about 6.31:1. Target reverses to navy letters on light blue at 6.68:1, and the blue-gray footer against navy measures 7.35:1."
       }
     },
     "neutral": {
       "maturity-assessment-01": {
         "answer": "yes",
-        "evidence": "Incident response has pills at 3 and 4 on one row."
+        "evidence": "Capacity planning shows a pale Current pill at Repeatable with a blue Target pill at Standardized on the same horizontal line. The rest of the rows likewise carry their own two placements or a shared-level pill."
       },
       "maturity-assessment-02": {
         "answer": "yes",
-        "evidence": "One ordered five-stage header covers all rows."
+        "evidence": "The upper band reads 1 Ad hoc, 2 Repeatable, 3 Standardized, 4 Monitored, 5 Adaptive. The lower rows reuse these positions, with the Repeatable column collecting Current for Access reviews, Capacity planning and Recovery drills."
       },
       "maturity-assessment-03": {
         "answer": "yes",
-        "evidence": "Both indicates the coincident stage and is decoded below."
+        "evidence": "Recovery drills has separate pills that say Current and Target. A blue pill for Service ownership says Both in white lettering, with the abbreviation explained in the note below the grid."
       },
       "maturity-assessment-04": {
         "answer": "yes",
-        "evidence": "Named levels appear without arithmetic gaps."
+        "evidence": "The numeric prefixes sit over named stages in a table. Release checks spans more intervening columns than Access reviews, but the slide draws only pills at the endpoints and gives neither row an interval value."
       },
       "maturity-assessment-05": {
         "answer": "yes",
-        "evidence": "The header names the model and the footer gives Q3 2026."
+        "evidence": "A muted label above Release checks reads Platform operations maturity model. At the bottom, the line beginning Q3 2026 assessment goes on to name Q1 2027 targets."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each pill intersects a named row and column."
+        "evidence": "Recovery drills is the last row above the date note. Its two rounded labels align visibly to the shared Repeatable and Monitored header positions."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Release checks is identical in headline and row."
+        "evidence": "The title uses Release checks exactly as the first row label does. The note also explains Both with the same Current and Target vocabulary printed inside the pills."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are no horizontal bars with category labels. In this table, Release checks has two detached pills with blank cells between its Ad hoc and Monitored positions."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark text sits on white and blue pills carry white letters."
+        "evidence": "Gray Current text on the light gray pill measures 5.41:1, white text on the blue Target pill reaches 5.90:1, and the black area labels on white reach 17.63:1."
       }
     },
     "technical": {
       "maturity-assessment-01": {
         "answer": "yes",
-        "evidence": "Capacity planning marks 2 and 3 on one row."
+        "evidence": "Access reviews puts Current beneath Repeatable and Target beneath Standardized, just inside the same two fine rules. Every row retains that side-by-side logic, with levels that coincide combined into Both."
       },
       "maturity-assessment-02": {
         "answer": "yes",
-        "evidence": "Five named stages appear once in order."
+        "evidence": "The tinted header gives the five numbered names from Ad hoc to Adaptive once above the navy rule. The Current tag at 3 for Incident response shares its alignment with Both at 3 for Service ownership."
       },
       "maturity-assessment-03": {
         "answer": "yes",
-        "evidence": "Service ownership carries a written Both label."
+        "evidence": "The label Current is written inside the pale chip and Target inside the navy chip. Service ownership has a separate textual state, Both, whose expansion follows the period text below."
       },
       "maturity-assessment-04": {
         "answer": "yes",
-        "evidence": "Named stages are used without a numeric gap column."
+        "evidence": "In Incident response, the badge centers locate Standardized and Monitored on a categorical ladder. Neither badge changes size with level, and the row carries no unit or subtraction result."
       },
       "maturity-assessment-05": {
         "answer": "yes",
-        "evidence": "The model name and Q3 2026 assessment are printed."
+        "evidence": "Platform operations maturity model wraps above the first row on the left. Under Recovery drills, the footer states the assessment period Q3 2026 and the target period Q1 2027."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Position ties each badge to an area and stage."
+        "evidence": "The Current and Target chips on the Release checks baseline sit under Ad hoc and Monitored respectively. The darker header rule and thinner item rules keep row and column labels distinct."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The note expands Both as current and target."
+        "evidence": "The footer writes Both = current and target, using the exact names on the two separate status chips. Recovery drills is one row where those same names appear side by side."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No area name is next to a horizontal bar. A blue-tinted matrix lines up Capacity planning with standalone Current and Target tags under stages 2 and 3."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Navy sits on pale grey and white on dark blue."
+        "evidence": "The blue-gray lettering on pale Current chips measures 6.71:1. Near-white Target lettering on deep blue measures 7.46:1, and the row captions against the tinted slide reach 15.91:1."
       }
-    }
-  },
-  "images": {
-    "clinical": "sha256:768e636281b5e9b90746468ddf8b06cfc7138c198a0003867a8ab65fbf66402a",
-    "consulting": "sha256:977d0ab22a33960e2cb8fa7bd675bec7c1835e7462df186eb30c13f681cd5265",
-    "editorial": "sha256:324f28eeeb82247a13baa3e9bfbea6cec4ca2f3241ee399ee11d7dfd1e0f758f",
-    "midnight": "sha256:316485a09bcbd06565ab64c4880908784a526b2bc96371e392e6e07d9c960abd",
-    "neutral": "sha256:e59acca26695ccbe65592112de43793c740b01396bd734231a236df27c331025",
-    "technical": "sha256:525c842bb82bceeecbe26b14409eeaceb6b86678e5c7b58bd02f3b67c6feadcc"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:93c3c84dd04bee039470a2dfa59676af40a7728286fb5b6829c7fb5954cc011f",
-      "freshHash": "sha256:768e636281b5e9b90746468ddf8b06cfc7138c198a0003867a8ab65fbf66402a",
-      "channelDelta": 8,
-      "percentOverDelta": 0.000048225308641975306,
-      "maxChannelDelta": 14
-    },
-    "consulting": {
-      "judgedHash": "sha256:ac5ce6be06f4f9719814fc7f62e12dc20fe4d45adbc6db4c36f9eac8b536a1b6",
-      "freshHash": "sha256:977d0ab22a33960e2cb8fa7bd675bec7c1835e7462df186eb30c13f681cd5265",
-      "channelDelta": 8,
-      "percentOverDelta": 0.000048225308641975306,
-      "maxChannelDelta": 16
-    },
-    "editorial": {
-      "judgedHash": "sha256:c439f769725f82646c8a7b2679ad6b557cfad2e39819aab9996fc6549793c783",
-      "freshHash": "sha256:324f28eeeb82247a13baa3e9bfbea6cec4ca2f3241ee399ee11d7dfd1e0f758f",
-      "channelDelta": 8,
-      "percentOverDelta": 0.000048225308641975306,
-      "maxChannelDelta": 21
-    },
-    "midnight": {
-      "judgedHash": "sha256:e7b4f282cd5a72be3d58fdb930882254920e6bf285710224f756bcf303d6b052",
-      "freshHash": "sha256:316485a09bcbd06565ab64c4880908784a526b2bc96371e392e6e07d9c960abd",
-      "channelDelta": 8,
-      "percentOverDelta": 0.00014467592592592592,
-      "maxChannelDelta": 26
-    },
-    "neutral": {
-      "judgedHash": "sha256:98c9e28089fe6a648a31fe555129888ff18d879b09e4c6f16df1a5d6923564fd",
-      "freshHash": "sha256:e59acca26695ccbe65592112de43793c740b01396bd734231a236df27c331025",
-      "channelDelta": 8,
-      "percentOverDelta": 0.000048225308641975306,
-      "maxChannelDelta": 22
-    },
-    "technical": {
-      "judgedHash": "sha256:525c842bb82bceeecbe26b14409eeaceb6b86678e5c7b58bd02f3b67c6feadcc",
-      "freshHash": "sha256:525c842bb82bceeecbe26b14409eeaceb6b86678e5c7b58bd02f3b67c6feadcc",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
     }
   },
   "history": [
@@ -486,6 +466,225 @@
           "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
         }
       ]
+    },
+    {
+      "definition": "sha256:f8fbd255d02c5623abab1a9e9ad93f67ccd8155a197894b1ff25b963d8c1f136",
+      "checklist": "sha256:cfecc6ba8305ae850958b5676a3e8234ff92693639c417326721329a9bfbd518",
+      "images": {
+        "clinical": "sha256:768e636281b5e9b90746468ddf8b06cfc7138c198a0003867a8ab65fbf66402a",
+        "consulting": "sha256:977d0ab22a33960e2cb8fa7bd675bec7c1835e7462df186eb30c13f681cd5265",
+        "editorial": "sha256:324f28eeeb82247a13baa3e9bfbea6cec4ca2f3241ee399ee11d7dfd1e0f758f",
+        "midnight": "sha256:316485a09bcbd06565ab64c4880908784a526b2bc96371e392e6e07d9c960abd",
+        "neutral": "sha256:e59acca26695ccbe65592112de43793c740b01396bd734231a236df27c331025",
+        "technical": "sha256:525c842bb82bceeecbe26b14409eeaceb6b86678e5c7b58bd02f3b67c6feadcc"
+      },
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "maturity-assessment-01": {
+            "answer": "yes",
+            "evidence": "Release checks marks 1 and 4 on one row."
+          },
+          "maturity-assessment-02": {
+            "answer": "yes",
+            "evidence": "One header names stages 1 to 5."
+          },
+          "maturity-assessment-03": {
+            "answer": "yes",
+            "evidence": "Badges say Current, Target or Both."
+          },
+          "maturity-assessment-04": {
+            "answer": "yes",
+            "evidence": "Marks occupy ordered stages without arithmetic gaps."
+          },
+          "maturity-assessment-05": {
+            "answer": "yes",
+            "evidence": "Platform operations maturity model and Q3 2026 are stated."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Row and stage headings locate every badge."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The footer defines Both as current and target."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text sits on white and white Target text sits on blue."
+          }
+        },
+        "consulting": {
+          "maturity-assessment-01": {
+            "answer": "yes",
+            "evidence": "Recovery drills shows Current at 2 and Target at 4."
+          },
+          "maturity-assessment-02": {
+            "answer": "yes",
+            "evidence": "Ad hoc through Adaptive are named once."
+          },
+          "maturity-assessment-03": {
+            "answer": "yes",
+            "evidence": "Service ownership says Both for its shared stage."
+          },
+          "maturity-assessment-04": {
+            "answer": "yes",
+            "evidence": "Badges occupy named levels without a numeric gap."
+          },
+          "maturity-assessment-05": {
+            "answer": "yes",
+            "evidence": "The model is named and the assessment dated Q3 2026."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Incident response aligns with Standardized and Monitored."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Release checks appears unchanged in heading and row."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black sits on white and white sits on vivid blue."
+          }
+        },
+        "editorial": {
+          "maturity-assessment-01": {
+            "answer": "yes",
+            "evidence": "Access reviews has both stages on one row."
+          },
+          "maturity-assessment-02": {
+            "answer": "yes",
+            "evidence": "Ad hoc to Adaptive form a shared header."
+          },
+          "maturity-assessment-03": {
+            "answer": "yes",
+            "evidence": "The rust Both badge explicitly marks the coincidence."
+          },
+          "maturity-assessment-04": {
+            "answer": "yes",
+            "evidence": "The marks show stages without arithmetic differences."
+          },
+          "maturity-assessment-05": {
+            "answer": "yes",
+            "evidence": "The named model and Q3 2026 appear in header and footer."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Recovery drills has identifiable badges at 2 and 4."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Current and Target recur in the footer definition."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark labels sit on cream and white on rust."
+          }
+        },
+        "midnight": {
+          "maturity-assessment-01": {
+            "answer": "yes",
+            "evidence": "Service monitoring shows Current at 4 and Target at 5."
+          },
+          "maturity-assessment-02": {
+            "answer": "yes",
+            "evidence": "Every row uses the header from Ad hoc to Adaptive."
+          },
+          "maturity-assessment-03": {
+            "answer": "yes",
+            "evidence": "Pills say Current, Target or Both."
+          },
+          "maturity-assessment-04": {
+            "answer": "yes",
+            "evidence": "Stages are ordinal columns with no delta measure."
+          },
+          "maturity-assessment-05": {
+            "answer": "yes",
+            "evidence": "Platform operations maturity model and Q3 2026 are given."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Access reviews aligns with its two pills."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The footer uses Current and Target to define Both."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Light slate and white sit on navy and blue pills use dark text."
+          }
+        },
+        "neutral": {
+          "maturity-assessment-01": {
+            "answer": "yes",
+            "evidence": "Incident response has pills at 3 and 4 on one row."
+          },
+          "maturity-assessment-02": {
+            "answer": "yes",
+            "evidence": "One ordered five-stage header covers all rows."
+          },
+          "maturity-assessment-03": {
+            "answer": "yes",
+            "evidence": "Both indicates the coincident stage and is decoded below."
+          },
+          "maturity-assessment-04": {
+            "answer": "yes",
+            "evidence": "Named levels appear without arithmetic gaps."
+          },
+          "maturity-assessment-05": {
+            "answer": "yes",
+            "evidence": "The header names the model and the footer gives Q3 2026."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each pill intersects a named row and column."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Release checks is identical in headline and row."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text sits on white and blue pills carry white letters."
+          }
+        },
+        "technical": {
+          "maturity-assessment-01": {
+            "answer": "yes",
+            "evidence": "Capacity planning marks 2 and 3 on one row."
+          },
+          "maturity-assessment-02": {
+            "answer": "yes",
+            "evidence": "Five named stages appear once in order."
+          },
+          "maturity-assessment-03": {
+            "answer": "yes",
+            "evidence": "Service ownership carries a written Both label."
+          },
+          "maturity-assessment-04": {
+            "answer": "yes",
+            "evidence": "Named stages are used without a numeric gap column."
+          },
+          "maturity-assessment-05": {
+            "answer": "yes",
+            "evidence": "The model name and Q3 2026 assessment are printed."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Position ties each badge to an area and stage."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The note expands Both as current and target."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Navy sits on pale grey and white on dark blue."
+          }
+        }
+      }
     }
   ]
 }

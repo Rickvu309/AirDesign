@@ -1,7 +1,7 @@
-import { BlockPropertyError, items, keysOf, counts } from "../block-props.js"
-import { type Child, columnFrame, originBox } from "../block-tree.js"
+import { BlockPropertyError, items, keysOf, counts, text } from "../block-props.js"
+import { type Child, columnFrame, noPadding, originBox } from "../block-tree.js"
 import { defineBlock } from "./define-block.js"
-import { gridOf, ruledRows, shared, stacked } from "./table.js"
+import { gridOf, ruledRows, shared } from "./table.js"
 
 const rules = counts({ most: 5 })
 const sides = ["Myth", "Fact"] as const
@@ -16,6 +16,7 @@ export const mythAndFact = defineBlock({
   layout: "grid",
   minimum: { w: "{sizing.mythAndFact.minimum.w}" },
   props: {
+    title: text("", "an optional finding that introduces the facts"),
     pairs: items(
       ["myth", "fact", "reason"],
       [
@@ -44,7 +45,7 @@ export const mythAndFact = defineBlock({
     ),
   },
   variants: [],
-  build: ({ pairs }, kit) => {
+  build: ({ title, pairs }, kit) => {
     const half = pairs.findIndex(({ myth, fact }) => myth.trim() === "" || fact.trim() === "")
     if (half >= 0)
       throw new BlockPropertyError(
@@ -58,36 +59,44 @@ export const mythAndFact = defineBlock({
         `myth-and-fact: pair ${String(unexplained + 1)} gives no reason. Give the cause, figure or source that shows why the myth is wrong.`,
       )
     const keys = keysOf(pairs.map(({ myth }) => myth))
-    const grid = gridOf(shared([1, 1]), "{space.600}", (kind) => ({
-      t: kind === "head" ? 0 : "{space.150}",
+    const grid = gridOf(shared([1, 1]), "{space.300}", (kind) => ({
+      t: kind === "head" ? 0 : "{space.125}",
       r: 0,
-      b: "{space.150}",
+      b: kind === "head" ? "{space.150}" : "{space.125}",
       l: 0,
     }))
     const factOf = (fact: string, reason: string): Child =>
-      columnFrame(sides[1], { sizing: { w: "fill", h: "hug" }, gap: "{space.100}" }, [
+      columnFrame(sides[1], { sizing: { w: "fill", h: "hug" }, gap: "{space.050}" }, [
         kit.part("cell", { name: "Words", text: fact.trim(), weight: "bold" }, hugged),
         kit.part("cell", { name: "Reason", text: reason.trim() }, hugged),
       ])
-    return {
-      type: "frame",
-      name: "Myth and fact",
-      props: {
-        box: originBox("{layout.region.body.w}", 0),
+    const finding = title.trim()
+    return columnFrame(
+      "Myth and fact",
+      {
+        box: originBox("{layout.region.mythAndFact.w}", 0),
         sizing: { w: "fixed", h: "hug" },
-        layout: stacked,
       },
-      children: ruledRows(kit, {
-        header: sides.map((side) => kit.part("label", { name: side, text: side, size: "small" })),
-        body: pairs.map(({ myth, fact, reason }) => [
-          kit.part("cell", { name: sides[0], text: myth.trim() }),
-          factOf(fact, reason),
-        ]),
-        rowNames: keys.map((key) => `Pair: ${key}`),
-        total: false,
-        grid,
-      }),
-    }
+      [
+        ...(finding === ""
+          ? []
+          : [
+              columnFrame("Title", { sizing: { w: "fill", h: "hug" }, padding: { ...noPadding, b: "{space.100}" } }, [
+                kit.part("label", { name: "Finding", text: finding, size: "heading-compact" }),
+              ]),
+            ]),
+        ...ruledRows(kit, {
+          header: sides.map((side) => kit.part("label", { name: side, text: side, size: "small" })),
+          body: pairs.map(({ myth, fact, reason }) => [
+            kit.part("cell", { name: sides[0], text: myth.trim() }),
+            factOf(fact, reason),
+          ]),
+          rowNames: keys.map((key) => `Pair: ${key}`),
+          total: false,
+          grid,
+        }),
+      ],
+    )
   },
   advice: "Keep the myths that matter on this slide and split the rest across slides by theme.",
 })
