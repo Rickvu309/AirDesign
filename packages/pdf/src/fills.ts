@@ -1,5 +1,6 @@
 import * as doom from "@airdesign/doom"
 import type { Content } from "./content.js"
+import { paintGradientFill } from "./gradients.js"
 import { paintImage } from "./pictures.js"
 import { pathOps } from "./svg-path.js"
 
@@ -8,6 +9,7 @@ type Paint = doom.ResolvedPaint
 export function paintFills(content: Content, paints: readonly Paint[], shape: string, w: number, h: number): void {
   for (const paint of paints) {
     if (paint.kind === "image") paintImage(content, paint, w, h, shape)
+    if (paint.kind === "gradient") paintGradientFill(content, paint, shape, w, h)
     if (paint.kind !== "solid") continue
     content.saved(() => content.alpha(paint.opacity).fillColor(paint.color).op(`${shape} f`))
   }

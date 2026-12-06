@@ -1,5 +1,6 @@
 import * as doom from "@airdesign/doom"
 import { type Content, num } from "./content.js"
+import { paintGradientStroke } from "./gradients.js"
 import { circleOps, paintArrowheads } from "./markers.js"
 import { pathOps } from "./svg-path.js"
 
@@ -79,6 +80,7 @@ export function paintStrokes(content: Content, node: doom.Resolved, outline: doo
       content.op(`${rectOps({ x: -reach, y: -reach, w: w + 2 * reach, h: h + 2 * reach })} ${shape} W* n`)
     content.op(style)
     for (const paint of paints) {
+      if (paint.kind === "gradient") for (const d of outline.stroke) paintGradientStroke(content, paint, d, style)
       if (paint.kind !== "solid") continue
       for (const d of outline.stroke)
         content.saved(() =>

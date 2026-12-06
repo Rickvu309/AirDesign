@@ -1,5 +1,6 @@
 import type * as doom from "@airdesign/doom"
 import { Content, type Matrix, num } from "./content.js"
+import { opsBounds, stitched } from "./gradients.js"
 import { pathOps } from "./svg-path.js"
 
 export type SvgNode = readonly [string, Readonly<Record<string, unknown>>, (readonly SvgNode[])?]
@@ -262,29 +263,6 @@ export function mapOps(ops: string, [a, b, c, d, e, f]: Matrix): string {
   return out.join(" ")
 }
 
-function boundsOf(ops: string): { x: number; y: number; w: number; h: number } {
-  const xs: number[] = []
-  const ys: number[] = []
-  let values: number[] = []
-  for (const part of ops.split(" ")) {
-    if (/^[a-zA-Z*]+$/.test(part)) {
-      if (part === "re") {
-        const [x = 0, y = 0, w = 0, h = 0] = values
-        xs.push(x, x + w)
-        ys.push(y, y + h)
-      } else
-        for (let at = 0; at + 1 < values.length; at += 2) {
-          xs.push(values[at]!)
-          ys.push(values[at + 1]!)
-        }
-      values = []
-    } else values.push(Number(part))
-  }
-  if (xs.length === 0) return { x: 0, y: 0, w: 0, h: 0 }
-  const [x, y] = [Math.min(...xs), Math.min(...ys)]
-  return { x, y, w: Math.max(...xs) - x, h: Math.max(...ys) - y }
-}
-
 const urlOf = (value: unknown) => /^url\(\s*['"]?#([^'")]+)['"]?\s*\)/.exec(text(value) ?? "")?.[1]
 
 type Stop = { readonly at: number; readonly hex: doom.Hex; readonly alpha: number }
@@ -316,20 +294,6 @@ function gradientOf(scene: Scene, id: string, style: Style) {
 const channels = (hex: doom.Hex) =>
   [1, 3, 5].map((at) => num(Number.parseInt(hex.slice(at, at + 2), 16) / 255)).join(" ")
 
-function stitched(stops: readonly Stop[], value: (stop: Stop) => string): string {
-  const padded = [
-    ...(stops[0]!.at > 0 ? [{ ...stops[0]!, at: 0 }] : []),
-    ...stops,
-    ...(stops.at(-1)!.at < 1 ? [{ ...stops.at(-1)!, at: 1 }] : []),
-  ]
-  const pieces = padded
-    .slice(1)
-    .map((stop, at) => `<< /FunctionType 2 /Domain [0 1] /C0 [${value(padded[at]!)}] /C1 [${value(stop)}] /N 1 >>`)
-  if (pieces.length === 1) return pieces[0]!
-  const bounds = padded.slice(1, -1).map((stop) => num(stop.at))
-  return `<< /FunctionType 3 /Domain [0 1] /Functions [${pieces.join(" ")}] /Bounds [${bounds.join(" ")}] /Encode [${pieces.map(() => "0 1").join(" ")}] >>`
-}
-
 function paintGradient(
   content: Content,
   scene: Scene,
@@ -353,7 +317,7 @@ function paintGradient(
     return
   }
   const user = text(attributes["gradientUnits"]) === "userSpaceOnUse"
-  const bounds = boundsOf(ops)
+  const bounds = opsBounds(ops) ?? { x: 0, y: 0, w: 0, h: 0 }
   if (!user && (bounds.w === 0 || bounds.h === 0)) return
   const length = (name: string, fallback: number, side: number) => {
     const raw = text(attributes[name])

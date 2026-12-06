@@ -1,3 +1,10 @@
 export const redHex = "#ff0000"
 export const blueHex = "#0000ff"
 export const greenHex = "#00ff00"
+export const blackHex = "#000000" as const
+export const whiteHex = "#ffffff" as const
+export const inkHex = "#1f3a93" as const
+export const sunHex = "#f5a623" as const
+export const leafHex = "#2e8b57" as const
+export const roseHex = "#d0021b" as const
+export const paperHex = "#f4f1ea" as const

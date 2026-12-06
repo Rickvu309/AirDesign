@@ -103,10 +103,11 @@ async function scenes(only) {
   const doom = await packageBuild(repo, "@airdesign/doom")
   const { sampleOf } = await packageBuild(repo, "@airdesign/taste", "testing/samples.js")
   const { laidOut } = await packageBuild(repo, "@airdesign/taste", "blocks/laid-out.js")
+  const { effectScenes } = await packageBuild(repo, "@airdesign/pdf", "testing/effect-scenes.js")
   const { theme } = taste.styles[1]
   const size = taste.formats[0].size
   const estimate = doom.measureWith({})
-  return taste
+  const blocks = taste
     .blocks()
     .filter(({ name }) => only.length === 0 || only.includes(name))
     .map(({ name }) => {
@@ -116,6 +117,8 @@ async function scenes(only) {
       const background = doom.slideBackground(fold, slides[0])
       return { name, size, nodes, background }
     })
+  const samples = effectScenes().filter(({ name }) => only.length === 0 || only.includes(name))
+  return [...blocks, ...samples]
 }
 
 async function browserPictures(list, assets) {
@@ -135,6 +138,7 @@ async function browserPictures(list, assets) {
   const browser = await chromium.launch()
   try {
     const page = await browser.newPage({ viewport: { width, height: width }, deviceScaleFactor: 1 })
+    page.setDefaultTimeout(300_000)
     const pictures = []
     for (const scene of list) {
       const html = renderToStaticMarkup(createElement(SlidePaint, { ...scene, width, assetUrl }))
@@ -155,7 +159,9 @@ async function browserPictures(list, assets) {
 async function pdfPictures(list, assets) {
   const { writePdf } = await packageBuild(repo, "@airdesign/pdf")
   const { paintedIcon } = await packageBuild(repo, "@airdesign/render")
-  const size = list[0].size
+  const { size } = list[0]
+  if (list.some((scene) => scene.size.w !== size.w || scene.size.h !== size.h))
+    throw new Error("Every parity scene must share one slide size, since they go into one PDF.")
   const started = performance.now()
   const bytes = await writePdf({
     title: "Taste kit parity",
@@ -201,7 +207,7 @@ async function main() {
   for (const score of scores.slice(0, 12)) fs.writeFileSync(path.join(out, `${score.name}.png`), score.picture())
   const over = scores.filter(({ name, off }) => off > (browserDrift[name]?.limit ?? blockLimit))
   console.log(
-    `${String(list.length)} blocks, one PDF of ${String(written.bytes.length)} B written in ${written.wrote.toFixed(0)} ms; pixels whose 3x3 mean is off by more than ${String(blurTolerance)}/255 and that lie more than ${String(pixelTolerance)}/255 outside the other picture's 3x3 range, at most ${String(blockLimit)} such pixels per block`,
+    `${String(list.length)} blocks and effect samples, one PDF of ${String(written.bytes.length)} B written in ${written.wrote.toFixed(0)} ms; pixels whose 3x3 mean is off by more than ${String(blurTolerance)}/255 and that lie more than ${String(pixelTolerance)}/255 outside the other picture's 3x3 range, at most ${String(blockLimit)} such pixels per block`,
   )
   for (const score of scores.slice(0, 12)) console.log(`${String(score.off)}\t${score.name}`)
   for (const [name, { limit, reason }] of Object.entries(browserDrift))
