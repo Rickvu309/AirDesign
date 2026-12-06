@@ -2,11 +2,16 @@ import { cellArchitecturePoster } from "./cell-architecture-poster-sample.js"
 import { ciCdPoster } from "./ci-cd-poster-sample.js"
 import { dataPipelinePoster } from "./data-pipeline-poster-sample.js"
 import { deploymentViewPoster } from "./deployment-view-poster-sample.js"
+import { highAvailabilityPoster } from "./high-availability-poster-sample.js"
 import { hpcClusterPoster } from "./hpc-cluster-poster-sample.js"
+import { hubAndSpokeNetworkPoster } from "./hub-and-spoke-network-poster-sample.js"
+import { hybridConnectivityPoster } from "./hybrid-connectivity-poster-sample.js"
 import { iotEdgePoster } from "./iot-edge-poster-sample.js"
 import { kubernetesClusterPoster } from "./kubernetes-cluster-poster-sample.js"
+import { migrationCurrentTargetPoster } from "./migration-current-target-poster-sample.js"
 import { migrationFlowPoster } from "./migration-flow-poster-sample.js"
 import { multiAgentSystemPoster } from "./multi-agent-system-poster-sample.js"
+import { multiRegionFailoverPoster } from "./multi-region-failover-poster-sample.js"
 import { ragPipelinePoster } from "./rag-pipeline-poster-sample.js"
 import { referenceStackPoster } from "./reference-stack-poster-sample.js"
 
@@ -46,10 +51,15 @@ export const fixtureVariants: Readonly<Record<string, Readonly<Record<string, Sa
   "data-pipeline": { poster: dataPipelinePoster },
   "cell-architecture": { poster: cellArchitecturePoster },
   "deployment-view": { poster: deploymentViewPoster },
+  "high-availability": { poster: highAvailabilityPoster },
   "hpc-cluster": { poster: hpcClusterPoster },
+  "hub-and-spoke-network": { poster: hubAndSpokeNetworkPoster },
+  "hybrid-connectivity": { poster: hybridConnectivityPoster },
   "iot-edge": { poster: iotEdgePoster },
   "kubernetes-cluster": { poster: kubernetesClusterPoster },
+  "migration-current-target": { poster: migrationCurrentTargetPoster },
   "migration-flow": { poster: migrationFlowPoster },
+  "multi-region-failover": { poster: multiRegionFailoverPoster },
   "multi-agent-system": { poster: multiAgentSystemPoster },
   "reference-stack": { poster: referenceStackPoster },
   radar: {
