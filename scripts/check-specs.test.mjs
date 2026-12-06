@@ -2,7 +2,7 @@ import fs from "node:fs"
 import os from "node:os"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
-import { assertJar, checkSpec, chosenTopics, jarPath, javaBin, readableTrace, topics } from "./check-specs.mjs"
+import { assertJar, checkSpecsTogether, chosenTopics, jarPath, javaBin, readableTrace, topics } from "./check-specs.mjs"
 import * as runsView from "../specs/doom-runs/view.mjs"
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
@@ -31,7 +31,7 @@ fs.rmSync = (target, options) => {
 }
 let result
 try {
-  result = checkSpec(directory, java, jar, "DoomRuns.tla", "DoomRuns.cfg")
+  ;[result] = await checkSpecsTogether(() => directory, java, jar, [{ spec: "DoomRuns.tla", config: "DoomRuns.cfg" }])
 } finally {
   fs.rmSync = realRemove
 }

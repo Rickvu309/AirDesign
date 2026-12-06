@@ -32,22 +32,41 @@ const sourceFiles = (root) =>
     .filter((file) => callerFolders.some((folder) => file.startsWith(folder)) && sourcePattern.test(file))
     .filter((file) => fs.existsSync(path.join(root, file)))
 
+const ownerOf = (file) => (file.startsWith("packages/") ? file.split("/", 2).join("/") : undefined)
+
 export const unusedExports = (root) => {
   const files = sourceFiles(root)
   const packages = files
     .filter((file) => /^packages\/[^/]+\/src\/index\.ts$/.test(file))
     .map((file) => file.slice(0, -"/src/index.ts".length))
     .sort()
-  const unused = []
-  for (const pkg of packages) {
-    const callers = files
-      .map((file) => ({ file, source: fs.readFileSync(path.join(root, file), "utf8") }))
+  const sources = files.map((file) => ({ file, source: fs.readFileSync(path.join(root, file), "utf8") }))
+  const everywhere = new Set()
+  const owners = new Map()
+  for (const { file, source } of sources) {
+    const owner = throughIndex.test(source) ? undefined : ownerOf(file)
+    for (const [word] of source.matchAll(/\w+/g)) {
+      if (owner === undefined) everywhere.add(word)
+      else if (!everywhere.has(word)) {
+        const seen = owners.get(word)
+        if (seen === undefined) owners.set(word, owner)
+        else if (seen !== owner) everywhere.add(word)
+      }
+    }
+  }
+  const usedOutside = (pkg, name) => {
+    if (/^\w+$/.test(name)) return everywhere.has(name) || (owners.has(name) && owners.get(name) !== pkg)
+    const callers = sources
       .filter(({ file, source }) => !file.startsWith(`${pkg}/`) || throughIndex.test(source))
       .map(({ source }) => source)
       .join("\n")
+    return new RegExp(`\\b${name}\\b`).test(callers)
+  }
+  const unused = []
+  for (const pkg of packages) {
     const names = exportedNames(fs.readFileSync(path.join(root, pkg, "src/index.ts"), "utf8"))
     for (const name of names.sort((a, b) => a.localeCompare(b, "en", { sensitivity: "base" })))
-      if (!new RegExp(`\\b${name}\\b`).test(callers)) unused.push(`${pkg}: ${name}`)
+      if (!usedOutside(pkg, name)) unused.push(`${pkg}: ${name}`)
   }
   return unused
 }

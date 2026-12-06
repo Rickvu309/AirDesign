@@ -125,47 +125,128 @@ const restoreIntegers = (modules) => {
   if (!fs.existsSync(extracted) && fs.existsSync(snapshot)) fs.copyFileSync(snapshot, extracted)
 }
 
-const runTlc = (directory, java, jar, spec, config, extra, dot) => {
+const tlcArgs = (modules, jar, config, meta, extra, spec) => [
+  "-XX:+UseParallelGC",
+  `-Djava.io.tmpdir=${modules}`,
+  "-cp",
+  jar,
+  "tlc2.TLC",
+  "-workers",
+  "1",
+  "-config",
+  config,
+  "-metadir",
+  meta,
+  ...extra,
+  spec,
+]
+
+const spawnTlc = (java, args, directory) =>
+  new Promise((resolve) => {
+    const child = spawn(java, args, { cwd: directory })
+    let stdout = ""
+    let stderr = ""
+    child.stdout.setEncoding("utf8").on("data", (chunk) => (stdout += chunk))
+    child.stderr.setEncoding("utf8").on("data", (chunk) => (stderr += chunk))
+    child.on("error", (error) => resolve({ status: null, stdout, stderr: `${stderr}${error.message}\n` }))
+    child.on("close", (status) => resolve({ status, stdout, stderr }))
+  })
+
+const withTlc = (directory, java, jar, spec, config, extra, dot, start) => {
   const meta = fs.mkdtempSync(path.join(os.tmpdir(), "airdesign-tlc-"))
   const modules = fs.mkdtempSync(path.join(os.tmpdir(), "airdesign-tlc-modules-"))
   const keeper = integersSnapshot(modules)
-  let result
-  let graph = ""
-  try {
-    result = spawnSync(
-      java,
-      [
-        "-XX:+UseParallelGC",
-        `-Djava.io.tmpdir=${modules}`,
-        "-cp",
-        jar,
-        "tlc2.TLC",
-        "-workers",
-        "1",
-        "-config",
-        config,
-        "-metadir",
-        meta,
-        ...extra,
-        spec,
-      ],
-      { cwd: directory, encoding: "utf8", maxBuffer: 16 * 1024 * 1024 },
-    )
-    if (dot && fs.existsSync(dot)) graph = fs.readFileSync(dot, "utf8")
-  } finally {
+  const finish = (result) => {
+    const graph = dot && fs.existsSync(dot) ? fs.readFileSync(dot, "utf8") : ""
+    return { output: `${result?.stdout ?? ""}${result?.stderr ?? ""}`, status: result?.status, graph }
+  }
+  const cleanUp = () => {
     restoreIntegers(modules)
     fs.rmSync(modules, { recursive: true, force: true })
     fs.rmSync(meta, { recursive: true, force: true })
     if (dot) fs.rmSync(dot, { force: true })
     if (keeper.exitCode === null) keeper.kill()
   }
-  const output = `${result.stdout ?? ""}${result.stderr ?? ""}`
-  return { output, status: result?.status, graph }
+  const args = tlcArgs(modules, jar, config, meta, extra, spec)
+  let pending
+  try {
+    pending = start(args)
+  } catch (error) {
+    cleanUp()
+    throw error
+  }
+  if (pending instanceof Promise)
+    return pending.then(
+      (result) => {
+        try {
+          return finish(result)
+        } finally {
+          cleanUp()
+        }
+      },
+      (error) => {
+        cleanUp()
+        throw error
+      },
+    )
+  try {
+    return finish(pending)
+  } finally {
+    cleanUp()
+  }
 }
 
-export const checkSpec = (directory, java, jar, spec, config) => {
-  const result = cachedDump(directory, java, jar, spec, config)
-  return { states: result.states, passed: result.passed, output: result.output, cached: result.cached === true }
+const runTlc = (directory, java, jar, spec, config, extra, dot) =>
+  withTlc(directory, java, jar, spec, config, extra, dot, (args) =>
+    spawnSync(java, args, { cwd: directory, encoding: "utf8", maxBuffer: 16 * 1024 * 1024 }),
+  )
+
+const runTlcAsync = (directory, java, jar, spec, config, extra, dot) =>
+  withTlc(directory, java, jar, spec, config, extra, dot, (args) => spawnTlc(java, args, directory))
+
+const dumpAsync = async (directory, java, jar, spec, config) => {
+  const key = specKey(directory, spec, config)
+  const found = readCache(key)
+  if (found) return { ...found, cached: true }
+  const dot = path.join(os.tmpdir(), `airdesign-tlc-${process.pid}-${Date.now()}-${key.slice(0, 12)}.dot`)
+  const result = await runTlcAsync(directory, java, jar, spec, config, ["-dump", "dot,actionlabels", dot], dot)
+  const value = {
+    states: distinctStates(result.output),
+    passed: result.status === 0 && result.output.includes("No error has been found."),
+    output: result.output,
+    graph: result.graph,
+  }
+  writeCache(key, value)
+  return value
+}
+
+export const checkSpecsTogether = async (
+  directory,
+  java,
+  jar,
+  runs,
+  width = Math.min(8, os.availableParallelism()),
+) => {
+  const results = Array.from({ length: runs.length })
+  let next = 0
+  const worker = async () => {
+    while (next < runs.length) {
+      const at = next
+      next += 1
+      const { spec, config } = runs[at]
+      const began = performance.now()
+      const result = await dumpAsync(directory(runs[at]), java, jar, spec, config)
+      results[at] = {
+        states: result.states,
+        passed: result.passed,
+        output: result.output,
+        cached: result.cached === true,
+        took: Math.round(performance.now() - began),
+      }
+    }
+  }
+  await Promise.all(Array.from({ length: Math.max(1, Math.min(width, runs.length)) }, worker))
+  return results
 }
 
 const valueOf = (raw) => {
@@ -283,6 +364,16 @@ if (process.argv[1] && path.resolve(process.argv[1]) === self) {
       console.log("no specs")
       process.exit(1)
     }
+    const runs = list.flatMap((topic) =>
+      topic.view
+        ? [
+            { topic, spec: topic.spec, config: topic.config },
+            ...(topic.known === null ? [] : [{ topic, spec: topic.spec, config: topic.known }]),
+          ]
+        : [],
+    )
+    const done = await checkSpecsTogether((run) => run.topic.topic, java, jar, runs)
+    const resultOf = (topic, config) => done[runs.findIndex((run) => run.topic === topic && run.config === config)]
     let failed = false
     for (const topic of list) {
       if (!topic.view) {
@@ -290,9 +381,8 @@ if (process.argv[1] && path.resolve(process.argv[1]) === self) {
         failed = true
         continue
       }
-      const began = performance.now()
-      const result = checkSpec(topic.topic, java, jar, topic.spec, topic.config)
-      const took = result.cached ? "from the cache" : `in ${Math.round(performance.now() - began)} ms`
+      const result = resultOf(topic, topic.config)
+      const took = result.cached ? "from the cache" : `in ${result.took} ms`
       if (result.states === null) {
         process.stdout.write(result.output)
         console.log(`${topic.name} did not report a state count`)
@@ -310,7 +400,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === self) {
       if (tooWide) console.log(`${topic.name} must stay under 500 states`)
       if (!passed) failed = true
       if (topic.known === null) continue
-      const known = checkSpec(topic.topic, java, jar, topic.spec, topic.known)
+      const known = resultOf(topic, topic.known)
       const violated = known.output.split("\n").find((line) => /^Error: .*(is violated|were violated)/.test(line))
       if (known.passed) {
         console.log(`${topic.name} ${topic.known} no longer fails. Move its invariants into ${topic.config}.`)

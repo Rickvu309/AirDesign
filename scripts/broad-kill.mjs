@@ -58,10 +58,12 @@ const broad = {
 
 export const broadKills = (files) =>
   files.flatMap(({ file, text }) =>
-    text
-      .split("\n")
-      .map((line, at) => ({ file, line: at + 1, text: line }))
-      .filter((each) => broad.test(each.text)),
+    text.includes(stop)
+      ? text
+          .split("\n")
+          .map((line, at) => ({ file, line: at + 1, text: line }))
+          .filter((each) => each.text.includes(stop) && broad.test(each.text))
+      : [],
   )
 
 export const killFault = (found) =>
@@ -80,7 +82,9 @@ if (process.argv[1] && path.resolve(process.argv[1]) === self) {
     .filter((file) => file !== "")
   const files = names.flatMap((file) => {
     try {
-      const text = readFileSync(path.join(root, file), "utf8")
+      const bytes = readFileSync(path.join(root, file))
+      if (!bytes.includes(stop)) return []
+      const text = bytes.toString("utf8")
       return text.includes("\0") ? [] : [{ file, text }]
     } catch {
       return []
