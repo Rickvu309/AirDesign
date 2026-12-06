@@ -69,6 +69,7 @@ const meshSizes = (kit: Kit) =>
     least: kit.number("{sizing.dataMesh.least}"),
     room: kit.number("{sizing.dataMesh.room}"),
     edge: kit.number("{sizing.dataMesh.edge}"),
+    slack: kit.number("{sizing.dataMesh.slack}"),
     poster: kit.number("{sizing.zonePoster.w}"),
   })
 
@@ -137,6 +138,7 @@ export const dataMesh = defineBlock({
   purpose: "Show domains owning data products, read through ports and listed in one catalogue.",
   guidance,
   checkLines: true,
+  cards: "labelled",
   checkInput,
   formOf,
   minimum: (input, _form, kit) =>
@@ -183,7 +185,7 @@ export const dataMesh = defineBlock({
       props: {
         box: { ...rowBox(0, 0), w: "{layout.region.body.w}" },
         sizing: { w: "fixed", h: "hug" },
-        layout: { mode: "column", gap: "{space.200}", padding: flat, align: "top-center" },
+        layout: { mode: "column", gap: "{space.150}", padding: flat, align: "top-center" },
       },
       children,
     }
