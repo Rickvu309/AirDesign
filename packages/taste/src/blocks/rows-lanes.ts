@@ -4,6 +4,7 @@ import { fixedFacts } from "../fixed-facts.js"
 import type { Kit } from "../parts/define-part.js"
 import { type CardText, protocolWord } from "./card-labels.js"
 import type { RowsInput } from "./rows-layout.js"
+import { longest, longestWords, twoWords } from "./stage-wires.js"
 
 type Line = Extract<Geometry, { kind: "line" }>
 export type Channel = NonNullable<Line["channels"]>[number]
@@ -98,6 +99,19 @@ function labelOf(words: string, over: string, width: number, kit: Kit, threeLine
     .map(widest)
     .sort((a, b) => a.width - b.width)[0]
   return three !== undefined && three.width < two.width ? three.label : two.label
+}
+
+function gutterLimit(name: string, says: string, over: string, laneFor: (what: string, how: string) => unknown) {
+  const fits = (what: string, how: string) => laneFor(what, how) !== undefined
+  const saysRoom = longestWords(says, (words) => fits(words, over))
+  if (saysRoom > 0)
+    return `shorten "${says}" on ${name} to ${String(saysRoom)} characters or fewer so its label fits a clear gutter, in two words or more`
+  const overRoom = longest((length) => fits(twoWords, over.slice(0, length).trim()), over.length)
+  if (overRoom === over.length)
+    return `shorten "${says}" on ${name} to two words of ${String(twoWords.length)} characters or fewer, such as "${twoWords}", so its label fits a clear gutter`
+  return overRoom > 0
+    ? `shorten over "${over}" on ${name} to ${String(overRoom)} characters or fewer so its label fits a clear gutter and says keeps two words`
+    : `there is no clear gutter for "${name}". Put the linked containers closer or split the view`
 }
 
 function labelSpots(segments: readonly Segment[], words: Pick<Rect, "w" | "h">, padding: number, step: number) {
@@ -310,14 +324,13 @@ export function rowsLanes(
   const arrows = links.map(({ from: start, to: end, says = "", over, dashed = false }) => {
     const from = cardBoxes.get(start)!
     const to = cardBoxes.get(end)!
-    const labels = [labelWidth, ...(wideLabel === undefined ? [] : [wideLabel])].map((width, index) =>
-      labelOf(says.trim(), over.trim(), width - padding * 2, kit, index === 0 && threeLines, cards),
-    )
-    const route =
+    const laneFor = (what: string, how: string) =>
       findLane({
         from,
         to,
-        labels,
+        labels: [labelWidth, ...(wideLabel === undefined ? [] : [wideLabel])].map((width, index) =>
+          labelOf(what, how, width - padding * 2, kit, index === 0 && threeLines, cards),
+        ),
         gutters,
         boxes: [...boxes, ...borders],
         used,
@@ -325,11 +338,10 @@ export function rowsLanes(
         padding,
         kit,
         obstacles: boxes.filter((box) => box !== from && box !== to),
-      }) ??
-      refuse(
-        "links",
-        `there is no clear gutter for "${start} to ${end}". Put the linked containers closer or split the view`,
-      )
+      })
+    const route =
+      laneFor(says.trim(), over.trim()) ??
+      refuse("links", gutterLimit(`${start} to ${end}`, says.trim(), over.trim(), laneFor))
     used.push(route)
     const name = `${key(start)} to ${key(end)}`
     lanes.set(name, [route.channel])

@@ -130,6 +130,6 @@ describe("stage bands", () => {
     )
     expect(() =>
       stageBands({ parts: agents, above: lead, below: store, links: long, refuse, cardFloor: 320 }, kit),
-    ).toThrow(/shorten says on Lead to Demand analyst to fit 2 lines/)
+    ).toThrow(/shorten ".+" on Lead to Demand analyst to \d+ characters or fewer for this lane/)
   })
 })

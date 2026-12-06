@@ -171,3 +171,46 @@ describe("container-view minimum", () => {
     },
   )
 })
+
+describe("C4 gutter limits", () => {
+  const props = {
+    finding: "One booking app saves every reservation and sends every confirmation",
+    zones: [{ name: "Studio Bookings", icon: "" }],
+    elements: [
+      { name: "Musician", layer: "", type: "Person", technology: "", does: "Reserves a rehearsal studio" },
+      {
+        name: "Booking app",
+        layer: "Studio Bookings",
+        type: "Web app",
+        technology: "Cloud Run",
+        does: "Takes reservations",
+      },
+      {
+        name: "Reservation database",
+        layer: "Studio Bookings",
+        type: "Database",
+        technology: "PostgreSQL",
+        does: "Holds reservations",
+      },
+      { name: "Mail relay", layer: "", type: "Software System", technology: "", does: "Sends confirmations" },
+    ],
+    links: [
+      { from: "Musician", to: "Booking app", says: "Reserves a studio", over: "HTTPS" },
+      { from: "Booking app", to: "Reservation database", says: "Saves reservations", over: "SQL" },
+      { from: "Booking app", to: "Mail relay", says: "Sends confirmations", over: "SMTP" },
+    ],
+  }
+  const { theme } = styles[0]!
+  const { size } = formats[0]!
+  const withSays = (says: string) => ({
+    ...props,
+    links: props.links.map((each) => (each.to === "Reservation database" ? { ...each, says } : each)),
+  })
+
+  it("names the characters a gutter holds for says, and a two-word label that long clears that link", () => {
+    expect(() => block("container-view", props, { theme, size })).toThrow(
+      /shorten "Saves reservations" on Booking app to Reservation database to two words of 10 characters or fewer, such as "Sends data", so its label fits a clear gutter/,
+    )
+    expect(() => block("container-view", withSays("Saves rows"), { theme, size })).not.toThrow(/Reservation database/)
+  })
+})

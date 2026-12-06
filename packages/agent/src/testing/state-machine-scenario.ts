@@ -25,16 +25,21 @@ const access = {
 const accessScript = (slide: string, props: typeof access) => `
 const v = variables({})
 const made = insert({ kind: "block", block: "state-machine", parent: "${slide}", box: { x: v["layout.margin.side"], y: v["layout.region.body.y"] }, ...${JSON.stringify(props)} })
-const nodes = get({ target: made }).nodes
-const byId = new Map(nodes.map((node) => [node.id, node]))
+const read = get({ target: made })
+const byId = new Map(read.nodes.map((node) => [node.id, node]))
 const yInBlock = (node) => {
   let y = 0
-  for (let at = node; at.id !== made; at = byId.get(at.parent)) y += at.box.y
+  for (let at = node; at.id !== made; at = byId.get(at.parent)) {
+    if (at.box === undefined) return undefined
+    y += at.box.y
+  }
   return y
 }
-const labels = nodes.filter((node) => node.kind === "text").map((node) => ({ y: yInBlock(node), h: node.box.h }))
-const top = Math.min(...labels.map((box) => box.y))
-const bottom = Math.max(...labels.map((box) => box.y + box.h))
+const texts = read.nodes.filter((node) => node.kind === "text")
+const labels = texts.map((node) => ({ y: yInBlock(node), h: node.box?.h }))
+const laid = labels.every((box) => box.y !== undefined && box.h !== undefined)
+const top = laid ? Math.min(...labels.map((box) => box.y)) : 0
+const bottom = laid ? Math.max(...labels.map((box) => box.y + box.h)) : read.box.h
 const middle = v["layout.region.body.y"] + v["layout.region.body.h"] / 2
 move({ targets: [made], box: { y: middle - (top + bottom) / 2 } })`
 

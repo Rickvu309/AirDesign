@@ -14,6 +14,7 @@ import {
   forwardWires,
   gutterLanes,
   labelIn,
+  laneLimit,
   type Link,
   type Refuse,
   returnWires,
@@ -21,7 +22,7 @@ import {
 } from "./stage-wires.js"
 import type { Channel, ZoneLink } from "./zone-links.js"
 
-export { labelIn } from "./stage-wires.js"
+export { labelIn, laneLimit } from "./stage-wires.js"
 
 export type StageLayoutInput = {
   readonly parts: readonly ZonePart[]
@@ -211,17 +212,19 @@ export function stageLayout(
   const fixedWidth = rowHeading + stages.length * 2 * inset
   const gutterRoom = width - fixedWidth - stages.length * cardFloor
   const maxGutter = Math.min(gutterLimit, gutterRoom - (gutters.length - 1) * gutterFloor)
-  const shorten = (link: Link, room: number) =>
+  const shorten = (link: Link, room: number, lane: readonly Link[] = [link]): never =>
     refuse(
       "links",
-      `shorten says on ${link.name} to fit ${String(labelLines)} lines in ${String(Math.max(0, Math.floor(room)))} px. Keep how it travels in over`,
+      [link, ...lane.filter((each) => each !== link && labelIn(each, room, kit, labelLines, cards) === undefined)]
+        .map((each) => laneLimit(each, room, kit, labelLines, cards))
+        .join("; "),
     )
   const { straight, lanesWidth, laneStart, spaceOf } = endLabelling({ endLabels, laneStep, clearance, inset, labelRun })
   const spaces = gutters.map(spaceOf)
   const compact = gutters.map((group, index) => {
     const space = spaces[index]!
     const long = group.find((link) => labelIn(link, maxGutter - space, kit, labelLines, cards) === undefined)
-    if (long !== undefined) shorten(long, maxGutter - space)
+    if (long !== undefined) shorten(long, maxGutter - space, group)
     let low = gutterFloor
     let high = Math.floor(maxGutter)
     while (low < high) {
@@ -237,7 +240,8 @@ export function stageLayout(
     const long = gutters[widest]!.find(
       (link) => labelIn(link, compact[widest]! - spaces[widest]! - 1, kit, labelLines, cards) === undefined,
     )
-    if (long !== undefined) shorten(long, compact[widest]! - spaces[widest]! - (gutterWidth - gutterRoom))
+    if (long !== undefined)
+      shorten(long, compact[widest]! - spaces[widest]! - (gutterWidth - gutterRoom), gutters[widest]!)
     refuse(
       "elements",
       `the stage columns need ${String(Math.ceil(width + gutterWidth - gutterRoom))} px: split the flow`,
@@ -263,7 +267,9 @@ export function stageLayout(
   )
   const labels = gutters.map((group, index) => {
     const room = gaps[index]! - spaces[index]!
-    return new Map(group.map((link) => [link.name, labelIn(link, room, kit, labelLines, cards) ?? shorten(link, room)]))
+    return new Map(
+      group.map((link) => [link.name, labelIn(link, room, kit, labelLines, cards) ?? shorten(link, room, group)]),
+    )
   })
   const fall = cardWidth + 2 * extra - clearance
   const dropLabels = new Map(

@@ -42,6 +42,39 @@ export function labelIn(
   return [...lines, line].join("\n")
 }
 
+export const twoWords = "Sends data"
+
+export function longest(fits: (length: number) => boolean, most: number) {
+  let length = 0
+  while (length < most && fits(length + 1)) length += 1
+  return length
+}
+
+export function longestWords(text: string, fits: (words: string) => boolean) {
+  const words = text.split(/\s+/u)
+  const counts = words.map((_, at) => at + 1).filter((count) => count >= 2 && fits(words.slice(0, count).join(" ")))
+  return counts.length === 0 ? 0 : words.slice(0, counts.at(-1)).join(" ").length
+}
+
+export function laneLimit(
+  { name, says, over }: Pick<Link, "name" | "says" | "over">,
+  room: number,
+  kit: Kit,
+  most = kit.number("{sizing.stageLayout.labelLines}"),
+  cards: CardText = "bracketed",
+): string {
+  const fits = (what: string, how: string) => labelIn({ says: what, over: how }, room, kit, most, cards) !== undefined
+  const saysRoom = longestWords(says, (words) => fits(words, over))
+  if (saysRoom > 0)
+    return `shorten "${says}" on ${name} to ${String(saysRoom)} characters or fewer for this lane, in two words or more. Keep how it travels in over`
+  const overRoom = longest((length) => fits(twoWords, over.slice(0, length).trim()), over.length)
+  if (overRoom === over.length)
+    return `shorten "${says}" on ${name} to two words of ${String(twoWords.length)} characters or fewer, such as "${twoWords}", for this lane`
+  return overRoom === 0
+    ? `${name} has a ${String(Math.max(0, Math.floor(room)))} px lane, too narrow for a label: give its stages fewer parts or split the flow`
+    : `shorten over "${over}" on ${name} to ${String(overRoom)} characters or fewer for this lane, so says keeps two words`
+}
+
 export function spread({
   width,
   fixedWidth,

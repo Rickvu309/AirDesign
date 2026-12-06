@@ -1,6 +1,6 @@
 import type { Child, LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
-import { labelIn, stageLayout, type StageLayout, type StageLayoutInput } from "./stage-layout.js"
+import { labelIn, laneLimit, stageLayout, type StageLayout, type StageLayoutInput } from "./stage-layout.js"
 import { besideHeight, cardRoom, iconBeside, labelled, labelledCaption, labelledWords, marked } from "./card-labels.js"
 import { keysFor, type ZonePart } from "./zone-layout.js"
 import { laneArrow, type ZoneLink } from "./zone-links.js"
@@ -111,12 +111,10 @@ export function stageBands(input: StageBandsInput, kit: Kit): Pick<StageLayout, 
       refuse("elements", `shorten the lane name over ${name} to leave room for its handoffs`)
     return [...slots(own("above"), left, right), ...slots(own("below"), card.x + clearance, right)].map((each) => {
       const room = each.room - clearance
+      const said = { says: each.link.says?.trim() ?? "", over: each.link.over.trim() }
       const label =
-        labelIn({ says: each.link.says?.trim() ?? "", over: each.link.over.trim() }, room, kit, most, cardText) ??
-        refuse(
-          "links",
-          `shorten says on ${each.link.from} to ${each.link.to} to fit ${String(most)} lines in ${String(Math.max(0, Math.floor(room)))} px. Keep how it travels in over`,
-        )
+        labelIn(said, room, kit, most, cardText) ??
+        refuse("links", laneLimit({ ...said, name: `${each.link.from} to ${each.link.to}` }, room, kit, most, cardText))
       return { ...each, label, at: card }
     })
   })
