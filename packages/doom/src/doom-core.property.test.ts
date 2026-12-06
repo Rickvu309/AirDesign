@@ -50,48 +50,86 @@ const valuesOf = (doom: Doom) => JSON.stringify((foldToJson(doom) as { nodes: un
 
 describe("a map derived from another", () => {
   type Command = {
-    readonly op: "set" | "delete" | "derive" | "branch" | "iterate"
+    readonly op: "set" | "delete" | "derive" | "branch" | "iterate" | "read" | "burst" | "swap"
     readonly key: number
     readonly value: number
   }
-  const commands = fc.array(
+  type Version = readonly [Map<number, number>, Map<number, number>]
+  const command = (key: fc.Arbitrary<number>, ops: readonly Command["op"][], weights: readonly number[]) =>
     fc.record({
-      op: fc.constantFrom("set" as const, "delete" as const, "derive" as const, "branch" as const, "iterate" as const),
-      key: fc.nat(9),
+      op: fc.oneof(...ops.map((op, at) => ({ arbitrary: fc.constant(op), weight: weights[at]! }))),
+      key,
       value: fc.nat(99),
-    }),
-    { minLength: 20, maxLength: 120, size: "max" },
-  )
+    })
+
+  function replay(start: readonly number[], list: readonly Command[], probes: readonly number[]): void {
+    let model = new Map(start.map((key) => [key, key]))
+    let derived: Map<number, number> = deltaOver(new Map(model))
+    const older: Version[] = []
+    let other: Version | undefined
+    const same = ([map, was]: Version, key: number) => {
+      if (map.get(key) !== was.get(key) || map.has(key) !== was.has(key))
+        expect([map.get(key), map.has(key)]).toEqual([was.get(key), was.has(key)])
+    }
+    for (const { op, key, value } of list) {
+      if (op === "derive") {
+        older.push([derived, new Map(model)])
+        derived = deltaOver(derived)
+      } else if (op === "branch" && older.length > 0) {
+        const [map, was] = older[value % older.length]!
+        derived = deltaOver(map)
+        model = new Map(was)
+      } else if (op === "read" && older.length > 0) {
+        const version = older[value % older.length]!
+        for (const probe of [key, ...probes]) same(version, probe)
+      } else if (op === "swap" && older.length > 0) {
+        const parked: Version = [derived, model]
+        const [map, was] = other ?? older[value % older.length]!
+        derived = other === undefined ? deltaOver(map) : map
+        model = other === undefined ? new Map(was) : was
+        other = parked
+      } else if (op === "burst")
+        for (let step = 0; step < 40; step += 1) {
+          older.push([derived, new Map(model)])
+          derived = deltaOver(derived)
+          derived.set(key, value + step)
+          model.set(key, value + step)
+        }
+      else if (op === "set") {
+        derived.set(key, value)
+        model.set(key, value)
+      } else if (op === "delete") expect(derived.delete(key)).toBe(model.delete(key))
+      else if (op === "iterate") expect([...derived]).toEqual([...model])
+      if (op !== "swap") for (const probe of [key, ...probes]) same([derived, model], probe)
+      if (derived.size !== model.size) expect(derived.size).toBe(model.size)
+    }
+    expect([...derived.keys()]).toEqual([...model.keys()])
+    expect([...derived.values()]).toEqual([...model.values()])
+    for (const [map, was] of other === undefined ? older : [...older, other])
+      if (map.size !== was.size || JSON.stringify([...map]) !== JSON.stringify([...was]))
+        expect([...map]).toEqual([...was])
+  }
 
   it("answers get, has, size and its entries in order like a plain map with the same history, and leaves older versions alone", () => {
+    const ops = ["set", "delete", "derive", "branch", "iterate"] as const
+    const commands = fc.array(command(fc.nat(9), ops, [1, 1, 1, 1, 1]), { minLength: 20, maxLength: 120, size: "max" })
+    const probes = Array.from({ length: 10 }, (_, key) => key)
+    fc.assert(fc.property(commands, (list: readonly Command[]) => replay([], list, probes)))
+  })
+
+  it("stays right over a large map whose versions branch, read old values and rewrite the same keys for a long time", () => {
+    const ops = ["set", "delete", "derive", "branch", "iterate", "read", "burst", "swap"] as const
+    const key = fc.oneof({ arbitrary: fc.nat(4), weight: 8 }, fc.integer({ min: 200, max: 209 }), fc.nat(199))
+    const rare = (each: Command): Command => (each.op === "delete" ? { ...each, key: 100 + (each.key % 110) } : each)
+    const commands = fc.array(command(key, ops, [12, 1, 6, 1, 1, 6, 1, 2]).map(rare), {
+      minLength: 100,
+      maxLength: 300,
+      size: "max",
+    })
+    const start = Array.from({ length: 200 }, (_, key) => key)
     fc.assert(
-      fc.property(commands, (list: readonly Command[]) => {
-        let model = new Map<number, number>()
-        let derived: Map<number, number> = deltaOver(new Map())
-        const older: [Map<number, number>, Map<number, number>][] = []
-        for (const { op, key, value } of list) {
-          if (op === "derive") {
-            older.push([derived, new Map(model)])
-            derived = deltaOver(derived)
-          } else if (op === "branch" && older.length > 0) {
-            const [map, was] = older[key % older.length]!
-            derived = deltaOver(map)
-            model = new Map(was)
-          } else if (op === "set") {
-            derived.set(key, value)
-            model.set(key, value)
-          } else if (op === "delete") expect(derived.delete(key)).toBe(model.delete(key))
-          else expect([...derived]).toEqual([...model])
-          for (let key = 0; key <= 9; key += 1) {
-            expect(derived.get(key)).toBe(model.get(key))
-            expect(derived.has(key)).toBe(model.has(key))
-          }
-          expect(derived.size).toBe(model.size)
-        }
-        expect([...derived.keys()]).toEqual([...model.keys()])
-        expect([...derived.values()]).toEqual([...model.values()])
-        for (const [map, was] of older) expect([...map]).toEqual([...was])
-      }),
+      fc.property(commands, (list: readonly Command[]) => replay(start, list, [0, 1, 2, 150, 200, 201])),
+      { numRuns: 30 },
     )
   })
 })
