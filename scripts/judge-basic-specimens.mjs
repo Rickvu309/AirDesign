@@ -1,15 +1,16 @@
 import { textCases } from "./judge-part-specimens.mjs"
 
 export function captionSpecimens(kit) {
+  const longTextWidths = { compact: 270, regular: 315, body: 405 }
   const samples = [
-    { text: "Volume by region", emphasis: "default", ink: "inherit" },
-    ...["emphasised", "muted"].map((emphasis) => ({ text: "Volume by region", emphasis })),
+    ...["default", "emphasised", "muted"].map((emphasis) => ({ text: "Volume by region", emphasis })),
     ...textCases.map(([hard, text]) => ({ hard, text })),
   ]
   return samples.flatMap(({ hard, ...sample }) =>
-    ["compact", "regular", "body"].map((size) => {
-      const props = { ...sample, size, align: "center" }
-      return { props, hard, node: kit.part("caption", props) }
+    Object.entries(longTextWidths).map(([size, maxW]) => {
+      const props = { ...sample, size, ink: "inherit" }
+      const at = hard === "Long text" ? { sizing: { w: "fill", h: "hug", maxW } } : undefined
+      return { props, hard, node: kit.part("caption", props, at) }
     }),
   )
 }
