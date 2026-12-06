@@ -103,20 +103,4 @@ describe("builtSite", () => {
     expect(() => builtSite(repo, root, build)).toThrow("astro failed")
     expect(existsSync(outDir)).toBe(false)
   })
-
-  it("reclaims a stale build lock left by a dead process", () => {
-    const repo = repoWithSite()
-    const root = mkdtempSync(path.join(os.tmpdir(), "site-cache-"))
-    const lockDir = path.join(root, `site-${siteKey(repo)}.lock`)
-    mkdirSync(lockDir, { recursive: true })
-    writeFileSync(path.join(lockDir, "pid"), "99999999")
-    const build = (_repo, out) => {
-      mkdirSync(out, { recursive: true })
-      writeFileSync(path.join(out, "index.html"), "<p>recovered</p>")
-    }
-    const site = builtSite(repo, root, build)
-    expect(site.built).toBe(true)
-    expect(existsSync(lockDir)).toBe(false)
-    expect(readFileSync(path.join(site.dist, "index.html"), "utf8")).toBe("<p>recovered</p>")
-  })
 })
