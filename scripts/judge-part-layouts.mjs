@@ -412,7 +412,7 @@ const layouts = new Map([
   ["time-axis", { ...byColumn, explicitHardCases: true, emptyTitle: "No dates", emptyHeight: 64 }],
   ["track", { ...byColumn, explicitHardCases: true, emptyHeight: 112, ink: { top: 56 } }],
   ["value-axis", { plotAxis: true }],
-  ["value-label", { ...byColumn, explicitHardCases: true }],
+  ["value-label", { ...byColumn, explicitHardCases: true, emptyHeight: 64, specimenScales: [1, 1.12, 1.15] }],
   ["whisker", { ...byColumn, ...equalColumns, explicitHardCases: true }],
 ])
 
