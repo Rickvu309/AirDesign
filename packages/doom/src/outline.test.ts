@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { routePath } from "./node-outline.js"
+import { routePath } from "./outline.js"
 
 const points = [
   { x: 0, y: 0 },

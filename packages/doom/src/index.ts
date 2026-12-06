@@ -84,6 +84,7 @@ export { fontSamples, graphemes } from "./graphemes.js"
 export { bakeLayout, bakeTextLayers } from "./bake-layout.js"
 export type { Box, Point, Resolved, ResolvedEffect, ResolvedLine, ResolvedPaint, ResolvedRun } from "./resolved.js"
 export { resolveSlide, slideBackground } from "./resolve-slide.js"
+export { type Outline, ellipsePath, outlineOf, roundedRectPath, routePath } from "./outline.js"
 export {
   type Site,
   adjustDefaults,
