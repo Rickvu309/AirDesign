@@ -1,42 +1,45 @@
 import { BlockPropertyError, filled, items, text } from "../block-props.js"
 import type { Kit } from "../parts/define-part.js"
+import { linkKey } from "./card-labels.js"
 import { defineBlock } from "./define-block.js"
 import { stageLayout } from "./stage-layout.js"
 import type { ZonePart } from "./zone-layout.js"
 import type { ZoneLink } from "./zone-links.js"
+
+const cards = "labelled" as const
 
 const topic = "clickstream"
 const group = "sessionizer"
 
 const parts = [
   {
-    name: "Click collector",
+    name: "Click tracker",
     layer: "Producer",
     type: "Producer",
-    technology: "AWS Fargate",
+    technology: "Fargate",
     does: "",
-    icon: "",
+    icon: "aws/fargate",
   },
   ...[0, 1].map((at) => ({
     name: `clickstream-${String(at)}`,
     layer: topic,
     type: "Partition",
-    technology: "Apache Kafka",
+    technology: "Kafka",
     does: "",
-    icon: "",
+    icon: "aws/msk",
   })),
   ...[1, 2].map((at) => ({
     name: `sessionizer-${String(at)}`,
     layer: group,
-    type: "Group member",
-    technology: "Kafka Streams",
+    type: "Member",
+    technology: "Fargate",
     does: "",
-    icon: "",
+    icon: "aws/fargate",
   })),
 ] satisfies readonly ZonePart[]
 
 const links = [
-  { from: "Click collector", to: topic, says: "Page clicks", over: "Kafka" },
+  { from: "Click tracker", to: topic, says: "Page clicks", over: "Kafka" },
   ...[0, 1].map((at) => ({
     from: `clickstream-${String(at)}`,
     to: `sessionizer-${String(at + 1)}`,
@@ -105,6 +108,7 @@ export const streamingPipeline = defineBlock({
   name: "streaming-pipeline",
   need: "explain",
   family: "architecture-diagrams",
+  cards,
   checkLines: true,
   purpose: "Map a keyed topic's partitions to the consumer-group members that own them.",
   guidance:
@@ -118,7 +122,7 @@ export const streamingPipeline = defineBlock({
     links: items(["from", "to", "says", "over"], links, { min: 3, max: 10 }),
     key: filled("session_id"),
     retention: filled("7 days"),
-    window: text("5-minute event time keyed by session_id"),
+    window: text("5-minute event time by session_id"),
     checkpoint: text(""),
   },
   checkInput: (raw) => {
@@ -164,6 +168,7 @@ export const streamingPipeline = defineBlock({
         width: w,
         limits: { most, across: kit.number("{sizing.streamingPipeline.lanes}") },
         cardStyle: () => ({ tone: "quiet" }),
+        cards,
         notes,
         refuse,
       },
@@ -181,7 +186,7 @@ export const streamingPipeline = defineBlock({
         sampleSize: "diagram",
         entries: [
           { part: "swatch", props: { mark: "group" }, words: "Stage" },
-          { part: "arrow", words: "Records [protocol]" },
+          { part: "arrow", words: linkKey("Records", "protocol", cards) },
         ],
       },
       aligned,

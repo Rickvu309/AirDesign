@@ -55,10 +55,10 @@ export const dataPipelineScenario: Scenario = {
     icons(end).filter((icon) => icon.startsWith("aws/")).length === 2 &&
     icons(end).includes("tech/spark") &&
     ["orders_raw", "tax_raw", "orders_clean", "tax_clean"].every((name) =>
-      texts(end).some((text) => text.startsWith(name)),
+      texts(end).some((text) => text.includes(name)),
     ) &&
     lineLabels(end).length === 5 &&
-    lineLabels(end).every((label) => /\[S3\]$/.test(label)) &&
+    lineLabels(end).every((label) => /S3$/.test(label)) &&
     texts(end).some((text) => text.includes("Enforces order schema")) &&
     texts(end).some((text) => text.includes("Drops duplicate tax events")),
   reason: "tool",

@@ -1,6 +1,7 @@
 import { BlockPropertyError, choice, counts, filled, items } from "../block-props.js"
 import { type LayoutFrame, noPadding } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
+import { linkKey } from "./card-labels.js"
 import { defineBlock } from "./define-block.js"
 import { place, posterSizes } from "./poster-marks.js"
 import type { Rect as Box } from "./poster-routes.js"
@@ -8,6 +9,8 @@ import { stageLayout } from "./stage-layout.js"
 import { stagePoster } from "./stage-poster.js"
 import type { ZonePart } from "./zone-layout.js"
 import type { ZoneLink } from "./zone-links.js"
+
+const cards = "labelled" as const
 
 const parts = [
   {
@@ -143,6 +146,7 @@ function system(elements: readonly ZonePart[], flows: readonly ZoneLink[], width
         across: kit.number("{sizing.dataPipeline.partsPerStage}"),
       },
       cardStyle: (part) => (dataset(part) ? { tone: "light", emphasis: "emphasised" } : { tone: "quiet" }),
+      cards,
       refuse,
     },
     kit,
@@ -156,10 +160,8 @@ function key(kit: Kit, sizing: Parameters<Kit["part"]>[2]) {
       name: "Key",
       sampleSize: "diagram",
       entries: [
-        { part: "swatch", props: { mark: "highlighted-node" }, words: "Dataset" },
-        { part: "swatch", props: { mark: "part" }, words: "Transform job" },
         { part: "swatch", props: { mark: "group" }, words: "Stage" },
-        { part: "arrow", words: "Lineage: data [transport]" },
+        { part: "arrow", words: linkKey("Lineage: data", "transport", cards) },
       ],
     },
     sizing,
@@ -226,6 +228,7 @@ function posterOf(
       room,
       limits: { most: poster.stages, across: poster.across },
       cardStyle: (part) => (dataset(part) ? { tone: "light", emphasis: "emphasised" } : { tone: "quiet" }),
+      cards,
       refuse,
       split: cut,
       key: (at) => posterKey(kit, at),
@@ -260,6 +263,7 @@ export const dataPipeline = defineBlock({
   name: "data-pipeline",
   need: "explain",
   family: "architecture-diagrams",
+  cards,
   checkLines: true,
   purpose: "Trace named datasets and transform jobs across pipeline stages.",
   guidance:

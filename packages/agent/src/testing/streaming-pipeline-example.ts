@@ -19,7 +19,7 @@ const elements = [
   ...[1, 2].map((at) => ({
     name: `fraud-${String(at)}`,
     layer: "fraud",
-    type: "Group member",
+    type: "Member",
     technology: "Kafka Streams",
     does: "",
     icon: "",
@@ -63,10 +63,10 @@ export const streamingPipelineScenario: Scenario = {
   script: (slide) => streamScript(slide, stream),
   wrong: (slide) => streamScript(slide, { elements, links }),
   landed: (end) =>
-    ["orders-0", "orders-1", "fraud-1", "fraud-2"].every((name) => texts(end).some((text) => text.startsWith(name))) &&
+    ["orders-0", "orders-1", "fraud-1", "fraud-2"].every((name) => texts(end).some((text) => text.includes(name))) &&
     texts(end).some((text) => text.includes("account_id") && text.includes("3 days")) &&
     texts(end).some((text) => /state and offsets/.test(text)) &&
     lineLabels(end).length === 3 &&
-    lineLabels(end).every((label) => /\[Kafka\]$/.test(label.replace(/\s+/g, " "))),
+    lineLabels(end).every((label) => /Kafka$/.test(label.replace(/\s+/g, " "))),
   reason: "tool",
 }

@@ -1,10 +1,12 @@
 import { BlockPropertyError, filled, items } from "../block-props.js"
 import type { Kit } from "../parts/define-part.js"
+import { linkKey } from "./card-labels.js"
 import { defineBlock } from "./define-block.js"
-import { headingIcons } from "./stage-icons.js"
 import { stageLayout } from "./stage-layout.js"
 import type { ZonePart } from "./zone-layout.js"
 import type { ZoneLink } from "./zone-links.js"
+
+const cards = "labelled" as const
 
 const pool = "Workers"
 
@@ -13,33 +15,33 @@ const parts = [
     name: "invoice-jobs",
     layer: "Work queue",
     type: "Queue",
-    technology: "Amazon Simple Queue Service (SQS)",
+    technology: "Service Bus",
     does: "",
-    icon: "aws/sqs",
+    icon: "azure/service-bus",
   },
   ...[1, 2].map((at) => ({
-    name: `Invoice worker ${String(at)}`,
+    name: `Worker ${String(at)}`,
     layer: pool,
     type: "Worker",
-    technology: "AWS Lambda",
+    technology: "App Service",
     does: "",
-    icon: "aws/lambda",
+    icon: "azure/app-service",
   })),
   {
-    name: "invoice-jobs-dead-letter",
+    name: "invoice-dead-letter",
     layer: "Dead letter",
     type: "Queue",
-    technology: "Amazon SQS",
+    technology: "Service Bus",
     does: "",
-    icon: "aws/sqs",
+    icon: "azure/service-bus",
   },
 ] satisfies readonly ZonePart[]
 
 const links = [
-  { from: "invoice-jobs", to: "Invoice worker 1", says: "One invoice job", over: "SQS" },
-  { from: "invoice-jobs", to: "Invoice worker 2", says: "One invoice job", over: "SQS" },
-  { from: pool, to: "invoice-jobs", says: "Failed job visible again after 30 s", over: "SQS" },
-  { from: pool, to: "invoice-jobs-dead-letter", says: "Failed on 5th receive", over: "SQS" },
+  { from: "invoice-jobs", to: "Worker 1", says: "One job", over: "HTTPS" },
+  { from: "invoice-jobs", to: "Worker 2", says: "One job", over: "HTTPS" },
+  { from: pool, to: "invoice-jobs", says: "Failed job visible again after 30 s", over: "HTTPS" },
+  { from: pool, to: "invoice-dead-letter", says: "Failed on 5th receive", over: "HTTPS" },
 ] satisfies readonly ZoneLink[]
 
 const refuse = (field: string, note: string): never => {
@@ -98,6 +100,7 @@ export const queueWorkers = defineBlock({
   name: "queue-workers",
   need: "explain",
   family: "architecture-diagrams",
+  cards,
   checkLines: true,
   purpose: "Show one work queue feeding a worker pool, with its retry and dead-letter exit.",
   guidance:
@@ -119,11 +122,9 @@ export const queueWorkers = defineBlock({
     roles(elements, links)
     const body = kit.number("{layout.region.body.w}")
     const w = Math.min(body, Math.max(kit.number("{sizing.queueWorkers.minimum.w}"), width ?? body))
-    const headed = headingIcons(elements)
     const child = stageLayout(
       {
-        parts: headed.parts,
-        icons: headed.icons,
+        parts: elements,
         gutterLimit: kit.number("{sizing.queueWorkers.gutter.max}"),
         labelLines: kit.number("{sizing.queueWorkers.labelLines}"),
         laneStep: kit.number("{sizing.queueWorkers.laneStep}"),
@@ -133,6 +134,7 @@ export const queueWorkers = defineBlock({
         width: w,
         limits: { most, across: kit.number("{sizing.queueWorkers.workers}") },
         cardStyle: () => ({ tone: "quiet" }),
+        cards,
         refuse,
       },
       kit,
@@ -149,7 +151,7 @@ export const queueWorkers = defineBlock({
         sampleSize: "diagram",
         entries: [
           { part: "swatch", props: { mark: "group" }, words: "Stage" },
-          { part: "arrow", words: "Job moves [protocol]" },
+          { part: "arrow", words: linkKey("Job moves", "protocol", cards) },
         ],
       },
       aligned,
