@@ -61,7 +61,7 @@ it("sends other jobs to the close blocks", () => {
   expect(() => block(name, { zones: ["Region A", "Region B"] }, deck)).toThrow(/multi-region-failover/)
   expect(() => block(name, { zones: ["Cell 1", "Cell 2"] }, deck)).toThrow(/cell-architecture/)
   const unpaired = (defaults(name).elements as readonly { readonly name: string }[]).filter(
-    ({ name }) => name !== "RDS new primary",
+    ({ name }) => name !== "New primary",
   )
   expect(() =>
     block(name, { elements: unpaired, links: (defaults(name).links as readonly object[]).slice(0, 3) }, deck),
