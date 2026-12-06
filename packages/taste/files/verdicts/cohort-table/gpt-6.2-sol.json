@@ -1,319 +1,319 @@
 {
   "block": "cohort-table",
-  "definition": "sha256:1111567b1894548d9978117a95e8ace2c8158603ee26736a2bdec4f2ea5015b6",
+  "definition": "sha256:1f909248406734898de253bc9fbbc62b140709c2e6b30f2e1e6d23597a9bab84",
   "checklist": "sha256:f06fca2f189330572955e62ecb6e32f578fdc7ab971aab2a1dc2f472747506b0",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
-  "date": "2026-12-05",
+  "date": "2026-12-06",
   "images": {
-    "clinical": "sha256:2d15c0f182682272cf51872afefcb84d21dfad6bb726ba96afb9de0f6d9a5f55",
-    "consulting": "sha256:15dad9233702c184290e4fec85ab61139997c8d2f67b9c8f6c39dfe4b49f7283",
-    "editorial": "sha256:c44dc380fb754a9bea983616063c4f4da158b93393a68300aae16471b440d490",
-    "midnight": "sha256:5e5d0ad6c6d3de3b4163d266d3941e02c1cde58f120d64e5c99b73a7123b4fe7",
-    "neutral": "sha256:cb171a09b08a5210e5deb43ff434c6a3bf071a0734b60a3f1758c170bc5ae0a2",
-    "technical": "sha256:9442eb04ca2660e7106c80c972cd845313bc306042fbb1aa39e01c312c9574ed"
+    "clinical": "sha256:f207b5ae3aa79a7fa4ba3c2583730cef59bfce222bbc9bcf3089ee1e1fc6ddd1",
+    "consulting": "sha256:3c64ef7f6964efae5fab9eee47ede35e725131fa0ad67bc7febb76e6e675d0ab",
+    "editorial": "sha256:cb835e910917be3c79793e1421921cd273fceb49ab63ac7ba1c7b8554d1bb6cf",
+    "midnight": "sha256:0b30132c241b15266da8f9820c20fd15f5a92ba79da984d6491742583a719278",
+    "neutral": "sha256:fa60ce5dbd373486486664a401c57cc4674533732bffefb2cffba516ab80e66b",
+    "technical": "sha256:45a478648028ccab70bb47c85e5c84264b332981df733fe6c2e31cdfdec62adb"
   },
   "answers": {
     "clinical": {
       "cohort-table-start": {
         "answer": "yes",
-        "evidence": "The subtitle groups paying subscribers by first-paid month, with 2025-01 through 2025-06 on six distinct rows beneath First paid."
+        "evidence": "The subtitle says 'by first-paid month', and the First paid column gives each month from January through June 2025 a distinct row."
       },
       "cohort-table-age": {
         "answer": "yes",
-        "evidence": "Month columns run from M1 to M8. The note defines M1 as the first month after first payment, which applies to the separate January and June starts."
+        "evidence": "M1 through M8 run along the top. The note defines M1 as the first month after first payment, so M3 compares cohorts at the same elapsed age."
       },
       "cohort-table-metric": {
         "answer": "yes",
-        "evidence": "The subtitle says the table measures the share of paying subscribers still active. The 62% in January M3 and the legend caption use that percentage measure."
+        "evidence": "The subtitle defines the measure as the share of paying subscribers still active. The filled cells are percentages and the key describes what remains active."
       },
       "cohort-table-denom": {
         "answer": "yes",
-        "evidence": "The Count column before the blue cells shows 428 for the January cohort and 584 for the June cohort whose M3 rates are compared in the headline."
+        "evidence": "Count stands beside First paid, with 428 for the January row and 584 for the June row before their percentages begin."
       },
       "cohort-table-future": {
         "answer": "yes",
-        "evidence": "The white areas to the right of the blue cells extend from February M8 to June M4–M8. The note explicitly assigns white blanks to future periods and the legend assigns a colored chip to 0%."
+        "evidence": "The bottom row ends after its 77% M3 tile and leaves M4–M8 empty. The note says 'Blank = future' and the scale shows a filled swatch for 0%."
       },
       "cohort-table-shared-ramp": {
         "answer": "yes",
-        "evidence": "The 64% at February M3 and April M5 has the same strong blue fill, consistent with a single 0–100% ramp at the bottom."
+        "evidence": "January M6 and February M7 are both 48% and share the same mid-blue. The key at right supplies one 0–100% scale."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "M3 is centered over the column from the January 62% down to the June 77%. The date and Count headings sit over the two columns to its left."
+        "evidence": "Count is centered over the subscriber totals and M3 directly above the column that starts at 62% and ends at 77%."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "First paid is the row heading for the subtitle's first-paid month grouping. 'Subscribers still active' under the ruler repeats the wording used above the grid."
+        "evidence": "First paid uses the same term as 'first-paid month' in the subtitle, and the note expands M1 in words."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No category labels are beside horizontal bars. The ISO month dates begin table rows, which then have a count and an aligned run of rectangular percentage cells."
+        "evidence": "There are no horizontal bars. The dates in the First paid column label rows of retention cells."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The First paid and Count headings use slate at 6.37:1 on white. The January date under First paid is in darker ink."
+        "evidence": "The slate column headings measure about 6.37:1 on white. The darker cohort names and counts have still higher contrast."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "The January row changes from white type in the rich blue 79% cell at 6.38:1 to dark type in the medium-blue 57% cell at 4.54:1. The deeper blue 81% cell reaches 11.73:1."
+        "evidence": "At January M4, the dark 57% on medium blue measures about 4.54:1. The white 79% and 81% on deeper blues measure about 6.38:1 and 11.73:1."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The finding line has 14.42:1 contrast on white, and the smaller first-paid month subtitle has 6.37:1."
+        "evidence": "The bold month-3 headline is about 14.42:1 against white and the smaller subtitle about 6.37:1."
       }
     },
     "consulting": {
       "cohort-table-start": {
         "answer": "yes",
-        "evidence": "First payment defines the group, as indicated by 'by first-paid month' above the table and the separate February and March rows under First paid."
+        "evidence": "A subscriber enters based on the month they first paid, as named in the subtitle and leftmost header, with separate lines like 2025-02 and 2025-03."
       },
       "cohort-table-age": {
         "answer": "yes",
-        "evidence": "The note explains M1 relative to first payment, and the M1–M8 headings align the 79% January entry and the 81% February entry at the same elapsed month."
+        "evidence": "The numbered M columns measure months after first payment per the key note. January and February each have their own value under M1."
       },
       "cohort-table-metric": {
         "answer": "yes",
-        "evidence": "The text over the navy and blue grid names the unit as paying subscribers and says the percentages track the share still active. The key also captions the measure 'Subscribers still active.'"
+        "evidence": "The top context line names paying subscribers still active, and the right-hand 0–100% scale confirms the numbers are retention shares."
       },
       "cohort-table-denom": {
         "answer": "yes",
-        "evidence": "February's 451 and March's 469 are printed beside their cohort labels, under the Count heading before M1."
+        "evidence": "The Count cells before the bright-blue matrix list cohort sizes, including 469 in March and 512 in April."
       },
       "cohort-table-future": {
         "answer": "yes",
-        "evidence": "The full January row reaches M8, then each later row loses one colored cell on the right. The note calls those white spaces future periods and the ramp displays 0% as light violet."
+        "evidence": "February stops at M7 with 48%, March stops at M6 with 55%, and the following cells remain white and empty along the stepped boundary."
       },
       "cohort-table-shared-ramp": {
         "answer": "yes",
-        "evidence": "The two 48% cells at January M6 and February M7 both use the same middle violet-blue. One percentage ruler applies to the entire filled region."
+        "evidence": "March M1 and June M2 both read 82% on the same navy fill, consistent with the single five-step ramp beside the table."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Count is centered above the unshaded column of cohort sizes, and M8 is centered over the only filled cell in the last age column, January's 43%."
+        "evidence": "The date and Count headings sit above their respective fields, and M8 aligns over the one observed entry in that column, January's 43%."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The caption below the table uses 'Subscribers still active,' the same wording as the headline, and 'First paid' matches the grouping described in the subtitle."
+        "evidence": "The right-hand label 'Subscribers still active' repeats the headline's name for the outcome. The M1 annotation spells out the starting-month convention."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars have category labels. The labels down the left are first-payment dates for rows of equal-width blue cells."
+        "evidence": "The exhibit consists of a matrix of retention cells and a count column, with no horizontal bars beside its month labels."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The month headings across the top have dark gray letters on white at 5.83:1, and the near-black month dates below the rule are darker."
+        "evidence": "The gray M1–M8 headings measure about 5.83:1 on white, and the dark date and count columns exceed that level."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "Dark ink on the mid-blue 57% cell reaches 5.66:1, while white numbers on the saturated blue and indigo cells, such as 79% and 81%, reach 5.69:1 and 10.89:1."
+        "evidence": "White on the saturated-blue 79% cell measures about 5.69:1. The dark 57% on the lighter periwinkle has about 5.66:1."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The bold navy headline measures 17.37:1 on white. The gray line giving the subscriber measure and period measures 5.83:1."
+        "evidence": "The month-3 finding is printed in deep ink at about 17.37:1 against white, with the descriptive line below at about 5.83:1."
       }
     },
     "editorial": {
       "cohort-table-start": {
         "answer": "yes",
-        "evidence": "The heading First paid lines up over the monthly starts. The April and May dates each begin their own row, and the subtitle gives first-paid month as the grouping criterion."
+        "evidence": "The left-hand dates are months under First paid, from 2025-01 to 2025-06, matching the first-paid-month entry event described above."
       },
       "cohort-table-age": {
         "answer": "yes",
-        "evidence": "The brown M1 to M8 headings establish a common monthly clock. The note says M1 is the first month after first payment, so M3 in April and M3 in June refer to the same age."
+        "evidence": "The note beside the brown key defines M1 relative to first payment. Subsequent columns M2–M8 keep that same elapsed month clock for every row."
       },
       "cohort-table-metric": {
         "answer": "yes",
-        "evidence": "The percentage cells quantify paying subscribers who remain active. That unit and status are named in the subtitle, and the caption under the brown cells repeats the status."
+        "evidence": "The exhibit describes paying subscribers who are still active, with the percentage units shown both in the individual rust tiles and on the scale."
       },
       "cohort-table-denom": {
         "answer": "yes",
-        "evidence": "The second column gives 512 next to 2025-04 and 536 next to 2025-05, showing cohort sizes immediately left of the retention data."
+        "evidence": "Before the colored blocks, Count prints 451 for February and 536 for May, examples of the cohort sizes supplied for all six rows."
       },
       "cohort-table-future": {
         "answer": "yes",
-        "evidence": "April becomes unshaded at M6, May at M5 and June at M4, leaving a descending rust edge. The footer defines those unshaded slots as future and shows a pale peach 0% swatch separately."
+        "evidence": "After April M5's 64% tile the rest of that row is bare cream. The adjacent note labels this blank treatment as future, distinct from the colored 0% endpoint."
       },
       "cohort-table-shared-ramp": {
         "answer": "yes",
-        "evidence": "The 70% in April M3 and May M4 uses the same rust shade. The single scale below the left columns runs from 0% in peach to 100% in dark brown."
+        "evidence": "April M2 and June M3 have the same rust tone for 77% even though they occupy different columns and rows."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "First paid sits directly over the unshaded dates, and M4 is centered over the percentage column that begins at 57% and ends at May's 70%."
+        "evidence": "First paid is over the date strings and the M5 label is centered above the fifth colored column, which reaches down to April's 64%."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The note defines M1 with the words 'first month after first payment,' using the same entry event as First paid and the subtitle's first-paid month."
+        "evidence": "The table's First paid language matches the subtitle's 'first-paid month', and 'Subscribers still active' is repeated to the right of the color chips."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "The exhibit has no horizontal bars with category labels. Each date is followed by a count and individually bounded rust or brown cell fills under the month columns."
+        "evidence": "There are no labeled horizontal bars. The six month strings at left identify rows of rust-colored matrix cells."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Warm dark gray column headings stand at 5.98:1 against the ivory page. The row labels starting with 2025-01 use even darker ink."
+        "evidence": "The taupe First paid and Count captions have about 5.98:1 on cream, with the date and count entries in deeper charcoal."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "The light lettering over rust at 79% has 5.31:1 contrast. Dark lettering on the lighter clay 57% fill has 5.18:1, and the light 81% on dark brown has 10.19:1."
+        "evidence": "The January 57% is dark on the light terracotta at about 5.18:1, and the light 79% on rust is about 5.31:1."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The cream header field gives the heavy title a 15.44:1 ratio and the quieter brown-gray explanation a 5.98:1 ratio."
+        "evidence": "On cream the headline's charcoal is about 15.44:1, and the warm gray subtitle that gives the cohort dates is about 5.98:1."
       }
     },
     "midnight": {
       "cohort-table-start": {
         "answer": "yes",
-        "evidence": "The navy table has separate date rows from January through June 2025 under First paid, and the blue-gray subtitle says paying subscribers are grouped by the month of first payment."
+        "evidence": "First paid labels the six separate dated rows, and the subtitle explains that paying subscribers are grouped by the month of their first payment."
       },
       "cohort-table-age": {
         "answer": "yes",
-        "evidence": "M1 is above the leftmost colored column and the note ties it to the first month after payment. The M3 column then compares January's 62% with June's 77% at the same age."
+        "evidence": "The note to the right defines M1 as the first month after first payment. Even the shortest row begins at M1 and uses the same M2 and M3 as January."
       },
       "cohort-table-metric": {
         "answer": "yes",
-        "evidence": "The subtitle identifies the population as paying subscribers and the percentage as the share still active. The light label next to the ramp calls out 'Subscribers still active.'"
+        "evidence": "The title says 'Subscribers still active', and the subtitle and percentage key define the cells as a share of paying subscribers."
       },
       "cohort-table-denom": {
         "answer": "yes",
-        "evidence": "The white counts have their own column. May's 536 and June's 584 sit on the same lines as their percentage cells."
+        "evidence": "The white 428 and 584 at the outer rows sit under Count on the navy background, with the other four starting sizes printed between them."
       },
       "cohort-table-future": {
         "answer": "yes",
-        "evidence": "After March's 55% at M6, the remaining two positions blend back into the navy page with no value. The white-on-dark key labels a separate blue fill as 0%, and the note says blanks are future."
+        "evidence": "The lower-right staircase exposes the dark slide ground. May ends at M4, June at M3, and the note says those empty later positions are future."
       },
       "cohort-table-shared-ramp": {
         "answer": "yes",
-        "evidence": "March M1 and June M2 both read 82% on the same pale blue. They map to the light end of the single dark-to-light scale below."
+        "evidence": "February M5 and March M6 both show 55% on the same medium slate-blue, using the shared dark-to-light percentage ramp."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The 0% and 100% hug the ends of the chip row, while the M1 through M8 labels sit over their respective cell centers beneath the subtitle."
+        "evidence": "The bold M4 is directly over the fourth block of age tiles, and 2025-05 sits level with its count of 536 and its four observed values."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The first-payment entry event in the 'First paid' label is written out in the M1 note, and the key is titled with the same 'Subscribers still active' phrase as the headline."
+        "evidence": "The explanation uses the same 'first payment' concept as First paid, and the legend repeats the headline's 'Subscribers still active' wording."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "There are no labeled horizontal bars. The first-paid dates sit in a column beside counts, followed by the blue step-shaped table body."
+        "evidence": "No bars are present. Row labels such as 2025-05 precede groups of percentage tiles set on a dark table."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The slate column headings reach 7.35:1 on the navy page, while the white date and count text in the left columns reaches 16.71:1."
+        "evidence": "The blue-gray column headings sit on navy at about 7.35:1, while the white row labels and counts give still higher contrast."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "The cell lettering flips to dark on brighter fills such as 79% at 6.68:1 and 81% at 10.77:1. The 57% cell uses pale ink on darker blue at 5.20:1."
+        "evidence": "The subdued slate-blue tile with white 57% is about 5.20:1, and dark 79% on its brighter blue tile is about 6.68:1."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The white finding line and the muted blue-gray subtitle stay legible on the dark header background at 16.71:1 and 7.35:1."
+        "evidence": "The white finding measures about 16.71:1 on navy, and the subtitle naming January to June 2025 measures about 7.35:1."
       }
     },
     "neutral": {
       "cohort-table-start": {
         "answer": "yes",
-        "evidence": "First paid heads the left column where 2025-01 and 2025-06 mark separate entry months at the top and bottom. The subtitle identifies first payment as the grouping event."
+        "evidence": "The six rows list first-payment dates under First paid, starting at 2025-01 and ending at 2025-06 in the same range named by the subtitle."
       },
       "cohort-table-age": {
         "answer": "yes",
-        "evidence": "The column containing 68% for January and 82% for June is marked M2. The note defining M1 from first payment establishes the common monthly sequence for both."
+        "evidence": "The 62% January and 77% June values both sit under M3. The note defines the common clock as starting with the first month after first payment."
       },
       "cohort-table-metric": {
         "answer": "yes",
-        "evidence": "The chart names paying subscribers as the units and the share still active as the metric. The filled cells print percentages such as 79%, and the key explicitly uses a 0–100% scale."
+        "evidence": "The subtitle specifies the share of paying subscribers who remain active, and the text beside the percent swatches names the same measure."
       },
       "cohort-table-denom": {
         "answer": "yes",
-        "evidence": "The counts include 428 beside 2025-01, 469 beside 2025-03 and 584 beside 2025-06, printed in line with their cohort's age data."
+        "evidence": "Separate from the retention colors, Count shows 428, 451, and 469 alongside the first three cohorts and a total beside each of the remaining dates."
       },
       "cohort-table-future": {
         "answer": "yes",
-        "evidence": "February's M8 and March's M7–M8 are blank white, continuing the one-cell staircase as cohorts get newer. The explanatory note calls blanks future, while 0% would have a light blue fill."
+        "evidence": "January fills all eight elapsed months, while June fills only M1–M3. The empty continuation after June's 77% uses no tile, and the note defines it as future."
       },
       "cohort-table-shared-ramp": {
         "answer": "yes",
-        "evidence": "April M2 and June M3 both show 77% on the same royal blue. The bottom-left key gives one shared 0–100% scale."
+        "evidence": "February M3 and April M5 both show 64% in the same saturated blue. The nearby key assigns a common 0–100% scale."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "M2 and M3 are centered above the second and third blue columns, and the label 'Subscribers still active' sits next to the scale whose colors encode those cells."
+        "evidence": "M2 is centered above the column with January 68% and June 82%, while Count sits separately over the uncolored counts."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The standalone scale caption uses the headline's words 'Subscribers still active.' The left heading says First paid, matching the subtitle's first-paid grouping."
+        "evidence": "The title's reference to subscribers still active is carried through word for word in the legend, and First paid matches the grouping described underneath the title."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "There are no category labels alongside horizontal bars. The left month dates are row headers for a grid with separate M1 through M8 positions."
+        "evidence": "The exhibit has no horizontal bars. First-paid dates are row headers for a grid with cells under M1–M8."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The gray Count and M1–M8 headings measure 5.96:1 against white, and the dates in the open white first column use nearly black ink."
+        "evidence": "The smaller gray column captions measure about 5.96:1 on white, with the date and count text printed darker."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "Dark text in the periwinkle 57% cell measures 5.91:1. The earlier white 79% and 81% values on darker blue measure 5.90:1 and 11.04:1."
+        "evidence": "The dark 57% on periwinkle measures about 5.91:1. The white value on January's brighter blue 79% tile is about 5.90:1."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The headline's near-black text is 17.63:1 on the white slide. The smaller period and metric description below it is 5.96:1."
+        "evidence": "The bold title contrasts with white at about 17.63:1. The smaller, lighter line defining the cohort measure is about 5.96:1."
       }
     },
     "technical": {
       "cohort-table-start": {
         "answer": "yes",
-        "evidence": "The heading First paid and the subtitle identify a cohort by its month of first payment. The March, April and May labels each start a separate ruled row."
+        "evidence": "The First paid column assigns a row to each entry month, including separate April and May rows. The subtitle explicitly calls out first-paid month."
       },
       "cohort-table-age": {
         "answer": "yes",
-        "evidence": "The legend note defines M1 as the first month after first payment. The consistently headed M1–M8 columns place January's 79% and June's 89% at the same elapsed month."
+        "evidence": "The legend note ties M1 to first payment, and the column sequence through M8 measures month age uniformly regardless of the date at left."
       },
       "cohort-table-metric": {
         "answer": "yes",
-        "evidence": "The subtitle calls the values the share of paying subscribers still active and the key names the same activity metric. The January 43% at M8 is printed as a percentage of that cohort."
+        "evidence": "The subtitle calls it the share of paying subscribers still active, so a value such as June M3's 77% has both a subscriber unit and a retention metric."
       },
       "cohort-table-denom": {
         "answer": "yes",
-        "evidence": "The visible count column prints January's 428, April's 512 and June's 584 before the age percentages in their respective rows."
+        "evidence": "The Count column gives each cohort's starting size next to its date. The last three rows print 512, 536, and 584."
       },
       "cohort-table-future": {
         "answer": "yes",
-        "evidence": "The June row ends its observed cells at the 77% M3 tile. The blank M4 through M8 positions are keyed as future, whereas the 0% endpoint has its own pale slate swatch."
+        "evidence": "The observed blue cells step down from eight to three per row. The right-hand note wraps '= future' onto a new line and the 0% swatch is visibly filled."
       },
       "cohort-table-shared-ramp": {
         "answer": "yes",
-        "evidence": "February M4 and March M5 both show 59% and both use the same mid-slate fill. The key beneath the table defines a single 0–100% range."
+        "evidence": "The two 70% entries, April M3 and May M4, use the same dark blue, and a single swatch scale is positioned beside M8."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The 2025-04 date lines up with 512 and that row's M1–M5 figures. The headings over those figures locate each age independently of its cell color."
+        "evidence": "First paid sits over the ISO-style dates and M7 over the column where January and February are the only two rows with values."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The plain caption beside the ramp reads 'Subscribers still active,' consistent with 'Share of paying subscribers still active' above the grid. The M1 note explains the month abbreviation in words."
+        "evidence": "First paid reflects the subtitle's first-paid month, and the note unpacks M1 using the same first-payment concept."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars have category labels. The month codes lead ruled table rows and the aligned age headings run across individually colored cells."
+        "evidence": "There are no bars beside the cohort labels. Each date names a row containing a head count and rectangular percentage cells."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The bold slate column labels measure 7.22:1 against the cool off-white surface. The dark navy date and Count values stand out against that surface too."
+        "evidence": "On the pale blue-white canvas, the slate M headings measure about 7.22:1. The dark cohort dates are stronger against that same background."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "The 57% uses dark text on mid-slate at 4.84:1. In the deeper fills, the light 79% and 81% labels reach 7.46:1 and 12.52:1."
+        "evidence": "January M4's dark 57% on slate blue measures about 4.84:1, and the pale 79% on deep blue reads at about 7.46:1."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The dark navy title sits at 15.91:1 over cool off-white. The slate subtitle with the monthly cohort and date range sits at 7.22:1."
+        "evidence": "The dark finding on the cool pale surface measures about 15.91:1. The subtitle giving the covered dates measures about 7.22:1."
       }
     }
   },
@@ -703,6 +703,321 @@
           "header-contrast": {
             "answer": "yes",
             "evidence": "Dark navy and dark slate heading text sit on a pale background."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:1111567b1894548d9978117a95e8ace2c8158603ee26736a2bdec4f2ea5015b6",
+      "checklist": "sha256:f06fca2f189330572955e62ecb6e32f578fdc7ab971aab2a1dc2f472747506b0",
+      "images": {
+        "clinical": "sha256:2d15c0f182682272cf51872afefcb84d21dfad6bb726ba96afb9de0f6d9a5f55",
+        "consulting": "sha256:15dad9233702c184290e4fec85ab61139997c8d2f67b9c8f6c39dfe4b49f7283",
+        "editorial": "sha256:c44dc380fb754a9bea983616063c4f4da158b93393a68300aae16471b440d490",
+        "midnight": "sha256:5e5d0ad6c6d3de3b4163d266d3941e02c1cde58f120d64e5c99b73a7123b4fe7",
+        "neutral": "sha256:cb171a09b08a5210e5deb43ff434c6a3bf071a0734b60a3f1758c170bc5ae0a2",
+        "technical": "sha256:9442eb04ca2660e7106c80c972cd845313bc306042fbb1aa39e01c312c9574ed"
+      },
+      "date": "2026-12-05",
+      "answers": {
+        "clinical": {
+          "cohort-table-start": {
+            "answer": "yes",
+            "evidence": "The subtitle groups paying subscribers by first-paid month, with 2025-01 through 2025-06 on six distinct rows beneath First paid."
+          },
+          "cohort-table-age": {
+            "answer": "yes",
+            "evidence": "Month columns run from M1 to M8. The note defines M1 as the first month after first payment, which applies to the separate January and June starts."
+          },
+          "cohort-table-metric": {
+            "answer": "yes",
+            "evidence": "The subtitle says the table measures the share of paying subscribers still active. The 62% in January M3 and the legend caption use that percentage measure."
+          },
+          "cohort-table-denom": {
+            "answer": "yes",
+            "evidence": "The Count column before the blue cells shows 428 for the January cohort and 584 for the June cohort whose M3 rates are compared in the headline."
+          },
+          "cohort-table-future": {
+            "answer": "yes",
+            "evidence": "The white areas to the right of the blue cells extend from February M8 to June M4–M8. The note explicitly assigns white blanks to future periods and the legend assigns a colored chip to 0%."
+          },
+          "cohort-table-shared-ramp": {
+            "answer": "yes",
+            "evidence": "The 64% at February M3 and April M5 has the same strong blue fill, consistent with a single 0–100% ramp at the bottom."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "M3 is centered over the column from the January 62% down to the June 77%. The date and Count headings sit over the two columns to its left."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "First paid is the row heading for the subtitle's first-paid month grouping. 'Subscribers still active' under the ruler repeats the wording used above the grid."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category labels are beside horizontal bars. The ISO month dates begin table rows, which then have a count and an aligned run of rectangular percentage cells."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The First paid and Count headings use slate at 6.37:1 on white. The January date under First paid is in darker ink."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "The January row changes from white type in the rich blue 79% cell at 6.38:1 to dark type in the medium-blue 57% cell at 4.54:1. The deeper blue 81% cell reaches 11.73:1."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The finding line has 14.42:1 contrast on white, and the smaller first-paid month subtitle has 6.37:1."
+          }
+        },
+        "consulting": {
+          "cohort-table-start": {
+            "answer": "yes",
+            "evidence": "First payment defines the group, as indicated by 'by first-paid month' above the table and the separate February and March rows under First paid."
+          },
+          "cohort-table-age": {
+            "answer": "yes",
+            "evidence": "The note explains M1 relative to first payment, and the M1–M8 headings align the 79% January entry and the 81% February entry at the same elapsed month."
+          },
+          "cohort-table-metric": {
+            "answer": "yes",
+            "evidence": "The text over the navy and blue grid names the unit as paying subscribers and says the percentages track the share still active. The key also captions the measure 'Subscribers still active.'"
+          },
+          "cohort-table-denom": {
+            "answer": "yes",
+            "evidence": "February's 451 and March's 469 are printed beside their cohort labels, under the Count heading before M1."
+          },
+          "cohort-table-future": {
+            "answer": "yes",
+            "evidence": "The full January row reaches M8, then each later row loses one colored cell on the right. The note calls those white spaces future periods and the ramp displays 0% as light violet."
+          },
+          "cohort-table-shared-ramp": {
+            "answer": "yes",
+            "evidence": "The two 48% cells at January M6 and February M7 both use the same middle violet-blue. One percentage ruler applies to the entire filled region."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Count is centered above the unshaded column of cohort sizes, and M8 is centered over the only filled cell in the last age column, January's 43%."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The caption below the table uses 'Subscribers still active,' the same wording as the headline, and 'First paid' matches the grouping described in the subtitle."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars have category labels. The labels down the left are first-payment dates for rows of equal-width blue cells."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The month headings across the top have dark gray letters on white at 5.83:1, and the near-black month dates below the rule are darker."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark ink on the mid-blue 57% cell reaches 5.66:1, while white numbers on the saturated blue and indigo cells, such as 79% and 81%, reach 5.69:1 and 10.89:1."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The bold navy headline measures 17.37:1 on white. The gray line giving the subscriber measure and period measures 5.83:1."
+          }
+        },
+        "editorial": {
+          "cohort-table-start": {
+            "answer": "yes",
+            "evidence": "The heading First paid lines up over the monthly starts. The April and May dates each begin their own row, and the subtitle gives first-paid month as the grouping criterion."
+          },
+          "cohort-table-age": {
+            "answer": "yes",
+            "evidence": "The brown M1 to M8 headings establish a common monthly clock. The note says M1 is the first month after first payment, so M3 in April and M3 in June refer to the same age."
+          },
+          "cohort-table-metric": {
+            "answer": "yes",
+            "evidence": "The percentage cells quantify paying subscribers who remain active. That unit and status are named in the subtitle, and the caption under the brown cells repeats the status."
+          },
+          "cohort-table-denom": {
+            "answer": "yes",
+            "evidence": "The second column gives 512 next to 2025-04 and 536 next to 2025-05, showing cohort sizes immediately left of the retention data."
+          },
+          "cohort-table-future": {
+            "answer": "yes",
+            "evidence": "April becomes unshaded at M6, May at M5 and June at M4, leaving a descending rust edge. The footer defines those unshaded slots as future and shows a pale peach 0% swatch separately."
+          },
+          "cohort-table-shared-ramp": {
+            "answer": "yes",
+            "evidence": "The 70% in April M3 and May M4 uses the same rust shade. The single scale below the left columns runs from 0% in peach to 100% in dark brown."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "First paid sits directly over the unshaded dates, and M4 is centered over the percentage column that begins at 57% and ends at May's 70%."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The note defines M1 with the words 'first month after first payment,' using the same entry event as First paid and the subtitle's first-paid month."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The exhibit has no horizontal bars with category labels. Each date is followed by a count and individually bounded rust or brown cell fills under the month columns."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Warm dark gray column headings stand at 5.98:1 against the ivory page. The row labels starting with 2025-01 use even darker ink."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "The light lettering over rust at 79% has 5.31:1 contrast. Dark lettering on the lighter clay 57% fill has 5.18:1, and the light 81% on dark brown has 10.19:1."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The cream header field gives the heavy title a 15.44:1 ratio and the quieter brown-gray explanation a 5.98:1 ratio."
+          }
+        },
+        "midnight": {
+          "cohort-table-start": {
+            "answer": "yes",
+            "evidence": "The navy table has separate date rows from January through June 2025 under First paid, and the blue-gray subtitle says paying subscribers are grouped by the month of first payment."
+          },
+          "cohort-table-age": {
+            "answer": "yes",
+            "evidence": "M1 is above the leftmost colored column and the note ties it to the first month after payment. The M3 column then compares January's 62% with June's 77% at the same age."
+          },
+          "cohort-table-metric": {
+            "answer": "yes",
+            "evidence": "The subtitle identifies the population as paying subscribers and the percentage as the share still active. The light label next to the ramp calls out 'Subscribers still active.'"
+          },
+          "cohort-table-denom": {
+            "answer": "yes",
+            "evidence": "The white counts have their own column. May's 536 and June's 584 sit on the same lines as their percentage cells."
+          },
+          "cohort-table-future": {
+            "answer": "yes",
+            "evidence": "After March's 55% at M6, the remaining two positions blend back into the navy page with no value. The white-on-dark key labels a separate blue fill as 0%, and the note says blanks are future."
+          },
+          "cohort-table-shared-ramp": {
+            "answer": "yes",
+            "evidence": "March M1 and June M2 both read 82% on the same pale blue. They map to the light end of the single dark-to-light scale below."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The 0% and 100% hug the ends of the chip row, while the M1 through M8 labels sit over their respective cell centers beneath the subtitle."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The first-payment entry event in the 'First paid' label is written out in the M1 note, and the key is titled with the same 'Subscribers still active' phrase as the headline."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no labeled horizontal bars. The first-paid dates sit in a column beside counts, followed by the blue step-shaped table body."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The slate column headings reach 7.35:1 on the navy page, while the white date and count text in the left columns reaches 16.71:1."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "The cell lettering flips to dark on brighter fills such as 79% at 6.68:1 and 81% at 10.77:1. The 57% cell uses pale ink on darker blue at 5.20:1."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The white finding line and the muted blue-gray subtitle stay legible on the dark header background at 16.71:1 and 7.35:1."
+          }
+        },
+        "neutral": {
+          "cohort-table-start": {
+            "answer": "yes",
+            "evidence": "First paid heads the left column where 2025-01 and 2025-06 mark separate entry months at the top and bottom. The subtitle identifies first payment as the grouping event."
+          },
+          "cohort-table-age": {
+            "answer": "yes",
+            "evidence": "The column containing 68% for January and 82% for June is marked M2. The note defining M1 from first payment establishes the common monthly sequence for both."
+          },
+          "cohort-table-metric": {
+            "answer": "yes",
+            "evidence": "The chart names paying subscribers as the units and the share still active as the metric. The filled cells print percentages such as 79%, and the key explicitly uses a 0–100% scale."
+          },
+          "cohort-table-denom": {
+            "answer": "yes",
+            "evidence": "The counts include 428 beside 2025-01, 469 beside 2025-03 and 584 beside 2025-06, printed in line with their cohort's age data."
+          },
+          "cohort-table-future": {
+            "answer": "yes",
+            "evidence": "February's M8 and March's M7–M8 are blank white, continuing the one-cell staircase as cohorts get newer. The explanatory note calls blanks future, while 0% would have a light blue fill."
+          },
+          "cohort-table-shared-ramp": {
+            "answer": "yes",
+            "evidence": "April M2 and June M3 both show 77% on the same royal blue. The bottom-left key gives one shared 0–100% scale."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "M2 and M3 are centered above the second and third blue columns, and the label 'Subscribers still active' sits next to the scale whose colors encode those cells."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The standalone scale caption uses the headline's words 'Subscribers still active.' The left heading says First paid, matching the subtitle's first-paid grouping."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no category labels alongside horizontal bars. The left month dates are row headers for a grid with separate M1 through M8 positions."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The gray Count and M1–M8 headings measure 5.96:1 against white, and the dates in the open white first column use nearly black ink."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text in the periwinkle 57% cell measures 5.91:1. The earlier white 79% and 81% values on darker blue measure 5.90:1 and 11.04:1."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The headline's near-black text is 17.63:1 on the white slide. The smaller period and metric description below it is 5.96:1."
+          }
+        },
+        "technical": {
+          "cohort-table-start": {
+            "answer": "yes",
+            "evidence": "The heading First paid and the subtitle identify a cohort by its month of first payment. The March, April and May labels each start a separate ruled row."
+          },
+          "cohort-table-age": {
+            "answer": "yes",
+            "evidence": "The legend note defines M1 as the first month after first payment. The consistently headed M1–M8 columns place January's 79% and June's 89% at the same elapsed month."
+          },
+          "cohort-table-metric": {
+            "answer": "yes",
+            "evidence": "The subtitle calls the values the share of paying subscribers still active and the key names the same activity metric. The January 43% at M8 is printed as a percentage of that cohort."
+          },
+          "cohort-table-denom": {
+            "answer": "yes",
+            "evidence": "The visible count column prints January's 428, April's 512 and June's 584 before the age percentages in their respective rows."
+          },
+          "cohort-table-future": {
+            "answer": "yes",
+            "evidence": "The June row ends its observed cells at the 77% M3 tile. The blank M4 through M8 positions are keyed as future, whereas the 0% endpoint has its own pale slate swatch."
+          },
+          "cohort-table-shared-ramp": {
+            "answer": "yes",
+            "evidence": "February M4 and March M5 both show 59% and both use the same mid-slate fill. The key beneath the table defines a single 0–100% range."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The 2025-04 date lines up with 512 and that row's M1–M5 figures. The headings over those figures locate each age independently of its cell color."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The plain caption beside the ramp reads 'Subscribers still active,' consistent with 'Share of paying subscribers still active' above the grid. The M1 note explains the month abbreviation in words."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars have category labels. The month codes lead ruled table rows and the aligned age headings run across individually colored cells."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The bold slate column labels measure 7.22:1 against the cool off-white surface. The dark navy date and Count values stand out against that surface too."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "The 57% uses dark text on mid-slate at 4.84:1. In the deeper fills, the light 79% and 81% labels reach 7.46:1 and 12.52:1."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The dark navy title sits at 15.91:1 over cool off-white. The slate subtitle with the monthly cohort and date range sits at 7.22:1."
           }
         }
       }

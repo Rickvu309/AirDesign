@@ -1,6 +1,6 @@
 import { BlockPropertyError, filled, list, reference, text, whole, type Property, counts } from "../block-props.js"
 import { fixedFacts } from "../fixed-facts.js"
-import { type Child, type LayoutFrame, rowFrame } from "../block-tree.js"
+import { type Child, columnFrame, type LayoutFrame, originBox, rowFrame } from "../block-tree.js"
 import { rampFill } from "../ramps.js"
 import { digitsOf, subtitleMeaning, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
@@ -211,23 +211,47 @@ export const cohortTable = defineBlock({
       widths.map(() => "hug"),
       rows,
     )
-    const key = rowFrame("Retention key", { sizing: { w: "fill", h: "hug" }, gap: "{space.400}", align: "top-left" }, [
-      kit.part("color-scale", { low: "0%", high: "100%" }),
-      {
-        type: "frame",
-        name: "Retention notes",
-        props: { sizing: { w: "fill", h: "hug" }, layout: stacked },
-        children: [
-          kit.part("label", { name: "Retention measure", text: metric, size: "caption" }),
-          kit.part("label", {
-            name: "Cohort timing",
-            text: `M1 = first month after ${entry === firstPaid ? "first payment" : "cohort start"} · Blank = future · ${missing} = no reading`,
-            size: "caption",
-            emphasis: "muted",
-          }),
+    const unread = dated.some(({ rates }) => rates.includes(null))
+    const when = entry === firstPaid ? "first payment" : "cohort start"
+    const labels = [
+      kit.part("label", { name: "Retention measure", text: metric, size: "caption" }),
+      kit.part("label", {
+        name: "Cohort timing",
+        text: `M1 = first month after ${when} · Blank = future${unread ? ` · ${missing} = no reading` : ""}`,
+        size: "caption",
+        emphasis: "muted",
+      }),
+    ]
+    const keyFor = (beside: boolean) =>
+      rowFrame(
+        "Retention key",
+        { sizing: { w: beside ? "hug" : "fill", h: "hug" }, gap: "{space.400}", align: "top-left" },
+        [
+          kit.part("color-scale", { low: "0%", high: "100%" }),
+          beside
+            ? columnFrame(
+                "Retention notes",
+                { box: originBox("{sizing.cohortTable.notes.w}", 0), sizing: { w: "fixed", h: "hug" } },
+                labels,
+              )
+            : columnFrame("Retention notes", { sizing: { w: "fill", h: "hug" } }, labels),
         ],
-      },
-    ])
+      )
+    const table = { ...grid, props: { ...grid.props, sizing: { w: "hug" as const, h: "hug" as const } } }
+    const tableWidth = kit.number(columns[0]!) + kit.number(columns[1]!) + months * kit.number(monthWidth)
+    const beside =
+      kit.number("{layout.region.body.w}") - tableWidth >=
+      kit.number("{sizing.scale.w}") +
+        kit.number("{space.400}") +
+        kit.number("{sizing.cohortTable.notes.w}") +
+        kit.number("{gap.group}")
+    const figure = beside
+      ? rowFrame(
+          "Table and key",
+          { sizing: { w: "fill", h: "hug" }, gap: "{gap.group}", align: "top-left", wrap: true },
+          [table, keyFor(true)],
+        )
+      : columnFrame("Table and key", { sizing: { w: "fill", h: "hug" }, gap: "{gap.group}" }, [table, keyFor(false)])
     return {
       type: "frame",
       name: "Cohort table",
@@ -239,8 +263,7 @@ export const cohortTable = defineBlock({
       children: [
         ...(title === "" ? [] : [kit.part("header", { name: "Title", text: title, size: "smaller" })]),
         ...(subtitle === "" ? [] : [kit.part("caption", { name: "Subtitle", text: subtitle })]),
-        { ...grid, props: { ...grid.props, sizing: { w: "hug", h: "hug" } } },
-        key,
+        figure,
       ],
     }
   },

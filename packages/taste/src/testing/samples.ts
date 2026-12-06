@@ -184,7 +184,7 @@ const samples: Readonly<Record<string, Sample>> = {
     ],
   },
   "cohort-table": {
-    subtitle: "Share of paying subscribers still active, by first-paid month, January to September 2025",
+    subtitle: "Share of paying subscribers still active, by first-paid month, January to June 2025",
   },
   conversation: apollo13Exchange,
   "customer-quote": {

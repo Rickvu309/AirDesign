@@ -1,6 +1,6 @@
 {
   "block": "calendar-heat-map",
-  "definition": "sha256:f72c79f28bd58d85a263395869b68f45f99eea8136140371a7dbe8bac5022fa7",
+  "definition": "sha256:b5d1f9f2c6592e0361b8e4d77de5ce37d59e43a512e9124d147f7acfe7dc13bc",
   "checklist": "sha256:d32ff2e63492b05f81a511f37e685b5bea484011f0b35b6ff734ece0155db0ef",
   "judge": {
     "vendor": "anthropic",
