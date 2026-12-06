@@ -193,7 +193,7 @@ const layouts = new Map([
       ink: { left: 12, top: 10 },
     },
   ],
-  ["rating", { ...byColumn, ...equalColumns, ink: { top: 15.5 }, emptyHeight: 96 }],
+  ["rating", { ...byColumn, ...equalColumns, ink: { top: 16 }, emptyHeight: 96 }],
   [
     "reference-line",
     {
