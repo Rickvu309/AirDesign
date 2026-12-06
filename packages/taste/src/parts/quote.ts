@@ -50,6 +50,7 @@ export const quote = definePart({
             text: person,
             detail: role,
             size: "byline",
+            emphasis,
           }),
         ],
       },

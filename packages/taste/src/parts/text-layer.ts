@@ -16,6 +16,7 @@ type Words = {
 
 export type TextLook = {
   readonly style: TextStyleName
+  readonly fontRole?: Text["fontRole"]
   readonly color?: Span["color"] | `{${string}}`
   readonly case?: Span["case"]
   readonly figures?: Span["figures"]
@@ -44,7 +45,7 @@ export const textBeside = (words: Words, look: TextLook, placed: Beside): Templa
 
 type Written = Exclude<NonNullable<TemplateProps["text"]>, string>
 
-export function byline(name: string, person: string, role: string): TemplateNode {
+export function byline({ name, text: person, emphasis }: Words, role: string): TemplateNode {
   const lines = [person.trim(), role.trim()].filter((line) => line !== "")
   const chars = lines.join("\n")
   const first = lines[0] ?? ""
@@ -57,8 +58,8 @@ export function byline(name: string, person: string, role: string): TemplateNode
       text: {
         chars,
         spans:
-          person.trim() === ""
-            ? [{ end: chars.length, color: { var: "text2" } }]
+          emphasis === "muted" || person.trim() === ""
+            ? [{ end: chars.length, color: colors.muted }]
             : [
                 { end: first.length, bold: true, color: { var: "text" } },
                 ...(lines.length > 1 ? [{ end: chars.length, color: { var: "text2" } } as const] : []),
@@ -135,6 +136,7 @@ function written({ name, text, emphasis, align = "left" }: Words, look: TextLook
         ...made,
         spans,
         paras,
+        ...(look.fontRole === undefined ? {} : { fontRole: look.fontRole }),
         ...(look.alignV === undefined ? {} : { alignV: look.alignV }),
         ...(hug ? { resize: "widthAndHeight" } : {}),
         ...(placed === undefined ? {} : { wrap: "words", padding: placed.padding }),

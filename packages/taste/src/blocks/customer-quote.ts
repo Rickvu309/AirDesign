@@ -5,6 +5,7 @@ import { defineBlock } from "./define-block.js"
 
 export const quoteRules = counts({ mostWords: 43 })
 
+const opening = /^["'“‘«]/u
 const severalQuotes = /[”"»]\s*\S{0,2}\s+[“"«]/u
 const refuse = (field: string, note: string): never => {
   throw new BlockPropertyError(field, `customer-quote: ${note}`)
@@ -51,7 +52,30 @@ export const customerQuote = defineBlock({
     if (logo !== "" && (!named || firm === ""))
       refuse("logo", "a logo needs the person quoted and their company. Give person and company, or leave logo empty.")
     const byline = [role.trim(), firm].filter((part) => part !== "").join(", ")
-    const quote = kit.part("quote", { name: "Quote", words, person, role: byline, size: "large", attribution: "label" })
+    if (!named && byline === "")
+      throw new BlockPropertyError("person", "quote: name who said it, as a person, a role or both")
+    const quote = kit.part(
+      "rule",
+      { name: "Quote", treatment: "quote" },
+      {
+        sizing: { w: "fill", h: "hug" },
+        layout: {
+          mode: "column",
+          gap: "{part.quote.gap}",
+          padding: { t: 0, r: 0, b: 0, l: "{part.quote.inset}" },
+          align: "top-left",
+        },
+        children: [
+          kit.part("label", {
+            name: "Quote words",
+            text: opening.test(words) ? words : `“${words.trim()}”`,
+            size: "heading",
+            lastWords: "together",
+          }),
+          kit.part("label", { name: "Quote by", text: person, detail: byline, size: "byline" }),
+        ],
+      },
+    )
     const voice: Child =
       picture === ""
         ? quote

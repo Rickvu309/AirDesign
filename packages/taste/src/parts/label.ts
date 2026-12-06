@@ -67,7 +67,7 @@ export const label = definePart({
     { size, side, fit, on, backdrop, lines, lastWords, treatment, table, weight, figures, detail, alignV, ...words },
     { looks, table: treatments, missing, gap, onAccent, backdrop: page },
   ) => {
-    if (size === "byline") return byline(words.name, words.text, detail)
+    if (size === "byline") return byline(words, detail)
     if (treatment !== "plain")
       return textLayer(
         { ...words, text: treatment === "table stub" && words.text.trim() === "" ? missing : words.text },

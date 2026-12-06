@@ -31,9 +31,10 @@ export const caption = definePart({
   },
   build: ({ size, ink, weight, lastWords, detail, ...words }, { styles, color }) =>
     size === "byline"
-      ? byline(words.name, words.text, detail)
+      ? byline(words, detail)
       : textLayer(words, {
           style: styles[size],
+          ...(size === "heading" ? { fontRole: "body" } : {}),
           bold: weight === "bold",
           lastWordsTogether: lastWords === "together",
           ...(ink === "quiet" ? { color } : {}),
