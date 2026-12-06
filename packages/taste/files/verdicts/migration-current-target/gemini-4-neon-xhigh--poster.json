@@ -1,0 +1,321 @@
+{
+  "block": "migration-current-target",
+  "variant": "poster",
+  "definition": "sha256:af8b18a1d4d94b96f03c2830154038d775b8450959a38a4c50e1ac63d100e025",
+  "checklist": "sha256:73f02f18ef571707b6a452fedc12682f85faa27f68ef71c43eb5088f637d8d7e",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-neon-xhigh"
+  },
+  "date": "2026-12-06",
+  "images": {
+    "clinical": "sha256:e61e34a35620fc74926cfe19ebcf164d365e284a5b74b968a92f58ebd0789e78",
+    "consulting": "sha256:f7ec705feb78260037de0333598a697fd19ae513cc9a7a75f0da3d3ddd966d30",
+    "editorial": "sha256:209aa2f48d8176e5a6d94061ccb17826a09d9636296705ca10862b270504a734",
+    "midnight": "sha256:386089e7a2b2ad002996ecf1c2cae1d0d0beebd3da662ac0286d52276e56c882",
+    "neutral": "sha256:2e507dfe0424dfefa97624ce19058fb283c0e92283eea98ed1a1dbe6fb9b100d",
+    "technical": "sha256:6fa9933157a1f5d163dc9d67f73dd6cee5df6c1dbf997f2752a0835ac55c1170"
+  },
+  "answers": {
+    "clinical": {
+      "migration-current-target-one-workload": {
+        "answer": "yes",
+        "evidence": "Headline names the shop workload and both dashed frames depict its five tiers at matching service granularity: Storefront, Export job or Events, Orders, Reports, and Monitoring."
+      },
+      "migration-current-target-paired-zones": {
+        "answer": "yes",
+        "evidence": "Upper Current and lower Target boxes carry separate corner titles while Web, Services, Data, Reports, and Operations column headings align matching cards directly beneath each other."
+      },
+      "migration-current-target-part-identity": {
+        "answer": "yes",
+        "evidence": "Storefront keeps ID 1 from NGINX to APP SERVICE, Orders holds ID 3 in both panels, Reports keeps ID 4 from JASPERREPORTS to POWER BI, and Monitoring keeps ID 5 from PROMETHEUS to AZURE MONITOR."
+      },
+      "migration-current-target-delta-meaning": {
+        "answer": "yes",
+        "evidence": "Every card prints a keyed status word on its bottom line: Replaced on IDs 1, 4, and 5, Kept on ID 3, Removed on ID 2, and Added on ID 6."
+      },
+      "migration-current-target-added-and-removed": {
+        "answer": "yes",
+        "evidence": "Export job (ID 2 · Removed) sits solely inside the Current frame, while Events (ID 6 · Added) sits solely inside the Target frame, matching the key's Current only and Target only definitions."
+      },
+      "migration-current-target-delta-readable": {
+        "answer": "yes",
+        "evidence": "All ten cards use the same pale cool-gray fill and spell out Kept, Replaced, Added, or Removed as plain dark text, so no fill color is needed to read changes."
+      },
+      "migration-current-target-notation-key": {
+        "answer": "yes",
+        "evidence": "The two-row bottom key defines the dashed state frame, shared IDs, and all four change marks without repeating card service icons that each card already names beside them."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Column headings sit squarely over each five-card pair, Current and Target sit inside their respective dashed borders, and every card encloses its role, product, name, and ID beside its icon."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The headline refers to the shop's web, report, monitoring, and orders database tiers plus replacing and keeping, matching Web, Reports, Monitoring, Orders DATABASE, Replaced, and Kept in the diagram."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars or side category labels appear: five column headings sit over two stacked dashed state boxes containing five pale cool-gray service cards each."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "ID is defined in the bottom key and POWER BI, NGINX, and POSTGRESQL are full product names; tier titles like Operations, Services, and DATABASE are spelled out completely."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark charcoal sans-serif text stands cleanly against the pure white canvas for headings and key entries and against very pale cool-gray card surfaces for all four lines inside every card."
+      }
+    },
+    "consulting": {
+      "migration-current-target-one-workload": {
+        "answer": "yes",
+        "evidence": "Both states map the same shop system named in the serif headline, holding an even service-card abstraction across storefront hosting, async or batch processing, PostgreSQL data, reporting, and metrics."
+      },
+      "migration-current-target-paired-zones": {
+        "answer": "yes",
+        "evidence": "Current sits in the upper dashed enclosure and Target in the lower one, each aligning its five cards cleanly under the shared Web, Services, Data, Reports, and Operations headers."
+      },
+      "migration-current-target-part-identity": {
+        "answer": "yes",
+        "evidence": "Every retained or swapped component retains its numeral across frames, pairing NGINX with APP SERVICE under ID 1, POSTGRESQL under ID 3, JASPERREPORTS with POWER BI under ID 4, and PROMETHEUS with AZURE MONITOR under ID 5."
+      },
+      "migration-current-target-delta-meaning": {
+        "answer": "yes",
+        "evidence": "All ten component tiles display an explicit change state defined in the legend—Replaced for web, reports, and monitoring, Kept for orders, Removed for the Python batch job, and Added for Service Bus."
+      },
+      "migration-current-target-added-and-removed": {
+        "answer": "yes",
+        "evidence": "Only the Current box contains the Removed Python Export job (ID 2), and only the Target box contains the Added Service Bus Events queue (ID 6), leaving zero ambiguity about state membership."
+      },
+      "migration-current-target-delta-readable": {
+        "answer": "yes",
+        "evidence": "Change classifications rely on printed words next to each ID rather than tint differences, keeping Replaced, Kept, Removed, and Added legible even without color fills."
+      },
+      "migration-current-target-notation-key": {
+        "answer": "yes",
+        "evidence": "Every visual convention in play—the dashed state rectangle, cross-state ID, and four delta terms—is explained below Target, while service icons remain unrepeated because cards name their platforms."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each tier heading aligns vertically with its two cards, panel titles anchor the upper-left corner of each dashed outline, and every card bounds its own service metadata tightly."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain wording stays consistent between the headline and labels: orders database maps to DATABASE Orders, report tier to Reports, monitoring tier to Monitoring, and keeps or replaces to Kept or Replaced."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Category labels beside horizontal bars are absent because this slide arranges ten warm-gray rectangular migration cards in two dashed state frames instead of plotting horizontal bars."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only established product names such as POSTGRESQL, JASPERREPORTS, and POWER BI plus the keyed ID label appear, with zero ad-hoc truncations created to fit card widths."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black serif headline text and dark sans labels read crisply over the white slide background, while dark ink on light warm-gray cards keeps every service line and ID comfortably legible."
+      }
+    },
+    "editorial": {
+      "migration-current-target-one-workload": {
+        "answer": "yes",
+        "evidence": "The shop's architecture is shown consistently in both Current and Target frames at a uniform component level, pairing web, background service, database, report engine, and monitoring cards one-for-one."
+      },
+      "migration-current-target-paired-zones": {
+        "answer": "yes",
+        "evidence": "Distinct Current and Target titles head two stacked dashed rectangles whose five slots stay locked in left-to-right order under Web, Services, Data, Reports, and Operations."
+      },
+      "migration-current-target-part-identity": {
+        "answer": "yes",
+        "evidence": "Matching identifiers connect each enduring tier across panels: ID 1 links the Storefront swap, ID 3 stays on the Orders database, ID 4 follows Reports to Power BI, and ID 5 tracks Monitoring to Azure Monitor."
+      },
+      "migration-current-target-delta-meaning": {
+        "answer": "yes",
+        "evidence": "Each card carries a keyed migration verb beside its ID—Removed on Export job, Added on Events, Kept on Orders, and Replaced on Storefront, Reports, and Monitoring."
+      },
+      "migration-current-target-added-and-removed": {
+        "answer": "yes",
+        "evidence": "Panel placement and labels agree for one-sided components: ID 2 (Removed) exists exclusively in Current and ID 6 (Added) exists exclusively in Target, matching the bottom legend."
+      },
+      "migration-current-target-delta-readable": {
+        "answer": "yes",
+        "evidence": "Uniform sand-toned cards carry no color-coded status fills; instead, explicit words (Kept, Replaced, Added, Removed) make every delta immediately readable in monochrome."
+      },
+      "migration-current-target-notation-key": {
+        "answer": "yes",
+        "evidence": "The legend accounts for the dashed state border, the ID convention, and all four change labels while omitting redundant entries for the product logos already named inside their cards."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Unambiguous spatial grouping links each column title to its vertical card pair, each state header to its dashed container, and every multi-line description to the icon inside its beige card."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The serif headline names the shop's web, report, monitoring, and orders database tiers plus replacing and keeping, and the diagram repeats those exact plain words as Web, Reports, Monitoring, Orders DATABASE, Replaced, and Kept."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bar chart appears here; instead, paired Current and Target boxes present five vertical component columns from Storefront through Monitoring on a warm cream canvas."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Every category and tier heading—WEB SERVER, BATCH JOB, DATABASE, JASPERREPORTS, PROMETHEUS, Operations, and Monitoring—is printed in full beside the legend-defined ID and official product name POWER BI."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Deep espresso-black serif display text and dark charcoal sans labels maintain strong contrast over both the warm cream slide surface and the soft beige card rectangles."
+      }
+    },
+    "midnight": {
+      "migration-current-target-one-workload": {
+        "answer": "yes",
+        "evidence": "Both dark panels represent the same shop application named at top and keep every tier at equal service-level granularity from Storefront web hosting through Prometheus or Azure Monitor metrics."
+      },
+      "migration-current-target-paired-zones": {
+        "answer": "yes",
+        "evidence": "Separate Current and Target headers label the two dashed outlines, and all five functional zones occupy identical column positions top to bottom under Web, Services, Data, Reports, and Operations."
+      },
+      "migration-current-target-part-identity": {
+        "answer": "yes",
+        "evidence": "Four recurring numbers connect corresponding cards across the upper and lower dashed boxes: ID 1 for Storefront, ID 3 for Orders, ID 4 for Reports, and ID 5 for Monitoring despite vendor changes."
+      },
+      "migration-current-target-delta-meaning": {
+        "answer": "yes",
+        "evidence": "Every node specifies its keyed change outcome directly in the footer line: Replaced on six cards (IDs 1, 4, 5 across states), Kept on both ID 3 cards, Removed on ID 2, and Added on ID 6."
+      },
+      "migration-current-target-added-and-removed": {
+        "answer": "yes",
+        "evidence": "ID 2 Export job appears only inside Current with the Removed mark, whereas ID 6 Events appears only inside Target with the Added mark, clearly separating pre- and post-migration-only items."
+      },
+      "migration-current-target-delta-readable": {
+        "answer": "yes",
+        "evidence": "Because every card shares the same dark slate surface, change states are communicated entirely through legible text labels (Kept, Replaced, Added, Removed) independent of fill color."
+      },
+      "migration-current-target-notation-key": {
+        "answer": "yes",
+        "evidence": "At the bottom, six concise entries explain the dashed state box, cross-state ID, and four delta words, leaving the in-card technology icons to their adjacent text labels."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each top zone label aligns cleanly with the left edge of its column, state names sit inside their dashed outlines, and card text stays self-contained within each raised dark rectangle."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Diagram labels echo the headline's plain vocabulary directly—web, report, monitoring, and orders database align with Web, Reports, Monitoring, and Orders DATABASE, alongside Kept and Replaced."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are no horizontal bars to right-align category labels against; the dark navy layout presents two full-width dashed panels holding five dark-slate architecture cards per state."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "All words such as WEB SERVER, SERVICE BUS, AZURE MONITOR, and Operations are written out, leaving only the key-defined ID and recognized vendor names like POWER BI and NGINX."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Crisp white titles, headers, and key labels stand out sharply on the deep midnight-navy background, and bright white plus light-silver ID text read cleanly over the dark slate card fills."
+      }
+    },
+    "neutral": {
+      "migration-current-target-one-workload": {
+        "answer": "yes",
+        "evidence": "Current and Target each show the named shop workload at one consistent component tier—front-end web, Services job or queue, Orders PostgreSQL database, reporting tool, and operations metrics."
+      },
+      "migration-current-target-paired-zones": {
+        "answer": "yes",
+        "evidence": "Current and Target receive dedicated headings inside separate dashed containers while identical horizontal slots line up under Web, Services, Data, Reports, and Operations."
+      },
+      "migration-current-target-part-identity": {
+        "answer": "yes",
+        "evidence": "Cross-panel traceability holds for all four persistent parts: ID 1 on both Storefront cards, ID 3 on both PostgreSQL cards, ID 4 across JasperReports and Power BI, and ID 5 across Prometheus and Azure Monitor."
+      },
+      "migration-current-target-delta-meaning": {
+        "answer": "yes",
+        "evidence": "Each of the ten cards carries a standard legend-defined change tag—Kept, Replaced, Added, or Removed—right next to its numeric identifier."
+      },
+      "migration-current-target-added-and-removed": {
+        "answer": "yes",
+        "evidence": "The Removed card (ID 2 Export job) is restricted to the Current panel and the Added card (ID 6 Events) is restricted to the Target panel, consistent with the key's state-only definitions."
+      },
+      "migration-current-target-delta-readable": {
+        "answer": "yes",
+        "evidence": "Identical light-gray fills across all cards ensure that readers identify every change solely through the printed words Kept, Replaced, Added, and Removed without needing color cues."
+      },
+      "migration-current-target-notation-key": {
+        "answer": "yes",
+        "evidence": "The bottom key covers the dashed state rectangle, ID pairing, and all four change statuses while avoiding redundant icon explanations for services already named inside their cards."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Every heading sits directly above its card column, Current and Target sit cleanly inside their own frames, and card copy stays aligned beside each service logo without crowding neighbors."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Terms match smoothly across headline, cards, and key: orders database corresponds to DATABASE Orders, monitoring to Monitoring, report to Reports, and replaces or keeps to Replaced or Kept."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "This exhibit contains no horizontal bars; it contrasts Current and Target Azure deployments using ten uniform light-gray service cards aligned beneath five top zone headers."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Nothing is abbreviated just to fit: full words like BATCH JOB, WEB APP, DATABASE, and Monitoring appear alongside the key-explained ID and standard brand names NGINX, POSTGRESQL, and POWER BI."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Heavy near-black grotesque headlines and clean black body copy contrast strongly with both the white background and the subtle pale-gray card tiles across every label and key item."
+      }
+    },
+    "technical": {
+      "migration-current-target-one-workload": {
+        "answer": "yes",
+        "evidence": "Both stacked states depict the same shop application announced in the headline and maintain uniform service-level detail across its five architectural columns."
+      },
+      "migration-current-target-paired-zones": {
+        "answer": "yes",
+        "evidence": "Two independently titled dashed rectangles—Current above and Target below—place matching Web, Services, Data, Reports, and Operations components in directly aligned vertical columns."
+      },
+      "migration-current-target-part-identity": {
+        "answer": "yes",
+        "evidence": "Inspecting vertical column pairs confirms stable IDs despite platform swaps: Storefront stays ID 1, Orders stays ID 3, Reports stays ID 4, and Monitoring stays ID 5 across Current and Target."
+      },
+      "migration-current-target-delta-meaning": {
+        "answer": "yes",
+        "evidence": "All ten cards append one of the keyed change marks—Replaced, Removed, Kept, or Added—to their ID line, matching the four change entries defined below Target."
+      },
+      "migration-current-target-added-and-removed": {
+        "answer": "yes",
+        "evidence": "Export job (ID 2 · Removed) is absent from Target and present only in Current, while Events (ID 6 · Added) appears solely in Target, reinforcing the legend's Current only and Target only labels."
+      },
+      "migration-current-target-delta-readable": {
+        "answer": "yes",
+        "evidence": "Every card shares the same cool ice-gray fill, so the explicit text tags Kept, Replaced, Added, and Removed make every migration delta readable without relying on fill color."
+      },
+      "migration-current-target-notation-key": {
+        "answer": "yes",
+        "evidence": "All diagram conventions—dashed state border, shared ID, and the four change statuses—are defined in the unboxed bottom key, with no duplicate entries for service icons already labelled in place."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Zone headers line up precisely with their five card stacks, Current and Target label their enclosing dashed rectangles, and every card groups its icon and four text lines cleanly inside its bounds."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Headline terms for the shop's web, report, monitoring, and orders database tiers plus replacing and keeping align directly with Web, Reports, Monitoring, Orders DATABASE, Replaced, and Kept."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Absent horizontal bars and beside-bar category labels: the figure stacks an upper Current container and lower Target container to align five cool-tinted service columns vertically."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only the legend-defined ID and official software names (NGINX, POSTGRESQL, JASPERREPORTS, POWER BI) use short forms; every category and zone label is spelled out in full."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy-black geometric sans text delivers crisp contrast against both the pale blue-white slide canvas and the slightly cooler slate-tinted card fills throughout the diagram."
+      }
+    }
+  }
+}
