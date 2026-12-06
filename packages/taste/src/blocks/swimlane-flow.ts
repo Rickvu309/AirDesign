@@ -1,5 +1,5 @@
 import { BlockPropertyError, type Item, items, keysOf, list, filled, counts } from "../block-props.js"
-import { type Child, type LayoutFrame, columnFrame, gridFrame, originBox } from "../block-tree.js"
+import { type Child, type LayoutFrame, columnFrame, gridFrame, noPadding, originBox } from "../block-tree.js"
 import { defineBlock } from "./define-block.js"
 
 const rules = counts({ fewest: 2, most: 6, steps: 8, alongLane: 6 })
@@ -19,6 +19,7 @@ export const swimlaneFlow = defineBlock({
   guidance: `Name two to six lanes, one owner each, in the order the work passes. List the steps in order, each with its lane and a verb and object, such as "Checks the item"; a step whose owner is not known goes in a lane named "${unknownOwner}". Each hand-off draws an arrow into the receiving lane. Keep to ${String(rules.steps)} steps; for one owner use a process flow, and for branches a flowchart.`,
   layout: "grid",
   minimum: { w: "{sizing.swimlaneFlow.minimum.w}" },
+  fitWidth: true,
   props: {
     lanes: list(filled("Lane", "an owner: a role, team or system"), ["Customer", "Store team", "Finance"], rules.most),
     steps: items(
@@ -36,7 +37,7 @@ export const swimlaneFlow = defineBlock({
     ),
   },
   variants: [],
-  build: ({ lanes, steps }, kit) => {
+  build: ({ lanes, steps }, kit, _form, width) => {
     const owners = lanes.map((lane) => lane.trim())
     if (owners.length < rules.fewest)
       refuse("lanes", "a single owner needs no lanes: use a process flow, or a flowchart if it branches")
@@ -64,20 +65,25 @@ export const swimlaneFlow = defineBlock({
     const first = given[0]!.lane.trim()
     const last = given.at(-1)!.lane.trim()
     const columns = given.length + 2
+    const endWidth = kit.number("{layout.region.swimlaneFlow.endWidth}")
+    const available = width ?? kit.number("{layout.region.body.w}")
+    const spaced =
+      given.length <= kit.number("{layout.region.swimlaneFlow.wideGapStepLimit}") &&
+      available >= kit.number("{layout.region.swimlaneFlow.compactBelow}")
     const sizing = { w: "fill", h: "fill" } as const
     const content = (owner: string, at: number): LayoutFrame =>
       gridFrame(
         `Steps: ${laneKeys[at]!}`,
         {
           sizing: { w: "fill", h: "hug" },
-          columns: Array.from({ length: columns }, (_, column) => ({
-            fr:
-              column === 0 || column === columns - 1
-                ? "{layout.region.swimlaneFlow.endShare}"
-                : "{layout.region.swimlaneFlow.stepShare}",
-          })),
+          columns: [
+            { px: endWidth },
+            ...given.map(() => ({ fr: "{layout.region.swimlaneFlow.stepShare}" as const })),
+            { px: endWidth },
+          ],
           rows: ["hug"],
-          gap: "{space.300}",
+          gap: spaced ? "{space.500}" : "{space.300}",
+          padding: { ...noPadding, t: "{space.100}", b: "{space.100}" },
         },
         [
           ...(owner === first

@@ -1,214 +1,14 @@
 {
   "block": "stakeholder-map",
-  "definition": "sha256:9fca5eaa3899a28afe1c331fd15128c9f9d7403517a079c60d459c6791fe42d8",
+  "definition": "sha256:9da81b384c721b5d974eb71603d2727f3530fc59dab602009ab542baf7cca236",
   "checklist": "sha256:99da6e927d6b8a047faaa3f26edd5adc47ab7f666e0886e6cb5b5f3e6e16de16",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-03",
-  "images": {
-    "clinical": "sha256:91aacb7b05c90d5b49d44fee8fcb515dd74ddd3f223b0068727cdf9059bf4311",
-    "consulting": "sha256:c8de3d4d6488cbf5cc5be522aa314e09d5504fbf9cef834f9806f6308528b1ee",
-    "editorial": "sha256:ddff90db541aea46a88541d501abafe95897d562352fb3472097a0340c49a89f",
-    "midnight": "sha256:6114d2451f4dfeebe883f8f0ada01190185994b06d222835c89e6372586bbdad",
-    "neutral": "sha256:39fde974d17a2c09ac234d43d8516030483fc36648c42822aa501d08c9a07ce6",
-    "technical": "sha256:e1ad6118763088dc581e0cbb4a8070469c9ddba66a331c4f84ddfb1e5fc1ffb8"
-  },
-  "answers": {
-    "clinical": {
-      "stake-topic-named": {
-        "answer": "yes",
-        "evidence": "Title 'Opening a distribution hub in Leeds' names the decision the stakeholders gather around."
-      },
-      "stake-stance-shown": {
-        "answer": "yes",
-        "evidence": "All nine boxes state a stance in words, e.g. 'Against, medium influence', 'Unknown, medium influence'."
-      },
-      "stake-influence-shown": {
-        "answer": "yes",
-        "evidence": "Each box adds low, medium or high influence after the stance."
-      },
-      "stake-groups-named": {
-        "answer": "yes",
-        "evidence": "Three columns headed Community, Council and Company each hold their three stakeholders."
-      },
-      "stake-links-labelled": {
-        "answer": "yes",
-        "evidence": "All four connectors carry a label: Objections, Jobs case, Road funding, Traffic plan."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black title on white background, well above 4.5:1."
-      },
-      "node-contrast": {
-        "answer": "yes",
-        "evidence": "Dark text on pale grey-blue boxes, clearly above 4.5:1."
-      },
-      "stake-marks-keyed": {
-        "answer": "yes",
-        "evidence": "All nine boxes share the same pale grey-blue fill and border; stance and influence are spelled in each box's text (Against, medium influence) and the links are labelled (Objections, Road funding), so no unexplained mark exists."
-      }
-    },
-    "consulting": {
-      "stake-topic-named": {
-        "answer": "yes",
-        "evidence": "Title 'Opening a distribution hub in Leeds' names the decision at issue."
-      },
-      "stake-stance-shown": {
-        "answer": "yes",
-        "evidence": "Each of the nine boxes gives For, Against, Neutral or Unknown in words."
-      },
-      "stake-influence-shown": {
-        "answer": "yes",
-        "evidence": "Every box states low, medium or high influence beside its stance."
-      },
-      "stake-groups-named": {
-        "answer": "yes",
-        "evidence": "Columns headed Community, Council and Company group the stakeholders."
-      },
-      "stake-links-labelled": {
-        "answer": "yes",
-        "evidence": "Four connectors, each labelled: Objections, Jobs case, Road funding, Traffic plan."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Dark navy title on white, far above 4.5:1."
-      },
-      "node-contrast": {
-        "answer": "yes",
-        "evidence": "Dark navy text on light grey boxes, well above 4.5:1."
-      }
-    },
-    "editorial": {
-      "stake-topic-named": {
-        "answer": "yes",
-        "evidence": "Title 'Opening a distribution hub in Leeds' names the topic."
-      },
-      "stake-stance-shown": {
-        "answer": "yes",
-        "evidence": "Every box states its stance in words, e.g. 'Neutral, high influence'."
-      },
-      "stake-influence-shown": {
-        "answer": "yes",
-        "evidence": "Each box gives low, medium or high influence."
-      },
-      "stake-groups-named": {
-        "answer": "yes",
-        "evidence": "Community, Council and Company column headings name each group."
-      },
-      "stake-links-labelled": {
-        "answer": "yes",
-        "evidence": "Objections, Jobs case, Road funding and Traffic plan label all four connectors."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black title on cream (#faf7f2), far above 4.5:1."
-      },
-      "node-contrast": {
-        "answer": "yes",
-        "evidence": "Dark text on beige boxes, well above 4.5:1."
-      },
-      "stake-marks-keyed": {
-        "answer": "yes",
-        "evidence": "All boxes are the same beige fill with stance written in text, and connectors carry word labels; no colour, border or dash coding is used that would need a key."
-      }
-    },
-    "midnight": {
-      "stake-topic-named": {
-        "answer": "yes",
-        "evidence": "White title 'Opening a distribution hub in Leeds' names the topic."
-      },
-      "stake-stance-shown": {
-        "answer": "yes",
-        "evidence": "Each of the nine boxes states For, Against, Neutral or Unknown in words."
-      },
-      "stake-influence-shown": {
-        "answer": "yes",
-        "evidence": "Every box adds low, medium or high influence."
-      },
-      "stake-groups-named": {
-        "answer": "yes",
-        "evidence": "Community, Council and Company headings above three-box columns."
-      },
-      "stake-links-labelled": {
-        "answer": "yes",
-        "evidence": "All four connectors carry a label (Objections, Jobs case, Road funding, Traffic plan)."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "White title on dark navy, above 15:1."
-      },
-      "node-contrast": {
-        "answer": "yes",
-        "evidence": "White and light text on dark navy boxes, well above 4.5:1."
-      }
-    },
-    "neutral": {
-      "stake-topic-named": {
-        "answer": "yes",
-        "evidence": "Title 'Opening a distribution hub in Leeds' names the topic."
-      },
-      "stake-stance-shown": {
-        "answer": "yes",
-        "evidence": "Every box has a written stance, e.g. 'For, low influence'."
-      },
-      "stake-influence-shown": {
-        "answer": "yes",
-        "evidence": "Influence level (low, medium, high) written in each box."
-      },
-      "stake-groups-named": {
-        "answer": "yes",
-        "evidence": "Community, Council and Company column headings."
-      },
-      "stake-links-labelled": {
-        "answer": "yes",
-        "evidence": "Objections, Jobs case, Road funding and Traffic plan name all four links."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Black title on white, above 15:1."
-      },
-      "node-contrast": {
-        "answer": "yes",
-        "evidence": "Black text on very light grey boxes, well above 4.5:1."
-      }
-    },
-    "technical": {
-      "stake-topic-named": {
-        "answer": "yes",
-        "evidence": "Title 'Opening a distribution hub in Leeds' names the topic."
-      },
-      "stake-stance-shown": {
-        "answer": "yes",
-        "evidence": "All nine boxes state stance in words (For, Against, Neutral, Unknown)."
-      },
-      "stake-influence-shown": {
-        "answer": "yes",
-        "evidence": "Each box states low, medium or high influence."
-      },
-      "stake-groups-named": {
-        "answer": "yes",
-        "evidence": "Community, Council and Company headings above the columns."
-      },
-      "stake-links-labelled": {
-        "answer": "yes",
-        "evidence": "Every connector has a label: Objections, Jobs case, Road funding, Traffic plan."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Dark navy title on near-white, well above 4.5:1."
-      },
-      "node-contrast": {
-        "answer": "yes",
-        "evidence": "Dark text on pale blue-grey boxes, above 4.5:1."
-      },
-      "stake-marks-keyed": {
-        "answer": "yes",
-        "evidence": "Nine boxes share one pale blue-grey fill; stance and influence are in plain text and the navy connectors are labelled (Objections, Jobs case), so no coded mark needs a key."
-      }
-    }
-  },
+  "date": "2026-12-06",
+  "images": {},
+  "answers": {},
   "history": [
     {
       "definition": "sha256:9fca5eaa3899a28afe1c331fd15128c9f9d7403517a079c60d459c6791fe42d8",
@@ -1040,50 +840,529 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:9fca5eaa3899a28afe1c331fd15128c9f9d7403517a079c60d459c6791fe42d8",
+      "checklist": "sha256:99da6e927d6b8a047faaa3f26edd5adc47ab7f666e0886e6cb5b5f3e6e16de16",
+      "images": {
+        "clinical": "sha256:91aacb7b05c90d5b49d44fee8fcb515dd74ddd3f223b0068727cdf9059bf4311",
+        "consulting": "sha256:c8de3d4d6488cbf5cc5be522aa314e09d5504fbf9cef834f9806f6308528b1ee",
+        "editorial": "sha256:ddff90db541aea46a88541d501abafe95897d562352fb3472097a0340c49a89f",
+        "midnight": "sha256:6114d2451f4dfeebe883f8f0ada01190185994b06d222835c89e6372586bbdad",
+        "neutral": "sha256:39fde974d17a2c09ac234d43d8516030483fc36648c42822aa501d08c9a07ce6",
+        "technical": "sha256:e1ad6118763088dc581e0cbb4a8070469c9ddba66a331c4f84ddfb1e5fc1ffb8"
+      },
+      "imageDiffs": {
+        "clinical": {
+          "judgedHash": "sha256:91aacb7b05c90d5b49d44fee8fcb515dd74ddd3f223b0068727cdf9059bf4311",
+          "freshHash": "sha256:91aacb7b05c90d5b49d44fee8fcb515dd74ddd3f223b0068727cdf9059bf4311",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "consulting": {
+          "judgedHash": "sha256:c8de3d4d6488cbf5cc5be522aa314e09d5504fbf9cef834f9806f6308528b1ee",
+          "freshHash": "sha256:c8de3d4d6488cbf5cc5be522aa314e09d5504fbf9cef834f9806f6308528b1ee",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "editorial": {
+          "judgedHash": "sha256:ddff90db541aea46a88541d501abafe95897d562352fb3472097a0340c49a89f",
+          "freshHash": "sha256:ddff90db541aea46a88541d501abafe95897d562352fb3472097a0340c49a89f",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "midnight": {
+          "judgedHash": "sha256:6114d2451f4dfeebe883f8f0ada01190185994b06d222835c89e6372586bbdad",
+          "freshHash": "sha256:6114d2451f4dfeebe883f8f0ada01190185994b06d222835c89e6372586bbdad",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "neutral": {
+          "judgedHash": "sha256:39fde974d17a2c09ac234d43d8516030483fc36648c42822aa501d08c9a07ce6",
+          "freshHash": "sha256:39fde974d17a2c09ac234d43d8516030483fc36648c42822aa501d08c9a07ce6",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "technical": {
+          "judgedHash": "sha256:e1ad6118763088dc581e0cbb4a8070469c9ddba66a331c4f84ddfb1e5fc1ffb8",
+          "freshHash": "sha256:e1ad6118763088dc581e0cbb4a8070469c9ddba66a331c4f84ddfb1e5fc1ffb8",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        }
+      },
+      "date": "2026-12-06",
+      "answers": {
+        "clinical": {
+          "stake-topic-named": {
+            "answer": "yes",
+            "evidence": "Title 'Opening a distribution hub in Leeds' names the decision the stakeholders gather around."
+          },
+          "stake-stance-shown": {
+            "answer": "yes",
+            "evidence": "All nine boxes state a stance in words, e.g. 'Against, medium influence', 'Unknown, medium influence'."
+          },
+          "stake-influence-shown": {
+            "answer": "yes",
+            "evidence": "Each box adds low, medium or high influence after the stance."
+          },
+          "stake-groups-named": {
+            "answer": "yes",
+            "evidence": "Three columns headed Community, Council and Company each hold their three stakeholders."
+          },
+          "stake-links-labelled": {
+            "answer": "yes",
+            "evidence": "All four connectors carry a label: Objections, Jobs case, Road funding, Traffic plan."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black title on white background, well above 4.5:1."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text on pale grey-blue boxes, clearly above 4.5:1."
+          },
+          "stake-marks-keyed": {
+            "answer": "yes",
+            "evidence": "All nine boxes share the same pale grey-blue fill and border; stance and influence are spelled in each box's text (Against, medium influence) and the links are labelled (Objections, Road funding), so no unexplained mark exists."
+          }
+        },
+        "consulting": {
+          "stake-topic-named": {
+            "answer": "yes",
+            "evidence": "Title 'Opening a distribution hub in Leeds' names the decision at issue."
+          },
+          "stake-stance-shown": {
+            "answer": "yes",
+            "evidence": "Each of the nine boxes gives For, Against, Neutral or Unknown in words."
+          },
+          "stake-influence-shown": {
+            "answer": "yes",
+            "evidence": "Every box states low, medium or high influence beside its stance."
+          },
+          "stake-groups-named": {
+            "answer": "yes",
+            "evidence": "Columns headed Community, Council and Company group the stakeholders."
+          },
+          "stake-links-labelled": {
+            "answer": "yes",
+            "evidence": "Four connectors, each labelled: Objections, Jobs case, Road funding, Traffic plan."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy title on white, far above 4.5:1."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy text on light grey boxes, well above 4.5:1."
+          }
+        },
+        "editorial": {
+          "stake-topic-named": {
+            "answer": "yes",
+            "evidence": "Title 'Opening a distribution hub in Leeds' names the topic."
+          },
+          "stake-stance-shown": {
+            "answer": "yes",
+            "evidence": "Every box states its stance in words, e.g. 'Neutral, high influence'."
+          },
+          "stake-influence-shown": {
+            "answer": "yes",
+            "evidence": "Each box gives low, medium or high influence."
+          },
+          "stake-groups-named": {
+            "answer": "yes",
+            "evidence": "Community, Council and Company column headings name each group."
+          },
+          "stake-links-labelled": {
+            "answer": "yes",
+            "evidence": "Objections, Jobs case, Road funding and Traffic plan label all four connectors."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black title on cream (#faf7f2), far above 4.5:1."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text on beige boxes, well above 4.5:1."
+          },
+          "stake-marks-keyed": {
+            "answer": "yes",
+            "evidence": "All boxes are the same beige fill with stance written in text, and connectors carry word labels; no colour, border or dash coding is used that would need a key."
+          }
+        },
+        "midnight": {
+          "stake-topic-named": {
+            "answer": "yes",
+            "evidence": "White title 'Opening a distribution hub in Leeds' names the topic."
+          },
+          "stake-stance-shown": {
+            "answer": "yes",
+            "evidence": "Each of the nine boxes states For, Against, Neutral or Unknown in words."
+          },
+          "stake-influence-shown": {
+            "answer": "yes",
+            "evidence": "Every box adds low, medium or high influence."
+          },
+          "stake-groups-named": {
+            "answer": "yes",
+            "evidence": "Community, Council and Company headings above three-box columns."
+          },
+          "stake-links-labelled": {
+            "answer": "yes",
+            "evidence": "All four connectors carry a label (Objections, Jobs case, Road funding, Traffic plan)."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "White title on dark navy, above 15:1."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "White and light text on dark navy boxes, well above 4.5:1."
+          }
+        },
+        "neutral": {
+          "stake-topic-named": {
+            "answer": "yes",
+            "evidence": "Title 'Opening a distribution hub in Leeds' names the topic."
+          },
+          "stake-stance-shown": {
+            "answer": "yes",
+            "evidence": "Every box has a written stance, e.g. 'For, low influence'."
+          },
+          "stake-influence-shown": {
+            "answer": "yes",
+            "evidence": "Influence level (low, medium, high) written in each box."
+          },
+          "stake-groups-named": {
+            "answer": "yes",
+            "evidence": "Community, Council and Company column headings."
+          },
+          "stake-links-labelled": {
+            "answer": "yes",
+            "evidence": "Objections, Jobs case, Road funding and Traffic plan name all four links."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Black title on white, above 15:1."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Black text on very light grey boxes, well above 4.5:1."
+          }
+        },
+        "technical": {
+          "stake-topic-named": {
+            "answer": "yes",
+            "evidence": "Title 'Opening a distribution hub in Leeds' names the topic."
+          },
+          "stake-stance-shown": {
+            "answer": "yes",
+            "evidence": "All nine boxes state stance in words (For, Against, Neutral, Unknown)."
+          },
+          "stake-influence-shown": {
+            "answer": "yes",
+            "evidence": "Each box states low, medium or high influence."
+          },
+          "stake-groups-named": {
+            "answer": "yes",
+            "evidence": "Community, Council and Company headings above the columns."
+          },
+          "stake-links-labelled": {
+            "answer": "yes",
+            "evidence": "Every connector has a label: Objections, Jobs case, Road funding, Traffic plan."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy title on near-white, well above 4.5:1."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text on pale blue-grey boxes, above 4.5:1."
+          },
+          "stake-marks-keyed": {
+            "answer": "yes",
+            "evidence": "Nine boxes share one pale blue-grey fill; stance and influence are in plain text and the navy connectors are labelled (Objections, Jobs case), so no coded mark needs a key."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "stake-topic-named",
+          "reasons": ["Claude Opus and Codex judged the revised block drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "stake-stance-shown",
+          "reasons": ["Claude Opus and Codex judged the revised block drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "stake-influence-shown",
+          "reasons": ["Claude Opus and Codex judged the revised block drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "stake-groups-named",
+          "reasons": ["Claude Opus and Codex judged the revised block drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "stake-links-labelled",
+          "reasons": ["Claude Opus and Codex judged the revised block drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-contrast",
+          "reasons": ["Claude Opus and Codex judged the revised block drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "node-contrast",
+          "reasons": ["Claude Opus and Codex judged the revised block drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "stake-marks-keyed",
+          "reasons": ["Claude Opus and Codex judged the revised block drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "stake-topic-named",
+          "reasons": ["Claude Opus and Codex judged the revised block drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "stake-stance-shown",
+          "reasons": ["Claude Opus and Codex judged the revised block drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "stake-influence-shown",
+          "reasons": ["Claude Opus and Codex judged the revised block drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "stake-groups-named",
+          "reasons": ["Claude Opus and Codex judged the revised block drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "stake-links-labelled",
+          "reasons": ["Claude Opus and Codex judged the revised block drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-contrast",
+          "reasons": ["Claude Opus and Codex judged the revised block drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "node-contrast",
+          "reasons": ["Claude Opus and Codex judged the revised block drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "stake-topic-named",
+          "reasons": ["Claude Opus and Codex judged the revised block drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "stake-stance-shown",
+          "reasons": ["Claude Opus and Codex judged the revised block drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "stake-influence-shown",
+          "reasons": ["Claude Opus and Codex judged the revised block drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "stake-groups-named",
+          "reasons": ["Claude Opus and Codex judged the revised block drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "stake-links-labelled",
+          "reasons": ["Claude Opus and Codex judged the revised block drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-contrast",
+          "reasons": ["Claude Opus and Codex judged the revised block drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "node-contrast",
+          "reasons": ["Claude Opus and Codex judged the revised block drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "stake-marks-keyed",
+          "reasons": ["Claude Opus and Codex judged the revised block drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "stake-topic-named",
+          "reasons": ["Claude Opus and Codex judged the revised block drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "stake-stance-shown",
+          "reasons": ["Claude Opus and Codex judged the revised block drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "stake-influence-shown",
+          "reasons": ["Claude Opus and Codex judged the revised block drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "stake-groups-named",
+          "reasons": ["Claude Opus and Codex judged the revised block drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "stake-links-labelled",
+          "reasons": ["Claude Opus and Codex judged the revised block drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-contrast",
+          "reasons": ["Claude Opus and Codex judged the revised block drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "node-contrast",
+          "reasons": ["Claude Opus and Codex judged the revised block drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "stake-topic-named",
+          "reasons": ["Claude Opus and Codex judged the revised block drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "stake-stance-shown",
+          "reasons": ["Claude Opus and Codex judged the revised block drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "stake-influence-shown",
+          "reasons": ["Claude Opus and Codex judged the revised block drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "stake-groups-named",
+          "reasons": ["Claude Opus and Codex judged the revised block drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "stake-links-labelled",
+          "reasons": ["Claude Opus and Codex judged the revised block drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-contrast",
+          "reasons": ["Claude Opus and Codex judged the revised block drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "node-contrast",
+          "reasons": ["Claude Opus and Codex judged the revised block drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "stake-topic-named",
+          "reasons": ["Claude Opus and Codex judged the revised block drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "stake-stance-shown",
+          "reasons": ["Claude Opus and Codex judged the revised block drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "stake-influence-shown",
+          "reasons": ["Claude Opus and Codex judged the revised block drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "stake-groups-named",
+          "reasons": ["Claude Opus and Codex judged the revised block drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "stake-links-labelled",
+          "reasons": ["Claude Opus and Codex judged the revised block drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-contrast",
+          "reasons": ["Claude Opus and Codex judged the revised block drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "node-contrast",
+          "reasons": ["Claude Opus and Codex judged the revised block drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "stake-marks-keyed",
+          "reasons": ["Claude Opus and Codex judged the revised block drawing."],
+          "settledBy": []
+        }
+      ]
     }
-  ],
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:91aacb7b05c90d5b49d44fee8fcb515dd74ddd3f223b0068727cdf9059bf4311",
-      "freshHash": "sha256:91aacb7b05c90d5b49d44fee8fcb515dd74ddd3f223b0068727cdf9059bf4311",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:c8de3d4d6488cbf5cc5be522aa314e09d5504fbf9cef834f9806f6308528b1ee",
-      "freshHash": "sha256:c8de3d4d6488cbf5cc5be522aa314e09d5504fbf9cef834f9806f6308528b1ee",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:ddff90db541aea46a88541d501abafe95897d562352fb3472097a0340c49a89f",
-      "freshHash": "sha256:ddff90db541aea46a88541d501abafe95897d562352fb3472097a0340c49a89f",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:6114d2451f4dfeebe883f8f0ada01190185994b06d222835c89e6372586bbdad",
-      "freshHash": "sha256:6114d2451f4dfeebe883f8f0ada01190185994b06d222835c89e6372586bbdad",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "neutral": {
-      "judgedHash": "sha256:39fde974d17a2c09ac234d43d8516030483fc36648c42822aa501d08c9a07ce6",
-      "freshHash": "sha256:39fde974d17a2c09ac234d43d8516030483fc36648c42822aa501d08c9a07ce6",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:e1ad6118763088dc581e0cbb4a8070469c9ddba66a331c4f84ddfb1e5fc1ffb8",
-      "freshHash": "sha256:e1ad6118763088dc581e0cbb4a8070469c9ddba66a331c4f84ddfb1e5fc1ffb8",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    }
-  }
+  ]
 }
