@@ -80,6 +80,7 @@ it("keeps every guide's tool, operation, input and answer references on the agen
   const host: DeckHost = {
     ...memoryDecks(fold),
     screenshots: async (_deck, _fold, slides) => new Map(slides.map((slide) => [slide, "QUFB"])),
+    measure: async () => ({ measure: doom.measureWith({}), missing: new Map() }),
   }
   const session = { agent: "guide-drift", mint: () => "create" }
   const created = await callTool("airdesign_execute", { script: "createDeck()" }, session, host)

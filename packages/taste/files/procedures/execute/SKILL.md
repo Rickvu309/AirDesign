@@ -100,7 +100,9 @@ Sizes are pixels on a 1920 by 1080 slide. Name the deck's own colours and text s
 ## The answer
 
 - `names` gives the id of each layer named with `name`; other new ids are what their operations returned.
-- `problems` lists what is off on the slides the call touched, such as overflow, overlap, small text or a colour off the deck's own choices, and how to fix each. Fix each one unless the person asked for it.
+- `problems`: faults on the touched slides, each with its fix. Fix each unless the person asked for it.
+- `advice`: design advice in the same form; it never blocks.
+- `look`: each touched slide's reading order, focal layer and body share.
 - `result`, `logs` and `screenshots` hold what the script returned, printed and asked to see.
 - Send `runId` with every later call in your turn, and to `airdesign_stop_run` when you are done.
 

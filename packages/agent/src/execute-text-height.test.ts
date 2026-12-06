@@ -1,4 +1,5 @@
 import * as doom from "@airdesign/doom"
+import { designCodes } from "@airdesign/taste"
 import { expect, it } from "vitest"
 
 import { callTool, type DeckHost, type Session } from "./index.js"
@@ -32,7 +33,7 @@ it("keeps number badges and row texts at the height they centre their words in, 
     { ...session, once: "call2" },
     host,
   )
-  const fields = answer.fields as { result: { placed: number[][]; problems: unknown } }
+  const fields = answer.fields as { result: { placed: number[][]; problems: readonly { code: string }[] } }
   expect(answer.ok, JSON.stringify(fields)).toBe(true)
   expect(fields.result.placed).toEqual([
     [300, 56],
@@ -42,5 +43,5 @@ it("keeps number badges and row texts at the height they centre their words in, 
     [540, 56],
     [540, 56],
   ])
-  expect(fields.result.problems).toEqual([])
+  expect(fields.result.problems.filter(({ code }) => !(designCodes as readonly string[]).includes(code))).toEqual([])
 })

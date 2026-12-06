@@ -15,3 +15,12 @@ export { newDeckTheme, style, type Style, styleOf, styleText, type StyleText, st
 export { type Format, formats, variableLayersOf, variablesOf } from "./variables.js"
 export { tokenLayerOf, tokensOf } from "./token-files.js"
 export { placeholderWords } from "./placeholder-words.js"
+export {
+  type DesignProblem,
+  deckDesignProblems,
+  designCodes,
+  type SlideLook,
+  slideDesignProblems,
+  slideLook,
+} from "./design-problems.js"
+export { withoutSampleWords } from "./sample-words.js"

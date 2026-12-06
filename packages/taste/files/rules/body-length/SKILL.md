@@ -7,4 +7,4 @@ description: "Apply when writing a slide's points."
 
 A slide body holds at most five points and about 40 words. When it needs more, split the slide or cut words.
 
-`get()` does not check it yet, so check it yourself.
+`get()` checks it: problem `body-long`.

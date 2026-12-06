@@ -10,7 +10,7 @@ import { OpRefused, newPlan, opRefusal, runOperation, type Plan } from "./execut
 import { verbs, type Verb } from "./verb-fields.js"
 import { landEdit, landedBefore, type Agent, type Landed } from "./land-edit.js"
 import { leavingMeasure } from "./leaving-measure.js"
-import { problemsNote, listed } from "./problems-answer.js"
+import { judged, looksOf, problemsNote } from "./problems-answer.js"
 import { onceIds } from "./once-ids.js"
 import { withOtherRuns } from "./other-runs.js"
 import { scriptPool, type OpAnswer, type ScriptEnd } from "./script-pool.js"
@@ -337,7 +337,7 @@ async function executeOn(
       deck: opened.deck,
       rev: again.rev,
       runId: input.runId ?? onceIds(once).run,
-      problems: listed(again.problems.problems),
+      ...judged(again.problems.problems),
     })
   const lastRead = await host.agentReads.last(opened.deck, agent.id).catch(() => null)
   if (lastRead === null) return refused("store")
@@ -382,7 +382,8 @@ async function executeOn(
       rev,
       ...(runId === undefined ? {} : { runId }),
       ...(plan.names.size === 0 ? {} : { names: Object.fromEntries(plan.names) }),
-      problems: landed === undefined ? [] : listed(landed.problems.problems),
+      ...(landed === undefined ? { problems: [] } : judged(landed.problems.problems)),
+      ...(landed === undefined || looksOf(landed.problems).length === 0 ? {} : { look: looksOf(landed.problems) }),
       ...(landed?.unchanged === true ? { unchanged: true } : {}),
       ...(landed === undefined || landed.bakedLayouts.length === 0 ? {} : { bakedLayouts: landed.bakedLayouts }),
       ...(kept.result === undefined ? {} : { result: kept.result }),

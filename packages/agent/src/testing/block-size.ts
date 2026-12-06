@@ -1,5 +1,5 @@
 import * as doom from "@airdesign/doom"
-import { blocks, formats, newDeckTheme, styles, variablesOf, type Need } from "@airdesign/taste"
+import { blocks, designCodes, formats, newDeckTheme, styles, variablesOf, type Need } from "@airdesign/taste"
 import { beforeAll, describe, expect, it } from "vitest"
 
 import { callTool, type DeckHost, type Session } from "../index.js"
@@ -7,8 +7,10 @@ import { memoryDecks } from "./memory-decks.js"
 
 const estimate = doom.measureWith({})
 
+const advice: ReadonlySet<string> = new Set(designCodes)
+
 export const ignoringEmptyPictures = (problems: readonly { readonly code: string }[]) =>
-  problems.filter(({ code }) => code !== "missing-image")
+  problems.filter(({ code }) => code !== "missing-image" && !advice.has(code))
 
 export function agent(size: doom.Props["size"], initial?: ReadonlyMap<string, doom.Doom>) {
   const decks = memoryDecks(

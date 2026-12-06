@@ -1,5 +1,13 @@
 import * as doom from "@airdesign/doom"
-import { iconProblems, lineProblems, problemRules } from "@airdesign/taste"
+import {
+  type SlideLook,
+  designCodes,
+  iconProblems,
+  lineProblems,
+  problemRules,
+  slideDesignProblems,
+  slideLook,
+} from "@airdesign/taste"
 
 import { namedIds, shownProblems } from "./budget.js"
 import type { DeckId } from "@airdesign/catalog"
@@ -13,6 +21,7 @@ export type Problems = {
   readonly problems: readonly Problem[]
   readonly layout: Layout
   readonly unread?: readonly doom.NodeId[]
+  readonly looks?: readonly SlideLook[]
 }
 export type Laid = Problems & { readonly boxes?: ReadonlyMap<doom.NodeId, doom.Box> }
 
@@ -31,6 +40,8 @@ const layoutCodes: ReadonlySet<string> = new Set([
   "rule-crosses-text",
   "low-contrast",
 ])
+const noteOnly: ReadonlySet<string> = new Set([...layoutCodes, ...designCodes])
+const advised: ReadonlySet<string> = new Set(designCodes)
 
 function namesOf(nodes: readonly doom.NodeId[]): string {
   const shown = nodes.slice(0, namedIds)
@@ -79,12 +90,36 @@ function shown(problems: Problems, lead: string, where: string): readonly string
 export const problemsNote = (problems: Problems) => shown(problems, words.edit, "get each slide this call touched")
 export const readProblemsNote = (laid: Problems) => shown(laid, words.read, "get one slide at a time")
 
+const looksShown = 6
+
+export function looksOf(problems: Problems, most = looksShown): readonly string[] {
+  return (problems.looks ?? []).slice(0, most).map(({ slide, order, used }) => {
+    const focal = order.find(({ name }) => name !== "title")
+    const path = order
+      .map((seen) =>
+        seen.name === "title"
+          ? "title"
+          : `${seen.name} (${String(Math.round(seen.share * 100))}%${seen === focal ? ", focal" : ""})`,
+      )
+      .join(" → ")
+    return `${slide}: ${path === "" ? "no layers" : path}; body ${String(Math.round(used * 100))}% used`
+  })
+}
+
+export function judged(problems: readonly Problem[]) {
+  const advice = problems.filter(({ code }) => advised.has(code))
+  return {
+    problems: listed(problems.filter(({ code }) => !advised.has(code))),
+    ...(advice.length === 0 ? {} : { advice: listed(advice) }),
+  }
+}
+
 export function listed(
   problems: readonly Problem[],
 ): readonly Problem[] | readonly Pick<Problem, "code" | "node" | "note">[] {
   return problems
     .slice(0, shownProblems)
-    .map((found) => (layoutCodes.has(found.code) ? { code: found.code, node: found.node, note: found.note } : found))
+    .map((found) => (noteOnly.has(found.code) ? { code: found.code, node: found.node, note: found.note } : found))
 }
 
 type Found = Parameters<typeof worded>[1][number]
@@ -96,6 +131,8 @@ type SlideCheck = {
   readonly boxes: ReadonlyMap<doom.NodeId, doom.Box>
   readonly layout: readonly Found[]
   readonly pictured: readonly Found[]
+  readonly designed: readonly Found[]
+  readonly seen: SlideLook | undefined
   readonly unread: readonly doom.NodeId[]
 }
 
@@ -201,6 +238,8 @@ export async function layoutOf(
                 ],
           pictured:
             layers === undefined ? [] : doom.pictureProblems(fold, new Map([[slide, layers]]), pictures, problemRules),
+          designed: layers === undefined ? [] : slideDesignProblems(fold, slide, layers),
+          seen: layers === undefined ? undefined : slideLook(fold, slide, layers),
           unread: doom.unmeasuredTexts(fold, [slide], missing),
         }
         found.set(slide, check)
@@ -211,10 +250,15 @@ export async function layoutOf(
     const each = slides.map((slide) => found.get(slide)!)
     return {
       problems: [
-        ...worded(fold, [...each.flatMap(({ layout }) => layout), ...each.flatMap(({ pictured }) => pictured)]),
+        ...worded(fold, [
+          ...each.flatMap(({ layout }) => layout),
+          ...each.flatMap(({ pictured }) => pictured),
+          ...each.flatMap(({ designed }) => designed),
+        ]),
         ...offStyle,
       ],
       layout: "measured",
+      looks: each.flatMap(({ seen }) => (seen === undefined ? [] : [seen])),
       boxes: new Map(each.flatMap(({ boxes }) => [...boxes])),
       unread: each.flatMap(({ unread }) => unread),
     }

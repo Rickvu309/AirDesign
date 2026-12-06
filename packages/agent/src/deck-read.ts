@@ -1,11 +1,12 @@
 import { readForAgent } from "./agent-read.js"
 import * as doom from "@airdesign/doom"
-import { startRules, styleOf } from "@airdesign/taste"
+import { deckDesignProblems, startRules, styleOf } from "@airdesign/taste"
 
 import { answered, refused, type Answer } from "./answer.js"
 import { foundLines, readBytes } from "./budget.js"
 import type { Opened } from "./deck-host.js"
-import { type Laid, listed, readProblemsNote } from "./problems-answer.js"
+import { worded } from "./problem-words.js"
+import { judged, type Laid, looksOf, readProblemsNote } from "./problems-answer.js"
 
 export function themeValues({ colors, fonts, textStyles }: doom.Theme) {
   const sizes = Object.fromEntries(Object.entries(textStyles).map(([name, style]) => [name, style.size]))
@@ -73,14 +74,18 @@ function chosenSlides(opened: Opened, query: Query): Chosen {
   return { ok: true, chosen, next: wanted[chosen.length] }
 }
 
-export function readAnswer(opened: Opened, query: Query, laid?: Laid): Answer {
+export function readAnswer(opened: Opened, query: Query, slidesLaid?: Laid): Answer {
+  const laid =
+    slidesLaid === undefined
+      ? undefined
+      : { ...slidesLaid, problems: [...slidesLaid.problems, ...worded(opened.fold, deckDesignProblems(opened.fold))] }
   const detail = doom.readNodeId(query.detail)
   if (query.find !== undefined) return foundAnswer(opened, query.find, detail)
   const picked = chosenSlides(opened, query)
   if (!picked.ok) return picked.result
   const { chosen, next } = picked
   const slides = doom.slidesOf(opened.fold).map((slide) => slide.id)
-  const found = laid === undefined || laid.problems.length === 0 ? {} : { problems: listed(laid.problems) }
+  const found = laid === undefined || laid.problems.length === 0 ? {} : judged(laid.problems)
   const { theme, language } = doom.deckOf(opened.fold)
   const named = styleOf(theme)
   const pictures = doom
@@ -99,6 +104,7 @@ export function readAnswer(opened: Opened, query: Query, laid?: Laid): Answer {
     ...(language === undefined ? {} : { language }),
     pictures,
     ...found,
+    ...(laid === undefined || looksOf(laid).length === 0 ? {} : { look: looksOf(laid, slides.length) }),
   }
   const note = [lead(opened, slides.length), ...(laid === undefined ? [] : readProblemsNote(laid))].join(" ")
   return answered(note, {

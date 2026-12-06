@@ -1,5 +1,5 @@
 import * as doom from "@airdesign/doom"
-import { type IconProblem, type LineProblem, variablesOf } from "@airdesign/taste"
+import { type DesignProblem, type IconProblem, type LineProblem, variablesOf } from "@airdesign/taste"
 
 type DroppedEdits = {
   readonly code: "block-edits-dropped"
@@ -13,6 +13,7 @@ export type Finding =
   | doom.ThemeProblem
   | IconProblem
   | LineProblem
+  | DesignProblem
   | DroppedEdits
 export type Problem = Finding & { readonly note: string }
 
@@ -33,6 +34,17 @@ function overflowNote(fold: doom.Doom, problem: Extract<Finding, { code: "overfl
     return `${node}: its words need ${String(need)} px of height and its box holds ${String(room)}, so they spill out; make the box at least ${String(need)} tall or cut words.`
   const resize = ellipsis === "w" ? " or make the box wider" : need > room ? " or make the box taller" : ""
   return `${node}: the label was shortened to fit. Use fewer words${resize}.`
+}
+
+function emptyBandNote(problem: Extract<Finding, { code: "empty-band" }>): string {
+  const { node, side, share, area, grows } = problem
+  const percent = `${String(Math.round(share * 100))}%`
+  const where =
+    side === "left" || side === "right"
+      ? `the body's ${side} ${String(area.w)} px (${percent}) is empty`
+      : `${side === "middle" ? "a band in the middle" : `the ${side} ${String(area.h)} px`} of the body (${percent}) is empty`
+  const fix = grows ? "Give the exhibit that room, or add" : "Add"
+  return `${node}: ${where}. ${fix} evidence there: a block inserted without a box takes the free ${String(area.w)}x${String(area.h)} at ${String(area.x)},${String(area.y)}.`
 }
 
 export function problemNote(fold: doom.Doom, problem: Finding): string {
@@ -88,6 +100,22 @@ export function problemNote(fold: doom.Doom, problem: Finding): string {
       return `${named(fold, node)}: it is a place for a picture and holds none; give it a picture, or remove it.`
     case "low-resolution":
       return `${named(fold, node)}: its picture is drawn at ${String(problem.scale)} times its own pixels, past the ${String(problem.max)} that stays sharp; give it a larger picture or make the layer smaller.`
+    case "empty-band":
+      return emptyBandNote(problem)
+    case "title-long":
+      return `${node}: the title runs ${String(problem.words)} words on ${String(problem.lines)} lines; make it one sentence of at most 15 words on two lines.`
+    case "body-long":
+      return `${node}: the slide's text holds ${String(problem.words)} words${problem.points > 0 ? ` and ${String(problem.points)} points in one list` : ""}; keep a body to five points and about 40 words: cut words, or move detail into a block or onto the next slide.`
+    case "no-source":
+      return `${named(fold, node)}: this ${problem.block} shows figures with no source; set its source to the dataset or analysis behind them.`
+    case "no-focus":
+      return `${named(fold, node)}: this ${problem.block} has no focus, so nothing draws the eye; set focus to the item the title names.`
+    case "no-title":
+      return `${node}: this slide has no title; add its claim with insert({ parent: "${node}", kind: "text", textStyle: "title", text }), so every slide's title sits in one place.`
+    case "deck-length":
+      return `The deck has ${String(problem.slides)} slides; a deck is 5 to 8 unless the person asked for more: merge or cut slides.`
+    case "title-duplicate":
+      return `${node} has the same title as ${problem.with}; give each slide its own claim.`
     case "icon-off-style":
       return `${named(fold, node)}: the ${problem.style} style uses no icons; remove this icon and let the words say what it meant.`
   }

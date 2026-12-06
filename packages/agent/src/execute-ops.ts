@@ -8,6 +8,7 @@ import {
   rebuildOf,
   startRules,
   variablesOf,
+  withoutSampleWords,
 } from "@airdesign/taste"
 
 import { doomRefused, refused, type Answer } from "./answer.js"
@@ -23,7 +24,7 @@ import { withCatalogFonts } from "./font-names.js"
 import { blockIconRefusal, iconsFound, withKnownIcons } from "./icon-names.js"
 import { measuredSteps } from "./land-edit.js"
 import { leavingMeasure } from "./leaving-measure.js"
-import { listed } from "./problems-answer.js"
+import { judged } from "./problems-answer.js"
 import { pasteBox, readPaste } from "./kit-paste.js"
 import { laidOnce, readNodes } from "./read-nodes.js"
 import {
@@ -39,6 +40,7 @@ import {
 } from "./named-image.js"
 import { onceIds } from "./once-ids.js"
 import { styleChoice } from "./style-choice.js"
+import { targeted } from "./targeted.js"
 import { kindWords, unknownNote, verbFields, type Verb } from "./verb-fields.js"
 
 export type Plan = {
@@ -181,7 +183,8 @@ async function withImages(plan: Plan, op: number, verb: Verb, intent: doom.Inten
   return withAsset(intent, found)
 }
 
-async function blockPictures(plan: Plan, op: number, verb: Verb, name: unknown, raw: unknown) {
+async function blockPictures(plan: Plan, op: number, verb: Verb, name: unknown, asked: unknown, stored?: object) {
+  const raw = withoutSampleWords(name, asked, stored as Readonly<Record<string, unknown>> | undefined)
   const { images } = plan.host
   const { named } = picturesOf(name, raw)
   if (images === undefined || named.length === 0) return raw
@@ -278,13 +281,6 @@ function nodeOf(plan: Plan, op: number, verb: Verb, id: unknown, field: string):
   return node
 }
 
-function targeted(fields: Readonly<Record<string, unknown>>): Readonly<Record<string, unknown>> {
-  const { target, targets, ...rest } = fields
-  const one = target === undefined ? [] : [target]
-  const many = Array.isArray(targets) ? targets : targets === undefined ? [] : [targets]
-  return { ...rest, targets: [...one, ...many] }
-}
-
 async function insert(plan: Plan, op: number, fields: Readonly<Record<string, unknown>>) {
   if (fields.kind === "block") {
     const { kind: _kind, block: name, parent, box: rawBox, ...asked } = fields
@@ -355,7 +351,7 @@ async function update(plan: Plan, op: number, fields: Readonly<Record<string, un
   const origin = doom.propOf(node, "origin")
   if (origin === undefined)
     stop(plan, op, "update", refused("field", { field: "target", note: "Choose a linked block to update its props." }))
-  const given = await blockPictures(plan, op, "update", origin.block, props)
+  const given = await blockPictures(plan, op, "update", origin.block, props, origin.props)
   const { base, next } = expanded(plan, op, "update", origin.block, ({ theme, size }) =>
     rebuildOf(origin, given, { theme, size, room: roomOf(doom.propOf(node, "box")) }),
   )
@@ -431,9 +427,7 @@ async function read(plan: Plan, op: number, verb: Verb, fields: Readonly<Record<
       ? lines
       : lines.filter((line) => inside.has(line.trim().split(" ")[0] as doom.NodeId))
     ).join("\n"),
-    problems: listed(
-      laid.problems.filter((found) => found.node === undefined || inside.has(found.node as doom.NodeId)),
-    ),
+    ...judged(laid.problems.filter((found) => found.node === undefined || inside.has(found.node as doom.NodeId))),
     ...(laid.layout === "measured" ? {} : { measured: false }),
   }
 }

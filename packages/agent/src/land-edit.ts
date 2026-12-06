@@ -309,6 +309,7 @@ export async function landEdit(
       ],
       layout: laid.layout,
       ...(laid.unread === undefined ? {} : { unread: laid.unread }),
+      ...(laid.looks === undefined ? {} : { looks: laid.looks }),
     },
     bakedLayouts: [
       ...new Set(

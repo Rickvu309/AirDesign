@@ -71,9 +71,17 @@ export function registerCopiedBlocks(file = 1, total = 1) {
           it("creates a deck for the block fixtures", () => {
             expect(created.ok, JSON.stringify(created.fields)).toBe(true)
           })
-        for (const { name: block } of copied) {
+        for (const { name: block, props: schema } of copied) {
           describe(block, () => {
-            const props = blockChanges[block] ?? {}
+            const sampleWords = Object.fromEntries(
+              (["title", "subtitle"] as const).flatMap((key) =>
+                Object.hasOwn(schema, key)
+                  ? [[key, (schema as Record<string, { default: unknown }>)[key]!.default]]
+                  : [],
+              ),
+            )
+            const changes = blockChanges[block]
+            const props = changes === undefined ? {} : { ...sampleWords, ...changes }
             let fixture: { answer: Awaited<ReturnType<typeof setup.call>>; fold: doom.Doom } | undefined
             beforeAll(async () => {
               expect(created.ok, JSON.stringify(created.fields)).toBe(true)

@@ -1,0 +1,13 @@
+{
+  "emptyBandShare": 0.25,
+  "thinLayer": 8,
+  "titleMostWords": 15,
+  "titleMostLines": 2,
+  "bodyMostWords": 60,
+  "bodyMostPoints": 5,
+  "deckMostSlides": 8,
+  "bigTextSize": 72,
+  "bigTextWeight": 2,
+  "lookLayers": 3,
+  "leastFigures": 3
+}
