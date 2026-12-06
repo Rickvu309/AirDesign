@@ -11,7 +11,7 @@ import {
 } from "./typed-definition-sources.mjs"
 
 const arithmetic = new Set([0, 1, 2])
-const styleFiles = "packages/taste/files/styles/"
+const styleFiles = "packages/taste/files/procedures/choose-style/styles/"
 const themeFields = new Set(["colors", "textStyles", "effectStyles", "variables"])
 
 const paint = /^(?:colou?r|fills?|strokes?|ink|outline|background|foreground|paint|shadow)$/i

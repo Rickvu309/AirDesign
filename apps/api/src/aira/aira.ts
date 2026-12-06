@@ -17,7 +17,7 @@ import {
   type ReplyBlock,
 } from "@airdesign/catalog"
 import { bytesOf } from "@airdesign/doom"
-import { guide, instructions } from "@airdesign/agent"
+import { guides, instructions } from "@airdesign/agent"
 import { usage } from "@airdesign/usage"
 import {
   readLedger,
@@ -64,7 +64,7 @@ export function airaSystem(deck: string): string {
 const reviewerRole = [
   "You are AirDesign's slide reviewer. Read the brief and the slide titles, then inspect the screenshots in order.",
   "Each image is preceded by its row keys. For a tiled image, read tiles left to right, then top to bottom.",
-  "Flag the one or two most important visible faults per pictured row against the brief and the slide guide.",
+  "Flag the one or two most important visible faults per pictured row against the brief and the rules and principles below.",
   "Look for a clear focal point, hierarchy, readable density, consistency across slides, and a title that states the claim.",
   "Describe the visible fault and its location in at most 80 characters per finding. Preserve the evidence and intended story.",
   'Return only a JSON object keyed by pictured row key, for example {"s3":["The two callouts compete with the chart."]}. Omit rows without findings. Return {} if no fixes are needed.',
@@ -74,7 +74,12 @@ const reviewerRole = [
 let reviewerSystem: string | undefined
 
 function airaReviewer(): string {
-  reviewerSystem ??= `${reviewerRole}\n\n${guide("slides")?.markdown ?? ""}`
+  reviewerSystem ??= [
+    reviewerRole,
+    ...guides()
+      .filter((each) => each.folder === "rules" || each.folder === "principles")
+      .map((each) => each.markdown),
+  ].join("\n\n")
   return reviewerSystem
 }
 

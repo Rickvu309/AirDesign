@@ -104,10 +104,10 @@ it("reads a repo's kit, guides, definitions and Doom forms together", (what) => 
   }
   const step = { type: "shape", name: "Step", props: { box: { x: 0, y: 0, w: "{parameters.stepWidth}", h: 40 } } }
   write(
-    "packages/taste/files/kit/sample.json",
+    "packages/taste/files/procedures/kit/sample.json",
     JSON.stringify({ ...piece({ radius: 4 }, [step]), parameters: { stepWidth: 420 } }),
   )
-  write("packages/taste/files/execute/SKILL.md", "Use `x: 120`.\n")
+  write("packages/taste/files/procedures/execute/SKILL.md", "Use `x: 120`.\n")
   write("packages/taste/src/parts/sample.ts", "const weights = [0, 1, 2, 3] as const")
   write("packages/taste/src/blocks/sample.ts", "const width = 44")
   write(

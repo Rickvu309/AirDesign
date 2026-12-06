@@ -24,7 +24,7 @@ Shared vocabulary across AirDesign. Where Figma Slides has a word, it is ours.
 | Edit  | One change to a deck in Doom's format. A person and an agent make the same edits.          |
 | Run   | One agent request's edits, undone together.                                                |
 | Taste | The parts, blocks, styles and guides agents design with, kept as data in `packages/taste`. |
-| Guide | Text an agent reads before it designs, such as the `slides` guide.                         |
+| Guide | Text an agent reads before it designs, such as the `air-mode` guide.                       |
 
 ## Agents and views
 

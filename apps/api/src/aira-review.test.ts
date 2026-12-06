@@ -79,7 +79,8 @@ it("opens a fresh high-effort review turn and charges the reported usage", async
   const model = replay.calls.at(-1)?.call
   expect(model).toMatchObject({ output_config: { effort: "high" }, tools: [] })
   expect(model?.system).toContain("focal point")
-  expect(model?.system).toContain("# Designing slides")
+  expect(model?.system).toContain("# Action title")
+  expect(model?.system).toContain("# Title length")
   expect(model?.messages).toEqual([
     {
       role: "user",

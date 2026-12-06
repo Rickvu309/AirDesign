@@ -10,7 +10,7 @@ import { testTheme } from "@airdesign/doom/testing"
 type Text = { readonly chars: string; readonly spans: readonly { readonly end: number }[] }
 type Spot = { readonly x: number; readonly y: number }
 
-const piecesDir = fileURLToPath(new URL("../files/kit", import.meta.url))
+const piecesDir = fileURLToPath(new URL("../files/procedures/kit", import.meta.url))
 const files = readdirSync(piecesDir)
   .filter((file) => file.endsWith(".json"))
   .map((file) => file.slice(0, -5))

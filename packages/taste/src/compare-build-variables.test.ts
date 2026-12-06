@@ -6,8 +6,10 @@ import { block, formats, newDeckTheme, styles } from "./index.js"
 import { nearbyOfferings } from "./testing/samples.js"
 import { switchStyle } from "./testing/switch-style.js"
 
-vi.mock("../files/styles/technical.json", async (original) => {
-  const { default: technical } = await original<{ default: typeof import("../files/styles/technical.json") }>()
+vi.mock("../files/procedures/choose-style/styles/technical.json", async (original) => {
+  const { default: technical } = await original<{
+    default: typeof import("../files/procedures/choose-style/styles/technical.json")
+  }>()
   return {
     default: {
       ...technical,

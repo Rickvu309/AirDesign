@@ -22,7 +22,7 @@ function contrast(one: Hex, two: Hex): number {
 }
 
 const styleFile = (id: string) =>
-  JSON.parse(readFileSync(`packages/taste/files/styles/${id}.json`, "utf8")) as {
+  JSON.parse(readFileSync(`packages/taste/files/procedures/choose-style/styles/${id}.json`, "utf8")) as {
     readonly textStyles?: object
     readonly effectStyles?: object
   }

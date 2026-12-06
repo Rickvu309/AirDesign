@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from "vitest"
 
 import { block, formats, startRules, styles, variablesOf } from "./index.js"
 
-import midnight from "../files/styles/midnight.json" with { type: "json" }
+import midnight from "../files/procedures/choose-style/styles/midnight.json" with { type: "json" }
 import { switchVariables } from "./testing/switch-style.js"
 
 const wide = formats.find((format) => format.name === "wide")!.size
@@ -144,13 +144,13 @@ describe("bound layers follow a switch between any two styles and formats", () =
 describe("a part setting one style tunes", () => {
   const tunedByMidnight = async (variables: Readonly<Record<string, string>>) => {
     vi.resetModules()
-    vi.doMock("../files/styles/midnight.json", () => ({
+    vi.doMock("../files/procedures/choose-style/styles/midnight.json", () => ({
       default: { ...midnight, variables: { ...midnight.variables, ...variables } },
     }))
     try {
       return { taste: await import("./index.js"), core: await import("@airdesign/doom") }
     } finally {
-      vi.doUnmock("../files/styles/midnight.json")
+      vi.doUnmock("../files/procedures/choose-style/styles/midnight.json")
       vi.resetModules()
     }
   }

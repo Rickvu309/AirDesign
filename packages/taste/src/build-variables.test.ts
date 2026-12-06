@@ -17,8 +17,10 @@ vi.mock("../files/variables/formats/standard.json", async (original) => {
   }
 })
 
-vi.mock("../files/styles/editorial.json", async (original) => {
-  const { default: style } = await original<{ default: typeof import("../files/styles/editorial.json") }>()
+vi.mock("../files/procedures/choose-style/styles/editorial.json", async (original) => {
+  const { default: style } = await original<{
+    default: typeof import("../files/procedures/choose-style/styles/editorial.json")
+  }>()
   return {
     default: {
       ...style,

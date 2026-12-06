@@ -5,8 +5,10 @@ import { block, formats, newDeckTheme, styles } from "./index.js"
 import { layersOf } from "./testing/layers.js"
 import { switchStyle } from "./testing/switch-style.js"
 
-vi.mock("../files/styles/technical.json", async (original) => {
-  const { default: style } = await original<{ default: typeof import("../files/styles/technical.json") }>()
+vi.mock("../files/procedures/choose-style/styles/technical.json", async (original) => {
+  const { default: style } = await original<{
+    default: typeof import("../files/procedures/choose-style/styles/technical.json")
+  }>()
   return {
     default: { ...style, variables: { ...style.variables, "layout.region.rolloutMap.TLC.anchorLongitude": -2 } },
   }

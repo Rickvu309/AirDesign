@@ -1,12 +1,14 @@
 import { readdirSync, readFileSync } from "node:fs"
 import { describe, expect, it, vi } from "vitest"
-import midnight from "../files/styles/midnight.json" with { type: "json" }
+import midnight from "../files/procedures/choose-style/styles/midnight.json" with { type: "json" }
 import { newDeckTheme, style, styleOf, styles, styleText } from "./index.js"
 
 describe("built-in styles", () => {
   it("lists every style file in id order", () => {
     const ids = styles.map(({ id }) => id)
-    const files = readdirSync("packages/taste/files/styles").filter((file) => file.endsWith(".json"))
+    const files = readdirSync("packages/taste/files/procedures/choose-style/styles").filter((file) =>
+      file.endsWith(".json"),
+    )
     expect(files.sort()).toEqual(ids.map((id) => `${id}.json`))
     expect(ids).toEqual([...ids].sort())
   })
@@ -22,7 +24,9 @@ describe("built-in styles", () => {
 
   it("reads a style's parameters from its Parameters section", () => {
     const text = styleText("editorial")!
-    expect(text.markdown).toBe(readFileSync("packages/taste/files/styles/editorial.md", "utf8").trimEnd())
+    expect(text.markdown).toBe(
+      readFileSync("packages/taste/files/procedures/choose-style/styles/editorial.md", "utf8").trimEnd(),
+    )
     expect(text.parameters.map(({ name }) => name)).toEqual(["accent", "kicker", "density", "variant"])
     expect(text.parameters[0]?.description).toMatch(/^the colour for the point that matters\./)
   })
@@ -43,7 +47,7 @@ describe("built-in styles", () => {
   })
 
   it.each(styles)("serves $name with the colours, fonts and type scale of its file", ({ id }) => {
-    const file = JSON.parse(readFileSync(`packages/taste/files/styles/${id}.json`, "utf8")) as {
+    const file = JSON.parse(readFileSync(`packages/taste/files/procedures/choose-style/styles/${id}.json`, "utf8")) as {
       readonly name: string
       readonly colors: object
       readonly fonts: object
@@ -72,13 +76,13 @@ describe("built-in styles", () => {
 describe("malformed built-in styles", () => {
   it("refuses a malformed color and names the style and field", async () => {
     vi.resetModules()
-    vi.doMock("../files/styles/midnight.json", () => ({
+    vi.doMock("../files/procedures/choose-style/styles/midnight.json", () => ({
       default: { ...midnight, colors: { ...midnight.colors, accent1: "6b9bff" } },
     }))
     try {
       await expect(import("./styles.js")).rejects.toThrow(/midnight\.json.*colors/)
     } finally {
-      vi.doUnmock("../files/styles/midnight.json")
+      vi.doUnmock("../files/procedures/choose-style/styles/midnight.json")
       vi.resetModules()
     }
   })
@@ -90,13 +94,13 @@ describe("malformed built-in styles", () => {
     { fault: "a font", patch: { fonts: { body: "Lora" } } },
   ])("refuses a variant with $fault and names the style and variant", async ({ patch }) => {
     vi.resetModules()
-    vi.doMock("../files/styles/midnight.json", () => ({
+    vi.doMock("../files/procedures/choose-style/styles/midnight.json", () => ({
       default: { ...midnight, variants: { ...midnight.variants, loud: patch } },
     }))
     try {
       await expect(import("./styles.js")).rejects.toThrow(/midnight\.json variant loud/)
     } finally {
-      vi.doUnmock("../files/styles/midnight.json")
+      vi.doUnmock("../files/procedures/choose-style/styles/midnight.json")
       vi.resetModules()
     }
   })

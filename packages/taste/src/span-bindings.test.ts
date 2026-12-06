@@ -2,8 +2,10 @@ import * as doom from "@airdesign/doom"
 import { expect, it, vi } from "vitest"
 import { block, formats, placementRules, startRules, style, variablesOf } from "./index.js"
 
-vi.mock("../files/styles/clinical.json", async (original) => {
-  const { default: clinical } = await original<{ default: typeof import("../files/styles/clinical.json") }>()
+vi.mock("../files/procedures/choose-style/styles/clinical.json", async (original) => {
+  const { default: clinical } = await original<{
+    default: typeof import("../files/procedures/choose-style/styles/clinical.json")
+  }>()
   return {
     default: {
       ...clinical,

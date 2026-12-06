@@ -2,12 +2,12 @@ import { isRefusal, parseTheme, sameValue, type Theme, type VariableLayer } from
 
 import { filesDir, fs, nodePath } from "./package-files.js"
 
-import clinical from "../files/styles/clinical.json" with { type: "json" }
-import consulting from "../files/styles/consulting.json" with { type: "json" }
-import editorial from "../files/styles/editorial.json" with { type: "json" }
-import midnight from "../files/styles/midnight.json" with { type: "json" }
-import neutral from "../files/styles/neutral.json" with { type: "json" }
-import technical from "../files/styles/technical.json" with { type: "json" }
+import clinical from "../files/procedures/choose-style/styles/clinical.json" with { type: "json" }
+import consulting from "../files/procedures/choose-style/styles/consulting.json" with { type: "json" }
+import editorial from "../files/procedures/choose-style/styles/editorial.json" with { type: "json" }
+import midnight from "../files/procedures/choose-style/styles/midnight.json" with { type: "json" }
+import neutral from "../files/procedures/choose-style/styles/neutral.json" with { type: "json" }
+import technical from "../files/procedures/choose-style/styles/technical.json" with { type: "json" }
 
 type ThemePatch = {
   readonly colors?: Readonly<Record<string, string>>
@@ -156,7 +156,7 @@ function parametersOf(markdown: string): StyleText["parameters"] {
 export function styleText(id: string): StyleText | undefined {
   if (style(id) === undefined) return undefined
   const markdown = fs()
-    .readFileSync(nodePath().join(filesDir(), "styles", `${id}.md`), "utf8")
+    .readFileSync(nodePath().join(filesDir(), "procedures", "choose-style", "styles", `${id}.md`), "utf8")
     .trimEnd()
   return { summary: summaryOf(markdown), markdown, parameters: parametersOf(markdown) }
 }

@@ -29,11 +29,13 @@ const nameIn = (raw: string): string => {
 }
 
 function skillIndex() {
-  const entries = guides().map(({ name, description }) => ({ name, when: description }))
+  const entries = guides()
+    .filter((each) => each.listed)
+    .map(({ name, description }) => ({ name, when: description }))
   const markdown = [
     "# AirDesign skills",
     "",
-    "Call `airdesign_read_skill` with a skill name to read its guide.",
+    "Call `airdesign_read_skill` with a skill name to read its guide. Start with `air-mode`; it names every other guide.",
     "",
     ...entries.map((entry) => `- \`${entry.name}\`: ${entry.when}`),
   ].join("\n")
