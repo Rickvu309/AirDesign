@@ -20,7 +20,7 @@ const props = {
   levels: words,
   position: reference(2, "the selected position (one-based), or null when pending"),
   selected: filled("Shared dispatch with local exceptions"),
-  rationale: text("One team sets the schedule. Hubs give up control of routine routes."),
+  rationale: text("Centralized schedule: hubs give up decentralized control of routine routes."),
 }
 
 export const tradeOffScale = defineBlock<typeof props>({

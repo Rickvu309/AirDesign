@@ -190,7 +190,7 @@ export const journeyMap = defineBlock({
         padding: none,
       },
       [
-        kit.part("label", { name: "Better", text: "Better", size: "caption", emphasis: "muted", align: "right" }),
+        kit.part("label", { name: "Better", text: "Better", size: "caption", emphasis: "muted" }),
         kit.part(
           "label",
           { name: "Feeling", text: "**Feeling**", size: "caption", emphasis: "muted" },
@@ -198,7 +198,7 @@ export const journeyMap = defineBlock({
         ),
         kit.part(
           "label",
-          { name: "Worse", text: "Worse", size: "caption", emphasis: "muted", align: "right" },
+          { name: "Worse", text: "Worse", size: "caption", emphasis: "muted" },
           { cell: { row: scaleRows.worse, col: 0 } },
         ),
       ],

@@ -63,7 +63,7 @@
     "layout.region.tiers.gutterShare": 0.06,
     "layout.region.tradeOff.h": 330,
     "layout.region.tradeOff.w": 1100,
-    "layout.region.tradeTrack.h": 76,
+    "layout.region.tradeTrack.h": 100,
     "layout.region.vendorShortlist.gutterShare": 0.1,
     "layout.region.vendorShortlist.h": 416,
     "layout.region.vendorShortlist.w": 1024,
