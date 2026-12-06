@@ -3,7 +3,8 @@ import type { Sample } from "./fixture-variants.js"
 const handEditFixtures: Readonly<Record<string, Readonly<Record<string, unknown>>>> = {
   "agent-architecture": {
     links: [
-      { from: "Bedrock Guardrails", to: "Support agent", says: "Safe prompt", over: "HTTPS" },
+      { from: "Support chat", to: "Content filter", says: "Web prompt", over: "HTTPS" },
+      { from: "Content filter", to: "Support agent", says: "Safe prompt", over: "HTTPS" },
       { from: "Session memory", to: "Support agent", says: "Past orders", over: "Query" },
       { from: "Support agent", to: "Reasoning model", says: "Plan request", over: "Claude" },
       { from: "Support agent", to: "Order lookup", says: "Lookup call", over: "Invoke" },

@@ -1,12 +1,13 @@
 import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
-import { block } from "./blocks/index.js"
+import { block, blockOf } from "./blocks/index.js"
 import { styles } from "./styles.js"
 import { sampleOf } from "./testing/samples.js"
 import { formats, variablesOf } from "./variables.js"
 
 const forms = [
   { name: "rag-pipeline", poster: false, icons: 6 },
+  { name: "agent-architecture", poster: false, icons: 5 },
   { name: "multi-agent-system", poster: false, icons: 4 },
   { name: "mlops-lifecycle", poster: false, icons: 5 },
   { name: "iot-edge", poster: false, icons: 4 },
@@ -36,6 +37,32 @@ describe("labelled stage blocks", () => {
           expect(drawn.length).toBeGreaterThan(0)
           expect(drawn.filter((chars) => /[[\]]/u.test(chars))).toEqual([])
         })
+})
+
+describe("agent-architecture entry stage", () => {
+  const stages = (size: (typeof formats)[number]["size"]) => {
+    const deck = { theme: styles[0]!.theme, size }
+    const grown = doom.doomFromTree({ ...deck, slides: [{ children: [block("agent-architecture", {}, deck)] }] })
+    return [...grown.doom.nodes.values()].flatMap((node) => {
+      const chars = doom.propOf(node, "text")?.chars
+      return chars === undefined ? [] : [chars]
+    })
+  }
+  it("draws the Support chat entry on a wide slide", () => {
+    expect(stages(formats[0]!.size).some((chars) => chars.includes("Support chat"))).toBe(true)
+  })
+  it("draws three stages and no Support chat on a 4:3 slide", () => {
+    const drawn = stages(formats[1]!.size)
+    expect(drawn.some((chars) => chars.includes("Support chat"))).toBe(false)
+    expect(drawn).not.toContain("Entry")
+    expect(drawn).toContain("Inputs")
+  })
+  it("refuses a Channel part a brief gives on a 4:3 slide and names the fix", () => {
+    const deck = { theme: styles[0]!.theme, size: formats[1]!.size }
+    const given = blockOf("agent-architecture")!.props.elements!.default as readonly Record<string, string>[]
+    const elements = given.map((part) => (part.type === "Channel" ? { ...part, does: "Sends web prompts" } : part))
+    expect(() => block("agent-architecture", { elements }, deck)).toThrow(/use a wide slide, or drop the Channel part/u)
+  })
 })
 
 describe("rag-pipeline slide labels", () => {
