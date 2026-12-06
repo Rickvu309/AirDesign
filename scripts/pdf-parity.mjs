@@ -10,6 +10,13 @@ const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
 export const pixelTolerance = 16
 export const blurTolerance = 48
 export const blockLimit = 64
+export const browserDrift = {
+  "logo-wall": {
+    limit: 1400,
+    reason:
+      "Chrome paints a contain-fit background picture in a fractional box up to 3 px off its exact size; the PDF matches the exact size and Chrome's own <img object-fit>",
+  },
+}
 const width = 1920
 
 function blurred({ width: w, height: h, data }) {
@@ -66,12 +73,22 @@ export function difference(a, b) {
 }
 
 export function withoutUnpainted(node) {
-  return {
-    ...node,
-    text: null,
-    fills: node.fills.filter((paint) => paint.kind !== "image"),
-    children: node.children.filter((child) => child.geometry?.kind !== "icon").map(withoutUnpainted),
+  return { ...node, text: null, children: node.children.map(withoutUnpainted) }
+}
+
+const fixtures = path.join(repo, "tests/browser/fixtures")
+
+async function sampleAssets() {
+  const { samplePictures } = await packageBuild(repo, "@airdesign/taste", "testing/sample-pictures.js")
+  return new Map(Object.entries(samplePictures).map(([file, asset]) => [asset, path.join(fixtures, file)]))
+}
+
+function iconNames(nodes, into = new Set()) {
+  for (const node of nodes) {
+    if (node.geometry?.kind === "icon") into.add(node.geometry.name)
+    iconNames(node.children, into)
   }
+  return into
 }
 
 function sideBySide(pictures) {
@@ -95,16 +112,22 @@ async function scenes(only) {
     .map(({ name }) => {
       const tree = taste.block(name, sampleOf(name), { theme, size })
       const { doom: fold, slides } = laidOut(name, tree, { theme, size })
-      const nodes = (doom.resolveSlide(fold, slides[0], estimate) ?? [])
-        .filter((node) => node.geometry?.kind !== "icon")
-        .map(withoutUnpainted)
-      const background = doom.slideBackground(fold, slides[0]).filter((paint) => paint.kind !== "image")
+      const nodes = (doom.resolveSlide(fold, slides[0], estimate) ?? []).map(withoutUnpainted)
+      const background = doom.slideBackground(fold, slides[0])
       return { name, size, nodes, background }
     })
 }
 
-async function browserPictures(list) {
-  const { SlidePaint } = await packageBuild(repo, "@airdesign/render")
+async function browserPictures(list, assets) {
+  const { SlidePaint, loadIcon } = await packageBuild(repo, "@airdesign/render")
+  await Promise.all([...iconNames(list.flatMap(({ nodes }) => nodes))].map(loadIcon))
+  const urls = new Map(
+    [...assets].map(([asset, file]) => [
+      asset,
+      `data:${file.endsWith(".png") ? "image/png" : "image/jpeg"};base64,${fs.readFileSync(file).toString("base64")}`,
+    ]),
+  )
+  const assetUrl = (asset) => urls.get(asset)
   const require = createRequire(path.join(repo, "packages/render/package.json"))
   const { createElement } = await import(require.resolve("react"))
   const { renderToStaticMarkup } = await import(require.resolve("react-dom/server"))
@@ -114,8 +137,13 @@ async function browserPictures(list) {
     const page = await browser.newPage({ viewport: { width, height: width }, deviceScaleFactor: 1 })
     const pictures = []
     for (const scene of list) {
-      const html = renderToStaticMarkup(createElement(SlidePaint, { ...scene, width }))
+      const html = renderToStaticMarkup(createElement(SlidePaint, { ...scene, width, assetUrl }))
       await page.setContent(`<!doctype html><html><body style="margin:0;background:white">${html}</body></html>`)
+      const used = [...urls.values()].filter((url) => html.includes(url))
+      await page.evaluate(async (sources) => {
+        await Promise.all(sources.map((source) => Object.assign(new Image(), { src: source }).decode()))
+        await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)))
+      }, used)
       pictures.push(PNG.sync.read(await page.locator("[data-slide-paint]").screenshot()))
     }
     return pictures
@@ -124,15 +152,17 @@ async function browserPictures(list) {
   }
 }
 
-async function pdfPictures(list) {
+async function pdfPictures(list, assets) {
   const { writePdf } = await packageBuild(repo, "@airdesign/pdf")
+  const { paintedIcon } = await packageBuild(repo, "@airdesign/render")
   const size = list[0].size
   const started = performance.now()
   const bytes = await writePdf({
     title: "Taste kit parity",
     size,
     slides: list.map(({ name, nodes, background }) => ({ id: name, name, nodes, background })),
-    asset: async () => undefined,
+    asset: async (asset) => (assets.has(asset) ? new Uint8Array(fs.readFileSync(assets.get(asset))) : undefined),
+    icon: paintedIcon,
     font: async () => new Uint8Array(),
     link: () => undefined,
   })
@@ -159,7 +189,9 @@ async function main() {
   fs.rmSync(out, { recursive: true, force: true })
   fs.mkdirSync(out, { recursive: true })
   const list = await scenes(only)
-  const [painted, written] = await Promise.all([browserPictures(list), pdfPictures(list)])
+  const assets = await sampleAssets()
+  const painted = await browserPictures(list, assets)
+  const written = await pdfPictures(list, assets)
   fs.writeFileSync(path.join(out, "kit.pdf"), written.bytes)
   const scores = list.map(({ name }, at) => {
     const { off, diff } = difference(painted[at], written.pictures[at])
@@ -167,11 +199,13 @@ async function main() {
   })
   scores.sort((a, b) => b.off - a.off)
   for (const score of scores.slice(0, 12)) fs.writeFileSync(path.join(out, `${score.name}.png`), score.picture())
-  const over = scores.filter(({ off }) => off > blockLimit)
+  const over = scores.filter(({ name, off }) => off > (browserDrift[name]?.limit ?? blockLimit))
   console.log(
     `${String(list.length)} blocks, one PDF of ${String(written.bytes.length)} B written in ${written.wrote.toFixed(0)} ms; pixels whose 3x3 mean is off by more than ${String(blurTolerance)}/255 and that lie more than ${String(pixelTolerance)}/255 outside the other picture's 3x3 range, at most ${String(blockLimit)} such pixels per block`,
   )
   for (const score of scores.slice(0, 12)) console.log(`${String(score.off)}\t${score.name}`)
+  for (const [name, { limit, reason }] of Object.entries(browserDrift))
+    if (scores.some((score) => score.name === name)) console.log(`${name} may reach ${String(limit)}: ${reason}`)
   console.log(`browser | PDF | difference sheets for the worst 12 in ${out}`)
   if (over.length > 0) {
     console.error(

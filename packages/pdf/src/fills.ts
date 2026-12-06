@@ -1,11 +1,13 @@
 import * as doom from "@airdesign/doom"
 import type { Content } from "./content.js"
+import { paintImage } from "./pictures.js"
 import { pathOps } from "./svg-path.js"
 
 type Paint = doom.ResolvedPaint
 
-export function paintFills(content: Content, paints: readonly Paint[], shape: string): void {
+export function paintFills(content: Content, paints: readonly Paint[], shape: string, w: number, h: number): void {
   for (const paint of paints) {
+    if (paint.kind === "image") paintImage(content, paint, w, h, shape)
     if (paint.kind !== "solid") continue
     content.saved(() => content.alpha(paint.opacity).fillColor(paint.color).op(`${shape} f`))
   }
@@ -27,5 +29,5 @@ export function paintBody(content: Content, node: doom.Resolved, outline: doom.O
     })
     return
   }
-  paintFills(content, fills, pathOps(outline.fill ?? doom.roundedRectPath(w, h, [0, 0, 0, 0])))
+  paintFills(content, fills, pathOps(outline.fill ?? doom.roundedRectPath(w, h, [0, 0, 0, 0])), w, h)
 }

@@ -55,6 +55,7 @@ export function input(slides: readonly Partial<PdfSlide>[], extra: Partial<PdfIn
       ...slide,
     })),
     asset: () => Promise.resolve(undefined),
+    icon: () => Promise.resolve(null),
     font: () => Promise.resolve(new Uint8Array()),
     link: () => undefined,
     ...extra,
@@ -69,8 +70,9 @@ export async function openPdf(bytes: Uint8Array) {
 export async function show(
   nodes: readonly doom.Resolved[],
   background: readonly doom.ResolvedPaint[] = [],
+  extra: Partial<PdfInput> = {},
 ): Promise<Shown> {
-  const bytes = await writePdf(input([{ nodes, background }]))
+  const bytes = await writePdf(input([{ nodes, background }], extra))
   const doc = await openPdf(bytes)
   const page = await doc.getPage(1)
   const viewport = page.getViewport({ scale: 1 / 0.75 })

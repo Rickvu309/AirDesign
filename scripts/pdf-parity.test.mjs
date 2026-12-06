@@ -33,16 +33,13 @@ test("a missing line or a wrong colour is", () => {
   assert.equal(difference(line(10), line(10, [255, 0, 0])).off, 20)
 })
 
-test("the check leaves out text, pictures and icons, which the writer does not paint yet", () => {
+test("the check leaves out only text, which the writer does not paint yet", () => {
   const stripped = withoutUnpainted({
     text: { lines: [] },
     fills: [{ kind: "image" }, { kind: "solid" }],
-    children: [
-      { geometry: { kind: "icon" }, fills: [], children: [] },
-      { geometry: null, text: {}, fills: [], children: [] },
-    ],
+    children: [{ geometry: { kind: "icon" }, text: {}, fills: [], children: [] }],
   })
   assert.equal(stripped.text, null)
-  assert.deepEqual(stripped.fills, [{ kind: "solid" }])
-  assert.deepEqual(stripped.children, [{ geometry: null, text: null, fills: [], children: [] }])
+  assert.deepEqual(stripped.fills, [{ kind: "image" }, { kind: "solid" }])
+  assert.deepEqual(stripped.children, [{ geometry: { kind: "icon" }, text: null, fills: [], children: [] }])
 })

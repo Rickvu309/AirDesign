@@ -1,7 +1,8 @@
 import { num } from "./content.js"
 
 const counts: Readonly<Record<string, number>> = { m: 2, l: 2, h: 1, v: 1, c: 6, s: 4, q: 4, t: 2, a: 7, z: 0 }
-const token = /([MLHVCSQTAZmlhvcsqtaz])|([-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?)/g
+const token = /[\s,]*(?:([MLHVCSQTAZmlhvcsqtaz])|([-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?))/y
+const flag = /[\s,]*([01])/y
 
 type Point = readonly [number, number]
 
@@ -63,6 +64,12 @@ function arcCurves(from: Point, args: readonly number[]): number[][] {
   return curves
 }
 
+function scan(pattern: RegExp, d: string, at: number) {
+  pattern.lastIndex = at
+  const match = pattern.exec(d)
+  return match === null ? null : { match, end: pattern.lastIndex }
+}
+
 export function pathOps(d: string): string {
   const out: string[] = []
   let command = ""
@@ -121,7 +128,17 @@ export function pathOps(d: string): string {
     pull = nextPull
     quad = nextQuad
   }
-  for (const [, letter, number] of d.matchAll(token)) {
+  let at = 0
+  while (at < d.length) {
+    const wantsFlag = command.toLowerCase() === "a" && (args.length === 3 || args.length === 4)
+    const flagged = wantsFlag ? scan(flag, d, at) : null
+    const found = flagged ?? scan(token, d, at)
+    if (found === null) {
+      at += 1
+      continue
+    }
+    at = found.end
+    const [letter, number] = flagged === null ? [found.match[1], found.match[2]] : [undefined, found.match[1]]
     if (letter !== undefined) {
       if (letter === "z" || letter === "Z") run(letter, [])
       command = letter

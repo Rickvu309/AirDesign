@@ -1,6 +1,7 @@
 import * as doom from "@airdesign/doom"
 import type { Content, Matrix } from "./content.js"
 import { paintBody } from "./fills.js"
+import { paintIcon } from "./icons.js"
 import { paintStrokes } from "./strokes.js"
 import { pathOps } from "./svg-path.js"
 
@@ -36,6 +37,7 @@ function paintNode(walk: Walk, node: Resolved): void {
       const outline = doom.outlineOf(node)
       paintBody(into, node, outline)
       paintStrokes(into, node, outline)
+      paintIcon(into, node)
     })
     if (node.children.length === 0) return
     const shift =

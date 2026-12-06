@@ -16,6 +16,11 @@ describe("pathOps", () => {
     )
   })
 
+  it("reads arc flags written without separators, as minified icons write them", () => {
+    expect(pathOps("M5 3a2 2 0 00-2 2v1")).toBe(pathOps("M5 3a2 2 0 0 0 -2 2v1"))
+    expect(pathOps("M0 0a1 1 0 1110 0")).toBe(pathOps("M0 0a1 1 0 1 1 10 0"))
+  })
+
   it("draws arcs, quadratics and smooth curves as cubics through the same ends", async () => {
     const { at } = await show([
       filled("arc", 0, "M0 50 A50 50 0 0 1 100 50 Z"),

@@ -1,4 +1,5 @@
 import type { Hex } from "@airdesign/doom"
+import type { Library } from "./library.js"
 import { type PdfObjects, type Ref, refText } from "./objects.js"
 
 export type Matrix = readonly [number, number, number, number, number, number]
@@ -13,43 +14,76 @@ export const rgb = (hex: Hex): string => `${channel(hex, 1)} ${channel(hex, 3)} 
 
 export class Resources {
   private readonly states = new Map<string, string>()
-  private readonly forms: string[] = []
+  private readonly xobjects = new Map<Ref, string>()
+  private readonly shadings = new Map<Ref, string>()
   private readonly extent: number
   readonly objects: PdfObjects
+  readonly library: Library
   readonly ref: Ref
 
-  constructor(objects: PdfObjects, extent: number) {
-    this.objects = objects
+  constructor(library: Library, extent: number) {
+    this.library = library
+    this.objects = library.objects
     this.extent = extent
-    this.ref = objects.ref()
+    this.ref = this.objects.ref()
+  }
+
+  state(dict: string): string {
+    const known = this.states.get(dict)
+    if (known !== undefined) return known
+    const name = `/G${String(this.states.size)}`
+    this.states.set(dict, name)
+    return name
   }
 
   alpha(fill: number, stroke: number): string {
-    const key = `/ca ${num(fill)} /CA ${num(stroke)}`
-    const known = this.states.get(key)
-    if (known !== undefined) return known
-    const name = `/G${String(this.states.size)}`
-    this.states.set(key, name)
-    return name
+    return this.state(`/ca ${num(fill)} /CA ${num(stroke)}`)
   }
 
-  group(content: Content): string {
+  xobject(ref: Ref): string {
+    return named(this.xobjects, ref, "X")
+  }
+
+  shading(ref: Ref): string {
+    return named(this.shadings, ref, "Sh")
+  }
+
+  private form(content: Content, group: string): Ref {
     const ref = this.objects.ref()
-    const name = `/X${String(this.forms.length)}`
-    this.forms.push(`${name} ${refText(ref)}`)
     const e = num(this.extent)
     this.objects.stream(
       ref,
-      `/Type /XObject /Subtype /Form /BBox [-${e} -${e} ${e} ${e}] /Group << /S /Transparency >> /Resources ${refText(this.ref)}`,
+      `/Type /XObject /Subtype /Form /BBox [-${e} -${e} ${e} ${e}] /Group << /S /Transparency${group} >> /Resources ${refText(this.ref)}`,
       content.text(),
     )
-    return name
+    return ref
+  }
+
+  group(content: Content): string {
+    return this.xobject(this.form(content, ""))
+  }
+
+  softMask(kind: "Alpha" | "Luminosity", content: Content): string {
+    const form = this.form(content, kind === "Luminosity" ? " /CS /DeviceRGB" : "")
+    return this.state(`/SMask << /Type /Mask /S /${kind} /G ${refText(form)} >>`)
   }
 
   write(): void {
     const states = [...this.states].map(([key, name]) => `${name} << /Type /ExtGState ${key} >>`).join(" ")
-    this.objects.put(this.ref, `<< /ExtGState << ${states} >> /XObject << ${this.forms.join(" ")} >> >>`)
+    const list = (names: Map<Ref, string>) => [...names].map(([ref, name]) => `${name} ${refText(ref)}`).join(" ")
+    this.objects.put(
+      this.ref,
+      `<< /ExtGState << ${states} >> /XObject << ${list(this.xobjects)} >> /Shading << ${list(this.shadings)} >> >>`,
+    )
   }
+}
+
+function named(names: Map<Ref, string>, ref: Ref, prefix: string): string {
+  const known = names.get(ref)
+  if (known !== undefined) return known
+  const name = `/${prefix}${String(names.size)}`
+  names.set(ref, name)
+  return name
 }
 
 export class Content {
