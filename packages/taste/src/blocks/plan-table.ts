@@ -7,7 +7,9 @@ export const planTable = tableBlock({
   need: "plan",
   purpose: "Assign actions and owners.",
   minimum: { w: "{sizing.planTable.minimum.w}" },
-  width: "{sizing.planTable.w}",
+  width: "{layout.region.body.w}",
+  title: "Action plan",
+  rowInset: "{space.250}",
   guidance:
     "One action per row, verb first, with its owner and date, in date order. A work plan of open questions takes the columns Question, Hypothesis, Analysis, Source and Owner. Write every cell.",
   rows: [

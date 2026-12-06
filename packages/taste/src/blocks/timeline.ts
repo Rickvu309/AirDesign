@@ -1,6 +1,6 @@
 import { focusIn, items, text, keysOf } from "../block-props.js"
 import { defineBlock } from "./define-block.js"
-import { columnFrame, originBox, rowFrame } from "../block-tree.js"
+import { columnFrame, gridFrame, originBox } from "../block-tree.js"
 
 export const timeline = defineBlock({
   name: "timeline",
@@ -32,34 +32,48 @@ export const timeline = defineBlock({
       steps.map(({ label }) => label),
     )
     const keys = keysOf(steps.map(({ label }) => label))
-    return rowFrame(
+    return gridFrame(
       "Timeline",
-      { box: originBox("{layout.region.body.w}", 0), sizing: { w: "fixed", h: "hug" } },
-      steps.map(({ date, label, note }, at) =>
-        columnFrame(`Step: ${keys[at]!}`, { sizing: { w: "fill", h: "hug" }, gap: "{space.350}" }, [
-          kit.part(
-            "time-axis",
-            { name: "Track" },
-            {
-              ...(at === steps.length - 1 && { sizing: { w: "hug", h: "fixed" } }),
-              children: [kit.part("milestone", { name: "Marker", emphasis: label === lit ? "emphasised" : "default" })],
-            },
-          ),
-          columnFrame(
-            "Words",
-            {
-              sizing: { w: "fill", h: "hug" },
-              gap: "{space.100}",
-              padding: { t: 0, r: "{inset.timeline.step}", b: 0, l: 0 },
-            },
-            [
-              kit.part("label", { name: "Date", text: date, size: "small", emphasis: "muted" }),
-              kit.part("header", { name: "Label", text: label, size: "small" }),
-              kit.part("caption", { name: "Note", text: note }),
-            ],
-          ),
-        ]),
-      ),
+      {
+        box: originBox("{layout.region.body.w}", 0),
+        sizing: { w: "fixed", h: "hug" },
+        columns: steps.map(() => ({ fr: 1 })),
+        rows: ["hug", "hug", "hug"],
+      },
+      steps.flatMap(({ date, label, note }, at) => [
+        columnFrame(
+          `Period: ${keys[at]!}`,
+          {
+            cell: { row: 0, col: at },
+            sizing: { w: "fill", h: "fill" },
+            align: "bottom-left",
+            padding: { t: 0, r: "{space.500}", b: "{space.150}", l: 0 },
+          },
+          [kit.part("label", { name: "Date", text: date, size: "small", emphasis: "muted" })],
+        ),
+        kit.part(
+          "time-axis",
+          { name: `Track: ${keys[at]!}` },
+          {
+            cell: { row: 1, col: at },
+            ...(at === steps.length - 1 && { sizing: { w: "hug", h: "fixed" } }),
+            children: [kit.part("milestone", { name: "Marker", emphasis: label === lit ? "emphasised" : "default" })],
+          },
+        ),
+        columnFrame(
+          `Step: ${keys[at]!}`,
+          {
+            cell: { row: 2, col: at },
+            sizing: { w: "fill", h: "hug" },
+            gap: "{space.100}",
+            padding: { t: "{space.350}", r: "{space.500}", b: 0, l: 0 },
+          },
+          [
+            kit.part("header", { name: "Label", text: label, size: "smaller" }),
+            kit.part("caption", { name: "Note", text: note }),
+          ],
+        ),
+      ]),
     )
   },
 })

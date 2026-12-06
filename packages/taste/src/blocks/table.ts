@@ -205,6 +205,7 @@ function tableFrame(
   rowLabels: boolean,
   width: `{${string}}`,
   title = "",
+  rowInset: Space = "{space.150}",
 ): LayoutFrame {
   const { header, body, names, rowNames } = readTable(
     block,
@@ -270,9 +271,9 @@ function tableFrame(
       })
     })
   const grid = gridOf(shared(shares), "{space.350}", (kind) => ({
-    t: kind === "head" && title === "" ? 0 : "{space.150}",
+    t: kind === "head" ? (title === "" ? 0 : "{space.150}") : rowInset,
     r: 0,
-    b: "{space.150}",
+    b: kind === "head" ? "{space.150}" : rowInset,
     l: 0,
   }))
   const last = body.length - 1
@@ -285,7 +286,7 @@ function tableFrame(
       ...ruledRows(kit, {
         header: cellsOf(header, "head", () => false, false),
         body: body.map((row, at) =>
-          cellsOf(row, "body", (column) => column === 0 || (total && at === last), at === focusRow),
+          cellsOf(row, "body", (column) => (column === 0 && !rowLabels) || (total && at === last), at === focusRow),
         ),
         rowNames,
         total,
@@ -476,6 +477,8 @@ export function tableBlock(definition: {
   readonly width: `{${string}}`
   readonly rows: readonly (readonly string[])[]
   readonly rowLabels?: boolean
+  readonly title: string
+  readonly rowInset: Space
 }) {
   return defineBlock({
     name: definition.name,
@@ -484,10 +487,19 @@ export function tableBlock(definition: {
     guidance: definition.guidance,
     layout: "grid",
     minimum: definition.minimum,
-    props: { ...tableProps(definition.rows), source: sourceProperty },
+    props: { title: text(definition.title, titleMeaning), ...tableProps(definition.rows), source: sourceProperty },
     variants: [],
     build: (props, kit) =>
-      tableFrame(definition.name, definition.root, props, kit, definition.rowLabels ?? false, definition.width),
+      tableFrame(
+        definition.name,
+        definition.root,
+        props,
+        kit,
+        definition.rowLabels ?? false,
+        definition.width,
+        props.title.trim(),
+        definition.rowInset,
+      ),
     advice: tableAdvice,
   })
 }
