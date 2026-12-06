@@ -27,6 +27,7 @@ import { hubAndSpokeNetworkScenario } from "./suite-hub-and-spoke-network.js"
 import { trustZonesScenario } from "./suite-trust-zones.js"
 import { hybridConnectivityScenario } from "./suite-hybrid-connectivity.js"
 import { controlDataPlaneScenario, tenancyModelScenario } from "./suite-planes-tenancy.js"
+import { serviceMeshScenario } from "./suite-service-mesh.js"
 import { threatModel } from "./suite-threat-model.js"
 import type { SuiteRow } from "./suite.js"
 import { multiRegionFailoverScenario } from "./suite-multi-region-failover.js"
@@ -469,6 +470,7 @@ export const architectureScenarios: readonly Scenario[] = [
   iotEdgeScenario,
   trustZonesScenario,
   referenceStackScenario,
+  serviceMeshScenario,
 ]
 
 export const architectureRows: readonly SuiteRow[] = [

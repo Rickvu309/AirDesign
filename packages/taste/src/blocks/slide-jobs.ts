@@ -189,6 +189,7 @@ export const jobEvidence: Readonly<Record<SlideJob, readonly EvidenceGroup[]>> =
         "multi-region-failover",
         "hub-and-spoke-network",
         "control-data-plane",
+        "service-mesh",
         "subnet-plan",
       ],
     },
