@@ -354,7 +354,7 @@ const layouts = new Map([
     "swimlane",
     {
       ...byColumn,
-      ...wideRegular,
+      sizes: ["Regular", "Regular (solid)", "Wide"],
       explicitHardCases: true,
       emptyTitle: "Empty lane",
       emptyHeight: 96,

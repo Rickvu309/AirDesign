@@ -9,17 +9,17 @@ const cases = [
 
 export function swimlaneSpecimens(kit) {
   const step = (text) => kit.part("node", { name: text, text, size: "detail", inset: "compact", weight: "regular" })
-  return ["regular", "regular", "wide"].flatMap((band, column) =>
+  const lane = (props, empty) => {
+    const node = kit.part("swimlane", props, { children: empty ? [] : [step("Train crews"), step("Run pilot")] })
+    return empty ? { ...node, props: { ...node.props, sizing: { ...node.props.sizing, w: "fill" } } } : node
+  }
+  return ["regular", "regular-solid", "wide"].flatMap((band, column) =>
     cases.map(({ emphasis = "default", hard, owner = "Store team", empty }) => ({
       column,
       hard,
       empty,
       props: { emphasis },
-      node: kit.part(
-        "swimlane",
-        { name: owner, owner, band, emphasis },
-        { children: empty ? [] : [step("Train crews"), step("Run pilot")] },
-      ),
+      node: lane({ name: owner, owner, band, emphasis }, empty),
     })),
   )
 }
