@@ -1,4 +1,5 @@
 import { BlockPropertyError, row, rows, text, keysOf } from "../block-props.js"
+import { niceTicks } from "../nice-ticks.js"
 import { chartFrame, zeroAxis, digitsOf, shown, signed, subtitleMeaning, suffixMeaning, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 import { sourceProperty } from "./source-line.js"
@@ -12,6 +13,16 @@ type Step = {
   readonly to: number
   readonly value: number
   readonly tone: "positive" | "negative" | "total"
+}
+
+function breakAt(stepLevels: readonly number[], lowest: number, share: number, room: number): number | undefined {
+  if (lowest < 0 || stepLevels.length === 0) return undefined
+  const least = Math.min(...stepLevels)
+  const most = Math.max(...stepLevels)
+  if (least <= 0 || most - least >= most * share) return undefined
+  const under = least - (most - least) * room
+  if (under <= 0) return undefined
+  return niceTicks([under, most], false).low
 }
 
 export const waterfall = defineBlock({
@@ -62,7 +73,15 @@ export const waterfall = defineBlock({
     const levels = bars.flatMap(({ from, to }) => [from, to])
     const lowest = Math.min(0, ...levels)
     const high = Math.max(0, ...levels)
-    const low = lowest - (lowest < 0 ? (high - lowest) * kit.number("{layout.region.waterfall.roomBelowZero}") : 0)
+    const base = breakAt(
+      bars.slice(1, -1).flatMap(({ from, to }) => [from, to]),
+      lowest,
+      kit.number("{layout.region.waterfall.breakShare}"),
+      kit.number("{layout.region.waterfall.breakRoom}"),
+    )
+    const low =
+      base ?? lowest - (lowest < 0 ? (high - lowest) * kit.number("{layout.region.waterfall.roomBelowZero}") : 0)
+    const floor = base ?? 0
     const digits = digitsOf([start[1], ...steps.map(([, value]) => value)])
     return chartFrame(
       "Waterfall chart",
@@ -85,9 +104,10 @@ export const waterfall = defineBlock({
                 { plot: { x: [i, i + 1], y: bars[i]!.to, align: "center-center", between: "marks" } },
               ),
             ),
-          ...bars.flatMap(({ name, from, to, value, tone }, i) => {
+          ...bars.flatMap(({ name, from: start, to, value, tone }, i) => {
             const key = keys[i]!
             const total = tone === "total"
+            const from = total ? floor : start
             const falls = to < from
             return [
               ...(from === to
@@ -99,6 +119,21 @@ export const waterfall = defineBlock({
                       { plot: { x: i, y: [from, to] } },
                     ),
                   ]),
+              ...(total && base !== undefined
+                ? [
+                    kit.part(
+                      "axis-break",
+                      { name: `Axis break: ${key}`, orientation: "horizontal" },
+                      {
+                        plot: {
+                          x: i,
+                          y: base + (to - base) * kit.number("{layout.region.waterfall.breakMark}"),
+                          align: "center-center",
+                        },
+                      },
+                    ),
+                  ]
+                : []),
               kit.part(
                 "value-label",
                 {
@@ -116,7 +151,17 @@ export const waterfall = defineBlock({
               ),
             ]
           }),
-          zeroAxis(kit, "horizontal"),
+          base === undefined
+            ? zeroAxis(kit, "horizontal")
+            : kit.part("value-axis", {
+                name: "Base axis",
+                ticks: [],
+                side: "bottom",
+                baseline: "default",
+                baselineAt: base,
+                baselineName: "Base line",
+                baselineAlign: "after",
+              }),
         ],
       ),
       kit,

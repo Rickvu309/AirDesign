@@ -44,6 +44,7 @@ async function placed(style: string, block: string, props: object) {
     problems: answer.problems as unknown[],
     plot: boxes.get(plot.id)!,
     at: (name: string): Box => boxes.get(layer(name).id)!,
+    has: (name: string) => layers.has(name),
     chars: (name: string) => doom.propOf(layer(name), "text")?.chars,
     opacity: (name: string) => doom.propOf(layer(name), "opacity"),
     lit: (name: string) =>
@@ -413,8 +414,15 @@ describe("an agent places a waterfall chart block", () => {
       it(`${variant}, ${id}: no problems, each step floating at the running total, the end its sum`, async () => {
         const chart = await placed(id, "waterfall", data)
         expect(chart.problems).toEqual([])
-        const zero = chart.at("Zero line").y
-        const scale = chart.at(`Bar: ${data.start[0]}`).h / Math.abs(data.start[1])
+        const broken = chart.has("Base line")
+        const zero = chart.at(broken ? "Base line" : "Zero line").y
+        const [firstStep, firstValue] = data.steps[0]!
+        const scale = chart.at(`Bar: ${firstStep}`).h / Math.abs(firstValue)
+        const base = broken ? data.start[1] - chart.at(`Bar: ${data.start[0]}`).h / scale : 0
+        if (broken) {
+          expect(base).toBeGreaterThan(0)
+          expect(chart.has(`Axis break: ${data.start[0]}`) && chart.has(`Axis break: ${data.end}`)).toBe(true)
+        }
         const names = [data.start[0], ...data.steps.map(([name]) => name), data.end]
         expect(names.toSorted((a, b) => chart.at(`Name: ${a}`).x - chart.at(`Name: ${b}`).x)).toEqual(names)
         let level = data.start[1]
@@ -422,11 +430,13 @@ describe("an agent places a waterfall chart block", () => {
           const bar = chart.at(`Bar: ${name}`)
           expect(chart.chars(`Name: ${name}`)).toBe(name)
           expect(bar.h).toBeCloseTo(Math.abs(value) * scale)
-          expect(Math.max(zero - bar.y, zero - bottom(bar))).toBeCloseTo(Math.max(level, level + value) * scale)
+          expect(Math.max(zero - bar.y, zero - bottom(bar))).toBeCloseTo(
+            (Math.max(level, level + value) - base) * scale,
+          )
           level += value
         })
         expect(chart.chars(`Value: ${data.end}`)).toBe(String(level).replace("-", "−"))
-        expect(chart.at(`Bar: ${data.end}`).h).toBeCloseTo(Math.abs(level) * scale)
+        expect(chart.at(`Bar: ${data.end}`).h).toBeCloseTo(Math.abs(level - base) * scale)
       })
 })
 
