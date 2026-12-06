@@ -73,6 +73,7 @@ const samples: Readonly<Record<string, Sample>> = {
   ...proveChartSamples,
   ...stateSamples,
   "benchmark-table": { title: "North East has the most GP visits per person" },
+  milestones: { title: "The board decides on Germany after the Benelux rollout" },
   comparison: { title: "Building saves $2.7M over three years" },
   "do-and-dont": { title: "Make the finding clear and the numbers easy to check" },
   "myth-and-fact": { title: "What to know about flu and vaccination" },

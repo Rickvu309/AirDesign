@@ -33,6 +33,7 @@
     "layout.region.goalsAndMeasures.setting.targetShare": 0.17,
     "layout.region.lessonPlan.timeShare": 0.2,
     "layout.region.milestones.sideReachFactor": 4,
+    "layout.region.steps.dateMax": 240,
     "layout.region.ownersTable.taskShare": 0.36,
     "layout.region.phases.minChevronAspect": 2,
     "layout.region.resourcePlan.nameShare": 2,
@@ -141,7 +142,8 @@
     "layout.region.checklist.w": 1120,
     "layout.region.owners.w": 944,
     "layout.region.roadmapNames.w": 320,
-    "layout.region.steps.w": 1254,
+    "layout.region.steps.w": 1480,
+    "sizing.lessonPlan.w": 1320,
     "sizing.useOfFunds.allocation": 1120,
     "sizing.useOfFunds.donut": 416,
     "sizing.useOfFunds.minimum.w": 1120

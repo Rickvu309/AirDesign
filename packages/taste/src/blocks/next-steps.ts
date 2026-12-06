@@ -10,9 +10,10 @@ import {
   text,
   counts,
 } from "../block-props.js"
-import { type Child, type LayoutFrame, columnFrame, originBox, rowFrame } from "../block-tree.js"
+import { type Child, type LayoutFrame, columnFrame, gridFrame, originBox } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock, type Laid } from "./define-block.js"
+import { none, ruledHeading, stacked } from "./table.js"
 
 type Step = Item<"step" | "owner" | "date" | "party">
 
@@ -46,41 +47,72 @@ function partiesOf(steps: readonly Step[]) {
   return parties
 }
 
-function stepFrame(step: Step, key: string, at: number, kit: Kit, marker: ListMarker): LayoutFrame {
+const columnGap = "{space.300}"
+
+type StepGrid = (name: string, children: readonly Child[], ruled?: boolean) => Child
+type MetaGrid = (children: readonly Child[]) => LayoutFrame
+
+function columnHeadings(kit: Kit, grid: StepGrid): Child {
+  const headings = [
+    { name: "Step header", text: "Step" },
+    { name: "Owner header", text: "Owner" },
+    { name: "Date header", text: "Due date" },
+  ]
+  return ruledHeading(
+    kit,
+    "Column headings",
+    [
+      grid(
+        "Labels",
+        headings.map((props, at) => kit.part("cell", { ...props, role: "head" }, { cell: { row: 0, col: at + 1 } })),
+      ),
+    ],
+    { sizing: { w: "fill", h: "hug" }, layout: { ...stacked, padding: { ...none, b: "{space.100}" } } },
+  )
+}
+
+const dateOf = (step: Step) => step.date.trim() || noDate
+
+function stepFrame(
+  step: Step,
+  key: string,
+  at: number,
+  kit: Kit,
+  marker: ListMarker,
+  grid: StepGrid,
+  meta: MetaGrid,
+  ruled: boolean,
+): Child {
   const [action, ...points] = linesOf(step.step)
   if (action === undefined)
     throw new BlockPropertyError(
       "steps",
       `next-steps: write step ${String(at)} as an action, verb first, with its sub-points on the lines below it.`,
     )
-  return rowFrame(`Step: ${key}`, { sizing: { w: "fill", h: "hug" }, gap: "{gap.group}" }, [
-    kit.part("marker-number", { name: "Marker", number: at }),
-    columnFrame("Words", { sizing: { w: "fill", h: "hug" }, gap: "{gap.related}" }, [
-      kit.part("label", { name: "Action", text: action }),
-      ...keysOf(points).map((point, index) =>
-        kit.part("list-item", {
-          name: `Point: ${point}`,
-          text: points[index]!,
-          emphasis: "muted",
-          marker,
-          startAt: index + 1,
-        }),
-      ),
-    ]),
-    rowFrame("Meta", { sizing: { w: "hug", h: "hug" }, gap: "{space.300}", align: "top-right" }, [
-      kit.part("label", {
-        name: "Owner",
-        text: step.owner.trim() === "" ? noOwner : step.owner.trim(),
-        fit: "hug",
-      }),
-      kit.part("label", {
-        name: "Date",
-        text: step.date.trim() === "" ? noDate : step.date.trim(),
-        fit: "hug",
-        emphasis: "muted",
-      }),
-    ]),
-  ])
+  return grid(
+    `Step: ${key}`,
+    [
+      kit.part("marker-number", { name: "Marker", number: at }, { cell: { row: 0, col: 0 } }),
+      columnFrame("Words", { sizing: { w: "fill", h: "hug" }, gap: "{gap.related}", cell: { row: 0, col: 1 } }, [
+        kit.part("label", { name: "Action", text: action, size: "body2" }),
+        ...keysOf(points).map((point, index) =>
+          kit.part("list-item", {
+            name: `Point: ${point}`,
+            text: points[index]!,
+            emphasis: "muted",
+            size: "small",
+            marker,
+            startAt: index + 1,
+          }),
+        ),
+      ]),
+      meta([
+        kit.part("label", { name: "Owner", text: step.owner.trim() || noOwner, size: "body2" }),
+        kit.part("label", { name: "Date", text: dateOf(step), emphasis: "muted", size: "body2" }),
+      ]),
+    ],
+    ruled,
+  )
 }
 
 const wrappedLines = (node: Resolved): readonly number[] => [
@@ -133,14 +165,50 @@ export const nextSteps = defineBlock({
         `next-steps: show at most ${String(stepRules.most)} steps. Keep the ones that start the work and give the rest a plan table with owners and dates, or a roadmap.`,
       )
     const parties = partiesOf(steps)
+    const dateWidth = Math.min(
+      kit.number("{layout.region.steps.dateMax}"),
+      Math.ceil(
+        Math.max(kit.labelSize("Due date", "label").w, ...steps.map((step) => kit.labelSize(dateOf(step), "body2").w)),
+      ),
+    )
+    const grid: StepGrid = (name, children, ruled = false) =>
+      kit.part(
+        "row",
+        { name, rule: ruled ? "bottom" : "none" },
+        {
+          sizing: { w: "fill", h: "hug" },
+          layout: {
+            mode: "grid",
+            columns: [{ px: kit.number("{part.marker-number.size}") }, { fr: 2 }, { fr: 1 }, { px: dateWidth }],
+            rows: ["hug"],
+            gap: columnGap,
+            padding: { ...none, b: ruled ? "{space.100}" : 0 },
+          },
+          children,
+        },
+      )
+    const meta: MetaGrid = (children) =>
+      gridFrame(
+        "Meta",
+        {
+          sizing: { w: "fill", h: "hug" },
+          cell: { row: 0, col: 2, colSpan: 2 },
+          columns: [{ fr: 1 }, { px: dateWidth }],
+          rows: ["hug"],
+          gap: columnGap,
+        },
+        children,
+      )
     const stepKeys = new Map(
       keysOf(steps.map(({ step }) => linesOf(step)[0] ?? "")).map((key, at) => [steps[at]!, key]),
     )
     let at = 0
     const stacked = (name: string, children: readonly Child[]): LayoutFrame =>
-      columnFrame(name, { sizing: { w: "fill", h: "hug" }, gap: "{gap.group}" }, children)
+      columnFrame(name, { sizing: { w: "fill", h: "hug" }, gap: "{space.200}" }, children)
     const framed = (party: (typeof parties)[number]) =>
-      party.steps.map((step) => stepFrame(step, stepKeys.get(step)!, (at += 1), kit, marker))
+      party.steps.map((step, index) =>
+        stepFrame(step, stepKeys.get(step)!, (at += 1), kit, marker, grid, meta, index + 1 < party.steps.length),
+      )
     const listed: readonly Child[] =
       parties.length === 1 && parties[0]!.name === ""
         ? [stacked("Steps", framed(parties[0]!))]
@@ -152,11 +220,12 @@ export const nextSteps = defineBlock({
           )
     return columnFrame(
       "Next steps",
-      { box: originBox("{layout.region.steps.w}", 0), sizing: { w: "fixed", h: "hug" }, gap: "{gap.section}" },
+      { box: originBox("{layout.region.steps.w}", 0), sizing: { w: "fixed", h: "hug" }, gap: "{gap.group}" },
       [
         ...(heading.trim() === ""
           ? []
           : [kit.part("header", { name: "Heading", text: heading.trim(), lastWords: "together" })]),
+        columnHeadings(kit, grid),
         ...listed,
       ],
     )

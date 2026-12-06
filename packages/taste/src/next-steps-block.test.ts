@@ -62,7 +62,7 @@ describe("next steps", () => {
 
   it("numbers each step and puts the owner and the date beside it", () => {
     const { root, nameOf, wordsOf, named } = drawn({})
-    expect(root.children.map(nameOf)).toEqual(["Heading", "Steps"])
+    expect(root.children.map(nameOf)).toEqual(["Heading", "Column headings", "Steps"])
     expect(wordsOf(named(root, "Heading")!)).toBe("Five steps set up the Benelux launch by\u00a0March")
     const list = named(root, "Steps")!
     expect(list.children.map(nameOf)).toEqual([
@@ -77,9 +77,13 @@ describe("next steps", () => {
     expect(wordsOf(named(first, "Marker")!)).toBe("1")
     expect(wordsOf(named(named(first, "Words")!, "Action")!)).toBe("Sign the two Benelux staffing agencies")
     expect((named(first, "Meta")!.children ?? []).map(wordsOf)).toEqual(["Jonas", "15 Jan 2027"])
-    const row = list.children[1]!
-    const meta = named(row, "Meta")!
-    expect(meta.box.x + meta.box.w).toBeCloseTo(row.box.w, 0)
+    const labels = named(named(root, "Column headings")!, "Labels")!
+    expect(labels.children.map(wordsOf)).toEqual(["Step", "Owner", "Due date"])
+    for (const row of list.children) {
+      const meta = named(row, "Meta")!
+      expect(meta.box.x + named(meta, "Owner")!.box.x).toBeCloseTo(named(labels, "Owner header")!.box.x)
+      expect(meta.box.x + named(meta, "Date")!.box.x).toBeCloseTo(named(labels, "Date header")!.box.x)
+    }
   })
 
   it("sets each step's owner and date on the first baseline of its action, in every style and format", () => {
@@ -149,7 +153,7 @@ describe("next steps", () => {
         step({ step: "Approve the budget", party: "The retailer" }),
       ],
     })
-    const parties = root.children.filter((child) => nameOf(child) !== "Heading")
+    const parties = root.children.filter((child) => nameOf(child).startsWith("Party: "))
     expect(parties.map(nameOf)).toEqual(["Party: Our team", "Party: The retailer"])
     expect(parties.map((party) => wordsOf(named(party, "Name")!))).toEqual(["Our team", "The retailer"])
     expect(parties.map((party) => party.children.map(nameOf))).toEqual([
