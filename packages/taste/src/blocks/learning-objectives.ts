@@ -1,8 +1,8 @@
 import { itemOrder, BlockPropertyError, filled, keysOf, list, text, counts } from "../block-props.js"
 import { defineBlock } from "./define-block.js"
-import { columnFrame, originBox } from "../block-tree.js"
+import { gridFrame, noPadding, originBox } from "../block-tree.js"
 
-const rules = counts({ fewest: 2, most: 6, inputLimit: 20 })
+const rules = counts({ fewest: 2, most: 6, inputLimit: 20, roomyObjectives: 3 })
 const vague = /^(?:to\s+)?(?:understand|know|appreciate|learn|be familiar with)\b/iu
 
 export const learningObjectives = defineBlock({
@@ -46,26 +46,49 @@ export const learningObjectives = defineBlock({
         "learning-objectives: start each objective with an observable action such as find, calculate or explain. Use agenda for session topics.",
       )
     const keys = keysOf(actions)
-    return columnFrame(
+    const inset = actions.length <= rules.roomyObjectives ? "{space.400}" : "{space.150}"
+    return gridFrame(
       "Learning objectives",
       {
         box: originBox("{layout.region.learningObjectives.w}", "{layout.region.learningObjectives.h}"),
         sizing: { w: "fixed", h: "hug" },
-        gap: "{gap.group}",
+        columns: [
+          { fr: "{layout.region.learningObjectives.headingShare}" },
+          { fr: "{layout.region.learningObjectives.objectiveShare}" },
+        ],
+        rows: ["hug"],
+        gap: "{space.500}",
       },
       [
-        kit.part("header", { name: "Heading", text: heading, lastWords: "together" }),
-        columnFrame(
-          "Objectives",
-          { sizing: { w: "fill", h: "hug" }, gap: "{gap.related}" },
-          actions.map((action, at) =>
-            kit.part("list-item", {
-              name: `Objective: ${keys[at]!}`,
-              text: action,
-              marker,
-              startAt: at + 1,
-            }),
-          ),
+        kit.part("header", { name: "Heading", text: heading, lastWords: "together" }, { cell: { row: 0, col: 0 } }),
+        kit.part(
+          "rule",
+          { name: "Objectives", side: "top" },
+          {
+            cell: { row: 0, col: 1 },
+            sizing: { w: "fill", h: "hug" },
+            layout: { mode: "column", gap: 0, padding: noPadding, align: "top-left" },
+            children: actions.map((action, at) =>
+              kit.part(
+                "row",
+                { name: `Outcome: ${keys[at]!}`, rule: "bottom" },
+                {
+                  sizing: { w: "fill", h: "hug" },
+                  layout: { mode: "column", gap: 0, padding: { ...noPadding, t: inset, b: inset }, align: "top-left" },
+                  children: [
+                    kit.part("list-item", {
+                      name: `Objective: ${keys[at]!}`,
+                      text: action,
+                      marker,
+                      startAt: at + 1,
+                      spacing: "compact",
+                      size: "small",
+                    }),
+                  ],
+                },
+              ),
+            ),
+          },
         ),
       ],
     )

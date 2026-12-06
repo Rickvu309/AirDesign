@@ -3,9 +3,11 @@
     "part.takeaway.gap": "{space.100}",
     "part.takeaway.beside": "{gap.group}",
     "part.takeaway.bullet.inset": "{space.500}",
-    "layout.region.assumptions.claimShare": 0.6,
-    "layout.region.assumptions.levelShare": 0.23,
-    "layout.region.assumptions.valueShare": 0.17,
+    "layout.region.assumptions.claimShare": 0.48,
+    "layout.region.assumptions.levelShare": 0.32,
+    "layout.region.assumptions.valueShare": 0.2,
+    "layout.region.definition.meaningShare": 0.73,
+    "layout.region.definition.termShare": 0.27,
     "layout.region.disclaimer.h": 320,
     "layout.region.disclaimer.w": 960,
     "layout.region.findingsAndImplications.gutterShare": 0.12,
@@ -17,7 +19,8 @@
     "layout.region.hypothesis.statusShare": 0.24,
     "layout.region.hypothesis.testShare": 0.38,
     "layout.region.learningObjectives.h": 360,
-    "layout.region.learningObjectives.w": 1080,
+    "layout.region.learningObjectives.headingShare": 0.32,
+    "layout.region.learningObjectives.objectiveShare": 0.68,
     "layout.region.principles.meaningShare": 5,
     "layout.region.principles.nameShare": 2,
     "layout.region.questionsAndAnswers.answerShare": 2.1,
@@ -37,6 +40,7 @@
     "sizing.assumptions.minimum.w": 1000,
     "sizing.calloutBox.minimum.w": 624,
     "sizing.definition.minimum.w": 624,
+    "sizing.definition.sideBySide.minimum.w": 800,
     "sizing.disclaimer.minimum.h": 320,
     "sizing.disclaimer.minimum.w": 960,
     "sizing.findingsAndImplications.minimum.w": 1056,
@@ -74,9 +78,15 @@
     "sizing.themes.minimum.w": 1200
   },
   "wide": {
+    "layout.region.assumptions.w": 1440,
+    "layout.region.definition.w": 1320,
+    "layout.region.learningObjectives.w": 1392,
     "layout.region.reading.w": 1040
   },
   "standard": {
+    "layout.region.assumptions.w": 1120,
+    "layout.region.definition.w": 1040,
+    "layout.region.learningObjectives.w": 1080,
     "layout.region.reading.w": 832
   }
 }
