@@ -9,6 +9,7 @@ import { ruleSpecimens } from "./judge-rule-specimens.mjs"
 import { tileSpecimens } from "./judge-tile-specimens.mjs"
 import { pointSpecimens } from "./judge-point-specimens.mjs"
 import { axisSpecimens } from "./judge-axis-specimens.mjs"
+import { gridlineSpecimens } from "./judge-gridline-specimens.mjs"
 
 import { bubbleSpecimens } from "./judge-bubble-specimens.mjs"
 import { calloutSpecimens } from "./judge-callout-specimens.mjs"
@@ -54,6 +55,7 @@ import { segmentSpecimens } from "./judge-segment-specimens.mjs"
 import { timeAxisSpecimens } from "./judge-time-axis-specimens.mjs"
 import { sourceLineSpecimens } from "./judge-source-line-specimens.mjs"
 import { rowSpecimens } from "./judge-row-specimens.mjs"
+import { headerSpecimens } from "./judge-header-specimens.mjs"
 import { headerRowSpecimens } from "./judge-header-row-specimens.mjs"
 import { legendSpecimens } from "./judge-legend-specimens.mjs"
 import { barSpecimens } from "./judge-bar-specimens.mjs"
@@ -72,6 +74,7 @@ import {
 } from "./judge-basic-specimens.mjs"
 
 export const specimenRegistry = {
+  gridline: gridlineSpecimens,
   area: areaSpecimens,
   "time-axis": timeAxisSpecimens,
   "source-line": sourceLineSpecimens,
@@ -140,6 +143,7 @@ export const specimenRegistry = {
   sparkline: sparklineSpecimens,
   boundary: boundarySpecimens,
   tier: tierSpecimens,
+  header: headerSpecimens,
   "header-row": headerRowSpecimens,
   cell: cellSpecimens,
   tile: tileSpecimens,
