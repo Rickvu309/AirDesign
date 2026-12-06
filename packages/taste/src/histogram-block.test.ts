@@ -30,7 +30,7 @@ describe("the histogram block", () => {
     }
   })
 
-  it("labels every edge between bins, the open last bin's edge as 16+, and names the measure once below", () => {
+  it("labels every closed edge between bins, the open last bin under its bar, and names the measure once below", () => {
     const chart = drawn("histogram", {})
     const edges = ["0", "2", "4", "6", "8", "10", "12", "14", "16+"]
     const gap = chart.at("Column: 2–4").x - right(chart.at("Column: 0–2"))
@@ -38,8 +38,9 @@ describe("the histogram block", () => {
       const tick = chart.at(`Edge: ${edge}`)
       const mark = chart.at(`Edge: ${edge} mark`)
       const label = chart.at(`Edge: ${edge} label`)
+      const column = chart.at(`Column: ${bins[k]!}`)
       expect(chart.text(`Edge: ${edge} label`).chars).toBe(edge)
-      expect(tick.x + centre(mark)).toBeCloseTo(chart.at(`Column: ${bins[k]!}`).x - gap / 2)
+      expect(tick.x + centre(mark)).toBeCloseTo(edge.endsWith("+") ? centre(column) : column.x - gap / 2)
       expect(tick.y + mark.y).toBeCloseTo(chart.at("Zero line").y)
       expect(centre(label)).toBeCloseTo(centre(mark))
       expect(label.y).toBeGreaterThan(bottom(mark))
@@ -74,7 +75,7 @@ describe("the histogram block", () => {
     })
     const gap = chart.at("Column: 30–40").x - right(chart.at("Column: 20–30"))
     expect(chart.text("Edge: under 20 label").chars).toBe("under 20")
-    expect(centre(chart.at("Edge: under 20"))).toBeCloseTo(chart.at("Column: under 20").x - gap / 2)
+    expect(centre(chart.at("Edge: under 20"))).toBeCloseTo(centre(chart.at("Column: under 20")))
     expect(centre(chart.at("Edge: 20"))).toBeCloseTo(chart.at("Column: 20–30").x - gap / 2)
     expect(chart.text("Edge: 70 label").chars).toBe("70")
     expect(chart.fill("Column: under 20")).toEqual(accent)

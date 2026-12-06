@@ -1,7 +1,7 @@
 import type { LegendAnchor } from "../parts/legend.js"
 import { BlockPropertyError, choice, keysOf, names, series, text, counts } from "../block-props.js"
 import { fixedFacts } from "../fixed-facts.js"
-import { type LayoutFrame, plotFrame } from "../block-tree.js"
+import { type LayoutFrame, columnFrame, plotFrame } from "../block-tree.js"
 import { isStrong, rampFill, rampSteps } from "../ramps.js"
 import { chartFrame, plotLabelHeight, digitsOf, shown, subtitleMeaning, suffixMeaning, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
@@ -18,6 +18,18 @@ const ticks = {
 } as const
 const axisTicks = (prefix: string) =>
   ticks.at.map((at, index) => ({ at, text: ticks.printed[index]!, name: `${prefix} ${String(index + 1)}` }))
+const acrossTicks = (cuts: readonly number[], closeCuts: number) => {
+  const kept: number[] = [ticks.low]
+  for (const at of cuts.slice(1, -1)) {
+    if (at - kept.at(-1)! >= closeCuts && ticks.high - at >= closeCuts) kept.push(at)
+  }
+  kept.push(ticks.high)
+  return kept.map((at, index) => ({
+    at,
+    text: `${String(Math.round(at * fixedFacts.percentPerWhole))}%`,
+    name: `Across tick ${String(index + 1)}`,
+  }))
+}
 const advice = "Combine small groups or components as Other, or use stacked columns when only the shares matter."
 
 export const mekko = defineBlock({
@@ -94,13 +106,15 @@ export const mekko = defineBlock({
       label: `Component: ${partKeys[at]!}`,
       props: { ramp: colors[at]! },
     }))
-    const plotW = kit.number("{layout.region.stack.w}")
+    const plotW = kit.number("{layout.region.mekko.w}")
     const plotH = plotLabelHeight(kit)
-    let edge = 0
-    const anchors = ordered.map(({ amounts, total: group }) => {
-      const width = group / total
-      const x = edge + width * half
-      edge += width
+    let runningTotal = 0
+    const cuts = [ticks.low, ...ordered.map(({ total: group }) => (runningTotal += group) / total)]
+    const anchors = ordered.map(({ amounts, total: group }, i) => {
+      const from = cuts[i]!
+      const to = cuts[i + 1]!
+      const width = to - from
+      const x = (from + to) * half
       let y = 1
       return amounts.map((value, at): LegendAnchor => {
         const share = value / group
@@ -117,7 +131,6 @@ export const mekko = defineBlock({
       })
     })
     const { key, labels, group: namedGroup } = kit.legendNames(entries, anchors)
-    let left = 0
     const plot = plotFrame(
       "Plot",
       {
@@ -128,8 +141,8 @@ export const mekko = defineBlock({
       },
       [
         ...ordered.flatMap(({ name, amounts, total: group }, i) => {
-          const from = left
-          left = i === ordered.length - 1 ? 1 : from + group / total
+          const from = cuts[i]!
+          const left = cuts[i + 1]!
           const x = [from, left] as const
           const groupKey = groupsKeys[i]!
           let top = 1
@@ -184,13 +197,23 @@ export const mekko = defineBlock({
         kit.part("value-axis", { name: "Up", ticks: axisTicks("Tick"), side: "left", emphasis: "muted" }),
         kit.part("value-axis", {
           name: "Across",
-          ticks: axisTicks("Across tick"),
+          ticks: acrossTicks(cuts, kit.number("{layout.region.mekko.closeCuts}")),
           side: "top",
           emphasis: "muted",
         }),
       ],
     ) satisfies LayoutFrame
-    const frame = chartFrame("Mekko", "{layout.region.stack.w}", { title, subtitle, source }, plot, kit, "", key)
+    const chart = columnFrame("Chart", { sizing: { w: "fill", h: "fill" }, gap: "{gap.related}" }, [
+      kit.part("label", {
+        name: "Across label",
+        text: "Share of the total",
+        size: "caption",
+        emphasis: "muted",
+        align: "right",
+      }),
+      plot,
+    ])
+    const frame = chartFrame("Mekko", "{layout.region.mekko.w}", { title, subtitle, source }, chart, kit, "", key)
     const box = frame.props?.box
     if (typeof box !== "object") throw new Error("mekko: the chart frame needs a box")
     return { ...frame, props: { ...frame.props, box: { ...box, h: "{sizing.mekko.h}" } } }

@@ -1,658 +1,14 @@
 {
   "block": "mekko",
-  "definition": "sha256:d946dd6bb86e841ac23b5401f783df801070ba2a73ebc390568f00a908a73e55",
+  "definition": "sha256:9d467eb8bb3c9e282efb50fe5a0ae3fafb22f99d6d0d1bd557f237b8c2e98d6f",
   "checklist": "sha256:c60406041bbb92ac6e0baf6aba6e87130dd500600d4271fca4874e8cd4de95ad",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-03",
-  "images": {
-    "clinical": "sha256:590c7b499a9b2531c2a279b8a1aef128a15a70c6a2f151f1e59a159349eb6252",
-    "consulting": "sha256:db926d4c332e581618cdba7d68f9132eb6d66619d657b7443e14e0453f8f51eb",
-    "editorial": "sha256:0e912e4ec7d5a746028f6097e84a6662d46a7ac865088dd2f02636e6a9805c38",
-    "midnight": "sha256:02ac901050e22a92cb70a24c25a0a78241dde4d4d24d46eb103095b70ef980a2",
-    "neutral": "sha256:7ffefe8397baf984b67ca3515390dba36b6f57dcfbb5c42439f4f0304324df96",
-    "technical": "sha256:f38c0d50c775ae8748bfc1006f9b8a6e79eca90ce237e7439fefde0b9e5a1462"
-  },
-  "answers": {
-    "clinical": {
-      "mekko-width": {
-        "answer": "yes",
-        "evidence": "Column widths follow class totals printed under each name (325, 285, 706); widths 284, 249, 617px match 24.7%, 21.7%, 53.6% of 1,316 people, and the subtitle gives the unit people"
-      },
-      "mekko-shares": {
-        "answer": "yes",
-        "evidence": "Every column is 280px tall and split by share: Survived 62/41/25% on top, Died 38/59/75% below, heights match"
-      },
-      "mekko-area": {
-        "answer": "yes",
-        "evidence": "Width is people and height is share of the class, so each tile's area is the number of people in that outcome; nothing else sizes a tile"
-      },
-      "mekko-order": {
-        "answer": "yes",
-        "evidence": "Survived is on top and Died at the bottom in all three columns, with direct names Survived and Died in the first column"
-      },
-      "mekko-count": {
-        "answer": "yes",
-        "evidence": "Two recurring components, Survived and Died"
-      },
-      "mekko-simple": {
-        "answer": "yes",
-        "evidence": "One size-and-share picture of three classes and two outcomes, no further split"
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Class names with counts sit under their columns; Survived and Died are named in the first column"
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "First, Second, Third class, Survived and Died match the title's survive and the subtitle's ticket class and survival outcome"
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All labels horizontal"
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars; class names are centred under columns"
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "White on dark navy, dark on pale blue, near-black class names and slate axis labels on white"
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "Value labels are inside the tiles, no outside column labels"
-      },
-      "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "Whole percentages and counts of at most three digits"
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "White on dark navy and dark on pale blue, above 4.5:1"
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title at top"
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Title states first class is most likely to survive, and 62% beats 41% and 25%"
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle names the population (Titanic passengers by ticket class and survival outcome) and the unit people; the event fixes the period and the source gives 1912"
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black title and slate subtitle on white"
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "Names British Board of Trade inquiry (1912), Titanic table in R datasets"
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Slate grey on white about 7:1"
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "Variable-width stacked columns with percent labels (62%, 38%, 41%...) inside the segments; no outside labels on horizontal bars."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks: the dark-blue and light-blue segments show shares of each ticket class, with no deltas."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart: this is a Marimekko in deep and pale blue."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Headline plus subtitle 'Titanic passengers by ticket class and survival outcome, people' give subject and unit; the source line gives the 1912 date."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No negative values: the white slide's variable-width stacks hold only positive shares, Survived 62%, 41%, 25% in dark navy over Died 38%, 59%, 75% in pale blue, with class headcounts 325, 285, 706."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No very long category name: the column labels are 'First class', 'Second class' and 'Third class' with counts 325, 285 and 706 under blue columns."
-      }
-    },
-    "consulting": {
-      "mekko-width": {
-        "answer": "yes",
-        "evidence": "Widths follow the printed class totals 325, 285, 706 (284, 249, 617px), unit people in the subtitle"
-      },
-      "mekko-shares": {
-        "answer": "yes",
-        "evidence": "Every column is the same height, split 62/38, 41/59, 25/75"
-      },
-      "mekko-area": {
-        "answer": "yes",
-        "evidence": "Width is people, height is share, so tile area is people"
-      },
-      "mekko-order": {
-        "answer": "yes",
-        "evidence": "Survived on top, Died below in every column; names shown in the first column"
-      },
-      "mekko-count": {
-        "answer": "yes",
-        "evidence": "Two components"
-      },
-      "mekko-simple": {
-        "answer": "yes",
-        "evidence": "One size-and-share picture, no further split"
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Class names with counts under columns; Survived and Died named in the first column"
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Labels match the title and subtitle wording"
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All labels horizontal"
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "White on deep blue, dark on pale periwinkle, grey axis labels on white about 5.7:1"
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "Value labels are inside tiles"
-      },
-      "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "Whole percentages and counts"
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "White on deep blue, dark on pale periwinkle"
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold navy title at top"
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "First class survival of 62% is the highest, as the title says"
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle names population, breakdown and unit people; the event and source fix the period"
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Dark title, grey subtitle about 5.7:1 on white"
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "Names British Board of Trade inquiry (1912), Titanic table in R datasets"
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Grey on white about 5.7:1"
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "Mekko with segment labels inside the royal-blue and periwinkle blocks; there are no horizontal bars."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No category labels beside horizontal bars: the Marimekko has vertical columns of width 325, 285 and 706, with class names centred below them."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks: stacked navy and pale-blue segments show Survived and Died shares (62/38, 41/59, 25/75), not differences."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart: the exhibit is a Marimekko of navy and pale-blue rectangles with percentage labels in each."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No negative values: all labels are positive percentages (62%, 38%, 41%, 59%, 25%, 75%) and counts 325, 285, 706."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Subtitle 'Titanic passengers by ticket class and survival outcome, people' names the subject (Titanic passengers) and the measure with unit (people); the 1912 date appears in the source line."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No very long category name: bold class names First, Second and Third class sit above the counts under the royal-blue mekko."
-      }
-    },
-    "editorial": {
-      "mekko-width": {
-        "answer": "yes",
-        "evidence": "Widths follow the printed class totals 325, 285, 706, unit people in the subtitle"
-      },
-      "mekko-shares": {
-        "answer": "yes",
-        "evidence": "Every column is the same height, split 62/38, 41/59, 25/75"
-      },
-      "mekko-area": {
-        "answer": "yes",
-        "evidence": "Width is people, height is share, so tile area is people"
-      },
-      "mekko-order": {
-        "answer": "yes",
-        "evidence": "Dark brown Survived on top, tan Died below in every column; names in the first column"
-      },
-      "mekko-count": {
-        "answer": "yes",
-        "evidence": "Two components"
-      },
-      "mekko-simple": {
-        "answer": "yes",
-        "evidence": "One size-and-share picture, no further split"
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Class names with counts under columns; outcomes named in the first column"
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Labels match the title and subtitle wording"
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All labels horizontal"
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "White on dark brown, dark on tan about 9:1, warm grey axis labels on cream"
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "Value labels are inside tiles"
-      },
-      "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "Whole percentages and counts"
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "White on dark brown, dark on tan"
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title at top"
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "First class survival of 62% is the highest, as the title says"
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle names population, breakdown and unit people; the event and source fix the period"
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black title, warm grey subtitle on cream"
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "Names British Board of Trade inquiry (1912), Titanic table in R datasets"
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Warm grey on cream about 5.5:1"
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "Brown and blush segments carry their labels inside; no horizontal bars with outside labels."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars: brown and pink vertical column segments, with First, Second and Third class labels below the columns."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks: the brown and pink segments are shares of each class (62/38, 41/59, 25/75), not deltas."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart: this is a Marimekko in brown and pink on cream."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Headline plus subtitle 'Titanic passengers by ticket class and survival outcome, people' give subject and unit; the period is only the 1912 in the source line, which is enough for a single event."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No negative values: brown Survived and pink Died shares read 62%, 38%, 41%, 59%, 25% and 75%, all positive."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No very long category name: the brown and tan columns are captioned 'First class', 'Second class' and 'Third class', each fitting on one line above its count."
-      }
-    },
-    "midnight": {
-      "mekko-width": {
-        "answer": "yes",
-        "evidence": "Widths follow the printed class totals 325, 285, 706, unit people in the subtitle"
-      },
-      "mekko-shares": {
-        "answer": "yes",
-        "evidence": "Every column is the same height, split 62/38, 41/59, 25/75"
-      },
-      "mekko-area": {
-        "answer": "yes",
-        "evidence": "Width is people, height is share, so tile area is people"
-      },
-      "mekko-order": {
-        "answer": "yes",
-        "evidence": "Light periwinkle Survived on top, dark slate Died below in every column; names in the first column"
-      },
-      "mekko-count": {
-        "answer": "yes",
-        "evidence": "Two components"
-      },
-      "mekko-simple": {
-        "answer": "yes",
-        "evidence": "One size-and-share picture, no further split"
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Class names with counts under columns; outcomes named in the first column"
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Labels match the title and subtitle wording"
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All labels horizontal"
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark on light periwinkle, white on dark slate, white and light grey on dark navy"
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "Value labels are inside tiles"
-      },
-      "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "Whole percentages and counts"
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark on light periwinkle, white on dark slate"
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "White bold title at top"
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "First class survival of 62% is the highest, as the title says"
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle names population, breakdown and unit people; the event and source fix the period"
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "White title and light blue-grey subtitle on dark navy"
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "Names British Board of Trade inquiry (1912), Titanic table in R datasets"
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Light grey-blue on dark navy about 8:1"
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "Percent labels sit inside the light and slate segments; no horizontal bars."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars: dark slide with vertical Marimekko columns, class names and counts centred under each column."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks: light-blue Survived and dark-navy Died segments show shares, not changes."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart: only rectangular Marimekko segments with percentage labels."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "White headline with grey subtitle 'Titanic passengers by ticket class and survival outcome, people' identifies the subject and the unit (people); 1912 shows in the source line."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No very long category name: the three ticket-class headings are short and bold in white beneath the dark navy and light-blue blocks."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No negative values: on the dark slide every label is a positive percentage, light periwinkle Survived 62%, 41%, 25% above dark navy Died 38%, 59%, 75%, under axis ticks running 0% to 100%."
-      }
-    },
-    "neutral": {
-      "mekko-width": {
-        "answer": "yes",
-        "evidence": "Widths follow the printed class totals 325, 285, 706, unit people in the subtitle"
-      },
-      "mekko-shares": {
-        "answer": "yes",
-        "evidence": "Every column is the same height, split 62/38, 41/59, 25/75"
-      },
-      "mekko-area": {
-        "answer": "yes",
-        "evidence": "Width is people, height is share, so tile area is people"
-      },
-      "mekko-order": {
-        "answer": "yes",
-        "evidence": "Dark blue Survived on top, pale blue Died below in every column; names in the first column"
-      },
-      "mekko-count": {
-        "answer": "yes",
-        "evidence": "Two components"
-      },
-      "mekko-simple": {
-        "answer": "yes",
-        "evidence": "One size-and-share picture, no further split"
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Class names with counts under columns; outcomes named in the first column"
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Labels match the title and subtitle wording"
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All labels horizontal"
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "White on dark blue, dark on pale blue, grey axis labels on white about 5.7:1"
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "Value labels are inside tiles"
-      },
-      "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "Whole percentages and counts"
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "White on dark blue, dark on pale blue"
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title at top"
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "First class survival of 62% is the highest, as the title says"
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle names population, breakdown and unit people; the event and source fix the period"
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black title, grey subtitle about 5.7:1 on white"
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "Names British Board of Trade inquiry (1912), Titanic table in R datasets"
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Grey on white about 5.7:1"
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "Navy and lavender segments hold their percentage labels inside; no horizontal bars with outside labels."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars: vertical columns whose class labels (First, Second, Third class with counts) sit centred below, not beside."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks: dark-navy Survived and pale-blue Died segments are shares of each class."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart: the exhibit is a Marimekko of stacked rectangles."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No negative values: every label is a positive share or count (325, 285, 706)."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Black headline and subtitle 'Titanic passengers by ticket class and survival outcome, people' state subject and unit; the source line gives 1912."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No very long category name: the navy and periwinkle columns carry only the two-word ticket class names with 325, 285 and 706 below them."
-      }
-    },
-    "technical": {
-      "mekko-width": {
-        "answer": "yes",
-        "evidence": "Widths follow the printed class totals 325, 285, 706, unit people in the subtitle"
-      },
-      "mekko-shares": {
-        "answer": "yes",
-        "evidence": "Every column is the same height, split 62/38, 41/59, 25/75"
-      },
-      "mekko-area": {
-        "answer": "yes",
-        "evidence": "Width is people, height is share, so tile area is people"
-      },
-      "mekko-order": {
-        "answer": "yes",
-        "evidence": "Navy Survived on top, pale blue-grey Died below in every column; names in the first column"
-      },
-      "mekko-count": {
-        "answer": "yes",
-        "evidence": "Two components"
-      },
-      "mekko-simple": {
-        "answer": "yes",
-        "evidence": "One size-and-share picture, no further split"
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Class names with counts under columns; outcomes named in the first column"
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Labels match the title and subtitle wording"
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All labels horizontal"
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "White on navy, dark on pale blue-grey, slate axis labels on near-white"
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "Value labels are inside tiles"
-      },
-      "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "Whole percentages and counts"
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "White on navy, dark on pale blue-grey"
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title at top"
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "First class survival of 62% is the highest, as the title says"
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle names population, breakdown and unit people; the event and source fix the period"
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Dark title and slate subtitle on near-white"
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "Names British Board of Trade inquiry (1912), Titanic table in R datasets"
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Slate on near-white above 7:1"
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "Labels (62%, 38%, 41%...) are inside segments; the chart is a Marimekko, not horizontal bars."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars: the navy and grey-blue segments form vertical columns, with class names under them."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks: segments show Survived (dark navy) and Died (grey-blue) shares, not differences."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart: just a Marimekko with a percentage label in each rectangle."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Bold navy headline and subtitle 'Titanic passengers by ticket class and survival outcome, people' name the subject and unit; 1912 sits in the source line."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No negative values: navy and pale blue segments carry positive shares 62%, 38%, 41%, 59%, 25% and 75%."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No very long category name: column headings are First class, Second class and Third class with counts 325, 285 and 706."
-      }
-    }
-  },
+  "date": "2026-12-06",
+  "images": {},
+  "answers": {},
   "history": [
     {
       "definition": "sha256:d946dd6bb86e841ac23b5401f783df801070ba2a73ebc390568f00a908a73e55",
@@ -1169,50 +525,1639 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:d946dd6bb86e841ac23b5401f783df801070ba2a73ebc390568f00a908a73e55",
+      "checklist": "sha256:c60406041bbb92ac6e0baf6aba6e87130dd500600d4271fca4874e8cd4de95ad",
+      "images": {
+        "clinical": "sha256:590c7b499a9b2531c2a279b8a1aef128a15a70c6a2f151f1e59a159349eb6252",
+        "consulting": "sha256:db926d4c332e581618cdba7d68f9132eb6d66619d657b7443e14e0453f8f51eb",
+        "editorial": "sha256:0e912e4ec7d5a746028f6097e84a6662d46a7ac865088dd2f02636e6a9805c38",
+        "midnight": "sha256:02ac901050e22a92cb70a24c25a0a78241dde4d4d24d46eb103095b70ef980a2",
+        "neutral": "sha256:7ffefe8397baf984b67ca3515390dba36b6f57dcfbb5c42439f4f0304324df96",
+        "technical": "sha256:f38c0d50c775ae8748bfc1006f9b8a6e79eca90ce237e7439fefde0b9e5a1462"
+      },
+      "imageDiffs": {
+        "clinical": {
+          "judgedHash": "sha256:590c7b499a9b2531c2a279b8a1aef128a15a70c6a2f151f1e59a159349eb6252",
+          "freshHash": "sha256:590c7b499a9b2531c2a279b8a1aef128a15a70c6a2f151f1e59a159349eb6252",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "consulting": {
+          "judgedHash": "sha256:db926d4c332e581618cdba7d68f9132eb6d66619d657b7443e14e0453f8f51eb",
+          "freshHash": "sha256:db926d4c332e581618cdba7d68f9132eb6d66619d657b7443e14e0453f8f51eb",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "editorial": {
+          "judgedHash": "sha256:90bb74cc7b5bcde89d1639591c73298d32000e8471be3ce9b084a7945842f2d1",
+          "freshHash": "sha256:0e912e4ec7d5a746028f6097e84a6662d46a7ac865088dd2f02636e6a9805c38",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 7
+        },
+        "midnight": {
+          "judgedHash": "sha256:0bec86feda3965829996aafd8c712c8938f189c35ce0a03f4c6e10ef9cf08f02",
+          "freshHash": "sha256:02ac901050e22a92cb70a24c25a0a78241dde4d4d24d46eb103095b70ef980a2",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 6
+        },
+        "neutral": {
+          "judgedHash": "sha256:42ab44205857431deffcabd70c07f3767f081035152f19ca243cbf434d3868d4",
+          "freshHash": "sha256:7ffefe8397baf984b67ca3515390dba36b6f57dcfbb5c42439f4f0304324df96",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 8
+        },
+        "technical": {
+          "judgedHash": "sha256:1dece0cb18c56aec54ab6e9df1e6386034058f58d995ea1a6ce2fe7c3b8ac923",
+          "freshHash": "sha256:f38c0d50c775ae8748bfc1006f9b8a6e79eca90ce237e7439fefde0b9e5a1462",
+          "channelDelta": 8,
+          "percentOverDelta": 0.00024112654320987653,
+          "maxChannelDelta": 19
+        }
+      },
+      "date": "2026-12-06",
+      "answers": {
+        "clinical": {
+          "mekko-width": {
+            "answer": "yes",
+            "evidence": "Column widths follow class totals printed under each name (325, 285, 706); widths 284, 249, 617px match 24.7%, 21.7%, 53.6% of 1,316 people, and the subtitle gives the unit people"
+          },
+          "mekko-shares": {
+            "answer": "yes",
+            "evidence": "Every column is 280px tall and split by share: Survived 62/41/25% on top, Died 38/59/75% below, heights match"
+          },
+          "mekko-area": {
+            "answer": "yes",
+            "evidence": "Width is people and height is share of the class, so each tile's area is the number of people in that outcome; nothing else sizes a tile"
+          },
+          "mekko-order": {
+            "answer": "yes",
+            "evidence": "Survived is on top and Died at the bottom in all three columns, with direct names Survived and Died in the first column"
+          },
+          "mekko-count": {
+            "answer": "yes",
+            "evidence": "Two recurring components, Survived and Died"
+          },
+          "mekko-simple": {
+            "answer": "yes",
+            "evidence": "One size-and-share picture of three classes and two outcomes, no further split"
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Class names with counts sit under their columns; Survived and Died are named in the first column"
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "First, Second, Third class, Survived and Died match the title's survive and the subtitle's ticket class and survival outcome"
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All labels horizontal"
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars; class names are centred under columns"
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "White on dark navy, dark on pale blue, near-black class names and slate axis labels on white"
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "Value labels are inside the tiles, no outside column labels"
+          },
+          "value-label-number-precision": {
+            "answer": "yes",
+            "evidence": "Whole percentages and counts of at most three digits"
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "White on dark navy and dark on pale blue, above 4.5:1"
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold title at top"
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Title states first class is most likely to survive, and 62% beats 41% and 25%"
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle names the population (Titanic passengers by ticket class and survival outcome) and the unit people; the event fixes the period and the source gives 1912"
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black title and slate subtitle on white"
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Names British Board of Trade inquiry (1912), Titanic table in R datasets"
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Slate grey on white about 7:1"
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "Variable-width stacked columns with percent labels (62%, 38%, 41%...) inside the segments; no outside labels on horizontal bars."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks: the dark-blue and light-blue segments show shares of each ticket class, with no deltas."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart: this is a Marimekko in deep and pale blue."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Headline plus subtitle 'Titanic passengers by ticket class and survival outcome, people' give subject and unit; the source line gives the 1912 date."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative values: the white slide's variable-width stacks hold only positive shares, Survived 62%, 41%, 25% in dark navy over Died 38%, 59%, 75% in pale blue, with class headcounts 325, 285, 706."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long category name: the column labels are 'First class', 'Second class' and 'Third class' with counts 325, 285 and 706 under blue columns."
+          }
+        },
+        "consulting": {
+          "mekko-width": {
+            "answer": "yes",
+            "evidence": "Widths follow the printed class totals 325, 285, 706 (284, 249, 617px), unit people in the subtitle"
+          },
+          "mekko-shares": {
+            "answer": "yes",
+            "evidence": "Every column is the same height, split 62/38, 41/59, 25/75"
+          },
+          "mekko-area": {
+            "answer": "yes",
+            "evidence": "Width is people, height is share, so tile area is people"
+          },
+          "mekko-order": {
+            "answer": "yes",
+            "evidence": "Survived on top, Died below in every column; names shown in the first column"
+          },
+          "mekko-count": {
+            "answer": "yes",
+            "evidence": "Two components"
+          },
+          "mekko-simple": {
+            "answer": "yes",
+            "evidence": "One size-and-share picture, no further split"
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Class names with counts under columns; Survived and Died named in the first column"
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Labels match the title and subtitle wording"
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All labels horizontal"
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "White on deep blue, dark on pale periwinkle, grey axis labels on white about 5.7:1"
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "Value labels are inside tiles"
+          },
+          "value-label-number-precision": {
+            "answer": "yes",
+            "evidence": "Whole percentages and counts"
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "White on deep blue, dark on pale periwinkle"
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold navy title at top"
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "First class survival of 62% is the highest, as the title says"
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle names population, breakdown and unit people; the event and source fix the period"
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Dark title, grey subtitle about 5.7:1 on white"
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Names British Board of Trade inquiry (1912), Titanic table in R datasets"
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Grey on white about 5.7:1"
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "Mekko with segment labels inside the royal-blue and periwinkle blocks; there are no horizontal bars."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category labels beside horizontal bars: the Marimekko has vertical columns of width 325, 285 and 706, with class names centred below them."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks: stacked navy and pale-blue segments show Survived and Died shares (62/38, 41/59, 25/75), not differences."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart: the exhibit is a Marimekko of navy and pale-blue rectangles with percentage labels in each."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative values: all labels are positive percentages (62%, 38%, 41%, 59%, 25%, 75%) and counts 325, 285, 706."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Subtitle 'Titanic passengers by ticket class and survival outcome, people' names the subject (Titanic passengers) and the measure with unit (people); the 1912 date appears in the source line."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long category name: bold class names First, Second and Third class sit above the counts under the royal-blue mekko."
+          }
+        },
+        "editorial": {
+          "mekko-width": {
+            "answer": "yes",
+            "evidence": "Widths follow the printed class totals 325, 285, 706, unit people in the subtitle"
+          },
+          "mekko-shares": {
+            "answer": "yes",
+            "evidence": "Every column is the same height, split 62/38, 41/59, 25/75"
+          },
+          "mekko-area": {
+            "answer": "yes",
+            "evidence": "Width is people, height is share, so tile area is people"
+          },
+          "mekko-order": {
+            "answer": "yes",
+            "evidence": "Dark brown Survived on top, tan Died below in every column; names in the first column"
+          },
+          "mekko-count": {
+            "answer": "yes",
+            "evidence": "Two components"
+          },
+          "mekko-simple": {
+            "answer": "yes",
+            "evidence": "One size-and-share picture, no further split"
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Class names with counts under columns; outcomes named in the first column"
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Labels match the title and subtitle wording"
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All labels horizontal"
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "White on dark brown, dark on tan about 9:1, warm grey axis labels on cream"
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "Value labels are inside tiles"
+          },
+          "value-label-number-precision": {
+            "answer": "yes",
+            "evidence": "Whole percentages and counts"
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "White on dark brown, dark on tan"
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold title at top"
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "First class survival of 62% is the highest, as the title says"
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle names population, breakdown and unit people; the event and source fix the period"
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black title, warm grey subtitle on cream"
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Names British Board of Trade inquiry (1912), Titanic table in R datasets"
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Warm grey on cream about 5.5:1"
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "Brown and blush segments carry their labels inside; no horizontal bars with outside labels."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: brown and pink vertical column segments, with First, Second and Third class labels below the columns."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks: the brown and pink segments are shares of each class (62/38, 41/59, 25/75), not deltas."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart: this is a Marimekko in brown and pink on cream."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Headline plus subtitle 'Titanic passengers by ticket class and survival outcome, people' give subject and unit; the period is only the 1912 in the source line, which is enough for a single event."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative values: brown Survived and pink Died shares read 62%, 38%, 41%, 59%, 25% and 75%, all positive."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long category name: the brown and tan columns are captioned 'First class', 'Second class' and 'Third class', each fitting on one line above its count."
+          }
+        },
+        "midnight": {
+          "mekko-width": {
+            "answer": "yes",
+            "evidence": "Widths follow the printed class totals 325, 285, 706, unit people in the subtitle"
+          },
+          "mekko-shares": {
+            "answer": "yes",
+            "evidence": "Every column is the same height, split 62/38, 41/59, 25/75"
+          },
+          "mekko-area": {
+            "answer": "yes",
+            "evidence": "Width is people, height is share, so tile area is people"
+          },
+          "mekko-order": {
+            "answer": "yes",
+            "evidence": "Light periwinkle Survived on top, dark slate Died below in every column; names in the first column"
+          },
+          "mekko-count": {
+            "answer": "yes",
+            "evidence": "Two components"
+          },
+          "mekko-simple": {
+            "answer": "yes",
+            "evidence": "One size-and-share picture, no further split"
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Class names with counts under columns; outcomes named in the first column"
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Labels match the title and subtitle wording"
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All labels horizontal"
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark on light periwinkle, white on dark slate, white and light grey on dark navy"
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "Value labels are inside tiles"
+          },
+          "value-label-number-precision": {
+            "answer": "yes",
+            "evidence": "Whole percentages and counts"
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark on light periwinkle, white on dark slate"
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "White bold title at top"
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "First class survival of 62% is the highest, as the title says"
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle names population, breakdown and unit people; the event and source fix the period"
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "White title and light blue-grey subtitle on dark navy"
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Names British Board of Trade inquiry (1912), Titanic table in R datasets"
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Light grey-blue on dark navy about 8:1"
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "Percent labels sit inside the light and slate segments; no horizontal bars."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: dark slide with vertical Marimekko columns, class names and counts centred under each column."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks: light-blue Survived and dark-navy Died segments show shares, not changes."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart: only rectangular Marimekko segments with percentage labels."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "White headline with grey subtitle 'Titanic passengers by ticket class and survival outcome, people' identifies the subject and the unit (people); 1912 shows in the source line."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long category name: the three ticket-class headings are short and bold in white beneath the dark navy and light-blue blocks."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative values: on the dark slide every label is a positive percentage, light periwinkle Survived 62%, 41%, 25% above dark navy Died 38%, 59%, 75%, under axis ticks running 0% to 100%."
+          }
+        },
+        "neutral": {
+          "mekko-width": {
+            "answer": "yes",
+            "evidence": "Widths follow the printed class totals 325, 285, 706, unit people in the subtitle"
+          },
+          "mekko-shares": {
+            "answer": "yes",
+            "evidence": "Every column is the same height, split 62/38, 41/59, 25/75"
+          },
+          "mekko-area": {
+            "answer": "yes",
+            "evidence": "Width is people, height is share, so tile area is people"
+          },
+          "mekko-order": {
+            "answer": "yes",
+            "evidence": "Dark blue Survived on top, pale blue Died below in every column; names in the first column"
+          },
+          "mekko-count": {
+            "answer": "yes",
+            "evidence": "Two components"
+          },
+          "mekko-simple": {
+            "answer": "yes",
+            "evidence": "One size-and-share picture, no further split"
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Class names with counts under columns; outcomes named in the first column"
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Labels match the title and subtitle wording"
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All labels horizontal"
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "White on dark blue, dark on pale blue, grey axis labels on white about 5.7:1"
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "Value labels are inside tiles"
+          },
+          "value-label-number-precision": {
+            "answer": "yes",
+            "evidence": "Whole percentages and counts"
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "White on dark blue, dark on pale blue"
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold title at top"
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "First class survival of 62% is the highest, as the title says"
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle names population, breakdown and unit people; the event and source fix the period"
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black title, grey subtitle about 5.7:1 on white"
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Names British Board of Trade inquiry (1912), Titanic table in R datasets"
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Grey on white about 5.7:1"
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "Navy and lavender segments hold their percentage labels inside; no horizontal bars with outside labels."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: vertical columns whose class labels (First, Second, Third class with counts) sit centred below, not beside."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks: dark-navy Survived and pale-blue Died segments are shares of each class."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart: the exhibit is a Marimekko of stacked rectangles."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative values: every label is a positive share or count (325, 285, 706)."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Black headline and subtitle 'Titanic passengers by ticket class and survival outcome, people' state subject and unit; the source line gives 1912."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long category name: the navy and periwinkle columns carry only the two-word ticket class names with 325, 285 and 706 below them."
+          }
+        },
+        "technical": {
+          "mekko-width": {
+            "answer": "yes",
+            "evidence": "Widths follow the printed class totals 325, 285, 706, unit people in the subtitle"
+          },
+          "mekko-shares": {
+            "answer": "yes",
+            "evidence": "Every column is the same height, split 62/38, 41/59, 25/75"
+          },
+          "mekko-area": {
+            "answer": "yes",
+            "evidence": "Width is people, height is share, so tile area is people"
+          },
+          "mekko-order": {
+            "answer": "yes",
+            "evidence": "Navy Survived on top, pale blue-grey Died below in every column; names in the first column"
+          },
+          "mekko-count": {
+            "answer": "yes",
+            "evidence": "Two components"
+          },
+          "mekko-simple": {
+            "answer": "yes",
+            "evidence": "One size-and-share picture, no further split"
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Class names with counts under columns; outcomes named in the first column"
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Labels match the title and subtitle wording"
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All labels horizontal"
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "White on navy, dark on pale blue-grey, slate axis labels on near-white"
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "Value labels are inside tiles"
+          },
+          "value-label-number-precision": {
+            "answer": "yes",
+            "evidence": "Whole percentages and counts"
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "White on navy, dark on pale blue-grey"
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold title at top"
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "First class survival of 62% is the highest, as the title says"
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle names population, breakdown and unit people; the event and source fix the period"
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Dark title and slate subtitle on near-white"
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Names British Board of Trade inquiry (1912), Titanic table in R datasets"
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Slate on near-white above 7:1"
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "Labels (62%, 38%, 41%...) are inside segments; the chart is a Marimekko, not horizontal bars."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: the navy and grey-blue segments form vertical columns, with class names under them."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks: segments show Survived (dark navy) and Died (grey-blue) shares, not differences."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart: just a Marimekko with a percentage label in each rectangle."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Bold navy headline and subtitle 'Titanic passengers by ticket class and survival outcome, people' name the subject and unit; 1912 sits in the source line."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative values: navy and pale blue segments carry positive shares 62%, 38%, 41%, 59%, 25% and 75%."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long category name: column headings are First class, Second class and Third class with counts 325, 285 and 706."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "mekko-width",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "mekko-shares",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "mekko-area",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "mekko-order",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "mekko-count",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "mekko-simple",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-identifies-target",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-plain-terms",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-horizontal",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-contrast",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-exterior-column",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-number-precision",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-contrast",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-present",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-finding",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-statistical-context",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-contrast",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "source-line-specific",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "source-line-contrast",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-exterior-bar",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-variance",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-selective-line",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-financial-subject",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-negative-format",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-long-category",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "mekko-width",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "mekko-shares",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "mekko-area",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "mekko-order",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "mekko-count",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "mekko-simple",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-identifies-target",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-plain-terms",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-horizontal",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-contrast",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-exterior-column",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-number-precision",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-contrast",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-present",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-finding",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-statistical-context",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-contrast",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "source-line-specific",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "source-line-contrast",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-exterior-bar",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-variance",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-selective-line",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-negative-format",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-financial-subject",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-long-category",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "mekko-width",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "mekko-shares",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "mekko-area",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "mekko-order",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "mekko-count",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "mekko-simple",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-identifies-target",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-plain-terms",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-horizontal",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-contrast",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-exterior-column",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-number-precision",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-contrast",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-present",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-finding",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-statistical-context",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-contrast",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "source-line-specific",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "source-line-contrast",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-exterior-bar",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-variance",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-selective-line",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-financial-subject",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-negative-format",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-long-category",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "mekko-width",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "mekko-shares",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "mekko-area",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "mekko-order",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "mekko-count",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "mekko-simple",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-identifies-target",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-plain-terms",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-horizontal",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-contrast",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-exterior-column",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-number-precision",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-contrast",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-present",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-finding",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-statistical-context",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-contrast",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "source-line-specific",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "source-line-contrast",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-exterior-bar",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-variance",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-selective-line",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-financial-subject",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-long-category",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-negative-format",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "mekko-width",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "mekko-shares",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "mekko-area",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "mekko-order",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "mekko-count",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "mekko-simple",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-identifies-target",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-plain-terms",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-horizontal",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-contrast",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-exterior-column",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-number-precision",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-contrast",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-present",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-finding",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-statistical-context",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-contrast",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "source-line-specific",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "source-line-contrast",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-exterior-bar",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-variance",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-selective-line",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-negative-format",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-financial-subject",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-long-category",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "mekko-width",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "mekko-shares",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "mekko-area",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "mekko-order",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "mekko-count",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "mekko-simple",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-identifies-target",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-plain-terms",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-horizontal",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-contrast",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-exterior-column",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-number-precision",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-contrast",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-present",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-finding",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-statistical-context",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-contrast",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "source-line-specific",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "source-line-contrast",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-exterior-bar",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-variance",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-selective-line",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-financial-subject",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-negative-format",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-long-category",
+          "reasons": ["Superseded by the fresh block judgments"],
+          "settledBy": []
+        }
+      ]
     }
-  ],
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:590c7b499a9b2531c2a279b8a1aef128a15a70c6a2f151f1e59a159349eb6252",
-      "freshHash": "sha256:590c7b499a9b2531c2a279b8a1aef128a15a70c6a2f151f1e59a159349eb6252",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:db926d4c332e581618cdba7d68f9132eb6d66619d657b7443e14e0453f8f51eb",
-      "freshHash": "sha256:db926d4c332e581618cdba7d68f9132eb6d66619d657b7443e14e0453f8f51eb",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:90bb74cc7b5bcde89d1639591c73298d32000e8471be3ce9b084a7945842f2d1",
-      "freshHash": "sha256:0e912e4ec7d5a746028f6097e84a6662d46a7ac865088dd2f02636e6a9805c38",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 7
-    },
-    "midnight": {
-      "judgedHash": "sha256:0bec86feda3965829996aafd8c712c8938f189c35ce0a03f4c6e10ef9cf08f02",
-      "freshHash": "sha256:02ac901050e22a92cb70a24c25a0a78241dde4d4d24d46eb103095b70ef980a2",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 6
-    },
-    "neutral": {
-      "judgedHash": "sha256:42ab44205857431deffcabd70c07f3767f081035152f19ca243cbf434d3868d4",
-      "freshHash": "sha256:7ffefe8397baf984b67ca3515390dba36b6f57dcfbb5c42439f4f0304324df96",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 8
-    },
-    "technical": {
-      "judgedHash": "sha256:1dece0cb18c56aec54ab6e9df1e6386034058f58d995ea1a6ce2fe7c3b8ac923",
-      "freshHash": "sha256:f38c0d50c775ae8748bfc1006f9b8a6e79eca90ce237e7439fefde0b9e5a1462",
-      "channelDelta": 8,
-      "percentOverDelta": 0.00024112654320987653,
-      "maxChannelDelta": 19
-    }
-  }
+  ]
 }
