@@ -163,7 +163,7 @@ describe("data-pipeline poster", () => {
     const named = (name: string) => nodes[names.indexOf(name)]!
     for (const { name, type } of poster.elements) {
       const words = doom.propOf(named(`${name} label`), "text")?.chars.replaceAll("\u00a0", " ")
-      expect(words?.startsWith(`${type} · `), name).toBe(true)
+      expect(words?.startsWith(type.toUpperCase()), name).toBe(true)
       expect(doom.propOf(named(name), "strokes")?.[0], name).toMatchObject({
         color: { var: type === "Dataset" ? "accent1" : "text2" },
       })

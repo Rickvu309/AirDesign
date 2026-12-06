@@ -48,10 +48,10 @@ const handEditFixtures: Readonly<Record<string, Readonly<Record<string, unknown>
   },
   "queue-workers": {
     links: [
-      { from: "invoice-jobs", to: "Invoice worker 1", says: "First invoice job", over: "SQS" },
-      { from: "invoice-jobs", to: "Invoice worker 2", says: "Next invoice job", over: "HTTPS" },
+      { from: "invoice-jobs", to: "Worker 1", says: "First invoice job", over: "SQS" },
+      { from: "invoice-jobs", to: "Worker 2", says: "Next invoice job", over: "HTTPS" },
       { from: "Workers", to: "invoice-jobs", says: "Unfinished job visible after 45 s", over: "SQS" },
-      { from: "Workers", to: "invoice-jobs-dead-letter", says: "Failed on 3rd receive", over: "API" },
+      { from: "Workers", to: "invoice-dead-letter", says: "Failed on 3rd receive", over: "API" },
     ],
   },
   "rag-pipeline": {
@@ -66,7 +66,7 @@ const handEditFixtures: Readonly<Record<string, Readonly<Record<string, unknown>
   },
   "streaming-pipeline": {
     links: [
-      { from: "Click collector", to: "clickstream", says: "Page clicks", over: "Kafka" },
+      { from: "Click tracker", to: "clickstream", says: "Page clicks", over: "Kafka" },
       { from: "clickstream-0", to: "sessionizer-1", says: "Owned clicks", over: "TCP" },
       { from: "clickstream-1", to: "sessionizer-2", says: "Lane clicks", over: "SASL" },
     ],
