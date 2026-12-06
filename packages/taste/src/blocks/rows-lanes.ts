@@ -2,6 +2,7 @@ import type { Box, Geometry, Point } from "@airdesign/doom"
 import { type Child, drawBlock } from "../block-tree.js"
 import { fixedFacts } from "../fixed-facts.js"
 import type { Kit } from "../parts/define-part.js"
+import { type CardText, protocolWord } from "./card-labels.js"
 import type { RowsInput } from "./rows-layout.js"
 
 type Line = Extract<Geometry, { kind: "line" }>
@@ -76,22 +77,23 @@ function segmentsOf(points: readonly Point[]): Segment[] {
   return segments
 }
 
-function labelOf(words: string, protocol: string, width: number, kit: Kit, threeLines: boolean) {
-  const label = `${words} [${protocol}]`
-  if (kit.labelSize(label).w <= width) return label
-  if (kit.labelSize(words).w <= width) return `${words}\n[${protocol}]`
+function labelOf(words: string, over: string, width: number, kit: Kit, threeLines: boolean, cards: CardText) {
+  const protocol = protocolWord(over, cards)
+  const label = `${words} ${protocol}`
+  if (kit.labelSize(`${words} [${over}]`).w <= width) return label
+  if (kit.labelSize(words).w <= width) return `${words}\n${protocol}`
   const action = words.split(/\s+/u)
   const widest = (lines: readonly string[]) => ({
     label: lines.join("\n"),
     width: Math.max(...lines.map((line) => kit.labelSize(line).w)),
   })
   const two = action
-    .map((_, index) => [action.slice(0, index + 1).join(" "), [...action.slice(index + 1), `[${protocol}]`].join(" ")])
+    .map((_, index) => [action.slice(0, index + 1).join(" "), [...action.slice(index + 1), protocol].join(" ")])
     .map(widest)
     .sort((a, b) => a.width - b.width)[0]
   if (!threeLines || two === undefined || two.width <= width) return two?.label ?? label
   const three = action
-    .map((_, index) => [action.slice(0, index + 1).join(" "), action.slice(index + 1).join(" "), `[${protocol}]`])
+    .map((_, index) => [action.slice(0, index + 1).join(" "), action.slice(index + 1).join(" "), protocol])
     .filter((lines) => lines.every(Boolean))
     .map(widest)
     .sort((a, b) => a.width - b.width)[0]
@@ -286,8 +288,9 @@ export function rowsLanes(
     threeLines = false,
     wideLabel,
     padding,
+    cards = "bracketed",
     refuse,
-  }: Pick<RowsInput, "links" | "refuse"> & {
+  }: Pick<RowsInput, "links" | "refuse" | "cards"> & {
     readonly borders: readonly Rect[]
     readonly cardBoxes: ReadonlyMap<string, Rect>
     readonly obstacles: readonly Rect[]
@@ -308,7 +311,7 @@ export function rowsLanes(
     const from = cardBoxes.get(start)!
     const to = cardBoxes.get(end)!
     const labels = [labelWidth, ...(wideLabel === undefined ? [] : [wideLabel])].map((width, index) =>
-      labelOf(says.trim(), over.trim(), width - padding * 2, kit, index === 0 && threeLines),
+      labelOf(says.trim(), over.trim(), width - padding * 2, kit, index === 0 && threeLines, cards),
     )
     const route =
       findLane({

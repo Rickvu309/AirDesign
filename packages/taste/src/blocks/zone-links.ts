@@ -3,6 +3,7 @@ import type { Item } from "../block-props.js"
 import { type Child, drawBlock, type PartNode } from "../block-tree.js"
 import { fixedFacts } from "../fixed-facts.js"
 import type { Kit } from "../parts/define-part.js"
+import { type CardText, protocolWord } from "./card-labels.js"
 
 export type ZoneLink = Item<"from" | "to" | "over", "says" | "protocolMeaning">
 export type Channel = NonNullable<Extract<Geometry, { kind: "line" }>["channels"]>[number]
@@ -40,11 +41,15 @@ export function laneArrow(
   })
 }
 
-export function connect(links: readonly ZoneLink[], rankOf: ReadonlyMap<string, number>) {
+export function connect(
+  links: readonly ZoneLink[],
+  rankOf: ReadonlyMap<string, number>,
+  cards: CardText = "bracketed",
+) {
   return links.map(({ from, to, over, says }) => ({
     from,
     to,
-    label: says?.trim() ? `${says.trim()} [${over.trim()}]` : over.trim(),
+    label: says?.trim() ? `${says.trim()} ${protocolWord(over, cards)}` : over.trim(),
     start: rankOf.get(from)!,
     end: rankOf.get(to)!,
   }))

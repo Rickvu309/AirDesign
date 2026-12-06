@@ -14,6 +14,7 @@ import {
   widerRoom,
 } from "./zone-bands.js"
 import { type Member, roomFor, type Row, type Sides, zoneBottoms } from "./zone-column-room.js"
+import type { CardText } from "./card-labels.js"
 import { cardHeightOf, cardsFor } from "./zone-node-cards.js"
 import { dashedLines } from "./zone-dashes.js"
 import { posterLayout } from "./zone-poster.js"
@@ -318,6 +319,7 @@ export function zoneLayout(
     emphasisePath = false,
     plainLabels = false,
     dashed = () => false,
+    cards = "bracketed",
     refuse,
   }: {
     readonly parts: readonly ZonePart[]
@@ -332,6 +334,7 @@ export function zoneLayout(
     readonly emphasisePath?: boolean
     readonly plainLabels?: boolean
     readonly dashed?: (link: ZoneLink) => boolean
+    readonly cards?: CardText
     readonly refuse: Refuse
   },
   kit: Kit,
@@ -389,7 +392,7 @@ export function zoneLayout(
   }
   const fixed = routing === "lanes"
   const step = kit.number("{space.100}")
-  const cables = connect(links, rankOf)
+  const cables = connect(links, rankOf, cards)
   const across = cables.filter(({ start, end }) => start !== end)
   const vertical = cables.filter(({ start, end }) => start === end)
   const { labels, top } = linkRoom(across, step, kit)
@@ -416,7 +419,7 @@ export function zoneLayout(
       inset,
       icon: kit.number("{part.boundary.zone.icon}") + kit.number("{part.boundary.zone.iconGap}"),
     })
-    const height = cardHeightOf(parts, card, kit, !stacked)
+    const height = cardHeightOf(parts, card, kit, !stacked, cards)
     const stacks = stacked
       ? stackRows(
           { parts, bands, columnZones: zoneBottoms(row, inset), ancestors, ordered, next, vertical, card, height },
@@ -435,6 +438,7 @@ export function zoneLayout(
             absolute: true,
           }),
       kit,
+      cards,
     )
     const { child, gutters, columns, zoneSides, cardTop } = zonedSystem(
       row,
