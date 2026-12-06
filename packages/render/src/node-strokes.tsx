@@ -1,7 +1,6 @@
 import * as doom from "@airdesign/doom"
 import { useId } from "react"
 import { ArrowMarker } from "./arrow-marker.js"
-import { type Outline } from "./node-outline.js"
 
 type Resolved = doom.Resolved
 type Paint = doom.ResolvedPaint
@@ -23,7 +22,7 @@ function StrokeGradient({ paint, id }: { readonly paint: Paint; readonly id: str
   )
 }
 
-export function NodeStrokes({ node, outline }: { readonly node: Resolved; readonly outline: Outline }) {
+export function NodeStrokes({ node, outline }: { readonly node: Resolved; readonly outline: doom.Outline }) {
   const id = useId().replaceAll(":", "")
   const { stroke } = node
   const { w, h } = node.box

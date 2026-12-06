@@ -6,7 +6,6 @@ import { InnerShadowFilter } from "./inner-shadow.js"
 import { effectLook, type ShadowFrom } from "./node-effects.js"
 import { type AssetUrl, PaintLayers } from "./node-fills.js"
 import { MaskedChildren } from "./mask-layers.js"
-import { outlineOf } from "./node-outline.js"
 import { NodeStrokes } from "./node-strokes.js"
 import { TextLines } from "./node-text.js"
 
@@ -67,7 +66,7 @@ export const NodeArt = memo(function NodeArt({
 }) {
   const { box, geometry } = node
   const boxy = geometry === null || geometry.kind === "rect" || geometry.kind === "ellipse"
-  const outline = outlineOf(node)
+  const outline = doom.outlineOf(node)
   const onlyFill = node.fills.length === 1 ? node.fills[0] : undefined
   const pathFill = geometry?.kind === "path" && onlyFill?.kind === "solid" ? onlyFill : undefined
   const seamStroke = geometry?.kind === "path" && geometry.fillStroke && node.opacity === 1 && pathFill?.opacity === 1

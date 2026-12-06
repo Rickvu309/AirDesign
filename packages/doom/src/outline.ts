@@ -1,6 +1,6 @@
-import * as doom from "@airdesign/doom"
+import { presetOutline } from "./preset-geometry.js"
+import type { Resolved } from "./resolved.js"
 
-type Resolved = doom.Resolved
 type Line = Extract<NonNullable<Resolved["geometry"]>, { kind: "line" }>
 
 export type Outline = { readonly fill: string | null; readonly stroke: readonly string[] }
@@ -49,7 +49,7 @@ export function outlineOf(node: Resolved): Outline {
   if (geometry.kind === "path") return { fill: geometry.d, stroke: [geometry.d] }
   if (geometry.kind === "line") return { fill: null, stroke: [routePath(geometry)] }
   if (geometry.kind === "icon") return nothing
-  const paths = doom.presetOutline(geometry.name, w, h, geometry.adjust)
+  const paths = presetOutline(geometry.name, w, h, geometry.adjust)
   if (paths === null) {
     const d = roundedRectPath(w, h, node.radius)
     return { fill: d, stroke: [d] }

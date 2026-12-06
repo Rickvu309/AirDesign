@@ -1,6 +1,5 @@
 import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
-import { roundedRectPath } from "./node-outline.js"
 import { masksOf, silhouetteIn } from "./silhouette.js"
 import { boxMatrix, testTheme } from "@airdesign/doom/testing"
 
@@ -36,7 +35,7 @@ describe("a node's silhouette", () => {
       { type: "shape", name: "card", props: { box: spot(40, 30, 200, 120), radius: [24, 0, 8, 0], fills: paint } },
     ])("card")
     const shape = silhouetteIn(node, identity)
-    expect(shape.d).toBe(roundedRectPath(200, 120, [24, 0, 8, 0]))
+    expect(shape.d).toBe(doom.roundedRectPath(200, 120, [24, 0, 8, 0]))
     expect(at(shape.matrix, 0, 0)).toEqual({ x: 40, y: 30 })
     expect(at(shape.matrix, 200, 120)).toEqual({ x: 240, y: 150 })
   })

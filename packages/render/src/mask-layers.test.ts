@@ -4,7 +4,6 @@ import { renderToStaticMarkup } from "react-dom/server"
 import { describe, expect, it } from "vitest"
 import { SlidePaint } from "./doom-slide.js"
 import { NodeArt } from "./node-art.js"
-import { roundedRectPath } from "./node-outline.js"
 import { swatches } from "./testing/swatches-art.js"
 import { testTheme } from "@airdesign/doom/testing"
 
@@ -71,7 +70,7 @@ describe("a mask clips the layers above it to its outline and does not paint", (
     ])
     expect(html).not.toContain(`data-node="${ids.hole}"`)
     expect(html).not.toContain(swatches.red)
-    expect(html).toContain(`d="${roundedRectPath(200, 120, [24, 24, 24, 24])}"`)
+    expect(html).toContain(`d="${doom.roundedRectPath(200, 120, [24, 24, 24, 24])}"`)
     expect(html).toContain('transform="matrix(1 0 0 1 40 30)"')
     const back = html.indexOf(`data-node="${ids.back}"`)
     const clip = html.indexOf("mask:url(#")
