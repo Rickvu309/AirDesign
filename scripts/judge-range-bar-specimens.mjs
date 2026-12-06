@@ -1,7 +1,7 @@
 const sizes = [
-  { width: 300, thickness: 22 },
-  { width: 378, thickness: 32 },
-  { width: 456, thickness: 42 },
+  { width: 300, thickness: 18 },
+  { width: 378, thickness: 30 },
+  { width: 456, thickness: 46 },
 ]
 const dates = ["12 Feb", "26 Feb"]
 const cases = [
@@ -24,7 +24,8 @@ export function rangeBarSpecimens(kit) {
     sizes.map(({ width, thickness }, column) => {
       const top = label ? 78 : 0
       const marks = ends.length > 0
-      const fillTop = top + (marks ? 40 : 0)
+      const tickTop = top + (marks ? 32 : 0)
+      const fillTop = top + (marks ? 40 : 8)
       const fillBottom = fillTop + thickness - 2 * gap
       const inset = 12
       const span = width - 2 * inset
@@ -54,11 +55,11 @@ export function rangeBarSpecimens(kit) {
               ),
             ),
             kit.part("range-bar", props, at(inset, fillTop - gap, span, thickness)),
-            ...(marks ? [inset, width - inset - tickWidth] : []).map((x, index) =>
+            ...[inset, width - inset - tickWidth].map((x, index) =>
               kit.part(
                 "reference-line",
                 { name: index === 0 ? "Start tick" : "End tick", orientation: "vertical", treatment: "axis" },
-                at(x, top + 32, tickWidth, fillBottom - top - 32),
+                at(x, tickTop, tickWidth, fillBottom - tickTop),
               ),
             ),
           ],
