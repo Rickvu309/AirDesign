@@ -1,8 +1,7 @@
-import { drawBlock } from "../block-tree.js"
+import { columnFrame, drawBlock, noPadding, plotFrame } from "../block-tree.js"
 import { BlockPropertyError, choice, keysOf, text, counts } from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import { niceTicks } from "../nice-ticks.js"
-import type { Kit } from "../parts/define-part.js"
 import { targetRows } from "../target-rows-property.js"
 import { chartFrame, digitsOf, shown, subtitleMeaning, suffixMeaning, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
@@ -15,23 +14,7 @@ const minimumHeights = [
   "{sizing.gapAnalysis.minimum.rows5.h}",
   "{sizing.gapAnalysis.minimum.rows6.h}",
 ] as const
-const flat = { t: 0, r: 0, b: 0, l: 0 }
 const missing = "x"
-const series = ["Current", "Target"] as const
-
-function legend(kit: Kit): Child {
-  return kit.part(
-    "legend",
-    {
-      entries: series.map((name) => ({
-        part: "segment",
-        words: name,
-        props: name === "Current" ? { emphasis: "emphasised" } : { emphasis: "muted", shade: "light" },
-      })),
-    },
-    { sizing: { w: "hug", h: "hug" } },
-  )
-}
 
 export const gapAnalysis = defineBlock({
   name: "gap-analysis",
@@ -74,7 +57,6 @@ export const gapAnalysis = defineBlock({
         "Give nonnegative values in one unit, or use a variance chart for signed values.",
       )
     const ticks = niceTicks(available)
-    const startsAtZero = rows.some(([, current, target]) => current === 0 && target !== null && target > 0)
     const digits = digitsOf(values)
     const printed = (n: number) => shown(n, digits, suffix)
     const position = rows.length
@@ -91,8 +73,8 @@ export const gapAnalysis = defineBlock({
       const row = position - index
       const gap = current === null || target === null ? null : current - target
       const ahead = gap !== null && (better === "lower" ? gap < 0 : gap > 0)
-      const endpoint = gap === null ? Math.max(current ?? 0, target ?? 0) : (current ?? 0)
-      const barAndValue = (kind: (typeof series)[number], value: number | null, y: number): Child[] => [
+      const endpoint = gap === null ? 0 : Math.max(current ?? 0, target ?? 0)
+      const barAndValue = (kind: "Current" | "Target", value: number | null, y: number): Child[] => [
         ...(value === null || value === 0
           ? []
           : [
@@ -104,7 +86,11 @@ export const gapAnalysis = defineBlock({
             ]),
         kit.part(
           "value-label",
-          { name: `${kind} value: ${key}`, text: value === null ? missing : printed(value) },
+          {
+            name: `${kind} value: ${key}`,
+            text: `${kind} ${value === null ? missing : printed(value)}`,
+            emphasis: value === null ? "muted" : "default",
+          },
           { plot: { x: value ?? 0, y: y + (kind === "Current" ? valueOutset : -valueOutset) } },
         ),
       ]
@@ -147,8 +133,9 @@ export const gapAnalysis = defineBlock({
                 : gap === 0
                   ? `Met · ${printed(0)}`
                   : `${ahead ? "Ahead" : "Shortfall"} · ${printed(Math.abs(gap))}`,
-            emphasis: gap === null ? "muted" : "emphasised",
-            side: gap !== null && gap < 0 ? "left" : "right",
+            emphasis: gap === null ? "muted" : "default",
+            weight: gap === null ? "regular" : "bold",
+            side: "right",
             size: "caption",
             fit: "hug",
           },
@@ -160,73 +147,45 @@ export const gapAnalysis = defineBlock({
       "Gap analysis",
       "{layout.region.gapAnalysis.w}",
       { title, subtitle },
-      {
-        type: "frame",
-        name: "Gap exhibit",
-        props: {
-          sizing: { w: "fill", h: "fill" },
-          layout: { mode: "column", gap: "{space.050}", padding: flat, align: "top-left" },
-        },
-        children: [
+      columnFrame("Gap exhibit", { sizing: { w: "fill", h: "fill" }, gap: "{space.050}" }, [
+        kit.part("label", {
+          name: "Direction and missing key",
+          text: `${better === "lower" ? "Lower" : "Higher"} is better${values.includes(null) ? " · x = not available" : ""}`,
+          size: "caption",
+          emphasis: "muted",
+          fit: "hug",
+        }),
+        plotFrame(
+          "Gap plot",
           {
-            type: "frame",
-            name: "Reading key",
-            props: {
-              sizing: { w: "fill", h: "hug" },
-              layout: { mode: "row", gap: "{gap.group}", padding: flat, align: "center-left" },
-            },
-            children: [
-              legend(kit),
-              kit.part("label", {
-                name: "Direction and missing key",
-                text: `${better === "lower" ? "Lower" : "Higher"} is better${values.includes(null) ? " · x = not available" : ""}`,
-                size: "caption",
-                emphasis: "muted",
-                fit: "hug",
-              }),
-            ],
+            sizing: { w: "fill", h: "fill" },
+            x: { kind: "linear", min: 0, max: ticks.high },
+            y: { kind: "linear", min: 0, max: position },
           },
-          {
-            type: "frame",
-            name: "Gap plot",
-            props: {
-              sizing: { w: "fill", h: "fill" },
-              layout: {
-                mode: "plot",
-                x: {
-                  kind: "linear",
-                  min: startsAtZero ? -ticks.high * kit.number("{layout.region.gapAnalysis.leftLabelRoom}") : 0,
-                  max: ticks.high,
-                },
-                y: { kind: "linear", min: 0, max: position },
-                padding: flat,
-              },
-            },
-            children: [
-              kit.part("value-axis", {
-                name: "Zero",
-                side: "left",
-                at: 0,
-                ticks: [],
-                baseline: "default",
-              }),
-              kit.part("value-axis", {
-                name: "Across",
-                side: "bottom",
-                at: 0,
-                ticks: ticks.at.map((at, i) => ({ at, text: ticks.printed[i] ?? null })),
-                emphasis: "muted",
-              }),
-              ...marks,
-            ],
-          },
-        ],
-      },
+          [
+            kit.part("value-axis", {
+              name: "Zero",
+              side: "left",
+              at: 0,
+              ticks: [],
+              baseline: "default",
+            }),
+            kit.part("value-axis", {
+              name: "Across",
+              side: "bottom",
+              at: 0,
+              ticks: ticks.at.map((at, i) => ({ at, text: ticks.printed[i] ?? null })),
+              emphasis: "muted",
+            }),
+            ...marks,
+          ],
+        ),
+      ]),
       kit,
     )
     return {
       ...frame,
-      props: { ...frame.props, layout: { mode: "column", gap: "{space.100}", padding: flat, align: "top-left" } },
+      props: { ...frame.props, layout: { mode: "column", gap: "{space.100}", padding: noPadding, align: "top-left" } },
     }
   },
   advice: "Use the table block for mixed units, or use target against actual if a target marker is enough.",

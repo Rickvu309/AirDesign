@@ -49,11 +49,10 @@ export const twoByTwo = defineBlock({
     )
     const titled = title.trim() !== ""
     const up = kit.part("label", { name: "Y name", text: yAxis, size: "small", emphasis: "muted" })
-    return columnFrame(
-      "Two by two",
+    const matrix = columnFrame(
+      "Matrix",
       {
-        box: originBox("{layout.region.matrix.w}", "{layout.region.body.h}"),
-        sizing: { w: "fixed", h: "fixed" },
+        sizing: { w: "fill", h: "fill", maxW: "{layout.region.matrix.field.w}" },
         gap: titled ? "{space.100}" : "{gap.related}",
       },
       [
@@ -109,6 +108,15 @@ export const twoByTwo = defineBlock({
         ]),
         kit.part("label", { name: "X name", text: xAxis, size: "small", emphasis: "muted", align: "right" }),
       ],
+    )
+    return columnFrame(
+      "Two by two",
+      {
+        box: originBox("{layout.region.matrix.w}", "{layout.region.body.h}"),
+        sizing: { w: "fixed", h: "fixed" },
+        align: "top-center",
+      },
+      [matrix],
     )
   },
 })

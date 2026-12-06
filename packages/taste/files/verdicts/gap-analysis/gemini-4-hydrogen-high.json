@@ -1,35 +1,64 @@
 {
   "block": "gap-analysis",
-  "definition": "sha256:cff9f86000d496a9d4af31a15fd1eeff0cee77fa94240142041588907ac8a379",
-  "checklist": "sha256:4ed190c620539ca93d3b80c06a2d4aa9e1f63177f4a5e57d24546a94b5613208",
+  "definition": "sha256:2dd3e561e512d68876fe370fa9622b2027496f3dfb243ef32e9900c30e14ca44",
+  "checklist": "sha256:39fbefef889d0ea90c9f86ee99adb04248903917c490ae77562fccd98fea56e1",
   "judge": {
     "vendor": "google",
     "model": "gemini-4-hydrogen-high"
   },
-  "date": "2026-12-03",
-  "images": {
-    "consulting": "sha256:d92254bf60af57f11394d7c37082f4fa5f73c8273881cc4eb6c5104474b37e6e",
-    "midnight": "sha256:d5fad49d1b31b49b52b03e8730e59e433e724515bee93c9a074b04738d938e8b",
-    "neutral": "sha256:5dcb3f954d9d521bb4389b840296c4f02d50a3feae4e7d997d0ce1824d829095"
-  },
-  "answers": {
-    "consulting": {
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No very long category name; the four horizontal bar groups use short single-word depot names ('Harbor', 'North', 'Central', 'East')."
-      }
-    },
-    "midnight": {
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No very long category name; on the dark navy chart, the four category labels ('Harbor', 'North', 'Central', 'East') are brief one-word names."
-      }
-    },
-    "neutral": {
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stack with a separate key; the chart plots separate paired 'Current' (blue) and 'Target' (grey) horizontal bars with gap lines, not stacked segments."
-      }
+  "date": "2026-12-06",
+  "images": {},
+  "answers": {},
+  "history": [
+    {
+      "definition": "sha256:cff9f86000d496a9d4af31a15fd1eeff0cee77fa94240142041588907ac8a379",
+      "checklist": "sha256:4ed190c620539ca93d3b80c06a2d4aa9e1f63177f4a5e57d24546a94b5613208",
+      "images": {
+        "consulting": "sha256:d92254bf60af57f11394d7c37082f4fa5f73c8273881cc4eb6c5104474b37e6e",
+        "midnight": "sha256:d5fad49d1b31b49b52b03e8730e59e433e724515bee93c9a074b04738d938e8b",
+        "neutral": "sha256:5dcb3f954d9d521bb4389b840296c4f02d50a3feae4e7d997d0ce1824d829095"
+      },
+      "date": "2026-12-06",
+      "answers": {
+        "consulting": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long category name; the four horizontal bar groups use short single-word depot names ('Harbor', 'North', 'Central', 'East')."
+          }
+        },
+        "midnight": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long category name; on the dark navy chart, the four category labels ('Harbor', 'North', 'Central', 'East') are brief one-word names."
+          }
+        },
+        "neutral": {
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack with a separate key; the chart plots separate paired 'Current' (blue) and 'Target' (grey) horizontal bars with gap lines, not stacked segments."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "consulting",
+          "rule": "label-long-category",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-long-category",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "legend-stack-order",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        }
+      ]
     }
-  }
+  ]
 }

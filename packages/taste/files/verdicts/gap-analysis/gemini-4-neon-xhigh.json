@@ -1,46 +1,87 @@
 {
   "block": "gap-analysis",
-  "definition": "sha256:cff9f86000d496a9d4af31a15fd1eeff0cee77fa94240142041588907ac8a379",
-  "checklist": "sha256:4ed190c620539ca93d3b80c06a2d4aa9e1f63177f4a5e57d24546a94b5613208",
+  "definition": "sha256:2dd3e561e512d68876fe370fa9622b2027496f3dfb243ef32e9900c30e14ca44",
+  "checklist": "sha256:39fbefef889d0ea90c9f86ee99adb04248903917c490ae77562fccd98fea56e1",
   "judge": {
     "vendor": "google",
     "model": "gemini-4-neon-xhigh"
   },
-  "date": "2026-12-03",
-  "images": {
-    "clinical": "sha256:2278eb5f488abd188222c2752da5e64ec5415ad24cceaba737fab5103b237891",
-    "neutral": "sha256:5dcb3f954d9d521bb4389b840296c4f02d50a3feae4e7d997d0ce1824d829095",
-    "editorial": "sha256:b86fbaa93e1e5fe8ffb6a75913c7995bacfe942dea1c944ddad5fff223bed318",
-    "technical": "sha256:148ad240580f4eb500f90c81c0f61aa3a66906736c9bc6064a5a90b3e359c851"
-  },
-  "answers": {
-    "clinical": {
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No very long category name: the four y-axis depot labels (Harbor, North, Central, East) are short single words of 4 to 7 characters beside paired Current and Target wait-time bars ranging from 21 min to 39 min."
-      }
-    },
-    "editorial": {
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No very long category names: the four depot names on the vertical axis—Harbor, North, Central, and East—are short single words of four to seven characters."
+  "date": "2026-12-06",
+  "images": {},
+  "answers": {},
+  "history": [
+    {
+      "definition": "sha256:cff9f86000d496a9d4af31a15fd1eeff0cee77fa94240142041588907ac8a379",
+      "checklist": "sha256:4ed190c620539ca93d3b80c06a2d4aa9e1f63177f4a5e57d24546a94b5613208",
+      "images": {
+        "clinical": "sha256:2278eb5f488abd188222c2752da5e64ec5415ad24cceaba737fab5103b237891",
+        "neutral": "sha256:5dcb3f954d9d521bb4389b840296c4f02d50a3feae4e7d997d0ce1824d829095",
+        "editorial": "sha256:b86fbaa93e1e5fe8ffb6a75913c7995bacfe942dea1c944ddad5fff223bed318",
+        "technical": "sha256:148ad240580f4eb500f90c81c0f61aa3a66906736c9bc6064a5a90b3e359c851"
       },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stacked bars: each depot pairs two separate horizontal bars anchored at zero—Current on top (39, 21, 25 min, or x) and Target below (25 min)—with a thin difference indicator between them."
-      }
-    },
-    "neutral": {
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No very long category name: every depot on the vertical axis (Harbor, North, Central, East) is a brief one-word label sitting cleanly on a single line left of the 0–40 min horizontal bars, with East marked x and Not comparable."
-      }
-    },
-    "technical": {
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Absent very long category names: every depot label along the 0–40 min wait-time axis (Harbor, North, Central, East) fits cleanly on a single compact word with no wrapping or truncation needed."
-      }
+      "date": "2026-12-06",
+      "answers": {
+        "clinical": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long category name: the four y-axis depot labels (Harbor, North, Central, East) are short single words of 4 to 7 characters beside paired Current and Target wait-time bars ranging from 21 min to 39 min."
+          }
+        },
+        "editorial": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long category names: the four depot names on the vertical axis—Harbor, North, Central, and East—are short single words of four to seven characters."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stacked bars: each depot pairs two separate horizontal bars anchored at zero—Current on top (39, 21, 25 min, or x) and Target below (25 min)—with a thin difference indicator between them."
+          }
+        },
+        "neutral": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long category name: every depot on the vertical axis (Harbor, North, Central, East) is a brief one-word label sitting cleanly on a single line left of the 0–40 min horizontal bars, with East marked x and Not comparable."
+          }
+        },
+        "technical": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Absent very long category names: every depot label along the 0–40 min wait-time axis (Harbor, North, Central, East) fits cleanly on a single compact word with no wrapping or truncation needed."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "label-long-category",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-long-category",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "legend-stack-order",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-long-category",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-long-category",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        }
+      ]
     }
-  }
+  ]
 }

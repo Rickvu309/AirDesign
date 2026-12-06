@@ -17,7 +17,6 @@
     "layout.region.gapAnalysis.barHalfThickness": 0.1,
     "layout.region.gapAnalysis.differenceHalfThickness": 0.025,
     "layout.region.gapAnalysis.differenceLine": 0.5,
-    "layout.region.gapAnalysis.leftLabelRoom": 0.3,
     "layout.region.gapAnalysis.rowPitch": 70,
     "layout.region.gapAnalysis.trackGap": 24,
     "layout.region.gapAnalysis.valueOutset": 0.04,
@@ -25,6 +24,7 @@
     "layout.region.headToHead.h": 320,
     "layout.region.headToHead.labelBandShare": 0.28,
     "layout.region.headToHead.labelEdge": 0.25,
+    "layout.region.matrix.field.w": 760,
     "layout.region.maturity.h": 360,
     "layout.region.maturity.w": 1216,
     "layout.region.maturityAssessment.nameShare": 2,
@@ -141,7 +141,7 @@
     "layout.region.gapAnalysis.name.w": 238,
     "layout.region.gapAnalysis.w": 1120,
     "layout.region.headToHead.w": "{layout.region.body.w}",
-    "layout.region.matrix.w": 760,
+    "layout.region.matrix.w": 1280,
     "layout.region.maturity.w": 1344,
     "layout.region.mythAndFact.w": 1408,
     "layout.region.peerStrip.w": 1344,
@@ -155,7 +155,7 @@
     "layout.region.scorecard.w": "{layout.region.body.w}",
     "layout.region.testResult.interval.w": 768,
     "layout.region.testResult.w": 1488,
-    "layout.region.vendorShortlist.w": 1344
+    "layout.region.vendorShortlist.w": "{layout.region.body.w}"
   },
   "standard": {
     "layout.region.equation.h": 320,

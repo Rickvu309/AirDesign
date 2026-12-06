@@ -1,562 +1,14 @@
 {
   "block": "bubble-map",
-  "definition": "sha256:b8d0f7e6e34e5ac00f0c8e3f9c56283c7c02d95aa3dbac915d6e12789a1cb236",
+  "definition": "sha256:d32d8be4705bf65f758f84577dab1c802fb8cfc727a43f76f9871589d0fc2a23",
   "checklist": "sha256:8608abafc1667d934f66b0e5b69708dcfef8381825ba0e1e31c89b2a1fc118d3",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
   "date": "2026-12-06",
-  "images": {
-    "clinical": "sha256:6e2e4ca60858eae3d16c7216193d835edaefdb9ebdb0649d4af6ed9ae5e7f055",
-    "consulting": "sha256:50e4a2b99f4b9f00dbd8da7daba96ba323aa8933db85b57ecc456e773c07d7c4",
-    "editorial": "sha256:eb0a1bf0935617b824193f22aa9edfe607b38be99d35a517954e67ba3b12b5d1",
-    "midnight": "sha256:a963256c2c5ced5b25c8f6e5f87378265856fcf25aa2a31bbbf97dd4417c327b",
-    "neutral": "sha256:c400ba459224f0c01b212d3987d0024c55a38dd9203a2e26d633ffb4e4091a58",
-    "technical": "sha256:f24be0a67aaeb61223f80901595db52cde2eb70712bfa3efa2f6204033ac899f"
-  },
-  "answers": {
-    "clinical": {
-      "bubble-map-size": {
-        "answer": "yes",
-        "evidence": "To the right of the U.K. outline, ‘Parcels, millions’ heads three outlined sample circles labeled 80, 20 and 5 in descending size."
-      },
-      "bubble-map-anchor": {
-        "answer": "yes",
-        "evidence": "Five circles sit on the land silhouette. Belfast is on Northern Ireland and Glasgow on Scotland, with leaders connecting the printed names to the actual circles."
-      },
-      "bubble-map-map-job": {
-        "answer": "yes",
-        "evidence": "The largest parcel mark is placed at Hull on the east of England. It stands out among the smaller circles at the other named U.K. hubs."
-      },
-      "bubble-map-overlap": {
-        "answer": "n/a",
-        "evidence": "No hub circles overlap. The Bristol and London disks are almost level but sit well apart on the south of the main island."
-      },
-      "bubble-map-secondary": {
-        "answer": "n/a",
-        "evidence": "No second measure is shown through colour. The same blue treatment is used at Glasgow and Hull, while their different areas represent parcel volume."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "The short leader next to Hull touches the largest circle, and the longer rightward leader by London meets the separate circle farther south."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The title and map both call the leading hub Hull. The scale uses ‘Parcels, millions’, repeating the measure and unit in the subtitle."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Glasgow and Belfast sit on horizontal text lines to the left of the silhouette, and the scale list on the right is upright as well."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No very long hub names are present. All five are single words, and Glasgow fits at its regular size beside its leader."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "There are no horizontal bars with category captions. The horizontal strokes beside Bristol and Belfast are leader lines that end at disks."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "The Bristol and London text sits outside the land silhouette in deep ink on open near-white space, as do the other city names."
-      },
-      "legend-only-if-needed": {
-        "answer": "yes",
-        "evidence": "The map names the hubs with leaders, and the separate key adds the units and circles needed to estimate amounts from the marks' sizes."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "There is no stack with a key. The 80, 20 and 5 entries are individual circle sizes, shown one below another."
-      },
-      "legend-unboxed": {
-        "answer": "yes",
-        "evidence": "The size key is freestanding in the white area east of the map. The only outlines are those directly around the three sample circles."
-      },
-      "legend-second-cue": {
-        "answer": "yes",
-        "evidence": "The outer diameter of the 80 sample closely matches Hull's mark, and the 20 circle is close to Bristol's. The diameter works independently of blue fill."
-      },
-      "legend-contrast": {
-        "answer": "yes",
-        "evidence": "The dark legend heading and the numerals 80, 20 and 5 sit outside the samples on the near-white background."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "The distinct bold line at the top reads ‘Hull handles the most parcels’, with a lighter context line underneath."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The Hull leader points to the map's biggest mark, visibly larger than Glasgow and London, as the headline says."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The subtitle identifies parcels handled in millions, United Kingdom hubs as the geographic coverage and 2025 as the period."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The almost-black title and slate subtitle both sit on a clear near-white band over the map."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "The source specifies AirDesign's simulated 2025 U.K. parcel hub throughput worked example. The remaining two lines credit the boundary and OS data."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "The small blue-gray attribution is legible on the near-white floor under the map, including the line about the Open Government Licence."
-      }
-    },
-    "consulting": {
-      "bubble-map-size": {
-        "answer": "yes",
-        "evidence": "The largest blue sample is paired with 80, the mid-sized one with 20, and the small dot with 5 underneath the bold ‘Parcels, millions’ key."
-      },
-      "bubble-map-anchor": {
-        "answer": "yes",
-        "evidence": "Each city name has a line to a distinct center on the map. The two southern circles are separately anchored west at Bristol and east at London."
-      },
-      "bubble-map-map-job": {
-        "answer": "yes",
-        "evidence": "Volume is shown by city location, with the largest circle at Hull and much smaller marks across the water at Belfast and in southern England."
-      },
-      "bubble-map-overlap": {
-        "answer": "n/a",
-        "evidence": "No overlapping circles are shown. On the west side, the Belfast disk sits on Northern Ireland and the Glasgow disk sits apart on Scotland."
-      },
-      "bubble-map-secondary": {
-        "answer": "n/a",
-        "evidence": "There is no secondary quantitative colour scale. The blue of all five hub disks is consistent, and the light gray shows the outline and boundaries."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "The Belfast caption's leader crosses from the white margin toward the small circle over Northern Ireland. Glasgow is on a separate, higher leader."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The right-side callout repeats ‘Hull’ from the finding, and the legend's ‘Parcels, millions’ uses the same words used for the subtitle's quantity."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Hull and London are set level on the right, while the longer Glasgow label also runs horizontally on the opposite side."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "There are no very long place names. Belfast and Bristol have room to appear in full at the left of their leader lines."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No categories are labeled beside bars. Five city names appear beside straight callouts leading back to geographic circles."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "The city lettering is nearly black against white. The words Glasgow and London are placed beyond the gray land fill."
-      },
-      "legend-only-if-needed": {
-        "answer": "yes",
-        "evidence": "Glasgow, Belfast, Bristol, Hull and London are identified in place. The separate symbols add a parcel-volume scale that those city names do not provide."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No keyed stacks are present. The legend samples discrete blue disks of three diameters rather than a sequence of segments."
-      },
-      "legend-unboxed": {
-        "answer": "yes",
-        "evidence": "The heading and samples sit in white space to the right with no overall border, even though each individual marker is outlined."
-      },
-      "legend-second-cue": {
-        "answer": "yes",
-        "evidence": "The number 80 is lined up with the widest sample and 20 with the next smaller one. Hull and Bristol can be matched by size without reading their colour."
-      },
-      "legend-contrast": {
-        "answer": "yes",
-        "evidence": "The heading above the circles and the separate numeric column are dark on pure white. No number is inside a blue sample."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "The large bold line ‘Hull handles the most parcels’ clearly heads the map and the smaller U.K. context."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Hull's bright circle exceeds all four other circles in diameter and is the closest match to the top reference size, supporting the headline."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The line immediately under the title states the amount in millions of parcels handled, the United Kingdom hub coverage and the year 2025."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The title is ink dark on white, and the smaller charcoal subtitle remains distinct through ‘2025, millions’."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "The footer identifies the parcel dataset as the AirDesign worked example for U.K. parcel hub throughput in 2025 and flags it as simulated, alongside the credited map boundaries."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "The three source lines are dark gray on white. The letters in the long boundary attribution retain the same separation as the first source line."
-      }
-    },
-    "editorial": {
-      "bubble-map-size": {
-        "answer": "yes",
-        "evidence": "The stand-alone parcel key puts three rust circles next to 80, 20 and 5, with a bold unit heading and visibly decreasing circle diameters."
-      },
-      "bubble-map-anchor": {
-        "answer": "yes",
-        "evidence": "Hull's symbol sits on the east side of northern England with a short leader, while Glasgow's longer leader reaches its distinct Scottish symbol."
-      },
-      "bubble-map-map-job": {
-        "answer": "yes",
-        "evidence": "The finding locates the highest volume at Hull. The map contrasts its large east-coast disk with smaller southern and Scottish hubs."
-      },
-      "bubble-map-overlap": {
-        "answer": "n/a",
-        "evidence": "There are no overlapping hub disks. Belfast and Glasgow occupy separate land areas, and their signs remain individually visible."
-      },
-      "bubble-map-secondary": {
-        "answer": "n/a",
-        "evidence": "No second measure is carried by colour. Belfast, Glasgow and the three English locations share rust, with parcel volumes differentiated only by circle size."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Bristol's label connects leftward from the southwestern point, and London connects rightward from the southeastern point at nearly the same height."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The map labels the largest circle Hull just as the title names it. The key repeats ‘Parcels’ and ‘millions’ from the chart text."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The words Bristol and Glasgow sit on level baselines, and the 80, 20 and 5 labels next to the circles read horizontally."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "There is no long place label requiring a shortening. Even Glasgow and Belfast appear in full as short words at the left."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "There are no bars or bar category boxes. The fine horizontal rules near London and Bristol link labels to circles on a map."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "City names use almost-black text over cream rather than over the gray geography. Belfast and Hull are readable at the ends of their leaders."
-      },
-      "legend-only-if-needed": {
-        "answer": "yes",
-        "evidence": "Location is already supplied by each city caption. The circle key supplies a different piece of information, a reference for volumes that are printed only in the key."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stacks use a key in this figure. The rust samples are whole circles arranged from the widest at 80 to the narrowest at 5."
-      },
-      "legend-unboxed": {
-        "answer": "yes",
-        "evidence": "The three markers and their parcel heading sit directly on cream with no panel or bounding stroke around the group."
-      },
-      "legend-second-cue": {
-        "answer": "yes",
-        "evidence": "Hull's rust circle is comparable in width with the legend's top circle labeled 80, while other hubs can be gauged against the smaller samples of the same colour."
-      },
-      "legend-contrast": {
-        "answer": "yes",
-        "evidence": "The near-black ‘Parcels, millions’ and its numerals sit fully on cream rather than over rust, giving all three values a clear background."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "The bold five-word title about Hull is prominently set above the lighter line describing U.K. hubs."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The rust disk next to the Hull callout dominates in size, while Glasgow, London and the other hubs are smaller, in line with the headline."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The context line gives parcel counts in millions for United Kingdom hubs and dates the data to 2025."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The title is dark and bold on a light cream field. The warm gray text under it remains distinctly darker than that same field."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "The first footer line gives the simulated 2025 U.K. parcel hub throughput example as the source, and the two subsequent lines credit ONS and OS for the geography."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Dark warm-gray letters remain clear on cream through the three footer lines, including ‘database right 2025’ at the bottom."
-      }
-    },
-    "midnight": {
-      "bubble-map-size": {
-        "answer": "yes",
-        "evidence": "A column of three white-rimmed circles against navy runs from the big 80 sample to 20 and then 5, with the scale identified as millions of parcels."
-      },
-      "bubble-map-anchor": {
-        "answer": "yes",
-        "evidence": "The rimmed hub symbols sit on the slate landmass, and the pale leader for Glasgow ends in Scotland while Belfast's meets its separate Northern Ireland circle."
-      },
-      "bubble-map-map-job": {
-        "answer": "yes",
-        "evidence": "The largest pale-blue symbol is on England's east coast at Hull. Other named sites such as London and Bristol are marked by substantially smaller disks."
-      },
-      "bubble-map-overlap": {
-        "answer": "n/a",
-        "evidence": "No circles touch. The white edges around Hull and London are fully distinct, with a broad gap between the two coastal sites."
-      },
-      "bubble-map-secondary": {
-        "answer": "n/a",
-        "evidence": "No secondary measure is encoded by colour. All hub circles are blue with white edges, and the slate land fill supplies geographic context."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Bristol's pale leader stops at the circle west of London, whose own line goes to the opposite side. The two nearly level captions refer to distinct dots."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The white label ‘Hull’ matches the place name in the title, and the key uses the same parcels and millions language as the subtitle."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The white names sit level at the sides of the slate map. None are rotated to follow the coast or the edges of the plotted symbols."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No hub uses a very long name. London and Glasgow are shown in full in one line each with room before the leaders."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bar categories are shown. The white center-left labels attach to map locations by pale strokes rather than labeling a bar."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "White Glasgow and Belfast type sits on dark navy outside the map, as do the white London, Bristol and Hull labels."
-      },
-      "legend-only-if-needed": {
-        "answer": "yes",
-        "evidence": "Each site already has a white name next to its leader. The legend provides the three numeric references for parcel volume that the names cannot convey."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "There are no keyed stacked segments. Each separate sample shows the diameter for one parcel volume, with 5 the smallest."
-      },
-      "legend-unboxed": {
-        "answer": "yes",
-        "evidence": "The sample circles and their numbers float on uninterrupted navy. Only the sample circles themselves have light rims."
-      },
-      "legend-second-cue": {
-        "answer": "yes",
-        "evidence": "The top white-rimmed reference is visibly closest to Hull in size. The 80 printed beside it identifies the example without relying on the shared fill hue."
-      },
-      "legend-contrast": {
-        "answer": "yes",
-        "evidence": "White numbers and a white heading sit on navy in the legend, to the side of the blue samples."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "The upper-left bold white heading gives the Hull finding above a separate pale line with the measure, scope and year."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The white-rimmed circle connected to Hull is the largest on the map, supporting the headline that places Hull first."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The small line under the headline describes 2025 quantities in millions of parcels handled by United Kingdom hubs."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The white title has strong contrast on navy, and the steel-blue subtitle, including its last word ‘millions’, is distinct on the same dark field."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "The small text names an AirDesign worked example of U.K. parcel hub throughput, year 2025, expressly marked simulated. It also identifies the boundary provider."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "The slate-blue source and licensing lines sit on clear dark navy below the southern tip of the map and are legible through the final year."
-      }
-    },
-    "neutral": {
-      "bubble-map-size": {
-        "answer": "yes",
-        "evidence": "A right-side unit heading is followed by individually outlined circle examples for 80, 20 and 5 million parcels, each printed alongside its sample."
-      },
-      "bubble-map-anchor": {
-        "answer": "yes",
-        "evidence": "The leader for each hub reaches a uniquely positioned circle. Belfast anchors on the separate western land area and London on the southeast of the main island."
-      },
-      "bubble-map-map-job": {
-        "answer": "yes",
-        "evidence": "It shows where volume peaks by placing the biggest symbol at Hull and comparing that location with the smaller markers at the other four hubs."
-      },
-      "bubble-map-overlap": {
-        "answer": "n/a",
-        "evidence": "There are no overlapping circles. The two southern disks are nearly level but separated by a wide stretch of land between Bristol and London."
-      },
-      "bubble-map-secondary": {
-        "answer": "n/a",
-        "evidence": "A second measure is not coloured. The blue disks use one treatment on the gray outline, and the only scale is keyed by circle size."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "The name to the right of the largest mark, Hull, is tethered to its edge, and Glasgow to the left is tethered to a distinct circle higher on the map."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "‘Hull’ appears unchanged between the upper-left title and the map caption. The scale names parcels in millions like the subtitle."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The words Belfast and Bristol follow the horizontal direction of their leaders, and the key heading and values are level."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No very long city label occurs. The one-word names include Bristol and Glasgow printed at their full lengths beside the outline."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars carry labels. The right-hand Hull and London captions each connect to a point on the geography with a leader."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "The city labels use deep ink in the clear white area surrounding the silhouette. London and Hull sit entirely outside the gray land fill."
-      },
-      "legend-only-if-needed": {
-        "answer": "yes",
-        "evidence": "The city names travel with the geographic marks, and the key is reserved for the unduplicated 80, 20 and 5 million size examples."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "There is no stack whose segments need ordering. The three entries on the right are freestanding circles with separate numbers."
-      },
-      "legend-unboxed": {
-        "answer": "yes",
-        "evidence": "The size key is in the white area off the map and has no visible frame enclosing the heading, figures and samples."
-      },
-      "legend-second-cue": {
-        "answer": "yes",
-        "evidence": "The reference circles vary clearly in diameter and have aligned values. The biggest keyed disc matches the large Hull disc by size."
-      },
-      "legend-contrast": {
-        "answer": "yes",
-        "evidence": "The dark caption over the size examples and the numerals to their right sit on white with clean space around them."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "A black bold sentence at the upper left reports the Hull result, set distinctly above the gray single-line subtitle."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Hull's mark is larger even than the prominent Glasgow mark, giving a visual match for ‘handles the most parcels’."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The subtitle provides the year 2025, the United Kingdom hubs as the comparison, and millions as the unit for parcels handled."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The bold title is almost black and its supporting text is dark gray against the blank white space above the map."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "The first attribution line identifies the simulated AirDesign U.K. parcel hub throughput worked example for 2025, with the boundary licence and Crown credit on their own lines."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "The gray footer text remains distinct on the white field across all three lines, through the Open Government Licence text and final date."
-      }
-    },
-    "technical": {
-      "bubble-map-size": {
-        "answer": "yes",
-        "evidence": "The scale headed ‘Parcels, millions’ shows three separated steel-blue circles with decreasing sizes beside 80, 20 and 5."
-      },
-      "bubble-map-anchor": {
-        "answer": "yes",
-        "evidence": "The circles lie within recognizable areas of the U.K. shape and the leader lines identify specific sites, including the two distinct southern points for Bristol and London."
-      },
-      "bubble-map-map-job": {
-        "answer": "yes",
-        "evidence": "The largest parcel value occurs at the Hull site at England's eastern edge, and the map locates smaller volumes at Glasgow, Belfast, Bristol and London."
-      },
-      "bubble-map-overlap": {
-        "answer": "n/a",
-        "evidence": "No hub circles overlap. Around the two southern symbols, both dark rims are complete and the gray map is visible between Bristol and London."
-      },
-      "bubble-map-secondary": {
-        "answer": "n/a",
-        "evidence": "There is no extra data measure in colour. One steel-blue fill is repeated across the map marks, and the key distinguishes values by diameter."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "The line after Belfast terminates at the small marker on Northern Ireland and the line before Hull begins at the large marker on England's east side."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The key uses ‘Parcels, millions’ for the same measure and unit given in the subtitle. The lead site's label uses Hull exactly as in the headline."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Even displaced labels such as Bristol and London read straight across with no tilt. The title of the size key is also horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No unusually long hub name is used. Glasgow and Belfast are written in full on their two separate left-hand callouts."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No category labels accompany bars. The long rules next to Glasgow and Bristol are callouts that lead into circular sites."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark navy name labels sit on the cool near-white field. London and Belfast remain clear beyond the gray areas of the map."
-      },
-      "legend-only-if-needed": {
-        "answer": "yes",
-        "evidence": "The darker labels identify all five hub locations directly. The separate key supplies numeric parcel-volume references that otherwise cannot be read from a diameter."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stack has a key here. The right column calibrates whole-circle marks with three values and the corresponding circles beside the values."
-      },
-      "legend-unboxed": {
-        "answer": "yes",
-        "evidence": "The parcel reference sits open to the right of the map. Individual samples have navy rings but the scale as a group has no frame."
-      },
-      "legend-second-cue": {
-        "answer": "yes",
-        "evidence": "The diameter of the circle next to 80 is close to Hull's, and the circle next to 20 is close to Bristol's. Matching the outlines works without colour."
-      },
-      "legend-contrast": {
-        "answer": "yes",
-        "evidence": "The legend heading and its numbers are deep navy on the pale blue-gray field, separate from the darker circle fills."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "‘Hull handles the most parcels’ is a bold line at the top above the distinctly smaller U.K. hub description."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The most prominent disk is the one linked to Hull, and it is wider than every remaining hub circle, matching the title."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The subtitle ties counts in millions to parcels handled by United Kingdom hubs and includes the year 2025."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The dark navy headline and the slate subtitle both use the same uninterrupted pale blue-gray ground above the map."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "Below the geography the source identifies AirDesign's simulated U.K. parcel hub throughput example in 2025, then separately credits ONS boundaries and OS data."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "The three left-aligned attribution lines use dark slate on a very light cool background, including the full boundary licence line."
-      }
-    }
-  },
+  "images": {},
+  "answers": {},
   "history": [
     {
       "definition": "sha256:6e8e37b53e43ec5315260f8bb4865178989e2fd63dd0bc4b2847a766ff759365",
@@ -2489,6 +1941,1355 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:b8d0f7e6e34e5ac00f0c8e3f9c56283c7c02d95aa3dbac915d6e12789a1cb236",
+      "checklist": "sha256:8608abafc1667d934f66b0e5b69708dcfef8381825ba0e1e31c89b2a1fc118d3",
+      "images": {
+        "clinical": "sha256:6e2e4ca60858eae3d16c7216193d835edaefdb9ebdb0649d4af6ed9ae5e7f055",
+        "consulting": "sha256:50e4a2b99f4b9f00dbd8da7daba96ba323aa8933db85b57ecc456e773c07d7c4",
+        "editorial": "sha256:eb0a1bf0935617b824193f22aa9edfe607b38be99d35a517954e67ba3b12b5d1",
+        "midnight": "sha256:a963256c2c5ced5b25c8f6e5f87378265856fcf25aa2a31bbbf97dd4417c327b",
+        "neutral": "sha256:c400ba459224f0c01b212d3987d0024c55a38dd9203a2e26d633ffb4e4091a58",
+        "technical": "sha256:f24be0a67aaeb61223f80901595db52cde2eb70712bfa3efa2f6204033ac899f"
+      },
+      "date": "2026-12-06",
+      "answers": {
+        "clinical": {
+          "bubble-map-size": {
+            "answer": "yes",
+            "evidence": "To the right of the U.K. outline, ‘Parcels, millions’ heads three outlined sample circles labeled 80, 20 and 5 in descending size."
+          },
+          "bubble-map-anchor": {
+            "answer": "yes",
+            "evidence": "Five circles sit on the land silhouette. Belfast is on Northern Ireland and Glasgow on Scotland, with leaders connecting the printed names to the actual circles."
+          },
+          "bubble-map-map-job": {
+            "answer": "yes",
+            "evidence": "The largest parcel mark is placed at Hull on the east of England. It stands out among the smaller circles at the other named U.K. hubs."
+          },
+          "bubble-map-overlap": {
+            "answer": "n/a",
+            "evidence": "No hub circles overlap. The Bristol and London disks are almost level but sit well apart on the south of the main island."
+          },
+          "bubble-map-secondary": {
+            "answer": "n/a",
+            "evidence": "No second measure is shown through colour. The same blue treatment is used at Glasgow and Hull, while their different areas represent parcel volume."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The short leader next to Hull touches the largest circle, and the longer rightward leader by London meets the separate circle farther south."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The title and map both call the leading hub Hull. The scale uses ‘Parcels, millions’, repeating the measure and unit in the subtitle."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Glasgow and Belfast sit on horizontal text lines to the left of the silhouette, and the scale list on the right is upright as well."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long hub names are present. All five are single words, and Glasgow fits at its regular size beside its leader."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no horizontal bars with category captions. The horizontal strokes beside Bristol and Belfast are leader lines that end at disks."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The Bristol and London text sits outside the land silhouette in deep ink on open near-white space, as do the other city names."
+          },
+          "legend-only-if-needed": {
+            "answer": "yes",
+            "evidence": "The map names the hubs with leaders, and the separate key adds the units and circles needed to estimate amounts from the marks' sizes."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "There is no stack with a key. The 80, 20 and 5 entries are individual circle sizes, shown one below another."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The size key is freestanding in the white area east of the map. The only outlines are those directly around the three sample circles."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "The outer diameter of the 80 sample closely matches Hull's mark, and the 20 circle is close to Bristol's. The diameter works independently of blue fill."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "The dark legend heading and the numerals 80, 20 and 5 sit outside the samples on the near-white background."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The distinct bold line at the top reads ‘Hull handles the most parcels’, with a lighter context line underneath."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The Hull leader points to the map's biggest mark, visibly larger than Glasgow and London, as the headline says."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The subtitle identifies parcels handled in millions, United Kingdom hubs as the geographic coverage and 2025 as the period."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The almost-black title and slate subtitle both sit on a clear near-white band over the map."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "The source specifies AirDesign's simulated 2025 U.K. parcel hub throughput worked example. The remaining two lines credit the boundary and OS data."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "The small blue-gray attribution is legible on the near-white floor under the map, including the line about the Open Government Licence."
+          }
+        },
+        "consulting": {
+          "bubble-map-size": {
+            "answer": "yes",
+            "evidence": "The largest blue sample is paired with 80, the mid-sized one with 20, and the small dot with 5 underneath the bold ‘Parcels, millions’ key."
+          },
+          "bubble-map-anchor": {
+            "answer": "yes",
+            "evidence": "Each city name has a line to a distinct center on the map. The two southern circles are separately anchored west at Bristol and east at London."
+          },
+          "bubble-map-map-job": {
+            "answer": "yes",
+            "evidence": "Volume is shown by city location, with the largest circle at Hull and much smaller marks across the water at Belfast and in southern England."
+          },
+          "bubble-map-overlap": {
+            "answer": "n/a",
+            "evidence": "No overlapping circles are shown. On the west side, the Belfast disk sits on Northern Ireland and the Glasgow disk sits apart on Scotland."
+          },
+          "bubble-map-secondary": {
+            "answer": "n/a",
+            "evidence": "There is no secondary quantitative colour scale. The blue of all five hub disks is consistent, and the light gray shows the outline and boundaries."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The Belfast caption's leader crosses from the white margin toward the small circle over Northern Ireland. Glasgow is on a separate, higher leader."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The right-side callout repeats ‘Hull’ from the finding, and the legend's ‘Parcels, millions’ uses the same words used for the subtitle's quantity."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Hull and London are set level on the right, while the longer Glasgow label also runs horizontally on the opposite side."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "There are no very long place names. Belfast and Bristol have room to appear in full at the left of their leader lines."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No categories are labeled beside bars. Five city names appear beside straight callouts leading back to geographic circles."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The city lettering is nearly black against white. The words Glasgow and London are placed beyond the gray land fill."
+          },
+          "legend-only-if-needed": {
+            "answer": "yes",
+            "evidence": "Glasgow, Belfast, Bristol, Hull and London are identified in place. The separate symbols add a parcel-volume scale that those city names do not provide."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No keyed stacks are present. The legend samples discrete blue disks of three diameters rather than a sequence of segments."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The heading and samples sit in white space to the right with no overall border, even though each individual marker is outlined."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "The number 80 is lined up with the widest sample and 20 with the next smaller one. Hull and Bristol can be matched by size without reading their colour."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "The heading above the circles and the separate numeric column are dark on pure white. No number is inside a blue sample."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The large bold line ‘Hull handles the most parcels’ clearly heads the map and the smaller U.K. context."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Hull's bright circle exceeds all four other circles in diameter and is the closest match to the top reference size, supporting the headline."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The line immediately under the title states the amount in millions of parcels handled, the United Kingdom hub coverage and the year 2025."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The title is ink dark on white, and the smaller charcoal subtitle remains distinct through ‘2025, millions’."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "The footer identifies the parcel dataset as the AirDesign worked example for U.K. parcel hub throughput in 2025 and flags it as simulated, alongside the credited map boundaries."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "The three source lines are dark gray on white. The letters in the long boundary attribution retain the same separation as the first source line."
+          }
+        },
+        "editorial": {
+          "bubble-map-size": {
+            "answer": "yes",
+            "evidence": "The stand-alone parcel key puts three rust circles next to 80, 20 and 5, with a bold unit heading and visibly decreasing circle diameters."
+          },
+          "bubble-map-anchor": {
+            "answer": "yes",
+            "evidence": "Hull's symbol sits on the east side of northern England with a short leader, while Glasgow's longer leader reaches its distinct Scottish symbol."
+          },
+          "bubble-map-map-job": {
+            "answer": "yes",
+            "evidence": "The finding locates the highest volume at Hull. The map contrasts its large east-coast disk with smaller southern and Scottish hubs."
+          },
+          "bubble-map-overlap": {
+            "answer": "n/a",
+            "evidence": "There are no overlapping hub disks. Belfast and Glasgow occupy separate land areas, and their signs remain individually visible."
+          },
+          "bubble-map-secondary": {
+            "answer": "n/a",
+            "evidence": "No second measure is carried by colour. Belfast, Glasgow and the three English locations share rust, with parcel volumes differentiated only by circle size."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Bristol's label connects leftward from the southwestern point, and London connects rightward from the southeastern point at nearly the same height."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The map labels the largest circle Hull just as the title names it. The key repeats ‘Parcels’ and ‘millions’ from the chart text."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The words Bristol and Glasgow sit on level baselines, and the 80, 20 and 5 labels next to the circles read horizontally."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "There is no long place label requiring a shortening. Even Glasgow and Belfast appear in full as short words at the left."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no bars or bar category boxes. The fine horizontal rules near London and Bristol link labels to circles on a map."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "City names use almost-black text over cream rather than over the gray geography. Belfast and Hull are readable at the ends of their leaders."
+          },
+          "legend-only-if-needed": {
+            "answer": "yes",
+            "evidence": "Location is already supplied by each city caption. The circle key supplies a different piece of information, a reference for volumes that are printed only in the key."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stacks use a key in this figure. The rust samples are whole circles arranged from the widest at 80 to the narrowest at 5."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The three markers and their parcel heading sit directly on cream with no panel or bounding stroke around the group."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Hull's rust circle is comparable in width with the legend's top circle labeled 80, while other hubs can be gauged against the smaller samples of the same colour."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "The near-black ‘Parcels, millions’ and its numerals sit fully on cream rather than over rust, giving all three values a clear background."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The bold five-word title about Hull is prominently set above the lighter line describing U.K. hubs."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The rust disk next to the Hull callout dominates in size, while Glasgow, London and the other hubs are smaller, in line with the headline."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The context line gives parcel counts in millions for United Kingdom hubs and dates the data to 2025."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The title is dark and bold on a light cream field. The warm gray text under it remains distinctly darker than that same field."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "The first footer line gives the simulated 2025 U.K. parcel hub throughput example as the source, and the two subsequent lines credit ONS and OS for the geography."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Dark warm-gray letters remain clear on cream through the three footer lines, including ‘database right 2025’ at the bottom."
+          }
+        },
+        "midnight": {
+          "bubble-map-size": {
+            "answer": "yes",
+            "evidence": "A column of three white-rimmed circles against navy runs from the big 80 sample to 20 and then 5, with the scale identified as millions of parcels."
+          },
+          "bubble-map-anchor": {
+            "answer": "yes",
+            "evidence": "The rimmed hub symbols sit on the slate landmass, and the pale leader for Glasgow ends in Scotland while Belfast's meets its separate Northern Ireland circle."
+          },
+          "bubble-map-map-job": {
+            "answer": "yes",
+            "evidence": "The largest pale-blue symbol is on England's east coast at Hull. Other named sites such as London and Bristol are marked by substantially smaller disks."
+          },
+          "bubble-map-overlap": {
+            "answer": "n/a",
+            "evidence": "No circles touch. The white edges around Hull and London are fully distinct, with a broad gap between the two coastal sites."
+          },
+          "bubble-map-secondary": {
+            "answer": "n/a",
+            "evidence": "No secondary measure is encoded by colour. All hub circles are blue with white edges, and the slate land fill supplies geographic context."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Bristol's pale leader stops at the circle west of London, whose own line goes to the opposite side. The two nearly level captions refer to distinct dots."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The white label ‘Hull’ matches the place name in the title, and the key uses the same parcels and millions language as the subtitle."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The white names sit level at the sides of the slate map. None are rotated to follow the coast or the edges of the plotted symbols."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No hub uses a very long name. London and Glasgow are shown in full in one line each with room before the leaders."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bar categories are shown. The white center-left labels attach to map locations by pale strokes rather than labeling a bar."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "White Glasgow and Belfast type sits on dark navy outside the map, as do the white London, Bristol and Hull labels."
+          },
+          "legend-only-if-needed": {
+            "answer": "yes",
+            "evidence": "Each site already has a white name next to its leader. The legend provides the three numeric references for parcel volume that the names cannot convey."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "There are no keyed stacked segments. Each separate sample shows the diameter for one parcel volume, with 5 the smallest."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The sample circles and their numbers float on uninterrupted navy. Only the sample circles themselves have light rims."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "The top white-rimmed reference is visibly closest to Hull in size. The 80 printed beside it identifies the example without relying on the shared fill hue."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "White numbers and a white heading sit on navy in the legend, to the side of the blue samples."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The upper-left bold white heading gives the Hull finding above a separate pale line with the measure, scope and year."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The white-rimmed circle connected to Hull is the largest on the map, supporting the headline that places Hull first."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The small line under the headline describes 2025 quantities in millions of parcels handled by United Kingdom hubs."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The white title has strong contrast on navy, and the steel-blue subtitle, including its last word ‘millions’, is distinct on the same dark field."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "The small text names an AirDesign worked example of U.K. parcel hub throughput, year 2025, expressly marked simulated. It also identifies the boundary provider."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "The slate-blue source and licensing lines sit on clear dark navy below the southern tip of the map and are legible through the final year."
+          }
+        },
+        "neutral": {
+          "bubble-map-size": {
+            "answer": "yes",
+            "evidence": "A right-side unit heading is followed by individually outlined circle examples for 80, 20 and 5 million parcels, each printed alongside its sample."
+          },
+          "bubble-map-anchor": {
+            "answer": "yes",
+            "evidence": "The leader for each hub reaches a uniquely positioned circle. Belfast anchors on the separate western land area and London on the southeast of the main island."
+          },
+          "bubble-map-map-job": {
+            "answer": "yes",
+            "evidence": "It shows where volume peaks by placing the biggest symbol at Hull and comparing that location with the smaller markers at the other four hubs."
+          },
+          "bubble-map-overlap": {
+            "answer": "n/a",
+            "evidence": "There are no overlapping circles. The two southern disks are nearly level but separated by a wide stretch of land between Bristol and London."
+          },
+          "bubble-map-secondary": {
+            "answer": "n/a",
+            "evidence": "A second measure is not coloured. The blue disks use one treatment on the gray outline, and the only scale is keyed by circle size."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The name to the right of the largest mark, Hull, is tethered to its edge, and Glasgow to the left is tethered to a distinct circle higher on the map."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "‘Hull’ appears unchanged between the upper-left title and the map caption. The scale names parcels in millions like the subtitle."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The words Belfast and Bristol follow the horizontal direction of their leaders, and the key heading and values are level."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long city label occurs. The one-word names include Bristol and Glasgow printed at their full lengths beside the outline."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars carry labels. The right-hand Hull and London captions each connect to a point on the geography with a leader."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The city labels use deep ink in the clear white area surrounding the silhouette. London and Hull sit entirely outside the gray land fill."
+          },
+          "legend-only-if-needed": {
+            "answer": "yes",
+            "evidence": "The city names travel with the geographic marks, and the key is reserved for the unduplicated 80, 20 and 5 million size examples."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "There is no stack whose segments need ordering. The three entries on the right are freestanding circles with separate numbers."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The size key is in the white area off the map and has no visible frame enclosing the heading, figures and samples."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "The reference circles vary clearly in diameter and have aligned values. The biggest keyed disc matches the large Hull disc by size."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "The dark caption over the size examples and the numerals to their right sit on white with clean space around them."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "A black bold sentence at the upper left reports the Hull result, set distinctly above the gray single-line subtitle."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Hull's mark is larger even than the prominent Glasgow mark, giving a visual match for ‘handles the most parcels’."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The subtitle provides the year 2025, the United Kingdom hubs as the comparison, and millions as the unit for parcels handled."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The bold title is almost black and its supporting text is dark gray against the blank white space above the map."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "The first attribution line identifies the simulated AirDesign U.K. parcel hub throughput worked example for 2025, with the boundary licence and Crown credit on their own lines."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "The gray footer text remains distinct on the white field across all three lines, through the Open Government Licence text and final date."
+          }
+        },
+        "technical": {
+          "bubble-map-size": {
+            "answer": "yes",
+            "evidence": "The scale headed ‘Parcels, millions’ shows three separated steel-blue circles with decreasing sizes beside 80, 20 and 5."
+          },
+          "bubble-map-anchor": {
+            "answer": "yes",
+            "evidence": "The circles lie within recognizable areas of the U.K. shape and the leader lines identify specific sites, including the two distinct southern points for Bristol and London."
+          },
+          "bubble-map-map-job": {
+            "answer": "yes",
+            "evidence": "The largest parcel value occurs at the Hull site at England's eastern edge, and the map locates smaller volumes at Glasgow, Belfast, Bristol and London."
+          },
+          "bubble-map-overlap": {
+            "answer": "n/a",
+            "evidence": "No hub circles overlap. Around the two southern symbols, both dark rims are complete and the gray map is visible between Bristol and London."
+          },
+          "bubble-map-secondary": {
+            "answer": "n/a",
+            "evidence": "There is no extra data measure in colour. One steel-blue fill is repeated across the map marks, and the key distinguishes values by diameter."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The line after Belfast terminates at the small marker on Northern Ireland and the line before Hull begins at the large marker on England's east side."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The key uses ‘Parcels, millions’ for the same measure and unit given in the subtitle. The lead site's label uses Hull exactly as in the headline."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Even displaced labels such as Bristol and London read straight across with no tilt. The title of the size key is also horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No unusually long hub name is used. Glasgow and Belfast are written in full on their two separate left-hand callouts."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category labels accompany bars. The long rules next to Glasgow and Bristol are callouts that lead into circular sites."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy name labels sit on the cool near-white field. London and Belfast remain clear beyond the gray areas of the map."
+          },
+          "legend-only-if-needed": {
+            "answer": "yes",
+            "evidence": "The darker labels identify all five hub locations directly. The separate key supplies numeric parcel-volume references that otherwise cannot be read from a diameter."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack has a key here. The right column calibrates whole-circle marks with three values and the corresponding circles beside the values."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The parcel reference sits open to the right of the map. Individual samples have navy rings but the scale as a group has no frame."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "The diameter of the circle next to 80 is close to Hull's, and the circle next to 20 is close to Bristol's. Matching the outlines works without colour."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "The legend heading and its numbers are deep navy on the pale blue-gray field, separate from the darker circle fills."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "‘Hull handles the most parcels’ is a bold line at the top above the distinctly smaller U.K. hub description."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The most prominent disk is the one linked to Hull, and it is wider than every remaining hub circle, matching the title."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The subtitle ties counts in millions to parcels handled by United Kingdom hubs and includes the year 2025."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The dark navy headline and the slate subtitle both use the same uninterrupted pale blue-gray ground above the map."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Below the geography the source identifies AirDesign's simulated U.K. parcel hub throughput example in 2025, then separately credits ONS boundaries and OS data."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "The three left-aligned attribution lines use dark slate on a very light cool background, including the full boundary licence line."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "bubble-map-size",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "bubble-map-anchor",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "bubble-map-map-job",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "bubble-map-overlap",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "bubble-map-secondary",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-identifies-target",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-plain-terms",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-horizontal",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-long-category",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-contrast",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "legend-only-if-needed",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "legend-stack-order",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "legend-unboxed",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "legend-second-cue",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "legend-contrast",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-present",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-finding",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-statistical-context",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-contrast",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "source-line-specific",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "source-line-contrast",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "bubble-map-size",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "bubble-map-anchor",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "bubble-map-map-job",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "bubble-map-overlap",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "bubble-map-secondary",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-identifies-target",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-plain-terms",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-horizontal",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-long-category",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-contrast",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "legend-only-if-needed",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "legend-stack-order",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "legend-unboxed",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "legend-second-cue",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "legend-contrast",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-present",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-finding",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-statistical-context",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-contrast",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "source-line-specific",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "source-line-contrast",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "bubble-map-size",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "bubble-map-anchor",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "bubble-map-map-job",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "bubble-map-overlap",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "bubble-map-secondary",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-identifies-target",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-plain-terms",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-horizontal",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-long-category",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-contrast",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "legend-only-if-needed",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "legend-stack-order",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "legend-unboxed",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "legend-second-cue",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "legend-contrast",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-present",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-finding",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-statistical-context",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-contrast",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "source-line-specific",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "source-line-contrast",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "bubble-map-size",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "bubble-map-anchor",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "bubble-map-map-job",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "bubble-map-overlap",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "bubble-map-secondary",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-identifies-target",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-plain-terms",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-horizontal",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-long-category",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-contrast",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "legend-only-if-needed",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "legend-stack-order",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "legend-unboxed",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "legend-second-cue",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "legend-contrast",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-present",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-finding",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-statistical-context",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-contrast",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "source-line-specific",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "source-line-contrast",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "bubble-map-size",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "bubble-map-anchor",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "bubble-map-map-job",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "bubble-map-overlap",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "bubble-map-secondary",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-identifies-target",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-plain-terms",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-horizontal",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-long-category",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-contrast",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "legend-only-if-needed",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "legend-stack-order",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "legend-unboxed",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "legend-second-cue",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "legend-contrast",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-present",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-finding",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-statistical-context",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-contrast",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "source-line-specific",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "source-line-contrast",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "bubble-map-size",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "bubble-map-anchor",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "bubble-map-map-job",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "bubble-map-overlap",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "bubble-map-secondary",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-identifies-target",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-plain-terms",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-horizontal",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-long-category",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-contrast",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "legend-only-if-needed",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "legend-stack-order",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "legend-unboxed",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "legend-second-cue",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "legend-contrast",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-present",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-finding",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-statistical-context",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-contrast",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "source-line-specific",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "source-line-contrast",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        }
+      ]
     }
   ]
 }

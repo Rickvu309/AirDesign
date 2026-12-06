@@ -1,6 +1,6 @@
 {
   "block": "maturity-ladder",
-  "definition": "sha256:e2c9ee51647fb09c805201d714897e122849513a6a0e068a5d89ff23fe6b636f",
+  "definition": "sha256:ca6e727fa5afb3bfd5a78546e313f9cbd7994b241f864363e3fe3c72c5f6554b",
   "checklist": "sha256:e8bd6eb7be3b99ff6c97aefcbfbb669228855881fa30df7fce85e14539bc6bb0",
   "judge": {
     "vendor": "tencent",
