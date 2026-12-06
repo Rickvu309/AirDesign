@@ -169,6 +169,7 @@ export function posterLayout(
     within = new Map(),
     links,
     path,
+    emphasise = false,
     spread = false,
     keyFor,
     cards: cardText = "bracketed",
@@ -181,6 +182,7 @@ export function posterLayout(
     readonly parts: readonly ZonePart[]
     readonly links: readonly ZoneLink[]
     readonly path: readonly string[]
+    readonly emphasise?: boolean
     readonly spread?: boolean
     readonly keyFor: KeyFor
     readonly refuse: Refuse
@@ -189,7 +191,7 @@ export function posterLayout(
 ): { readonly child: LayoutFrame; readonly lanes: ReadonlyMap<string, readonly Channel[]> } {
   const sizes = posterSizes(kit)
   const { page, gap, stepsWidth } = sizes
-  const steps = pathSteps(path, links, refuse)
+  const steps = emphasise ? [] : pathSteps(path, links, refuse)
   const width = steps.length === 0 ? page.w : page.w - stepsWidth - gap
   const room = { x: 0, y: 0, w: width, h: page.h }
   const banded =
@@ -218,7 +220,17 @@ export function posterLayout(
   const boundaries = [...composed.boundaries, ...(marked?.boundaries ?? [])]
   const headings = [...composed.headings, ...(marked?.headings ?? [])]
   const { arrows, lanes } = routeLinks(
-    { links, cards, boundaries, headings, room, numberOf: (link) => steps.indexOf(link) + 1, keyFor, refuse },
+    {
+      links,
+      cards,
+      boundaries,
+      headings,
+      room,
+      numberOf: (link) => steps.indexOf(link) + 1,
+      emphasised: emphasise ? path : [],
+      keyFor,
+      refuse,
+    },
     kit,
     labelRoom,
   )

@@ -20,11 +20,23 @@ const handEditFixtures: Readonly<Record<string, Readonly<Record<string, unknown>
       { from: "Duplicate removal", to: "tax_clean", says: "Unique events", over: "ORC" },
     ],
   },
+  "deployment-view": {
+    links: [
+      { from: "Web application (Java)", to: "API application (Java)", over: "HTTPS" },
+      { from: "API application (Java)", to: "PostgreSQL database", over: "SQL" },
+    ],
+  },
   "iot-edge": {
     links: [
       { from: "Vibration sensors", to: "Line 3 gateway", says: "Pump vibration", over: "Modbus" },
       { from: "Temperature sensors", to: "Line 3 gateway", says: "Motor heat", over: "Modbus" },
       { from: "Line 3 gateway", to: "AWS IoT Core", says: "Stored batches", over: "MQTT" },
+    ],
+  },
+  "kubernetes-cluster": {
+    links: [
+      { from: "payments Pods", to: "ledger Pods", over: "SQL" },
+      { from: "ledger Pods", to: "payments Pods", over: "gRPC" },
     ],
   },
   "mlops-lifecycle": {

@@ -1,0 +1,7 @@
+{
+  "id": "G4-TOPO-K8S-SERVICE",
+  "title": "Kubernetes documentation, Service",
+  "url": "https://kubernetes.io/docs/concepts/services-networking/service/",
+  "tier": 1,
+  "read": "summary"
+}

@@ -10,6 +10,7 @@ import { architectureRows } from "./suite-architecture.js"
 import { capabilityMapRow } from "./capability-map-scenarios.js"
 import { contextMapRow } from "./context-map-scenarios.js"
 import { dataMeshRow } from "./data-mesh-scenarios.js"
+import { deploymentBlockRows } from "./deployment-blocks-scenarios.js"
 import { gridRows } from "./grid-blocks-scenarios.js"
 import { landingZoneRow } from "./landing-zone-scenarios.js"
 import { edgeNetworkRow } from "./suite-edge-network.js"
@@ -524,6 +525,7 @@ export const suite: readonly SuiteRow[] = [
   landingZoneRow,
   dataMeshRow,
   contextMapRow,
+  ...deploymentBlockRows,
   ...gridRows,
   {
     task: {

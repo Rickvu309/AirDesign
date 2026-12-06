@@ -229,6 +229,7 @@ export function routeLinks<L extends PosterLink>(
     room,
     keepClear = [],
     numberOf,
+    emphasised = [],
     keyFor,
     refuse,
   }: {
@@ -239,6 +240,7 @@ export function routeLinks<L extends PosterLink>(
     readonly room: Rect
     readonly keepClear?: readonly Rect[]
     readonly numberOf: (link: L) => number
+    readonly emphasised?: readonly string[]
     readonly keyFor: (name: string) => string
     readonly refuse: (field: string, note: string) => never
   },
@@ -299,7 +301,12 @@ export function routeLinks<L extends PosterLink>(
   const arrows = planned.flatMap(({ link: { from, to }, label, number, routed }) => {
     if (routed === undefined) return refuse("links", `no two-bend gutter route from ${from} to ${to}`)
     const name = `${keyFor(from)} to ${keyFor(to)}`
-    const arrow = kit.part("arrow", { name, from: keyFor(from), to: keyFor(to) })
+    const arrow = kit.part("arrow", {
+      name,
+      from: keyFor(from),
+      to: keyFor(to),
+      ...(emphasised.some((each, at) => each === to && emphasised[at - 1] === from) ? { emphasis: "emphasised" } : {}),
+    })
     const geometry = arrow.props?.geometry
     if (
       typeof geometry !== "object" ||

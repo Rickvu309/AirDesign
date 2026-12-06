@@ -57,4 +57,11 @@ describe("emphasised path", () => {
     }
     for (const name of ["Client to Worker"]) expect(lit.get(name)).toBe(plain.get(name))
   })
+
+  it("draws a poster's path thick without a steps panel when asked", () => {
+    const lit = arrows({ form: "poster", growth: 1, emphasisePath: true, routing: "automatic" })
+    for (const name of ["Client to Gateway", "Gateway to Store"]) expect(lit.get(name)).toContain("accent1")
+    expect(lit.get("Client to Worker")).not.toContain("accent1")
+    expect([...lit.keys()].some((name) => name.startsWith("Step"))).toBe(false)
+  })
 })

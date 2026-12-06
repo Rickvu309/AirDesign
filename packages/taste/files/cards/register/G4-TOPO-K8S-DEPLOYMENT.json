@@ -1,0 +1,7 @@
+{
+  "id": "G4-TOPO-K8S-DEPLOYMENT",
+  "title": "Kubernetes documentation, Deployments",
+  "url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/",
+  "tier": 1,
+  "read": "summary"
+}
