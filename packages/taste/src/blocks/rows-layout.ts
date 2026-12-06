@@ -3,7 +3,15 @@ import { type Child, type LayoutFrame, type Place } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { markPlate } from "./dark-marks.js"
 import { type Channel, type Gutter, rowsLanes } from "./rows-lanes.js"
-import { besideHeight, type CardText, iconBeside, labelled, labelledCaption, labelledWords } from "./card-labels.js"
+import {
+  besideHeight,
+  type CardText,
+  iconBeside,
+  labelled,
+  labelledCaption,
+  labelledWords,
+  marked,
+} from "./card-labels.js"
 import { checkLinks, keysFor, type Zone, type ZonePart } from "./zone-layout.js"
 import type { ZoneLink } from "./zone-links.js"
 
@@ -75,12 +83,16 @@ function lowered(child: Child, down: number): Child {
 function cardHeight(part: ZonePart, width: number, kit: Kit, cards: CardText) {
   const { name, type, technology, does, icon } = part
   const inset = kit.number("{part.node.inset.compact}")
-  if (labelled(cards, icon) && !person(part))
+  if (labelled(cards) && !person(part))
     return Math.ceil(
       besideHeight(
         labelledCaption(part),
         width,
-        { inset: inset, icon: kit.number("{part.node.icon}"), gap: kit.number("{part.node.icon.gap}") },
+        {
+          inset: inset,
+          icon: marked(icon) ? kit.number("{part.node.icon}") : 0,
+          gap: marked(icon) ? kit.number("{part.node.icon.gap}") : 0,
+        },
         kit,
       ),
     )
@@ -152,7 +164,7 @@ export function rowsLayout(
     const layer = key(name)
     const rect = { ...local, x: local.x + origin.x, y: local.y + origin.y }
     cardBoxes.set(name.trim(), rect)
-    const beside = labelled(cardText, icon)
+    const beside = labelled(cardText) && !person(part)
     const node = kit.part(
       "node",
       {
@@ -169,6 +181,7 @@ export function rowsLayout(
     )
     const mark = { icon: nodeIcon, inset: cardInset, gap: nodeIconGap }
     if (!beside) return [node, ...markPlate(layer, icon.trim(), local, mark, kit)]
+    if (!marked(icon)) return [node]
     const plates = markPlate(layer, icon.trim(), { ...local, w: 2 * cardInset + nodeIcon }, mark, kit)
     return [iconBeside(node), ...plates.map((plate) => lowered(plate, (local.h - nodeIcon) / 2 - cardInset))]
   }

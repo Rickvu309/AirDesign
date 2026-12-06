@@ -43,7 +43,9 @@ export function linkKey(what: string, how: string, cards: CardText) {
   return `${what} ${protocolWord(how, cards)}`
 }
 
-export const labelled = (cards: CardText | undefined, icon = "") => cards === "labelled" && icon.trim() !== ""
+export const labelled = (cards: CardText | undefined) => cards === "labelled"
+
+export const marked = (icon = "") => icon.trim() !== ""
 
 export function iconBeside<T extends Child>(node: T): T {
   if (!("props" in node) || node.type !== "frame") return node

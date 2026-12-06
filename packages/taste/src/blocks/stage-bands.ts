@@ -1,7 +1,7 @@
 import type { Child, LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { labelIn, stageLayout, type StageLayout, type StageLayoutInput } from "./stage-layout.js"
-import { besideHeight, iconBeside, labelled, labelledCaption, labelledWords } from "./card-labels.js"
+import { besideHeight, iconBeside, labelled, labelledCaption, labelledWords, marked } from "./card-labels.js"
 import { keysFor, type ZonePart } from "./zone-layout.js"
 import { laneArrow, type ZoneLink } from "./zone-links.js"
 
@@ -74,12 +74,16 @@ export function stageBands(input: StageBandsInput, kit: Kit): Pick<StageLayout, 
   const inset = kit.number("{part.node.inset.compact}")
   const cardText = input.cards ?? "bracketed"
   const bandHeight = (part: ZonePart) => {
-    if (labelled(cardText, part.icon))
+    if (labelled(cardText))
       return Math.ceil(
         besideHeight(
           labelledCaption(part),
           width,
-          { inset: inset, icon: kit.number("{part.node.icon}"), gap: kit.number("{part.node.icon.gap}") },
+          {
+            inset: inset,
+            icon: marked(part.icon) ? kit.number("{part.node.icon}") : 0,
+            gap: marked(part.icon) ? kit.number("{part.node.icon.gap}") : 0,
+          },
           kit,
         ),
       )
@@ -122,7 +126,7 @@ export function stageBands(input: StageBandsInput, kit: Kit): Pick<StageLayout, 
   const bottomY = systemY + child.props.box.h + gapBelow
   const bandBoxes = { above: box(0, 0, width, top), below: box(0, bottomY, width, bandHeight(below)) }
   const bandCard = (part: ZonePart, at: Box) => {
-    const beside = labelled(cardText, part.icon)
+    const beside = labelled(cardText)
     const node = kit.part(
       "node",
       {
@@ -137,7 +141,7 @@ export function stageBands(input: StageBandsInput, kit: Kit): Pick<StageLayout, 
       },
       { box: at, sizing: { w: "fixed", h: "fixed", minH: at.h, maxH: at.h }, absolute: true },
     )
-    return beside ? iconBeside(node) : node
+    return beside && marked(part.icon) ? iconBeside(node) : node
   }
   const arrows: Child[] = placed.map(({ link, band, x, label, at, down }) => {
     const card = { ...at, y: at.y + systemY }
