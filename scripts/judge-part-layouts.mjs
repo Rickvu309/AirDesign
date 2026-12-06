@@ -251,10 +251,14 @@ const layouts = new Map([
     "rule",
     {
       ...byColumn,
+      ...leftHeadings,
+      columns: [234, 714, 1246],
+      widths: [312, 364, 464],
       explicitHardCases: true,
-      standaloneContent: { padding: padding(28, 12), align: "top-left" },
-      ink: { top: 20 },
+      standaloneContent: { align: "top-left" },
+      ink: { left: 12 },
       emptyHeight: 64,
+      rowExtras: { "Long text": 20 },
     },
   ],
   [
