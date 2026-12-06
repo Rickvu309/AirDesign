@@ -1,322 +1,14 @@
 {
   "block": "how-it-works",
-  "definition": "sha256:2751d1d1420d2a79c959da5fb33b9479bb099b922e0113b2c106f3f85e7b0073",
+  "definition": "sha256:cf6e63605d8d57c575b6d4a6896c71ace93e813adaeee5120a1155925b9cbd36",
   "checklist": "sha256:24716b0fb0b2eeeec70c15dcee20358f4326fd90ae62ce4420e80ff200193269",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-03",
-  "images": {
-    "clinical": "sha256:efba44adfe6a6f97fb3dc3a76c8c2518c0b8a9d963ecafcd89918dead28dec40",
-    "consulting": "sha256:e02c8926c1b839779a8cca3d682b95ff48ecb34834ba9a2309f6c76465c35d51",
-    "editorial": "sha256:f35801782c4d5cb07074ca1a20875a79a80183a90fe6d4d620d13dbd9a9c8eee",
-    "midnight": "sha256:64c67bd35b3414c02e4cdbb4fd31f5668baf98a09d0a831e280d9962959f95ac",
-    "neutral": "sha256:55507e5329c2a2bd4b3754aae014ad92b82914ef0fd0291c98502546138bcf43",
-    "technical": "sha256:e0694b537af3f4978c6237a537a487933900f39059d269a9d35383c31c3429ad"
-  },
-  "answers": {
-    "clinical": {
-      "how-it-works-three-steps-minimum": {
-        "answer": "yes",
-        "evidence": "Four steps shown."
-      },
-      "how-it-works-step-ceiling": {
-        "answer": "yes",
-        "evidence": "Four steps, within five."
-      },
-      "how-it-works-numbers-mean-order": {
-        "answer": "yes",
-        "evidence": "Circles numbered 1 to 4 left to right without a gap; the steps are sequential."
-      },
-      "how-it-works-parallel-labels": {
-        "answer": "yes",
-        "evidence": "Pay by card, Earn cashback, Watch it add up, Get paid monthly are all imperative phrases on one line."
-      },
-      "how-it-works-equal-steps": {
-        "answer": "yes",
-        "evidence": "Four equal-width columns with labels on one shared top edge."
-      },
-      "how-it-works-one-move-per-step": {
-        "answer": "yes",
-        "evidence": "Each step has one action and one supporting line."
-      },
-      "how-it-works-nothing-extra": {
-        "answer": "yes",
-        "evidence": "Only numbered markers, a connecting line and step text; nothing decorative."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each label sits under its numbered marker."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Plain terms such as cashback and card used consistently."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark labels and slate descriptions on white pass."
-      },
-      "how-it-works-icon-inside-its-step": {
-        "answer": "n/a",
-        "evidence": "No icons on the steps: four steps are marked by dark numbered discs 1 to 4 on a thin connecting rule, each above a bold title and grey description."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No category labels beside horizontal bars: a horizontal row of four numbered steps, from Pay by card to Get paid monthly, with text left-aligned under each disc."
-      }
-    },
-    "consulting": {
-      "how-it-works-three-steps-minimum": {
-        "answer": "yes",
-        "evidence": "Four steps."
-      },
-      "how-it-works-step-ceiling": {
-        "answer": "yes",
-        "evidence": "Four steps, at most five."
-      },
-      "how-it-works-numbers-mean-order": {
-        "answer": "yes",
-        "evidence": "Numbers 1 to 4 run left to right and the steps are sequential."
-      },
-      "how-it-works-parallel-labels": {
-        "answer": "yes",
-        "evidence": "Parallel imperative labels, one line each."
-      },
-      "how-it-works-equal-steps": {
-        "answer": "yes",
-        "evidence": "Equal columns, labels on one top edge."
-      },
-      "how-it-works-one-move-per-step": {
-        "answer": "yes",
-        "evidence": "One move per step."
-      },
-      "how-it-works-nothing-extra": {
-        "answer": "yes",
-        "evidence": "Only markers, line and text."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Labels sit under their numbers."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Consistent plain terms."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black labels and grey descriptions on white pass."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Four numbered circles 1-4 on a line, each with a title and description beneath; no horizontal bars."
-      },
-      "how-it-works-icon-inside-its-step": {
-        "answer": "n/a",
-        "evidence": "Four steps on a white slide, steps as dark navy discs are marked only by numbered circles 1 to 4 on a connecting line, above 'Pay by card', 'Earn cashback', 'Watch it add up', 'Get paid monthly'; no icons are placed on the steps."
-      }
-    },
-    "editorial": {
-      "how-it-works-three-steps-minimum": {
-        "answer": "yes",
-        "evidence": "Four steps."
-      },
-      "how-it-works-step-ceiling": {
-        "answer": "yes",
-        "evidence": "Four steps."
-      },
-      "how-it-works-numbers-mean-order": {
-        "answer": "yes",
-        "evidence": "Black circles 1 to 4 in order, left to right."
-      },
-      "how-it-works-parallel-labels": {
-        "answer": "yes",
-        "evidence": "Parallel imperative labels on one line."
-      },
-      "how-it-works-equal-steps": {
-        "answer": "yes",
-        "evidence": "Equal columns with labels aligned."
-      },
-      "how-it-works-one-move-per-step": {
-        "answer": "yes",
-        "evidence": "One move per step."
-      },
-      "how-it-works-nothing-extra": {
-        "answer": "yes",
-        "evidence": "No decoration beyond markers and line."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Labels under their numbers."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Consistent plain terms."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark labels and brown-grey descriptions on cream are readable."
-      },
-      "how-it-works-icon-inside-its-step": {
-        "answer": "n/a",
-        "evidence": "No icons on steps: four near-black numbered circles joined by a hairline sit on a cream ground, each over a bold title and a brown-grey sentence."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars with labels: four steps run left to right on cream, with step titles left-aligned beneath their discs."
-      }
-    },
-    "midnight": {
-      "how-it-works-three-steps-minimum": {
-        "answer": "yes",
-        "evidence": "Four steps."
-      },
-      "how-it-works-step-ceiling": {
-        "answer": "yes",
-        "evidence": "Four steps."
-      },
-      "how-it-works-numbers-mean-order": {
-        "answer": "yes",
-        "evidence": "White circles 1 to 4 in order."
-      },
-      "how-it-works-parallel-labels": {
-        "answer": "yes",
-        "evidence": "Parallel imperative labels, one line each."
-      },
-      "how-it-works-equal-steps": {
-        "answer": "yes",
-        "evidence": "Equal columns, shared top edge."
-      },
-      "how-it-works-one-move-per-step": {
-        "answer": "yes",
-        "evidence": "One move per step."
-      },
-      "how-it-works-nothing-extra": {
-        "answer": "yes",
-        "evidence": "Nothing decorative."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Labels under their numbers."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Consistent plain terms."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "White labels and light grey-blue descriptions on dark navy pass."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Dark four-step strip with white numbered circles ('Pay by card' to 'Get paid monthly'); no bars."
-      },
-      "how-it-works-icon-inside-its-step": {
-        "answer": "n/a",
-        "evidence": "No icons on the steps: four white numbered discs on a near-black navy slide join a thin pale line, each above a white title and muted blue-grey caption."
-      }
-    },
-    "neutral": {
-      "how-it-works-three-steps-minimum": {
-        "answer": "yes",
-        "evidence": "Four steps."
-      },
-      "how-it-works-numbers-mean-order": {
-        "answer": "yes",
-        "evidence": "Numbers 1 to 4 in order."
-      },
-      "how-it-works-parallel-labels": {
-        "answer": "yes",
-        "evidence": "Parallel imperative labels."
-      },
-      "how-it-works-equal-steps": {
-        "answer": "yes",
-        "evidence": "Equal columns, labels aligned."
-      },
-      "how-it-works-one-move-per-step": {
-        "answer": "yes",
-        "evidence": "One move per step."
-      },
-      "how-it-works-nothing-extra": {
-        "answer": "yes",
-        "evidence": "Only markers, line and text."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Labels under their numbers."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Consistent plain terms."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Black labels and grey descriptions on white pass."
-      },
-      "how-it-works-step-ceiling": {
-        "answer": "yes",
-        "evidence": "Only four steps are shown (Pay by card, Earn cashback, Watch it add up, Get paid monthly), under the five-step ceiling."
-      },
-      "how-it-works-icon-inside-its-step": {
-        "answer": "n/a",
-        "evidence": "Four steps on a white slide with near-black discs are marked only by numbered circles 1 to 4 on a connecting line, above 'Pay by card', 'Earn cashback', 'Watch it add up', 'Get paid monthly'; no icons are placed on the steps."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars with labels: four black numbered discs on a hairline over a white slide, each with a bold title and grey description left-aligned beneath."
-      }
-    },
-    "technical": {
-      "how-it-works-three-steps-minimum": {
-        "answer": "yes",
-        "evidence": "Four steps."
-      },
-      "how-it-works-step-ceiling": {
-        "answer": "yes",
-        "evidence": "Four steps."
-      },
-      "how-it-works-numbers-mean-order": {
-        "answer": "yes",
-        "evidence": "Navy circles 1 to 4 in order."
-      },
-      "how-it-works-parallel-labels": {
-        "answer": "yes",
-        "evidence": "Parallel imperative labels, one line each."
-      },
-      "how-it-works-equal-steps": {
-        "answer": "yes",
-        "evidence": "Equal columns, shared top edge."
-      },
-      "how-it-works-one-move-per-step": {
-        "answer": "yes",
-        "evidence": "One move per step."
-      },
-      "how-it-works-nothing-extra": {
-        "answer": "yes",
-        "evidence": "Nothing decorative."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Labels under their numbers."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Consistent plain terms."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark labels and slate descriptions on near-white pass."
-      },
-      "how-it-works-icon-inside-its-step": {
-        "answer": "n/a",
-        "evidence": "No step icons: four dark-navy numbered circles on a thin line over a pale blue-white slide, each followed by a bold title and slate description."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No category labels beside bars: four titled steps in one row, with every title and caption left-aligned to its own numbered disc."
-      }
-    }
-  },
+  "date": "2026-12-06",
+  "images": {},
+  "answers": {},
   "history": [
     {
       "definition": "sha256:2751d1d1420d2a79c959da5fb33b9479bb099b922e0113b2c106f3f85e7b0073",
@@ -564,50 +256,799 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:2751d1d1420d2a79c959da5fb33b9479bb099b922e0113b2c106f3f85e7b0073",
+      "checklist": "sha256:24716b0fb0b2eeeec70c15dcee20358f4326fd90ae62ce4420e80ff200193269",
+      "images": {
+        "clinical": "sha256:efba44adfe6a6f97fb3dc3a76c8c2518c0b8a9d963ecafcd89918dead28dec40",
+        "consulting": "sha256:e02c8926c1b839779a8cca3d682b95ff48ecb34834ba9a2309f6c76465c35d51",
+        "editorial": "sha256:f35801782c4d5cb07074ca1a20875a79a80183a90fe6d4d620d13dbd9a9c8eee",
+        "midnight": "sha256:64c67bd35b3414c02e4cdbb4fd31f5668baf98a09d0a831e280d9962959f95ac",
+        "neutral": "sha256:55507e5329c2a2bd4b3754aae014ad92b82914ef0fd0291c98502546138bcf43",
+        "technical": "sha256:e0694b537af3f4978c6237a537a487933900f39059d269a9d35383c31c3429ad"
+      },
+      "imageDiffs": {
+        "clinical": {
+          "judgedHash": "sha256:efba44adfe6a6f97fb3dc3a76c8c2518c0b8a9d963ecafcd89918dead28dec40",
+          "freshHash": "sha256:efba44adfe6a6f97fb3dc3a76c8c2518c0b8a9d963ecafcd89918dead28dec40",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "consulting": {
+          "judgedHash": "sha256:e02c8926c1b839779a8cca3d682b95ff48ecb34834ba9a2309f6c76465c35d51",
+          "freshHash": "sha256:e02c8926c1b839779a8cca3d682b95ff48ecb34834ba9a2309f6c76465c35d51",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "editorial": {
+          "judgedHash": "sha256:f35801782c4d5cb07074ca1a20875a79a80183a90fe6d4d620d13dbd9a9c8eee",
+          "freshHash": "sha256:f35801782c4d5cb07074ca1a20875a79a80183a90fe6d4d620d13dbd9a9c8eee",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "midnight": {
+          "judgedHash": "sha256:64c67bd35b3414c02e4cdbb4fd31f5668baf98a09d0a831e280d9962959f95ac",
+          "freshHash": "sha256:64c67bd35b3414c02e4cdbb4fd31f5668baf98a09d0a831e280d9962959f95ac",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "neutral": {
+          "judgedHash": "sha256:55507e5329c2a2bd4b3754aae014ad92b82914ef0fd0291c98502546138bcf43",
+          "freshHash": "sha256:55507e5329c2a2bd4b3754aae014ad92b82914ef0fd0291c98502546138bcf43",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "technical": {
+          "judgedHash": "sha256:e0694b537af3f4978c6237a537a487933900f39059d269a9d35383c31c3429ad",
+          "freshHash": "sha256:e0694b537af3f4978c6237a537a487933900f39059d269a9d35383c31c3429ad",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        }
+      },
+      "date": "2026-12-06",
+      "answers": {
+        "clinical": {
+          "how-it-works-three-steps-minimum": {
+            "answer": "yes",
+            "evidence": "Four steps shown."
+          },
+          "how-it-works-step-ceiling": {
+            "answer": "yes",
+            "evidence": "Four steps, within five."
+          },
+          "how-it-works-numbers-mean-order": {
+            "answer": "yes",
+            "evidence": "Circles numbered 1 to 4 left to right without a gap; the steps are sequential."
+          },
+          "how-it-works-parallel-labels": {
+            "answer": "yes",
+            "evidence": "Pay by card, Earn cashback, Watch it add up, Get paid monthly are all imperative phrases on one line."
+          },
+          "how-it-works-equal-steps": {
+            "answer": "yes",
+            "evidence": "Four equal-width columns with labels on one shared top edge."
+          },
+          "how-it-works-one-move-per-step": {
+            "answer": "yes",
+            "evidence": "Each step has one action and one supporting line."
+          },
+          "how-it-works-nothing-extra": {
+            "answer": "yes",
+            "evidence": "Only numbered markers, a connecting line and step text; nothing decorative."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each label sits under its numbered marker."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Plain terms such as cashback and card used consistently."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark labels and slate descriptions on white pass."
+          },
+          "how-it-works-icon-inside-its-step": {
+            "answer": "n/a",
+            "evidence": "No icons on the steps: four steps are marked by dark numbered discs 1 to 4 on a thin connecting rule, each above a bold title and grey description."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category labels beside horizontal bars: a horizontal row of four numbered steps, from Pay by card to Get paid monthly, with text left-aligned under each disc."
+          }
+        },
+        "consulting": {
+          "how-it-works-three-steps-minimum": {
+            "answer": "yes",
+            "evidence": "Four steps."
+          },
+          "how-it-works-step-ceiling": {
+            "answer": "yes",
+            "evidence": "Four steps, at most five."
+          },
+          "how-it-works-numbers-mean-order": {
+            "answer": "yes",
+            "evidence": "Numbers 1 to 4 run left to right and the steps are sequential."
+          },
+          "how-it-works-parallel-labels": {
+            "answer": "yes",
+            "evidence": "Parallel imperative labels, one line each."
+          },
+          "how-it-works-equal-steps": {
+            "answer": "yes",
+            "evidence": "Equal columns, labels on one top edge."
+          },
+          "how-it-works-one-move-per-step": {
+            "answer": "yes",
+            "evidence": "One move per step."
+          },
+          "how-it-works-nothing-extra": {
+            "answer": "yes",
+            "evidence": "Only markers, line and text."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Labels sit under their numbers."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Consistent plain terms."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black labels and grey descriptions on white pass."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Four numbered circles 1-4 on a line, each with a title and description beneath; no horizontal bars."
+          },
+          "how-it-works-icon-inside-its-step": {
+            "answer": "n/a",
+            "evidence": "Four steps on a white slide, steps as dark navy discs are marked only by numbered circles 1 to 4 on a connecting line, above 'Pay by card', 'Earn cashback', 'Watch it add up', 'Get paid monthly'; no icons are placed on the steps."
+          }
+        },
+        "editorial": {
+          "how-it-works-three-steps-minimum": {
+            "answer": "yes",
+            "evidence": "Four steps."
+          },
+          "how-it-works-step-ceiling": {
+            "answer": "yes",
+            "evidence": "Four steps."
+          },
+          "how-it-works-numbers-mean-order": {
+            "answer": "yes",
+            "evidence": "Black circles 1 to 4 in order, left to right."
+          },
+          "how-it-works-parallel-labels": {
+            "answer": "yes",
+            "evidence": "Parallel imperative labels on one line."
+          },
+          "how-it-works-equal-steps": {
+            "answer": "yes",
+            "evidence": "Equal columns with labels aligned."
+          },
+          "how-it-works-one-move-per-step": {
+            "answer": "yes",
+            "evidence": "One move per step."
+          },
+          "how-it-works-nothing-extra": {
+            "answer": "yes",
+            "evidence": "No decoration beyond markers and line."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Labels under their numbers."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Consistent plain terms."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark labels and brown-grey descriptions on cream are readable."
+          },
+          "how-it-works-icon-inside-its-step": {
+            "answer": "n/a",
+            "evidence": "No icons on steps: four near-black numbered circles joined by a hairline sit on a cream ground, each over a bold title and a brown-grey sentence."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars with labels: four steps run left to right on cream, with step titles left-aligned beneath their discs."
+          }
+        },
+        "midnight": {
+          "how-it-works-three-steps-minimum": {
+            "answer": "yes",
+            "evidence": "Four steps."
+          },
+          "how-it-works-step-ceiling": {
+            "answer": "yes",
+            "evidence": "Four steps."
+          },
+          "how-it-works-numbers-mean-order": {
+            "answer": "yes",
+            "evidence": "White circles 1 to 4 in order."
+          },
+          "how-it-works-parallel-labels": {
+            "answer": "yes",
+            "evidence": "Parallel imperative labels, one line each."
+          },
+          "how-it-works-equal-steps": {
+            "answer": "yes",
+            "evidence": "Equal columns, shared top edge."
+          },
+          "how-it-works-one-move-per-step": {
+            "answer": "yes",
+            "evidence": "One move per step."
+          },
+          "how-it-works-nothing-extra": {
+            "answer": "yes",
+            "evidence": "Nothing decorative."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Labels under their numbers."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Consistent plain terms."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "White labels and light grey-blue descriptions on dark navy pass."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Dark four-step strip with white numbered circles ('Pay by card' to 'Get paid monthly'); no bars."
+          },
+          "how-it-works-icon-inside-its-step": {
+            "answer": "n/a",
+            "evidence": "No icons on the steps: four white numbered discs on a near-black navy slide join a thin pale line, each above a white title and muted blue-grey caption."
+          }
+        },
+        "neutral": {
+          "how-it-works-three-steps-minimum": {
+            "answer": "yes",
+            "evidence": "Four steps."
+          },
+          "how-it-works-numbers-mean-order": {
+            "answer": "yes",
+            "evidence": "Numbers 1 to 4 in order."
+          },
+          "how-it-works-parallel-labels": {
+            "answer": "yes",
+            "evidence": "Parallel imperative labels."
+          },
+          "how-it-works-equal-steps": {
+            "answer": "yes",
+            "evidence": "Equal columns, labels aligned."
+          },
+          "how-it-works-one-move-per-step": {
+            "answer": "yes",
+            "evidence": "One move per step."
+          },
+          "how-it-works-nothing-extra": {
+            "answer": "yes",
+            "evidence": "Only markers, line and text."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Labels under their numbers."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Consistent plain terms."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Black labels and grey descriptions on white pass."
+          },
+          "how-it-works-step-ceiling": {
+            "answer": "yes",
+            "evidence": "Only four steps are shown (Pay by card, Earn cashback, Watch it add up, Get paid monthly), under the five-step ceiling."
+          },
+          "how-it-works-icon-inside-its-step": {
+            "answer": "n/a",
+            "evidence": "Four steps on a white slide with near-black discs are marked only by numbered circles 1 to 4 on a connecting line, above 'Pay by card', 'Earn cashback', 'Watch it add up', 'Get paid monthly'; no icons are placed on the steps."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars with labels: four black numbered discs on a hairline over a white slide, each with a bold title and grey description left-aligned beneath."
+          }
+        },
+        "technical": {
+          "how-it-works-three-steps-minimum": {
+            "answer": "yes",
+            "evidence": "Four steps."
+          },
+          "how-it-works-step-ceiling": {
+            "answer": "yes",
+            "evidence": "Four steps."
+          },
+          "how-it-works-numbers-mean-order": {
+            "answer": "yes",
+            "evidence": "Navy circles 1 to 4 in order."
+          },
+          "how-it-works-parallel-labels": {
+            "answer": "yes",
+            "evidence": "Parallel imperative labels, one line each."
+          },
+          "how-it-works-equal-steps": {
+            "answer": "yes",
+            "evidence": "Equal columns, shared top edge."
+          },
+          "how-it-works-one-move-per-step": {
+            "answer": "yes",
+            "evidence": "One move per step."
+          },
+          "how-it-works-nothing-extra": {
+            "answer": "yes",
+            "evidence": "Nothing decorative."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Labels under their numbers."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Consistent plain terms."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark labels and slate descriptions on near-white pass."
+          },
+          "how-it-works-icon-inside-its-step": {
+            "answer": "n/a",
+            "evidence": "No step icons: four dark-navy numbered circles on a thin line over a pale blue-white slide, each followed by a bold title and slate description."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category labels beside bars: four titled steps in one row, with every title and caption left-aligned to its own numbered disc."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "how-it-works-three-steps-minimum",
+          "reasons": ["Claude Opus and Codex judged the updated how-it-works drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "how-it-works-step-ceiling",
+          "reasons": ["Claude Opus and Codex judged the updated how-it-works drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "how-it-works-numbers-mean-order",
+          "reasons": ["Claude Opus and Codex judged the updated how-it-works drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "how-it-works-parallel-labels",
+          "reasons": ["Claude Opus and Codex judged the updated how-it-works drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "how-it-works-equal-steps",
+          "reasons": ["Claude Opus and Codex judged the updated how-it-works drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "how-it-works-one-move-per-step",
+          "reasons": ["Claude Opus and Codex judged the updated how-it-works drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "how-it-works-nothing-extra",
+          "reasons": ["Claude Opus and Codex judged the updated how-it-works drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-identifies-target",
+          "reasons": ["Claude Opus and Codex judged the updated how-it-works drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-plain-terms",
+          "reasons": ["Claude Opus and Codex judged the updated how-it-works drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-contrast",
+          "reasons": ["Claude Opus and Codex judged the updated how-it-works drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "how-it-works-icon-inside-its-step",
+          "reasons": ["Claude Opus and Codex judged the updated how-it-works drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["Claude Opus and Codex judged the updated how-it-works drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "how-it-works-three-steps-minimum",
+          "reasons": ["Claude Opus and Codex judged the updated how-it-works drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "how-it-works-step-ceiling",
+          "reasons": ["Claude Opus and Codex judged the updated how-it-works drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "how-it-works-numbers-mean-order",
+          "reasons": ["Claude Opus and Codex judged the updated how-it-works drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "how-it-works-parallel-labels",
+          "reasons": ["Claude Opus and Codex judged the updated how-it-works drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "how-it-works-equal-steps",
+          "reasons": ["Claude Opus and Codex judged the updated how-it-works drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "how-it-works-one-move-per-step",
+          "reasons": ["Claude Opus and Codex judged the updated how-it-works drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "how-it-works-nothing-extra",
+          "reasons": ["Claude Opus and Codex judged the updated how-it-works drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-identifies-target",
+          "reasons": ["Claude Opus and Codex judged the updated how-it-works drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-plain-terms",
+          "reasons": ["Claude Opus and Codex judged the updated how-it-works drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-contrast",
+          "reasons": ["Claude Opus and Codex judged the updated how-it-works drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["Claude Opus and Codex judged the updated how-it-works drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "how-it-works-icon-inside-its-step",
+          "reasons": ["Claude Opus and Codex judged the updated how-it-works drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "how-it-works-three-steps-minimum",
+          "reasons": ["Claude Opus and Codex judged the updated how-it-works drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "how-it-works-step-ceiling",
+          "reasons": ["Claude Opus and Codex judged the updated how-it-works drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "how-it-works-numbers-mean-order",
+          "reasons": ["Claude Opus and Codex judged the updated how-it-works drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "how-it-works-parallel-labels",
+          "reasons": ["Claude Opus and Codex judged the updated how-it-works drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "how-it-works-equal-steps",
+          "reasons": ["Claude Opus and Codex judged the updated how-it-works drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "how-it-works-one-move-per-step",
+          "reasons": ["Claude Opus and Codex judged the updated how-it-works drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "how-it-works-nothing-extra",
+          "reasons": ["Claude Opus and Codex judged the updated how-it-works drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-identifies-target",
+          "reasons": ["Claude Opus and Codex judged the updated how-it-works drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-plain-terms",
+          "reasons": ["Claude Opus and Codex judged the updated how-it-works drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-contrast",
+          "reasons": ["Claude Opus and Codex judged the updated how-it-works drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "how-it-works-icon-inside-its-step",
+          "reasons": ["Claude Opus and Codex judged the updated how-it-works drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["Claude Opus and Codex judged the updated how-it-works drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "how-it-works-three-steps-minimum",
+          "reasons": ["Claude Opus and Codex judged the updated how-it-works drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "how-it-works-step-ceiling",
+          "reasons": ["Claude Opus and Codex judged the updated how-it-works drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "how-it-works-numbers-mean-order",
+          "reasons": ["Claude Opus and Codex judged the updated how-it-works drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "how-it-works-parallel-labels",
+          "reasons": ["Claude Opus and Codex judged the updated how-it-works drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "how-it-works-equal-steps",
+          "reasons": ["Claude Opus and Codex judged the updated how-it-works drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "how-it-works-one-move-per-step",
+          "reasons": ["Claude Opus and Codex judged the updated how-it-works drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "how-it-works-nothing-extra",
+          "reasons": ["Claude Opus and Codex judged the updated how-it-works drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-identifies-target",
+          "reasons": ["Claude Opus and Codex judged the updated how-it-works drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-plain-terms",
+          "reasons": ["Claude Opus and Codex judged the updated how-it-works drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-contrast",
+          "reasons": ["Claude Opus and Codex judged the updated how-it-works drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["Claude Opus and Codex judged the updated how-it-works drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "how-it-works-icon-inside-its-step",
+          "reasons": ["Claude Opus and Codex judged the updated how-it-works drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "how-it-works-three-steps-minimum",
+          "reasons": ["Claude Opus and Codex judged the updated how-it-works drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "how-it-works-numbers-mean-order",
+          "reasons": ["Claude Opus and Codex judged the updated how-it-works drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "how-it-works-parallel-labels",
+          "reasons": ["Claude Opus and Codex judged the updated how-it-works drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "how-it-works-equal-steps",
+          "reasons": ["Claude Opus and Codex judged the updated how-it-works drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "how-it-works-one-move-per-step",
+          "reasons": ["Claude Opus and Codex judged the updated how-it-works drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "how-it-works-nothing-extra",
+          "reasons": ["Claude Opus and Codex judged the updated how-it-works drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-identifies-target",
+          "reasons": ["Claude Opus and Codex judged the updated how-it-works drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-plain-terms",
+          "reasons": ["Claude Opus and Codex judged the updated how-it-works drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-contrast",
+          "reasons": ["Claude Opus and Codex judged the updated how-it-works drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "how-it-works-step-ceiling",
+          "reasons": ["Claude Opus and Codex judged the updated how-it-works drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "how-it-works-icon-inside-its-step",
+          "reasons": ["Claude Opus and Codex judged the updated how-it-works drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["Claude Opus and Codex judged the updated how-it-works drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "how-it-works-three-steps-minimum",
+          "reasons": ["Claude Opus and Codex judged the updated how-it-works drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "how-it-works-step-ceiling",
+          "reasons": ["Claude Opus and Codex judged the updated how-it-works drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "how-it-works-numbers-mean-order",
+          "reasons": ["Claude Opus and Codex judged the updated how-it-works drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "how-it-works-parallel-labels",
+          "reasons": ["Claude Opus and Codex judged the updated how-it-works drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "how-it-works-equal-steps",
+          "reasons": ["Claude Opus and Codex judged the updated how-it-works drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "how-it-works-one-move-per-step",
+          "reasons": ["Claude Opus and Codex judged the updated how-it-works drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "how-it-works-nothing-extra",
+          "reasons": ["Claude Opus and Codex judged the updated how-it-works drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-identifies-target",
+          "reasons": ["Claude Opus and Codex judged the updated how-it-works drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-plain-terms",
+          "reasons": ["Claude Opus and Codex judged the updated how-it-works drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-contrast",
+          "reasons": ["Claude Opus and Codex judged the updated how-it-works drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "how-it-works-icon-inside-its-step",
+          "reasons": ["Claude Opus and Codex judged the updated how-it-works drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["Claude Opus and Codex judged the updated how-it-works drawing."],
+          "settledBy": []
+        }
+      ]
     }
-  ],
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:efba44adfe6a6f97fb3dc3a76c8c2518c0b8a9d963ecafcd89918dead28dec40",
-      "freshHash": "sha256:efba44adfe6a6f97fb3dc3a76c8c2518c0b8a9d963ecafcd89918dead28dec40",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:e02c8926c1b839779a8cca3d682b95ff48ecb34834ba9a2309f6c76465c35d51",
-      "freshHash": "sha256:e02c8926c1b839779a8cca3d682b95ff48ecb34834ba9a2309f6c76465c35d51",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:f35801782c4d5cb07074ca1a20875a79a80183a90fe6d4d620d13dbd9a9c8eee",
-      "freshHash": "sha256:f35801782c4d5cb07074ca1a20875a79a80183a90fe6d4d620d13dbd9a9c8eee",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:64c67bd35b3414c02e4cdbb4fd31f5668baf98a09d0a831e280d9962959f95ac",
-      "freshHash": "sha256:64c67bd35b3414c02e4cdbb4fd31f5668baf98a09d0a831e280d9962959f95ac",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "neutral": {
-      "judgedHash": "sha256:55507e5329c2a2bd4b3754aae014ad92b82914ef0fd0291c98502546138bcf43",
-      "freshHash": "sha256:55507e5329c2a2bd4b3754aae014ad92b82914ef0fd0291c98502546138bcf43",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:e0694b537af3f4978c6237a537a487933900f39059d269a9d35383c31c3429ad",
-      "freshHash": "sha256:e0694b537af3f4978c6237a537a487933900f39059d269a9d35383c31c3429ad",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    }
-  }
+  ]
 }
