@@ -1,416 +1,1195 @@
 {
   "block": "radar",
-  "definition": "sha256:eb2e1b820a3bfdad5a02e54f7d4c5099304ce8b0e19842f3fff247c3bf392644",
+  "definition": "sha256:cb9e6d36b13a8521850e60560aae3cbf617f5d07e459fe06be868b0c30f28b80",
   "checklist": "sha256:014b4aca8bf48c28087c5c10d32c17e0a35c02fdcf69b2d6b0b21e59336b0447",
   "judge": {
     "vendor": "xai",
     "model": "grok-4.7"
   },
   "date": "2026-12-06",
-  "images": {
-    "clinical": "sha256:bf601b1810afe19d29fdeb6dd1371f23f95a07d85bd28fc5c275b508a62f8a1b",
-    "consulting": "sha256:bf3f7ee8256a4b0635932c4540c1b399b5b436625066df0437bf290a5f20d310",
-    "editorial": "sha256:51bdca70b07a2f01186bffe4ee312c7d775258ae1f1d08ee0b470e66d4c66e1c",
-    "midnight": "sha256:6faf5ea4436e82605823e0f873dec444cad4ffd4a8812d1041b4d837ecf14681",
-    "neutral": "sha256:90bd655c3c7730f22cf6e04b5382bc8428ef2dfb5111957cf0cfb98208b79e5f",
-    "technical": "sha256:9ca9e5a51bde500972148e9ff64566e1ec2f99ac62aae371d1de1b6942c73f7f"
-  },
-  "answers": {
-    "clinical": {
-      "radar-common-scale": {
-        "answer": "yes",
-        "evidence": "Both profiles sit on the same concentric rings, marked 50 and 100 in the upper-right bay, so a mark farther from the centre is a higher score on every spoke."
-      },
-      "radar-order": {
-        "answer": "no",
-        "evidence": "Clockwise from the upper left the spokes run Referral closure, Discharge, Appointment access, Intake, Assessment, then Follow-up, so Intake comes after Appointment access and Assessment comes after Intake, and the headline states no pathway sequence."
-      },
-      "radar-few-spokes": {
-        "answer": "yes",
-        "evidence": "Six spokes, fewer than eight. Referral closure and Discharge have a gap between them at the top, and Assessment and Intake have a gap between them at the bottom."
-      },
-      "radar-overlay-readable": {
-        "answer": "yes",
-        "evidence": "At Discharge the continuous stroke and the broken stroke both stay visible, and the radial grid shows through the open middle."
-      },
-      "radar-line-key": {
-        "answer": "yes",
-        "evidence": "North is lettered on the continuous segment between Follow-up and Referral closure, South is lettered in the hub of the broken polygon, and the broken gaps still show at Appointment access."
-      },
-      "radar-no-area": {
-        "answer": "yes",
-        "evidence": "The headline is North leads on follow-up and referral closure, naming scores on two criteria rather than the polygon's area or roundness."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "North is written on the continuous stroke by the upper-left segment, South is written in the middle of the broken polygon, each spoke name sits outside its vertex, and 50 and 100 sit by the upper rings."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The headline says North, follow-up and referral closure, and the chart uses those words: North on the continuous stroke, Follow-up at the left vertex, and Referral closure at the upper left."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Follow-up, Referral closure, Discharge, Appointment access, Intake, Assessment, the figures 50 and 100, and the words North and South all sit on horizontal baselines."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No very long category name: Follow-up is a single word at the left vertex."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No category labels beside horizontal bars: Follow-up sits outside the left vertex of a hexagon."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Figure 100 in the upper-right bay and the word Discharge above that vertex read at a glance."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "A bold headline at the upper left reads North leads on follow-up and referral closure."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The headline says North leads on follow-up and referral closure. North's mark is on the outer vertex at Follow-up while South's mark is well inside that spoke, and North is also farther out than South at Referral closure."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The subtitle reads Care pathway audit scores, East Wharf clinics, 2025, common scale 0 to 100, naming the measure, the clinics and the year."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The bold follow-up headline is heavy type, and the caption spelling East Wharf clinics, 2025 is still a readable sentence."
-      }
-    },
-    "consulting": {
-      "radar-common-scale": {
-        "answer": "yes",
-        "evidence": "Both profiles sit on the same concentric rings, marked 50 and 100 in the upper-right bay, so a mark farther from the centre is a higher score on every spoke."
-      },
-      "radar-order": {
-        "answer": "no",
-        "evidence": "Clockwise from the upper left the spokes run Referral closure, Discharge, Appointment access, Intake, Assessment, then Follow-up, so Intake comes after Appointment access and Assessment comes after Intake, and the headline states no pathway sequence."
-      },
-      "radar-few-spokes": {
-        "answer": "yes",
-        "evidence": "Six spokes, fewer than eight. Referral closure and Discharge have a gap between them at the top, and Assessment and Intake have a gap between them at the bottom."
-      },
-      "radar-overlay-readable": {
-        "answer": "yes",
-        "evidence": "Appointment access keeps an open circle just inside a filled dot, and the hub is clear so both paths can be traced."
-      },
-      "radar-line-key": {
-        "answer": "yes",
-        "evidence": "South is set across the hub, North is set on the upper-left continuous segment, and the open circles stay distinct from the filled dots at Discharge."
-      },
-      "radar-no-area": {
-        "answer": "yes",
-        "evidence": "The headline is North leads on follow-up and referral closure, naming scores on two criteria rather than the polygon's area or roundness."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "North is written on the continuous stroke by the upper-left segment, South is written in the middle of the broken polygon, each spoke name sits outside its vertex, and 50 and 100 sit by the upper rings."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The headline says North, follow-up and referral closure, and the chart uses those words: North on the continuous stroke, Follow-up at the left vertex, and Referral closure at the upper left."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Follow-up, Referral closure, Discharge, Appointment access, Intake, Assessment, the figures 50 and 100, and the words North and South all sit on horizontal baselines."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No very long category name: Discharge is a single word above the upper-right vertex."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No category labels beside horizontal bars: the score marks are dots on six radial spokes."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Assessment under the lower-left vertex and the hub word South read as strong type."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "A bold headline at the upper left reads North leads on follow-up and referral closure."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The headline says North leads on follow-up and referral closure. North's mark is on the outer vertex at Follow-up while South's mark is well inside that spoke, and North is also farther out than South at Referral closure."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The subtitle reads Care pathway audit scores, East Wharf clinics, 2025, common scale 0 to 100, naming the measure, the clinics and the year."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The referral-closure headline is heavy, and the caption line that states the 0 to 100 audit scale can be read in full."
-      }
-    },
-    "editorial": {
-      "radar-common-scale": {
-        "answer": "yes",
-        "evidence": "Both profiles sit on the same concentric rings, marked 50 and 100 in the upper-right bay, so a mark farther from the centre is a higher score on every spoke."
-      },
-      "radar-order": {
-        "answer": "no",
-        "evidence": "Clockwise from the upper left the spokes run Referral closure, Discharge, Appointment access, Intake, Assessment, then Follow-up, so Intake comes after Appointment access and Assessment comes after Intake, and the headline states no pathway sequence."
-      },
-      "radar-few-spokes": {
-        "answer": "yes",
-        "evidence": "Six spokes, fewer than eight. Referral closure and Discharge have a gap between them at the top, and Assessment and Intake have a gap between them at the bottom."
-      },
-      "radar-overlay-readable": {
-        "answer": "yes",
-        "evidence": "Follow-up puts a filled mark on the outer vertex and an open mark farther in, with the polygon left clear."
-      },
-      "radar-line-key": {
-        "answer": "yes",
-        "evidence": "North sits on the continuous path near Referral closure, South sits inside the broken path, and Follow-up has a filled rim dot plus an open circle inward."
-      },
-      "radar-no-area": {
-        "answer": "yes",
-        "evidence": "The headline is North leads on follow-up and referral closure, naming scores on two criteria rather than the polygon's area or roundness."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "North is written on the continuous stroke by the upper-left segment, South is written in the middle of the broken polygon, each spoke name sits outside its vertex, and 50 and 100 sit by the upper rings."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The headline says North, follow-up and referral closure, and the chart uses those words: North on the continuous stroke, Follow-up at the left vertex, and Referral closure at the upper left."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Follow-up, Referral closure, Discharge, Appointment access, Intake, Assessment, the figures 50 and 100, and the words North and South all sit on horizontal baselines."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No very long category name: Intake is a single word beneath the lower-right vertex."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No category labels beside horizontal bars: Intake names the lower-right corner of the dial."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Intake under the lower-right vertex and the word North on the upper-left segment are easy to read."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "A bold headline at the upper left reads North leads on follow-up and referral closure."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The headline says North leads on follow-up and referral closure. North's mark is on the outer vertex at Follow-up while South's mark is well inside that spoke, and North is also farther out than South at Referral closure."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The subtitle reads Care pathway audit scores, East Wharf clinics, 2025, common scale 0 to 100, naming the measure, the clinics and the year."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The finding headline is heavy, and the 2025 East Wharf caption beneath it is a quieter sentence that remains readable."
-      }
-    },
-    "midnight": {
-      "radar-common-scale": {
-        "answer": "yes",
-        "evidence": "Both profiles sit on the same concentric rings, marked 50 and 100 in the upper-right bay, so a mark farther from the centre is a higher score on every spoke."
-      },
-      "radar-order": {
-        "answer": "no",
-        "evidence": "Clockwise from the upper left the spokes run Referral closure, Discharge, Appointment access, Intake, Assessment, then Follow-up, so Intake comes after Appointment access and Assessment comes after Intake, and the headline states no pathway sequence."
-      },
-      "radar-few-spokes": {
-        "answer": "yes",
-        "evidence": "Six spokes, fewer than eight. Referral closure and Discharge have a gap between them at the top, and Assessment and Intake have a gap between them at the bottom."
-      },
-      "radar-overlay-readable": {
-        "answer": "yes",
-        "evidence": "Assessment shows an inner open mark and an outer filled mark, and the spokes cross an open centre."
-      },
-      "radar-line-key": {
-        "answer": "yes",
-        "evidence": "North lies on the continuous segment above Follow-up, South lies over the broken polygon's centre, and the dash gaps remain beside Intake."
-      },
-      "radar-no-area": {
-        "answer": "yes",
-        "evidence": "The headline is North leads on follow-up and referral closure, naming scores on two criteria rather than the polygon's area or roundness."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "North is written on the continuous stroke by the upper-left segment, South is written in the middle of the broken polygon, each spoke name sits outside its vertex, and 50 and 100 sit by the upper rings."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The headline says North, follow-up and referral closure, and the chart uses those words: North on the continuous stroke, Follow-up at the left vertex, and Referral closure at the upper left."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Follow-up, Referral closure, Discharge, Appointment access, Intake, Assessment, the figures 50 and 100, and the words North and South all sit on horizontal baselines."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No very long category name: Assessment is a single word beneath the lower-left vertex."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No category labels beside horizontal bars: the plot is a six-spoke dial with Assessment at its lower left."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Figure 50 inside the upper grid and Appointment access on the right read clearly."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "A bold headline at the upper left reads North leads on follow-up and referral closure."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The headline says North leads on follow-up and referral closure. North's mark is on the outer vertex at Follow-up while South's mark is well inside that spoke, and North is also farther out than South at Referral closure."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The subtitle reads Care pathway audit scores, East Wharf clinics, 2025, common scale 0 to 100, naming the measure, the clinics and the year."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The follow-up headline is bright, and the caption listing care pathway audit scores remains readable beneath it."
-      }
-    },
-    "neutral": {
-      "radar-common-scale": {
-        "answer": "yes",
-        "evidence": "Both profiles sit on the same concentric rings, marked 50 and 100 in the upper-right bay, so a mark farther from the centre is a higher score on every spoke."
-      },
-      "radar-order": {
-        "answer": "no",
-        "evidence": "Clockwise from the upper left the spokes run Referral closure, Discharge, Appointment access, Intake, Assessment, then Follow-up, so Intake comes after Appointment access and Assessment comes after Intake, and the headline states no pathway sequence."
-      },
-      "radar-few-spokes": {
-        "answer": "yes",
-        "evidence": "Six spokes, fewer than eight. Referral closure and Discharge have a gap between them at the top, and Assessment and Intake have a gap between them at the bottom."
-      },
-      "radar-overlay-readable": {
-        "answer": "yes",
-        "evidence": "Intake runs the broken path just inside the continuous path, both readable over the grid."
-      },
-      "radar-line-key": {
-        "answer": "yes",
-        "evidence": "The continuous profile is named North beside its upper-left edge, the broken profile is named South at the hub, and the two strokes separate at Assessment."
-      },
-      "radar-no-area": {
-        "answer": "yes",
-        "evidence": "The headline is North leads on follow-up and referral closure, naming scores on two criteria rather than the polygon's area or roundness."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "North is written on the continuous stroke by the upper-left segment, South is written in the middle of the broken polygon, each spoke name sits outside its vertex, and 50 and 100 sit by the upper rings."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The headline says North, follow-up and referral closure, and the chart uses those words: North on the continuous stroke, Follow-up at the left vertex, and Referral closure at the upper left."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Follow-up, Referral closure, Discharge, Appointment access, Intake, Assessment, the figures 50 and 100, and the words North and South all sit on horizontal baselines."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No very long category name: Referral closure is two short words above the upper-left vertex."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No category labels beside horizontal bars: Referral closure names an upper-left spoke."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Referral closure above the upper-left vertex and the hub word South stand out from the page."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "A bold headline at the upper left reads North leads on follow-up and referral closure."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The headline says North leads on follow-up and referral closure. North's mark is on the outer vertex at Follow-up while South's mark is well inside that spoke, and North is also farther out than South at Referral closure."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The subtitle reads Care pathway audit scores, East Wharf clinics, 2025, common scale 0 to 100, naming the measure, the clinics and the year."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The headline about referral closure is heavy, and the caption phrase common scale 0 to 100 is readable."
-      }
-    },
-    "technical": {
-      "radar-common-scale": {
-        "answer": "yes",
-        "evidence": "Both profiles sit on the same concentric rings, marked 50 and 100 in the upper-right bay, so a mark farther from the centre is a higher score on every spoke."
-      },
-      "radar-order": {
-        "answer": "no",
-        "evidence": "Clockwise from the upper left the spokes run Referral closure, Discharge, Appointment access, Intake, Assessment, then Follow-up, so Intake comes after Appointment access and Assessment comes after Intake, and the headline states no pathway sequence."
-      },
-      "radar-few-spokes": {
-        "answer": "yes",
-        "evidence": "Six spokes, fewer than eight. Referral closure and Discharge have a gap between them at the top, and Assessment and Intake have a gap between them at the bottom."
-      },
-      "radar-overlay-readable": {
-        "answer": "yes",
-        "evidence": "Referral closure keeps the outer vertex mark outside the inner open mark, and the interior shows the grid."
-      },
-      "radar-line-key": {
-        "answer": "yes",
-        "evidence": "North names the continuous outline next to the Referral closure vertex, South names the broken outline from inside it, and the paths stay distinct at Appointment access."
-      },
-      "radar-no-area": {
-        "answer": "yes",
-        "evidence": "The headline is North leads on follow-up and referral closure, naming scores on two criteria rather than the polygon's area or roundness."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "North is written on the continuous stroke by the upper-left segment, South is written in the middle of the broken polygon, each spoke name sits outside its vertex, and 50 and 100 sit by the upper rings."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The headline says North, follow-up and referral closure, and the chart uses those words: North on the continuous stroke, Follow-up at the left vertex, and Referral closure at the upper left."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Follow-up, Referral closure, Discharge, Appointment access, Intake, Assessment, the figures 50 and 100, and the words North and South all sit on horizontal baselines."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No very long category name: Appointment access is two short words beyond the right vertex."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No category labels beside horizontal bars: Appointment access names the right-hand spoke."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Follow-up at the left vertex and figure 100 in the upper-right bay are clearly readable."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "A bold headline at the upper left reads North leads on follow-up and referral closure."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The headline says North leads on follow-up and referral closure. North's mark is on the outer vertex at Follow-up while South's mark is well inside that spoke, and North is also farther out than South at Referral closure."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The subtitle reads Care pathway audit scores, East Wharf clinics, 2025, common scale 0 to 100, naming the measure, the clinics and the year."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The headline and the caption East Wharf clinics, 2025 are both readable, the caption a step quieter."
-      }
+  "images": {},
+  "answers": {},
+  "history": [
+    {
+      "definition": "sha256:eb2e1b820a3bfdad5a02e54f7d4c5099304ce8b0e19842f3fff247c3bf392644",
+      "checklist": "sha256:014b4aca8bf48c28087c5c10d32c17e0a35c02fdcf69b2d6b0b21e59336b0447",
+      "images": {
+        "clinical": "sha256:bf601b1810afe19d29fdeb6dd1371f23f95a07d85bd28fc5c275b508a62f8a1b",
+        "consulting": "sha256:bf3f7ee8256a4b0635932c4540c1b399b5b436625066df0437bf290a5f20d310",
+        "editorial": "sha256:51bdca70b07a2f01186bffe4ee312c7d775258ae1f1d08ee0b470e66d4c66e1c",
+        "midnight": "sha256:6faf5ea4436e82605823e0f873dec444cad4ffd4a8812d1041b4d837ecf14681",
+        "neutral": "sha256:90bd655c3c7730f22cf6e04b5382bc8428ef2dfb5111957cf0cfb98208b79e5f",
+        "technical": "sha256:9ca9e5a51bde500972148e9ff64566e1ec2f99ac62aae371d1de1b6942c73f7f"
+      },
+      "date": "2026-12-06",
+      "answers": {
+        "clinical": {
+          "radar-common-scale": {
+            "answer": "yes",
+            "evidence": "Both profiles sit on the same concentric rings, marked 50 and 100 in the upper-right bay, so a mark farther from the centre is a higher score on every spoke."
+          },
+          "radar-order": {
+            "answer": "no",
+            "evidence": "Clockwise from the upper left the spokes run Referral closure, Discharge, Appointment access, Intake, Assessment, then Follow-up, so Intake comes after Appointment access and Assessment comes after Intake, and the headline states no pathway sequence."
+          },
+          "radar-few-spokes": {
+            "answer": "yes",
+            "evidence": "Six spokes, fewer than eight. Referral closure and Discharge have a gap between them at the top, and Assessment and Intake have a gap between them at the bottom."
+          },
+          "radar-overlay-readable": {
+            "answer": "yes",
+            "evidence": "At Discharge the continuous stroke and the broken stroke both stay visible, and the radial grid shows through the open middle."
+          },
+          "radar-line-key": {
+            "answer": "yes",
+            "evidence": "North is lettered on the continuous segment between Follow-up and Referral closure, South is lettered in the hub of the broken polygon, and the broken gaps still show at Appointment access."
+          },
+          "radar-no-area": {
+            "answer": "yes",
+            "evidence": "The headline is North leads on follow-up and referral closure, naming scores on two criteria rather than the polygon's area or roundness."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "North is written on the continuous stroke by the upper-left segment, South is written in the middle of the broken polygon, each spoke name sits outside its vertex, and 50 and 100 sit by the upper rings."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The headline says North, follow-up and referral closure, and the chart uses those words: North on the continuous stroke, Follow-up at the left vertex, and Referral closure at the upper left."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Follow-up, Referral closure, Discharge, Appointment access, Intake, Assessment, the figures 50 and 100, and the words North and South all sit on horizontal baselines."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long category name: Follow-up is a single word at the left vertex."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category labels beside horizontal bars: Follow-up sits outside the left vertex of a hexagon."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Figure 100 in the upper-right bay and the word Discharge above that vertex read at a glance."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "A bold headline at the upper left reads North leads on follow-up and referral closure."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The headline says North leads on follow-up and referral closure. North's mark is on the outer vertex at Follow-up while South's mark is well inside that spoke, and North is also farther out than South at Referral closure."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The subtitle reads Care pathway audit scores, East Wharf clinics, 2025, common scale 0 to 100, naming the measure, the clinics and the year."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The bold follow-up headline is heavy type, and the caption spelling East Wharf clinics, 2025 is still a readable sentence."
+          }
+        },
+        "consulting": {
+          "radar-common-scale": {
+            "answer": "yes",
+            "evidence": "Both profiles sit on the same concentric rings, marked 50 and 100 in the upper-right bay, so a mark farther from the centre is a higher score on every spoke."
+          },
+          "radar-order": {
+            "answer": "no",
+            "evidence": "Clockwise from the upper left the spokes run Referral closure, Discharge, Appointment access, Intake, Assessment, then Follow-up, so Intake comes after Appointment access and Assessment comes after Intake, and the headline states no pathway sequence."
+          },
+          "radar-few-spokes": {
+            "answer": "yes",
+            "evidence": "Six spokes, fewer than eight. Referral closure and Discharge have a gap between them at the top, and Assessment and Intake have a gap between them at the bottom."
+          },
+          "radar-overlay-readable": {
+            "answer": "yes",
+            "evidence": "Appointment access keeps an open circle just inside a filled dot, and the hub is clear so both paths can be traced."
+          },
+          "radar-line-key": {
+            "answer": "yes",
+            "evidence": "South is set across the hub, North is set on the upper-left continuous segment, and the open circles stay distinct from the filled dots at Discharge."
+          },
+          "radar-no-area": {
+            "answer": "yes",
+            "evidence": "The headline is North leads on follow-up and referral closure, naming scores on two criteria rather than the polygon's area or roundness."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "North is written on the continuous stroke by the upper-left segment, South is written in the middle of the broken polygon, each spoke name sits outside its vertex, and 50 and 100 sit by the upper rings."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The headline says North, follow-up and referral closure, and the chart uses those words: North on the continuous stroke, Follow-up at the left vertex, and Referral closure at the upper left."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Follow-up, Referral closure, Discharge, Appointment access, Intake, Assessment, the figures 50 and 100, and the words North and South all sit on horizontal baselines."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long category name: Discharge is a single word above the upper-right vertex."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category labels beside horizontal bars: the score marks are dots on six radial spokes."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Assessment under the lower-left vertex and the hub word South read as strong type."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "A bold headline at the upper left reads North leads on follow-up and referral closure."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The headline says North leads on follow-up and referral closure. North's mark is on the outer vertex at Follow-up while South's mark is well inside that spoke, and North is also farther out than South at Referral closure."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The subtitle reads Care pathway audit scores, East Wharf clinics, 2025, common scale 0 to 100, naming the measure, the clinics and the year."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The referral-closure headline is heavy, and the caption line that states the 0 to 100 audit scale can be read in full."
+          }
+        },
+        "editorial": {
+          "radar-common-scale": {
+            "answer": "yes",
+            "evidence": "Both profiles sit on the same concentric rings, marked 50 and 100 in the upper-right bay, so a mark farther from the centre is a higher score on every spoke."
+          },
+          "radar-order": {
+            "answer": "no",
+            "evidence": "Clockwise from the upper left the spokes run Referral closure, Discharge, Appointment access, Intake, Assessment, then Follow-up, so Intake comes after Appointment access and Assessment comes after Intake, and the headline states no pathway sequence."
+          },
+          "radar-few-spokes": {
+            "answer": "yes",
+            "evidence": "Six spokes, fewer than eight. Referral closure and Discharge have a gap between them at the top, and Assessment and Intake have a gap between them at the bottom."
+          },
+          "radar-overlay-readable": {
+            "answer": "yes",
+            "evidence": "Follow-up puts a filled mark on the outer vertex and an open mark farther in, with the polygon left clear."
+          },
+          "radar-line-key": {
+            "answer": "yes",
+            "evidence": "North sits on the continuous path near Referral closure, South sits inside the broken path, and Follow-up has a filled rim dot plus an open circle inward."
+          },
+          "radar-no-area": {
+            "answer": "yes",
+            "evidence": "The headline is North leads on follow-up and referral closure, naming scores on two criteria rather than the polygon's area or roundness."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "North is written on the continuous stroke by the upper-left segment, South is written in the middle of the broken polygon, each spoke name sits outside its vertex, and 50 and 100 sit by the upper rings."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The headline says North, follow-up and referral closure, and the chart uses those words: North on the continuous stroke, Follow-up at the left vertex, and Referral closure at the upper left."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Follow-up, Referral closure, Discharge, Appointment access, Intake, Assessment, the figures 50 and 100, and the words North and South all sit on horizontal baselines."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long category name: Intake is a single word beneath the lower-right vertex."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category labels beside horizontal bars: Intake names the lower-right corner of the dial."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Intake under the lower-right vertex and the word North on the upper-left segment are easy to read."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "A bold headline at the upper left reads North leads on follow-up and referral closure."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The headline says North leads on follow-up and referral closure. North's mark is on the outer vertex at Follow-up while South's mark is well inside that spoke, and North is also farther out than South at Referral closure."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The subtitle reads Care pathway audit scores, East Wharf clinics, 2025, common scale 0 to 100, naming the measure, the clinics and the year."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The finding headline is heavy, and the 2025 East Wharf caption beneath it is a quieter sentence that remains readable."
+          }
+        },
+        "midnight": {
+          "radar-common-scale": {
+            "answer": "yes",
+            "evidence": "Both profiles sit on the same concentric rings, marked 50 and 100 in the upper-right bay, so a mark farther from the centre is a higher score on every spoke."
+          },
+          "radar-order": {
+            "answer": "no",
+            "evidence": "Clockwise from the upper left the spokes run Referral closure, Discharge, Appointment access, Intake, Assessment, then Follow-up, so Intake comes after Appointment access and Assessment comes after Intake, and the headline states no pathway sequence."
+          },
+          "radar-few-spokes": {
+            "answer": "yes",
+            "evidence": "Six spokes, fewer than eight. Referral closure and Discharge have a gap between them at the top, and Assessment and Intake have a gap between them at the bottom."
+          },
+          "radar-overlay-readable": {
+            "answer": "yes",
+            "evidence": "Assessment shows an inner open mark and an outer filled mark, and the spokes cross an open centre."
+          },
+          "radar-line-key": {
+            "answer": "yes",
+            "evidence": "North lies on the continuous segment above Follow-up, South lies over the broken polygon's centre, and the dash gaps remain beside Intake."
+          },
+          "radar-no-area": {
+            "answer": "yes",
+            "evidence": "The headline is North leads on follow-up and referral closure, naming scores on two criteria rather than the polygon's area or roundness."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "North is written on the continuous stroke by the upper-left segment, South is written in the middle of the broken polygon, each spoke name sits outside its vertex, and 50 and 100 sit by the upper rings."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The headline says North, follow-up and referral closure, and the chart uses those words: North on the continuous stroke, Follow-up at the left vertex, and Referral closure at the upper left."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Follow-up, Referral closure, Discharge, Appointment access, Intake, Assessment, the figures 50 and 100, and the words North and South all sit on horizontal baselines."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long category name: Assessment is a single word beneath the lower-left vertex."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category labels beside horizontal bars: the plot is a six-spoke dial with Assessment at its lower left."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Figure 50 inside the upper grid and Appointment access on the right read clearly."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "A bold headline at the upper left reads North leads on follow-up and referral closure."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The headline says North leads on follow-up and referral closure. North's mark is on the outer vertex at Follow-up while South's mark is well inside that spoke, and North is also farther out than South at Referral closure."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The subtitle reads Care pathway audit scores, East Wharf clinics, 2025, common scale 0 to 100, naming the measure, the clinics and the year."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The follow-up headline is bright, and the caption listing care pathway audit scores remains readable beneath it."
+          }
+        },
+        "neutral": {
+          "radar-common-scale": {
+            "answer": "yes",
+            "evidence": "Both profiles sit on the same concentric rings, marked 50 and 100 in the upper-right bay, so a mark farther from the centre is a higher score on every spoke."
+          },
+          "radar-order": {
+            "answer": "no",
+            "evidence": "Clockwise from the upper left the spokes run Referral closure, Discharge, Appointment access, Intake, Assessment, then Follow-up, so Intake comes after Appointment access and Assessment comes after Intake, and the headline states no pathway sequence."
+          },
+          "radar-few-spokes": {
+            "answer": "yes",
+            "evidence": "Six spokes, fewer than eight. Referral closure and Discharge have a gap between them at the top, and Assessment and Intake have a gap between them at the bottom."
+          },
+          "radar-overlay-readable": {
+            "answer": "yes",
+            "evidence": "Intake runs the broken path just inside the continuous path, both readable over the grid."
+          },
+          "radar-line-key": {
+            "answer": "yes",
+            "evidence": "The continuous profile is named North beside its upper-left edge, the broken profile is named South at the hub, and the two strokes separate at Assessment."
+          },
+          "radar-no-area": {
+            "answer": "yes",
+            "evidence": "The headline is North leads on follow-up and referral closure, naming scores on two criteria rather than the polygon's area or roundness."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "North is written on the continuous stroke by the upper-left segment, South is written in the middle of the broken polygon, each spoke name sits outside its vertex, and 50 and 100 sit by the upper rings."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The headline says North, follow-up and referral closure, and the chart uses those words: North on the continuous stroke, Follow-up at the left vertex, and Referral closure at the upper left."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Follow-up, Referral closure, Discharge, Appointment access, Intake, Assessment, the figures 50 and 100, and the words North and South all sit on horizontal baselines."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long category name: Referral closure is two short words above the upper-left vertex."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category labels beside horizontal bars: Referral closure names an upper-left spoke."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Referral closure above the upper-left vertex and the hub word South stand out from the page."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "A bold headline at the upper left reads North leads on follow-up and referral closure."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The headline says North leads on follow-up and referral closure. North's mark is on the outer vertex at Follow-up while South's mark is well inside that spoke, and North is also farther out than South at Referral closure."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The subtitle reads Care pathway audit scores, East Wharf clinics, 2025, common scale 0 to 100, naming the measure, the clinics and the year."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The headline about referral closure is heavy, and the caption phrase common scale 0 to 100 is readable."
+          }
+        },
+        "technical": {
+          "radar-common-scale": {
+            "answer": "yes",
+            "evidence": "Both profiles sit on the same concentric rings, marked 50 and 100 in the upper-right bay, so a mark farther from the centre is a higher score on every spoke."
+          },
+          "radar-order": {
+            "answer": "no",
+            "evidence": "Clockwise from the upper left the spokes run Referral closure, Discharge, Appointment access, Intake, Assessment, then Follow-up, so Intake comes after Appointment access and Assessment comes after Intake, and the headline states no pathway sequence."
+          },
+          "radar-few-spokes": {
+            "answer": "yes",
+            "evidence": "Six spokes, fewer than eight. Referral closure and Discharge have a gap between them at the top, and Assessment and Intake have a gap between them at the bottom."
+          },
+          "radar-overlay-readable": {
+            "answer": "yes",
+            "evidence": "Referral closure keeps the outer vertex mark outside the inner open mark, and the interior shows the grid."
+          },
+          "radar-line-key": {
+            "answer": "yes",
+            "evidence": "North names the continuous outline next to the Referral closure vertex, South names the broken outline from inside it, and the paths stay distinct at Appointment access."
+          },
+          "radar-no-area": {
+            "answer": "yes",
+            "evidence": "The headline is North leads on follow-up and referral closure, naming scores on two criteria rather than the polygon's area or roundness."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "North is written on the continuous stroke by the upper-left segment, South is written in the middle of the broken polygon, each spoke name sits outside its vertex, and 50 and 100 sit by the upper rings."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The headline says North, follow-up and referral closure, and the chart uses those words: North on the continuous stroke, Follow-up at the left vertex, and Referral closure at the upper left."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Follow-up, Referral closure, Discharge, Appointment access, Intake, Assessment, the figures 50 and 100, and the words North and South all sit on horizontal baselines."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long category name: Appointment access is two short words beyond the right vertex."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category labels beside horizontal bars: Appointment access names the right-hand spoke."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Follow-up at the left vertex and figure 100 in the upper-right bay are clearly readable."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "A bold headline at the upper left reads North leads on follow-up and referral closure."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The headline says North leads on follow-up and referral closure. North's mark is on the outer vertex at Follow-up while South's mark is well inside that spoke, and North is also farther out than South at Referral closure."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The subtitle reads Care pathway audit scores, East Wharf clinics, 2025, common scale 0 to 100, naming the measure, the clinics and the year."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The headline and the caption East Wharf clinics, 2025 are both readable, the caption a step quieter."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "radar-common-scale",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "radar-order",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "radar-few-spokes",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "radar-overlay-readable",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "radar-line-key",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "radar-no-area",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-identifies-target",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-plain-terms",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-horizontal",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-long-category",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-contrast",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-present",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-finding",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-statistical-context",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-contrast",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "radar-common-scale",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "radar-order",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "radar-few-spokes",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "radar-overlay-readable",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "radar-line-key",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "radar-no-area",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-identifies-target",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-plain-terms",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-horizontal",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-long-category",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-contrast",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-present",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-finding",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-statistical-context",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-contrast",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "radar-common-scale",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "radar-order",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "radar-few-spokes",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "radar-overlay-readable",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "radar-line-key",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "radar-no-area",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-identifies-target",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-plain-terms",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-horizontal",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-long-category",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-contrast",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-present",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-finding",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-statistical-context",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-contrast",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "radar-common-scale",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "radar-order",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "radar-few-spokes",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "radar-overlay-readable",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "radar-line-key",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "radar-no-area",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-identifies-target",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-plain-terms",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-horizontal",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-long-category",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-contrast",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-present",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-finding",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-statistical-context",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-contrast",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "radar-common-scale",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "radar-order",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "radar-few-spokes",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "radar-overlay-readable",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "radar-line-key",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "radar-no-area",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-identifies-target",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-plain-terms",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-horizontal",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-long-category",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-contrast",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-present",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-finding",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-statistical-context",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-contrast",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "radar-common-scale",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "radar-order",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "radar-few-spokes",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "radar-overlay-readable",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "radar-line-key",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "radar-no-area",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-identifies-target",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-plain-terms",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-horizontal",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-long-category",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-contrast",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-present",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-finding",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-statistical-context",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-contrast",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        }
+      ]
     }
-  }
+  ]
 }

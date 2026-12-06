@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest"
 
 import { BlockPropertyError, block, formats, styles } from "./index.js"
 import { drawn } from "./testing/drawn-chart.js"
+import { isText, layersOf } from "./testing/layers.js"
 
 const { theme } = styles[0]!
 const { size } = formats[0]!
@@ -19,7 +20,12 @@ const refusal = (props: object) => {
 describe("definition", () => {
   it("sets the term first, its spelled-out parts and its meaning, and marks its own working definition", () => {
     const drawing = drawn("definition", {})
-    expect(drawing.at("Defined title").y).toBeLessThan(drawing.at("Defined meaning").y)
+    const layers = layersOf("definition", theme, formats[0]!).filter(isText)
+    const term = layers.find(({ name }) => name === "Defined term")!
+    const meaning = layers.find(({ name }) => name === "Defined meaning")!
+    expect(term.box.x).toBeLessThan(meaning.box.x)
+    expect(term.box.y).toBeLessThan(meaning.box.y)
+    expect(term.fontSize).toBeGreaterThan(meaning.fontSize)
     expect(drawing.text("Defined spelled").chars).toBe("Net revenue retention")
     expect(drawing.text("Working").chars).toBe("Our working definition")
     expect(drawing.problems()).toEqual([])

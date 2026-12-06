@@ -1,343 +1,15 @@
 {
   "block": "list",
   "variant": "number",
-  "definition": "sha256:c1f4da71f20c6a7016d266c5a4c96a201889a4ee6b06f26a51301f10cb27ce1f",
-  "checklist": "sha256:29390ebdf368e3847ab6d87f30fd89a48fb94e9f0251e255dc046b65e3b09734",
+  "definition": "sha256:1915f1e82d1ca0d7425277fde900b725ff5fc3e44d10d5501401163fb0367070",
+  "checklist": "sha256:fc3aba300e68b96b4581cfd3d333ffd1461c8dba62776fd0a8586e8653971376",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-03",
-  "images": {
-    "consulting": "sha256:344fabe672aa23ab5d16df2ace9eeae26496950dd30764da4eb1e24367ffcce3",
-    "midnight": "sha256:5209791c4f30dbfc10b122d30dfa06b6df755c0316a15c537a9e5d5d17f49ab1",
-    "neutral": "sha256:12f47710674f75b1936941c36e0a09de7737541e0ade653d2c295ec3bbabeb33",
-    "technical": "sha256:bd514ae420d107491a77ab9198efb48f7300f9b28ac7eed78551b7e744feec83",
-    "clinical": "sha256:0b5a36af90db0d67fae882e28ac71d9dff1ca5fc1083833b4ba1312603181423",
-    "editorial": "sha256:544edf8515861dfa501b39f7921022732b2225f0bea141b6dabb9b4cdb46d22c"
-  },
-  "answers": {
-    "clinical": {
-      "list-length": {
-        "answer": "yes",
-        "evidence": "Five numbered items, 1 to 5, from 'Unclear delivery dates' to 'Late replies from live chat'."
-      },
-      "list-flat": {
-        "answer": "yes",
-        "evidence": "All five rows share one left edge at x=159 with no indented sub-items beneath any number."
-      },
-      "list-similar-lengths": {
-        "answer": "yes",
-        "evidence": "Longest 'Hard-to-find loyalty points · 21%' is about 430 px wide against 'Slow postal returns · 35%' at about 335 px, well under double."
-      },
-      "list-varied-starts": {
-        "answer": "yes",
-        "evidence": "Items begin Unclear, Slow, Different, Hard-to-find, Late, five different words with no leading article."
-      },
-      "list-no-argument": {
-        "answer": "yes",
-        "evidence": "Each row is a short complaint label with a percentage, no because or therefore reasoning."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Bold dark slate heading 'Top complaints by share of customer interviews' on a white page gives strong contrast."
-      },
-      "list-item-parallel": {
-        "answer": "yes",
-        "evidence": "Every entry is an adjective-led noun phrase plus a middle dot and a percentage, for example 'Late replies from live chat · 14%'."
-      },
-      "list-item-numbering": {
-        "answer": "yes",
-        "evidence": "Items are ranked by share, 42% down to 14%, and the numerals 1. to 5. carry that order."
-      },
-      "list-item-unordered": {
-        "answer": "n/a",
-        "evidence": "Not an unordered list: the items are ranked, with shares falling from 42% to 14% under numerals."
-      },
-      "list-item-lead-in": {
-        "answer": "yes",
-        "evidence": "A bold heading, 'Top complaints by share of customer interviews', sits above item 1."
-      },
-      "list-item-terminators": {
-        "answer": "n/a",
-        "evidence": "No bullet items; the entries carry numerals 1. to 5. and end on a percentage without punctuation."
-      },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "No icons on list items; only plain numerals precede each complaint line on the white slide."
-      },
-      "list-item-contrast": {
-        "answer": "yes",
-        "evidence": "Dark slate item text on white background, numerals and percentages in the same dark tone, clearly above 4.5:1."
-      }
-    },
-    "consulting": {
-      "list-item-terminators": {
-        "answer": "n/a",
-        "evidence": "No bullet items: the serif-headed consulting list uses numerals 1. to 5. and each entry ends in a percentage, not a semicolon."
-      },
-      "list-length": {
-        "answer": "yes",
-        "evidence": "Five items numbered 1. to 5. lie within the two-to-seven range."
-      },
-      "list-flat": {
-        "answer": "yes",
-        "evidence": "A single column of numbered lines at x=164 with no nested or indented sub-level."
-      },
-      "list-similar-lengths": {
-        "answer": "yes",
-        "evidence": "The widest line, 'Hard-to-find loyalty points · 21%', ends near x=648 and the narrowest, 'Slow postal returns · 35%', near x=541, a small spread."
-      },
-      "list-varied-starts": {
-        "answer": "yes",
-        "evidence": "Different opening words: Unclear, Slow, Different, Hard-to-find, Late."
-      },
-      "list-no-argument": {
-        "answer": "yes",
-        "evidence": "Items are labels with figures such as 'Different prices in the app · 28%', no chain of reasoning."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Serif heading in dark navy on white, large and heavy, clearly legible."
-      },
-      "list-item-parallel": {
-        "answer": "yes",
-        "evidence": "Each entry is a short noun phrase followed by a dot-separated percentage, in the same shape throughout."
-      },
-      "list-item-numbering": {
-        "answer": "yes",
-        "evidence": "The percentages descend 42, 35, 28, 21, 14 and the serif-free numerals 1. to 5. show that rank."
-      },
-      "list-item-unordered": {
-        "answer": "n/a",
-        "evidence": "Not an unordered list: complaints are ranked by share and numbered, with 42% at the top."
-      },
-      "list-item-lead-in": {
-        "answer": "yes",
-        "evidence": "Serif heading 'Top complaints by share of customer interviews' introduces the numbered lines."
-      },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "No icons lead the items; each line starts with a numeral and a period on the white slide."
-      },
-      "list-item-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black sans item text on white at body size has very high contrast."
-      }
-    },
-    "editorial": {
-      "list-length": {
-        "answer": "yes",
-        "evidence": "Five numbered entries on the cream page, within two to seven."
-      },
-      "list-flat": {
-        "answer": "yes",
-        "evidence": "Entries all start at x=158 after their numerals, no second level or indent."
-      },
-      "list-similar-lengths": {
-        "answer": "yes",
-        "evidence": "'Hard-to-find loyalty points · 21%' reaches x=601 while 'Slow postal returns · 35%' reaches x=511, so no item nears twice another's length."
-      },
-      "list-varied-starts": {
-        "answer": "yes",
-        "evidence": "Starting words Unclear, Slow, Different, Hard-to-find, Late all differ, no a or the."
-      },
-      "list-no-argument": {
-        "answer": "yes",
-        "evidence": "Rows only name complaints and their share, such as 'Slow postal returns · 35%', with no reasoning."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Dark charcoal serif heading on cream background, easily above 4.5:1."
-      },
-      "list-item-parallel": {
-        "answer": "yes",
-        "evidence": "All five are noun phrases with a trailing percentage; 'Late replies from live chat' matches 'Unclear delivery dates' in form."
-      },
-      "list-item-numbering": {
-        "answer": "yes",
-        "evidence": "Shares fall from 42% to 14% and numerals 1. through 5. show the ranking."
-      },
-      "list-item-unordered": {
-        "answer": "n/a",
-        "evidence": "Not an unordered list: the sequence is a ranking by interview share, shown with numerals."
-      },
-      "list-item-lead-in": {
-        "answer": "yes",
-        "evidence": "Serif heading 'Top complaints by share of customer interviews' leads the list on the cream slide."
-      },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "No icons on items; plain numerals mark each line on the warm cream page."
-      },
-      "list-item-contrast": {
-        "answer": "yes",
-        "evidence": "Charcoal item text on cream has strong contrast, well beyond 4.5:1."
-      }
-    },
-    "midnight": {
-      "list-item-terminators": {
-        "answer": "n/a",
-        "evidence": "No bullet items: the white-on-navy list is numbered 1. to 5. and entries end at the percentage figure."
-      },
-      "list-length": {
-        "answer": "yes",
-        "evidence": "Five numbered rows are shown on the navy slide, inside two to seven."
-      },
-      "list-flat": {
-        "answer": "yes",
-        "evidence": "One flat column with text aligned at x=158 and no sub-items."
-      },
-      "list-similar-lengths": {
-        "answer": "yes",
-        "evidence": "Widest 'Hard-to-find loyalty points · 21%' and narrowest 'Slow postal returns · 35%' differ by roughly 90 px out of 440, far from double."
-      },
-      "list-varied-starts": {
-        "answer": "yes",
-        "evidence": "Five distinct first words: Unclear, Slow, Different, Hard-to-find, Late."
-      },
-      "list-no-argument": {
-        "answer": "yes",
-        "evidence": "White lines are short complaint names with percentages, no cause and effect."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Bold white heading on deep navy, contrast far above 7:1."
-      },
-      "list-item-parallel": {
-        "answer": "yes",
-        "evidence": "Each row is an adjective-and-noun phrase plus a percentage, for example 'Hard-to-find loyalty points · 21%'."
-      },
-      "list-item-numbering": {
-        "answer": "yes",
-        "evidence": "Descending shares 42% to 14% with white numerals 1. to 5. mark the rank."
-      },
-      "list-item-unordered": {
-        "answer": "n/a",
-        "evidence": "Not an unordered list: the white numerals 1 to 5 mark a ranking by share."
-      },
-      "list-item-lead-in": {
-        "answer": "yes",
-        "evidence": "A bold white heading, 'Top complaints by share of customer interviews', precedes the numbered rows."
-      },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "No icons appear on items; every row begins with a plain white numeral on dark navy."
-      },
-      "list-item-contrast": {
-        "answer": "yes",
-        "evidence": "White item text on deep navy has contrast well above 4.5:1."
-      }
-    },
-    "neutral": {
-      "list-item-terminators": {
-        "answer": "n/a",
-        "evidence": "No bullet items: entries use numerals 1. to 5. and end in a middle dot and a percentage with no trailing punctuation."
-      },
-      "list-length": {
-        "answer": "yes",
-        "evidence": "Five numbered lines on a white page, in the allowed two to seven."
-      },
-      "list-flat": {
-        "answer": "yes",
-        "evidence": "All text begins at x=158 and no entry is indented beneath another."
-      },
-      "list-similar-lengths": {
-        "answer": "yes",
-        "evidence": "Line widths run from about 350 px ('Slow postal returns') to 443 px ('Hard-to-find loyalty points'), nowhere near double."
-      },
-      "list-varied-starts": {
-        "answer": "yes",
-        "evidence": "First words are Unclear, Slow, Different, Hard-to-find, Late, all different."
-      },
-      "list-no-argument": {
-        "answer": "yes",
-        "evidence": "Each is a bare complaint and percentage, like 'Different prices in the app · 28%', with no reasoning."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Bold near-black heading on pure white, with maximal contrast."
-      },
-      "list-item-parallel": {
-        "answer": "yes",
-        "evidence": "All items share one pattern: modifier plus noun phrase, middle dot, percentage."
-      },
-      "list-item-numbering": {
-        "answer": "yes",
-        "evidence": "Numerals 1. to 5. sit beside strictly decreasing shares 42 to 14, so order is ranked."
-      },
-      "list-item-unordered": {
-        "answer": "n/a",
-        "evidence": "Not an unordered list: items are numbered and ordered by falling interview share."
-      },
-      "list-item-lead-in": {
-        "answer": "yes",
-        "evidence": "Bold sans heading 'Top complaints by share of customer interviews' stands above the first numbered row."
-      },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "No icons on list items; the lines carry only numerals and text on white."
-      },
-      "list-item-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black item text on white, contrast about 16:1 or better."
-      }
-    },
-    "technical": {
-      "list-item-terminators": {
-        "answer": "n/a",
-        "evidence": "No bullet items: the technical style uses numerals 1. to 5. with tighter line spacing and no trailing separators."
-      },
-      "list-length": {
-        "answer": "yes",
-        "evidence": "Five numbered entries on the pale blue-white slide, inside two to seven."
-      },
-      "list-flat": {
-        "answer": "yes",
-        "evidence": "A single level with every item left-aligned at x=159 and none nested."
-      },
-      "list-similar-lengths": {
-        "answer": "yes",
-        "evidence": "'Hard-to-find loyalty points · 21%' reaches x=624 against 'Slow postal returns · 35%' at x=529, so none is near twice the shortest."
-      },
-      "list-varied-starts": {
-        "answer": "yes",
-        "evidence": "Opening words Unclear, Slow, Different, Hard-to-find, Late are all distinct."
-      },
-      "list-no-argument": {
-        "answer": "yes",
-        "evidence": "Lines are short complaints with shares, none asking for a causal sentence or diagram."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Dark navy bold heading on a very light blue-white background reads clearly."
-      },
-      "list-item-parallel": {
-        "answer": "yes",
-        "evidence": "All five are noun phrases with a percentage, such as 'Late replies from live chat · 14%'."
-      },
-      "list-item-numbering": {
-        "answer": "yes",
-        "evidence": "Numerals 1. to 5. mark a descending ranking from 42% to 14%."
-      },
-      "list-item-unordered": {
-        "answer": "n/a",
-        "evidence": "Not an unordered list: the items are numbered by rank, with 42% first and 14% last."
-      },
-      "list-item-lead-in": {
-        "answer": "yes",
-        "evidence": "Heading 'Top complaints by share of customer interviews' in bold navy opens the list."
-      },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "No icons are used on items; plain numerals begin each line on the pale background."
-      },
-      "list-item-contrast": {
-        "answer": "yes",
-        "evidence": "Dark navy-black item text on near-white blue gives contrast well beyond 4.5:1."
-      }
-    }
-  },
+  "date": "2026-12-06",
+  "images": {},
+  "answers": {},
   "history": [
     {
       "definition": "sha256:c1f4da71f20c6a7016d266c5a4c96a201889a4ee6b06f26a51301f10cb27ce1f",
@@ -1180,6 +852,959 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:c1f4da71f20c6a7016d266c5a4c96a201889a4ee6b06f26a51301f10cb27ce1f",
+      "checklist": "sha256:29390ebdf368e3847ab6d87f30fd89a48fb94e9f0251e255dc046b65e3b09734",
+      "images": {
+        "consulting": "sha256:344fabe672aa23ab5d16df2ace9eeae26496950dd30764da4eb1e24367ffcce3",
+        "midnight": "sha256:5209791c4f30dbfc10b122d30dfa06b6df755c0316a15c537a9e5d5d17f49ab1",
+        "neutral": "sha256:12f47710674f75b1936941c36e0a09de7737541e0ade653d2c295ec3bbabeb33",
+        "technical": "sha256:bd514ae420d107491a77ab9198efb48f7300f9b28ac7eed78551b7e744feec83",
+        "clinical": "sha256:0b5a36af90db0d67fae882e28ac71d9dff1ca5fc1083833b4ba1312603181423",
+        "editorial": "sha256:544edf8515861dfa501b39f7921022732b2225f0bea141b6dabb9b4cdb46d22c"
+      },
+      "date": "2026-12-06",
+      "answers": {
+        "clinical": {
+          "list-length": {
+            "answer": "yes",
+            "evidence": "Five numbered items, 1 to 5, from 'Unclear delivery dates' to 'Late replies from live chat'."
+          },
+          "list-flat": {
+            "answer": "yes",
+            "evidence": "All five rows share one left edge at x=159 with no indented sub-items beneath any number."
+          },
+          "list-similar-lengths": {
+            "answer": "yes",
+            "evidence": "Longest 'Hard-to-find loyalty points · 21%' is about 430 px wide against 'Slow postal returns · 35%' at about 335 px, well under double."
+          },
+          "list-varied-starts": {
+            "answer": "yes",
+            "evidence": "Items begin Unclear, Slow, Different, Hard-to-find, Late, five different words with no leading article."
+          },
+          "list-no-argument": {
+            "answer": "yes",
+            "evidence": "Each row is a short complaint label with a percentage, no because or therefore reasoning."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Bold dark slate heading 'Top complaints by share of customer interviews' on a white page gives strong contrast."
+          },
+          "list-item-parallel": {
+            "answer": "yes",
+            "evidence": "Every entry is an adjective-led noun phrase plus a middle dot and a percentage, for example 'Late replies from live chat · 14%'."
+          },
+          "list-item-numbering": {
+            "answer": "yes",
+            "evidence": "Items are ranked by share, 42% down to 14%, and the numerals 1. to 5. carry that order."
+          },
+          "list-item-unordered": {
+            "answer": "n/a",
+            "evidence": "Not an unordered list: the items are ranked, with shares falling from 42% to 14% under numerals."
+          },
+          "list-item-lead-in": {
+            "answer": "yes",
+            "evidence": "A bold heading, 'Top complaints by share of customer interviews', sits above item 1."
+          },
+          "list-item-terminators": {
+            "answer": "n/a",
+            "evidence": "No bullet items; the entries carry numerals 1. to 5. and end on a percentage without punctuation."
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "No icons on list items; only plain numerals precede each complaint line on the white slide."
+          },
+          "list-item-contrast": {
+            "answer": "yes",
+            "evidence": "Dark slate item text on white background, numerals and percentages in the same dark tone, clearly above 4.5:1."
+          }
+        },
+        "consulting": {
+          "list-item-terminators": {
+            "answer": "n/a",
+            "evidence": "No bullet items: the serif-headed consulting list uses numerals 1. to 5. and each entry ends in a percentage, not a semicolon."
+          },
+          "list-length": {
+            "answer": "yes",
+            "evidence": "Five items numbered 1. to 5. lie within the two-to-seven range."
+          },
+          "list-flat": {
+            "answer": "yes",
+            "evidence": "A single column of numbered lines at x=164 with no nested or indented sub-level."
+          },
+          "list-similar-lengths": {
+            "answer": "yes",
+            "evidence": "The widest line, 'Hard-to-find loyalty points · 21%', ends near x=648 and the narrowest, 'Slow postal returns · 35%', near x=541, a small spread."
+          },
+          "list-varied-starts": {
+            "answer": "yes",
+            "evidence": "Different opening words: Unclear, Slow, Different, Hard-to-find, Late."
+          },
+          "list-no-argument": {
+            "answer": "yes",
+            "evidence": "Items are labels with figures such as 'Different prices in the app · 28%', no chain of reasoning."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Serif heading in dark navy on white, large and heavy, clearly legible."
+          },
+          "list-item-parallel": {
+            "answer": "yes",
+            "evidence": "Each entry is a short noun phrase followed by a dot-separated percentage, in the same shape throughout."
+          },
+          "list-item-numbering": {
+            "answer": "yes",
+            "evidence": "The percentages descend 42, 35, 28, 21, 14 and the serif-free numerals 1. to 5. show that rank."
+          },
+          "list-item-unordered": {
+            "answer": "n/a",
+            "evidence": "Not an unordered list: complaints are ranked by share and numbered, with 42% at the top."
+          },
+          "list-item-lead-in": {
+            "answer": "yes",
+            "evidence": "Serif heading 'Top complaints by share of customer interviews' introduces the numbered lines."
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "No icons lead the items; each line starts with a numeral and a period on the white slide."
+          },
+          "list-item-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black sans item text on white at body size has very high contrast."
+          }
+        },
+        "editorial": {
+          "list-length": {
+            "answer": "yes",
+            "evidence": "Five numbered entries on the cream page, within two to seven."
+          },
+          "list-flat": {
+            "answer": "yes",
+            "evidence": "Entries all start at x=158 after their numerals, no second level or indent."
+          },
+          "list-similar-lengths": {
+            "answer": "yes",
+            "evidence": "'Hard-to-find loyalty points · 21%' reaches x=601 while 'Slow postal returns · 35%' reaches x=511, so no item nears twice another's length."
+          },
+          "list-varied-starts": {
+            "answer": "yes",
+            "evidence": "Starting words Unclear, Slow, Different, Hard-to-find, Late all differ, no a or the."
+          },
+          "list-no-argument": {
+            "answer": "yes",
+            "evidence": "Rows only name complaints and their share, such as 'Slow postal returns · 35%', with no reasoning."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Dark charcoal serif heading on cream background, easily above 4.5:1."
+          },
+          "list-item-parallel": {
+            "answer": "yes",
+            "evidence": "All five are noun phrases with a trailing percentage; 'Late replies from live chat' matches 'Unclear delivery dates' in form."
+          },
+          "list-item-numbering": {
+            "answer": "yes",
+            "evidence": "Shares fall from 42% to 14% and numerals 1. through 5. show the ranking."
+          },
+          "list-item-unordered": {
+            "answer": "n/a",
+            "evidence": "Not an unordered list: the sequence is a ranking by interview share, shown with numerals."
+          },
+          "list-item-lead-in": {
+            "answer": "yes",
+            "evidence": "Serif heading 'Top complaints by share of customer interviews' leads the list on the cream slide."
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "No icons on items; plain numerals mark each line on the warm cream page."
+          },
+          "list-item-contrast": {
+            "answer": "yes",
+            "evidence": "Charcoal item text on cream has strong contrast, well beyond 4.5:1."
+          }
+        },
+        "midnight": {
+          "list-item-terminators": {
+            "answer": "n/a",
+            "evidence": "No bullet items: the white-on-navy list is numbered 1. to 5. and entries end at the percentage figure."
+          },
+          "list-length": {
+            "answer": "yes",
+            "evidence": "Five numbered rows are shown on the navy slide, inside two to seven."
+          },
+          "list-flat": {
+            "answer": "yes",
+            "evidence": "One flat column with text aligned at x=158 and no sub-items."
+          },
+          "list-similar-lengths": {
+            "answer": "yes",
+            "evidence": "Widest 'Hard-to-find loyalty points · 21%' and narrowest 'Slow postal returns · 35%' differ by roughly 90 px out of 440, far from double."
+          },
+          "list-varied-starts": {
+            "answer": "yes",
+            "evidence": "Five distinct first words: Unclear, Slow, Different, Hard-to-find, Late."
+          },
+          "list-no-argument": {
+            "answer": "yes",
+            "evidence": "White lines are short complaint names with percentages, no cause and effect."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Bold white heading on deep navy, contrast far above 7:1."
+          },
+          "list-item-parallel": {
+            "answer": "yes",
+            "evidence": "Each row is an adjective-and-noun phrase plus a percentage, for example 'Hard-to-find loyalty points · 21%'."
+          },
+          "list-item-numbering": {
+            "answer": "yes",
+            "evidence": "Descending shares 42% to 14% with white numerals 1. to 5. mark the rank."
+          },
+          "list-item-unordered": {
+            "answer": "n/a",
+            "evidence": "Not an unordered list: the white numerals 1 to 5 mark a ranking by share."
+          },
+          "list-item-lead-in": {
+            "answer": "yes",
+            "evidence": "A bold white heading, 'Top complaints by share of customer interviews', precedes the numbered rows."
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "No icons appear on items; every row begins with a plain white numeral on dark navy."
+          },
+          "list-item-contrast": {
+            "answer": "yes",
+            "evidence": "White item text on deep navy has contrast well above 4.5:1."
+          }
+        },
+        "neutral": {
+          "list-item-terminators": {
+            "answer": "n/a",
+            "evidence": "No bullet items: entries use numerals 1. to 5. and end in a middle dot and a percentage with no trailing punctuation."
+          },
+          "list-length": {
+            "answer": "yes",
+            "evidence": "Five numbered lines on a white page, in the allowed two to seven."
+          },
+          "list-flat": {
+            "answer": "yes",
+            "evidence": "All text begins at x=158 and no entry is indented beneath another."
+          },
+          "list-similar-lengths": {
+            "answer": "yes",
+            "evidence": "Line widths run from about 350 px ('Slow postal returns') to 443 px ('Hard-to-find loyalty points'), nowhere near double."
+          },
+          "list-varied-starts": {
+            "answer": "yes",
+            "evidence": "First words are Unclear, Slow, Different, Hard-to-find, Late, all different."
+          },
+          "list-no-argument": {
+            "answer": "yes",
+            "evidence": "Each is a bare complaint and percentage, like 'Different prices in the app · 28%', with no reasoning."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Bold near-black heading on pure white, with maximal contrast."
+          },
+          "list-item-parallel": {
+            "answer": "yes",
+            "evidence": "All items share one pattern: modifier plus noun phrase, middle dot, percentage."
+          },
+          "list-item-numbering": {
+            "answer": "yes",
+            "evidence": "Numerals 1. to 5. sit beside strictly decreasing shares 42 to 14, so order is ranked."
+          },
+          "list-item-unordered": {
+            "answer": "n/a",
+            "evidence": "Not an unordered list: items are numbered and ordered by falling interview share."
+          },
+          "list-item-lead-in": {
+            "answer": "yes",
+            "evidence": "Bold sans heading 'Top complaints by share of customer interviews' stands above the first numbered row."
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "No icons on list items; the lines carry only numerals and text on white."
+          },
+          "list-item-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black item text on white, contrast about 16:1 or better."
+          }
+        },
+        "technical": {
+          "list-item-terminators": {
+            "answer": "n/a",
+            "evidence": "No bullet items: the technical style uses numerals 1. to 5. with tighter line spacing and no trailing separators."
+          },
+          "list-length": {
+            "answer": "yes",
+            "evidence": "Five numbered entries on the pale blue-white slide, inside two to seven."
+          },
+          "list-flat": {
+            "answer": "yes",
+            "evidence": "A single level with every item left-aligned at x=159 and none nested."
+          },
+          "list-similar-lengths": {
+            "answer": "yes",
+            "evidence": "'Hard-to-find loyalty points · 21%' reaches x=624 against 'Slow postal returns · 35%' at x=529, so none is near twice the shortest."
+          },
+          "list-varied-starts": {
+            "answer": "yes",
+            "evidence": "Opening words Unclear, Slow, Different, Hard-to-find, Late are all distinct."
+          },
+          "list-no-argument": {
+            "answer": "yes",
+            "evidence": "Lines are short complaints with shares, none asking for a causal sentence or diagram."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy bold heading on a very light blue-white background reads clearly."
+          },
+          "list-item-parallel": {
+            "answer": "yes",
+            "evidence": "All five are noun phrases with a percentage, such as 'Late replies from live chat · 14%'."
+          },
+          "list-item-numbering": {
+            "answer": "yes",
+            "evidence": "Numerals 1. to 5. mark a descending ranking from 42% to 14%."
+          },
+          "list-item-unordered": {
+            "answer": "n/a",
+            "evidence": "Not an unordered list: the items are numbered by rank, with 42% first and 14% last."
+          },
+          "list-item-lead-in": {
+            "answer": "yes",
+            "evidence": "Heading 'Top complaints by share of customer interviews' in bold navy opens the list."
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "No icons are used on items; plain numerals begin each line on the pale background."
+          },
+          "list-item-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy-black item text on near-white blue gives contrast well beyond 4.5:1."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "list-length",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "list-flat",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "list-similar-lengths",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "list-varied-starts",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "list-no-argument",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-contrast",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "list-item-parallel",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "list-item-numbering",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "list-item-unordered",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "list-item-lead-in",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "list-item-terminators",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "list-item-icon-consistency",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "list-item-contrast",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "list-item-terminators",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "list-length",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "list-flat",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "list-similar-lengths",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "list-varied-starts",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "list-no-argument",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-contrast",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "list-item-parallel",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "list-item-numbering",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "list-item-unordered",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "list-item-lead-in",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "list-item-icon-consistency",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "list-item-contrast",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "list-length",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "list-flat",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "list-similar-lengths",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "list-varied-starts",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "list-no-argument",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-contrast",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "list-item-parallel",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "list-item-numbering",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "list-item-unordered",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "list-item-lead-in",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "list-item-icon-consistency",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "list-item-contrast",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "list-item-terminators",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "list-length",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "list-flat",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "list-similar-lengths",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "list-varied-starts",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "list-no-argument",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-contrast",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "list-item-parallel",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "list-item-numbering",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "list-item-unordered",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "list-item-lead-in",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "list-item-icon-consistency",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "list-item-contrast",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "list-item-terminators",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "list-length",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "list-flat",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "list-similar-lengths",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "list-varied-starts",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "list-no-argument",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-contrast",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "list-item-parallel",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "list-item-numbering",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "list-item-unordered",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "list-item-lead-in",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "list-item-icon-consistency",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "list-item-contrast",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "list-item-terminators",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "list-length",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "list-flat",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "list-similar-lengths",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "list-varied-starts",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "list-no-argument",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-contrast",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "list-item-parallel",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "list-item-numbering",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "list-item-unordered",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "list-item-lead-in",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "list-item-icon-consistency",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "list-item-contrast",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        }
+      ]
     }
   ]
 }

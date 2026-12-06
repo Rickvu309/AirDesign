@@ -7,7 +7,7 @@ import {
   counts as itemCounts,
 } from "../block-props.js"
 import { defineBlock } from "./define-block.js"
-import { columnFrame, originBox } from "../block-tree.js"
+import { columnFrame, noPadding, originBox } from "../block-tree.js"
 
 const counts = itemCounts({ fewest: 2, most: 7 })
 
@@ -43,11 +43,11 @@ export const list = defineBlock({
     items: listOf(
       text(""),
       [
-        "Delivery dates stay vague until checkout",
-        "Returns by post take longer than returns in a store",
-        "App prices differ from the prices on the shelf",
-        "Loyalty points are hard to find at checkout",
-        "Live chat answers come too late to save an order",
+        "**Delivery dates** stay vague until checkout",
+        "**Returns by post** take longer than returns in a store",
+        "**App prices** differ from the prices on the shelf",
+        "**Loyalty points** are hard to find at checkout",
+        "**Live chat answers** come too late to save an order",
       ],
       20,
     ),
@@ -60,15 +60,26 @@ export const list = defineBlock({
         "items",
         `list: give two to seven items, not ${String(items.length)}. ${items.length < counts.fewest ? "One point belongs in a statement block." : "Group the items under headings or split them across two slides."}`,
       )
+    const points = kit.part("list-item", { name: "Items", text: itemLines(items, marker), marker, size: "small" })
+    const content =
+      heading.trim() === ""
+        ? [points]
+        : [
+            kit.part("header", { name: "Heading", text: heading.trim(), lastWords: "together" }),
+            kit.part(
+              "rule",
+              { name: "Heading divider", emphasis: "muted" },
+              {
+                sizing: { w: "fill", h: "hug" },
+                layout: { mode: "column", gap: 0, padding: { ...noPadding, t: "{gap.related}" }, align: "top-left" },
+                children: [points],
+              },
+            ),
+          ]
     return columnFrame(
       "List",
       { box: originBox("{layout.region.statement.w}", 0), sizing: { w: "fixed", h: "hug" }, gap: "{gap.group}" },
-      [
-        ...(heading.trim() === ""
-          ? []
-          : [kit.part("header", { name: "Heading", text: heading.trim(), lastWords: "together" })]),
-        kit.part("list-item", { name: "Items", text: itemLines(items, marker), marker }),
-      ],
+      content,
     )
   },
 })

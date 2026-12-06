@@ -29,6 +29,7 @@ export const calendar = defineBlock({
   need: "plan",
   purpose: "Show scheduled events in the dates of one month or week.",
   layout: "grid",
+  fitWidth: true,
   minimum: { w: "{sizing.calendar.minimum.w}", h: "{sizing.calendar.minimum.h}" },
   guidance:
     'Give month as YYYY-MM. Leave weekOf empty for the month or give a day in the week to show as YYYY-MM-DD. Set weekStarts to the first weekday. Each event needs a name and can have a date, inclusive end, time, or short display name. Use short to keep a long event name in the notes and show its short name on the day. Set focus to the name of the event the title calls out. Omit date for an event awaiting confirmation. If a time matters and is unknown, give time as "Time TBD".',
@@ -54,7 +55,7 @@ export const calendar = defineBlock({
     ),
   },
   variants: [],
-  build: ({ title, focus, month, weekOf, weekStarts, events }, kit) => {
+  build: ({ title, focus, month, weekOf, weekStarts, events }, kit, _form, width) => {
     const namedMonth = month.trim()
     monthOf("calendar", "month", namedMonth)
     const first = new Date(`${namedMonth}-01T00:00:00Z`)
@@ -71,7 +72,8 @@ export const calendar = defineBlock({
     const refuse = (problem: string): never => {
       throw new BlockPropertyError("events", `calendar: ${problem} ${advice}`)
     }
-    const notes: string[] = []
+    const notes: { copy: string; interval?: number }[] = []
+    let intervals = 0
     const names = keysOf(events.map(({ name }) => name))
     const dated = events.flatMap(({ name, date, end, time, short }, at) => {
       const key = names[at]!
@@ -79,16 +81,16 @@ export const calendar = defineBlock({
       if (words === "") refuse("Name every event.")
       const display = short?.trim() || words
       const when = time?.trim() ?? ""
-      const note = (copy: string) => notes.push(copy)
       if (!date?.trim()) {
         if (end?.trim()) refuse(`Give a start date for ${words}.`)
-        note(`Date to confirm · ${words}${when === "" ? "" : ` · ${when}`}`)
+        notes.push({ copy: `Date to confirm · ${words}${when === "" ? "" : ` · ${when}`}` })
         return []
       }
       const from = calendarDay("events", date.trim(), words)
       const to = end?.trim() ? calendarDay("events", end.trim(), words) : from
       if (from < scopeStart || to > scopeEnd || to < from) refuse(`Give dates for ${words} inside this view, in order.`)
       const spans = to > from
+      const interval = spans ? ++intervals : undefined
       if (spans || display !== words) {
         const firstDay = from.getUTCDate()
         const lastDay = to.getUTCDate()
@@ -99,11 +101,12 @@ export const calendar = defineBlock({
           : firstMonth === lastMonth
             ? `${String(firstDay)}–${String(lastDay)} ${lastMonth}`
             : `${String(firstDay)} ${firstMonth}–${String(lastDay)} ${lastMonth}`
-        note(
-          `${range} · ${display}${display === words ? "" : ` (${words})`}${spans && when !== "" ? ` · ${when}` : ""}`,
-        )
+        notes.push({
+          copy: `${range} · ${display}${display === words ? "" : ` (${words})`}${spans && when !== "" ? ` · ${when}` : ""}`,
+          ...(interval === undefined ? {} : { interval }),
+        })
       }
-      return [{ key, display, from, to, spans, featured: words === focus.trim(), when: spans ? "" : when }]
+      return [{ key, display, from, to, interval, featured: words === focus.trim(), when: spans ? "" : when }]
     })
     const scope =
       week === ""
@@ -111,7 +114,11 @@ export const calendar = defineBlock({
         : `${String(start.getUTCDate())} ${monthName.format(start)} – ${String(scopeEnd.getUTCDate())} ${monthName.format(scopeEnd)}`
     const columns = shared(weekdays.map(() => 1))
     const gap = "{space.025}"
-    const dayInset = "{space.050}"
+    const roomy = (width ?? kit.number("{layout.region.body.w}")) >= kit.number("{layout.region.calendar.roomyWidth}")
+    const dayInset = roomy ? "{space.150}" : "{space.050}"
+    const dayTop = roomy && count < rules.mostWeeks ? "{space.100}" : "{space.025}"
+    const timeGap = roomy ? " · " : "\n"
+    const intervalMark = (interval: number) => (intervals === 1 ? "↔" : `↔ ${String(interval)}`)
     const heads = weekdays.map((_, col): Child => {
       const day = weekdays[(col + offset) % fixedFacts.daysPerWeek]!.slice(0, rules.abbreviation)
       return {
@@ -142,9 +149,13 @@ export const calendar = defineBlock({
         const pitch =
           week !== ""
             ? "{sizing.calendar.weekDay}"
-            : count === rules.mostWeeks && !denseWeeks.has(row)
-              ? "{sizing.calendar.compactDay}"
-              : "{sizing.calendar.day}"
+            : count === rules.mostWeeks
+              ? denseWeeks.has(row)
+                ? "{sizing.calendar.day}"
+                : "{sizing.calendar.compactDay}"
+              : roomy
+                ? "{sizing.calendar.monthDay}"
+                : "{sizing.calendar.day}"
         const name = `Day slot: ${key}`
         const place = {
           cell,
@@ -153,7 +164,12 @@ export const calendar = defineBlock({
           layout: {
             mode: "column",
             gap: 0,
-            padding: { ...none, t: "{space.025}", l: dayInset, r: dayInset },
+            padding: {
+              ...none,
+              t: dayTop,
+              l: dayInset,
+              r: dayInset,
+            },
             align: "top-left",
           },
         } as const
@@ -165,11 +181,16 @@ export const calendar = defineBlock({
             ...place,
             children: [
               kit.part("label", { name: `Date: ${key}`, text: `**${String(day.getUTCDate())}**`, size: "small" }),
-              ...here.map(({ key: event, display, when, spans, featured }) =>
+              ...here.map(({ key: event, display, from, when, interval, featured }) =>
                 kit.part("label", {
                   name: `${key}: ${event}`,
-                  text: `${spans ? "↔ " : ""}${featured ? `**${display}**` : display}${when === "" ? "" : `\n${when}`}`,
-                  emphasis: spans || featured ? "emphasised" : "default",
+                  text:
+                    interval === undefined
+                      ? `${featured ? `**${display}**` : display}${when === "" ? "" : timeGap + when}`
+                      : day.getTime() === from.getTime()
+                        ? `${intervalMark(interval)} ${display}`
+                        : intervalMark(interval),
+                  emphasis: featured ? "emphasised" : interval === undefined ? "default" : "muted",
                   size: "caption",
                 }),
               ),
@@ -190,7 +211,11 @@ export const calendar = defineBlock({
         : [
             kit.part("label", {
               name: "Event notes",
-              text: notes.join("   /   "),
+              text: notes
+                .map(({ copy, interval }) =>
+                  interval === undefined || intervals === 1 ? copy : `${intervalMark(interval)} · ${copy}`,
+                )
+                .join("   /   "),
               size: "caption",
               emphasis: "muted",
               align: count === rules.mostWeeks ? "right" : "left",

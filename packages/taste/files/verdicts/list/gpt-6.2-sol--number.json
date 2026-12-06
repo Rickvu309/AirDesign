@@ -1,15 +1,347 @@
 {
   "block": "list",
   "variant": "number",
-  "definition": "sha256:c1f4da71f20c6a7016d266c5a4c96a201889a4ee6b06f26a51301f10cb27ce1f",
-  "checklist": "sha256:29390ebdf368e3847ab6d87f30fd89a48fb94e9f0251e255dc046b65e3b09734",
+  "definition": "sha256:1915f1e82d1ca0d7425277fde900b725ff5fc3e44d10d5501401163fb0367070",
+  "checklist": "sha256:fc3aba300e68b96b4581cfd3d333ffd1461c8dba62776fd0a8586e8653971376",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
-  "date": "2026-12-02",
-  "answers": {},
-  "images": {},
+  "date": "2026-12-06",
+  "images": {
+    "clinical": "sha256:1151e1fe8ccbf1c65c5428f704b179e899be80cfe71c1aaf85d5d2dcfd97e56d",
+    "consulting": "sha256:694880b0559ad82decc8595933fec7ec857e901f64962088021f393e2ac77103",
+    "editorial": "sha256:245fd802775e5815610b61e742c7ab306af59793abfe57e97eef32972003000a",
+    "midnight": "sha256:8021eaf04f1e9b1c9470b9f371696fca328d0617293652a91ca9223e5a137871",
+    "neutral": "sha256:89aad5d250b05c7bf1cdbc6b49e98a970a51388e3677d189d730ae3dc67f545d",
+    "technical": "sha256:5cb5f2d473585ef64627f30d8f081ee99a043bfa39cc98ad1fcf84d6ea927447"
+  },
+  "answers": {
+    "clinical": {
+      "list-length": {
+        "answer": "yes",
+        "evidence": "The list has five rows beneath the gray rule, each marked with a number from 1 through 5."
+      },
+      "list-flat": {
+        "answer": "yes",
+        "evidence": "Ranks 1 through 5 sit in a single gutter, and the complaint text begins on one shared left edge."
+      },
+      "list-similar-lengths": {
+        "answer": "yes",
+        "evidence": "Unclear delivery dates takes three words, and Different prices in the app takes five. All lines add a percentage and fit without wrapping."
+      },
+      "list-varied-starts": {
+        "answer": "yes",
+        "evidence": "Unclear, Slow, Different, Hard-to-find and Late are distinct openings that introduce the complaint immediately."
+      },
+      "list-no-argument": {
+        "answer": "yes",
+        "evidence": "The first two items name delivery uncertainty and slow postal returns with their own percentages. Neither relies on an explanation in the next line."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Each rank uses an adjective-led noun phrase followed by a middle dot and share, as in Unclear delivery dates · 42%."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "Unclear delivery dates is ranked 1 at 42%, and late live chat replies is ranked 5 at 14%, with the shares decreasing throughout."
+      },
+      "list-item-unordered": {
+        "answer": "n/a",
+        "evidence": "There is no unordered list. This ranking runs from 1 for delivery dates at 42% to 5 for live chat replies at 14%."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "The sans-serif title above the divider introduces the items as top complaints measured by share of customer interviews."
+      },
+      "list-item-terminators": {
+        "answer": "n/a",
+        "evidence": "There are no bullet items. Each line begins with a rank, and the midpoint dot in the first line separates delivery dates from 42%."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No item has an icon. The row markers are plain numerals with periods, including 2 beside Slow postal returns."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "The rank, wording and percentage of the first row are all dark on the near-white slide, so each part is clearly visible."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The large dark heading about complaint share is strongly readable on the near-white area above the faint horizontal divider."
+      }
+    },
+    "consulting": {
+      "list-length": {
+        "answer": "yes",
+        "evidence": "The serif heading leads into five numbered complaints, with app prices occupying the middle row."
+      },
+      "list-flat": {
+        "answer": "yes",
+        "evidence": "The ranks alongside Slow postal returns and Hard-to-find loyalty points have the same indentation, like all five ranks on the slide."
+      },
+      "list-similar-lengths": {
+        "answer": "yes",
+        "evidence": "Slow postal returns is a three-word label, while Late replies from live chat has five words. The labels all have room for their percentages on one line."
+      },
+      "list-varied-starts": {
+        "answer": "yes",
+        "evidence": "The first two descriptors are Unclear and Slow. Different, Hard-to-find and Late then give each remaining entry its own starting word."
+      },
+      "list-no-argument": {
+        "answer": "yes",
+        "evidence": "The app pricing and loyalty complaints are given as phrases with 28% and 21%. The rows report frequency without inferring one complaint from the other."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Slow postal returns · 35% and Hard-to-find loyalty points · 21% match the other rows' pattern of a noun phrase and a dot-separated percentage."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "The numbered rows go 1, 2, 3, 4 and 5 as shares decrease from 42 through 35, 28 and 21 to 14 percent."
+      },
+      "list-item-unordered": {
+        "answer": "n/a",
+        "evidence": "This exhibit has no unordered set. It explicitly ranks slow postal returns second at 35% and different app prices third at 28%."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "The title says Top complaints by share of customer interviews in serif type, identifying what 42%, 35% and the rest represent."
+      },
+      "list-item-terminators": {
+        "answer": "n/a",
+        "evidence": "The entries use numbered ranks, so there are no bullet items. The postal-return line ends with 35% and the app-price line with 28%."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "Item icons are absent. A regular-weight numeral 5 with a period marks the final chat complaint."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "The dark Slow postal returns row keeps the rank and 35% as clear against white as the words in between."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The dark serif title is easy to distinguish against white, including the finer strokes in the words customer interviews."
+      }
+    },
+    "editorial": {
+      "list-length": {
+        "answer": "yes",
+        "evidence": "Five ranks are stacked on the cream background, from Unclear delivery dates to Late replies from live chat."
+      },
+      "list-flat": {
+        "answer": "yes",
+        "evidence": "All of the cream slide's rows use one alignment for the complaint names, with each numeral just to its left and no subordinate entries."
+      },
+      "list-similar-lengths": {
+        "answer": "yes",
+        "evidence": "The app-price and live-chat labels take five words, while the delivery and postal-return labels take three. The layout gives each a single line."
+      },
+      "list-varied-starts": {
+        "answer": "yes",
+        "evidence": "The description after each numeral begins with an adjective of its own. For example, rank 3 begins Different and rank 4 begins Hard-to-find."
+      },
+      "list-no-argument": {
+        "answer": "yes",
+        "evidence": "The text gives Hard-to-find loyalty points and Late replies from live chat as separate complaint categories with independent shares."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Different prices in the app and Late replies from live chat are noun phrases with modifiers after the main noun, and all five items pair a complaint phrase with a share."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "The numerals put the 28% app-price row at 3 and the 21% loyalty row at 4 in a list that descends by share."
+      },
+      "list-item-unordered": {
+        "answer": "n/a",
+        "evidence": "No unordered items are shown. The complaint about loyalty points is fourth by share at 21%, ahead of live chat at 14%."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "The serif headline tells the reader the measure and population for the list, complaint share among customer interviews."
+      },
+      "list-item-terminators": {
+        "answer": "n/a",
+        "evidence": "There are no bulleted entries. A numeral starts each row and a percent sign ends it, including the 21% on the loyalty row."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "The ranking includes no icons. The gutter on the cream background contains just the numbered markers from 1. to 5."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "The rank 3 line uses dark characters throughout, including the smaller dots and percentage, clearly visible on the cream field."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The near-black serif heading stands out from the warm cream beneath it, including its fine serif details."
+      }
+    },
+    "midnight": {
+      "list-length": {
+        "answer": "yes",
+        "evidence": "There are five white entries below the slate divider. The bottom entry is numbered 5 and reads Late replies from live chat."
+      },
+      "list-flat": {
+        "answer": "yes",
+        "evidence": "The five white numerals form a single stack and all five complaint phrases start in an adjacent column at the same indent."
+      },
+      "list-similar-lengths": {
+        "answer": "yes",
+        "evidence": "The lines are all short, from Slow postal returns at three words to Late replies from live chat at five, before their percentages."
+      },
+      "list-varied-starts": {
+        "answer": "yes",
+        "evidence": "Unclear delivery dates opens the ranking and Late replies from live chat closes it. The three in between open with Slow, Different and Hard-to-find."
+      },
+      "list-no-argument": {
+        "answer": "yes",
+        "evidence": "The rows report what was mentioned and how often. For example, the second row pairs slow postal returns with 35% without explaining any other row."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Each white row pairs a short, modified noun phrase with a share, from Unclear delivery dates · 42% through Late replies from live chat · 14%."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "Bright numerals identify the ranking, including 2 for postal returns at 35% and 4 for the loyalty complaint at 21%."
+      },
+      "list-item-unordered": {
+        "answer": "n/a",
+        "evidence": "No findings are presented as unordered. White numerals rank all five from the most-mentioned complaint at 42% to the least-mentioned shown at 14%."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "The bright title above the long, low-contrast rule tells the reader to expect the top complaints by interview share."
+      },
+      "list-item-terminators": {
+        "answer": "n/a",
+        "evidence": "No items use bullets. The white dots inside the lines separate complaint wording from percentages, with each rank indicated at the left."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "There are no item icons. The left gutter shows white rank numerals, including 3. beside Different prices in the app."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "The loyalty-points wording and 21% are both white on deep navy, as are the other numbers and complaint labels."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The white sans-serif heading stays bright across the entire line against the solid deep navy background."
+      }
+    },
+    "neutral": {
+      "list-length": {
+        "answer": "yes",
+        "evidence": "The block contains five complaints under the heading, counting from delivery dates first to the chat replies fifth."
+      },
+      "list-flat": {
+        "answer": "yes",
+        "evidence": "Rank 4 starts at the same level as rank 3, and the other three entries use the same rank gutter and text alignment."
+      },
+      "list-similar-lengths": {
+        "answer": "yes",
+        "evidence": "Counting the label words before their shares, the shortest entries take three words and the longest take five. The white slide keeps them all single-line."
+      },
+      "list-varied-starts": {
+        "answer": "yes",
+        "evidence": "Each row opens directly with a descriptor. For example, Slow modifies postal returns on row 2, and Late modifies replies on row 5."
+      },
+      "list-no-argument": {
+        "answer": "yes",
+        "evidence": "The 42% delivery item and 14% chat item are direct labels for complaints. The ranking compares their reported shares without constructing an argument."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "The first and second rows name adjective-led complaints and attach their shares after a centered dot. The remaining three keep the same syntax."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "The ranks advance by one as the shares decrease, with app pricing at number 3 and 28% between postal returns and loyalty points."
+      },
+      "list-item-unordered": {
+        "answer": "n/a",
+        "evidence": "An unordered list is absent. The heading identifies top complaints by share, and the entries assign the 42% delivery issue first place."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "A large bold heading introduces the list as top complaints and specifies the source of the shares as customer interviews."
+      },
+      "list-item-terminators": {
+        "answer": "n/a",
+        "evidence": "The complaints are numbered and have no bullet entries. The last row starts with 5. and ends with 14%."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons accompany the rows. Digits with full stops are the only marks before the complaint labels, including 4. before the loyalty entry."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "The dark rank numerals and regular-weight wording of the app-price and loyalty entries read clearly down to their percent signs on white."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The near-black bold title has pronounced contrast against the plain white background above the gray separator."
+      }
+    },
+    "technical": {
+      "list-length": {
+        "answer": "yes",
+        "evidence": "Five tightly spaced rows sit under the blue-gray rule, with 1. at the top and 5. at the bottom."
+      },
+      "list-flat": {
+        "answer": "yes",
+        "evidence": "The navy ranks form one level. The names of the complaints all start immediately to the right of that single column."
+      },
+      "list-similar-lengths": {
+        "answer": "yes",
+        "evidence": "The wording ranges from three words for postal returns to five for the app and chat labels, plus a percentage at the end of each line."
+      },
+      "list-varied-starts": {
+        "answer": "yes",
+        "evidence": "The five numbered lines begin with Unclear, Slow, Different, Hard-to-find and Late, without a leading article on any of them."
+      },
+      "list-no-argument": {
+        "answer": "yes",
+        "evidence": "Different prices in the app is shown at 28% and Hard-to-find loyalty points at 21%, simply reporting the shares of two independent complaints."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "The row on loyalty points and the row on live chat both use an adjective-led complaint phrase, a middle dot and a percentage, matching the rows above."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "The left column gives each complaint a rank and puts 42% in first place and 14% in fifth, with every intermediate share in descending order."
+      },
+      "list-item-unordered": {
+        "answer": "n/a",
+        "evidence": "The slide shows no unordered entries. Late chat replies are fifth at 14%, below the fourth-ranked loyalty issue at 21%."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "The bold title above the fine blue-gray line gives the ranking criterion as share of customer interviews."
+      },
+      "list-item-terminators": {
+        "answer": "n/a",
+        "evidence": "No bullet items appear. The ranked line for app prices starts with 3. and closes with a share of 28%."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "The list omits icons. A navy column of digits and periods provides all five item markers."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "The navy type on the blue-white slide has clear separation from the background across the rank, label and 14% in the final row."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The thick navy heading about complaint share is sharply defined on the pale blue-gray field above the divider."
+      }
+    }
+  },
   "history": [
     {
       "definition": "sha256:c1f4da71f20c6a7016d266c5a4c96a201889a4ee6b06f26a51301f10cb27ce1f",
