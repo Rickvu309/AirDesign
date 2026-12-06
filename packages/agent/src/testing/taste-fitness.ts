@@ -37,43 +37,88 @@ const lookOf = ({ style, variant }: Look) => `variables(${JSON.stringify({ style
 
 type Drawing = { readonly name: string; readonly draw: (slide: string) => string }
 
-async function drawn(look: Look, { draw }: Drawing, size: doom.Props["size"]) {
-  const decks = memoryDecks(start(size))
-  const host: DeckHost = { ...decks, measure: async () => ({ measure: estimate, missing: new Map() }) }
+let hosts = 0
+
+function hostFor(decks: ReturnType<typeof memoryDecks>): DeckHost {
+  hosts += 1
+  return { ...decks, account: `fit${String(hosts)}`, measure: async () => ({ measure: estimate, missing: new Map() }) }
+}
+
+async function execute(host: DeckHost, script: string, deck?: DeckId) {
   let minted = 0
-  let calls = 0
-  const session: Session = { agent: "aira", mint: () => `minted${String((minted += 1))}` }
-  const call = async (script: string, deck?: DeckId) => {
-    session.once = `call${String((calls += 1))}`
-    const result = await callTool(
-      "airdesign_execute",
-      { script, ...(deck === undefined ? {} : { deck }) },
-      session,
+  const session: Session = {
+    agent: "aira",
+    mint: () => `minted${String((minted += 1))}`,
+    once: `call${String((hosts += 1))}`,
+  }
+  const result = await callTool("airdesign_execute", { script, ...(deck === undefined ? {} : { deck }) }, session, host)
+  expect(result.ok, JSON.stringify(result.fields)).toBe(true)
+  return result.fields
+}
+
+const problemNotes = (fold: doom.Doom) => {
+  const slides = doom.slidesOf(fold).map((slide) => slide.id)
+  return worded(fold, doom.layoutProblems(fold, slides, estimate, problemRules)).map((problem) => problem.note)
+}
+
+type Base = { readonly deck: DeckId; readonly slide: string; readonly fold: doom.Doom }
+
+const bases = new Map<string, Promise<Base>>()
+
+function baseFor(look: Look, size: doom.Props["size"]) {
+  const key = `${look.label}:${String(size.w)}x${String(size.h)}`
+  const known = bases.get(key)
+  if (known !== undefined) return known
+  const made = (async () => {
+    const decks = memoryDecks(start(size))
+    const host = hostFor(decks)
+    const created = readDeckId((await execute(host, `createDeck({ style: "${look.style}" })`)).deck)
+    if (!created.ok) throw new Error("createDeck did not return a deck ID")
+    const { deck } = created
+    const { result: slide } = await execute(
       host,
+      `${look.variant === undefined ? "" : `${lookOf(look)}\n`}insert({ kind: "slide" })`,
+      deck,
     )
-    expect(result.ok, JSON.stringify(result.fields)).toBe(true)
-    return result.fields
-  }
+    if (typeof slide !== "string") throw new Error("insert did not return a slide ID")
+    const fold = decks.decks.get(deck)
+    if (fold === undefined) throw new Error("createDeck did not keep the deck")
+    return { deck, slide, fold }
+  })()
+  bases.set(key, made)
+  return made
+}
 
-  const created = readDeckId((await call(`createDeck({ style: "${look.style}" })`)).deck)
-  if (!created.ok) throw new Error("createDeck did not return a deck ID")
-  const { deck } = created
-  if (look.variant !== undefined) await call(lookOf(look), deck)
-  const { result: slide } = await call(`insert({ kind: "slide" })`, deck)
-  if (typeof slide !== "string") throw new Error("insert did not return a slide ID")
-  await call(draw(slide), deck)
+async function pooled<T>(items: readonly T[], run: (item: T) => Promise<void>) {
+  if (items.length === 0) return
+  let next = 0
+  await Promise.all(
+    Array.from({ length: Math.min(4, items.length) }, async () => {
+      while (next < items.length) {
+        const item = items[next]
+        next += 1
+        if (item !== undefined) await run(item)
+      }
+    }),
+  )
+}
 
-  const problems = (fold: doom.Doom) => {
-    const slides = doom.slidesOf(fold).map((slide) => slide.id)
-    return worded(fold, doom.layoutProblems(fold, slides, estimate, problemRules)).map((problem) => problem.note)
+async function drawn(look: Look, { draw }: Drawing, size: doom.Props["size"]) {
+  const base = await baseFor(look, size)
+  const decks = memoryDecks(start(size), new Map([[base.deck, base.fold]]))
+  await execute(hostFor(decks), draw(base.slide), base.deck)
+  const drawnFold = decks.decks.get(base.deck)!
+  const restyled = async (targets: readonly Look[]) => {
+    const found: Record<string, readonly string[]> = {}
+    await pooled(targets, async (target) => {
+      const copy = memoryDecks(start(size), new Map([[base.deck, drawnFold]]))
+      await execute(hostFor(copy), lookOf(target), base.deck)
+      const notes = problemNotes(copy.decks.get(base.deck)!)
+      if (notes.length > 0) found[target.label] = notes
+    })
+    return found
   }
-  const drawnFold = decks.decks.get(deck)!
-  const restyled = async (target: Look) => {
-    decks.decks.set(deck, drawnFold)
-    await call(lookOf(target), deck)
-    return problems(decks.decks.get(deck)!)
-  }
-  return { problems: () => problems(drawnFold), restyled }
+  return { problems: () => problemNotes(drawnFold), restyled }
 }
 
 function testWide(drawings: readonly Drawing[], sourceLooks: readonly Look[]) {
@@ -94,13 +139,10 @@ function testWide(drawings: readonly Drawing[], sourceLooks: readonly Look[]) {
 
         if (look.changesTextSizes)
           describe("after switching styles", () => {
-            const found: Record<string, readonly string[]> = {}
-            for (const target of sizedLooks.filter((target) => target !== look)) {
-              beforeAll(async () => {
-                const problems = await placed!.restyled(target)
-                if (problems.length > 0) found[target.label] = problems
-              })
-            }
+            let found: Record<string, readonly string[]> = {}
+            beforeAll(async () => {
+              found = await placed!.restyled(sizedLooks.filter((target) => target !== look))
+            })
             it(`${drawing.name} drawn in ${look.label}`, () => {
               expect(found).toEqual({})
             })
@@ -108,16 +150,32 @@ function testWide(drawings: readonly Drawing[], sourceLooks: readonly Look[]) {
       })
 }
 
-type StyleRange = { readonly after?: string; readonly through?: string }
+type StyleRange = {
+  readonly after?: string
+  readonly through?: string
+  readonly file?: number
+  readonly total?: number
+}
 
-export function testBlocks(need: Need, { after, through }: StyleRange = {}) {
-  const drawings = blocks()
-    .filter((block) => block.need === need)
-    .map(({ name, ...listed }) => ({
-      name: `block ${name}`,
-      draw: (slide: string) =>
-        `insert({ kind: "block", block: "${name}", parent: "${slide}", box: ${"fills" in listed ? "{ x: 0, y: 0 }" : "{ x: 120, y: 280 }"} })`,
-    }))
+function shard<T>(items: readonly T[], file: number, total: number): readonly T[] {
+  if (total <= 1) return items
+  return items.filter((_, index) => index % total === file - 1)
+}
+
+export function testBlocks(need: Need, { after, through, file = 1, total = 1 }: StyleRange = {}) {
+  const drawings = shard(
+    blocks()
+      .filter((block) => block.need === need)
+      .map(({ name, ...listed }) => ({
+        name: `block ${name}`,
+        draw: (slide: string) =>
+          `insert({ kind: "block", block: "${name}", parent: "${slide}", box: ${"fills" in listed ? "{ x: 0, y: 0 }" : "{ x: 120, y: 280 }"} })`,
+      })),
+    file,
+    total,
+  )
+  if (drawings.length === 0)
+    throw new Error(`no ${need} blocks in taste-fitness file ${String(file)} of ${String(total)}`)
 
   const sourceLooks = looks.filter(
     ({ style }) => (after === undefined || style > after) && (through === undefined || style <= through),
@@ -143,10 +201,17 @@ export function testKitPieces() {
   testWide(drawings, looks)
 
   describe("every kit piece draws clean on a 4:3 slide in every style and variant", () => {
+    const placed = new Map<string, readonly string[]>()
+    beforeAll(async () => {
+      const jobs = looks.flatMap((look) => drawings.map((drawing) => ({ look, drawing })))
+      await pooled(jobs, async ({ look, drawing }) => {
+        placed.set(`${drawing.name}|${look.label}`, (await drawn(look, drawing, standard)).problems())
+      })
+    })
     for (const look of looks)
       for (const drawing of drawings)
-        it(`${drawing.name} in ${look.label}`, async () => {
-          expect((await drawn(look, drawing, standard)).problems()).toEqual([])
+        it(`${drawing.name} in ${look.label}`, () => {
+          expect(placed.get(`${drawing.name}|${look.label}`)).toEqual([])
         })
   })
 }

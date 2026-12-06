@@ -46,12 +46,27 @@ const looks = styles.flatMap(({ id, theme, variants }) => [
   ...variants.map(({ name, theme }) => ({ id, label: `${id}/${name}`, variant: name, theme })),
 ])
 
-export function testBlockSizes(need: Need, format: (typeof formats)[number]["name"]) {
+function shard<T>(items: readonly T[], file: number, total: number): readonly T[] {
+  if (total <= 1) return items
+  return items.filter((_, index) => index % total === file - 1)
+}
+
+export function testBlockSizes(need: Need, format: (typeof formats)[number]["name"], file = 1, total = 1) {
   const { size } = formats.find(({ name }) => name === format)!
+  const chosen = new Set(
+    shard(
+      blocks()
+        .filter((block) => block.need === need)
+        .map((block) => block.name),
+      file,
+      total,
+    ),
+  )
+  if (chosen.size === 0) throw new Error(`no ${need} blocks in block-size file ${String(file)} of ${String(total)}`)
   for (const { id: style, label, variant, theme } of looks)
     describe(`${label} / ${format}`, () => {
       const listed = blocks(variablesOf(theme, size), theme)
-        .filter((block) => block.need === need)
+        .filter((block) => chosen.has(block.name))
         .flatMap(({ name, fills, minimum, variantMinimums }) => [
           { name, fills, minimum, props: {}, selection: "defaults" },
           ...variantMinimums.map(({ variant, ...selected }) => ({ name, fills, ...selected, selection: variant })),

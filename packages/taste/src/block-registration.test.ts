@@ -1,4 +1,4 @@
-import { existsSync, readdirSync } from "node:fs"
+import { existsSync, readdirSync, readFileSync } from "node:fs"
 import { describe, expect, it } from "vitest"
 import { blocksByNeed as listedBlocks, definitions } from "./blocks/block-list.js"
 import { measuresByNeed as listedMeasures } from "./testing/measures/index.js"
@@ -40,13 +40,24 @@ describe("block registration", () => {
   })
 
   it.each(["block-hand-edits", "block-style-switch", "quality-cards"])(
-    "gives every need its own file in %s",
+    "gives every need its own files in %s, split files numbered 1 to their total",
     (folder) => {
-      expect(readdirSync(new URL(`./${folder}/`, import.meta.url)).toSorted()).toEqual(
-        Object.keys(listedBlocks)
-          .map((need) => `${need}.test.ts`)
-          .toSorted(),
-      )
+      const files = readdirSync(new URL(`./${folder}/`, import.meta.url))
+      const needOf = (file: string) => file.replace(/(?:-\d+)?\.test\.ts$/, "")
+      expect([...new Set(files.map(needOf))].toSorted()).toEqual(Object.keys(listedBlocks).toSorted())
+      for (const need of new Set(files.map(needOf))) {
+        const split = files.filter((file) => needOf(file) === need && file !== `${need}.test.ts`)
+        const calls = split.map((file) =>
+          /\(\s*"[^"]+",\s*(\d+),\s*(\d+)\s*\)/
+            .exec(readFileSync(new URL(`./${folder}/${file}`, import.meta.url), "utf8"))
+            ?.slice(1)
+            .map(Number),
+        )
+        expect(
+          calls.toSorted((a, b) => (a?.[0] ?? 0) - (b?.[0] ?? 0)),
+          need,
+        ).toEqual(split.map((_, index) => [index + 1, split.length]))
+      }
     },
   )
 
