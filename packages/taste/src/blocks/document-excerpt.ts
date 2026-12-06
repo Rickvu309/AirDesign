@@ -97,7 +97,7 @@ export const documentExcerpt = defineBlock({
       {
         box: originBox("{layout.region.documentExcerpt.w}", "{layout.region.documentExcerpt.h}"),
         sizing: { w: "fixed", h: "fixed" },
-        columns: withPage ? ["hug", { fr: 1 }] : [{ fr: 1 }],
+        columns: withPage ? [{ fr: 1 }, "hug"] : [{ fr: 1 }],
         rows: [{ fr: 1 }],
         gap: "{gap.section}",
       },
@@ -108,7 +108,7 @@ export const documentExcerpt = defineBlock({
                 type: "frame" as const,
                 name: "Page detail",
                 props: {
-                  cell: { row: 0, col: 0 },
+                  cell: { row: 0, col: 1 },
                   box: pictureBox(aspect, {
                     w: kit.number("{layout.region.documentExcerpt.photo.w}"),
                     h: kit.number(minimum[form].h),
@@ -132,10 +132,10 @@ export const documentExcerpt = defineBlock({
         columnFrame(
           "Reading view",
           {
-            cell: { row: 0, col: withPage ? 1 : 0 },
+            cell: { row: 0, col: 0 },
             sizing: { w: "fill", h: "fill" },
             gap: "{gap.related}",
-            align: "center-left",
+            align: "top-left",
           },
           [
             ...(title === "" ? [] : [kit.part("header", { name: "Title", text: title, size: "small" })]),
@@ -165,8 +165,8 @@ export const documentExcerpt = defineBlock({
                 treatment: "anchored",
                 from: `${name} outline`,
                 to: `${name} enlargement`,
-                fromSite: "r",
-                toSite: "l",
+                fromSite: "l",
+                toSite: "r",
                 emphasis: "emphasised",
               }),
             )

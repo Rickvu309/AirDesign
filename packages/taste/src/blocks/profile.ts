@@ -3,7 +3,7 @@ import { type Child, columnFrame, gridFrame, originBox, rowFrame } from "../bloc
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
 
-export const profileRules = counts({ fewest: 3, oneColumn: 6, most: 9 })
+export const profileRules = counts({ fewest: 3, most: 9 })
 type Fact = Item<"label" | "value">
 
 const refuse = (note: string): never => {
@@ -30,9 +30,9 @@ function pictureOf(kit: Kit, kind: "person" | "organisation", subject: string, s
 function columnOf(kit: Kit, facts: readonly Fact[], keys: readonly string[], first: number, at: number): Child {
   return columnFrame(
     `Facts ${String(at + 1)}`,
-    { cell: { row: 0, col: at }, sizing: { w: "fill", h: "hug" }, gap: "{gap.related}" },
+    { cell: { row: 0, col: at }, sizing: { w: "fill", h: "hug" }, gap: "{gap.group}" },
     facts.map(({ label, value }, at) =>
-      kit.part("key-value", { name: `Fact: ${keys[first + at]!}`, key: label, value, treatment: "inline" }),
+      kit.part("key-value", { name: `Fact: ${keys[first + at]!}`, key: label, value, treatment: "field" }),
     ),
   )
 }
@@ -41,7 +41,7 @@ export const profile = defineBlock({
   name: "profile",
   need: "show",
   purpose: "Introduce one person or one organisation with its picture and a few key facts as labels and values.",
-  guidance: `Give one subject: a person (subjectKind person, shown in a circle) or an organisation (subjectKind organisation, shown by its logo). Give picture only for a real photo of the person or the organisation's own logo; without one, a person shows initials and an organisation its name. Give three to ${String(profileRules.most)} facts that help the audience judge the subject for this slide, each a short label and its value with its unit or currency ("Revenue 2025", "€4.2bn"), and the year or "as of" date for a figure that changes. A fact with no value is dropped. Seven or more facts sit in two columns. For several people use team-grid.`,
+  guidance: `Give one subject: a person (subjectKind person, shown in a circle) or an organisation (subjectKind organisation, shown by its logo). Give picture only for a real photo of the person or the organisation's own logo; without one, a person shows initials and an organisation its name. Give three to ${String(profileRules.most)} facts that help the audience judge the subject for this slide, each a short label and its value with its unit or currency ("Revenue 2025", "€4.2bn"), and the year or "as of" date for a figure that changes. A fact with no value is dropped. Facts sit in two columns, each label above its value. For several people use team-grid.`,
   layout: "grid",
   minimum: { w: "{sizing.profile.minimum.w}" },
   props: {
@@ -66,7 +66,7 @@ export const profile = defineBlock({
   build: ({ subject, subjectKind, role, picture: shown, facts }, kit) => {
     const listed = factsOf(facts)
     const keys = keysOf(listed.map(({ label }) => label))
-    const split = listed.length > profileRules.oneColumn ? Math.ceil(listed.length / 2) : listed.length
+    const split = Math.ceil(listed.length / 2)
     const columns = [listed.slice(0, split), listed.slice(split)].filter((part) => part.length > 0)
     return rowFrame(
       "Profile",

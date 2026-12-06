@@ -55,13 +55,20 @@ describe("the profile", () => {
         expect(drawn(sampleOf("profile"), { theme, size: format.size, w: least }).problems).toEqual([])
       })
 
-  it("shows a person in a circle beside the name, the role and one fact per line, each label before its value", () => {
+  it("shows a person in a circle beside the name, the role and its facts down two columns, each label above its value", () => {
     const { layers } = drawn(sampleOf("profile"))
     const picture = layers.get("Picture")!
     expect(doom.propOf(picture.node, "geometry")).toEqual({ kind: "ellipse" })
     expect(picture.box.x + picture.box.w).toBeLessThan(layers.get("Name")!.box.x)
-    expect(chars(layers.get("Fact: Longest single flight"))).toBe("Longest single flight: 328\u00a0days")
+    expect(chars(layers.get("Key: Fact: Longest single flight"))).toBe("Longest single flight")
+    expect(chars(layers.get("Fact: Longest single flight"))).toBe("328\u00a0days")
+    expect(layers.get("Fact: Longest single flight")!.box.y).toBeGreaterThan(
+      layers.get("Key: Fact: Longest single flight")!.box.y,
+    )
     expect(layers.get("Fact: Spacewalks")!.box.y).toBeGreaterThan(layers.get("Fact: Longest single flight")!.box.y)
+    expect(layers.get("Fact: Farthest from Earth")!.box.x).toBeGreaterThan(
+      layers.get("Fact: Longest single flight")!.box.x,
+    )
   })
 
   it("shows an organisation by its logo, or by its name where no logo is given", () => {
@@ -71,7 +78,7 @@ describe("the profile", () => {
     expect(chars(named.get("Picture name"))).toBe("Northwind")
   })
 
-  it("sets seven to nine facts in two columns and drops a fact with no value", () => {
+  it("sets the first half of the facts in the left column and drops a fact with no value", () => {
     const { layers } = drawn({ facts: facts(8) })
     expect(layers.get("Fact: Fact 5")!.box.x).toBeGreaterThan(layers.get("Fact: Fact 1")!.box.x)
     expect(layers.get("Fact: Fact 5")!.box.y).toBe(layers.get("Fact: Fact 1")!.box.y)
