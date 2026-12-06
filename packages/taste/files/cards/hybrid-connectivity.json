@@ -70,7 +70,7 @@
     },
     {
       "id": "hybrid-connectivity-key",
-      "rule": "Does the key explain every line style, border and mark the diagram uses, and repeat nothing already labelled in place?",
+      "rule": "Does the key explain every line style, border and mark the diagram uses, and repeat nothing already labelled in place? An icon inside a card that names its service is labelled by that card.",
       "source": {
         "id": "C4C",
         "section": "Elements and Relationships (meaning of visual encodings), and Notation / Diagrams (key or legend) in C4N"

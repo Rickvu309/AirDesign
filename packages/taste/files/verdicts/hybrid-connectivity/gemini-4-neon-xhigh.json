@@ -1,0 +1,344 @@
+{
+  "block": "hybrid-connectivity",
+  "definition": "sha256:5b86988d301accf3baa246a3c5300f37fd5b6cde23b923289e2b5f9ccfdbaf6d",
+  "checklist": "sha256:c179c9b45ccb11cd2a02d68268e3ed07f2049aa079e6c6df8306b366c12e12e8",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-neon-xhigh"
+  },
+  "date": "2026-12-06",
+  "images": {
+    "clinical": "sha256:8fec6a795207fdbeb9697e86c6666e7b02a2c99a38a293f87f71bc26df58efd8",
+    "consulting": "sha256:6bcce42787146c567b79d4e49c66e8a83ef138aef114d2123fe3be7cdda7b553",
+    "editorial": "sha256:b4bf44529a4d87e623598bea008232a431cbe98d38c6477ca50d0c891daac7d8",
+    "midnight": "sha256:6fafbaa167de763425f9b0ae774a4f911ba55eea71a98d7925d7e44e947f5fd0",
+    "neutral": "sha256:5e1dc9471c4786623b1352825cab3a38679e9d13fef848117deaf1a60dc20afe",
+    "technical": "sha256:88f36dd11b693c62a3b33294cf54fbacf164d06b2233127ee2554f1ff12fc2f3"
+  },
+  "answers": {
+    "clinical": {
+      "hybrid-connectivity-demarcation": {
+        "answer": "yes",
+        "evidence": "Two separate dashed slate boxes enclose the left 'On-premises' (building badge) and right 'AWS Cloud' (cloud badge) estates, with both transport arrows visibly crossing those boundaries and the upper link naming Equinix DC2."
+      },
+      "hybrid-connectivity-termination": {
+        "answer": "yes",
+        "evidence": "Each solid arrow connects a named on-premises endpoint directly to its cloud counterpart: the upper line runs from 'Core router' (ROUTER · CISCO ASR) via Equinix DC2 to 'Transit gateway' (GATEWAY · AWS), and the lower runs from 'VPN device' (GATEWAY · FORTIGATE) to 'VPN gateway' (GATEWAY · AWS)."
+      },
+      "hybrid-connectivity-capacity": {
+        "answer": "yes",
+        "evidence": "The primary arrow specifies 'Direct Connect, Equinix DC2, 10 Gbps' and the secondary arrow specifies 'IPsec VPN, 1.25 Gbps/tunnel', naming both transport technologies, Gbps throughput, and per-tunnel scope for the VPN."
+      },
+      "hybrid-connectivity-path-role": {
+        "answer": "yes",
+        "evidence": "The headline 'VPN takes over if Direct Connect fails', the inline labels 'Normal traffic' and 'Takes over on failure', and the cerulean-bordered primary cards versus borderless backup cards make the primary path and failover trigger explicit."
+      },
+      "hybrid-connectivity-scope": {
+        "answer": "yes",
+        "evidence": "Only the four edge terminating devices and the two cross-estate transport paths appear, with no internal subnets, application tiers, or extraneous routing tables distracting from link termination and failover."
+      },
+      "hybrid-connectivity-key": {
+        "answer": "yes",
+        "evidence": "The four key entries account for the solid arrow ('Transport, capacity'), cerulean-outlined card ('Normal route'), borderless filled card ('Backup'), and dashed perimeter ('Estate edge') without repeating the already-labelled device, cloud, or estate icons."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "All four cards display legible two-line identifiers ('Core router' / ROUTER · CISCO ASR, 'VPN device' / GATEWAY · FORTIGATE, 'Transit gateway' / GATEWAY · AWS, 'VPN gateway' / GATEWAY · AWS) inside named 'On-premises' and 'AWS Cloud' containers."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark charcoal bold titles and dark slate uppercase subtitles sit on very pale cool-grey card fills, and the inline arrow labels appear in dark ink directly on pure white, clearly exceeding 4.5:1."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The bold near-black headline 'VPN takes over if Direct Connect fails' and the medium-dark slate estate headings 'On-premises' and 'AWS Cloud' stand out crisply against the pure white canvas."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack with a separate key: this slide presents a two-estate hybrid network architecture with four icon-bearing device cards linked by two horizontal arrows and an encoding key underneath."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The four horizontal key items sit directly on the open white background below the dashed estate frames with no surrounding border, container fill, or divider bar."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Each key mark has a distinct geometry or stroke treatment independent of hue: a right-pointing arrow, a solid-framed rectangle, a borderless filled rectangle, and a dashed hollow rectangle, further reinforced by inline arrow wording."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Bold charcoal 'Transport, capacity' and regular dark-slate labels ('Normal route', 'Backup', 'Estate edge') sit directly on pure white with crisp, high AA legibility."
+      }
+    },
+    "consulting": {
+      "hybrid-connectivity-demarcation": {
+        "answer": "yes",
+        "evidence": "Text-only headings 'On-premises' and 'AWS Cloud' title two separated dashed-grey estate enclosures; both arrows span the open gap across those boundaries and identify Equinix DC2 on the top handoff."
+      },
+      "hybrid-connectivity-termination": {
+        "answer": "yes",
+        "evidence": "Unbroken left-to-right paths link each icon-free source card to its cloud receiver: 'Core router' (Cisco ASR) feeds 'Transit gateway' (AWS) via Equinix DC2, while 'VPN device' (FortiGate) feeds 'VPN gateway' (AWS)."
+      },
+      "hybrid-connectivity-capacity": {
+        "answer": "yes",
+        "evidence": "Each connection states protocol and Gbps rate right on the path: 'Direct Connect, Equinix DC2, 10 Gbps' along the upper circuit and 'IPsec VPN, 1.25 Gbps/tunnel' with explicit per-tunnel qualification below."
+      },
+      "hybrid-connectivity-path-role": {
+        "answer": "yes",
+        "evidence": "Normal operation versus failover is unmistakable through the title 'VPN takes over if Direct Connect fails', the inline cues 'Normal traffic' and 'Takes over on failure', and the bright royal-blue frame separating active endpoints from plain grey backup boxes."
+      },
+      "hybrid-connectivity-scope": {
+        "answer": "yes",
+        "evidence": "With icon-free cards limited strictly to the two on-premises devices and two AWS gateways linked by two transport arrows, the slide keeps full focus on cross-estate connectivity without internal VPC routing clutter."
+      },
+      "hybrid-connectivity-key": {
+        "answer": "yes",
+        "evidence": "Because no icons appear anywhere in this style, the four visual primitives in the slide—grey arrow, royal-blue-outlined card, flat grey card, and dashed estate frame—match the four key items one-for-one without duplicating in-place labels."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Every rectangular node carries flush-left typography naming its role and platform: 'Core router' (ROUTER · CISCO ASR), 'VPN device' (GATEWAY · FORTIGATE), 'Transit gateway' (GATEWAY · AWS), and 'VPN gateway' (GATEWAY · AWS)."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black bold node names and dark charcoal uppercase metadata read sharply over the pale neutral-grey card interiors, while the dark-ink arrow annotations sit directly on bright white well above 4.5:1."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Deep navy-black bold display type for 'VPN takes over if Direct Connect fails' and medium-dark cool-grey titles for 'On-premises' and 'AWS Cloud' maintain strong contrast against the plain white slide."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack with a separate key: the graphic is an icon-free consulting architecture diagram pairing two dashed estate boxes across two horizontal transport arrows rather than stacked chart series."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Centered beneath the two estate enclosures, the single-row legend floats directly on white space with zero surrounding card, box outline, or shaded footer band."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Readers can distinguish all four legend entries in monochrome: a pointed arrow shaft, a continuously bordered box, an unbordered shaded rectangle, and a dashed hollow box, backed up by top/bottom row order and arrow text."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Dark near-black bold 'Transport, capacity' and dark charcoal regular entries ('Normal route', 'Backup', 'Estate edge') sit cleanly on pure white with ample AA contrast."
+      }
+    },
+    "editorial": {
+      "hybrid-connectivity-demarcation": {
+        "answer": "yes",
+        "evidence": "Left and right warm-taupe dashed zones are independently labelled 'On-premises' and 'AWS Cloud', marking the boundary each horizontal connector crosses while calling out 'Equinix DC2' at the Direct Connect handoff."
+      },
+      "hybrid-connectivity-termination": {
+        "answer": "yes",
+        "evidence": "Tracing left to right, the top connector leaves the Cisco ASR 'Core router', cites Equinix DC2 mid-span, and arrives at AWS 'Transit gateway', while the bottom connector links FortiGate 'VPN device' directly into AWS 'VPN gateway'."
+      },
+      "hybrid-connectivity-capacity": {
+        "answer": "yes",
+        "evidence": "Both links state transport type and bandwidth in Gbps: the primary span reads 'Direct Connect, Equinix DC2, 10 Gbps' and the secondary span reads 'IPsec VPN, 1.25 Gbps/tunnel', giving per-tunnel scope where IPsec requires it."
+      },
+      "hybrid-connectivity-path-role": {
+        "answer": "yes",
+        "evidence": "A reader immediately knows Direct Connect handles baseline load ('Normal traffic', terracotta-bordered cards) and IPsec VPN activates only upon outage ('VPN takes over if Direct Connect fails', 'Takes over on failure', unframed sand cards)."
+      },
+      "hybrid-connectivity-scope": {
+        "answer": "yes",
+        "evidence": "Nothing beyond the four edge terminators and two inter-estate connectors appears on the warm cream canvas—no VPC subnets, workloads, or BGP policies obscure the cross-estate transport story."
+      },
+      "hybrid-connectivity-key": {
+        "answer": "yes",
+        "evidence": "All four visual styles in this text-only layout—brown-grey arrow ('Transport, capacity'), terracotta-framed beige card ('Normal route'), borderless beige card ('Backup'), and dashed zone outline ('Estate edge')—are decoded once in the key with zero redundant device entries."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Each of the four warm-sand cards displays an unobstructed two-line name in espresso ink: 'Core router' (ROUTER · CISCO ASR), 'VPN device' (GATEWAY · FORTIGATE), 'Transit gateway' (GATEWAY · AWS), and 'VPN gateway' (GATEWAY · AWS)."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Deep espresso bold titles and dark umber-charcoal category headers sit cleanly on soft warm-beige card fills, and the espresso arrow text stands out crisply against the light cream canvas well above 4.5:1."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The heavy espresso headline 'VPN takes over if Direct Connect fails' and the medium-dark warm-taupe estate labels 'On-premises' and 'AWS Cloud' read clearly against the pale ivory-cream background."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack with a separate key: the warm-cream slide illustrates two point-to-point cloud connectivity paths between text-only estate boxes rather than a stacked bar or area chart."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The four legend entries align horizontally directly on the open cream paper background below the diagram without any enclosing frame, panel tint, or hairline box."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Beyond burnt-sienna versus taupe hues, the key relies on structural form—a directed arrow, a solid-bordered swatch, a frameless filled swatch, and a dashed hollow frame—paired with explicit arrow captions naming normal and failure roles."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Bold espresso 'Transport, capacity' and dark warm-charcoal text for 'Normal route', 'Backup', and 'Estate edge' achieve high AA contrast directly on the light cream canvas."
+      }
+    },
+    "midnight": {
+      "hybrid-connectivity-demarcation": {
+        "answer": "yes",
+        "evidence": "Light-slate dashed perimeters on the dark midnight navy canvas isolate 'On-premises' (building badge) on the left from 'AWS Cloud' (cloud badge) on the right, showing both arrows crossing between estates and naming Equinix DC2 on the primary crossing."
+      },
+      "hybrid-connectivity-termination": {
+        "answer": "yes",
+        "evidence": "Light-grey horizontal arrows connect each dark-slate on-premises card to its AWS destination: 'Core router' (Cisco ASR, white router icon) reaches 'Transit gateway' (purple AWS badge) via Equinix DC2, and 'VPN device' (FortiGate, white shield) reaches 'VPN gateway' (purple AWS badge)."
+      },
+      "hybrid-connectivity-capacity": {
+        "answer": "yes",
+        "evidence": "White inline text along the upper and lower arrows reports both protocol and Gbps bandwidth—'Direct Connect, Equinix DC2, 10 Gbps' on top and 'IPsec VPN, 1.25 Gbps/tunnel' below with explicit per-tunnel scope."
+      },
+      "hybrid-connectivity-path-role": {
+        "answer": "yes",
+        "evidence": "Bright white headline copy ('VPN takes over if Direct Connect fails'), arrow prefixes ('Normal traffic' vs 'Takes over on failure'), and cornflower-blue outlined primary cards versus borderless backup cards state both everyday routing and outage failover."
+      },
+      "hybrid-connectivity-scope": {
+        "answer": "yes",
+        "evidence": "Against the uncluttered dark navy backdrop, only the four terminating appliances and two cross-estate paths appear, keeping attention squarely on transport handoff and failover without internal VPC subnets or routing tables."
+      },
+      "hybrid-connectivity-key": {
+        "answer": "yes",
+        "evidence": "Every diagram mark not already labelled in place—light-slate arrow ('Transport, capacity'), cornflower-framed card ('Normal route'), borderless dark-slate card ('Backup'), and dashed estate perimeter ('Estate edge')—is covered once, omitting the self-labelled router, shield, AWS, and estate icons."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Bright white primary labels and pale off-white vendor lines clearly identify all four cards ('Core router' / ROUTER · CISCO ASR, 'VPN device' / GATEWAY · FORTIGATE, 'Transit gateway' / GATEWAY · AWS, 'VPN gateway' / GATEWAY · AWS) inside named estate boxes."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Crisp white bold node titles and bright off-white uppercase subtitles stand out sharply against the elevated dark navy-slate cards, and white arrow captions sit directly on deep midnight navy far above 4.5:1."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The bold pure-white slide headline 'VPN takes over if Direct Connect fails' and cool silver-grey estate headings 'On-premises' and 'AWS Cloud' achieve strong AA contrast on the deep midnight navy background."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack with a separate key: this dark-mode diagram maps two horizontal network paths between icon-equipped on-premises and AWS gateway cards rather than stacked category segments."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The bottom key strip rests directly on the open midnight navy background beneath the dashed estate boxes without any border, pill outline, or enclosing container."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Non-colour geometry differentiates all four legend glyphs—an arrow, a solid-outlined rectangle, a frameless filled rectangle, and a dashed hollow frame—while direct text on the arrows ('Normal traffic', 'Takes over on failure') confirms each path's role."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Bold bright-white 'Transport, capacity' and crisp light-white entries ('Normal route', 'Backup', 'Estate edge') deliver high AA contrast directly against the deep midnight navy backdrop."
+      }
+    },
+    "neutral": {
+      "hybrid-connectivity-demarcation": {
+        "answer": "yes",
+        "evidence": "Neutral dashed grey rectangles frame 'On-premises' (paired with a grey building icon) on the left and 'AWS Cloud' (paired with a black cloud icon) on the right, showing clear handoff edges crossed by both links and citing Equinix DC2."
+      },
+      "hybrid-connectivity-termination": {
+        "answer": "yes",
+        "evidence": "From on-premises to AWS, two non-overlapping arrows trace every link end to end: black-outline 'Core router' (Cisco ASR) connects via Equinix DC2 to purple-badged 'Transit gateway', and 'VPN device' (FortiGate) connects directly to 'VPN gateway'."
+      },
+      "hybrid-connectivity-capacity": {
+        "answer": "yes",
+        "evidence": "Inline black bold segments identify both transport technologies and Gbps ratings: 'Direct Connect, Equinix DC2, 10 Gbps' across the top link and 'IPsec VPN, 1.25 Gbps/tunnel' across the bottom link with per-tunnel scope."
+      },
+      "hybrid-connectivity-path-role": {
+        "answer": "yes",
+        "evidence": "Normal versus failover operation is established at a glance: the headline states 'VPN takes over if Direct Connect fails', the cobalt-framed top row carries 'Normal traffic', and the unframed bottom row 'Takes over on failure'."
+      },
+      "hybrid-connectivity-scope": {
+        "answer": "yes",
+        "evidence": "The stark white slide presents only the four edge devices and two inter-estate transport connectors, keeping cross-estate connectivity central without adding VPC internals, application boxes, or route tables."
+      },
+      "hybrid-connectivity-key": {
+        "answer": "yes",
+        "evidence": "Four concise key symbols—grey arrow ('Transport, capacity'), cobalt-bordered light-grey box ('Normal route'), flat borderless grey box ('Backup'), and dashed hollow rectangle ('Estate edge')—cover every unlabelled visual convention without duplicating named card or estate icons."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Clean neo-grotesque labels visibly identify all four cards beside their icons: 'Core router' (ROUTER · CISCO ASR), 'VPN device' (GATEWAY · FORTIGATE), 'Transit gateway' (GATEWAY · AWS), and 'VPN gateway' (GATEWAY · AWS)."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black bold card names and dark charcoal vendor lines read crisply on very light neutral-grey fills, and the jet-black arrow text sits on pure white well past WCAG AA minimums."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Jet-black bold display text for 'VPN takes over if Direct Connect fails' and medium-dark neutral grey for 'On-premises' and 'AWS Cloud' stand out clearly against the stark white slide."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack with a separate key: this neutral-styled architecture diagram shows two horizontal failover links between paired on-premises and AWS gateway cards with no stacked bars or areas."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "All four legend items stand freely in a single centered row directly on pure white canvas below the dashed estate boundaries, free of any bounding box or panel background."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Distinct shapes and border patterns let readers match every entry without colour—arrow head vs solid box outline vs borderless filled patch vs dashed box outline—supported by direct path captions."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Bold black 'Transport, capacity' and dark neutral-charcoal labels ('Normal route', 'Backup', 'Estate edge') sit on pure white with strong AA readability."
+      }
+    },
+    "technical": {
+      "hybrid-connectivity-demarcation": {
+        "answer": "yes",
+        "evidence": "On the pale ice-blue backdrop, dashed slate-blue frames separate 'On-premises' (steel building badge) from 'AWS Cloud' (navy cloud badge), visibly demarcating where both links cross estates with 'Equinix DC2' named on the upper circuit."
+      },
+      "hybrid-connectivity-termination": {
+        "answer": "yes",
+        "evidence": "Dark slate-blue arrows connect each on-premises device straight to its cloud endpoint: dark-navy router icon 'Core router' (Cisco ASR) terminates at AWS 'Transit gateway' via Equinix DC2, and shield icon 'VPN device' (FortiGate) terminates at AWS 'VPN gateway'."
+      },
+      "hybrid-connectivity-capacity": {
+        "answer": "yes",
+        "evidence": "Deep-navy link captions disclose both transport method and Gbps throughput—'Direct Connect, Equinix DC2, 10 Gbps' along the primary circuit and 'IPsec VPN, 1.25 Gbps/tunnel' with explicit per-tunnel scoping on the backup tunnel."
+      },
+      "hybrid-connectivity-path-role": {
+        "answer": "yes",
+        "evidence": "Traffic priority and failover conditions are stated plainly by 'VPN takes over if Direct Connect fails', the path prefixes 'Normal traffic' and 'Takes over on failure', and deep steel-blue card outlines marking primary nodes over flat backup cards."
+      },
+      "hybrid-connectivity-scope": {
+        "answer": "yes",
+        "evidence": "The technical layout restricts itself to the four border gateways and two inter-estate links on the cool-tinted slide, omitting internal cloud subnets, compute nodes, or extraneous route entries."
+      },
+      "hybrid-connectivity-key": {
+        "answer": "yes",
+        "evidence": "Each unlabelled graphic token—slate-blue arrow ('Transport, capacity'), steel-blue-outlined swatch ('Normal route'), borderless blue-grey swatch ('Backup'), and dashed slate frame ('Estate edge')—is defined once in the key while already-named card and estate icons stay out of it."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Deep-navy headings and uppercase platform metadata clearly name every node card: 'Core router' (ROUTER · CISCO ASR), 'VPN device' (GATEWAY · FORTIGATE), 'Transit gateway' (GATEWAY · AWS), and 'VPN gateway' (GATEWAY · AWS)."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Deep navy-black bold node titles and dark slate-navy subtitles sit crisply on soft cool blue-grey card fills, and dark-navy inline arrow text reads sharply over the pale ice-blue slide well above 4.5:1."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold deep-navy 'VPN takes over if Direct Connect fails' and medium-dark steel-slate estate titles 'On-premises' and 'AWS Cloud' maintain strong AA contrast against the pale ice-blue background."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack with a separate key: this cool-tinted technical schematic depicts two horizontal on-premises-to-AWS connectivity links and four icon cards rather than a stacked chart."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The horizontal four-item key sits directly on the open pale ice-blue slide surface beneath the dashed estates, without any enclosing rectangle, stroke, or shaded strip."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Form and border treatment distinguish all four entries independently of colour—arrow silhouette, continuous solid frame, borderless filled patch, and dashed hollow frame—reinforced by explicit inline path labels."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Bold deep-navy 'Transport, capacity' and dark slate-navy regular labels ('Normal route', 'Backup', 'Estate edge') read cleanly against the pale ice-blue canvas above WCAG AA thresholds."
+      }
+    }
+  }
+}
