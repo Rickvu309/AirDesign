@@ -67,6 +67,13 @@ async function answerOp(plan: Plan, verb: string, fields: unknown): Promise<OpAn
   }
 }
 
+function unreadHint(end: { readonly name?: string | undefined; readonly message?: string | undefined }): string {
+  if (end.name !== "ReferenceError") return ""
+  if (/is not initialized/u.test(end.message ?? ""))
+    return " A line that starts with [ or ( continues the line above it, so the value is read before its const line ends: end the line above with a semicolon."
+  return " Each script starts fresh: names from earlier calls are gone, so use the ids their answers gave, as strings."
+}
+
 function at(line: number | undefined): string {
   return line === undefined ? "" : ` at line ${String(line)}`
 }
@@ -106,7 +113,7 @@ function stopped(plan: Pick<Plan, "ops" | "refused">, end: Extract<ScriptEnd, { 
     ok: false,
     refusal: "script",
     ...line,
-    note: `Nothing landed. The script threw ${end.name ?? "Error"}: ${end.message ?? ""}${at(end.line)}.`,
+    note: `Nothing landed. The script threw ${end.name ?? "Error"}: ${end.message ?? ""}${at(end.line)}.${unreadHint(end)}`,
     ...logs,
   })
 }

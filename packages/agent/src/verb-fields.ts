@@ -1,4 +1,5 @@
 import * as doom from "@airdesign/doom"
+import { blockOf } from "@airdesign/taste"
 
 export const verbs = [
   "insert",
@@ -73,4 +74,24 @@ export function unknownNote(
   }
   if (kind !== undefined) return `A ${kind} takes no ${field}. Its fields: ${kindFieldsOf(verb, kind).join(", ")}.`
   return `${verb} takes no ${field}. Its fields: ${verbFields[verb].join(", ")}.`
+}
+
+export function notBlock(view: doom.Doom, node: doom.Node): string {
+  for (let at = doom.parentOf(node)?.id; at !== undefined; at = doom.parentOf(view.nodes.get(at))?.id) {
+    const origin = doom.propOf(view.nodes.get(at), "origin")
+    if (origin !== undefined)
+      return `${node.id} is a layer inside the ${origin.block} block ${at}: send props to ${at}, or set this layer's look without props.`
+  }
+  return `${node.id} is not a block: set its look without props, or send props to a block's id.`
+}
+
+export function blockPropOutside(view: doom.Doom, fields: Readonly<Record<string, unknown>>): string | undefined {
+  const node = typeof fields.target === "string" ? view.nodes.get(fields.target as doom.NodeId) : undefined
+  const origin = doom.propOf(node, "origin")
+  if (node === undefined || origin === undefined || Object.hasOwn(fields, "props")) return undefined
+  const own = new Set<string>(verbFields.update)
+  const field = Object.keys(fields).find((key) => !own.has(key) && key in (blockOf(origin.block)?.props ?? {}))
+  return field === undefined
+    ? undefined
+    : `${node.id} is a ${origin.block} block: set ${field} inside props, as update({ target: "${node.id}", props: { ${field} } }).`
 }

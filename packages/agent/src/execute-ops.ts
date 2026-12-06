@@ -41,7 +41,7 @@ import {
 import { onceIds } from "./once-ids.js"
 import { styleChoice } from "./style-choice.js"
 import { targeted } from "./targeted.js"
-import { kindWords, unknownNote, verbFields, type Verb } from "./verb-fields.js"
+import { blockPropOutside, kindWords, notBlock, unknownNote, verbFields, type Verb } from "./verb-fields.js"
 
 export type Plan = {
   readonly opened: Opened
@@ -350,7 +350,7 @@ async function update(plan: Plan, op: number, fields: Readonly<Record<string, un
   const node = nodeOf(plan, op, "update", target, "target")
   const origin = doom.propOf(node, "origin")
   if (origin === undefined)
-    stop(plan, op, "update", refused("field", { field: "target", note: "Choose a linked block to update its props." }))
+    stop(plan, op, "update", refused("field", { field: "target", note: notBlock(plan.view, node) }))
   const given = await blockPictures(plan, op, "update", origin.block, props, origin.props)
   const { base, next } = expanded(plan, op, "update", origin.block, ({ theme, size }) =>
     rebuildOf(origin, given, { theme, size, room: roomOf(doom.propOf(node, "box")) }),
@@ -446,6 +446,8 @@ export async function runOperation(plan: Plan, verb: Verb, raw: unknown): Promis
   plan.ops += 1
   const op = plan.ops
   const fields = fieldsOf(raw)
+  const outside = verb === "update" ? blockPropOutside(plan.view, fields) : undefined
+  if (outside !== undefined) stop(plan, op, verb, refused("field", { field: "props", note: outside }))
   if (verb !== "insert" || fields.kind !== "block") known(plan, op, verb, fields)
   const named = (ids: readonly string[]) => {
     if (ids.length === 1 && typeof fields.name === "string") plan.names.set(fields.name, ids[0] as string)
