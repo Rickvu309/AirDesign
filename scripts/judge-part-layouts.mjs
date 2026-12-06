@@ -2,7 +2,7 @@ export const widths = [376, 488, 710]
 
 const equalColumns = { columns: [234, 772, 1310], widths: [488, 488, 488] }
 const byColumn = { matchColumn: true }
-const flowArrow = { arrowSpans: [430, 490, 560], columns: [234, 712, 1250], widths: [462, 522, 592] }
+const flowArrow = { arrowSpans: [300, 400, 488], columns: [234, 778, 1322], widths: [520, 520, 520] }
 const leftHeadings = { headingInset: 12, headingAlign: "left" }
 const captionSizes = { sizes: ["Caption", "Small", "Regular"], sampleSizes: ["caption", "small", "regular"] }
 const wideRegular = { sizes: ["Small", "Regular", "Regular (wide)"] }
@@ -11,8 +11,10 @@ const padding = (t, r = t, b = t, l = r) => ({ t, r, b, l })
 const layouts = new Map([
   ["area", { ...byColumn, explicitHardCases: true, emptyTitle: "Missing interval" }],
   ["arrow", { ...byColumn, explicitHardCases: true, columns: [234, 730, 1270], widths: [480, 516, 572] }],
+  ["avatar", { ...equalColumns, ...leftHeadings, ink: { left: 12 }, specimenScales: [0.75, 0.75, 0.65] }],
   ["axis", { ...byColumn, ...equalColumns, explicitHardCases: true, sizes: ["Short", "Medium", "Long"] }],
-  ["bar", { ...byColumn, explicitHardCases: true }],
+  ["bar", { ...byColumn, explicitHardCases: true, ink: { left: 8 } }],
+  ["branch", { ...byColumn, explicitHardCases: true, columns: [234, 718, 1214], widths: [468, 480, 628] }],
   [
     "big-number",
     {
@@ -43,7 +45,7 @@ const layouts = new Map([
       emptyHeight: 120,
     },
   ],
-  ["callout", byColumn],
+  ["callout", { ...byColumn, columns: [234, 775, 1316], widths: [526, 526, 526], ink: { left: 7 } }],
   ["caption", { ...equalColumns, sampleSizes: ["compact", "regular", "body"], emptyTitle: "No text", emptyHeight: 64 }],
   [
     "card",
@@ -85,7 +87,7 @@ const layouts = new Map([
   ["equation", { ...byColumn, ...equalColumns, explicitHardCases: true, sizes: ["Body", "Heading", "Title"] }],
   ["flow-arrow", flowArrow],
   ["heat-cell", { ...byColumn, ...equalColumns }],
-  ["header-row", { explicitHardCases: true, emptyHeight: 88, rowExtras: { "Long text": 64 } }],
+  ["header-row", { ...byColumn, explicitHardCases: true, emptyHeight: 120 }],
   [
     "icon-badge",
     {
@@ -151,12 +153,13 @@ const layouts = new Map([
   [
     "note",
     {
-      ...wideRegular,
       ...leftHeadings,
+      sizes: ["Small", "Regular, narrow", "Regular, wide"],
       widths: [320, 416, 620],
       sampleSizes: ["small", "regular", "regular"],
       ink: { left: 12, top: 10 },
       emptyHeight: 64,
+      rowExtras: { "Long text": 24, "Number text": 342 },
     },
   ],
   ["operator", { emptyTitle: "Figures only" }],
@@ -175,7 +178,7 @@ const layouts = new Map([
       explicitHardCases: true,
       rowExtras: { "Long text": 30 },
       ink: { top: 4 },
-      emptyHeight: 64,
+      emptyHeight: 80,
     },
   ],
   [
@@ -214,7 +217,10 @@ const layouts = new Map([
       emptyHeight: 64,
     },
   ],
-  ["segment", { ...byColumn, ...equalColumns, explicitHardCases: true, emptyTitle: "Unlabelled" }],
+  [
+    "segment",
+    { ...byColumn, ...equalColumns, explicitHardCases: true, emptyTitle: "Unlabelled", rowExtras: { "Long text": 40 } },
+  ],
   ["set", { ...byColumn, explicitHardCases: true, emptyHeight: 76, rowExtras: { "Long text": 76 } }],
   ["slice", { ...byColumn, ...equalColumns, explicitHardCases: true, rowExtras: { "Long text": 40 } }],
   [
@@ -299,7 +305,7 @@ const layouts = new Map([
   ["tile", byColumn],
   ["titled-box", { ...captionSizes, emptyHeight: 128, rowExtras: { "Long text": 14 }, specimenScales: [1, 1, 0.97] }],
   ["time-axis", { ...byColumn, explicitHardCases: true, emptyTitle: "No dates", emptyHeight: 64 }],
-  ["track", { ...byColumn, ink: { top: 24 }, emptyHeight: 64, rowExtras: { "Long text": 16, "Number text": 32 } }],
+  ["track", { ...byColumn, explicitHardCases: true, emptyHeight: 112, ink: { top: 56 } }],
   ["value-axis", { plotAxis: true }],
   ["value-label", { sampleSizes: ["regular", "large", "headline"], requiredSize: "headline", explicitHardCases: true }],
   ["whisker", { ...byColumn, ...equalColumns, explicitHardCases: true }],

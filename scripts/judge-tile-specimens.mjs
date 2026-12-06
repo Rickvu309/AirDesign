@@ -1,24 +1,19 @@
 export function tileSpecimens(kit) {
-  const metric = [
-    { w: 248, h: 108, inset: "{space.200}" },
-    { w: 312, h: 120, inset: "{space.250}" },
-    { w: 520, h: 124, inset: "{space.200}", dial: true },
-  ]
-  const long = [
-    { w: 248, h: 96, inset: "{space.200}", label: "small" },
-    { w: 456, h: 96, inset: "{space.200}", label: "small" },
-    { w: 640, h: 112, inset: "{space.200}", label: "regular" },
+  const sizes = [
+    { w: 248, h: 108, inset: "{space.200}", label: "small" },
+    { w: 312, h: 120, inset: "{space.250}", label: "small" },
+    { w: 672, h: 188, inset: "{space.300}", label: "regular", dial: true },
   ]
   const cases = [
     { surface: "neutral", label: "Clothing", value: "126" },
     { emphasis: "emphasised", label: "Clothing", value: "126" },
     { emphasis: "muted", label: "Clothing", value: "126" },
-    { hard: "Long text", surface: "neutral", label: "Accessories for cold-weather travel", long: true },
+    { hard: "Long text", surface: "neutral", label: "Accessories for cold-weather travel and overnight trips" },
     { hard: "Empty text", surface: "neutral" },
     { hard: "Number text", surface: "neutral", label: "Net sales ($)", value: "1,248.75" },
   ]
-  return cases.flatMap(({ hard, surface = "filled", emphasis = "default", label, value, long: sentence }) =>
-    (sentence ? long : metric).map(({ w, h, inset, dial, label: labelSize = "small" }, column) => {
+  return cases.flatMap(({ hard, surface = "filled", emphasis = "default", label, value }) =>
+    sizes.map(({ w, h, inset, dial, label: labelSize }, column) => {
       const props = { surface, emphasis }
       const on = emphasis === "emphasised" ? "accent" : "page"
       const ink = emphasis === "muted" ? "muted" : "default"

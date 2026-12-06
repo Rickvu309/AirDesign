@@ -20,7 +20,7 @@ export const swatch = definePart({
     group: "{part.swatch.group}",
     highlight: { opacity: "{part.swatch.highlight.opacity}", weight: "{part.swatch.highlight.weight}" },
   },
-  build: ({ name, mark, color }, { size, path: outlineWeight, group, highlight }) => {
+  build: ({ name, mark, color, emphasis }, { size, path: outlineWeight, group, highlight }) => {
     if (mark === "anchor") return { type: "frame", name }
     if (mark === "square")
       return {
@@ -29,7 +29,13 @@ export const swatch = definePart({
         props: {
           box: originBox(size, size),
           sizing: { w: "fixed", h: "fixed" },
-          fills: [{ kind: "solid", color: { var: color } }],
+          fills: [
+            {
+              kind: "solid",
+              color: { var: color },
+              ...(emphasis === "muted" ? { opacity: highlight.opacity } : {}),
+            },
+          ],
         },
       }
     if (mark === "group" || mark === "near-critical-node")
