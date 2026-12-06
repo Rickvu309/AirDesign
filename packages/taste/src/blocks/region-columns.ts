@@ -70,7 +70,8 @@ export function regionColumns(
   )
   const headingHeight = Math.max(zoneIcon, ...regions.map(({ name }) => kit.labelSize(name, "label").h))
   const lead = roleHeight + Math.ceil(zoneGap / 2)
-  const contents = tiers.length * height + (tiers.length - 1) * row
+  const rows = tiers.reduce((count) => count + 1, 0)
+  const contents = rows * height + (rows - 1) * row
   const regionHeight = 2 * inset + headingHeight + zoneGap + lead + contents
   const boxes = new Map<string, Rect>()
   const globalLeft = (width - span(global.length)) / 2
