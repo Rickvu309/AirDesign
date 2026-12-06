@@ -11,7 +11,7 @@ import { parentLanding } from "./parent-landing.js"
 import type { End } from "./geometry.js"
 import { freedInFold } from "./lost-ends.js"
 import { type Theme, themeKeys, withThemeValue } from "./theme.js"
-import { layeredOver } from "./layered-map.js"
+import { deltaOver } from "./delta-map.js"
 import { insertedBlock } from "./inserted-roots.js"
 import { dropUnshownCreated } from "./unshown-created.js"
 
@@ -43,14 +43,13 @@ function staysDeleted(doom: Doom, writes: readonly Write[]): Set<NodeId> {
   return dropping
 }
 
-function open(doom: Doom, layered = false): Working {
-  const copy = layered ? layeredOver : <K, V>(map: ReadonlyMap<K, V>) => new Map(map)
-  const nodes = copy(doom.nodes)
+function open(doom: Doom): Working {
+  const nodes = deltaOver(doom.nodes)
   carryDeck(doom, nodes)
   return {
     nodes,
-    revs: copy(doom.revs as Map<NodeId, Map<RevisionKey, Rev>>),
-    children: copy(doom.children as Map<NodeId, NodeId[]>),
+    revs: deltaOver(doom.revs as ReadonlyMap<NodeId, Map<RevisionKey, Rev>>),
+    children: deltaOver(doom.children as ReadonlyMap<NodeId, NodeId[]>),
     runs: new Map(doom.runs),
     created: new Set(),
     ownNodes: new Set(),
@@ -300,7 +299,6 @@ export type Known = {
   readonly deck: () => boolean
   readonly partial?: true
   readonly freeing?: true
-  readonly layered?: true
 }
 export type Landing = { readonly doom: Doom; readonly delta: Counts }
 
@@ -348,7 +346,7 @@ function discardInsertedBlocks(work: Working, before: Doom, writes: readonly Wri
 export function landEdit(doom: Doom, landed: Landed, known: Known): Landing | Refusal {
   if (doom.onces.has(landed.once)) return { doom, delta: noChange }
   if (landed.rev <= doom.rev || (landed.readBase !== undefined && landed.readBase !== doom.rev)) return refuse("stale")
-  const work = open(doom, known.layered === true)
+  const work = open(doom)
   const fenced = guardRun(work, landed)
   if (fenced !== undefined) return fenced
   if (
@@ -419,7 +417,7 @@ export function landEdit(doom: Doom, landed: Landed, known: Known): Landing | Re
     revs: work.revs,
     children: work.children,
     rev: landed.rev,
-    onces: layeredOver(doom.onces).set(landed.once, landed.rev),
+    onces: deltaOver(doom.onces).set(landed.once, landed.rev),
     runs: work.runs,
   }
   carryCounts(doom, landedDoom, delta)
@@ -441,7 +439,6 @@ export function applyStep(doom: Doom, landed: Landed): Doom | Refusal {
     counts: () => countsOf(doom),
     deck: () => hasDeck(doom),
     partial: true,
-    layered: true,
   })
   return isRefusal(landing) ? landing : landing.doom
 }
