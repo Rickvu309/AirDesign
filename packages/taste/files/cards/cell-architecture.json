@@ -1,0 +1,143 @@
+{
+  "name": "cell-architecture",
+  "kind": "block",
+  "exhibits": ["architecture-diagram", "technical-figure"],
+  "layout": "graph",
+  "job": "Show the blast radius of one specified cell failure. Trace the routing key from a shared router to identical, self-contained stacks and mark the failed cell and its affected key scope. Use high-availability for mirrored availability zones without a routing key and an explicit cell blast radius.",
+  "references": [
+    {
+      "title": "AWS Guidance for Cell-Based Architecture on AWS",
+      "url": "https://d1.awsstatic.com/onedam/marketing-channels/website/aws/en_US/solutions/approved/documents/architecture-diagrams/cell-based-architecture-on-aws.pdf",
+      "page": 1,
+      "what was measured": "Full reference sheet with three visible cells, a router and assignment store. It draws 24 topology marks and eight dashed group frames, including operational support. The smallest visible part labels use 9 pt (18 px nominal). “Amazon ECS” = 13 px of visible label ink. Gap 115–126 (Cell 1 right to Cell 2 left) = 22 px. Inset 21–52 (Cell 1 left to its internal ALB icon left) = 62 px. Gap and inset coordinates are local to an aspect-preserving 960 × 540 fit and doubled for 1920 × 1080. Label ink was measured after the 1920 × 1080 fit."
+    },
+    {
+      "title": "AWS Well-Architected, Reducing the Scope of Impact with Cell-Based Architecture",
+      "url": "https://docs.aws.amazon.com/pdfs/wellarchitected/latest/reducing-scope-of-impact-with-cell-based-architecture/reducing-scope-of-impact-with-cell-based-architecture.pdf",
+      "page": 28,
+      "what was measured": "Prefix and range-based mapping figure, extracted from PDF p. 28 (printed p. 24). The range table and three cells explain which partition keys resolve to a cell. Cell labels stand in for the opaque replicas. “Cell” = 42 px of visible label ink. Gap 550–571 (Cell 1 right to Cell 2 left) = 42 px. Inset 368–376 (Cell 1 left to its name ink) = 16 px. Gap and inset coordinates are local to an aspect-preserving 960 × 540 fit and doubled for 1920 × 1080. Label ink was measured after the 1920 × 1080 fit."
+    },
+    {
+      "title": "AWS re:Invent 2022, Reducing your area of impact and surviving difficult days",
+      "url": "https://d1.awsstatic.com/events/Summits/reinvent2022/ARC305_Reducing-your-area-of-impact-and-surviving-difficult-days.pdf",
+      "page": 16,
+      "what was measured": "Slide 16 compares application-wide and cellular impact. The lower row shows three matching stacks and describes the subset of users affected. The cells are the named marks in this text-sparse figure. “Cell 2” = 16 px of visible label ink. Gap 99–110 (Cell 1 right to Cell 2 left) = 22 px. Inset 110–126 (Cell 2 left to its first inner glyph) = 32 px. Gap and inset coordinates are local to an aspect-preserving 960 × 540 fit and doubled for 1920 × 1080. Label ink was measured after the 1920 × 1080 fit."
+    }
+  ],
+  "rules": [
+    {
+      "id": "cell-architecture-assignment",
+      "rule": "Does the shared router name the partition key and make the assignment of shown keys, buckets or ranges to cells traceable?",
+      "source": {
+        "id": "G4-TOPO-AWS-CELL",
+        "section": "Cell partition, Cell routing and Prefix and range-based mapping (PDF pp. 26, 28, 31–32)."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "cell-architecture-replica",
+      "rule": "Does each cell show the same workload stack roles and its own required serving state, inside a named cell boundary?",
+      "source": {
+        "id": "G4-TOPO-AWS-CELL",
+        "section": "Cell design (PDF pp. 20–21). A cell is an independent instance of the complete workload."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "cell-architecture-shared-routing",
+      "rule": "Is the shared router outside the individual stack replicas, with cell-local serving dependencies visibly inside each cell?",
+      "source": {
+        "id": "G4-TOPO-AWS-CELL",
+        "section": "Cell design (PDF pp. 20–21) and Cell routing (PDF pp. 31–32). The routing layer is shared."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "cell-architecture-failure",
+      "rule": "Does one named scenario mark the exact failed cell and affected routing scope with a shade plus a textual state or patterned mark?",
+      "source": {
+        "id": "G4-TOPO-AWS-CELL",
+        "section": "Why use a cell-based architecture? and Avoiding multi-cell impacts. The requirement to shade the depicted scope and identify it textually is an AirDesign convention."
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "cell-architecture-unaffected",
+      "rule": "Can the reader follow an unaffected routing assignment to a different cell in that same scenario?",
+      "source": {
+        "id": "G4-TOPO-AWS-CELL",
+        "section": "Cell routing / Avoiding multi-cell impacts (PDF p. 32). The router should continue to operate normally in other cells when a cell is unreachable."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "cell-architecture-key",
+      "rule": "Does the key explain every line style, border and mark the diagram uses, and repeat nothing already labelled in place? An icon inside a card that names its service is labelled by that card.",
+      "source": {
+        "id": "FIELD-azure-well-architected-architecture-design-diagrams",
+        "section": "Diagramming practices / Provide a legend and Design for accessibility."
+      },
+      "basis": "standard"
+    }
+  ],
+  "range": [
+    {
+      "case": "Smallest box, 1120 × 600 px (estimate)",
+      "expected": "One router above two identical cell stacks with two roles each and a failure state. Width: 40 px margins, two 340 px cells 40 px apart (inside the measured 22-42 px gap), a 64 px gutter and a 256 px key column come to 1120 px. At 28 px Geist semibold, Cell router is 145 px. At 24 px, key A–M → Cell A is 194 px and sits on its route in the 92 px assignment band above each cell. A 114 px router row, 230 px of stack space at 16-24 px cell insets (inside the measured 16-62 px), 92 px of assignment paths and 164 px of headings, statuses and key use 600 px. Offer the stated minimum for smaller boxes."
+    },
+    {
+      "case": "Two cells",
+      "expected": "Show two equivalent stacks, both key assignments, one failed stack and a surviving route. State which requests are affected by the named failure."
+    },
+    {
+      "case": "Largest slide case",
+      "expected": "Up to three cells plus the shared routing area, with 10 parts total in four zones. A 1440 × 680 body holds three 340 px cell columns 40 px apart (1100 px) with room for margins and a key column. Three stack rows of 80 px plus two 20 px gaps consume 280 px. Router, assignment paths, frames and key have the remaining 400 px."
+    },
+    {
+      "case": "Poster case",
+      "expected": "Up to 22 parts and 6 frames (estimate), on the 1760 × 880 px poster body with no text under 24 px (G4-7): a routing layer of up to three parts across the top, up to four cells of up to four roles each (280 px wide with insets, 40 px apart: 1240 px), and a control-plane frame of up to three parts in a 280 px column beside a 100 px gutter. Height: a 146 px routing tier, a 92 px assignment band, 392 px cells (four 66 px role cards with gaps, heading and insets) and a 60 px key come to about 740 px. The AWS Guidance PDF p. 1 was recorded with 24 parts in 8 frames at 18 px nominal for its smallest part labels. Scaled to 24 px text and the poster body, 24 × (18 ÷ 24)² × (1760 × 880 ÷ 1920 × 1080) holds about 10 parts and 3 frames, no more than the slide, so the figure is sparse and the 248 px grid sets the limit. Apply the failure mark only to the applicable cell and key scope. Split by key-space section when the limit is exceeded."
+    },
+    {
+      "case": "Long key ranges or stack names",
+      "expected": "Wrap names equally across replicas and keep the key or range attached to the destination cell. Preserve meaningful range endpoints."
+    },
+    {
+      "case": "Missing partition key, fail condition or destination mapping",
+      "expected": "Ask for the key, its assignment and the named incident before indicating any affected scope. Do not assume a percentage or assign requests from the count of cells."
+    },
+    {
+      "case": "Outside the range",
+      "expected": "Group equivalently healthy cells only when their assignments and the failure boundary remain traceable. Split by key-space section when needed. Use high-availability for mirrored zones with no keyed cell routing."
+    }
+  ],
+  "measures": [
+    {
+      "id": "cell-architecture-element-name-size",
+      "what": "Visible size of a representative element-name line",
+      "how": "Fit the complete figure to 1920 × 1080 at its native aspect ratio. Measure the vertical ink bounds of one body name line, excluding the type and descriptor. Where an example has only group names or symbolic items, use a named group as indicated. The result is rendered ink height in px.",
+      "min": 13,
+      "max": 42,
+      "unit": "px",
+      "basis": "Measured, no published source. Observed sampled extent in 3 published diagrams. Raster-derived ink is distinct from nominal type size. Insets and gaps are nearest-pixel readings at half scale before doubling. AWS supplies the topology, key mapping and failure narrative in different figures. The required shade marks the exact scope in the AirDesign block."
+    },
+    {
+      "id": "cell-architecture-element-gap",
+      "what": "Clear gap between a representative pair of elements or peer zones",
+      "how": "After aspect-preserving fit to 1920 × 1080, measure the clear distance between the facing body edges on the axis indicated in each reference. Line and arrow marks inside that space are excluded from the bounds.",
+      "min": 22,
+      "max": 42,
+      "unit": "px",
+      "basis": "Measured, no published source. Observed sampled extent in 3 published diagrams. Raster-derived ink is distinct from nominal type size. Insets and gaps are nearest-pixel readings at half scale before doubling. AWS supplies the topology, key mapping and failure narrative in different figures. The required shade marks the exact scope in the AirDesign block."
+    },
+    {
+      "id": "cell-architecture-zone-padding",
+      "what": "Representative inset inside a named zone or resource band",
+      "how": "After aspect-preserving fit to 1920 × 1080, measure from the named zone edge to the sampled interior mark on the same axis. Use the side and item identified in each sample.",
+      "min": 16,
+      "max": 62,
+      "unit": "px",
+      "basis": "Measured, no published source. Observed sampled extent in 3 published diagrams. Raster-derived ink is distinct from nominal type size. Insets and gaps are nearest-pixel readings at half scale before doubling. AWS supplies the topology, key mapping and failure narrative in different figures. The required shade marks the exact scope in the AirDesign block."
+    }
+  ],
+  "instead": ["legend-only-if-needed"]
+}

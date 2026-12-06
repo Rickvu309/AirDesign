@@ -1,5 +1,7 @@
+import { cellArchitecturePoster } from "./cell-architecture-poster-sample.js"
 import { dataPipelinePoster } from "./data-pipeline-poster-sample.js"
 import { deploymentViewPoster } from "./deployment-view-poster-sample.js"
+import { hpcClusterPoster } from "./hpc-cluster-poster-sample.js"
 import { iotEdgePoster } from "./iot-edge-poster-sample.js"
 import { kubernetesClusterPoster } from "./kubernetes-cluster-poster-sample.js"
 import { multiAgentSystemPoster } from "./multi-agent-system-poster-sample.js"
@@ -39,7 +41,9 @@ export const fixtureVariants: Readonly<Record<string, Readonly<Record<string, Sa
     },
   },
   "data-pipeline": { poster: dataPipelinePoster },
+  "cell-architecture": { poster: cellArchitecturePoster },
   "deployment-view": { poster: deploymentViewPoster },
+  "hpc-cluster": { poster: hpcClusterPoster },
   "iot-edge": { poster: iotEdgePoster },
   "kubernetes-cluster": { poster: kubernetesClusterPoster },
   "multi-agent-system": { poster: multiAgentSystemPoster },

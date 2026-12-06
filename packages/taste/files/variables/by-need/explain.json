@@ -667,7 +667,16 @@
     "sizing.referenceStack.poster.rail": 224,
     "sizing.referenceStack.rail": 200,
     "sizing.referenceStack.wordSlack": "{space.200}",
-    "sizing.referenceStack.icons": 1
+    "sizing.referenceStack.icons": 1,
+    "sizing.hpcCluster.minimum.w": 1248,
+    "sizing.hpcCluster.minimum.h": 680,
+    "sizing.hpcCluster.growth": 1.3,
+    "sizing.hpcCluster.role": 380,
+    "sizing.hpcCluster.posterRows": 210,
+    "sizing.cellArchitecture.minimum.w": 1248,
+    "sizing.cellArchitecture.minimum.h": 680,
+    "sizing.cellArchitecture.growth": 1.2,
+    "sizing.cellArchitecture.posterKey": 80
   },
   "wide": {
     "sizing.edgeNetwork.default.w": 1680,
@@ -701,7 +710,9 @@
     "sizing.trustZones.minimum.w": 1320,
     "sizing.useCase.wideActors": 1,
     "layout.region.microservicesMap.w": 1664,
-    "layout.region.systemLandscape.w": 1664
+    "layout.region.systemLandscape.w": 1664,
+    "sizing.hpcCluster.minimum.w": 1680,
+    "sizing.cellArchitecture.minimum.w": 1680
   },
   "standard": {
     "sizing.landingZone.card": 216,
@@ -754,6 +765,7 @@
     "sizing.referenceStack.chip": 180,
     "sizing.referenceStack.name": 160,
     "sizing.referenceStack.rail": 184,
-    "sizing.referenceStack.icons": 0
+    "sizing.referenceStack.icons": 0,
+    "sizing.hpcCluster.role": 280
   }
 }

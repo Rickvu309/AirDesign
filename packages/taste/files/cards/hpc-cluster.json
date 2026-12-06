@@ -1,0 +1,143 @@
+{
+  "name": "hpc-cluster",
+  "kind": "block",
+  "exhibits": ["architecture-diagram", "technical-figure"],
+  "layout": "graph",
+  "job": "Show how parallel jobs get from the login node and scheduler above the grid to named compute partitions with node counts and how the nodes reach the interconnect and separate parallel filesystem. Use kubernetes-cluster for orchestrated pods or rack for physical equipment positions.",
+  "references": [
+    {
+      "title": "NIST SP 800-223, HPC System Reference Architecture",
+      "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-223.pdf",
+      "page": 11,
+      "licence": "US government work",
+      "what was measured": "Figure 1, extracted from PDF p. 11 (printed p. 3). Four functional zones distinguish login, scheduler, compute and storage. The purple high-performance fabric is distinct from the cluster-internal network. “Compute Nodes” = 27 px of visible label ink. Gap 515–555 (management node right to cluster-internal fabric left) = 80 px. Inset 2–48 (access zone top to login-node mark top) = 92 px. Gap and inset coordinates are local to an aspect-preserving 960 × 540 fit and doubled for 1920 × 1080. Label ink was measured after the 1920 × 1080 fit."
+    },
+    {
+      "title": "AWS Guidance for Deploying High Performance Computing Clusters on AWS, HPC cluster deployment",
+      "url": "https://d1.awsstatic.com/solutions/guidance/architecture-diagrams/deploying-high-performance-computing-clusters-on-aws.pdf",
+      "page": 2,
+      "what was measured": "The full-width poster on PDF p. 2 shows the access, management, compute and storage zones, three named Slurm partition roles and 20 topology marks. The minimum plot label is 9 pt (18 px nominal), for example Login Node. The visible label below is separate raster-ink evidence. “Login Node” = 17 px of visible label ink. Gap 470–483 (first compute glyph right to next compute glyph left) = 26 px. Inset 184–227 (access subnet header bottom to Login Node icon top) = 86 px. Gap and inset coordinates are local to an aspect-preserving 960 × 540 fit and doubled for 1920 × 1080. Label ink was measured after the 1920 × 1080 fit."
+    },
+    {
+      "title": "AWS, Power Grid Simulation with High Performance Computing on AWS",
+      "url": "https://docs.aws.amazon.com/reference-architecture-diagrams/latest/power-grid-simulation-with-high-performance-computing/power-grid-simulation-with-high-performance-computing.html",
+      "what was measured": "The simulation reference groups HPC Pack compute nodes separately from the head nodes and shows shared scratch and output dependencies. The selected name is the first line of Elastic Load Balancer. “Elastic” = 17 px of visible label ink. Gap 163–251 (head node right to load balancer left) = 176 px. Inset 64–134 (public subnet left to its head-node icon left) = 140 px. Gap and inset coordinates are local to an aspect-preserving 960 × 540 fit and doubled for 1920 × 1080. Label ink was measured after the 1920 × 1080 fit."
+    }
+  ],
+  "rules": [
+    {
+      "id": "hpc-cluster-login-scheduler",
+      "rule": "Does the access role that accepts a user’s job submission appear separately from the scheduler or resource manager that allocates it?",
+      "source": {
+        "id": "G4-TOPO-NIST-HPC",
+        "section": "Chapter 2 and Figure 1, §2.1.6 Components of the Access Zone (\"At least one of these nodes is a login node where users have access to shells to launch interactive or batch jobs\") and §2.1.11 HPC Scheduler and Workflow Management (the scheduler runs \"on servers in the management zone\")."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "hpc-cluster-partition-grid",
+      "rule": "Does the compute grid group nodes by named scheduler partition and make the scheduler’s allocation to those groups visible?",
+      "source": {
+        "id": "G4-TOPO-SLURM-QUICKSTART",
+        "section": "Architecture, Figures 1–2. Partitions are logical sets of compute nodes that act as job queues."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "hpc-cluster-access-above-workers",
+      "rule": "Can the reader trace job submission from the login node and scheduler above the grid down to its compute partitions?",
+      "source": {
+        "id": "G4-TOPO-NIST-HPC",
+        "section": "Chapter 2 and Figure 1 distinguish access, management and compute. The vertical reading order is an AirDesign convention."
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "hpc-cluster-node-counts",
+      "rule": "Does each displayed partition state a compute node count or an explicitly identified capacity range?",
+      "source": {
+        "id": "G4-TOPO-SLURM-QUICKSTART",
+        "section": "Architecture and Commands / sinfo describe partition membership and node reporting. Printing the count on the diagram is an AirDesign convention."
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "hpc-cluster-fabric",
+      "rule": "Does the high-performance interconnect visibly connect the parallel compute groups and their parallel-file-system path, with any management network shown separately?",
+      "source": {
+        "id": "G4-TOPO-NIST-HPC",
+        "section": "Chapter 2 Figure 1 and §2.1.1 Components of the High-Performance Computing Zone. The reference differentiates high-performance and internal administrative networks."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "hpc-cluster-separate-storage",
+      "rule": "Is the named parallel filesystem in a storage zone separate from compute, with its shared relationship to the worker partitions visible?",
+      "source": {
+        "id": "G4-TOPO-NIST-HPC",
+        "section": "Chapter 2 Figure 1, §2.1.2 Components of the Data Storage Zone and §2.1.3 Parallel File System."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "hpc-cluster-key",
+      "rule": "Does the key explain every line style, border and mark the diagram uses, and repeat nothing already labelled in place? An icon inside a card that names its service is labelled by that card.",
+      "source": {
+        "id": "FIELD-azure-well-architected-architecture-design-diagrams",
+        "section": "Diagramming practices / Provide a legend and Design for accessibility."
+      },
+      "basis": "standard",
+      "when": "A line style, border or mark is not labelled in place."
+    }
+  ],
+  "range": [
+    {
+      "case": "Smallest box, 1120 × 600 px (estimate)",
+      "expected": "A login node and the scheduler side by side in an access and management tier, above a compute zone with two partitions, the interconnect beneath it and a separate parallel filesystem column to its right. Width: 40 px margins, a 556 px compute zone (two 250 px partition cells, a 24 px gap and 16 px insets), a 100 px gutter (inside the measured 26-176 px gap), a 302 px storage zone and room for the fabric label come to about 1120 px. At 28 px Geist semibold, GPU partition is 183 px and Parallel file system is 262 px, which wraps to two lines in the 238 px text width. Height: a 146 px access tier, a 64 px submission gap, a 176 px compute zone (heading, insets and a 96 px name-and-count card), a 32 px gap, a 48 px fabric bar, a 60 px key and margins come to about 600 px. Offer the stated minimum for smaller boxes."
+    },
+    {
+      "case": "Two scheduler partitions",
+      "expected": "Draw the two node counts distinctly. If nodes are eligible in both partitions, show shared membership and avoid counting duplicate glyphs as additional hardware."
+    },
+    {
+      "case": "Largest slide case",
+      "expected": "Up to 11 named parts and 6 zones, including two or three partitions, visible access and scheduler roles, interconnect, and a parallel filesystem. Two compute rows at 110 px each, 230 px for access/scheduler/fabric/storage tiers and 230 px for vertical channels, headers and key fit a 1440 × 680 body with short labels. Count node groups as one part each when drawn as a single aggregate."
+    },
+    {
+      "case": "Poster case",
+      "expected": "Up to 18 parts and 6 zones (estimate), on the 1760 × 880 px poster body with no text under 24 px (G4-7): up to four access and management parts in a top tier, up to ten partition cells in two rows of five 248 px cells (1368 px wide with 24 px gaps and 16 px insets), the interconnect, and up to three storage parts in a 280 px column beside a 100 px gutter. Height: a 146 px top tier, a 64 px gap, a 296 px compute zone, an 80 px fabric band and a 60 px key come to about 650 px. The AWS HPC cluster deployment PDF p. 2 was recorded with 20 topology marks and 12 frames at 18 px nominal for its smallest part labels. Scaled to 24 px text and the poster body, 20 × (18 ÷ 24)² × (1760 × 880 ÷ 1920 × 1080) holds about 8 parts and 5 frames, fewer than the slide, so the figure is sparse and the 248 px grid sets the limit. The figure gives three partition roles, not node capacities. Split by partition family when the limit is exceeded."
+    },
+    {
+      "case": "Long scheduler, partition or filesystem name",
+      "expected": "Wrap the descriptive name and keep the count and the technology name adjacent. Abbreviate only with a key."
+    },
+    {
+      "case": "Missing count or fabric detail",
+      "expected": "Ask for the capacity and which fabric connects the groups. Show a capacity as Unknown only if the sample explicitly marks it unknown. Do not infer counts from glyph multiplicity."
+    },
+    {
+      "case": "Outside the range",
+      "expected": "Split by partition family, with common scheduler, fabric and storage anchors carried forward. Use kubernetes-cluster for orchestrated pods or rack for physical slots."
+    }
+  ],
+  "measures": [
+    {
+      "id": "hpc-cluster-element-name-size",
+      "what": "Visible size of a representative element-name line",
+      "how": "Fit the complete figure to 1920 × 1080 at its native aspect ratio. Measure the vertical ink bounds of one body name line, excluding the type and descriptor. Where an example has only group names or symbolic items, use a named group as indicated. The result is rendered ink height in px.",
+      "min": 17,
+      "max": 27,
+      "unit": "px",
+      "basis": "Measured, no published source. Observed sampled extent in 3 published diagrams. Raster-derived ink is distinct from nominal type size. Insets and gaps are nearest-pixel readings at half scale before doubling. The AWS cluster deployment is the density model. NIST supports fabrics and storage meaning. None of the three establishes a printed per-partition count convention."
+    },
+    {
+      "id": "hpc-cluster-element-gap",
+      "what": "Clear gap between a representative pair of elements or peer zones",
+      "how": "After aspect-preserving fit to 1920 × 1080, measure the clear distance between the facing body edges on the axis indicated in each reference. Line and arrow marks inside that space are excluded from the bounds.",
+      "min": 26,
+      "max": 176,
+      "unit": "px",
+      "basis": "Measured, no published source. Observed sampled extent in 3 published diagrams. Raster-derived ink is distinct from nominal type size. Insets and gaps are nearest-pixel readings at half scale before doubling. The AWS cluster deployment is the density model. NIST supports fabrics and storage meaning. None of the three establishes a printed per-partition count convention."
+    }
+  ]
+}
