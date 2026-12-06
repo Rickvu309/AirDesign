@@ -16,7 +16,7 @@ describe("steps over a system view", () => {
   })
 
   it("refuses a step that skips a relationship in the static view", () => {
-    const steps = [{ from: "Customer", to: "Amazon Cognito", does: "Signs in" }]
+    const steps = [{ from: "Customer", to: "Cognito", does: "Signs in" }]
     expect(() => block("dynamic-view", { steps }, deck)).toThrow(/no link.*sequence-diagram.*request-path/)
   })
 

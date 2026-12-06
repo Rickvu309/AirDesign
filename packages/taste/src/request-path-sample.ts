@@ -31,7 +31,7 @@ const edge = {
   name: "Edge",
   layer: "Entry",
   type: "Edge",
-  technology: "Amazon CloudFront",
+  technology: "CloudFront",
   does: "Receives checkout",
   icon: "aws/cloudfront",
 }

@@ -115,6 +115,7 @@ export const authFlow = defineBlock({
   need: "explain",
   family: "architecture-diagrams",
   checkLines: true,
+  cards: "labelled",
   layout: "graph",
   purpose: "Trace token issuance, presentation and validation across named trust domains.",
   guidance:
@@ -132,7 +133,7 @@ export const authFlow = defineBlock({
           layer: "Identity",
           type: "Issuer",
           technology: "OAuth",
-          does: "Issues tokens",
+          does: "Signs tokens",
           icon: "aws/cognito",
         },
         {
@@ -140,7 +141,7 @@ export const authFlow = defineBlock({
           layer: "Storefront",
           type: "Client",
           technology: "Node",
-          does: "Holds tokens",
+          does: "Keeps tokens",
           icon: "tech/nodejs",
         },
         {
@@ -148,7 +149,7 @@ export const authFlow = defineBlock({
           layer: "Orders",
           type: "Recipient",
           technology: "AWS",
-          does: "Checks access",
+          does: "Gates access",
           icon: "aws/api-gateway",
         },
       ],

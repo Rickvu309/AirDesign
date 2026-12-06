@@ -1,0 +1,441 @@
+{
+  "block": "cache-pattern",
+  "variant": "write-behind",
+  "definition": "sha256:6a815f7444128405bab9f4e1acd4269cb725b5f5506c009f308a3b85d4a6c36a",
+  "checklist": "sha256:1452dae052856d4edbca11d5f230cbfd952de62857c08ab9399d2473614d6136",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-06",
+  "images": {
+    "clinical": "sha256:e52da486fbbba651b44b0888d8b40172999c200494db401f1c08a805c4335623",
+    "consulting": "sha256:7ecad38ab3905c9d86c22b81c538db47885d6062fec10d4e2970ba86cbb8e69b",
+    "editorial": "sha256:7612ab36c1f66762cfa6c113b338c545fe89752b236d816376060b84e21c5231",
+    "midnight": "sha256:d8244dae271ab75f01a3352af592a1ec9f948f8e9ec3d12a4858f71b60ec0b3d",
+    "neutral": "sha256:8af82307c235c1104a4d009c1aebea6fdeb2aa8906fad6d1b1c3049a8b9f5ff6",
+    "technical": "sha256:a3dc3ca12ee3578c928b61d4def64b58cc493013b95153014032d84533b1ba0c"
+  },
+  "answers": {
+    "clinical": {
+      "cache-pattern-policy": {
+        "answer": "yes",
+        "evidence": "Subtitle Write-behind names the policy under Redis saves price changes to PostgreSQL later; grey-blue cards show web app, Redis cache and PostgreSQL store."
+      },
+      "cache-pattern-read-branches": {
+        "answer": "n/a",
+        "evidence": "No read path: only a solid Write: caches new price arrow and a dashed Persist: saves price later arrow are drawn."
+      },
+      "cache-pattern-cache-aside-owner": {
+        "answer": "n/a",
+        "evidence": "Not cache-aside: the policy is Write-behind and the app writes only to Redis."
+      },
+      "cache-pattern-read-through-owner": {
+        "answer": "n/a",
+        "evidence": "Policy is write-behind, not read-through: the slide shows a slate solid price write into Redis and a dashed persist toward PostgreSQL."
+      },
+      "cache-pattern-write-behind-order": {
+        "answer": "yes",
+        "evidence": "Solid slate arrow Write: caches new price goes Catalogue to Redis first; a separate dashed arrow Persist: saves price later carries it from Redis to Product store."
+      },
+      "cache-pattern-route-key": {
+        "answer": "yes",
+        "evidence": "Key below the app card defines solid as Write to cache and dashed as Saved later by the cache, the two strokes used; no borders or other marks."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Write label sits above the solid arrow in the left gap and Persist above the dashed arrow in the right gap."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Headline price changes and later match the arrow labels caches new price and saves price later."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: three cards in a row linked by two arrows."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No invented short forms; labels use full words."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark slate text on white and pale grey-blue is high contrast."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Bold Catalogue, Redis and Product store name the three cards."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black card text on pale grey-blue passes AA."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack; the key pairs a solid write stroke with a dashed persist stroke."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Key text sits on white canvas without a frame."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Solid versus dashed stroke matches Write to cache and Saved later by the cache to the two arrows."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Key labels are dark slate on white, readable."
+      }
+    },
+    "consulting": {
+      "cache-pattern-policy": {
+        "answer": "yes",
+        "evidence": "One policy, Write-behind, is named; neutral grey panels hold the Catalogue app, Redis cache and Product store."
+      },
+      "cache-pattern-read-branches": {
+        "answer": "n/a",
+        "evidence": "No read path shown: the grey panels are joined only by a write arrow and a persist arrow, no hit or miss."
+      },
+      "cache-pattern-cache-aside-owner": {
+        "answer": "n/a",
+        "evidence": "Policy is write-behind, so cache-aside is absent: the grey solid arrow from Catalogue ends at the Redis panel with caches new price."
+      },
+      "cache-pattern-read-through-owner": {
+        "answer": "n/a",
+        "evidence": "Policy is write-behind, not read-through: grey panels are linked by Write: caches new price and Persist: saves price later."
+      },
+      "cache-pattern-write-behind-order": {
+        "answer": "yes",
+        "evidence": "The grey solid arrow takes the new price into Redis, then a grey dashed arrow labelled saves price later persists to PostgreSQL asynchronously."
+      },
+      "cache-pattern-route-key": {
+        "answer": "yes",
+        "evidence": "The key covers both strokes, solid Write to cache and dashed Saved later by the cache; nothing else is encoded."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each label is centred above the single arrow in its gap, so ownership is clear."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "PostgreSQL and price in the headline reappear as POSTGRESQL and price on the arrows."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars with category labels: three grey panels are joined left to right by a solid write arrow and a dashed persist arrow."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations beyond the standard APP and product names."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Charcoal text on white and light grey has strong contrast."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Panels named Catalogue, Redis and Product store in bold."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark panel text on light grey clears 4.5:1."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stacked bars; the legend shows two flow strokes."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Key text is unboxed on the white page."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Both strokes are grey; the dash pattern separates the write from the deferred save."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Key wording is dark grey on white, legible."
+      }
+    },
+    "editorial": {
+      "cache-pattern-policy": {
+        "answer": "yes",
+        "evidence": "Letter-spaced Write-behind subtitle names the policy; beige panels on cream show app, cache and store."
+      },
+      "cache-pattern-read-branches": {
+        "answer": "n/a",
+        "evidence": "No reads on the editorial slide: just a brown solid write arrow and a brown dashed persist arrow."
+      },
+      "cache-pattern-cache-aside-owner": {
+        "answer": "n/a",
+        "evidence": "Cache-aside is absent since the policy is write-behind: the brown solid Write arrow from the app lands on Redis and Redis forwards the price."
+      },
+      "cache-pattern-read-through-owner": {
+        "answer": "n/a",
+        "evidence": "Policy is write-behind, not read-through: on cream the brown arrows carry a price write to Redis and a later save to Product store."
+      },
+      "cache-pattern-write-behind-order": {
+        "answer": "yes",
+        "evidence": "Brown solid Write: caches new price runs app to Redis, and the later dashed brown Persist: saves price later runs Redis to Product store."
+      },
+      "cache-pattern-route-key": {
+        "answer": "yes",
+        "evidence": "Key on cream explains the solid stroke (Write to cache) and dashed stroke (Saved later by the cache); panels have no outlines."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Write and Persist labels each sit above their own arrow between adjacent panels."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Saves price later on the arrow mirrors saves price changes to PostgreSQL later in the headline."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars with category labels: beige Catalogue, Redis and Product store panels sit on cream with two brown flow arrows."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Brown arrow labels read Write: caches new price and Persist: saves price later in full words; eyebrows use the familiar APP SERVICE."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black text on cream is strongly legible."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Catalogue, Redis and Product store appear bold in their panels."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on beige fill passes AA."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack; two stroke samples in the key."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Key text sits on cream with no box around it."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Shape of the stroke, solid or dashed, distinguishes entries; both are the same brown."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Write to cache and Saved later by the cache are dark brown-black on the cream page, clearly above AA."
+      }
+    },
+    "midnight": {
+      "cache-pattern-policy": {
+        "answer": "yes",
+        "evidence": "White Write-behind subtitle on navy names the policy; slate panels show Catalogue, Redis and Product store roles."
+      },
+      "cache-pattern-read-branches": {
+        "answer": "n/a",
+        "evidence": "No read path on the dark slide: a light solid write arrow and a light dashed persist arrow only."
+      },
+      "cache-pattern-cache-aside-owner": {
+        "answer": "n/a",
+        "evidence": "Not cache-aside: the app sends its write only to Redis under a Write-behind policy."
+      },
+      "cache-pattern-read-through-owner": {
+        "answer": "n/a",
+        "evidence": "Policy is write-behind, not read-through: the navy slide's light arrows show the app writing price to Redis and Redis persisting it later."
+      },
+      "cache-pattern-write-behind-order": {
+        "answer": "yes",
+        "evidence": "Light grey solid arrow writes the new price to Redis first; a dashed arrow Persist: saves price later then reaches Product store."
+      },
+      "cache-pattern-route-key": {
+        "answer": "yes",
+        "evidence": "Light key text maps solid to Write to cache and dashed to Saved later by the cache, the only strokes on the slide."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "White labels sit above the light arrows they name, one per gap."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Price wording in the white headline matches caches new price and saves price later."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars; dark panels joined by two arrows."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "All labels are full words; no invented abbreviation."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White text on dark navy is very high contrast."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Bold white names Catalogue, Redis, Product store in the slate panels."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "White on dark slate panel easily meets AA."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack; the key shows a write stroke and a persist stroke."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Key floats on the navy page, unboxed."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Both strokes are light grey, so the dashed pattern is the matching cue."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "The two key phrases are white on the dark navy page, a very high contrast pairing."
+      }
+    },
+    "neutral": {
+      "cache-pattern-policy": {
+        "answer": "yes",
+        "evidence": "Write-behind is the single policy named; cool grey cards for app, Redis and PostgreSQL show the three roles."
+      },
+      "cache-pattern-read-branches": {
+        "answer": "n/a",
+        "evidence": "No read path: the neutral slide shows a write arrow and a deferred persist arrow, no hit or miss."
+      },
+      "cache-pattern-cache-aside-owner": {
+        "answer": "n/a",
+        "evidence": "Policy is write-behind rather than cache-aside: the app's solid grey arrow writes the new price into the Redis card."
+      },
+      "cache-pattern-read-through-owner": {
+        "answer": "n/a",
+        "evidence": "Policy is write-behind, not read-through: cool grey cards carry a solid write arrow into Redis and a dashed save arrow out to PostgreSQL."
+      },
+      "cache-pattern-write-behind-order": {
+        "answer": "yes",
+        "evidence": "Write: caches new price is the solid grey arrow into Redis; Persist: saves price later is the dashed grey arrow from Redis to the store."
+      },
+      "cache-pattern-route-key": {
+        "answer": "yes",
+        "evidence": "Key defines both strokes used, solid Write to cache and dashed Saved later by the cache; no borders to explain."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each label sits directly above its arrow in the gaps between the grey cards."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Headline price changes and arrow price wording agree; PostgreSQL matches the store eyebrow."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars with category labels: the slide is a row of cool grey service cards with Write and Persist arrows."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No invented abbreviations; Write and Persist are spelled out."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Charcoal text on white and cool grey reads clearly."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Bold Catalogue, Redis and Product store label the cards."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on very light grey card passes AA."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack; key has two stroke styles."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Key text on white with no surrounding box."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Dashed versus solid line distinguishes entries without colour."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Saved later by the cache and its partner entry are charcoal on a white ground, comfortably past 4.5:1."
+      }
+    },
+    "technical": {
+      "cache-pattern-policy": {
+        "answer": "yes",
+        "evidence": "Write-behind is named under the navy headline; pale blue-grey cards show app, cache and store."
+      },
+      "cache-pattern-read-branches": {
+        "answer": "n/a",
+        "evidence": "No read path on the technical slide: only a navy solid write arrow and a navy dashed persist arrow."
+      },
+      "cache-pattern-cache-aside-owner": {
+        "answer": "n/a",
+        "evidence": "Not cache-aside: the policy is write-behind and Catalogue writes only to Redis."
+      },
+      "cache-pattern-read-through-owner": {
+        "answer": "n/a",
+        "evidence": "Policy is write-behind, not read-through: navy solid Write: caches new price meets Redis, then navy dashed Persist reaches the store."
+      },
+      "cache-pattern-write-behind-order": {
+        "answer": "yes",
+        "evidence": "Navy solid arrow Write: caches new price reaches Redis first, and the navy dashed Persist: saves price later then carries it to Product store."
+      },
+      "cache-pattern-route-key": {
+        "answer": "yes",
+        "evidence": "Navy key explains solid Write to cache and dashed Saved later by the cache; cards are unbordered and icons are named by their cards."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Write and Persist labels each sit centred over their own arrow."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Headline Redis saves price changes to PostgreSQL later matches the arrow saves price later."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars; cards linked by a solid and a dashed arrow."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Labels are spelled in full; no new abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Navy text on pale blue has high contrast."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Catalogue, Redis and Product store are named in bold on the cards."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Navy card text on pale blue-grey passes AA."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack; the key shows two navy stroke samples."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Key sits loose on the pale blue page."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Stroke pattern, solid or dashed, matches entries to arrows beyond colour."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Navy key text on pale blue is legible."
+      }
+    }
+  }
+}

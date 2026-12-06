@@ -1,6 +1,7 @@
 import { BlockPropertyError, keysOf } from "../block-props.js"
 import { type Child, type LayoutFrame, columnFrame, gridFrame, rowFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
+import { linkKey } from "./card-labels.js"
 import { stepZoneLayout } from "./step-zone-layout.js"
 import { keysFor, type Zone, type ZoneLink, type ZonePart, type ZoneStep } from "./zone-layout.js"
 
@@ -13,7 +14,7 @@ type System = {
 type Step = ZoneStep & { readonly label?: string }
 const box = (w: number, h: number, x = 0, y = 0) => ({ x, y, w, h, rotation: 0, flipH: false, flipV: false })
 const fixed = { w: "fixed", h: "fixed" } as const
-const linkKey = (from: string, to: string) => JSON.stringify([from, to])
+const hopId = (from: string, to: string) => JSON.stringify([from, to])
 
 export const refusal =
   (name: string): Refuse =>
@@ -33,12 +34,11 @@ export function checkStepInput(raw: unknown, refuse: Refuse, advice: string) {
 
 export function checkSteps(steps: readonly ZoneStep[], links: readonly ZoneLink[], refuse: Refuse, advice: string) {
   if (steps.length === 0) refuse("steps", `give at least one numbered step. ${advice}`)
-  const joined = new Set(links.map(({ from, to }) => linkKey(from, to)))
+  const joined = new Set(links.map(({ from, to }) => hopId(from, to)))
   for (const [at, { from, to, does }] of steps.entries()) {
     const step = `step ${String(at + 1)}`
     if (does.trim() === "") refuse("steps", `${step} needs a short action in does`)
-    if (!joined.has(linkKey(from, to)))
-      refuse("steps", `${step} names ${from} to ${to}, which no link joins. ${advice}`)
+    if (!joined.has(hopId(from, to))) refuse("steps", `${step} names ${from} to ${to}, which no link joins. ${advice}`)
   }
 }
 
@@ -113,14 +113,14 @@ export function stepRoute(
   for (const [at, { from, to }] of steps.entries()) {
     const self = from === to
     const group = self ? local : numbers
-    const name = self ? key(from) : linkKey(from, to)
+    const name = self ? key(from) : hopId(from, to)
     group.set(name, [...(group.get(name) ?? []), at + 1])
   }
   const card = kit.number("{sizing.serviceCard.w}")
   const withIcons = kit.icons !== "none"
   const { child, width, anchors } = stepZoneLayout(
     {
-      parts: withIcons ? parts : parts.map((part) => ({ ...part, icon: "" })),
+      parts,
       zones: withIcons ? zones : zones.map((zone) => ({ ...zone, icon: "" })),
       links,
       limits,
@@ -128,16 +128,17 @@ export function stepRoute(
         spacing: { card, gap },
         local: new Map([...local].map(([name, marks]) => [name, [badges(kit, marks, card)]])),
         link: ({ from, to, over, says }) => ({
-          active: numbers.has(linkKey(from, to)),
-          label: says?.trim() ? `${says.trim()} · ${over.trim()}` : over.trim(),
+          active: numbers.has(hopId(from, to)),
+          label: says?.trim() ? linkKey(says, over, "labelled") : over.trim(),
         }),
       },
+      cards: "labelled",
       refuse,
     },
     kit,
   )
   const marks = links.flatMap(({ from, to, over }) => {
-    const numbered = numbers.get(linkKey(from, to))
+    const numbered = numbers.get(hopId(from, to))
     const anchor = anchors.get(`${key(from)} to ${key(to)}`)
     if (numbered === undefined || anchor === undefined) return []
     const side = kit.number("{part.marker-number.size}")

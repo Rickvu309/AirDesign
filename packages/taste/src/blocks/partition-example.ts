@@ -16,6 +16,7 @@ const replicas = shardNames.flatMap((shard, index) =>
     role: host === index ? "Leader" : "Follower",
     technology: "",
     does: "",
+    icon: "azure/cosmos-db",
   })),
 )
 const links = replicas.map(({ name }, index) => ({
