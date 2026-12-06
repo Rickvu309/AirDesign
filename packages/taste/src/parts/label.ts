@@ -80,7 +80,7 @@ export const label = definePart({
       ...(alignV === "center" ? { alignV } : {}),
       ...(on === "accent" ? { color: onAccent } : {}),
       ...(figures === "tabular" ? { figures } : {}),
-      ...(weight === "bold" ? { bold: true } : {}),
+      ...(weight === "bold" || words.emphasis === "emphasised" ? { bold: true } : {}),
     }
     const layer =
       side === "none"

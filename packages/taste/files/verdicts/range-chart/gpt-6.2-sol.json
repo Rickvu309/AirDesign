@@ -1,486 +1,14 @@
 {
   "block": "range-chart",
-  "definition": "sha256:8a84aa28c17c879e6c9f0d08ed1835ae454b1a3173917c0ee87f63f4f19a6e26",
+  "definition": "sha256:3ea9aca1b6bb50fed283606483dc4a95b2e2d44c6b9711d03fc780c854eb7bd0",
   "checklist": "sha256:7f8ab65cef30768a5c639efa1e7b7b1223401baf8898bbc3998a339d1eb73697",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
-  "date": "2026-12-02",
-  "answers": {
-    "clinical": {
-      "range-chart-same-outcome": {
-        "answer": "yes",
-        "evidence": "All ranges share the 30–70 scale in dollars per Brightline share."
-      },
-      "range-chart-intervals": {
-        "answer": "yes",
-        "evidence": "Four separate bars connect 37–50, 43–55, 52–65 and 54–66."
-      },
-      "range-chart-benchmark": {
-        "answer": "yes",
-        "evidence": "A single line labelled Current share price: 46 spans the four rows."
-      },
-      "range-chart-basis-groups": {
-        "answer": "yes",
-        "evidence": "Standalone heads the first two rows and Takeover heads the last two."
-      },
-      "range-chart-method-names": {
-        "answer": "yes",
-        "evidence": "The rows distinguish a 2026 listed-peer multiple, 2027 cash flow, software deals and a buyout at 20% return."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark interval endpoints and the deep blue benchmark number are on white."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each method aligns with its bar and the benchmark text centers over its line."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Takeover and Current share price use the terms in the headline."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The method, group, benchmark and tick text are all horizontal."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The four individual method names share a right edge before the plot."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark row names, slate group labels and blue benchmark text stand out on white."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "The bold headline above the chart names the takeover result."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The takeover lows of 52 and 54 both exceed the 46 benchmark."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The subtitle names Brightline Software, dollars per share and 28 November 2026."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Dark title and slate subtitle stand on white."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "The credit names the Brightline Software valuation analysis and 28 November 2026."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Slate source text is clear on white."
-      }
-    },
-    "consulting": {
-      "range-chart-same-outcome": {
-        "answer": "yes",
-        "evidence": "All rows estimate dollars per Brightline share on one axis."
-      },
-      "range-chart-intervals": {
-        "answer": "yes",
-        "evidence": "Each row pairs its method with one bar between the printed low and high."
-      },
-      "range-chart-benchmark": {
-        "answer": "yes",
-        "evidence": "The blue Current share price: 46 guide crosses all rows at one x-position."
-      },
-      "range-chart-basis-groups": {
-        "answer": "yes",
-        "evidence": "Two standalone rows precede two clearly headed takeover rows."
-      },
-      "range-chart-method-names": {
-        "answer": "yes",
-        "evidence": "Year, peer or deal basis and buyout return distinguish the methods."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark endpoint values and saturated blue 46 are legible on white."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each label lines up with its range and the benchmark text sits above the guide."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Takeover and current share price repeat the headline terminology."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Both axis and method labels are horizontal."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The right edge of each individual method name aligns with the others."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark category names, gray ticks and the blue benchmark label stand on white."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "A bold headline states the valuation finding."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Both takeover bars are entirely right of the current price line at 46."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The subtitle identifies the company, price per share in dollars and the valuation date."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The near-black title and dark gray subtitle contrast with white."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "The footer names Brightline Software valuation analysis, dated 28 November 2026."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Dark gray attribution appears on white."
-      }
-    },
-    "editorial": {
-      "range-chart-same-outcome": {
-        "answer": "yes",
-        "evidence": "One 30–70 dollar-per-share scale serves all four methods."
-      },
-      "range-chart-intervals": {
-        "answer": "yes",
-        "evidence": "Each rust bar takes its own row and runs between its two labelled bounds."
-      },
-      "range-chart-benchmark": {
-        "answer": "yes",
-        "evidence": "Current share price: 46 names the vertical rust line spanning the rows."
-      },
-      "range-chart-basis-groups": {
-        "answer": "yes",
-        "evidence": "Standalone and Takeover are separate labels for the two pairs of rows."
-      },
-      "range-chart-method-names": {
-        "answer": "yes",
-        "evidence": "The labels distinguish peer multiple, next-year cash flow, software deals and the return-constrained buyout."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black price labels and dark rust 46 are distinct on cream."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Methods and endpoints align to rows and the benchmark caption sits over the line."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The Takeover group and Current share price caption match the headline wording."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All labels and numbers read left to right."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The four method names share a right edge."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark method names, brown-gray ticks and rust benchmark text contrast with cream."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "A bold top line states the takeover comparison."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The ranges 52–65 and 54–66 both stand fully above the comparison value 46."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The valuation subtitle names Brightline, dollars per share and 28 November 2026."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The near-black title and brown-gray subtitle stand out on cream."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "The footer names Brightline Software valuation analysis for 28 November 2026."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Brown-gray source text contrasts with cream."
-      }
-    },
-    "midnight": {
-      "range-chart-same-outcome": {
-        "answer": "yes",
-        "evidence": "All four rows use the same dollars-per-share axis from 30 to 70."
-      },
-      "range-chart-intervals": {
-        "answer": "yes",
-        "evidence": "A light blue bar links the low and high in each separate method row."
-      },
-      "range-chart-benchmark": {
-        "answer": "yes",
-        "evidence": "The light blue vertical line is labelled Current share price: 46 and spans all rows."
-      },
-      "range-chart-basis-groups": {
-        "answer": "yes",
-        "evidence": "Standalone labels the first two rows and Takeover labels the last two."
-      },
-      "range-chart-method-names": {
-        "answer": "yes",
-        "evidence": "The four labels identify the year and peer multiple, the cash flow year, software deals and a 20% buyout return."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "White endpoints and bright blue benchmark numerals contrast with navy."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Every method has a distinct row and the blue caption aligns above its guide."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The chart uses Takeover and Current share price as in the headline."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Method, group, benchmark and axis text are horizontal."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The white method labels all end along the same vertical edge."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "White methods, pale blue-gray ticks and blue reference text stand out on navy."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "The white bold title describes the takeover finding."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The takeover ranges start at 52 and 54, both above the labelled price of 46."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The subtitle identifies Brightline Software, dollars per share and the 28 November 2026 valuation date."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "White title and pale blue-gray subtitle stand out on navy."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "The credit gives the Brightline Software valuation analysis and date."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Pale blue-gray source text contrasts with navy."
-      }
-    },
-    "neutral": {
-      "range-chart-same-outcome": {
-        "answer": "yes",
-        "evidence": "One linear dollars-per-share scale is used for all four methods."
-      },
-      "range-chart-intervals": {
-        "answer": "yes",
-        "evidence": "Each of the four rows has one blue interval with both ends marked by numbers."
-      },
-      "range-chart-benchmark": {
-        "answer": "yes",
-        "evidence": "The named share-price line marks 46 across all methods."
-      },
-      "range-chart-basis-groups": {
-        "answer": "yes",
-        "evidence": "The standalone pair and the takeover pair have separate headings."
-      },
-      "range-chart-method-names": {
-        "answer": "yes",
-        "evidence": "Peer multiple and cash flow carry years, deals are specified as software, and buyout gives 20% return."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "The endpoints are dark and the benchmark value is strong blue on white."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "The method names align to their bars and the guide has a caption directly above it."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Takeover and current share price match the headline."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All row names, ticks and callouts are horizontal."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The individual method names all share an aligned right edge."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark methods, slate ticks and blue benchmark text contrast with white."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "The top bold line names the takeover result."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The two takeover bars sit fully to the right of the 46 price line."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The subtitle gives Brightline Software, dollars per share and the date."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The title and slate subtitle are clear on white."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "Brightline Software valuation analysis and 28 November 2026 are printed in the source line."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Slate attribution is distinct on white."
-      }
-    },
-    "technical": {
-      "range-chart-same-outcome": {
-        "answer": "yes",
-        "evidence": "The four Brightline ranges share the bottom dollars-per-share scale."
-      },
-      "range-chart-intervals": {
-        "answer": "yes",
-        "evidence": "One dark blue bar per row joins its printed low and high."
-      },
-      "range-chart-benchmark": {
-        "answer": "yes",
-        "evidence": "Current share price: 46 names the single full-height vertical reference."
-      },
-      "range-chart-basis-groups": {
-        "answer": "yes",
-        "evidence": "Two Standalone methods are grouped above two Takeover methods."
-      },
-      "range-chart-method-names": {
-        "answer": "yes",
-        "evidence": "The labels specify year and basis, the software deal set, and a 20% return for buyout."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Navy endpoint values and the blue benchmark stand out on pale blue."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "The benchmark caption sits above the guide, and method names line up with their own ranges."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The group and benchmark use Takeover and Current share price as in the title."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The row labels, guide label and scale text are all horizontal."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The four method labels end at a shared vertical line."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Navy row text and slate group labels and ticks contrast with pale blue."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold upper text identifies the takeover comparison."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The two takeover lows are 52 and 54 versus a 46 current price."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The wrapped subtitle includes the reporting company, measure unit and exact date."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Dark navy headline and slate subtitle stand on pale blue."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "The credit names the Brightline Software valuation analysis and its date."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Slate source type is clear on pale blue."
-      }
-    }
-  },
-  "images": {
-    "clinical": "sha256:354ded959ea30699eddb2fa8ebd7c97444b2a5819b0472c9a6e4e59327670126",
-    "consulting": "sha256:088bc211ebdfcb245e26ffa62e5c11c921f24bcefe08ebb2916ae589f3983612",
-    "editorial": "sha256:52b7c61e6a3f3d9d447f8a7cf992d042a7b657d262ad4d39b4d7f3d8991afec6",
-    "midnight": "sha256:f56ce9206bfdd89d577a1c35b6eff1b1a2c9b496bc758bb955fae5e562f4bc12",
-    "neutral": "sha256:57502dc497ebd3ea1bb531168d217a6d6a452bcb137bea9660f744bce361cab6",
-    "technical": "sha256:4f5f328c272acc21987271f2535d50cdf74df636a104fb48b481a492cce8dc76"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:354ded959ea30699eddb2fa8ebd7c97444b2a5819b0472c9a6e4e59327670126",
-      "freshHash": "sha256:354ded959ea30699eddb2fa8ebd7c97444b2a5819b0472c9a6e4e59327670126",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:088bc211ebdfcb245e26ffa62e5c11c921f24bcefe08ebb2916ae589f3983612",
-      "freshHash": "sha256:088bc211ebdfcb245e26ffa62e5c11c921f24bcefe08ebb2916ae589f3983612",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:52b7c61e6a3f3d9d447f8a7cf992d042a7b657d262ad4d39b4d7f3d8991afec6",
-      "freshHash": "sha256:52b7c61e6a3f3d9d447f8a7cf992d042a7b657d262ad4d39b4d7f3d8991afec6",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:f56ce9206bfdd89d577a1c35b6eff1b1a2c9b496bc758bb955fae5e562f4bc12",
-      "freshHash": "sha256:f56ce9206bfdd89d577a1c35b6eff1b1a2c9b496bc758bb955fae5e562f4bc12",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "neutral": {
-      "judgedHash": "sha256:57502dc497ebd3ea1bb531168d217a6d6a452bcb137bea9660f744bce361cab6",
-      "freshHash": "sha256:57502dc497ebd3ea1bb531168d217a6d6a452bcb137bea9660f744bce361cab6",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:4f5f328c272acc21987271f2535d50cdf74df636a104fb48b481a492cce8dc76",
-      "freshHash": "sha256:4f5f328c272acc21987271f2535d50cdf74df636a104fb48b481a492cce8dc76",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    }
-  },
+  "date": "2026-12-06",
+  "images": {},
+  "answers": {},
   "history": [
     {
       "definition": "sha256:8a84aa28c17c879e6c9f0d08ed1835ae454b1a3173917c0ee87f63f4f19a6e26",
@@ -971,6 +499,1303 @@
           "rule": "label-long-category",
           "reasons": ["absence-evidence-required"],
           "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:8a84aa28c17c879e6c9f0d08ed1835ae454b1a3173917c0ee87f63f4f19a6e26",
+      "checklist": "sha256:7f8ab65cef30768a5c639efa1e7b7b1223401baf8898bbc3998a339d1eb73697",
+      "images": {
+        "clinical": "sha256:354ded959ea30699eddb2fa8ebd7c97444b2a5819b0472c9a6e4e59327670126",
+        "consulting": "sha256:088bc211ebdfcb245e26ffa62e5c11c921f24bcefe08ebb2916ae589f3983612",
+        "editorial": "sha256:52b7c61e6a3f3d9d447f8a7cf992d042a7b657d262ad4d39b4d7f3d8991afec6",
+        "midnight": "sha256:f56ce9206bfdd89d577a1c35b6eff1b1a2c9b496bc758bb955fae5e562f4bc12",
+        "neutral": "sha256:57502dc497ebd3ea1bb531168d217a6d6a452bcb137bea9660f744bce361cab6",
+        "technical": "sha256:4f5f328c272acc21987271f2535d50cdf74df636a104fb48b481a492cce8dc76"
+      },
+      "imageDiffs": {
+        "clinical": {
+          "judgedHash": "sha256:354ded959ea30699eddb2fa8ebd7c97444b2a5819b0472c9a6e4e59327670126",
+          "freshHash": "sha256:354ded959ea30699eddb2fa8ebd7c97444b2a5819b0472c9a6e4e59327670126",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "consulting": {
+          "judgedHash": "sha256:088bc211ebdfcb245e26ffa62e5c11c921f24bcefe08ebb2916ae589f3983612",
+          "freshHash": "sha256:088bc211ebdfcb245e26ffa62e5c11c921f24bcefe08ebb2916ae589f3983612",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "editorial": {
+          "judgedHash": "sha256:52b7c61e6a3f3d9d447f8a7cf992d042a7b657d262ad4d39b4d7f3d8991afec6",
+          "freshHash": "sha256:52b7c61e6a3f3d9d447f8a7cf992d042a7b657d262ad4d39b4d7f3d8991afec6",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "midnight": {
+          "judgedHash": "sha256:f56ce9206bfdd89d577a1c35b6eff1b1a2c9b496bc758bb955fae5e562f4bc12",
+          "freshHash": "sha256:f56ce9206bfdd89d577a1c35b6eff1b1a2c9b496bc758bb955fae5e562f4bc12",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "neutral": {
+          "judgedHash": "sha256:57502dc497ebd3ea1bb531168d217a6d6a452bcb137bea9660f744bce361cab6",
+          "freshHash": "sha256:57502dc497ebd3ea1bb531168d217a6d6a452bcb137bea9660f744bce361cab6",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "technical": {
+          "judgedHash": "sha256:4f5f328c272acc21987271f2535d50cdf74df636a104fb48b481a492cce8dc76",
+          "freshHash": "sha256:4f5f328c272acc21987271f2535d50cdf74df636a104fb48b481a492cce8dc76",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        }
+      },
+      "date": "2026-12-06",
+      "answers": {
+        "clinical": {
+          "range-chart-same-outcome": {
+            "answer": "yes",
+            "evidence": "All ranges share the 30–70 scale in dollars per Brightline share."
+          },
+          "range-chart-intervals": {
+            "answer": "yes",
+            "evidence": "Four separate bars connect 37–50, 43–55, 52–65 and 54–66."
+          },
+          "range-chart-benchmark": {
+            "answer": "yes",
+            "evidence": "A single line labelled Current share price: 46 spans the four rows."
+          },
+          "range-chart-basis-groups": {
+            "answer": "yes",
+            "evidence": "Standalone heads the first two rows and Takeover heads the last two."
+          },
+          "range-chart-method-names": {
+            "answer": "yes",
+            "evidence": "The rows distinguish a 2026 listed-peer multiple, 2027 cash flow, software deals and a buyout at 20% return."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark interval endpoints and the deep blue benchmark number are on white."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each method aligns with its bar and the benchmark text centers over its line."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Takeover and Current share price use the terms in the headline."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The method, group, benchmark and tick text are all horizontal."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The four individual method names share a right edge before the plot."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark row names, slate group labels and blue benchmark text stand out on white."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The bold headline above the chart names the takeover result."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The takeover lows of 52 and 54 both exceed the 46 benchmark."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The subtitle names Brightline Software, dollars per share and 28 November 2026."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Dark title and slate subtitle stand on white."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "The credit names the Brightline Software valuation analysis and 28 November 2026."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Slate source text is clear on white."
+          }
+        },
+        "consulting": {
+          "range-chart-same-outcome": {
+            "answer": "yes",
+            "evidence": "All rows estimate dollars per Brightline share on one axis."
+          },
+          "range-chart-intervals": {
+            "answer": "yes",
+            "evidence": "Each row pairs its method with one bar between the printed low and high."
+          },
+          "range-chart-benchmark": {
+            "answer": "yes",
+            "evidence": "The blue Current share price: 46 guide crosses all rows at one x-position."
+          },
+          "range-chart-basis-groups": {
+            "answer": "yes",
+            "evidence": "Two standalone rows precede two clearly headed takeover rows."
+          },
+          "range-chart-method-names": {
+            "answer": "yes",
+            "evidence": "Year, peer or deal basis and buyout return distinguish the methods."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark endpoint values and saturated blue 46 are legible on white."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each label lines up with its range and the benchmark text sits above the guide."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Takeover and current share price repeat the headline terminology."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Both axis and method labels are horizontal."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The right edge of each individual method name aligns with the others."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark category names, gray ticks and the blue benchmark label stand on white."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "A bold headline states the valuation finding."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Both takeover bars are entirely right of the current price line at 46."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The subtitle identifies the company, price per share in dollars and the valuation date."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The near-black title and dark gray subtitle contrast with white."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "The footer names Brightline Software valuation analysis, dated 28 November 2026."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Dark gray attribution appears on white."
+          }
+        },
+        "editorial": {
+          "range-chart-same-outcome": {
+            "answer": "yes",
+            "evidence": "One 30–70 dollar-per-share scale serves all four methods."
+          },
+          "range-chart-intervals": {
+            "answer": "yes",
+            "evidence": "Each rust bar takes its own row and runs between its two labelled bounds."
+          },
+          "range-chart-benchmark": {
+            "answer": "yes",
+            "evidence": "Current share price: 46 names the vertical rust line spanning the rows."
+          },
+          "range-chart-basis-groups": {
+            "answer": "yes",
+            "evidence": "Standalone and Takeover are separate labels for the two pairs of rows."
+          },
+          "range-chart-method-names": {
+            "answer": "yes",
+            "evidence": "The labels distinguish peer multiple, next-year cash flow, software deals and the return-constrained buyout."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black price labels and dark rust 46 are distinct on cream."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Methods and endpoints align to rows and the benchmark caption sits over the line."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The Takeover group and Current share price caption match the headline wording."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All labels and numbers read left to right."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The four method names share a right edge."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark method names, brown-gray ticks and rust benchmark text contrast with cream."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "A bold top line states the takeover comparison."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The ranges 52–65 and 54–66 both stand fully above the comparison value 46."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The valuation subtitle names Brightline, dollars per share and 28 November 2026."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The near-black title and brown-gray subtitle stand out on cream."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "The footer names Brightline Software valuation analysis for 28 November 2026."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Brown-gray source text contrasts with cream."
+          }
+        },
+        "midnight": {
+          "range-chart-same-outcome": {
+            "answer": "yes",
+            "evidence": "All four rows use the same dollars-per-share axis from 30 to 70."
+          },
+          "range-chart-intervals": {
+            "answer": "yes",
+            "evidence": "A light blue bar links the low and high in each separate method row."
+          },
+          "range-chart-benchmark": {
+            "answer": "yes",
+            "evidence": "The light blue vertical line is labelled Current share price: 46 and spans all rows."
+          },
+          "range-chart-basis-groups": {
+            "answer": "yes",
+            "evidence": "Standalone labels the first two rows and Takeover labels the last two."
+          },
+          "range-chart-method-names": {
+            "answer": "yes",
+            "evidence": "The four labels identify the year and peer multiple, the cash flow year, software deals and a 20% buyout return."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "White endpoints and bright blue benchmark numerals contrast with navy."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Every method has a distinct row and the blue caption aligns above its guide."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The chart uses Takeover and Current share price as in the headline."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Method, group, benchmark and axis text are horizontal."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The white method labels all end along the same vertical edge."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "White methods, pale blue-gray ticks and blue reference text stand out on navy."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The white bold title describes the takeover finding."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The takeover ranges start at 52 and 54, both above the labelled price of 46."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The subtitle identifies Brightline Software, dollars per share and the 28 November 2026 valuation date."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "White title and pale blue-gray subtitle stand out on navy."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "The credit gives the Brightline Software valuation analysis and date."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Pale blue-gray source text contrasts with navy."
+          }
+        },
+        "neutral": {
+          "range-chart-same-outcome": {
+            "answer": "yes",
+            "evidence": "One linear dollars-per-share scale is used for all four methods."
+          },
+          "range-chart-intervals": {
+            "answer": "yes",
+            "evidence": "Each of the four rows has one blue interval with both ends marked by numbers."
+          },
+          "range-chart-benchmark": {
+            "answer": "yes",
+            "evidence": "The named share-price line marks 46 across all methods."
+          },
+          "range-chart-basis-groups": {
+            "answer": "yes",
+            "evidence": "The standalone pair and the takeover pair have separate headings."
+          },
+          "range-chart-method-names": {
+            "answer": "yes",
+            "evidence": "Peer multiple and cash flow carry years, deals are specified as software, and buyout gives 20% return."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "The endpoints are dark and the benchmark value is strong blue on white."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The method names align to their bars and the guide has a caption directly above it."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Takeover and current share price match the headline."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All row names, ticks and callouts are horizontal."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The individual method names all share an aligned right edge."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark methods, slate ticks and blue benchmark text contrast with white."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The top bold line names the takeover result."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The two takeover bars sit fully to the right of the 46 price line."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The subtitle gives Brightline Software, dollars per share and the date."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The title and slate subtitle are clear on white."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Brightline Software valuation analysis and 28 November 2026 are printed in the source line."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Slate attribution is distinct on white."
+          }
+        },
+        "technical": {
+          "range-chart-same-outcome": {
+            "answer": "yes",
+            "evidence": "The four Brightline ranges share the bottom dollars-per-share scale."
+          },
+          "range-chart-intervals": {
+            "answer": "yes",
+            "evidence": "One dark blue bar per row joins its printed low and high."
+          },
+          "range-chart-benchmark": {
+            "answer": "yes",
+            "evidence": "Current share price: 46 names the single full-height vertical reference."
+          },
+          "range-chart-basis-groups": {
+            "answer": "yes",
+            "evidence": "Two Standalone methods are grouped above two Takeover methods."
+          },
+          "range-chart-method-names": {
+            "answer": "yes",
+            "evidence": "The labels specify year and basis, the software deal set, and a 20% return for buyout."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Navy endpoint values and the blue benchmark stand out on pale blue."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The benchmark caption sits above the guide, and method names line up with their own ranges."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The group and benchmark use Takeover and Current share price as in the title."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The row labels, guide label and scale text are all horizontal."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The four method labels end at a shared vertical line."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Navy row text and slate group labels and ticks contrast with pale blue."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold upper text identifies the takeover comparison."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The two takeover lows are 52 and 54 versus a 46 current price."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The wrapped subtitle includes the reporting company, measure unit and exact date."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy headline and slate subtitle stand on pale blue."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "The credit names the Brightline Software valuation analysis and its date."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Slate source type is clear on pale blue."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "range-chart-same-outcome",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "range-chart-intervals",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "range-chart-benchmark",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "range-chart-basis-groups",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "range-chart-method-names",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-contrast",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-identifies-target",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-plain-terms",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-horizontal",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-contrast",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-present",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-finding",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-statistical-context",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-contrast",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "source-line-specific",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "source-line-contrast",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "range-chart-same-outcome",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "range-chart-intervals",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "range-chart-benchmark",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "range-chart-basis-groups",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "range-chart-method-names",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-contrast",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-identifies-target",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-plain-terms",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-horizontal",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-contrast",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-present",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-finding",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-statistical-context",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-contrast",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "source-line-specific",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "source-line-contrast",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "range-chart-same-outcome",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "range-chart-intervals",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "range-chart-benchmark",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "range-chart-basis-groups",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "range-chart-method-names",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-contrast",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-identifies-target",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-plain-terms",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-horizontal",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-contrast",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-present",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-finding",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-statistical-context",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-contrast",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "source-line-specific",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "source-line-contrast",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "range-chart-same-outcome",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "range-chart-intervals",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "range-chart-benchmark",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "range-chart-basis-groups",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "range-chart-method-names",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-contrast",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-identifies-target",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-plain-terms",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-horizontal",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-contrast",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-present",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-finding",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-statistical-context",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-contrast",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "source-line-specific",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "source-line-contrast",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "range-chart-same-outcome",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "range-chart-intervals",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "range-chart-benchmark",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "range-chart-basis-groups",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "range-chart-method-names",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-contrast",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-identifies-target",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-plain-terms",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-horizontal",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-contrast",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-present",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-finding",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-statistical-context",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-contrast",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "source-line-specific",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "source-line-contrast",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "range-chart-same-outcome",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "range-chart-intervals",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "range-chart-benchmark",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "range-chart-basis-groups",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "range-chart-method-names",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-contrast",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-identifies-target",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-plain-terms",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-horizontal",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-contrast",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-present",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-finding",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-statistical-context",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-contrast",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "source-line-specific",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "source-line-contrast",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
         }
       ]
     }

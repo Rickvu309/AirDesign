@@ -46,7 +46,14 @@ export function partCases(part, specimens) {
       titleOf(emphasis),
       ordinary.filter((sample) => sample.emphasis === emphasis),
     ]),
-    ["Long text", hard("Long text", ({ longest, digits }) => longest >= 28 || digits >= (isAxis ? 10 : 12))],
+    [
+      "Long text",
+      hard("Long text", (sample) =>
+        isAxis
+          ? sample.hard === "Long text" && sample.props.side === undefined && sample.digits > 0
+          : sample.longest >= 28 || sample.digits >= 12,
+      ),
+    ],
     ["Empty text", hard("Empty text", ({ empty }) => empty)],
     [
       "Number text",
@@ -70,6 +77,7 @@ export function partCases(part, specimens) {
     const rank = (sample) => [
       content(sample),
       isAxis && title === "Default" && (sample.block !== "pareto" || sample.props.side !== undefined) ? 1 : 0,
+      isAxis && title === "Muted" && (!sample.props.gridlines || sample.props.gridlines === "none") ? 1 : 0,
       -sample.pictures,
       title === "Number text" ? -Math.min(sample.digits, 12) : sample.words.length,
       title === "Long text" && !isAxis ? -Math.min(sample.prose, 35) : 0,

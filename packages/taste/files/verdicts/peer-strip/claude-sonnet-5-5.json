@@ -1,14 +1,250 @@
 {
   "block": "peer-strip",
-  "definition": "sha256:76a409ff7ccf6a9552a15adc6cc41714ccac6d0cd296017662d63229b1061046",
+  "definition": "sha256:0a08c5aabd4a5c9d766292b74b82563e6692809032624a889ff85a09a6377011",
   "checklist": "sha256:c55b22c4934ad2f94837e9d3b14560f4ff8ea6bb2f8a9cae06da476df1ee790c",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-05",
-  "images": {},
-  "answers": {},
+  "date": "2026-12-06",
+  "images": {
+    "clinical": "sha256:d7ef40c8772ab8f37291af0bbc8e5cc2bc03d0efd263f40f478bb3ba99067f5d",
+    "consulting": "sha256:f7d1cefd81e900c80cfa5bac454640a422caccbf677d71ab11af5505844be763",
+    "editorial": "sha256:d40ed5f3d0eace01a936d831f5a34f68c692a7cb0a3548a24c78fe5676f581c6",
+    "midnight": "sha256:c2a57607c78e159e0e6de7c0b9e50330589c498083306b4417c782e8f67f670d",
+    "neutral": "sha256:0451ae247547b05e330595a76db5f2bb5cd6e15c71b69f350c06c31745397ec1",
+    "technical": "sha256:0306dd824f8105392c784196c514d897279a8fba65b79c981f1dcff51142d068"
+  },
+  "answers": {
+    "clinical": {
+      "peer-strip-01": {
+        "answer": "yes",
+        "evidence": "North hub dot is large and blue with a bold blue 'North hub · 96' label; West, South and East hubs are small grey dots with grey labels."
+      },
+      "peer-strip-02": {
+        "answer": "yes",
+        "evidence": "Each dot carries a text label with name and value: West hub 81, South hub 87, East hub 90, North hub 96."
+      },
+      "peer-strip-03": {
+        "answer": "yes",
+        "evidence": "The subtitle 'On-time dispatch (%) · Q3 2026' sets one metric and period, with a single 80 to 100 axis."
+      },
+      "peer-strip-04": {
+        "answer": "n/a",
+        "evidence": "No tied values: the hubs sit at 81, 87, 90 and 96, each at its own position on the track."
+      },
+      "peer-strip-05": {
+        "answer": "yes",
+        "evidence": "The 'Service target · 92' benchmark is a tall dark tick at x~910 with its own label below, unlike the round peer dots."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Labels sit directly above or below their dots, naming West, South, East and North hub and the service target."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'North hub' in the headline is the same term as the 'North hub · 96' label; 'on-time dispatch' repeats in the subtitle."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: it is a dot strip along one line with labels above and below the dots."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Grey-slate peer labels and the dark benchmark label on white are above 4.5:1, and the blue focal label also passes."
+      }
+    },
+    "consulting": {
+      "peer-strip-01": {
+        "answer": "yes",
+        "evidence": "The big bright-blue dot at 96 has a bold blue 'North hub · 96' label while the other three hubs are small pale-grey dots with grey text."
+      },
+      "peer-strip-02": {
+        "answer": "yes",
+        "evidence": "Every peer is named with its figure beside the dot, e.g. 'South hub · 87' under the track."
+      },
+      "peer-strip-03": {
+        "answer": "yes",
+        "evidence": "All dots share the same On-time dispatch (%) measure for Q3 2026 on one 80 to 100 scale."
+      },
+      "peer-strip-04": {
+        "answer": "n/a",
+        "evidence": "No tied values: four separate dots sit at 81, 87, 90 and 96 along the grey track, each at its own spot."
+      },
+      "peer-strip-05": {
+        "answer": "yes",
+        "evidence": "'Service target · 92' is drawn as a vertical grey-black tick crossing the track, labelled in black below, distinct from the dots."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each label is adjacent to its dot, alternating above and below to stay clear."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The title's 'North hub' and 'on-time dispatch' match the dot label and the subtitle wording."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are no horizontal bars; the peers are dots on a single line."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Mid-grey peer labels on white are about 5.7:1, the near-black target label and bright blue focal label are higher or above 4.5:1."
+      }
+    },
+    "editorial": {
+      "peer-strip-01": {
+        "answer": "yes",
+        "evidence": "The rust-orange dot at 96 is the largest, with a bold rust 'North hub · 96' label; peers are small taupe dots with brown-grey labels."
+      },
+      "peer-strip-02": {
+        "answer": "yes",
+        "evidence": "All four hubs carry name-and-value labels: West hub · 81, South hub · 87, East hub · 90, North hub · 96."
+      },
+      "peer-strip-03": {
+        "answer": "yes",
+        "evidence": "One metric, 'On-time dispatch (%) · Q3 2026', governs every dot along the 80 to 100 line."
+      },
+      "peer-strip-04": {
+        "answer": "n/a",
+        "evidence": "There are no tied peers; the four values 81, 87, 90 and 96 each take a different spot on the cream slide's track."
+      },
+      "peer-strip-05": {
+        "answer": "yes",
+        "evidence": "The 'Service target · 92' benchmark is a dark vertical tick at x~910 with a black label under the track, unlike the round peer dots."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Labels are placed immediately above or below their own dot, and the target's label sits at its tick."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'North hub leads in on-time dispatch' uses the same words as the focal label and the metric subtitle."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars exist; labels hang off dots on one strip."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Brown-grey peer labels on cream are about 5:1 and the rust and black labels also exceed 4.5:1."
+      }
+    },
+    "midnight": {
+      "peer-strip-01": {
+        "answer": "yes",
+        "evidence": "The big periwinkle-blue dot at 96 and its bold blue label contrast with dim grey peer dots and grey labels on the navy slide."
+      },
+      "peer-strip-02": {
+        "answer": "yes",
+        "evidence": "Each of West, South, East and North hub is labelled with its value next to the dot."
+      },
+      "peer-strip-03": {
+        "answer": "yes",
+        "evidence": "The white subtitle 'On-time dispatch (%) · Q3 2026' sets one metric and period for all dots."
+      },
+      "peer-strip-04": {
+        "answer": "n/a",
+        "evidence": "No values tie: peers sit at 81, 87, 90 and 96 along the dark track."
+      },
+      "peer-strip-05": {
+        "answer": "yes",
+        "evidence": "'Service target · 92' is a light vertical tick with a white label below, clearly different from the round peer dots."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Names sit right against their dots, alternating above and below the track."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'North hub' and 'on-time dispatch' in the white headline recur in the dot label and subtitle."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are no bars: a single dotted track with 80 and 100 end labels."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Light grey peer labels, white target label and periwinkle focal label on navy are all above 4.5:1."
+      }
+    },
+    "neutral": {
+      "peer-strip-01": {
+        "answer": "yes",
+        "evidence": "North hub's larger royal-blue dot and bold blue label stand out from three small light-grey peer dots with grey labels."
+      },
+      "peer-strip-02": {
+        "answer": "yes",
+        "evidence": "Every dot is paired with a label naming the hub and its value, such as 'East hub · 90'."
+      },
+      "peer-strip-03": {
+        "answer": "yes",
+        "evidence": "Single metric and period: 'On-time dispatch (%) · Q3 2026' over a shared 80 to 100 axis."
+      },
+      "peer-strip-04": {
+        "answer": "n/a",
+        "evidence": "No tied values; the hubs fall at 81, 87, 90 and 96, all at different x positions."
+      },
+      "peer-strip-05": {
+        "answer": "yes",
+        "evidence": "'Service target · 92' is a dark tall tick crossing the track, labelled in black under it, separate from the peer dots."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each label sits beside its own dot, above for West, East and North and below for South."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The headline 'North hub leads in on-time dispatch' reuses the wording of the focal label and metric subtitle."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars appear; the chart is one dot strip."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Grey peer text on white is about 5.5:1 and the black target text and blue focal text are above 4.5:1."
+      }
+    },
+    "technical": {
+      "peer-strip-01": {
+        "answer": "yes",
+        "evidence": "North hub is a bigger navy-blue dot with a bold blue 'North hub · 96' label, while peers are small pale-grey dots with slate labels."
+      },
+      "peer-strip-02": {
+        "answer": "yes",
+        "evidence": "Each peer carries a name and value label: West hub · 81, South hub · 87, East hub · 90."
+      },
+      "peer-strip-03": {
+        "answer": "yes",
+        "evidence": "All dots share one measure and period, 'On-time dispatch (%) · Q3 2026', on the 80 to 100 track."
+      },
+      "peer-strip-04": {
+        "answer": "n/a",
+        "evidence": "No ties exist: each hub has its own value (81, 87, 90, 96) and its own position on the pale slide."
+      },
+      "peer-strip-05": {
+        "answer": "yes",
+        "evidence": "The 'Service target · 92' benchmark is a dark navy vertical tick at x~909 with a dark label beneath, distinct from the dots."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Labels hug their dots, so a reader can tell West, South, East and North hub apart at a glance."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The title's 'North hub' and 'on-time dispatch' match the dot label and the subtitle."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars here; labels attach to dots along a single track."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Slate peer labels on the pale ground are above 5:1; the dark target and blue focal labels are higher."
+      }
+    }
+  },
   "history": [
     {
       "definition": "sha256:9a27f027f9c5f57ea84e0b9c223904a05e1e0296037b5351bfc94f0bc3f020ee",

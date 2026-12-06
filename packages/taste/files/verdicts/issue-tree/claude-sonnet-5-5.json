@@ -1,14 +1,322 @@
 {
   "block": "issue-tree",
-  "definition": "sha256:7b0e0bd59493fe64dd456ef5c72680833a6810fe8b5d13e88154523f9749c457",
+  "definition": "sha256:f85e1c077545c92ed89ce96df8501e8af6bddca383b293c29218a4f64250dbf6",
   "checklist": "sha256:96c97551452011d5a6daf4994f952345eacda6148f256f555beb78a97a6b29cf",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
   "date": "2026-12-06",
-  "images": {},
-  "answers": {},
+  "images": {
+    "clinical": "sha256:b9225467d73e09330561bd3331fe80ff659e95c130cc6dc090a27c3ef032fa34",
+    "consulting": "sha256:611eef0b3921c6c55a0af2321fd43f0128928bf43465beac28848661bae941fd",
+    "editorial": "sha256:f0bdedf3361f686c0799370e1a6f9c33750ec92516810413a1d27db94c239cd4",
+    "midnight": "sha256:c0dd8b8fd1710553ce341232c1cdf3ea87da52ffe7fd35f0a5432b5a1803a3fc",
+    "neutral": "sha256:8c45e4fa32e17c22ba4bcbd3f6b5850cbf9d6537b4d9419691c9a31e57126492",
+    "technical": "sha256:77bd3109a920eca3b341874b0cdc1db5387fc6872b03384177fa1e4b83bc8230"
+  },
+  "answers": {
+    "clinical": {
+      "issue-root": {
+        "answer": "yes",
+        "evidence": "One boxed root at far left in a blue outline asks 'Why did operating profit fall 12% in Q3?'."
+      },
+      "issue-sibling-separation": {
+        "answer": "yes",
+        "evidence": "Revenue fell and Costs rose are distinct; under revenue, Prices fell, Volume fell and Mix shifted are separate; Fewer customers and Each customer ordered less differ."
+      },
+      "issue-sibling-coverage": {
+        "answer": "yes",
+        "evidence": "Profit moves by revenue or costs, and the revenue split into price, volume and mix plus the cost split into goods and operating costs cover the question."
+      },
+      "issue-decomposition": {
+        "answer": "yes",
+        "evidence": "Each branch goes from Revenue fell to Volume fell to testable facts like 'active accounts down 9%'."
+      },
+      "issue-single-parent": {
+        "answer": "yes",
+        "evidence": "Every node hangs from one bracket: the two level-one boxes from the root, the revenue leaves from Revenue fell and so on, with no node linked twice."
+      },
+      "issue-rank": {
+        "answer": "yes",
+        "evidence": "Revenue fell and Costs rose share one column to the right of the root, which stands alone in the first column."
+      },
+      "issue-routing": {
+        "answer": "yes",
+        "evidence": "Connectors run in the gutters between columns, with the vertical bracket at x of about 672 passing between Revenue fell and Volume fell without crossing a node."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Bold dark text on pale grey-blue boxes and on the blue-outlined root is strong; greyed disproven leaves stay readable."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Proven, Disproven and Open sit in a right-hand column, each on the same row as the leaf it judges."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The status words Proven, Disproven and Open are plain terms and no other wording competes for the same idea."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the status words are plain text at the right of tree leaves."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Blue 'Proven' and dark 'Open' on white are strong; the grey 'Disproven' text is lighter but still above readable levels."
+      }
+    },
+    "consulting": {
+      "issue-root": {
+        "answer": "yes",
+        "evidence": "A single grey box with a bright blue outline at left states the problem 'Why did operating profit fall 12% in Q3?'."
+      },
+      "issue-sibling-separation": {
+        "answer": "yes",
+        "evidence": "Revenue fell versus Costs rose do not overlap, and the sub-splits (price, volume, mix; goods, operating) are each distinct."
+      },
+      "issue-sibling-coverage": {
+        "answer": "yes",
+        "evidence": "Answering revenue and cost branches covers the profit fall, and each sub-split covers its parent."
+      },
+      "issue-decomposition": {
+        "answer": "yes",
+        "evidence": "The chain root, Revenue fell, Volume fell, 'Fewer customers: active accounts down 9%' becomes steadily more specific."
+      },
+      "issue-single-parent": {
+        "answer": "yes",
+        "evidence": "Each leaf connects to one bracket from one parent; no node has two parents."
+      },
+      "issue-rank": {
+        "answer": "yes",
+        "evidence": "The two first-level boxes align in one column, separate from the root column on the left."
+      },
+      "issue-routing": {
+        "answer": "yes",
+        "evidence": "Links stay in the gaps between columns; the revenue bracket passes between boxes and leaves without crossing unrelated nodes."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black bold text on light grey boxes is high contrast, while disproven leaves are mid-grey but readable."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each status word is aligned in the right column with the row of the leaf it labels."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Proven, Disproven and Open are simple terms with no conflicting vocabulary on the slide."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars appear; the right column is bold status text only."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Blue Proven and black Open on white are strong; grey Disproven is lighter but legible."
+      }
+    },
+    "editorial": {
+      "issue-root": {
+        "answer": "yes",
+        "evidence": "One beige box with a rust outline at left carries the question 'Why did operating profit fall 12% in Q3?' on a cream slide."
+      },
+      "issue-sibling-separation": {
+        "answer": "yes",
+        "evidence": "Revenue fell and Costs rose are separate, as are the price, volume and mix children and the two cost children."
+      },
+      "issue-sibling-coverage": {
+        "answer": "yes",
+        "evidence": "Revenue and cost branches span the profit fall and each child set spans its parent."
+      },
+      "issue-decomposition": {
+        "answer": "yes",
+        "evidence": "Revenue fell leads to Volume fell, then to 'Fewer customers: active accounts down 9%', a testable fact."
+      },
+      "issue-single-parent": {
+        "answer": "yes",
+        "evidence": "All nodes hang from a single bracket line off one parent, with no shared children."
+      },
+      "issue-rank": {
+        "answer": "yes",
+        "evidence": "Revenue fell and Costs rose stack in one column right of the root's own column."
+      },
+      "issue-routing": {
+        "answer": "yes",
+        "evidence": "Rust connectors run through the gutters; the vertical line between Revenue fell and Volume fell touches no node, though Volume fell joins slightly below Revenue fell's exit line."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black bold text on beige boxes is high contrast; muted leaves are warm grey but readable."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The Proven row aligns with the vertically centred two-line leaf and every other status sits on its leaf's row."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Proven, Disproven and Open are plain words, with Proven picked out in rust."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars on this slide; the status column is text only."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Rust 'Proven' and charcoal 'Open' on cream are strong; the grey Disproven text is lighter but readable."
+      }
+    },
+    "midnight": {
+      "issue-root": {
+        "answer": "yes",
+        "evidence": "One navy box with a bright blue outline on the dark slide states 'Why did operating profit fall 12% in Q3?'."
+      },
+      "issue-sibling-separation": {
+        "answer": "yes",
+        "evidence": "Revenue fell and Costs rose are distinct, and so are the leaves under each, such as Prices fell versus Mix shifted."
+      },
+      "issue-sibling-coverage": {
+        "answer": "yes",
+        "evidence": "Revenue and cost branches together explain the profit fall, and each leaf set covers its parent."
+      },
+      "issue-decomposition": {
+        "answer": "yes",
+        "evidence": "The branch Revenue fell, Volume fell, 'Fewer customers: active accounts down 9%' narrows to a fact to check."
+      },
+      "issue-single-parent": {
+        "answer": "yes",
+        "evidence": "Each leaf and box joins one bracket from one parent, with no cross-parent links."
+      },
+      "issue-rank": {
+        "answer": "yes",
+        "evidence": "The two first-level boxes sit in the same column, separate from the root column."
+      },
+      "issue-routing": {
+        "answer": "yes",
+        "evidence": "Blue and grey connectors keep to the gutters; the revenue bracket does not run through any box or text."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "White bold text on dark navy boxes is high contrast; disproven leaves in grey-blue stay readable."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each status word at right sits level with its leaf, including the Proven line centred on the two-line text."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain status terms Proven, Disproven and Open, with no competing vocabulary."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars appear; only text statuses beside tree leaves."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Bright blue Proven and white Open on navy are strong; grey-blue Disproven is dimmer but still legible."
+      }
+    },
+    "neutral": {
+      "issue-root": {
+        "answer": "yes",
+        "evidence": "A single light grey box with a blue outline at left holds the question 'Why did operating profit fall 12% in Q3?'."
+      },
+      "issue-sibling-separation": {
+        "answer": "yes",
+        "evidence": "Revenue fell and Costs rose are separate; the three revenue children and the two cost children do not overlap."
+      },
+      "issue-sibling-coverage": {
+        "answer": "yes",
+        "evidence": "Together the revenue and cost branches cover why profit fell, and each child set covers its parent."
+      },
+      "issue-decomposition": {
+        "answer": "yes",
+        "evidence": "Following Revenue fell to Volume fell to the 9% account decline gets more specific at each step."
+      },
+      "issue-single-parent": {
+        "answer": "yes",
+        "evidence": "Every node traces to the root through one bracket, with none attached to two parents."
+      },
+      "issue-rank": {
+        "answer": "yes",
+        "evidence": "Revenue fell and Costs rose share one column, and the root alone is in the first column."
+      },
+      "issue-routing": {
+        "answer": "yes",
+        "evidence": "Connectors run in gaps between columns; no line crosses a box or another branch."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Black bold text on light grey boxes is strong; disproven leaves in mid-grey remain readable."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The status column lines up with each leaf row, so each word clearly refers to its leaf."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Proven, Disproven and Open are plain words used consistently."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars; statuses are unboxed text at the right edge."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Blue Proven and black Open on white are strong, and grey Disproven is lighter but readable."
+      }
+    },
+    "technical": {
+      "issue-root": {
+        "answer": "yes",
+        "evidence": "One pale box with a navy outline at left, wrapped to four lines, asks 'Why did operating profit fall 12% in Q3?'."
+      },
+      "issue-sibling-separation": {
+        "answer": "yes",
+        "evidence": "Revenue fell and Costs rose differ, as do the price, volume and mix children and the two cost children."
+      },
+      "issue-sibling-coverage": {
+        "answer": "yes",
+        "evidence": "The two main branches together explain the profit fall, and each sub-list covers its parent."
+      },
+      "issue-decomposition": {
+        "answer": "yes",
+        "evidence": "Revenue fell to Volume fell to 'Fewer customers: active accounts down 9%' narrows to something investigable."
+      },
+      "issue-single-parent": {
+        "answer": "yes",
+        "evidence": "Each node connects via one bracket from a single parent; there are no extra parents."
+      },
+      "issue-rank": {
+        "answer": "yes",
+        "evidence": "The two first-split boxes align in a single column right of the root."
+      },
+      "issue-routing": {
+        "answer": "yes",
+        "evidence": "Navy connectors stay in the gutters and avoid boxes and text, even with the wrapped leaf lines."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy bold text on pale boxes is high contrast; disproven rows in slate are readable."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each status word is centred on its leaf row, including the two-line leaves."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Proven, Disproven and Open are plain, consistent words."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars; only a right-hand column of status text."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Blue Proven and dark Open on near-white are strong; slate Disproven is lighter but legible."
+      }
+    }
+  },
   "history": [
     {
       "definition": "sha256:f5c98d327e7b03dac1fd6b8ed1ee9275779ed04b078ca90aadff3febeccf07b2",

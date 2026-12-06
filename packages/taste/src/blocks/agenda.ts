@@ -2,6 +2,7 @@ import { BlockPropertyError, filled, focusIn, type Emphasis, type Item, items, t
 import { type LayoutFrame, columnFrame, originBox, rowFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
+import { plainAccent } from "./plain-accent.js"
 
 const slots = ["time", "lead", "purpose"] as const
 type Topic = Item<"topic", (typeof slots)[number]>
@@ -40,7 +41,9 @@ function agendaItem(
   return rowFrame(name, { sizing: { w: "fill", h: "hug" }, gap: "{part.agenda-item.gap}" }, [
     kit.part("marker-number", { name: "Number", number, emphasis }),
     columnFrame("Words", { sizing: { w: "fill", h: "hug" } }, [
-      kit.part("label", { name: "Topic", text: topic, emphasis }),
+      emphasis === "emphasised"
+        ? plainAccent(kit.part("label", { name: "Topic", text: topic, emphasis }), topic)
+        : kit.part("label", { name: "Topic", text: topic, emphasis }),
       ...(detail.trim() === ""
         ? []
         : [kit.part("label", { name: "Detail", text: detail, size: "caption", emphasis: "muted" })]),

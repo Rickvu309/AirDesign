@@ -1,0 +1,464 @@
+{
+  "block": "range-chart",
+  "definition": "sha256:3ea9aca1b6bb50fed283606483dc4a95b2e2d44c6b9711d03fc780c854eb7bd0",
+  "checklist": "sha256:7f8ab65cef30768a5c639efa1e7b7b1223401baf8898bbc3998a339d1eb73697",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-06",
+  "images": {
+    "clinical": "sha256:f945836771ccd8cbf3f4f455be2a54d9af431cb14a632f3e5205ded19b5f619f",
+    "consulting": "sha256:40a4b5f33ae179f0bbe8120ebbb24bfaa07bd0f4778de1804e5230bff8811cb3",
+    "editorial": "sha256:8dee879a1f3091923df7b30d22118766f946c0b750dd545b2ae2b6336a458f30",
+    "midnight": "sha256:6913baae9fb554221626b91669939de642ffb26b778661bdd22b519b053d7cd6",
+    "neutral": "sha256:917805bd98db815f53913c808248004fcb4ebdf240bedc823075fdd4a0c84273",
+    "technical": "sha256:9f585665b8ea97e1f1685a8bacc664218f4ea06bb4639dffc18dcdc9486efced"
+  },
+  "answers": {
+    "clinical": {
+      "range-chart-same-outcome": {
+        "answer": "yes",
+        "evidence": "All four mid-blue bars sit on one shared 30-70 axis under the white slide, and the subtitle fixes the unit as $ per share for Brightline Software."
+      },
+      "range-chart-intervals": {
+        "answer": "yes",
+        "evidence": "Four separate rows, each a single rounded blue bar from its low to its high: 37-50, 43-55, 52-65 and 54-66."
+      },
+      "range-chart-benchmark": {
+        "answer": "yes",
+        "evidence": "A thin blue vertical rule at 46 crosses all four rows, named above in bold blue as 'Current share price: 46'."
+      },
+      "range-chart-basis-groups": {
+        "answer": "yes",
+        "evidence": "A left column of slate group labels splits the rows: 'Standalone' beside the peer multiple and cash flow rows, 'Takeover' beside software deals and buyout."
+      },
+      "range-chart-method-names": {
+        "answer": "yes",
+        "evidence": "Names carry their distinguishing basis: '2026 peer multiple', '2027 cash flow', 'Software deals', 'Buyout, 20% return'."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "End values such as 37 and 66 are near-black on the plain white background, clearly above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each method name sits on the same baseline as its bar and the low/high numbers hug each bar end, so 54 and 66 clearly belong to the buyout bar."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The row label '2026 peer multiple' echoes the subtitle's 'Peer multiple: 2026 price/earnings', and the line label repeats the headline's 'current share price'."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Every label in this clinical render, from 'Standalone' to the axis ticks 30-70, runs left to right horizontally."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the longest row label is 'Buyout, 20% return', about three words in one line."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The four bold method names are right-aligned to a common edge near x=591, just left of the plot area."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark charcoal method labels and slate group labels on white both read with strong contrast."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold dark headline at the top left reads 'Takeover methods value the shares above the current share price'."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline states the finding the bars show: both takeover bars start at 52 and 54, right of the 46 share-price line."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The grey subtitle gives the measure ($ per share), the entity (Brightline Software) and the date (28 November 2026)."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black bold headline and medium slate-grey subtitle on white both clear AA."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The foot line names 'AirDesign, Brightline Software valuation analysis, 28 November 2026 (illustrative)'."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The source line is set in slate grey on white below the axis and remains easily legible at normal size."
+      }
+    },
+    "consulting": {
+      "range-chart-same-outcome": {
+        "answer": "yes",
+        "evidence": "Bright electric-blue bars all hang off one horizontal axis ticked 30, 40, 50, 60, 70, with the subtitle stating $ per share."
+      },
+      "range-chart-intervals": {
+        "answer": "yes",
+        "evidence": "One electric-blue bar per method row; the top row runs 37 to 50 and the bottom 54 to 66, with no row sharing a bar."
+      },
+      "range-chart-benchmark": {
+        "answer": "yes",
+        "evidence": "The vivid blue caption 'Current share price: 46' tops a single vertical line passing through all four rows down to the axis."
+      },
+      "range-chart-basis-groups": {
+        "answer": "yes",
+        "evidence": "Grey bold 'Standalone' and 'Takeover' tags at the far left divide the two standalone rows from the two takeover rows."
+      },
+      "range-chart-method-names": {
+        "answer": "yes",
+        "evidence": "Each name says what sets it apart: the year in '2026 peer multiple' and '2027 cash flow', the hurdle in 'Buyout, 20% return'."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Black numerals like 43 and 55 beside the electric-blue bars sit on white and are crisp."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "'Software deals' lines up with the 52-65 bar and its two numbers sit at either tip, so the target is unambiguous."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Labels reuse the subtitle and headline wording: 'peer multiple' and 'current share price' appear in both places."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Group tags, method names, end values and the blue line caption are all set horizontally in this consulting style."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the rows show short method names such as '2027 cash flow' and 'Software deals' beside electric-blue bars."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The black bold method labels end on one right edge just before the plot, '2026 peer multiple' and 'Buyout, 20% return' aligned flush right."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Method names are black on white and the grey group tags are dark enough for their bold size."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A heavy black sans headline spans most of the width: 'Takeover methods value the shares above the current share price'."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The finding matches the plot: software deals and buyout ranges sit wholly to the right of the 46 line."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle in mid grey: 'Brightline Software, $ per share, 28 November 2026' covers measure, company and date."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Black headline and grey subtitle on the white consulting slide both clear the AA threshold."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Source cites the specific 'Brightline Software valuation analysis' dated 28 November 2026, marked illustrative."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The grey source sentence under the 30-70 ticks reads clearly against white."
+      }
+    },
+    "editorial": {
+      "range-chart-same-outcome": {
+        "answer": "yes",
+        "evidence": "Rust-brown bars on the warm cream page share one axis 30-70 in $ per share, so all four estimate the same share value."
+      },
+      "range-chart-intervals": {
+        "answer": "yes",
+        "evidence": "Each of the four rows holds exactly one rust bar from low to high, e.g. 52 to 65 for software deals."
+      },
+      "range-chart-benchmark": {
+        "answer": "yes",
+        "evidence": "A thin rust vertical rule at 46 runs through every row, captioned in rust bold 'Current share price: 46'."
+      },
+      "range-chart-basis-groups": {
+        "answer": "yes",
+        "evidence": "Warm-grey group labels 'Standalone' and 'Takeover' in the left gutter separate the first two rows from the last two."
+      },
+      "range-chart-method-names": {
+        "answer": "yes",
+        "evidence": "Letter-spaced bold names state the distinguishing basis: '2026 peer multiple', '2027 cash flow', 'Software deals', 'Buyout, 20% return'."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark brown-black values like 37 and 50 sit on the cream background with strong contrast."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Every rust bar has its method name on the same line at left and its two values at its ends, e.g. 54 and 66 on the buyout row."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'2026 peer multiple' matches the subtitle's 'Peer multiple: 2026 price/earnings of listed peers'; the line says 'Current share price' like the headline."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All labels on this cream editorial slide are horizontal, including the rust line caption and the axis numbers."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name; the widest is 'Buyout, 20% return' in tracked bold type on one line."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The tracked bold method names share a right edge at about x=591 ahead of the rust bars."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black method names and warm-grey group tags on cream remain clearly readable."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold dark headline on the cream page: 'Takeover methods value the shares above the current share price'."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "It states what the rust bars show: the two takeover ranges lie entirely above the 46 line while standalone ranges straddle it."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The warm-grey subtitle names the measure ($ per share), Brightline Software and 28 November 2026."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The dark headline and medium warm-grey subtitle both stand out against the cream ground."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The source line names the 'Brightline Software valuation analysis' by AirDesign on 28 November 2026."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Warm-grey source text on cream below the axis is legible at body size."
+      }
+    },
+    "midnight": {
+      "range-chart-same-outcome": {
+        "answer": "yes",
+        "evidence": "On the dark navy slide, periwinkle bars all sit on one light-grey 30-70 axis in $ per share."
+      },
+      "range-chart-intervals": {
+        "answer": "yes",
+        "evidence": "Four rows, each one periwinkle bar spanning its low to high value printed in white, such as 43 to 55."
+      },
+      "range-chart-benchmark": {
+        "answer": "yes",
+        "evidence": "A thin light-blue vertical rule at 46 runs the full plot height, labelled 'Current share price: 46' in periwinkle bold."
+      },
+      "range-chart-basis-groups": {
+        "answer": "yes",
+        "evidence": "Muted grey 'Standalone' and 'Takeover' tags on the dark left gutter group the rows two and two."
+      },
+      "range-chart-method-names": {
+        "answer": "yes",
+        "evidence": "White bold names give each method's differentiator: year for '2026 peer multiple' and '2027 cash flow', return for 'Buyout, 20% return'."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "End values are white on the near-black navy background, well above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "White method names on each row line up with their periwinkle bar, and value pairs like 52 and 65 sit at the bar tips."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The white row label '2026 peer multiple' mirrors the subtitle wording, and the benchmark caption reuses 'current share price' from the headline."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text on the midnight slide, white labels and grey ticks alike, reads horizontally."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category: the four white method names are each two to four words on one line."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "White method labels are right-aligned to one edge before the plot; '2027 cash flow' and 'Software deals' end at the same x."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White labels and light-grey group tags hold strong contrast on the dark navy ground."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A white bold headline sits top left on the dark slide: 'Takeover methods value the shares above the current share price'."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline claim is visible: the lower two periwinkle bars start at 52 and 54, clear of the 46 line."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Light-grey subtitle lists the measure, company and date: 'Brightline Software, $ per share, 28 November 2026'."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White headline and pale grey subtitle on navy both read clearly."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The light-grey source line cites AirDesign's 'Brightline Software valuation analysis, 28 November 2026 (illustrative)'."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Pale grey source text against the dark navy background stays comfortably legible."
+      }
+    },
+    "neutral": {
+      "range-chart-same-outcome": {
+        "answer": "yes",
+        "evidence": "Royal-blue bars on a plain white slide share a single 30-70 axis in $ per share for Brightline Software."
+      },
+      "range-chart-intervals": {
+        "answer": "yes",
+        "evidence": "Each method row has one royal-blue bar between its endpoints, from 37-50 at the top to 54-66 at the bottom."
+      },
+      "range-chart-benchmark": {
+        "answer": "yes",
+        "evidence": "A royal-blue vertical line at 46 crosses all rows, titled 'Current share price: 46' above the plot."
+      },
+      "range-chart-basis-groups": {
+        "answer": "yes",
+        "evidence": "Grey bold 'Standalone' and 'Takeover' labels in a separate left column mark the two pairs of methods."
+      },
+      "range-chart-method-names": {
+        "answer": "yes",
+        "evidence": "Dark bold names in a geometric sans set apart each method: '2026 peer multiple', '2027 cash flow', 'Software deals', 'Buyout, 20% return'."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Black end values such as 55 and 65 on white are high contrast."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each label is on its bar's row and the numbers sit at the bar ends, e.g. 43 left and 55 right of the cash flow bar."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The same terms appear in labels and text: 'peer multiple' in subtitle and row, 'current share price' in headline and line caption."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "In the neutral render every label, tick and caption is horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category; 'Buyout, 20% return' is the longest and fits easily on one line."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "Method names are flush right against a common edge just left of the royal-blue bars."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Black method labels and dark-grey group labels on white meet AA."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold black geometric-sans headline at top: 'Takeover methods value the shares above the current share price'."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Matches the plot: both takeover bars are right of the 46 line while the standalone ones cross it."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The grey subtitle supplies $ per share, Brightline Software and 28 November 2026, plus the peer-multiple definition."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Black headline and mid-grey subtitle on white both pass AA."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The grey source names the particular analysis: 'Brightline Software valuation analysis, 28 November 2026 (illustrative)'."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Grey source text sits on white below the tick labels and is readable."
+      }
+    },
+    "technical": {
+      "range-chart-same-outcome": {
+        "answer": "yes",
+        "evidence": "Deep navy bars on a faint blue-white slide share one axis ticked 30-70 in $ per share."
+      },
+      "range-chart-intervals": {
+        "answer": "yes",
+        "evidence": "Four rows, each with a single navy bar; the cash flow row runs 43 to 55, the deals row 52 to 65."
+      },
+      "range-chart-benchmark": {
+        "answer": "yes",
+        "evidence": "A navy vertical line at 46 spans every row and is named 'Current share price: 46' in navy bold, set lower here because the subtitle wraps."
+      },
+      "range-chart-basis-groups": {
+        "answer": "yes",
+        "evidence": "Slate 'Standalone' and 'Takeover' tags at left mark rows one-two versus rows three-four."
+      },
+      "range-chart-method-names": {
+        "answer": "yes",
+        "evidence": "Bold navy-black names show the basis of each: years in '2026 peer multiple' and '2027 cash flow', the 20% hurdle on the buyout row."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark numerals like 54 and 66 on the very light blue-white ground are high contrast."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each navy bar has its method name on its row and its two values at its tips, so '37' and '50' clearly belong to the peer multiple."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The row label 'peer multiple' and line caption 'current share price' repeat the wording in the two-line subtitle and the headline."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All technical-style labels, including the navy caption and the axis ticks, run horizontally."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: '2026 peer multiple' and 'Buyout, 20% return' are short single lines."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The four bold method labels align on a shared right edge near x=591."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Navy-black labels and slate group tags contrast strongly with the pale background."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold navy-black headline at top left: 'Takeover methods value the shares above the current share price'."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline matches the exhibit: takeover bars begin at 52 and 54, above the 46 line."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle, wrapping to a second line ending 'listed peers.', gives Brightline Software, $ per share and 28 November 2026."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark headline and slate subtitle on the pale blue-white slide both read clearly."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Source names 'AirDesign, Brightline Software valuation analysis, 28 November 2026 (illustrative)'."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Slate source text below the axis on the pale background is legible."
+      }
+    }
+  }
+}
