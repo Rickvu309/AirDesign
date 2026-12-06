@@ -1,21 +1,91 @@
 {
   "block": "competitor-grid",
-  "definition": "sha256:d696a35165fc17aacbbf53def4aa9ba22ab8d05db3155036205bef8d7353bd03",
-  "checklist": "sha256:ac3c8554fa961e84f2f30e2e7a10e5d1928a5af1ac21a2df58de35680f30d644",
+  "definition": "sha256:830a291f235731bf85b760e192a7ffb08bba765a180dd7ecb1c025ecb691c48a",
+  "checklist": "sha256:47ef2be01aeac40e00ff48aa1c0cf4c3ba329472fa7ef7ebd33cf9f74ceb1cc9",
   "judge": {
     "vendor": "google",
     "model": "gemini-4-neon-xhigh"
   },
-  "date": "2026-12-03",
+  "date": "2026-12-06",
   "images": {
-    "consulting": "sha256:6d1f3b990c610f40859b946448d73c3b17fc7c1faae0ceab2abd745ce463b3d2"
+    "clinical": "sha256:f89153d036850bc1abea1c31b55b2973612ede2140326e419c20dbd82ecf911d",
+    "consulting": "sha256:1fb8470786a8ec74217ad2e58607956e8223a679f910e7e53d7e76d1563db1c8",
+    "editorial": "sha256:d4ac17ce7f13e391e79919c96bddeb46ad7638f72eddbfa4eb4e8375279557a8",
+    "midnight": "sha256:a24547054946eba978482a81a2ab2b901aaf289dc77e2d651dfe0a42cc991436",
+    "neutral": "sha256:812d882eae62f1fb28e9730688d5378d8bed6f2e476a2917d74e04ee486f9bcd",
+    "technical": "sha256:034bdf07bb288474ad2b6e7214ea522a80d56fbc4b21958ab268cb6265b203e1"
   },
   "answers": {
-    "consulting": {
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars exist in this slide: it is a five-row competitor table (Ours, Northwind, Contoso, Fabrikam, Tailspin) displaying numeric customer counts, pricing text, Harvey-ball circles for Self-serve, and region lists."
+    "clinical": {
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "Separate key above the sans-serif table is needed only to decode the three cerulean Harvey-ball states in Self-serve (filled for Ours/Northwind/Tailspin, empty for Contoso, right-half-filled for Fabrikam) and Tailspin's em-dash under Customers; all competitor names, column headings, and the pale-gray Ours row band are directly labelled without extra key items."
       }
+    },
+    "consulting": {
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "Under the serif headline, the unboxed 4-item key decodes non-verbal marks that cannot stand alone—royal-blue full, half, and outline circles in Self-serve plus the missing-data dash in Tailspin's customer count—while Pricing, Regions, numeric counts, and the shaded Ours row carry direct text labels."
+      }
+    },
+    "editorial": {
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "On the cream slide, every entry in the centred key (terracotta full, half, and open circles plus the em-dash) maps to an unlabelled cell glyph used in Self-serve or Tailspin's Customers cell, whereas the warm-beige Ours highlight, rival names, and text columns rely on direct labelling rather than a legend."
+      }
+    },
+    "midnight": {
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "Against the dark navy canvas, the four-symbol key is warranted because periwinkle circle fills (Ours, Northwind, Fabrikam, Contoso, Tailspin) and the lone em-dash for Tailspin's unknown customer count require a lookup to distinguish No from Not known; the elevated slate Ours row and remaining columns are labelled in place."
+      }
+    },
+    "neutral": {
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "Below the bold black sans title, direct labelling handles all five company rows (including the rounded gray pill behind Ours) and three text/numeric columns, leaving the separate key strictly for the four shared cell symbols—cobalt Yes/Partly/No circles in Self-serve and the Not known dash in Customers."
+      }
+    },
+    "technical": {
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "The cool-tinted table avoids redundant legend entries for its directly named rows, column headers, and ice-gray Ours highlight, using the four-part key above the top rule strictly to define the navy-blue circle marks in Self-serve and distinguish Tailspin's Customers em-dash (Not known) from Contoso's hollow circle (No)."
+      }
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:d696a35165fc17aacbbf53def4aa9ba22ab8d05db3155036205bef8d7353bd03",
+      "checklist": "sha256:ac3c8554fa961e84f2f30e2e7a10e5d1928a5af1ac21a2df58de35680f30d644",
+      "images": {
+        "consulting": "sha256:6d1f3b990c610f40859b946448d73c3b17fc7c1faae0ceab2abd745ce463b3d2"
+      },
+      "date": "2026-12-06",
+      "answers": {
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars exist in this slide: it is a five-row competitor table (Ours, Northwind, Contoso, Fabrikam, Tailspin) displaying numeric customer counts, pricing text, Harvey-ball circles for Self-serve, and region lists."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": [
+            "Superseded by the fresh competitor-grid verdicts. Neon was re-asked only about legend-only-if-needed for the updated drawing."
+          ],
+          "settledBy": []
+        }
+      ]
+    }
+  ],
+  "decisions": {
+    "legend-only-if-needed": {
+      "decidedBy": "majority",
+      "judges": ["claude-opus-5-5", "gpt-6.2-sol", "gemini-4-neon-xhigh"],
+      "reason": "Claude yes, Codex no on competitor-grid legend-only-if-needed; Neon decides yes in all six styles: the key decodes the full, half and empty circles and the dash used in unlabelled cells"
     }
   }
 }
