@@ -66,11 +66,12 @@ const layouts = new Map([
   [
     "definition",
     {
+      ...leftHeadings,
       explicitHardCases: true,
       content: { padding: padding(10, 12, 0), align: "top-left" },
       emptyHeight: 80,
       rowExtras: { Default: 40 },
-      ink: { left: 12 },
+      ink: { left: 12, top: 10 },
     },
   ],
   [
