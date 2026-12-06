@@ -12,9 +12,10 @@
     "layout.region.bubble.largestShare": 0.36,
     "layout.region.bubble.leaderBelowShare": 0.25,
     "layout.region.bubble.leastShare": 0.0001,
+    "layout.region.bubble.peerLabelTopShare": 0.25,
     "layout.region.bubbleMap.keyMiddleShare": 0.25,
     "layout.region.bubbleMap.keySmallestShare": 0.0625,
-    "layout.region.bubbleMap.largestShare": 0.115,
+    "layout.region.bubbleMap.largestShare": 0.1,
     "layout.region.butterfly.valueRoom": 0.15,
     "layout.region.calendarHeatMap.fri.y": 82,
     "layout.region.calendarHeatMap.mon.y": 10,
@@ -336,8 +337,8 @@
     "layout.region.column.sourcedPlotWidth": 1648
   },
   "wide": {
-    "layout.region.bar.w": 740,
-    "layout.region.bubble.w": 1104,
+    "layout.region.bar.w": 950,
+    "layout.region.bubble.w": 1232,
     "layout.region.calendarHeatMap.regular.fri.y": 148,
     "layout.region.calendarHeatMap.regular.mon.y": 28,
     "layout.region.calendarHeatMap.regular.wed.y": 88,
@@ -361,8 +362,8 @@
     "sizing.pie.minimum.w": 760
   },
   "standard": {
-    "layout.region.bar.w": 588,
-    "layout.region.bubble.w": 1104,
+    "layout.region.bar.w": 744,
+    "layout.region.bubble.w": 1136,
     "layout.region.calendarHeatMap.regular.fri.y": 104,
     "layout.region.calendarHeatMap.regular.mon.y": 16,
     "layout.region.calendarHeatMap.regular.wed.y": 60,

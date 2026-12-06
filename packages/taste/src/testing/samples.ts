@@ -9,6 +9,7 @@ import { apollo13Exchange } from "./apollo-13-exchange.js"
 import { requestCacheSamples, requestCacheVariants } from "./request-cache-samples.js"
 
 export { nearbyOfferings } from "./positioning-map-sample.js"
+export { type Companion, companionOf } from "./companions.js"
 
 const samples: Readonly<Record<string, Sample>> = {
   ...requestCacheSamples,
@@ -58,7 +59,8 @@ const samples: Readonly<Record<string, Sample>> = {
   pareto: { source: "AirDesign, Leeds dispatch delay classification, July 2026 (illustrative)" },
   scatter: { source: "AirDesign, UK store footprint and sales productivity dataset, FY25 (illustrative)" },
   bubble: {
-    title: "Cloud leads revenue and grows faster than the next-largest line",
+    title: "Cloud leads in revenue and outgrows Devices",
+    peerLabels: ["Licences", "Analytics", "Consulting", "Security", "Payments", "Support", "Marketplace", "Training"],
     source: "AirDesign, product-line revenue and margins dataset, FY25 (illustrative)",
   },
   "box-plot": { source: "AirDesign, Dayton weld cycle-time summaries, April–June 2025 (illustrative)" },
@@ -448,19 +450,3 @@ export function sampleOf(block: string, variant?: string): Sample {
   }
   throw new Error(`${block}: no sample selector for variant ${variant}`)
 }
-
-export type Companion = {
-  readonly block: string
-  readonly h: number
-  readonly props: Readonly<Record<string, unknown>>
-}
-
-const companions: Readonly<Record<string, Companion>> = {
-  "callout-box": {
-    block: "column",
-    h: 440,
-    props: { title: "Quarterly revenue is on track to reach $59M in Q4 2026" },
-  },
-}
-
-export const companionOf = (block: string): Companion | undefined => companions[block]

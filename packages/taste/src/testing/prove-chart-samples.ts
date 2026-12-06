@@ -148,7 +148,7 @@ export const proveChartSamples = {
     source: "Central West Catchment Management Authority, 2010–11 Annual Report, p. 25",
   },
   bar: {
-    title: "North Carolina and Florida had the highest assault arrest rates",
+    title: "North Carolina narrowly led in assault arrest rates",
     subtitle: "Six highest state assault arrest rates, United States, 1973, arrests per 100,000 residents",
     rows: [
       ["North Carolina", 337],

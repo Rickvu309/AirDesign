@@ -1,10 +1,11 @@
 import { BlockPropertyError, choice, filled, names, text, counts } from "../block-props.js"
+import { rowFrame } from "../block-tree.js"
 import { fixedFacts } from "../fixed-facts.js"
 import { sized, type Sized } from "../plotted-property.js"
 import { subtitleMeaning, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 import { sourceProperty } from "./source-line.js"
-import { geography, mapExtent, mapFrame, mapPlot, mapRules, regionMark, regionsOf } from "./map.js"
+import { geography, mapExtent, mapFrame, mapPlot, mapRules, regionsOf } from "./map.js"
 
 const rules = counts({ least: 2, most: 30, named: 6 })
 const printed = new Intl.NumberFormat("en-GB", {
@@ -169,7 +170,16 @@ export const bubbleMap = defineBlock({
       })
 
     const map = mapPlot(extent, [
-      ...regions.map((region) => regionMark(region, "land", kit)),
+      ...regions.map(({ code, name, outline, bounds }) =>
+        kit.part(
+          "region",
+          { name: `Region: ${name} (${code})`, outline, fill: "land", edge: "map", emphasis: "muted" },
+          {
+            plot: { x: [bounds.west, bounds.east], y: [bounds.south, bounds.north] },
+            sizing: { w: "fill", h: "fill" },
+          },
+        ),
+      ),
       ...points
         .toSorted((a, b) => (b.value ?? 0) - (a.value ?? 0))
         .map(({ name, x, y, value }) => {
@@ -216,7 +226,14 @@ export const bubbleMap = defineBlock({
         sizing: { w: "fixed", h: "hug" },
       },
     )
-    return mapFrame("Bubble map", { title, subtitle }, map, key, geography, source, kit)
+    const frame = mapFrame("Bubble map", { title, subtitle }, map, key, geography, source, kit)
+    const [header, , ...credits] = frame.children
+    const body = rowFrame(
+      "Map and key",
+      { sizing: { w: "fill", h: "fill" }, gap: "{space.200}", align: "center-left" },
+      [map, key],
+    )
+    return { ...frame, children: [header!, body, ...credits] }
   },
   advice: "Name fewer hubs or split the map by geography.",
 })

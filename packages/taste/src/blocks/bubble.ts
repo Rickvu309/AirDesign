@@ -45,6 +45,7 @@ export const bubble = defineBlock({
       { min: 0, max: rules.named },
       "names of the items the message is about, drawn in colour and named beside their bubbles",
     ),
+    peerLabels: names([], { min: 0, max: rules.named }, "names to label without highlighting their bubbles"),
     note: text(
       "",
       'text under the chart naming items left off or drawn hollow for a missing measure, such as "Training: revenue not yet reported"; needed when a value is null',
@@ -52,10 +53,12 @@ export const bubble = defineBlock({
     source: sourceProperty,
   },
   variants: [],
-  build: ({ source, title, subtitle, across, up, size, items, named, note }, kit) => {
-    const unknown = named.find((name) => !items.some(([each]) => each === name))
-    if (unknown !== undefined)
-      throw new BlockPropertyError("named", `bubble: named lists ${JSON.stringify(unknown)}, which is not an item`)
+  build: ({ source, title, subtitle, across, up, size, items, named, peerLabels, note }, kit) => {
+    for (const [field, selected] of Object.entries({ named, peerLabels })) {
+      const unknown = selected.find((name) => !items.some(([each]) => each === name))
+      if (unknown !== undefined)
+        throw new BlockPropertyError(field, `bubble: ${field} lists ${JSON.stringify(unknown)}, which is not an item`)
+    }
     const [signed, , , below] = items.find(([, , , value]) => value !== null && value < 0) ?? []
     if (signed !== undefined)
       throw new BlockPropertyError(
@@ -106,6 +109,24 @@ export const bubble = defineBlock({
         { plot: { x: item.x, y: item.y } },
       ),
     )
+    const radius = kit.number("{sizing.bubble.largest}") / 2
+    const smallestRadius = kit.number("{sizing.bubble.smallest}") / 2
+    const topShare = kit.number("{layout.region.bubble.peerLabelTopShare}")
+    const peers = known.flatMap(({ name, key, x, y, size: value }) => {
+      if (!peerLabels.includes(name) || lit.has(name)) return []
+      const edge =
+        value === null
+          ? smallestRadius
+          : Math.max(smallestRadius, radius * Math.sqrt(Math.max(shareOf(value), leastShare)))
+      const high = y > ys.high - (ys.high - ys.low) * topShare
+      return [
+        kit.part(
+          "value-label",
+          { name: `Name: ${key}`, text: name, side: high ? "below" : "above", emphasis: "muted" },
+          { plot: { x, y, offset: { y: high ? edge : -edge } } },
+        ),
+      ]
+    })
     const bubbles = drawn.map(({ name, x, y, size: value, key }) =>
       kit.part(
         "bubble",
@@ -129,7 +150,7 @@ export const bubble = defineBlock({
           toSite: "b",
         }),
       )
-    const marks = [...labels, ...bubbles, ...leaders]
+    const marks = [...labels, ...peers, ...bubbles, ...leaders]
     const plot = measuresPlot(xs, ys, () => marks, kit)
     const biggest = known.find(({ size: value }) => value === largest)!
     const key = kit.part("legend", {

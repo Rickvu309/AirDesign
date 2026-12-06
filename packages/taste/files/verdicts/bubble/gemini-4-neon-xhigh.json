@@ -1,61 +1,120 @@
 {
   "block": "bubble",
-  "definition": "sha256:231cdaa9710c00374542cd4af092930fe258fc1c0dc5e8f7bc83c9cdccd836c6",
+  "definition": "sha256:ffcb4b27e7a71cb474f8fc874fb3b48b0104ad0f89d8b942659b3bbd875ffa0f",
   "checklist": "sha256:54dd3cd14f97d3fa4ff0a97e2b592baa4261fc391e161e16148a0340e7d37bac",
   "judge": {
     "vendor": "google",
     "model": "gemini-4-neon-xhigh"
   },
-  "date": "2026-12-03",
-  "images": {
-    "midnight": "sha256:529657839d258862750b5724a9408cc5e4114681f894845855f3ceaa49253b11",
-    "technical": "sha256:5250f0754b2499275b241492389468abbbe54a79680167191b09fedae314f1af",
-    "consulting": "sha256:e9eedc34e86de0149c96c9897259b5c7b4d463fca8cf5fb94698167e7bd8ab30",
-    "editorial": "sha256:0fd516f5c67f6996d3106ca3260dbe654497937b0d7387f5c2b25747d96ecf82",
-    "clinical": "sha256:b338963d10dc3a4a1d5843f60eb29c5afc272cd312bf0de4472653661bb41c09"
-  },
-  "answers": {
-    "clinical": {
-      "bubble-colour-groups": {
-        "answer": "n/a",
-        "evidence": "No colour-encoded fourth measure: the subtitle specifies three metrics (growth on x, margin on y, revenue via area), while blue merely draws focus to the two largest revenue lines cited in the headline (Cloud 420 and Devices 380) against eight gray peers."
-      }
-    },
-    "consulting": {
-      "bubble-overlap-visible": {
-        "answer": "n/a",
-        "evidence": "No overlapping bubbles: all ten FY25 product-line circles—two highlighted royal-blue bubbles (Devices 380 and Cloud 420) plus eight gray bubbles—sit clearly separated on the 0–15% growth by 0–40% margin plane."
+  "date": "2026-12-06",
+  "images": {},
+  "answers": {},
+  "history": [
+    {
+      "definition": "sha256:231cdaa9710c00374542cd4af092930fe258fc1c0dc5e8f7bc83c9cdccd836c6",
+      "checklist": "sha256:54dd3cd14f97d3fa4ff0a97e2b592baa4261fc391e161e16148a0340e7d37bac",
+      "images": {
+        "midnight": "sha256:529657839d258862750b5724a9408cc5e4114681f894845855f3ceaa49253b11",
+        "technical": "sha256:5250f0754b2499275b241492389468abbbe54a79680167191b09fedae314f1af",
+        "consulting": "sha256:e9eedc34e86de0149c96c9897259b5c7b4d463fca8cf5fb94698167e7bd8ab30",
+        "editorial": "sha256:0fd516f5c67f6996d3106ca3260dbe654497937b0d7387f5c2b25747d96ecf82",
+        "clinical": "sha256:b338963d10dc3a4a1d5843f60eb29c5afc272cd312bf0de4472653661bb41c09"
       },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stack with a separate key: the exhibit is a bubble scatter chart with ten individual circles, two direct text callouts (Devices 380, Cloud 420), and a top-right note on bubble area instead of a stacked legend."
+      "date": "2026-12-06",
+      "answers": {
+        "clinical": {
+          "bubble-colour-groups": {
+            "answer": "n/a",
+            "evidence": "No colour-encoded fourth measure: the subtitle specifies three metrics (growth on x, margin on y, revenue via area), while blue merely draws focus to the two largest revenue lines cited in the headline (Cloud 420 and Devices 380) against eight gray peers."
+          }
+        },
+        "consulting": {
+          "bubble-overlap-visible": {
+            "answer": "n/a",
+            "evidence": "No overlapping bubbles: all ten FY25 product-line circles—two highlighted royal-blue bubbles (Devices 380 and Cloud 420) plus eight gray bubbles—sit clearly separated on the 0–15% growth by 0–40% margin plane."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack with a separate key: the exhibit is a bubble scatter chart with ten individual circles, two direct text callouts (Devices 380, Cloud 420), and a top-right note on bubble area instead of a stacked legend."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long category names: both axes carry short numeric ticks (0–15 and 0–40) and the only named product lines use concise single-word labels with revenue figures (Devices 380 and Cloud 420)."
+          }
+        },
+        "editorial": {
+          "bubble-overlap-visible": {
+            "answer": "n/a",
+            "evidence": "No overlapping bubbles: every circle on the warm cream plot—even the tightest pair near 4% and 5% growth, alongside terracotta Devices 380 and Cloud 420—is framed by uninterrupted background space."
+          }
+        },
+        "midnight": {
+          "bubble-overlap-visible": {
+            "answer": "n/a",
+            "evidence": "No overlapping bubbles: ten separate bubbles (two periwinkle for Devices 380 and Cloud 420, eight slate gray) sit spaced apart across the midnight-navy plot."
+          }
+        },
+        "technical": {
+          "bubble-overlap-visible": {
+            "answer": "n/a",
+            "evidence": "No overlapping bubbles: on a pale cool-gray technical canvas, two deep navy bubbles (Devices 380 and Cloud 420) and eight light-gray bubbles sit cleanly separated."
+          },
+          "bubble-colour-groups": {
+            "answer": "n/a",
+            "evidence": "No fourth measure mapped to colour: only three quantitative variables appear (revenue growth, operating margin, bubble-area revenue); steel navy isolates the two labelled focal circles (Devices 380, Cloud 420) from eight unlabelled background circles."
+          }
+        }
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No very long category names: both axes carry short numeric ticks (0–15 and 0–40) and the only named product lines use concise single-word labels with revenue figures (Devices 380 and Cloud 420)."
-      }
-    },
-    "editorial": {
-      "bubble-overlap-visible": {
-        "answer": "n/a",
-        "evidence": "No overlapping bubbles: every circle on the warm cream plot—even the tightest pair near 4% and 5% growth, alongside terracotta Devices 380 and Cloud 420—is framed by uninterrupted background space."
-      }
-    },
-    "midnight": {
-      "bubble-overlap-visible": {
-        "answer": "n/a",
-        "evidence": "No overlapping bubbles: ten separate bubbles (two periwinkle for Devices 380 and Cloud 420, eight slate gray) sit spaced apart across the midnight-navy plot."
-      }
-    },
-    "technical": {
-      "bubble-overlap-visible": {
-        "answer": "n/a",
-        "evidence": "No overlapping bubbles: on a pale cool-gray technical canvas, two deep navy bubbles (Devices 380 and Cloud 420) and eight light-gray bubbles sit cleanly separated."
-      },
-      "bubble-colour-groups": {
-        "answer": "n/a",
-        "evidence": "No fourth measure mapped to colour: only three quantitative variables appear (revenue growth, operating margin, bubble-area revenue); steel navy isolates the two labelled focal circles (Devices 380, Cloud 420) from eight unlabelled background circles."
-      }
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "bubble-colour-groups",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "bubble-overlap-visible",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "legend-stack-order",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-long-category",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "bubble-overlap-visible",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "bubble-overlap-visible",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "bubble-overlap-visible",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "bubble-colour-groups",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        }
+      ]
     }
-  }
+  ]
 }

@@ -13,7 +13,7 @@ vi.mock("../files/styles/technical.json", async (original) => {
         ...technical.variables,
         "layout.region.boxPlot.outlierReach": 0.25,
         "layout.region.bubble.largestShare": 0.25,
-        "layout.region.bubbleMap.largestShare": 0.1,
+        "layout.region.bubbleMap.largestShare": 0.115,
         "layout.region.butterfly.valueRoom": 0.22,
         "layout.region.candlestick.bodyShare": 0.7,
         "layout.region.columnWithLine.columnShare": 0.5,

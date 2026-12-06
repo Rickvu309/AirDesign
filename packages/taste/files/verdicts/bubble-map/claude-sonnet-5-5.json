@@ -1,6 +1,6 @@
 {
   "block": "bubble-map",
-  "definition": "sha256:baa46503f0100fd3234e61d06329e9285549171a5f612458f65c276580f83541",
+  "definition": "sha256:b8d0f7e6e34e5ac00f0c8e3f9c56283c7c02d95aa3dbac915d6e12789a1cb236",
   "checklist": "sha256:8608abafc1667d934f66b0e5b69708dcfef8381825ba0e1e31c89b2a1fc118d3",
   "judge": {
     "vendor": "anthropic",
