@@ -302,7 +302,7 @@ const layouts = new Map([
     "segment",
     { ...byColumn, ...equalColumns, explicitHardCases: true, emptyTitle: "Unlabelled", rowExtras: { "Long text": 40 } },
   ],
-  ["set", { ...byColumn, explicitHardCases: true, emptyHeight: 76, rowExtras: { "Long text": 76 } }],
+  ["set", { ...byColumn, explicitHardCases: true, rowExtras: { "Long text": 78 } }],
   ["slice", { ...byColumn, ...equalColumns, explicitHardCases: true, rowExtras: { "Long text": 40 } }],
   [
     "source-line",
