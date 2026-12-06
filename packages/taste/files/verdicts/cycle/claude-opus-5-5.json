@@ -1,247 +1,247 @@
 {
   "block": "cycle",
-  "definition": "sha256:6e0960e495403f492e5e53b23b6972e595d546f3d1d149d501a0f4e58ca121d3",
+  "definition": "sha256:945bf34c136d2e12d40e31a35fd3d6f2a239ecc2f655c1c2472c536420a950ca",
   "checklist": "sha256:0c13e9f0f8bec7957b7ded0b5fe479c4fa9c9bcb02409b7eaef7feb2725c5656",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"
   },
-  "date": "2026-12-05",
+  "date": "2026-12-06",
   "images": {
-    "clinical": "sha256:f293618d93eb8f4a030d3b5dc9c6fb0509e5479bb024b456b9c64fea4fa9569f",
-    "consulting": "sha256:3ce0b029d85e46b475b300525fed45aeff9f0e950b9fd13d93ab20482411e0f3",
-    "editorial": "sha256:ce3ae98634bc651cbd69f8b29437459337329cbdfe5e4e241021aa4b92b952f6",
-    "midnight": "sha256:1ba130d75cc0288e685d09dd56855f7c28e2e5fe022ff2b8c850c1e3ceed3e40",
-    "neutral": "sha256:48bd6f653367fd878e5ca17fcf3b2009b6ba4dd1a295861984e68a891f9a2314",
-    "technical": "sha256:db876ec3112743aae47d8042cdcc3041c11b1e1cece2e016d61d598fa339c930"
+    "clinical": "sha256:5988f1a9903eb32afd5a1e13d072e602ae27e048ff1571220ec083c43ea57aaf",
+    "consulting": "sha256:948fdf23324a563dfda9cd614bf5a22fa455f8247808d6a13aab2efdfa8e6b8f",
+    "editorial": "sha256:bf9f4f30d27eb5372807d8174d9d9d10c4c25523865d85cb94fa434e40f6ef50",
+    "midnight": "sha256:90747fd15f082d1f0cdc9317f4a2ad55aac36edceabad29e7e47fe66dc420b7c",
+    "neutral": "sha256:9d3f34a2b77e4113d17a9cf45e0150e9ec8419e9e0ee73b2122f230a197dafb2",
+    "technical": "sha256:dab2c1895322032be996e4db43b1736ea12851922ef3eda42d9202c68fc89ae2"
   },
   "answers": {
     "clinical": {
       "cycle-closed-loop": {
         "answer": "yes",
-        "evidence": "Sales per seller rise has an arrow back up to More sellers join, closing the four-step ring."
+        "evidence": "The upper-left slate arc runs from the top of 'Sales per seller rise' into the left edge of 'More sellers join', so the fourth box feeds the first and no box is left dangling."
       },
       "cycle-really-repeats": {
         "answer": "yes",
-        "evidence": "The hub calls it a 'Growth flywheel': higher sales per seller attract more sellers, so the loop runs again."
+        "evidence": "A marketplace flywheel: rising sales per seller attract more sellers again, so the four effects keep compounding round after round rather than ending."
       },
       "cycle-step-count": {
         "answer": "yes",
-        "evidence": "Four steps: More sellers join, Choice widens, More buyers come, Sales per seller rise."
+        "evidence": "Four pale grey-blue rectangles sit at top, right, bottom and left of the pale-blue hub; four is inside the 3 to 10 range."
       },
       "cycle-parallel-names": {
         "answer": "yes",
-        "evidence": "Each step is a short subject-plus-verb clause naming a change, e.g. 'Choice widens', 'More buyers come'."
+        "evidence": "Each label is a short present-tense clause naming a market change: 'More sellers join', 'Choice widens', 'More buyers come', 'Sales per seller rise'."
       },
       "cycle-colour-key": {
         "answer": "yes",
-        "evidence": "All four steps share one pale grey fill and the arrows one slate line; only the hub is blue, and its text names it."
+        "evidence": "All four arcs are the same thin solid slate line and all four step boxes share one light fill; only the hub ellipse is blue, so no step or arc difference needs a key."
       },
       "cycle-one-direction": {
         "answer": "yes",
-        "evidence": "All four slate arrows run clockwise: top → right → bottom → left → top."
+        "evidence": "Arrowheads point clockwise throughout: right at top into 'More sellers join', down into 'Choice widens', left into 'More buyers come', up into 'Sales per seller rise'."
       },
       "cycle-equal-steps": {
         "answer": "yes",
-        "evidence": "The four step boxes are identical pale grey rectangles with the same bold text size."
+        "evidence": "The four steps are identical wide flat rectangles with the same pale fill, no border and the same bold dark label weight."
       },
       "cycle-hub-names-the-loop": {
         "answer": "yes",
-        "evidence": "The blue-outlined centre box says 'Growth flywheel', the loop's subject, not a step."
+        "evidence": "The central blue-outlined ellipse reads 'Growth flywheel', naming the loop as a whole rather than repeating one of the four steps."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Near-black bold text on pale grey boxes and on the light blue hub is high contrast."
+        "evidence": "Near-black bold labels on the very light grey-blue boxes and on the mid-light blue hub read with strong contrast, well above 4.5:1."
       }
     },
     "consulting": {
       "cycle-closed-loop": {
         "answer": "yes",
-        "evidence": "The left arc from Sales per seller rise ends in an arrowhead at More sellers join, so there is no free end."
+        "evidence": "The grey arc leaving 'Sales per seller rise' on the left curves up and ends with an arrowhead at 'More sellers join', closing the ring of four boxes."
       },
       "cycle-really-repeats": {
         "answer": "yes",
-        "evidence": "A marketplace flywheel genuinely repeats: rising sales draw more sellers, restarting the loop."
+        "evidence": "The hub calls it a flywheel; more buyers lift sales per seller, which draws in more sellers again, so the process runs repeatedly."
       },
       "cycle-step-count": {
         "answer": "yes",
-        "evidence": "The ring has 4 steps around the periwinkle hub."
+        "evidence": "There are exactly 4 neutral grey step boxes arranged in a diamond around a periwinkle ellipse."
       },
       "cycle-parallel-names": {
         "answer": "yes",
-        "evidence": "All step names follow noun + present verb: 'More sellers join', 'Sales per seller rise'."
+        "evidence": "All four names follow the noun-plus-verb pattern describing an outcome in the market: sellers join, choice widens, buyers come, sales rise."
       },
       "cycle-colour-key": {
         "answer": "yes",
-        "evidence": "Steps are all light grey with grey arrows; the only different fill is the periwinkle hub, labelled 'Growth flywheel'."
+        "evidence": "The connectors are uniform medium-grey solid curves and the steps share one flat light-grey fill, so there is no colour or line-style difference among steps that a key would explain."
       },
       "cycle-one-direction": {
         "answer": "yes",
-        "evidence": "Arrowheads point clockwise on every arc; none runs back."
+        "evidence": "Every grey arrowhead continues the clockwise flow; none of the four connectors points backwards against the ring."
       },
       "cycle-equal-steps": {
         "answer": "yes",
-        "evidence": "Four equal light grey boxes of the same width and height."
+        "evidence": "Same-size light-grey rectangles with the same bold navy-black text for each of the four steps; none is enlarged or recoloured."
       },
       "cycle-hub-names-the-loop": {
         "answer": "yes",
-        "evidence": "The periwinkle hub with bright blue border reads 'Growth flywheel', naming the whole loop."
+        "evidence": "The periwinkle ellipse with a bright blue outline holds the title 'Growth flywheel', the subject of the loop, not a step."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy text on light grey and on periwinkle reads clearly."
+        "evidence": "Dark navy text on light grey step boxes and on the light periwinkle hub fill gives clearly high contrast, comfortably AA."
       }
     },
     "editorial": {
       "cycle-closed-loop": {
         "answer": "yes",
-        "evidence": "Brown arcs link all four beige steps in a ring that returns to More sellers join."
+        "evidence": "On the warm cream page the brown arc from 'Sales per seller rise' climbs and points into 'More sellers join', so the last step returns to the first."
       },
       "cycle-really-repeats": {
         "answer": "yes",
-        "evidence": "The cycle is a growth flywheel, which keeps turning after Sales per seller rise."
+        "evidence": "The terracotta hub labels it a growth flywheel: each pass of sellers, choice, buyers and sales sets up the next pass."
       },
       "cycle-step-count": {
         "answer": "yes",
-        "evidence": "Four beige step boxes around the terracotta hub."
+        "evidence": "Four beige boxes form the ring around the terracotta ellipse, within the 3 to 10 limit."
       },
       "cycle-parallel-names": {
         "answer": "yes",
-        "evidence": "Steps are parallel short clauses of change: 'Choice widens', 'More buyers come'."
+        "evidence": "The beige boxes all carry subject-verb clauses about the marketplace ('Choice widens', 'More buyers come' etc.), the same grammatical form and kind."
       },
       "cycle-colour-key": {
         "answer": "yes",
-        "evidence": "Steps share one beige fill and brown arrows; the terracotta hub is the only differing fill and its text identifies it."
+        "evidence": "Every connector is the same warm brown solid stroke and every step box the same beige; the only coloured shape is the terracotta hub, so steps and arcs need no key."
       },
       "cycle-one-direction": {
         "answer": "yes",
-        "evidence": "The brown arrows all run clockwise round the hub."
+        "evidence": "The brown arrowheads all advance clockwise: top-right arc points down, bottom-right points left, bottom-left points up, top-left points right."
       },
       "cycle-equal-steps": {
         "answer": "yes",
-        "evidence": "The four beige boxes match in size, fill and text weight."
+        "evidence": "The beige step rectangles match in width, height and fill, with the same bold dark-brown sans labels."
       },
       "cycle-hub-names-the-loop": {
         "answer": "yes",
-        "evidence": "The terracotta centre reads 'Growth flywheel', the loop's subject."
+        "evidence": "The salmon ellipse outlined in rust names the loop 'Growth flywheel' instead of holding a fifth step."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Dark brown-black text on beige and on the muted terracotta hub is clearly above AA."
+        "evidence": "Very dark brown-black bold text sits on pale beige boxes and on the light terracotta hub, giving strong legible contrast."
       }
     },
     "midnight": {
       "cycle-closed-loop": {
         "answer": "yes",
-        "evidence": "Light grey arcs on the navy slide carry the loop from Sales per seller rise back to More sellers join."
+        "evidence": "On the near-black navy slide the light grey arc from 'Sales per seller rise' ends at 'More sellers join', so the dark ring has no open end."
       },
       "cycle-really-repeats": {
         "answer": "yes",
-        "evidence": "As a 'Growth flywheel' the sequence restarts each turn rather than ending."
+        "evidence": "It shows a self-reinforcing flywheel where higher sales per seller pull in more sellers, starting the cycle again."
       },
       "cycle-step-count": {
         "answer": "yes",
-        "evidence": "4 dark navy step boxes form the ring."
+        "evidence": "Four dark navy step panels surround the blue hub, so the loop has 4 steps."
       },
       "cycle-parallel-names": {
         "answer": "yes",
-        "evidence": "White step names are all short subject–verb clauses about growth."
+        "evidence": "White labels are parallel clauses, each a thing that grows or happens in the market: 'More sellers join', 'Choice widens', 'More buyers come', 'Sales per seller rise'."
       },
       "cycle-colour-key": {
         "answer": "yes",
-        "evidence": "The four steps share one dark navy fill; only the hub is a lighter blue with a bright outline and it reads 'Growth flywheel'."
+        "evidence": "The four connectors share one pale grey-blue solid line on the dark ground and the step panels share one slate-navy fill, so nothing among the steps differs in a way needing a key."
       },
       "cycle-one-direction": {
         "answer": "yes",
-        "evidence": "Every light arrowhead follows the clockwise flow."
+        "evidence": "The pale arrowheads all run clockwise around the dark slide with no reversed connector."
       },
       "cycle-equal-steps": {
         "answer": "yes",
-        "evidence": "Equal dark navy rectangles with matching white bold text."
+        "evidence": "The four slate-navy panels are the same rectangle size, unbordered, with identical bold white text."
       },
       "cycle-hub-names-the-loop": {
         "answer": "yes",
-        "evidence": "The blue hub box is titled 'Growth flywheel', not a step."
+        "evidence": "The royal-blue ellipse with a bright blue ring is titled 'Growth flywheel', the loop's subject."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "White text on dark navy step boxes and on the mid-blue hub has strong contrast."
+        "evidence": "White bold text on the dark navy panels and on the mid-blue hub reads with high contrast, well past 4.5:1."
       }
     },
     "neutral": {
       "cycle-closed-loop": {
         "answer": "yes",
-        "evidence": "Grey arrows connect the four steps around the hub with the last returning to the first."
+        "evidence": "The charcoal connector on the white slide leads from the left box 'Sales per seller rise' back up into 'More sellers join', completing the circuit."
       },
       "cycle-really-repeats": {
         "answer": "yes",
-        "evidence": "The marketplace loop runs again: more sales per seller bring more sellers."
+        "evidence": "The flywheel's closing link from sales per seller back to sellers joining means the sequence restarts and keeps turning."
       },
       "cycle-step-count": {
         "answer": "yes",
-        "evidence": "Four steps placed top, right, bottom and left."
+        "evidence": "Counting the off-white rectangles gives 4 steps around the lavender-blue ellipse."
       },
       "cycle-parallel-names": {
         "answer": "yes",
-        "evidence": "All four names use the same clause form, e.g. 'More sellers join' and 'Choice widens'."
+        "evidence": "Step names share a form, a short clause with subject then verb, each describing a marketplace effect."
       },
       "cycle-colour-key": {
         "answer": "yes",
-        "evidence": "Steps are uniformly off-white grey and arrows uniformly grey; the lavender-blue hub differs and is self-labelled."
+        "evidence": "Connectors are all one dark-grey solid weight and step boxes all one very light cool-grey; with no distinction among steps or arcs, no key is needed."
       },
       "cycle-one-direction": {
         "answer": "yes",
-        "evidence": "All arrows point clockwise."
+        "evidence": "Following the dark-grey arrowheads goes top, right, bottom, left in a single clockwise sense, with no counter-flow arrow."
       },
       "cycle-equal-steps": {
         "answer": "yes",
-        "evidence": "The step boxes are identical light grey rectangles with black bold text."
+        "evidence": "Each of the 4 steps is the same borderless light-grey rectangle with the same black bold label; the hub is the only differing shape."
       },
       "cycle-hub-names-the-loop": {
         "answer": "yes",
-        "evidence": "The lavender hub reads 'Growth flywheel', the loop's name."
+        "evidence": "The lavender-blue ellipse outlined in cobalt reads 'Growth flywheel', a name for the loop rather than a step."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Black text on light grey and on lavender blue reads with high contrast."
+        "evidence": "Black text on near-white grey boxes and on the light lavender hub has very high contrast."
       }
     },
     "technical": {
       "cycle-closed-loop": {
         "answer": "yes",
-        "evidence": "Slate arrows go from each step to the next and the final arc returns to More sellers join."
+        "evidence": "A slate-navy arc runs from the left box 'Sales per seller rise' and its arrowhead lands on 'More sellers join' at the top, so the ring closes."
       },
       "cycle-really-repeats": {
         "answer": "yes",
-        "evidence": "The flywheel continues: after Sales per seller rise the loop restarts with more sellers."
+        "evidence": "Labelled as a growth flywheel; the output of the last step (higher sales per seller) is the input that brings more sellers, so it reruns."
       },
       "cycle-step-count": {
         "answer": "yes",
-        "evidence": "The loop has four steps."
+        "evidence": "The diagram has four pale blue-grey step boxes around a steel-blue ellipse, 4 steps total."
       },
       "cycle-parallel-names": {
         "answer": "yes",
-        "evidence": "Step names in the wide grotesque are each a short clause describing a rise or expansion."
+        "evidence": "In this wider grotesque type the four labels are still consistent subject-verb clauses about marketplace growth."
       },
       "cycle-colour-key": {
         "answer": "yes",
-        "evidence": "Steps are all pale blue-grey and arrows all slate; the steel-blue hub differs and states 'Growth flywheel'."
+        "evidence": "The four curves use one slate-navy solid stroke and the four steps one pale blue-grey fill; no step or arc is coded differently, so a key is unnecessary."
       },
       "cycle-one-direction": {
         "answer": "yes",
-        "evidence": "Every arc runs clockwise with arrowheads at the next step."
+        "evidence": "Slate arrowheads all point clockwise: into the right box from above, into the bottom box from the right, into the left box from below, into the top box from the left."
       },
       "cycle-equal-steps": {
         "answer": "yes",
-        "evidence": "The four pale steps are equal-size boxes with the same dark bold labels."
+        "evidence": "The step boxes are equal pale blue-grey rectangles with matching bold navy text and no outline."
       },
       "cycle-hub-names-the-loop": {
         "answer": "yes",
-        "evidence": "The steel-blue hub names the loop, 'Growth flywheel'."
+        "evidence": "The muted steel-blue ellipse with a dark blue outline reads 'Growth flywheel', naming what the loop is."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy text on the pale step boxes and on the steel-blue hub is clearly legible."
+        "evidence": "Dark navy bold text on pale blue-grey boxes and on the steel-blue hub fill remains clearly readable, above AA."
       }
     }
   },
@@ -293,6 +293,249 @@
           "cycle-colour-key": {
             "answer": "yes",
             "evidence": "Steps share one pale blue-grey fill and arcs one navy line style; only the slate-blue centre box with a navy border differs, and it labels itself 'Growth flywheel', so no step, arc or loop is coloured differently."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:6e0960e495403f492e5e53b23b6972e595d546f3d1d149d501a0f4e58ca121d3",
+      "checklist": "sha256:0c13e9f0f8bec7957b7ded0b5fe479c4fa9c9bcb02409b7eaef7feb2725c5656",
+      "images": {
+        "clinical": "sha256:f293618d93eb8f4a030d3b5dc9c6fb0509e5479bb024b456b9c64fea4fa9569f",
+        "consulting": "sha256:3ce0b029d85e46b475b300525fed45aeff9f0e950b9fd13d93ab20482411e0f3",
+        "editorial": "sha256:ce3ae98634bc651cbd69f8b29437459337329cbdfe5e4e241021aa4b92b952f6",
+        "midnight": "sha256:1ba130d75cc0288e685d09dd56855f7c28e2e5fe022ff2b8c850c1e3ceed3e40",
+        "neutral": "sha256:48bd6f653367fd878e5ca17fcf3b2009b6ba4dd1a295861984e68a891f9a2314",
+        "technical": "sha256:db876ec3112743aae47d8042cdcc3041c11b1e1cece2e016d61d598fa339c930"
+      },
+      "date": "2026-12-05",
+      "answers": {
+        "clinical": {
+          "cycle-closed-loop": {
+            "answer": "yes",
+            "evidence": "Sales per seller rise has an arrow back up to More sellers join, closing the four-step ring."
+          },
+          "cycle-really-repeats": {
+            "answer": "yes",
+            "evidence": "The hub calls it a 'Growth flywheel': higher sales per seller attract more sellers, so the loop runs again."
+          },
+          "cycle-step-count": {
+            "answer": "yes",
+            "evidence": "Four steps: More sellers join, Choice widens, More buyers come, Sales per seller rise."
+          },
+          "cycle-parallel-names": {
+            "answer": "yes",
+            "evidence": "Each step is a short subject-plus-verb clause naming a change, e.g. 'Choice widens', 'More buyers come'."
+          },
+          "cycle-colour-key": {
+            "answer": "yes",
+            "evidence": "All four steps share one pale grey fill and the arrows one slate line; only the hub is blue, and its text names it."
+          },
+          "cycle-one-direction": {
+            "answer": "yes",
+            "evidence": "All four slate arrows run clockwise: top → right → bottom → left → top."
+          },
+          "cycle-equal-steps": {
+            "answer": "yes",
+            "evidence": "The four step boxes are identical pale grey rectangles with the same bold text size."
+          },
+          "cycle-hub-names-the-loop": {
+            "answer": "yes",
+            "evidence": "The blue-outlined centre box says 'Growth flywheel', the loop's subject, not a step."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black bold text on pale grey boxes and on the light blue hub is high contrast."
+          }
+        },
+        "consulting": {
+          "cycle-closed-loop": {
+            "answer": "yes",
+            "evidence": "The left arc from Sales per seller rise ends in an arrowhead at More sellers join, so there is no free end."
+          },
+          "cycle-really-repeats": {
+            "answer": "yes",
+            "evidence": "A marketplace flywheel genuinely repeats: rising sales draw more sellers, restarting the loop."
+          },
+          "cycle-step-count": {
+            "answer": "yes",
+            "evidence": "The ring has 4 steps around the periwinkle hub."
+          },
+          "cycle-parallel-names": {
+            "answer": "yes",
+            "evidence": "All step names follow noun + present verb: 'More sellers join', 'Sales per seller rise'."
+          },
+          "cycle-colour-key": {
+            "answer": "yes",
+            "evidence": "Steps are all light grey with grey arrows; the only different fill is the periwinkle hub, labelled 'Growth flywheel'."
+          },
+          "cycle-one-direction": {
+            "answer": "yes",
+            "evidence": "Arrowheads point clockwise on every arc; none runs back."
+          },
+          "cycle-equal-steps": {
+            "answer": "yes",
+            "evidence": "Four equal light grey boxes of the same width and height."
+          },
+          "cycle-hub-names-the-loop": {
+            "answer": "yes",
+            "evidence": "The periwinkle hub with bright blue border reads 'Growth flywheel', naming the whole loop."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy text on light grey and on periwinkle reads clearly."
+          }
+        },
+        "editorial": {
+          "cycle-closed-loop": {
+            "answer": "yes",
+            "evidence": "Brown arcs link all four beige steps in a ring that returns to More sellers join."
+          },
+          "cycle-really-repeats": {
+            "answer": "yes",
+            "evidence": "The cycle is a growth flywheel, which keeps turning after Sales per seller rise."
+          },
+          "cycle-step-count": {
+            "answer": "yes",
+            "evidence": "Four beige step boxes around the terracotta hub."
+          },
+          "cycle-parallel-names": {
+            "answer": "yes",
+            "evidence": "Steps are parallel short clauses of change: 'Choice widens', 'More buyers come'."
+          },
+          "cycle-colour-key": {
+            "answer": "yes",
+            "evidence": "Steps share one beige fill and brown arrows; the terracotta hub is the only differing fill and its text identifies it."
+          },
+          "cycle-one-direction": {
+            "answer": "yes",
+            "evidence": "The brown arrows all run clockwise round the hub."
+          },
+          "cycle-equal-steps": {
+            "answer": "yes",
+            "evidence": "The four beige boxes match in size, fill and text weight."
+          },
+          "cycle-hub-names-the-loop": {
+            "answer": "yes",
+            "evidence": "The terracotta centre reads 'Growth flywheel', the loop's subject."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Dark brown-black text on beige and on the muted terracotta hub is clearly above AA."
+          }
+        },
+        "midnight": {
+          "cycle-closed-loop": {
+            "answer": "yes",
+            "evidence": "Light grey arcs on the navy slide carry the loop from Sales per seller rise back to More sellers join."
+          },
+          "cycle-really-repeats": {
+            "answer": "yes",
+            "evidence": "As a 'Growth flywheel' the sequence restarts each turn rather than ending."
+          },
+          "cycle-step-count": {
+            "answer": "yes",
+            "evidence": "4 dark navy step boxes form the ring."
+          },
+          "cycle-parallel-names": {
+            "answer": "yes",
+            "evidence": "White step names are all short subject–verb clauses about growth."
+          },
+          "cycle-colour-key": {
+            "answer": "yes",
+            "evidence": "The four steps share one dark navy fill; only the hub is a lighter blue with a bright outline and it reads 'Growth flywheel'."
+          },
+          "cycle-one-direction": {
+            "answer": "yes",
+            "evidence": "Every light arrowhead follows the clockwise flow."
+          },
+          "cycle-equal-steps": {
+            "answer": "yes",
+            "evidence": "Equal dark navy rectangles with matching white bold text."
+          },
+          "cycle-hub-names-the-loop": {
+            "answer": "yes",
+            "evidence": "The blue hub box is titled 'Growth flywheel', not a step."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "White text on dark navy step boxes and on the mid-blue hub has strong contrast."
+          }
+        },
+        "neutral": {
+          "cycle-closed-loop": {
+            "answer": "yes",
+            "evidence": "Grey arrows connect the four steps around the hub with the last returning to the first."
+          },
+          "cycle-really-repeats": {
+            "answer": "yes",
+            "evidence": "The marketplace loop runs again: more sales per seller bring more sellers."
+          },
+          "cycle-step-count": {
+            "answer": "yes",
+            "evidence": "Four steps placed top, right, bottom and left."
+          },
+          "cycle-parallel-names": {
+            "answer": "yes",
+            "evidence": "All four names use the same clause form, e.g. 'More sellers join' and 'Choice widens'."
+          },
+          "cycle-colour-key": {
+            "answer": "yes",
+            "evidence": "Steps are uniformly off-white grey and arrows uniformly grey; the lavender-blue hub differs and is self-labelled."
+          },
+          "cycle-one-direction": {
+            "answer": "yes",
+            "evidence": "All arrows point clockwise."
+          },
+          "cycle-equal-steps": {
+            "answer": "yes",
+            "evidence": "The step boxes are identical light grey rectangles with black bold text."
+          },
+          "cycle-hub-names-the-loop": {
+            "answer": "yes",
+            "evidence": "The lavender hub reads 'Growth flywheel', the loop's name."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Black text on light grey and on lavender blue reads with high contrast."
+          }
+        },
+        "technical": {
+          "cycle-closed-loop": {
+            "answer": "yes",
+            "evidence": "Slate arrows go from each step to the next and the final arc returns to More sellers join."
+          },
+          "cycle-really-repeats": {
+            "answer": "yes",
+            "evidence": "The flywheel continues: after Sales per seller rise the loop restarts with more sellers."
+          },
+          "cycle-step-count": {
+            "answer": "yes",
+            "evidence": "The loop has four steps."
+          },
+          "cycle-parallel-names": {
+            "answer": "yes",
+            "evidence": "Step names in the wide grotesque are each a short clause describing a rise or expansion."
+          },
+          "cycle-colour-key": {
+            "answer": "yes",
+            "evidence": "Steps are all pale blue-grey and arrows all slate; the steel-blue hub differs and states 'Growth flywheel'."
+          },
+          "cycle-one-direction": {
+            "answer": "yes",
+            "evidence": "Every arc runs clockwise with arrowheads at the next step."
+          },
+          "cycle-equal-steps": {
+            "answer": "yes",
+            "evidence": "The four pale steps are equal-size boxes with the same dark bold labels."
+          },
+          "cycle-hub-names-the-loop": {
+            "answer": "yes",
+            "evidence": "The steel-blue hub names the loop, 'Growth flywheel'."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy text on the pale step boxes and on the steel-blue hub is clearly legible."
           }
         }
       }

@@ -1,14 +1,298 @@
 {
   "block": "confusion-matrix",
-  "definition": "sha256:7899b9dde9a01e77fde60e20cbe27e35c325a4ec742abcd70cbfaf3ad3c94903",
-  "checklist": "sha256:4b8144c31a0facacbb1606075e2df036b31e0d970b3d3ea1ed9c4ffeea2bc9bc",
+  "definition": "sha256:0b1c358b8ecec177580bf1c9135698690bfc14052f875e6b64514da2a2adb0a7",
+  "checklist": "sha256:77a9b85923c7754839c00d9517fac506415c80200d6ff051fd8a35c3aae40230",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-05",
-  "images": {},
-  "answers": {},
+  "date": "2026-12-06",
+  "images": {
+    "clinical": "sha256:95d0a7d88b64017eed361e6e2c74d8be47bab7772d6175d20de7ffc73952b216",
+    "consulting": "sha256:c091831ed09f705489bfb2d2ced43c08346b4d7e16b1c81ed2fbce8732d71cbc",
+    "editorial": "sha256:938d60e5d7f70c02077988a83bd1abb4062ffc2a09554ce23ac38e8c67d503ef",
+    "midnight": "sha256:03c412dd1164f7b0e4e1311d6a426156320cdbbc32b8b346ba4dc4a87d96efa0",
+    "neutral": "sha256:931d953f28e1e95c5249f6d0a950dd85f3029eabae185728edbfb223c308b888",
+    "technical": "sha256:feb83cfee157b26a29a493c0d74cc8666be8f5d6d8a5b784286eb623e0e780c2"
+  },
+  "answers": {
+    "clinical": {
+      "confusion-matrix-axes": {
+        "answer": "yes",
+        "evidence": "Bold 'Predicted class' spans the column heads above a rule, and bold 'Actual class' heads the row-label column at left."
+      },
+      "confusion-matrix-matched-order": {
+        "answer": "yes",
+        "evidence": "Rows and columns both run Billing, Returns, Shipping, so the cobalt diagonal cells 780, 720, 650 run top-left to bottom-right."
+      },
+      "confusion-matrix-counts": {
+        "answer": "yes",
+        "evidence": "All nine cells show whole counts, including the real zero for Billing predicted Shipping; no percentages replace counts."
+      },
+      "confusion-matrix-scope": {
+        "answer": "yes",
+        "evidence": "Subtitle 'US support test set · 2,400 held-out tickets, 2025' identifies the split; the nine counts sum to 2,400."
+      },
+      "confusion-matrix-single-scale": {
+        "answer": "yes",
+        "evidence": "One two-tone palette covers the whole grid: cobalt for 780, 720 and 650 and the same pale blue for 20, 0, 12, 68, 9 and 141; no per-row scaling."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Row names Billing, Returns, Shipping and column heads of the same names sit beside and above their cells under the two axis titles."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Billing, Returns and Shipping match the headline's 'Shipping misread as returns'; axes use plain 'Actual class' and 'Predicted class'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: row names sit beside a grid of square cells, left-aligned at x about 124."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black row and column names on the white slide are far above 4.5:1."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "White numerals on the cobalt diagonal and dark numerals on the pale-blue cells both clear 4.5:1; the 141 is bold in a dark outline."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black bold headline and slate-blue subtitle on white are well above 4.5:1."
+      }
+    },
+    "consulting": {
+      "confusion-matrix-axes": {
+        "answer": "yes",
+        "evidence": "'Predicted class' labels the top header band over Billing, Returns, Shipping, and 'Actual class' labels the left row-name column."
+      },
+      "confusion-matrix-matched-order": {
+        "answer": "yes",
+        "evidence": "The same Billing, Returns, Shipping order runs down the rows and across the columns, giving a royal-blue diagonal of 780, 720, 650."
+      },
+      "confusion-matrix-counts": {
+        "answer": "yes",
+        "evidence": "Every cell carries an integer count, with a visible 0 in the top-right cell and no percentages."
+      },
+      "confusion-matrix-scope": {
+        "answer": "yes",
+        "evidence": "Grey subtitle 'US support test set · 2,400 held-out tickets, 2025' scopes all cells."
+      },
+      "confusion-matrix-single-scale": {
+        "answer": "yes",
+        "evidence": "One blue ramp end-to-end: saturated royal blue for the three diagonal cells, the same lavender for all six off-diagonal cells, same in every row and column."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each row name aligns with its row of cells and each column name sits over its column, under 'Actual class' and 'Predicted class'."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Class names Billing, Returns and Shipping repeat the headline's words; 'Actual' and 'Predicted' are plain terms."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars; the row labels are beside matrix cells and share a left edge at x about 124."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Black row and column names on white easily pass AA."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "White 780/720/650 on bright royal blue and dark numerals on lavender both read clearly above 4.5:1."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Deep navy headline and mid-grey subtitle on white pass 4.5:1."
+      }
+    },
+    "editorial": {
+      "confusion-matrix-axes": {
+        "answer": "yes",
+        "evidence": "'Predicted class' sits over the column heads with a rule beneath, and 'Actual class' heads the row names at left."
+      },
+      "confusion-matrix-matched-order": {
+        "answer": "yes",
+        "evidence": "Billing, Returns, Shipping repeat in the same order on both axes, so the rust cells 780, 720 and 650 form the main diagonal."
+      },
+      "confusion-matrix-counts": {
+        "answer": "yes",
+        "evidence": "All nine cells print counts, including 0 for actual Billing predicted Shipping; no percentage stands in for a count."
+      },
+      "confusion-matrix-scope": {
+        "answer": "yes",
+        "evidence": "Warm grey subtitle 'US support test set · 2,400 held-out tickets, 2025' names the split."
+      },
+      "confusion-matrix-single-scale": {
+        "answer": "yes",
+        "evidence": "One rust ramp for the whole grid: deep rust for the diagonal, a single blush tint for every off-diagonal cell."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Row names run down the left beside their cells and column names run across the top beneath the 'Predicted class' rule."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Billing, Returns, Shipping and 'Actual/Predicted class' reuse the headline's plain wording."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: names sit beside a 3x3 cell grid, flush left at x about 124."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black names on the cream slide pass AA by a wide margin."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "White numerals on dark rust and near-black numerals on blush both exceed 4.5:1."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black headline and warm grey subtitle on cream are both above 4.5:1."
+      }
+    },
+    "midnight": {
+      "confusion-matrix-axes": {
+        "answer": "yes",
+        "evidence": "White bold 'Predicted class' sits above the column heads and 'Actual class' heads the row-name column, each over a thin white rule."
+      },
+      "confusion-matrix-matched-order": {
+        "answer": "yes",
+        "evidence": "Both axes list Billing, Returns, Shipping; the light periwinkle cells 780, 720, 650 fall on the main diagonal."
+      },
+      "confusion-matrix-counts": {
+        "answer": "yes",
+        "evidence": "Each of nine cells shows a count, with 0 visible in the Billing row; there are no percentages."
+      },
+      "confusion-matrix-scope": {
+        "answer": "yes",
+        "evidence": "Light slate subtitle 'US support test set · 2,400 held-out tickets, 2025' scopes the matrix."
+      },
+      "confusion-matrix-single-scale": {
+        "answer": "yes",
+        "evidence": "One two-level fill for the grid: bright periwinkle for the three diagonal cells, the same dark slate-navy for all six error cells."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "White row names beside each row and column names above each column, under the two axis titles."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Billing, Returns, Shipping and 'Actual/Predicted class' match the headline's plain terms."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: row names sit by square cells on a navy slide, left aligned at x about 124."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White Billing, Returns and Shipping row names and column heads stay crisp against the dark navy slide, far past AA."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy numerals on periwinkle and white numerals on dark slate cells both clear 4.5:1."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White bold headline and light slate subtitle on dark navy pass AA."
+      }
+    },
+    "neutral": {
+      "confusion-matrix-axes": {
+        "answer": "yes",
+        "evidence": "'Predicted class' is the bold banner over the three column heads and 'Actual class' is the bold header for the row names."
+      },
+      "confusion-matrix-matched-order": {
+        "answer": "yes",
+        "evidence": "Row and column sequences are identical (Billing, Returns, Shipping), so the royal-blue cells 780, 720, 650 trace the main diagonal."
+      },
+      "confusion-matrix-counts": {
+        "answer": "yes",
+        "evidence": "Counts fill every cell, with a plain 0 for Billing predicted as Shipping and no percentages."
+      },
+      "confusion-matrix-scope": {
+        "answer": "yes",
+        "evidence": "Subtitle reads 'US support test set · 2,400 held-out tickets, 2025', covering all cells."
+      },
+      "confusion-matrix-single-scale": {
+        "answer": "yes",
+        "evidence": "One blue palette over the grid: strong blue for diagonal cells, a single pale periwinkle for each of the other six, the same in every row and column."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Row names align with their cell rows and column names with their columns beneath the axis titles."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Class names Billing, Returns and Shipping repeat the headline wording; axes say 'Actual class' and 'Predicted class'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: labels sit beside matrix cells and share a left edge at x about 124."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Black class names on white are well above 4.5:1."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "White numerals on mid-blue and black numerals on pale periwinkle both pass 4.5:1."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Black headline and mid-grey subtitle on white pass AA."
+      }
+    },
+    "technical": {
+      "confusion-matrix-axes": {
+        "answer": "yes",
+        "evidence": "'Predicted class' labels the column band and 'Actual class' labels the row-name header, both bold and each with its own rule."
+      },
+      "confusion-matrix-matched-order": {
+        "answer": "yes",
+        "evidence": "Billing, Returns and Shipping run in the same order on both axes; the deep-blue cells 780, 720, 650 lie on the diagonal."
+      },
+      "confusion-matrix-counts": {
+        "answer": "yes",
+        "evidence": "Nine counts appear, including the actual 0 in the top-right cell; no percentage replaces a count."
+      },
+      "confusion-matrix-scope": {
+        "answer": "yes",
+        "evidence": "Slate subtitle 'US support test set · 2,400 held-out tickets, 2025' gives the dataset and split."
+      },
+      "confusion-matrix-single-scale": {
+        "answer": "yes",
+        "evidence": "A single blue ramp for all cells: deep blue on the diagonal and one blue-grey tint on every off-diagonal cell."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Row names sit left of their cell rows and column names above their columns, under the two axis titles."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Billing, Returns and Shipping repeat the plain wording of the headline."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars in this exhibit; names sit beside a cell grid, left aligned at x about 124."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy names on the near-white slide clear AA easily."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "White numerals on deep blue and dark numerals on blue-grey tint both exceed 4.5:1."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy headline and slate subtitle on the near-white slide pass 4.5:1."
+      }
+    }
+  },
   "history": [
     {
       "definition": "sha256:2b210571c0e2191c4a80da0b0f00fd57bd9a5041aca2b448c4897b26e821b530",

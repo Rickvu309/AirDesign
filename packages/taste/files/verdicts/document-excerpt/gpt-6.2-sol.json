@@ -1,178 +1,14 @@
 {
   "block": "document-excerpt",
-  "definition": "sha256:663d9f53fe1caf2c1ed648a6f7e0c3e92bf5fca647097cbafa0186de217f4f13",
+  "definition": "sha256:a3b0e337024ed8f0d43a008db8405afd595f8cfb9d39d567c6eb82bf09516569",
   "checklist": "sha256:703c12413437763e984467f21e597d99bbd2ab273fdea41bd29a4492ca09628a",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
-  "date": "2026-12-04",
-  "images": {
-    "clinical": "sha256:719c3f7ec06f16205218669d38180768f64c2c0160254726e6e895ddc4da15a3",
-    "consulting": "sha256:63f550263273ea9d38beb5450e6a1d7cf4cb413143e7f6526feb37599101b246",
-    "editorial": "sha256:2122cac9cc2bfed61180f3f4f5662b68736ee5925568d5f62a81c0a954c14b70",
-    "midnight": "sha256:3d1c939f96e04daf7621034ee1025e672ca893f1dba0df6f940330ed41c90e55",
-    "neutral": "sha256:3b35b79b7beda43ff3f9fa60a0f398baaea92d7e770b8d0effc498a67e7106d0",
-    "technical": "sha256:24b1b939416228d265838f184806de5e6bdacdb0cad7d566c1528bb05210f934"
-  },
-  "answers": {
-    "clinical": {
-      "document-excerpt-01": {
-        "answer": "yes",
-        "evidence": "Two blue outlines on the source page enclose the three lines of Section 1 and just the age phrase within Section 2."
-      },
-      "document-excerpt-02": {
-        "answer": "yes",
-        "evidence": "The lead from the Section 1 box runs to the three-line quotation, while the lower lead lands on the single-line age quotation."
-      },
-      "document-excerpt-03": {
-        "answer": "yes",
-        "evidence": "The boxes appear below the preamble and above the bottom footnote, with the Article I heading and the intervening Section 2 text still shown."
-      },
-      "document-excerpt-04": {
-        "answer": "yes",
-        "evidence": "The slate identification line reads U.S. Constitution and Senate Manual p. 569, and the page image retains the Article I heading."
-      },
-      "document-excerpt-05": {
-        "answer": "yes",
-        "evidence": "The author headline about Congress and eligibility sits above the citation, with each constitutional quotation on its own pale panel below."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The heavy charcoal title and slate-blue citation both stand out from the white canvas, including the short second title line."
-      }
-    },
-    "consulting": {
-      "document-excerpt-01": {
-        "answer": "yes",
-        "evidence": "A vivid blue rectangle frames the entire passage starting at Section 1. A second, much shorter outline picks out the lower line ending at Years."
-      },
-      "document-excerpt-02": {
-        "answer": "yes",
-        "evidence": "The blue leaders leave the two rectangles at distinct heights and meet the left edges of the matching gray quotation panels in page order."
-      },
-      "document-excerpt-03": {
-        "answer": "yes",
-        "evidence": "The page reproduces the Constitution title at top and printed 569 at bottom, leaving surrounding sections and marginal numbers visible beside the marked lines."
-      },
-      "document-excerpt-04": {
-        "answer": "yes",
-        "evidence": "The enlarged citation names the U.S. Constitution and Senate Manual p. 569, and the same page number is visible under the scan's footnote."
-      },
-      "document-excerpt-05": {
-        "answer": "yes",
-        "evidence": "A larger, heavier interpretive heading is positioned outside the excerpt panels, and opening and closing marks identify the constitutional text as quotations."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The nearly black two-line headline and medium-dark attribution remain clearly legible on the white behind the right column."
-      }
-    },
-    "editorial": {
-      "document-excerpt-01": {
-        "answer": "yes",
-        "evidence": "Thin rust rectangles on the white facsimile separate the opening legislative-powers paragraph and the age clause from unmarked text around them."
-      },
-      "document-excerpt-02": {
-        "answer": "yes",
-        "evidence": "Two rust leaders connect the source selections to beige panels, with the taller Congressional quotation above the short age quotation."
-      },
-      "document-excerpt-03": {
-        "answer": "yes",
-        "evidence": "The white page retains its top and bottom margins. The selected lines sit below Article I and above the long paragraph and footnote near the base."
-      },
-      "document-excerpt-04": {
-        "answer": "yes",
-        "evidence": "The brown-gray credit gives U.S. Constitution and Senate Manual p. 569, and the reproduced page supplies the section headings around both selections."
-      },
-      "document-excerpt-05": {
-        "answer": "yes",
-        "evidence": "The interpretation is a bold heading on the cream slide, while the four-line passage and lower one-line fragment start with quotation marks within filled beige boxes."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Black title strokes and a dark brown-gray citation are visibly distinct against the warm off-white page surround."
-      }
-    },
-    "midnight": {
-      "document-excerpt-01": {
-        "answer": "yes",
-        "evidence": "On the white source page a blue outline sits just under Article I, and a thinner-height rectangle catches the age phrase between ordinary black lines."
-      },
-      "document-excerpt-02": {
-        "answer": "yes",
-        "evidence": "The pale-blue leaders cross the navy gap from each outlined passage to its own slate box, with the age line connected to the lower box."
-      },
-      "document-excerpt-03": {
-        "answer": "yes",
-        "evidence": "A full white page against the dark canvas shows the preamble and adjacent numbered clauses, so the two outlines can be located in the upper half of the main text."
-      },
-      "document-excerpt-04": {
-        "answer": "yes",
-        "evidence": "The light citation beside the scan identifies the Constitution and Senate Manual page 569. The same number appears at the foot of the white page."
-      },
-      "document-excerpt-05": {
-        "answer": "yes",
-        "evidence": "The bold white interpretation sits in the open navy space above the citation. The document wording is in quotation marks on separately filled slate surfaces."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The headline is bright white on navy, and the lighter blue-gray of the citation gives its page number clear contrast as well."
-      }
-    },
-    "neutral": {
-      "document-excerpt-01": {
-        "answer": "yes",
-        "evidence": "A cobalt outline catches the start of Article I's Section 1. Farther down a smaller outline identifies the exact twenty-five-years words."
-      },
-      "document-excerpt-02": {
-        "answer": "yes",
-        "evidence": "The upper blue diagonal targets the tall light-gray callout containing the Senate and House wording, while the lower diagonal targets the narrow callout about age."
-      },
-      "document-excerpt-03": {
-        "answer": "yes",
-        "evidence": "The page includes the Constitution masthead, preamble and original footnote, showing where both highlighted passages sit well within the page."
-      },
-      "document-excerpt-04": {
-        "answer": "yes",
-        "evidence": "The slide title identifies Article I and the line directly below gives the U.S. Constitution, Senate Manual and page 569."
-      },
-      "document-excerpt-05": {
-        "answer": "yes",
-        "evidence": "The title and source line sit on the white slide surface and outside the two gray quotation cards, whose text is marked with curly quotes."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The near-black heading reads clearly even where it wraps, and the gray document identification remains clear on the white background."
-      }
-    },
-    "technical": {
-      "document-excerpt-01": {
-        "answer": "yes",
-        "evidence": "Dark-blue borders surround the Section 1 text down to Representatives and separately the line that sets the minimum age."
-      },
-      "document-excerpt-02": {
-        "answer": "yes",
-        "evidence": "The upper blue line meets the left edge of the taller four-line callout, and the lower line starts at the age outline and meets the single-line block."
-      },
-      "document-excerpt-03": {
-        "answer": "yes",
-        "evidence": "The white source page preserves the header rules, visible subsection numbers and bottom note. The outlined evidence remains in its place among the surrounding paragraphs."
-      },
-      "document-excerpt-04": {
-        "answer": "yes",
-        "evidence": "Senate Manual p. 569 appears directly under the Article I headline along with U.S. Constitution, while the source view shows the original section and page markings."
-      },
-      "document-excerpt-05": {
-        "answer": "yes",
-        "evidence": "The eligibility interpretation is set in heavy navy above the source line. Both pieces of constitutional wording are quoted inside light-blue panels below that line."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The dark navy headline and slightly lighter slate-blue citation stay distinct against the pale cool background."
-      }
-    }
-  },
+  "date": "2026-12-06",
+  "images": {},
+  "answers": {},
   "history": [
     {
       "definition": "sha256:59e130342c3ef05c22248bbd1b3707404953625e1128fa5c7e637b87d96a2f4b",
@@ -531,6 +367,395 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:663d9f53fe1caf2c1ed648a6f7e0c3e92bf5fca647097cbafa0186de217f4f13",
+      "checklist": "sha256:703c12413437763e984467f21e597d99bbd2ab273fdea41bd29a4492ca09628a",
+      "images": {
+        "clinical": "sha256:719c3f7ec06f16205218669d38180768f64c2c0160254726e6e895ddc4da15a3",
+        "consulting": "sha256:63f550263273ea9d38beb5450e6a1d7cf4cb413143e7f6526feb37599101b246",
+        "editorial": "sha256:2122cac9cc2bfed61180f3f4f5662b68736ee5925568d5f62a81c0a954c14b70",
+        "midnight": "sha256:3d1c939f96e04daf7621034ee1025e672ca893f1dba0df6f940330ed41c90e55",
+        "neutral": "sha256:3b35b79b7beda43ff3f9fa60a0f398baaea92d7e770b8d0effc498a67e7106d0",
+        "technical": "sha256:24b1b939416228d265838f184806de5e6bdacdb0cad7d566c1528bb05210f934"
+      },
+      "date": "2026-12-06",
+      "answers": {
+        "clinical": {
+          "document-excerpt-01": {
+            "answer": "yes",
+            "evidence": "Two blue outlines on the source page enclose the three lines of Section 1 and just the age phrase within Section 2."
+          },
+          "document-excerpt-02": {
+            "answer": "yes",
+            "evidence": "The lead from the Section 1 box runs to the three-line quotation, while the lower lead lands on the single-line age quotation."
+          },
+          "document-excerpt-03": {
+            "answer": "yes",
+            "evidence": "The boxes appear below the preamble and above the bottom footnote, with the Article I heading and the intervening Section 2 text still shown."
+          },
+          "document-excerpt-04": {
+            "answer": "yes",
+            "evidence": "The slate identification line reads U.S. Constitution and Senate Manual p. 569, and the page image retains the Article I heading."
+          },
+          "document-excerpt-05": {
+            "answer": "yes",
+            "evidence": "The author headline about Congress and eligibility sits above the citation, with each constitutional quotation on its own pale panel below."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The heavy charcoal title and slate-blue citation both stand out from the white canvas, including the short second title line."
+          }
+        },
+        "consulting": {
+          "document-excerpt-01": {
+            "answer": "yes",
+            "evidence": "A vivid blue rectangle frames the entire passage starting at Section 1. A second, much shorter outline picks out the lower line ending at Years."
+          },
+          "document-excerpt-02": {
+            "answer": "yes",
+            "evidence": "The blue leaders leave the two rectangles at distinct heights and meet the left edges of the matching gray quotation panels in page order."
+          },
+          "document-excerpt-03": {
+            "answer": "yes",
+            "evidence": "The page reproduces the Constitution title at top and printed 569 at bottom, leaving surrounding sections and marginal numbers visible beside the marked lines."
+          },
+          "document-excerpt-04": {
+            "answer": "yes",
+            "evidence": "The enlarged citation names the U.S. Constitution and Senate Manual p. 569, and the same page number is visible under the scan's footnote."
+          },
+          "document-excerpt-05": {
+            "answer": "yes",
+            "evidence": "A larger, heavier interpretive heading is positioned outside the excerpt panels, and opening and closing marks identify the constitutional text as quotations."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The nearly black two-line headline and medium-dark attribution remain clearly legible on the white behind the right column."
+          }
+        },
+        "editorial": {
+          "document-excerpt-01": {
+            "answer": "yes",
+            "evidence": "Thin rust rectangles on the white facsimile separate the opening legislative-powers paragraph and the age clause from unmarked text around them."
+          },
+          "document-excerpt-02": {
+            "answer": "yes",
+            "evidence": "Two rust leaders connect the source selections to beige panels, with the taller Congressional quotation above the short age quotation."
+          },
+          "document-excerpt-03": {
+            "answer": "yes",
+            "evidence": "The white page retains its top and bottom margins. The selected lines sit below Article I and above the long paragraph and footnote near the base."
+          },
+          "document-excerpt-04": {
+            "answer": "yes",
+            "evidence": "The brown-gray credit gives U.S. Constitution and Senate Manual p. 569, and the reproduced page supplies the section headings around both selections."
+          },
+          "document-excerpt-05": {
+            "answer": "yes",
+            "evidence": "The interpretation is a bold heading on the cream slide, while the four-line passage and lower one-line fragment start with quotation marks within filled beige boxes."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Black title strokes and a dark brown-gray citation are visibly distinct against the warm off-white page surround."
+          }
+        },
+        "midnight": {
+          "document-excerpt-01": {
+            "answer": "yes",
+            "evidence": "On the white source page a blue outline sits just under Article I, and a thinner-height rectangle catches the age phrase between ordinary black lines."
+          },
+          "document-excerpt-02": {
+            "answer": "yes",
+            "evidence": "The pale-blue leaders cross the navy gap from each outlined passage to its own slate box, with the age line connected to the lower box."
+          },
+          "document-excerpt-03": {
+            "answer": "yes",
+            "evidence": "A full white page against the dark canvas shows the preamble and adjacent numbered clauses, so the two outlines can be located in the upper half of the main text."
+          },
+          "document-excerpt-04": {
+            "answer": "yes",
+            "evidence": "The light citation beside the scan identifies the Constitution and Senate Manual page 569. The same number appears at the foot of the white page."
+          },
+          "document-excerpt-05": {
+            "answer": "yes",
+            "evidence": "The bold white interpretation sits in the open navy space above the citation. The document wording is in quotation marks on separately filled slate surfaces."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The headline is bright white on navy, and the lighter blue-gray of the citation gives its page number clear contrast as well."
+          }
+        },
+        "neutral": {
+          "document-excerpt-01": {
+            "answer": "yes",
+            "evidence": "A cobalt outline catches the start of Article I's Section 1. Farther down a smaller outline identifies the exact twenty-five-years words."
+          },
+          "document-excerpt-02": {
+            "answer": "yes",
+            "evidence": "The upper blue diagonal targets the tall light-gray callout containing the Senate and House wording, while the lower diagonal targets the narrow callout about age."
+          },
+          "document-excerpt-03": {
+            "answer": "yes",
+            "evidence": "The page includes the Constitution masthead, preamble and original footnote, showing where both highlighted passages sit well within the page."
+          },
+          "document-excerpt-04": {
+            "answer": "yes",
+            "evidence": "The slide title identifies Article I and the line directly below gives the U.S. Constitution, Senate Manual and page 569."
+          },
+          "document-excerpt-05": {
+            "answer": "yes",
+            "evidence": "The title and source line sit on the white slide surface and outside the two gray quotation cards, whose text is marked with curly quotes."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The near-black heading reads clearly even where it wraps, and the gray document identification remains clear on the white background."
+          }
+        },
+        "technical": {
+          "document-excerpt-01": {
+            "answer": "yes",
+            "evidence": "Dark-blue borders surround the Section 1 text down to Representatives and separately the line that sets the minimum age."
+          },
+          "document-excerpt-02": {
+            "answer": "yes",
+            "evidence": "The upper blue line meets the left edge of the taller four-line callout, and the lower line starts at the age outline and meets the single-line block."
+          },
+          "document-excerpt-03": {
+            "answer": "yes",
+            "evidence": "The white source page preserves the header rules, visible subsection numbers and bottom note. The outlined evidence remains in its place among the surrounding paragraphs."
+          },
+          "document-excerpt-04": {
+            "answer": "yes",
+            "evidence": "Senate Manual p. 569 appears directly under the Article I headline along with U.S. Constitution, while the source view shows the original section and page markings."
+          },
+          "document-excerpt-05": {
+            "answer": "yes",
+            "evidence": "The eligibility interpretation is set in heavy navy above the source line. Both pieces of constitutional wording are quoted inside light-blue panels below that line."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The dark navy headline and slightly lighter slate-blue citation stay distinct against the pale cool background."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "document-excerpt-01",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "document-excerpt-02",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "document-excerpt-03",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "document-excerpt-04",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "document-excerpt-05",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-contrast",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "document-excerpt-01",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "document-excerpt-02",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "document-excerpt-03",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "document-excerpt-04",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "document-excerpt-05",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-contrast",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "document-excerpt-01",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "document-excerpt-02",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "document-excerpt-03",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "document-excerpt-04",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "document-excerpt-05",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-contrast",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "document-excerpt-01",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "document-excerpt-02",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "document-excerpt-03",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "document-excerpt-04",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "document-excerpt-05",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-contrast",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "document-excerpt-01",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "document-excerpt-02",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "document-excerpt-03",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "document-excerpt-04",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "document-excerpt-05",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-contrast",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "document-excerpt-01",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "document-excerpt-02",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "document-excerpt-03",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "document-excerpt-04",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "document-excerpt-05",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-contrast",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        }
+      ]
     }
   ]
 }

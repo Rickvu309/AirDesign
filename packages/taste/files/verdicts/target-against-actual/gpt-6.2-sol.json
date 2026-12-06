@@ -1,682 +1,14 @@
 {
   "block": "target-against-actual",
-  "definition": "sha256:ae8ab02de0a8c6b609d42ffb313900c12c13d818bd81d230b2f3d77ce3e6ee50",
+  "definition": "sha256:fa99d8ac87202a1ef135f21d733d5480e97c7a96444fa8c53f733485e5b73718",
   "checklist": "sha256:0efdd39eb5fa999be704c581958b7a013941c3238a0cf89f9159348982d8bac3",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
-  "date": "2026-12-05",
-  "images": {
-    "clinical": "sha256:cf9618b720265d8c0b76b928e5bde5b459c9dd8274a96e4c183c087de4992c73",
-    "consulting": "sha256:54d84c7240a9e64d6f2dcb98934f52c4fbdf185e72c192a0e497a17c60f5804c",
-    "editorial": "sha256:bc1103aaf13bf121154c9205dbd287eb45fbdc24f2ce66296e9859d2dd82b61e",
-    "midnight": "sha256:953247747169c8d40a812d32eae1c083c4eab568f7db326f1900fb5f9fe46282",
-    "neutral": "sha256:8bd90e56707fea78112df4396c4d4cc591ffa61aff2335026fb3d3d59585f2fc",
-    "technical": "sha256:d5243564177199a146d1256ff40e2ff4396eaee29c1aba9b596d8ee7e181b8af"
-  },
-  "answers": {
-    "clinical": {
-      "target-marker-form": {
-        "answer": "yes",
-        "evidence": "A narrow charcoal tick crosses the two light-gray bars and appears on the same row beyond the end of the blue bar. The strokes are much thinner than the bar bodies."
-      },
-      "target-same-position": {
-        "answer": "yes",
-        "evidence": "The benchmark for First Nations staff intersects that bar's centerline. The first-language benchmark sits farther right but is vertically centered with its blue bar."
-      },
-      "target-named": {
-        "answer": "yes",
-        "evidence": "The word Benchmark appears directly over the tall dark stroke on the Women row, tying that name to the target mark."
-      },
-      "target-zero": {
-        "answer": "yes",
-        "evidence": "Each bar begins at the common vertical baseline. The 3.6 and 3.8 bars extend only a small fraction of the 54.5 bar's width, consistent with a zero origin."
-      },
-      "target-miss-readable": {
-        "answer": "yes",
-        "evidence": "The 3.8 bar ends well to the left of its benchmark stroke, leaving a broad blank interval that shows the miss independently of the blue accent."
-      },
-      "target-bands": {
-        "answer": "n/a",
-        "evidence": "There are no shaded ranges behind the bars. The gray rectangles are the actual bars for the two rows that meet the benchmark, on a white plot."
-      },
-      "target-order": {
-        "answer": "yes",
-        "evidence": "The first bar clears its tick by about 4.5 points, the second by about one point, and the third falls far short. The signed gaps descend."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Actual is printed in the long gray bar, Benchmark is above its intersecting tick, and the three category labels sit alongside their respective bars."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The mark label uses 'Benchmark', matching what the title calls the three staff representation comparisons."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The category names and the right-hand numbers read horizontally. The two lines for the first-language category are both level."
-      },
-      "label-long-category": {
-        "answer": "no",
-        "evidence": "The full 33-character 'First language other than English' is split after 'other' into two lines. The wording itself remains long."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "Women, First Nations staff, and both lines of the lower category end just to the left of the vertical bar origin, sharing a right edge."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark charcoal category names sit on white, and the dark Actual label is clearly legible on its light-gray bar."
-      },
-      "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "54.5, 3.6 and bold 3.8 each start in the white space directly to the right of their positive bar ends."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "There are no vertical columns with exterior labels. The three bars run horizontally and carry numbers after their right tips."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No separate variance mark appears. A benchmark tick and the end of each actual bar indicate the difference by their spacing."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "The exhibit has no line series. Each category is drawn as a filled horizontal bar annotated with its actual share."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No negative numbers are printed. All three actuals extend rightward from the baseline and are labeled 54.5, 3.6 and 3.8."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "None of the actual labels exceeds three digits. The longest shown is 54.5, with three digits and a decimal point."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "The three values use charcoal on white, including the bold 3.8 in the blank area between the blue bar and its tick."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "The bold line starting 'Two of three' heads the exhibit above the lighter organization and year line."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The headline says two benchmarks were met. The top and middle bar ends pass their ticks, and the bottom bar ends well short."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The subtitle identifies share of staff in percent, names Central West Catchment Management Authority as the coverage, and specifies 2011."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The title block spells out the reporting authority beneath the finding and identifies the unit as share of staff (%) for 2011."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The bold dark title and slate subtitle both have clearly defined letterforms on the white space above the plot."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "The bottom line identifies Central West Catchment Management Authority's 2010–11 Annual Report and gives page 25."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "The source line sits below the baseline in clear white space and uses a dark blue-gray with well-defined strokes."
-      }
-    },
-    "consulting": {
-      "target-marker-form": {
-        "answer": "yes",
-        "evidence": "The benchmark marks are slim navy strokes about as tall as the bars, protruding slightly above and below the top two gray bodies and matching the height on the miss row."
-      },
-      "target-same-position": {
-        "answer": "yes",
-        "evidence": "The 54.5 actual and the rightmost benchmark share the Women row. The middle and bottom ticks line up with the centers of their own bars too."
-      },
-      "target-named": {
-        "answer": "yes",
-        "evidence": "Benchmark is written at the upper right of the plot immediately above the Women tick, with the bar itself labeled Actual."
-      },
-      "target-zero": {
-        "answer": "yes",
-        "evidence": "The left rule is the common origin for the gray and vivid-blue bars. The 54.5 bar spans well over ten times the width of either single-digit bar."
-      },
-      "target-miss-readable": {
-        "answer": "yes",
-        "evidence": "The bottom bar's 3.8 appears near the baseline, while its benchmark is much farther right at the same height. The visible gap carries the comparison."
-      },
-      "target-bands": {
-        "answer": "n/a",
-        "evidence": "The field beyond each bar is unshaded white. The exhibit uses individual benchmark strokes rather than background rating bands."
-      },
-      "target-order": {
-        "answer": "yes",
-        "evidence": "Women has the largest positive distance past the benchmark, First Nations staff ends just past its marker, and the first-language row is the only shortfall."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "The upper row demonstrates the mapping directly with Actual printed within the wide rectangle and Benchmark centered above the narrow line."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The word above the comparison stroke is 'Benchmark', the singular of the term in the headline."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Benchmark is upright over the vertical tick, and the bar names and numbers are unrotated."
-      },
-      "label-long-category": {
-        "answer": "no",
-        "evidence": "The label for the bottom row still reads 'First language other than English' in full, with 'than English' moved onto a second line."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The right edge of Women lines up with the end of First Nations staff and the end of each line of the bottom category before the baseline."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Benchmark and the row names are deep navy on white. Actual in the same navy remains clear inside the pale-gray fill."
-      },
-      "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "The vivid-blue bar is followed by 3.8 at its right edge, and the two gray bars likewise carry 54.5 and 3.6 outside their right ends."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No upright columns appear. The exterior value text sits at the ends of left-to-right bars."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "There is no delta symbol or bar to label. The bold 3.8 belongs to the actual bar while the separate navy stroke marks the benchmark."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "The chart displays three independent horizontal comparisons, with no connected line or associated point labels."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "There are no negative labeled values. Even the highlighted miss is printed as the positive actual 3.8."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "The two short actual labels are 3.6 and 3.8, and the longest is 54.5. None has four or more digits."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "The small navy 3.6 and 54.5 at the gray bar ends are clear on white, as is the heavier 3.8 beside the blue bar."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "A broad bold navy heading above the plot reads 'Two of three staff representation benchmarks were met'."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The header gives the two-out-of-three result, visible in the two gray bars crossing their strokes and the low blue bar ending before its stroke."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The subtitle runs from the named Central West authority through 'share of staff' to 2011 and the parenthesized percent unit."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Beneath the headline, the subtitle specifies the reporting organization and the 2011 staff share in percent. The headline identifies the comparison as against benchmarks."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The title uses very dark navy above a dark gray subtitle, each against an uninterrupted white field."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "The line after Source names the authority and the 2010–11 Annual Report, followed by the specific page, p. 25."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "The footer is dark gray on white and the report year and page are legible at the same tone as the rest of the line."
-      }
-    },
-    "editorial": {
-      "target-marker-form": {
-        "answer": "yes",
-        "evidence": "The almost-black targets use narrow vertical strokes. On the top two taupe bars each line projects a little beyond the fill, and the lower stroke keeps that scale in the gap row."
-      },
-      "target-same-position": {
-        "answer": "yes",
-        "evidence": "Each marker is centered at the vertical level of its category. The rust actual and its distant tick share a row with no separate target bar."
-      },
-      "target-named": {
-        "answer": "yes",
-        "evidence": "The upper comparison stroke has Benchmark printed directly above it, and the headline also refers to benchmarks."
-      },
-      "target-zero": {
-        "answer": "yes",
-        "evidence": "All three fills begin flush with the vertical rule. The short taupe 3.6 bar and slightly longer rust 3.8 bar are proportional to the long 54.5 bar."
-      },
-      "target-miss-readable": {
-        "answer": "yes",
-        "evidence": "The rust rectangle ends near the left, with the black benchmark line isolated farther right on the cream field. Those positions make the miss apparent."
-      },
-      "target-bands": {
-        "answer": "n/a",
-        "evidence": "No poor-to-good shading appears behind the data. Cream continues through the plot except for the actual rectangles, baseline and thin reference lines."
-      },
-      "target-order": {
-        "answer": "yes",
-        "evidence": "Reading down, the top taupe bar extends clearly past its marker, the middle one extends only a little past, and the rust bar misses by a wide margin."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "The labels pair by placement. Actual sits within the long fill, Benchmark is centered over its stroke, and each category precedes its own bar."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The comparison is named plainly as 'Benchmark' above the tick, using the headline's word for those thresholds."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The Actual word inside the first bar, the category names to the left and the three numbers to the right all read on horizontal baselines."
-      },
-      "label-long-category": {
-        "answer": "no",
-        "evidence": "The bottom label keeps every word of 'First language other than English' and fits only by wrapping into two lines before the rust bar."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The last letters of Women, staff, other and English all sit on the same vertical edge just before the plot."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "The near-black category labels contrast with cream, and Actual remains clear over the light taupe rectangle."
-      },
-      "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "3.6 and 54.5 are just right of the ends of the taupe bars. The bolder 3.8 follows the end of the short rust bar on the cream field."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "There are no exterior labels on vertical columns. The rust and taupe bars extend sideways and each has its value to the right."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No dedicated change mark is labeled. The bottom row gives the actual 3.8 beside its fill and leaves the space leading to the benchmark open."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No connected line or plotted points appear. The exhibit compares three category bars with short vertical benchmarks."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No negative values are labeled. The rust bar reads 3.8 and the taupe bars read 54.5 and 3.6, all positive shares."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "No label uses more than three digits. The cream margin around the bar ends contains just 54.5, 3.6 and 3.8 as value labels."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "All three actual values are drawn in nearly black text on cream outside the marks, including the bold value at the end of the rust bar."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "The sentence about two of three benchmarks is the larger heavy line above the warm-gray subtitle."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The headline's count is borne out by the two taupe bars extending past their ticks, with the rust bar the only shorter one."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The warm-gray subtitle identifies Central West Catchment Management Authority, share of staff in percent, and the year 2011."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The two-line header specifies staff representation against benchmarks for the named authority, with the period and units written as 'share of staff, 2011 (%)'."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The headline is almost black and the subtitle is warm charcoal. Both are plainly distinguished from the cream background."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "The footer under the chart names the authority's 2010–11 Annual Report and points to page 25 for this exhibit."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "The footer uses dark warm-gray lettering directly on cream, with the smaller punctuation and page number still legible."
-      }
-    },
-    "midnight": {
-      "target-marker-form": {
-        "answer": "yes",
-        "evidence": "The slender white strokes span each row's bar height and protrude slightly at top and bottom. The white benchmark on the missed row keeps the same form in open navy space."
-      },
-      "target-same-position": {
-        "answer": "yes",
-        "evidence": "The white benchmark on the bottom row is horizontally separated from the blue bar, but its center is at the same height. The other two markers cross their own bars centrally."
-      },
-      "target-named": {
-        "answer": "yes",
-        "evidence": "A near-white Benchmark caption anchors the far-right stroke above the Women bar, with Actual printed inside the fill to identify the two marks."
-      },
-      "target-zero": {
-        "answer": "yes",
-        "evidence": "The muted vertical line anchors the left end of every mark. The single-digit blue and slate bars are each only about a fifteenth as long as the 54.5 bar."
-      },
-      "target-miss-readable": {
-        "answer": "yes",
-        "evidence": "After the bold white 3.8 there is a long stretch of navy before the bottom white stroke. The actual so visibly undershoots the reference that the hue is unnecessary."
-      },
-      "target-bands": {
-        "answer": "n/a",
-        "evidence": "There are no shaded quality bands. The navy field stays uniform behind the solid slate and periwinkle actual bars."
-      },
-      "target-order": {
-        "answer": "yes",
-        "evidence": "The observed-minus-benchmark gap steps from visibly positive on the long top bar, to slightly positive in the middle, to negative on the periwinkle row."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Actual appears in white on the long slate rectangle and Benchmark above its white tick. The category names sit in line with the rows they identify."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The white label above the stroke says 'Benchmark', the same plain term used in the finding to describe the comparisons."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Both lines of the lower category and the nearby bold 3.8 read left to right on the navy field. The top-row mark annotations are horizontal too."
-      },
-      "label-long-category": {
-        "answer": "no",
-        "evidence": "The longest label remains 'First language other than English'. It takes two lines against the navy field and retains all its words."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The white category captions share the same right margin, including both lines of the wide lower caption, which end just before the gray baseline."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "The row names and Benchmark are near white on navy. The white Actual label remains distinct from the lighter slate bar behind it."
-      },
-      "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "The three positive values sit on the navy background immediately beyond the right tips of the two slate bars and the blue bar."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "The dark plot contains no vertical columns. Its value text follows horizontal bar ends at the center height of each row."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance mark is drawn on the navy plot. The white ticks give references, while 54.5, 3.6 and 3.8 attach to bar ends."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No time-series line appears. Three horizontal actual bars on the dark field each carry their own value."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "The three white labels give positive actual shares. The shortfall row remains labeled 3.8 with no negative value plotted."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "There are no four-digit value labels. The three labels outside the dark-field bars use either two or three digits plus the decimal point."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "The numeric labels are near white on deep navy, with the bold 3.8 clearly separated from both the bar and the white tick."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "The bold white sentence ending 'benchmarks were met' is placed above the blue-gray context line and opens the exhibit."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The white title states that two benchmarks were met. Two slate bars clear their white strokes while the bright blue actual stops short."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The blue-gray line below the headline identifies the authority workforce, the percentage share measure and 2011."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The header identifies the reporting unit as Central West Catchment Management Authority, and supplies the period and unit as 2011 share of staff (%)."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The near-white headline and softly lit blue-gray subtitle both remain strongly defined against the dark navy field."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "The light slate source note cites the annual report by the named authority for 2010–11 and pinpoints p. 25."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "The muted light slate source is distinct against the navy margin below the plot, including the year range and page reference."
-      }
-    },
-    "neutral": {
-      "target-marker-form": {
-        "answer": "yes",
-        "evidence": "Each benchmark is a thin near-black line, crossing the height of its own row's bar with small protrusions. The line on the blue row has the same light stroke weight even though the bar stops earlier."
-      },
-      "target-same-position": {
-        "answer": "yes",
-        "evidence": "The top and middle black strokes overlap their gray bars, and the third is centered at the blue bar's height out in the white space."
-      },
-      "target-named": {
-        "answer": "yes",
-        "evidence": "A black Benchmark label is centered above the upper reference line, giving the repeated vertical stroke a meaning."
-      },
-      "target-zero": {
-        "answer": "yes",
-        "evidence": "Three filled rectangles begin against one gray vertical origin. The nearly equal 3.6 and 3.8 widths and much longer 54.5 width show the values share an untruncated scale."
-      },
-      "target-miss-readable": {
-        "answer": "yes",
-        "evidence": "The blue bar is the miss because its right edge, labeled 3.8, leaves a large gap to the black stroke. The two gray actuals extend through their strokes."
-      },
-      "target-bands": {
-        "answer": "n/a",
-        "evidence": "No shaded performance zones occupy the plot. Gray appears only as the baseline and the two filled actuals, with blank white space beyond them."
-      },
-      "target-order": {
-        "answer": "yes",
-        "evidence": "The three rows go from the longest overage beyond a marker to a much smaller overage and finally to the 3.8 result that misses."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "A reader can link 'Actual' to the rectangle containing it and 'Benchmark' to the line directly below it. The category text starts each row."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The title counts benchmarks and the annotation calls the first comparison mark Benchmark. Both use the same term for the reference."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Women and First Nations staff are level, and both lines of the final category remain upright. The three value labels are level as well."
-      },
-      "label-long-category": {
-        "answer": "no",
-        "evidence": "The longest category is left as the full phrase 'First language other than English'. Breaking it in two keeps the wording intact but does not shorten it."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The category names align on the right with a consistent white gutter to the origin line. The split first-language label also uses that edge on both lines."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "The dark row text and Benchmark sit over white, and the similarly dark Actual word has ample separation from the gray fill behind it."
-      },
-      "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "Each rightward fill has its value immediately after its right edge, with regular 54.5 and 3.6 and heavier 3.8 outside their bars."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "There are no vertical columns. The numeric captions read off the right ends of three horizontal marks."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "The exhibit has no mark of the signed difference. The shortfall is implicit in the white space between the blue actual and the isolated benchmark."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line-chart points are plotted. The near-black strokes are separate comparison markers for the three horizontal bars."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "There are no printed negative actuals or gaps. The visible numbers at the bar ends are 54.5, 3.6 and 3.8."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "The end labels have one decimal place and at most three digits, including the leading two digits of 54.5."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "The value text is near black in white space, including the bold 3.8 that sits a small distance away from the cobalt bar end."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "A bold black line about staff representation sits first at upper left, above the gray subtitle and the chart."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Two gray actuals pass their black benchmark strokes and the blue actual does not reach its stroke, confirming the two-of-three claim."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The subtitle gives the workforce scope through the Central West authority's name, labels the share of staff measure and supplies the 2011 reference year."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The headline and subtitle together name the benchmark comparison, the reporting authority and the unit and period, 2011 staff share in percent."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The large near-black title and smaller slate subtitle are both sharply visible on white above the plotting region."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "The source note lists the Central West Catchment Management Authority's 2010–11 Annual Report, specifying page 25."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "The footer is dark slate on white, with the printed 'p. 25' as visible as the publication name."
-      }
-    },
-    "technical": {
-      "target-marker-form": {
-        "answer": "yes",
-        "evidence": "The targets are slim navy rules that extend only slightly above and below each thick rectangular actual. Where the lower actual falls short, its rule is drawn at the same height farther along."
-      },
-      "target-same-position": {
-        "answer": "yes",
-        "evidence": "The three navy ticks sit on the Women, First Nations staff and first-language centerlines. The low actual and detached reference are aligned across the bottom row."
-      },
-      "target-named": {
-        "answer": "yes",
-        "evidence": "The chart prints Benchmark above the top navy mark, identifying the role of the same style of mark repeated below."
-      },
-      "target-zero": {
-        "answer": "yes",
-        "evidence": "The actuals all touch the same left rule, and their widths track their absolute percentages, from the two small single-digit values up to 54.5."
-      },
-      "target-miss-readable": {
-        "answer": "yes",
-        "evidence": "The navy-blue actual ends near the axis with 3.8 beside it. Its benchmark is far beyond that on the same line, so the positions show the shortfall."
-      },
-      "target-bands": {
-        "answer": "n/a",
-        "evidence": "No graded bands run behind the bars. The pale blue-gray slide background remains uniform between the ends and the reference marks."
-      },
-      "target-order": {
-        "answer": "yes",
-        "evidence": "Top to bottom, the actual goes from roughly 4.5 points above benchmark to roughly one point above, then to a conspicuous deficit on the last row."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "The first row labels the two encodings in place, with Benchmark over the thin marker and Actual on the broad light-slate bar. Values sit next to the actual ends."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The chart annotation keeps the same 'Benchmark' wording the title uses for the reference each staff share is judged against."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The navy 'Benchmark' caption, the 54.5 readout and the two lines in the longest category all have level left-to-right baselines."
-      },
-      "label-long-category": {
-        "answer": "no",
-        "evidence": "The lower category uses two lines for 'First language other than English'. The full phrase is retained at the same label size, with no shortening."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The shorter Women label and the wider multiline category both terminate at the same edge beside the baseline, as does First Nations staff."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Deep navy category text is well defined on pale blue-gray, and the Actual label is clearly darker than the muted slate fill beneath it."
-      },
-      "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "The labels 54.5, 3.6 and 3.8 are all right of their corresponding actual ends on the pale field. Each value is positive."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "This plot has no exterior-labeled columns. The long actual and both smaller actuals run horizontally from one vertical origin."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "There is no separately drawn variance symbol. Each row provides a solid actual with an end value and a narrow benchmark at the reference position."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "There is no connected line series. The data are three staff shares encoded with bar length and paired with vertical strokes."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No negative values are shown. The left baseline is followed by three right-extending actuals, including 3.8 on the missed benchmark row."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "No actual label runs beyond three digits. Both small shares are printed with one digit on either side of the point and 54.5 has one extra digit."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark navy numbers appear on the pale chart background, with the distant 54.5 at the right edge retaining the same strong contrast."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "The exhibit opens with a prominent heavy navy title about two benchmarks being met, directly above the explanatory subtitle."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The headline count matches the plot. The Women and First Nations staff actuals pass their lines while the first-language actual falls short by a large distance."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The line beneath the headline puts percent share of staff in the Central West Catchment Management Authority for 2011."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The full reporting name is visible beneath the title together with 'share of staff, 2011 (%)', giving measure, unit and period for the benchmark scenario."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Both the heavy navy headline and the dark slate subtitle have strong tonal separation from the very pale blue background."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "The lower-left source gives a publisher, Central West Catchment Management Authority, the 2010–11 Annual Report and the location p. 25."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "The source uses dark blue-gray type in the open pale margin below the chart, including the report title and page number."
-      }
-    }
-  },
+  "date": "2026-12-06",
+  "images": {},
+  "answers": {},
   "history": [
     {
       "definition": "sha256:95fb4900f430b950ccc877029cafa40de24822e053c752756a9949c253c92f79",
@@ -2332,6 +1664,1655 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:ae8ab02de0a8c6b609d42ffb313900c12c13d818bd81d230b2f3d77ce3e6ee50",
+      "checklist": "sha256:0efdd39eb5fa999be704c581958b7a013941c3238a0cf89f9159348982d8bac3",
+      "images": {
+        "clinical": "sha256:cf9618b720265d8c0b76b928e5bde5b459c9dd8274a96e4c183c087de4992c73",
+        "consulting": "sha256:54d84c7240a9e64d6f2dcb98934f52c4fbdf185e72c192a0e497a17c60f5804c",
+        "editorial": "sha256:bc1103aaf13bf121154c9205dbd287eb45fbdc24f2ce66296e9859d2dd82b61e",
+        "midnight": "sha256:953247747169c8d40a812d32eae1c083c4eab568f7db326f1900fb5f9fe46282",
+        "neutral": "sha256:8bd90e56707fea78112df4396c4d4cc591ffa61aff2335026fb3d3d59585f2fc",
+        "technical": "sha256:d5243564177199a146d1256ff40e2ff4396eaee29c1aba9b596d8ee7e181b8af"
+      },
+      "date": "2026-12-06",
+      "answers": {
+        "clinical": {
+          "target-marker-form": {
+            "answer": "yes",
+            "evidence": "A narrow charcoal tick crosses the two light-gray bars and appears on the same row beyond the end of the blue bar. The strokes are much thinner than the bar bodies."
+          },
+          "target-same-position": {
+            "answer": "yes",
+            "evidence": "The benchmark for First Nations staff intersects that bar's centerline. The first-language benchmark sits farther right but is vertically centered with its blue bar."
+          },
+          "target-named": {
+            "answer": "yes",
+            "evidence": "The word Benchmark appears directly over the tall dark stroke on the Women row, tying that name to the target mark."
+          },
+          "target-zero": {
+            "answer": "yes",
+            "evidence": "Each bar begins at the common vertical baseline. The 3.6 and 3.8 bars extend only a small fraction of the 54.5 bar's width, consistent with a zero origin."
+          },
+          "target-miss-readable": {
+            "answer": "yes",
+            "evidence": "The 3.8 bar ends well to the left of its benchmark stroke, leaving a broad blank interval that shows the miss independently of the blue accent."
+          },
+          "target-bands": {
+            "answer": "n/a",
+            "evidence": "There are no shaded ranges behind the bars. The gray rectangles are the actual bars for the two rows that meet the benchmark, on a white plot."
+          },
+          "target-order": {
+            "answer": "yes",
+            "evidence": "The first bar clears its tick by about 4.5 points, the second by about one point, and the third falls far short. The signed gaps descend."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Actual is printed in the long gray bar, Benchmark is above its intersecting tick, and the three category labels sit alongside their respective bars."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The mark label uses 'Benchmark', matching what the title calls the three staff representation comparisons."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The category names and the right-hand numbers read horizontally. The two lines for the first-language category are both level."
+          },
+          "label-long-category": {
+            "answer": "no",
+            "evidence": "The full 33-character 'First language other than English' is split after 'other' into two lines. The wording itself remains long."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "Women, First Nations staff, and both lines of the lower category end just to the left of the vertical bar origin, sharing a right edge."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark charcoal category names sit on white, and the dark Actual label is clearly legible on its light-gray bar."
+          },
+          "value-label-exterior-bar": {
+            "answer": "yes",
+            "evidence": "54.5, 3.6 and bold 3.8 each start in the white space directly to the right of their positive bar ends."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "There are no vertical columns with exterior labels. The three bars run horizontally and carry numbers after their right tips."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No separate variance mark appears. A benchmark tick and the end of each actual bar indicate the difference by their spacing."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "The exhibit has no line series. Each category is drawn as a filled horizontal bar annotated with its actual share."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative numbers are printed. All three actuals extend rightward from the baseline and are labeled 54.5, 3.6 and 3.8."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "None of the actual labels exceeds three digits. The longest shown is 54.5, with three digits and a decimal point."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "The three values use charcoal on white, including the bold 3.8 in the blank area between the blue bar and its tick."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The bold line starting 'Two of three' heads the exhibit above the lighter organization and year line."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The headline says two benchmarks were met. The top and middle bar ends pass their ticks, and the bottom bar ends well short."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The subtitle identifies share of staff in percent, names Central West Catchment Management Authority as the coverage, and specifies 2011."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "The title block spells out the reporting authority beneath the finding and identifies the unit as share of staff (%) for 2011."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The bold dark title and slate subtitle both have clearly defined letterforms on the white space above the plot."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "The bottom line identifies Central West Catchment Management Authority's 2010–11 Annual Report and gives page 25."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "The source line sits below the baseline in clear white space and uses a dark blue-gray with well-defined strokes."
+          }
+        },
+        "consulting": {
+          "target-marker-form": {
+            "answer": "yes",
+            "evidence": "The benchmark marks are slim navy strokes about as tall as the bars, protruding slightly above and below the top two gray bodies and matching the height on the miss row."
+          },
+          "target-same-position": {
+            "answer": "yes",
+            "evidence": "The 54.5 actual and the rightmost benchmark share the Women row. The middle and bottom ticks line up with the centers of their own bars too."
+          },
+          "target-named": {
+            "answer": "yes",
+            "evidence": "Benchmark is written at the upper right of the plot immediately above the Women tick, with the bar itself labeled Actual."
+          },
+          "target-zero": {
+            "answer": "yes",
+            "evidence": "The left rule is the common origin for the gray and vivid-blue bars. The 54.5 bar spans well over ten times the width of either single-digit bar."
+          },
+          "target-miss-readable": {
+            "answer": "yes",
+            "evidence": "The bottom bar's 3.8 appears near the baseline, while its benchmark is much farther right at the same height. The visible gap carries the comparison."
+          },
+          "target-bands": {
+            "answer": "n/a",
+            "evidence": "The field beyond each bar is unshaded white. The exhibit uses individual benchmark strokes rather than background rating bands."
+          },
+          "target-order": {
+            "answer": "yes",
+            "evidence": "Women has the largest positive distance past the benchmark, First Nations staff ends just past its marker, and the first-language row is the only shortfall."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The upper row demonstrates the mapping directly with Actual printed within the wide rectangle and Benchmark centered above the narrow line."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The word above the comparison stroke is 'Benchmark', the singular of the term in the headline."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Benchmark is upright over the vertical tick, and the bar names and numbers are unrotated."
+          },
+          "label-long-category": {
+            "answer": "no",
+            "evidence": "The label for the bottom row still reads 'First language other than English' in full, with 'than English' moved onto a second line."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The right edge of Women lines up with the end of First Nations staff and the end of each line of the bottom category before the baseline."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Benchmark and the row names are deep navy on white. Actual in the same navy remains clear inside the pale-gray fill."
+          },
+          "value-label-exterior-bar": {
+            "answer": "yes",
+            "evidence": "The vivid-blue bar is followed by 3.8 at its right edge, and the two gray bars likewise carry 54.5 and 3.6 outside their right ends."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No upright columns appear. The exterior value text sits at the ends of left-to-right bars."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "There is no delta symbol or bar to label. The bold 3.8 belongs to the actual bar while the separate navy stroke marks the benchmark."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "The chart displays three independent horizontal comparisons, with no connected line or associated point labels."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "There are no negative labeled values. Even the highlighted miss is printed as the positive actual 3.8."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "The two short actual labels are 3.6 and 3.8, and the longest is 54.5. None has four or more digits."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "The small navy 3.6 and 54.5 at the gray bar ends are clear on white, as is the heavier 3.8 beside the blue bar."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "A broad bold navy heading above the plot reads 'Two of three staff representation benchmarks were met'."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The header gives the two-out-of-three result, visible in the two gray bars crossing their strokes and the low blue bar ending before its stroke."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The subtitle runs from the named Central West authority through 'share of staff' to 2011 and the parenthesized percent unit."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Beneath the headline, the subtitle specifies the reporting organization and the 2011 staff share in percent. The headline identifies the comparison as against benchmarks."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The title uses very dark navy above a dark gray subtitle, each against an uninterrupted white field."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "The line after Source names the authority and the 2010–11 Annual Report, followed by the specific page, p. 25."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "The footer is dark gray on white and the report year and page are legible at the same tone as the rest of the line."
+          }
+        },
+        "editorial": {
+          "target-marker-form": {
+            "answer": "yes",
+            "evidence": "The almost-black targets use narrow vertical strokes. On the top two taupe bars each line projects a little beyond the fill, and the lower stroke keeps that scale in the gap row."
+          },
+          "target-same-position": {
+            "answer": "yes",
+            "evidence": "Each marker is centered at the vertical level of its category. The rust actual and its distant tick share a row with no separate target bar."
+          },
+          "target-named": {
+            "answer": "yes",
+            "evidence": "The upper comparison stroke has Benchmark printed directly above it, and the headline also refers to benchmarks."
+          },
+          "target-zero": {
+            "answer": "yes",
+            "evidence": "All three fills begin flush with the vertical rule. The short taupe 3.6 bar and slightly longer rust 3.8 bar are proportional to the long 54.5 bar."
+          },
+          "target-miss-readable": {
+            "answer": "yes",
+            "evidence": "The rust rectangle ends near the left, with the black benchmark line isolated farther right on the cream field. Those positions make the miss apparent."
+          },
+          "target-bands": {
+            "answer": "n/a",
+            "evidence": "No poor-to-good shading appears behind the data. Cream continues through the plot except for the actual rectangles, baseline and thin reference lines."
+          },
+          "target-order": {
+            "answer": "yes",
+            "evidence": "Reading down, the top taupe bar extends clearly past its marker, the middle one extends only a little past, and the rust bar misses by a wide margin."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The labels pair by placement. Actual sits within the long fill, Benchmark is centered over its stroke, and each category precedes its own bar."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The comparison is named plainly as 'Benchmark' above the tick, using the headline's word for those thresholds."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The Actual word inside the first bar, the category names to the left and the three numbers to the right all read on horizontal baselines."
+          },
+          "label-long-category": {
+            "answer": "no",
+            "evidence": "The bottom label keeps every word of 'First language other than English' and fits only by wrapping into two lines before the rust bar."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The last letters of Women, staff, other and English all sit on the same vertical edge just before the plot."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The near-black category labels contrast with cream, and Actual remains clear over the light taupe rectangle."
+          },
+          "value-label-exterior-bar": {
+            "answer": "yes",
+            "evidence": "3.6 and 54.5 are just right of the ends of the taupe bars. The bolder 3.8 follows the end of the short rust bar on the cream field."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "There are no exterior labels on vertical columns. The rust and taupe bars extend sideways and each has its value to the right."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No dedicated change mark is labeled. The bottom row gives the actual 3.8 beside its fill and leaves the space leading to the benchmark open."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No connected line or plotted points appear. The exhibit compares three category bars with short vertical benchmarks."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative values are labeled. The rust bar reads 3.8 and the taupe bars read 54.5 and 3.6, all positive shares."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "No label uses more than three digits. The cream margin around the bar ends contains just 54.5, 3.6 and 3.8 as value labels."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "All three actual values are drawn in nearly black text on cream outside the marks, including the bold value at the end of the rust bar."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The sentence about two of three benchmarks is the larger heavy line above the warm-gray subtitle."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The headline's count is borne out by the two taupe bars extending past their ticks, with the rust bar the only shorter one."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The warm-gray subtitle identifies Central West Catchment Management Authority, share of staff in percent, and the year 2011."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "The two-line header specifies staff representation against benchmarks for the named authority, with the period and units written as 'share of staff, 2011 (%)'."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The headline is almost black and the subtitle is warm charcoal. Both are plainly distinguished from the cream background."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "The footer under the chart names the authority's 2010–11 Annual Report and points to page 25 for this exhibit."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "The footer uses dark warm-gray lettering directly on cream, with the smaller punctuation and page number still legible."
+          }
+        },
+        "midnight": {
+          "target-marker-form": {
+            "answer": "yes",
+            "evidence": "The slender white strokes span each row's bar height and protrude slightly at top and bottom. The white benchmark on the missed row keeps the same form in open navy space."
+          },
+          "target-same-position": {
+            "answer": "yes",
+            "evidence": "The white benchmark on the bottom row is horizontally separated from the blue bar, but its center is at the same height. The other two markers cross their own bars centrally."
+          },
+          "target-named": {
+            "answer": "yes",
+            "evidence": "A near-white Benchmark caption anchors the far-right stroke above the Women bar, with Actual printed inside the fill to identify the two marks."
+          },
+          "target-zero": {
+            "answer": "yes",
+            "evidence": "The muted vertical line anchors the left end of every mark. The single-digit blue and slate bars are each only about a fifteenth as long as the 54.5 bar."
+          },
+          "target-miss-readable": {
+            "answer": "yes",
+            "evidence": "After the bold white 3.8 there is a long stretch of navy before the bottom white stroke. The actual so visibly undershoots the reference that the hue is unnecessary."
+          },
+          "target-bands": {
+            "answer": "n/a",
+            "evidence": "There are no shaded quality bands. The navy field stays uniform behind the solid slate and periwinkle actual bars."
+          },
+          "target-order": {
+            "answer": "yes",
+            "evidence": "The observed-minus-benchmark gap steps from visibly positive on the long top bar, to slightly positive in the middle, to negative on the periwinkle row."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Actual appears in white on the long slate rectangle and Benchmark above its white tick. The category names sit in line with the rows they identify."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The white label above the stroke says 'Benchmark', the same plain term used in the finding to describe the comparisons."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Both lines of the lower category and the nearby bold 3.8 read left to right on the navy field. The top-row mark annotations are horizontal too."
+          },
+          "label-long-category": {
+            "answer": "no",
+            "evidence": "The longest label remains 'First language other than English'. It takes two lines against the navy field and retains all its words."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The white category captions share the same right margin, including both lines of the wide lower caption, which end just before the gray baseline."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The row names and Benchmark are near white on navy. The white Actual label remains distinct from the lighter slate bar behind it."
+          },
+          "value-label-exterior-bar": {
+            "answer": "yes",
+            "evidence": "The three positive values sit on the navy background immediately beyond the right tips of the two slate bars and the blue bar."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "The dark plot contains no vertical columns. Its value text follows horizontal bar ends at the center height of each row."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance mark is drawn on the navy plot. The white ticks give references, while 54.5, 3.6 and 3.8 attach to bar ends."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No time-series line appears. Three horizontal actual bars on the dark field each carry their own value."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "The three white labels give positive actual shares. The shortfall row remains labeled 3.8 with no negative value plotted."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "There are no four-digit value labels. The three labels outside the dark-field bars use either two or three digits plus the decimal point."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "The numeric labels are near white on deep navy, with the bold 3.8 clearly separated from both the bar and the white tick."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The bold white sentence ending 'benchmarks were met' is placed above the blue-gray context line and opens the exhibit."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The white title states that two benchmarks were met. Two slate bars clear their white strokes while the bright blue actual stops short."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The blue-gray line below the headline identifies the authority workforce, the percentage share measure and 2011."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "The header identifies the reporting unit as Central West Catchment Management Authority, and supplies the period and unit as 2011 share of staff (%)."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The near-white headline and softly lit blue-gray subtitle both remain strongly defined against the dark navy field."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "The light slate source note cites the annual report by the named authority for 2010–11 and pinpoints p. 25."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "The muted light slate source is distinct against the navy margin below the plot, including the year range and page reference."
+          }
+        },
+        "neutral": {
+          "target-marker-form": {
+            "answer": "yes",
+            "evidence": "Each benchmark is a thin near-black line, crossing the height of its own row's bar with small protrusions. The line on the blue row has the same light stroke weight even though the bar stops earlier."
+          },
+          "target-same-position": {
+            "answer": "yes",
+            "evidence": "The top and middle black strokes overlap their gray bars, and the third is centered at the blue bar's height out in the white space."
+          },
+          "target-named": {
+            "answer": "yes",
+            "evidence": "A black Benchmark label is centered above the upper reference line, giving the repeated vertical stroke a meaning."
+          },
+          "target-zero": {
+            "answer": "yes",
+            "evidence": "Three filled rectangles begin against one gray vertical origin. The nearly equal 3.6 and 3.8 widths and much longer 54.5 width show the values share an untruncated scale."
+          },
+          "target-miss-readable": {
+            "answer": "yes",
+            "evidence": "The blue bar is the miss because its right edge, labeled 3.8, leaves a large gap to the black stroke. The two gray actuals extend through their strokes."
+          },
+          "target-bands": {
+            "answer": "n/a",
+            "evidence": "No shaded performance zones occupy the plot. Gray appears only as the baseline and the two filled actuals, with blank white space beyond them."
+          },
+          "target-order": {
+            "answer": "yes",
+            "evidence": "The three rows go from the longest overage beyond a marker to a much smaller overage and finally to the 3.8 result that misses."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "A reader can link 'Actual' to the rectangle containing it and 'Benchmark' to the line directly below it. The category text starts each row."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The title counts benchmarks and the annotation calls the first comparison mark Benchmark. Both use the same term for the reference."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Women and First Nations staff are level, and both lines of the final category remain upright. The three value labels are level as well."
+          },
+          "label-long-category": {
+            "answer": "no",
+            "evidence": "The longest category is left as the full phrase 'First language other than English'. Breaking it in two keeps the wording intact but does not shorten it."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The category names align on the right with a consistent white gutter to the origin line. The split first-language label also uses that edge on both lines."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The dark row text and Benchmark sit over white, and the similarly dark Actual word has ample separation from the gray fill behind it."
+          },
+          "value-label-exterior-bar": {
+            "answer": "yes",
+            "evidence": "Each rightward fill has its value immediately after its right edge, with regular 54.5 and 3.6 and heavier 3.8 outside their bars."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "There are no vertical columns. The numeric captions read off the right ends of three horizontal marks."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "The exhibit has no mark of the signed difference. The shortfall is implicit in the white space between the blue actual and the isolated benchmark."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line-chart points are plotted. The near-black strokes are separate comparison markers for the three horizontal bars."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "There are no printed negative actuals or gaps. The visible numbers at the bar ends are 54.5, 3.6 and 3.8."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "The end labels have one decimal place and at most three digits, including the leading two digits of 54.5."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "The value text is near black in white space, including the bold 3.8 that sits a small distance away from the cobalt bar end."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "A bold black line about staff representation sits first at upper left, above the gray subtitle and the chart."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Two gray actuals pass their black benchmark strokes and the blue actual does not reach its stroke, confirming the two-of-three claim."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The subtitle gives the workforce scope through the Central West authority's name, labels the share of staff measure and supplies the 2011 reference year."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "The headline and subtitle together name the benchmark comparison, the reporting authority and the unit and period, 2011 staff share in percent."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The large near-black title and smaller slate subtitle are both sharply visible on white above the plotting region."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "The source note lists the Central West Catchment Management Authority's 2010–11 Annual Report, specifying page 25."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "The footer is dark slate on white, with the printed 'p. 25' as visible as the publication name."
+          }
+        },
+        "technical": {
+          "target-marker-form": {
+            "answer": "yes",
+            "evidence": "The targets are slim navy rules that extend only slightly above and below each thick rectangular actual. Where the lower actual falls short, its rule is drawn at the same height farther along."
+          },
+          "target-same-position": {
+            "answer": "yes",
+            "evidence": "The three navy ticks sit on the Women, First Nations staff and first-language centerlines. The low actual and detached reference are aligned across the bottom row."
+          },
+          "target-named": {
+            "answer": "yes",
+            "evidence": "The chart prints Benchmark above the top navy mark, identifying the role of the same style of mark repeated below."
+          },
+          "target-zero": {
+            "answer": "yes",
+            "evidence": "The actuals all touch the same left rule, and their widths track their absolute percentages, from the two small single-digit values up to 54.5."
+          },
+          "target-miss-readable": {
+            "answer": "yes",
+            "evidence": "The navy-blue actual ends near the axis with 3.8 beside it. Its benchmark is far beyond that on the same line, so the positions show the shortfall."
+          },
+          "target-bands": {
+            "answer": "n/a",
+            "evidence": "No graded bands run behind the bars. The pale blue-gray slide background remains uniform between the ends and the reference marks."
+          },
+          "target-order": {
+            "answer": "yes",
+            "evidence": "Top to bottom, the actual goes from roughly 4.5 points above benchmark to roughly one point above, then to a conspicuous deficit on the last row."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The first row labels the two encodings in place, with Benchmark over the thin marker and Actual on the broad light-slate bar. Values sit next to the actual ends."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The chart annotation keeps the same 'Benchmark' wording the title uses for the reference each staff share is judged against."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The navy 'Benchmark' caption, the 54.5 readout and the two lines in the longest category all have level left-to-right baselines."
+          },
+          "label-long-category": {
+            "answer": "no",
+            "evidence": "The lower category uses two lines for 'First language other than English'. The full phrase is retained at the same label size, with no shortening."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The shorter Women label and the wider multiline category both terminate at the same edge beside the baseline, as does First Nations staff."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Deep navy category text is well defined on pale blue-gray, and the Actual label is clearly darker than the muted slate fill beneath it."
+          },
+          "value-label-exterior-bar": {
+            "answer": "yes",
+            "evidence": "The labels 54.5, 3.6 and 3.8 are all right of their corresponding actual ends on the pale field. Each value is positive."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "This plot has no exterior-labeled columns. The long actual and both smaller actuals run horizontally from one vertical origin."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "There is no separately drawn variance symbol. Each row provides a solid actual with an end value and a narrow benchmark at the reference position."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "There is no connected line series. The data are three staff shares encoded with bar length and paired with vertical strokes."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative values are shown. The left baseline is followed by three right-extending actuals, including 3.8 on the missed benchmark row."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "No actual label runs beyond three digits. Both small shares are printed with one digit on either side of the point and 54.5 has one extra digit."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy numbers appear on the pale chart background, with the distant 54.5 at the right edge retaining the same strong contrast."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The exhibit opens with a prominent heavy navy title about two benchmarks being met, directly above the explanatory subtitle."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The headline count matches the plot. The Women and First Nations staff actuals pass their lines while the first-language actual falls short by a large distance."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The line beneath the headline puts percent share of staff in the Central West Catchment Management Authority for 2011."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "The full reporting name is visible beneath the title together with 'share of staff, 2011 (%)', giving measure, unit and period for the benchmark scenario."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Both the heavy navy headline and the dark slate subtitle have strong tonal separation from the very pale blue background."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "The lower-left source gives a publisher, Central West Catchment Management Authority, the 2010–11 Annual Report and the location p. 25."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "The source uses dark blue-gray type in the open pale margin below the chart, including the report title and page number."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "target-marker-form",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "target-same-position",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "target-named",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "target-zero",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "target-miss-readable",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "target-bands",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "target-order",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-identifies-target",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-plain-terms",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-horizontal",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-long-category",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-contrast",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-exterior-bar",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-exterior-column",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-variance",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-selective-line",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-negative-format",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-number-precision",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-contrast",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-present",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-finding",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-statistical-context",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-financial-subject",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-contrast",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "source-line-specific",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "source-line-contrast",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "target-marker-form",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "target-same-position",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "target-named",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "target-zero",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "target-miss-readable",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "target-bands",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "target-order",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-identifies-target",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-plain-terms",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-horizontal",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-long-category",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-contrast",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-exterior-bar",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-exterior-column",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-variance",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-selective-line",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-negative-format",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-number-precision",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-contrast",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-present",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-finding",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-statistical-context",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-financial-subject",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-contrast",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "source-line-specific",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "source-line-contrast",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "target-marker-form",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "target-same-position",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "target-named",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "target-zero",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "target-miss-readable",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "target-bands",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "target-order",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-identifies-target",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-plain-terms",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-horizontal",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-long-category",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-contrast",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-exterior-bar",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-exterior-column",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-variance",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-selective-line",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-negative-format",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-number-precision",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-contrast",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-present",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-finding",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-statistical-context",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-financial-subject",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-contrast",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "source-line-specific",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "source-line-contrast",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "target-marker-form",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "target-same-position",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "target-named",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "target-zero",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "target-miss-readable",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "target-bands",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "target-order",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-identifies-target",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-plain-terms",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-horizontal",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-long-category",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-contrast",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-exterior-bar",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-exterior-column",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-variance",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-selective-line",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-negative-format",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-number-precision",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-contrast",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-present",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-finding",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-statistical-context",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-financial-subject",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-contrast",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "source-line-specific",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "source-line-contrast",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "target-marker-form",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "target-same-position",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "target-named",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "target-zero",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "target-miss-readable",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "target-bands",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "target-order",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-identifies-target",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-plain-terms",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-horizontal",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-long-category",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-contrast",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-exterior-bar",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-exterior-column",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-variance",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-selective-line",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-negative-format",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-number-precision",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-contrast",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-present",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-finding",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-statistical-context",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-financial-subject",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-contrast",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "source-line-specific",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "source-line-contrast",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "target-marker-form",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "target-same-position",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "target-named",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "target-zero",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "target-miss-readable",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "target-bands",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "target-order",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-identifies-target",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-plain-terms",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-horizontal",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-long-category",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-contrast",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-exterior-bar",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-exterior-column",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-variance",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-selective-line",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-negative-format",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-number-precision",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-contrast",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-present",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-finding",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-statistical-context",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-financial-subject",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-contrast",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "source-line-specific",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "source-line-contrast",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        }
+      ]
     }
   ]
 }

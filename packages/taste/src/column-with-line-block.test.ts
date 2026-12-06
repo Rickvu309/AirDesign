@@ -84,16 +84,14 @@ describe("the column with line block", () => {
       points!.slice(1).forEach((to, i) => expect(crosses(points![i]!, to, inkOf(chart, `Point: ${at}`))).toBe(false))
   })
 
-  it("names both series at the right end, the columns beside the last column and the line beside its last point", () => {
+  it("names both series at the right end, the columns beside the last column and the line level with its last point, with no leader", () => {
     const chart = drawn("column-with-line", {})
     const area = chart.at("Line")
     const [points] = pointsOf(chart)
     expect(chart.text("Columns label").chars).toBe("Revenue, $M")
     expect(chart.text("Line label").chars).toBe("Operating margin, %")
     for (const label of ["Columns label", "Line label"]) expect(chart.at(label).x).toBeCloseTo(right(area))
-    const guide = chart.at("Line label guide")
-    expect(guide.x).toBeCloseTo(points![7]!.x)
-    expect(right(guide)).toBeCloseTo(chart.at("Line label").x)
+    expect(chart.has("Line label guide")).toBe(false)
     expect(middle(chart.at("Columns label"))).toBeCloseTo(middle(chart.at("Column: 2025")))
     expect(middle(chart.at("Line label"))).toBeCloseTo(points![7]!.y)
   })

@@ -1,250 +1,14 @@
 {
   "block": "cycle",
-  "definition": "sha256:6e0960e495403f492e5e53b23b6972e595d546f3d1d149d501a0f4e58ca121d3",
+  "definition": "sha256:945bf34c136d2e12d40e31a35fd3d6f2a239ecc2f655c1c2472c536420a950ca",
   "checklist": "sha256:0c13e9f0f8bec7957b7ded0b5fe479c4fa9c9bcb02409b7eaef7feb2725c5656",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
-  "date": "2026-12-05",
-  "images": {
-    "clinical": "sha256:f293618d93eb8f4a030d3b5dc9c6fb0509e5479bb024b456b9c64fea4fa9569f",
-    "consulting": "sha256:3ce0b029d85e46b475b300525fed45aeff9f0e950b9fd13d93ab20482411e0f3",
-    "editorial": "sha256:ce3ae98634bc651cbd69f8b29437459337329cbdfe5e4e241021aa4b92b952f6",
-    "midnight": "sha256:1ba130d75cc0288e685d09dd56855f7c28e2e5fe022ff2b8c850c1e3ceed3e40",
-    "neutral": "sha256:48bd6f653367fd878e5ca17fcf3b2009b6ba4dd1a295861984e68a891f9a2314",
-    "technical": "sha256:db876ec3112743aae47d8042cdcc3041c11b1e1cece2e016d61d598fa339c930"
-  },
-  "answers": {
-    "clinical": {
-      "cycle-closed-loop": {
-        "answer": "yes",
-        "evidence": "The upper-left arc leads from Sales per seller rise back into More sellers join. Each of the four outer boxes has exactly one arrow arriving and one leaving."
-      },
-      "cycle-really-repeats": {
-        "answer": "yes",
-        "evidence": "The sequence shows a marketplace feedback effect: wider choice brings buyers, the buyers raise sales per seller, and rising sales encourage more sellers to join again."
-      },
-      "cycle-step-count": {
-        "answer": "yes",
-        "evidence": "Four pale outer boxes are connected by arrows around the separate Growth flywheel hub."
-      },
-      "cycle-parallel-names": {
-        "answer": "yes",
-        "evidence": "The four labels are short present-tense clauses: More sellers join, Choice widens, More buyers come, and Sales per seller rise."
-      },
-      "cycle-colour-key": {
-        "answer": "yes",
-        "evidence": "The steps share one pale gray fill and the arcs share a solid slate stroke. The separate blue center is labeled Growth flywheel and sits off the arrow path."
-      },
-      "cycle-one-direction": {
-        "answer": "yes",
-        "evidence": "The top arrow heads to Choice widens, the right arc descends to More buyers come, and the left arcs head through Sales per seller rise back up to the top."
-      },
-      "cycle-equal-steps": {
-        "answer": "yes",
-        "evidence": "The two side rectangles match the top and bottom rectangles in their pale fill, dimensions and centered bold type."
-      },
-      "cycle-hub-names-the-loop": {
-        "answer": "yes",
-        "evidence": "The blue outlined box in the middle reads Growth flywheel and describes the four market changes orbiting it."
-      },
-      "node-contrast": {
-        "answer": "yes",
-        "evidence": "Dark Sales per seller rise text is crisp over its pale block. The dark center lettering also stands out on light blue."
-      }
-    },
-    "consulting": {
-      "cycle-closed-loop": {
-        "answer": "yes",
-        "evidence": "The arrows trace from top to right to bottom to left, and the upper-left gray arrow puts the path back into the top box."
-      },
-      "cycle-really-repeats": {
-        "answer": "yes",
-        "evidence": "Sales per seller rise feeds back into More sellers join. That produces a new round of Choice widens and More buyers come."
-      },
-      "cycle-step-count": {
-        "answer": "yes",
-        "evidence": "One gray step occupies each of the four cardinal positions. The violet-blue rectangle inside their ring is the caption."
-      },
-      "cycle-parallel-names": {
-        "answer": "yes",
-        "evidence": "More sellers join and More buyers come use the same subject-plus-present-verb form. Choice widens and Sales per seller rise describe changes in that same form."
-      },
-      "cycle-colour-key": {
-        "answer": "yes",
-        "evidence": "All four arrow-linked boxes use the same light gray and all four connectors use the same solid gray line. The bright border singles out the labeled hub."
-      },
-      "cycle-one-direction": {
-        "answer": "yes",
-        "evidence": "The arrowheads enter Choice widens from above, More buyers come from the right, Sales per seller rise from below, and More sellers join from the left."
-      },
-      "cycle-equal-steps": {
-        "answer": "yes",
-        "evidence": "Choice widens and Sales per seller rise have equal gray surfaces, and the seller and buyer boxes repeat that footprint and bold weight."
-      },
-      "cycle-hub-names-the-loop": {
-        "answer": "yes",
-        "evidence": "Growth flywheel is centered in the blue-violet block and names the reinforcing seller–choice–buyer–sales process."
-      },
-      "node-contrast": {
-        "answer": "yes",
-        "evidence": "All four outer labels are deep navy on pale gray, and the same dark lettering stays distinct on the lighter violet-blue hub fill."
-      }
-    },
-    "editorial": {
-      "cycle-closed-loop": {
-        "answer": "yes",
-        "evidence": "The warm brown arc leaving the top curves into the right box, and the lower two arcs continue to bottom and left. The upper-left arrow completes the ring at More sellers join."
-      },
-      "cycle-really-repeats": {
-        "answer": "yes",
-        "evidence": "More buyers come leads to higher sales per seller, which points back to recruiting more sellers and thereby widening choice again."
-      },
-      "cycle-step-count": {
-        "answer": "yes",
-        "evidence": "The loop visits four beige action boxes at top, right, bottom and left."
-      },
-      "cycle-parallel-names": {
-        "answer": "yes",
-        "evidence": "Choice widens and Sales per seller rise both state subject and present-tense change. The two More clauses describe increases in the same grammatical form."
-      },
-      "cycle-colour-key": {
-        "answer": "yes",
-        "evidence": "The four beige steps have identical fills and the arrows are all solid warm gray. The rust-bordered center is differentiated as the named Growth flywheel hub."
-      },
-      "cycle-one-direction": {
-        "answer": "yes",
-        "evidence": "The lower-right arrow bends toward the buyers and the lower-left bends toward sales. The two upper arrows continue clockwise through sellers and choice."
-      },
-      "cycle-equal-steps": {
-        "answer": "yes",
-        "evidence": "More sellers join and More buyers come use the same cream rectangle and typographic weight as both side nodes."
-      },
-      "cycle-hub-names-the-loop": {
-        "answer": "yes",
-        "evidence": "The pale terracotta middle rectangle contains Growth flywheel, a name for the relationship shown by the surrounding seller and buyer changes."
-      },
-      "node-contrast": {
-        "answer": "yes",
-        "evidence": "More buyers come is nearly black on beige, and the dark Growth flywheel text remains easy to read on the dusty terracotta center."
-      }
-    },
-    "midnight": {
-      "cycle-closed-loop": {
-        "answer": "yes",
-        "evidence": "The pale arrows join each dark box to the next. The left-side sales box sends its outgoing arc into the top seller box to close the path."
-      },
-      "cycle-really-repeats": {
-        "answer": "yes",
-        "evidence": "The sales step feeds back into the seller step so the cycle can repeat through wider choice and greater buyer demand."
-      },
-      "cycle-step-count": {
-        "answer": "yes",
-        "evidence": "Four dark step blocks are arranged around the brighter blue hub, each with one incoming and one outgoing pale arrow."
-      },
-      "cycle-parallel-names": {
-        "answer": "yes",
-        "evidence": "All four white labels state what increases using present-tense verbs: join, widens, come and rise."
-      },
-      "cycle-colour-key": {
-        "answer": "yes",
-        "evidence": "Each step uses the same dark blue-gray surface, and each link has the same pale solid arrow treatment. The brighter outlined hub identifies itself in text."
-      },
-      "cycle-one-direction": {
-        "answer": "yes",
-        "evidence": "Against navy, the upper-right head enters Choice widens and the lower-right head enters More buyers come. The left two arrowheads then carry the same clockwise motion back to More sellers join."
-      },
-      "cycle-equal-steps": {
-        "answer": "yes",
-        "evidence": "The four outer nodes are matching dark rectilinear blocks with bold white labels, including the longest wording in the sales node."
-      },
-      "cycle-hub-names-the-loop": {
-        "answer": "yes",
-        "evidence": "The blue-centered Growth flywheel label refers to the entire cycle, and the returning arrow arcs run around it between the four other boxes."
-      },
-      "node-contrast": {
-        "answer": "yes",
-        "evidence": "White Choice widens reads clearly on the dark right box. The center text is white on a medium-dark blue fill and remains distinct."
-      }
-    },
-    "neutral": {
-      "cycle-closed-loop": {
-        "answer": "yes",
-        "evidence": "The arrow leaving the top runs to Choice widens, then arcs through buyers and sales. The last arrowhead at the top's left edge closes the circuit."
-      },
-      "cycle-really-repeats": {
-        "answer": "yes",
-        "evidence": "The network keeps feeding itself because more buyers raise sales per seller and the sales arrow points toward more sellers, restarting the sequence with wider choice."
-      },
-      "cycle-step-count": {
-        "answer": "yes",
-        "evidence": "There are four arrow-connected boxes: sellers above, choice to the right, buyers below and sales to the left."
-      },
-      "cycle-parallel-names": {
-        "answer": "yes",
-        "evidence": "The syntax of Sales per seller rise parallels Choice widens. The other two steps each say that more of a marketplace group arrives, also as subject plus present-tense verb."
-      },
-      "cycle-colour-key": {
-        "answer": "yes",
-        "evidence": "One light-gray treatment unifies the four outer steps, and gray curved arrows identify their single route. The light-blue middle block contains the route's name."
-      },
-      "cycle-one-direction": {
-        "answer": "yes",
-        "evidence": "Every gray connector heads into the next clockwise box. In particular, the arrow into Sales per seller rise comes from the buyer box below and exits on the top side toward sellers."
-      },
-      "cycle-equal-steps": {
-        "answer": "yes",
-        "evidence": "The left and right cards are as wide and high as the seller and buyer cards. The uninterrupted pale fills and bold text give each equal weight."
-      },
-      "cycle-hub-names-the-loop": {
-        "answer": "yes",
-        "evidence": "Growth flywheel sits between choice and sales as a centered name for the loop. The four arrows stay on the outer route."
-      },
-      "node-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black step text is clear on cool off-white panels. Growth flywheel is set in the same strong dark ink against pale blue."
-      }
-    },
-    "technical": {
-      "cycle-closed-loop": {
-        "answer": "yes",
-        "evidence": "A blue-gray arrow rises from Sales per seller rise and goes into More sellers join, completing the circuit formed by the other three connectors."
-      },
-      "cycle-really-repeats": {
-        "answer": "yes",
-        "evidence": "Choice widens brings More buyers come, which improves the sales change on the left. The arrow back up from rising sales motivates the next group of sellers."
-      },
-      "cycle-step-count": {
-        "answer": "yes",
-        "evidence": "Four light blocks visit the top, right, bottom and left of the middle rectangle. Only those four have arrows attached."
-      },
-      "cycle-parallel-names": {
-        "answer": "yes",
-        "evidence": "The labels consistently state changes as complete short clauses. Sellers join, choice widens, buyers come and sales rise each have a subject and active present-tense verb."
-      },
-      "cycle-colour-key": {
-        "answer": "yes",
-        "evidence": "The whole clockwise path uses one continuous visual treatment of uniform cool-gray nodes and solid blue-gray arcs. Growth flywheel labels the distinct slate-blue hub."
-      },
-      "cycle-one-direction": {
-        "answer": "yes",
-        "evidence": "The arrowheads move rightward to the top card, down to the right card, leftward to the bottom card and up to the left card."
-      },
-      "cycle-equal-steps": {
-        "answer": "yes",
-        "evidence": "The wide bold Sales per seller rise sits in a box of the same size and fill as the shorter Choice widens, with the other two boxes matching them."
-      },
-      "cycle-hub-names-the-loop": {
-        "answer": "yes",
-        "evidence": "The bordered center reads Growth flywheel, describing the repeated growth mechanism while the seller, choice, buyer and sales changes sit around it."
-      },
-      "node-contrast": {
-        "answer": "yes",
-        "evidence": "The very dark More sellers join letters are clear on pale blue-gray. The dark hub name also stands out on the lighter slate-blue fill."
-      }
-    }
-  },
+  "date": "2026-12-06",
+  "images": {},
+  "answers": {},
   "history": [
     {
       "definition": "sha256:df552b91604f9405f3f357b034c36546673c4f59e3bf15fc4ba526f3417fa3c0",
@@ -918,6 +682,575 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:6e0960e495403f492e5e53b23b6972e595d546f3d1d149d501a0f4e58ca121d3",
+      "checklist": "sha256:0c13e9f0f8bec7957b7ded0b5fe479c4fa9c9bcb02409b7eaef7feb2725c5656",
+      "images": {
+        "clinical": "sha256:f293618d93eb8f4a030d3b5dc9c6fb0509e5479bb024b456b9c64fea4fa9569f",
+        "consulting": "sha256:3ce0b029d85e46b475b300525fed45aeff9f0e950b9fd13d93ab20482411e0f3",
+        "editorial": "sha256:ce3ae98634bc651cbd69f8b29437459337329cbdfe5e4e241021aa4b92b952f6",
+        "midnight": "sha256:1ba130d75cc0288e685d09dd56855f7c28e2e5fe022ff2b8c850c1e3ceed3e40",
+        "neutral": "sha256:48bd6f653367fd878e5ca17fcf3b2009b6ba4dd1a295861984e68a891f9a2314",
+        "technical": "sha256:db876ec3112743aae47d8042cdcc3041c11b1e1cece2e016d61d598fa339c930"
+      },
+      "date": "2026-12-06",
+      "answers": {
+        "clinical": {
+          "cycle-closed-loop": {
+            "answer": "yes",
+            "evidence": "The upper-left arc leads from Sales per seller rise back into More sellers join. Each of the four outer boxes has exactly one arrow arriving and one leaving."
+          },
+          "cycle-really-repeats": {
+            "answer": "yes",
+            "evidence": "The sequence shows a marketplace feedback effect: wider choice brings buyers, the buyers raise sales per seller, and rising sales encourage more sellers to join again."
+          },
+          "cycle-step-count": {
+            "answer": "yes",
+            "evidence": "Four pale outer boxes are connected by arrows around the separate Growth flywheel hub."
+          },
+          "cycle-parallel-names": {
+            "answer": "yes",
+            "evidence": "The four labels are short present-tense clauses: More sellers join, Choice widens, More buyers come, and Sales per seller rise."
+          },
+          "cycle-colour-key": {
+            "answer": "yes",
+            "evidence": "The steps share one pale gray fill and the arcs share a solid slate stroke. The separate blue center is labeled Growth flywheel and sits off the arrow path."
+          },
+          "cycle-one-direction": {
+            "answer": "yes",
+            "evidence": "The top arrow heads to Choice widens, the right arc descends to More buyers come, and the left arcs head through Sales per seller rise back up to the top."
+          },
+          "cycle-equal-steps": {
+            "answer": "yes",
+            "evidence": "The two side rectangles match the top and bottom rectangles in their pale fill, dimensions and centered bold type."
+          },
+          "cycle-hub-names-the-loop": {
+            "answer": "yes",
+            "evidence": "The blue outlined box in the middle reads Growth flywheel and describes the four market changes orbiting it."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Dark Sales per seller rise text is crisp over its pale block. The dark center lettering also stands out on light blue."
+          }
+        },
+        "consulting": {
+          "cycle-closed-loop": {
+            "answer": "yes",
+            "evidence": "The arrows trace from top to right to bottom to left, and the upper-left gray arrow puts the path back into the top box."
+          },
+          "cycle-really-repeats": {
+            "answer": "yes",
+            "evidence": "Sales per seller rise feeds back into More sellers join. That produces a new round of Choice widens and More buyers come."
+          },
+          "cycle-step-count": {
+            "answer": "yes",
+            "evidence": "One gray step occupies each of the four cardinal positions. The violet-blue rectangle inside their ring is the caption."
+          },
+          "cycle-parallel-names": {
+            "answer": "yes",
+            "evidence": "More sellers join and More buyers come use the same subject-plus-present-verb form. Choice widens and Sales per seller rise describe changes in that same form."
+          },
+          "cycle-colour-key": {
+            "answer": "yes",
+            "evidence": "All four arrow-linked boxes use the same light gray and all four connectors use the same solid gray line. The bright border singles out the labeled hub."
+          },
+          "cycle-one-direction": {
+            "answer": "yes",
+            "evidence": "The arrowheads enter Choice widens from above, More buyers come from the right, Sales per seller rise from below, and More sellers join from the left."
+          },
+          "cycle-equal-steps": {
+            "answer": "yes",
+            "evidence": "Choice widens and Sales per seller rise have equal gray surfaces, and the seller and buyer boxes repeat that footprint and bold weight."
+          },
+          "cycle-hub-names-the-loop": {
+            "answer": "yes",
+            "evidence": "Growth flywheel is centered in the blue-violet block and names the reinforcing seller–choice–buyer–sales process."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "All four outer labels are deep navy on pale gray, and the same dark lettering stays distinct on the lighter violet-blue hub fill."
+          }
+        },
+        "editorial": {
+          "cycle-closed-loop": {
+            "answer": "yes",
+            "evidence": "The warm brown arc leaving the top curves into the right box, and the lower two arcs continue to bottom and left. The upper-left arrow completes the ring at More sellers join."
+          },
+          "cycle-really-repeats": {
+            "answer": "yes",
+            "evidence": "More buyers come leads to higher sales per seller, which points back to recruiting more sellers and thereby widening choice again."
+          },
+          "cycle-step-count": {
+            "answer": "yes",
+            "evidence": "The loop visits four beige action boxes at top, right, bottom and left."
+          },
+          "cycle-parallel-names": {
+            "answer": "yes",
+            "evidence": "Choice widens and Sales per seller rise both state subject and present-tense change. The two More clauses describe increases in the same grammatical form."
+          },
+          "cycle-colour-key": {
+            "answer": "yes",
+            "evidence": "The four beige steps have identical fills and the arrows are all solid warm gray. The rust-bordered center is differentiated as the named Growth flywheel hub."
+          },
+          "cycle-one-direction": {
+            "answer": "yes",
+            "evidence": "The lower-right arrow bends toward the buyers and the lower-left bends toward sales. The two upper arrows continue clockwise through sellers and choice."
+          },
+          "cycle-equal-steps": {
+            "answer": "yes",
+            "evidence": "More sellers join and More buyers come use the same cream rectangle and typographic weight as both side nodes."
+          },
+          "cycle-hub-names-the-loop": {
+            "answer": "yes",
+            "evidence": "The pale terracotta middle rectangle contains Growth flywheel, a name for the relationship shown by the surrounding seller and buyer changes."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "More buyers come is nearly black on beige, and the dark Growth flywheel text remains easy to read on the dusty terracotta center."
+          }
+        },
+        "midnight": {
+          "cycle-closed-loop": {
+            "answer": "yes",
+            "evidence": "The pale arrows join each dark box to the next. The left-side sales box sends its outgoing arc into the top seller box to close the path."
+          },
+          "cycle-really-repeats": {
+            "answer": "yes",
+            "evidence": "The sales step feeds back into the seller step so the cycle can repeat through wider choice and greater buyer demand."
+          },
+          "cycle-step-count": {
+            "answer": "yes",
+            "evidence": "Four dark step blocks are arranged around the brighter blue hub, each with one incoming and one outgoing pale arrow."
+          },
+          "cycle-parallel-names": {
+            "answer": "yes",
+            "evidence": "All four white labels state what increases using present-tense verbs: join, widens, come and rise."
+          },
+          "cycle-colour-key": {
+            "answer": "yes",
+            "evidence": "Each step uses the same dark blue-gray surface, and each link has the same pale solid arrow treatment. The brighter outlined hub identifies itself in text."
+          },
+          "cycle-one-direction": {
+            "answer": "yes",
+            "evidence": "Against navy, the upper-right head enters Choice widens and the lower-right head enters More buyers come. The left two arrowheads then carry the same clockwise motion back to More sellers join."
+          },
+          "cycle-equal-steps": {
+            "answer": "yes",
+            "evidence": "The four outer nodes are matching dark rectilinear blocks with bold white labels, including the longest wording in the sales node."
+          },
+          "cycle-hub-names-the-loop": {
+            "answer": "yes",
+            "evidence": "The blue-centered Growth flywheel label refers to the entire cycle, and the returning arrow arcs run around it between the four other boxes."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "White Choice widens reads clearly on the dark right box. The center text is white on a medium-dark blue fill and remains distinct."
+          }
+        },
+        "neutral": {
+          "cycle-closed-loop": {
+            "answer": "yes",
+            "evidence": "The arrow leaving the top runs to Choice widens, then arcs through buyers and sales. The last arrowhead at the top's left edge closes the circuit."
+          },
+          "cycle-really-repeats": {
+            "answer": "yes",
+            "evidence": "The network keeps feeding itself because more buyers raise sales per seller and the sales arrow points toward more sellers, restarting the sequence with wider choice."
+          },
+          "cycle-step-count": {
+            "answer": "yes",
+            "evidence": "There are four arrow-connected boxes: sellers above, choice to the right, buyers below and sales to the left."
+          },
+          "cycle-parallel-names": {
+            "answer": "yes",
+            "evidence": "The syntax of Sales per seller rise parallels Choice widens. The other two steps each say that more of a marketplace group arrives, also as subject plus present-tense verb."
+          },
+          "cycle-colour-key": {
+            "answer": "yes",
+            "evidence": "One light-gray treatment unifies the four outer steps, and gray curved arrows identify their single route. The light-blue middle block contains the route's name."
+          },
+          "cycle-one-direction": {
+            "answer": "yes",
+            "evidence": "Every gray connector heads into the next clockwise box. In particular, the arrow into Sales per seller rise comes from the buyer box below and exits on the top side toward sellers."
+          },
+          "cycle-equal-steps": {
+            "answer": "yes",
+            "evidence": "The left and right cards are as wide and high as the seller and buyer cards. The uninterrupted pale fills and bold text give each equal weight."
+          },
+          "cycle-hub-names-the-loop": {
+            "answer": "yes",
+            "evidence": "Growth flywheel sits between choice and sales as a centered name for the loop. The four arrows stay on the outer route."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black step text is clear on cool off-white panels. Growth flywheel is set in the same strong dark ink against pale blue."
+          }
+        },
+        "technical": {
+          "cycle-closed-loop": {
+            "answer": "yes",
+            "evidence": "A blue-gray arrow rises from Sales per seller rise and goes into More sellers join, completing the circuit formed by the other three connectors."
+          },
+          "cycle-really-repeats": {
+            "answer": "yes",
+            "evidence": "Choice widens brings More buyers come, which improves the sales change on the left. The arrow back up from rising sales motivates the next group of sellers."
+          },
+          "cycle-step-count": {
+            "answer": "yes",
+            "evidence": "Four light blocks visit the top, right, bottom and left of the middle rectangle. Only those four have arrows attached."
+          },
+          "cycle-parallel-names": {
+            "answer": "yes",
+            "evidence": "The labels consistently state changes as complete short clauses. Sellers join, choice widens, buyers come and sales rise each have a subject and active present-tense verb."
+          },
+          "cycle-colour-key": {
+            "answer": "yes",
+            "evidence": "The whole clockwise path uses one continuous visual treatment of uniform cool-gray nodes and solid blue-gray arcs. Growth flywheel labels the distinct slate-blue hub."
+          },
+          "cycle-one-direction": {
+            "answer": "yes",
+            "evidence": "The arrowheads move rightward to the top card, down to the right card, leftward to the bottom card and up to the left card."
+          },
+          "cycle-equal-steps": {
+            "answer": "yes",
+            "evidence": "The wide bold Sales per seller rise sits in a box of the same size and fill as the shorter Choice widens, with the other two boxes matching them."
+          },
+          "cycle-hub-names-the-loop": {
+            "answer": "yes",
+            "evidence": "The bordered center reads Growth flywheel, describing the repeated growth mechanism while the seller, choice, buyer and sales changes sit around it."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "The very dark More sellers join letters are clear on pale blue-gray. The dark hub name also stands out on the lighter slate-blue fill."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "cycle-closed-loop",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "cycle-really-repeats",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "cycle-step-count",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "cycle-parallel-names",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "cycle-colour-key",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "cycle-one-direction",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "cycle-equal-steps",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "cycle-hub-names-the-loop",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "node-contrast",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "cycle-closed-loop",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "cycle-really-repeats",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "cycle-step-count",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "cycle-parallel-names",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "cycle-colour-key",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "cycle-one-direction",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "cycle-equal-steps",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "cycle-hub-names-the-loop",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "node-contrast",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "cycle-closed-loop",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "cycle-really-repeats",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "cycle-step-count",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "cycle-parallel-names",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "cycle-colour-key",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "cycle-one-direction",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "cycle-equal-steps",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "cycle-hub-names-the-loop",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "node-contrast",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "cycle-closed-loop",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "cycle-really-repeats",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "cycle-step-count",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "cycle-parallel-names",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "cycle-colour-key",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "cycle-one-direction",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "cycle-equal-steps",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "cycle-hub-names-the-loop",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "node-contrast",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "cycle-closed-loop",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "cycle-really-repeats",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "cycle-step-count",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "cycle-parallel-names",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "cycle-colour-key",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "cycle-one-direction",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "cycle-equal-steps",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "cycle-hub-names-the-loop",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "node-contrast",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "cycle-closed-loop",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "cycle-really-repeats",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "cycle-step-count",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "cycle-parallel-names",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "cycle-colour-key",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "cycle-one-direction",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "cycle-equal-steps",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "cycle-hub-names-the-loop",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "node-contrast",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        }
+      ]
     }
   ]
 }

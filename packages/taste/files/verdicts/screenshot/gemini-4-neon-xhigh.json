@@ -1,21 +1,38 @@
 {
   "block": "screenshot",
-  "definition": "sha256:55685db40f04568a145f14ee4be5f7978f8676d5ab5b9806d9429346fc451eaa",
+  "definition": "sha256:3c117d858bd0e49d01d6a1eea2ef866d8183f6dc7b226e7e09ef34f961a1d31f",
   "checklist": "sha256:3a3752b9a684d9e817f64a6ab80da6db84719bc09ea131d15a3243b56d3bf346",
   "judge": {
     "vendor": "google",
     "model": "gemini-4-neon-xhigh"
   },
-  "date": "2026-12-03",
-  "images": {
-    "neutral": "sha256:c9030098aa27f9b772ff2152a2fd5e924dd4fd43048b9f602640aa34df231309"
-  },
-  "answers": {
-    "neutral": {
-      "screenshot-private-data": {
-        "answer": "yes",
-        "evidence": "The editor screenshot displays only crisp fictional sample data—a mock Europe FY26 freight revenue chart (Germany 412, France 268, United Kingdom 231, Spain 164, Italy 120, Other 96) and the generic status 'Planning agent is editing slide 3'—with no exposed personal information and no blurred regions."
-      }
+  "date": "2026-12-06",
+  "images": {},
+  "answers": {},
+  "history": [
+    {
+      "definition": "sha256:55685db40f04568a145f14ee4be5f7978f8676d5ab5b9806d9429346fc451eaa",
+      "checklist": "sha256:3a3752b9a684d9e817f64a6ab80da6db84719bc09ea131d15a3243b56d3bf346",
+      "images": {
+        "neutral": "sha256:c9030098aa27f9b772ff2152a2fd5e924dd4fd43048b9f602640aa34df231309"
+      },
+      "date": "2026-12-06",
+      "answers": {
+        "neutral": {
+          "screenshot-private-data": {
+            "answer": "yes",
+            "evidence": "The editor screenshot displays only crisp fictional sample data—a mock Europe FY26 freight revenue chart (Germany 412, France 268, United Kingdom 231, Spain 164, Italy 120, Other 96) and the generic status 'Planning agent is editing slide 3'—with no exposed personal information and no blurred regions."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "neutral",
+          "rule": "screenshot-private-data",
+          "reasons": ["Drawing changed in the wave 4 polish; Opus and Sonnet re-answered it"],
+          "settledBy": []
+        }
+      ]
     }
-  }
+  ]
 }
