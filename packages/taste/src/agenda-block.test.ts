@@ -78,15 +78,22 @@ describe("the agenda block", () => {
     expect(map.problems()).toEqual([])
   })
 
-  it("sets every item's time, lead and purpose under its own topic, nearer that topic than the next one", () => {
+  it("aligns meeting times to the right and keeps the lead and purpose under their own topic", () => {
     const map = drawn(board)
+    expect(map.text("Title")).toBe("Agenda")
+    expect(map.texts("Time")).toEqual(["20\u00a0min", "25\u00a0min", "30\u00a0min", "15\u00a0min"])
+    expect(map.aligns("Time")).toEqual(["right", "right", "right", "right"])
     expect(map.texts("Detail")).toEqual([
-      "20\u00a0min · Ana · Information",
-      "25\u00a0min · Jonas · Information",
-      "30\u00a0min · Lea · Decision",
-      "15\u00a0min · Jonas · Discussion",
+      "Ana · Information",
+      "Jonas · Information",
+      "Lea · Decision",
+      "Jonas · Discussion",
     ])
     const topics = map.boxes("Topic")
+    const times = map.boxes("Time")
+    expect(times.map(({ y }) => y)).toEqual(topics.map(({ y }) => y))
+    expect(new Set(times.map(right))).toHaveLength(1)
+    expect(times[0]!.x).toBeGreaterThan(right(topics[0]!))
     const asides = map.boxes("Detail")
     expect(new Set(asides.map(({ x }) => Math.round(x)))).toHaveLength(1)
     expect(asides[0]!.x).toBeCloseTo(topics[0]!.x)
@@ -110,6 +117,8 @@ describe("the agenda block", () => {
     )
     const topics = map.boxes("Topic")
     const tops = topics.map(({ y }) => y)
+    expect(map.has("Time")).toBe(false)
+    expect(map.texts("Detail")[0]).toBe("20\u00a0min · Ana · Information")
     const extra = topics[1]!.h - topics[0]!.h
     expect(extra).toBeGreaterThan(0)
     expect(tops[3]! - tops[2]!).toBeCloseTo(tops[1]! - tops[0]!)
@@ -120,6 +129,7 @@ describe("the agenda block", () => {
   it("drops the detail line when no item carries a time, a lead or a purpose", () => {
     const map = drawn(contents)
     expect(map.has("Detail")).toBe(false)
+    expect(map.has("Time")).toBe(false)
     expect(map.texts("Topic")).toEqual(contents.items.map(({ topic }) => topic))
     expect(map.problems()).toEqual([])
   })
@@ -129,7 +139,8 @@ describe("the agenda block", () => {
       ...board,
       items: [board.items[0]!, { topic: "Germany entry decision", time: "", lead: "Lea", purpose: "" }],
     })
-    expect(map.texts("Detail")[1]).toBe("To be confirmed · Lea · To be confirmed")
+    expect(map.texts("Time")[1]).toBe("To be confirmed")
+    expect(map.texts("Detail")[1]).toBe("Lea · To be confirmed")
   })
 
   it("lights the item in focus, mutes the rest, and leaves every item plain with no focus", () => {
@@ -146,6 +157,7 @@ describe("the agenda block", () => {
     const places = (focus: string) => [
       ...drawn({ ...board, focus }).boxes("Topic"),
       ...drawn({ ...board, focus }).boxes("Detail"),
+      ...drawn({ ...board, focus }).boxes("Time"),
       ...drawn({ ...board, focus }).boxes("Number"),
     ]
     for (const focus of board.items.map(({ topic }) => topic))

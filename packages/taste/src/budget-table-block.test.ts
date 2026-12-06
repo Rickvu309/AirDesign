@@ -15,7 +15,14 @@ function drawn(props: object) {
   const textOf = (node: doom.Resolved) => doom.propOf(stored(node), "text")?.chars
   const all = (node: doom.Resolved): doom.Resolved[] => [node, ...node.children.flatMap(all)]
   const texts = (node: doom.Resolved) => all(node).flatMap((each) => (textOf(each) === undefined ? [] : [textOf(each)]))
-  return { rows: root!.children.map((child) => ({ name: nameOf(child), texts: texts(child) })) }
+  const rows = root!.children.filter((child) => nameOf(child) !== "Heading")
+  const rightOf = (row: string, period: string) => {
+    const band = rows.find((child) => nameOf(child) === row)!
+    const cell = band.children.find((child) => nameOf(child) === period)!
+    const value = cell.children.find((child) => nameOf(child) === period)
+    return cell.box.x + (value === undefined ? cell.box.w : value.box.x + value.box.w)
+  }
+  return { rows: rows.map((child) => ({ name: nameOf(child), texts: texts(child) })), rightOf }
 }
 
 const refusal = (props: object) => {
@@ -40,9 +47,15 @@ describe("the budget table", () => {
     ])
   })
 
-  it("carries an estimate's e into every total it feeds and explains the mark under the table", () => {
-    const { rows } = drawn({ rows: [header, ["Store fit-out", "1,200", "300e"], ["Delivery vans", "600", "200"]] })
-    expect(rows.at(-2)!.texts).toEqual(["Total", "1,800", "500e", "2,300e"])
+  it("aligns the figures with and without an estimate mark and explains the mark below the table", () => {
+    const { rows, rightOf } = drawn({
+      rows: [header, ["Store fit-out", "1,200", "300e"], ["Delivery vans", "600", "200"]],
+    })
+    expect(rows.at(-2)!.texts).toEqual(["Total", "1,800", "500", "e", "2,300", "e"])
+    for (const period of ["2028", "Total"]) {
+      expect(rightOf("Line: Store fit-out", period)).toBeCloseTo(rightOf("Line: Delivery vans", period))
+      expect(rightOf("Total", period)).toBeCloseTo(rightOf("Header", period))
+    }
     expect(rows.at(-1)).toEqual({ name: "Note", texts: ["Figures marked e are estimates."] })
   })
 

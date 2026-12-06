@@ -1,5 +1,5 @@
 import { BlockPropertyError, filled, focusIn, type Emphasis, type Item, items, text, keysOf } from "../block-props.js"
-import { type LayoutFrame, columnFrame, originBox, rowFrame } from "../block-tree.js"
+import { type Child, columnFrame, gridFrame, originBox, rowFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
 
@@ -15,9 +15,6 @@ const detailText = text("")
 const given = (item: Topic, slot: (typeof slots)[number]) => (item[slot] ?? "").trim()
 const isMeeting = (topics: readonly Topic[]) => topics.some((item) => slots.some((slot) => given(item, slot) !== ""))
 
-const detailOf = (item: Topic, meeting: boolean) =>
-  meeting ? slots.map((slot) => given(item, slot) || unconfirmed).join(betweenSlots) : ""
-
 function agendaItem(
   kit: Kit,
   {
@@ -25,27 +22,50 @@ function agendaItem(
     number,
     topic,
     detail,
+    time,
     emphasis,
+    last,
   }: {
     name: string
     number: number
     topic: string
     detail: string
+    time: string
     emphasis: Emphasis
+    last: boolean
   },
-): LayoutFrame {
+): Child {
   if (!topicLine.accepts(topic)) throw new BlockPropertyError("topic", `agenda-item: topic must be ${topicLine.type}`)
   if (!detailText.accepts(detail))
     throw new BlockPropertyError("detail", `agenda-item: detail must be ${detailText.type}`)
-  return rowFrame(name, { sizing: { w: "fill", h: "hug" }, gap: "{part.agenda-item.gap}" }, [
-    kit.part("marker-number", { name: "Number", number, emphasis }),
-    columnFrame("Words", { sizing: { w: "fill", h: "hug" } }, [
-      kit.part("label", { name: "Topic", text: topic, emphasis }),
-      ...(detail.trim() === ""
-        ? []
-        : [kit.part("label", { name: "Detail", text: detail, size: "caption", emphasis: "muted" })]),
-    ]),
+  const words = columnFrame("Words", { sizing: { w: "fill", h: "hug" } }, [
+    kit.part("label", { name: "Topic", text: topic, emphasis }),
+    ...(detail === "" ? [] : [kit.part("label", { name: "Detail", text: detail, size: "caption", emphasis: "muted" })]),
   ])
+  const contents = rowFrame(
+    name,
+    {
+      sizing: { w: "fill", h: "hug" },
+      gap: "{part.agenda-item.gap}",
+      padding: { t: "{space.125}", b: last ? 0 : "{space.125}", l: 0, r: 0 },
+    },
+    [
+      kit.part("marker-number", { name: "Number", number, emphasis }),
+      time === ""
+        ? words
+        : gridFrame(
+            "Meeting details",
+            {
+              sizing: { w: "fill", h: "hug" },
+              columns: [{ fr: "{layout.region.agenda.topicShare}" }, { fr: 1 }],
+              rows: ["hug"],
+              gap: "{space.300}",
+            },
+            [words, kit.part("label", { name: "Time", text: time, size: "small", align: "right", emphasis })],
+          ),
+    ],
+  )
+  return last ? contents : kit.part("row", { name }, { ...contents.props, children: contents.children })
 }
 
 export const agenda = defineBlock({
@@ -56,7 +76,9 @@ export const agenda = defineBlock({
     "Name each item as the section or discussion it introduces, in the order it comes, two to seven items. For a meeting, give each item its time, who leads it and what it is for, such as Decision or Information; for a deck, leave those empty. Set focus to the topic the next section covers and repeat the agenda before each section.",
   layout: "sequence",
   minimum: { w: "{sizing.agenda.minimum.w}" },
+  fitWidth: true,
   props: {
+    title: text("Agenda", 'the agenda heading, or "" to omit it'),
     items: items(
       ["topic"],
       [
@@ -72,26 +94,29 @@ export const agenda = defineBlock({
     focus: text("Germany entry decision", 'the topic the next section covers, or "" to leave every item plain'),
   },
   variants: [],
-  build: ({ items: topics, focus }, kit) => {
+  build: ({ title, items: topics, focus }, kit, _form, width) => {
     const lit = focusIn(
       "agenda",
       focus,
       topics.map(({ topic }) => topic),
     )
     const meeting = isMeeting(topics)
+    const timeColumn = meeting && (width ?? Infinity) >= kit.number("{layout.region.agenda.timeColumn.minW}")
+    const fields = meeting ? (timeColumn ? slots.slice(1) : slots) : []
     const keys = keysOf(topics.map(({ topic }) => topic))
-    return columnFrame(
-      "Agenda",
-      { box: originBox("{layout.region.body.w}", 0), sizing: { w: "fixed", h: "hug" }, gap: "{gap.group}" },
-      topics.map((item, at) =>
+    return columnFrame("Agenda", { box: originBox("{layout.region.body.w}", 0), sizing: { w: "fixed", h: "hug" } }, [
+      ...(title.trim() === "" ? [] : [kit.part("header", { name: "Title", text: title.trim(), size: "regular" })]),
+      ...topics.map((item, at) =>
         agendaItem(kit, {
           name: `Item: ${keys[at]!}`,
           number: at + 1,
           topic: item.topic,
-          detail: detailOf(item, meeting),
+          detail: fields.map((slot) => given(item, slot) || unconfirmed).join(betweenSlots),
+          time: timeColumn ? given(item, "time") || unconfirmed : "",
           emphasis: lit === "" ? "default" : item.topic === lit ? "emphasised" : "muted",
+          last: at === topics.length - 1,
         }),
       ),
-    )
+    ])
   },
 })

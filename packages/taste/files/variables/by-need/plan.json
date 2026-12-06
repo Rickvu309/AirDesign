@@ -11,6 +11,8 @@
     "part.step-indicator.tick": "{space.200}",
     "part.step-indicator.weight": "{stroke.thin}",
     "part.step-indicator.radius": "{radius.full}",
+    "layout.region.agenda.timeColumn.minW": 800,
+    "layout.region.agenda.topicShare": 4,
     "layout.region.budgetTable.labelShare": 0.36,
     "layout.region.calendar.noteShare": 3,
     "layout.region.calendar.titleShare": 2,
