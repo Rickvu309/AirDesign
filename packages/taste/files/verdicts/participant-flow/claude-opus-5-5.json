@@ -1,343 +1,343 @@
 {
   "block": "participant-flow",
-  "definition": "sha256:407cbb91e2d9f12bb4d75929dbad4f6fdeadce5bf84a67d4a8305f801fbb5030",
+  "definition": "sha256:4e8cdd6d1e877728ea73930eae3320506037f465fb4f20d21e3cb1f249355ca5",
   "checklist": "sha256:8b606a8f3774f5f7c58f15aabe23c200be06f3588edd6bd43b52b6f5ea09cdb1",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"
   },
-  "date": "2026-12-05",
+  "date": "2026-12-06",
   "images": {
-    "clinical": "sha256:bd31be3691e2a028a3a7a4190d6451ddf0e1598484ca0e645b1595bae8637a4b",
-    "consulting": "sha256:cc304867b71cdbd96af61925a32974b754138d4e473d445db9565ac536d25534",
-    "editorial": "sha256:fa07afac43def9eca3d85dff3734b96cf2ce16cac7f5e9d40707d5f16fe71e30",
-    "midnight": "sha256:103c2682de9803f7d4a1f0cd69fe4b69b19781a769c9f19436f23a6fd7100061",
-    "neutral": "sha256:f265db097b330ad5b97e7c24523627c542dc625d4a04102fdfc0f09963cb4f78",
-    "technical": "sha256:40b21bb1d3430845dcce69ff891dbcbb0feda980037ef8e0b8787fb4ed478917"
+    "clinical": "sha256:ef352414e7c50dc3755248d08abf0df80a4c7954455731dc5cab1717ed0877d2",
+    "consulting": "sha256:986c327f941875fc82cf0f3e532b82ea5365a2ec708430e3f8ec4b2637f00484",
+    "editorial": "sha256:cb4d2f9fd49a1ffd8bbacebae53306ab11de9881003ca2c613eca387837c1fb3",
+    "midnight": "sha256:0424092301ac40ceb0865d6f80e2a1246b1480b4ae874f4401692ac82ced81be",
+    "neutral": "sha256:e8d86bd6a7dbbc362aa081fe7cbce55741286fd81e385d0ccf930d137763a24b",
+    "technical": "sha256:a21959f5fe3632cfdce78eee74ae9eb0ab4ead460847ab544d14c73a37312eca"
   },
   "answers": {
     "clinical": {
       "participant-flow-entry": {
         "answer": "yes",
-        "evidence": "The top grey box reads 'Assessed for eligibility (n = 128)', and a side arrow leads to 'Excluded (n = 20)' split into Ineligible 12, Declined 6 and Schedule conflict 2."
+        "evidence": "Pale grey 'Assessed for eligibility (n = 128)' box feeds an elbow arrow to 'Excluded (n = 20)' listing Ineligible 12, Declined 6, Schedule conflict 2 before the steel-blue Randomised box."
       },
       "participant-flow-allocation": {
         "answer": "yes",
-        "evidence": "The two blue allocation boxes read 'Text reminders · Allocated (n = 54)' and 'Usual care · Allocated (n = 54)', fed from 'Randomised (n = 108)'."
+        "evidence": "The Randomised (n = 108) bar splits into two steel-blue boxes headed in bold 'Text reminders · Allocated (n = 54)' and 'Usual care · Allocated (n = 54)'."
       },
       "participant-flow-intervention": {
         "answer": "yes",
-        "evidence": "Each allocation box gives Received and Completed treatment counts: Text reminders 52 and 51 (2 did not receive, withdrew); Usual care 54 and 54."
+        "evidence": "Text reminders box lists Received 52 and Completed treatment 51 with 1 stopped early; Usual care lists Received 54 and Completed treatment 54."
       },
       "participant-flow-follow-up": {
         "answer": "yes",
-        "evidence": "The follow-up boxes give 'Completed follow-up (n = 51)' with 'Lost to follow-up (n = 3) · Unreachable' on the left, and 53 completed with 1 lost ('Moved away') on the right."
+        "evidence": "Follow-up row: left 'Completed follow-up (n = 51) / Lost (n = 3) · Unreachable', right 'Completed follow-up (n = 53) / Lost (n = 1) · Moved away'."
       },
       "participant-flow-analysis": {
         "answer": "yes",
-        "evidence": "The bottom boxes read 'Analysed (n = 51) / Excluded (n = 3) · No visit record' and 'Analysed (n = 53) / Excluded (n = 1) · No visit record', a specific reason."
+        "evidence": "Bottom grey boxes read 'Analysed (n = 51)' with 'Excluded (n = 3) · No visit record' and 'Analysed (n = 53)' with 'Excluded (n = 1) · No visit record', a concrete reason."
       },
       "participant-flow-trace": {
         "answer": "yes",
-        "evidence": "The row labels Enrolment, Allocation, Follow-up and Primary analysis run down the left, and each group keeps its own column of boxes joined by small down-arrows, so each loss appears in its group at the right phase."
+        "evidence": "Each arm runs down its own column of boxes joined by small slate arrows past the Allocation, Follow-up and Primary analysis row labels, with each arm's losses inside its own box at that row."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Every count sits inside the box it describes, and the left-hand phase labels line up with their box rows, e.g. 'Follow-up' beside the two follow-up boxes."
+        "evidence": "Bold left-column phase labels Enrolment, Allocation, Follow-up and Primary analysis sit level with the first line of the box row they name."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The title '104 of 108 randomised participants were analysed' uses the same words as the 'Randomised (n = 108)' and 'Analysed' boxes, and 51 + 53 = 104."
+        "evidence": "Row label 'Follow-up' repeats the box wording 'Completed follow-up' and 'Lost to follow-up'; 'Primary analysis' sits beside 'Analysed (n = 51)'."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: the exhibit is a flow of blue and light-grey boxes joined by slate arrows."
+        "evidence": "No horizontal bars: the clinical slide is a CONSORT-style box flowchart of light grey and steel-blue rectangles with phase labels at left."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The dark charcoal phase labels ('Enrolment', 'Allocation') on white and the box text on light grey are well above 4.5:1."
+        "evidence": "Phase labels are bold near-black type on the plain white slide background, far above 4.5:1."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Near-black text on the mid-light blue allocation boxes (about #9bbfe2) and on the very light grey boxes still exceeds 4.5:1."
+        "evidence": "Near-black text sits on the medium steel-blue allocation boxes and on very light grey-blue boxes; both pairs read clearly at well above 4.5:1."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The bold title '104 of 108 randomised participants were analysed' is near-black on white, far above AA."
+        "evidence": "Title '104 of 108 randomised participants were analysed' is bold near-black and the subtitle dark grey, both on white."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "Counts such as '(n = 128)' and '(n = 54)' are set in the same dark charcoal as the box text, high contrast on light blue and grey."
+        "evidence": "Counts like '(n = 12)' in the excluded box and '(n = 108)' in the steel-blue bar are dark type on light fills with strong contrast."
       }
     },
     "consulting": {
       "participant-flow-entry": {
         "answer": "yes",
-        "evidence": "'Assessed for eligibility (n = 128)' leads by an elbow arrow to the right box 'Excluded (n = 20)' with three reasons: ineligible, declined, schedule conflict."
+        "evidence": "The top row shows 128 assessed in a light grey box, an arrow right to Excluded 20 broken into Ineligible 12, Declined 6 and Schedule conflict 2, then the periwinkle Randomised 108 box."
       },
       "participant-flow-allocation": {
         "answer": "yes",
-        "evidence": "Periwinkle boxes show 'Text reminders' and 'Usual care', each 'Allocated (n = 54)', below the periwinkle 'Randomised (n = 108)' bar."
+        "evidence": "Two periwinkle allocation boxes name each arm in bold, Text reminders and Usual care, each with Allocated (n = 54)."
       },
       "participant-flow-intervention": {
         "answer": "yes",
-        "evidence": "Received and completed are stated per group: left 'Received (n = 52)' and 'Completed treatment (n = 51)', right 'Received (n = 54)' and 'Completed treatment (n = 54)'."
+        "evidence": "Inside the periwinkle boxes: Received 52 vs 54, Did not receive 2 (Withdrew) vs 0, Completed treatment 51 vs 54."
       },
       "participant-flow-follow-up": {
         "answer": "yes",
-        "evidence": "Grey follow-up boxes list completed follow-up (51 and 53) and lost to follow-up (3 'Unreachable', 1 'Moved away') for each arm."
+        "evidence": "Grey follow-up boxes give 51 completed and 3 unreachable for text reminders, 53 completed and 1 moved away for usual care."
       },
       "participant-flow-analysis": {
         "answer": "yes",
-        "evidence": "Bold 'Analysed (n = 51)' and 'Analysed (n = 53)' with excluded counts 3 and 1, each with the reason 'No visit record'."
+        "evidence": "Analysed 51 and 53 shown in bold, with exclusions of 3 and 1 each given the reason 'No visit record' rather than a generic deviation."
       },
       "participant-flow-trace": {
         "answer": "yes",
-        "evidence": "Left and right columns each run Allocation, Follow-up, Primary analysis with grey arrows between, so a reader can follow either arm and see its 2 non-receivers, 3 or 1 lost, and exclusions in place."
+        "evidence": "A grey connector from Randomised branches into two columns; each column drops through allocation, follow-up and analysis boxes with dark grey arrowheads and keeps its own losses."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Phase names in bold on the left sit level with their rows of boxes, and each count is written inside its own box."
+        "evidence": "The four bold row labels at x≈120 align with the top of the grey or periwinkle boxes in their row, e.g. 'Follow-up' beside the Completed follow-up boxes."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The subtitle names 'Text reminders vs usual care', and the allocation boxes use the same names 'Text reminders' and 'Usual care'."
+        "evidence": "'Allocation' labels the row whose boxes say 'Allocated (n = 54)', and 'Enrolment' sits beside 'Assessed for eligibility', matching wording."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No bars with category labels: periwinkle and grey flow boxes are joined by grey arrows."
+        "evidence": "No horizontal bars: consulting version shows periwinkle and light grey flow boxes joined by arrows, not a bar chart."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The bold navy-black phase labels on white and the box text on periwinkle and grey all read clearly above 4.5:1."
+        "evidence": "Row labels are heavy black text on white; contrast is maximal."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy text on the periwinkle allocation boxes and on the light grey boxes gives strong contrast, well above AA."
+        "evidence": "Black text on the saturated periwinkle fill and on light grey fills; the periwinkle is light enough that black type stays above 4.5:1."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The large bold navy title on the white page is very high contrast."
+        "evidence": "Large black bold headline and dark grey subtitle 'Illustrative trial · Text reminders vs usual care' on white."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "The n-values like '(n = 20)' and '(n = 108)' are dark navy, the same as the labels, on light fills."
+        "evidence": "Values such as 'Completed treatment (n = 51)' in black on periwinkle and '(n = 53)' on grey are clearly legible."
       }
     },
     "editorial": {
       "participant-flow-entry": {
         "answer": "yes",
-        "evidence": "A beige box 'Assessed for eligibility (n = 128)' points right to 'Excluded (n = 20)' listing Ineligible (12), Declined (6) and Schedule conflict (2)."
+        "evidence": "On the cream page, the beige 'Assessed for eligibility (n = 128)' box points to a beige Excluded (n = 20) panel giving Ineligible 12, Declined 6, Schedule conflict 2."
       },
       "participant-flow-allocation": {
         "answer": "yes",
-        "evidence": "The dusty-rose allocation boxes give 'Text reminders · Allocated (n = 54)' and 'Usual care · Allocated (n = 54)'."
+        "evidence": "Terracotta-tinted boxes show 'Text reminders · Allocated (n = 54)' and 'Usual care · Allocated (n = 54)' below Randomised (n = 108)."
       },
       "participant-flow-intervention": {
         "answer": "yes",
-        "evidence": "Rose boxes show received (52 vs 54), did not receive (2 'Withdrew' vs 0) and completed treatment (51 vs 54) for each group."
+        "evidence": "Each terracotta box gives Received (52 / 54) and Completed treatment (51 with 1 stopped early / 54 with 0 stopped early)."
       },
       "participant-flow-follow-up": {
         "answer": "yes",
-        "evidence": "Beige follow-up boxes state completed follow-up and lost to follow-up per arm: 51 and 3 (Unreachable), 53 and 1 (Moved away)."
+        "evidence": "Beige follow-up boxes: Completed follow-up 51 and Lost 3 · Unreachable; Completed follow-up 53 and Lost 1 · Moved away."
       },
       "participant-flow-analysis": {
         "answer": "yes",
-        "evidence": "Primary analysis row: 'Analysed (n = 51)' with 'Excluded (n = 3) · No visit record', and 'Analysed (n = 53)' with 1 excluded for the same reason."
+        "evidence": "Final row shows Analysed (n = 51) and (n = 53), each with Excluded count and the specific reason 'No visit record'."
       },
       "participant-flow-trace": {
         "answer": "yes",
-        "evidence": "Brown-grey arrows carry each arm straight down its own column through the four named phases, with losses written in that column's box at the phase they occurred."
+        "evidence": "Brown-grey arrows carry each arm straight down its own column from the terracotta allocation box to the beige analysis box; losses appear in that arm's row box."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each phase label is aligned with its row, e.g. 'Primary analysis' beside the two Analysed boxes, and every count is inside the box it counts."
+        "evidence": "Dark brown bold labels Enrolment, Allocation, Follow-up, Primary analysis line up with the top line of each beige or terracotta row."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "'Lost to follow-up' and 'Completed follow-up' repeat the row label 'Follow-up', and the title's 'analysed' matches the 'Analysed' boxes."
+        "evidence": "Label 'Primary analysis' pairs with boxes that say 'Analysed' and 'Excluded', and 'Follow-up' matches 'Lost to follow-up' in the boxes."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: rose and beige boxes in a two-column flow on cream."
+        "evidence": "No horizontal bars: the editorial slide uses cream, beige and terracotta rectangles in a flowchart instead."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Near-black bold phase labels on the cream page and dark text inside beige and rose boxes read well above AA."
+        "evidence": "Phase labels are near-black brown on the cream background, well over 4.5:1."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Dark text on the dusty-rose allocation boxes (about #d9b3a0) and on the beige boxes is above 4.5:1."
+        "evidence": "Dark brown text on the mid terracotta allocation fill stays readable (about 7:1), and on the pale beige boxes it is higher still."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The bold near-black title on cream is far above 4.5:1."
+        "evidence": "Headline in heavy dark brown and subtitle in dark grey-brown on cream, both strongly legible."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "Counts such as '(n = 6)' and '(n = 53)' are near-black in the box text and read clearly on beige and rose."
+        "evidence": "Numbers like '(n = 20)' and '(n = 54)' in dark brown on beige and terracotta read clearly."
       }
     },
     "midnight": {
       "participant-flow-entry": {
         "answer": "yes",
-        "evidence": "On the dark slide, 'Assessed for eligibility (n = 128)' feeds 'Excluded (n = 20)' with reasons Ineligible 12, Declined 6, Schedule conflict 2."
+        "evidence": "On the dark navy slide, 'Assessed for eligibility (n = 128)' branches right to 'Excluded (n = 20)' with Ineligible 12, Declined 6 and Schedule conflict 2."
       },
       "participant-flow-allocation": {
         "answer": "yes",
-        "evidence": "The slate-blue boxes state 'Text reminders · Allocated (n = 54)' and 'Usual care · Allocated (n = 54)' beneath 'Randomised (n = 108)'."
+        "evidence": "Two brighter slate-blue boxes show 'Text reminders · Allocated (n = 54)' and 'Usual care · Allocated (n = 54)' in white."
       },
       "participant-flow-intervention": {
         "answer": "yes",
-        "evidence": "Inside the slate-blue boxes: Received 52 / Completed treatment 51 for text reminders, and Received 54 / Completed treatment 54 for usual care."
+        "evidence": "White lines in the slate-blue boxes give Received 52/54, Did not receive 2 (Withdrew)/0 and Completed treatment 51/54."
       },
       "participant-flow-follow-up": {
         "answer": "yes",
-        "evidence": "Dark follow-up boxes show completed follow-up 51 and 53, and lost to follow-up 3 (Unreachable) and 1 (Moved away)."
+        "evidence": "Dark panels under each arm read Completed follow-up 51 with Lost 3 · Unreachable and Completed follow-up 53 with Lost 1 · Moved away."
       },
       "participant-flow-analysis": {
         "answer": "yes",
-        "evidence": "White bold 'Analysed (n = 51)' and 'Analysed (n = 53)' with 'Excluded' counts of 3 and 1, each marked 'No visit record'."
+        "evidence": "Bold white 'Analysed (n = 51)' and 'Analysed (n = 53)' with Excluded 3 and 1, reason 'No visit record'."
       },
       "participant-flow-trace": {
         "answer": "yes",
-        "evidence": "Pale grey arrows link each arm's boxes top to bottom in its own column across the named phase rows, so each arm's losses sit at their phase."
+        "evidence": "Light grey-blue arrows lead each arm down its own column through the Allocation, Follow-up and Primary analysis rows; each loss sits in its own arm's panel."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "White bold phase labels sit level with their rows, and each count is printed inside the box it belongs to."
+        "evidence": "White bold row labels at left (Enrolment through Primary analysis) align to the matching row of dark and slate-blue panels."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The subtitle's 'Participant counts through week 12' matches the boxes, which give participant counts as n-values, and the group names match the subtitle."
+        "evidence": "'Allocation' labels boxes reading 'Allocated'; 'Follow-up' labels boxes reading 'Completed follow-up'."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No bars: dark navy and slate-blue boxes linked by pale arrows."
+        "evidence": "No horizontal bars: midnight slide shows navy and slate-blue flow panels with white text and arrows."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "White phase labels on the near-black background and white box text on slate are far above 4.5:1."
+        "evidence": "Row labels are white on near-black navy, contrast well above 4.5:1."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "White text on the slate-blue allocation boxes and on the dark navy boxes gives contrast well over AA."
+        "evidence": "White text on slate blue (#354a7a-ish) and on dark navy panels both comfortably exceed 4.5:1."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The bold white title on the near-black slide is very high contrast."
+        "evidence": "White bold headline and light grey subtitle on the dark navy background read clearly."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "White n-values like '(n = 12)' and '(n = 0)' read clearly on the dark boxes."
+        "evidence": "Counts such as '(n = 6)' and '(n = 53)' are white on dark panels, strongly legible."
       }
     },
     "neutral": {
       "participant-flow-entry": {
         "answer": "yes",
-        "evidence": "The flow opens with 'Assessed for eligibility (n = 128)' and an arrow to 'Excluded (n = 20)', broken down into 12 ineligible, 6 declined and 2 schedule conflict."
+        "evidence": "Neutral version: the 128 assessed box at top left sends an elbow arrow to the Excluded 20 panel listing three reasons — Ineligible 12, Declined 6, Schedule conflict 2."
       },
       "participant-flow-allocation": {
         "answer": "yes",
-        "evidence": "Lavender boxes read 'Text reminders · Allocated (n = 54)' and 'Usual care · Allocated (n = 54)'."
+        "evidence": "Lavender-blue boxes 'Text reminders · Allocated (n = 54)' and 'Usual care · Allocated (n = 54)' sit side by side under the split line."
       },
       "participant-flow-intervention": {
         "answer": "yes",
-        "evidence": "Each lavender box gives received and completed treatment: 52/51 for text reminders with 2 who withdrew, 54/54 for usual care."
+        "evidence": "Lavender boxes show 52 vs 54 received and 51 vs 54 completed treatment, with '1 stopped early' and '0 stopped early' noted."
       },
       "participant-flow-follow-up": {
         "answer": "yes",
-        "evidence": "Pale grey follow-up boxes list 'Completed follow-up' (51, 53) and 'Lost to follow-up' (3 Unreachable, 1 Moved away)."
+        "evidence": "Very light grey follow-up panels: 51 completed / 3 lost (Unreachable) and 53 completed / 1 lost (Moved away)."
       },
       "participant-flow-analysis": {
         "answer": "yes",
-        "evidence": "'Analysed (n = 51)' and 'Analysed (n = 53)' appear with 'Excluded (n = 3)' and 'Excluded (n = 1)', both giving 'No visit record'."
+        "evidence": "Analysed 51 and 53 in bold; exclusions of 3 and 1 carry the stated reason 'No visit record'."
       },
       "participant-flow-trace": {
         "answer": "yes",
-        "evidence": "Two parallel columns joined by dark grey down-arrows pass through the Enrolment, Allocation, Follow-up and Primary analysis rows, with each loss in its own arm."
+        "evidence": "Thin dark grey arrows connect each arm's lavender box to its grey follow-up then analysis panel, keeping arms in separate columns with per-phase losses."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Black bold row labels align with the boxes of their phase, and box text names what each count is."
+        "evidence": "Left labels in bold black sit at the top-left of each row, e.g. 'Primary analysis' wrapped on two lines beside the Analysed panels."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "'Stopped treatment' in follow-up and 'Completed treatment' in allocation use the same word 'treatment' for the same thing."
+        "evidence": "Label 'Enrolment' sits beside 'Assessed for eligibility' and 'Randomised'; 'Follow-up' echoes 'Lost to follow-up'."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: the exhibit is a lavender and grey box flow on white."
+        "evidence": "No horizontal bars: neutral slide is a flowchart of lavender and light grey boxes with arrow connectors."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Black phase labels on white and black box text on pale grey are well above 4.5:1."
+        "evidence": "Black bold phase labels on white give maximal contrast."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Black text on the lavender boxes (about #aab8ee) and on the pale grey boxes is above AA."
+        "evidence": "Black text on the light lavender-blue fill and on near-white grey panels reads well above 4.5:1."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The black bold title on white gives maximum contrast."
+        "evidence": "Black headline and dark grey subtitle on white; clearly legible."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "Black n-values such as '(n = 2)' and '(n = 51)' read clearly on lavender and grey."
+        "evidence": "Values like '(n = 2)' in the Schedule conflict line and '(n = 51)' in Analysed are black on light fills."
       }
     },
     "technical": {
       "participant-flow-entry": {
         "answer": "yes",
-        "evidence": "'Assessed for eligibility (n = 128)' sits at top left, with an elbow arrow to 'Excluded (n = 20)': Ineligible 12, Declined 6, Schedule conflict 2."
+        "evidence": "Technical slide's enrolment row shows 'Assessed for eligibility (n = 128)' and an arrow to 'Excluded (n = 20)' with Ineligible (n = 12), Declined (n = 6), Schedule conflict (n = 2)."
       },
       "participant-flow-allocation": {
         "answer": "yes",
-        "evidence": "Blue-grey allocation boxes show 'Text reminders · Allocated (n = 54)' and 'Usual care · Allocated (n = 54)'."
+        "evidence": "Greyish-blue allocation boxes are headed 'Text reminders · Allocated (n = 54)' and 'Usual care · Allocated (n = 54)'."
       },
       "participant-flow-intervention": {
         "answer": "yes",
-        "evidence": "The blue-grey boxes list Received, Did not receive and Completed treatment for both arms (52/2/51 and 54/0/54)."
+        "evidence": "Greyish-blue boxes give Received (n = 52) and (n = 54), and Completed treatment (n = 51) · 1 stopped early and (n = 54) · 0 stopped early."
       },
       "participant-flow-follow-up": {
         "answer": "yes",
-        "evidence": "Pale follow-up boxes give completed follow-up (51 and 53) and lost to follow-up (3 Unreachable and 1 Moved away)."
+        "evidence": "Pale follow-up boxes state Completed follow-up 51 and 53, Lost to follow-up 3 (Unreachable) and 1 (Moved away)."
       },
       "participant-flow-analysis": {
         "answer": "yes",
-        "evidence": "Analysed 51 and 53, with 3 and 1 excluded for 'No visit record', in the Primary analysis row."
+        "evidence": "Analysed (n = 51) and (n = 53) appear with Excluded (n = 3) and (n = 1), both explained as 'No visit record'."
       },
       "participant-flow-trace": {
         "answer": "yes",
-        "evidence": "Navy arrows link each arm's column from allocation down to analysis, past named phase rows, keeping each loss in its arm at its phase."
+        "evidence": "Dark slate arrows link each arm's greyish-blue box down to its pale follow-up and analysis boxes; the two arms never merge and losses stay in their own column."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Navy bold phase labels sit beside their rows, and each count is inside the box for that arm and phase."
+        "evidence": "Bold dark navy row labels Enrolment, Allocation, Follow-up, Primary analysis align left of their box rows, slightly tighter row spacing than other styles."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "'Randomised (n = 108)' and 'Analysed' boxes use the same words as the title '104 of 108 randomised participants were analysed'."
+        "evidence": "Row label 'Allocation' pairs with box text 'Allocated (n = 54)' and 'Follow-up' with 'Completed follow-up (n = 51)', the same plain words in label and box."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No bar chart: blue-grey and pale boxes in a two-arm flow joined by navy arrows."
+        "evidence": "No horizontal bars: technical slide is a box-and-arrow participant flow on a faint blue-white background."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy phase labels and box text on the off-white page and pale boxes are well above 4.5:1."
+        "evidence": "Dark navy bold labels on the faint blue-white background exceed 4.5:1 easily."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Navy text on the blue-grey allocation boxes (about #a3b5d9) stays above 4.5:1, and on the pale boxes it is higher still."
+        "evidence": "Dark navy text on muted greyish-blue allocation fills and on pale grey-blue boxes stays clearly legible above 4.5:1."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The bold navy title in a squarer technical sans on off-white is very high contrast."
+        "evidence": "Dark navy headline and slate subtitle 'Illustrative trial · ... week 12' on near-white background."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "Navy n-values such as '(n = 128)' and '(n = 1)' are clearly legible on the blue-grey and pale fills."
+        "evidence": "Counts like '(n = 128)' and '(n = 54)' are dark navy on light fills, strongly readable."
       }
     }
   },
@@ -361,6 +361,345 @@
           "label-bar-category-alignment": {
             "answer": "n/a",
             "evidence": "No bars beside labels: Text reminders and Usual care arms run as lavender and grey count boxes (Analysed n = 51 / n = 53) under left-hand stage headings."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:407cbb91e2d9f12bb4d75929dbad4f6fdeadce5bf84a67d4a8305f801fbb5030",
+      "checklist": "sha256:8b606a8f3774f5f7c58f15aabe23c200be06f3588edd6bd43b52b6f5ea09cdb1",
+      "images": {
+        "clinical": "sha256:bd31be3691e2a028a3a7a4190d6451ddf0e1598484ca0e645b1595bae8637a4b",
+        "consulting": "sha256:cc304867b71cdbd96af61925a32974b754138d4e473d445db9565ac536d25534",
+        "editorial": "sha256:fa07afac43def9eca3d85dff3734b96cf2ce16cac7f5e9d40707d5f16fe71e30",
+        "midnight": "sha256:103c2682de9803f7d4a1f0cd69fe4b69b19781a769c9f19436f23a6fd7100061",
+        "neutral": "sha256:f265db097b330ad5b97e7c24523627c542dc625d4a04102fdfc0f09963cb4f78",
+        "technical": "sha256:40b21bb1d3430845dcce69ff891dbcbb0feda980037ef8e0b8787fb4ed478917"
+      },
+      "date": "2026-12-05",
+      "answers": {
+        "clinical": {
+          "participant-flow-entry": {
+            "answer": "yes",
+            "evidence": "The top grey box reads 'Assessed for eligibility (n = 128)', and a side arrow leads to 'Excluded (n = 20)' split into Ineligible 12, Declined 6 and Schedule conflict 2."
+          },
+          "participant-flow-allocation": {
+            "answer": "yes",
+            "evidence": "The two blue allocation boxes read 'Text reminders · Allocated (n = 54)' and 'Usual care · Allocated (n = 54)', fed from 'Randomised (n = 108)'."
+          },
+          "participant-flow-intervention": {
+            "answer": "yes",
+            "evidence": "Each allocation box gives Received and Completed treatment counts: Text reminders 52 and 51 (2 did not receive, withdrew); Usual care 54 and 54."
+          },
+          "participant-flow-follow-up": {
+            "answer": "yes",
+            "evidence": "The follow-up boxes give 'Completed follow-up (n = 51)' with 'Lost to follow-up (n = 3) · Unreachable' on the left, and 53 completed with 1 lost ('Moved away') on the right."
+          },
+          "participant-flow-analysis": {
+            "answer": "yes",
+            "evidence": "The bottom boxes read 'Analysed (n = 51) / Excluded (n = 3) · No visit record' and 'Analysed (n = 53) / Excluded (n = 1) · No visit record', a specific reason."
+          },
+          "participant-flow-trace": {
+            "answer": "yes",
+            "evidence": "The row labels Enrolment, Allocation, Follow-up and Primary analysis run down the left, and each group keeps its own column of boxes joined by small down-arrows, so each loss appears in its group at the right phase."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Every count sits inside the box it describes, and the left-hand phase labels line up with their box rows, e.g. 'Follow-up' beside the two follow-up boxes."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The title '104 of 108 randomised participants were analysed' uses the same words as the 'Randomised (n = 108)' and 'Analysed' boxes, and 51 + 53 = 104."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: the exhibit is a flow of blue and light-grey boxes joined by slate arrows."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The dark charcoal phase labels ('Enrolment', 'Allocation') on white and the box text on light grey are well above 4.5:1."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black text on the mid-light blue allocation boxes (about #9bbfe2) and on the very light grey boxes still exceeds 4.5:1."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The bold title '104 of 108 randomised participants were analysed' is near-black on white, far above AA."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Counts such as '(n = 128)' and '(n = 54)' are set in the same dark charcoal as the box text, high contrast on light blue and grey."
+          }
+        },
+        "consulting": {
+          "participant-flow-entry": {
+            "answer": "yes",
+            "evidence": "'Assessed for eligibility (n = 128)' leads by an elbow arrow to the right box 'Excluded (n = 20)' with three reasons: ineligible, declined, schedule conflict."
+          },
+          "participant-flow-allocation": {
+            "answer": "yes",
+            "evidence": "Periwinkle boxes show 'Text reminders' and 'Usual care', each 'Allocated (n = 54)', below the periwinkle 'Randomised (n = 108)' bar."
+          },
+          "participant-flow-intervention": {
+            "answer": "yes",
+            "evidence": "Received and completed are stated per group: left 'Received (n = 52)' and 'Completed treatment (n = 51)', right 'Received (n = 54)' and 'Completed treatment (n = 54)'."
+          },
+          "participant-flow-follow-up": {
+            "answer": "yes",
+            "evidence": "Grey follow-up boxes list completed follow-up (51 and 53) and lost to follow-up (3 'Unreachable', 1 'Moved away') for each arm."
+          },
+          "participant-flow-analysis": {
+            "answer": "yes",
+            "evidence": "Bold 'Analysed (n = 51)' and 'Analysed (n = 53)' with excluded counts 3 and 1, each with the reason 'No visit record'."
+          },
+          "participant-flow-trace": {
+            "answer": "yes",
+            "evidence": "Left and right columns each run Allocation, Follow-up, Primary analysis with grey arrows between, so a reader can follow either arm and see its 2 non-receivers, 3 or 1 lost, and exclusions in place."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Phase names in bold on the left sit level with their rows of boxes, and each count is written inside its own box."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The subtitle names 'Text reminders vs usual care', and the allocation boxes use the same names 'Text reminders' and 'Usual care'."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars with category labels: periwinkle and grey flow boxes are joined by grey arrows."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The bold navy-black phase labels on white and the box text on periwinkle and grey all read clearly above 4.5:1."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy text on the periwinkle allocation boxes and on the light grey boxes gives strong contrast, well above AA."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The large bold navy title on the white page is very high contrast."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "The n-values like '(n = 20)' and '(n = 108)' are dark navy, the same as the labels, on light fills."
+          }
+        },
+        "editorial": {
+          "participant-flow-entry": {
+            "answer": "yes",
+            "evidence": "A beige box 'Assessed for eligibility (n = 128)' points right to 'Excluded (n = 20)' listing Ineligible (12), Declined (6) and Schedule conflict (2)."
+          },
+          "participant-flow-allocation": {
+            "answer": "yes",
+            "evidence": "The dusty-rose allocation boxes give 'Text reminders · Allocated (n = 54)' and 'Usual care · Allocated (n = 54)'."
+          },
+          "participant-flow-intervention": {
+            "answer": "yes",
+            "evidence": "Rose boxes show received (52 vs 54), did not receive (2 'Withdrew' vs 0) and completed treatment (51 vs 54) for each group."
+          },
+          "participant-flow-follow-up": {
+            "answer": "yes",
+            "evidence": "Beige follow-up boxes state completed follow-up and lost to follow-up per arm: 51 and 3 (Unreachable), 53 and 1 (Moved away)."
+          },
+          "participant-flow-analysis": {
+            "answer": "yes",
+            "evidence": "Primary analysis row: 'Analysed (n = 51)' with 'Excluded (n = 3) · No visit record', and 'Analysed (n = 53)' with 1 excluded for the same reason."
+          },
+          "participant-flow-trace": {
+            "answer": "yes",
+            "evidence": "Brown-grey arrows carry each arm straight down its own column through the four named phases, with losses written in that column's box at the phase they occurred."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each phase label is aligned with its row, e.g. 'Primary analysis' beside the two Analysed boxes, and every count is inside the box it counts."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "'Lost to follow-up' and 'Completed follow-up' repeat the row label 'Follow-up', and the title's 'analysed' matches the 'Analysed' boxes."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: rose and beige boxes in a two-column flow on cream."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black bold phase labels on the cream page and dark text inside beige and rose boxes read well above AA."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text on the dusty-rose allocation boxes (about #d9b3a0) and on the beige boxes is above 4.5:1."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The bold near-black title on cream is far above 4.5:1."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Counts such as '(n = 6)' and '(n = 53)' are near-black in the box text and read clearly on beige and rose."
+          }
+        },
+        "midnight": {
+          "participant-flow-entry": {
+            "answer": "yes",
+            "evidence": "On the dark slide, 'Assessed for eligibility (n = 128)' feeds 'Excluded (n = 20)' with reasons Ineligible 12, Declined 6, Schedule conflict 2."
+          },
+          "participant-flow-allocation": {
+            "answer": "yes",
+            "evidence": "The slate-blue boxes state 'Text reminders · Allocated (n = 54)' and 'Usual care · Allocated (n = 54)' beneath 'Randomised (n = 108)'."
+          },
+          "participant-flow-intervention": {
+            "answer": "yes",
+            "evidence": "Inside the slate-blue boxes: Received 52 / Completed treatment 51 for text reminders, and Received 54 / Completed treatment 54 for usual care."
+          },
+          "participant-flow-follow-up": {
+            "answer": "yes",
+            "evidence": "Dark follow-up boxes show completed follow-up 51 and 53, and lost to follow-up 3 (Unreachable) and 1 (Moved away)."
+          },
+          "participant-flow-analysis": {
+            "answer": "yes",
+            "evidence": "White bold 'Analysed (n = 51)' and 'Analysed (n = 53)' with 'Excluded' counts of 3 and 1, each marked 'No visit record'."
+          },
+          "participant-flow-trace": {
+            "answer": "yes",
+            "evidence": "Pale grey arrows link each arm's boxes top to bottom in its own column across the named phase rows, so each arm's losses sit at their phase."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "White bold phase labels sit level with their rows, and each count is printed inside the box it belongs to."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The subtitle's 'Participant counts through week 12' matches the boxes, which give participant counts as n-values, and the group names match the subtitle."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars: dark navy and slate-blue boxes linked by pale arrows."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "White phase labels on the near-black background and white box text on slate are far above 4.5:1."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "White text on the slate-blue allocation boxes and on the dark navy boxes gives contrast well over AA."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The bold white title on the near-black slide is very high contrast."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "White n-values like '(n = 12)' and '(n = 0)' read clearly on the dark boxes."
+          }
+        },
+        "neutral": {
+          "participant-flow-entry": {
+            "answer": "yes",
+            "evidence": "The flow opens with 'Assessed for eligibility (n = 128)' and an arrow to 'Excluded (n = 20)', broken down into 12 ineligible, 6 declined and 2 schedule conflict."
+          },
+          "participant-flow-allocation": {
+            "answer": "yes",
+            "evidence": "Lavender boxes read 'Text reminders · Allocated (n = 54)' and 'Usual care · Allocated (n = 54)'."
+          },
+          "participant-flow-intervention": {
+            "answer": "yes",
+            "evidence": "Each lavender box gives received and completed treatment: 52/51 for text reminders with 2 who withdrew, 54/54 for usual care."
+          },
+          "participant-flow-follow-up": {
+            "answer": "yes",
+            "evidence": "Pale grey follow-up boxes list 'Completed follow-up' (51, 53) and 'Lost to follow-up' (3 Unreachable, 1 Moved away)."
+          },
+          "participant-flow-analysis": {
+            "answer": "yes",
+            "evidence": "'Analysed (n = 51)' and 'Analysed (n = 53)' appear with 'Excluded (n = 3)' and 'Excluded (n = 1)', both giving 'No visit record'."
+          },
+          "participant-flow-trace": {
+            "answer": "yes",
+            "evidence": "Two parallel columns joined by dark grey down-arrows pass through the Enrolment, Allocation, Follow-up and Primary analysis rows, with each loss in its own arm."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Black bold row labels align with the boxes of their phase, and box text names what each count is."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "'Stopped treatment' in follow-up and 'Completed treatment' in allocation use the same word 'treatment' for the same thing."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: the exhibit is a lavender and grey box flow on white."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Black phase labels on white and black box text on pale grey are well above 4.5:1."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Black text on the lavender boxes (about #aab8ee) and on the pale grey boxes is above AA."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The black bold title on white gives maximum contrast."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Black n-values such as '(n = 2)' and '(n = 51)' read clearly on lavender and grey."
+          }
+        },
+        "technical": {
+          "participant-flow-entry": {
+            "answer": "yes",
+            "evidence": "'Assessed for eligibility (n = 128)' sits at top left, with an elbow arrow to 'Excluded (n = 20)': Ineligible 12, Declined 6, Schedule conflict 2."
+          },
+          "participant-flow-allocation": {
+            "answer": "yes",
+            "evidence": "Blue-grey allocation boxes show 'Text reminders · Allocated (n = 54)' and 'Usual care · Allocated (n = 54)'."
+          },
+          "participant-flow-intervention": {
+            "answer": "yes",
+            "evidence": "The blue-grey boxes list Received, Did not receive and Completed treatment for both arms (52/2/51 and 54/0/54)."
+          },
+          "participant-flow-follow-up": {
+            "answer": "yes",
+            "evidence": "Pale follow-up boxes give completed follow-up (51 and 53) and lost to follow-up (3 Unreachable and 1 Moved away)."
+          },
+          "participant-flow-analysis": {
+            "answer": "yes",
+            "evidence": "Analysed 51 and 53, with 3 and 1 excluded for 'No visit record', in the Primary analysis row."
+          },
+          "participant-flow-trace": {
+            "answer": "yes",
+            "evidence": "Navy arrows link each arm's column from allocation down to analysis, past named phase rows, keeping each loss in its arm at its phase."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Navy bold phase labels sit beside their rows, and each count is inside the box for that arm and phase."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "'Randomised (n = 108)' and 'Analysed' boxes use the same words as the title '104 of 108 randomised participants were analysed'."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bar chart: blue-grey and pale boxes in a two-arm flow joined by navy arrows."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy phase labels and box text on the off-white page and pale boxes are well above 4.5:1."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Navy text on the blue-grey allocation boxes (about #a3b5d9) stays above 4.5:1, and on the pale boxes it is higher still."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The bold navy title in a squarer technical sans on off-white is very high contrast."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Navy n-values such as '(n = 128)' and '(n = 1)' are clearly legible on the blue-grey and pale fills."
           }
         }
       }

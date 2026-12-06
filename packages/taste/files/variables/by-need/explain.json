@@ -395,6 +395,7 @@
     "sizing.node": 440,
     "sizing.orgChart.minimum.w": 1232,
     "sizing.participantFlow.channel": 60,
+    "sizing.participantFlow.channel.compact": 40,
     "sizing.participantFlow.minimum.h": 640,
     "sizing.participantFlow.minimum.w": 1200,
     "sizing.participantFlow.minimum.wide.w": 1592,
