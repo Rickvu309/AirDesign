@@ -247,7 +247,14 @@ const layouts = new Map([
       content: { padding: padding(0, 12), align: "center-left" },
     },
   ],
-  ["status-mark", equalColumns],
+  [
+    "status-mark",
+    {
+      columns: [210, 670, 1230],
+      widths: [440, 560, 640],
+      content: { padding: padding(0, 4), align: "center-center" },
+    },
+  ],
   [
     "swimlane",
     {
