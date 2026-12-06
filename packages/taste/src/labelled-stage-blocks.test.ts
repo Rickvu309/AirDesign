@@ -63,6 +63,19 @@ describe("agent-architecture entry stage", () => {
     const elements = given.map((part) => (part.type === "Channel" ? { ...part, does: "Sends web prompts" } : part))
     expect(() => block("agent-architecture", { elements }, deck)).toThrow(/use a wide slide, or drop the Channel part/u)
   })
+  it("refuses the sample's own Channel when a brief gives it on a 4:3 slide", () => {
+    const deck = { theme: styles[0]!.theme, size: formats[1]!.size }
+    const given = blockOf("agent-architecture")!.props.elements!.default as readonly Record<string, string>[]
+    const elements = given.map((part) => ({ ...part }))
+    expect(() => block("agent-architecture", { elements }, deck)).toThrow(/use a wide slide, or drop the Channel part/u)
+  })
+  it("names the memory contents the same on the card and on both links", () => {
+    const text = stages(formats[0]!.size).join("\n").replace(/\s+/gu, " ")
+    expect(text).toContain("Keeps order history")
+    expect(text).toContain("Gets order history")
+    expect(text).toContain("Saves order history")
+    expect(text).not.toMatch(/Session notes|Keeps history/u)
+  })
 })
 
 describe("rag-pipeline slide labels", () => {

@@ -28,7 +28,7 @@ const sampleParts = [
     layer: "Inputs",
     type: "Memory",
     technology: "DynamoDB",
-    does: "Keeps history",
+    does: "Keeps order history",
     icon: "aws/dynamodb",
   },
   {
@@ -60,11 +60,11 @@ const sampleParts = [
 const sampleLinks = [
   { from: "Support chat", to: "Content filter", says: "Chat prompt", over: "HTTPS" },
   { from: "Content filter", to: "Support agent", says: "Screened prompt", over: "AgentCore" },
-  { from: "Session memory", to: "Support agent", says: "Order history", over: "DynamoDB" },
+  { from: "Session memory", to: "Support agent", says: "Gets order history", over: "DynamoDB" },
   { from: "Support agent", to: "Reasoning model", says: "Plan request", over: "Bedrock" },
   { from: "Support agent", to: "Order lookup", says: "Order ID call", over: "Lambda" },
   { from: "Order lookup", to: "Support agent", says: "Order status result", over: "Lambda" },
-  { from: "Support agent", to: "Session memory", says: "Session notes", over: "DynamoDB" },
+  { from: "Support agent", to: "Session memory", says: "Saves order history", over: "DynamoDB" },
 ] satisfies readonly ZoneLink[]
 
 const refuse = (field: string, note: string): never => {
@@ -166,8 +166,7 @@ export const agentArchitecture = defineBlock({
     const body = kit.number("{layout.region.body.w}")
     const w = Math.min(body, Math.max(kit.number("{sizing.agentArchitecture.minimum.w}"), width ?? body))
     const entry = new Set(sampleParts.filter(channel).map(({ name }) => name))
-    const sampled =
-      kit.number("{sizing.agentArchitecture.entry}") === 0 && JSON.stringify(elements) === JSON.stringify(sampleParts)
+    const sampled = kit.number("{sizing.agentArchitecture.entry}") === 0 && elements === sampleParts
     const child = sampled
       ? system(
           elements.filter(({ name }) => !entry.has(name)),
