@@ -12,5 +12,5 @@ export {
   waitForDoomFonts,
 } from "./doom-layout.js"
 export { IconPreview } from "./icon-art.js"
-export { useIcons } from "./icon-nodes.js"
+export { loadIcon, paintedIcon, useIcons } from "./icon-nodes.js"
 export { fetchServed, fontsFor, installedFaces } from "./font-load.js"

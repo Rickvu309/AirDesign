@@ -11,9 +11,9 @@ async function deflate(data: Uint8Array): Promise<Uint8Array> {
   return new Uint8Array(await new Response(packed).arrayBuffer())
 }
 
-async function streamBody(dict: string, data: Uint8Array): Promise<Uint8Array> {
-  const packed = await deflate(data)
-  const head = ascii.encode(`<< ${dict} /Filter /FlateDecode /Length ${String(packed.length)} >>\nstream\n`)
+async function streamBody(dict: string, data: Uint8Array, filter = "/FlateDecode"): Promise<Uint8Array> {
+  const packed = filter === "/FlateDecode" ? await deflate(data) : data
+  const head = ascii.encode(`<< ${dict} /Filter ${filter} /Length ${String(packed.length)} >>\nstream\n`)
   const tail = ascii.encode("\nendstream")
   const body = new Uint8Array(head.length + packed.length + tail.length)
   body.set(head)
@@ -36,6 +36,10 @@ export class PdfObjects {
 
   stream(ref: Ref, dict: string, data: Uint8Array | string): void {
     this.bodies[ref - 1] = streamBody(dict, typeof data === "string" ? ascii.encode(data) : data)
+  }
+
+  encoded(ref: Ref, dict: string, filter: string, data: Uint8Array): void {
+    this.bodies[ref - 1] = streamBody(dict, data, filter)
   }
 
   async bytes(root: Ref, info: Ref): Promise<Uint8Array> {

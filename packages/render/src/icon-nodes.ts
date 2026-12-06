@@ -1,3 +1,4 @@
+import type { Hex } from "@airdesign/doom"
 import { useEffect, useState } from "react"
 import type { packPaint } from "./pack-art.js"
 
@@ -93,6 +94,20 @@ export function loadIcon(name: string): Promise<void> {
     pending.set(key, load)
   }
   return load
+}
+
+export type PaintedIcon = {
+  readonly kind: "line" | "pack"
+  readonly viewBox: string
+  readonly nodes: readonly IconNode[]
+}
+
+export async function paintedIcon(name: string, tint: Hex | undefined): Promise<PaintedIcon | null> {
+  await loadIcon(name)
+  const artwork = iconNodes(name) ?? null
+  if (artwork === null) return null
+  if (artwork.kind === "line") return { kind: "line", viewBox: "0 0 24 24", nodes: artwork.nodes }
+  return { kind: "pack", viewBox: artwork.viewBox, nodes: artwork.paint(artwork.nodes, "", tint) }
 }
 
 export function useIcons(names: readonly string[]): boolean {
