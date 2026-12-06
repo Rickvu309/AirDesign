@@ -1,5 +1,7 @@
-export function operatorSpecimens(kit) {
-  const padding = { t: 0, r: 0, b: 0, l: 0 }
+import { packageBuild } from "./package-build.mjs"
+
+export async function operatorSpecimens(kit, { repo }) {
+  const { columnFrame, gridFrame, originBox } = await packageBuild(repo, "@airdesign/taste", "block-tree.js")
   const cases = [
     { left: "Stores", sign: "×", right: "Visits per store" },
     { left: "Savings less costs", sign: "=", right: "Net benefit", emphasis: "emphasised" },
@@ -8,47 +10,39 @@ export function operatorSpecimens(kit) {
     { left: "1,200", sign: "÷", right: "30", hard: "Empty text" },
     { left: "1,248.75", sign: "+", right: "325.25", hard: "Number text" },
   ]
-  const operand = (name, text, align, col) =>
+  const operand = (name, text, align, col, emphasis) =>
     kit.part(
       "label",
-      { name, text, size: "small", align, alignV: "center", figures: "tabular" },
+      { name, text, size: "small", align, alignV: "center", figures: "tabular", emphasis },
       { cell: { row: 0, col }, sizing: { w: "fill", h: "fill" } },
     )
   return cases.map(({ left, sign, right, emphasis = "default", hard }) => {
     const props = { sign, emphasis }
+    const operandEmphasis = emphasis === "muted" ? "muted" : "default"
+    const gap = sign === "vs" ? 28 : 12
     return {
       props,
       hard,
       empty: hard === "Empty text",
-      node: {
-        type: "frame",
-        name: "Operator and operands",
-        props: {
-          box: { x: 0, y: 0, w: 480, h: 104, rotation: 0, flipH: false, flipV: false },
+      node: gridFrame(
+        "Operator and operands",
+        {
+          box: originBox(456 + 2 * gap, 104),
           sizing: { w: "fixed", h: "fixed" },
-          layout: {
-            mode: "grid",
-            columns: [{ fr: 1 }, "hug", { fr: 1 }],
-            rows: [{ fr: 1 }],
-            gap: 12,
-            padding,
-          },
+          columns: [{ fr: 1 }, "hug", { fr: 1 }],
+          rows: [{ fr: 1 }],
+          gap,
         },
-        children: [
-          operand("Left operand", left, "right", 0),
-          {
-            type: "frame",
-            name: "Operator track",
-            props: {
-              cell: { row: 0, col: 1 },
-              sizing: { w: "hug", h: "fill" },
-              layout: { mode: "column", gap: 0, padding, align: "center-center" },
-            },
-            children: [kit.part("operator", props)],
-          },
-          operand("Right operand", right, "left", 2),
+        [
+          operand("Left operand", left, "right", 0, operandEmphasis),
+          columnFrame(
+            "Operator track",
+            { cell: { row: 0, col: 1 }, sizing: { w: "hug", h: "fill" }, align: "center-center" },
+            [kit.part("operator", props)],
+          ),
+          operand("Right operand", right, "left", 2, operandEmphasis),
         ],
-      },
+      ),
     }
   })
 }

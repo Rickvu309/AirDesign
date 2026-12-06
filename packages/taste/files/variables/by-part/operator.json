@@ -1,3 +1,4 @@
 {
-  "part.operator.width": "{sizing.operator}"
+  "part.operator.width": "{sizing.operator}",
+  "part.operator.faded": "{opacity.900}"
 }

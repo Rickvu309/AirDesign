@@ -11,17 +11,25 @@ export const operator = definePart({
   tier: "simple",
   props: { name: text("Operator"), sign: choice([...signs, "vs"], "="), emphasis },
   variants: emphases,
-  settings: { width: "{part.operator.width}", style: "title", wordStyle: "heading", color: { var: "text2" } },
-  build: ({ name, sign, emphasis }, { width, wordStyle, ...look }) => {
-    if (sign === "vs")
-      return textLayer({ name, text: sign, emphasis, align: "center" }, { ...look, style: wordStyle, hug: true })
-    const layer = textLayer({ name, text: sign, emphasis, align: "center" }, { ...look, alignV: "center" })
+  settings: {
+    width: "{part.operator.width}",
+    style: "title",
+    wordStyle: "heading",
+    color: { var: "text2" },
+    mutedOpacity: "{part.operator.faded}",
+  },
+  build: ({ name, sign, emphasis }, { width, wordStyle, mutedOpacity, ...look }) => {
+    const word = sign === "vs"
+    const layer = textLayer(
+      { name, text: sign, emphasis, align: "center" },
+      word ? { ...look, style: wordStyle, hug: true } : { ...look, alignV: "center" },
+    )
     return {
       ...layer,
       props: {
         ...layer.props,
-        box: originBox(width, 0),
-        sizing: { w: "fixed", h: "fill" },
+        ...(word ? {} : { box: originBox(width, 0), sizing: { w: "fixed", h: "fill" } }),
+        ...(emphasis === "muted" ? { opacity: mutedOpacity } : {}),
       },
     }
   },
