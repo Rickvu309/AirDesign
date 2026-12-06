@@ -3,7 +3,7 @@ import type { Kit } from "../parts/define-part.js"
 import type { Refuse, Zone, ZonePart } from "./zone-layout.js"
 import type { Cable, Gutter } from "./zone-links.js"
 
-type Band = {
+export type Band = {
   readonly name: string
   readonly icon: string
   readonly within: string
@@ -20,7 +20,7 @@ export type ColumnZone = {
 
 type BandAncestors = ReadonlyMap<string, ReadonlySet<string>>
 
-function beyond(at: number, edges: readonly number[], inset: number): number {
+export function beyond(at: number, edges: readonly number[], inset: number): number {
   return edges
     .toSorted((a, b) => a - b)
     .reduce((edge, other) => (other - inset <= edge && edge < other + inset ? other + inset : edge), at)
@@ -222,7 +222,7 @@ function crossedSides(name: string, zoneSides: ReadonlyMap<string, Gutter>, ance
   return [...zoneSides].flatMap(([zone, { left, right }]) => (around?.has(zone) ? [] : [left, right]))
 }
 
-function headingStart(start: number, width: number, sides: readonly number[], inset: number): number {
+export function headingStart(start: number, width: number, sides: readonly number[], inset: number): number {
   return sides
     .toSorted((a, b) => a - b)
     .reduce((at, edge) => (edge > at - inset && edge < at + width + inset ? edge + inset : at), start)
