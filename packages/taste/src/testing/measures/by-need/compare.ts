@@ -19,6 +19,7 @@ import { riskMatrix } from "../risk-matrix.js"
 import { scenarioComparison } from "../scenario-comparison.js"
 import { scorecard } from "../scorecard.js"
 import { spectrum } from "../spectrum.js"
+import { tenancyModel } from "../tenancy-model.js"
 import { testResult } from "../test-result.js"
 import { thenAndNow } from "../then-and-now.js"
 import { tiers } from "../tiers.js"
@@ -49,6 +50,7 @@ export const compare = {
   "scenario-comparison": scenarioComparison,
   scorecard,
   spectrum,
+  "tenancy-model": tenancyModel,
   "test-result": testResult,
   "then-and-now": thenAndNow,
   tiers,

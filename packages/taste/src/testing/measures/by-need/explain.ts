@@ -13,6 +13,7 @@ import { concentricCircles } from "../concentric-circles.js"
 import { conceptMap } from "../concept-map.js"
 import { containerView } from "../container-view.js"
 import { contextMap } from "../context-map.js"
+import { controlDataPlane } from "../control-data-plane.js"
 import { cycle } from "../cycle.js"
 import { dataFlow } from "../data-flow.js"
 import { dataMesh } from "../data-mesh.js"
@@ -94,6 +95,7 @@ export const explain = {
   "concept-map": conceptMap,
   "container-view": containerView,
   "context-map": contextMap,
+  "control-data-plane": controlDataPlane,
   cycle,
   "data-flow": dataFlow,
   "data-mesh": dataMesh,

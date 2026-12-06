@@ -1,0 +1,135 @@
+{
+  "name": "tenancy-model",
+  "kind": "block",
+  "exhibits": ["architecture-diagram", "technical-figure"],
+  "layout": "graph",
+  "job": "Show which tenants use which resources at each tier and whether those resources are pooled, siloed or combined in a bridge model. Mark both tenant ownership and shared zones. Use cell-architecture for failure routing or shared-responsibility for provider and customer duties.",
+  "references": [
+    {
+      "title": "Azure Architecture Center, Tenancy models, Continuum of isolation",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/guide/multitenant/considerations/tenancy-models",
+      "what was measured": "Four tiers compare isolated, mixed and shared allocations. Tier labels stand for resource classes in this spectrum figure. “Separate compute” = 42 px of visible label ink. Gap 305–332 (isolated column right to mixed column left) = 54 px. Inset 7–19 (resource strip left to its sharing marker) = 24 px. Gap and inset coordinates are local to an aspect-preserving 960 × 540 fit and doubled for 1920 × 1080. Label ink was measured after the 1920 × 1080 fit."
+    },
+    {
+      "title": "AWS SaaS Architecture Fundamentals, Full stack silo and pool",
+      "url": "https://docs.aws.amazon.com/whitepapers/latest/saas-architecture-fundamentals/full-stack-silo-and-pool.html",
+      "what was measured": "One pooled group and two single-tenant silos use the same workload roles. Shared operational services are peripheral to the tenancy groups. The measured name is the first line of Product service. “Product” = 28 px of visible label ink. Gap 267–276 (Product service right to Order service left) = 18 px. Inset 171–185 (pooled tenant frame left to Product service left) = 28 px. Gap and inset coordinates are local to an aspect-preserving 960 × 540 fit and doubled for 1920 × 1080. Label ink was measured after the 1920 × 1080 fit."
+    },
+    {
+      "title": "AWS Well-Architected SaaS Lens, Bridge isolation model, Figure 18",
+      "url": "https://docs.aws.amazon.com/wellarchitected/latest/saas-lens/bridge-model.html",
+      "what was measured": "The top row shows three tenants, with a shared web tier and tenant-specific app tiers and databases. “App tier” = 50 px of visible label ink. Gap 234–270 (Tenant 1 app card right to Tenant 2 app card left) = 72 px. Inset 177–202 (shared web tier top to Web tier label ink) = 50 px. Gap and inset coordinates are local to an aspect-preserving 960 × 540 fit and doubled for 1920 × 1080. Label ink was measured after the 1920 × 1080 fit."
+    },
+    {
+      "title": "Azure Architecture Center, Tenancy models, Horizontally partitioned deployments",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/guide/multitenant/considerations/tenancy-models#horizontally-partitioned-deployments",
+      "what was measured": "A shared web server sits above dedicated databases directly identified by tenant name. “Web server” = 38 px of visible label ink. Gap 293–329 (Tenant A right to Tenant B left) = 72 px. Inset 150–166 (shared deployment top to web server frame top) = 32 px. Gap and inset coordinates are local to an aspect-preserving 960 × 540 fit and doubled for 1920 × 1080. Label ink was measured after the 1920 × 1080 fit."
+    }
+  ],
+  "rules": [
+    {
+      "id": "tenancy-model-assignment",
+      "rule": "Can the reader trace each named tenant or explicitly named tenant group to the resources it uses in every shown tier?",
+      "source": {
+        "id": "G4-TOPO-AZURE-TENANCY",
+        "section": "Tenants and deployments (the tenant-to-deployment mapping figure) and Tenant isolation (the continuum-of-isolation figure; \"You can use different levels of isolation for each tier\")."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "tenancy-model-tier-model",
+      "rule": "Does every tier identify whether its resources are pooled, siloed or use both kinds of assignment, with bridge indicating where pooling and isolation coexist in the drawn solution?",
+      "source": {
+        "id": "G4-TOPO-AWS-SAAS-BRIDGE",
+        "section": "The bridge model and Figure 18. The document defines bridge as a mix of silo and pool. Printing the status at each tier is an AirDesign convention."
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "tenancy-model-silo-owner",
+      "rule": "Does each siloed resource identify its single tenant, with matching roles apparent across equivalent silo stacks?",
+      "source": {
+        "id": "G4-TOPO-AWS-SAAS-STACKS",
+        "section": "Full stack silo and pool. The dedicated stacks are labelled by tenant, and the text calls for the same configuration across full-stack silos."
+      },
+      "basis": "standard",
+      "when": "A siloed resource appears in the drawing."
+    },
+    {
+      "id": "tenancy-model-shared-zone",
+      "rule": "Do pooled resources belong to visibly shared areas whose participating tenants or groups can be identified?",
+      "source": {
+        "id": "G4-TOPO-AWS-SAAS-STACKS",
+        "section": "Full stack silo and pool figure and description of the full-stack pool environment. A bounded region expresses the common ownership scope."
+      },
+      "basis": "standard",
+      "when": "A pooled resource appears in the drawing."
+    },
+    {
+      "id": "tenancy-model-bridge-mapping",
+      "rule": "Can the reader see both the shared resource and the tenant-specific resources that make up the bridge?",
+      "source": {
+        "id": "G4-TOPO-AWS-SAAS-BRIDGE",
+        "section": "The bridge model / Figure 18. Pooled web tier and siloed application and storage tiers are independently visible."
+      },
+      "basis": "standard",
+      "when": "The drawing labels the solution or a tier as bridged."
+    },
+    {
+      "id": "tenancy-model-sharing-key",
+      "rule": "Does the key explain every line style, border and mark the diagram uses, and repeat nothing already labelled in place? An icon inside a card that names its service is labelled by that card.",
+      "source": {
+        "id": "FIELD-azure-well-architected-architecture-design-diagrams",
+        "section": "Diagramming practices / Provide a legend and Design for accessibility."
+      },
+      "basis": "standard"
+    }
+  ],
+  "range": [
+    {
+      "case": "Smallest box, 1080 × 520 px (estimate)",
+      "expected": "Two named tenants across a shared compute tier and an isolated storage tier. Width: two 310 px tenant columns 48 px apart (inside the measured 18-72 px gap), a 220 px tier label rail and margins come to 1080 px. At 28 px Geist semibold, Tenant A is 121 px and Dedicated DB is 186 px. At 24 px, Dedicated: Tenant A is 226 px and fits the 278 px text width of a tenant column. Each tier row is 144 px: a 96 px two-line card at 24 px zone insets (inside the measured 24-50 px). A 76 px tenant header, two 144 px tier rows, a 48 px gap, a 60 px key and 48 px of margins use 520 px. Offer that minimum for a smaller box."
+    },
+    {
+      "case": "Two tenants",
+      "expected": "Keep both tenant identifiers visible on the shared tier and carry each identifier down to its respective dedicated resource. In a uniformly pooled or siloed sample, use the corresponding status on each tier."
+    },
+    {
+      "case": "Largest slide case",
+      "expected": "Up to four tenant columns and three tiers, with up to 12 resource marks and six group frames. Four 248 px columns plus a 205 px tier rail and three 42 px gutters total 1323 px before margins. A 1440 × 680 box holds a 74 px tenant header, three 144 px rows and 174 px for tier gutters and key. Use explicit assignment across shared spans."
+    },
+    {
+      "case": "Long owner or resource names",
+      "expected": "Wrap tier labels and keep an unambiguous tenant identifier with each dedicated resource. Retain status words and scope. Ownership marks identify the tenants assigned to a dedicated resource."
+    },
+    {
+      "case": "Missing ownership or assignment",
+      "expected": "Ask which tenants have access and whether the physical or logical resource is dedicated. If the input explicitly identifies an unresolved row, mark its status Unknown and keep it separate from the validated assignments."
+    },
+    {
+      "case": "Outside the range",
+      "expected": "Split by product tier or tenancy pattern. Use cell-architecture for failure containment or shared-responsibility for provider versus customer duties."
+    }
+  ],
+  "measures": [
+    {
+      "id": "tenancy-model-element-gap",
+      "what": "Clear gap between a representative pair of elements or peer zones",
+      "how": "After aspect-preserving fit to 1920 × 1080, measure the clear distance between the facing body edges on the axis indicated in each reference. Line and arrow marks inside that space are excluded from the bounds.",
+      "min": 18,
+      "max": 72,
+      "unit": "px",
+      "basis": "Measured, no published source. Observed sampled extent in 4 published diagrams. Raster-derived ink is distinct from nominal type size. Insets and gaps are nearest-pixel readings at half scale before doubling. The smallest original is a 391 × 279 raster magnified to measure proportions. Its larger fitted ink is a source property, independent of a product minimum."
+    },
+    {
+      "id": "tenancy-model-zone-padding",
+      "what": "Representative inset inside a named zone or resource band",
+      "how": "After aspect-preserving fit to 1920 × 1080, measure from the named zone edge to the sampled interior mark on the same axis. Use the side and item identified in each sample.",
+      "min": 16,
+      "max": 50,
+      "unit": "px",
+      "basis": "Measured, no published source. Observed sampled extent in 4 published diagrams. Raster-derived ink is distinct from nominal type size. Insets and gaps are nearest-pixel readings at half scale before doubling. The smallest original is a 391 × 279 raster magnified to measure proportions. Its larger fitted ink is a source property, independent of a product minimum. The minimum is 16 px, the shared zone inset every zone block draws (goal 4 ZD10, as trust-zones)."
+    }
+  ],
+  "instead": ["legend-only-if-needed"]
+}

@@ -1,0 +1,7 @@
+{
+  "id": "G4-TOPO-AZURE-TENANCY",
+  "title": "Azure Architecture Center, Tenancy models for a multitenant solution",
+  "url": "https://learn.microsoft.com/en-us/azure/architecture/guide/multitenant/considerations/tenancy-models",
+  "tier": 1,
+  "read": "full"
+}
