@@ -1,100 +1,213 @@
 {
   "block": "bubble",
-  "definition": "sha256:231cdaa9710c00374542cd4af092930fe258fc1c0dc5e8f7bc83c9cdccd836c6",
+  "definition": "sha256:ffcb4b27e7a71cb474f8fc874fb3b48b0104ad0f89d8b942659b3bbd875ffa0f",
   "checklist": "sha256:54dd3cd14f97d3fa4ff0a97e2b592baa4261fc391e161e16148a0340e7d37bac",
   "judge": {
     "vendor": "google",
     "model": "gemini-4-hydrogen-high"
   },
-  "date": "2026-12-03",
-  "images": {
-    "midnight": "sha256:529657839d258862750b5724a9408cc5e4114681f894845855f3ceaa49253b11",
-    "neutral": "sha256:9927cbea6aa7746919ac823ec9fa5ee313eb3563406ac84c4ff5caf0c6f578dd",
-    "clinical": "sha256:b338963d10dc3a4a1d5843f60eb29c5afc272cd312bf0de4472653661bb41c09",
-    "technical": "sha256:5250f0754b2499275b241492389468abbbe54a79680167191b09fedae314f1af",
-    "editorial": "sha256:0fd516f5c67f6996d3106ca3260dbe654497937b0d7387f5c2b25747d96ecf82",
-    "consulting": "sha256:e9eedc34e86de0149c96c9897259b5c7b4d463fca8cf5fb94698167e7bd8ab30"
-  },
-  "answers": {
-    "clinical": {
-      "bubble-overlap-visible": {
-        "answer": "n/a",
-        "evidence": "Only with overlapping bubbles: all nine clinical-blue and grey product-line circles sit well apart with clear white gaps between them."
+  "date": "2026-12-06",
+  "images": {},
+  "answers": {},
+  "history": [
+    {
+      "definition": "sha256:231cdaa9710c00374542cd4af092930fe258fc1c0dc5e8f7bc83c9cdccd836c6",
+      "checklist": "sha256:54dd3cd14f97d3fa4ff0a97e2b592baa4261fc391e161e16148a0340e7d37bac",
+      "images": {
+        "midnight": "sha256:529657839d258862750b5724a9408cc5e4114681f894845855f3ceaa49253b11",
+        "neutral": "sha256:9927cbea6aa7746919ac823ec9fa5ee313eb3563406ac84c4ff5caf0c6f578dd",
+        "clinical": "sha256:b338963d10dc3a4a1d5843f60eb29c5afc272cd312bf0de4472653661bb41c09",
+        "technical": "sha256:5250f0754b2499275b241492389468abbbe54a79680167191b09fedae314f1af",
+        "editorial": "sha256:0fd516f5c67f6996d3106ca3260dbe654497937b0d7387f5c2b25747d96ecf82",
+        "consulting": "sha256:e9eedc34e86de0149c96c9897259b5c7b4d463fca8cf5fb94698167e7bd8ab30"
       },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "Only with a stack with a separate key: this bubble chart has neither stacked segments nor a legend key."
+      "date": "2026-12-06",
+      "answers": {
+        "clinical": {
+          "bubble-overlap-visible": {
+            "answer": "n/a",
+            "evidence": "Only with overlapping bubbles: all nine clinical-blue and grey product-line circles sit well apart with clear white gaps between them."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "Only with a stack with a separate key: this bubble chart has neither stacked segments nor a legend key."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Only with a very long category name: only two short labels (Devices 380 and Cloud 420) appear on the plot."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Only with category labels beside horizontal bars: this 2D bubble chart places labels above two circles rather than beside horizontal bars."
+          }
+        },
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Only with category labels beside horizontal bars: the consulting bubble plot positions Devices 380 and Cloud 420 above circular markers, not beside bars."
+          }
+        },
+        "editorial": {
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "Only with a stack with a separate key: the cream editorial bubble chart uses direct labels without stacked bars or a legend."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Only with a very long category name: only Devices 380 and Cloud 420 are labelled on the chart."
+          }
+        },
+        "midnight": {
+          "bubble-colour-groups": {
+            "answer": "n/a",
+            "evidence": "Only with colour encoding a fourth measure: bright blue highlights only the two named product lines (Devices 380 and Cloud 420) while seven unnamed bubbles are muted grey, with no colour key."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "Only with a stack with a separate key: the midnight bubble plot has no stacked bars or legend box."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Only with a very long category name: only Devices 380 and Cloud 420 are named on the plot."
+          }
+        },
+        "neutral": {
+          "bubble-colour-groups": {
+            "answer": "n/a",
+            "evidence": "Only with colour encoding a fourth measure: royal blue spotlights Devices 380 and Cloud 420 against seven muted-grey bubbles without a legend encoding a fourth variable."
+          },
+          "bubble-overlap-visible": {
+            "answer": "n/a",
+            "evidence": "Only with overlapping bubbles: all nine bubbles in the neutral chart are spatially separated with visible background around every circle."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "Only with a stack with a separate key: no stacked marks or colour key appear on the neutral bubble plot."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Only with a very long category name: only the concise labels Devices 380 and Cloud 420 appear."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Only with category labels beside horizontal bars: labels sit directly above circles in a scatter-bubble plot, not beside horizontal bars."
+          }
+        },
+        "technical": {
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "Only with a stack with a separate key: the technical bubble chart contains no stacked bars and no legend key."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Only with a very long category name: only short labels Devices 380 and Cloud 420 are shown."
+          }
+        }
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Only with a very long category name: only two short labels (Devices 380 and Cloud 420) appear on the plot."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Only with category labels beside horizontal bars: this 2D bubble chart places labels above two circles rather than beside horizontal bars."
-      }
-    },
-    "consulting": {
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Only with category labels beside horizontal bars: the consulting bubble plot positions Devices 380 and Cloud 420 above circular markers, not beside bars."
-      }
-    },
-    "editorial": {
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "Only with a stack with a separate key: the cream editorial bubble chart uses direct labels without stacked bars or a legend."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Only with a very long category name: only Devices 380 and Cloud 420 are labelled on the chart."
-      }
-    },
-    "midnight": {
-      "bubble-colour-groups": {
-        "answer": "n/a",
-        "evidence": "Only with colour encoding a fourth measure: bright blue highlights only the two named product lines (Devices 380 and Cloud 420) while seven unnamed bubbles are muted grey, with no colour key."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "Only with a stack with a separate key: the midnight bubble plot has no stacked bars or legend box."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Only with a very long category name: only Devices 380 and Cloud 420 are named on the plot."
-      }
-    },
-    "neutral": {
-      "bubble-colour-groups": {
-        "answer": "n/a",
-        "evidence": "Only with colour encoding a fourth measure: royal blue spotlights Devices 380 and Cloud 420 against seven muted-grey bubbles without a legend encoding a fourth variable."
-      },
-      "bubble-overlap-visible": {
-        "answer": "n/a",
-        "evidence": "Only with overlapping bubbles: all nine bubbles in the neutral chart are spatially separated with visible background around every circle."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "Only with a stack with a separate key: no stacked marks or colour key appear on the neutral bubble plot."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Only with a very long category name: only the concise labels Devices 380 and Cloud 420 appear."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Only with category labels beside horizontal bars: labels sit directly above circles in a scatter-bubble plot, not beside horizontal bars."
-      }
-    },
-    "technical": {
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "Only with a stack with a separate key: the technical bubble chart contains no stacked bars and no legend key."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Only with a very long category name: only short labels Devices 380 and Cloud 420 are shown."
-      }
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "bubble-overlap-visible",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "legend-stack-order",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-long-category",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "legend-stack-order",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-long-category",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "bubble-colour-groups",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "legend-stack-order",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-long-category",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "bubble-colour-groups",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "bubble-overlap-visible",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "legend-stack-order",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-long-category",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "legend-stack-order",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-long-category",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        }
+      ]
     }
-  }
+  ]
 }

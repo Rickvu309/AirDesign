@@ -1,634 +1,14 @@
 {
   "block": "bubble",
-  "definition": "sha256:231cdaa9710c00374542cd4af092930fe258fc1c0dc5e8f7bc83c9cdccd836c6",
+  "definition": "sha256:ffcb4b27e7a71cb474f8fc874fb3b48b0104ad0f89d8b942659b3bbd875ffa0f",
   "checklist": "sha256:54dd3cd14f97d3fa4ff0a97e2b592baa4261fc391e161e16148a0340e7d37bac",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-03",
-  "images": {
-    "clinical": "sha256:b338963d10dc3a4a1d5843f60eb29c5afc272cd312bf0de4472653661bb41c09",
-    "consulting": "sha256:e9eedc34e86de0149c96c9897259b5c7b4d463fca8cf5fb94698167e7bd8ab30",
-    "editorial": "sha256:0fd516f5c67f6996d3106ca3260dbe654497937b0d7387f5c2b25747d96ecf82",
-    "midnight": "sha256:529657839d258862750b5724a9408cc5e4114681f894845855f3ceaa49253b11",
-    "neutral": "sha256:9927cbea6aa7746919ac823ec9fa5ee313eb3563406ac84c4ff5caf0c6f578dd",
-    "technical": "sha256:5250f0754b2499275b241492389468abbbe54a79680167191b09fedae314f1af"
-  },
-  "answers": {
-    "clinical": {
-      "bubble-area": {
-        "answer": "yes",
-        "evidence": "Cloud 420 is about 75 px wide and Devices 380 about 71 px; 71/75 = 0.95 matches sqrt(380/420) = 0.95, so area follows revenue."
-      },
-      "bubble-third-measure-matters": {
-        "answer": "yes",
-        "evidence": "Title says Cloud leads revenue and the size note says bubble area shows revenue, so size carries the message."
-      },
-      "bubble-size-key": {
-        "answer": "yes",
-        "evidence": "Note above the plot: Bubble area shows revenue, $M; the largest, Cloud, is 420, giving measure, unit and a reference value."
-      },
-      "bubble-labels": {
-        "answer": "yes",
-        "evidence": "The two blue bubbles carry Cloud 420 and Devices 380 labels right beside them; grey ones are left unnamed."
-      },
-      "bubble-colour-groups": {
-        "answer": "n/a",
-        "evidence": "Colour only marks the two named bubbles against grey; it encodes no fourth measure or groups."
-      },
-      "bubble-positive-size": {
-        "answer": "yes",
-        "evidence": "All bubbles are drawn, sizes 36 to 420 are all positive revenue values, none signed."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Cloud 420 and Devices 380 are near-black on white, well over 4.5:1."
-      },
-      "legend-only-if-needed": {
-        "answer": "yes",
-        "evidence": "No separate series key; the highlighted bubbles are named directly and only a size note is given."
-      },
-      "legend-unboxed": {
-        "answer": "yes",
-        "evidence": "The size note is plain text with no enclosing box."
-      },
-      "legend-second-cue": {
-        "answer": "yes",
-        "evidence": "Highlighted bubbles are matched by direct text labels, not colour alone; size note names the encoding."
-      },
-      "legend-contrast": {
-        "answer": "yes",
-        "evidence": "Slate-grey size note on white reads at roughly 6:1."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Axis titles Operating margin, % and Revenue growth, % a year plus point names make every label's target clear."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Axis terms revenue growth, margin and revenue match the subtitle wording."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All axis titles, ticks and point labels run horizontally."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Tick and axis text is slate on white, above 4.5:1."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title Cloud leads revenue and grows faster than the next-largest line sits above the plot."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Cloud is the largest bubble at 14 percent growth versus Devices at 2 percent, so the headline matches the plot."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle Product lines by revenue growth, margin and revenue, FY25 names measures and period; geography does not apply."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black bold title and slate subtitle on white pass 4.5:1."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "Source: AirDesign, product-line revenue and margins dataset, FY25 (illustrative) names the dataset and year."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Slate source text on white is about 6:1."
-      },
-      "bubble-overlap-visible": {
-        "answer": "n/a",
-        "evidence": "No overlapping bubbles: the nine grey bubbles and two blue ones (Cloud 420, Devices 380) are all separated with clear white space between them."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stack with a separate key: a scatter of bubbles with a one-line size note 'Bubble area shows revenue' and no stacked segments or legend entries."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No very long category name: only two short point labels, 'Cloud 420' and 'Devices 380', appear and the grey bubbles are unlabelled."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No category labels beside horizontal bars: the chart plots bubbles on growth and margin axes, with no bars."
-      }
-    },
-    "consulting": {
-      "bubble-area": {
-        "answer": "yes",
-        "evidence": "Cloud about 75 px, Devices about 71 px wide; ratio 0.95 equals sqrt(380/420), so area encodes revenue."
-      },
-      "bubble-third-measure-matters": {
-        "answer": "yes",
-        "evidence": "Title leads with revenue and the note says bubble area shows revenue."
-      },
-      "bubble-size-key": {
-        "answer": "yes",
-        "evidence": "Top-right note gives measure, $M unit and the reference value Cloud is 420."
-      },
-      "bubble-labels": {
-        "answer": "yes",
-        "evidence": "Cloud 420 and Devices 380 labelled beside their bright blue bubbles."
-      },
-      "bubble-colour-groups": {
-        "answer": "n/a",
-        "evidence": "Blue versus grey is emphasis on two named bubbles, not a fourth measure."
-      },
-      "bubble-positive-size": {
-        "answer": "yes",
-        "evidence": "Every bubble has positive size; smallest is a small dot, none negative."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black point labels on white, far above 4.5:1."
-      },
-      "legend-only-if-needed": {
-        "answer": "yes",
-        "evidence": "No colour key; direct labels name the highlighted bubbles."
-      },
-      "legend-unboxed": {
-        "answer": "yes",
-        "evidence": "Size note is unboxed text."
-      },
-      "legend-second-cue": {
-        "answer": "yes",
-        "evidence": "Direct text labels identify the blue bubbles, so colour is not the only cue."
-      },
-      "legend-contrast": {
-        "answer": "yes",
-        "evidence": "Mid-grey note text on white is about 5.7:1."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Axis titles and the two bubble names make each label's target obvious."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Axis wording revenue growth and operating margin matches the subtitle."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text is horizontal."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Grey tick labels on white are above 4.5:1."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold dark title above the chart."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Cloud tops revenue at 420 and growth 14 percent versus Devices 2 percent, as the title says."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle names the measures and FY25; no geography applies."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Very dark navy title and grey subtitle on white."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "Names the product-line revenue and margins dataset, FY25."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Grey source text on white is about 5.7:1."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "Bubble scatter with direct labels; there is no stack and no separate key."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The only category labels are Devices 380 and Cloud 420, both short."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No category labels beside horizontal bars: the slide is a bubble scatter of grey and two blue circles, with only the direct labels 'Cloud 420' and 'Devices 380' above two bubbles."
-      },
-      "bubble-overlap-visible": {
-        "answer": "n/a",
-        "evidence": "No overlapping bubbles: ten grey and blue circles sit apart in the plot with clear gaps between every pair."
-      }
-    },
-    "editorial": {
-      "bubble-area": {
-        "answer": "yes",
-        "evidence": "Rust Cloud bubble about 75 px, Devices about 71 px; ratio 0.95 equals sqrt(380/420), area scaled."
-      },
-      "bubble-third-measure-matters": {
-        "answer": "yes",
-        "evidence": "Title is about revenue leadership and the note defines bubble area as revenue."
-      },
-      "bubble-size-key": {
-        "answer": "yes",
-        "evidence": "Note: Bubble area shows revenue, $M; the largest, Cloud, is 420."
-      },
-      "bubble-labels": {
-        "answer": "yes",
-        "evidence": "Cloud 420 and Devices 380 are written beside the rust bubbles."
-      },
-      "bubble-colour-groups": {
-        "answer": "n/a",
-        "evidence": "Rust versus warm grey is emphasis only; no fourth measure."
-      },
-      "bubble-positive-size": {
-        "answer": "yes",
-        "evidence": "All bubbles have positive area."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black labels on cream background."
-      },
-      "legend-only-if-needed": {
-        "answer": "yes",
-        "evidence": "No key; bubbles named directly."
-      },
-      "legend-unboxed": {
-        "answer": "yes",
-        "evidence": "Size note has no box."
-      },
-      "legend-second-cue": {
-        "answer": "yes",
-        "evidence": "Direct text labels name the coloured bubbles."
-      },
-      "legend-contrast": {
-        "answer": "yes",
-        "evidence": "Mid-grey note on cream is about 5:1."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Axis titles and bubble names are clear."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Axis terms match subtitle wording."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Grey tick text on cream is about 5:1."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title at top-left of the chart block."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Cloud is largest and fastest growing of the two big lines, matching the title."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle names measures and FY25."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black title on cream; grey subtitle about 5:1."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "Names the product-line revenue and margins dataset, FY25."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Grey source text on cream about 5:1."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Bubble scatter with direct labels on two bubbles; no horizontal bars."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stack with a separate key: warm grey bubbles with two rust-orange highlights on cream, explained by a size note rather than a key or stack."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No very long category name: the two rust bubbles carry short labels 'Cloud 420' and 'Devices 380' and the other bubbles have none."
-      },
-      "bubble-overlap-visible": {
-        "answer": "n/a",
-        "evidence": "No overlapping bubbles: nine round marks, two rust red and seven warm grey, each sit apart with clear cream space between them."
-      }
-    },
-    "midnight": {
-      "bubble-area": {
-        "answer": "yes",
-        "evidence": "Cloud about 75 px, Devices about 71 px wide; 0.95 equals sqrt(380/420), so area is revenue."
-      },
-      "bubble-third-measure-matters": {
-        "answer": "yes",
-        "evidence": "Title and note both refer to revenue as bubble size."
-      },
-      "bubble-size-key": {
-        "answer": "yes",
-        "evidence": "Note gives measure, $M and the reference that Cloud is 420."
-      },
-      "bubble-labels": {
-        "answer": "yes",
-        "evidence": "White Cloud 420 and Devices 380 labels sit beside the light blue bubbles."
-      },
-      "bubble-positive-size": {
-        "answer": "yes",
-        "evidence": "All sizes are positive."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "White labels on dark navy, very high contrast."
-      },
-      "legend-only-if-needed": {
-        "answer": "yes",
-        "evidence": "No key; direct labels."
-      },
-      "legend-unboxed": {
-        "answer": "yes",
-        "evidence": "Size note has no box."
-      },
-      "legend-second-cue": {
-        "answer": "yes",
-        "evidence": "Direct text labels name the highlighted bubbles."
-      },
-      "legend-contrast": {
-        "answer": "yes",
-        "evidence": "Light grey-blue note on navy is above 7:1."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Axis titles and bubble names are clear."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Axis terms match subtitle."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Light grey tick text on navy is high contrast."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "White bold title above the plot."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Cloud largest and growing 14 percent vs Devices 2 percent, matches title."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle names measures and FY25."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "White title and light grey subtitle on dark navy."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "Names the product-line revenue and margins dataset, FY25."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Light grey-blue source text on navy is above 7:1."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Bubble scatter; Cloud 420 and Devices 380 are labels above bubbles, no horizontal bars."
-      },
-      "bubble-overlap-visible": {
-        "answer": "n/a",
-        "evidence": "No overlapping bubbles: on the dark navy slide the slate grey bubbles and two bright blue ones sit apart, none touching."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stack with a separate key: only a text note about bubble area and the largest value, Cloud 420; no stacked segments or key entries."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No very long category name: just two short white labels, 'Cloud 420' and 'Devices 380', beside highlighted bubbles."
-      },
-      "bubble-colour-groups": {
-        "answer": "n/a",
-        "evidence": "No colour encoding a fourth measure and no colour key: light blue picks out Devices and Cloud on the dark background, and the rest are dim grey."
-      }
-    },
-    "neutral": {
-      "bubble-area": {
-        "answer": "yes",
-        "evidence": "Cloud about 75 px, Devices about 71 px; 0.95 matches sqrt(380/420), so area encodes revenue."
-      },
-      "bubble-third-measure-matters": {
-        "answer": "yes",
-        "evidence": "Title and size note both centre on revenue."
-      },
-      "bubble-size-key": {
-        "answer": "yes",
-        "evidence": "Note states bubble area shows revenue, $M, with Cloud at 420 as reference."
-      },
-      "bubble-labels": {
-        "answer": "yes",
-        "evidence": "Cloud 420 and Devices 380 labelled next to the blue bubbles."
-      },
-      "bubble-positive-size": {
-        "answer": "yes",
-        "evidence": "All sizes positive."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black labels on white."
-      },
-      "legend-only-if-needed": {
-        "answer": "yes",
-        "evidence": "No key; direct labels."
-      },
-      "legend-unboxed": {
-        "answer": "yes",
-        "evidence": "Note has no box."
-      },
-      "legend-second-cue": {
-        "answer": "yes",
-        "evidence": "Direct text names the blue bubbles."
-      },
-      "legend-contrast": {
-        "answer": "yes",
-        "evidence": "Mid-grey note on white about 5.5:1."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Axis titles and names clear."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Axis terms match subtitle."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Grey ticks on white above 4.5:1."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title above the plot."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Cloud biggest bubble and fastest growth of the two largest; matches title."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle names measures and FY25."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black title, grey subtitle on white."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "Names product-line revenue and margins dataset, FY25."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Grey source on white about 5.5:1."
-      },
-      "bubble-overlap-visible": {
-        "answer": "n/a",
-        "evidence": "No overlapping bubbles: grey and royal-blue bubbles on a white plot all keep their own space, with no two touching."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stack with a separate key: bubble size is explained by an axis-top note, and there is no legend or segmented stack."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No very long category name: the only labels are 'Cloud 420' and 'Devices 380' next to the two blue bubbles."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No category labels beside horizontal bars: a bubble chart with numeric axes 0-15 and 0-40 and no bars."
-      },
-      "bubble-colour-groups": {
-        "answer": "n/a",
-        "evidence": "No colour encoding a fourth measure: the two royal blue bubbles are just the labelled highlights and eight bubbles are light grey, with no key."
-      }
-    },
-    "technical": {
-      "bubble-area": {
-        "answer": "yes",
-        "evidence": "Navy Cloud about 75 px, Devices about 71 px; 0.95 matches sqrt(380/420), area encodes revenue."
-      },
-      "bubble-third-measure-matters": {
-        "answer": "yes",
-        "evidence": "Title and note both refer to revenue as size."
-      },
-      "bubble-size-key": {
-        "answer": "yes",
-        "evidence": "Note: Bubble area shows revenue, $M; the largest, Cloud, is 420."
-      },
-      "bubble-labels": {
-        "answer": "yes",
-        "evidence": "Cloud 420 and Devices 380 beside the navy bubbles."
-      },
-      "bubble-positive-size": {
-        "answer": "yes",
-        "evidence": "All sizes positive."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black labels on very light blue-white."
-      },
-      "legend-only-if-needed": {
-        "answer": "yes",
-        "evidence": "No key; direct labels."
-      },
-      "legend-unboxed": {
-        "answer": "yes",
-        "evidence": "Note has no box."
-      },
-      "legend-second-cue": {
-        "answer": "yes",
-        "evidence": "Direct text names the navy bubbles."
-      },
-      "legend-contrast": {
-        "answer": "yes",
-        "evidence": "Slate note on near-white about 8:1."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Axis titles and names clear."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Axis terms match subtitle."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Slate ticks on near-white above 4.5:1."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title above plot."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Cloud largest and faster growing than Devices, matches title."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle names measures and FY25."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black title, slate subtitle on near-white."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "Names the product-line revenue and margins dataset, FY25."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Slate source on near-white about 8:1."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Bubble scatter with navy Cloud 420 and Devices 380 bubbles labelled directly; no horizontal bars."
-      },
-      "bubble-overlap-visible": {
-        "answer": "n/a",
-        "evidence": "No overlapping bubbles: pale blue-grey bubbles and two dark blue ones on a pale slide are each isolated from their neighbours."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stack with a separate key: only the sentence 'Bubble area shows revenue, $M; the largest, Cloud, is 420' explains size; no stacked segments."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No very long category name: only two short labels, Cloud 420 and Devices 380, mark the dark blue bubbles among grey unlabelled ones."
-      },
-      "bubble-colour-groups": {
-        "answer": "n/a",
-        "evidence": "No colour encoding a fourth measure: navy only marks the two labelled bubbles, Devices 380 and Cloud 420, while the other eight are plain grey."
-      }
-    }
-  },
+  "date": "2026-12-06",
+  "images": {},
+  "answers": {},
   "history": [
     {
       "definition": "sha256:231cdaa9710c00374542cd4af092930fe258fc1c0dc5e8f7bc83c9cdccd836c6",
@@ -1280,50 +660,1579 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:231cdaa9710c00374542cd4af092930fe258fc1c0dc5e8f7bc83c9cdccd836c6",
+      "checklist": "sha256:54dd3cd14f97d3fa4ff0a97e2b592baa4261fc391e161e16148a0340e7d37bac",
+      "images": {
+        "clinical": "sha256:b338963d10dc3a4a1d5843f60eb29c5afc272cd312bf0de4472653661bb41c09",
+        "consulting": "sha256:e9eedc34e86de0149c96c9897259b5c7b4d463fca8cf5fb94698167e7bd8ab30",
+        "editorial": "sha256:0fd516f5c67f6996d3106ca3260dbe654497937b0d7387f5c2b25747d96ecf82",
+        "midnight": "sha256:529657839d258862750b5724a9408cc5e4114681f894845855f3ceaa49253b11",
+        "neutral": "sha256:9927cbea6aa7746919ac823ec9fa5ee313eb3563406ac84c4ff5caf0c6f578dd",
+        "technical": "sha256:5250f0754b2499275b241492389468abbbe54a79680167191b09fedae314f1af"
+      },
+      "imageDiffs": {
+        "clinical": {
+          "judgedHash": "sha256:fa1bdebe4f233dfc37ad0aee77251135b06b1e02040f04f5709077c28029a073",
+          "freshHash": "sha256:b338963d10dc3a4a1d5843f60eb29c5afc272cd312bf0de4472653661bb41c09",
+          "channelDelta": 8,
+          "percentOverDelta": 0.00009645061728395061,
+          "maxChannelDelta": 9
+        },
+        "consulting": {
+          "judgedHash": "sha256:968e1da8c5fe3e8b5c7876440fea377701314841349bdc9062c4e13249851784",
+          "freshHash": "sha256:e9eedc34e86de0149c96c9897259b5c7b4d463fca8cf5fb94698167e7bd8ab30",
+          "channelDelta": 8,
+          "percentOverDelta": 0.00009645061728395061,
+          "maxChannelDelta": 10
+        },
+        "editorial": {
+          "judgedHash": "sha256:b2aeddb688edadfde09766c7536bbe526a1287b4dac75c4fa09bf86a43ebbe64",
+          "freshHash": "sha256:0fd516f5c67f6996d3106ca3260dbe654497937b0d7387f5c2b25747d96ecf82",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 6
+        },
+        "midnight": {
+          "judgedHash": "sha256:6670435f85d869880a651b9e6f9a18863455f3d7519f48c7bdd108d935d3983b",
+          "freshHash": "sha256:529657839d258862750b5724a9408cc5e4114681f894845855f3ceaa49253b11",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 4
+        },
+        "neutral": {
+          "judgedHash": "sha256:9be7154d447da9f70910f2e822360bfa2bf991655c3d8fd82d239b49be4cb82c",
+          "freshHash": "sha256:9927cbea6aa7746919ac823ec9fa5ee313eb3563406ac84c4ff5caf0c6f578dd",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 5
+        },
+        "technical": {
+          "judgedHash": "sha256:5250f0754b2499275b241492389468abbbe54a79680167191b09fedae314f1af",
+          "freshHash": "sha256:5250f0754b2499275b241492389468abbbe54a79680167191b09fedae314f1af",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        }
+      },
+      "date": "2026-12-06",
+      "answers": {
+        "clinical": {
+          "bubble-area": {
+            "answer": "yes",
+            "evidence": "Cloud 420 is about 75 px wide and Devices 380 about 71 px; 71/75 = 0.95 matches sqrt(380/420) = 0.95, so area follows revenue."
+          },
+          "bubble-third-measure-matters": {
+            "answer": "yes",
+            "evidence": "Title says Cloud leads revenue and the size note says bubble area shows revenue, so size carries the message."
+          },
+          "bubble-size-key": {
+            "answer": "yes",
+            "evidence": "Note above the plot: Bubble area shows revenue, $M; the largest, Cloud, is 420, giving measure, unit and a reference value."
+          },
+          "bubble-labels": {
+            "answer": "yes",
+            "evidence": "The two blue bubbles carry Cloud 420 and Devices 380 labels right beside them; grey ones are left unnamed."
+          },
+          "bubble-colour-groups": {
+            "answer": "n/a",
+            "evidence": "Colour only marks the two named bubbles against grey; it encodes no fourth measure or groups."
+          },
+          "bubble-positive-size": {
+            "answer": "yes",
+            "evidence": "All bubbles are drawn, sizes 36 to 420 are all positive revenue values, none signed."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Cloud 420 and Devices 380 are near-black on white, well over 4.5:1."
+          },
+          "legend-only-if-needed": {
+            "answer": "yes",
+            "evidence": "No separate series key; the highlighted bubbles are named directly and only a size note is given."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The size note is plain text with no enclosing box."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Highlighted bubbles are matched by direct text labels, not colour alone; size note names the encoding."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Slate-grey size note on white reads at roughly 6:1."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Axis titles Operating margin, % and Revenue growth, % a year plus point names make every label's target clear."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Axis terms revenue growth, margin and revenue match the subtitle wording."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All axis titles, ticks and point labels run horizontally."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Tick and axis text is slate on white, above 4.5:1."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold title Cloud leads revenue and grows faster than the next-largest line sits above the plot."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Cloud is the largest bubble at 14 percent growth versus Devices at 2 percent, so the headline matches the plot."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle Product lines by revenue growth, margin and revenue, FY25 names measures and period; geography does not apply."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black bold title and slate subtitle on white pass 4.5:1."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Source: AirDesign, product-line revenue and margins dataset, FY25 (illustrative) names the dataset and year."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Slate source text on white is about 6:1."
+          },
+          "bubble-overlap-visible": {
+            "answer": "n/a",
+            "evidence": "No overlapping bubbles: the nine grey bubbles and two blue ones (Cloud 420, Devices 380) are all separated with clear white space between them."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack with a separate key: a scatter of bubbles with a one-line size note 'Bubble area shows revenue' and no stacked segments or legend entries."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long category name: only two short point labels, 'Cloud 420' and 'Devices 380', appear and the grey bubbles are unlabelled."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category labels beside horizontal bars: the chart plots bubbles on growth and margin axes, with no bars."
+          }
+        },
+        "consulting": {
+          "bubble-area": {
+            "answer": "yes",
+            "evidence": "Cloud about 75 px, Devices about 71 px wide; ratio 0.95 equals sqrt(380/420), so area encodes revenue."
+          },
+          "bubble-third-measure-matters": {
+            "answer": "yes",
+            "evidence": "Title leads with revenue and the note says bubble area shows revenue."
+          },
+          "bubble-size-key": {
+            "answer": "yes",
+            "evidence": "Top-right note gives measure, $M unit and the reference value Cloud is 420."
+          },
+          "bubble-labels": {
+            "answer": "yes",
+            "evidence": "Cloud 420 and Devices 380 labelled beside their bright blue bubbles."
+          },
+          "bubble-colour-groups": {
+            "answer": "n/a",
+            "evidence": "Blue versus grey is emphasis on two named bubbles, not a fourth measure."
+          },
+          "bubble-positive-size": {
+            "answer": "yes",
+            "evidence": "Every bubble has positive size; smallest is a small dot, none negative."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black point labels on white, far above 4.5:1."
+          },
+          "legend-only-if-needed": {
+            "answer": "yes",
+            "evidence": "No colour key; direct labels name the highlighted bubbles."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "Size note is unboxed text."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Direct text labels identify the blue bubbles, so colour is not the only cue."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Mid-grey note text on white is about 5.7:1."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Axis titles and the two bubble names make each label's target obvious."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Axis wording revenue growth and operating margin matches the subtitle."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text is horizontal."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Grey tick labels on white are above 4.5:1."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold dark title above the chart."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Cloud tops revenue at 420 and growth 14 percent versus Devices 2 percent, as the title says."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle names the measures and FY25; no geography applies."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Very dark navy title and grey subtitle on white."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Names the product-line revenue and margins dataset, FY25."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Grey source text on white is about 5.7:1."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "Bubble scatter with direct labels; there is no stack and no separate key."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The only category labels are Devices 380 and Cloud 420, both short."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category labels beside horizontal bars: the slide is a bubble scatter of grey and two blue circles, with only the direct labels 'Cloud 420' and 'Devices 380' above two bubbles."
+          },
+          "bubble-overlap-visible": {
+            "answer": "n/a",
+            "evidence": "No overlapping bubbles: ten grey and blue circles sit apart in the plot with clear gaps between every pair."
+          }
+        },
+        "editorial": {
+          "bubble-area": {
+            "answer": "yes",
+            "evidence": "Rust Cloud bubble about 75 px, Devices about 71 px; ratio 0.95 equals sqrt(380/420), area scaled."
+          },
+          "bubble-third-measure-matters": {
+            "answer": "yes",
+            "evidence": "Title is about revenue leadership and the note defines bubble area as revenue."
+          },
+          "bubble-size-key": {
+            "answer": "yes",
+            "evidence": "Note: Bubble area shows revenue, $M; the largest, Cloud, is 420."
+          },
+          "bubble-labels": {
+            "answer": "yes",
+            "evidence": "Cloud 420 and Devices 380 are written beside the rust bubbles."
+          },
+          "bubble-colour-groups": {
+            "answer": "n/a",
+            "evidence": "Rust versus warm grey is emphasis only; no fourth measure."
+          },
+          "bubble-positive-size": {
+            "answer": "yes",
+            "evidence": "All bubbles have positive area."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black labels on cream background."
+          },
+          "legend-only-if-needed": {
+            "answer": "yes",
+            "evidence": "No key; bubbles named directly."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "Size note has no box."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Direct text labels name the coloured bubbles."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Mid-grey note on cream is about 5:1."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Axis titles and bubble names are clear."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Axis terms match subtitle wording."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text horizontal."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Grey tick text on cream is about 5:1."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold title at top-left of the chart block."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Cloud is largest and fastest growing of the two big lines, matching the title."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle names measures and FY25."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black title on cream; grey subtitle about 5:1."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Names the product-line revenue and margins dataset, FY25."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Grey source text on cream about 5:1."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Bubble scatter with direct labels on two bubbles; no horizontal bars."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack with a separate key: warm grey bubbles with two rust-orange highlights on cream, explained by a size note rather than a key or stack."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long category name: the two rust bubbles carry short labels 'Cloud 420' and 'Devices 380' and the other bubbles have none."
+          },
+          "bubble-overlap-visible": {
+            "answer": "n/a",
+            "evidence": "No overlapping bubbles: nine round marks, two rust red and seven warm grey, each sit apart with clear cream space between them."
+          }
+        },
+        "midnight": {
+          "bubble-area": {
+            "answer": "yes",
+            "evidence": "Cloud about 75 px, Devices about 71 px wide; 0.95 equals sqrt(380/420), so area is revenue."
+          },
+          "bubble-third-measure-matters": {
+            "answer": "yes",
+            "evidence": "Title and note both refer to revenue as bubble size."
+          },
+          "bubble-size-key": {
+            "answer": "yes",
+            "evidence": "Note gives measure, $M and the reference that Cloud is 420."
+          },
+          "bubble-labels": {
+            "answer": "yes",
+            "evidence": "White Cloud 420 and Devices 380 labels sit beside the light blue bubbles."
+          },
+          "bubble-positive-size": {
+            "answer": "yes",
+            "evidence": "All sizes are positive."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "White labels on dark navy, very high contrast."
+          },
+          "legend-only-if-needed": {
+            "answer": "yes",
+            "evidence": "No key; direct labels."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "Size note has no box."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Direct text labels name the highlighted bubbles."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Light grey-blue note on navy is above 7:1."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Axis titles and bubble names are clear."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Axis terms match subtitle."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text horizontal."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Light grey tick text on navy is high contrast."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "White bold title above the plot."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Cloud largest and growing 14 percent vs Devices 2 percent, matches title."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle names measures and FY25."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "White title and light grey subtitle on dark navy."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Names the product-line revenue and margins dataset, FY25."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Light grey-blue source text on navy is above 7:1."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Bubble scatter; Cloud 420 and Devices 380 are labels above bubbles, no horizontal bars."
+          },
+          "bubble-overlap-visible": {
+            "answer": "n/a",
+            "evidence": "No overlapping bubbles: on the dark navy slide the slate grey bubbles and two bright blue ones sit apart, none touching."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack with a separate key: only a text note about bubble area and the largest value, Cloud 420; no stacked segments or key entries."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long category name: just two short white labels, 'Cloud 420' and 'Devices 380', beside highlighted bubbles."
+          },
+          "bubble-colour-groups": {
+            "answer": "n/a",
+            "evidence": "No colour encoding a fourth measure and no colour key: light blue picks out Devices and Cloud on the dark background, and the rest are dim grey."
+          }
+        },
+        "neutral": {
+          "bubble-area": {
+            "answer": "yes",
+            "evidence": "Cloud about 75 px, Devices about 71 px; 0.95 matches sqrt(380/420), so area encodes revenue."
+          },
+          "bubble-third-measure-matters": {
+            "answer": "yes",
+            "evidence": "Title and size note both centre on revenue."
+          },
+          "bubble-size-key": {
+            "answer": "yes",
+            "evidence": "Note states bubble area shows revenue, $M, with Cloud at 420 as reference."
+          },
+          "bubble-labels": {
+            "answer": "yes",
+            "evidence": "Cloud 420 and Devices 380 labelled next to the blue bubbles."
+          },
+          "bubble-positive-size": {
+            "answer": "yes",
+            "evidence": "All sizes positive."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black labels on white."
+          },
+          "legend-only-if-needed": {
+            "answer": "yes",
+            "evidence": "No key; direct labels."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "Note has no box."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Direct text names the blue bubbles."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Mid-grey note on white about 5.5:1."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Axis titles and names clear."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Axis terms match subtitle."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text horizontal."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Grey ticks on white above 4.5:1."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold title above the plot."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Cloud biggest bubble and fastest growth of the two largest; matches title."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle names measures and FY25."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black title, grey subtitle on white."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Names product-line revenue and margins dataset, FY25."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Grey source on white about 5.5:1."
+          },
+          "bubble-overlap-visible": {
+            "answer": "n/a",
+            "evidence": "No overlapping bubbles: grey and royal-blue bubbles on a white plot all keep their own space, with no two touching."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack with a separate key: bubble size is explained by an axis-top note, and there is no legend or segmented stack."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long category name: the only labels are 'Cloud 420' and 'Devices 380' next to the two blue bubbles."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category labels beside horizontal bars: a bubble chart with numeric axes 0-15 and 0-40 and no bars."
+          },
+          "bubble-colour-groups": {
+            "answer": "n/a",
+            "evidence": "No colour encoding a fourth measure: the two royal blue bubbles are just the labelled highlights and eight bubbles are light grey, with no key."
+          }
+        },
+        "technical": {
+          "bubble-area": {
+            "answer": "yes",
+            "evidence": "Navy Cloud about 75 px, Devices about 71 px; 0.95 matches sqrt(380/420), area encodes revenue."
+          },
+          "bubble-third-measure-matters": {
+            "answer": "yes",
+            "evidence": "Title and note both refer to revenue as size."
+          },
+          "bubble-size-key": {
+            "answer": "yes",
+            "evidence": "Note: Bubble area shows revenue, $M; the largest, Cloud, is 420."
+          },
+          "bubble-labels": {
+            "answer": "yes",
+            "evidence": "Cloud 420 and Devices 380 beside the navy bubbles."
+          },
+          "bubble-positive-size": {
+            "answer": "yes",
+            "evidence": "All sizes positive."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black labels on very light blue-white."
+          },
+          "legend-only-if-needed": {
+            "answer": "yes",
+            "evidence": "No key; direct labels."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "Note has no box."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Direct text names the navy bubbles."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Slate note on near-white about 8:1."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Axis titles and names clear."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Axis terms match subtitle."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text horizontal."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Slate ticks on near-white above 4.5:1."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold title above plot."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Cloud largest and faster growing than Devices, matches title."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle names measures and FY25."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black title, slate subtitle on near-white."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Names the product-line revenue and margins dataset, FY25."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Slate source on near-white about 8:1."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Bubble scatter with navy Cloud 420 and Devices 380 bubbles labelled directly; no horizontal bars."
+          },
+          "bubble-overlap-visible": {
+            "answer": "n/a",
+            "evidence": "No overlapping bubbles: pale blue-grey bubbles and two dark blue ones on a pale slide are each isolated from their neighbours."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack with a separate key: only the sentence 'Bubble area shows revenue, $M; the largest, Cloud, is 420' explains size; no stacked segments."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long category name: only two short labels, Cloud 420 and Devices 380, mark the dark blue bubbles among grey unlabelled ones."
+          },
+          "bubble-colour-groups": {
+            "answer": "n/a",
+            "evidence": "No colour encoding a fourth measure: navy only marks the two labelled bubbles, Devices 380 and Cloud 420, while the other eight are plain grey."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "bubble-area",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "bubble-third-measure-matters",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "bubble-size-key",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "bubble-labels",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "bubble-colour-groups",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "bubble-positive-size",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-contrast",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "legend-only-if-needed",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "legend-unboxed",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "legend-second-cue",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "legend-contrast",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-identifies-target",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-plain-terms",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-horizontal",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-contrast",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-present",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-finding",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-statistical-context",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-contrast",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "source-line-specific",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "source-line-contrast",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "bubble-overlap-visible",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "legend-stack-order",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-long-category",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "bubble-area",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "bubble-third-measure-matters",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "bubble-size-key",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "bubble-labels",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "bubble-colour-groups",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "bubble-positive-size",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-contrast",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "legend-only-if-needed",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "legend-unboxed",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "legend-second-cue",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "legend-contrast",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-identifies-target",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-plain-terms",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-horizontal",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-contrast",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-present",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-finding",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-statistical-context",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-contrast",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "source-line-specific",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "source-line-contrast",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "legend-stack-order",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-long-category",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "bubble-overlap-visible",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "bubble-area",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "bubble-third-measure-matters",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "bubble-size-key",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "bubble-labels",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "bubble-colour-groups",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "bubble-positive-size",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-contrast",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "legend-only-if-needed",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "legend-unboxed",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "legend-second-cue",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "legend-contrast",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-identifies-target",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-plain-terms",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-horizontal",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-contrast",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-present",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-finding",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-statistical-context",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-contrast",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "source-line-specific",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "source-line-contrast",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "legend-stack-order",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-long-category",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "bubble-overlap-visible",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "bubble-area",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "bubble-third-measure-matters",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "bubble-size-key",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "bubble-labels",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "bubble-positive-size",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-contrast",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "legend-only-if-needed",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "legend-unboxed",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "legend-second-cue",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "legend-contrast",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-identifies-target",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-plain-terms",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-horizontal",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-contrast",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-present",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-finding",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-statistical-context",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-contrast",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "source-line-specific",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "source-line-contrast",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "bubble-overlap-visible",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "legend-stack-order",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-long-category",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "bubble-colour-groups",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "bubble-area",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "bubble-third-measure-matters",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "bubble-size-key",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "bubble-labels",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "bubble-positive-size",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-contrast",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "legend-only-if-needed",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "legend-unboxed",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "legend-second-cue",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "legend-contrast",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-identifies-target",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-plain-terms",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-horizontal",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-contrast",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-present",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-finding",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-statistical-context",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-contrast",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "source-line-specific",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "source-line-contrast",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "bubble-overlap-visible",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "legend-stack-order",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-long-category",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "bubble-colour-groups",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "bubble-area",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "bubble-third-measure-matters",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "bubble-size-key",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "bubble-labels",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "bubble-positive-size",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-contrast",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "legend-only-if-needed",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "legend-unboxed",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "legend-second-cue",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "legend-contrast",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-identifies-target",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-plain-terms",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-horizontal",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-contrast",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-present",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-finding",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-statistical-context",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-contrast",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "source-line-specific",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "source-line-contrast",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "bubble-overlap-visible",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "legend-stack-order",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-long-category",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "bubble-colour-groups",
+          "reasons": ["Claude Opus 5.5 and Codex re-judged every rule on the updated bubble drawings."],
+          "settledBy": []
+        }
+      ]
     }
-  ],
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:fa1bdebe4f233dfc37ad0aee77251135b06b1e02040f04f5709077c28029a073",
-      "freshHash": "sha256:b338963d10dc3a4a1d5843f60eb29c5afc272cd312bf0de4472653661bb41c09",
-      "channelDelta": 8,
-      "percentOverDelta": 0.00009645061728395061,
-      "maxChannelDelta": 9
-    },
-    "consulting": {
-      "judgedHash": "sha256:968e1da8c5fe3e8b5c7876440fea377701314841349bdc9062c4e13249851784",
-      "freshHash": "sha256:e9eedc34e86de0149c96c9897259b5c7b4d463fca8cf5fb94698167e7bd8ab30",
-      "channelDelta": 8,
-      "percentOverDelta": 0.00009645061728395061,
-      "maxChannelDelta": 10
-    },
-    "editorial": {
-      "judgedHash": "sha256:b2aeddb688edadfde09766c7536bbe526a1287b4dac75c4fa09bf86a43ebbe64",
-      "freshHash": "sha256:0fd516f5c67f6996d3106ca3260dbe654497937b0d7387f5c2b25747d96ecf82",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 6
-    },
-    "midnight": {
-      "judgedHash": "sha256:6670435f85d869880a651b9e6f9a18863455f3d7519f48c7bdd108d935d3983b",
-      "freshHash": "sha256:529657839d258862750b5724a9408cc5e4114681f894845855f3ceaa49253b11",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 4
-    },
-    "neutral": {
-      "judgedHash": "sha256:9be7154d447da9f70910f2e822360bfa2bf991655c3d8fd82d239b49be4cb82c",
-      "freshHash": "sha256:9927cbea6aa7746919ac823ec9fa5ee313eb3563406ac84c4ff5caf0c6f578dd",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 5
-    },
-    "technical": {
-      "judgedHash": "sha256:5250f0754b2499275b241492389468abbbe54a79680167191b09fedae314f1af",
-      "freshHash": "sha256:5250f0754b2499275b241492389468abbbe54a79680167191b09fedae314f1af",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    }
-  }
+  ]
 }

@@ -1,559 +1,559 @@
 {
   "block": "bubble-map",
-  "definition": "sha256:fdac3edd1cdd335bed8eea0bb57f8eca0af1b3d0df9104c071a64387deaacef5",
+  "definition": "sha256:b8d0f7e6e34e5ac00f0c8e3f9c56283c7c02d95aa3dbac915d6e12789a1cb236",
   "checklist": "sha256:8608abafc1667d934f66b0e5b69708dcfef8381825ba0e1e31c89b2a1fc118d3",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
-  "date": "2026-12-05",
+  "date": "2026-12-06",
   "images": {
-    "clinical": "sha256:eea701ba3a16524fe1b9fec4132827e70b00aa1ac84dd3cbcb59e4b0026a386f",
-    "consulting": "sha256:64bfa7d505689aacd15f23fb7d5a9df2bdb450ae2605470d8c3f9ed62ae2fac3",
-    "editorial": "sha256:a1a7020905e3d5d40d68106aea00873633da1ab2b8ff4089d763a5e283b362cb",
-    "midnight": "sha256:7b53480e9298e165bd7272c5946e07e5c9e0322492491b4d4fc56ae58902cca8",
-    "neutral": "sha256:4464ff558eda0a50a5b8a6a347cea802eb52698775710a260afa91d10189535c",
-    "technical": "sha256:8c6bc3dc748ef14dc14049902a3decb456bd5c513c5b8163eec31f4160796850"
+    "clinical": "sha256:6e2e4ca60858eae3d16c7216193d835edaefdb9ebdb0649d4af6ed9ae5e7f055",
+    "consulting": "sha256:50e4a2b99f4b9f00dbd8da7daba96ba323aa8933db85b57ecc456e773c07d7c4",
+    "editorial": "sha256:eb0a1bf0935617b824193f22aa9edfe607b38be99d35a517954e67ba3b12b5d1",
+    "midnight": "sha256:a963256c2c5ced5b25c8f6e5f87378265856fcf25aa2a31bbbf97dd4417c327b",
+    "neutral": "sha256:c400ba459224f0c01b212d3987d0024c55a38dd9203a2e26d633ffb4e4091a58",
+    "technical": "sha256:f24be0a67aaeb61223f80901595db52cde2eb70712bfa3efa2f6204033ac899f"
   },
   "answers": {
     "clinical": {
       "bubble-map-size": {
         "answer": "yes",
-        "evidence": "Under Parcels, millions, a vertical stack steps down from a wide 80 circle to 20 and then to a tiny 5."
+        "evidence": "To the right of the U.K. outline, ‘Parcels, millions’ heads three outlined sample circles labeled 80, 20 and 5 in descending size."
       },
       "bubble-map-anchor": {
         "answer": "yes",
-        "evidence": "The smallest blue hub dot sits on Northern Ireland and has a clear horizontal link to Belfast."
+        "evidence": "Five circles sit on the land silhouette. Belfast is on Northern Ireland and Glasgow on Scotland, with leaders connecting the printed names to the actual circles."
       },
       "bubble-map-map-job": {
         "answer": "yes",
-        "evidence": "The east-coast Hull circle is the largest, and the positions of Glasgow and Belfast make the comparison geographic."
+        "evidence": "The largest parcel mark is placed at Hull on the east of England. It stands out among the smaller circles at the other named U.K. hubs."
       },
       "bubble-map-overlap": {
         "answer": "n/a",
-        "evidence": "No overlapping circles. Hull's wide rim is clear of London below it, and Bristol is separated from London by a band of gray land."
+        "evidence": "No hub circles overlap. The Bristol and London disks are almost level but sit well apart on the south of the main island."
       },
       "bubble-map-secondary": {
         "answer": "n/a",
-        "evidence": "No second measure is encoded by colour. Glasgow and Bristol both use blue, with their parcel volumes distinguished by area."
+        "evidence": "No second measure is shown through colour. The same blue treatment is used at Glasgow and Hull, while their different areas represent parcel volume."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The leader leaving the Glasgow label ends at the rim of the circle in Scotland."
+        "evidence": "The short leader next to Hull touches the largest circle, and the longer rightward leader by London meets the separate circle farther south."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The dot called Hull uses the same city name as the headline, and the key repeats the subtitle's parcels and millions wording."
+        "evidence": "The title and map both call the leading hub Hull. The scale uses ‘Parcels, millions’, repeating the measure and unit in the subtitle."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "Belfast and Hull both read left to right on level baselines outside the coast."
+        "evidence": "Glasgow and Belfast sit on horizontal text lines to the left of the silhouette, and the scale list on the right is upright as well."
       },
       "label-long-category": {
         "answer": "n/a",
-        "evidence": "No very long category name. The hubs are labeled with short city names, including Belfast and London."
+        "evidence": "No very long hub names are present. All five are single words, and Glasgow fits at its regular size beside its leader."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No category labels beside horizontal bars. Glasgow sits beside a thin leader pointing to a round hub marker."
+        "evidence": "There are no horizontal bars with category captions. The horizontal strokes beside Bristol and Belfast are leader lines that end at disks."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The dark ink of Glasgow and Bristol stands clearly against the white space outside the gray map."
+        "evidence": "The Bristol and London text sits outside the land silhouette in deep ink on open near-white space, as do the other city names."
       },
       "legend-only-if-needed": {
         "answer": "yes",
-        "evidence": "Leaders give the hubs their names directly. The key supplies the circle-to-volume scale that the name Belfast alone cannot give."
+        "evidence": "The map names the hubs with leaders, and the separate key adds the units and circles needed to estimate amounts from the marks' sizes."
       },
       "legend-stack-order": {
         "answer": "n/a",
-        "evidence": "No stack of segments with a separate key. The column at the right is three independently drawn circle samples."
+        "evidence": "There is no stack with a key. The 80, 20 and 5 entries are individual circle sizes, shown one below another."
       },
       "legend-unboxed": {
         "answer": "yes",
-        "evidence": "The heading and three sample symbols sit in open white space to the east of the map without a containing border."
+        "evidence": "The size key is freestanding in the white area east of the map. The only outlines are those directly around the three sample circles."
       },
       "legend-second-cue": {
         "answer": "yes",
-        "evidence": "Hull's diameter is close to the 80 example, while Bristol's is close to 20, so size links the map to the key."
+        "evidence": "The outer diameter of the 80 sample closely matches Hull's mark, and the 20 circle is close to Bristol's. The diameter works independently of blue fill."
       },
       "legend-contrast": {
         "answer": "yes",
-        "evidence": "The bold key heading and the small 5 are both dark on white, with the numerals positioned clear of the blue discs."
+        "evidence": "The dark legend heading and the numerals 80, 20 and 5 sit outside the samples on the near-white background."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "A bold upper-left heading reading Hull handles the most parcels sits immediately above the smaller context line."
+        "evidence": "The distinct bold line at the top reads ‘Hull handles the most parcels’, with a lighter context line underneath."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "Hull handles the most parcels matches the much wider circle at Hull compared with the other four named hubs."
+        "evidence": "The Hull leader points to the map's biggest mark, visibly larger than Glasgow and London, as the headline says."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The subtitle gives the unit in millions, the year 2025 and the coverage as United Kingdom hubs for parcels handled."
+        "evidence": "The subtitle identifies parcels handled in millions, United Kingdom hubs as the geographic coverage and 2025 as the period."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The near-black Hull claim and the smaller dark blue-gray subtitle stand out on the white slide."
+        "evidence": "The almost-black title and slate subtitle both sit on a clear near-white band over the map."
       },
       "source-line-specific": {
         "answer": "yes",
-        "evidence": "The source names the simulated AirDesign worked example UK parcel hub throughput, 2025, followed by separate map boundary credits."
+        "evidence": "The source specifies AirDesign's simulated 2025 U.K. parcel hub throughput worked example. The remaining two lines credit the boundary and OS data."
       },
       "source-line-contrast": {
         "answer": "yes",
-        "evidence": "The blue-gray attribution is legible on plain white through the closing database-right line."
+        "evidence": "The small blue-gray attribution is legible on the near-white floor under the map, including the line about the Open Government Licence."
       }
     },
     "consulting": {
       "bubble-map-size": {
         "answer": "yes",
-        "evidence": "The cobalt samples to the right carry 80, 20 and 5 beside successively smaller dark-rimmed disks."
+        "evidence": "The largest blue sample is paired with 80, the mid-sized one with 20, and the small dot with 5 underneath the bold ‘Parcels, millions’ key."
       },
       "bubble-map-anchor": {
         "answer": "yes",
-        "evidence": "Bristol links to the dot in southwest England, while a right-facing leader identifies the southeastern dot as London."
+        "evidence": "Each city name has a line to a distinct center on the map. The two southern circles are separately anchored west at Bristol and east at London."
       },
       "bubble-map-map-job": {
         "answer": "yes",
-        "evidence": "The exhibit locates the largest hub at Hull in eastern England and puts the smaller Bristol and Belfast marks in their own regions."
+        "evidence": "Volume is shown by city location, with the largest circle at Hull and much smaller marks across the water at Belfast and in southern England."
       },
       "bubble-map-overlap": {
         "answer": "n/a",
-        "evidence": "No hub circles overlap. Even the wide Hull ring has open map space between it and the Glasgow and London rings."
+        "evidence": "No overlapping circles are shown. On the west side, the Belfast disk sits on Northern Ireland and the Glasgow disk sits apart on Scotland."
       },
       "bubble-map-secondary": {
         "answer": "n/a",
-        "evidence": "No colour-encoded secondary measure appears. The blue disks on land and the three key samples belong to the same parcel scale."
+        "evidence": "There is no secondary quantitative colour scale. The blue of all five hub disks is consistent, and the light gray shows the outline and boundaries."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The London word at right has its own straight line reaching the southeast circle, apart from the Hull line above."
+        "evidence": "The Belfast caption's leader crosses from the white margin toward the small circle over Northern Ireland. Glasgow is on a separate, higher leader."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The right-hand map label says Hull, exactly as the claim above the map does. The unit key calls the measure Parcels, millions."
+        "evidence": "The right-side callout repeats ‘Hull’ from the finding, and the legend's ‘Parcels, millions’ uses the same words used for the subtitle's quantity."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "The southwest Bristol label and the southeast London label sit nearly level and both have unrotated lettering."
+        "evidence": "Hull and London are set level on the right, while the longer Glasgow label also runs horizontally on the opposite side."
       },
       "label-long-category": {
         "answer": "n/a",
-        "evidence": "No very long category name appears. The western callouts use the single words Glasgow, Belfast and Bristol."
+        "evidence": "There are no very long place names. Belfast and Bristol have room to appear in full at the left of their leader lines."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bar categories are shown. The label to the right of the east coast connects to Hull's circle with a short leader."
+        "evidence": "No categories are labeled beside bars. Five city names appear beside straight callouts leading back to geographic circles."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Hull and London are printed in dark navy on open white space outside their connecting lines."
+        "evidence": "The city lettering is nearly black against white. The words Glasgow and London are placed beyond the gray land fill."
       },
       "legend-only-if-needed": {
         "answer": "yes",
-        "evidence": "Each city is named at its mark, while the separate 80, 20 and 5 circles explain how to estimate otherwise unprinted quantities."
+        "evidence": "Glasgow, Belfast, Bristol, Hull and London are identified in place. The separate symbols add a parcel-volume scale that those city names do not provide."
       },
       "legend-stack-order": {
         "answer": "n/a",
-        "evidence": "No mark is a segmented stack with a key. Three standalone reference circles descend in size on the right."
+        "evidence": "No keyed stacks are present. The legend samples discrete blue disks of three diameters rather than a sequence of segments."
       },
       "legend-unboxed": {
         "answer": "yes",
-        "evidence": "White space separates London from the size scale, and the scale has no surrounding panel or rule."
+        "evidence": "The heading and samples sit in white space to the right with no overall border, even though each individual marker is outlined."
       },
       "legend-second-cue": {
         "answer": "yes",
-        "evidence": "All three swatches share a hue, but the shrinking circle diameters tied to printed numbers match the geographic marks by size."
+        "evidence": "The number 80 is lined up with the widest sample and 20 with the next smaller one. Hull and Bristol can be matched by size without reading their colour."
       },
       "legend-contrast": {
         "answer": "yes",
-        "evidence": "The navy 80, 20 and 5 are placed on white to the right of the samples, with a bold dark unit heading above."
+        "evidence": "The heading above the circles and the separate numeric column are dark on pure white. No number is inside a blue sample."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "The first bold line at the left is a complete chart headline and is distinct from the quieter line beneath."
+        "evidence": "The large bold line ‘Hull handles the most parcels’ clearly heads the map and the smaller U.K. context."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The claim names Hull as the busiest hub, and its east-coast disk is visibly larger than Glasgow's, the next broadest."
+        "evidence": "Hull's bright circle exceeds all four other circles in diameter and is the closest match to the top reference size, supporting the headline."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Directly below the claim, the subtitle names parcels handled, United Kingdom hubs, 2025 and the millions unit."
+        "evidence": "The line immediately under the title states the amount in millions of parcels handled, the United Kingdom hub coverage and the year 2025."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "A strong navy headline sits on white, and the darker gray context text remains clearly readable at the same left edge."
+        "evidence": "The title is ink dark on white, and the smaller charcoal subtitle remains distinct through ‘2025, millions’."
       },
       "source-line-specific": {
         "answer": "yes",
-        "evidence": "The footer identifies UK parcel hub throughput as an AirDesign simulation from 2025 and credits the Office for National Statistics for boundaries."
+        "evidence": "The footer identifies the parcel dataset as the AirDesign worked example for U.K. parcel hub throughput in 2025 and flags it as simulated, alongside the credited map boundaries."
       },
       "source-line-contrast": {
         "answer": "yes",
-        "evidence": "The muted dark text against white still makes the AirDesign attribution and the Office for National Statistics credit easy to read."
+        "evidence": "The three source lines are dark gray on white. The letters in the long boundary attribution retain the same separation as the first source line."
       }
     },
     "editorial": {
       "bubble-map-size": {
         "answer": "yes",
-        "evidence": "Three terracotta reference circles are paired individually with 80, 20 and 5, with clear spacing between rows."
+        "evidence": "The stand-alone parcel key puts three rust circles next to 80, 20 and 5, with a bold unit heading and visibly decreasing circle diameters."
       },
       "bubble-map-anchor": {
         "answer": "yes",
-        "evidence": "In the south, the Bristol leader approaches its circle from the west and the London leader approaches its circle from the east, distinguishing the sites."
+        "evidence": "Hull's symbol sits on the east side of northern England with a short leader, while Glasgow's longer leader reaches its distinct Scottish symbol."
       },
       "bubble-map-map-job": {
         "answer": "yes",
-        "evidence": "Hull's large terracotta circle occurs on England's east coast, while the smaller dots show how parcel throughput varies by hub location."
+        "evidence": "The finding locates the highest volume at Hull. The map contrasts its large east-coast disk with smaller southern and Scottish hubs."
       },
       "bubble-map-overlap": {
         "answer": "n/a",
-        "evidence": "No circles overlap. A gray stretch of Scotland and open water separate the Glasgow and Belfast circles."
+        "evidence": "There are no overlapping hub disks. Belfast and Glasgow occupy separate land areas, and their signs remain individually visible."
       },
       "bubble-map-secondary": {
         "answer": "n/a",
-        "evidence": "No second measure uses colour. The amber-brown circles for London and Hull share the same hue, and their areas differ."
+        "evidence": "No second measure is carried by colour. Belfast, Glasgow and the three English locations share rust, with parcel volumes differentiated only by circle size."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The Belfast label follows a line over Northern Ireland to the small terracotta mark near its eastern edge."
+        "evidence": "Bristol's label connects leftward from the southwestern point, and London connects rightward from the southeastern point at nearly the same height."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The city next to the biggest dot is called Hull just as in the headline, while the key labels the quantity in the subtitle's terms."
+        "evidence": "The map labels the largest circle Hull just as the title names it. The key repeats ‘Parcels’ and ‘millions’ from the chart text."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "Glasgow, Belfast and Bristol sit left of the map and read straight across, in line with their respective leaders."
+        "evidence": "The words Bristol and Glasgow sit on level baselines, and the 80, 20 and 5 labels next to the circles read horizontally."
       },
       "label-long-category": {
         "answer": "n/a",
-        "evidence": "No very long category names. On the right the annotations are simply Hull and London, each on one line."
+        "evidence": "There is no long place label requiring a shortening. Even Glasgow and Belfast appear in full as short words at the left."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "There are no labels beside horizontal bars. The thin brown lines from Belfast and Bristol end at separately sized map circles."
+        "evidence": "There are no bars or bar category boxes. The fine horizontal rules near London and Bristol link labels to circles on a map."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The dark London and Hull lettering sits in smooth cream space outside the map polygons."
+        "evidence": "City names use almost-black text over cream rather than over the gray geography. Belfast and Hull are readable at the ends of their leaders."
       },
       "legend-only-if-needed": {
         "answer": "yes",
-        "evidence": "Direct text supplies the hub names. The terracotta samples justify their separate key by giving volumes for the drawn sizes."
+        "evidence": "Location is already supplied by each city caption. The circle key supplies a different piece of information, a reference for volumes that are printed only in the key."
       },
       "legend-stack-order": {
         "answer": "n/a",
-        "evidence": "No stack with a separate key appears. The scale entries are separate ochre disks and none corresponds to a stack segment."
+        "evidence": "No stacks use a key in this figure. The rust samples are whole circles arranged from the widest at 80 to the narrowest at 5."
       },
       "legend-unboxed": {
         "answer": "yes",
-        "evidence": "The title Parcels, millions and the three sample rows sit directly on the cream background with open edges."
+        "evidence": "The three markers and their parcel heading sit directly on cream with no panel or bounding stroke around the group."
       },
       "legend-second-cue": {
         "answer": "yes",
-        "evidence": "The key connects to Hull and the smaller hub marks through the drawn widths of the 80, 20 and 5 circles."
+        "evidence": "Hull's rust circle is comparable in width with the legend's top circle labeled 80, while other hubs can be gauged against the smaller samples of the same colour."
       },
       "legend-contrast": {
         "answer": "yes",
-        "evidence": "Dark numerals are set on the cream ground just beyond the brown disks, with an equally dark bold heading above."
+        "evidence": "The near-black ‘Parcels, millions’ and its numerals sit fully on cream rather than over rust, giving all three values a clear background."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "The upper-left line about Hull is bold and separated from the map by a smaller subtitle."
+        "evidence": "The bold five-word title about Hull is prominently set above the lighter line describing U.K. hubs."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The bold Hull claim agrees with the large east-coast marker, which is noticeably bigger than even the Scottish marker."
+        "evidence": "The rust disk next to the Hull callout dominates in size, while Glasgow, London and the other hubs are smaller, in line with the headline."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The line under the headline frames the map as 2025 parcel throughput in millions across United Kingdom hubs."
+        "evidence": "The context line gives parcel counts in millions for United Kingdom hubs and dates the data to 2025."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The nearly black headline and dark warm-gray subtitle read clearly on the light cream ground."
+        "evidence": "The title is dark and bold on a light cream field. The warm gray text under it remains distinctly darker than that same field."
       },
       "source-line-specific": {
         "answer": "yes",
-        "evidence": "The source identifies a named AirDesign UK parcel hub throughput example, expressly says it is simulated and supplies 2025."
+        "evidence": "The first footer line gives the simulated 2025 U.K. parcel hub throughput example as the source, and the two subsequent lines credit ONS and OS for the geography."
       },
       "source-line-contrast": {
         "answer": "yes",
-        "evidence": "The dark brown-gray type stays readable across all three lines, including the open licence credit on cream."
+        "evidence": "Dark warm-gray letters remain clear on cream through the three footer lines, including ‘database right 2025’ at the bottom."
       }
     },
     "midnight": {
       "bubble-map-size": {
         "answer": "yes",
-        "evidence": "The scale pairs three white-rimmed circles with 80, 20 and 5, putting the largest at the top."
+        "evidence": "A column of three white-rimmed circles against navy runs from the big 80 sample to 20 and then 5, with the scale identified as millions of parcels."
       },
       "bubble-map-anchor": {
         "answer": "yes",
-        "evidence": "A pale line from the Bristol label reaches the white-ringed dot in southwest England, while London is singled out farther east."
+        "evidence": "The rimmed hub symbols sit on the slate landmass, and the pale leader for Glasgow ends in Scotland while Belfast's meets its separate Northern Ireland circle."
       },
       "bubble-map-map-job": {
         "answer": "yes",
-        "evidence": "The diagram puts the highest throughput on the east coast at Hull and lets readers locate the smaller hubs across the United Kingdom."
+        "evidence": "The largest pale-blue symbol is on England's east coast at Hull. Other named sites such as London and Bristol are marked by substantially smaller disks."
       },
       "bubble-map-overlap": {
         "answer": "n/a",
-        "evidence": "No overlapping hub disks. The white rims are all individually bounded, with the Bristol and London rims clearly spaced apart."
+        "evidence": "No circles touch. The white edges around Hull and London are fully distinct, with a broad gap between the two coastal sites."
       },
       "bubble-map-secondary": {
         "answer": "n/a",
-        "evidence": "No separate measure uses colour. Blue appears on every hub in the dark map, with white rims tracing all their different sizes."
+        "evidence": "No secondary measure is encoded by colour. All hub circles are blue with white edges, and the slate land fill supplies geographic context."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The short pale segment to the right of the largest circle points cleanly to Hull."
+        "evidence": "Bristol's pale leader stops at the circle west of London, whose own line goes to the opposite side. The two nearly level captions refer to distinct dots."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The map uses the name Hull beside the eastern mark just as the title does, and the quantity is called parcels in both key and subtitle."
+        "evidence": "The white label ‘Hull’ matches the place name in the title, and the key uses the same parcels and millions language as the subtitle."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "White Glasgow and Belfast text sits straight across the dark sea beside the matching horizontal leaders."
+        "evidence": "The white names sit level at the sides of the slate map. None are rotated to follow the coast or the edges of the plotted symbols."
       },
       "label-long-category": {
         "answer": "n/a",
-        "evidence": "No very long category name is present. Every white hub callout fits in one short word, from Hull to Glasgow."
+        "evidence": "No hub uses a very long name. London and Glasgow are shown in full in one line each with room before the leaders."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No labels flank horizontal bars. The pale leaders near the bottom of the map point to the Bristol and London disks."
+        "evidence": "No bar categories are shown. The white center-left labels attach to map locations by pale strokes rather than labeling a bar."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Bright white city names are placed entirely on the near-black navy field, away from the gray land."
+        "evidence": "White Glasgow and Belfast type sits on dark navy outside the map, as do the white London, Bristol and Hull labels."
       },
       "legend-only-if-needed": {
         "answer": "yes",
-        "evidence": "Names are on the map itself, so the separate legend does a different job. Its numerical samples let the reader translate a disk's size into parcels."
+        "evidence": "Each site already has a white name next to its leader. The legend provides the three numeric references for parcel volume that the names cannot convey."
       },
       "legend-stack-order": {
         "answer": "n/a",
-        "evidence": "No segmented stack with a key. The right side shows only a size scale of three detached outlined circles."
+        "evidence": "There are no keyed stacked segments. Each separate sample shows the diameter for one parcel volume, with 5 the smallest."
       },
       "legend-unboxed": {
         "answer": "yes",
-        "evidence": "The white key text and its disks sit on the same continuous navy field as the map, without a separate container."
+        "evidence": "The sample circles and their numbers float on uninterrupted navy. Only the sample circles themselves have light rims."
       },
       "legend-second-cue": {
         "answer": "yes",
-        "evidence": "The outlined diameter changes from the broad 80 reference to the tiny 5 reference, giving a shape scale even without hue."
+        "evidence": "The top white-rimmed reference is visibly closest to Hull in size. The 80 printed beside it identifies the example without relying on the shared fill hue."
       },
       "legend-contrast": {
         "answer": "yes",
-        "evidence": "The title and all three numerals are bright white on navy, and the numerals sit next to the circle rims."
+        "evidence": "White numbers and a white heading sit on navy in the legend, to the side of the blue samples."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "The panel opens with a large, bold white headline immediately above the lighter-weight date and units."
+        "evidence": "The upper-left bold white heading gives the Hull finding above a separate pale line with the measure, scope and year."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The most-parcels headline is borne out by the Hull ring, which encloses a greater area than Glasgow or any southern hub."
+        "evidence": "The white-rimmed circle connected to Hull is the largest on the map, supporting the headline that places Hull first."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The muted blue-gray line below the title specifies parcel counts in millions, United Kingdom hubs and the year 2025."
+        "evidence": "The small line under the headline describes 2025 quantities in millions of parcels handled by United Kingdom hubs."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "White for the claim and light slate for the context line both stand out from the dark navy background."
+        "evidence": "The white title has strong contrast on navy, and the steel-blue subtitle, including its last word ‘millions’, is distinct on the same dark field."
       },
       "source-line-specific": {
         "answer": "yes",
-        "evidence": "The bottom credit distinguishes the 2025 simulated UK parcel hub throughput example from the boundary and OS data credits."
+        "evidence": "The small text names an AirDesign worked example of U.K. parcel hub throughput, year 2025, expressly marked simulated. It also identifies the boundary provider."
       },
       "source-line-contrast": {
         "answer": "yes",
-        "evidence": "The lighter blue-gray on nearly black keeps even the third line about Crown copyright legible."
+        "evidence": "The slate-blue source and licensing lines sit on clear dark navy below the southern tip of the map and are legible through the final year."
       }
     },
     "neutral": {
       "bubble-map-size": {
         "answer": "yes",
-        "evidence": "The open guide to the right shows an 80 circle above a noticeably smaller 20 and a pin-sized 5."
+        "evidence": "A right-side unit heading is followed by individually outlined circle examples for 80, 20 and 5 million parcels, each printed alongside its sample."
       },
       "bubble-map-anchor": {
         "answer": "yes",
-        "evidence": "On the northwestern side of the map, the Glasgow leader reaches the Scotland dot and the Belfast leader reaches the separate island dot."
+        "evidence": "The leader for each hub reaches a uniquely positioned circle. Belfast anchors on the separate western land area and London on the southeast of the main island."
       },
       "bubble-map-map-job": {
         "answer": "yes",
-        "evidence": "The plot locates the maximum in eastern England at Hull and depicts lower volumes at identifiable places farther west and south."
+        "evidence": "It shows where volume peaks by placing the biggest symbol at Hull and comparing that location with the smaller markers at the other four hubs."
       },
       "bubble-map-overlap": {
         "answer": "n/a",
-        "evidence": "No overlapping circles are present. Belfast and Glasgow sit on opposite sides of the North Channel with a visible gap between their outlines."
+        "evidence": "There are no overlapping circles. The two southern disks are nearly level but separated by a wide stretch of land between Bristol and London."
       },
       "bubble-map-secondary": {
         "answer": "n/a",
-        "evidence": "No colour differentiates a second data measure. The gray polygons form the geography behind the five slate-blue throughput markers."
+        "evidence": "A second measure is not coloured. The blue disks use one treatment on the gray outline, and the only scale is keyed by circle size."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The line at the bottom left lands on Bristol's bubble and the separate line on the opposite side identifies London."
+        "evidence": "The name to the right of the largest mark, Hull, is tethered to its edge, and Glasgow to the left is tethered to a distinct circle higher on the map."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Hull appears beside the east-coast marker and in the finding without abbreviation. Both the unit guide and context line say millions."
+        "evidence": "‘Hull’ appears unchanged between the upper-left title and the map caption. The scale names parcels in millions like the subtitle."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "The labels to the west of the land, including the longer word Glasgow, have straight horizontal text."
+        "evidence": "The words Belfast and Bristol follow the horizontal direction of their leaders, and the key heading and values are level."
       },
       "label-long-category": {
         "answer": "n/a",
-        "evidence": "No very long category names are shown. Bristol and the other map callouts have short city names beside their markers."
+        "evidence": "No very long city label occurs. The one-word names include Bristol and Glasgow printed at their full lengths beside the outline."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars with category labels are present. The London annotation sits next to a leader from the southeast circle."
+        "evidence": "No horizontal bars carry labels. The right-hand Hull and London captions each connect to a point on the geography with a leader."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Belfast and Glasgow use a dark face on unmarked white outside the gray coast, making both easy to read."
+        "evidence": "The city labels use deep ink in the clear white area surrounding the silhouette. London and Hull sit entirely outside the gray land fill."
       },
       "legend-only-if-needed": {
         "answer": "yes",
-        "evidence": "The label Hull names the point but gives no volume. The separate guide earns its space by showing what the bubble sizes mean."
+        "evidence": "The city names travel with the geographic marks, and the key is reserved for the unduplicated 80, 20 and 5 million size examples."
       },
       "legend-stack-order": {
         "answer": "n/a",
-        "evidence": "No stacked mark with a separate key. The three plotted-size examples are independent circles of decreasing diameter."
+        "evidence": "There is no stack whose segments need ordering. The three entries on the right are freestanding circles with separate numbers."
       },
       "legend-unboxed": {
         "answer": "yes",
-        "evidence": "The blue sample column and its numbers are set against bare slide white, without a border or tinted panel."
+        "evidence": "The size key is in the white area off the map and has no visible frame enclosing the heading, figures and samples."
       },
       "legend-second-cue": {
         "answer": "yes",
-        "evidence": "The 20 and 80 examples give small and large diameters that can be compared directly with the Bristol and Hull circles."
+        "evidence": "The reference circles vary clearly in diameter and have aligned values. The biggest keyed disc matches the large Hull disc by size."
       },
       "legend-contrast": {
         "answer": "yes",
-        "evidence": "The near-black heading and the single-digit 5 are as legible on white as the larger values above."
+        "evidence": "The dark caption over the size examples and the numerals to their right sit on white with clean space around them."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "There is a bold title about Hull above the plot, separated visually from the regular-weight descriptive line."
+        "evidence": "A black bold sentence at the upper left reports the Hull result, set distinctly above the gray single-line subtitle."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The title's assertion that Hull handles the most is confirmed by the prominent circle to the right of central England."
+        "evidence": "Hull's mark is larger even than the prominent Glasgow mark, giving a visual match for ‘handles the most parcels’."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The subtitle names the counted items as parcels, describes the scope as United Kingdom hubs, dates it 2025 and gives millions as the unit."
+        "evidence": "The subtitle provides the year 2025, the United Kingdom hubs as the comparison, and millions as the unit for parcels handled."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The headline has dark, heavy lettering and the slightly lighter subtitle is still dark against the white canvas."
+        "evidence": "The bold title is almost black and its supporting text is dark gray against the blank white space above the map."
       },
       "source-line-specific": {
         "answer": "yes",
-        "evidence": "The first footer line names AirDesign's simulated UK parcel hub throughput example and its year, 2025."
+        "evidence": "The first attribution line identifies the simulated AirDesign U.K. parcel hub throughput worked example for 2025, with the boundary licence and Crown credit on their own lines."
       },
       "source-line-contrast": {
         "answer": "yes",
-        "evidence": "The muted slate attribution remains distinct against white, including the simulated-data qualifier on the first line."
+        "evidence": "The gray footer text remains distinct on the white field across all three lines, through the Open Government Licence text and final date."
       }
     },
     "technical": {
       "bubble-map-size": {
         "answer": "yes",
-        "evidence": "The dark-rimmed circles at the right use 80, 20 and 5 as reference sizes for the mapped throughput."
+        "evidence": "The scale headed ‘Parcels, millions’ shows three separated steel-blue circles with decreasing sizes beside 80, 20 and 5."
       },
       "bubble-map-anchor": {
         "answer": "yes",
-        "evidence": "The Hull bubble is drawn on the east coast with a short outward connection, and London's separate line starts at a dot near the Thames estuary."
+        "evidence": "The circles lie within recognizable areas of the U.K. shape and the leader lines identify specific sites, including the two distinct southern points for Bristol and London."
       },
       "bubble-map-map-job": {
         "answer": "yes",
-        "evidence": "A location is central to the finding, with a large disk centered at Hull and smaller ones at sites including Belfast across the Irish Sea."
+        "evidence": "The largest parcel value occurs at the Hull site at England's eastern edge, and the map locates smaller volumes at Glasgow, Belfast, Bristol and London."
       },
       "bubble-map-overlap": {
         "answer": "n/a",
-        "evidence": "No mapped circles overlap. The west-to-east gap between Bristol and London leaves their dark outlines distinct."
+        "evidence": "No hub circles overlap. Around the two southern symbols, both dark rims are complete and the gray map is visible between Bristol and London."
       },
       "bubble-map-secondary": {
         "answer": "n/a",
-        "evidence": "No second measure relies on colour. Hull and Belfast both use a blue fill, and the area communicates the difference in volume."
+        "evidence": "There is no extra data measure in colour. One steel-blue fill is repeated across the map marks, and the key distinguishes values by diameter."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The line emerging east from London meets the southeastern dot, distinct from the farther north line identifying Hull."
+        "evidence": "The line after Belfast terminates at the small marker on Northern Ireland and the line before Hull begins at the large marker on England's east side."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The finding's Hull is spelled out beside the corresponding circle, and Parcels, millions retains the subtitle's measure and unit."
+        "evidence": "The key uses ‘Parcels, millions’ for the same measure and unit given in the subtitle. The lead site's label uses Hull exactly as in the headline."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "Bristol and London remain horizontal on opposite sides of southern England, as do the labels higher up."
+        "evidence": "Even displaced labels such as Bristol and London read straight across with no tilt. The title of the size key is also horizontal."
       },
       "label-long-category": {
         "answer": "n/a",
-        "evidence": "No very long category name. The map uses brief labels such as Bristol and Hull, without adding regional descriptions."
+        "evidence": "No unusually long hub name is used. Glasgow and Belfast are written in full on their two separate left-hand callouts."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No labels sit beside horizontal bars. The left-side names attach to geographic points through single narrow strokes."
+        "evidence": "No category labels accompany bars. The long rules next to Glasgow and Bristol are callouts that lead into circular sites."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark Glasgow and Hull text sits on pale blue-gray blank space rather than within the busier boundaries."
+        "evidence": "Dark navy name labels sit on the cool near-white field. London and Belfast remain clear beyond the gray areas of the map."
       },
       "legend-only-if-needed": {
         "answer": "yes",
-        "evidence": "It uses direct labeling for locations and reserves the separate key for a quantitative comparison that the place names cannot provide."
+        "evidence": "The darker labels identify all five hub locations directly. The separate key supplies numeric parcel-volume references that otherwise cannot be read from a diameter."
       },
       "legend-stack-order": {
         "answer": "n/a",
-        "evidence": "No segmented stacks are keyed. At right, each quantity is written alongside its own circular symbol."
+        "evidence": "No stack has a key here. The right column calibrates whole-circle marks with three values and the corresponding circles beside the values."
       },
       "legend-unboxed": {
         "answer": "yes",
-        "evidence": "The samples and their labels rest directly on the pale page. Only the symbols have strokes around them."
+        "evidence": "The parcel reference sits open to the right of the map. Individual samples have navy rings but the scale as a group has no frame."
       },
       "legend-second-cue": {
         "answer": "yes",
-        "evidence": "The sample that reads 80 has approximately the width of the prominent Hull mark, while the two lesser samples show visibly narrower widths."
+        "evidence": "The diameter of the circle next to 80 is close to Hull's, and the circle next to 20 is close to Bristol's. Matching the outlines works without colour."
       },
       "legend-contrast": {
         "answer": "yes",
-        "evidence": "The navy unit heading and 80, 20 and 5 numerals are set on a very pale ground beside the symbols."
+        "evidence": "The legend heading and its numbers are deep navy on the pale blue-gray field, separate from the darker circle fills."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Hull handles the most parcels appears as the largest bold text in the upper-left header area."
+        "evidence": "‘Hull handles the most parcels’ is a bold line at the top above the distinctly smaller U.K. hub description."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The Hull finding matches the east-coast disk's size advantage over all the other map dots, including Glasgow."
+        "evidence": "The most prominent disk is the one linked to Hull, and it is wider than every remaining hub circle, matching the title."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The geographical scope and year sit in the same subtitle as the count being plotted, parcels handled by United Kingdom hubs in 2025, measured in millions."
+        "evidence": "The subtitle ties counts in millions to parcels handled by United Kingdom hubs and includes the year 2025."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Deep navy heading text and darker blue-gray subtitle text are distinct from the pale blue slide field."
+        "evidence": "The dark navy headline and the slate subtitle both use the same uninterrupted pale blue-gray ground above the map."
       },
       "source-line-specific": {
         "answer": "yes",
-        "evidence": "The credit specifies the UK parcel hub throughput dataset as an AirDesign worked example from 2025 and marks it as simulated."
+        "evidence": "Below the geography the source identifies AirDesign's simulated U.K. parcel hub throughput example in 2025, then separately credits ONS boundaries and OS data."
       },
       "source-line-contrast": {
         "answer": "yes",
-        "evidence": "The small dark blue-gray credit remains readable on pale blue, including the long Open Government Licence line."
+        "evidence": "The three left-aligned attribution lines use dark slate on a very light cool background, including the full boundary licence line."
       }
     }
   },
@@ -1931,6 +1931,561 @@
           "source-line-contrast": {
             "answer": "yes",
             "evidence": "The three lines of the provenance block use slate lettering at 7.22:1 on pale blue-white, including the 2025 Crown copyright line."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:fdac3edd1cdd335bed8eea0bb57f8eca0af1b3d0df9104c071a64387deaacef5",
+      "checklist": "sha256:8608abafc1667d934f66b0e5b69708dcfef8381825ba0e1e31c89b2a1fc118d3",
+      "images": {
+        "clinical": "sha256:eea701ba3a16524fe1b9fec4132827e70b00aa1ac84dd3cbcb59e4b0026a386f",
+        "consulting": "sha256:64bfa7d505689aacd15f23fb7d5a9df2bdb450ae2605470d8c3f9ed62ae2fac3",
+        "editorial": "sha256:a1a7020905e3d5d40d68106aea00873633da1ab2b8ff4089d763a5e283b362cb",
+        "midnight": "sha256:7b53480e9298e165bd7272c5946e07e5c9e0322492491b4d4fc56ae58902cca8",
+        "neutral": "sha256:4464ff558eda0a50a5b8a6a347cea802eb52698775710a260afa91d10189535c",
+        "technical": "sha256:8c6bc3dc748ef14dc14049902a3decb456bd5c513c5b8163eec31f4160796850"
+      },
+      "date": "2026-12-05",
+      "answers": {
+        "clinical": {
+          "bubble-map-size": {
+            "answer": "yes",
+            "evidence": "Under Parcels, millions, a vertical stack steps down from a wide 80 circle to 20 and then to a tiny 5."
+          },
+          "bubble-map-anchor": {
+            "answer": "yes",
+            "evidence": "The smallest blue hub dot sits on Northern Ireland and has a clear horizontal link to Belfast."
+          },
+          "bubble-map-map-job": {
+            "answer": "yes",
+            "evidence": "The east-coast Hull circle is the largest, and the positions of Glasgow and Belfast make the comparison geographic."
+          },
+          "bubble-map-overlap": {
+            "answer": "n/a",
+            "evidence": "No overlapping circles. Hull's wide rim is clear of London below it, and Bristol is separated from London by a band of gray land."
+          },
+          "bubble-map-secondary": {
+            "answer": "n/a",
+            "evidence": "No second measure is encoded by colour. Glasgow and Bristol both use blue, with their parcel volumes distinguished by area."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The leader leaving the Glasgow label ends at the rim of the circle in Scotland."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The dot called Hull uses the same city name as the headline, and the key repeats the subtitle's parcels and millions wording."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Belfast and Hull both read left to right on level baselines outside the coast."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long category name. The hubs are labeled with short city names, including Belfast and London."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category labels beside horizontal bars. Glasgow sits beside a thin leader pointing to a round hub marker."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The dark ink of Glasgow and Bristol stands clearly against the white space outside the gray map."
+          },
+          "legend-only-if-needed": {
+            "answer": "yes",
+            "evidence": "Leaders give the hubs their names directly. The key supplies the circle-to-volume scale that the name Belfast alone cannot give."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack of segments with a separate key. The column at the right is three independently drawn circle samples."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The heading and three sample symbols sit in open white space to the east of the map without a containing border."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Hull's diameter is close to the 80 example, while Bristol's is close to 20, so size links the map to the key."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "The bold key heading and the small 5 are both dark on white, with the numerals positioned clear of the blue discs."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "A bold upper-left heading reading Hull handles the most parcels sits immediately above the smaller context line."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Hull handles the most parcels matches the much wider circle at Hull compared with the other four named hubs."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The subtitle gives the unit in millions, the year 2025 and the coverage as United Kingdom hubs for parcels handled."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The near-black Hull claim and the smaller dark blue-gray subtitle stand out on the white slide."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "The source names the simulated AirDesign worked example UK parcel hub throughput, 2025, followed by separate map boundary credits."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "The blue-gray attribution is legible on plain white through the closing database-right line."
+          }
+        },
+        "consulting": {
+          "bubble-map-size": {
+            "answer": "yes",
+            "evidence": "The cobalt samples to the right carry 80, 20 and 5 beside successively smaller dark-rimmed disks."
+          },
+          "bubble-map-anchor": {
+            "answer": "yes",
+            "evidence": "Bristol links to the dot in southwest England, while a right-facing leader identifies the southeastern dot as London."
+          },
+          "bubble-map-map-job": {
+            "answer": "yes",
+            "evidence": "The exhibit locates the largest hub at Hull in eastern England and puts the smaller Bristol and Belfast marks in their own regions."
+          },
+          "bubble-map-overlap": {
+            "answer": "n/a",
+            "evidence": "No hub circles overlap. Even the wide Hull ring has open map space between it and the Glasgow and London rings."
+          },
+          "bubble-map-secondary": {
+            "answer": "n/a",
+            "evidence": "No colour-encoded secondary measure appears. The blue disks on land and the three key samples belong to the same parcel scale."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The London word at right has its own straight line reaching the southeast circle, apart from the Hull line above."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The right-hand map label says Hull, exactly as the claim above the map does. The unit key calls the measure Parcels, millions."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The southwest Bristol label and the southeast London label sit nearly level and both have unrotated lettering."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long category name appears. The western callouts use the single words Glasgow, Belfast and Bristol."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bar categories are shown. The label to the right of the east coast connects to Hull's circle with a short leader."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Hull and London are printed in dark navy on open white space outside their connecting lines."
+          },
+          "legend-only-if-needed": {
+            "answer": "yes",
+            "evidence": "Each city is named at its mark, while the separate 80, 20 and 5 circles explain how to estimate otherwise unprinted quantities."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No mark is a segmented stack with a key. Three standalone reference circles descend in size on the right."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "White space separates London from the size scale, and the scale has no surrounding panel or rule."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "All three swatches share a hue, but the shrinking circle diameters tied to printed numbers match the geographic marks by size."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "The navy 80, 20 and 5 are placed on white to the right of the samples, with a bold dark unit heading above."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The first bold line at the left is a complete chart headline and is distinct from the quieter line beneath."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The claim names Hull as the busiest hub, and its east-coast disk is visibly larger than Glasgow's, the next broadest."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Directly below the claim, the subtitle names parcels handled, United Kingdom hubs, 2025 and the millions unit."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "A strong navy headline sits on white, and the darker gray context text remains clearly readable at the same left edge."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "The footer identifies UK parcel hub throughput as an AirDesign simulation from 2025 and credits the Office for National Statistics for boundaries."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "The muted dark text against white still makes the AirDesign attribution and the Office for National Statistics credit easy to read."
+          }
+        },
+        "editorial": {
+          "bubble-map-size": {
+            "answer": "yes",
+            "evidence": "Three terracotta reference circles are paired individually with 80, 20 and 5, with clear spacing between rows."
+          },
+          "bubble-map-anchor": {
+            "answer": "yes",
+            "evidence": "In the south, the Bristol leader approaches its circle from the west and the London leader approaches its circle from the east, distinguishing the sites."
+          },
+          "bubble-map-map-job": {
+            "answer": "yes",
+            "evidence": "Hull's large terracotta circle occurs on England's east coast, while the smaller dots show how parcel throughput varies by hub location."
+          },
+          "bubble-map-overlap": {
+            "answer": "n/a",
+            "evidence": "No circles overlap. A gray stretch of Scotland and open water separate the Glasgow and Belfast circles."
+          },
+          "bubble-map-secondary": {
+            "answer": "n/a",
+            "evidence": "No second measure uses colour. The amber-brown circles for London and Hull share the same hue, and their areas differ."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The Belfast label follows a line over Northern Ireland to the small terracotta mark near its eastern edge."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The city next to the biggest dot is called Hull just as in the headline, while the key labels the quantity in the subtitle's terms."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Glasgow, Belfast and Bristol sit left of the map and read straight across, in line with their respective leaders."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long category names. On the right the annotations are simply Hull and London, each on one line."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no labels beside horizontal bars. The thin brown lines from Belfast and Bristol end at separately sized map circles."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The dark London and Hull lettering sits in smooth cream space outside the map polygons."
+          },
+          "legend-only-if-needed": {
+            "answer": "yes",
+            "evidence": "Direct text supplies the hub names. The terracotta samples justify their separate key by giving volumes for the drawn sizes."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack with a separate key appears. The scale entries are separate ochre disks and none corresponds to a stack segment."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The title Parcels, millions and the three sample rows sit directly on the cream background with open edges."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "The key connects to Hull and the smaller hub marks through the drawn widths of the 80, 20 and 5 circles."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Dark numerals are set on the cream ground just beyond the brown disks, with an equally dark bold heading above."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The upper-left line about Hull is bold and separated from the map by a smaller subtitle."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The bold Hull claim agrees with the large east-coast marker, which is noticeably bigger than even the Scottish marker."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The line under the headline frames the map as 2025 parcel throughput in millions across United Kingdom hubs."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The nearly black headline and dark warm-gray subtitle read clearly on the light cream ground."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "The source identifies a named AirDesign UK parcel hub throughput example, expressly says it is simulated and supplies 2025."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "The dark brown-gray type stays readable across all three lines, including the open licence credit on cream."
+          }
+        },
+        "midnight": {
+          "bubble-map-size": {
+            "answer": "yes",
+            "evidence": "The scale pairs three white-rimmed circles with 80, 20 and 5, putting the largest at the top."
+          },
+          "bubble-map-anchor": {
+            "answer": "yes",
+            "evidence": "A pale line from the Bristol label reaches the white-ringed dot in southwest England, while London is singled out farther east."
+          },
+          "bubble-map-map-job": {
+            "answer": "yes",
+            "evidence": "The diagram puts the highest throughput on the east coast at Hull and lets readers locate the smaller hubs across the United Kingdom."
+          },
+          "bubble-map-overlap": {
+            "answer": "n/a",
+            "evidence": "No overlapping hub disks. The white rims are all individually bounded, with the Bristol and London rims clearly spaced apart."
+          },
+          "bubble-map-secondary": {
+            "answer": "n/a",
+            "evidence": "No separate measure uses colour. Blue appears on every hub in the dark map, with white rims tracing all their different sizes."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The short pale segment to the right of the largest circle points cleanly to Hull."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The map uses the name Hull beside the eastern mark just as the title does, and the quantity is called parcels in both key and subtitle."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "White Glasgow and Belfast text sits straight across the dark sea beside the matching horizontal leaders."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long category name is present. Every white hub callout fits in one short word, from Hull to Glasgow."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No labels flank horizontal bars. The pale leaders near the bottom of the map point to the Bristol and London disks."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Bright white city names are placed entirely on the near-black navy field, away from the gray land."
+          },
+          "legend-only-if-needed": {
+            "answer": "yes",
+            "evidence": "Names are on the map itself, so the separate legend does a different job. Its numerical samples let the reader translate a disk's size into parcels."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No segmented stack with a key. The right side shows only a size scale of three detached outlined circles."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The white key text and its disks sit on the same continuous navy field as the map, without a separate container."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "The outlined diameter changes from the broad 80 reference to the tiny 5 reference, giving a shape scale even without hue."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "The title and all three numerals are bright white on navy, and the numerals sit next to the circle rims."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The panel opens with a large, bold white headline immediately above the lighter-weight date and units."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The most-parcels headline is borne out by the Hull ring, which encloses a greater area than Glasgow or any southern hub."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The muted blue-gray line below the title specifies parcel counts in millions, United Kingdom hubs and the year 2025."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "White for the claim and light slate for the context line both stand out from the dark navy background."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "The bottom credit distinguishes the 2025 simulated UK parcel hub throughput example from the boundary and OS data credits."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "The lighter blue-gray on nearly black keeps even the third line about Crown copyright legible."
+          }
+        },
+        "neutral": {
+          "bubble-map-size": {
+            "answer": "yes",
+            "evidence": "The open guide to the right shows an 80 circle above a noticeably smaller 20 and a pin-sized 5."
+          },
+          "bubble-map-anchor": {
+            "answer": "yes",
+            "evidence": "On the northwestern side of the map, the Glasgow leader reaches the Scotland dot and the Belfast leader reaches the separate island dot."
+          },
+          "bubble-map-map-job": {
+            "answer": "yes",
+            "evidence": "The plot locates the maximum in eastern England at Hull and depicts lower volumes at identifiable places farther west and south."
+          },
+          "bubble-map-overlap": {
+            "answer": "n/a",
+            "evidence": "No overlapping circles are present. Belfast and Glasgow sit on opposite sides of the North Channel with a visible gap between their outlines."
+          },
+          "bubble-map-secondary": {
+            "answer": "n/a",
+            "evidence": "No colour differentiates a second data measure. The gray polygons form the geography behind the five slate-blue throughput markers."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The line at the bottom left lands on Bristol's bubble and the separate line on the opposite side identifies London."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Hull appears beside the east-coast marker and in the finding without abbreviation. Both the unit guide and context line say millions."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The labels to the west of the land, including the longer word Glasgow, have straight horizontal text."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long category names are shown. Bristol and the other map callouts have short city names beside their markers."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars with category labels are present. The London annotation sits next to a leader from the southeast circle."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Belfast and Glasgow use a dark face on unmarked white outside the gray coast, making both easy to read."
+          },
+          "legend-only-if-needed": {
+            "answer": "yes",
+            "evidence": "The label Hull names the point but gives no volume. The separate guide earns its space by showing what the bubble sizes mean."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stacked mark with a separate key. The three plotted-size examples are independent circles of decreasing diameter."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The blue sample column and its numbers are set against bare slide white, without a border or tinted panel."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "The 20 and 80 examples give small and large diameters that can be compared directly with the Bristol and Hull circles."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "The near-black heading and the single-digit 5 are as legible on white as the larger values above."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "There is a bold title about Hull above the plot, separated visually from the regular-weight descriptive line."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The title's assertion that Hull handles the most is confirmed by the prominent circle to the right of central England."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The subtitle names the counted items as parcels, describes the scope as United Kingdom hubs, dates it 2025 and gives millions as the unit."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The headline has dark, heavy lettering and the slightly lighter subtitle is still dark against the white canvas."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "The first footer line names AirDesign's simulated UK parcel hub throughput example and its year, 2025."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "The muted slate attribution remains distinct against white, including the simulated-data qualifier on the first line."
+          }
+        },
+        "technical": {
+          "bubble-map-size": {
+            "answer": "yes",
+            "evidence": "The dark-rimmed circles at the right use 80, 20 and 5 as reference sizes for the mapped throughput."
+          },
+          "bubble-map-anchor": {
+            "answer": "yes",
+            "evidence": "The Hull bubble is drawn on the east coast with a short outward connection, and London's separate line starts at a dot near the Thames estuary."
+          },
+          "bubble-map-map-job": {
+            "answer": "yes",
+            "evidence": "A location is central to the finding, with a large disk centered at Hull and smaller ones at sites including Belfast across the Irish Sea."
+          },
+          "bubble-map-overlap": {
+            "answer": "n/a",
+            "evidence": "No mapped circles overlap. The west-to-east gap between Bristol and London leaves their dark outlines distinct."
+          },
+          "bubble-map-secondary": {
+            "answer": "n/a",
+            "evidence": "No second measure relies on colour. Hull and Belfast both use a blue fill, and the area communicates the difference in volume."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The line emerging east from London meets the southeastern dot, distinct from the farther north line identifying Hull."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The finding's Hull is spelled out beside the corresponding circle, and Parcels, millions retains the subtitle's measure and unit."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Bristol and London remain horizontal on opposite sides of southern England, as do the labels higher up."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long category name. The map uses brief labels such as Bristol and Hull, without adding regional descriptions."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No labels sit beside horizontal bars. The left-side names attach to geographic points through single narrow strokes."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark Glasgow and Hull text sits on pale blue-gray blank space rather than within the busier boundaries."
+          },
+          "legend-only-if-needed": {
+            "answer": "yes",
+            "evidence": "It uses direct labeling for locations and reserves the separate key for a quantitative comparison that the place names cannot provide."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No segmented stacks are keyed. At right, each quantity is written alongside its own circular symbol."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The samples and their labels rest directly on the pale page. Only the symbols have strokes around them."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "The sample that reads 80 has approximately the width of the prominent Hull mark, while the two lesser samples show visibly narrower widths."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "The navy unit heading and 80, 20 and 5 numerals are set on a very pale ground beside the symbols."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Hull handles the most parcels appears as the largest bold text in the upper-left header area."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The Hull finding matches the east-coast disk's size advantage over all the other map dots, including Glasgow."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The geographical scope and year sit in the same subtitle as the count being plotted, parcels handled by United Kingdom hubs in 2025, measured in millions."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Deep navy heading text and darker blue-gray subtitle text are distinct from the pale blue slide field."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "The credit specifies the UK parcel hub throughput dataset as an AirDesign worked example from 2025 and marks it as simulated."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "The small dark blue-gray credit remains readable on pale blue, including the long Open Government Licence line."
           }
         }
       }

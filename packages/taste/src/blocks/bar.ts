@@ -1,4 +1,5 @@
 import { choice, rows, text, keysOf } from "../block-props.js"
+import { plotFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import {
   chartFrame,
@@ -33,6 +34,7 @@ export const bar = defineBlock({
   guidance:
     "Use `single` to rank one value per category, `grouped` to compare series within each category, `stacked` to compare totals and their components, and `100%` to compare component shares. Give `rows` for `single`. For the other variants, give 2 to 8 categories and 2 to 4 series, with one value or null per category in each series. Use `grouped` for negative values. A zero or incomplete total has no percentage bar. Use short row names and give multiple series the full body width. Shorten labels or split a crowded chart. The single-series chart leaves room beside it for a takeaway or a second exhibit. Use a table when exact values matter more than the visual comparison.",
   layout: "plot",
+  fitWidth: true,
   minimum: ({ variant, categories, series, suffix }, _form, kit) => {
     const w = "{sizing.bar.minimum.w}"
     const h = "{sizing.bar.minimum.h}"
@@ -85,7 +87,12 @@ export const bar = defineBlock({
     series: barSeries,
   },
   variants,
-  build: ({ source, title, subtitle, rows: given, focus, order, suffix, variant, categories, series }, kit) => {
+  build: (
+    { source, title, subtitle, rows: given, focus, order, suffix, variant, categories, series },
+    kit,
+    _form,
+    width,
+  ) => {
     if (variant !== "single") {
       const stacked = variant !== "grouped"
       const { plot, key } = seriesBars(
@@ -116,23 +123,25 @@ export const bar = defineBlock({
     const shown = ordered(given, order)
     const values = printed(shown, suffix)
     const keys = keysOf(given.map(([name]) => name))
+    const nameWidth = kit.number("{layout.region.barNames.w}")
+    const twoLines = 2 * kit.labelSize("Ag", "body").h
+    const nameSize =
+      (width ?? Infinity) < kit.number("{layout.region.bar.w}") ||
+      shown.some(([name]) => kit.labelSize(name, "body", nameWidth).h > twoLines)
+        ? "caption"
+        : "regular"
     return chartFrame(
       "Bar chart",
       "{layout.region.bar.w}",
       { title, subtitle, source },
-      {
-        type: "frame",
-        name: "Plot",
-        props: {
+      plotFrame(
+        "Plot",
+        {
           sizing: { w: "fill", h: "fill" },
-          layout: {
-            mode: "plot",
-            x: valueScale(shown),
-            y: { kind: "band", count: shown.length, share: "{chart.barShare}", max: "{chart.barMax}" },
-            padding: { t: 0, r: 0, b: 0, l: 0 },
-          },
+          x: valueScale(shown),
+          y: { kind: "band", count: shown.length, share: "{chart.barShare}", max: "{chart.barMax}" },
         },
-        children: [
+        [
           ...shown.flatMap((row, i) => {
             const [name, value] = row
             const key = keys[given.indexOf(row)]!
@@ -140,7 +149,7 @@ export const bar = defineBlock({
             return [
               kit.part(
                 "label",
-                { name: `Name: ${key}`, text: name, size: "caption", side: left ? "right" : "left" },
+                { name: `Name: ${key}`, text: name, size: nameSize, side: left ? "right" : "left" },
                 { plot: { x: 0, y: i }, sizing: { w: "hug", h: "hug", maxW: "{layout.region.barNames.w}" } },
               ),
               ...(value === null || value === 0
@@ -166,7 +175,7 @@ export const bar = defineBlock({
           }),
           zeroAxis(kit, "vertical"),
         ],
-      },
+      ),
       kit,
     )
   },
