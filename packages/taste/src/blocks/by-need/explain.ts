@@ -71,6 +71,7 @@ import { swot } from "../swot.js"
 import { systemContext } from "../system-context.js"
 import { systemLandscape } from "../system-landscape.js"
 import { threatModel } from "../threat-model.js"
+import { trustZones } from "../trust-zones.js"
 import { useCase } from "../use-case.js"
 import { valueChain } from "../value-chain.js"
 import { venn } from "../venn.js"
@@ -150,6 +151,7 @@ export const explain = [
   systemContext,
   systemLandscape,
   threatModel,
+  trustZones,
   useCase,
   valueChain,
   venn,

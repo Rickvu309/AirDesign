@@ -1,0 +1,142 @@
+{
+  "name": "trust-zones",
+  "kind": "block",
+  "exhibits": ["architecture-diagram", "technical-figure"],
+  "layout": "graph",
+  "job": "Use trust-zones to show ranked security zones, where the policy changes, and the gate and allowed directions at each crossing. Use threat-model to attach STRIDE threats and mitigations, or architecture to show ordinary topology zones without a trust ranking or enforcement controls.",
+  "references": [
+    {
+      "title": "Oracle Fusion Middleware Enterprise Deployment Guide, Understanding a Typical Enterprise Deployment",
+      "url": "https://docs.oracle.com/middleware/12211/lcm/CMEDG/GUID-F6F72B10-6D91-4622-BF91-4539E51758B6.htm",
+      "what was measured": "Typical enterprise deployment diagram, Internet, DMZ, application and data tiers. Raster 660 × 893, fit 1.209×. Element name OHS (10.9 px ink): 15.1 px. Gap web host to application host, vertical: about 128 px. Zone padding DMZ band’s upper boundary to first web host top (excludes LBR at gate): about 102 px. Three named boundary firewalls and open ports; one authentication path has no separately shown gate."
+    },
+    {
+      "title": "AWS Solutions, Guidance for Deploying CygNet SCADA on AWS",
+      "url": "https://docs.aws.amazon.com/solutions/deploying-cygnet-scada-on-aws/",
+      "what was measured": "Purdue-level VPCs and inspection architecture. Raster 2919 × 1851, fit 0.583×. Element name AWS Network Firewall (16.3 px ink on first line): 22.7 px. Gap Level 3 VPC to Level 2 Transit Gateway, vertical: about 56 px. Zone padding Level 3 VPC left to EC2 group left: about 18 px. Uses Purdue levels as network tiers, with inspection VPCs separating them; the level numbering is not evidence of implicit trust."
+    },
+    {
+      "title": "Azure Architecture Center, Implement a Zero Trust Network for Web Applications",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/gateway/application-gateway-before-azure-firewall",
+      "what was measured": "Application Gateway before Azure Firewall architecture, top figure. SVG artboard 942 × 564, fit 1.915×. Element name Azure Firewall Premium (effective 14.67 SVG px): 28.1 px. Gap Application Gateway/WAF icon to Azure Firewall icon, horizontal: about 240 px. Zone padding unavailable: the figure omits enclosing zone frames. Evidence for the control chain only."
+    }
+  ],
+  "rules": [
+    {
+      "id": "trust-zones-ranked-zones",
+      "rule": "Does every named zone show its relative protection level so the reader can tell where the trust policy changes?",
+      "source": {
+        "id": "G4-NET-NIST-800-41",
+        "section": "§3 Firewall Architectures (firewalls separate networks with differing security requirements); the visible ranking is the A1 convention"
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "trust-zones-visible-enforcement",
+      "rule": "Does each depicted crossing of a trust boundary pass through a named policy enforcement control at that boundary or on the crossing path?",
+      "source": {
+        "id": "G4-NET-NIST-800-41",
+        "section": "§3 Firewall Architectures and §3.1 Network Layouts with Firewalls"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "trust-zones-directions",
+      "rule": "Are ingress and egress distinguished at each gate, with the source and destination zones clear for the governed directions?",
+      "source": {
+        "id": "G4-NET-NIST-800-41",
+        "section": "§3 Firewall Architectures (direction-dependent policy and both-ways enforcement) and §4 Firewall Policy (inbound and outbound rules)"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "trust-zones-allowed-policy",
+      "rule": "Does each gate identify the traffic allowed to cross and show what happens to other traffic, either at the gate or in a shared policy key?",
+      "source": {
+        "id": "G4-NET-NIST-800-41",
+        "section": "§4 Firewall Policy and §4.1 Policies Based on IP Addresses and Protocols (permit defined traffic, default deny)"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "trust-zones-trust-meaning",
+      "rule": "If the drawing makes a zero-trust claim, does the depicted authorization decision remain explicit at the gate for the protected resource?",
+      "when": "a zero-trust claim",
+      "source": {
+        "id": "G4-NET-NIST-800-207",
+        "section": "Abstract and §2.1 Tenets of Zero Trust (authentication and authorization precede a session; location confers no implicit trust)"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "trust-zones-scope",
+      "rule": "Does the picture focus on zone policy and boundary controls, with component internals shown only when they explain enforcement?",
+      "source": {
+        "id": "FIELD-azure-well-architected-architecture-design-diagrams",
+        "section": "Diagramming practices / Layer, don’t overload"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "trust-zones-key",
+      "rule": "Does the key explain every line style, border and mark the diagram uses, and repeat nothing already labelled in place? An icon inside a card that names its service is labelled by that card.",
+      "source": {
+        "id": "C4C",
+        "section": "Elements and Relationships (meaning of visual encodings), and Notation / Diagrams (key or legend) in C4N"
+      },
+      "basis": "standard"
+    }
+  ],
+  "range": [
+    {
+      "case": "Smallest box, 1248 × 680 px (4:3), 1320 × 680 px (16:9)",
+      "expected": "Measured with the test text estimate. Three ranked zone columns (card plus 2 × 16 px inset, widened to hold the zone name and rank) with 128 px gutters for the protocol labels fill 1246 px at 4:3 and 1318 px at 16:9. Gate cards carry their allowed traffic as a third line. Heading, default-policy line and key fit the 680 px body (468–497 px drawing). Four zones need 1680 px and draw on 16:9 only. Refuse a smaller box and state the minimum."
+    },
+    {
+      "case": "Two ranked zones and one gate",
+      "expected": "Show both ranks and the named gate. Mark permitted direction and policy, and mark the reverse direction as governed by its own rule or by the stated default."
+    },
+    {
+      "case": "Largest slide case",
+      "expected": "Use up to four ranked zones side by side on a 16:9 slide (1680 px) and three on 4:3, with up to two parts per zone and eight in all. Each gate is the first card in the zone it guards and states its allowed traffic; a second card below it is the protected resource. The default for other traffic is stated once under the title."
+    },
+    {
+      "case": "Long zone or control names",
+      "expected": "Wrap at word boundaries, preserve the trust rank as a separate text label, and place a compact policy summary against the applicable gate."
+    },
+    {
+      "case": "Missing trust ranking, gate, or allowed traffic policy",
+      "expected": "Refuse the incomplete policy picture and ask for the missing input. Use architecture for connectivity alone. Use threat-model if the content includes STRIDE threats or threat mitigations."
+    }
+  ],
+  "measures": [
+    {
+      "id": "trust-zones-element-name-size",
+      "what": "Representative element-name type size",
+      "how": "Fit the figure artboard uniformly inside a 1920 × 1080 canvas. Read the transformed SVG font size where text is live. For outlines or raster art, divide the fitted height of the representative line’s visible ink by 0.72 to estimate nominal type size.",
+      "min": 15,
+      "max": 29,
+      "unit": "px",
+      "basis": "Observed min–max from 3 of 3 references, rounded outward. Raster and outlined-text sizes are nominal estimates from measured ink."
+    },
+    {
+      "id": "trust-zones-link-gap",
+      "what": "Clear span sampled between linked elements",
+      "how": "After the same fit, measure the facing bounds of the named linked shapes on the sampled axis. Use icon outlines when the reference has no element boxes. For a routed path, use the straight projection on the stated axis.",
+      "min": 56,
+      "max": 240,
+      "unit": "px",
+      "basis": "Observed min–max from 3 of 3 references, rounded outward. The bounds describe the sampled spans. A crossing is two links, card to gate and gate to card; our gate marks sit 56-140 px from the cards. Sampled on the links that cross a zone boundary, the crossings this block draws; links between cards stacked in one zone are not crossings."
+    },
+    {
+      "id": "trust-zones-zone-padding",
+      "what": "Inside inset of the sampled zone",
+      "how": "After the same fit, measure from the named zone boundary to the nearest edge of the named interior shape along the stated side. Skip figures that have no zone boundary.",
+      "min": 16,
+      "max": 102,
+      "unit": "px",
+      "basis": "Observed min–max from 2 of 3 references, rounded outward. The bounds describe the sampled spans. Our zones use 24-28 px insets, inside the range. Our zones use the shared 16 px boundary inset (part.boundary.zone.inset), so the minimum is 16, not the 18 observed; logged as a card deviation."
+    }
+  ],
+  "instead": ["legend-only-if-needed"]
+}
