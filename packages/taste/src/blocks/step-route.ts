@@ -1,9 +1,11 @@
 import { BlockPropertyError, keysOf } from "../block-props.js"
 import { type Child, type LayoutFrame, columnFrame, gridFrame, rowFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
+import { fixedFacts } from "../fixed-facts.js"
 import { linkKey } from "./card-labels.js"
 import { stepZoneLayout } from "./step-zone-layout.js"
 import { keysFor, type Zone, type ZoneLink, type ZonePart, type ZoneStep } from "./zone-layout.js"
+import type { LaneAnchor } from "./zone-links.js"
 
 type Refuse = (field: string, note: string) => never
 type System = {
@@ -81,6 +83,54 @@ function routeKey(kit: Kit, boundary: string, background: boolean, local: boolea
   )
 }
 
+type Spot = { readonly x: number; readonly y: number }
+
+type Segment = readonly [Spot, Spot]
+type Area = Spot & { readonly w: number; readonly h: number }
+const segmentsOf = (path: readonly Spot[]): readonly Segment[] => path.slice(1).map((to, at) => [path[at]!, to])
+const lengthOf = ([a, b]: Segment) => Math.abs(a.x - b.x) + Math.abs(a.y - b.y)
+const crosses = ([a, b]: Segment, { x, y, w, h }: Area) =>
+  Math.max(Math.min(a.x, b.x), x) <= Math.min(Math.max(a.x, b.x), x + w) &&
+  Math.max(Math.min(a.y, b.y), y) <= Math.min(Math.max(a.y, b.y), y + h)
+const meets = (one: Area, two: Area) =>
+  one.x < two.x + two.w && two.x < one.x + one.w && one.y < two.y + two.h && two.y < one.y + one.h
+
+function onLine(
+  { path }: LaneAnchor,
+  {
+    wide,
+    side,
+    clear,
+    shares,
+  }: { readonly wide: number; readonly side: number; readonly clear: number; readonly shares: readonly number[] },
+  others: readonly Segment[],
+  taken: readonly Area[],
+): Area {
+  const room = ([a, b]: Segment) => lengthOf([a, b]) - (a.x === b.x ? side : wide) - 2 * clear
+  const spots = segmentsOf(path)
+    .filter((segment) => room(segment) >= 0)
+    .toSorted((one, two) => lengthOf(two) - lengthOf(one))
+    .flatMap(([a, b]) =>
+      shares.map((share) => {
+        const shift = (share - 1 / 2) * room([a, b])
+        const unit = { x: Math.sign(b.x - a.x), y: Math.sign(b.y - a.y) }
+        return {
+          x: (a.x + b.x - wide) / 2 + unit.x * shift,
+          y: (a.y + b.y - side) / 2 + unit.y * shift,
+          w: wide,
+          h: side,
+        }
+      }),
+    )
+  const [a, b] = segmentsOf(path).toSorted((one, two) => lengthOf(two) - lengthOf(one))[0]!
+  const fallback = { x: (a.x + b.x - wide) / 2, y: (a.y + b.y - side) / 2, w: wide, h: side }
+  return (
+    spots.find(
+      (spot) => !others.some((segment) => crosses(segment, spot)) && !taken.some((area) => meets(area, spot)),
+    ) ?? fallback
+  )
+}
+
 export function stepRoute(
   {
     parts,
@@ -116,38 +166,62 @@ export function stepRoute(
     const name = self ? key(from) : hopId(from, to)
     group.set(name, [...(group.get(name) ?? []), at + 1])
   }
-  const card = kit.number("{sizing.serviceCard.w}")
   const withIcons = kit.icons !== "none"
-  const { child, width, anchors } = stepZoneLayout(
-    {
-      parts,
-      zones: withIcons ? zones : zones.map((zone) => ({ ...zone, icon: "" })),
-      links,
-      limits,
-      routeLook: {
-        spacing: { card, gap },
-        local: new Map([...local].map(([name, marks]) => [name, [badges(kit, marks, card)]])),
-        link: ({ from, to, over, says }) => ({
-          active: numbers.has(hopId(from, to)),
-          label: says?.trim() ? linkKey(says, over) : over.trim(),
-        }),
+  const laidWith = (card: number, between: number) =>
+    stepZoneLayout(
+      {
+        parts,
+        zones: withIcons ? zones : zones.map((zone) => ({ ...zone, icon: "" })),
+        links,
+        limits,
+        routeLook: {
+          spacing: { card, gap: between },
+          local: new Map([...local].map(([name, marks]) => [name, [badges(kit, marks, card)]])),
+          link: ({ from, to, over, says }) => ({
+            active: numbers.has(hopId(from, to)),
+            label: numbers.has(hopId(from, to)) ? "" : says?.trim() ? linkKey(says, over) : over.trim(),
+          }),
+        },
+        refuse,
       },
-      refuse,
-    },
-    kit,
+      kit,
+    )
+  const card = kit.number("{sizing.serviceCard.w}")
+  const body = kit.number("{layout.region.body.w}")
+  const natural = laidWith(card, gap)
+  const spare = body - natural.width
+  const gaps = layers.length - 1
+  const fixedWidth = natural.width - layers.length * card - gaps * gap
+  const room = body - fixedWidth
+  const roomy = kit.number("{sizing.stepRoute.gap.roomy}")
+  const shrunkCard = Math.min(
+    card,
+    Math.max(kit.number("{sizing.stepRoute.card.least}"), (room - gaps * roomy) / layers.length),
   )
-  const marks = links.flatMap(({ from, to, over }) => {
+  const shrunkGap =
+    gaps === 0 ? gap : Math.max(kit.number("{sizing.stepRoute.gap.least}"), (room - layers.length * shrunkCard) / gaps)
+  const { child, width, anchors } = spare >= 0 ? natural : laidWith(Math.floor(shrunkCard), Math.floor(shrunkGap))
+  const side = kit.number("{part.marker-number.size}")
+  const shares = [
+    fixedFacts.half,
+    ...["third", "twoThirds", "quarter", "threeQuarters"].map((name) =>
+      kit.number(`{layout.zonePoster.badge.${name}}`),
+    ),
+    0,
+    1,
+  ]
+  const taken: Area[] = []
+  const marks = links.flatMap(({ from, to }) => {
     const numbered = numbers.get(hopId(from, to))
-    const anchor = anchors.get(`${key(from)} to ${key(to)}`)
+    const name = `${key(from)} to ${key(to)}`
+    const anchor = anchors.get(name)
     if (numbered === undefined || anchor === undefined) return []
-    const side = kit.number("{part.marker-number.size}")
-    const clear = kit.labelSize(over, "caption").h + kit.number("{space.100}")
-    const wide = Math.max(side, anchor.right - anchor.left)
+    const wide = numbered.length * side + (numbered.length - 1) * kit.number("{space.050}")
+    const others = [...anchors].flatMap(([other, { path }]) => (other === name ? [] : segmentsOf(path)))
+    const spot = onLine(anchor, { wide, side, clear: kit.number("{space.100}"), shares }, others, taken)
+    taken.push(spot)
     const group = badges(kit, numbered, wide)
-    const h = Number(typeof group.props?.box === "object" ? group.props.box.h : 0)
-    const x = (anchor.left + anchor.right - wide) / 2
-    const y = anchor.lower ? anchor.y + clear : Math.max(0, anchor.y - h - clear)
-    return [{ ...group, props: { ...group.props, absolute: true, box: box(wide, h, x, y) } }]
+    return [{ ...group, props: { ...group.props, absolute: true, box: box(wide, side, spot.x, spot.y) } }]
   })
   const word = (name: string, text: string) => kit.part("label", { name, text, size: "caption" })
   const compact = steps.length >= kit.number("{sizing.stepRoute.compactSteps}")
@@ -167,13 +241,29 @@ export function stepRoute(
       })),
     )
   const stepKeys = keysOf(steps.map(({ from, to, does, label }) => JSON.stringify([from, to, does, label])))
-  const stepWords = steps.map(({ does, label }, at) => {
-    const name = `Step ${String(at + 1)}`
-    const text = label === undefined ? `**${String(at + 1)}.** ${does}` : `**${String(at + 1)}. ${label}**\n${does}`
-    return { ...word(name, text), key: stepKeys[at]! }
-  })
-  const keyWords = tokenKey.map((text, at) => word(`Credential ${String(at + 1)}`, text))
+  const overOf = (from: string, to: string) =>
+    links.find((link) => link.from === from && link.to === to)?.over.trim() ?? ""
+  const oneLine = kit.labelSize("1", "caption").h
   const readingWidth = Math.max(width, kit.number("{sizing.stepRoute.readingWidth}"))
+  const columnsAt = (columns: number) =>
+    (readingWidth - (columns - 1) * kit.number(compact ? "{space.100}" : "{space.150}")) / columns
+  const shownWidth = columnsAt(Math.min(steps.length, columnCount))
+  const tall = (text: string, room = shownWidth) => kit.labelSize(text, "caption", room).h
+  const stepTexts = steps.map(({ from, to, does, label }, at) => {
+    const over = from === to ? "" : overOf(from, to)
+    const write = (told: string) =>
+      label === undefined ? `**${String(at + 1)}.** ${told}` : `**${String(at + 1)}. ${label}**\n${told}`
+    const plain = write(does)
+    const told = over === "" ? plain : write(`${does}\u00a0·\u00a0${over}`)
+    return tall(told) <= tall(plain) ? told : plain
+  })
+  const stepWords = stepTexts.map((text, at) => ({ ...word(`Step ${String(at + 1)}`, text), key: stepKeys[at]! }))
+  const keyWords = tokenKey.map((text, at) => word(`Credential ${String(at + 1)}`, text))
+  const across = steps.length
+  const inOneRow =
+    across <= kit.number("{sizing.stepRoute.compactColumns}") &&
+    stepTexts.every((text) => tall(text, columnsAt(across)) <= oneLine)
+  const stepColumns = inOneRow ? across : Math.min(steps.length, columnCount)
   const display: LayoutFrame = columnFrame(
     "Scenario",
     {
@@ -186,7 +276,7 @@ export function stepRoute(
       kit.part("header", { name: "Finding", text: title, size: "smaller" }),
       word("Scope", caption),
       { ...child, children: [...child.children, ...marks] },
-      grid("Steps in order", Math.min(steps.length, columnCount), stepWords),
+      grid("Steps in order", stepColumns, stepWords),
       ...(keyWords.length === 0
         ? []
         : [grid("Token key", Math.min(keyWords.length, kit.number("{sizing.stepRoute.columns}")), keyWords)]),

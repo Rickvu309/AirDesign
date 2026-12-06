@@ -20,6 +20,7 @@ import { bindingProblem, type ReadBinding, resolveProps } from "../pieces.js"
 import { problemRules } from "../problem-rules.js"
 import { newDeckTheme } from "../styles.js"
 import { baseVariables, variablesOf } from "../variables.js"
+import { firstFilled, fitsRoom } from "./fill-levels.js"
 import { definitions } from "./block-list.js"
 import { guideOf } from "./block-guide.js"
 import { resolvedMinimum } from "./block-minimums.js"
@@ -256,12 +257,15 @@ export function linkedTree(
   return { ...tree, props: { ...(tree.props as Settable), origin } }
 }
 
-type Draw = (form: string, width?: number) => TreeNode
+type Draw = ((form: string, width?: number, level?: number) => TreeNode) & { readonly levels: number }
 
 function drawing(definition: Definition, raw: unknown, deck: Deck): Draw {
   const variables = variablesOf(deck.theme, deck.size)
   const kit = kitFor(definition, { theme: deck.theme, variables })
-  return (form, width) => linkedTree(definition, definition.build(raw, kit, form, width), form, variables)
+  const kits = [...definition.fillsOf(raw, kit), kit]
+  const draw = (form: string, width?: number, level = kits.length - 1) =>
+    linkedTree(definition, definition.build(raw, kits[level]!, form, width), form, variables)
+  return Object.assign(draw, { levels: kits.length })
 }
 
 type Measured = Laid & { readonly fault: string | undefined }
@@ -309,15 +313,22 @@ function chooser(definition: Definition, draw: Draw, deck: Deck) {
   const drawn = new Map<string, TreeNode>()
   return (room: Room): Choice => {
     const width = definition.fitWidth === true ? room.w : undefined
-    const treeOf = (form: string) => {
-      const key = width === undefined ? form : `${form}/${String(width)}`
-      return drawn.get(key) ?? drawn.set(key, draw(form, width)).get(key)!
+    const base = draw.levels - 1
+    const treeOf = (form: string, level = base) => {
+      const key = `${form}/${String(width)}/${String(level)}`
+      return drawn.get(key) ?? drawn.set(key, draw(form, width, level)).get(key)!
     }
     let tried: Choice | undefined
     for (const form of forms) {
+      const filled = firstFilled(
+        base,
+        room,
+        (level) => treeOf(form, level),
+        (tree) => measured(tree, room, deck, definition),
+      )
+      if (filled !== undefined) return filled
       const tree = treeOf(form)
-      const { sizing } = tree.props as Settable
-      if ((room.w ?? Infinity) < (sizing?.minW ?? 0) || (room.h ?? Infinity) < (sizing?.minH ?? 0)) continue
+      if (!fitsRoom(tree, room)) continue
       const laid = measured(tree, room, deck, definition)
       tried = { tree, laid }
       if (laid.fault === undefined) return tried

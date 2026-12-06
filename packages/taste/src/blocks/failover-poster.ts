@@ -22,12 +22,30 @@ export type FailoverPoster = {
   readonly job: string
   readonly split: string
   readonly snug?: boolean
+  readonly region?: string
+  readonly group?: string
 }
 
 const saysOf = (link: ZoneLink) => link.says?.trim() ?? ""
 
 export function failoverPoster(
-  { name, title, note, parts, bands, links, path, limits, frame, route, job, split, snug = false }: FailoverPoster,
+  {
+    name,
+    title,
+    note,
+    parts,
+    bands,
+    links,
+    path,
+    limits,
+    frame,
+    route,
+    job,
+    split,
+    snug = false,
+    region,
+    group,
+  }: FailoverPoster,
   refuse: Refuse,
   kit: Kit,
 ): LayoutFrame {
@@ -53,14 +71,31 @@ export function failoverPoster(
         ? link
         : { ...link, over: `${saysOf(link)}\n${link.over.trim()}` },
   )
-  const sizes = posterSizes(kit)
-  const clear = 2 * (sizes.inset + kit.number("{space.200}"))
-  const least = sizes.gap + clear
-  const snugWidth =
-    layers.length * sizes.cardWidth +
-    (layers.length - 1) * least +
-    clear +
-    (path.length < 2 ? 0 : sizes.stepsWidth + sizes.gap)
+  const snugWidth = (room: Kit) => {
+    const sizes = posterSizes(room)
+    const clear = 2 * (sizes.inset + room.number("{space.200}")) + (region === undefined ? 0 : 2 * sizes.inset)
+    const said = Math.max(
+      0,
+      ...drawn.filter((link) => !onPath(link)).map(({ over }) => room.labelSize(over, "caption").w),
+    )
+    const least = Math.max(sizes.gap, Math.ceil(said) + 2 * sizes.labelInset) + clear
+    return (
+      layers.length * sizes.cardWidth +
+      (layers.length - 1) * least +
+      clear +
+      (path.length < 2 ? 0 : sizes.stepsWidth + sizes.gap)
+    )
+  }
+  const snugged = (room: Kit): Kit =>
+    snug
+      ? {
+          ...room,
+          number: (reference) =>
+            reference === "{sizing.zonePoster.w}"
+              ? Math.min(room.number(reference), snugWidth(room))
+              : room.number(reference),
+        }
+      : room
   return zonePosterPage(
     kit,
     name,
@@ -74,7 +109,11 @@ export function failoverPoster(
       zoneLayout(
         {
           parts,
-          zones: bands.map((each) => ({ name: each, icon: "" })),
+          zones: [
+            ...bands.map((each) => ({ name: each, icon: "" })),
+            ...(group === undefined ? [] : [{ name: group, icon: "" }]),
+          ],
+          ...(region === undefined ? {} : { frame: region }),
           links: drawn,
           path,
           limits: { most: Math.max(layers.length, limits.layers), across: limits.across },
@@ -82,8 +121,7 @@ export function failoverPoster(
           form: "poster",
           refuse: (field, reason) => (/ px of /.test(reason) ? cut(field, reason) : refuse(field, reason)),
         },
-        room,
+        snugged(room),
       ).child,
-    snug ? snugWidth : undefined,
   )
 }

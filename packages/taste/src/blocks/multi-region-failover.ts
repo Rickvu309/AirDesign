@@ -5,6 +5,7 @@ import type { LegendEntry } from "../parts/legend.js"
 import { linkKey } from "./card-labels.js"
 import { titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
+import { posterFills } from "./poster-fill.js"
 import { failoverPoster } from "./failover-poster.js"
 import { zoneLayout, type ZonePart } from "./zone-layout.js"
 import type { ZoneLink } from "./zone-links.js"
@@ -129,6 +130,7 @@ export const multiRegionFailover = defineBlock({
   ].join("\n\n"),
   layout: "graph",
   formOf,
+  fill: (props, kit) => (formOf(props) === "poster" ? posterFills(kit) : []),
   minimum: (props) =>
     formOf(props) === "poster"
       ? { w: "{sizing.zonePoster.w}", h: "{sizing.zonePoster.h}" }
