@@ -133,6 +133,20 @@ describe("solveLayout in a row", () => {
     expect([at("a").x, at("b").x, at("c").x]).toEqual([0, 110, 0])
   })
 
+  it("keeps a hugging wrap row on one line when its children sum to the width it hugs", () => {
+    const hugging = (children: readonly TreeNode[]): TreeNode => ({
+      type: "frame",
+      name: "outer",
+      props: { box: spot(0, 0, 10, 10), sizing: { w: "hug", h: "hug" }, layout: { ...row({ gap: 32, wrap: true }) } },
+      children,
+    })
+    const { at } = solved([
+      hugging([block("a", 207.512, 31.2), block("b", 276.27200000000005, 31.2), block("c", 316.592, 31.2)]),
+    ])
+    expect([at("a").y, at("b").y, at("c").y]).toEqual([0, 0, 0])
+    expect(at("outer").h).toBeCloseTo(31.2)
+  })
+
   it("leaves a hidden child out of the flow", () => {
     const { at } = solved([
       rowOf([block("a", 100, 40), block("gone", 100, 40, { hidden: true }), block("c", 100, 40)], { gap: 10 }),
