@@ -9,9 +9,9 @@ const carrierSizes = [
 ]
 
 const harbourSizes = [
-  [352, 416],
-  [464, 400],
-  [680, 424],
+  [352, 432],
+  [464, 432],
+  [576, 432],
 ]
 
 function mask(kit, name, picture, w, h, children) {

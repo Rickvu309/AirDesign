@@ -12,7 +12,7 @@ export function ruleSpecimens(kit) {
       const props = { emphasis }
       const empty = text === ""
       const node = kit.part("rule", props, {
-        sizing: { w: "fill", h: "hug", minH: 36 },
+        sizing: empty ? { w: "fill", h: "hug" } : { w: "fill", h: "hug", minH: 36 },
         layout: { mode: "column", gap: 0, padding: { t: 14, r: 0, b: 0, l: 0 }, align: "top-left" },
         children: empty ? [] : [kit.part("caption", { text, size, emphasis, ink: "inherit" })],
       })
