@@ -188,6 +188,7 @@ export const participantFlow = defineBlock({
       const allocation = `Allocation: ${key}`
       const followUp = `Follow-up: ${key}`
       const analysis = `Analysis: ${key}`
+      const treatment = counted("Completed treatment", completed)
       return [
         card(
           allocation,
@@ -195,7 +196,7 @@ export const participantFlow = defineBlock({
             `**${name}** · ${counted("Allocated", allocated)}`,
             counted("Received", received),
             ...withReasons("Did not receive", allocated - received, arm.notReceived, `who did not receive ${name}`),
-            counted("Completed treatment", completed),
+            stopped === undefined ? treatment : `${treatment} · ${String(stopped)} stopped early`,
           ],
           rows.allocation,
           col,
@@ -206,7 +207,6 @@ export const participantFlow = defineBlock({
           [
             counted("Completed follow-up", followed),
             ...withReasons("Lost to follow-up", lost, arm.lossReasons, `lost to follow-up in ${name}`),
-            ...(stopped === undefined ? [] : [counted("Stopped treatment", stopped)]),
           ],
           rows.followUp,
           col,
@@ -243,22 +243,26 @@ export const participantFlow = defineBlock({
           "Trial flow",
           {
             sizing: { w: "fill", h: "hug" },
-            gap: arms.length > limits.standard ? "{space.050}" : "{space.100}",
-            padding: arms.length > limits.standard ? flat : { ...flat, t: "{space.200}" },
+            gap: arms.length > limits.standard ? "{space.050}" : "{space.200}",
+            padding: arms.length > limits.standard ? flat : { ...flat, t: "{space.100}" },
             columns: ["hug", ...arms.flatMap((_, at) => (at === 0 ? [{ fr: 1 }] : ["hug" as const, { fr: 1 }]))],
             rows: ["hug", "hug", "hug", "hug", "hug"],
           },
           [
             gridTrack("Phase gutter", { row: 0, col: 0 }, { w: "{sizing.participantFlow.phase}", h: 0 }),
-            ...arms
-              .slice(1)
-              .map((_, at) =>
-                gridTrack(
-                  `Arm channel ${String(at + 1)}`,
-                  { row: 0, col: (at + 1) * 2 },
-                  { w: "{sizing.participantFlow.channel}", h: 0 },
-                ),
+            ...arms.slice(1).map((_, at) =>
+              gridTrack(
+                `Arm channel ${String(at + 1)}`,
+                { row: 0, col: (at + 1) * 2 },
+                {
+                  w:
+                    arms.length > limits.standard
+                      ? "{sizing.participantFlow.channel}"
+                      : "{sizing.participantFlow.channel.compact}",
+                  h: 0,
+                },
               ),
+            ),
             ...phaseLabels,
             columnFrame(
               "Entry",
