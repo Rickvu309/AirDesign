@@ -613,6 +613,22 @@ importers:
         specifier: 'catalog:'
         version: 7.0.2
 
+  packages/pdf:
+    dependencies:
+      '@airdesign/doom':
+        specifier: workspace:*
+        version: link:../doom
+    devDependencies:
+      oxlint:
+        specifier: ^1.90.0
+        version: 1.92.0
+      pdfjs-dist:
+        specifier: 6.5.438
+        version: 6.5.438
+      typescript:
+        specifier: 'catalog:'
+        version: 7.0.2
+
   packages/render:
     dependencies:
       '@airdesign/doom':
