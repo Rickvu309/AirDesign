@@ -6,11 +6,12 @@ import { linkKey } from "./card-labels.js"
 import { titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 import { posterFills } from "./poster-fill.js"
-import { failoverPoster } from "./failover-poster.js"
-import { zoneLayout, type ZonePart } from "./zone-layout.js"
+import { type RegionSizes, regionColumns } from "./region-columns.js"
+import { checkLinks, layersOf, ranksOf, type ZonePart } from "./zone-layout.js"
+import { checkPath } from "./zone-path.js"
 import type { ZoneLink } from "./zone-links.js"
 
-const limits = counts({ layers: 3, parts: 6, links: 8, path: 3 })
+const limits = counts({ layers: 3, across: 2, parts: 6, links: 8, path: 3 })
 const poster = counts({ layers: 4, across: 4, parts: 10, links: 14, path: 4 })
 const sizes = ["auto", "slide", "poster"] as const
 const flat = { t: 0, r: 0, b: 0, l: 0 }
@@ -50,9 +51,6 @@ const links: readonly ZoneLink[] = [
 ]
 
 const zoneOf = ({ zone }: Part) => zone?.trim() ?? ""
-
-export const regionName = (region: string, trigger: string | undefined) =>
-  trigger === undefined ? `${region} · passive standby` : `${region} · active until ${trigger}`
 
 function failover(
   elements: readonly Part[],
@@ -110,12 +108,24 @@ function formOf(input: Counts) {
 
 function keyOf(kit: Kit): Child {
   const entries: LegendEntry[] = [
-    { part: "arrow", words: linkKey("Link: when", "protocol or delay") },
-    { part: "text", key: "Normal route", words: "Plain card: normal route" },
-    { part: "swatch", props: { mark: "path" }, words: "Failover route" },
+    { part: "arrow", words: linkKey("Normal route or link: when", "protocol or delay") },
+    { part: "arrow", props: { emphasis: "emphasised" }, words: "Failover route" },
     { part: "swatch", props: { mark: "group" }, words: "Region" },
   ]
   return kit.part("legend", { name: "Key", entries, sampleSize: "diagram" }, { sizing: { w: "hug", h: "hug" } })
+}
+
+function sizesOf(kit: Kit, onPoster: boolean): RegionSizes {
+  const form = onPoster ? "poster." : ""
+  return {
+    card: kit.number(`{sizing.multiRegionFailover.${form}card.w}`),
+    column: kit.number("{gap.group}"),
+    between: kit.number(`{sizing.multiRegionFailover.${form}between}`),
+    row: kit.number(`{sizing.multiRegionFailover.${form}row}`),
+    spine: kit.number("{sizing.multiRegionFailover.spine}"),
+    outer: kit.number("{sizing.multiRegionFailover.outer}"),
+    pad: kit.number("{part.boundary.zone.inset}"),
+  }
 }
 
 export const multiRegionFailover = defineBlock({
@@ -133,7 +143,7 @@ export const multiRegionFailover = defineBlock({
   fill: (props, kit) => (formOf(props) === "poster" ? posterFills(kit) : []),
   minimum: (props) =>
     formOf(props) === "poster"
-      ? { w: "{sizing.zonePoster.w}", h: "{sizing.zonePoster.h}" }
+      ? { w: "{sizing.zonePoster.w}", h: "{sizing.rowsPoster.h}" }
       : { w: "{sizing.multiRegionFailover.minimum.w}", h: "{sizing.multiRegionFailover.minimum.h}" },
   props: {
     size: choice(sizes, "auto"),
@@ -161,8 +171,9 @@ export const multiRegionFailover = defineBlock({
     const onPoster = formOf(input) === "poster"
     if (!onPoster && !fitsSlide(input)) refuse("size", "use auto or poster for a larger system")
     failover(elements, regions, links, path, { trigger, rto, rpo })
-    const drawn = (zone: string) => regionName(zone, zone === regions[0] ? trigger.trim() : undefined)
     if (onPoster) {
+      if (kit.number("{layout.slide.w}") < kit.number("{sizing.zonePoster.w}"))
+        refuse("size", "the poster needs a wide slide (16:9). Switch the deck to wide, or use size slide and split it")
       const layers = new Set(elements.map(({ layer }) => layer.trim())).size
       const cut = (field: string, note: string) =>
         refuse(
@@ -172,35 +183,46 @@ export const multiRegionFailover = defineBlock({
       if (layers > poster.layers) cut("elements", `the poster takes up to ${String(poster.layers)} layers`)
       if (elements.length > poster.parts) cut("elements", `the poster takes up to ${String(poster.parts)} parts`)
       if (links.length > poster.links) cut("links", `the poster takes up to ${String(poster.links)} links`)
-      return failoverPoster(
-        {
-          name: "Multi-region failover poster",
-          title,
-          note: `Recovery time objective (RTO) ${rto.trim()} · Recovery point objective (RPO) ${rpo.trim()}`,
-          parts: elements.map((part) => (zoneOf(part) === "" ? part : { ...part, zone: drawn(zoneOf(part)) })),
-          bands: regions.map(drawn),
-          links,
-          path,
-          limits: poster,
-          frame: "Dashed frame: region",
-          route: "Numbered step on the failover route, as in Steps",
-          job: "Serves shop traffic",
-          split: "split it into two diagrams, one per group of tiers, and repeat the traffic switch in both",
-        },
-        refuse,
-        kit,
+      const empty = elements.find(({ does }) => does.trim() === "")
+      if (empty !== undefined)
+        refuse("elements", `give ${empty.name} a does line, such as "Serves shop traffic": poster cards show it`)
+      const unsaid = links.find(
+        ({ from, to, says = "" }) =>
+          path.some((name, at) => name === to && path[at - 1] === from) && says.trim() === "",
       )
+      if (unsaid !== undefined)
+        refuse(
+          "links",
+          `use says to name what ${unsaid.from} to ${unsaid.to} does, as a verb phrase such as "Sends traffic to the healthy side"`,
+        )
     }
-    const { child } = zoneLayout(
+    const layers = layersOf(
+      elements,
+      { most: onPoster ? poster.layers : limits.layers, across: onPoster ? poster.across : limits.across },
+      refuse,
+    )
+    const across = (region: string, layer: string) =>
+      elements.filter((part) => zoneOf(part) === region && part.layer.trim() === layer).map(({ name }) => name)
+    const next = new Map(
+      layers.flatMap((layer) =>
+        across(regions[0], layer).flatMap((name, at) => {
+          const twin = across(regions[1], layer)[at]
+          return twin === undefined ? [] : [[name, twin] as const]
+        }),
+      ),
+    )
+    checkLinks(links, ranksOf(elements, layers), { zoned: true, neighboursOnly: true, next, refuse })
+    checkPath(path, links, refuse)
+    const { child } = regionColumns(
       {
-        parts: elements.map((part) => (zoneOf(part) === "" ? part : { ...part, zone: drawn(zoneOf(part)) })),
-        zones: regions.map((region) => ({ name: drawn(region), icon: "" })),
+        parts: elements,
+        regions: [
+          { name: regions[0], role: `Active until ${trigger.trim()}` },
+          { name: regions[1], role: "Passive standby" },
+        ],
         links,
         path,
-        limits: { most: limits.layers, across: 2 },
-        growth: kit.number("{sizing.multiRegionFailover.growth}"),
-        neighboursOnly: true,
-        routing: "lanes",
+        sizes: sizesOf(kit, onPoster),
         refuse,
       },
       kit,
@@ -213,8 +235,8 @@ export const multiRegionFailover = defineBlock({
         box: {
           x: 0,
           y: 0,
-          w: "{layout.region.body.w}",
-          h: "{layout.region.body.h}",
+          w: onPoster ? "{sizing.zonePoster.w}" : "{layout.region.body.w}",
+          h: onPoster ? "{sizing.rowsPoster.h}" : "{layout.region.body.h}",
           rotation: 0,
           flipH: false,
           flipV: false,

@@ -23,13 +23,17 @@ it.each(looks)("draws the default at its minimum box and in the full body on %s"
   for (const room of [smallest, {}]) expect(drawn(name, {}, theme, size, room).problems).toEqual([])
 })
 
-it("draws replication as a straight line from the primary store down to the standby store", () => {
+it("puts the regions side by side under global routing, with replication straight across", () => {
   const { named } = drawn(name, {}, deck.theme, deck.size)
   const primary = named("Azure SQL East")
   const standby = named("Azure SQL West")
-  expect(primary.x).toBe(standby.x)
-  expect(primary.y).toBeLessThan(standby.y)
-  expect(named("East US 2 · active until 3 failed probes").y).toBeLessThan(named("West US 2 · passive standby").y)
+  const east = named("East US 2")
+  const west = named("West US 2")
+  expect(primary.y).toBe(standby.y)
+  expect(primary.x).toBeLessThan(standby.x)
+  expect(east.y).toBe(west.y)
+  expect(east.x + east.w).toBeLessThan(west.x)
+  expect(named("Front Door").y + named("Front Door").h).toBeLessThan(east.y)
 })
 
 it("asks for the trigger and both objectives with units", () => {
