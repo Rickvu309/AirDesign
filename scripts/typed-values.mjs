@@ -116,7 +116,6 @@ const read = (root, file) => readFileSync(path.join(root, file), "utf8")
 
 export function typedValues(root) {
   const files = worktreeFiles(root, [
-    ":(glob)packages/agent/src/**/SKILL.md",
     ":(glob)packages/taste/files/**/SKILL.md",
     ":(glob)packages/taste/files/styles/**/*.md",
     `:(glob)${kitDir}/*.json`,

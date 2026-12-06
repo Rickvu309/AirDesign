@@ -1,6 +1,7 @@
 import { catalog, projectTools } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 import { testTheme } from "@airdesign/doom/testing"
+import { guide } from "@airdesign/taste"
 import { describe, expect, it } from "vitest"
 
 import { callTool, type Session } from "./index.js"
@@ -8,7 +9,6 @@ import { readOf, scriptOf } from "./testing/change-script.js"
 import { memoryDecks } from "./testing/memory-decks.js"
 import { corpusAliases } from "@airdesign/catalog/testing"
 import { isIconName } from "@airdesign/catalog/icon-search"
-import { guide } from "./guides.js"
 
 const names = Object.fromEntries(projectTools(catalog).map((tool) => [tool.op, tool.name])) as Record<string, string>
 

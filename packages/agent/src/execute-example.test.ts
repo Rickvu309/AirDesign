@@ -1,8 +1,5 @@
-import fs from "node:fs"
-import path from "node:path"
-
 import * as doom from "@airdesign/doom"
-import { problemRules } from "@airdesign/taste"
+import { guide, problemRules } from "@airdesign/taste"
 import { testTheme } from "@airdesign/doom/testing"
 import { expect, it } from "vitest"
 
@@ -11,8 +8,7 @@ import { worded } from "./problem-words.js"
 import { memoryDecks } from "./testing/memory-decks.js"
 
 const estimate = doom.measureWith({})
-const guide = fs.readFileSync(path.resolve(import.meta.dirname, "execute/SKILL.md"), "utf8")
-const example = /```js\n([\s\S]*?)```/.exec(guide)![1]!
+const example = /```js\n([\s\S]*?)```/.exec(guide("execute")!.markdown)![1]!
 
 it.each(["consulting", "editorial", "midnight", "neutral", "technical"])(
   "runs the execute guide's example cleanly in %s",
