@@ -1,5 +1,6 @@
 import * as doom from "@airdesign/doom"
 import { assert, expect, it } from "vitest"
+import { criticalPath as definition } from "./blocks/critical-path.js"
 import { block, formats, styles } from "./index.js"
 import { layersOf } from "./testing/layers.js"
 import { criticalPath } from "./testing/measures/critical-path.js"
@@ -30,11 +31,15 @@ it("draws the stated finding as the heading", () => {
   expect(doom.propOf(heading, "text")?.chars).toBe("Wiring sets the finish")
 })
 
-it.each(styles)("keeps the round-two gap before the narrower finish in $name", ({ theme }) => {
+it.each(styles)("keeps the driving route straight into the narrower finish in $name", ({ theme }) => {
   const layers = layersOf("critical-path", theme, formats[0]!)
   const finish = layers.find(({ name }) => name === "Finish")
   const finalTask = layers.find(({ name }) => name === "Task: F1")
-  assert(finish && finalTask)
+  const drivingTask = layers.find(({ name }) => name === "Task: D1")
+  assert(finish && finalTask && drivingTask)
+  expect(finalTask.box.y).toBeCloseTo(drivingTask.box.y)
+  expect(finalTask.box.h).toBe(drivingTask.box.h)
+  expect(finish.box.y + finish.box.h / 2).toBeCloseTo(finalTask.box.y + finalTask.box.h / 2)
   expect(finish.box.w).toBeLessThan(finalTask.box.w)
   expect(finish.box.x - finalTask.box.x - finalTask.box.w).toBeGreaterThanOrEqual(30)
 })
@@ -61,6 +66,24 @@ it("marks both co-critical tasks at a shared finish", () => {
       ({ name, props }) => name?.startsWith("Task: ") && typeof props === "object" && props.strokes?.length,
     ),
   ).toHaveLength(2)
+})
+
+it("gives three predecessors distinct arrowheads at their common task", () => {
+  const withShortcut = definition.props.tasks.default.map((task) =>
+    task.id === "F1" ? { ...task, after: "D1, E1, A1" } : task,
+  )
+  const grown = doom.doomFromTree({
+    ...deck,
+    slides: [{ children: [block("critical-path", { tasks: withShortcut }, deck)] }],
+  })
+  const [root] = doom.resolveSlide(grown.doom, grown.slides[0]!, doom.measureWith({}))
+  const links = root?.children.flatMap((child) => child.children) ?? []
+  const landings = links.flatMap(({ id, box, geometry }) => {
+    const name = doom.propOf(grown.doom.nodes.get(id as doom.NodeId), "name")
+    return name?.endsWith(" → Task: F1") && geometry?.kind === "line" ? [box.y + geometry.to.y] : []
+  })
+  expect(landings).toHaveLength(3)
+  expect(new Set(landings).size).toBe(3)
 })
 
 it.each([

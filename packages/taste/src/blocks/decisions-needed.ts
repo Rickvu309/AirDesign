@@ -1,14 +1,15 @@
-import { BlockPropertyError, type Item, items, keysOf, counts } from "../block-props.js"
-import { type Child, type LayoutFrame, columnFrame, gridFrame } from "../block-tree.js"
+import { BlockPropertyError, type Item, items, keysOf, counts, text } from "../block-props.js"
+import { type Child, type LayoutFrame, columnFrame, originBox, rowFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
-import { gridOf, ruledRows, stacked, underRule } from "./table.js"
+import { gridOf, ruledRows, underRule } from "./table.js"
 
 type Decision = Item<"decision" | "options" | "decides" | "date">
 
 const decisionRules = counts({ most: 7, fewestOptions: 2, mostOptions: 4 })
-const bodyBox = { x: 0, y: 0, w: "{layout.region.body.w}", h: 0, rotation: 0, flipH: false, flipV: false } as const
 const gutter = "{space.200}"
+const optionGap = "{gap.related}"
+const naturalWidth = "{layout.region.body.w}"
 const noDecider = "Decision maker to be confirmed"
 const noDate = "Date to be agreed"
 const recommended = "Recommended"
@@ -63,36 +64,33 @@ const cellPadding = (head: Head, kind: "head" | "body") =>
     l: head === statementHead ? 0 : gutter,
   }) as const
 
-function optionsFrame(decision: Decision, at: number, kit: Kit): LayoutFrame {
+function optionsFrame(decision: Decision, at: number, optionWidth: number, kit: Kit): LayoutFrame {
   const options = optionsOf(decision, at)
   const keys = keysOf(options.map(({ text }) => text))
-  const marked = options.some(({ pick }) => pick)
-  return gridFrame(
+  return columnFrame(
     optionsHead,
     {
       cell: { row: 0, col: heads.indexOf(optionsHead) },
       sizing: { w: "fill", h: "hug" },
-      columns: marked ? ["hug", { fr: 1 }] : [{ fr: 1 }],
-      rows: options.map(() => "hug" as const),
-      gap: "{gap.related}",
+      gap: "{space.100}",
       padding: cellPadding(optionsHead, "body"),
     },
-    options.flatMap(({ text, pick }, row) =>
-      pick
-        ? [
-            kit.part(
-              "tag",
-              { name: recommended, text: recommended, emphasis: "emphasised" },
-              { cell: { row, col: 0 } },
-            ),
-            kit.part(
-              "cell",
-              { name: `Option: ${keys[row]!}`, text, emphasis: "emphasised" },
-              { cell: { row, col: 1 } },
-            ),
-          ]
-        : [kit.part("cell", { name: `Option: ${keys[row]!}`, text }, { cell: { row, col: marked ? 1 : 0 } })],
-    ),
+    options.map(({ text, pick }, row) => {
+      const name = `Option: ${keys[row]!}`
+      if (!pick) return kit.part("cell", { name, text })
+      return rowFrame(
+        "Recommendation",
+        { sizing: { w: "fill", h: "hug" }, gap: optionGap, align: "center-left", wrap: true },
+        [
+          kit.part(
+            "cell",
+            { name, text, emphasis: "emphasised" },
+            { sizing: { w: "hug", h: "hug", maxW: optionWidth } },
+          ),
+          kit.part("tag", { name: recommended, text: recommended, emphasis: "emphasised" }),
+        ],
+      )
+    }),
   )
 }
 
@@ -113,7 +111,7 @@ function holder(head: Head, kind: "head" | "body", children: readonly Child[]): 
   )
 }
 
-function decisionsTable(decisions: readonly Decision[], kit: Kit): LayoutFrame {
+function decisionsTable(title: string, decisions: readonly Decision[], kit: Kit, width: number): LayoutFrame {
   const optionsShare =
     1 -
     kit.number("{layout.region.decisionsNeeded.decisionShare}") -
@@ -128,17 +126,17 @@ function decisionsTable(decisions: readonly Decision[], kit: Kit): LayoutFrame {
     0,
     underRule,
   )
-  return {
-    type: "frame",
-    name: "Decisions",
-    props: { box: bodyBox, sizing: { w: "fixed", h: "hug" }, layout: stacked },
-    children: ruledRows(kit, {
+  const badgeWidth = kit.labelSize(recommended, "label").w + 2 * kit.number("{part.tag.inset.x}")
+  const optionWidth = Math.floor(width * optionsShare - 2 * kit.number(gutter) - kit.number(optionGap) - badgeWidth)
+  return columnFrame("Decisions", { box: originBox(naturalWidth, 0), sizing: { w: "fixed", h: "hug" } }, [
+    ...(title === "" ? [] : [kit.part("header", { name: "Title", text: title })]),
+    ...ruledRows(kit, {
       header: heads.map((head) => holder(head, "head", [kit.part("cell", { name: "Name", text: head, role: "head" })])),
       body: decisions.map((decision, index) => [
         holder(statementHead, "body", [
           kit.part("label", { name: "Words", text: decision.decision, table: "body", weight: "bold" }),
         ]),
-        optionsFrame(decision, index + 1, kit),
+        optionsFrame(decision, index + 1, optionWidth, kit),
         holder(deciderHead, "body", [kit.part("cell", { name: "Words", text: deciderOf(decision) })]),
         holder(dateHead, "body", [kit.part("cell", { name: "Words", text: dateOf(decision) })]),
       ]),
@@ -146,7 +144,7 @@ function decisionsTable(decisions: readonly Decision[], kit: Kit): LayoutFrame {
       total: false,
       grid,
     }),
-  }
+  ])
 }
 
 export const decisionsNeeded = defineBlock({
@@ -157,7 +155,9 @@ export const decisionsNeeded = defineBlock({
     "State each decision so the group can answer it, and hold only items that need a decision. Write the options one to a line, two to four of them, and start the one you recommend with + ; leave every option unmarked while the choice is open. Name who decides, a person or body with the authority, and the meeting or date it is needed by. Seven decisions is the most.",
   layout: "sequence",
   minimum: { w: "{sizing.decisionsNeeded.minimum.w}" },
+  fitWidth: true,
   props: {
+    title: text("Decisions needed"),
     decisions: items(
       ["decision", "options", "decides", "date"],
       [
@@ -184,13 +184,18 @@ export const decisionsNeeded = defineBlock({
     ),
   },
   variants: [],
-  build: ({ decisions }, kit) => {
+  build: ({ title, decisions }, kit, _form, width) => {
     if (decisions.length > decisionRules.most)
       throw new BlockPropertyError(
         "decisions",
         `decisions-needed: ask for at most ${String(decisionRules.most)} decisions. ${advice}`,
       )
-    return decisionsTable(decisions, kit)
+    return decisionsTable(
+      title.trim(),
+      decisions,
+      kit,
+      Math.max(kit.number("{sizing.decisionsNeeded.minimum.w}"), width ?? kit.number(naturalWidth)),
+    )
   },
   advice,
 })

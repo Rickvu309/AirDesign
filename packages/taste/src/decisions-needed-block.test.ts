@@ -63,11 +63,13 @@ describe("decisions needed", () => {
   it("rules one row per decision under a header naming the decision, options, decider and date", () => {
     const { root, nameOf, wordsOf, named } = drawn({})
     expect(root.children.map(nameOf)).toEqual([
+      "Title",
       "Header",
       "Decision: Fund the Benelux launch",
       "Decision: Set the margin that opens Germany",
       "Decision: Choose the Benelux delivery model",
     ])
+    expect(wordsOf(named(root, "Title")!)).toBe("Decisions needed")
     const header = named(root, "Header")!
     expect(header.children.map(nameOf)).toEqual(["Decision", "Options", "Decides", "Needed by"])
     expect(header.children.map((cell) => wordsOf(named(cell, "Name")!))).toEqual([
@@ -87,20 +89,20 @@ describe("decisions needed", () => {
     const { root, nameOf, wordsOf, named } = drawn({})
     const options = named(named(root, "Decision: Fund the Benelux launch")!, "Options")!
     expect(options.children.map(nameOf)).toEqual([
-      "Recommended",
-      "Option: $14M for 40 stores",
+      "Recommendation",
       "Option: $9M for 25 stores",
       "Option: No launch before 2028",
     ])
-    expect(options.children.slice(1).map(wordsOf)).toEqual([
+    const recommendation = named(options, "Recommendation")!
+    const mark = named(recommendation, "Recommended")!
+    const first = named(recommendation, "Option: $14M for 40 stores")!
+    expect([first, ...options.children.slice(1)].map(wordsOf)).toEqual([
       "$14M for 40 stores",
       "$9M for 25 stores",
       "No launch before 2028",
     ])
-    const mark = named(options, "Recommended")!
-    const first = named(options, "Option: $14M for 40 stores")!
     expect(mark.box.y).toBeCloseTo(first.box.y, -1)
-    expect(mark.box.x + mark.box.w).toBeLessThanOrEqual(first.box.x)
+    expect(first.box.x + first.box.w).toBeLessThanOrEqual(mark.box.x)
     const open = drawn({ decisions: [decision({ options: "$14M for 40 stores\n$9M for 25 stores" })] })
     expect(open.flat(open.root).map(open.nameOf)).not.toContain("Recommended")
     const stacked = open.named(open.named(open.root, "Decision: Fund the launch")!, "Options")!
@@ -122,9 +124,14 @@ describe("decisions needed", () => {
         const row = named(root, name)!
         const statement = named(row, "Decision")!
         const options = named(row, "Options")!
-        const mark = named(options, "Recommended")!
-        const first = options.children.find((child) => nameOf(child).startsWith("Option: "))!
-        expect(options.box.x + mark.box.x, `${id} ${name}`).toBeCloseTo(optionsHead.box.x + headWords.box.x, 0)
+        for (const entry of options.children) {
+          const offset = nameOf(entry) === "Recommendation" ? entry.children[0]!.box.x : 0
+          expect(options.box.x + entry.box.x + offset, `${id} ${name}`).toBeCloseTo(
+            optionsHead.box.x + headWords.box.x,
+            0,
+          )
+        }
+        const first = options.children[0]!
         expect(options.box.y + first.box.y, `${id} ${name}`).toBeCloseTo(
           statement.box.y + named(statement, "Words")!.box.y,
           0,

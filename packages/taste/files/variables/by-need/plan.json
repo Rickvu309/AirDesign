@@ -14,6 +14,7 @@
     "layout.region.budgetTable.labelShare": 0.36,
     "layout.region.calendar.noteShare": 3,
     "layout.region.calendar.titleShare": 2,
+    "layout.region.checklist.stage": 328,
     "layout.region.decisionsNeeded.decisionShare": 0.195,
     "layout.region.decisionsNeeded.metaShare": 0.165,
     "layout.region.gantt.calendarShare": 3,
@@ -92,7 +93,6 @@
     "sizing.calendar.weekDay": 342,
     "sizing.checklist.minimum.w": 624,
     "sizing.criticalPath.finish": 164,
-    "sizing.criticalPath.finishRow": 156,
     "sizing.criticalPath.h": 600,
     "sizing.criticalPath.minimum.fiveRanks": 1248,
     "sizing.criticalPath.minimum.h": 600,
@@ -138,7 +138,10 @@
     "sizing.workstreams.minimum.w": 1136
   },
   "wide": {
+    "part.critical-path.highlight.nodeInset": "{space.250}",
+    "part.critical-path.node.inset.detail": "{space.250}",
     "layout.region.checklist.w": 1120,
+    "layout.region.decisionsNeeded.metaShare": 0.19,
     "layout.region.owners.w": 944,
     "layout.region.roadmapNames.w": 320,
     "layout.region.steps.w": 1254,
@@ -147,6 +150,8 @@
     "sizing.useOfFunds.minimum.w": 1120
   },
   "standard": {
+    "part.critical-path.highlight.nodeInset": "{space.150}",
+    "part.critical-path.node.inset.detail": "{space.150}",
     "layout.region.checklist.w": 1248,
     "layout.region.owners.w": 944,
     "layout.region.roadmapNames.w": 280,

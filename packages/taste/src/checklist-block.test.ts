@@ -20,16 +20,18 @@ function drawn(props: object, look = "consulting", format = formats[0]!, w?: num
   const stored = (node: doom.Resolved) => fold.nodes.get(node.id as doom.NodeId)!
   const nameOf = (node: doom.Resolved) => doom.propOf(stored(node), "name") ?? ""
   const textOf = (node: doom.Resolved) => doom.propOf(stored(node), "text")?.chars ?? ""
-  const rows = root!.children.flatMap((group) =>
-    group.children.filter((child) => nameOf(child).startsWith("Check: ")).map((child) => ({ child, group })),
-  )
-  const markLeft = ({ child, group }: { child: doom.Resolved; group: doom.Resolved }) => {
+  const groups = root!.children.filter((child) => nameOf(child).startsWith("Group: "))
+  const rows = groups.flatMap((group) => {
+    const list = group.children.find((child) => nameOf(child) === "Checks") ?? group
+    return list.children.filter((child) => nameOf(child).startsWith("Check: ")).map((child) => ({ child, group, list }))
+  })
+  const markLeft = ({ child, group, list }: (typeof rows)[number]) => {
     const mark = child.children[0]!
-    return group.box.x + child.box.x + mark.box.x + mark.children[0]!.box.x
+    return group.box.x + (list === group ? 0 : list.box.x) + child.box.x + mark.box.x + mark.children[0]!.box.x
   }
   return {
     root: root!,
-    groups: root!.children,
+    groups,
     rows: rows.map(({ child }) => child),
     markLeft,
     marks: rows,
@@ -86,8 +88,13 @@ describe("the checklist", () => {
   })
 
   it("heads each group and gives every item a box of its own, all in one column", () => {
-    const { groups, rows, marks, markLeft, nameOf, textOf } = drawn({})
-    expect(new Set(marks.map((mark) => Math.round(markLeft(mark))))).toEqual(new Set([0]))
+    const { root, groups, rows, marks, markLeft, nameOf, textOf } = drawn({})
+    const starts = marks.map(markLeft)
+    expect(starts[0]).toBeGreaterThan(0)
+    expect(new Set(starts).size).toBe(1)
+    const narrow = drawn({}, "consulting", formats[0], least)
+    expect(new Set(narrow.marks.map(narrow.markLeft))).toEqual(new Set([0]))
+    expect(textOf(root.children[0]!)).toBe("Readiness checklist")
     expect(groups.map(nameOf)).toEqual(["Group: Before opening", "Group: During opening week"])
     expect(groups.map((group) => textOf(group.children[0]!))).toEqual(["Before opening", "During opening week"])
     expect(rows.map(nameOf)).toEqual(

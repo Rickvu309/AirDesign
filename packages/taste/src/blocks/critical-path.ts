@@ -147,16 +147,41 @@ export const criticalPath = defineBlock({
     const nameOf = (task: Scheduled) => `Task: ${task.id}`
     const byId = new Map(ordered.map((task) => [task.id, task]))
     const terminalTasks = ordered.filter(({ id }) => !tail.has(id))
-    const alignedTask = terminalTasks.length === 1 ? terminalTasks[0]?.id : undefined
+    const links = ordered
+      .flatMap((task) =>
+        task.after.map((id) => {
+          const from = byId.get(id)!
+          return { from, to: task, path: state(from.finish + task.days + end(task.id)) } as const
+        }),
+      )
+      .toSorted((one, two) => Number(two.path === "critical") - Number(one.path === "critical"))
+    const branches = ordered.filter((task) => links.filter(({ from }) => from === task).length > 1)
+    const joins = ordered.filter(({ after }) => after.length > 1)
+    const fork =
+      lanes === 2 &&
+      branches.length === 1 &&
+      joins.length === 1 &&
+      joins[0]?.after.length === 2 &&
+      ordered.filter(({ after }) => after.length === 0).length === 1 &&
+      terminalTasks.length === 1
+    const branch = fork ? branches[0] : undefined
+    const join = fork ? joins[0] : undefined
+    const branchLead = links.find(({ from }) => from === branch)
+    const joinLead = links.find(({ to }) => to === join)
     const finishNode = "Finish"
     const nodeSizing = { w: "fill", h: "hug", minH: "{sizing.criticalPath.node}" } as const
-    const finishSizing = { ...nodeSizing, minH: "{sizing.criticalPath.finishRow}" } as const
-    const line = (from: string, to: string, path: ReturnType<typeof state>) =>
+    const line = (
+      from: string,
+      to: string,
+      path: ReturnType<typeof state>,
+      ports: { departure?: "first-third" | "last-third"; landing?: "last-third" } = {},
+    ) =>
       kit.part("arrow", {
         name: `${from} → ${to}`,
         from,
         to,
         emphasis: path === "critical" ? "emphasised" : path === "near" ? "muted" : "default",
+        ...ports,
       })
     return columnFrame(
       "Critical path",
@@ -175,16 +200,16 @@ export const criticalPath = defineBlock({
             layout: {
               mode: "graph",
               direction: "right",
-              arrange: "ranks",
+              arrange: fork ? "tree" : "ranks",
               ranks: [...Array.from({ length: ranks }, () => ({ fr: 1 })), "hug"],
-              gap: lanes < rules.lanes ? "{space.400}" : "{space.300}",
+              gap: fork ? "{space.200}" : lanes < rules.lanes ? "{space.400}" : "{space.300}",
               rankGap: ranks < rules.standardRanks && lanes < rules.lanes ? "{space.400}" : "{space.150}",
               padding: noPadding,
             },
           },
           children: [
             ...ordered.map((task) => {
-              const at = { graph: { rank: task.rank }, sizing: task.id === alignedTask ? finishSizing : nodeSizing }
+              const at = { graph: { rank: task.rank }, sizing: nodeSizing }
               const name = nameOf(task)
               const duration = daysOf(task.days)
               return status(task) === "critical"
@@ -216,19 +241,18 @@ export const criticalPath = defineBlock({
                     does: daysOf(total),
                     detail: "duration",
                     size: "detail",
-                    align: "center",
                   },
                   {
                     box: originBox("{sizing.criticalPath.finish}", 0),
-                    sizing: { ...finishSizing, w: "fixed" },
+                    sizing: { ...nodeSizing, w: "fixed" },
                   },
                 ),
               ],
             ),
-            ...ordered.flatMap((task) =>
-              task.after.map((id) => {
-                const predecessor = byId.get(id)!
-                return line(nameOf(predecessor), nameOf(task), state(predecessor.finish + task.days + end(task.id)))
+            ...links.map((link) =>
+              line(nameOf(link.from), nameOf(link.to), link.path, {
+                ...(link.from === branch ? { departure: link === branchLead ? "first-third" : "last-third" } : {}),
+                ...(link.to === join && link !== joinLead ? { landing: "last-third" } : {}),
               }),
             ),
             ...terminalTasks.map((task) => line(nameOf(task), finishNode, state(task.finish))),
