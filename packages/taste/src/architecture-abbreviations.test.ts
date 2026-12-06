@@ -4,8 +4,10 @@ import { describe, expect, it } from "vitest"
 
 import { blockDefinitions } from "./blocks/index.js"
 import { block, blocks, formats, style } from "./index.js"
+import { labelledWords } from "./blocks/card-labels.js"
 import {
   abbreviationsIn,
+  inAuthorCasing,
   isAbbreviation,
   parseAllowlist,
   scopeNote,
@@ -25,7 +27,21 @@ const drawnText = (node: doom.TreeNode): string[] => {
   return [...(chars ? [chars] : []), ...((node.children ?? []) as doom.TreeNode[]).flatMap(drawnText)]
 }
 
-const sampleText = (name: string, props: object = {}) => drawnText(block(name, props, { theme, size })).join("\n")
+const isKind = (value: unknown): value is Parameters<typeof inAuthorCasing>[1][number] =>
+  typeof value === "object" &&
+  value !== null &&
+  ["name", "type", "technology", "does"].every((key) => typeof (value as Record<string, unknown>)[key] === "string")
+
+const partsOf = (name: string, props: object) =>
+  Object.values({
+    ...Object.fromEntries(
+      Object.entries(blockDefinitions.get(name)!.props).map(([key, { default: value }]) => [key, value]),
+    ),
+    ...props,
+  }).flatMap((value) => (Array.isArray(value) ? value.filter(isKind) : []))
+
+const sampleText = (name: string, props: object = {}) =>
+  inAuthorCasing(drawnText(block(name, props, { theme, size })).join("\n"), partsOf(name, props))
 
 const fix = (name: string, word: string) =>
   `${name} draws ${word} without spelling it out once. Spell it out once, e.g. 'Virtual private cloud (VPC)', ` +
@@ -135,5 +151,13 @@ describe("the abbreviation finder", () => {
     expect(unexplained("AWS Lambda", parsed, "request-path")).toEqual([])
     expect(() => parseAllowlist({ EC2: { reason: "judged before" } })).toThrow("EC2")
     expect(() => parseAllowlist({ EC2: { reason: "judged before", blocks: [] } })).toThrow("EC2")
+  })
+
+  it("reads a labelled card's kind line in the author's casing, so plain words pass and real abbreviations do not", () => {
+    const workload = { name: "Checkout service", type: "Workload", technology: "Go", does: "", icon: "tech/go" }
+    const gateway = { name: "Edge", type: "API gateway", technology: "Kong", does: "", icon: "" }
+    const text = [workload, gateway].map((part) => `${labelledWords(part).context}\n${part.name}`).join("\n")
+    expect(unexplained(text, {}, "any")).toEqual(["WORKLOAD", "GO", "API", "GATEWAY", "KONG"])
+    expect(unexplained(inAuthorCasing(text, [workload, gateway]), {}, "any")).toEqual(["API"])
   })
 })

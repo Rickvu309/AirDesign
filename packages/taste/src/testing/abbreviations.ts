@@ -1,3 +1,5 @@
+import { labelledWords } from "../blocks/card-labels.js"
+
 const wordPattern = /[A-Za-z][A-Za-z0-9]*/g
 const capitalRun = /[A-Z]{2}/
 const capitals = /[A-Z]/g
@@ -59,4 +61,20 @@ export function unexplained(text: string, allowed: Allowlist, block: string): re
   return abbreviationsIn(text).filter(
     (word) => !covers(Object.hasOwn(allowed, word) ? allowed[word] : undefined, block) && !spelledOut(text, word),
   )
+}
+
+type Kind = Parameters<typeof labelledWords>[0]
+
+export function inAuthorCasing(text: string, parts: readonly Kind[]): string {
+  const kinds = new Map(
+    parts.map((part) => {
+      const { context } = labelledWords(part)
+      const type = part.type.trim()
+      return [context, context === type.toUpperCase() ? type : `${type} · ${part.technology.trim()}`] as const
+    }),
+  )
+  return text
+    .split("\n")
+    .map((line) => kinds.get(line) ?? line)
+    .join("\n")
 }
