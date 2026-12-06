@@ -1,7 +1,7 @@
 {
   "block": "composition-bar",
-  "definition": "sha256:4b74601d6f68d0566b965cdbb8c629e24a10f76b94168a37a7127840d5240bd4",
-  "checklist": "sha256:5faeb1c0a479117ed477ec1d15a9fccac9a1dab21634e7d153ccd774ccf1dd3c",
+  "definition": "sha256:70e4aa307a5ec1a0b717de64f20cc752884ebf92cf854cd5fad75b3544613e82",
+  "checklist": "sha256:b47ee9ac14a23d48ed1f457751f3f8c94f4937c0c262e5b3ae2ca62fe740fd3d",
   "judge": {
     "vendor": "google",
     "model": "gemini-4-hydrogen-high"

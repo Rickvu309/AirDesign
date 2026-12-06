@@ -4,6 +4,7 @@ const arrests = "R datasets, USArrests (1973 state arrest rates)"
 const classes = ["First class", "Second class", "Third class", "Crew"]
 
 export const proveChartSamples = {
+  "composition-bar": { source: "AirDesign worked example: Harbor Home store rotas, 2026 (simulated)" },
   "dot-plot": {
     title: "Brazil saw the biggest rise in perceived Chinese economic influence",
     subtitle:

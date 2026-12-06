@@ -1,658 +1,14 @@
 {
   "block": "composition-bar",
-  "definition": "sha256:ac4528c6b7d3903dfd8661817fe49a31b459bfcb4ef76670c44910d959082551",
-  "checklist": "sha256:5faeb1c0a479117ed477ec1d15a9fccac9a1dab21634e7d153ccd774ccf1dd3c",
+  "definition": "sha256:70e4aa307a5ec1a0b717de64f20cc752884ebf92cf854cd5fad75b3544613e82",
+  "checklist": "sha256:b47ee9ac14a23d48ed1f457751f3f8c94f4937c0c262e5b3ae2ca62fe740fd3d",
   "judge": {
     "vendor": "xai",
     "model": "grok-4.7"
   },
-  "date": "2026-12-05",
-  "images": {
-    "clinical": "sha256:3526d1a8e7306aa0ae1be81b25b5b235987f3157d136ae864c93440b0022732a",
-    "consulting": "sha256:a5928f12c4b7be5810742240ecafd68a9ac3e543de7b06134947a6791c15c9d2",
-    "editorial": "sha256:80e971c24fa14982266b2cab53386f758db821786ea7a05d683644e83393e0b9",
-    "midnight": "sha256:92f28a6bd00975f0a874c33ec3565a1d7b0b809aec28834ca1e584e8f66ab93c",
-    "neutral": "sha256:6cf92a98930c7caf008012a39e32cb661f7f0ee430e5156a0805a0db5960faaf",
-    "technical": "sha256:13317dbe9057c2ad3ffe0d5bb1d1b33b37f0ad40b8fc272f4490b3d35e62d5b8"
-  },
-  "answers": {
-    "clinical": {
-      "comp-one-total": {
-        "answer": "yes",
-        "evidence": "Checkout, Stocking shelves, Helping customers and Other are four task shares of one Harbor Home hours total, drawn as 34%, 27%, 21% and 18% of a single bar."
-      },
-      "comp-full-bar": {
-        "answer": "yes",
-        "evidence": "The royal-blue segment and the three gray segments meet end to end, and 34+27+21+18 fills the bar with nothing left over."
-      },
-      "comp-part-count": {
-        "answer": "yes",
-        "evidence": "The bar has four segments, the blue Checkout block plus three gray task blocks, which is within the four-part limit."
-      },
-      "comp-order": {
-        "answer": "yes",
-        "evidence": "The shares step down from the left, 34% then 27% then 21% then 18%, and Other is the rightmost segment."
-      },
-      "comp-direct-names": {
-        "answer": "yes",
-        "evidence": "Checkout sits under the blue segment, Stocking shelves under 27%, Helping customers under 21% and Other under 18%, with no separate key."
-      },
-      "comp-values": {
-        "answer": "yes",
-        "evidence": "White 34% is inside the blue segment and dark 27%, 21% and 18% are inside the three gray segments."
-      },
-      "comp-single": {
-        "answer": "yes",
-        "evidence": "There is one horizontal bar on the white page, not two totals placed side by side."
-      },
-      "comp-neighbours": {
-        "answer": "yes",
-        "evidence": "A white hairline separates Helping customers from Other, and each task name is printed under its own segment rather than matched by colour alone."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No outside value labels on the horizontal bar: 34% is inside the royal-blue segment, and Checkout is named underneath rather than past the bar end."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No vertical columns: the drawing is one horizontal bar, with 34% inside the left segment on a white page."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks: the inside figures are level shares 34%, 27%, 21% and 18%, not a rise or fall from a base."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart: the exhibit is one segmented bar, with no line and no point markers."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No negative values: the four inside labels are positive shares, 34% on blue through 18% on the palest gray."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "No value label longer than three digits: the figures printed in the segments are 34%, 27%, 21% and 18%."
-      },
-      "value-label-contrast": {
-        "answer": "no",
-        "evidence": "The dark 27% on the mid-gray Stocking shelves segment is dimmer than the near-black name Stocking shelves on the white page under that segment."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each name is centered on the white page under its segment, so Checkout belongs to the blue block and Other to the palest gray."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The title's word Checkout is the same word under the 34% segment, and Stocking shelves, Helping customers and Other are plain task names."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Checkout, Stocking shelves, Helping customers and Other all sit upright on one horizontal line under the bar."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No very long category name: the longest labels are the two-word names Stocking shelves and Helping customers."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No category labels beside the bar: the four names are centered under the segments, not stacked in a side column."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "The task names are near-black on the white page, including Other under the palest segment."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "The bold line Checkout takes a third of store staff hours is the title above the bar."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The title says checkout takes a third, and the blue segment is marked 34%, the largest share."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The gray subtitle gives the measure as store staff hours by task, the scope as Harbor Home, and the period as 2026, as a percent of 1.2M hours."
-      },
-      "header-financial-subject": {
-        "answer": "no",
-        "evidence": "The bold title states the finding and says store staff hours, but Harbor Home, the percent of 1.2M hours, and 2026 are only in the gray line beneath it."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The bold title is near-black on white, and the gray subtitle is dark enough to read on the same white page."
-      }
-    },
-    "consulting": {
-      "comp-one-total": {
-        "answer": "yes",
-        "evidence": "The bright blue 34% block and the three gray blocks are mutually exclusive tasks, not rates that could overlap, and they make up one hours total."
-      },
-      "comp-full-bar": {
-        "answer": "yes",
-        "evidence": "From the electric-blue left end to the pale right end the segments occupy the whole strip, and the printed shares add to 100."
-      },
-      "comp-part-count": {
-        "answer": "yes",
-        "evidence": "I count four named parts on this bar: Checkout, Stocking shelves, Helping customers and Other."
-      },
-      "comp-order": {
-        "answer": "yes",
-        "evidence": "Importance runs left to right, the 34% Checkout block first and the 18% Other block last."
-      },
-      "comp-direct-names": {
-        "answer": "yes",
-        "evidence": "The four task names are set directly under the segments they name, and there is no legend off to the side."
-      },
-      "comp-values": {
-        "answer": "yes",
-        "evidence": "34% is printed in the bright blue segment, and 27%, 21% and 18% are printed inside the gray segments that follow."
-      },
-      "comp-single": {
-        "answer": "yes",
-        "evidence": "A single staff-hours breakdown fills the width; a second comparison bar is not on the page."
-      },
-      "comp-neighbours": {
-        "answer": "yes",
-        "evidence": "A white seam splits the blue-gray Helping customers segment from the paler Other segment, and the names under them identify the parts."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No outside value labels: 18% sits inside the pale right segment, and Other is centered below that segment rather than to the right of the bar."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No vertical columns: Checkout's bright blue share is the left part of a horizontal bar."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks: nothing shows a plus or minus, only the four share labels on the one bar."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart: there is no series line, only the segmented horizontal bar under the title."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No negative values: the bright blue segment reads 34% and the pale right segment reads 18%, both positive shares of staff hours."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "No value label longer than three digits: each segment carries a two-digit percent, the largest being 34%."
-      },
-      "value-label-contrast": {
-        "answer": "no",
-        "evidence": "Charcoal 27% on the blue-slate second segment is weaker than the white 34% on the electric-blue first segment and weaker than the dark 18 on the pale end."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Stocking shelves is centered under the 27% segment and Helping customers under the 21% segment, so each name points at one block."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Checkout in the headline matches the label under the blue segment, and the other labels use the same everyday task words."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "None of the task names is rotated; Stocking shelves reads left to right under its segment."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No very long category name: Helping customers is a short two-word label, and Other is a single word."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No category labels beside the bar: Other is centered under the pale end, not set in a column to the left of a bar."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Helping customers and Other are near-black on the white ground, easy to read under the pale segments."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Checkout takes a third of store staff hours is set in bold above the bright blue segment."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The headline's claim that checkout takes a third matches the 34% written in the first segment."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Under the headline, the subtitle names Harbor Home, staff hours by task, 2026, and the percent of 1.2M hours."
-      },
-      "header-financial-subject": {
-        "answer": "no",
-        "evidence": "The black headline omits the store name, the 1.2M-hour base and 2026, which are printed only in the smaller gray subtitle."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The headline is solid black on white, and the subtitle gray is still clearly readable above the bright blue segment."
-      }
-    },
-    "editorial": {
-      "comp-one-total": {
-        "answer": "yes",
-        "evidence": "On the cream page the rust Checkout block and the three warm-gray blocks are parts of one staff-hours total, not rates that could fall in more than one part."
-      },
-      "comp-full-bar": {
-        "answer": "yes",
-        "evidence": "The rust segment and the warm grays run the full length of the bar, and 34%, 27%, 21% and 18% account for the whole."
-      },
-      "comp-part-count": {
-        "answer": "yes",
-        "evidence": "Four segments appear: a rust Checkout share and three warm-gray shares, not a longer list of parts."
-      },
-      "comp-order": {
-        "answer": "yes",
-        "evidence": "The rust 34% comes first, the shares then decline, and the 18% Other segment is last."
-      },
-      "comp-direct-names": {
-        "answer": "yes",
-        "evidence": "The cream page carries Checkout under the rust segment and the other three names under their gray segments, with no key."
-      },
-      "comp-values": {
-        "answer": "yes",
-        "evidence": "White 34% is inside the rust segment, and dark 27%, 21% and 18% are inside the warm-gray segments."
-      },
-      "comp-single": {
-        "answer": "yes",
-        "evidence": "One composition bar sits on the cream sheet; there is not a second total beside it."
-      },
-      "comp-neighbours": {
-        "answer": "yes",
-        "evidence": "A cream hairline shows between the warmer gray of Helping customers and the lighter Other segment, and both names are printed below."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No outside value labels: the white 34% is centered in the rust segment, not placed to the right of a bar end."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No vertical columns: the rust share is the left piece of a horizontal bar on the cream page."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks: the rust and gray segments show shares of a total, not a change arrow or a delta."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart: the cream page holds a segmented bar, not a line with selected point labels."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No negative values: 34% in the rust segment and 18% in the last gray segment are both positive."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "No value label longer than three digits: the rust segment reads 34% and the last segment reads 18%."
-      },
-      "value-label-contrast": {
-        "answer": "no",
-        "evidence": "On the cream sheet, dark 27% set into the warm mid-gray band is softer than the black Stocking shelves name on the cream directly under that band."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Checkout is under the rust block on the cream page, and Other is under the lightest warm-gray block."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Checkout in the title and Checkout under the rust segment are the same plain word, and the gray segments use Stocking shelves and Helping customers."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The four names under the bar are horizontal, including the two-word Helping customers on the cream ground."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No very long category name: even Helping customers fits on one short line under its segment."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No category labels beside the bar: the names rest on the cream page beneath the segments rather than in a side list."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Stocking shelves is black on the cream page, stronger than the dark 27% inside the gray band above it."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "A bold black title, Checkout takes a third of store staff hours, sits on the cream page above the rust segment."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The title's third matches the white 34% inside the rust Checkout segment, the longest part of the bar."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The subtitle on the cream page states Harbor Home, staff hours by task, 2026, and percent of 1.2M hours."
-      },
-      "header-financial-subject": {
-        "answer": "no",
-        "evidence": "The bold title on the cream page does not itself name Harbor Home, the 1.2M-hour unit, or 2026; the gray subtitle does."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The title is black on cream, and the gray subtitle remains readable against that warm page."
-      }
-    },
-    "midnight": {
-      "comp-one-total": {
-        "answer": "yes",
-        "evidence": "On the navy page, Checkout, Stocking shelves, Helping customers and Other are exclusive task parts of one hours total, labeled 34%, 27%, 21% and 18%."
-      },
-      "comp-full-bar": {
-        "answer": "yes",
-        "evidence": "The light-blue segment and the three blue-gray segments fill the bar from end to end, and the four percents add to 100."
-      },
-      "comp-part-count": {
-        "answer": "yes",
-        "evidence": "Four segments only: a light-blue Checkout share, then three progressively darker blue-gray shares."
-      },
-      "comp-order": {
-        "answer": "yes",
-        "evidence": "The largest share, 34%, is at the left and Other, at 18%, is the last and darkest segment."
-      },
-      "comp-direct-names": {
-        "answer": "yes",
-        "evidence": "White names sit on the navy page under each segment, Checkout under the light-blue block, with no legend."
-      },
-      "comp-values": {
-        "answer": "yes",
-        "evidence": "Dark 34% is inside the light-blue segment, and light 27%, 21% and 18% are inside the three blue-gray segments."
-      },
-      "comp-single": {
-        "answer": "yes",
-        "evidence": "The navy page shows one breakdown bar, not a pair of totals."
-      },
-      "comp-neighbours": {
-        "answer": "yes",
-        "evidence": "A navy hairline separates the mid blue-gray Helping customers segment from the darker Other segment, and white names sit under both."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No outside value labels: dark 34% is inside the light-blue segment, and the white word Checkout is below it on the navy page."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No vertical columns: the light-blue 34% share is part of a horizontal bar on the navy page."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks: the bar encodes shares, and there is no plus, minus, or change pin on the navy page."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart: the navy page has a single segmented bar and no plotted line."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No negative values: 34% on the light-blue segment and 18% on the darkest segment are both positive."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "No value label longer than three digits: the inside labels are the short percents 34%, 27%, 21% and 18%."
-      },
-      "value-label-contrast": {
-        "answer": "no",
-        "evidence": "Pale 27% on the mid blue-gray segment is softer than the dark 34% on the light-blue segment and softer than the white Stocking shelves name on the navy page."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "The white word Checkout sits under the light-blue segment, and the white word Other sits under the darkest segment."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The white title and the white label under the light-blue segment both say Checkout, and the other labels stay in plain task words."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The white task names on the navy page are horizontal, including Stocking shelves under the second segment."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No very long category name: the white labels are Checkout, Stocking shelves, Helping customers and Other."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No category labels beside the bar: the white names are centered under the segments on the navy page, not in a side column."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Stocking shelves and Other are white on the navy page, clearly separate from the page colour."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "A white bold title, Checkout takes a third of store staff hours, sits on the navy page."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The white title says checkout takes a third, and the light-blue segment carries 34%."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The light-gray subtitle on the navy page names Harbor Home, staff hours by task, 2026, and percent of 1.2M hours."
-      },
-      "header-financial-subject": {
-        "answer": "no",
-        "evidence": "The white title gives the finding, while Harbor Home, the percent of 1.2M hours, and 2026 are only in the lighter subtitle on the navy page."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The title is white on navy, and the lighter subtitle is still readable against that same navy ground."
-      }
-    },
-    "neutral": {
-      "comp-one-total": {
-        "answer": "yes",
-        "evidence": "The medium-blue Checkout segment and the three gray segments are distinct tasks within one staff-hours total, shown as shares rather than rates."
-      },
-      "comp-full-bar": {
-        "answer": "yes",
-        "evidence": "Nothing sits outside the bar: the medium-blue 34% and the gray 27%, 21% and 18% consume its full length."
-      },
-      "comp-part-count": {
-        "answer": "yes",
-        "evidence": "The neutral bar stops at four parts, a blue lead segment and three gray ones."
-      },
-      "comp-order": {
-        "answer": "yes",
-        "evidence": "Segments are ordered by size, 34% at the left down to the 18% Other segment at the right."
-      },
-      "comp-direct-names": {
-        "answer": "yes",
-        "evidence": "Names are attached under the bar itself, Checkout under the blue, Other under the lightest gray, and there is no key."
-      },
-      "comp-values": {
-        "answer": "yes",
-        "evidence": "Every segment has its percent inside it: white 34% in the blue, dark 27%, 21% and 18% in the grays."
-      },
-      "comp-single": {
-        "answer": "yes",
-        "evidence": "The white page holds one bar breaking down staff hours, not two stacked comparisons."
-      },
-      "comp-neighbours": {
-        "answer": "yes",
-        "evidence": "A white gap separates the mid-gray Helping customers segment from the lighter Other segment, and the names below tell them apart."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No outside value labels: 21% is inside its gray segment, and Helping customers is the name centered below, not a value beyond the bar."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No vertical columns: the medium-blue 34% segment is horizontal, on a white page."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks: the neutral bar shows composition shares only, with no delta notation."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart: there are no connected points, only the one horizontal composition bar."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No negative values: the inside text is 34%, 27%, 21% and 18%, all above zero."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "No value label longer than three digits: the longest inside figure is the two-digit 34%."
-      },
-      "value-label-contrast": {
-        "answer": "no",
-        "evidence": "Dark 27% on the plain mid-gray second segment is the weak inside label, while Stocking shelves under it is near-black on white."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "A reader can match Checkout to the medium-blue segment and Stocking shelves to the gray segment directly above that name."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The labels repeat the title's Checkout and otherwise use the plain phrases Stocking shelves, Helping customers and Other."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The four category names under the neutral bar are set horizontally, not on a diagonal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No very long category name: Stocking shelves and Helping customers are ordinary short labels under the gray segments."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No category labels beside the bar: each name is centered beneath its segment on the white page."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Checkout under the blue segment is near-black on white, as are the three names under the gray segments."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "The page has a bold title, Checkout takes a third of store staff hours, above the medium-blue segment."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The title's third is the same story as the 34% in the medium-blue Checkout segment."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The subtitle identifies Harbor Home, the staff-hours measure, 2026, and the percent of 1.2M hours."
-      },
-      "header-financial-subject": {
-        "answer": "no",
-        "evidence": "From the bold title alone a reader gets the finding, not Harbor Home, not the 1.2M-hour unit, and not 2026."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The title is near-black on the white page, and the gray subtitle above the medium-blue segment is still legible."
-      }
-    },
-    "technical": {
-      "comp-one-total": {
-        "answer": "yes",
-        "evidence": "On the cool pale page, the navy Checkout segment and the three cool-gray segments are separate tasks that together are one staff-hours total."
-      },
-      "comp-full-bar": {
-        "answer": "yes",
-        "evidence": "The deep-navy segment and the cool grays fill the bar, and 34+27+21+18 leaves no missing remainder."
-      },
-      "comp-part-count": {
-        "answer": "yes",
-        "evidence": "The technical bar has four segments, navy Checkout plus Stocking shelves, Helping customers and Other."
-      },
-      "comp-order": {
-        "answer": "yes",
-        "evidence": "The navy 34% leads, and the shares descend to Other at 18% on the right."
-      },
-      "comp-direct-names": {
-        "answer": "yes",
-        "evidence": "Task names are placed under the segments on the pale page, with Checkout under the navy block and no detached key."
-      },
-      "comp-values": {
-        "answer": "yes",
-        "evidence": "White 34% is inside the navy segment, and dark 27%, 21% and 18% are inside the cool-gray segments."
-      },
-      "comp-single": {
-        "answer": "yes",
-        "evidence": "Only one total is drawn, a single bar on the pale cool page."
-      },
-      "comp-neighbours": {
-        "answer": "yes",
-        "evidence": "A pale hairline divides the cool-gray Helping customers segment from the lighter Other segment, and both names are printed below."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No outside value labels: white 34% is inside the navy segment, not set out past its right edge."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No vertical columns: the deep-navy share lies in a horizontal bar on the pale page."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks: the navy and gray segments carry share percents, not a variance pin."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart: the pale page shows a composition bar rather than a line with a few labeled points."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No negative values: 34% in the navy segment and 18% in the last cool-gray segment are positive."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "No value label longer than three digits: the navy segment is labeled 34% and the others 27%, 21% and 18%."
-      },
-      "value-label-contrast": {
-        "answer": "no",
-        "evidence": "Dark 27% inside the cool mid-gray band is weaker than the navy Stocking shelves name on the pale page under the bar, and weaker than the white 34% on the deep-navy segment."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Checkout under the navy segment and Other under the palest cool-gray segment tell which block each name belongs to."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The pale page uses Checkout both in the title and under the navy segment, with Stocking shelves and Helping customers in the same plain wording."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "On the pale page the labels under the bar, including Helping customers, are horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No very long category name: the name under the navy segment is the single word Checkout."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No category labels beside the bar: the names are centered under the segments on the pale page, not aligned as a side list."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Stocking shelves is dark navy type on the pale page, clearly darker than the cool-gray band above it."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Checkout takes a third of store staff hours is the bold title on the pale cool page."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The title says a third, and the deep-navy segment is labeled 34%, the biggest piece."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The subtitle on the pale page gives Harbor Home, staff hours by task, 2026, and the percent of 1.2M hours."
-      },
-      "header-financial-subject": {
-        "answer": "no",
-        "evidence": "The bold title on the pale page does not carry Harbor Home, the percent-of-1.2M unit, or 2026; those sit in the subtitle."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The title is near-black on the pale cool page, and the gray subtitle above the navy segment can be read."
-      }
-    }
-  },
+  "date": "2026-12-06",
+  "images": {},
+  "answers": {},
   "history": [
     {
       "definition": "sha256:4b74601d6f68d0566b965cdbb8c629e24a10f76b94168a37a7127840d5240bd4",
@@ -2239,6 +1595,1907 @@
           "style": "technical",
           "rule": "header-contrast",
           "reasons": ["answers on the drawing before the header named Harbor Home"],
+          "settledBy": []
+        }
+      ]
+    },
+    {
+      "definition": "sha256:ac4528c6b7d3903dfd8661817fe49a31b459bfcb4ef76670c44910d959082551",
+      "checklist": "sha256:5faeb1c0a479117ed477ec1d15a9fccac9a1dab21634e7d153ccd774ccf1dd3c",
+      "images": {
+        "clinical": "sha256:3526d1a8e7306aa0ae1be81b25b5b235987f3157d136ae864c93440b0022732a",
+        "consulting": "sha256:a5928f12c4b7be5810742240ecafd68a9ac3e543de7b06134947a6791c15c9d2",
+        "editorial": "sha256:80e971c24fa14982266b2cab53386f758db821786ea7a05d683644e83393e0b9",
+        "midnight": "sha256:92f28a6bd00975f0a874c33ec3565a1d7b0b809aec28834ca1e584e8f66ab93c",
+        "neutral": "sha256:6cf92a98930c7caf008012a39e32cb661f7f0ee430e5156a0805a0db5960faaf",
+        "technical": "sha256:13317dbe9057c2ad3ffe0d5bb1d1b33b37f0ad40b8fc272f4490b3d35e62d5b8"
+      },
+      "date": "2026-12-06",
+      "answers": {
+        "clinical": {
+          "comp-one-total": {
+            "answer": "yes",
+            "evidence": "Checkout, Stocking shelves, Helping customers and Other are four task shares of one Harbor Home hours total, drawn as 34%, 27%, 21% and 18% of a single bar."
+          },
+          "comp-full-bar": {
+            "answer": "yes",
+            "evidence": "The royal-blue segment and the three gray segments meet end to end, and 34+27+21+18 fills the bar with nothing left over."
+          },
+          "comp-part-count": {
+            "answer": "yes",
+            "evidence": "The bar has four segments, the blue Checkout block plus three gray task blocks, which is within the four-part limit."
+          },
+          "comp-order": {
+            "answer": "yes",
+            "evidence": "The shares step down from the left, 34% then 27% then 21% then 18%, and Other is the rightmost segment."
+          },
+          "comp-direct-names": {
+            "answer": "yes",
+            "evidence": "Checkout sits under the blue segment, Stocking shelves under 27%, Helping customers under 21% and Other under 18%, with no separate key."
+          },
+          "comp-values": {
+            "answer": "yes",
+            "evidence": "White 34% is inside the blue segment and dark 27%, 21% and 18% are inside the three gray segments."
+          },
+          "comp-single": {
+            "answer": "yes",
+            "evidence": "There is one horizontal bar on the white page, not two totals placed side by side."
+          },
+          "comp-neighbours": {
+            "answer": "yes",
+            "evidence": "A white hairline separates Helping customers from Other, and each task name is printed under its own segment rather than matched by colour alone."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No outside value labels on the horizontal bar: 34% is inside the royal-blue segment, and Checkout is named underneath rather than past the bar end."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No vertical columns: the drawing is one horizontal bar, with 34% inside the left segment on a white page."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks: the inside figures are level shares 34%, 27%, 21% and 18%, not a rise or fall from a base."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart: the exhibit is one segmented bar, with no line and no point markers."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative values: the four inside labels are positive shares, 34% on blue through 18% on the palest gray."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "No value label longer than three digits: the figures printed in the segments are 34%, 27%, 21% and 18%."
+          },
+          "value-label-contrast": {
+            "answer": "no",
+            "evidence": "The dark 27% on the mid-gray Stocking shelves segment is dimmer than the near-black name Stocking shelves on the white page under that segment."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each name is centered on the white page under its segment, so Checkout belongs to the blue block and Other to the palest gray."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The title's word Checkout is the same word under the 34% segment, and Stocking shelves, Helping customers and Other are plain task names."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Checkout, Stocking shelves, Helping customers and Other all sit upright on one horizontal line under the bar."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long category name: the longest labels are the two-word names Stocking shelves and Helping customers."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category labels beside the bar: the four names are centered under the segments, not stacked in a side column."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The task names are near-black on the white page, including Other under the palest segment."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The bold line Checkout takes a third of store staff hours is the title above the bar."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The title says checkout takes a third, and the blue segment is marked 34%, the largest share."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The gray subtitle gives the measure as store staff hours by task, the scope as Harbor Home, and the period as 2026, as a percent of 1.2M hours."
+          },
+          "header-financial-subject": {
+            "answer": "no",
+            "evidence": "The bold title states the finding and says store staff hours, but Harbor Home, the percent of 1.2M hours, and 2026 are only in the gray line beneath it."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The bold title is near-black on white, and the gray subtitle is dark enough to read on the same white page."
+          }
+        },
+        "consulting": {
+          "comp-one-total": {
+            "answer": "yes",
+            "evidence": "The bright blue 34% block and the three gray blocks are mutually exclusive tasks, not rates that could overlap, and they make up one hours total."
+          },
+          "comp-full-bar": {
+            "answer": "yes",
+            "evidence": "From the electric-blue left end to the pale right end the segments occupy the whole strip, and the printed shares add to 100."
+          },
+          "comp-part-count": {
+            "answer": "yes",
+            "evidence": "I count four named parts on this bar: Checkout, Stocking shelves, Helping customers and Other."
+          },
+          "comp-order": {
+            "answer": "yes",
+            "evidence": "Importance runs left to right, the 34% Checkout block first and the 18% Other block last."
+          },
+          "comp-direct-names": {
+            "answer": "yes",
+            "evidence": "The four task names are set directly under the segments they name, and there is no legend off to the side."
+          },
+          "comp-values": {
+            "answer": "yes",
+            "evidence": "34% is printed in the bright blue segment, and 27%, 21% and 18% are printed inside the gray segments that follow."
+          },
+          "comp-single": {
+            "answer": "yes",
+            "evidence": "A single staff-hours breakdown fills the width; a second comparison bar is not on the page."
+          },
+          "comp-neighbours": {
+            "answer": "yes",
+            "evidence": "A white seam splits the blue-gray Helping customers segment from the paler Other segment, and the names under them identify the parts."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No outside value labels: 18% sits inside the pale right segment, and Other is centered below that segment rather than to the right of the bar."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No vertical columns: Checkout's bright blue share is the left part of a horizontal bar."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks: nothing shows a plus or minus, only the four share labels on the one bar."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart: there is no series line, only the segmented horizontal bar under the title."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative values: the bright blue segment reads 34% and the pale right segment reads 18%, both positive shares of staff hours."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "No value label longer than three digits: each segment carries a two-digit percent, the largest being 34%."
+          },
+          "value-label-contrast": {
+            "answer": "no",
+            "evidence": "Charcoal 27% on the blue-slate second segment is weaker than the white 34% on the electric-blue first segment and weaker than the dark 18 on the pale end."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Stocking shelves is centered under the 27% segment and Helping customers under the 21% segment, so each name points at one block."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Checkout in the headline matches the label under the blue segment, and the other labels use the same everyday task words."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "None of the task names is rotated; Stocking shelves reads left to right under its segment."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long category name: Helping customers is a short two-word label, and Other is a single word."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category labels beside the bar: Other is centered under the pale end, not set in a column to the left of a bar."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Helping customers and Other are near-black on the white ground, easy to read under the pale segments."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Checkout takes a third of store staff hours is set in bold above the bright blue segment."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The headline's claim that checkout takes a third matches the 34% written in the first segment."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Under the headline, the subtitle names Harbor Home, staff hours by task, 2026, and the percent of 1.2M hours."
+          },
+          "header-financial-subject": {
+            "answer": "no",
+            "evidence": "The black headline omits the store name, the 1.2M-hour base and 2026, which are printed only in the smaller gray subtitle."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The headline is solid black on white, and the subtitle gray is still clearly readable above the bright blue segment."
+          }
+        },
+        "editorial": {
+          "comp-one-total": {
+            "answer": "yes",
+            "evidence": "On the cream page the rust Checkout block and the three warm-gray blocks are parts of one staff-hours total, not rates that could fall in more than one part."
+          },
+          "comp-full-bar": {
+            "answer": "yes",
+            "evidence": "The rust segment and the warm grays run the full length of the bar, and 34%, 27%, 21% and 18% account for the whole."
+          },
+          "comp-part-count": {
+            "answer": "yes",
+            "evidence": "Four segments appear: a rust Checkout share and three warm-gray shares, not a longer list of parts."
+          },
+          "comp-order": {
+            "answer": "yes",
+            "evidence": "The rust 34% comes first, the shares then decline, and the 18% Other segment is last."
+          },
+          "comp-direct-names": {
+            "answer": "yes",
+            "evidence": "The cream page carries Checkout under the rust segment and the other three names under their gray segments, with no key."
+          },
+          "comp-values": {
+            "answer": "yes",
+            "evidence": "White 34% is inside the rust segment, and dark 27%, 21% and 18% are inside the warm-gray segments."
+          },
+          "comp-single": {
+            "answer": "yes",
+            "evidence": "One composition bar sits on the cream sheet; there is not a second total beside it."
+          },
+          "comp-neighbours": {
+            "answer": "yes",
+            "evidence": "A cream hairline shows between the warmer gray of Helping customers and the lighter Other segment, and both names are printed below."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No outside value labels: the white 34% is centered in the rust segment, not placed to the right of a bar end."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No vertical columns: the rust share is the left piece of a horizontal bar on the cream page."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks: the rust and gray segments show shares of a total, not a change arrow or a delta."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart: the cream page holds a segmented bar, not a line with selected point labels."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative values: 34% in the rust segment and 18% in the last gray segment are both positive."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "No value label longer than three digits: the rust segment reads 34% and the last segment reads 18%."
+          },
+          "value-label-contrast": {
+            "answer": "no",
+            "evidence": "On the cream sheet, dark 27% set into the warm mid-gray band is softer than the black Stocking shelves name on the cream directly under that band."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Checkout is under the rust block on the cream page, and Other is under the lightest warm-gray block."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Checkout in the title and Checkout under the rust segment are the same plain word, and the gray segments use Stocking shelves and Helping customers."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The four names under the bar are horizontal, including the two-word Helping customers on the cream ground."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long category name: even Helping customers fits on one short line under its segment."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category labels beside the bar: the names rest on the cream page beneath the segments rather than in a side list."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Stocking shelves is black on the cream page, stronger than the dark 27% inside the gray band above it."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "A bold black title, Checkout takes a third of store staff hours, sits on the cream page above the rust segment."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The title's third matches the white 34% inside the rust Checkout segment, the longest part of the bar."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The subtitle on the cream page states Harbor Home, staff hours by task, 2026, and percent of 1.2M hours."
+          },
+          "header-financial-subject": {
+            "answer": "no",
+            "evidence": "The bold title on the cream page does not itself name Harbor Home, the 1.2M-hour unit, or 2026; the gray subtitle does."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The title is black on cream, and the gray subtitle remains readable against that warm page."
+          }
+        },
+        "midnight": {
+          "comp-one-total": {
+            "answer": "yes",
+            "evidence": "On the navy page, Checkout, Stocking shelves, Helping customers and Other are exclusive task parts of one hours total, labeled 34%, 27%, 21% and 18%."
+          },
+          "comp-full-bar": {
+            "answer": "yes",
+            "evidence": "The light-blue segment and the three blue-gray segments fill the bar from end to end, and the four percents add to 100."
+          },
+          "comp-part-count": {
+            "answer": "yes",
+            "evidence": "Four segments only: a light-blue Checkout share, then three progressively darker blue-gray shares."
+          },
+          "comp-order": {
+            "answer": "yes",
+            "evidence": "The largest share, 34%, is at the left and Other, at 18%, is the last and darkest segment."
+          },
+          "comp-direct-names": {
+            "answer": "yes",
+            "evidence": "White names sit on the navy page under each segment, Checkout under the light-blue block, with no legend."
+          },
+          "comp-values": {
+            "answer": "yes",
+            "evidence": "Dark 34% is inside the light-blue segment, and light 27%, 21% and 18% are inside the three blue-gray segments."
+          },
+          "comp-single": {
+            "answer": "yes",
+            "evidence": "The navy page shows one breakdown bar, not a pair of totals."
+          },
+          "comp-neighbours": {
+            "answer": "yes",
+            "evidence": "A navy hairline separates the mid blue-gray Helping customers segment from the darker Other segment, and white names sit under both."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No outside value labels: dark 34% is inside the light-blue segment, and the white word Checkout is below it on the navy page."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No vertical columns: the light-blue 34% share is part of a horizontal bar on the navy page."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks: the bar encodes shares, and there is no plus, minus, or change pin on the navy page."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart: the navy page has a single segmented bar and no plotted line."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative values: 34% on the light-blue segment and 18% on the darkest segment are both positive."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "No value label longer than three digits: the inside labels are the short percents 34%, 27%, 21% and 18%."
+          },
+          "value-label-contrast": {
+            "answer": "no",
+            "evidence": "Pale 27% on the mid blue-gray segment is softer than the dark 34% on the light-blue segment and softer than the white Stocking shelves name on the navy page."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The white word Checkout sits under the light-blue segment, and the white word Other sits under the darkest segment."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The white title and the white label under the light-blue segment both say Checkout, and the other labels stay in plain task words."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The white task names on the navy page are horizontal, including Stocking shelves under the second segment."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long category name: the white labels are Checkout, Stocking shelves, Helping customers and Other."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category labels beside the bar: the white names are centered under the segments on the navy page, not in a side column."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Stocking shelves and Other are white on the navy page, clearly separate from the page colour."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "A white bold title, Checkout takes a third of store staff hours, sits on the navy page."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The white title says checkout takes a third, and the light-blue segment carries 34%."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The light-gray subtitle on the navy page names Harbor Home, staff hours by task, 2026, and percent of 1.2M hours."
+          },
+          "header-financial-subject": {
+            "answer": "no",
+            "evidence": "The white title gives the finding, while Harbor Home, the percent of 1.2M hours, and 2026 are only in the lighter subtitle on the navy page."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The title is white on navy, and the lighter subtitle is still readable against that same navy ground."
+          }
+        },
+        "neutral": {
+          "comp-one-total": {
+            "answer": "yes",
+            "evidence": "The medium-blue Checkout segment and the three gray segments are distinct tasks within one staff-hours total, shown as shares rather than rates."
+          },
+          "comp-full-bar": {
+            "answer": "yes",
+            "evidence": "Nothing sits outside the bar: the medium-blue 34% and the gray 27%, 21% and 18% consume its full length."
+          },
+          "comp-part-count": {
+            "answer": "yes",
+            "evidence": "The neutral bar stops at four parts, a blue lead segment and three gray ones."
+          },
+          "comp-order": {
+            "answer": "yes",
+            "evidence": "Segments are ordered by size, 34% at the left down to the 18% Other segment at the right."
+          },
+          "comp-direct-names": {
+            "answer": "yes",
+            "evidence": "Names are attached under the bar itself, Checkout under the blue, Other under the lightest gray, and there is no key."
+          },
+          "comp-values": {
+            "answer": "yes",
+            "evidence": "Every segment has its percent inside it: white 34% in the blue, dark 27%, 21% and 18% in the grays."
+          },
+          "comp-single": {
+            "answer": "yes",
+            "evidence": "The white page holds one bar breaking down staff hours, not two stacked comparisons."
+          },
+          "comp-neighbours": {
+            "answer": "yes",
+            "evidence": "A white gap separates the mid-gray Helping customers segment from the lighter Other segment, and the names below tell them apart."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No outside value labels: 21% is inside its gray segment, and Helping customers is the name centered below, not a value beyond the bar."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No vertical columns: the medium-blue 34% segment is horizontal, on a white page."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks: the neutral bar shows composition shares only, with no delta notation."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart: there are no connected points, only the one horizontal composition bar."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative values: the inside text is 34%, 27%, 21% and 18%, all above zero."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "No value label longer than three digits: the longest inside figure is the two-digit 34%."
+          },
+          "value-label-contrast": {
+            "answer": "no",
+            "evidence": "Dark 27% on the plain mid-gray second segment is the weak inside label, while Stocking shelves under it is near-black on white."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "A reader can match Checkout to the medium-blue segment and Stocking shelves to the gray segment directly above that name."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The labels repeat the title's Checkout and otherwise use the plain phrases Stocking shelves, Helping customers and Other."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The four category names under the neutral bar are set horizontally, not on a diagonal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long category name: Stocking shelves and Helping customers are ordinary short labels under the gray segments."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category labels beside the bar: each name is centered beneath its segment on the white page."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Checkout under the blue segment is near-black on white, as are the three names under the gray segments."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The page has a bold title, Checkout takes a third of store staff hours, above the medium-blue segment."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The title's third is the same story as the 34% in the medium-blue Checkout segment."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The subtitle identifies Harbor Home, the staff-hours measure, 2026, and the percent of 1.2M hours."
+          },
+          "header-financial-subject": {
+            "answer": "no",
+            "evidence": "From the bold title alone a reader gets the finding, not Harbor Home, not the 1.2M-hour unit, and not 2026."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The title is near-black on the white page, and the gray subtitle above the medium-blue segment is still legible."
+          }
+        },
+        "technical": {
+          "comp-one-total": {
+            "answer": "yes",
+            "evidence": "On the cool pale page, the navy Checkout segment and the three cool-gray segments are separate tasks that together are one staff-hours total."
+          },
+          "comp-full-bar": {
+            "answer": "yes",
+            "evidence": "The deep-navy segment and the cool grays fill the bar, and 34+27+21+18 leaves no missing remainder."
+          },
+          "comp-part-count": {
+            "answer": "yes",
+            "evidence": "The technical bar has four segments, navy Checkout plus Stocking shelves, Helping customers and Other."
+          },
+          "comp-order": {
+            "answer": "yes",
+            "evidence": "The navy 34% leads, and the shares descend to Other at 18% on the right."
+          },
+          "comp-direct-names": {
+            "answer": "yes",
+            "evidence": "Task names are placed under the segments on the pale page, with Checkout under the navy block and no detached key."
+          },
+          "comp-values": {
+            "answer": "yes",
+            "evidence": "White 34% is inside the navy segment, and dark 27%, 21% and 18% are inside the cool-gray segments."
+          },
+          "comp-single": {
+            "answer": "yes",
+            "evidence": "Only one total is drawn, a single bar on the pale cool page."
+          },
+          "comp-neighbours": {
+            "answer": "yes",
+            "evidence": "A pale hairline divides the cool-gray Helping customers segment from the lighter Other segment, and both names are printed below."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No outside value labels: white 34% is inside the navy segment, not set out past its right edge."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No vertical columns: the deep-navy share lies in a horizontal bar on the pale page."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks: the navy and gray segments carry share percents, not a variance pin."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart: the pale page shows a composition bar rather than a line with a few labeled points."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative values: 34% in the navy segment and 18% in the last cool-gray segment are positive."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "No value label longer than three digits: the navy segment is labeled 34% and the others 27%, 21% and 18%."
+          },
+          "value-label-contrast": {
+            "answer": "no",
+            "evidence": "Dark 27% inside the cool mid-gray band is weaker than the navy Stocking shelves name on the pale page under the bar, and weaker than the white 34% on the deep-navy segment."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Checkout under the navy segment and Other under the palest cool-gray segment tell which block each name belongs to."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The pale page uses Checkout both in the title and under the navy segment, with Stocking shelves and Helping customers in the same plain wording."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "On the pale page the labels under the bar, including Helping customers, are horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long category name: the name under the navy segment is the single word Checkout."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category labels beside the bar: the names are centered under the segments on the pale page, not aligned as a side list."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Stocking shelves is dark navy type on the pale page, clearly darker than the cool-gray band above it."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Checkout takes a third of store staff hours is the bold title on the pale cool page."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The title says a third, and the deep-navy segment is labeled 34%, the biggest piece."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The subtitle on the pale page gives Harbor Home, staff hours by task, 2026, and the percent of 1.2M hours."
+          },
+          "header-financial-subject": {
+            "answer": "no",
+            "evidence": "The bold title on the pale page does not carry Harbor Home, the percent-of-1.2M unit, or 2026; those sit in the subtitle."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The title is near-black on the pale cool page, and the gray subtitle above the navy segment can be read."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "comp-one-total",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "comp-full-bar",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "comp-part-count",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "comp-order",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "comp-direct-names",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "comp-values",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "comp-single",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "comp-neighbours",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-exterior-bar",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-exterior-column",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-variance",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-selective-line",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-negative-format",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-number-precision",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-contrast",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-identifies-target",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-plain-terms",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-horizontal",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-long-category",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-contrast",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-present",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-finding",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-statistical-context",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-financial-subject",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-contrast",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "comp-one-total",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "comp-full-bar",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "comp-part-count",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "comp-order",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "comp-direct-names",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "comp-values",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "comp-single",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "comp-neighbours",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-exterior-bar",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-exterior-column",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-variance",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-selective-line",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-negative-format",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-number-precision",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-contrast",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-identifies-target",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-plain-terms",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-horizontal",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-long-category",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-contrast",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-present",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-finding",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-statistical-context",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-financial-subject",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-contrast",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "comp-one-total",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "comp-full-bar",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "comp-part-count",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "comp-order",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "comp-direct-names",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "comp-values",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "comp-single",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "comp-neighbours",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-exterior-bar",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-exterior-column",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-variance",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-selective-line",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-negative-format",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-number-precision",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-contrast",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-identifies-target",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-plain-terms",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-horizontal",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-long-category",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-contrast",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-present",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-finding",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-statistical-context",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-financial-subject",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-contrast",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "comp-one-total",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "comp-full-bar",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "comp-part-count",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "comp-order",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "comp-direct-names",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "comp-values",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "comp-single",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "comp-neighbours",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-exterior-bar",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-exterior-column",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-variance",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-selective-line",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-negative-format",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-number-precision",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-contrast",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-identifies-target",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-plain-terms",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-horizontal",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-long-category",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-contrast",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-present",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-finding",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-statistical-context",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-financial-subject",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-contrast",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "comp-one-total",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "comp-full-bar",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "comp-part-count",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "comp-order",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "comp-direct-names",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "comp-values",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "comp-single",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "comp-neighbours",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-exterior-bar",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-exterior-column",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-variance",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-selective-line",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-negative-format",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-number-precision",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-contrast",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-identifies-target",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-plain-terms",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-horizontal",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-long-category",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-contrast",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-present",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-finding",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-statistical-context",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-financial-subject",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-contrast",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "comp-one-total",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "comp-full-bar",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "comp-part-count",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "comp-order",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "comp-direct-names",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "comp-values",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "comp-single",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "comp-neighbours",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-exterior-bar",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-exterior-column",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-variance",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-selective-line",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-negative-format",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-number-precision",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-contrast",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-identifies-target",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-plain-terms",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-horizontal",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-long-category",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-contrast",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-present",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-finding",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-statistical-context",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-financial-subject",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-contrast",
+          "reasons": [
+            "Retire the prior judge ledger after Claude Opus and Codex re-judged the current composition bar."
+          ],
           "settledBy": []
         }
       ]

@@ -1,7 +1,7 @@
 {
   "block": "confusion-matrix",
-  "definition": "sha256:91eaf3655a9fd76d8c614feb46454f9ae0f275c67a83a4e356914c48f3bf9627",
-  "checklist": "sha256:77a9b85923c7754839c00d9517fac506415c80200d6ff051fd8a35c3aae40230",
+  "definition": "sha256:7899b9dde9a01e77fde60e20cbe27e35c325a4ec742abcd70cbfaf3ad3c94903",
+  "checklist": "sha256:4b8144c31a0facacbb1606075e2df036b31e0d970b3d3ea1ed9c4ffeea2bc9bc",
   "judge": {
     "vendor": "google",
     "model": "gemini-4-hydrogen-high"

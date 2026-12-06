@@ -1,655 +1,703 @@
 {
   "block": "composition-bar",
-  "definition": "sha256:ac4528c6b7d3903dfd8661817fe49a31b459bfcb4ef76670c44910d959082551",
-  "checklist": "sha256:5faeb1c0a479117ed477ec1d15a9fccac9a1dab21634e7d153ccd774ccf1dd3c",
+  "definition": "sha256:70e4aa307a5ec1a0b717de64f20cc752884ebf92cf854cd5fad75b3544613e82",
+  "checklist": "sha256:b47ee9ac14a23d48ed1f457751f3f8c94f4937c0c262e5b3ae2ca62fe740fd3d",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"
   },
-  "date": "2026-12-05",
+  "date": "2026-12-06",
   "images": {
-    "clinical": "sha256:3526d1a8e7306aa0ae1be81b25b5b235987f3157d136ae864c93440b0022732a",
-    "consulting": "sha256:a5928f12c4b7be5810742240ecafd68a9ac3e543de7b06134947a6791c15c9d2",
-    "editorial": "sha256:80e971c24fa14982266b2cab53386f758db821786ea7a05d683644e83393e0b9",
-    "midnight": "sha256:92f28a6bd00975f0a874c33ec3565a1d7b0b809aec28834ca1e584e8f66ab93c",
-    "neutral": "sha256:6cf92a98930c7caf008012a39e32cb661f7f0ee430e5156a0805a0db5960faaf",
-    "technical": "sha256:13317dbe9057c2ad3ffe0d5bb1d1b33b37f0ad40b8fc272f4490b3d35e62d5b8"
+    "clinical": "sha256:7c82546eae44d95bba6e3051f2201bf6fe41ed4607dafa79fe7c6345c4b81d0b",
+    "consulting": "sha256:81ac67f49fd7e97e499cbc276ef89fd9bdb9124441cfc3de51f75726f676ceda",
+    "editorial": "sha256:7345c9a3efe2cf4f6c7aa9480a581d0221c5386c24718f442499665dd78d3825",
+    "midnight": "sha256:c7608a31e40988f6068dcc650049dec5b983ab348ca7595d5df2a3494c74bd99",
+    "neutral": "sha256:7d6d22fddda33f9fe73866d0ecdce3266eade09ecd432c7d35d364174722df26",
+    "technical": "sha256:f08ae74fb5409d8acfa613366af664e7fa8242161393810388b8571b1fd9cf40"
   },
   "answers": {
     "clinical": {
       "comp-one-total": {
         "answer": "yes",
-        "evidence": "Four tasks split Harbor Home's 1.2M staff hours: 34% Checkout, 27% Stocking shelves, 21% Helping customers, 18% Other, which add to 100%. Each hour falls in one task."
+        "evidence": "Four activities split the 1.2M Harbor Home staff hours: Checkout 34%, Stocking shelves 27%, Helping customers 21%, Other 18%, which sum to 100% and cannot overlap."
       },
       "comp-full-bar": {
         "answer": "yes",
-        "evidence": "The bar runs from x=120 to x=1800 with nothing missing. The 34% block takes about a third of that width and the 18% Other block about a sixth."
+        "evidence": "The bar runs edge to edge from x 120 to 1800; the mid-blue Checkout block spans about 571 px (34%), and the three greys about 452, 351 and 300 px, matching 27, 21 and 18%."
       },
       "comp-part-count": {
         "answer": "yes",
-        "evidence": "The bar has exactly four segments: one blue (0060b8-like) and three greys."
+        "evidence": "Exactly four blocks: one blue and three progressively lighter greys."
       },
       "comp-order": {
         "answer": "yes",
-        "evidence": "Segments run left to right from largest to smallest (34, 27, 21) and Other at 18% sits last at the right end."
+        "evidence": "With no natural order the blocks run largest to smallest, 34, 27, 21, and the catch-all Other (18%) sits last at the right end."
       },
       "comp-direct-names": {
         "answer": "yes",
-        "evidence": "Each name is centred under its own segment, with bold 'Checkout' under the blue block. There is no key."
+        "evidence": "Each name is centred directly under its own block (bold Checkout under the blue, Stocking shelves, Helping customers, Other under the greys); no key is used."
       },
       "comp-values": {
         "answer": "yes",
-        "evidence": "Every share is printed inside its segment at mid-height: white bold '34%' on the blue, and dark '27%', '21%' and '18%' on the greys."
+        "evidence": "Every block prints its share inside it: bold white 34% on the blue, dark grey 27%, 21% and 18% on the grey blocks."
       },
       "comp-single": {
         "answer": "yes",
-        "evidence": "One 1.2M-hour total is broken down. No second bar or comparison total appears."
+        "evidence": "One bar showing one breakdown of store staff hours; no second total is compared."
       },
       "comp-neighbours": {
         "answer": "yes",
-        "evidence": "A thin white divider separates each pair of segments, so the 27% and 21% greys stay distinct even though their tones are close."
+        "evidence": "A thin white gap divides every pair of blocks, so the near-alike greys of Stocking shelves and Helping customers stay distinct, and names sit by position rather than by colour matching."
       },
       "value-label-exterior-bar": {
         "answer": "n/a",
-        "evidence": "No outside labels on bars: the four percentages sit inside one 100% strip instead."
+        "evidence": "No outside labels on bars: all four percentages are printed inside their blocks of the single horizontal bar."
       },
       "value-label-exterior-column": {
         "answer": "n/a",
-        "evidence": "No vertical columns: the exhibit is a single horizontal strip about 128px tall."
+        "evidence": "No vertical columns: the exhibit is one horizontal 100% bar with in-segment values."
       },
       "value-label-variance": {
         "answer": "n/a",
-        "evidence": "No variance marks: there are only shares of one total, with no delta bars or triangles."
+        "evidence": "No variance marks: the bar holds four plain share blocks of 34/27/21/18 percent in blue and grey."
       },
       "value-label-selective-line": {
         "answer": "n/a",
-        "evidence": "No line chart: the data is drawn as four filled rectangles in a row."
+        "evidence": "No line chart: the exhibit is a segmented horizontal bar of four shares."
       },
       "value-label-negative-format": {
         "answer": "n/a",
-        "evidence": "No negative values: the strip shows only positive shares, a white '34%' on blue and dark '27%', '21%' and '18%' on grey."
+        "evidence": "No negative values: every label is a positive percentage between 18% and 34%."
       },
       "value-label-number-precision": {
         "answer": "n/a",
-        "evidence": "No value label is longer than three digits: each is a two-digit percentage such as '21%'."
+        "evidence": "No value labels longer than three digits: segment labels are two-digit percentages, and the 1.2M total in the subtitle is already scaled."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "White bold '34%' on the saturated mid-blue and near-black '18%' on the palest grey both read clearly, well above 4.5:1 by eye."
+        "evidence": "Bold white 34% on the deep #005EB8-like blue and near-black 27/21/18% on light-to-mid greys all read well above 4.5:1."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "'Stocking shelves' sits directly under the second block and 'Other' under the last, so each name clearly belongs to the segment above it."
+        "evidence": "Each centred category name lines up under its block's midpoint, e.g. Other sits under the narrow light-grey block at the right."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "'Checkout' under the bar uses the same word as the headline 'Checkout takes a third…', and 'by task' in the subtitle matches the task names."
+        "evidence": "The bold label Checkout repeats the headline's word Checkout; the other names are everyday task names matching 'store staff hours'."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All four category names and all four percentages are set level and none are rotated."
+        "evidence": "All four category names and the in-bar percentages are set horizontally."
       },
       "label-long-category": {
         "answer": "n/a",
-        "evidence": "No very long category name: the longest, 'Helping customers', fits on one line under its 21% block."
+        "evidence": "No very long category name: the longest, Helping customers, is two words and fits in full under its 351 px block."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No category labels beside horizontal bars: the names are centred under segments of a single strip."
+        "evidence": "No category labels beside horizontal bars: names sit centred below segments of one bar, not as a left-hand row-label column."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The dark category names on the white page are crisp, and bold 'Checkout' is the darkest."
+        "evidence": "Near-black category names on the white page, with Checkout in bold, are high contrast."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "The bold headline 'Checkout takes a third of store staff hours' sits at top left above the bar."
+        "evidence": "Bold headline 'Checkout takes a third of store staff hours' sits above the bar."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The headline says checkout takes a third, and the largest segment reads 34%."
+        "evidence": "The headline states the finding the bar shows: Checkout's 34% block is about a third and the largest."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The slate subtitle 'Harbor Home store staff hours by task, 2026, % of 1.2M hours' gives the measure, the coverage (Harbor Home stores) and the year."
+        "evidence": "Subtitle 'Harbor Home, all stores, 2026 · Share of 1.2M staff hours' gives coverage (all stores), period (2026) and measure (share of staff hours)."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "The unit (Harbor Home), the measure with its unit (% of 1.2M hours) and the period (2026) can all be read from the subtitle."
+        "evidence": "Reporting unit Harbor Home all stores, measure share of staff hours in % of 1.2M, period 2026 are all in the title block."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The near-black headline and the blue-grey subtitle both stand out clearly on pure white."
+        "evidence": "Near-black bold title and slate-grey subtitle on white both clear 4.5:1."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Source line names the dataset: 'AirDesign worked example: Harbor Home store rotas, 2026 (simulated)'."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The slate-grey source line below the names is dark enough on white to pass 4.5:1."
       }
     },
     "consulting": {
       "comp-one-total": {
         "answer": "yes",
-        "evidence": "The consulting strip divides one pool of staff hours into four task shares (34 + 27 + 21 + 18 = 100) with no overlap."
+        "evidence": "The bar divides one pool of 1.2M staff hours into mutually exclusive tasks totalling 100% (34+27+21+18)."
       },
       "comp-full-bar": {
         "answer": "yes",
-        "evidence": "The electric-blue Checkout block ends near x=690, roughly 34% of the 120–1800 span, and the strip fills the whole width."
+        "evidence": "The electric-blue block reaches x 691 (about a third of the 1680 px bar) and the cool-grey blocks end at 1145, 1498 and 1800, proportional to 27, 21 and 18%, with nothing missing."
       },
       "comp-part-count": {
         "answer": "yes",
-        "evidence": "There are four blocks: one vivid royal blue and three cool greys getting lighter to the right."
+        "evidence": "Four segments only: vivid blue Checkout plus three cool greys."
       },
       "comp-order": {
         "answer": "yes",
-        "evidence": "The shares fall from 34% through 27% and 21%, and Other at 18% closes the strip on the right."
+        "evidence": "Segments descend in size left to right and Other closes the bar at the right."
       },
       "comp-direct-names": {
         "answer": "yes",
-        "evidence": "The names sit right under the segments at about y=548, and 'Helping customers' is centred under the third block. No legend is drawn."
+        "evidence": "Names are set under each segment's centre at y about 548, Checkout in bold under the blue; no legend appears."
       },
       "comp-values": {
         "answer": "yes",
-        "evidence": "The percentages are centred in each block: '34%' in white bold on the bright blue, and the other three in dark type on grey."
+        "evidence": "Each segment carries its percentage at its centre: white bold 34% in the blue, dark 27%, 21%, 18% in the greys."
       },
       "comp-single": {
         "answer": "yes",
-        "evidence": "Only one breakdown strip appears under the title, with nothing set beside it for comparison."
+        "evidence": "Only one 100% bar for Harbor Home; there is no second breakdown beside it."
       },
       "comp-neighbours": {
         "answer": "yes",
-        "evidence": "White hairlines at about x=692, x=1146 and x=1499 split the cool-grey blocks, and the blue is clearly set apart from the first grey."
+        "evidence": "Two-pixel white dividers separate the blue from the first grey and each grey from the next, so the mid and light cool greys are not merged."
       },
       "value-label-exterior-bar": {
         "answer": "n/a",
-        "evidence": "No outside bar labels: every value is inside its segment of the 100% strip."
+        "evidence": "No outside labels: percentages sit inside each segment of the one bar."
       },
       "value-label-exterior-column": {
         "answer": "n/a",
-        "evidence": "No columns: the only shape is a horizontal stacked strip from x=120 to x=1800."
+        "evidence": "No columns: the chart is a single horizontal bar spanning the slide width."
       },
       "value-label-variance": {
         "answer": "n/a",
-        "evidence": "No variance marks: the chart shows a composition and no plan-versus-actual difference."
+        "evidence": "No variance marks: the vivid blue and cool grey segments show static shares of one total."
       },
       "value-label-selective-line": {
         "answer": "n/a",
-        "evidence": "No line chart: four filled shares replace any plotted points."
+        "evidence": "No line chart: a stacked 100% bar with four blocks is shown."
       },
       "value-label-negative-format": {
         "answer": "n/a",
-        "evidence": "No negative values: the smallest share is a positive 18% for Other."
+        "evidence": "No negative values: every printed share in the vivid blue bar is a positive two-digit percentage."
       },
       "value-label-number-precision": {
         "answer": "n/a",
-        "evidence": "No labels longer than three digits: the percentages are two digits, and 1.2M in the subtitle is already scaled."
+        "evidence": "No long numbers: two-digit shares in the bar; the total appears as the scaled 1.2M."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "White on the vivid blue reads cleanly, and the dark '27%' on the darkest cool grey still has strong contrast."
+        "evidence": "White 34% on the saturated #2450FF blue is roughly 5.7:1, and dark text on the light cool greys is well above 4.5:1."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each name is centred under its block's midpoint, so 'Other' clearly names the rightmost light-grey segment."
+        "evidence": "Each name is centred under the segment it names, e.g. Stocking shelves under the 27% block."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The headline word 'Checkout' is repeated as the first segment name, and the subtitle's 'task' matches the task labels."
+        "evidence": "Checkout in the label matches the headline wording exactly; Other is the plain remainder term."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "The labels run horizontally in one row under the strip, with no tilt."
+        "evidence": "Category names run horizontally beneath the bar; nothing is rotated."
       },
       "label-long-category": {
         "answer": "n/a",
-        "evidence": "No very long name: the four names are one or two short words, and the longest, 'Helping customers', fits inside its segment width."
+        "evidence": "No very long category: names run from one word (Other) to two (Stocking shelves), all unabbreviated."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No labels beside horizontal bars: the names hang below the segments of one strip, centred."
+        "evidence": "No row labels beside horizontal bars: the names sit under the segments of a single bar."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The names are in deep navy-black on white, and 'Checkout' is bold."
+        "evidence": "Dark navy-black names on white, bold for Checkout, give strong contrast."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "There is a large heavy title, 'Checkout takes a third of store staff hours', larger than in the other styles."
+        "evidence": "A heavy, larger headline 'Checkout takes a third of store staff hours' heads the exhibit."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The title's 'a third' matches the 34% Checkout share, the biggest block."
+        "evidence": "The headline claim of 'a third' matches the 34% blue block, the biggest share."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The grey subtitle gives the measure (staff hours as % of 1.2M), the coverage (Harbor Home stores) and the period (2026)."
+        "evidence": "Grey subtitle names coverage 'Harbor Home, all stores', period 2026, and measure 'Share of 1.2M staff hours'."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "Harbor Home is the unit, staff hours as a % of 1.2M is the measure, and 2026 is the period, all in the subtitle."
+        "evidence": "Unit (Harbor Home, all stores), measure with unit (share, %, of 1.2M staff hours) and period (2026) are identifiable."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The dark navy title on white is very strong, and the medium-grey subtitle is still easy to read."
+        "evidence": "Very dark navy title and mid-grey subtitle on white both pass AA."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "It cites 'Harbor Home store rotas, 2026 (simulated)' as an AirDesign worked example."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Mid-grey source text on white at y about 591 reads above 4.5:1."
       }
     },
     "editorial": {
       "comp-one-total": {
         "answer": "yes",
-        "evidence": "On the cream page the strip shares out 1.2M hours across four exclusive tasks that sum to 100%."
+        "evidence": "The rust and taupe blocks are four exclusive uses of staff time that add to 100% of Harbor Home's hours."
       },
       "comp-full-bar": {
         "answer": "yes",
-        "evidence": "The rust Checkout block covers about a third and the pale taupe Other about a sixth, and together the four fill the strip from edge to edge."
+        "evidence": "The bar fills the full cream-page column; the rust Checkout block covers about a third and the taupe blocks narrow in step with 27, 21 and 18%."
       },
       "comp-part-count": {
         "answer": "yes",
-        "evidence": "There are four segments: rust, then three warm taupe-greys."
+        "evidence": "Four blocks: rust, then three warm taupe greys."
       },
       "comp-order": {
         "answer": "yes",
-        "evidence": "Rust 34% leads, followed by warm greys at 27% and 21%, and Other 18% sits at the far right."
+        "evidence": "Ordered from the 34% rust block down to 21%, then Other 18% at the far right."
       },
       "comp-direct-names": {
         "answer": "yes",
-        "evidence": "The names are printed under each segment around y=545 ('Checkout' in bold) with no colour key."
+        "evidence": "Names in a grotesk face are centred beneath each block, bold Checkout under the rust; there is no key."
       },
       "comp-values": {
         "answer": "yes",
-        "evidence": "'34%' sits in cream-white bold inside the rust block, and '27%', '21%' and '18%' sit in dark type inside the taupe blocks."
+        "evidence": "White bold 34% sits inside the rust block and dark 27%, 21%, 18% inside the taupe blocks."
       },
       "comp-single": {
         "answer": "yes",
-        "evidence": "One store-hours total is split once, with no second strip."
+        "evidence": "A single breakdown bar; no comparison totals are stacked alongside."
       },
       "comp-neighbours": {
         "answer": "yes",
-        "evidence": "Light cream dividers between the taupe blocks keep the 21% and 18% parts apart despite their similar warm tones."
+        "evidence": "Thin light lines split each block, and the warm greys step from darker #A5A29C-like to pale #D1CEC9-like, so neighbours separate without colour lookup."
       },
       "value-label-exterior-bar": {
         "answer": "n/a",
-        "evidence": "No outside labels on bars: the shares are written inside the rust and taupe blocks."
+        "evidence": "No outside bar labels: every value is printed within its rust or taupe block."
       },
       "value-label-exterior-column": {
         "answer": "n/a",
-        "evidence": "No vertical columns: there is a single horizontal 100% band on a cream background."
+        "evidence": "No columns: one horizontal composition bar on a cream page."
       },
       "value-label-variance": {
         "answer": "n/a",
-        "evidence": "No variance marks: the strip holds a rust 34% block and three taupe blocks of 27%, 21% and 18%, with no deltas."
+        "evidence": "No variance marks: the rust and taupe blocks give static shares of 2026 staff hours."
       },
       "value-label-selective-line": {
         "answer": "n/a",
-        "evidence": "No line chart: shares are shown as area blocks, not points on a line."
+        "evidence": "No line chart: the exhibit is a horizontal part-to-whole bar."
       },
       "value-label-negative-format": {
         "answer": "n/a",
-        "evidence": "No negative numbers: all labels are positive percentages."
+        "evidence": "No negative values: all four labels are positive shares."
       },
       "value-label-number-precision": {
         "answer": "n/a",
-        "evidence": "No value labels exceed three digits; '34%' is the widest label."
+        "evidence": "No labels over three digits: shares are two-digit, and the subtitle total reads 1.2M."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "The light '34%' on burnt orange and the dark '21%' on mid taupe are both clearly legible."
+        "evidence": "White 34% on deep rust is about 5.7:1, and near-black figures on taupe greys exceed 4.5:1."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "'Helping customers' is centred under the third taupe block, so it is clear which part each name refers to."
+        "evidence": "Each name sits under its block's centre, e.g. Helping customers under the 21% taupe block."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The segment name 'Checkout' echoes the headline wording exactly, and the other names are plain tasks."
+        "evidence": "Checkout matches the headline word; Stocking shelves and Helping customers are plain task names."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "The grotesque labels are set flat under the strip and none are angled."
+        "evidence": "All names and figures are horizontal type."
       },
       "label-long-category": {
         "answer": "n/a",
-        "evidence": "No very long category: 'Stocking shelves' and 'Helping customers' are short two-word names that fit on one line."
+        "evidence": "No very long category name: Helping customers is the longest and is shown whole beneath its block."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No labels beside horizontal bars: the names are centred beneath the segments of one band."
+        "evidence": "No category labels beside horizontal bars: names are centred beneath the one bar's blocks."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The near-black labels on the cream page have strong contrast."
+        "evidence": "Near-black names on the warm cream background are high contrast."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "The black grotesque headline 'Checkout takes a third of store staff hours' sits at top left."
+        "evidence": "Bold grotesk headline 'Checkout takes a third of store staff hours' at top left."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The headline claim of a third matches the rust 34% segment."
+        "evidence": "The headline gives the finding shown by the largest, rust-coloured 34% block."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The warm-grey subtitle names Harbor Home stores, the year 2026 and the measure as % of 1.2M staff hours."
+        "evidence": "Warm-grey subtitle supplies Harbor Home all stores, 2026, and 'Share of 1.2M staff hours'."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "The subtitle gives the entity (Harbor Home), the measure and unit (% of 1.2M hours) and the period (2026)."
+        "evidence": "The reader can find the unit (Harbor Home, all stores), measure (share of 1.2M staff hours, %) and period (2026)."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The black headline on cream is strong, and the warm-grey subtitle is softer but still easy to read."
+        "evidence": "Near-black title and warm mid-grey subtitle on cream both pass AA."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names the 'Harbor Home store rotas, 2026 (simulated)' worked example as the data behind the bar."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Warm-grey source line on cream remains above 4.5:1."
       }
     },
     "midnight": {
       "comp-one-total": {
         "answer": "yes",
-        "evidence": "On the dark navy slide one 1.2M-hour total is split across four tasks totalling 100%, with no overlap."
+        "evidence": "On the dark slide the four blocks partition one total of staff hours into exclusive tasks summing to 100%."
       },
       "comp-full-bar": {
         "answer": "yes",
-        "evidence": "The periwinkle Checkout block spans about a third of the 120–1800 strip, and the slate blocks fill the rest with no gap at the end."
+        "evidence": "The periwinkle Checkout block and three slate blocks fill the full bar width; their lengths step down in line with 34, 27, 21 and 18%."
       },
       "comp-part-count": {
         "answer": "yes",
-        "evidence": "There are four parts: a light periwinkle block followed by three slate greys that get darker to the right."
+        "evidence": "Four blocks: light periwinkle followed by three slate tones."
       },
       "comp-order": {
         "answer": "yes",
-        "evidence": "The order is 34% Checkout, 27% Stocking shelves, 21% Helping customers, then Other at 18% on the right."
+        "evidence": "Largest to smallest left to right, ending with Other on the darkest slate block."
       },
       "comp-direct-names": {
         "answer": "yes",
-        "evidence": "The light-coloured names sit directly under each segment, with 'Checkout' bold white. No legend is used."
+        "evidence": "White names are centred under each block on the navy page, bold Checkout under the periwinkle; no key."
       },
       "comp-values": {
         "answer": "yes",
-        "evidence": "'34%' is printed in dark bold inside the periwinkle block, and the slate segments carry white '27%', '21%' and '18%'."
+        "evidence": "Dark bold 34% inside the periwinkle block; white 27%, 21% and 18% inside the slate blocks."
       },
       "comp-single": {
         "answer": "yes",
-        "evidence": "A single breakdown strip spans the slide, with no other total beside it."
+        "evidence": "One bar, one breakdown of store hours; nothing to compare beside it."
       },
       "comp-neighbours": {
         "answer": "yes",
-        "evidence": "Thin dark seams at each boundary and the step from mid-slate to darker slate keep the neighbouring segments apart."
+        "evidence": "Thin dark navy seams split each block, and the slates darken from #6B7280-like to #3D4455-like, so adjacent blocks are distinguishable."
       },
       "value-label-exterior-bar": {
         "answer": "n/a",
-        "evidence": "No outside bar labels: the values are drawn inside the periwinkle and slate blocks."
+        "evidence": "No outside labels: percentages are inside each block, dark on periwinkle and white on slate."
       },
       "value-label-exterior-column": {
         "answer": "n/a",
-        "evidence": "No vertical columns: the exhibit is one horizontal band on navy."
+        "evidence": "No columns: a single horizontal bar across the dark slide."
       },
       "value-label-variance": {
         "answer": "n/a",
-        "evidence": "No variance marks: a periwinkle 34% block sits beside three slate blocks marked 27%, 21% and 18%, with no difference bars."
+        "evidence": "No variance marks: four periwinkle and slate blocks show this year's split of staff time on the dark slide."
       },
       "value-label-selective-line": {
         "answer": "n/a",
-        "evidence": "No line chart: the shares are shown as filled blocks on a dark ground."
+        "evidence": "No line chart: a horizontal 100% bar is shown."
       },
       "value-label-negative-format": {
         "answer": "n/a",
-        "evidence": "No negative values: all four shares are positive."
+        "evidence": "No negative values: each label inside the periwinkle or slate blocks is a positive percentage."
       },
       "value-label-number-precision": {
         "answer": "n/a",
-        "evidence": "No labels longer than three digits: the value labels are two-digit percentages."
+        "evidence": "No value labels longer than three digits: two-digit shares; total shown as 1.2M."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "The dark '34%' on light periwinkle is strong, and the white '18%' on the darkest slate block is still clearly readable."
+        "evidence": "Dark navy 34% on the light periwinkle is about 6:1; white 27% on the lightest slate is near 4.8:1 and white on the darker slates is higher."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The names are centred below their slate blocks, so it is clear that 'Other' names the darkest last block."
+        "evidence": "White names line up under the centre of their blocks, e.g. Other under the darkest slate block at right."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The first label repeats the headline's word 'Checkout'. The others are plain task names that match 'by task' in the subtitle."
+        "evidence": "Checkout matches the headline's subject; the remaining names are plain task words."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "The white labels lie flat on one baseline under the strip."
+        "evidence": "White names and in-bar values are all horizontal."
       },
       "label-long-category": {
         "answer": "n/a",
-        "evidence": "No very long category: the longest, 'Helping customers', fits on one line with room to spare."
+        "evidence": "No very long category: the two-word Helping customers is the longest and appears in full."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No category labels beside horizontal bars: the names are centred under the parts of one strip."
+        "evidence": "No labels beside horizontal bars: names are centred under segments of one bar."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The off-white names on deep navy have very strong contrast."
+        "evidence": "White category names on the near-black navy background are very high contrast."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "The white bold title 'Checkout takes a third of store staff hours' sits at top left on navy."
+        "evidence": "White bold headline 'Checkout takes a third of store staff hours' tops the dark slide."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The title's 'a third' is backed by the 34% periwinkle segment."
+        "evidence": "The headline matches the periwinkle 34% block being the largest share, about one third."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The blue-grey subtitle gives Harbor Home stores, 2026 and % of 1.2M hours as the measure."
+        "evidence": "Light-grey subtitle gives Harbor Home all stores, 2026, and 'Share of 1.2M staff hours'."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "Harbor Home (unit), staff hours as % of 1.2M (measure) and 2026 (period) can all be read under the title."
+        "evidence": "Unit, measure with unit (share of 1.2M staff hours) and period 2026 are in the subtitle."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The white title on navy is very strong, and the muted blue-grey subtitle is still comfortably legible against the dark ground."
+        "evidence": "White title and pale blue-grey subtitle on dark navy both exceed 4.5:1."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "It credits 'AirDesign worked example: Harbor Home store rotas, 2026 (simulated)'."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Blue-grey source text on the navy background reads around 6:1 or more."
       }
     },
     "neutral": {
       "comp-one-total": {
         "answer": "yes",
-        "evidence": "The neutral strip parts out one staff-hour total into four exclusive task shares adding to 100%."
+        "evidence": "Royal-blue and grey blocks are four exclusive shares of the same staff-hour total, adding to 100%."
       },
       "comp-full-bar": {
         "answer": "yes",
-        "evidence": "The cobalt 34% block reaches about x=690, and the 27%, 21% and 18% greys fill out to x=1800, so nothing is missing."
+        "evidence": "The royal-blue block ends at about x 691 of a 120-1800 bar (34%), and the neutral greys end at about 1145, 1498 and 1800, matching their shares."
       },
       "comp-part-count": {
         "answer": "yes",
-        "evidence": "The strip has four segments: cobalt plus three neutral greys."
+        "evidence": "Four blocks: royal blue then three neutral greys."
       },
       "comp-order": {
         "answer": "yes",
-        "evidence": "The shares descend 34 > 27 > 21, and the residual Other (18%) is placed last."
+        "evidence": "Blocks run 34, 27, 21% by size, with Other (18%) placed last."
       },
       "comp-direct-names": {
         "answer": "yes",
-        "evidence": "Each task name is set under its block around y=540 in a clean sans, and there is no key."
+        "evidence": "Sans-serif names sit under each block's middle, bold Checkout beneath the royal blue; no legend is drawn."
       },
       "comp-values": {
         "answer": "yes",
-        "evidence": "The values are centred inside every block: white bold '34%' on cobalt and dark '27%', '21%' and '18%' on the greys."
+        "evidence": "White bold 34% within the blue; black 27%, 21%, 18% within each grey."
       },
       "comp-single": {
         "answer": "yes",
-        "evidence": "The chart has one breakdown with no second comparison bar."
+        "evidence": "Only one bar, a single breakdown of Harbor Home hours."
       },
       "comp-neighbours": {
         "answer": "yes",
-        "evidence": "White gaps between the three pure greys mark each boundary clearly, even where the greys are close in value."
+        "evidence": "White hairline gaps between blocks plus a dark-to-light grey ramp (#A1A2A4-like to #D0D1D2-like) separate neighbours."
       },
       "value-label-exterior-bar": {
         "answer": "n/a",
-        "evidence": "No outside labels on bars: the percentages sit inside the cobalt and grey parts."
+        "evidence": "No outside labels: each percentage is printed inside its block."
       },
       "value-label-exterior-column": {
         "answer": "n/a",
-        "evidence": "No vertical columns: there is one flat horizontal band."
+        "evidence": "No vertical columns: the exhibit is one horizontal stacked bar of four royal-blue and grey blocks."
       },
       "value-label-variance": {
         "answer": "n/a",
-        "evidence": "No variance marks are drawn, only shares of one whole."
+        "evidence": "No variance marks: royal blue plus three greys show one static split of the 1.2M hours."
       },
       "value-label-selective-line": {
         "answer": "n/a",
-        "evidence": "No line chart: a cobalt 34% rectangle and three grey rectangles form one horizontal strip with labels below."
+        "evidence": "No line chart: the exhibit is a single segmented bar spanning the white slide."
       },
       "value-label-negative-format": {
         "answer": "n/a",
-        "evidence": "No negative values are shown; every share is above zero."
+        "evidence": "No negative values: all labels are positive two-digit shares."
       },
       "value-label-number-precision": {
         "answer": "n/a",
-        "evidence": "No value labels longer than three digits: the cobalt and grey blocks carry two-digit shares such as '34%' and '18%'."
+        "evidence": "No value labels longer than three digits: each segment label is a two-digit percentage such as 34% in the royal-blue block."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "White on cobalt and dark text on the neutral greys are all clearly legible at normal size."
+        "evidence": "White on the #315CD6-like royal blue is about 5.7:1; black on the neutral greys is far above 4.5:1."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "'Stocking shelves' is centred under the second grey block, so each name ties to one segment without doubt."
+        "evidence": "Names are centred under the block they name, e.g. Checkout under the royal-blue block."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "'Checkout' in the label row matches the headline term, and the task names follow the subtitle's 'by task'."
+        "evidence": "The label Checkout uses the same word as the headline; other names are plain."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "The labels are level text in a single row beneath the strip."
+        "evidence": "All name and value text is horizontal."
       },
       "label-long-category": {
         "answer": "n/a",
-        "evidence": "No very long category name: 'Helping customers' is the longest and sits on one line under 21%."
+        "evidence": "No very long category name: the longest one is Helping customers at two words printed in full."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No labels beside horizontal bars: the names are centred under the segments of one band."
+        "evidence": "No category labels beside horizontal bars: names are placed below the one bar."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The black sans labels on the white ground are fully legible."
+        "evidence": "Black sans-serif names on white are high contrast."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "The headline 'Checkout takes a third of store staff hours' is set bold above the grey subtitle."
+        "evidence": "Bold sans headline 'Checkout takes a third of store staff hours'."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The finding (a third) matches the 34% cobalt share."
+        "evidence": "The headline matches the leading royal-blue 34% block."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The grey subtitle reads 'Harbor Home store staff hours by task, 2026, % of 1.2M hours', giving the measure, coverage and year."
+        "evidence": "Grey subtitle lists Harbor Home all stores, 2026, 'Share of 1.2M staff hours'."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "The reporting unit Harbor Home, the measure '% of 1.2M hours' and the period 2026 are all present."
+        "evidence": "Unit, measure (share of staff hours in %, base 1.2M) and period (2026) are given in the subtitle."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The black headline is strong, and the mid-grey subtitle on white is still clearly readable."
+        "evidence": "Black title and mid-grey subtitle on white pass AA."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Cites Harbor Home store rotas, 2026, flagged as a simulated AirDesign worked example."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Mid-grey source line on white passes 4.5:1."
       }
     },
     "technical": {
       "comp-one-total": {
         "answer": "yes",
-        "evidence": "On the faint blue-white page one total of 1.2M hours is split into four tasks that sum to 100%."
+        "evidence": "The navy and blue-grey blocks split one staff-hour total into four non-overlapping tasks that total 100%."
       },
       "comp-full-bar": {
         "answer": "yes",
-        "evidence": "The strip sits a little higher (about y=380–508) and still fills x=120–1800, with the deep blue 34% block about a third of it."
+        "evidence": "The navy block spans about a third of the 120-1800 bar and the blue-grey blocks step down to the right end, proportional to 27, 21 and 18%."
       },
       "comp-part-count": {
         "answer": "yes",
-        "evidence": "There are four blocks: a deep steel blue and three blue-tinted greys."
+        "evidence": "Four blocks: dark navy plus three blue-greys."
       },
       "comp-order": {
         "answer": "yes",
-        "evidence": "The shares go 34%, 27%, 21%, then Other 18% at the right end."
+        "evidence": "Biggest share first (navy 34%) down to 21%, with Other last."
       },
       "comp-direct-names": {
         "answer": "yes",
-        "evidence": "The names are written under each block at about y=534 in a wide grotesque, with 'Checkout' bold and no legend."
+        "evidence": "Names in a wide grotesk are centred under each block, bold Checkout under the navy; there is no key."
       },
       "comp-values": {
         "answer": "yes",
-        "evidence": "White bold '34%' sits inside the steel-blue block, and dark '27%', '21%' and '18%' sit inside the slate-tinted greys."
+        "evidence": "White bold 34% inside the navy block; dark navy 27%, 21%, 18% inside the blue-greys."
       },
       "comp-single": {
         "answer": "yes",
-        "evidence": "A single breakdown is shown, with no side-by-side totals."
+        "evidence": "A single bar showing one breakdown."
       },
       "comp-neighbours": {
         "answer": "yes",
-        "evidence": "Pale dividers separate the blue-grey blocks, so 21% and 18% are clearly two parts."
+        "evidence": "Pale seams between blocks and a clear lightness step from #9EA2AD-like to #C9CDD6-like blue-grey keep neighbours apart."
       },
       "value-label-exterior-bar": {
         "answer": "n/a",
-        "evidence": "No outside bar labels: each share label sits inside its block of the strip."
+        "evidence": "No outside labels: values are printed inside the navy and blue-grey blocks."
       },
       "value-label-exterior-column": {
         "answer": "n/a",
-        "evidence": "No columns: there is one horizontal composition strip."
+        "evidence": "No columns: one horizontal composition bar on a pale blue-white slide."
       },
       "value-label-variance": {
         "answer": "n/a",
-        "evidence": "No variance marks: the chart shows only shares, with no deltas or arrows."
+        "evidence": "No variance marks: the navy and blue-grey blocks form a single static composition of staff time."
       },
       "value-label-selective-line": {
         "answer": "n/a",
-        "evidence": "No line chart: the exhibit is a segmented band, not a line."
+        "evidence": "No line chart: the exhibit is a 100% horizontal bar."
       },
       "value-label-negative-format": {
         "answer": "n/a",
-        "evidence": "No negative values: all four percentages are positive."
+        "evidence": "No negative values: the four figures printed in the navy-to-blue-grey bar are positive percentages."
       },
       "value-label-number-precision": {
         "answer": "n/a",
-        "evidence": "No long numbers: the labels are two-digit percents, and the total is written as 1.2M."
+        "evidence": "No long value labels: two-digit percentages; total abbreviated to 1.2M."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "White on the dark steel blue is strong, and the dark '18%' on the lightest blue-grey is clearly readable."
+        "evidence": "White on the dark #23509E-like navy is about 8:1; dark navy text on light blue-greys is well above 4.5:1."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each label is centred under the block it names; 'Other' sits under the palest rightmost segment."
+        "evidence": "Each name is centred under its block, e.g. Stocking shelves under the 27% blue-grey block."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "'Checkout' as a label matches the title's subject, and the task names fit the subtitle's 'by task'."
+        "evidence": "Checkout repeats the headline's term; other names are plain task words."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "The wide grotesque labels are all horizontal on one baseline."
+        "evidence": "Every label is horizontal."
       },
       "label-long-category": {
         "answer": "n/a",
-        "evidence": "No very long name: the labels are at most two words, and 'Helping customers' fits on one line."
+        "evidence": "No very long category: Helping customers is the longest and shows unabridged under its block."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No category labels beside horizontal bars: the names are centred under segments of one strip."
+        "evidence": "No category labels beside horizontal bars: names sit below one segmented bar."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The dark navy-black labels on the near-white bluish ground read clearly."
+        "evidence": "Dark navy names on the near-white blue-tinted page are high contrast."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "The wide bold title 'Checkout takes a third of store staff hours' sits at top left around y=299."
+        "evidence": "Wide bold grotesk headline 'Checkout takes a third of store staff hours'."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "'A third' in the title matches the 34% steel-blue segment."
+        "evidence": "The headline matches the navy 34% block as the largest share."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The slate-blue subtitle states Harbor Home stores, 2026 and the measure as % of 1.2M staff hours."
+        "evidence": "Slate subtitle gives 'Harbor Home, all stores, 2026 · Share of 1.2M staff hours'."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "The entity (Harbor Home), the measure with its unit (% of 1.2M hours) and the period (2026) are all given."
+        "evidence": "Reporting unit, measure in % of 1.2M staff hours and the 2026 period are readable in the title block."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The dark navy title and the slate subtitle both contrast clearly with the pale blue-white page."
+        "evidence": "Dark navy title and slate subtitle on the pale background pass AA."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Source names Harbor Home store rotas, 2026 (simulated) from an AirDesign worked example."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Slate source text on the pale blue-white page passes 4.5:1."
       }
     }
   },
@@ -2342,6 +2390,657 @@
           "settledBy": []
         }
       ]
+    },
+    {
+      "definition": "sha256:ac4528c6b7d3903dfd8661817fe49a31b459bfcb4ef76670c44910d959082551",
+      "checklist": "sha256:5faeb1c0a479117ed477ec1d15a9fccac9a1dab21634e7d153ccd774ccf1dd3c",
+      "images": {
+        "clinical": "sha256:3526d1a8e7306aa0ae1be81b25b5b235987f3157d136ae864c93440b0022732a",
+        "consulting": "sha256:a5928f12c4b7be5810742240ecafd68a9ac3e543de7b06134947a6791c15c9d2",
+        "editorial": "sha256:80e971c24fa14982266b2cab53386f758db821786ea7a05d683644e83393e0b9",
+        "midnight": "sha256:92f28a6bd00975f0a874c33ec3565a1d7b0b809aec28834ca1e584e8f66ab93c",
+        "neutral": "sha256:6cf92a98930c7caf008012a39e32cb661f7f0ee430e5156a0805a0db5960faaf",
+        "technical": "sha256:13317dbe9057c2ad3ffe0d5bb1d1b33b37f0ad40b8fc272f4490b3d35e62d5b8"
+      },
+      "date": "2026-12-05",
+      "answers": {
+        "clinical": {
+          "comp-one-total": {
+            "answer": "yes",
+            "evidence": "Four tasks split Harbor Home's 1.2M staff hours: 34% Checkout, 27% Stocking shelves, 21% Helping customers, 18% Other, which add to 100%. Each hour falls in one task."
+          },
+          "comp-full-bar": {
+            "answer": "yes",
+            "evidence": "The bar runs from x=120 to x=1800 with nothing missing. The 34% block takes about a third of that width and the 18% Other block about a sixth."
+          },
+          "comp-part-count": {
+            "answer": "yes",
+            "evidence": "The bar has exactly four segments: one blue (0060b8-like) and three greys."
+          },
+          "comp-order": {
+            "answer": "yes",
+            "evidence": "Segments run left to right from largest to smallest (34, 27, 21) and Other at 18% sits last at the right end."
+          },
+          "comp-direct-names": {
+            "answer": "yes",
+            "evidence": "Each name is centred under its own segment, with bold 'Checkout' under the blue block. There is no key."
+          },
+          "comp-values": {
+            "answer": "yes",
+            "evidence": "Every share is printed inside its segment at mid-height: white bold '34%' on the blue, and dark '27%', '21%' and '18%' on the greys."
+          },
+          "comp-single": {
+            "answer": "yes",
+            "evidence": "One 1.2M-hour total is broken down. No second bar or comparison total appears."
+          },
+          "comp-neighbours": {
+            "answer": "yes",
+            "evidence": "A thin white divider separates each pair of segments, so the 27% and 21% greys stay distinct even though their tones are close."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No outside labels on bars: the four percentages sit inside one 100% strip instead."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No vertical columns: the exhibit is a single horizontal strip about 128px tall."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks: there are only shares of one total, with no delta bars or triangles."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart: the data is drawn as four filled rectangles in a row."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative values: the strip shows only positive shares, a white '34%' on blue and dark '27%', '21%' and '18%' on grey."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "No value label is longer than three digits: each is a two-digit percentage such as '21%'."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "White bold '34%' on the saturated mid-blue and near-black '18%' on the palest grey both read clearly, well above 4.5:1 by eye."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "'Stocking shelves' sits directly under the second block and 'Other' under the last, so each name clearly belongs to the segment above it."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "'Checkout' under the bar uses the same word as the headline 'Checkout takes a third…', and 'by task' in the subtitle matches the task names."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All four category names and all four percentages are set level and none are rotated."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long category name: the longest, 'Helping customers', fits on one line under its 21% block."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category labels beside horizontal bars: the names are centred under segments of a single strip."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The dark category names on the white page are crisp, and bold 'Checkout' is the darkest."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The bold headline 'Checkout takes a third of store staff hours' sits at top left above the bar."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The headline says checkout takes a third, and the largest segment reads 34%."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The slate subtitle 'Harbor Home store staff hours by task, 2026, % of 1.2M hours' gives the measure, the coverage (Harbor Home stores) and the year."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "The unit (Harbor Home), the measure with its unit (% of 1.2M hours) and the period (2026) can all be read from the subtitle."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The near-black headline and the blue-grey subtitle both stand out clearly on pure white."
+          }
+        },
+        "consulting": {
+          "comp-one-total": {
+            "answer": "yes",
+            "evidence": "The consulting strip divides one pool of staff hours into four task shares (34 + 27 + 21 + 18 = 100) with no overlap."
+          },
+          "comp-full-bar": {
+            "answer": "yes",
+            "evidence": "The electric-blue Checkout block ends near x=690, roughly 34% of the 120–1800 span, and the strip fills the whole width."
+          },
+          "comp-part-count": {
+            "answer": "yes",
+            "evidence": "There are four blocks: one vivid royal blue and three cool greys getting lighter to the right."
+          },
+          "comp-order": {
+            "answer": "yes",
+            "evidence": "The shares fall from 34% through 27% and 21%, and Other at 18% closes the strip on the right."
+          },
+          "comp-direct-names": {
+            "answer": "yes",
+            "evidence": "The names sit right under the segments at about y=548, and 'Helping customers' is centred under the third block. No legend is drawn."
+          },
+          "comp-values": {
+            "answer": "yes",
+            "evidence": "The percentages are centred in each block: '34%' in white bold on the bright blue, and the other three in dark type on grey."
+          },
+          "comp-single": {
+            "answer": "yes",
+            "evidence": "Only one breakdown strip appears under the title, with nothing set beside it for comparison."
+          },
+          "comp-neighbours": {
+            "answer": "yes",
+            "evidence": "White hairlines at about x=692, x=1146 and x=1499 split the cool-grey blocks, and the blue is clearly set apart from the first grey."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No outside bar labels: every value is inside its segment of the 100% strip."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No columns: the only shape is a horizontal stacked strip from x=120 to x=1800."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks: the chart shows a composition and no plan-versus-actual difference."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart: four filled shares replace any plotted points."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative values: the smallest share is a positive 18% for Other."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "No labels longer than three digits: the percentages are two digits, and 1.2M in the subtitle is already scaled."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "White on the vivid blue reads cleanly, and the dark '27%' on the darkest cool grey still has strong contrast."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each name is centred under its block's midpoint, so 'Other' clearly names the rightmost light-grey segment."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The headline word 'Checkout' is repeated as the first segment name, and the subtitle's 'task' matches the task labels."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The labels run horizontally in one row under the strip, with no tilt."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long name: the four names are one or two short words, and the longest, 'Helping customers', fits inside its segment width."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No labels beside horizontal bars: the names hang below the segments of one strip, centred."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The names are in deep navy-black on white, and 'Checkout' is bold."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "There is a large heavy title, 'Checkout takes a third of store staff hours', larger than in the other styles."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The title's 'a third' matches the 34% Checkout share, the biggest block."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The grey subtitle gives the measure (staff hours as % of 1.2M), the coverage (Harbor Home stores) and the period (2026)."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Harbor Home is the unit, staff hours as a % of 1.2M is the measure, and 2026 is the period, all in the subtitle."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The dark navy title on white is very strong, and the medium-grey subtitle is still easy to read."
+          }
+        },
+        "editorial": {
+          "comp-one-total": {
+            "answer": "yes",
+            "evidence": "On the cream page the strip shares out 1.2M hours across four exclusive tasks that sum to 100%."
+          },
+          "comp-full-bar": {
+            "answer": "yes",
+            "evidence": "The rust Checkout block covers about a third and the pale taupe Other about a sixth, and together the four fill the strip from edge to edge."
+          },
+          "comp-part-count": {
+            "answer": "yes",
+            "evidence": "There are four segments: rust, then three warm taupe-greys."
+          },
+          "comp-order": {
+            "answer": "yes",
+            "evidence": "Rust 34% leads, followed by warm greys at 27% and 21%, and Other 18% sits at the far right."
+          },
+          "comp-direct-names": {
+            "answer": "yes",
+            "evidence": "The names are printed under each segment around y=545 ('Checkout' in bold) with no colour key."
+          },
+          "comp-values": {
+            "answer": "yes",
+            "evidence": "'34%' sits in cream-white bold inside the rust block, and '27%', '21%' and '18%' sit in dark type inside the taupe blocks."
+          },
+          "comp-single": {
+            "answer": "yes",
+            "evidence": "One store-hours total is split once, with no second strip."
+          },
+          "comp-neighbours": {
+            "answer": "yes",
+            "evidence": "Light cream dividers between the taupe blocks keep the 21% and 18% parts apart despite their similar warm tones."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No outside labels on bars: the shares are written inside the rust and taupe blocks."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No vertical columns: there is a single horizontal 100% band on a cream background."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks: the strip holds a rust 34% block and three taupe blocks of 27%, 21% and 18%, with no deltas."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart: shares are shown as area blocks, not points on a line."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative numbers: all labels are positive percentages."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "No value labels exceed three digits; '34%' is the widest label."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "The light '34%' on burnt orange and the dark '21%' on mid taupe are both clearly legible."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "'Helping customers' is centred under the third taupe block, so it is clear which part each name refers to."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The segment name 'Checkout' echoes the headline wording exactly, and the other names are plain tasks."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The grotesque labels are set flat under the strip and none are angled."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long category: 'Stocking shelves' and 'Helping customers' are short two-word names that fit on one line."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No labels beside horizontal bars: the names are centred beneath the segments of one band."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The near-black labels on the cream page have strong contrast."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The black grotesque headline 'Checkout takes a third of store staff hours' sits at top left."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The headline claim of a third matches the rust 34% segment."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The warm-grey subtitle names Harbor Home stores, the year 2026 and the measure as % of 1.2M staff hours."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "The subtitle gives the entity (Harbor Home), the measure and unit (% of 1.2M hours) and the period (2026)."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The black headline on cream is strong, and the warm-grey subtitle is softer but still easy to read."
+          }
+        },
+        "midnight": {
+          "comp-one-total": {
+            "answer": "yes",
+            "evidence": "On the dark navy slide one 1.2M-hour total is split across four tasks totalling 100%, with no overlap."
+          },
+          "comp-full-bar": {
+            "answer": "yes",
+            "evidence": "The periwinkle Checkout block spans about a third of the 120–1800 strip, and the slate blocks fill the rest with no gap at the end."
+          },
+          "comp-part-count": {
+            "answer": "yes",
+            "evidence": "There are four parts: a light periwinkle block followed by three slate greys that get darker to the right."
+          },
+          "comp-order": {
+            "answer": "yes",
+            "evidence": "The order is 34% Checkout, 27% Stocking shelves, 21% Helping customers, then Other at 18% on the right."
+          },
+          "comp-direct-names": {
+            "answer": "yes",
+            "evidence": "The light-coloured names sit directly under each segment, with 'Checkout' bold white. No legend is used."
+          },
+          "comp-values": {
+            "answer": "yes",
+            "evidence": "'34%' is printed in dark bold inside the periwinkle block, and the slate segments carry white '27%', '21%' and '18%'."
+          },
+          "comp-single": {
+            "answer": "yes",
+            "evidence": "A single breakdown strip spans the slide, with no other total beside it."
+          },
+          "comp-neighbours": {
+            "answer": "yes",
+            "evidence": "Thin dark seams at each boundary and the step from mid-slate to darker slate keep the neighbouring segments apart."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No outside bar labels: the values are drawn inside the periwinkle and slate blocks."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No vertical columns: the exhibit is one horizontal band on navy."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks: a periwinkle 34% block sits beside three slate blocks marked 27%, 21% and 18%, with no difference bars."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart: the shares are shown as filled blocks on a dark ground."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative values: all four shares are positive."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "No labels longer than three digits: the value labels are two-digit percentages."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "The dark '34%' on light periwinkle is strong, and the white '18%' on the darkest slate block is still clearly readable."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The names are centred below their slate blocks, so it is clear that 'Other' names the darkest last block."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The first label repeats the headline's word 'Checkout'. The others are plain task names that match 'by task' in the subtitle."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The white labels lie flat on one baseline under the strip."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long category: the longest, 'Helping customers', fits on one line with room to spare."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category labels beside horizontal bars: the names are centred under the parts of one strip."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The off-white names on deep navy have very strong contrast."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The white bold title 'Checkout takes a third of store staff hours' sits at top left on navy."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The title's 'a third' is backed by the 34% periwinkle segment."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The blue-grey subtitle gives Harbor Home stores, 2026 and % of 1.2M hours as the measure."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Harbor Home (unit), staff hours as % of 1.2M (measure) and 2026 (period) can all be read under the title."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The white title on navy is very strong, and the muted blue-grey subtitle is still comfortably legible against the dark ground."
+          }
+        },
+        "neutral": {
+          "comp-one-total": {
+            "answer": "yes",
+            "evidence": "The neutral strip parts out one staff-hour total into four exclusive task shares adding to 100%."
+          },
+          "comp-full-bar": {
+            "answer": "yes",
+            "evidence": "The cobalt 34% block reaches about x=690, and the 27%, 21% and 18% greys fill out to x=1800, so nothing is missing."
+          },
+          "comp-part-count": {
+            "answer": "yes",
+            "evidence": "The strip has four segments: cobalt plus three neutral greys."
+          },
+          "comp-order": {
+            "answer": "yes",
+            "evidence": "The shares descend 34 > 27 > 21, and the residual Other (18%) is placed last."
+          },
+          "comp-direct-names": {
+            "answer": "yes",
+            "evidence": "Each task name is set under its block around y=540 in a clean sans, and there is no key."
+          },
+          "comp-values": {
+            "answer": "yes",
+            "evidence": "The values are centred inside every block: white bold '34%' on cobalt and dark '27%', '21%' and '18%' on the greys."
+          },
+          "comp-single": {
+            "answer": "yes",
+            "evidence": "The chart has one breakdown with no second comparison bar."
+          },
+          "comp-neighbours": {
+            "answer": "yes",
+            "evidence": "White gaps between the three pure greys mark each boundary clearly, even where the greys are close in value."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No outside labels on bars: the percentages sit inside the cobalt and grey parts."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No vertical columns: there is one flat horizontal band."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks are drawn, only shares of one whole."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart: a cobalt 34% rectangle and three grey rectangles form one horizontal strip with labels below."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative values are shown; every share is above zero."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "No value labels longer than three digits: the cobalt and grey blocks carry two-digit shares such as '34%' and '18%'."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "White on cobalt and dark text on the neutral greys are all clearly legible at normal size."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "'Stocking shelves' is centred under the second grey block, so each name ties to one segment without doubt."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "'Checkout' in the label row matches the headline term, and the task names follow the subtitle's 'by task'."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The labels are level text in a single row beneath the strip."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long category name: 'Helping customers' is the longest and sits on one line under 21%."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No labels beside horizontal bars: the names are centred under the segments of one band."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The black sans labels on the white ground are fully legible."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The headline 'Checkout takes a third of store staff hours' is set bold above the grey subtitle."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The finding (a third) matches the 34% cobalt share."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The grey subtitle reads 'Harbor Home store staff hours by task, 2026, % of 1.2M hours', giving the measure, coverage and year."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "The reporting unit Harbor Home, the measure '% of 1.2M hours' and the period 2026 are all present."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The black headline is strong, and the mid-grey subtitle on white is still clearly readable."
+          }
+        },
+        "technical": {
+          "comp-one-total": {
+            "answer": "yes",
+            "evidence": "On the faint blue-white page one total of 1.2M hours is split into four tasks that sum to 100%."
+          },
+          "comp-full-bar": {
+            "answer": "yes",
+            "evidence": "The strip sits a little higher (about y=380–508) and still fills x=120–1800, with the deep blue 34% block about a third of it."
+          },
+          "comp-part-count": {
+            "answer": "yes",
+            "evidence": "There are four blocks: a deep steel blue and three blue-tinted greys."
+          },
+          "comp-order": {
+            "answer": "yes",
+            "evidence": "The shares go 34%, 27%, 21%, then Other 18% at the right end."
+          },
+          "comp-direct-names": {
+            "answer": "yes",
+            "evidence": "The names are written under each block at about y=534 in a wide grotesque, with 'Checkout' bold and no legend."
+          },
+          "comp-values": {
+            "answer": "yes",
+            "evidence": "White bold '34%' sits inside the steel-blue block, and dark '27%', '21%' and '18%' sit inside the slate-tinted greys."
+          },
+          "comp-single": {
+            "answer": "yes",
+            "evidence": "A single breakdown is shown, with no side-by-side totals."
+          },
+          "comp-neighbours": {
+            "answer": "yes",
+            "evidence": "Pale dividers separate the blue-grey blocks, so 21% and 18% are clearly two parts."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No outside bar labels: each share label sits inside its block of the strip."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No columns: there is one horizontal composition strip."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks: the chart shows only shares, with no deltas or arrows."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart: the exhibit is a segmented band, not a line."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative values: all four percentages are positive."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "No long numbers: the labels are two-digit percents, and the total is written as 1.2M."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "White on the dark steel blue is strong, and the dark '18%' on the lightest blue-grey is clearly readable."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each label is centred under the block it names; 'Other' sits under the palest rightmost segment."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "'Checkout' as a label matches the title's subject, and the task names fit the subtitle's 'by task'."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The wide grotesque labels are all horizontal on one baseline."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long name: the labels are at most two words, and 'Helping customers' fits on one line."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category labels beside horizontal bars: the names are centred under segments of one strip."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The dark navy-black labels on the near-white bluish ground read clearly."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The wide bold title 'Checkout takes a third of store staff hours' sits at top left around y=299."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "'A third' in the title matches the 34% steel-blue segment."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The slate-blue subtitle states Harbor Home stores, 2026 and the measure as % of 1.2M staff hours."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "The entity (Harbor Home), the measure with its unit (% of 1.2M hours) and the period (2026) are all given."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The dark navy title and the slate subtitle both contrast clearly with the pale blue-white page."
+          }
+        }
+      }
     }
   ]
 }
