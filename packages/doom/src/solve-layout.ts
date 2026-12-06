@@ -162,7 +162,7 @@ function flowPlan(context: Context, layout: Flow, flow: readonly Node[], w: numb
   for (const item of items) {
     const line = lines[lines.length - 1]!
     const next = running + (line.length > 0 ? gap : 0) + item.main
-    if (layout.wrap === true && innerMain !== null && line.length > 0 && next > innerMain) {
+    if (layout.wrap === true && innerMain !== null && line.length > 0 && next > innerMain + 1e-6) {
       lines.push([item])
       running = item.main
     } else {
