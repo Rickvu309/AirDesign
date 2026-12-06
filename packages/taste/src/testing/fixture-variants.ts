@@ -7,7 +7,6 @@ import { hpcClusterPoster } from "./hpc-cluster-poster-sample.js"
 import { eventDrivenPoster } from "./event-driven-poster-sample.js"
 import { highAvailabilityPoster } from "./high-availability-poster-sample.js"
 import { hubAndSpokeNetworkPoster } from "./hub-and-spoke-network-poster-sample.js"
-import { hybridConnectivityPoster } from "./hybrid-connectivity-poster-sample.js"
 import { iotEdgePoster } from "./iot-edge-poster-sample.js"
 import { kubernetesClusterPoster } from "./kubernetes-cluster-poster-sample.js"
 import { migrationCurrentTargetPoster } from "./migration-current-target-poster-sample.js"
@@ -58,7 +57,6 @@ export const fixtureVariants: Readonly<Record<string, Readonly<Record<string, Sa
   "high-availability": { poster: highAvailabilityPoster },
   "hpc-cluster": { poster: hpcClusterPoster },
   "hub-and-spoke-network": { poster: hubAndSpokeNetworkPoster },
-  "hybrid-connectivity": { poster: hybridConnectivityPoster },
   "iot-edge": { poster: iotEdgePoster },
   "kubernetes-cluster": { poster: kubernetesClusterPoster },
   "migration-current-target": { poster: migrationCurrentTargetPoster },
