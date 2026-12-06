@@ -63,6 +63,32 @@ function oldValuesIn(painted: unknown, fresh: unknown, before: unknown, path = "
   )
 }
 
+function sameTree(painted: unknown, fresh: unknown): boolean {
+  if (Object.is(painted, fresh)) return true
+  if (typeof painted !== "object" || painted === null || typeof fresh !== "object" || fresh === null) return false
+  if (Array.isArray(painted) || Array.isArray(fresh)) {
+    if (!Array.isArray(painted) || !Array.isArray(fresh) || painted.length !== fresh.length) return false
+    for (let index = 0; index < painted.length; index += 1) if (!sameTree(painted[index], fresh[index])) return false
+    return true
+  }
+  const left = painted as Record<string, unknown>
+  const right = fresh as Record<string, unknown>
+  const keys = Object.keys(left)
+  if (keys.length !== Object.keys(right).length) return false
+  for (const key of keys) if (!Object.hasOwn(right, key) || !sameTree(left[key], right[key])) return false
+  return true
+}
+
+const jsonText = new WeakMap<object, string>()
+
+function jsonOf(value: object): string {
+  const known = jsonText.get(value)
+  if (known !== undefined) return known
+  const text = JSON.stringify(value)
+  jsonText.set(value, text)
+  return text
+}
+
 function treeOf(fold: doom.Doom, node: doom.Node): Readonly<Record<string, unknown>> {
   const { id: _id, rev: _rev, parent: _parent, ...props } = node as doom.Node & { readonly parent?: unknown }
   const geometry = doom.propOf(node, "geometry")
@@ -82,8 +108,10 @@ function rebuildFor(fold: doom.Doom, root: doom.Node, rebuilds: Map<string, Rebu
   const { w, h } = doom.propOf(root, "box")!
   const origin = doom.propOf(root, "origin")!
   const room = { w, h }
-  return remembered(rebuilds, JSON.stringify([origin, theme, size, room]), () =>
-    rebuildOf(origin, {}, { theme, size, room }),
+  return remembered(
+    rebuilds,
+    `${jsonOf(origin)}|${jsonOf(theme)}|${String(size.w)}x${String(size.h)}|${String(w)}x${String(h)}`,
+    () => rebuildOf(origin, {}, { theme, size, room }),
   )
 }
 
@@ -105,16 +133,29 @@ function rebuilt(fold: doom.Doom, name: string, rebuilds: Map<string, Rebuild>):
 
 type Placed = { readonly fold: doom.Doom; readonly painted: Painted }
 
+const freshTrees = new WeakMap<Placed, Readonly<Record<string, unknown>>>()
+
 function expectPainted(fold: doom.Doom, fresh: Placed, before: Placed, name: string, label: string) {
   const painted = paintedOf(fold, name)
-  expect(oldValuesIn(painted, fresh.painted, before.painted), `${name} ${label}: old values`).toEqual([])
+  expect(
+    sameTree(painted, fresh.painted) ? [] : oldValuesIn(painted, fresh.painted, before.painted),
+    `${name} ${label}: old values`,
+  ).toEqual([])
   expect(painted, `${name} ${label}: painted`).toEqual(fresh.painted)
+}
+
+function freshTree(placed: Placed, name: string) {
+  const known = freshTrees.get(placed)
+  if (known !== undefined) return known
+  const tree = treeOf(placed.fold, rootOf(placed.fold, name))
+  freshTrees.set(placed, tree)
+  return tree
 }
 
 function expectFresh(fold: doom.Doom, fresh: Placed, name: string, label: string) {
   const { theme, size } = doom.deckOf(fold)
   expect(doom.staleBindings(fold, variablesOf(theme, size)), `${name} ${label}`).toEqual([])
-  expect(treeOf(fold, rootOf(fold, name)), `${name} ${label}`).toEqual(treeOf(fresh.fold, rootOf(fresh.fold, name)))
+  expect(treeOf(fold, rootOf(fold, name)), `${name} ${label}`).toEqual(freshTree(fresh, name))
 }
 
 function testBlockSwitches(names: readonly string[]) {
@@ -218,9 +259,19 @@ function testBlockSwitches(names: readonly string[]) {
   })
 }
 
-export const testStyleSwitches = (need: Need) =>
-  testBlockSwitches(
+function shard<T>(items: readonly T[], file: number, total: number): readonly T[] {
+  if (total <= 1) return items
+  return items.filter((_, index) => index % total === file - 1)
+}
+
+export const testStyleSwitches = (need: Need, file = 1, total = 1) => {
+  const names = shard(
     blocksByNeed[need].map(({ name }) => name).filter((name) => !blocksWithSeparateSwitchTests.has(name)),
+    file,
+    total,
   )
+  if (names.length === 0) throw new Error(`no ${need} blocks in style-switch file ${String(file)} of ${String(total)}`)
+  testBlockSwitches(names)
+}
 
 export const testBlockStyleSwitches = (name: string) => testBlockSwitches([name])
