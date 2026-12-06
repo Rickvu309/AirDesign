@@ -1,320 +1,637 @@
 {
   "block": "hub-and-spoke",
-  "definition": "sha256:6ab7c2601798d10259172b076f438b029874ad9081b7310ed654b65e270e6ae8",
+  "definition": "sha256:d4f74d8e6be002a6d4ad9739a59b7f750b61cb217fca076df43d51795f467b38",
   "checklist": "sha256:91e7ff6b52d044b19f1ef6fb5bca741251bf3b749698ae0adcce4d241d63752e",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
-  "date": "2026-12-05",
+  "date": "2026-12-06",
   "images": {
-    "clinical": "sha256:3efc4eb6b1646f1abdf4a126f9063f7c6d0e1c6b0e9c5c4ce1d676bc519930e8",
-    "consulting": "sha256:b29813156370e985d1f02f76246f2f08937c5b8e3fadcba7a8f726f12f3133b5",
-    "editorial": "sha256:a0d9e93ff3e76f9d610cf680e783d9d5c60812db7047c0a1b60886449325cd9f",
-    "midnight": "sha256:1d5405263db9ee9fe0c37678250e84c2f71aab3387a99cdbb1e51b365cf0b048",
-    "neutral": "sha256:90c7786f620a4ac8251a473e0761ca66a759129c998fae0dc08a160d172dc83e",
-    "technical": "sha256:d23ce67c7457f2984fb65167ebb57ae2a1f7bd9a350f2e10bfbc18186d6b8d1d"
+    "clinical": "sha256:1cc4d55b6806e989c12b4dca32d91016442d2ae22644ce5317fbec707eed71e1",
+    "consulting": "sha256:0924a1a2028dd67e395651a7ff63f14cfba11eaaeee27c9d5fe2ec622c887a7e",
+    "editorial": "sha256:31373baa824e91d3136237f3abc26a45990c127cf9e11613062e4e85fb89257c",
+    "midnight": "sha256:e23fdee3a9fce8c65c56c899242ad72e980b5e2ea07b3e5d764eab3bef3dd369",
+    "neutral": "sha256:76bb84e2b66f42388f1537f03dd92fd940b9d6cd700afd68401d06d81855542f",
+    "technical": "sha256:daf1e90faeda17c172ad655ab92acb1e48ba0ab7f3108f001f271019a41c6f3c"
   },
   "answers": {
     "clinical": {
       "hub-one-hub": {
         "answer": "yes",
-        "evidence": "Three lines enter each side of the single blue-outlined central disk, which is wider and taller than any department card."
+        "evidence": "One large pale blue circle takes up the middle. Three lines reach it from the left-hand rectangles and three from the right, and each rectangle is smaller than the circle."
       },
       "hub-names-the-subject": {
         "answer": "yes",
-        "evidence": "Customer data platform describes the shared resource, with one customer record supporting the individual department uses shown around it."
+        "evidence": "The center reads Customer data platform and One record for every customer. The outside labels are functions that use that record, including Sales for open quotes and Stores for members."
       },
       "hub-no-sequence": {
         "answer": "yes",
-        "evidence": "Marketing, Sales and Service begin their cards with names alone, and their lines go straight to the disk without visiting another card."
+        "evidence": "The left stack reads Marketing, Sales, and Service as bare names. Each rectangle connects directly to the hub, with no ordinal marks or arrows linking it to another rectangle."
       },
       "hub-equal-items": {
         "answer": "yes",
-        "evidence": "All six departments get matching pale rectangular cards, including Logistics with its longer caption."
+        "evidence": "The top-left Marketing box and top-right Finance box have matching dimensions, and the middle and lower pairs repeat that same rectangular footprint."
       },
       "hub-item-count": {
         "answer": "yes",
-        "evidence": "Marketing, Sales and Service occupy the left bank, facing Finance, Stores and Logistics on the right, for six items."
+        "evidence": "Counting only the outer boxes gives six, with Marketing, Sales, and Service to the left and Finance, Stores, and Logistics to the right."
       },
       "hub-direction-explained": {
         "answer": "n/a",
-        "evidence": "The connectors carry no arrowheads. The horizontal Sales spoke is a single stroke between the card's right edge and the blue circle."
+        "evidence": "There are no arrowheads on the links. The Sales connector is a plain horizontal stroke from the inner edge of its rectangle to the circle."
       },
       "hub-parallel-names": {
         "answer": "yes",
-        "evidence": "The headings use retail department nouns such as Marketing and Finance, and the supporting lines start with action verbs such as Targets and Bills."
+        "evidence": "The six headings are short nouns for business functions. Marketing and Finance name their functions in the same way as Sales, Service, Stores, and Logistics."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "The regular-weight customer-record line uses dark ink on powder blue, and the department descriptions use the same dark ink on an even paler card."
+        "evidence": "The platform title and customer-record line use dark charcoal against pale blue. The surrounding blue-gray rectangles also use dark type for both department names and descriptions."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Finance is inset within the top-right card above its billing text, while the platform name is centered on the circular node."
+        "evidence": "The bold Stores label is inside the right-middle rectangle, directly over the two lines about spotting members at the till."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Sales pairs with seeing each open quote and Service with resolving cases, using ordinary names for the teams whose work the captions describe."
+        "evidence": "The center uses Customer data platform above One record for every customer. Both call the person represented by the record a customer."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "There are no category labels beside horizontal bars. Sales and Stores sit inside two cards connected to the circle at its midpoint."
+        "evidence": "There are no category labels beside horizontal bars. The horizontal strokes beside Sales and Stores join those boxes to the central circle."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Bold Stores and its smaller till caption both use dark navy on light gray, and the large platform label uses dark navy on light blue."
+        "evidence": "Marketing and its smaller two-line note are dark on a light gray-blue rectangle. The hub label is similarly dark on its light blue fill."
       }
     },
     "consulting": {
       "hub-one-hub": {
         "answer": "yes",
-        "evidence": "The central circle spans the full height of the stacked cards, and each of the six thin gray connectors touches its outline."
+        "evidence": "The blue-rimmed platform circle is visibly larger than any of the gray boxes. Each box meets that same circle by one stroke, slanted at the top and bottom and horizontal in the middle."
       },
       "hub-names-the-subject": {
         "answer": "yes",
-        "evidence": "The large platform heading sits over the shared one-record promise, while the surrounding billing and selling roles describe uses of that resource."
+        "evidence": "One record for every customer sits under the Customer data platform name in the circle, explaining what functions such as Finance and Marketing draw on for billing and offers."
       },
       "hub-no-sequence": {
         "answer": "yes",
-        "evidence": "The upper Finance and lower Logistics cards are independent links to the circle, and even the middle row has no stage markers or inter-card arrows."
+        "evidence": "Finance, Stores, and Logistics each have a line straight to the central circle. Their headings and the three across from them are unnumbered, with no letter markers or arrows establishing an order."
       },
       "hub-equal-items": {
         "answer": "yes",
-        "evidence": "The edges of the three gray cards on the right line up, and their heights and widths mirror the three cards opposite."
+        "evidence": "All six light gray rectangles have the same width and height. Marketing takes two lines for its detail and Sales takes one, while their boxes keep their matching size."
       },
       "hub-item-count": {
         "answer": "yes",
-        "evidence": "You can count six boxes from the two top diagonals, two central horizontal links and two lower diagonals."
+        "evidence": "Three paired rows flank the center. Each row has one item on each side, giving six individual items."
       },
       "hub-direction-explained": {
         "answer": "n/a",
-        "evidence": "There are no arrowheads. The two top links end flush against their card edges and the circle rim as plain gray lines."
+        "evidence": "The links lack arrowheads. The upper stroke from Finance is a plain diagonal that meets the blue circle outline."
       },
       "hub-parallel-names": {
         "answer": "yes",
-        "evidence": "Finance, Stores and Logistics follow the same department-heading pattern as the left bank, each followed by a short verb phrase about its work."
+        "evidence": "Finance, Stores, and Logistics are one-word names for operating functions, matching the noun headings for the three departments on the left."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "The single-line record subtitle is deep navy on light periwinkle. The open-quote text remains dark against the gray Sales card."
+        "evidence": "The center's large two-line title is deep navy on a pale periwinkle fill. The smaller subtitle and the descriptions inside the light gray boxes also use clearly contrasting dark text."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The oversized two-line heading is centered in the hub above its one-line subtitle. Each bold department heading shares a box with its own description."
+        "evidence": "Finance is bold within the top-right box and directly above Bills one account each. The hub's larger label is centered within the circle."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Marketing names the group whose text talks about targeting offers by past buys. The diagram describes that use in ordinary shopping language."
+        "evidence": "Finance heads the billing sentence Bills one account each in plain language, and the platform heading and its record sentence both use customer."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars carry category labels. The exhibit pairs a purple circular node with two columns of text panels."
+        "evidence": "No category labels appear beside bars. The blue-outlined circle links to titled gray rectangles such as Finance, where the title sits inside the box."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The near-black Finance heading reads on light gray, and the larger dark Customer data platform heading has a light lavender backdrop throughout."
+        "evidence": "Sales and the single-line open-quote detail have a strong dark-on-gray separation. The platform label uses the same dark treatment inside its light circle."
       }
     },
     "editorial": {
       "hub-one-hub": {
         "answer": "yes",
-        "evidence": "One large terracotta-rimmed disk joins the six smaller caption boxes, with an individual spoke visible between each box and the disk."
+        "evidence": "The single peach-toned circle with a thin rust outline is wider and taller than any beige rectangle. Every rectangle has its own visible connector to that circle."
       },
       "hub-names-the-subject": {
         "answer": "yes",
-        "evidence": "The central heading identifies the customer data platform and the two lines beneath it explain the common customer record that serves the named teams."
+        "evidence": "The circle names a Customer data platform and says it holds one record for every customer. Service and Logistics sit outside it with their own uses, resolving cases and shipping to verified sites."
       },
       "hub-no-sequence": {
         "answer": "yes",
-        "evidence": "Service and Logistics get diagonal branches at the same level as each other, with department titles and no numbered or lettered steps."
+        "evidence": "Stores and Sales face each other across the circle, each on its own middle spoke. The six headings are unnumbered and unlettered, and the links carry no arrows between boxes."
       },
       "hub-equal-items": {
         "answer": "yes",
-        "evidence": "The two middle cards sit at the same height and use the same dimensions as all four corner cards. Each has the same cream fill."
+        "evidence": "The beige Sales box holds a wrapped description but keeps the same height and width as the Service box below it with a single-line description. The other four repeat that rectangle."
       },
       "hub-item-count": {
         "answer": "yes",
-        "evidence": "There are six separate cards, including one pair level with the hub center and one pair at each diagonal above and below."
+        "evidence": "There are six peripheral panels. Marketing and Finance make up the top pair, Sales and Stores the middle pair, and Service and Logistics the bottom pair."
       },
       "hub-direction-explained": {
         "answer": "n/a",
-        "evidence": "The spokes lack arrowheads. The brown lower-right segment runs directly from the round outline to the Logistics box with plain endpoints."
+        "evidence": "No link has an arrowhead. The brown-gray diagonal from Service touches both the box and the circle with plain ends."
       },
       "hub-parallel-names": {
         "answer": "yes",
-        "evidence": "Service and Logistics are department labels in the same form as Stores and Sales. Their captions likewise begin with present-tense verbs."
+        "evidence": "Marketing, Sales, Service, Finance, Stores, and Logistics are all noun labels for parts of the same business. Each action is supplied separately in the description underneath."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "The two-line customer-record subtitle stays dark against the dusty peach circle, and the smaller offers copy has a light beige card beneath it."
+        "evidence": "The black platform title and smaller record sentence stand out on the softly tinted hub. The surrounding beige fills give the dark names and details similarly strong contrast."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Service is positioned in bold over its cases caption inside the bottom-left rectangle. The platform text occupies the distinct center circle."
+        "evidence": "The heading Sales stays inside the middle-left box, immediately above the two-line open-quote description. Service begins in a separate box underneath."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Stores is the plain department name beside its caption about recognizing members at the till, with the shop-floor term fitting the named group."
+        "evidence": "Service labels the box whose copy says Resolves cases faster. The shared platform's accompanying sentence uses the same customer wording as its heading."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No categories sit alongside horizontal bars. The text for resolving cases is contained in a spoke card connected diagonally to the hub."
+        "evidence": "There are no category labels alongside bars. Sales is a left-aligned title inside a beige rectangle, above the wrapped quote text."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The dark Stores heading on cream and the dark platform heading on pale peach both have clear luminance separation from their fills."
+        "evidence": "The near-black Service and Logistics headings and their smaller copy stand out against warm beige. The central heading stays dark against pale peach."
       }
     },
     "midnight": {
       "hub-one-hub": {
         "answer": "yes",
-        "evidence": "Every light spoke joins the same large blue-ringed circle, including the two horizontal links at the middle of the card stacks."
+        "evidence": "The large blue-outlined hub is the only circle on the navy canvas. Six pale line segments bridge the gaps to the smaller dark boxes, one per box."
       },
       "hub-names-the-subject": {
         "answer": "yes",
-        "evidence": "Inside the outlined disk, Customer data platform heads the one-record caption. Outside it, cards identify the teams using the record for jobs such as billing and shipping."
+        "evidence": "The white center title says Customer data platform, with a caption explaining the shared customer record that supports work such as billing accounts and spotting members."
       },
       "hub-no-sequence": {
         "answer": "yes",
-        "evidence": "The pale connectors meet the circle independently. Stores and Sales are opposite one another without any ordinal or arrow telling the reader which comes first."
+        "evidence": "The pale diagonals from the corner boxes end at the center, and the middle row links do the same. The names have no numbers, letters, or arrows prescribing an order."
       },
       "hub-equal-items": {
         "answer": "yes",
-        "evidence": "The dark panels all have the same square corners and equal footprints, including Logistics with its wrap after checked."
+        "evidence": "Finance and Stores use two lines of detail while Logistics uses one. Their dark blue rectangles match each other and the three rectangles on the opposite side in width and height."
       },
       "hub-item-count": {
         "answer": "yes",
-        "evidence": "The reader sees three dark panels on the left and three on the right, each with its own heading, for six spokes."
+        "evidence": "Six dark rectangles surround the circle. Three sit on the same left edge and three on the right, each with its own heading."
       },
       "hub-direction-explained": {
         "answer": "n/a",
-        "evidence": "No arrowheads appear on the links. The light-gray Marketing branch is a diagonal stroke from the rectangular panel to the circular outline."
+        "evidence": "The links have no arrowheads. The pale lower-right diagonal toward Logistics ends flush at the box edge and at the circle outline."
       },
       "hub-parallel-names": {
         "answer": "yes",
-        "evidence": "All six bold headings are names of business functions, from Marketing to Logistics. Their accompanying short lines describe what each function does."
+        "evidence": "The white headings are all business-function nouns, including Sales and Service on the left and Stores and Logistics on the right."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "The hub subtitle is near-white over dark blue and the visibly smaller checked-address line is near-white on an even darker Logistics panel."
+        "evidence": "The white two-line hub title and smaller white record line contrast strongly with the dark blue circle. Small text such as the wrapped Finance description also stands out on its dark rectangle."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Logistics sits in the lower-right panel with both lines of its checked-address caption. A different background and circular edge enclose the platform label."
+        "evidence": "The bold white Logistics name sits inside the lower-right node, over Ships to verified sites and alongside its own diagonal connector."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Finance goes with the short billing description and Logistics with the shipping description. The visible wording names teams and their work in everyday terms."
+        "evidence": "Logistics labels the node whose copy is about shipping, and the central label and subtitle both refer to the people in its records as customers."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "The graphic has no horizontal bars or beside-bar labels. The pale horizontal marks are the spokes to Sales and Stores."
+        "evidence": "There are no bars with category labels. The light horizontal marks are the middle spokes, and Sales and Stores appear inside dark boxes at their ends."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The near-white Marketing heading stands out inside a deep slate panel, and the big platform letters remain bright on the slightly lighter navy hub."
+        "evidence": "White names such as Stores and its smaller text ending with the till are clear against the slate-navy card. The hub title is white over dark blue."
       }
     },
     "neutral": {
       "hub-one-hub": {
         "answer": "yes",
-        "evidence": "The central periwinkle disk dwarfs the boxes on either side, and even the farthest upper and lower corners have direct links into that same disk."
+        "evidence": "The two columns of small rectangular nodes share a single much larger lavender circle. Each outer box has a line from its inner edge to the rim of that circle."
       },
       "hub-names-the-subject": {
         "answer": "yes",
-        "evidence": "The center names the customer data platform as the common system. The one-record subtitle explains the shared basis for examples like open quotes and checked addresses."
+        "evidence": "Customer data platform is centered over One record for every customer. The connected boxes show what uses that record, such as Sales seeing quotes and Marketing targeting offers."
       },
       "hub-no-sequence": {
         "answer": "yes",
-        "evidence": "A reader can jump from any plain department heading to the center because the straight connectors never join two department cards or carry ordering tags."
+        "evidence": "The pair at the bottom, Service and Logistics, has two independent diagonal spokes like the pair at the top. The six boxes carry plain names without order markers or item-to-item arrows."
       },
       "hub-equal-items": {
         "answer": "yes",
-        "evidence": "Marketing and Finance use identical rectangles at the top, and the next two rows repeat those dimensions without giving one team more area."
+        "evidence": "The edges of the three light gray rectangles align on each side, and both columns use the same rectangular width and row height across from each other."
       },
       "hub-item-count": {
         "answer": "yes",
-        "evidence": "The three rows of left-right pairs have one department label per card, yielding six items around the platform."
+        "evidence": "The outer boxes run from Marketing through Service down the left and Finance through Logistics down the right. There are three on each side."
       },
       "hub-direction-explained": {
         "answer": "n/a",
-        "evidence": "There are no arrowheads. A simple horizontal stroke links the right edge of the circle to the left edge of Stores."
+        "evidence": "The connector ends lack arrowheads. Level gray segments join the middle pair, Sales and Stores, to opposite sides of the circle."
       },
       "hub-parallel-names": {
         "answer": "yes",
-        "evidence": "Marketing, Sales and Service read as a list of departments, and the three names across the disk keep that same noun-heading form."
+        "evidence": "All six items are named for business functions in noun form. In the lower row, Service and Logistics follow the same heading pattern as the four boxes above."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "The two wrapped lines of the hub description read in near-black on pale blue, while the right-side billing copy uses dark lettering on light gray."
+        "evidence": "The black title and customer-record subtitle stand out on the pale lavender disk. Body text in the light gray boxes, including the line about verified sites, has strong dark-on-light contrast too."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Sales heads the middle-left box and Stores heads the middle-right box. Both names sit within their own rectangles above their corresponding copy."
+        "evidence": "Marketing is the top-left box title, grouped with Targets offers by past buys by their shared fill and inset. The platform name is wholly inside the central disk."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The Service heading identifies the team described as resolving cases faster, and the short platform subtitle spells out the shared customer record in plain words."
+        "evidence": "Marketing is described with the plain phrase Targets offers by past buys. In the center, the record explanation carries over customer from the platform label."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "There are no horizontal bars with category labels. The outer rectangles carry department names and explanations rather than any quantitative marks."
+        "evidence": "No category labels flank horizontal bars. The level connectors start at the hub and terminate at labeled rectangles that describe a function."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Near-black headings are used both on the very light department boxes and on the more saturated but still light fill under Customer data platform."
+        "evidence": "The bold Finance heading and regular-weight billing line both read dark against light gray, and Customer data platform appears near black on its pale lavender background."
       }
     },
     "technical": {
       "hub-one-hub": {
         "answer": "yes",
-        "evidence": "Each stack sends a top diagonal, middle horizontal and lower diagonal to one central circle whose diameter is roughly twice a card's width."
+        "evidence": "One large blue-gray circle sits between the six shallow rectangles. The upper and lower items meet it by diagonal strokes, and Sales and Stores meet it at the horizontal midpoint."
       },
       "hub-names-the-subject": {
         "answer": "yes",
-        "evidence": "Customer data platform is the centered name, with one record for every customer beneath it. The six separate operational groups describe what they do with that shared data."
+        "evidence": "The hub is named Customer data platform and described as one record for every customer. The outer Service and Finance captions describe resolving cases and billing, two particular uses of that shared resource."
       },
       "hub-no-sequence": {
         "answer": "yes",
-        "evidence": "None of the six boxes has a step marker. The top card names, Marketing and Finance, stand at corresponding positions and have their own spokes."
+        "evidence": "Marketing, Sales, and Service read as unindexed titles, as do the headings opposite them. Each spoke independently touches the platform and none of the side rectangles has an arrow to its neighbor."
       },
       "hub-equal-items": {
         "answer": "yes",
-        "evidence": "The Logistics panel at lower right matches the dimensions of the Service panel opposite and of the other four slate-tinted panels."
+        "evidence": "Service's two description lines fit within the same pale rectangular dimensions as Logistics's single description line. The four boxes above use that same shape and footprint."
       },
       "hub-item-count": {
         "answer": "yes",
-        "evidence": "Six departments are present, with Marketing through Service in one vertical run and Finance through Logistics in the other."
+        "evidence": "There are two boxes at each of three levels outside the circle, six items in all. The middle two are Sales and Stores."
       },
       "hub-direction-explained": {
         "answer": "n/a",
-        "evidence": "The links show no arrowheads. The spoke alongside the cases caption angles from the Service panel's inside edge toward the lower left of the hub."
+        "evidence": "No spokes have arrowheads. For example, the stroke between Marketing and the circle is a dark straight diagonal with ends against the two shapes."
       },
       "hub-parallel-names": {
         "answer": "yes",
-        "evidence": "Stores is a unit name just as Service is, and both follow the exhibit's department-noun convention with a separate action caption."
+        "evidence": "The six bold headings are nouns for company functions, from Marketing at the upper left to Logistics at the lower right. Verb phrases like Ships to verified sites sit below the names."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Dark ink separates from the blue-gray hub even on the normal-weight word customer. The pale blue-gray card fill behind the logistics copy provides still more separation."
+        "evidence": "Deep navy text stands apart from both the central blue-gray fill and the paler rectangles. The two lines of small copy in the Service box remain clear against their local fill."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The name of the platform aligns with the disk's center, and Finance sits in the same upper-right container as Bills one account each."
+        "evidence": "Service is inside the lower-left rectangle just above the wrapped phrase Resolves cases faster, so the surrounding box makes the label's target clear."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Logistics names the operation described as shipping to checked addresses, using the usual unit name alongside a concrete description of the work."
+        "evidence": "Sales uses the familiar open quote language in its own description. The center also keeps customer as the term in both the platform title and the record caption."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars with category captions are present. The midline strokes connect text boxes to a circular center while the other spokes run diagonally."
+        "evidence": "There are no horizontal bars with category labels. The pale outer rectangles contain their own headings and descriptions and connect to the hub with thin lines."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The dark bold Logistics name sits on a very light card, and the similarly dark center heading remains clear over the denser blue-gray circle."
+        "evidence": "The bold Marketing label and its smaller wrapped note use dark navy on a light blue-gray box, with a similarly strong dark-on-light treatment on the central title."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:6ab7c2601798d10259172b076f438b029874ad9081b7310ed654b65e270e6ae8",
+      "checklist": "sha256:91e7ff6b52d044b19f1ef6fb5bca741251bf3b749698ae0adcce4d241d63752e",
+      "images": {
+        "clinical": "sha256:3efc4eb6b1646f1abdf4a126f9063f7c6d0e1c6b0e9c5c4ce1d676bc519930e8",
+        "consulting": "sha256:b29813156370e985d1f02f76246f2f08937c5b8e3fadcba7a8f726f12f3133b5",
+        "editorial": "sha256:a0d9e93ff3e76f9d610cf680e783d9d5c60812db7047c0a1b60886449325cd9f",
+        "midnight": "sha256:1d5405263db9ee9fe0c37678250e84c2f71aab3387a99cdbb1e51b365cf0b048",
+        "neutral": "sha256:90c7786f620a4ac8251a473e0761ca66a759129c998fae0dc08a160d172dc83e",
+        "technical": "sha256:d23ce67c7457f2984fb65167ebb57ae2a1f7bd9a350f2e10bfbc18186d6b8d1d"
+      },
+      "date": "2026-12-05",
+      "answers": {
+        "clinical": {
+          "hub-one-hub": {
+            "answer": "yes",
+            "evidence": "Three lines enter each side of the single blue-outlined central disk, which is wider and taller than any department card."
+          },
+          "hub-names-the-subject": {
+            "answer": "yes",
+            "evidence": "Customer data platform describes the shared resource, with one customer record supporting the individual department uses shown around it."
+          },
+          "hub-no-sequence": {
+            "answer": "yes",
+            "evidence": "Marketing, Sales and Service begin their cards with names alone, and their lines go straight to the disk without visiting another card."
+          },
+          "hub-equal-items": {
+            "answer": "yes",
+            "evidence": "All six departments get matching pale rectangular cards, including Logistics with its longer caption."
+          },
+          "hub-item-count": {
+            "answer": "yes",
+            "evidence": "Marketing, Sales and Service occupy the left bank, facing Finance, Stores and Logistics on the right, for six items."
+          },
+          "hub-direction-explained": {
+            "answer": "n/a",
+            "evidence": "The connectors carry no arrowheads. The horizontal Sales spoke is a single stroke between the card's right edge and the blue circle."
+          },
+          "hub-parallel-names": {
+            "answer": "yes",
+            "evidence": "The headings use retail department nouns such as Marketing and Finance, and the supporting lines start with action verbs such as Targets and Bills."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "The regular-weight customer-record line uses dark ink on powder blue, and the department descriptions use the same dark ink on an even paler card."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Finance is inset within the top-right card above its billing text, while the platform name is centered on the circular node."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Sales pairs with seeing each open quote and Service with resolving cases, using ordinary names for the teams whose work the captions describe."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no category labels beside horizontal bars. Sales and Stores sit inside two cards connected to the circle at its midpoint."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Bold Stores and its smaller till caption both use dark navy on light gray, and the large platform label uses dark navy on light blue."
+          }
+        },
+        "consulting": {
+          "hub-one-hub": {
+            "answer": "yes",
+            "evidence": "The central circle spans the full height of the stacked cards, and each of the six thin gray connectors touches its outline."
+          },
+          "hub-names-the-subject": {
+            "answer": "yes",
+            "evidence": "The large platform heading sits over the shared one-record promise, while the surrounding billing and selling roles describe uses of that resource."
+          },
+          "hub-no-sequence": {
+            "answer": "yes",
+            "evidence": "The upper Finance and lower Logistics cards are independent links to the circle, and even the middle row has no stage markers or inter-card arrows."
+          },
+          "hub-equal-items": {
+            "answer": "yes",
+            "evidence": "The edges of the three gray cards on the right line up, and their heights and widths mirror the three cards opposite."
+          },
+          "hub-item-count": {
+            "answer": "yes",
+            "evidence": "You can count six boxes from the two top diagonals, two central horizontal links and two lower diagonals."
+          },
+          "hub-direction-explained": {
+            "answer": "n/a",
+            "evidence": "There are no arrowheads. The two top links end flush against their card edges and the circle rim as plain gray lines."
+          },
+          "hub-parallel-names": {
+            "answer": "yes",
+            "evidence": "Finance, Stores and Logistics follow the same department-heading pattern as the left bank, each followed by a short verb phrase about its work."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "The single-line record subtitle is deep navy on light periwinkle. The open-quote text remains dark against the gray Sales card."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The oversized two-line heading is centered in the hub above its one-line subtitle. Each bold department heading shares a box with its own description."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Marketing names the group whose text talks about targeting offers by past buys. The diagram describes that use in ordinary shopping language."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars carry category labels. The exhibit pairs a purple circular node with two columns of text panels."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The near-black Finance heading reads on light gray, and the larger dark Customer data platform heading has a light lavender backdrop throughout."
+          }
+        },
+        "editorial": {
+          "hub-one-hub": {
+            "answer": "yes",
+            "evidence": "One large terracotta-rimmed disk joins the six smaller caption boxes, with an individual spoke visible between each box and the disk."
+          },
+          "hub-names-the-subject": {
+            "answer": "yes",
+            "evidence": "The central heading identifies the customer data platform and the two lines beneath it explain the common customer record that serves the named teams."
+          },
+          "hub-no-sequence": {
+            "answer": "yes",
+            "evidence": "Service and Logistics get diagonal branches at the same level as each other, with department titles and no numbered or lettered steps."
+          },
+          "hub-equal-items": {
+            "answer": "yes",
+            "evidence": "The two middle cards sit at the same height and use the same dimensions as all four corner cards. Each has the same cream fill."
+          },
+          "hub-item-count": {
+            "answer": "yes",
+            "evidence": "There are six separate cards, including one pair level with the hub center and one pair at each diagonal above and below."
+          },
+          "hub-direction-explained": {
+            "answer": "n/a",
+            "evidence": "The spokes lack arrowheads. The brown lower-right segment runs directly from the round outline to the Logistics box with plain endpoints."
+          },
+          "hub-parallel-names": {
+            "answer": "yes",
+            "evidence": "Service and Logistics are department labels in the same form as Stores and Sales. Their captions likewise begin with present-tense verbs."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "The two-line customer-record subtitle stays dark against the dusty peach circle, and the smaller offers copy has a light beige card beneath it."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Service is positioned in bold over its cases caption inside the bottom-left rectangle. The platform text occupies the distinct center circle."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Stores is the plain department name beside its caption about recognizing members at the till, with the shop-floor term fitting the named group."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No categories sit alongside horizontal bars. The text for resolving cases is contained in a spoke card connected diagonally to the hub."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The dark Stores heading on cream and the dark platform heading on pale peach both have clear luminance separation from their fills."
+          }
+        },
+        "midnight": {
+          "hub-one-hub": {
+            "answer": "yes",
+            "evidence": "Every light spoke joins the same large blue-ringed circle, including the two horizontal links at the middle of the card stacks."
+          },
+          "hub-names-the-subject": {
+            "answer": "yes",
+            "evidence": "Inside the outlined disk, Customer data platform heads the one-record caption. Outside it, cards identify the teams using the record for jobs such as billing and shipping."
+          },
+          "hub-no-sequence": {
+            "answer": "yes",
+            "evidence": "The pale connectors meet the circle independently. Stores and Sales are opposite one another without any ordinal or arrow telling the reader which comes first."
+          },
+          "hub-equal-items": {
+            "answer": "yes",
+            "evidence": "The dark panels all have the same square corners and equal footprints, including Logistics with its wrap after checked."
+          },
+          "hub-item-count": {
+            "answer": "yes",
+            "evidence": "The reader sees three dark panels on the left and three on the right, each with its own heading, for six spokes."
+          },
+          "hub-direction-explained": {
+            "answer": "n/a",
+            "evidence": "No arrowheads appear on the links. The light-gray Marketing branch is a diagonal stroke from the rectangular panel to the circular outline."
+          },
+          "hub-parallel-names": {
+            "answer": "yes",
+            "evidence": "All six bold headings are names of business functions, from Marketing to Logistics. Their accompanying short lines describe what each function does."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "The hub subtitle is near-white over dark blue and the visibly smaller checked-address line is near-white on an even darker Logistics panel."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Logistics sits in the lower-right panel with both lines of its checked-address caption. A different background and circular edge enclose the platform label."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Finance goes with the short billing description and Logistics with the shipping description. The visible wording names teams and their work in everyday terms."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The graphic has no horizontal bars or beside-bar labels. The pale horizontal marks are the spokes to Sales and Stores."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The near-white Marketing heading stands out inside a deep slate panel, and the big platform letters remain bright on the slightly lighter navy hub."
+          }
+        },
+        "neutral": {
+          "hub-one-hub": {
+            "answer": "yes",
+            "evidence": "The central periwinkle disk dwarfs the boxes on either side, and even the farthest upper and lower corners have direct links into that same disk."
+          },
+          "hub-names-the-subject": {
+            "answer": "yes",
+            "evidence": "The center names the customer data platform as the common system. The one-record subtitle explains the shared basis for examples like open quotes and checked addresses."
+          },
+          "hub-no-sequence": {
+            "answer": "yes",
+            "evidence": "A reader can jump from any plain department heading to the center because the straight connectors never join two department cards or carry ordering tags."
+          },
+          "hub-equal-items": {
+            "answer": "yes",
+            "evidence": "Marketing and Finance use identical rectangles at the top, and the next two rows repeat those dimensions without giving one team more area."
+          },
+          "hub-item-count": {
+            "answer": "yes",
+            "evidence": "The three rows of left-right pairs have one department label per card, yielding six items around the platform."
+          },
+          "hub-direction-explained": {
+            "answer": "n/a",
+            "evidence": "There are no arrowheads. A simple horizontal stroke links the right edge of the circle to the left edge of Stores."
+          },
+          "hub-parallel-names": {
+            "answer": "yes",
+            "evidence": "Marketing, Sales and Service read as a list of departments, and the three names across the disk keep that same noun-heading form."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "The two wrapped lines of the hub description read in near-black on pale blue, while the right-side billing copy uses dark lettering on light gray."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Sales heads the middle-left box and Stores heads the middle-right box. Both names sit within their own rectangles above their corresponding copy."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The Service heading identifies the team described as resolving cases faster, and the short platform subtitle spells out the shared customer record in plain words."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no horizontal bars with category labels. The outer rectangles carry department names and explanations rather than any quantitative marks."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black headings are used both on the very light department boxes and on the more saturated but still light fill under Customer data platform."
+          }
+        },
+        "technical": {
+          "hub-one-hub": {
+            "answer": "yes",
+            "evidence": "Each stack sends a top diagonal, middle horizontal and lower diagonal to one central circle whose diameter is roughly twice a card's width."
+          },
+          "hub-names-the-subject": {
+            "answer": "yes",
+            "evidence": "Customer data platform is the centered name, with one record for every customer beneath it. The six separate operational groups describe what they do with that shared data."
+          },
+          "hub-no-sequence": {
+            "answer": "yes",
+            "evidence": "None of the six boxes has a step marker. The top card names, Marketing and Finance, stand at corresponding positions and have their own spokes."
+          },
+          "hub-equal-items": {
+            "answer": "yes",
+            "evidence": "The Logistics panel at lower right matches the dimensions of the Service panel opposite and of the other four slate-tinted panels."
+          },
+          "hub-item-count": {
+            "answer": "yes",
+            "evidence": "Six departments are present, with Marketing through Service in one vertical run and Finance through Logistics in the other."
+          },
+          "hub-direction-explained": {
+            "answer": "n/a",
+            "evidence": "The links show no arrowheads. The spoke alongside the cases caption angles from the Service panel's inside edge toward the lower left of the hub."
+          },
+          "hub-parallel-names": {
+            "answer": "yes",
+            "evidence": "Stores is a unit name just as Service is, and both follow the exhibit's department-noun convention with a separate action caption."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Dark ink separates from the blue-gray hub even on the normal-weight word customer. The pale blue-gray card fill behind the logistics copy provides still more separation."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The name of the platform aligns with the disk's center, and Finance sits in the same upper-right container as Bills one account each."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Logistics names the operation described as shipping to checked addresses, using the usual unit name alongside a concrete description of the work."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars with category captions are present. The midline strokes connect text boxes to a circular center while the other spokes run diagonally."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The dark bold Logistics name sits on a very light card, and the similarly dark center heading remains clear over the denser blue-gray circle."
+          }
+        }
+      }
+    }
+  ]
 }

@@ -29,7 +29,13 @@ function anchor(key: string, radius: number, left: boolean, row: number, rows: n
 function spoke(kit: Kit, { name, detail = "" }: Spoke, key: string, rank: number): Child {
   return kit.part(
     "node",
-    { name: `Item: ${key}`, text: name, ...(detail.trim() === "" ? {} : { does: detail }), size: "detail" },
+    {
+      name: `Item: ${key}`,
+      text: name,
+      ...(detail.trim() === "" ? {} : { does: detail }),
+      size: "detail",
+      inset: "compact",
+    },
     {
       box: { ...box("{sizing.hub.item}"), h: 0 },
       sizing: { w: "fixed", h: "hug", minH: "{sizing.step}" },
@@ -57,7 +63,7 @@ export const hubAndSpoke = defineBlock({
         { name: "Service", detail: "Resolves cases faster" },
         { name: "Finance", detail: "Bills one account each" },
         { name: "Stores", detail: "Spots members at the till" },
-        { name: "Logistics", detail: "Ships to checked addresses" },
+        { name: "Logistics", detail: "Ships to verified sites" },
       ],
       { min: rules.fewest, max: rules.most },
       ["detail"],
@@ -91,7 +97,7 @@ export const hubAndSpoke = defineBlock({
               direction: "right",
               arrange: "ranks",
               ranks: ["hug", "hug", "hug"],
-              rankGap: "{space.600}",
+              rankGap: "{space.350}",
               gap: "{gap.group}",
               padding: noPadding,
             },
@@ -100,7 +106,7 @@ export const hubAndSpoke = defineBlock({
             ...given.flatMap((item, at) => (sides[at] === 0 ? [spoke(kit, item, keys[at]!, 0)] : [])),
             kit.part(
               "set",
-              { name: "Hub", emphasis: "emphasised" },
+              { name: "Hub" },
               {
                 box: box("{sizing.hub}"),
                 sizing: { w: "fixed", h: "fixed" },

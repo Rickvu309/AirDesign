@@ -1,5 +1,5 @@
 import { BlockPropertyError, type Item, items, keysOf, counts } from "../block-props.js"
-import { type Child, type LayoutProps, noPadding, originBox, rowFrame } from "../block-tree.js"
+import { type Child, type LayoutFrame, columnFrame, gridFrame, noPadding, originBox, rowFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
 
@@ -9,11 +9,15 @@ const iconName = /^([a-z0-9-]+\/)?[a-z0-9-]{1,60}$/
 type Step = Item<"label" | "caption", "icon">
 type Form = "across" | "down"
 type Places = {
-  readonly root: LayoutProps
-  readonly step: (at: number, row: number) => LayoutProps
-  readonly note: (at: number, row: number) => LayoutProps
+  readonly root: (children: readonly Child[]) => LayoutFrame
+  readonly step: (name: string, at: number, row: number, children: readonly Child[]) => LayoutFrame
+  readonly note: (at: number, row: number) => Parameters<typeof columnFrame<Child>>[1]
   readonly direction: "right" | "down"
 }
+
+const framePlace = { box: originBox("{layout.region.body.w}" as const, 0), sizing: { w: "fixed", h: "hug" } } as const
+const columnSize = { w: "fill", h: "hug" } as const
+const acrossPadding = { ...noPadding, r: "{space.400}" } as const
 
 const refuse = (note: string): never => {
   throw new BlockPropertyError("steps", `how-it-works: ${note}`)
@@ -41,39 +45,48 @@ function iconsOf(steps: readonly Step[]): readonly string[] {
 function placesOf(form: Form, count: number): Places {
   if (form === "across")
     return {
-      root: {
-        layout: {
-          mode: "grid",
-          columns: Array.from({ length: count }, () => ({ fr: 1 })),
-          rows: ["hug", "hug"],
-          gap: "{gap.related}",
-          padding: noPadding,
-        },
-      },
-      step: (at) => ({
-        cell: { row: 0, col: at },
-        layout: { mode: "column", gap: "{space.300}", padding: { ...noPadding, r: "{space.400}" }, align: "top-left" },
-      }),
+      root: (children) =>
+        gridFrame(
+          "How it works",
+          {
+            ...framePlace,
+            columns: Array.from({ length: count }, () => ({ fr: 1 })),
+            rows: ["hug", "hug"],
+            gap: "{gap.related}",
+            padding: { ...noPadding, t: "{space.500}" },
+          },
+          children,
+        ),
+      step: (name, at, _, children) =>
+        columnFrame(
+          name,
+          { cell: { row: 0, col: at }, sizing: columnSize, gap: "{space.400}", padding: acrossPadding },
+          children,
+        ),
       note: (at) => ({
         cell: { row: 1, col: at },
-        layout: { mode: "column", gap: 0, padding: { ...noPadding, r: "{space.400}" }, align: "top-left" },
+        padding: acrossPadding,
       }),
       direction: "right",
     }
   return {
-    root: { layout: { mode: "grid", columns: [{ fr: 1 }], rows: ["hug"], gap: "{gap.related}", padding: noPadding } },
-    step: (at, row) => ({
-      cell: { row, col: 0 },
-      layout: {
-        mode: "row",
-        gap: "{space.250}",
-        padding: { ...noPadding, t: at === 0 ? 0 : "{gap.group}" },
-        align: "center-left",
-      },
-    }),
+    root: (children) =>
+      gridFrame("How it works", { ...framePlace, columns: [{ fr: 1 }], rows: ["hug"], gap: "{gap.related}" }, children),
+    step: (name, at, row, children) =>
+      rowFrame(
+        name,
+        {
+          cell: { row, col: 0 },
+          sizing: columnSize,
+          gap: "{space.250}",
+          padding: { ...noPadding, t: at === 0 ? 0 : "{gap.group}" },
+          align: "center-left",
+        },
+        children,
+      ),
     note: (_, row) => ({
       cell: { row, col: 0 },
-      layout: { mode: "column", gap: 0, padding: { ...noPadding, l: "{space.800}" }, align: "top-left" },
+      padding: { ...noPadding, l: "{space.800}" },
     }),
     direction: "down",
   }
@@ -120,22 +133,14 @@ export const howItWorks = defineBlock({
     const laid = steps.flatMap(({ label, caption }, at) => {
       const n = keys[at]!
       const row = at + told.slice(0, at).filter(Boolean).length
-      const step: Child = {
-        type: "frame",
-        name: `Step: ${n}`,
-        props: { sizing: { w: "fill", h: "hug" }, ...places.step(at, row) },
-        children: [
-          kit.part("marker-number", { name: `Marker: ${n}`, number: at + 1, size: "large" }),
-          titleOf(kit, n, label, icons[at] ?? ""),
-        ],
-      }
+      const step = places.step(`Step: ${n}`, at, row, [
+        kit.part("marker-number", { name: `Marker: ${n}`, number: at + 1, size: "large" }),
+        titleOf(kit, n, label, icons[at] ?? ""),
+      ])
       if (!told[at]) return [step]
-      const note: Child = {
-        type: "frame",
-        name: `Note: ${n}`,
-        props: { sizing: { w: "fill", h: "hug" }, ...places.note(at, row + 1) },
-        children: [kit.part("caption", { name: `Caption: ${n}`, text: caption })],
-      }
+      const note = columnFrame(`Note: ${n}`, { sizing: columnSize, ...places.note(at, row + 1) }, [
+        kit.part("caption", { name: `Caption: ${n}`, text: caption }),
+      ])
       return [step, note]
     })
     const joins = keys.slice(1).map((key, at) =>
@@ -147,15 +152,6 @@ export const howItWorks = defineBlock({
         direction: places.direction,
       }),
     )
-    return {
-      type: "frame",
-      name: "How it works",
-      props: {
-        box: originBox("{layout.region.body.w}", 0),
-        sizing: { w: "fixed", h: "hug" },
-        ...places.root,
-      },
-      children: [...laid, ...joins],
-    }
+    return places.root([...laid, ...joins])
   },
 })
