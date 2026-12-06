@@ -1,56 +1,709 @@
 {
   "block": "mekko",
-  "definition": "sha256:d946dd6bb86e841ac23b5401f783df801070ba2a73ebc390568f00a908a73e55",
+  "definition": "sha256:9d467eb8bb3c9e282efb50fe5a0ae3fafb22f99d6d0d1bd557f237b8c2e98d6f",
   "checklist": "sha256:c60406041bbb92ac6e0baf6aba6e87130dd500600d4271fca4874e8cd4de95ad",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"
   },
-  "date": "2026-12-03",
+  "date": "2026-12-06",
   "images": {
-    "clinical": "sha256:590c7b499a9b2531c2a279b8a1aef128a15a70c6a2f151f1e59a159349eb6252",
-    "consulting": "sha256:db926d4c332e581618cdba7d68f9132eb6d66619d657b7443e14e0453f8f51eb",
-    "editorial": "sha256:0e912e4ec7d5a746028f6097e84a6662d46a7ac865088dd2f02636e6a9805c38",
-    "midnight": "sha256:02ac901050e22a92cb70a24c25a0a78241dde4d4d24d46eb103095b70ef980a2",
-    "neutral": "sha256:7ffefe8397baf984b67ca3515390dba36b6f57dcfbb5c42439f4f0304324df96",
-    "technical": "sha256:f38c0d50c775ae8748bfc1006f9b8a6e79eca90ce237e7439fefde0b9e5a1462"
+    "clinical": "sha256:f128b8cb1c84f4bd8ad0273de474c6b5258645e0773c97cdb9a0042c380f9368",
+    "consulting": "sha256:01b7cc59e744c2d2172df7644f75547f18e5055929be68e8c5ba062e3cbd886f",
+    "editorial": "sha256:744d5c849bd389e8160c0e020ede4870887e14903a2420c252fa6682b6278144",
+    "midnight": "sha256:c1e29c921d55b16d62af7a39868a656527efe6989db747aab4979f036f036717",
+    "neutral": "sha256:113ff2a03f600c3e6a48498c0a87430559e7b4425b18d6e494dd592275c8511d",
+    "technical": "sha256:48d46d371b2d51676264b0841691689ce093e5acdc110522bba427bfdfa735c6"
   },
   "answers": {
     "clinical": {
+      "mekko-width": {
+        "answer": "yes",
+        "evidence": "Column widths follow passenger counts printed under each class (325, 285, 706), with a top 'Share of the total' scale at 0%, 25%, 46%, 100%."
+      },
+      "mekko-shares": {
+        "answer": "yes",
+        "evidence": "Each column fills 0-100% on the left axis, split into light-blue Died and navy Survived (38/62, 59/41, 75/25)."
+      },
+      "mekko-area": {
+        "answer": "yes",
+        "evidence": "Widths are passengers and heights are shares of passengers, so each navy or light-blue tile's area is a count of people."
+      },
+      "mekko-order": {
+        "answer": "yes",
+        "evidence": "Died is always the light-blue bottom tile and Survived the navy top tile in all three columns; the first column names both."
+      },
+      "mekko-count": {
+        "answer": "yes",
+        "evidence": "Only two components recur: Survived and Died."
+      },
+      "mekko-simple": {
+        "answer": "yes",
+        "evidence": "Three classes by two outcomes read as one size-and-share picture with no extra split."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "'Survived 62%' and 'Died 38%' sit inside their tiles, and later tiles carry only percents in the same navy/light-blue colours."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Title 'most likely to survive' matches the tile label 'Survived', and 'First-class' matches 'First class'."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Tile labels, class names, counts and both axes' ticks are horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category: class names are 'First class', 'Second class', 'Third class'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: vertical mekko columns with class names centred beneath them."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "In the first column, 'Survived 62%' is white on the deep navy tile and 'Died 38%' is charcoal on sky blue; the bold class names under the axis are near-black on white."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars; values sit inside the stacked tiles of upright mekko columns."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No outside end labels on columns: percentages sit inside tiles and counts sit with the class names below."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks; only share tiles of survived versus died."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart; the exhibit is a marimekko of tiles."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values; all labels are positive counts and percentages such as 706 and 75%."
+      },
       "value-label-number-precision": {
         "answer": "n/a",
-        "evidence": "No value label longer than three digits: navy and pale-blue segments read Survived 62%, Died 38%, 41%, 59%, 25%, 75%, and the class widths under the axis are 325, 285 and 706."
+        "evidence": "No value labels longer than three digits: tile shares are two digits (62%, 41%, 25%) and the headcounts under the classes are three digits (325, 285, 706)."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "White 41% and 25% on navy and dark 59% and 75% on light blue all contrast strongly."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title 'First-class passengers were most likely to survive the Titanic sinking'."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Survival falls from 62% in first class to 41% and 25%, matching the headline."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle 'Titanic passengers by ticket class and survival outcome, people' names the population and unit; the Titanic sinking fixes place and time."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Reporting unit is Titanic passengers, measure is people by survival share, and the event (the sinking) sets the period."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black bold title and slate subtitle on white pass AA."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "'Source: British Board of Trade inquiry (1912), Titanic table in R datasets' names the exact dataset."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The clinical footer naming the Board of Trade inquiry is a blue-tinted slate on white in Source Sans, dark enough for its small size."
       }
     },
     "consulting": {
+      "mekko-width": {
+        "answer": "yes",
+        "evidence": "Widths are set by 325, 285 and 706 passengers printed under the class names, echoed by the 25% and 46% marks on the 'Share of the total' scale."
+      },
+      "mekko-shares": {
+        "answer": "yes",
+        "evidence": "Every column reaches the full 100% height, divided into periwinkle Died and indigo Survived tiles in proportion."
+      },
+      "mekko-area": {
+        "answer": "yes",
+        "evidence": "Both dimensions are in passengers (count wide, share tall), so each indigo or periwinkle tile area is people."
+      },
+      "mekko-order": {
+        "answer": "yes",
+        "evidence": "Indigo Survived is on top and periwinkle Died below in all three columns, named in the first."
+      },
+      "mekko-count": {
+        "answer": "yes",
+        "evidence": "Two recurring components (Survived, Died)."
+      },
+      "mekko-simple": {
+        "answer": "yes",
+        "evidence": "One clean class-by-outcome picture; no third dimension added."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Names 'Survived 62%' and 'Died 38%' are inside the first column's tiles; the colour carries to 41%/59% and 25%/75%."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The headline's 'survive' and 'First-class' match the labels 'Survived' and 'First class'."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text, from 'Share of the total' to 'Third class 706', is horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No long category; the three short labels are First, Second and Third class."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars; class labels are centred under vertical indigo/periwinkle columns."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White text on deep indigo and black text on pale periwinkle both pass AA."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars; percentages are inside tiles of vertical mekko columns."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No outside column-end labels; values are within the indigo and periwinkle tiles."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks; the chart shows only survival shares."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart; this is a tiled mekko."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values; all shares and counts are positive (e.g. 285, 59%)."
+      },
       "value-label-number-precision": {
         "answer": "n/a",
-        "evidence": "No four-digit label: the widest number is the 706 under Third class; the royal-blue Survived band carries 62%, 41%, 25% and the periwinkle Died band 38%, 59%, 75%."
+        "evidence": "No labels longer than three digits; counts top out at 706."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "White 62% on indigo and black 75% on periwinkle contrast strongly."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Large dark navy bold title states the Titanic first-class survival finding."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "First class's 62% indigo tile is the tallest survival share versus 41% and 25%, as the title says."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Grey subtitle names Titanic passengers by class and outcome in people; the event defines place and time."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Unit (Titanic passengers), measure (people, survival share) and the sinking as period are identifiable."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy title and mid-grey subtitle on white are above 4.5:1."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Source names the British Board of Trade inquiry (1912) and the Titanic table in R datasets."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Mid-grey source line on white reads clearly."
       }
     },
     "editorial": {
+      "mekko-width": {
+        "answer": "yes",
+        "evidence": "Column widths track the passenger totals 325, 285, 706 printed under each class on the cream slide, with 0/25/46/100% on the top scale."
+      },
+      "mekko-shares": {
+        "answer": "yes",
+        "evidence": "All three columns fill the 0-100% height, split into blush Died and chocolate-brown Survived."
+      },
+      "mekko-area": {
+        "answer": "yes",
+        "evidence": "Width in passengers and height in share of those passengers make each brown or blush tile an area of people."
+      },
+      "mekko-order": {
+        "answer": "yes",
+        "evidence": "Chocolate Survived stays on top and blush Died at the bottom in every column."
+      },
+      "mekko-count": {
+        "answer": "yes",
+        "evidence": "Just two components recur, Survived and Died."
+      },
+      "mekko-simple": {
+        "answer": "yes",
+        "evidence": "A simple three-column, two-outcome mekko with no further split."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "First-column tiles read 'Survived 62%' and 'Died 38%'; brown/blush colour links the other percents to those names."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Headline 'survive' and the label 'Survived' share wording, as do 'First-class' and 'First class'."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Every label in the grotesque face is set horizontally."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No long category name; the three class labels are two short words each."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars; labels are centred under vertical brown/blush columns."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Cream-white text on chocolate brown and dark text on blush pink both contrast well."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars; values are inside tiles of upright columns."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No outside column-end values; percents sit inside the brown and blush tiles."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks: the cream slide shows only stacked chocolate and blush share tiles, with percentages printed inside each tile and no delta bars or arrows."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart; this is a marimekko of tiles."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values appear; all numbers such as 325 and 38% are positive."
+      },
       "value-label-number-precision": {
         "answer": "n/a",
-        "evidence": "No label over three digits: brown and blush blocks show two-digit shares (Survived 62%, Died 38%, Third class 75%), and the three column counts 325/285/706 sit in bold-caption pairs under each class name."
+        "evidence": "No label exceeds three digits; the largest count is 706."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Light 41% and 25% on chocolate, dark 59% and 75% on blush, all legible."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold charcoal title on cream about first-class Titanic survival."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The brown Survived tile is tallest in First class (62%) and shrinks to 25% in Third, matching the title."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Warm-grey subtitle names Titanic passengers, class, outcome and the unit people."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Reader can identify unit (Titanic passengers), measure (people/share) and the sinking as the period."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The long two-clause Titanic headline is heavy near-black on the off-white cream page; the subtitle beneath is a softer taupe but still dark enough for normal text."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Cream footer cites the 1912 British Board of Trade inquiry via the Titanic table in R datasets."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The footer 'Source: British Board of Trade inquiry (1912)...' is a mid taupe on cream, set at body size about 80 px below the class counts, and reads without strain."
       }
     },
     "midnight": {
+      "mekko-width": {
+        "answer": "yes",
+        "evidence": "On navy, widths follow 325, 285 and 706 passengers printed in white under each class, with the top 'Share of the total' scale 0/25/46/100%."
+      },
+      "mekko-shares": {
+        "answer": "yes",
+        "evidence": "Each column spans the full 0-100% height, split into slate-navy Died at the bottom and pale-blue Survived on top."
+      },
+      "mekko-area": {
+        "answer": "yes",
+        "evidence": "Widths in passengers and heights in share of passengers make each pale-blue or slate tile's area a count of people."
+      },
+      "mekko-order": {
+        "answer": "yes",
+        "evidence": "Pale-blue Survived is always on top and slate Died below across all three columns."
+      },
+      "mekko-count": {
+        "answer": "yes",
+        "evidence": "Two components recur: Survived and Died."
+      },
+      "mekko-simple": {
+        "answer": "yes",
+        "evidence": "A single class-by-survival picture with no extra breakdown."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "'Survived 62%' (dark text on pale blue) and 'Died 38%' (white on slate) name the tiles; colours carry to the other columns."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "White headline 'survive' matches tile 'Survived'; 'First-class' matches 'First class'."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All tile, class and axis labels are horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No long category: white labels read First class, Second class, Third class."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars; class names are centred below vertical pale-blue/slate columns."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The midnight slide inverts the colours: 'Survived 62%' is dark ink on a pale periwinkle tile, 'Died 38%' is white on slate, and the class names are white on the navy page."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars; values are inside the pale-blue and slate tiles."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No outside labels at column ends; percents are inside tiles and counts sit under class names."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks: the navy slide holds three columns of pale-blue Survived over slate Died tiles, each labelled with a share such as 41% or 59%."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart: the exhibit is a variable-width marimekko of pale-blue and slate rectangles on a dark navy page."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values: every number on the navy slide is a positive share or headcount, such as white 285 under Second class and 41% on the pale-blue tile."
+      },
       "value-label-number-precision": {
         "answer": "n/a",
-        "evidence": "No long numbers on this dark slide: light-blue Survived tiles (62%, 41%, 25%) sit over slate Died tiles (38%, 59%, 75%); the class totals 325, 285 and 706 are three digits at most."
+        "evidence": "No value labels over three digits: on the navy page the white counts read 325, 285, 706 and the tile shares are two-digit percents like 59% and 75%."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark 41% and 25% on pale blue and white 59% and 75% on slate meet AA."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold white title across the navy slide about first-class survival."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Pale-blue Survived tile is deepest in First class (62%) versus 41% and 25%."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Grey-blue subtitle names Titanic passengers by class and outcome in people."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Unit (Titanic passengers), measure (people, survival share) and the sinking as period are clear."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White title and light grey-blue subtitle on near-black navy pass AA."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Source line names the British Board of Trade inquiry (1912) and the R Titanic table."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "On the near-black navy page, the 1912 inquiry source line is a pale lavender-grey that stands out clearly from the background."
       }
     },
     "neutral": {
+      "mekko-width": {
+        "answer": "yes",
+        "evidence": "Widths follow 325, 285, 706 passengers printed under the bold class names, with the top scale at 25% and 46% boundaries."
+      },
+      "mekko-shares": {
+        "answer": "yes",
+        "evidence": "Every column fills the full 100% height, split into lavender-blue Died and navy Survived."
+      },
+      "mekko-area": {
+        "answer": "yes",
+        "evidence": "Both axes are in passengers, so each navy or lavender tile area is a number of people."
+      },
+      "mekko-order": {
+        "answer": "yes",
+        "evidence": "Navy Survived on top, lavender Died beneath, in every column."
+      },
+      "mekko-count": {
+        "answer": "yes",
+        "evidence": "Two recurring components only."
+      },
+      "mekko-simple": {
+        "answer": "yes",
+        "evidence": "Three classes split two ways; a single readable size-and-share view."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Names 'Survived 62%' and 'Died 38%' in the first column tie the navy and lavender colours to outcomes."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'survive' in the title and 'Survived' in the tile match; class wording matches too."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All Inter-style labels and ticks are horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No long category name; labels are First/Second/Third class."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: vertical navy/lavender columns with names centred below."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White on navy and black on lavender-blue tiles both pass AA."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars; values sit inside vertical tiles."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No outside column-end labels; the navy and lavender tiles hold their percents inside."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks: instead there are plain navy and lavender share tiles across three class columns, with no difference bars between them."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart: three filled columns of navy over lavender tiles, widest for Third class, form the whole exhibit."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values: the labels are positive shares inside tiles (62%, 38%, 75%) and positive passenger counts 325, 285, 706 under the class names."
+      },
       "value-label-number-precision": {
         "answer": "n/a",
-        "evidence": "No label longer than three digits: the axis ticks run 0%-100% and the in-segment shares are two digits; the only bare counts are 325 (First), 285 (Second) and 706 (Third) under the columns."
+        "evidence": "No label longer than three digits; the longest is 100% or 706."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "White 25% on navy and black 75% on lavender both read easily."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold black title 'First-class passengers were most likely to survive the Titanic sinking'."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "First-class navy Survived tile (62%) exceeds 41% and 25%, as stated."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Grey subtitle gives the population (Titanic passengers), breakdown and unit (people)."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The reporting unit, measure in people and the sinking event are identifiable from title and subtitle."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Neutral style sets the Titanic headline in pure black bold on white and the 'Titanic passengers by ticket class...' subtitle in a medium grey, both clearly above 4.5:1."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names 'British Board of Trade inquiry (1912), Titanic table in R datasets'."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Grey source text on white is clearly legible."
       }
     },
     "technical": {
+      "mekko-width": {
+        "answer": "yes",
+        "evidence": "On the pale blue-white slide, widths follow 325, 285, 706 passengers under each class, with 0/25/46/100% marked along 'Share of the total'."
+      },
+      "mekko-shares": {
+        "answer": "yes",
+        "evidence": "Each column fills 0-100%, split into grey-blue Died below and dark navy Survived above."
+      },
+      "mekko-area": {
+        "answer": "yes",
+        "evidence": "Width in passengers and height in share of passengers, so each dark-navy or grey-blue tile's area counts people."
+      },
+      "mekko-order": {
+        "answer": "yes",
+        "evidence": "Navy Survived is the top tile and grey-blue Died the bottom tile in all three columns."
+      },
+      "mekko-count": {
+        "answer": "yes",
+        "evidence": "Two recurring components: Survived and Died."
+      },
+      "mekko-simple": {
+        "answer": "yes",
+        "evidence": "One three-by-two size-and-share picture, nothing further split."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "'Survived 62%' and 'Died 38%' inside first-column tiles identify the colours used for 41%/59% and 25%/75%."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Title 'survive' and label 'Survived' agree; 'First-class' and 'First class' agree."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All wide-grotesque labels and axis ticks are horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the three bold labels under the columns are two words each (First class, Second class, Third class), each with a passenger count beneath it."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars; labels sit centred under vertical navy/grey-blue columns."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White on dark navy and dark text on grey-blue tiles both pass AA."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars; percentages are inside upright mekko tiles."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No outside end labels; values are inside the navy and grey-blue tiles."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks: the pale blue-white slide shows dark-navy Survived and grey-blue Died tiles stacked to 100%, with no deltas or change arrows anywhere."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart: the chart is filled dark-navy and grey-blue mekko rectangles with a 0-100% left axis and a 'Share of the total' top scale."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values: the technical slide prints only positive figures, e.g. 59% on the grey-blue Second class tile and 706 under Third class."
+      },
       "value-label-number-precision": {
         "answer": "n/a",
-        "evidence": "No four-digit values: deep-navy and grey-blue segments label 62%/38%, 41%/59% and 25%/75%, with the widest column (Third class) counted as 706."
+        "evidence": "No value labels longer than three digits: the widest number is 706 under the Third class column, and the tile values are two-digit shares such as 38%."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "White 41% on navy and dark 59% on grey-blue both read clearly."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold dark navy title on the pale ground about first-class survival on the Titanic."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Navy Survived share is 62% for First class versus 41% and 25%, matching the headline."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Slate subtitle states Titanic passengers by class and outcome, in people."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Reporting unit, measure (people/share) and the sinking as period are readable from the header."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The technical mekko's widest-set title, running to about x=1200, is dark navy on a faint blue-white page; its slate-blue subtitle also stays well readable."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Footer cites the 1912 British Board of Trade inquiry and the R datasets Titanic table."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Slate source line on pale blue-white is legible."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:d946dd6bb86e841ac23b5401f783df801070ba2a73ebc390568f00a908a73e55",
+      "checklist": "sha256:c60406041bbb92ac6e0baf6aba6e87130dd500600d4271fca4874e8cd4de95ad",
+      "images": {
+        "clinical": "sha256:590c7b499a9b2531c2a279b8a1aef128a15a70c6a2f151f1e59a159349eb6252",
+        "consulting": "sha256:db926d4c332e581618cdba7d68f9132eb6d66619d657b7443e14e0453f8f51eb",
+        "editorial": "sha256:0e912e4ec7d5a746028f6097e84a6662d46a7ac865088dd2f02636e6a9805c38",
+        "midnight": "sha256:02ac901050e22a92cb70a24c25a0a78241dde4d4d24d46eb103095b70ef980a2",
+        "neutral": "sha256:7ffefe8397baf984b67ca3515390dba36b6f57dcfbb5c42439f4f0304324df96",
+        "technical": "sha256:f38c0d50c775ae8748bfc1006f9b8a6e79eca90ce237e7439fefde0b9e5a1462"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "No value label longer than three digits: navy and pale-blue segments read Survived 62%, Died 38%, 41%, 59%, 25%, 75%, and the class widths under the axis are 325, 285 and 706."
+          }
+        },
+        "consulting": {
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "No four-digit label: the widest number is the 706 under Third class; the royal-blue Survived band carries 62%, 41%, 25% and the periwinkle Died band 38%, 59%, 75%."
+          }
+        },
+        "editorial": {
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "No label over three digits: brown and blush blocks show two-digit shares (Survived 62%, Died 38%, Third class 75%), and the three column counts 325/285/706 sit in bold-caption pairs under each class name."
+          }
+        },
+        "midnight": {
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "No long numbers on this dark slide: light-blue Survived tiles (62%, 41%, 25%) sit over slate Died tiles (38%, 59%, 75%); the class totals 325, 285 and 706 are three digits at most."
+          }
+        },
+        "neutral": {
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "No label longer than three digits: the axis ticks run 0%-100% and the in-segment shares are two digits; the only bare counts are 325 (First), 285 (Second) and 706 (Third) under the columns."
+          }
+        },
+        "technical": {
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "No four-digit values: deep-navy and grey-blue segments label 62%/38%, 41%/59% and 25%/75%, with the widest column (Third class) counted as 706."
+          }
+        }
+      }
+    }
+  ]
 }

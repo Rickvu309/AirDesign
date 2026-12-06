@@ -23,8 +23,9 @@ function targetWords({ value, target, period }: Goal, printed: string): string {
 function cell(
   name: string,
   col: number,
-  align: "center-left" | "center-right",
+  align: "top-left" | "top-right",
   children: readonly Child[],
+  above = 0,
 ): LayoutFrame {
   return columnFrame(
     name,
@@ -33,6 +34,7 @@ function cell(
       sizing: { w: "fill", h: "fill" },
       gap: "{space.050}",
       align,
+      padding: { ...noPadding, t: above },
     },
     children,
   )
@@ -92,11 +94,14 @@ export const progressBars = defineBlock({
     const digits = digitsOf(given.flatMap(({ value, target }) => [value, target]))
     const dim = (goal: string) => focus !== "" && goal !== focus
     const keys = keysOf(given.map(({ goal }) => goal))
+    const barHeight = kit.number("{part.progress-bar.height.small}")
     const rowOf = (each: Goal, at: number): LayoutFrame => {
       const key = keys[at]!
       const faded = dim(each.goal)
+      const value = each.value === null ? noFigure : shown(each.value, digits, suffix)
+      const aboveBar = Math.max(0, (kit.labelSize(value, "caption").h - barHeight) / 2)
       return gridFrame(`Goal: ${key}`, rowLayout, [
-        cell("Name", 0, "center-right", [
+        cell("Name", 0, "top-right", [
           kit.part("label", {
             name: `Name: ${key}`,
             text: each.goal,
@@ -105,18 +110,24 @@ export const progressBars = defineBlock({
             emphasis: faded ? "muted" : "default",
           }),
         ]),
-        cell("Track", 1, "center-left", [
-          kit.part("progress-bar", {
-            name: `Bar: ${key}`,
-            share: shareOf(each),
-            emphasis: faded ? "muted" : "emphasised",
-            size: "small",
-          }),
-        ]),
-        cell("Words", 2, "center-left", [
+        cell(
+          "Track",
+          1,
+          "top-left",
+          [
+            kit.part("progress-bar", {
+              name: `Bar: ${key}`,
+              share: shareOf(each),
+              emphasis: faded ? "muted" : "emphasised",
+              size: "small",
+            }),
+          ],
+          aboveBar,
+        ),
+        cell("Words", 2, "top-left", [
           kit.part("value-label", {
             name: `Value: ${key}`,
-            text: each.value === null ? noFigure : shown(each.value, digits, suffix),
+            text: value,
             emphasis: faded || each.value === null ? "muted" : "emphasised",
             side: "none",
           }),
@@ -129,8 +140,11 @@ export const progressBars = defineBlock({
       ])
     }
     const scale = gridFrame("Scale", rowLayout, [
-      cell("Track heading", 1, "center-left", [
+      cell("Track heading", 1, "top-left", [
         kit.part("label", { name: "Scale label", text: "Share of target", size: "small", emphasis: "muted" }),
+      ]),
+      cell("Words heading", 2, "top-left", [
+        kit.part("label", { name: "Actual label", text: "Actual", size: "small", emphasis: "muted" }),
       ]),
     ])
     return columnFrame(

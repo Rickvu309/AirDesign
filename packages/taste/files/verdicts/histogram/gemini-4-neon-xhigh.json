@@ -1,14 +1,58 @@
 {
   "block": "histogram",
-  "definition": "sha256:21c14681c017f8eb7309cac42233ee817cf9d327664375837ca48eaeb75b3844",
+  "definition": "sha256:bbf6a548f298170849219d9ba0ee005ef51dd64725e4464edaabd83e02947db5",
   "checklist": "sha256:1738fecd78b34ed73393695d19b4c28e65ae3a708d80a90c9bb58a0e97daef54",
   "judge": {
     "vendor": "google",
     "model": "gemini-4-neon-xhigh"
   },
-  "date": "2026-12-04",
-  "images": {},
-  "answers": {},
+  "date": "2026-12-06",
+  "images": {
+    "clinical": "sha256:dd91c61247bae60c588f781ee9b2aea4088abd696ad61ddddc86ea281dced73f",
+    "consulting": "sha256:563aa6e967b193fa9e92046220c2336b4643465926d55b87865a5087d063eb4c",
+    "editorial": "sha256:b63c9654dee12b174f13657a803d55855bf6679ad766ebc36698d8c716326303",
+    "midnight": "sha256:55b1e9fefd15a7ffe4618b1953d72f660f4e7bdc27740eeb689b371835f5eff2",
+    "neutral": "sha256:ce2d0344b09260ffed3f7cbfc131f787dbb10090299bdf12041fb29f99948784",
+    "technical": "sha256:514be7bbedb9d0242b3fc89bf7c102a6411f0333ac41cacfb5ce38fcea3e5d1c"
+  },
+  "answers": {
+    "clinical": {
+      "histogram-bin-labels": {
+        "answer": "yes",
+        "evidence": "Ticks at 0, 2, 4, 6, 8, 10, 12 and 14 sit directly on the bin boundaries beneath the nine bars (9% through 4%), with 16+ centered under the open final column and 'Weeks from first notice to payment' naming the measure and unit once below the axis."
+      }
+    },
+    "consulting": {
+      "histogram-bin-labels": {
+        "answer": "yes",
+        "evidence": "Even-numbered boundary ticks from 0 to 14 align with the gaps between the first eight columns (peaking at 24% in 2–4), the open-ended rightmost 4% column carries a centered 16+ tick, and the single axis title 'Weeks from first notice to payment' states both measure and unit without repeating 'weeks' on any tick."
+      }
+    },
+    "editorial": {
+      "histogram-bin-labels": {
+        "answer": "yes",
+        "evidence": "Every two-week interval up to 14 is marked by edge ticks (0, 2, 4, 6, 8, 10, 12, 14) aligned to column borders, the ninth bar representing the open upper tail is explicitly marked 16+ beneath its center, and the measure plus unit appear once in 'Weeks from first notice to payment' centered underneath."
+      }
+    },
+    "midnight": {
+      "histogram-bin-labels": {
+        "answer": "yes",
+        "evidence": "Crisp light ticks along the dark baseline separate the closed bins at edges 0 through 14 (covering the 9%–8% neutral bars and 6%–4% highlighted bars), 16+ labels the open last bin under the ninth column, and 'Weeks from first notice to payment' states the axis quantity and unit a single time."
+      }
+    },
+    "neutral": {
+      "histogram-bin-labels": {
+        "answer": "yes",
+        "evidence": "Bin cutpoints 0, 2, 4, 6, 8, 10, 12 and 14 mark each boundary along the baseline, the final 4% column is labelled 16+ to denote the open tail, and bare numerals avoid unit repetition because 'Weeks from first notice to payment' specifies the unit once underneath."
+      }
+    },
+    "technical": {
+      "histogram-bin-labels": {
+        "answer": "yes",
+        "evidence": "The horizontal axis places boundary ticks at 0, 2, 4, 6, 8, 10, 12 and 14 between columns, identifies the open ninth bin as 16+ beneath the last 4% bar, and prints the unit and measure once in the centered caption 'Weeks from first notice to payment'."
+      }
+    }
+  },
   "history": [
     {
       "definition": "sha256:3e5e5e4901773271f6827cae3dad54e781a869af9be0dd07042e7b14eb6fa03b",
@@ -34,5 +78,12 @@
         }
       ]
     }
-  ]
+  ],
+  "decisions": {
+    "histogram-bin-labels": {
+      "decidedBy": "majority",
+      "judges": ["claude-opus-5-5", "gpt-6.2-sol", "gemini-4-neon-xhigh"],
+      "reason": "Claude and Codex split; Neon decides"
+    }
+  }
 }

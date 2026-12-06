@@ -44,9 +44,9 @@ function binsOf(from: number, width: number, counts: readonly number[], open: (t
   const named = (k: number) =>
     opensAbove(k) || (k === 0 && first === 1) || (k % step === 0 && !(last === 1 && closed - k < step))
   const edges: readonly Edge[] = [
-    ...(first === 1 ? [{ text: `under ${said(0)}`, at: -half }] : []),
+    ...(first === 1 ? [{ text: `under ${said(0)}`, at: 0 }] : []),
     ...Array.from({ length: closed + 1 }, (_, k) => k).flatMap((k) =>
-      named(k) ? [{ text: opensAbove(k) ? `${said(k)}+` : said(k), at: k + first - half }] : [],
+      named(k) ? [{ text: opensAbove(k) ? `${said(k)}+` : said(k), at: k + first - (opensAbove(k) ? 0 : half) }] : [],
     ),
   ]
   const edgeOf = (value: number) => {

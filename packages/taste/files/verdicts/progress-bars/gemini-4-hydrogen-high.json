@@ -1,6 +1,6 @@
 {
   "block": "progress-bars",
-  "definition": "sha256:d5159c0e6bd6fddd7d2904f01741f2d81cbee3c7ab399fef62ec43c0331b6320",
+  "definition": "sha256:891d435e3067465ae6856dbea69cf64db911bad945da6184dfccb0a75880e519",
   "checklist": "sha256:88c78d66d632c7b3c0610b700ccecb0550f7a294278b17290ecae4f1493ca193",
   "judge": {
     "vendor": "google",
