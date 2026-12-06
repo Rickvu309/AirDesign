@@ -188,7 +188,6 @@ const edits = (name: string) => {
 }
 
 const refusing = new Set([
-  "auth-flow",
   "bpmn-process",
   "cache-pattern",
   "cell-architecture",

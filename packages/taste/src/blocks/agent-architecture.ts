@@ -159,6 +159,7 @@ export const agentArchitecture = defineBlock({
     links: items(["from", "to", "says", "over"], sampleLinks, { min: 1, max: 12 }),
   },
   variants: [],
+  spacing: { "space.200": "{space.100}" },
   advice: "Shorten a link label or split independent tool paths across slides that repeat the agent.",
   build: ({ title, elements, links }, kit, _form, width) => {
     const body = kit.number("{layout.region.body.w}")
@@ -198,7 +199,12 @@ export const agentArchitecture = defineBlock({
       props: {
         box: { x: 0, y: 0, w, h: kit.number("{layout.region.body.h}"), rotation: 0, flipH: false, flipV: false },
         sizing: { w: "fixed", h: "fixed" },
-        layout: { mode: "column", gap: "{space.200}", padding: { t: 0, r: 0, b: 0, l: 0 }, align: "center-center" },
+        layout: {
+          mode: "column",
+          gap: kit.space("{space.200}"),
+          padding: { t: 0, r: 0, b: 0, l: 0 },
+          align: "center-center",
+        },
       },
       children: [heading, child, key],
     }

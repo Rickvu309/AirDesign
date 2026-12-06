@@ -27,6 +27,7 @@ import { resolvedMinimum } from "./block-minimums.js"
 import { laidOut } from "./laid-out.js"
 import type { Laid, Room } from "./define-block.js"
 import { heightNote, routeNote, type Verdict } from "./block-advice.js"
+import { nearFit, squeezed } from "./near-fit.js"
 import { causedByContent, problemWords, px } from "./problem-words.js"
 import { jobsOf } from "./slide-jobs.js"
 import { keepTableSlots } from "./table-rebuild.js"
@@ -259,9 +260,10 @@ export function linkedTree(
 
 type Draw = ((form: string, width?: number, level?: number) => TreeNode) & { readonly levels: number }
 
-function drawing(definition: Definition, raw: unknown, deck: Deck): Draw {
+function drawing(definition: Definition, raw: unknown, deck: Deck, by = 1): Draw {
   const variables = variablesOf(deck.theme, deck.size)
-  const kit = kitFor(definition, { theme: deck.theme, variables })
+  const squeeze = by === 1 || definition.spacing === undefined ? {} : squeezed(variables, definition.spacing, by)
+  const kit = kitFor(definition, { theme: deck.theme, variables, squeeze })
   const kits = [...definition.fillsOf(raw, kit), kit]
   const draw = (form: string, width?: number, level = kits.length - 1) =>
     linkedTree(definition, definition.build(raw, kits[level]!, form, width), form, variables)
@@ -359,8 +361,21 @@ function widthThatFits(
   return enough
 }
 
-function fitted(definition: Definition, draw: Draw, room: Room, deck: Deck, raw?: unknown): TreeNode {
-  const choose = chooser(definition, draw, deck)
+function tightened(definition: Definition, raw: unknown, room: Room, deck: Deck, fault: string) {
+  if (definition.spacing === undefined) return undefined
+  return nearFit(fault, (by) => {
+    try {
+      const { tree, laid } = chooser(definition, drawing(definition, raw, deck, by), deck)(room)
+      return laid !== undefined && laid.fault === undefined ? tree : undefined
+    } catch (error) {
+      if (error instanceof BlockPropertyError) return undefined
+      throw error
+    }
+  })
+}
+
+function fitted(definition: Definition, raw: unknown, room: Room, deck: Deck, advise: boolean): TreeNode {
+  const choose = chooser(definition, drawing(definition, raw, deck), deck)
   const { tree, laid } = choose(room)
   const width = (tree.props as Settable).sizing?.minW ?? 0
   const variables = variablesOf(deck.theme, deck.size)
@@ -382,6 +397,8 @@ function fitted(definition: Definition, draw: Draw, room: Room, deck: Deck, raw?
       `${definition.name}: this needs ${px(width)} of width and ${limit.name} holds ${px(limit.w)}. ${definition.advice ?? "Use fewer items."}`,
     )
   if (laid.fault !== undefined) {
+    const tight = advise ? tightened(definition, raw, room, deck, laid.fault) : undefined
+    if (tight !== undefined) return tight
     const at = Math.round(room.w ?? (tree.props as Settable).box?.w ?? 0)
     const wider = widthThatFits(choose, room, at, limit.w, {
       step: Number(variables["sizing.blockFit.widthStep"]),
@@ -393,7 +410,7 @@ function fitted(definition: Definition, draw: Draw, room: Room, deck: Deck, raw?
     const fix = wider === undefined ? `${shorter}.` : `${shorter}, or a box at least ${String(wider)} px wide.`
     const own = definition.advice === undefined ? "" : ` ${definition.advice}`
     const cheapest =
-      raw !== undefined && definition.family === "architecture-diagrams"
+      advise && definition.family === "architecture-diagrams"
         ? heightNote(laid.fault, raw, (props) => fitsAs(definition, props, room, deck))
         : ""
     throw new BlockPropertyError(
@@ -410,7 +427,7 @@ function advised(error: unknown, definition: Definition, raw: unknown, room: Roo
 
 function fittedAdvised(definition: Definition, raw: unknown, room: Room, deck: Deck): TreeNode {
   try {
-    return fitted(definition, drawing(definition, raw, deck), room, deck, raw)
+    return fitted(definition, raw, room, deck, true)
   } catch (error) {
     throw advised(error, definition, raw, room, deck)
   }
@@ -418,7 +435,7 @@ function fittedAdvised(definition: Definition, raw: unknown, room: Room, deck: D
 
 function fitsAs(definition: Definition, props: unknown, room: Room, deck: Deck): Verdict {
   try {
-    fitted(definition, drawing(definition, props, deck), room, deck)
+    fitted(definition, props, room, deck, false)
     return "fits"
   } catch (error) {
     return error instanceof BlockPropertyError && error.field === "box" ? "tall" : "invalid"

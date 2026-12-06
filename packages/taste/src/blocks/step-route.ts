@@ -233,7 +233,7 @@ export function stepRoute(
         sizing: { w: "fill", h: "hug" },
         columns: Array.from({ length: columns }, () => ({ fr: 1 })),
         rows: Array.from({ length: Math.ceil(children.length / columns) }, () => "hug"),
-        gap: compact ? "{space.100}" : "{space.150}",
+        gap: kit.space(compact ? "{space.100}" : "{space.150}"),
       },
       children.map((child, at) => ({
         ...child,
@@ -269,7 +269,7 @@ export function stepRoute(
     {
       box: box(readingWidth, 0),
       sizing: { w: "fixed", h: "hug" },
-      gap: compact ? "{space.025}" : "{space.050}",
+      gap: kit.space(compact ? "{space.025}" : "{space.050}"),
       align: "top-center",
     },
     [

@@ -249,7 +249,7 @@ function zonedSystem(
               ...fixedWidth(inner.width),
               layout: {
                 mode: "column",
-                gap: "{gap.group}",
+                gap: kit.space("{gap.group}"),
                 padding: { ...flat, t: depth === 0 ? 0 : lower },
                 align: "top-left",
               },

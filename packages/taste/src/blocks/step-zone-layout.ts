@@ -60,7 +60,7 @@ function zonedSystem(
   }
   const deepest = Math.max(...layers.map(depthOf))
   const inset = kit.number("{part.boundary.zone.inset}")
-  const zoneInset = kit.number("{sizing.stepRoute.zoneInset}")
+  const zoneInset = kit.tight("{sizing.stepRoute.zoneInset}")
   const inside = zoneInset - inset
   const iconWidth = kit.number("{part.boundary.zone.icon}") + kit.number("{part.boundary.zone.iconGap}")
   const heading = kit.number("{part.boundary.zone.icon}") + kit.number("{part.boundary.zone.gap}")
@@ -82,7 +82,7 @@ function zonedSystem(
             }
           : {
               mode,
-              gap: "{space.100}",
+              gap: kit.space("{space.100}"),
               padding: { ...noPadding, t: lower },
               align: "center-center",
             },
@@ -217,7 +217,7 @@ export function stepZoneLayout(
       ]
     })
   const held = zonedSystem(zoned, zones, layers, columns, keyFor, spaced, kit)
-  const routeGap = kit.number("{space.100}")
+  const routeGap = kit.tight("{space.100}")
   const portY = (name: string, rank: number, along: number) => {
     const layer = layers[rank]!
     const column = parts.filter((part) => part.layer.trim() === layer)
