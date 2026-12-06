@@ -105,7 +105,13 @@ export const flowchart = defineBlock({
     const sideOf = ({ from, to }: Branch): Side => (to !== "" && columnOf(to) < columnOf(from) ? "below" : "above")
     const above = branches.some((each) => sideOf(each) === "above")
     const below = branches.some((each) => sideOf(each) === "below")
-    const rowOf = { above: 0, main: above ? 1 : 0, below: above ? 2 : 1 } as const
+    const mainRow = above ? 2 : 0
+    const rowOf = { above: 0, main: mainRow, below: mainRow + 2 }
+    const gap = kit.number("{layout.region.flowchart.gap}")
+    const labeled = branches.length
+    const unlabeled = steps.length - 1 - labeled
+    const extra = Math.min(kit.number("{space.600}"), (gap * unlabeled) / (2 * labeled))
+    const branchGap = { px: gap }
     const named = [...main, ...branches.map(({ name }) => name.trim())]
     const keyed = keysOf(named)
     const keys = new Map(named.map((name, at) => [name, keyed[at]!]))
@@ -113,10 +119,22 @@ export const flowchart = defineBlock({
     const nodeOf = (name: string, kind: Kind, row: number, col: number) =>
       kit.part(
         "node",
-        { name: keyOf(name), text: name, textPart: "label", kind, size: "detail", align: "center" },
         {
-          sizing: { w: "fill", h: "fill", ...(kind === "decision" ? { minH: "{sizing.decision}" } : {}) },
-          cell: { row, col },
+          name: keyOf(name),
+          text: name,
+          textPart: "label",
+          kind: kind === "end" ? "start" : kind,
+          size: "detail",
+          align: "center",
+        },
+        {
+          sizing: {
+            w: "fill",
+            h: "fill",
+            ...(kind === "decision" ? { minH: "{sizing.decision}" } : {}),
+            ...(row !== rowOf.main && labeled === 1 ? { minH: gap } : {}),
+          },
+          cell: { row, col: col * 2 },
         },
       )
     const linkOf = (from: string, to: string, direction: string, says = "") =>
@@ -150,9 +168,13 @@ export const flowchart = defineBlock({
       {
         box: originBox("{layout.region.body.w}", 0),
         sizing: { w: "fixed", h: "hug" },
-        columns: kinds.map((kind) => ({ fr: shares[kind] })),
-        rows: [...(above ? ["hug" as const] : []), "hug", ...(below ? ["hug" as const] : [])],
-        gap: kit.number("{layout.region.flowchart.gap}"),
+        columns: kinds.flatMap((kind, at) => [
+          { fr: shares[kind] },
+          ...(at === kinds.length - 1
+            ? []
+            : [{ px: kind === "decision" ? gap + extra : gap - (extra * labeled) / unlabeled }]),
+        ]),
+        rows: [...(above ? ["hug" as const, branchGap] : []), "hug", ...(below ? [branchGap, "hug" as const] : [])],
       },
       children,
     )

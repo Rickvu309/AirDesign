@@ -1,6 +1,6 @@
 import { itemOrder, BlockPropertyError, choice, filled, text, counts } from "../block-props.js"
 import { defineBlock } from "./define-block.js"
-import { columnFrame, gridFrame, originBox } from "../block-tree.js"
+import { columnFrame, gridFrame, type LayoutProps, originBox } from "../block-tree.js"
 
 const singlePoint = { w: "{sizing.fiveForces.minimum.singlePoint.w}", h: "{sizing.fiveForces.minimum.singlePoint.h}" }
 const twoPoints = { w: "{sizing.fiveForces.minimum.twoPoints.w}", h: "{sizing.fiveForces.minimum.twoPoints.h}" }
@@ -29,6 +29,12 @@ const forces = [
 ] as const
 const fill = { w: "fill", h: "fill" } as const
 const share = { fr: 1 }
+const cardLayout: LayoutProps["layout"] = {
+  mode: "column",
+  gap: "{part.node.panel.gap}",
+  padding: { t: "{space.100}", r: "{space.300}", b: "{space.100}", l: "{space.300}" },
+  align: "center-left",
+}
 const evidence = (sample: string) =>
   text(
     sample,
@@ -117,7 +123,7 @@ export const fiveForces = defineBlock({
               const [driver, ...support] = points
               const titleHasRating = detailed && assessed
               const evidence = titleHasRating ? points : [`${word}: ${driver}`, ...support]
-              return kit.part(
+              const card = kit.part(
                 "node",
                 {
                   name: title,
@@ -146,6 +152,7 @@ export const fiveForces = defineBlock({
                   ],
                 },
               )
+              return detailed ? card : { ...card, props: { ...card.props, layout: cardLayout } }
             }),
             ...assessments.flatMap((force) =>
               "direction" in force
