@@ -163,7 +163,9 @@ describe("stage columns", () => {
       link("Returns", "Check keys"),
       link("Check schema", "Order facts", "Reconciles rows"),
     ]
-    expect(() => stageLayout({ parts, links, refuse, width: 1200 }, kit)).toThrow("shorten says")
+    expect(() => stageLayout({ parts, links, refuse, width: 1200 }, kit)).toThrow(
+      /shorten "Reconciles rows" on Check schema to Order facts to two words/,
+    )
     const { child } = stageLayout({ parts, links, refuse, width: 1200, ...own }, kit)
     const tree = resolvedTree("stage-fixture", child, { theme, size })
     const { doom: fold, slides } = doom.doomFromTree({ theme, size, slides: [{ children: [tree] }] })
@@ -369,6 +371,8 @@ describe("stage columns", () => {
       "Reads the entire international transactions stream and reconciles each payment line against the invoice dataset ".repeat(
         10,
       )
-    expect(() => drawing([link("Returns", "Check schema", says)])).toThrow(/shorten says on Returns to Check schema to/)
+    expect(() => drawing([link("Returns", "Check schema", says)])).toThrow(
+      /shorten ".+" on Returns to Check schema to \d+ characters/,
+    )
   })
 })

@@ -113,6 +113,16 @@ export function blockGuide(name: string) {
   )
   const variants = definition.variants.length === 0 ? [] : ["", `Variants: ${definition.variants.join(", ")}.`]
   const guidance = definition.guidance === undefined ? [] : ["", definition.guidance]
+  const fit =
+    definition.family === "architecture-diagrams" && "links" in definition.props
+      ? [
+          "",
+          "## Fit",
+          "",
+          '- Give each link\'s `says` 2 to 4 words, verb first, such as "Writes orders"; one word is refused. Keep `says` to 16 characters or fewer and `over` to one word of 7 characters or fewer, such as SQL, S3 or gRPC. Lanes between columns are narrow, and a refusal names the characters its lane holds.',
+          "- Keep part names to 3 words and `does` to 5 words. Each wrapped line makes a card taller, and a block taller than the slide body is refused.",
+        ]
+      : []
   return {
     description: definition.purpose,
     markdown: [
@@ -123,6 +133,7 @@ export function blockGuide(name: string) {
       "",
       `Minimum box. ${minimum}`,
       `Default box. Width ${width}, height ${height}.`,
+      ...fit,
       "",
       "## Properties",
       "",
