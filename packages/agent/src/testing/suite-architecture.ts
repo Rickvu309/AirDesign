@@ -29,6 +29,7 @@ import { hybridConnectivityScenario } from "./suite-hybrid-connectivity.js"
 import { threatModel } from "./suite-threat-model.js"
 import type { SuiteRow } from "./suite.js"
 import { multiRegionFailoverScenario } from "./suite-multi-region-failover.js"
+import { referenceStackScenario } from "./suite-reference-stack.js"
 import { useCase } from "./use-case-scenario.js"
 
 const estimate = doom.measureWith({})
@@ -464,6 +465,7 @@ export const architectureScenarios: readonly Scenario[] = [
   mlopsLifecycleScenario,
   iotEdgeScenario,
   trustZonesScenario,
+  referenceStackScenario,
 ]
 
 export const architectureRows: readonly SuiteRow[] = [

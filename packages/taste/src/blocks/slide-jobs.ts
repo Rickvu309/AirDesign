@@ -158,7 +158,7 @@ export const jobEvidence: Readonly<Record<SlideJob, readonly EvidenceGroup[]>> =
     },
     {
       evidence: "Nested, stacked or ranked levels",
-      blocks: ["layers", "pyramid", "concentric-circles", "capability-map", "landing-zone", "rack"],
+      blocks: ["layers", "pyramid", "concentric-circles", "capability-map", "landing-zone", "rack", "reference-stack"],
     },
     {
       evidence: "A distribution, crossed categories or cohort retention",

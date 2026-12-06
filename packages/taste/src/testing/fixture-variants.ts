@@ -2,6 +2,7 @@ import { dataPipelinePoster } from "./data-pipeline-poster-sample.js"
 import { iotEdgePoster } from "./iot-edge-poster-sample.js"
 import { multiAgentSystemPoster } from "./multi-agent-system-poster-sample.js"
 import { ragPipelinePoster } from "./rag-pipeline-poster-sample.js"
+import { referenceStackPoster } from "./reference-stack-poster-sample.js"
 
 export type Sample = Readonly<Record<string, unknown>>
 
@@ -38,6 +39,7 @@ export const fixtureVariants: Readonly<Record<string, Readonly<Record<string, Sa
   "data-pipeline": { poster: dataPipelinePoster },
   "iot-edge": { poster: iotEdgePoster },
   "multi-agent-system": { poster: multiAgentSystemPoster },
+  "reference-stack": { poster: referenceStackPoster },
   radar: {
     legend: {
       title: "North and South scored within four points on every measure",

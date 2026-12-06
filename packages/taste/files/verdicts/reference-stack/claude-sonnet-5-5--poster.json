@@ -1,0 +1,465 @@
+{
+  "block": "reference-stack",
+  "variant": "poster",
+  "definition": "sha256:20b9a6e35a1f45b17d28426b3d14729ce863569fa408d9895d454f24a88160a9",
+  "checklist": "sha256:4acac4c801e9227289ec55d860c8c5e0834dd2a285736ed5f1e6efec59086abe",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-06",
+  "images": {
+    "clinical": "sha256:8b4cc02095f910069234c36887e9ec2a4b523f21c5226b7a1a73e954100a5cbf",
+    "consulting": "sha256:853dad326e253d0bc7def51dfc09f7a2500c1a814182056b870e2860b5cfd00e",
+    "editorial": "sha256:245b774da23af645d0ebded51b9614863a6ef3ad6d4e701f532f67d0240cbb44",
+    "midnight": "sha256:7c6705c78f022278092223ec7de7b50f0110cdfe5d48850f503cc787d9c60e82",
+    "neutral": "sha256:d2222da16bdbb4bbbc7f7d7549dc043d45fafc852f4f5d9ee0252c2af69b619e",
+    "technical": "sha256:0f7655f97bff1a4505fd7bf90e819d33474a9dd66df5fe39d8f8c57ca198b571"
+  },
+  "answers": {
+    "clinical": {
+      "reference-stack-band-levels": {
+        "answer": "yes",
+        "evidence": "Eight bands (Channels, Processes, Services, Integration, Information, Applications, Data platform, Infrastructure) each name one level, with three icon chips each such as Web portal, Mobile app, Email."
+      },
+      "reference-stack-two-concerns": {
+        "answer": "yes",
+        "evidence": "Security, Governance and Operations are three named light-blue rails separate from the eight bands."
+      },
+      "reference-stack-full-height": {
+        "answer": "yes",
+        "evidence": "The three blue rails are parallel and run from the top of Channels to the bottom of Infrastructure, all eight bands."
+      },
+      "reference-stack-levels-and-concerns": {
+        "answer": "yes",
+        "evidence": "Grey band rows with white service chips are distinct from the tall blue rails that the title says span all eight levels."
+      },
+      "reference-stack-read-direction": {
+        "answer": "yes",
+        "evidence": "Order runs from Channels at the top through Services and Data platform to Infrastructure at the bottom, the same beside every rail."
+      },
+      "reference-stack-key": {
+        "answer": "yes",
+        "evidence": "Key has a grey band swatch and an outlined blue rail swatch with direction text; the brand-style icons are labelled by their chips like Ledger and Servers."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark bold title on white and dark band names on light grey pass 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each of 24 chips names its service beside its icon (e.g. Event bus, Backups) and rails name their concern."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain words like Quotes, Claims and Billing, and rail names matching the title's security, governance and operations."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: eight grey rows of icon chips plus three tall blue rails."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations are introduced; labels such as Documents and Adapters are full words."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark bold text on white chips and on the light blue rail fill passes comfortably."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "All 24 chips display a name next to an icon, and the three rails show names."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on white chips is high contrast and dark text on the pale blue rail is well above 4.5:1."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stacked bar with a separate key: eight grey rows are named in place and the key only has a grey band swatch and a blue outlined rail swatch."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Both key entries sit on the white slide with small swatches and no frame."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Key text gives direction (top to bottom, left to right) and the rail swatch is outlined like the rails."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Band and rail captions are dark grey type on the plain white poster, low in clutter and easy to read."
+      }
+    },
+    "consulting": {
+      "reference-stack-band-levels": {
+        "answer": "yes",
+        "evidence": "Eight grey bands from Channels to Infrastructure each name one level and hold three plain text chips, e.g. Customers, Pricing, Documents under Services."
+      },
+      "reference-stack-two-concerns": {
+        "answer": "yes",
+        "evidence": "Three named periwinkle rails Security, Governance and Operations stand apart from the band rows."
+      },
+      "reference-stack-full-height": {
+        "answer": "yes",
+        "evidence": "The bright-blue outlined rails are parallel and cover the full height from Channels down to Infrastructure."
+      },
+      "reference-stack-levels-and-concerns": {
+        "answer": "yes",
+        "evidence": "Grey rows with white text chips versus saturated tall rails make capabilities and concerns easy to separate."
+      },
+      "reference-stack-read-direction": {
+        "answer": "yes",
+        "evidence": "Rows read downward from Channels (Web portal, Email) to Infrastructure (Servers, Backups), identical beside each rail."
+      },
+      "reference-stack-key": {
+        "answer": "yes",
+        "evidence": "Key explains the two styles only, a grey band swatch and a blue outlined rail swatch; no icons or extra marks to explain."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black bold title on white and dark band labels on light grey are high contrast."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each centred chip text such as Workflows or Archive is inside the chip it names; rail names are inside their rails."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain terms (Event bus, Scheduler, Search) and rail names matching the title wording."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bar chart: the poster shows eight grey level rows with plain white text chips (Quotes, Claims, Billing and so on) and three tall periwinkle rails."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations appear; every label is spelled out, such as Information and Operations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on white chips and on the pale periwinkle rail fill passes 4.5:1 easily."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "All 24 chips carry a text name with no unnamed icons, and each rail has a name."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy text on white chips is high contrast; on the light periwinkle rail it is still well above 4.5:1."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stacked chart with a key to order: the text-only chips sit in eight named grey rows, and the key is a band swatch plus a periwinkle rail swatch."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Key swatches and text sit directly on the white slide with no enclosing box."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Direction wording in each key line and the rail swatch's blue outline give cues beyond colour."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Dark key text on white clears 4.5:1 with ease."
+      }
+    },
+    "editorial": {
+      "reference-stack-band-levels": {
+        "answer": "yes",
+        "evidence": "Eight beige bands on a cream slide name Channels through Infrastructure, each with three cream text chips such as Policies, Ledger, Warehouse under Information."
+      },
+      "reference-stack-two-concerns": {
+        "answer": "yes",
+        "evidence": "Security, Governance and Operations are three named terracotta rails set apart on the right."
+      },
+      "reference-stack-full-height": {
+        "answer": "yes",
+        "evidence": "The rust-outlined rails are parallel and run from the top of Channels to the bottom of Infrastructure."
+      },
+      "reference-stack-levels-and-concerns": {
+        "answer": "yes",
+        "evidence": "Beige rows with cream chips differ clearly from the tall clay rails that span all eight levels."
+      },
+      "reference-stack-read-direction": {
+        "answer": "yes",
+        "evidence": "Bands run Channels to Infrastructure in one downward direction, read identically next to each rail."
+      },
+      "reference-stack-key": {
+        "answer": "yes",
+        "evidence": "Key shows a beige band swatch and a clay outlined rail swatch with direction text, covering both styles; nothing repeated."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black title on cream and dark band names on beige are well above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each chip's text such as Containers or Functions is centred in its own chip; rail names are in the rails."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Words like Quotes, Claims, Databases are plain, and rail names echo the title."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Nothing is a bar chart here: the cream poster has eight beige level rows of cream chips and three clay-coloured vertical rails."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations; all labels are full words like Integration."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark brown text on cream chips and on the clay rail fill passes 4.5:1."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "All 24 chips and the three rails display a visible name."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on cream chips has very high contrast and on the mid clay rail still clears 4.5:1."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stacked segments with a separate key; the key defines only band and rail swatches."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The key lies on the cream background with no box or panel."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Key text names the direction of each style and the rail swatch carries the rust outline, so colour is not the sole cue."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "The key captions are dark warm-grey text on the cream poster background."
+      }
+    },
+    "midnight": {
+      "reference-stack-band-levels": {
+        "answer": "yes",
+        "evidence": "On dark navy, eight slightly lighter bands name Channels through Infrastructure, each with three icon chips like Containers, Functions, Scheduler under Applications."
+      },
+      "reference-stack-two-concerns": {
+        "answer": "yes",
+        "evidence": "Three separately named slate-blue rails with periwinkle outlines (Security, Governance, Operations) sit beside the bands."
+      },
+      "reference-stack-full-height": {
+        "answer": "yes",
+        "evidence": "The rails are parallel columns spanning from the Channels row top to the Infrastructure row bottom."
+      },
+      "reference-stack-levels-and-concerns": {
+        "answer": "yes",
+        "evidence": "Dark chips in navy bands read as capabilities, while the lighter tall outlined columns read as cross-cutting concerns."
+      },
+      "reference-stack-read-direction": {
+        "answer": "yes",
+        "evidence": "Bands descend from user-facing Channels to Infrastructure, the same order beside every rail."
+      },
+      "reference-stack-key": {
+        "answer": "yes",
+        "evidence": "Key has a dark band swatch and an outlined rail swatch with direction text; chip icons are labelled by their names."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The longer white title about all eight levels of the insurance platform stands out on the dark navy, and white band names like Integration match."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each of 24 chips shows its name beside its icon (e.g. Ledger with the elephant mark), and rails show their names."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain words like Adapters, Archive and Backups; rail names repeat the title terms."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: eight dark band rows of icon chips and three vertical slate-blue rails."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations are used; labels like Documents are full words."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White text on near-black chips and on mid slate-blue rails is above 4.5:1."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "All 24 chips and 3 rails have visible white names."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "White bold text on the dark chip fill is high contrast, and on the slate rail fill it still clears 4.5:1."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stacked bar with a key to order: the dark poster has eight icon-chip rows named in place, and its key shows only a dark band swatch and an outlined rail swatch."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Key swatches and text sit straight on the dark slide, unframed."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Direction text in both key lines and the rail swatch's periwinkle outline echo the outlined rails beyond fill colour."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Light key text on dark navy is far above 4.5:1."
+      }
+    },
+    "neutral": {
+      "reference-stack-band-levels": {
+        "answer": "yes",
+        "evidence": "Eight pale bands name Channels, Processes, Services, Integration, Information, Applications, Data platform and Infrastructure, each with three icon chips such as Databases, Search, Archive."
+      },
+      "reference-stack-two-concerns": {
+        "answer": "yes",
+        "evidence": "Security, Governance and Operations appear as three named periwinkle rails apart from the bands."
+      },
+      "reference-stack-full-height": {
+        "answer": "yes",
+        "evidence": "The blue-outlined rails are parallel and run the whole height from Channels to Infrastructure."
+      },
+      "reference-stack-levels-and-concerns": {
+        "answer": "yes",
+        "evidence": "Pale rows holding white icon chips are plainly different from the tall saturated periwinkle rails."
+      },
+      "reference-stack-read-direction": {
+        "answer": "yes",
+        "evidence": "Levels read downward from Channels to Infrastructure, in the same order beside each rail."
+      },
+      "reference-stack-key": {
+        "answer": "yes",
+        "evidence": "Two key lines cover the band swatch and the outlined rail swatch; service icons are named by their chips so need no key entry."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Black bold title on white and dark band labels on pale grey easily pass 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Names such as Pricing and Workflows sit beside their icons inside their own chips; rail names beside their icons in the rails."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain terms like Customers, Policies and Servers; rail names match the title wording."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: eight grey rows of icon chips and three tall periwinkle rails."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviation present; everything such as Governance is spelled out."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Service names such as Pricing are near-black on white chips, and the three rail names are dark on pale periwinkle."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "All 24 chips show a name beside an icon and all three rails are named."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black bold text on white chips and dark text on light periwinkle rails give strong contrast."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stacked segments with a separate key; the key only has band and rail swatches."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Key text and swatches float on the white slide without a box."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Direction wording and the rail swatch's blue outline give a cue beyond fill colour."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Both key lines are charcoal text on the white poster, with nothing behind them."
+      }
+    },
+    "technical": {
+      "reference-stack-band-levels": {
+        "answer": "yes",
+        "evidence": "Eight light bands on an off-white slide name Channels to Infrastructure, each with three icon chips, e.g. Servers, Networks, Backups under Infrastructure."
+      },
+      "reference-stack-two-concerns": {
+        "answer": "yes",
+        "evidence": "Three named steel-blue rails (Security, Governance, Operations) stand separately at the right of the bands."
+      },
+      "reference-stack-full-height": {
+        "answer": "yes",
+        "evidence": "The dark-blue-outlined rails are parallel and span from the top of Channels to the bottom of Infrastructure."
+      },
+      "reference-stack-levels-and-concerns": {
+        "answer": "yes",
+        "evidence": "White service chips on pale rows contrast with the tall grey-blue rail columns, so capabilities and concerns separate cleanly."
+      },
+      "reference-stack-read-direction": {
+        "answer": "yes",
+        "evidence": "Bands read top to bottom from Channels to Infrastructure, and the order is the same beside all three rails."
+      },
+      "reference-stack-key": {
+        "answer": "yes",
+        "evidence": "Key defines the band swatch and the outlined rail swatch with direction wording; icons are labelled in place by their chips."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The eight-level title is dark ink on the faint blue-white poster ground, and band names such as Data platform are dark on pale grey."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each label such as Adapters or Ledger sits next to its icon in its own chip, and rail names sit in the rails."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain words like Quotes, Documents and Containers; rail names mirror the title."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: eight pale rows of icon chips and three vertical steel-blue rails."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations appear; labels such as Operations are full words."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy text on white chips and on the mid steel-blue rail fill clears 4.5:1."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "All 24 chips and the 3 rails show visible names."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black text on white chips is high contrast; dark text on the grey-blue rails still passes 4.5:1."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stacked segments to order: the pale poster names its eight rows in place with icon chips, and the key lists just a band swatch and a steel-blue rail swatch."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The two key entries sit directly on the slide background with no enclosing box."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Key text states each style's reading direction and the rail swatch is outlined dark blue like the rails."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "The two key captions are dark navy-grey text on the faint blue-white poster ground."
+      }
+    }
+  }
+}

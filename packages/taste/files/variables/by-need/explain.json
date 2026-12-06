@@ -620,7 +620,24 @@
     "sizing.contextMap.tag": "{space.100}",
     "sizing.contextMap.pad": "{part.node.inset.compact}",
     "sizing.contextMap.minimum.w": 880,
-    "sizing.contextMap.keyGap": "{space.600}"
+    "sizing.contextMap.keyGap": "{space.600}",
+    "sizing.referenceStack.chip": 241,
+    "sizing.referenceStack.chipGap": "{space.100}",
+    "sizing.referenceStack.iconChip": 220,
+    "sizing.referenceStack.gap": "{space.150}",
+    "sizing.referenceStack.inset": "{space.150}",
+    "sizing.referenceStack.iconInset": "{space.100}",
+    "sizing.referenceStack.key.band": 48,
+    "sizing.referenceStack.key.rail": 32,
+    "sizing.referenceStack.name": 210,
+    "sizing.referenceStack.poster.chip": 220,
+    "sizing.referenceStack.poster.gap": 11,
+    "sizing.referenceStack.poster.iconInset": "{space.050}",
+    "sizing.referenceStack.poster.name": 260,
+    "sizing.referenceStack.poster.rail": 224,
+    "sizing.referenceStack.rail": 200,
+    "sizing.referenceStack.wordSlack": "{space.200}",
+    "sizing.referenceStack.icons": 1
   },
   "wide": {
     "sizing.edgeNetwork.default.w": 1680,
@@ -700,6 +717,10 @@
     "sizing.systemLandscape.slide.icons": 0,
     "sizing.systemLandscape.slide.threeLineLabels": 1,
     "sizing.systemLandscape.slide.card.w": "{sizing.serviceCard.w}",
-    "sizing.microservicesMap.slide.wideLabel": 360
+    "sizing.microservicesMap.slide.wideLabel": 360,
+    "sizing.referenceStack.chip": 180,
+    "sizing.referenceStack.name": 160,
+    "sizing.referenceStack.rail": 184,
+    "sizing.referenceStack.icons": 0
   }
 }
