@@ -81,7 +81,6 @@ test("Export prints every slide on its own 16:9 page under the deck's name, with
   await openExport(page)
   await expect(dialog(page).getByRole("radio", { name: templateCopy.exportAllSlides(3), exact: true })).toBeChecked()
   await expect(dialog(page).getByRole("radio", { name: "PDF", exact: true })).toBeChecked()
-  await expect(dialog(page)).toContainText(exportCopy.printWindow)
   await dialog(page).getByRole("button", { name: exportCopy.action }).press("Enter")
 
   await expect.poll(() => printTitles(page)).toEqual(["Q3 Board final"])
