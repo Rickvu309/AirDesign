@@ -13,6 +13,7 @@ const layouts = new Map([
   ["arrow", { ...byColumn, explicitHardCases: true, columns: [234, 730, 1270], widths: [480, 516, 572] }],
   ["axis", { ...byColumn, ...equalColumns, explicitHardCases: true, sizes: ["Short", "Medium", "Long"] }],
   ["bar", { ...byColumn, explicitHardCases: true }],
+  ["branch", { ...byColumn, explicitHardCases: true, columns: [234, 718, 1214], widths: [468, 480, 628] }],
   [
     "big-number",
     {

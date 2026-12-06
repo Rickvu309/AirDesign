@@ -107,11 +107,25 @@ export function titledBoxSpecimens(kit) {
   )
 }
 
+const branchBox = (x, y, w, h) => ({ x, y, w, h, rotation: 0, flipH: false, flipV: false })
+const branchFixed = { w: "fixed", h: "fixed" }
+const branchChip = { w: 108, h: 64 }
+const branchColumns = [
+  { span: 228, wrap: true },
+  { span: 240, wrap: true },
+  { span: 388, wrap: false },
+]
+
+function branchLabelGap(node) {
+  const text = node.props?.text
+  if (typeof text !== "object" || text.chars === "") return node
+  return { ...node, props: { ...node.props, text: { ...text, padding: { t: 0, r: 16, b: 0, l: 16 } } } }
+}
+
 export function branchSpecimens(kit) {
-  const axis = { kind: "linear", min: 0, max: 1 }
   const cases = [
     ...["default", "emphasised", "muted"].map((emphasis) => ({ emphasis, label: "Approved" })),
-    { hard: "Long text", label: "Await address\napproval by QA" },
+    { hard: "Long text", label: "Await address approval by QA" },
     { hard: "Empty text", label: "", route: "elbow" },
     {
       hard: "Number text",
@@ -122,32 +136,44 @@ export function branchSpecimens(kit) {
       toCardinality: "zero-or-many",
     },
   ]
-  return cases.map(({ hard, route = "straight", ...sample }) => {
-    const cardinality = sample.weight === "cardinality"
-    const props = { from: cardinality ? "Cart" : "Plan", to: cardinality ? "Item" : "Ship", route, ...sample }
-    const elbow = route === "elbow"
-    const endpoint = (name, x, y) =>
-      kit.part("node", { name, text: name, size: "detail", inset: "compact", align: "center" }, { plot: { x, y } })
-    return {
-      hard,
-      props,
-      empty: sample.label === "",
-      node: {
-        type: "frame",
-        name: "Branch and endpoints",
-        props: {
-          box: { x: 0, y: 0, w: 0, h: 112, rotation: 0, flipH: false, flipV: false },
-          sizing: { w: "fill", h: "fixed" },
-          layout: { mode: "plot", x: axis, y: axis, padding: { t: 0, r: 0, b: 0, l: 0 } },
+  return cases.flatMap(({ hard, route = "straight", label, ...sample }) =>
+    branchColumns.map(({ span, wrap }, column) => {
+      const cardinality = sample.weight === "cardinality"
+      const from = cardinality ? "Cart" : "Plan"
+      const to = cardinality ? "Item" : "Ship"
+      const written = hard === "Long text" && wrap ? "Await address\napproval by QA" : label
+      const props = { from, to, route, ...sample, label: written }
+      const elbow = route === "elbow"
+      const height = elbow ? 136 : 104
+      const fromY = elbow ? 64 : (height - branchChip.h) / 2
+      const toY = elbow ? 8 : fromY
+      const endpoint = (name, x, y) =>
+        kit.part(
+          "node",
+          { name, text: name, size: "detail", inset: "default", align: "center" },
+          { absolute: true, box: branchBox(x, y, branchChip.w, branchChip.h), sizing: branchFixed },
+        )
+      return {
+        hard,
+        column,
+        props,
+        empty: written === "",
+        node: {
+          type: "frame",
+          name: "Branch and endpoints",
+          props: {
+            box: branchBox(0, 0, branchChip.w * 2 + span, height),
+            sizing: branchFixed,
+          },
+          children: [
+            endpoint(from, 0, fromY),
+            endpoint(to, branchChip.w + span, toY),
+            branchLabelGap(kit.part("branch", props)),
+          ],
         },
-        children: [
-          endpoint(props.from, [0, 0.2], elbow ? 0.31 : 0.5),
-          endpoint(props.to, [0.8, 1], elbow ? 0.69 : 0.5),
-          kit.part("branch", props),
-        ],
-      },
-    }
-  })
+      }
+    }),
+  )
 }
 
 export function avatarSpecimens(kit, { person, picture }) {
