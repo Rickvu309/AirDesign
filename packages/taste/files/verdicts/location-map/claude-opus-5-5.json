@@ -1,271 +1,271 @@
 {
   "block": "location-map",
-  "definition": "sha256:a2a64f0d30a5b29943d6b0180bb5d25ed9d179e4765568923b077de97161f8b9",
+  "definition": "sha256:6fa69932b6e14fa8b3ac06a383c127991dab6204f7d448943abedf7f5bbddc39",
   "checklist": "sha256:81d34eb9571aa694fee90e7c0a9e1b2b5e443427ced92242588f1932eec1277f",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"
   },
-  "date": "2026-12-03",
+  "date": "2026-12-06",
   "images": {
-    "clinical": "sha256:757dc4c4a55217f2d409e0068b2ea92e9b4301ef255fe46709d07e60fb2940cb",
-    "consulting": "sha256:a414c8288eca265e3ee302a781cbc5a24f21d497be0f8e3305c5fa6f7b5adf78",
-    "editorial": "sha256:cb35a2d318bf5d94e1c80a6abf14323ecc2113fedc317067ea3feb05116fec81",
-    "midnight": "sha256:e18766a2f9a91e67763fbabb2e3af6a5d29471ae97f97ee1546daf8e69225b4e",
-    "neutral": "sha256:915c7627df9df7619d2905b6ceffe726534418b4fe4ae909037e3297f2ea5b9f",
-    "technical": "sha256:7719052e33dacc05f119d66fc038e45b2be57ea2f2347c3ad0ca3675187d62ce"
+    "clinical": "sha256:c861a8fc2ecff2b5a2e6f873f2cc0af94254328aee3fa277b8094fe672aa961a",
+    "consulting": "sha256:0ae0359c4c74c3e52511f4687e79100351b3d112e15a1e05b19636d747d8c4a9",
+    "editorial": "sha256:04cef1bd820445b93989c5b4377722b3b5d5c7e309d6768c52f8f07e6a6a3a5b",
+    "midnight": "sha256:d9b31515baafd6ec7a4ac5a4fdf75d35b5a9b3f1380954957025d3610c04e329",
+    "neutral": "sha256:b51ebbe574a987b9003f28d32ff474f01f389a8e522155add06857897990a8f6",
+    "technical": "sha256:d2ea6b831ed0d664c6e42adda4731ab87d2c11e8818f85d3c329268bc6be1d7e"
   },
   "answers": {
     "clinical": {
       "location-map-labels": {
         "answer": "yes",
-        "evidence": "Four solid blue pins on pale grey regions each carry a dark sans name beside them: 'Birmingham depot' and 'Norwich depot' set left of their pins, 'Newport depot' and 'Plymouth depot' right of theirs; no key, and none of the four names touch each other."
+        "evidence": "Bold labels sit right beside each blue pin: 'Birmingham depot', 'Norwich depot', 'Newport depot', 'Plymouth depot'."
       },
       "location-map-not-colour-only": {
         "answer": "n/a",
-        "evidence": "No several marker types: all four pins are the same mid-blue teardrop shape, one type for 'depot'."
+        "evidence": "One marker type only: four identical blue teardrop pins, all depots."
       },
       "location-map-simple-base": {
         "answer": "yes",
-        "evidence": "Base is flat light-grey ITL1 regions with thin white borders on a pale grey-blue frame; no towns, roads or rivers, and the blue pins stand out above it."
+        "evidence": "Base is light grey ITL1 regions of England and Wales with thin white borders, no towns, roads or rivers; pins are saturated blue."
       },
       "location-map-legend-order": {
         "answer": "n/a",
-        "evidence": "No several marker types: a single blue depot pin repeated four times, and no key is drawn."
+        "evidence": "No several marker types and no key: every site is the same blue depot pin."
       },
       "location-map-inset": {
         "answer": "n/a",
-        "evidence": "No crowded or outlying sites: the four depots sit well apart from the Midlands to Cornwall inside the main frame."
+        "evidence": "No crowded or outlying sites: four depots spread from Plymouth to Norwich with room between labels."
       },
       "location-map-traceable-label": {
         "answer": "n/a",
-        "evidence": "No label moved off its marker: each name touches its pin, e.g. 'Plymouth depot' starts right of the Plymouth pin."
+        "evidence": "No label is moved off its marker; 'Newport depot' starts right at its pin."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "Site names are near-black regular text on mid-light grey land, clearly readable, e.g. 'Birmingham depot' over Wales/Midlands grey."
+        "evidence": "Near-black bold depot labels over mid-light grey land read clearly."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Bold near-black title 'Four depots span southern Britain' and slate subtitle on a white page read with strong contrast."
+        "evidence": "Dark bold 'Four depots span southern Britain' on white, subtitle in slate grey."
       },
       "source-line-specific": {
         "answer": "yes",
-        "evidence": "Source names Office for National Statistics UK ITL1 boundaries, Jan 2025, under OGL v3.0 with OS data, a specific dataset."
+        "evidence": "Names the dataset: Office for National Statistics UK ITL1 boundaries, Jan 2025, plus OS data."
       },
       "source-line-contrast": {
         "answer": "yes",
-        "evidence": "Two-line source in slate grey on white below the frame reads clearly, ending 'database right 2025.'"
+        "evidence": "Source note is slate grey on white, readable at small size."
       }
     },
     "consulting": {
       "location-map-labels": {
         "answer": "yes",
-        "evidence": "Bright royal-blue pins on a cooler grey land fill sit with navy-black names directly at their sides (Norwich label ends right at its pin near the East Anglia coast, Plymouth label starts at its pin in the far southwest); four names have room, so no numbered key appears."
+        "evidence": "Each bright blue pin carries its name beside it, e.g. 'Norwich depot' to the left of the East Anglia pin."
       },
       "location-map-not-colour-only": {
         "answer": "n/a",
-        "evidence": "No several marker types: one royal-blue pin style used for all four depots."
+        "evidence": "Single marker type: four vivid royal-blue pins all marking depots."
       },
       "location-map-simple-base": {
         "answer": "yes",
-        "evidence": "Cool grey regions with pale borders on a light grey frame, no towns, roads or rivers; the saturated blue pins are louder than the land."
+        "evidence": "Cool grey region shapes on a light grey panel, no towns or roads; the vivid blue pins stand out over them."
       },
       "location-map-legend-order": {
         "answer": "n/a",
-        "evidence": "No several marker types: every site uses the same blue pin and no legend exists."
+        "evidence": "No several marker types, so no key; all four depots share one blue pin."
       },
       "location-map-inset": {
         "answer": "n/a",
-        "evidence": "No crowded or outlying sites: Norwich on the east coast and Plymouth in the south-west both fit the main frame with room."
+        "evidence": "No crowding or outliers: Birmingham and Norwich labels sit apart and all sites fit the main view."
       },
       "location-map-traceable-label": {
         "answer": "n/a",
-        "evidence": "No label moved off its marker: 'Norwich depot' sits directly left of its pin, 'Newport depot' directly right."
+        "evidence": "No label is moved off its marker; 'Plymouth depot' sits immediately right of its pin."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy site labels on the cool grey land have strong contrast; 'Newport depot' over the Severn area is clear."
+        "evidence": "Dark navy bold labels on cool grey land have strong contrast."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Larger dark-navy bold title on white and mid-grey subtitle 'Southern Britain, November 2026 · Illustrative sites' are legible."
+        "evidence": "Larger navy bold title on white."
       },
       "source-line-specific": {
         "answer": "yes",
-        "evidence": "Cites ONS UK ITL1 boundaries Jan 2025 and OS Crown copyright data, naming the boundary dataset."
+        "evidence": "Cites ONS UK ITL1 boundaries (Jan 2025) under OGL v3.0 and OS data."
       },
       "source-line-contrast": {
         "answer": "yes",
-        "evidence": "Mid-grey two-line source on white under the map is readable at body size."
+        "evidence": "Medium grey source text on white is legible."
       }
     },
     "editorial": {
       "location-map-labels": {
         "answer": "yes",
-        "evidence": "Rust-brown pins on a cream sea and warm grey land each have a black name next to them; 'Newport depot' runs rightward from its pin across the Severn area and 'Birmingham depot' sits left of its pin, with clear space between all four labels and no legend used."
+        "evidence": "Rust-red pins each have a dark bold name beside them on the beige map panel."
       },
       "location-map-not-colour-only": {
         "answer": "n/a",
-        "evidence": "No several marker types: four identical rust-brown pins, all depots."
+        "evidence": "Only one marker kind: four rust-red depot pins."
       },
       "location-map-simple-base": {
         "answer": "yes",
-        "evidence": "Warm grey regions on a beige frame with no towns, roads or rivers; the rust pins are the strongest marks."
+        "evidence": "Grey land regions on a beige panel with no towns, roads or rivers; rust pins are the strongest colour."
       },
       "location-map-legend-order": {
         "answer": "n/a",
-        "evidence": "No several marker types: one rust-brown pin style marks all four depots on a beige map, each labelled directly beside the pin, so there is no key to order."
+        "evidence": "No several marker types: no key, four identical rust depot pins."
       },
       "location-map-inset": {
         "answer": "n/a",
-        "evidence": "No crowded or outlying sites: Birmingham and Newport are about 100px apart and the rest are spread out."
+        "evidence": "No crowded or outlying sites; four depots spread across southern England and Wales."
       },
       "location-map-traceable-label": {
         "answer": "n/a",
-        "evidence": "No label moved off its marker: 'Birmingham depot' ends at its pin, 'Plymouth depot' begins at its pin."
+        "evidence": "No label moved off its marker; 'Birmingham depot' ends at its rust pin."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "Near-black labels over warm mid-grey land read clearly; 'Norwich depot' over East Anglia grey is crisp."
+        "evidence": "Near-black labels on grey land are clearly readable."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Bold black title on cream and warm grey subtitle read strongly."
+        "evidence": "Dark sans title on cream; warm grey subtitle."
       },
       "source-line-specific": {
         "answer": "yes",
-        "evidence": "Three-line source names ONS UK ITL1 boundaries Jan 2025 and OS data, a specific dataset."
+        "evidence": "Source wraps to three lines naming ONS UK ITL1 boundaries, Jan 2025, and OS Crown copyright data."
       },
       "source-line-contrast": {
         "answer": "yes",
-        "evidence": "Warm grey source text on cream wraps to a third line 'right 2025.' and stays readable."
+        "evidence": "Warm grey source text on cream is readable."
       }
     },
     "midnight": {
       "location-map-labels": {
         "answer": "yes",
-        "evidence": "On the dark navy slide, periwinkle pins on slate land carry white names beside them; 'Birmingham depot' and 'Norwich depot' share a row but stay separated by the gap over the Midlands, and no key is drawn since direct white labels fit."
+        "evidence": "White bold depot names sit next to light blue pins on the dark map."
       },
       "location-map-not-colour-only": {
         "answer": "n/a",
-        "evidence": "No several marker types: all four pins are the same light periwinkle teardrop."
+        "evidence": "No several marker types: all four sites (Birmingham, Norwich, Newport, Plymouth) use the same pale periwinkle pin on the dark slate map."
       },
       "location-map-simple-base": {
         "answer": "yes",
-        "evidence": "Slate-grey regions on a navy frame with only region borders; the light periwinkle pins pop above the muted land."
+        "evidence": "Slate grey regions with dark borders on a navy panel, no towns or roads; pale blue pins and white labels sit on top."
       },
       "location-map-legend-order": {
         "answer": "n/a",
-        "evidence": "No several marker types: one pin type on the dark map and no legend."
+        "evidence": "No several marker types: the dark map has no key, and its four depots share one pale blue pin with a white name beside it."
       },
       "location-map-inset": {
         "answer": "n/a",
-        "evidence": "No crowded or outlying sites: the four depots are spread across the slate landmass with clear gaps."
+        "evidence": "No crowded or outlying sites: the four pins are well spaced within the main view."
       },
       "location-map-traceable-label": {
         "answer": "n/a",
-        "evidence": "No label moved off its marker: each white name abuts its pin, 'Newport depot' to the right of its pin."
+        "evidence": "No label is moved off its marker; each white label touches its pin."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "White labels on slate land read well; 'Norwich depot' partly over navy sea is even higher contrast."
+        "evidence": "White labels over slate grey land have strong contrast."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "White bold title and light grey-blue subtitle on a near-black navy page have high contrast."
+        "evidence": "White title on navy background."
       },
       "source-line-specific": {
         "answer": "yes",
-        "evidence": "Names ONS UK ITL1 boundaries Jan 2025 under OGL v3.0, a specific source dataset."
+        "evidence": "Names ONS UK ITL1 boundaries Jan 2025 and OS data."
       },
       "source-line-contrast": {
         "answer": "yes",
-        "evidence": "Light grey-blue three-line source on dark navy is clearly legible."
+        "evidence": "Light blue-grey source text on navy is legible."
       }
     },
     "neutral": {
       "location-map-labels": {
         "answer": "yes",
-        "evidence": "Medium-blue pins over light grey regions on a white panel each have a near-black name directly adjacent ('Plymouth depot' right of the Devon pin, 'Norwich depot' left of the Norfolk pin); the four names are uncrowded so the map omits any number key."
+        "evidence": "Black bold names placed tight to each medium-blue pin, e.g. 'Newport depot' right of the south Wales pin."
       },
       "location-map-not-colour-only": {
         "answer": "n/a",
-        "evidence": "No several marker types: all four sites (Birmingham, Norwich, Newport, Plymouth) use the same blue teardrop pin, each named by an inline label, and there is no key."
+        "evidence": "No categories: all four markers are the same blue depot pin."
       },
       "location-map-simple-base": {
         "answer": "yes",
-        "evidence": "Light grey ITL1 regions on a very pale grey frame with no towns, roads or rivers, quieter than the cobalt markers."
+        "evidence": "Plain light grey regions on a near-white panel; no towns, roads or rivers; blue pins are the darkest marks."
       },
       "location-map-legend-order": {
         "answer": "n/a",
-        "evidence": "No several marker types: the cobalt depot pin is the only marker type and no key is shown."
+        "evidence": "No several marker types: there is no key, just four medium-blue depot pins with black names on light grey land."
       },
       "location-map-inset": {
         "answer": "n/a",
-        "evidence": "No crowded or outlying sites: the four pins sit well apart across Wales, the Midlands, East Anglia and Devon inside the one grey ITL1 map, with no inset panel."
+        "evidence": "Sites are neither crowded nor outlying; Plymouth sits well inside the frame."
       },
       "location-map-traceable-label": {
         "answer": "n/a",
-        "evidence": "No label moved off its marker: 'Newport depot' starts at its pin, 'Norwich depot' ends at its pin."
+        "evidence": "No label is displaced; 'Norwich depot' ends right at its pin."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "Black labels on light grey land have strong contrast, e.g. 'Plymouth depot' over Devon."
+        "evidence": "Black labels on light grey land, high contrast."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Black bold title and mid-grey subtitle on a white page are readable."
+        "evidence": "Black bold title on white, grey subtitle."
       },
       "source-line-specific": {
         "answer": "yes",
-        "evidence": "Source cites ONS UK ITL1 boundaries Jan 2025 with OS Crown copyright, a particular dataset."
+        "evidence": "Specific source: ONS UK ITL1 boundaries, Jan 2025, under OGL v3.0."
       },
       "source-line-contrast": {
         "answer": "yes",
-        "evidence": "Mid-grey source on white runs to three lines and reads clearly."
+        "evidence": "Grey source text on white reads clearly."
       }
     },
     "technical": {
       "location-map-labels": {
         "answer": "yes",
-        "evidence": "Dark navy pins on a blue-tinted grey map carry slate-navy names flush beside them; 'Birmingham depot' extends left nearly to the Welsh coast and 'Plymouth depot' right of its pin, all four readable without overlap and with no separate key."
+        "evidence": "Navy bold names sit beside each dark blue pin on the pale blue panel."
       },
       "location-map-not-colour-only": {
         "answer": "n/a",
-        "evidence": "No several marker types: one dark-navy pin style used for every depot."
+        "evidence": "Only one marker type: four dark navy-blue depot pins."
       },
       "location-map-simple-base": {
         "answer": "yes",
-        "evidence": "Mid-grey regions on a pale blue-grey frame with no roads, towns or rivers; the navy pins are darker than the land."
+        "evidence": "Blue-grey land regions without towns, roads or rivers, lighter than the dark blue pins."
       },
       "location-map-legend-order": {
         "answer": "n/a",
-        "evidence": "No several marker types: a single dark navy pin style is used for Birmingham, Norwich, Newport and Plymouth depots, with direct labels and no legend block under the map."
+        "evidence": "No several marker types: no key, all depots share the dark blue pin."
       },
       "location-map-inset": {
         "answer": "n/a",
-        "evidence": "No crowded or outlying sites: Birmingham, Norwich, Newport and Plymouth are well spaced within the frame."
+        "evidence": "No crowded or outlying sites; the four depots fit the main map with clear space."
       },
       "location-map-traceable-label": {
         "answer": "n/a",
-        "evidence": "No label moved off its marker: each name sits flush against its own navy pin."
+        "evidence": "No label is moved away; 'Plymouth depot' starts at its pin in Devon."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy labels on mid-grey land are readable; 'Birmingham depot' starts over pale frame and grey land, both high contrast."
+        "evidence": "Dark navy labels on blue-grey land are legible."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy bold title and slate subtitle on a pale blue-white page read strongly."
+        "evidence": "Navy title on off-white blue; slate subtitle."
       },
       "source-line-specific": {
         "answer": "yes",
-        "evidence": "Names ONS UK ITL1 boundaries Jan 2025 and OS data, identifying the dataset."
+        "evidence": "Source names ONS UK ITL1 boundaries (Jan 2025) and OS data."
       },
       "source-line-contrast": {
         "answer": "yes",
-        "evidence": "Slate three-line source in a wider grotesque on pale background is legible."
+        "evidence": "Slate source text on the pale page reads clearly."
       }
     }
   },
@@ -497,6 +497,273 @@
           "location-map-labels": {
             "answer": "no",
             "evidence": "Four dark-navy pins carry direct names (Newport label runs to about x525) with no numbered key for the four-site set."
+          },
+          "location-map-not-colour-only": {
+            "answer": "n/a",
+            "evidence": "No several marker types: one dark-navy pin style used for every depot."
+          },
+          "location-map-simple-base": {
+            "answer": "yes",
+            "evidence": "Mid-grey regions on a pale blue-grey frame with no roads, towns or rivers; the navy pins are darker than the land."
+          },
+          "location-map-legend-order": {
+            "answer": "n/a",
+            "evidence": "No several marker types: a single dark navy pin style is used for Birmingham, Norwich, Newport and Plymouth depots, with direct labels and no legend block under the map."
+          },
+          "location-map-inset": {
+            "answer": "n/a",
+            "evidence": "No crowded or outlying sites: Birmingham, Norwich, Newport and Plymouth are well spaced within the frame."
+          },
+          "location-map-traceable-label": {
+            "answer": "n/a",
+            "evidence": "No label moved off its marker: each name sits flush against its own navy pin."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy labels on mid-grey land are readable; 'Birmingham depot' starts over pale frame and grey land, both high contrast."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy bold title and slate subtitle on a pale blue-white page read strongly."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Names ONS UK ITL1 boundaries Jan 2025 and OS data, identifying the dataset."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Slate three-line source in a wider grotesque on pale background is legible."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:a2a64f0d30a5b29943d6b0180bb5d25ed9d179e4765568923b077de97161f8b9",
+      "checklist": "sha256:81d34eb9571aa694fee90e7c0a9e1b2b5e443427ced92242588f1932eec1277f",
+      "images": {
+        "clinical": "sha256:757dc4c4a55217f2d409e0068b2ea92e9b4301ef255fe46709d07e60fb2940cb",
+        "consulting": "sha256:a414c8288eca265e3ee302a781cbc5a24f21d497be0f8e3305c5fa6f7b5adf78",
+        "editorial": "sha256:cb35a2d318bf5d94e1c80a6abf14323ecc2113fedc317067ea3feb05116fec81",
+        "midnight": "sha256:e18766a2f9a91e67763fbabb2e3af6a5d29471ae97f97ee1546daf8e69225b4e",
+        "neutral": "sha256:915c7627df9df7619d2905b6ceffe726534418b4fe4ae909037e3297f2ea5b9f",
+        "technical": "sha256:7719052e33dacc05f119d66fc038e45b2be57ea2f2347c3ad0ca3675187d62ce"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "location-map-labels": {
+            "answer": "yes",
+            "evidence": "Four solid blue pins on pale grey regions each carry a dark sans name beside them: 'Birmingham depot' and 'Norwich depot' set left of their pins, 'Newport depot' and 'Plymouth depot' right of theirs; no key, and none of the four names touch each other."
+          },
+          "location-map-not-colour-only": {
+            "answer": "n/a",
+            "evidence": "No several marker types: all four pins are the same mid-blue teardrop shape, one type for 'depot'."
+          },
+          "location-map-simple-base": {
+            "answer": "yes",
+            "evidence": "Base is flat light-grey ITL1 regions with thin white borders on a pale grey-blue frame; no towns, roads or rivers, and the blue pins stand out above it."
+          },
+          "location-map-legend-order": {
+            "answer": "n/a",
+            "evidence": "No several marker types: a single blue depot pin repeated four times, and no key is drawn."
+          },
+          "location-map-inset": {
+            "answer": "n/a",
+            "evidence": "No crowded or outlying sites: the four depots sit well apart from the Midlands to Cornwall inside the main frame."
+          },
+          "location-map-traceable-label": {
+            "answer": "n/a",
+            "evidence": "No label moved off its marker: each name touches its pin, e.g. 'Plymouth depot' starts right of the Plymouth pin."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Site names are near-black regular text on mid-light grey land, clearly readable, e.g. 'Birmingham depot' over Wales/Midlands grey."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Bold near-black title 'Four depots span southern Britain' and slate subtitle on a white page read with strong contrast."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Source names Office for National Statistics UK ITL1 boundaries, Jan 2025, under OGL v3.0 with OS data, a specific dataset."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Two-line source in slate grey on white below the frame reads clearly, ending 'database right 2025.'"
+          }
+        },
+        "consulting": {
+          "location-map-labels": {
+            "answer": "yes",
+            "evidence": "Bright royal-blue pins on a cooler grey land fill sit with navy-black names directly at their sides (Norwich label ends right at its pin near the East Anglia coast, Plymouth label starts at its pin in the far southwest); four names have room, so no numbered key appears."
+          },
+          "location-map-not-colour-only": {
+            "answer": "n/a",
+            "evidence": "No several marker types: one royal-blue pin style used for all four depots."
+          },
+          "location-map-simple-base": {
+            "answer": "yes",
+            "evidence": "Cool grey regions with pale borders on a light grey frame, no towns, roads or rivers; the saturated blue pins are louder than the land."
+          },
+          "location-map-legend-order": {
+            "answer": "n/a",
+            "evidence": "No several marker types: every site uses the same blue pin and no legend exists."
+          },
+          "location-map-inset": {
+            "answer": "n/a",
+            "evidence": "No crowded or outlying sites: Norwich on the east coast and Plymouth in the south-west both fit the main frame with room."
+          },
+          "location-map-traceable-label": {
+            "answer": "n/a",
+            "evidence": "No label moved off its marker: 'Norwich depot' sits directly left of its pin, 'Newport depot' directly right."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy site labels on the cool grey land have strong contrast; 'Newport depot' over the Severn area is clear."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Larger dark-navy bold title on white and mid-grey subtitle 'Southern Britain, November 2026 · Illustrative sites' are legible."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Cites ONS UK ITL1 boundaries Jan 2025 and OS Crown copyright data, naming the boundary dataset."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Mid-grey two-line source on white under the map is readable at body size."
+          }
+        },
+        "editorial": {
+          "location-map-labels": {
+            "answer": "yes",
+            "evidence": "Rust-brown pins on a cream sea and warm grey land each have a black name next to them; 'Newport depot' runs rightward from its pin across the Severn area and 'Birmingham depot' sits left of its pin, with clear space between all four labels and no legend used."
+          },
+          "location-map-not-colour-only": {
+            "answer": "n/a",
+            "evidence": "No several marker types: four identical rust-brown pins, all depots."
+          },
+          "location-map-simple-base": {
+            "answer": "yes",
+            "evidence": "Warm grey regions on a beige frame with no towns, roads or rivers; the rust pins are the strongest marks."
+          },
+          "location-map-legend-order": {
+            "answer": "n/a",
+            "evidence": "No several marker types: one rust-brown pin style marks all four depots on a beige map, each labelled directly beside the pin, so there is no key to order."
+          },
+          "location-map-inset": {
+            "answer": "n/a",
+            "evidence": "No crowded or outlying sites: Birmingham and Newport are about 100px apart and the rest are spread out."
+          },
+          "location-map-traceable-label": {
+            "answer": "n/a",
+            "evidence": "No label moved off its marker: 'Birmingham depot' ends at its pin, 'Plymouth depot' begins at its pin."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black labels over warm mid-grey land read clearly; 'Norwich depot' over East Anglia grey is crisp."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Bold black title on cream and warm grey subtitle read strongly."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Three-line source names ONS UK ITL1 boundaries Jan 2025 and OS data, a specific dataset."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Warm grey source text on cream wraps to a third line 'right 2025.' and stays readable."
+          }
+        },
+        "midnight": {
+          "location-map-labels": {
+            "answer": "yes",
+            "evidence": "On the dark navy slide, periwinkle pins on slate land carry white names beside them; 'Birmingham depot' and 'Norwich depot' share a row but stay separated by the gap over the Midlands, and no key is drawn since direct white labels fit."
+          },
+          "location-map-not-colour-only": {
+            "answer": "n/a",
+            "evidence": "No several marker types: all four pins are the same light periwinkle teardrop."
+          },
+          "location-map-simple-base": {
+            "answer": "yes",
+            "evidence": "Slate-grey regions on a navy frame with only region borders; the light periwinkle pins pop above the muted land."
+          },
+          "location-map-legend-order": {
+            "answer": "n/a",
+            "evidence": "No several marker types: one pin type on the dark map and no legend."
+          },
+          "location-map-inset": {
+            "answer": "n/a",
+            "evidence": "No crowded or outlying sites: the four depots are spread across the slate landmass with clear gaps."
+          },
+          "location-map-traceable-label": {
+            "answer": "n/a",
+            "evidence": "No label moved off its marker: each white name abuts its pin, 'Newport depot' to the right of its pin."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "White labels on slate land read well; 'Norwich depot' partly over navy sea is even higher contrast."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "White bold title and light grey-blue subtitle on a near-black navy page have high contrast."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Names ONS UK ITL1 boundaries Jan 2025 under OGL v3.0, a specific source dataset."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Light grey-blue three-line source on dark navy is clearly legible."
+          }
+        },
+        "neutral": {
+          "location-map-labels": {
+            "answer": "yes",
+            "evidence": "Medium-blue pins over light grey regions on a white panel each have a near-black name directly adjacent ('Plymouth depot' right of the Devon pin, 'Norwich depot' left of the Norfolk pin); the four names are uncrowded so the map omits any number key."
+          },
+          "location-map-not-colour-only": {
+            "answer": "n/a",
+            "evidence": "No several marker types: all four sites (Birmingham, Norwich, Newport, Plymouth) use the same blue teardrop pin, each named by an inline label, and there is no key."
+          },
+          "location-map-simple-base": {
+            "answer": "yes",
+            "evidence": "Light grey ITL1 regions on a very pale grey frame with no towns, roads or rivers, quieter than the cobalt markers."
+          },
+          "location-map-legend-order": {
+            "answer": "n/a",
+            "evidence": "No several marker types: the cobalt depot pin is the only marker type and no key is shown."
+          },
+          "location-map-inset": {
+            "answer": "n/a",
+            "evidence": "No crowded or outlying sites: the four pins sit well apart across Wales, the Midlands, East Anglia and Devon inside the one grey ITL1 map, with no inset panel."
+          },
+          "location-map-traceable-label": {
+            "answer": "n/a",
+            "evidence": "No label moved off its marker: 'Newport depot' starts at its pin, 'Norwich depot' ends at its pin."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Black labels on light grey land have strong contrast, e.g. 'Plymouth depot' over Devon."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Black bold title and mid-grey subtitle on a white page are readable."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Source cites ONS UK ITL1 boundaries Jan 2025 with OS Crown copyright, a particular dataset."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Mid-grey source on white runs to three lines and reads clearly."
+          }
+        },
+        "technical": {
+          "location-map-labels": {
+            "answer": "yes",
+            "evidence": "Dark navy pins on a blue-tinted grey map carry slate-navy names flush beside them; 'Birmingham depot' extends left nearly to the Welsh coast and 'Plymouth depot' right of its pin, all four readable without overlap and with no separate key."
           },
           "location-map-not-colour-only": {
             "answer": "n/a",

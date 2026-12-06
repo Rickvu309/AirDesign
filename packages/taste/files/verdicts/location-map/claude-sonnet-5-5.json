@@ -1,274 +1,14 @@
 {
   "block": "location-map",
-  "definition": "sha256:a2a64f0d30a5b29943d6b0180bb5d25ed9d179e4765568923b077de97161f8b9",
+  "definition": "sha256:6fa69932b6e14fa8b3ac06a383c127991dab6204f7d448943abedf7f5bbddc39",
   "checklist": "sha256:81d34eb9571aa694fee90e7c0a9e1b2b5e443427ced92242588f1932eec1277f",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-03",
-  "images": {
-    "clinical": "sha256:757dc4c4a55217f2d409e0068b2ea92e9b4301ef255fe46709d07e60fb2940cb",
-    "consulting": "sha256:a414c8288eca265e3ee302a781cbc5a24f21d497be0f8e3305c5fa6f7b5adf78",
-    "editorial": "sha256:cb35a2d318bf5d94e1c80a6abf14323ecc2113fedc317067ea3feb05116fec81",
-    "midnight": "sha256:e18766a2f9a91e67763fbabb2e3af6a5d29471ae97f97ee1546daf8e69225b4e",
-    "neutral": "sha256:915c7627df9df7619d2905b6ceffe726534418b4fe4ae909037e3297f2ea5b9f",
-    "technical": "sha256:7719052e33dacc05f119d66fc038e45b2be57ea2f2347c3ad0ca3675187d62ce"
-  },
-  "answers": {
-    "clinical": {
-      "location-map-labels": {
-        "answer": "yes",
-        "evidence": "Each of the four blue pins has its depot name in dark text touching it (Birmingham and Norwich to the left, Newport and Plymouth to the right) on the pale grey England map; no key or numbers are needed and no label collides with another."
-      },
-      "location-map-not-colour-only": {
-        "answer": "n/a",
-        "evidence": "No several marker types: every site is the same blue teardrop pin, there is no second marker category and no key."
-      },
-      "location-map-simple-base": {
-        "answer": "yes",
-        "evidence": "Base is a flat mid-grey England and Wales silhouette with only faint region seams on a pale blue-grey panel, no roads, towns or rivers, and quieter than the saturated blue pins."
-      },
-      "location-map-legend-order": {
-        "answer": "n/a",
-        "evidence": "No several marker types, so no key exists; the slide shows one pin style with direct labels."
-      },
-      "location-map-inset": {
-        "answer": "n/a",
-        "evidence": "No crowded or outlying sites: the four pins are spread across the one map frame, none bunched or off the map."
-      },
-      "location-map-traceable-label": {
-        "answer": "n/a",
-        "evidence": "No label moved off its marker: each name sits touching its own pin, with no leader lines or numbers needed."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Depot names are near-black text on light grey land, around 10:1, clear of the 4.5:1 minimum even where Norwich depot crosses a grey region."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Bold near-black title 'Four depots span southern Britain' on white is far above 4.5:1; the slate-blue subtitle on white is still near 7:1."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "Source names the Office for National Statistics UK ITL1 boundaries, Jan 2025, under the Open Government Licence v.3.0, a specific dataset and edition."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Two-line source text is slate grey on white, roughly 7:1, comfortably above 4.5:1 at its small size."
-      }
-    },
-    "consulting": {
-      "location-map-labels": {
-        "answer": "yes",
-        "evidence": "Bright royal-blue pins carry their names directly beside them in near-black type, Birmingham and Norwich set to the left and Newport and Plymouth to the right; the four labels sit well apart on the cool grey map, so a numbered key is rightly absent."
-      },
-      "location-map-not-colour-only": {
-        "answer": "n/a",
-        "evidence": "No several marker types: the four pins are identical cobalt-blue teardrops, so no category differs by colour or shape."
-      },
-      "location-map-simple-base": {
-        "answer": "yes",
-        "evidence": "Cool blue-grey land mass with thin pale seams on a light grey frame shows only the outline needed to place four sites, with no towns or roads, and sits behind the vivid cobalt pins."
-      },
-      "location-map-legend-order": {
-        "answer": "n/a",
-        "evidence": "No several marker types and no legend here; one cobalt pin style is named by adjacent labels."
-      },
-      "location-map-inset": {
-        "answer": "n/a",
-        "evidence": "No crowded or outlying sites: Birmingham and Norwich are close but both sit clearly apart inside the single frame, with nothing outside the view."
-      },
-      "location-map-traceable-label": {
-        "answer": "n/a",
-        "evidence": "No label moved off its marker: Birmingham depot ends right at its pin and the others touch theirs, so no leader or number is used."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark navy-black depot names over light blue-grey land are about 9:1, well over 4.5:1."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Very dark navy bold title on white and a mid-grey subtitle (about 6:1) both clear the thresholds."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "Cites ONS UK ITL1 boundaries January 2025 under the Open Government Licence v.3.0 with the OS Crown copyright notice, naming the exact boundary dataset."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Medium-grey two-line source on white measures roughly 6:1, above the 4.5:1 minimum for small text."
-      }
-    },
-    "editorial": {
-      "location-map-labels": {
-        "answer": "yes",
-        "evidence": "The rust-orange pins on the warm beige map each have the depot name set directly against the pin in dark text; the Birmingham and Norwich labels stay clear of each other with a visible gap, and Newport and Plymouth sit cleanly to the right of theirs."
-      },
-      "location-map-not-colour-only": {
-        "answer": "n/a",
-        "evidence": "No several marker types: all pins are the same terracotta teardrop and nothing distinguishes categories."
-      },
-      "location-map-simple-base": {
-        "answer": "yes",
-        "evidence": "Neutral warm-grey land on a pale beige panel, only faint region borders, no roads or towns, clearly recessive against the rust pins."
-      },
-      "location-map-legend-order": {
-        "answer": "n/a",
-        "evidence": "No several marker types, so there is no key to order; only one rust pin type with direct labels."
-      },
-      "location-map-inset": {
-        "answer": "n/a",
-        "evidence": "No crowded or outlying sites: the four pins fall inside one map panel with spacing between them."
-      },
-      "location-map-traceable-label": {
-        "answer": "n/a",
-        "evidence": "No label moved off its marker: Norwich, Newport and Plymouth names sit flush against their pins, nothing displaced."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black depot labels on mid-light warm grey land give about 9:1 contrast."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Black bold title on cream is above 15:1, and the brownish-grey subtitle is around 5.5:1 on the same cream, passing."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "Names the Office for National Statistics UK ITL1 boundaries Jan 2025 and the Open Government Licence v.3.0, a precise dataset, wrapping to three lines."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Warm grey-brown source text on cream is near 5.5:1, just clearing 4.5:1."
-      }
-    },
-    "midnight": {
-      "location-map-labels": {
-        "answer": "yes",
-        "evidence": "On the dark navy map with slate regions, white depot names sit right beside the periwinkle pins for all four sites and stay legible against the grey land; no legend is used and no two names touch."
-      },
-      "location-map-not-colour-only": {
-        "answer": "n/a",
-        "evidence": "No several marker types: all four pins share one light-blue teardrop shape and colour."
-      },
-      "location-map-simple-base": {
-        "answer": "yes",
-        "evidence": "Slate-grey land on a dark navy panel with subtle darker seams, no roads or towns, noticeably dimmer than the bright blue pins and white labels."
-      },
-      "location-map-legend-order": {
-        "answer": "n/a",
-        "evidence": "No several marker types, so no legend; the slide has just one pin style with labels."
-      },
-      "location-map-inset": {
-        "answer": "n/a",
-        "evidence": "No crowded or outlying sites: pins sit in distinct areas of the one dark map frame."
-      },
-      "location-map-traceable-label": {
-        "answer": "n/a",
-        "evidence": "No label moved off its marker: each white name abuts its own pin, so no connector is required."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "White depot names over dark slate-grey land are roughly 6:1, above 4.5:1."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "White bold title on near-black navy is about 17:1 and the light blue-grey subtitle about 7:1."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "Source reads ONS UK ITL1 boundaries, Jan 2025, Open Government Licence v.3.0 with Crown copyright notice, a specific named dataset."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Light grey-lavender three-line source on dark navy is roughly 7:1, clearing the minimum."
-      }
-    },
-    "neutral": {
-      "location-map-labels": {
-        "answer": "yes",
-        "evidence": "Four medium-blue pins on the light grey map each have a black depot name adjacent to them, left for Birmingham and Norwich and right for Newport and Plymouth; the labels do not overlap each other or the pins, so direct naming works without a key."
-      },
-      "location-map-not-colour-only": {
-        "answer": "n/a",
-        "evidence": "No several marker types: only one blue teardrop pin style appears across all four depots."
-      },
-      "location-map-simple-base": {
-        "answer": "yes",
-        "evidence": "Plain light-grey land on a very pale lavender panel with only faint region seams, no roads, rivers or towns, quieter than the saturated blue pins."
-      },
-      "location-map-legend-order": {
-        "answer": "n/a",
-        "evidence": "No several marker types and no key: the slide offers a single pin style named by direct labels."
-      },
-      "location-map-inset": {
-        "answer": "n/a",
-        "evidence": "No crowded or outlying sites: Birmingham and Norwich pins are separated and all four fit in the single frame."
-      },
-      "location-map-traceable-label": {
-        "answer": "n/a",
-        "evidence": "No label moved off its marker: Plymouth and Newport names start immediately right of their pins."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Black depot names over light grey land reach about 11:1."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Black bold title on white and dark-grey subtitle (about 6.5:1) are both comfortably readable."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "Source line cites Office for National Statistics UK ITL1 boundaries Jan 2025 and the Open Government Licence v.3.0, a particular dataset."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Mid-dark grey source text on white is about 7:1 across its three lines."
-      }
-    },
-    "technical": {
-      "location-map-labels": {
-        "answer": "yes",
-        "evidence": "Dark navy pins on the pale blue-grey map have their site names placed immediately beside them in black type; Birmingham and Norwich labels sit close but with a clear gap between them, and Newport and Plymouth read cleanly on the right, so no key is needed."
-      },
-      "location-map-not-colour-only": {
-        "answer": "n/a",
-        "evidence": "No several marker types: all four pins are the same deep-blue teardrop, so no category colouring exists."
-      },
-      "location-map-simple-base": {
-        "answer": "yes",
-        "evidence": "Cool grey land with light seams on a pale blue frame, minimal geography with no towns or roads, and visibly lower in weight than the dark blue pins."
-      },
-      "location-map-legend-order": {
-        "answer": "n/a",
-        "evidence": "No several marker types, so no key to order; a single pin style sits beside text labels."
-      },
-      "location-map-inset": {
-        "answer": "n/a",
-        "evidence": "No crowded or outlying sites: all four depots land inside the one map with clear gaps between pins."
-      },
-      "location-map-traceable-label": {
-        "answer": "n/a",
-        "evidence": "No label moved off its marker: Birmingham depot and Norwich depot end directly at their pins."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black depot names on light cool-grey land are about 9:1."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Very dark navy bold title on near-white and slate subtitle at about 7:1 both pass."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "Names ONS UK ITL1 boundaries Jan 2025 licensed under the Open Government Licence v.3.0, a specific boundary dataset."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Slate-grey source text on near-white lands near 7:1, above 4.5:1."
-      }
-    }
-  },
+  "date": "2026-12-06",
+  "images": {},
+  "answers": {},
   "history": [
     {
       "definition": "sha256:b897fad5d65794077df80fb711655d6957f0178ba32b383e18da56b3dfc78ba0",
@@ -1230,6 +970,635 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:a2a64f0d30a5b29943d6b0180bb5d25ed9d179e4765568923b077de97161f8b9",
+      "checklist": "sha256:81d34eb9571aa694fee90e7c0a9e1b2b5e443427ced92242588f1932eec1277f",
+      "images": {
+        "clinical": "sha256:757dc4c4a55217f2d409e0068b2ea92e9b4301ef255fe46709d07e60fb2940cb",
+        "consulting": "sha256:a414c8288eca265e3ee302a781cbc5a24f21d497be0f8e3305c5fa6f7b5adf78",
+        "editorial": "sha256:cb35a2d318bf5d94e1c80a6abf14323ecc2113fedc317067ea3feb05116fec81",
+        "midnight": "sha256:e18766a2f9a91e67763fbabb2e3af6a5d29471ae97f97ee1546daf8e69225b4e",
+        "neutral": "sha256:915c7627df9df7619d2905b6ceffe726534418b4fe4ae909037e3297f2ea5b9f",
+        "technical": "sha256:7719052e33dacc05f119d66fc038e45b2be57ea2f2347c3ad0ca3675187d62ce"
+      },
+      "date": "2026-12-06",
+      "answers": {
+        "clinical": {
+          "location-map-labels": {
+            "answer": "yes",
+            "evidence": "Each of the four blue pins has its depot name in dark text touching it (Birmingham and Norwich to the left, Newport and Plymouth to the right) on the pale grey England map; no key or numbers are needed and no label collides with another."
+          },
+          "location-map-not-colour-only": {
+            "answer": "n/a",
+            "evidence": "No several marker types: every site is the same blue teardrop pin, there is no second marker category and no key."
+          },
+          "location-map-simple-base": {
+            "answer": "yes",
+            "evidence": "Base is a flat mid-grey England and Wales silhouette with only faint region seams on a pale blue-grey panel, no roads, towns or rivers, and quieter than the saturated blue pins."
+          },
+          "location-map-legend-order": {
+            "answer": "n/a",
+            "evidence": "No several marker types, so no key exists; the slide shows one pin style with direct labels."
+          },
+          "location-map-inset": {
+            "answer": "n/a",
+            "evidence": "No crowded or outlying sites: the four pins are spread across the one map frame, none bunched or off the map."
+          },
+          "location-map-traceable-label": {
+            "answer": "n/a",
+            "evidence": "No label moved off its marker: each name sits touching its own pin, with no leader lines or numbers needed."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Depot names are near-black text on light grey land, around 10:1, clear of the 4.5:1 minimum even where Norwich depot crosses a grey region."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Bold near-black title 'Four depots span southern Britain' on white is far above 4.5:1; the slate-blue subtitle on white is still near 7:1."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Source names the Office for National Statistics UK ITL1 boundaries, Jan 2025, under the Open Government Licence v.3.0, a specific dataset and edition."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Two-line source text is slate grey on white, roughly 7:1, comfortably above 4.5:1 at its small size."
+          }
+        },
+        "consulting": {
+          "location-map-labels": {
+            "answer": "yes",
+            "evidence": "Bright royal-blue pins carry their names directly beside them in near-black type, Birmingham and Norwich set to the left and Newport and Plymouth to the right; the four labels sit well apart on the cool grey map, so a numbered key is rightly absent."
+          },
+          "location-map-not-colour-only": {
+            "answer": "n/a",
+            "evidence": "No several marker types: the four pins are identical cobalt-blue teardrops, so no category differs by colour or shape."
+          },
+          "location-map-simple-base": {
+            "answer": "yes",
+            "evidence": "Cool blue-grey land mass with thin pale seams on a light grey frame shows only the outline needed to place four sites, with no towns or roads, and sits behind the vivid cobalt pins."
+          },
+          "location-map-legend-order": {
+            "answer": "n/a",
+            "evidence": "No several marker types and no legend here; one cobalt pin style is named by adjacent labels."
+          },
+          "location-map-inset": {
+            "answer": "n/a",
+            "evidence": "No crowded or outlying sites: Birmingham and Norwich are close but both sit clearly apart inside the single frame, with nothing outside the view."
+          },
+          "location-map-traceable-label": {
+            "answer": "n/a",
+            "evidence": "No label moved off its marker: Birmingham depot ends right at its pin and the others touch theirs, so no leader or number is used."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy-black depot names over light blue-grey land are about 9:1, well over 4.5:1."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Very dark navy bold title on white and a mid-grey subtitle (about 6:1) both clear the thresholds."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Cites ONS UK ITL1 boundaries January 2025 under the Open Government Licence v.3.0 with the OS Crown copyright notice, naming the exact boundary dataset."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Medium-grey two-line source on white measures roughly 6:1, above the 4.5:1 minimum for small text."
+          }
+        },
+        "editorial": {
+          "location-map-labels": {
+            "answer": "yes",
+            "evidence": "The rust-orange pins on the warm beige map each have the depot name set directly against the pin in dark text; the Birmingham and Norwich labels stay clear of each other with a visible gap, and Newport and Plymouth sit cleanly to the right of theirs."
+          },
+          "location-map-not-colour-only": {
+            "answer": "n/a",
+            "evidence": "No several marker types: all pins are the same terracotta teardrop and nothing distinguishes categories."
+          },
+          "location-map-simple-base": {
+            "answer": "yes",
+            "evidence": "Neutral warm-grey land on a pale beige panel, only faint region borders, no roads or towns, clearly recessive against the rust pins."
+          },
+          "location-map-legend-order": {
+            "answer": "n/a",
+            "evidence": "No several marker types, so there is no key to order; only one rust pin type with direct labels."
+          },
+          "location-map-inset": {
+            "answer": "n/a",
+            "evidence": "No crowded or outlying sites: the four pins fall inside one map panel with spacing between them."
+          },
+          "location-map-traceable-label": {
+            "answer": "n/a",
+            "evidence": "No label moved off its marker: Norwich, Newport and Plymouth names sit flush against their pins, nothing displaced."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black depot labels on mid-light warm grey land give about 9:1 contrast."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Black bold title on cream is above 15:1, and the brownish-grey subtitle is around 5.5:1 on the same cream, passing."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Names the Office for National Statistics UK ITL1 boundaries Jan 2025 and the Open Government Licence v.3.0, a precise dataset, wrapping to three lines."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Warm grey-brown source text on cream is near 5.5:1, just clearing 4.5:1."
+          }
+        },
+        "midnight": {
+          "location-map-labels": {
+            "answer": "yes",
+            "evidence": "On the dark navy map with slate regions, white depot names sit right beside the periwinkle pins for all four sites and stay legible against the grey land; no legend is used and no two names touch."
+          },
+          "location-map-not-colour-only": {
+            "answer": "n/a",
+            "evidence": "No several marker types: all four pins share one light-blue teardrop shape and colour."
+          },
+          "location-map-simple-base": {
+            "answer": "yes",
+            "evidence": "Slate-grey land on a dark navy panel with subtle darker seams, no roads or towns, noticeably dimmer than the bright blue pins and white labels."
+          },
+          "location-map-legend-order": {
+            "answer": "n/a",
+            "evidence": "No several marker types, so no legend; the slide has just one pin style with labels."
+          },
+          "location-map-inset": {
+            "answer": "n/a",
+            "evidence": "No crowded or outlying sites: pins sit in distinct areas of the one dark map frame."
+          },
+          "location-map-traceable-label": {
+            "answer": "n/a",
+            "evidence": "No label moved off its marker: each white name abuts its own pin, so no connector is required."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "White depot names over dark slate-grey land are roughly 6:1, above 4.5:1."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "White bold title on near-black navy is about 17:1 and the light blue-grey subtitle about 7:1."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Source reads ONS UK ITL1 boundaries, Jan 2025, Open Government Licence v.3.0 with Crown copyright notice, a specific named dataset."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Light grey-lavender three-line source on dark navy is roughly 7:1, clearing the minimum."
+          }
+        },
+        "neutral": {
+          "location-map-labels": {
+            "answer": "yes",
+            "evidence": "Four medium-blue pins on the light grey map each have a black depot name adjacent to them, left for Birmingham and Norwich and right for Newport and Plymouth; the labels do not overlap each other or the pins, so direct naming works without a key."
+          },
+          "location-map-not-colour-only": {
+            "answer": "n/a",
+            "evidence": "No several marker types: only one blue teardrop pin style appears across all four depots."
+          },
+          "location-map-simple-base": {
+            "answer": "yes",
+            "evidence": "Plain light-grey land on a very pale lavender panel with only faint region seams, no roads, rivers or towns, quieter than the saturated blue pins."
+          },
+          "location-map-legend-order": {
+            "answer": "n/a",
+            "evidence": "No several marker types and no key: the slide offers a single pin style named by direct labels."
+          },
+          "location-map-inset": {
+            "answer": "n/a",
+            "evidence": "No crowded or outlying sites: Birmingham and Norwich pins are separated and all four fit in the single frame."
+          },
+          "location-map-traceable-label": {
+            "answer": "n/a",
+            "evidence": "No label moved off its marker: Plymouth and Newport names start immediately right of their pins."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Black depot names over light grey land reach about 11:1."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Black bold title on white and dark-grey subtitle (about 6.5:1) are both comfortably readable."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Source line cites Office for National Statistics UK ITL1 boundaries Jan 2025 and the Open Government Licence v.3.0, a particular dataset."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Mid-dark grey source text on white is about 7:1 across its three lines."
+          }
+        },
+        "technical": {
+          "location-map-labels": {
+            "answer": "yes",
+            "evidence": "Dark navy pins on the pale blue-grey map have their site names placed immediately beside them in black type; Birmingham and Norwich labels sit close but with a clear gap between them, and Newport and Plymouth read cleanly on the right, so no key is needed."
+          },
+          "location-map-not-colour-only": {
+            "answer": "n/a",
+            "evidence": "No several marker types: all four pins are the same deep-blue teardrop, so no category colouring exists."
+          },
+          "location-map-simple-base": {
+            "answer": "yes",
+            "evidence": "Cool grey land with light seams on a pale blue frame, minimal geography with no towns or roads, and visibly lower in weight than the dark blue pins."
+          },
+          "location-map-legend-order": {
+            "answer": "n/a",
+            "evidence": "No several marker types, so no key to order; a single pin style sits beside text labels."
+          },
+          "location-map-inset": {
+            "answer": "n/a",
+            "evidence": "No crowded or outlying sites: all four depots land inside the one map with clear gaps between pins."
+          },
+          "location-map-traceable-label": {
+            "answer": "n/a",
+            "evidence": "No label moved off its marker: Birmingham depot and Norwich depot end directly at their pins."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black depot names on light cool-grey land are about 9:1."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Very dark navy bold title on near-white and slate subtitle at about 7:1 both pass."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Names ONS UK ITL1 boundaries Jan 2025 licensed under the Open Government Licence v.3.0, a specific boundary dataset."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Slate-grey source text on near-white lands near 7:1, above 4.5:1."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "location-map-labels",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "location-map-not-colour-only",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "location-map-simple-base",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "location-map-legend-order",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "location-map-inset",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "location-map-traceable-label",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-contrast",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-contrast",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "source-line-specific",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "source-line-contrast",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "location-map-labels",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "location-map-not-colour-only",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "location-map-simple-base",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "location-map-legend-order",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "location-map-inset",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "location-map-traceable-label",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-contrast",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-contrast",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "source-line-specific",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "source-line-contrast",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "location-map-labels",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "location-map-not-colour-only",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "location-map-simple-base",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "location-map-legend-order",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "location-map-inset",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "location-map-traceable-label",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-contrast",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-contrast",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "source-line-specific",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "source-line-contrast",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "location-map-labels",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "location-map-not-colour-only",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "location-map-simple-base",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "location-map-legend-order",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "location-map-inset",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "location-map-traceable-label",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-contrast",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-contrast",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "source-line-specific",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "source-line-contrast",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "location-map-labels",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "location-map-not-colour-only",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "location-map-simple-base",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "location-map-legend-order",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "location-map-inset",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "location-map-traceable-label",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-contrast",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-contrast",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "source-line-specific",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "source-line-contrast",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "location-map-labels",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "location-map-not-colour-only",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "location-map-simple-base",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "location-map-legend-order",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "location-map-inset",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "location-map-traceable-label",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-contrast",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-contrast",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "source-line-specific",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "source-line-contrast",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        }
+      ]
     }
   ]
 }

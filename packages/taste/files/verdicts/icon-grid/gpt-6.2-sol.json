@@ -1,35 +1,232 @@
 {
   "block": "icon-grid",
-  "definition": "sha256:210559a723ee709c12ed91ac6d2faa37740c98179808cb2d37c00d968699b28e",
+  "definition": "sha256:5ad546ae0413de2bd9b350b5472f9113383e9a43e1b337c3bd3aea88110e5619",
   "checklist": "sha256:aeb2019a7ef277f1a38e8e27a515364e43480a0134521d24d96523c71ea1f897",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
-  "date": "2026-12-03",
+  "date": "2026-12-06",
   "images": {
-    "consulting": "sha256:f0e123c9b98f8c9d6e41292bee9a37c2e84f61a5adeb93dc17c0d71c6d36e505",
-    "editorial": "sha256:8bb68592c13f035b4b50c61653d39b5252d6ba9e249217ff2699f670553a4f3b",
-    "neutral": "sha256:599d527a282a5c4bb5d6ac36abd756855994a4ec178987b87ca58865d95d7809"
+    "clinical": "sha256:ef28f1cc42ad7e24cf6c8a9b3e7b2082c938d2f03dc5c972132b0cb0d3a9bb87",
+    "consulting": "sha256:5e07bcaf6cb0657dc7ea6e6dce00fd9f78f0cf9dd0faa8868663a2757e13c4aa",
+    "editorial": "sha256:67b328d8b1509ffed2a844b1f4265c439722fd8933f47bdab989a1d6a3821715",
+    "midnight": "sha256:a20e3d450cf40551ec775f7f051ce40257ea28d9c1ea8e09453b5d6c1c17bb44",
+    "neutral": "sha256:b55eccc6c8808edc23a734e0651402855838310ade2cd6782a26b5f480167fe3",
+    "technical": "sha256:1aa9db72925c0d031217252d87b0d6223cab69bd64a4bffb881e3cf2f84e01ad"
   },
   "answers": {
-    "consulting": {
+    "clinical": {
+      "icon-grid-labelled": {
+        "answer": "yes",
+        "evidence": "Each of the six disks has a bold label immediately below it, from ‘Book a gate slot’ beneath the calendar to ‘Get delay alerts’ beneath the bell."
+      },
+      "icon-grid-one-set": {
+        "answer": "yes",
+        "evidence": "The six pale circles hold matching charcoal line drawings. The calendar-clock, parcel and bell use the same visual scale, rounded strokes and unfilled interiors."
+      },
+      "icon-grid-fitting": {
+        "answer": "yes",
+        "evidence": "A calendar-clock suggests booking, an hourglass suggests waiting, a checked parcel suggests release, a checked sheet suggests filing, a pin suggests locating the bay and a bell suggests alerts."
+      },
+      "icon-grid-parallel": {
+        "answer": "yes",
+        "evidence": "Book, See, Check, File, Find and Get are all imperative openings. Each short action phrase fits on one line in this slide."
+      },
+      "icon-grid-equal-items": {
+        "answer": "yes",
+        "evidence": "The six disks are evenly spaced and sit on one horizontal line. Each single-line heading and its three-line explanation start at the same height as their neighbors."
+      },
       "icon-grid-short": {
         "answer": "yes",
-        "evidence": "Below the six grey icon discs, the longest heading is the five-word “Check the box is ready.” Each description is one sentence, including the note beneath the bell about a crane falling behind."
+        "evidence": "All six bold labels use three or four words. The booking item follows ‘Book a gate slot’ with a single sentence about the 30-minute window."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The bold charcoal driver headline and bold item labels sit on white, with the blue-gray three-line descriptions also clearly separated from the canvas."
+      }
+    },
+    "consulting": {
+      "icon-grid-labelled": {
+        "answer": "yes",
+        "evidence": "All six pictograms are named by a dark heading below the circle. The hourglass reads ‘See the live queue’ and the checked sheet reads ‘File customs papers’."
+      },
+      "icon-grid-one-set": {
+        "answer": "yes",
+        "evidence": "The hourglass and pin share the same dark outline weight and apparent height within equal gray circles, and the other four drawings follow that same treatment."
+      },
+      "icon-grid-fitting": {
+        "answer": "yes",
+        "evidence": "The queue’s hourglass corresponds to the wait-time text, and the checked parcel and checked document remain distinct shapes for release and paperwork. The other items use a calendar-clock, a map pin and a bell."
+      },
+      "icon-grid-parallel": {
+        "answer": "yes",
+        "evidence": "Each heading reads as a short instruction. ‘Check box release’ and ‘File customs papers’ have three words, while ‘See the live queue’ and the other longer labels reach four."
+      },
+      "icon-grid-equal-items": {
+        "answer": "yes",
+        "evidence": "The equal columns start with matching circular icon positions. The bold labels share one baseline and their descriptions begin together and end after three lines."
+      },
+      "icon-grid-short": {
+        "answer": "yes",
+        "evidence": "The labels range from the three-word ‘Get delay alerts’ to four-word phrases. Even the three lines under the bell make one sentence about when a message arrives."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The large almost-black driver headline is crisp against white above the row. The smaller gray descriptions still read distinctly on the same white."
       }
     },
     "editorial": {
+      "icon-grid-labelled": {
+        "answer": "yes",
+        "evidence": "Each tan badge has its own bold heading. The folded sheet has ‘File customs papers’ and the map pin has ‘Find the pickup bay’, both fully visible across two lines."
+      },
+      "icon-grid-one-set": {
+        "answer": "yes",
+        "evidence": "The folded document and the map pin have similar-height dark outlines of the same thickness within beige circles. The full row keeps that stroke and footprint."
+      },
+      "icon-grid-fitting": {
+        "answer": "yes",
+        "evidence": "The document with its folded corner belongs to customs paperwork, while the teardrop pin belongs to the bay. A clock-calendar, hourglass, checked box and bell give the other four jobs distinct cues."
+      },
+      "icon-grid-parallel": {
+        "answer": "yes",
+        "evidence": "The two-line ‘File customs papers’ and ‘Find the pickup bay’ use the same verb-object form as the single-line ‘Check box release’ and the rest. All are three or four words."
+      },
+      "icon-grid-equal-items": {
+        "answer": "yes",
+        "evidence": "The badges occupy six equal-width columns, and the prose starts on a common line even where the fourth and fifth headings need two lines."
+      },
       "icon-grid-short": {
         "answer": "yes",
-        "evidence": "The six headings under the beige discs range from three to five words. The customs copy spans four visual lines but is a single sentence, as are the other five captions."
+        "evidence": "The headings stay within four words despite the wraps. The three lines under ‘File customs papers’ form one sentence about uploading papers for the gate."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The near-black headline and bold column labels stand out on ivory. The warm dark gray supporting copy remains visually distinct under the labels."
+      }
+    },
+    "midnight": {
+      "icon-grid-labelled": {
+        "answer": "yes",
+        "evidence": "Bright text names every white outline icon. The parcel is followed by ‘Check box release’, and the rightmost bell is followed by ‘Get delay alerts’."
+      },
+      "icon-grid-one-set": {
+        "answer": "yes",
+        "evidence": "Every dark disk uses a light outline of consistent size and stroke thickness. The hourglass and ringing bell have the same light line treatment and no solid fill."
+      },
+      "icon-grid-fitting": {
+        "answer": "yes",
+        "evidence": "The ringing bell signals a notification, and the pin and clock-calendar point to finding a bay and booking a time. The hourglass, checked carton and checked paper each cue a different one of the remaining jobs."
+      },
+      "icon-grid-parallel": {
+        "answer": "yes",
+        "evidence": "Every white heading begins with an action verb. ‘Book a gate slot’ is four words and ‘Get delay alerts’ is three, the same range as the headings between them."
+      },
+      "icon-grid-equal-items": {
+        "answer": "yes",
+        "evidence": "The six dark disks share a row and equal spacing. Even when ‘Find the pickup bay’ wraps, its blue-gray description begins level with the copy under the other items."
+      },
+      "icon-grid-short": {
+        "answer": "yes",
+        "evidence": "All labels are three or four words. The blue-gray text under the pin is one sentence about the app showing the bay and the road to it."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The bright headline stands out against near-black navy. The muted blue-gray descriptions are visibly lighter than the background and the job labels have the same bright foreground as the title."
       }
     },
     "neutral": {
+      "icon-grid-labelled": {
+        "answer": "yes",
+        "evidence": "All six circles have a full heading below. The calendar’s ‘Book a gate slot’ sits on one line and the pin’s ‘Find the pickup bay’ has two clearly visible lines."
+      },
+      "icon-grid-one-set": {
+        "answer": "yes",
+        "evidence": "The icons occupy similarly sized areas within identical cool-gray disks. The parcel and paper checks use the same black outline weight as the surrounding symbols."
+      },
+      "icon-grid-fitting": {
+        "answer": "yes",
+        "evidence": "The pin depicts a destination and the bell depicts alerts. A clock-calendar marks the reservation, an hourglass the queue, a checked parcel the release and a checked page the customs filing."
+      },
+      "icon-grid-parallel": {
+        "answer": "yes",
+        "evidence": "Short commands are consistent across all columns. ‘See the live queue’ and ‘Find the pickup bay’ are four-word actions alongside three-word actions like ‘Check box release’."
+      },
+      "icon-grid-equal-items": {
+        "answer": "yes",
+        "evidence": "The label tops line up under the six evenly stepped circles. The captions under the one-line booking and two-line customs headings start on the same row."
+      },
       "icon-grid-short": {
         "answer": "yes",
-        "evidence": "The wrapped “See the live queue” and “Find the pickup bay” labels each have four words, with the rest at five or fewer. The queue and road captions, like the other four, each end after one sentence."
+        "evidence": "The headings top out at four words. The queue description wraps over three lines but remains one sentence ending ‘both gates.’"
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The heavy dark sans-serif title and the black action labels show clearly against white. The slate descriptions below have solid, distinctly darker strokes than the page."
+      }
+    },
+    "technical": {
+      "icon-grid-labelled": {
+        "answer": "yes",
+        "evidence": "Every thin-line symbol is paired with a bold action heading. The hourglass is over ‘See the live queue’ and the parcel is over ‘Check box release’, each wrapped but complete."
+      },
+      "icon-grid-one-set": {
+        "answer": "yes",
+        "evidence": "The calendar, hourglass and folded page show the same fine monoline stroke and scale within pale blue circles. The remaining three symbols use that same dark navy treatment."
+      },
+      "icon-grid-fitting": {
+        "answer": "yes",
+        "evidence": "The calendar-clock and hourglass distinguish booking time from waiting time. The checked carton, checked sheet, location pin and alert bell give the last four actions their own visual cues."
+      },
+      "icon-grid-parallel": {
+        "answer": "yes",
+        "evidence": "Even with four of the headings wrapping, all six are three- or four-word commands, including ‘Check box release’ and ‘Find the pickup bay’."
+      },
+      "icon-grid-equal-items": {
+        "answer": "yes",
+        "evidence": "The pale blue circles start the six equally spaced columns in a single row. The titles begin at the same height and all six descriptions start below the reserved two-line heading area."
+      },
+      "icon-grid-short": {
+        "answer": "yes",
+        "evidence": "Every label uses three or four words. The release description, ‘Know it is released before leaving the depot’, is one sentence over three lines."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The bold navy headline sits on a very pale blue canvas. The smaller blue-gray prose, including the three lines about release, is also clearly distinct from the canvas."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:210559a723ee709c12ed91ac6d2faa37740c98179808cb2d37c00d968699b28e",
+      "checklist": "sha256:aeb2019a7ef277f1a38e8e27a515364e43480a0134521d24d96523c71ea1f897",
+      "images": {
+        "consulting": "sha256:f0e123c9b98f8c9d6e41292bee9a37c2e84f61a5adeb93dc17c0d71c6d36e505",
+        "editorial": "sha256:8bb68592c13f035b4b50c61653d39b5252d6ba9e249217ff2699f670553a4f3b",
+        "neutral": "sha256:599d527a282a5c4bb5d6ac36abd756855994a4ec178987b87ca58865d95d7809"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "consulting": {
+          "icon-grid-short": {
+            "answer": "yes",
+            "evidence": "Below the six grey icon discs, the longest heading is the five-word “Check the box is ready.” Each description is one sentence, including the note beneath the bell about a crane falling behind."
+          }
+        },
+        "editorial": {
+          "icon-grid-short": {
+            "answer": "yes",
+            "evidence": "The six headings under the beige discs range from three to five words. The customs copy spans four visual lines but is a single sentence, as are the other five captions."
+          }
+        },
+        "neutral": {
+          "icon-grid-short": {
+            "answer": "yes",
+            "evidence": "The wrapped “See the live queue” and “Find the pickup bay” labels each have four words, with the rest at five or fewer. The queue and road captions, like the other four, each end after one sentence."
+          }
+        }
+      }
+    }
+  ]
 }

@@ -1,5 +1,5 @@
 import { BlockPropertyError, type Entry, filled, picture, records, text, keysOf, counts } from "../block-props.js"
-import { type Child, columnFrame, gridFrame, originBox, rowFrame } from "../block-tree.js"
+import { type Child, columnFrame, gridFrame, noPadding, originBox, rowFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
 
@@ -40,32 +40,38 @@ function card(
   size: (typeof faceSizes)[number],
 ): Child {
   const label = `Person: ${key}`
-  const words: Child = columnFrame(`${label} words`, { sizing: { w: "fill", h: "hug" }, gap: "{gap.related}" }, [
-    columnFrame(`${label} who`, { sizing: { w: "fill", h: "hug" } }, [
-      kit.part("header", { name: `${label} name`, text: person.name, size: "smaller" }),
-      ...(person.role === ""
-        ? []
-        : [kit.part("label", { name: `${label} role`, text: person.role, size: "caption", emphasis: "muted" })]),
-    ]),
-    columnFrame(
-      `${label} reach`,
-      { sizing: { w: "fill", h: "hug" } },
-      person.lines.map(({ key, value }, index) =>
-        kit.part("key-value", {
-          name: `${label} line ${String(index + 1)}`,
-          key,
-          value,
-          treatment: "contact-value",
-        }),
+  const roomy = size === "large"
+  const words = columnFrame(
+    `${label} words`,
+    { sizing: { w: "fill", h: "hug" }, gap: roomy ? "{gap.group}" : "{gap.related}" },
+    [
+      columnFrame(`${label} who`, { sizing: { w: "fill", h: "hug" } }, [
+        kit.part("header", { name: `${label} name`, text: person.name, size: "smaller" }),
+        ...(person.role === ""
+          ? []
+          : [kit.part("label", { name: `${label} role`, text: person.role, size: "caption", emphasis: "muted" })]),
+      ]),
+      columnFrame(
+        `${label} reach`,
+        { sizing: { w: "fill", h: "hug" }, gap: roomy ? "{space.100}" : 0 },
+        person.lines.map(({ key, value }, index) =>
+          kit.part("key-value", {
+            name: `${label} line ${String(index + 1)}`,
+            key,
+            value,
+            treatment: "contact-value",
+          }),
+        ),
       ),
-    ),
-  ])
-  return rowFrame(
+    ],
+  )
+  const profile = rowFrame(
     label,
     {
       cell: { row: Math.floor(at / columns), col: at % columns },
       sizing: { w: "fill", h: "hug" },
       gap: "{space.400}",
+      padding: roomy ? { ...noPadding, t: "{gap.group}" } : noPadding,
       wrap: true,
     },
     [
@@ -79,6 +85,9 @@ function card(
       words,
     ],
   )
+  return roomy
+    ? kit.part("rule", { name: label, emphasis: "muted" }, { ...profile.props, children: profile.children })
+    : profile
 }
 
 export const contact = defineBlock({
@@ -89,6 +98,7 @@ export const contact = defineBlock({
   layout: "grid",
   minimum: { w: "{sizing.contact.minimum.w}" },
   props: {
+    title: text("Contact the team"),
     people: records(
       { name: filled("Maya Chen"), role: text(""), email: text(""), phone: text(""), picture: picture() },
       [
@@ -100,21 +110,27 @@ export const contact = defineBlock({
     ),
   },
   variants: [],
-  build: ({ people }, kit) => {
+  build: ({ title, people }, kit) => {
     const listed = people.map(personOf)
     const columns = listed.length >= contactRules.manyFrom ? contactRules.manyColumns : contactRules.fewColumns
     const rows = Math.ceil(listed.length / columns)
     const size = faceSizes[rows - 1] ?? "small"
-    return gridFrame(
+    return columnFrame(
       "Contact",
-      {
-        box: originBox("{layout.region.body.w}", 0),
-        sizing: { w: "fixed", h: "hug" },
-        columns: Array.from({ length: columns }, () => ({ fr: 1 })),
-        rows: Array.from({ length: rows }, () => "hug" as const),
-        gap: "{gap.section}",
-      },
-      keysOf(listed.map(({ name }) => name)).map((key, at) => card(kit, listed[at]!, key, at, columns, size)),
+      { box: originBox("{layout.region.body.w}", 0), sizing: { w: "fixed", h: "hug" }, gap: "{gap.group}" },
+      [
+        ...(title.trim() === "" ? [] : [kit.part("header", { name: "Title", text: title })]),
+        gridFrame(
+          "People",
+          {
+            sizing: { w: "fill", h: "hug" },
+            columns: Array.from({ length: columns }, () => ({ fr: 1 })),
+            rows: Array.from({ length: rows }, () => "hug" as const),
+            gap: "{gap.section}",
+          },
+          keysOf(listed.map(({ name }) => name)).map((key, at) => card(kit, listed[at]!, key, at, columns, size)),
+        ),
+      ],
     )
   },
   advice: "List fewer people, or give a team address for the rest.",

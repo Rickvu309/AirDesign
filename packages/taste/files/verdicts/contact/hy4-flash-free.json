@@ -1,262 +1,14 @@
 {
   "block": "contact",
-  "definition": "sha256:327492fc01b34127f10971be54b0fbf2d303ac782d005b700a21811384e06e6b",
+  "definition": "sha256:908bf1703249cdd6484ab78b6931511e397f0a18f5b634c759b82d721412163b",
   "checklist": "sha256:a602d6d86a8dd24e7c3940dd41e47a1061e22b4d22dbe103a4eeda7c570589f1",
   "judge": {
     "vendor": "tencent",
     "model": "hy4-flash-free"
   },
-  "date": "2026-12-03",
-  "images": {
-    "clinical": "sha256:2a66d8ce75357e6e7c3e5780ec91fc8e68a60ef652dd85b072238d8cec00d572",
-    "consulting": "sha256:fbd15d4e6cea3a03128c9028c179cc58df895c42419003bb5c312ab7e1310eac",
-    "editorial": "sha256:3b3a7f0158ca388797a59578fe9d78002ca8f7238fe5bbf73c4d305aa5d9af58",
-    "midnight": "sha256:e3df4ad6266283ba62c99be7569e47dce811b7e7f1c0e47a7513bec5fac2c798",
-    "neutral": "sha256:a9dda53fa8163d18448620c4024180b4e5a12366ef0d0810ee0d95dcbab65862",
-    "technical": "sha256:b1b73af3c0785fba298c440333c916ac01d81134b147374e28502cf074c3cd67"
-  },
-  "answers": {
-    "clinical": {
-      "contact-reachable": {
-        "answer": "yes",
-        "evidence": "Each of the three cards shows a +44 phone number and an @fathom.example email as live text."
-      },
-      "contact-same-order": {
-        "answer": "yes",
-        "evidence": "All three cards run name, role, phone, then email in the same sequence."
-      },
-      "contact-phone-style": {
-        "answer": "yes",
-        "evidence": "Every number uses '+44 20 7946 XXXX', and no address is given."
-      },
-      "contact-name-first": {
-        "answer": "yes",
-        "evidence": "On each card the bold name is the top and largest line, followed by role, phone and email."
-      },
-      "contact-equal-cards": {
-        "answer": "yes",
-        "evidence": "Three evenly spaced equal columns each hold a circle avatar, name, role, phone and email."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Dark navy text and blue-grey roles on white are well above 4.5:1."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each name, role, number and email sits beside its matching initials circle and identifies that person."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Plain terms such as Engagement partner and Operations lead match the card text with no jargon conflict."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Names, phones and emails are near-black on white, and the muted roles still exceed 4.5:1."
-      },
-      "contact-real-portrait": {
-        "answer": "n/a",
-        "evidence": "No photos are shown: the three listed people (Maya Chen, Sam Okafor, Lena Berg) each have a pale circular badge with initials MC, SO and LB instead of a portrait."
-      }
-    },
-    "consulting": {
-      "contact-reachable": {
-        "answer": "yes",
-        "evidence": "Each person has a live +44 phone line and an @fathom.example email on the card."
-      },
-      "contact-same-order": {
-        "answer": "yes",
-        "evidence": "Maya, Sam and Lena all list name, role, phone, email in that order."
-      },
-      "contact-phone-style": {
-        "answer": "yes",
-        "evidence": "The three phone numbers share the identical +44 20 7946 format and no address appears."
-      },
-      "contact-name-first": {
-        "answer": "yes",
-        "evidence": "The bold name leads each card and is larger than the role, phone and email lines below."
-      },
-      "contact-equal-cards": {
-        "answer": "yes",
-        "evidence": "All three cards are the same width and spacing with the same five elements."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Dark text on white gives strong contrast, and the grey role lines remain well above 4.5:1."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "The text next to each initials circle names that individual and gives their own contact details."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Roles such as Operations lead and Finance lead are plain and consistent across cards."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black names and contact lines on white, with roles still legible and above AA."
-      }
-    },
-    "editorial": {
-      "contact-reachable": {
-        "answer": "yes",
-        "evidence": "All three people show a phone number and email as readable text on the cream slide."
-      },
-      "contact-same-order": {
-        "answer": "yes",
-        "evidence": "Each card keeps the same name, role, phone, email progression."
-      },
-      "contact-phone-style": {
-        "answer": "yes",
-        "evidence": "Every phone number is written +44 20 7946 followed by four digits; there is no address."
-      },
-      "contact-real-portrait": {
-        "answer": "yes",
-        "evidence": "Circles hold initials rather than photos, so no real-portrait check is triggered."
-      },
-      "contact-name-first": {
-        "answer": "yes",
-        "evidence": "The name is the first and largest text on each card, with role then phone and email beneath."
-      },
-      "contact-equal-cards": {
-        "answer": "yes",
-        "evidence": "The three columns are identical in size and each carries the same parts."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Dark text on the warm cream background is comfortably above 4.5:1, including the roles."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each block of text sits with its own initials circle and clearly names that person."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The role labels use everyday words aligned with the rest of the card."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black text and muted brown-grey roles both clear AA on cream."
-      }
-    },
-    "midnight": {
-      "contact-reachable": {
-        "answer": "yes",
-        "evidence": "Each of the three dark-background cards gives a +44 number and an @fathom.example email in white text."
-      },
-      "contact-same-order": {
-        "answer": "yes",
-        "evidence": "All three cards present name, role, phone and email in the same order."
-      },
-      "contact-phone-style": {
-        "answer": "yes",
-        "evidence": "The numbers all follow +44 20 7946 with four digits, and no address is listed."
-      },
-      "contact-name-first": {
-        "answer": "yes",
-        "evidence": "The white bold name is the first and largest card text, above role, phone and email."
-      },
-      "contact-equal-cards": {
-        "answer": "yes",
-        "evidence": "Three equal columns each show the same circle, name, role, phone and email parts."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "White names and contact lines on navy are very high contrast; slate-grey roles still clear 4.5:1."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each text group sits beside its initials circle and names the correct person."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Role words such as Finance lead are plain and agree with the card they accompany."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "White text on navy is well above AA, and the dimmer role text remains above 4.5:1."
-      }
-    },
-    "neutral": {
-      "contact-reachable": {
-        "answer": "yes",
-        "evidence": "Every listed person carries a live +44 phone number and an @fathom.example email."
-      },
-      "contact-same-order": {
-        "answer": "yes",
-        "evidence": "The three cards keep the identical name, role, phone, email sequence."
-      },
-      "contact-phone-style": {
-        "answer": "yes",
-        "evidence": "All numbers are in the same +44 20 7946 XXXX style, and no address is supplied."
-      },
-      "contact-name-first": {
-        "answer": "yes",
-        "evidence": "Each bold name is the first and largest item, then role, phone and email below."
-      },
-      "contact-equal-cards": {
-        "answer": "yes",
-        "evidence": "The layout uses three equal columns with the same circle, name, role, phone and email."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Dark names and contact lines on white are far above 4.5:1; grey roles also pass."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each label is grouped with its own initials avatar and names that person unambiguously."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The role labels use the same plain vocabulary as the rest of the card."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Text is dark on white with muted role lines still above AA contrast."
-      }
-    },
-    "technical": {
-      "contact-reachable": {
-        "answer": "yes",
-        "evidence": "Each card supplies a +44 phone number and an @fathom.example email as live text."
-      },
-      "contact-same-order": {
-        "answer": "yes",
-        "evidence": "All three cards show name, role, then phone and email in the same order."
-      },
-      "contact-phone-style": {
-        "answer": "yes",
-        "evidence": "Every number is formatted +44 20 7946 followed by four digits, with no address."
-      },
-      "contact-name-first": {
-        "answer": "yes",
-        "evidence": "The name is the first and largest text on each card, followed by role, phone and email."
-      },
-      "contact-equal-cards": {
-        "answer": "yes",
-        "evidence": "Three matching columns each contain the same avatar, name, role, phone and email."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Dark text on the near-white background, including blue-grey roles, clears AA easily."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each set of text is tied to its initials circle and identifies the right person."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Plain role labels like Engagement partner match the wording on the cards."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Names and contact lines are near-black on white, with roles still above 4.5:1."
-      },
-      "contact-real-portrait": {
-        "answer": "n/a",
-        "evidence": "No images of people appear: three contact columns show Maya Chen, Sam Okafor and Lena Berg with circular MC, SO and LB tokens rather than real or stock photos."
-      }
-    }
-  },
+  "date": "2026-12-06",
+  "images": {},
+  "answers": {},
   "history": [
     {
       "definition": "sha256:327492fc01b34127f10971be54b0fbf2d303ac782d005b700a21811384e06e6b",
@@ -724,50 +476,649 @@
           "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-hydrogen-high", "gpt-6.2-sol"]
         }
       ]
+    },
+    {
+      "definition": "sha256:327492fc01b34127f10971be54b0fbf2d303ac782d005b700a21811384e06e6b",
+      "checklist": "sha256:a602d6d86a8dd24e7c3940dd41e47a1061e22b4d22dbe103a4eeda7c570589f1",
+      "images": {
+        "clinical": "sha256:2a66d8ce75357e6e7c3e5780ec91fc8e68a60ef652dd85b072238d8cec00d572",
+        "consulting": "sha256:fbd15d4e6cea3a03128c9028c179cc58df895c42419003bb5c312ab7e1310eac",
+        "editorial": "sha256:3b3a7f0158ca388797a59578fe9d78002ca8f7238fe5bbf73c4d305aa5d9af58",
+        "midnight": "sha256:e3df4ad6266283ba62c99be7569e47dce811b7e7f1c0e47a7513bec5fac2c798",
+        "neutral": "sha256:a9dda53fa8163d18448620c4024180b4e5a12366ef0d0810ee0d95dcbab65862",
+        "technical": "sha256:b1b73af3c0785fba298c440333c916ac01d81134b147374e28502cf074c3cd67"
+      },
+      "imageDiffs": {
+        "clinical": {
+          "judgedHash": "sha256:2a66d8ce75357e6e7c3e5780ec91fc8e68a60ef652dd85b072238d8cec00d572",
+          "freshHash": "sha256:2a66d8ce75357e6e7c3e5780ec91fc8e68a60ef652dd85b072238d8cec00d572",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "consulting": {
+          "judgedHash": "sha256:fbd15d4e6cea3a03128c9028c179cc58df895c42419003bb5c312ab7e1310eac",
+          "freshHash": "sha256:fbd15d4e6cea3a03128c9028c179cc58df895c42419003bb5c312ab7e1310eac",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "editorial": {
+          "judgedHash": "sha256:3b3a7f0158ca388797a59578fe9d78002ca8f7238fe5bbf73c4d305aa5d9af58",
+          "freshHash": "sha256:3b3a7f0158ca388797a59578fe9d78002ca8f7238fe5bbf73c4d305aa5d9af58",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "midnight": {
+          "judgedHash": "sha256:e3df4ad6266283ba62c99be7569e47dce811b7e7f1c0e47a7513bec5fac2c798",
+          "freshHash": "sha256:e3df4ad6266283ba62c99be7569e47dce811b7e7f1c0e47a7513bec5fac2c798",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "neutral": {
+          "judgedHash": "sha256:a9dda53fa8163d18448620c4024180b4e5a12366ef0d0810ee0d95dcbab65862",
+          "freshHash": "sha256:a9dda53fa8163d18448620c4024180b4e5a12366ef0d0810ee0d95dcbab65862",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "technical": {
+          "judgedHash": "sha256:b1b73af3c0785fba298c440333c916ac01d81134b147374e28502cf074c3cd67",
+          "freshHash": "sha256:b1b73af3c0785fba298c440333c916ac01d81134b147374e28502cf074c3cd67",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        }
+      },
+      "date": "2026-12-06",
+      "answers": {
+        "clinical": {
+          "contact-reachable": {
+            "answer": "yes",
+            "evidence": "Each of the three cards shows a +44 phone number and an @fathom.example email as live text."
+          },
+          "contact-same-order": {
+            "answer": "yes",
+            "evidence": "All three cards run name, role, phone, then email in the same sequence."
+          },
+          "contact-phone-style": {
+            "answer": "yes",
+            "evidence": "Every number uses '+44 20 7946 XXXX', and no address is given."
+          },
+          "contact-name-first": {
+            "answer": "yes",
+            "evidence": "On each card the bold name is the top and largest line, followed by role, phone and email."
+          },
+          "contact-equal-cards": {
+            "answer": "yes",
+            "evidence": "Three evenly spaced equal columns each hold a circle avatar, name, role, phone and email."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy text and blue-grey roles on white are well above 4.5:1."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each name, role, number and email sits beside its matching initials circle and identifies that person."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Plain terms such as Engagement partner and Operations lead match the card text with no jargon conflict."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Names, phones and emails are near-black on white, and the muted roles still exceed 4.5:1."
+          },
+          "contact-real-portrait": {
+            "answer": "n/a",
+            "evidence": "No photos are shown: the three listed people (Maya Chen, Sam Okafor, Lena Berg) each have a pale circular badge with initials MC, SO and LB instead of a portrait."
+          }
+        },
+        "consulting": {
+          "contact-reachable": {
+            "answer": "yes",
+            "evidence": "Each person has a live +44 phone line and an @fathom.example email on the card."
+          },
+          "contact-same-order": {
+            "answer": "yes",
+            "evidence": "Maya, Sam and Lena all list name, role, phone, email in that order."
+          },
+          "contact-phone-style": {
+            "answer": "yes",
+            "evidence": "The three phone numbers share the identical +44 20 7946 format and no address appears."
+          },
+          "contact-name-first": {
+            "answer": "yes",
+            "evidence": "The bold name leads each card and is larger than the role, phone and email lines below."
+          },
+          "contact-equal-cards": {
+            "answer": "yes",
+            "evidence": "All three cards are the same width and spacing with the same five elements."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text on white gives strong contrast, and the grey role lines remain well above 4.5:1."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The text next to each initials circle names that individual and gives their own contact details."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Roles such as Operations lead and Finance lead are plain and consistent across cards."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black names and contact lines on white, with roles still legible and above AA."
+          }
+        },
+        "editorial": {
+          "contact-reachable": {
+            "answer": "yes",
+            "evidence": "All three people show a phone number and email as readable text on the cream slide."
+          },
+          "contact-same-order": {
+            "answer": "yes",
+            "evidence": "Each card keeps the same name, role, phone, email progression."
+          },
+          "contact-phone-style": {
+            "answer": "yes",
+            "evidence": "Every phone number is written +44 20 7946 followed by four digits; there is no address."
+          },
+          "contact-real-portrait": {
+            "answer": "yes",
+            "evidence": "Circles hold initials rather than photos, so no real-portrait check is triggered."
+          },
+          "contact-name-first": {
+            "answer": "yes",
+            "evidence": "The name is the first and largest text on each card, with role then phone and email beneath."
+          },
+          "contact-equal-cards": {
+            "answer": "yes",
+            "evidence": "The three columns are identical in size and each carries the same parts."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text on the warm cream background is comfortably above 4.5:1, including the roles."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each block of text sits with its own initials circle and clearly names that person."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The role labels use everyday words aligned with the rest of the card."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black text and muted brown-grey roles both clear AA on cream."
+          }
+        },
+        "midnight": {
+          "contact-reachable": {
+            "answer": "yes",
+            "evidence": "Each of the three dark-background cards gives a +44 number and an @fathom.example email in white text."
+          },
+          "contact-same-order": {
+            "answer": "yes",
+            "evidence": "All three cards present name, role, phone and email in the same order."
+          },
+          "contact-phone-style": {
+            "answer": "yes",
+            "evidence": "The numbers all follow +44 20 7946 with four digits, and no address is listed."
+          },
+          "contact-name-first": {
+            "answer": "yes",
+            "evidence": "The white bold name is the first and largest card text, above role, phone and email."
+          },
+          "contact-equal-cards": {
+            "answer": "yes",
+            "evidence": "Three equal columns each show the same circle, name, role, phone and email parts."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "White names and contact lines on navy are very high contrast; slate-grey roles still clear 4.5:1."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each text group sits beside its initials circle and names the correct person."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Role words such as Finance lead are plain and agree with the card they accompany."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "White text on navy is well above AA, and the dimmer role text remains above 4.5:1."
+          }
+        },
+        "neutral": {
+          "contact-reachable": {
+            "answer": "yes",
+            "evidence": "Every listed person carries a live +44 phone number and an @fathom.example email."
+          },
+          "contact-same-order": {
+            "answer": "yes",
+            "evidence": "The three cards keep the identical name, role, phone, email sequence."
+          },
+          "contact-phone-style": {
+            "answer": "yes",
+            "evidence": "All numbers are in the same +44 20 7946 XXXX style, and no address is supplied."
+          },
+          "contact-name-first": {
+            "answer": "yes",
+            "evidence": "Each bold name is the first and largest item, then role, phone and email below."
+          },
+          "contact-equal-cards": {
+            "answer": "yes",
+            "evidence": "The layout uses three equal columns with the same circle, name, role, phone and email."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Dark names and contact lines on white are far above 4.5:1; grey roles also pass."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each label is grouped with its own initials avatar and names that person unambiguously."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The role labels use the same plain vocabulary as the rest of the card."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Text is dark on white with muted role lines still above AA contrast."
+          }
+        },
+        "technical": {
+          "contact-reachable": {
+            "answer": "yes",
+            "evidence": "Each card supplies a +44 phone number and an @fathom.example email as live text."
+          },
+          "contact-same-order": {
+            "answer": "yes",
+            "evidence": "All three cards show name, role, then phone and email in the same order."
+          },
+          "contact-phone-style": {
+            "answer": "yes",
+            "evidence": "Every number is formatted +44 20 7946 followed by four digits, with no address."
+          },
+          "contact-name-first": {
+            "answer": "yes",
+            "evidence": "The name is the first and largest text on each card, followed by role, phone and email."
+          },
+          "contact-equal-cards": {
+            "answer": "yes",
+            "evidence": "Three matching columns each contain the same avatar, name, role, phone and email."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text on the near-white background, including blue-grey roles, clears AA easily."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each set of text is tied to its initials circle and identifies the right person."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Plain role labels like Engagement partner match the wording on the cards."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Names and contact lines are near-black on white, with roles still above 4.5:1."
+          },
+          "contact-real-portrait": {
+            "answer": "n/a",
+            "evidence": "No images of people appear: three contact columns show Maya Chen, Sam Okafor and Lena Berg with circular MC, SO and LB tokens rather than real or stock photos."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "contact-reachable",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "contact-same-order",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "contact-phone-style",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "contact-name-first",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "contact-equal-cards",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-contrast",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-identifies-target",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-plain-terms",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-contrast",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "contact-real-portrait",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "contact-reachable",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "contact-same-order",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "contact-phone-style",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "contact-name-first",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "contact-equal-cards",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-contrast",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-identifies-target",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-plain-terms",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-contrast",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "contact-reachable",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "contact-same-order",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "contact-phone-style",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "contact-real-portrait",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "contact-name-first",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "contact-equal-cards",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-contrast",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-identifies-target",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-plain-terms",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-contrast",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "contact-reachable",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "contact-same-order",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "contact-phone-style",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "contact-name-first",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "contact-equal-cards",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-contrast",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-identifies-target",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-plain-terms",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-contrast",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "contact-reachable",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "contact-same-order",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "contact-phone-style",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "contact-name-first",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "contact-equal-cards",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-contrast",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-identifies-target",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-plain-terms",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-contrast",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "contact-reachable",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "contact-same-order",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "contact-phone-style",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "contact-name-first",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "contact-equal-cards",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-contrast",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-identifies-target",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-plain-terms",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-contrast",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "contact-real-portrait",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        }
+      ]
     }
-  ],
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:2a66d8ce75357e6e7c3e5780ec91fc8e68a60ef652dd85b072238d8cec00d572",
-      "freshHash": "sha256:2a66d8ce75357e6e7c3e5780ec91fc8e68a60ef652dd85b072238d8cec00d572",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:fbd15d4e6cea3a03128c9028c179cc58df895c42419003bb5c312ab7e1310eac",
-      "freshHash": "sha256:fbd15d4e6cea3a03128c9028c179cc58df895c42419003bb5c312ab7e1310eac",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:3b3a7f0158ca388797a59578fe9d78002ca8f7238fe5bbf73c4d305aa5d9af58",
-      "freshHash": "sha256:3b3a7f0158ca388797a59578fe9d78002ca8f7238fe5bbf73c4d305aa5d9af58",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:e3df4ad6266283ba62c99be7569e47dce811b7e7f1c0e47a7513bec5fac2c798",
-      "freshHash": "sha256:e3df4ad6266283ba62c99be7569e47dce811b7e7f1c0e47a7513bec5fac2c798",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "neutral": {
-      "judgedHash": "sha256:a9dda53fa8163d18448620c4024180b4e5a12366ef0d0810ee0d95dcbab65862",
-      "freshHash": "sha256:a9dda53fa8163d18448620c4024180b4e5a12366ef0d0810ee0d95dcbab65862",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:b1b73af3c0785fba298c440333c916ac01d81134b147374e28502cf074c3cd67",
-      "freshHash": "sha256:b1b73af3c0785fba298c440333c916ac01d81134b147374e28502cf074c3cd67",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    }
-  }
+  ]
 }

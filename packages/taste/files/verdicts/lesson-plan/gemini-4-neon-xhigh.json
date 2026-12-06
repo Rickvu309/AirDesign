@@ -1,7 +1,7 @@
 {
   "block": "lesson-plan",
-  "definition": "sha256:11166972aad5d50d7b78505079d889013d8f7be7348b84c44d8b57b6281b824d",
-  "checklist": "sha256:ff047dbeefcaf1dacd234e55126ffb3d3875ac854a407d1e3b5225bdc2583371",
+  "definition": "sha256:abec7b2b4074b5ffa8e091b462f05deb8a63c0ec95a2a685f0af82d9bce443fa",
+  "checklist": "sha256:824f7040635542d0299cb0ef34f750cb3d5c0a87d7f2d9d100e9993c209f7b73",
   "judge": {
     "vendor": "google",
     "model": "gemini-4-neon-xhigh"

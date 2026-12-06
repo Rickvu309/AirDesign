@@ -1,0 +1,200 @@
+{
+  "block": "icon-grid",
+  "definition": "sha256:5ad546ae0413de2bd9b350b5472f9113383e9a43e1b337c3bd3aea88110e5619",
+  "checklist": "sha256:aeb2019a7ef277f1a38e8e27a515364e43480a0134521d24d96523c71ea1f897",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-06",
+  "images": {
+    "clinical": "sha256:ef28f1cc42ad7e24cf6c8a9b3e7b2082c938d2f03dc5c972132b0cb0d3a9bb87",
+    "consulting": "sha256:5e07bcaf6cb0657dc7ea6e6dce00fd9f78f0cf9dd0faa8868663a2757e13c4aa",
+    "editorial": "sha256:67b328d8b1509ffed2a844b1f4265c439722fd8933f47bdab989a1d6a3821715",
+    "midnight": "sha256:a20e3d450cf40551ec775f7f051ce40257ea28d9c1ea8e09453b5d6c1c17bb44",
+    "neutral": "sha256:b55eccc6c8808edc23a734e0651402855838310ade2cd6782a26b5f480167fe3",
+    "technical": "sha256:1aa9db72925c0d031217252d87b0d6223cab69bd64a4bffb881e3cf2f84e01ad"
+  },
+  "answers": {
+    "clinical": {
+      "icon-grid-labelled": {
+        "answer": "yes",
+        "evidence": "All six icons have a bold label below, e.g. calendar-clock over 'Book a gate slot'."
+      },
+      "icon-grid-one-set": {
+        "answer": "yes",
+        "evidence": "Six thin dark line icons of one size, each centred in an identical pale grey circle."
+      },
+      "icon-grid-fitting": {
+        "answer": "yes",
+        "evidence": "Hourglass for the live queue, map pin for pickup bay, bell for delay alerts; no icon reused."
+      },
+      "icon-grid-parallel": {
+        "answer": "yes",
+        "evidence": "Every label is a verb-led imperative of 3-4 words: Book, See, Check, File, Find, Get."
+      },
+      "icon-grid-equal-items": {
+        "answer": "yes",
+        "evidence": "Six equal columns; every label fits on one line so circles, labels and descriptions share rows."
+      },
+      "icon-grid-short": {
+        "answer": "yes",
+        "evidence": "Longest label 'Find the pickup bay' is 4 words; each description is one sentence."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Heading 'Drivers do six gate jobs in the app, not on the phone' is dark bold on white."
+      }
+    },
+    "consulting": {
+      "icon-grid-labelled": {
+        "answer": "yes",
+        "evidence": "Each icon is captioned by a navy bold label such as 'Check box release' beneath it."
+      },
+      "icon-grid-one-set": {
+        "answer": "yes",
+        "evidence": "Matching outline icons in navy with the same stroke inside same-size light grey discs."
+      },
+      "icon-grid-fitting": {
+        "answer": "yes",
+        "evidence": "Document with check suits customs papers, box with check suits box release; each item has its own glyph."
+      },
+      "icon-grid-parallel": {
+        "answer": "yes",
+        "evidence": "Parallel verb phrases, all 3-4 words, e.g. 'Get delay alerts', 'See the live queue'."
+      },
+      "icon-grid-equal-items": {
+        "answer": "yes",
+        "evidence": "One-line labels across all six equal columns keep the grey descriptions on one shared row."
+      },
+      "icon-grid-short": {
+        "answer": "yes",
+        "evidence": "Labels run 3-4 words ('Book a gate slot', 'Find the pickup bay'); each grey description under them is a single sentence."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Larger navy bold heading on white, well above AA."
+      }
+    },
+    "editorial": {
+      "icon-grid-labelled": {
+        "answer": "yes",
+        "evidence": "Text labels sit below every beige-circled icon on the cream page."
+      },
+      "icon-grid-one-set": {
+        "answer": "yes",
+        "evidence": "One dark line-icon family at one size, all in identical beige circles."
+      },
+      "icon-grid-fitting": {
+        "answer": "yes",
+        "evidence": "Calendar with clock for booking, bell for alerts, pin for bay; six different pictures."
+      },
+      "icon-grid-parallel": {
+        "answer": "yes",
+        "evidence": "All labels are imperative verb phrases of similar length (3-4 words)."
+      },
+      "icon-grid-equal-items": {
+        "answer": "yes",
+        "evidence": "Equal columns; 'File / customs papers' and 'Find the / pickup bay' wrap to two lines, but every description still starts on one shared row."
+      },
+      "icon-grid-short": {
+        "answer": "yes",
+        "evidence": "Labels are 3-4 words; each line under them is a single sentence, e.g. 'A message arrives when a crane falls behind.'"
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark sans heading on cream background."
+      }
+    },
+    "midnight": {
+      "icon-grid-labelled": {
+        "answer": "yes",
+        "evidence": "White bold labels sit under each white line icon on the navy slide."
+      },
+      "icon-grid-one-set": {
+        "answer": "yes",
+        "evidence": "White outline icons with one stroke weight inside equal dark slate circles."
+      },
+      "icon-grid-fitting": {
+        "answer": "yes",
+        "evidence": "Hourglass = queue wait, box+check = release, document+check = papers; no duplicates."
+      },
+      "icon-grid-parallel": {
+        "answer": "yes",
+        "evidence": "Labels share the verb-object form ('Book a gate slot', 'Get delay alerts')."
+      },
+      "icon-grid-equal-items": {
+        "answer": "yes",
+        "evidence": "Two labels break onto a second line ('File' / 'customs papers'), yet the grey-blue descriptions stay aligned on one row across six equal columns."
+      },
+      "icon-grid-short": {
+        "answer": "yes",
+        "evidence": "Every label is at most 4 words and each description is one short sentence."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White heading on dark navy, high contrast."
+      }
+    },
+    "neutral": {
+      "icon-grid-labelled": {
+        "answer": "yes",
+        "evidence": "Black bold captions under each icon carry the meaning, e.g. 'See the live queue' under the hourglass."
+      },
+      "icon-grid-one-set": {
+        "answer": "yes",
+        "evidence": "Consistent black thin-line icons in identical near-white grey circles."
+      },
+      "icon-grid-fitting": {
+        "answer": "yes",
+        "evidence": "Pin marks the pickup bay and bell marks delay alerts; each icon is distinct and guessable."
+      },
+      "icon-grid-parallel": {
+        "answer": "yes",
+        "evidence": "All six are short commands starting with a verb, 3-4 words long."
+      },
+      "icon-grid-equal-items": {
+        "answer": "yes",
+        "evidence": "Columns are equal; the wrapped 'Find the / pickup bay' label leaves a gap under single-line labels but descriptions align on one row."
+      },
+      "icon-grid-short": {
+        "answer": "yes",
+        "evidence": "Labels do not exceed 4 words; each grey description is a single sentence over three lines."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Black bold heading on white."
+      }
+    },
+    "technical": {
+      "icon-grid-labelled": {
+        "answer": "yes",
+        "evidence": "Navy bold labels below each icon on the pale blue slide name every job."
+      },
+      "icon-grid-one-set": {
+        "answer": "yes",
+        "evidence": "Same outline icon style and size, dark slate strokes in light blue-grey circles."
+      },
+      "icon-grid-fitting": {
+        "answer": "yes",
+        "evidence": "Calendar-clock, hourglass, box, document, pin, bell map one-to-one onto the six jobs."
+      },
+      "icon-grid-parallel": {
+        "answer": "yes",
+        "evidence": "Verb-first labels of similar length: Book, See, Check, File, Find, Get."
+      },
+      "icon-grid-equal-items": {
+        "answer": "yes",
+        "evidence": "Four of six labels wrap to two lines ('See the / live queue', 'Check / box release'), but columns are equal and descriptions share one baseline."
+      },
+      "icon-grid-short": {
+        "answer": "yes",
+        "evidence": "Labels max 4 words; descriptions are one sentence each, e.g. 'The app shows the bay and the road to it.'"
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold navy heading 'Drivers do six gate jobs in the app, not on the phone' reads crisply on the pale blue-white background, as do the navy labels."
+      }
+    }
+  }
+}

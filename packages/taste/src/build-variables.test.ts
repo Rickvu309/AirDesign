@@ -29,7 +29,7 @@ vi.mock("../files/procedures/choose-style/styles/editorial.json", async (origina
         "layout.region.annotatedPicture.markerReach": 0.1,
         "layout.region.documentExcerpt.photo.w": 310,
         "layout.region.figurePanels.panelShare": 12,
-        "layout.region.locationMap.plot.padding": 48,
+        "layout.region.locationMap.views.solo.w": 1000,
         "layout.region.medicalImagePanel.annotationInset": 0.025,
       },
     },

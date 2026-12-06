@@ -2,9 +2,10 @@ import { BlockPropertyError, choice, filled, text, counts } from "../block-props
 import { codeLines } from "../code-property.js"
 import { defineBlock } from "./define-block.js"
 import { flat } from "./network.js"
-import { columnFrame, gridFrame, originBox, rowFrame } from "../block-tree.js"
+import { columnFrame, gridFrame, noPadding, originBox, rowFrame } from "../block-tree.js"
+import type { Kit } from "../parts/define-part.js"
 
-const limits = counts({ lines: 14 })
+const limits = counts({ lines: 14, regularLines: 8 })
 const advice =
   "Use one pair per operation. Label any excerpt. Use terminal-output for a shell call or sequence-diagram for several calls."
 const refuse = (field: string, reason: string): never => {
@@ -25,6 +26,38 @@ function jsonBody(field: string, body: string) {
   return lines.join("\n")
 }
 
+function listing(
+  name: string,
+  code: string,
+  note: string,
+  noteLine: number | null,
+  density: "regular" | "compact",
+  roomy: boolean,
+  kit: Kit,
+) {
+  const snippet = kit.part("code-snippet", {
+    name: `${name} code`,
+    code,
+    density,
+    numbers: "hide",
+    noteLine,
+    note,
+    noteName: `${name} note`,
+  })
+  if (!roomy || noteLine === null || snippet.children === undefined) return snippet
+  return {
+    ...snippet,
+    children: snippet.children.map((line, index) => {
+      const layout = line.props?.layout
+      if (index + 1 !== noteLine || typeof layout !== "object" || layout.mode !== "row") return line
+      return {
+        ...line,
+        props: { ...line.props, layout: { ...layout, gap: "{space.600}" } },
+      }
+    }),
+  } satisfies typeof snippet
+}
+
 export const apiExample = defineBlock({
   name: "api-example",
   need: "show",
@@ -32,6 +65,8 @@ export const apiExample = defineBlock({
   guidance:
     "Give the method and endpoint path for one operation, and the status with its phrase. Use concrete values in request and response, formatted as JSON with two spaces per level, up to fourteen lines per body. Use matching values where the exchange echoes an input. Empty strings show an explicitly empty body. Use requestNote or responseNote for a short field explanation, and name its field in requestField or responseField to put it on that line. Label an excerpt in the corresponding note and explain endpoint-specific errors in responseNote.",
   layout: "grid",
+  fitWidth: true,
+  partBindings: { "part.panel.inset": "space.300" },
   minimum: { w: "{sizing.apiExample.minimum.w}", h: "{sizing.apiExample.minimum.h}" },
   advice,
   props: {
@@ -50,6 +85,8 @@ export const apiExample = defineBlock({
   build: (
     { heading, method, path, status, request, response, requestField, requestNote, responseField, responseNote },
     kit,
+    _form,
+    width,
   ) => {
     if (!/^\/(?!\/)[^\s#]*$/u.test(path))
       refuse("path", "give one endpoint path and put any base URL in the request note")
@@ -83,12 +120,15 @@ export const apiExample = defineBlock({
           `name a key on a line of the ${name.toLowerCase()} body, or give "" to show the note under the body`,
         )
 
+    const roomy = (width ?? kit.number("{layout.region.apiExample.w}")) >= kit.number("{sizing.apiExample.roomyW}")
+    const density =
+      !roomy || pair.some(({ body }) => codeLines(body).length > limits.regularLines) ? "compact" : "regular"
     return columnFrame(
       "API example",
       {
         box: originBox("{layout.region.apiExample.w}", "{layout.region.apiExample.h}"),
         sizing: { w: "fixed", h: "hug" },
-        gap: "{gap.related}",
+        gap: "{space.400}",
         padding: flat,
       },
       [
@@ -99,7 +139,7 @@ export const apiExample = defineBlock({
             sizing: { w: "fill", h: "hug" },
             columns: [{ fr: 1 }, { fr: 1 }],
             rows: ["hug"],
-            gap: "{gap.related}",
+            gap: "{gap.group}",
             padding: flat,
           },
           pair.map(({ name, title, body, field, note }) => {
@@ -108,7 +148,7 @@ export const apiExample = defineBlock({
             const inline = showNote && noteAt > 0
             return kit.part(
               "panel",
-              { name, title: "", density: "compact" },
+              { name, title: "", density: roomy ? "regular" : "compact" },
               {
                 sizing: { w: "fill", h: "fill" },
                 children: [
@@ -120,19 +160,29 @@ export const apiExample = defineBlock({
                       kit.part("code-mark", { name: `${name} heading`, code: title, emphasis: "emphasised" }),
                     ],
                   ),
-                  ...(body === ""
-                    ? [kit.part("label", { name: `${name} body`, text: "No body", size: "caption", emphasis: "muted" })]
-                    : [
-                        kit.part("code-snippet", {
-                          name: `${name} code`,
-                          code: body,
-                          density: "compact",
-                          numbers: "hide",
-                          noteLine: inline ? noteAt : null,
-                          note,
-                          noteName: `${name} note`,
-                        }),
-                      ]),
+                  kit.part(
+                    "rule",
+                    { name: `${name} header rule` },
+                    {
+                      sizing: { w: "fill", h: "hug" },
+                      layout: {
+                        mode: "column",
+                        gap: 0,
+                        padding: { ...noPadding, t: "{gap.related}" },
+                        align: "top-left",
+                      },
+                      children: [
+                        body === ""
+                          ? kit.part("label", {
+                              name: `${name} body`,
+                              text: "No body",
+                              size: "caption",
+                              emphasis: "muted",
+                            })
+                          : listing(name, body, note, inline ? noteAt : null, density, roomy, kit),
+                      ],
+                    },
+                  ),
                   ...(showNote && field === ""
                     ? [kit.part("label", { name: `${name} note`, text: note, size: "caption", emphasis: "muted" })]
                     : []),

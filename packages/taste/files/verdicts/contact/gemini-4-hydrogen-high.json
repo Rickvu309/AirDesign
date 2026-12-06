@@ -1,76 +1,153 @@
 {
   "block": "contact",
-  "definition": "sha256:327492fc01b34127f10971be54b0fbf2d303ac782d005b700a21811384e06e6b",
+  "definition": "sha256:908bf1703249cdd6484ab78b6931511e397f0a18f5b634c759b82d721412163b",
   "checklist": "sha256:a602d6d86a8dd24e7c3940dd41e47a1061e22b4d22dbe103a4eeda7c570589f1",
   "judge": {
     "vendor": "google",
     "model": "gemini-4-hydrogen-high"
   },
-  "date": "2026-12-03",
-  "images": {
-    "clinical": "sha256:2a66d8ce75357e6e7c3e5780ec91fc8e68a60ef652dd85b072238d8cec00d572",
-    "consulting": "sha256:fbd15d4e6cea3a03128c9028c179cc58df895c42419003bb5c312ab7e1310eac",
-    "neutral": "sha256:a9dda53fa8163d18448620c4024180b4e5a12366ef0d0810ee0d95dcbab65862",
-    "technical": "sha256:b1b73af3c0785fba298c440333c916ac01d81134b147374e28502cf074c3cd67",
-    "midnight": "sha256:e3df4ad6266283ba62c99be7569e47dce811b7e7f1c0e47a7513bec5fac2c798",
-    "editorial": "sha256:3b3a7f0158ca388797a59578fe9d78002ca8f7238fe5bbf73c4d305aa5d9af58"
-  },
-  "answers": {
-    "clinical": {
-      "contact-real-portrait": {
-        "answer": "n/a",
-        "evidence": "On white, pale-slate circular initial avatars (MC, SO, LB) appear beside the three names and phone/email details, with no photos."
+  "date": "2026-12-06",
+  "images": {},
+  "answers": {},
+  "history": [
+    {
+      "definition": "sha256:327492fc01b34127f10971be54b0fbf2d303ac782d005b700a21811384e06e6b",
+      "checklist": "sha256:a602d6d86a8dd24e7c3940dd41e47a1061e22b4d22dbe103a4eeda7c570589f1",
+      "images": {
+        "clinical": "sha256:2a66d8ce75357e6e7c3e5780ec91fc8e68a60ef652dd85b072238d8cec00d572",
+        "consulting": "sha256:fbd15d4e6cea3a03128c9028c179cc58df895c42419003bb5c312ab7e1310eac",
+        "neutral": "sha256:a9dda53fa8163d18448620c4024180b4e5a12366ef0d0810ee0d95dcbab65862",
+        "technical": "sha256:b1b73af3c0785fba298c440333c916ac01d81134b147374e28502cf074c3cd67",
+        "midnight": "sha256:e3df4ad6266283ba62c99be7569e47dce811b7e7f1c0e47a7513bec5fac2c798",
+        "editorial": "sha256:3b3a7f0158ca388797a59578fe9d78002ca8f7238fe5bbf73c4d305aa5d9af58"
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "On white, three contact blocks display pale-slate MC, SO, and LB initial circles beside names, roles, and emails, with no horizontal bars."
-      }
-    },
-    "consulting": {
-      "contact-real-portrait": {
-        "answer": "n/a",
-        "evidence": "On white, all three contacts (Maya Chen, Sam Okafor, Lena Berg) display light-grey initial circles (MC, SO, LB) rather than photos."
+      "date": "2026-12-06",
+      "answers": {
+        "clinical": {
+          "contact-real-portrait": {
+            "answer": "n/a",
+            "evidence": "On white, pale-slate circular initial avatars (MC, SO, LB) appear beside the three names and phone/email details, with no photos."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "On white, three contact blocks display pale-slate MC, SO, and LB initial circles beside names, roles, and emails, with no horizontal bars."
+          }
+        },
+        "consulting": {
+          "contact-real-portrait": {
+            "answer": "n/a",
+            "evidence": "On white, all three contacts (Maya Chen, Sam Okafor, Lena Berg) display light-grey initial circles (MC, SO, LB) rather than photos."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "On white, light-grey circular badges (MC, SO, LB) sit beside three contact entries, with no horizontal bars."
+          }
+        },
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "On warm cream, three contact records pair beige initial circles (MC, SO, LB) with phone and email lines, with no horizontal bars."
+          }
+        },
+        "midnight": {
+          "contact-real-portrait": {
+            "answer": "n/a",
+            "evidence": "On dark navy, all three contact entries (Maya Chen, Sam Okafor, Lena Berg) show circular initial badges (MC, SO, LB) rather than photos."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "On dark navy, three side-by-side contact rows pair circular monogram badges with text contact details, with no horizontal bars."
+          }
+        },
+        "neutral": {
+          "contact-real-portrait": {
+            "answer": "n/a",
+            "evidence": "On white, three monochrome cool-grey initial discs (MC, SO, LB) substitute for portraits, with no photos."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "On white, cool-grey initial discs (MC, SO, LB) precede three contact blocks, with no horizontal bars."
+          }
+        },
+        "technical": {
+          "contact-real-portrait": {
+            "answer": "n/a",
+            "evidence": "On cool off-white, circular monogram badges (MC, SO, LB) sit beside the three contact entries, with no photos."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "On cool off-white, pale-slate circular initial avatars (MC, SO, LB) sit next to contact details, with no horizontal bars."
+          }
+        }
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "On white, light-grey circular badges (MC, SO, LB) sit beside three contact entries, with no horizontal bars."
-      }
-    },
-    "editorial": {
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "On warm cream, three contact records pair beige initial circles (MC, SO, LB) with phone and email lines, with no horizontal bars."
-      }
-    },
-    "midnight": {
-      "contact-real-portrait": {
-        "answer": "n/a",
-        "evidence": "On dark navy, all three contact entries (Maya Chen, Sam Okafor, Lena Berg) show circular initial badges (MC, SO, LB) rather than photos."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "On dark navy, three side-by-side contact rows pair circular monogram badges with text contact details, with no horizontal bars."
-      }
-    },
-    "neutral": {
-      "contact-real-portrait": {
-        "answer": "n/a",
-        "evidence": "On white, three monochrome cool-grey initial discs (MC, SO, LB) substitute for portraits, with no photos."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "On white, cool-grey initial discs (MC, SO, LB) precede three contact blocks, with no horizontal bars."
-      }
-    },
-    "technical": {
-      "contact-real-portrait": {
-        "answer": "n/a",
-        "evidence": "On cool off-white, circular monogram badges (MC, SO, LB) sit beside the three contact entries, with no photos."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "On cool off-white, pale-slate circular initial avatars (MC, SO, LB) sit next to contact details, with no horizontal bars."
-      }
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "contact-real-portrait",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "contact-real-portrait",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "contact-real-portrait",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "contact-real-portrait",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "contact-real-portrait",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["Replaced by the Claude Opus 5.5 and GPT-6.2 Sol re-ask for the polished drawing."],
+          "settledBy": []
+        }
+      ]
     }
-  }
+  ]
 }

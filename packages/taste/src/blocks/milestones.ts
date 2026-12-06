@@ -1,6 +1,7 @@
 import { BlockPropertyError, type Emphasis, focusIn, type Item, items, text, keysOf } from "../block-props.js"
 import { type LayoutFrame, columnFrame, originBox, rowFrame } from "../block-tree.js"
 import { reached } from "../parts/milestone.js"
+import { titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 import { insetOf, monthOrQuarter, roomGrid, roomsOf } from "./time-rooms.js"
 const unknownDate = "Date to be confirmed"
@@ -94,6 +95,7 @@ export const milestones = defineBlock({
   layout: "sequence",
   minimum: { w: "{sizing.milestones.minimum.w}" },
   props: {
+    title: text("", titleMeaning),
     milestones: items(
       ["date", "label", "state"],
       [
@@ -109,7 +111,7 @@ export const milestones = defineBlock({
     focus: text("", 'text matching the milestone the title is about, or "" to light every milestone'),
   },
   variants: [],
-  build: ({ milestones: given, focus }, kit) => {
+  build: ({ title, milestones: given, focus }, kit) => {
     focusIn(
       "milestones",
       focus,
@@ -144,7 +146,6 @@ export const milestones = defineBlock({
               kit.part("caption", {
                 name: `Date: ${mark.key}`,
                 text: mark.words,
-                size: "compact",
                 align: room.align,
                 emphasis: light === "default" ? "muted" : light,
               }),
@@ -190,8 +191,15 @@ export const milestones = defineBlock({
 
     return columnFrame(
       "Milestones",
-      { box: originBox("{layout.region.body.w}", 0), sizing: { w: "fixed", h: "hug" }, gap: "{space.200}" },
-      [...wordsRow("above"), markers, ...wordsRow("below")],
+      { box: originBox("{layout.region.body.w}", 0), sizing: { w: "fixed", h: "hug" }, gap: "{space.500}" },
+      [
+        ...(title.trim() === "" ? [] : [kit.part("header", { name: "Title", text: title.trim() })]),
+        columnFrame("Timeline", { sizing: { w: "fill", h: "hug" }, gap: "{space.250}" }, [
+          ...wordsRow("above"),
+          markers,
+          ...wordsRow("below"),
+        ]),
+      ],
     )
   },
 })

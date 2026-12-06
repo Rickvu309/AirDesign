@@ -206,7 +206,7 @@ const cases: Readonly<Record<string, (tree: TreeNode) => void>> = {
   },
   "lesson-plan"(tree) {
     const durations = groups(tree, "Lesson: ").map((row) => value(child(row, "Duration")))
-    expectSum(value(child(tree, "Lesson total")), durations)
+    expectSum(value(named(descendants(tree), "Lesson total")), durations)
   },
   "resource-plan"(tree) {
     const rows = groups(tree, "Category: ")

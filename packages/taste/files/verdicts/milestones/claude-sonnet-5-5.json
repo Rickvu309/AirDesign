@@ -1,7 +1,7 @@
 {
   "block": "milestones",
-  "definition": "sha256:387fed8b93ffa58ecdbdd46c0a31033ce511151affb92f64a97739efa35a13c2",
-  "checklist": "sha256:afe77f2255e4ad6af53ef2d6506f5f21789206dac6810595599f029963af651f",
+  "definition": "sha256:e6283316159b2b33e851815c91e09e69b7eff460b3fee4b0a732dca415d38080",
+  "checklist": "sha256:a4b010d76a3fa2923c611efca5325f7c26e7af68f18e78db3b43fccce5fb1e31",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
