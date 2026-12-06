@@ -6,6 +6,7 @@ export function ratingSpecimens(kit) {
   const small = kit.number("{part.rating.size.small}")
   const regular = kit.number("{part.rating.size.regular}")
   const large = 2 * regular - small
+  const line = kit.labelSize("Ag", "caption").h
   const cases = [
     { emphasis: "default" },
     { emphasis: "emphasised" },
@@ -20,18 +21,29 @@ export function ratingSpecimens(kit) {
     name: "Wrapped caption",
     props: {
       sizing: { w: "fill", h: "hug" },
-      layout: { mode: "column", gap: 0, align: "top-left", padding: { ...padding, t: 4 } },
+      layout: { mode: "column", gap: 0, align: "top-left", padding: { ...padding, t: Math.round((large - line) / 2) } },
     },
     children: [kit.part("label", { text, size: "caption" })],
   })
   return cases.flatMap(({ hard, words, numbered, emphasis = "default" }) =>
     ["small", "regular", "regular"].map((size, column) => {
-      const mark = (level, treatment = emphasis) =>
+      const glyph = (level, treatment = emphasis) =>
         kit.part(
           "rating",
           { name: `Rating ${level} of 4`, level, size, emphasis: treatment },
           column === 2 ? { box: box(large, large) } : undefined,
         )
+      const slot = (level, treatment) => ({
+        type: "frame",
+        name: "Rating slot",
+        props: {
+          box: box(large, large),
+          sizing: { w: "fixed", h: "fixed" },
+          fills: [{ kind: "solid", color: "{color.surface.default}" }],
+          layout: { mode: "column", gap: 0, align: "center-center", padding },
+        },
+        children: [glyph(level, treatment)],
+      })
       const children =
         words === undefined
           ? levels.map((level) => ({
@@ -43,11 +55,11 @@ export function ratingSpecimens(kit) {
                 layout: { mode: "column", gap: 8, align: "top-center", padding },
               },
               children: [
-                mark(level, emphasis === "emphasised" && level !== 3 ? "muted" : emphasis),
+                slot(level, emphasis === "emphasised" && level !== 3 ? "muted" : emphasis),
                 ...(numbered ? [label(String(level))] : []),
               ],
             }))
-          : [mark(2), ...(words ? [wrappedCaption(words)] : [])]
+          : [slot(2), ...(words ? [wrappedCaption(words)] : [])]
       const node = {
         type: "frame",
         name: words === undefined ? "Rating scale" : "Rating with a caption",
