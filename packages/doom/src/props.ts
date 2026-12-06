@@ -203,6 +203,7 @@ const readBox = object({
 })
 export const readDeckSize: Reader<Props["size"]> = object({ w: finite(1, 100_000), h: finite(1, 100_000) })
 const readOrigin = object({ block: words(limits.name, 1), props: jsonObject }, { form: words(limits.name, 1) })
+const readName = words(limits.name)
 const fieldPath = /^[a-z][A-Za-z]*(\.[A-Za-z0-9]+){0,7}$/
 const readBound: Reader<Bound> = (raw) => {
   const given = jsonObject(raw)
@@ -218,7 +219,7 @@ export const props: { readonly [K in PropName]: PropSpec<K> } = {
   type: spec(literal(nodeTypes)),
   parent: spec(readOptionalParent),
   name: spec((raw) => {
-    const name = words(limits.name)(raw)
+    const name = readName(raw)
     return name.trim() === "" ? reject() : name
   }),
   hidden: spec(boolean),

@@ -4,7 +4,7 @@ import { type NodeType, type PropName, accepts, nodeTypes, props } from "./props
 import { readEdit, readWriteKey } from "./read-write.js"
 import { type Refusal, isRefusal, refuse } from "./refusal.js"
 import type { Landed, Node, Run, Doom } from "./doom.js"
-import { parentOf, siblingOrder } from "./doom-walk.js"
+import { type Slot, parentOf, slotOrder } from "./doom-walk.js"
 
 type Plain = Readonly<Record<string, unknown>>
 
@@ -14,11 +14,27 @@ const plain = (raw: unknown): Plain | undefined =>
 export function foldToJson(doom: Doom): unknown {
   return {
     rev: doom.rev,
-    nodes: Object.fromEntries(doom.nodes),
-    revs: Object.fromEntries([...doom.revs].map(([node, revs]) => [node, Object.fromEntries(revs)])),
+    nodes: recordOf(doom.nodes),
+    revs: revsJson(doom.revs),
     onces: Object.fromEntries(doom.onces),
     runs: runsToJson(doom.runs),
   }
+}
+
+const taken = Object.fromEntries(
+  nodeTypes.map((type) => [type, Object.fromEntries(accepts[type].map((name) => [name, true]))]),
+) as Readonly<Record<NodeType, Readonly<Partial<Record<PropName, true>>>>>
+
+function recordOf<V>(map: ReadonlyMap<string, V>): Record<string, V> {
+  const out: Record<string, V> = {}
+  for (const [key, value] of map) out[key] = value
+  return out
+}
+
+function revsJson(all: Doom["revs"]): Record<string, unknown> {
+  const out: Record<string, unknown> = {}
+  for (const [node, revs] of all) out[node] = recordOf(revs)
+  return out
 }
 
 function readNode(key: string, raw: unknown): Node | undefined {
@@ -26,13 +42,13 @@ function readNode(key: string, raw: unknown): Node | undefined {
   if (found === undefined || found.id !== key || readNodeId(key) === undefined) return undefined
   const at = readRev(found.rev)
   const type = found.type
-  if (at === undefined || typeof type !== "string" || !(nodeTypes as readonly string[]).includes(type)) return undefined
-  const taken = accepts[type as NodeType] as readonly PropName[]
+  if (at === undefined || typeof type !== "string" || !Object.hasOwn(taken, type)) return undefined
+  const takes = taken[type as NodeType]
   const node: Record<string, unknown> = { id: found.id, rev: at, type }
-  for (const [name, value] of Object.entries(found)) {
-    if (name === "id" || name === "rev" || name === "type") continue
-    if (!Object.hasOwn(props, name) || !taken.includes(name as PropName)) return undefined
-    const read = props[name as PropName].read(value)
+  for (const name in found) {
+    if (!Object.hasOwn(found, name) || name === "id" || name === "rev" || name === "type") continue
+    if (!Object.hasOwn(takes, name)) return undefined
+    const read = props[name as PropName].read(found[name])
     if (isRefusal(read)) return undefined
     node[name] = read
   }
@@ -40,41 +56,43 @@ function readNode(key: string, raw: unknown): Node | undefined {
 }
 
 function childrenOf(nodes: ReadonlyMap<NodeId, Node>): Map<NodeId, NodeId[]> | undefined {
-  const children = new Map<NodeId, NodeId[]>()
+  const held = new Map<NodeId, Slot[]>()
+  const roots: NodeId[] = []
   for (const node of nodes.values()) {
     const parent = parentOf(node)
-    if (parent == null) continue
-    if (!nodes.has(parent.id)) return undefined
-    const list = children.get(parent.id)
-    if (list === undefined) children.set(parent.id, [node.id])
-    else list.push(node.id)
-  }
-  for (const list of children.values()) list.sort(siblingOrder(nodes))
-  return acyclic(nodes) ? children : undefined
-}
-
-function acyclic(nodes: ReadonlyMap<NodeId, Node>): boolean {
-  const rooted = new Set<NodeId>()
-  for (const start of nodes.keys()) {
-    const path = new Set<NodeId>()
-    let at: NodeId | undefined = start
-    while (at !== undefined && !rooted.has(at)) {
-      if (path.has(at)) return false
-      path.add(at)
-      at = parentOf(nodes.get(at))?.id
+    if (parent == null) {
+      roots.push(node.id)
+      continue
     }
-    for (const id of path) rooted.add(id)
+    if (!nodes.has(parent.id)) return undefined
+    const slot = { at: parent.at, id: node.id }
+    const list = held.get(parent.id)
+    if (list === undefined) held.set(parent.id, [slot])
+    else list.push(slot)
   }
-  return true
+  const children = new Map<NodeId, NodeId[]>()
+  for (const [id, list] of held)
+    children.set(
+      id,
+      list.sort(slotOrder).map((slot) => slot.id),
+    )
+  let reached = 0
+  while (roots.length > 0) {
+    reached += 1
+    const below = children.get(roots.pop()!)
+    for (const id of below ?? []) roots.push(id)
+  }
+  return reached === nodes.size ? children : undefined
 }
 
 function readNodeRevs(raw: unknown): Map<RevisionKey, Rev> | undefined {
   const list = plain(raw)
   if (list === undefined) return undefined
   const own = new Map<RevisionKey, Rev>()
-  for (const [name, at] of Object.entries(list)) {
+  for (const name in list) {
+    if (!Object.hasOwn(list, name)) continue
     const write = readWriteKey(name)
-    const read = readRev(at)
+    const read = readRev(list[name])
     if (write === undefined || read === undefined) return undefined
     own.set(write, read)
   }
@@ -85,11 +103,11 @@ function readRevs(raw: unknown, nodes: ReadonlyMap<NodeId, Node>): Map<NodeId, M
   const found = plain(raw)
   if (found === undefined) return undefined
   const revs = new Map<NodeId, Map<RevisionKey, Rev>>()
-  for (const [key, each] of Object.entries(found)) {
-    const id = readNodeId(key)
-    const own = readNodeRevs(each)
-    if (id === undefined || !nodes.has(id) || own === undefined) return undefined
-    revs.set(id, own)
+  for (const key in found) {
+    if (!Object.hasOwn(found, key)) continue
+    const own = readNodeRevs(found[key])
+    if (!nodes.has(key as NodeId) || own === undefined) return undefined
+    revs.set(key as NodeId, own)
   }
   return revs
 }
@@ -111,8 +129,9 @@ function readOnces(raw: unknown): Map<string, Rev> | undefined {
   const found = plain(raw)
   if (found === undefined) return undefined
   const onces = new Map<string, Rev>()
-  for (const [once, at] of Object.entries(found)) {
-    const read = readRev(at)
+  for (const once in found) {
+    if (!Object.hasOwn(found, once)) continue
+    const read = readRev(found[once])
     if (read === undefined) return undefined
     onces.set(once, read)
   }
@@ -179,8 +198,9 @@ export function readFold(raw: unknown): Doom | undefined {
   const stored = plain(found.nodes)
   if (head === undefined || stored === undefined) return undefined
   const nodes = new Map<NodeId, Node>()
-  for (const [key, each] of Object.entries(stored)) {
-    const node = readNode(key, each)
+  for (const key in stored) {
+    if (!Object.hasOwn(stored, key)) continue
+    const node = readNode(key, stored[key])
     if (node === undefined) return undefined
     nodes.set(node.id, node)
   }

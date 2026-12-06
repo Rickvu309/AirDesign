@@ -50,14 +50,19 @@ export function* upFrom(nodes: ReadonlyMap<NodeId, Node>, id: NodeId): Iterable<
   }
 }
 
-export function siblingOrder(nodes: ReadonlyMap<NodeId, Node>): (left: NodeId, right: NodeId) => number {
-  return (left, right) => {
-    const first = parentOf(nodes.get(left))?.at ?? ""
-    const second = parentOf(nodes.get(right))?.at ?? ""
-    if (first !== second) return first < second ? -1 : 1
-    return left === right ? 0 : left < right ? -1 : 1
-  }
+function placeOrder(first: string, left: NodeId, second: string, right: NodeId): number {
+  if (first !== second) return first < second ? -1 : 1
+  return left === right ? 0 : left < right ? -1 : 1
 }
+
+export function siblingOrder(nodes: ReadonlyMap<NodeId, Node>): (left: NodeId, right: NodeId) => number {
+  return (left, right) =>
+    placeOrder(parentOf(nodes.get(left))?.at ?? "", left, parentOf(nodes.get(right))?.at ?? "", right)
+}
+
+export type Slot = { readonly at: string; readonly id: NodeId }
+
+export const slotOrder = (left: Slot, right: Slot): number => placeOrder(left.at, left.id, right.at, right.id)
 
 export function rowsOf(doom: Doom, hidden: boolean): readonly Node[] {
   const deck = deckNode(doom)

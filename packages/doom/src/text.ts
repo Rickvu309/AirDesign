@@ -109,9 +109,15 @@ const readFrame = object(
   },
 )
 
+function linesIn(chars: string): number {
+  let lines = 1
+  for (let at = chars.indexOf("\n"); at !== -1; at = chars.indexOf("\n", at + 1)) lines += 1
+  return lines
+}
+
 export const readText: Reader<Text> = (raw) => {
   const text = readFrame(raw)
-  if (text.paras.length !== text.chars.split("\n").length) return reject()
+  if (text.paras.length !== linesIn(text.chars)) return reject()
   let at = 0
   for (const span of text.spans) {
     if (span.end <= at || span.end > text.chars.length || text.chars.codePointAt(span.end - 1)! > 0xffff)

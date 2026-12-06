@@ -168,7 +168,7 @@ export const words = (maxBytes: number, minLength = 0): Reader<string> => {
   const read: Reader<string> = (raw) => {
     if (typeof raw !== "string" || raw.length < minLength) return wrong(empty)
     if (unsafe.test(raw)) return wrong({ code: "safe-string" })
-    return bytesOf(raw) > maxBytes ? reject("limit") : raw
+    return raw.length * 3 > maxBytes && bytesOf(raw) > maxBytes ? reject("limit") : raw
   }
   rememberExpectation(read, empty)
   return read
@@ -217,7 +217,14 @@ export const list = <T>(item: Reader<T>, max: number, min = 0): Reader<readonly 
     if (!Array.isArray(raw)) return wrong({ code: "list" })
     if (raw.length < min) return wrong(min === 0 ? { code: "list" } : expect)
     if (raw.length > max) return reject("limit")
-    return raw.map((value, index) => naming(String(index), () => item(value)))
+    return raw.map((value, index) => {
+      try {
+        return item(value)
+      } catch (thrown) {
+        annotateField(String(index), thrown)
+        throw thrown
+      }
+    })
   }
   rememberExpectation(read, min === 0 ? { code: "list" } : expect)
   return read
@@ -302,8 +309,12 @@ export function object<R extends Shape, O extends Shape = Record<never, never>>(
   const accepted: Expectation = { code: "one-of", options: [...allowed] }
   const read = (raw: unknown) => {
     const found = plain(raw)
-    for (const key in found)
-      if (Object.hasOwn(found, key) && !allowed.has(key)) throw new Reject("shape", key, "unknown", accepted)
+    let given = 0
+    for (const key in found) {
+      if (!Object.hasOwn(found, key)) continue
+      if (!allowed.has(key)) throw new Reject("shape", key, "unknown", accepted)
+      given += 1
+    }
     const built: Record<string, unknown> = {}
     for (const [key, reader] of requiredFields) {
       if (!Object.hasOwn(found, key)) throw new Reject("shape", key, "missing", expectationOf(reader))
@@ -314,8 +325,11 @@ export function object<R extends Shape, O extends Shape = Record<never, never>>(
         throw thrown
       }
     }
+    let left = given - requiredFields.length
     for (const [key, reader] of optionalFields) {
+      if (left === 0) break
       if (!Object.hasOwn(found, key)) continue
+      left -= 1
       try {
         built[key] = reader(found[key])
       } catch (thrown) {
