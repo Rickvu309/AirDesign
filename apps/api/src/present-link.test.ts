@@ -1,7 +1,8 @@
 import { deckRoutes, presentFoldPath, presentMediaPath, presentRoutes, shareRoutes } from "@airdesign/catalog"
 import { orderKeyBetween } from "@airdesign/doom"
-import { afterAll, beforeAll, describe, expect, it } from "vitest"
+import { afterAll, beforeAll, describe, expect, it, vi } from "vitest"
 
+import { openSql } from "./doom/doom-deck.js"
 import { startIds } from "./doom/doom-start.js"
 import { ask } from "./testing/harness.js"
 import { type Answer, type Person, type SharingStack, sharingStack, words } from "./testing/sharing-stack.js"
@@ -144,5 +145,47 @@ describe("a present link", () => {
     expect((await picture(token, otherSha)).status).toBe(404)
     await link(deck, false)
     expect((await picture(token, sha)).status).toBe(404)
+  })
+
+  it("reads the shown deck once per rev for all its pictures, and still refuses hidden, deleted and trashed ones", async () => {
+    const deck = await fourSlides()
+    const shas: string[] = []
+    for (const side of [3, 4, 6]) shas.push(await stack.upload(owner, deck, square(side)))
+    const fill = (asset: string) => [{ kind: "image", asset, fit: "fill" }]
+    const picturing = (node: string, asset: string) => [
+      { node, prop: "type", value: "shape" },
+      { node, prop: "parent", value: { id: startIds.slide, at: keys[2] } },
+      { node, prop: "fills", value: fill(asset) },
+    ]
+    const placed = await stack.edit(owner, deck, [
+      { node: "b:1", prop: "fills", value: fill(shas[0]!) },
+      ...picturing("p:2", shas[1]!),
+      ...picturing("p:3", shas[2]!),
+    ] as never)
+    expect(placed.ok).toBe(true)
+    const token = await tokenOf(deck)
+    const queries = vi.spyOn(stack.deck, "query")
+    const folds = () => queries.mock.calls.filter(([text]) => text === openSql).length
+    const served = async () => Promise.all(shas.map(async (sha) => (await picture(token, sha)).status))
+    try {
+      expect((await watch(token)).status).toBe(200)
+      const shown = queries.mock.calls.length
+      for (let round = 0; round < 3; round += 1) expect(await served()).toEqual([200, 200, 200])
+      expect(folds()).toBe(1)
+      expect((queries.mock.calls.length - shown) / 9).toBe(2)
+      expect((await stack.edit(owner, deck, [{ node: "p:2", prop: "hidden", value: true }] as never)).ok).toBe(true)
+      queries.mockClear()
+      for (let round = 0; round < 3; round += 1) expect(await served()).toEqual([200, 404, 200])
+      expect(folds()).toBeLessThanOrEqual(3)
+      queries.mockClear()
+      expect(await served()).toEqual([200, 404, 200])
+      expect(folds()).toBe(0)
+      expect((await stack.edit(owner, deck, [{ node: "p:3", prop: "parent", value: null }] as never)).ok).toBe(true)
+      expect(await served()).toEqual([200, 404, 404])
+      expect(await stack.post(deckRoutes.trash.path, { deck }, owner)).toMatchObject({ ok: true })
+      expect(await served()).toEqual([404, 404, 404])
+    } finally {
+      queries.mockRestore()
+    }
   })
 })

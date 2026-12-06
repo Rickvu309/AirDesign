@@ -16,7 +16,7 @@ const headSql = "select owner, trashed is not null as trashed from deck.doom whe
 const onSql = `update deck.doom set present_token = coalesce(present_token, $3)
 where id = $1 and owner = $2 and trashed is null returning present_token`
 const offSql = "update deck.doom set present_token = null where id = $1 and owner = $2 and trashed is null returning id"
-const shownSql = "select id from deck.doom where present_token = $1 and trashed is null"
+const shownSql = "select id, rev, created from deck.doom where present_token = $1 and trashed is null"
 
 export const mintPresentToken = (): string => randomBytes(16).toString("base64url")
 
@@ -33,30 +33,59 @@ export async function presentLink(db: Sql, parsed: { readonly deck: DeckId; read
   return token === undefined ? refused("deck") : ({ ok: true, deck: parsed.deck, token } as const)
 }
 
-async function shownDeck(db: Sql, token: string): Promise<DeckId | undefined> {
-  return (await db.query<{ id: DeckId }>(shownSql, [token])).rows[0]?.id
+export type ShownHead = { readonly id: DeckId; readonly rev: number; readonly created: Date }
+
+async function shownDeck(db: Sql, token: string): Promise<ShownHead | undefined> {
+  return (await db.query<ShownHead>(shownSql, [token])).rows[0]
 }
 
-export type Shown = { readonly deck: DeckId; readonly name: string; readonly owner: string; readonly fold: doom.Doom }
+export type Shown = {
+  readonly deck: DeckId
+  readonly name: string
+  readonly owner: string
+  readonly fold: doom.Doom
+  readonly assets: ReadonlySet<string>
+}
 
 type Opened = { name: string; owner: string; trashed: boolean; fold: unknown }
 
-export async function shownFold(db: Sql, deck: DeckId | undefined): Promise<Shown | undefined> {
-  if (deck === undefined) return undefined
-  const opened = (await db.query<Opened>(openSql, [deck])).rows[0]
+type Painted = { readonly rev: number; readonly created: number; readonly assets: ReadonlySet<string> }
+
+const painted = new Map<DeckId, Painted>()
+const paintedKept = 1_000
+
+function remember(head: ShownHead, fold: doom.Doom): ReadonlySet<string> {
+  const assets = doom.imageAssets(fold)
+  painted.delete(head.id)
+  painted.set(head.id, { rev: Number(fold.rev), created: head.created.getTime(), assets })
+  if (painted.size > paintedKept) painted.delete(painted.keys().next().value!)
+  return assets
+}
+
+export async function shownFold(db: Sql, head: ShownHead | undefined): Promise<Shown | undefined> {
+  if (head === undefined) return undefined
+  const opened = (await db.query<Opened>(openSql, [head.id])).rows[0]
   const source = opened === undefined || opened.trashed ? undefined : doom.readFold(opened.fold)
   const fold = source === undefined ? undefined : presentFold(source)
-  return opened === undefined || fold === undefined ? undefined : { deck, name: opened.name, owner: opened.owner, fold }
+  if (opened === undefined || fold === undefined) return undefined
+  return { deck: head.id, name: opened.name, owner: opened.owner, fold, assets: remember(head, fold) }
+}
+
+async function shownAssets(db: Sql, head: ShownHead): Promise<ReadonlySet<string> | undefined> {
+  const held = painted.get(head.id)
+  if (held !== undefined && held.rev === head.rev && held.created === head.created.getTime()) return held.assets
+  const shown = await shownFold(db, head)
+  return shown?.assets
 }
 
 export async function paintedMedia(
   db: Sql,
-  shown: Shown | undefined,
+  head: ShownHead | undefined,
   sha256: string,
   store: OriginalStore | undefined,
 ): Promise<Uint8Array | undefined> {
-  if (shown === undefined || !doom.imageAssets(shown.fold).has(sha256)) return undefined
-  return storedMedia(db, shown.deck, sha256, store)
+  if (head === undefined || (await shownAssets(db, head))?.has(sha256) !== true) return undefined
+  return storedMedia(db, head.id, sha256, store)
 }
 
 export async function presentShow(db: Sql, parsed: { readonly token: string }) {
@@ -70,5 +99,5 @@ export async function presentMedia(
   parsed: { readonly token: string; readonly sha256: string },
   store: OriginalStore | undefined,
 ): Promise<Uint8Array | undefined> {
-  return paintedMedia(db, await shownFold(db, await shownDeck(db, parsed.token)), parsed.sha256, store)
+  return paintedMedia(db, await shownDeck(db, parsed.token), parsed.sha256, store)
 }
