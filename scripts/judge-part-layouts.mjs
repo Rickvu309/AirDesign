@@ -58,7 +58,17 @@ const layouts = new Map([
   ],
   ["cell", { ...byColumn, ...leftHeadings, explicitHardCases: true, ink: { left: 12 } }],
   ["chevron", byColumn],
-  ["code-mark", { headingInset: 24, headingAlign: "left", explicitHardCases: true, ink: { left: 24 } }],
+  [
+    "code-mark",
+    {
+      ...equalColumns,
+      ...leftHeadings,
+      explicitHardCases: true,
+      ink: { left: 12 },
+      emptyHeight: 64,
+      specimenScales: [0.8, 1, 1.2],
+    },
+  ],
   ["code-snippet", { ...byColumn, explicitHardCases: true }],
   ["connector", { ...byColumn, ...equalColumns, explicitHardCases: true, rowExtras: { "Long text": 84 } }],
   ["color-scale", { ...byColumn, ...equalColumns, explicitHardCases: true }],
