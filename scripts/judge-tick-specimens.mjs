@@ -6,9 +6,9 @@ export function tickSpecimens(kit) {
   const percent = positions.map((at) => `${at}%`)
   const cases = [
     ...["default", "emphasised", "muted"].map((emphasis) => ({ emphasis, labels: percent, at: positions })),
-    { hard: "Long text", labels: ["", "1,248,750,001.75", ""], at: [0, 50, 100] },
+    { hard: "Long text", labels: ["0%", "", "1,248,750,001.75", "", "100%"], at: positions },
     { hard: "Empty text", labels: ["0%", "25%", "", "75%", "100%"], at: positions },
-    { hard: "Number text", labels: ["0", "625", "1,250", "1,875", "2,500"], at: positions },
+    { hard: "Number text", labels: ["200", "400", "600", "800", "1,000"], at: positions },
   ]
   return cases.flatMap(({ hard, emphasis = "default", labels, at }) =>
     tickWidths.map((width, column) => ({
