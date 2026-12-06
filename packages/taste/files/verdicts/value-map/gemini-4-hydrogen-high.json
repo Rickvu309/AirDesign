@@ -1,6 +1,6 @@
 {
   "block": "value-map",
-  "definition": "sha256:91445dac92ac3d5948aecd5939cd6715164a374ec20332f62b1205b6818dc730",
+  "definition": "sha256:308d0134c55f88699a3c58d7dee210054954589b25ac00b4ad46161416b30cd3",
   "checklist": "sha256:f607ddfd8c93b0fbfbfaae16c8feb69368fd453791eb0bb1539a140306df136f",
   "judge": {
     "vendor": "google",

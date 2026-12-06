@@ -30,6 +30,7 @@ export function scaleKey(
     coverage,
     missingLabel,
     keyed,
+    edge = "map",
   }: {
     readonly name: string
     readonly ramp: typeof scaleKeyProps.ramp.default
@@ -38,6 +39,7 @@ export function scaleKey(
     readonly coverage: typeof scaleKeyProps.coverage.default
     readonly missingLabel: string
     readonly keyed: boolean
+    readonly edge?: "map" | "phase-map"
   },
   { height, keyWidth, near }: { readonly height: Alias; readonly keyWidth: Alias; readonly near: Alias },
   kit: Kit,
@@ -62,7 +64,7 @@ export function scaleKey(
     entries.map(({ fill, words }, at) => {
       const swatch = kit.part(
         "region",
-        { name: `${name} swatch ${keys[at]}`, outline: swatchOutline, fill, edge: "map" },
+        { name: `${name} swatch ${keys[at]}`, outline: swatchOutline, fill, edge },
         keyed
           ? { sizing: { w: "fill", h: "fill" } }
           : { box: { ...origin, w: height, h: height }, sizing: { w: "fixed", h: "fixed" } },

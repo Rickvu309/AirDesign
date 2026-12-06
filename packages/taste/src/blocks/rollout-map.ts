@@ -232,7 +232,8 @@ export const rolloutMap = defineBlock({
     const map = mapPlot(extent, [
       ...areas.map((region) => {
         const phase = phaseOf.get(region.code) ?? null
-        return regionMark(region, phase === null ? "missing" : rampFill("sequential", rampSteps[phase - 1]!), kit)
+        const fill = phase === null ? "missing" : rampFill("sequential", rampSteps[phase - 1]!)
+        return regionMark(region, fill, kit, "phase-map")
       }),
       ...areas.flatMap(({ code }) => regionLabel(code as RegionCode, phaseOf.get(code) ?? null, extent, kit)),
       ...sitePin(sites, extent, kit),
@@ -245,7 +246,7 @@ export const rolloutMap = defineBlock({
         kit.part("header", { name: "Key heading", text: "Launch schedule", size: "smaller" }, { sizing: hug }),
         kit.part("legend", {
           name: "Phase key",
-          treatment: "scale",
+          treatment: "phase-scale",
           rangeKeys: phaseIds,
           ranges: phases.map(({ date }, at) => `Phase ${String(at + 1)} · ${date.trim() || missing}`),
           coverage: areas.some(({ code }) => phaseOf.get(code) == null) ? "missing" : "complete",

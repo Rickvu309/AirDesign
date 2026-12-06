@@ -1,6 +1,6 @@
 {
   "block": "rollout-map",
-  "definition": "sha256:0a786f5bb5dbcb881a5b17f0b049c9a51eb394d28d98314ef9d53944aa506ee7",
+  "definition": "sha256:ef6a779900cf109ca4211c69ddcfdba9cef1abed365ad2980f3a0d482416cad4",
   "checklist": "sha256:9bd99f703df32be445bf379748d6e4cf0aea7731f612f50ee208d88eb9f06916",
   "judge": {
     "vendor": "google",

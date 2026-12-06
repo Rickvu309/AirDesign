@@ -205,7 +205,17 @@ const layouts = new Map([
       explicitHardCases: true,
     },
   ],
-  ["region", { ...byColumn, ...equalColumns, explicitHardCases: true, emptyTitle: "No data" }],
+  [
+    "region",
+    {
+      ...byColumn,
+      ...equalColumns,
+      explicitHardCases: true,
+      emptyTitle: "No data",
+      emptyHeight: 116,
+      rowExtras: { "Long text": 24 },
+    },
+  ],
   ["row", { ...byColumn, explicitHardCases: true, rowExtras: { "Long text": 24 } }],
   [
     "rule",
