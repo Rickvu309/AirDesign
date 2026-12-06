@@ -76,7 +76,6 @@ export function migrationPoster(
           limits: { most: poster.zones, across: poster.perZone * panels.length },
           growth: 1,
           form: "poster",
-          cards: "labelled",
           refuse: (field, reason) => (/ px of /.test(reason) ? cut(field, reason) : refuse(field, reason)),
         },
         tuned,

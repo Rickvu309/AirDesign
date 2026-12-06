@@ -2,7 +2,7 @@ import { BlockPropertyError, choice, counts, items, names, text } from "../block
 import type { Child } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import type { LegendEntry } from "../parts/legend.js"
-import { linkKey, type CardText } from "./card-labels.js"
+import { linkKey } from "./card-labels.js"
 import { titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 import { failoverPoster } from "./failover-poster.js"
@@ -15,7 +15,6 @@ const sizes = ["auto", "slide", "poster"] as const
 const flat = { t: 0, r: 0, b: 0, l: 0 }
 const regional = /\bregions?\b/i
 const cellular = /\bcells?\b/i
-const cards: CardText = "labelled"
 
 type Part = ZonePart
 
@@ -115,7 +114,7 @@ function formOf(input: Counts) {
 
 function keyOf(kit: Kit): Child {
   const entries: LegendEntry[] = [
-    { part: "arrow", words: linkKey("Link: when", "protocol", cards) },
+    { part: "arrow", words: linkKey("Link: when", "protocol") },
     { part: "swatch", props: { mark: "path" }, words: "Surviving route" },
     { part: "swatch", props: { mark: "group" }, words: "Region, zone or group" },
   ]
@@ -127,7 +126,6 @@ export const highAvailability = defineBlock({
   need: "explain",
   family: "architecture-diagrams",
   checkLines: true,
-  cards,
   purpose: "Show how one region keeps serving after it loses an availability zone.",
   guidance: [
     "Use `architecture` for fewer than two mirrored zones, `multi-region-failover` when regions fail over, and `cell-architecture` when routing keys contain a failure.",
@@ -214,7 +212,6 @@ export const highAvailability = defineBlock({
         growth: kit.number("{sizing.highAvailability.growth}"),
         neighboursOnly: true,
         routing: "lanes",
-        cards,
         refuse,
       },
       inner,

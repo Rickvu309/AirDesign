@@ -22,7 +22,6 @@ function cards(form: "slide" | "poster", shaded?: readonly string[]) {
       growth: 1,
       routing: "lanes",
       form,
-      cards: "labelled",
       ...(shaded === undefined ? {} : { shaded }),
       refuse: (field, note) => {
         throw new Error(`${field}: ${note}`)

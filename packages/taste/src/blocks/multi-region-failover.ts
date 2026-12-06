@@ -2,7 +2,7 @@ import { BlockPropertyError, choice, counts, items, names, text } from "../block
 import type { Child } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import type { LegendEntry } from "../parts/legend.js"
-import { linkKey, type CardText } from "./card-labels.js"
+import { linkKey } from "./card-labels.js"
 import { titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 import { failoverPoster } from "./failover-poster.js"
@@ -14,7 +14,6 @@ const poster = counts({ layers: 4, across: 4, parts: 10, links: 14, path: 4 })
 const sizes = ["auto", "slide", "poster"] as const
 const flat = { t: 0, r: 0, b: 0, l: 0 }
 const duration = /^\s*(?:<\s*)?\d+(?:\.\d+)?\s*(?:ms|s|sec|seconds?|min|minutes?|h|hours?)\s*$/i
-const cards: CardText = "labelled"
 const availabilityZone = /\b(?:availability zones?|AZs?)\b|\d[a-f]$/i
 
 type Part = ZonePart
@@ -110,7 +109,7 @@ function formOf(input: Counts) {
 
 function keyOf(kit: Kit): Child {
   const entries: LegendEntry[] = [
-    { part: "arrow", words: linkKey("Link: when", "protocol or delay", cards) },
+    { part: "arrow", words: linkKey("Link: when", "protocol or delay") },
     { part: "text", key: "Normal route", words: "Plain card: normal route" },
     { part: "swatch", props: { mark: "path" }, words: "Failover route" },
     { part: "swatch", props: { mark: "group" }, words: "Region" },
@@ -123,7 +122,6 @@ export const multiRegionFailover = defineBlock({
   need: "explain",
   family: "architecture-diagrams",
   checkLines: true,
-  cards,
   purpose: "Show how traffic fails over from a primary region to a standby region.",
   guidance: [
     "Use `high-availability` for zones in one region and `architecture` for regions with no failover case.",
@@ -201,7 +199,6 @@ export const multiRegionFailover = defineBlock({
         growth: kit.number("{sizing.multiRegionFailover.growth}"),
         neighboursOnly: true,
         routing: "lanes",
-        cards,
         refuse,
       },
       kit,

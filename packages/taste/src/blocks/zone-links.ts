@@ -41,11 +41,7 @@ export function laneArrow(
   })
 }
 
-export function connect(
-  links: readonly ZoneLink[],
-  rankOf: ReadonlyMap<string, number>,
-  cards: CardText = "bracketed",
-) {
+export function connect(links: readonly ZoneLink[], rankOf: ReadonlyMap<string, number>, cards: CardText = "labelled") {
   return links.map(({ from, to, over, says }) => ({
     from,
     to,

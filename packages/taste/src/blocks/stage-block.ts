@@ -1,7 +1,6 @@
 import { choice } from "../block-props.js"
 import { type LayoutFrame, noPadding } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
-import type { CardText } from "./card-labels.js"
 import { place, posterSizes } from "./poster-marks.js"
 import type { Rect as Box } from "./poster-routes.js"
 import { stageLayout, type StageLayoutInput } from "./stage-layout.js"
@@ -33,11 +32,9 @@ export type StageBlock = {
   readonly key: readonly KeyEntry[]
   readonly posterKey: readonly KeyEntry[]
   readonly minimum: { readonly w: `{${string}}`; readonly h: `{${string}}` }
-  readonly icons: `{${string}}`
   readonly compact?: `{${string}}`
   readonly compactBare?: boolean
   readonly kinds?: `{${string}}`
-  readonly cards?: CardText
   readonly drops?: boolean
   readonly plainCards?: boolean
   readonly laneBands?: boolean
@@ -105,7 +102,6 @@ function posterOf(spec: StageBlock, { title, elements, links }: StageInput, kit:
       room,
       limits: { most: poster.stages, across: poster.across },
       cardStyle: spec.cardStyle,
-      ...(spec.cards === undefined ? {} : { cards: spec.cards }),
       drops: spec.drops === true,
       clearOfFrames: spec.clearOfFrames === true,
       routeApart: spec.routeApart === true,
@@ -147,13 +143,12 @@ export function buildStageBlock(spec: StageBlock, input: StageInput, kit: Kit, w
   if (!fits(input, spec.slide)) spec.refuse("size", "use auto or poster for a larger system")
   const body = kit.number("{layout.region.body.w}")
   const w = Math.min(body, Math.max(kit.number(spec.minimum.w), width ?? body))
-  const icons = spec.cards === "labelled" || kit.number(spec.icons) > 0
   const compact = spec.compact !== undefined && kit.number(spec.compact) > 0
   const bare = compact && spec.compactBare === true
   const kinds = spec.kinds === undefined || kit.number(spec.kinds) > 0
   const parts = elements.map((part) => ({
     ...part,
-    ...(icons && !bare ? {} : { icon: "" }),
+    ...(bare ? { icon: "" } : {}),
     ...(kinds ? {} : { type: "" }),
     ...(compact ? { technology: "", does: "" } : {}),
     ...(bare ? { type: "" } : {}),
@@ -165,7 +160,6 @@ export function buildStageBlock(spec: StageBlock, input: StageInput, kit: Kit, w
       width: w,
       limits: { most: spec.slide.stages, across: spec.slide.across },
       cardStyle: spec.cardStyle,
-      ...(spec.cards === undefined ? {} : { cards: spec.cards }),
       drops: spec.drops === true,
       laneBands: spec.laneBands === true,
       refuse: spec.refuse,

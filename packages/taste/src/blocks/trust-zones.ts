@@ -3,14 +3,12 @@ import type { Child } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import type { LegendEntry } from "../parts/legend.js"
 import { titleMeaning } from "./chart.js"
-import type { CardText } from "./card-labels.js"
 import { defineBlock } from "./define-block.js"
 import { zoneLayout } from "./zone-layout.js"
 import type { ZoneLink } from "./zone-links.js"
 
 const limits = counts({ zones: 4, standardZones: 3, across: 2, parts: 8, links: 8 })
 const flat = { t: 0, r: 0, b: 0, l: 0 }
-const cards: CardText = "labelled"
 const gate =
   /\b(?:firewall|web application firewall|WAF|gateway|private endpoint|proxy|bastion|load balancer|front door)\b/i
 const threats =
@@ -125,7 +123,6 @@ export const trustZones = defineBlock({
   need: "explain",
   family: "architecture-diagrams",
   checkLines: true,
-  cards,
   purpose: "Show zones ranked by trust and the gate and policy at each crossing.",
   guidance: [
     "Use `threat-model` for STRIDE threats and mitigations and `architecture` for zones without a trust rank or controls.",
@@ -169,7 +166,6 @@ export const trustZones = defineBlock({
         growth: kit.number("{sizing.trustZones.growth}"),
         neighboursOnly: true,
         routing: "lanes",
-        cards,
         plainLabels: true,
         refuse,
       },

@@ -138,14 +138,13 @@ const spec: StageBlock = {
   cardStyle: (part) => (topic(part) ? { tone: "light", emphasis: "emphasised" } : { tone: "quiet" }),
   key: [
     { part: "swatch", props: { mark: "group" }, words: "Stage" },
-    { part: "arrow", words: linkKey("Hand-off: events", "delivery", "labelled") },
+    { part: "arrow", words: linkKey("Hand-off: events", "delivery") },
   ],
   posterKey: [
     { part: "swatch", props: { mark: "group" }, words: "Stage" },
     { part: "arrow", words: "Event hand-off, numbered as in Steps" },
   ],
   minimum: { w: "{sizing.eventDriven.minimum.w}", h: "{sizing.eventDriven.minimum.h}" },
-  cards: "labelled",
   kinds: "{sizing.eventDriven.kinds}",
   sizes: (kit) => ({
     gutterLimit: kit.number("{sizing.eventDriven.gutter}"),
@@ -153,7 +152,6 @@ const spec: StageBlock = {
     cardFloor: kit.number("{sizing.eventDriven.card}"),
     rowGap: kit.number("{sizing.eventDriven.rowGap}"),
   }),
-  icons: "{sizing.eventDriven.icons}",
 }
 
 const formOf = stageFormOf(slide)
@@ -163,7 +161,6 @@ export const eventDriven = defineBlock({
   need: "explain",
   family: "architecture-diagrams",
   checkLines: true,
-  cards: "labelled",
   purpose: "Show event types on broker topics fanning out through named subscriptions.",
   guidance:
     "Use to show how a broker decouples publishers from independent consumers. Put the stages in hand-off order through elements.layer: publishers, topics, subscriptions, consumers. Set type to Topic for each broker topic and list the event types it carries in its does, apart from the topic name. Set type to Subscription for each subscription and give every independent consumer its own; workers that share one subscription are one consumer. Fan at least one topic out to two consumers. Use two words or more in says to name the events, and use over for how they are delivered. Links join neighbouring stages. Size auto turns a larger system, up to five stages and 16 parts, into a poster on a wide slide that numbers each link and lists its says in Steps. Split a larger one by event family. For one queue with a competing worker pool, use queue-workers; for a generic hub with spokes, use hub-and-spoke. Write the finding the fan-out explains in title.",

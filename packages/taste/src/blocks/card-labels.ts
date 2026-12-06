@@ -39,15 +39,12 @@ export function labelledCaption(part: Kind, room?: KindRoom) {
   return [context, `**${part.name.trim()}**`, does].filter(Boolean).join("\n")
 }
 
-export function protocolWord(over: string, cards: CardText) {
-  return cards === "labelled" ? `**${over.trim()}**` : `[${over.trim()}]`
-}
+export const protocolWord = (over: string, cards: CardText = "labelled") =>
+  cards === "labelled" ? `**${over.trim()}**` : `[${over.trim()}]`
 
-export function linkKey(what: string, how: string, cards: CardText) {
-  return `${what} ${protocolWord(how, cards)}`
-}
+export const linkKey = (what: string, how: string) => `${what} ${protocolWord(how)}`
 
-export const labelled = (cards: CardText | undefined) => cards === "labelled"
+export const labelled = (cards: CardText) => cards === "labelled"
 
 export const marked = (icon = "") => icon.trim() !== ""
 

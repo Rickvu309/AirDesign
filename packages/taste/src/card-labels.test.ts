@@ -1,13 +1,14 @@
 import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 import type { Child } from "./block-tree.js"
-import { resolvedTree } from "./blocks/index.js"
-import { labelledWords, type CardText } from "./blocks/card-labels.js"
+import { blockDefinitions, resolvedTree } from "./blocks/index.js"
+import { labelledWords } from "./blocks/card-labels.js"
 import { rowsLayout } from "./blocks/rows-layout.js"
 import { stagePoster } from "./blocks/stage-poster.js"
 import { stageLayout } from "./blocks/stage-layout.js"
 import { zoneLayout, type ZonePart } from "./blocks/zone-layout.js"
 import type { ZoneLink } from "./blocks/zone-links.js"
+import { block, blocks, style } from "./index.js"
 import { iconProblems } from "./icon-problems.js"
 import { kitFor } from "./parts/index.js"
 import { problemRules } from "./problem-rules.js"
@@ -83,7 +84,7 @@ function drawn(child: Child, theme: Theme) {
 }
 
 const layouts = {
-  zone: (cards: CardText, kit: ReturnType<typeof kitFor>) =>
+  zone: (kit: ReturnType<typeof kitFor>) =>
     zoneLayout(
       {
         parts: zoned,
@@ -97,12 +98,11 @@ const layouts = {
         growth: 1.2,
         neighboursOnly: true,
         routing: "lanes",
-        cards,
         refuse,
       },
       kit,
     ).child,
-  rows: (cards: CardText, kit: ReturnType<typeof kitFor>) =>
+  rows: (kit: ReturnType<typeof kitFor>) =>
     rowsLayout(
       {
         parts: rowParts,
@@ -110,13 +110,11 @@ const layouts = {
         links: rowLinks,
         limits: { across: 2 },
         gap: { column: 220, row: 96, people: 96, side: 80 },
-        cards,
         refuse,
       },
       kit,
     ).child,
-  stage: (cards: CardText, kit: ReturnType<typeof kitFor>) =>
-    stageLayout({ parts: staged, links: stageLinks, cards, refuse }, kit).child,
+  stage: (kit: ReturnType<typeof kitFor>) => stageLayout({ parts: staged, links: stageLinks, refuse }, kit).child,
 }
 
 describe("labelled architecture cards", () => {
@@ -128,10 +126,9 @@ describe("labelled architecture cards", () => {
       )
 
       it(`draws no brackets in ${name} card or link text in ${style.id}`, () => {
-        const labelled = layout("labelled", kit)
-        expect(words(labelled).filter((each) => /[[\]]/u.test(each))).toEqual([])
-        expect(drawn(labelled, style.theme).filter((each) => /[[\]]/u.test(each))).toEqual([])
-        expect(words(layout("bracketed", kit)).some((each) => /\[/u.test(each))).toBe(true)
+        const child = layout(kit)
+        expect(words(child).filter((each) => /[[\]]/u.test(each))).toEqual([])
+        expect(drawn(child, style.theme).filter((each) => /[[\]]/u.test(each))).toEqual([])
       })
     }
 })
@@ -154,7 +151,7 @@ describe("labelled kind line", () => {
 })
 
 const posters = {
-  zone: (cards: CardText, kit: ReturnType<typeof kitFor>) =>
+  zone: (kit: ReturnType<typeof kitFor>) =>
     zoneLayout(
       {
         parts: zoned.map(({ zone: _zone, ...each }) => ({ ...each, does: "Serves checkout" })),
@@ -163,14 +160,13 @@ const posters = {
         limits: { most: 3, across: 2 },
         growth: 1.2,
         form: "poster",
-        cards,
         refuse,
       },
       kit,
     ).child,
-  stage: (cards: CardText, kit: ReturnType<typeof kitFor>) => {
+  stage: (kit: ReturnType<typeof kitFor>) => {
     const { system } = stagePoster(
-      { parts: staged, links: stageLinks, room: { x: 0, y: 0, w: 1600, h: 800 }, split: refuse, cards, refuse },
+      { parts: staged, links: stageLinks, room: { x: 0, y: 0, w: 1600, h: 800 }, split: refuse, refuse },
       kit,
     )
     return system
@@ -186,12 +182,9 @@ describe("labelled architecture posters", () => {
       )
 
       it(`labels the kind on ${name} poster cards with no brackets in ${style.id}`, () => {
-        const labelled = words(poster("labelled", kit))
-        expect(labelled.filter((each) => /[[\]]/u.test(each))).toEqual([])
-        expect(labelled.some((each) => /^(WEB SERVER|DATASET)( · [^\n]+)?\n/u.test(each))).toBe(true)
-        expect(words(poster("bracketed", kit)).some((each) => /^(WEB SERVER|DATASET)( · [^\n]+)?\n/u.test(each))).toBe(
-          false,
-        )
+        const drawnWords = words(poster(kit))
+        expect(drawnWords.filter((each) => /[[\]]/u.test(each))).toEqual([])
+        expect(drawnWords.some((each) => /^(WEB SERVER|DATASET)( · [^\n]+)?\n/u.test(each))).toBe(true)
       })
     }
 })
@@ -212,14 +205,14 @@ describe("icons in a style that uses none", () => {
     ],
   })
 
-  it("names icons in a block that keeps bracketed cards, not in one that declares labelled cards", () => {
+  it("names icons in a block outside the architecture diagrams, not in one inside them", () => {
     const { doom: fold, slides } = doom.doomFromTree({
       theme: consulting,
       size,
-      slides: [{ children: [block("labelled-block", 0), block("bracketed-block", 100)] as never }],
+      slides: [{ children: [block("request-path", 0), block("bar", 100)] as never }],
     })
-    const found = iconProblems(fold, slides, (name) => name === "labelled-block")
-    expect(found.map(({ node }) => doom.propOf(fold.nodes.get(node), "name"))).toEqual(["bracketed-block icon"])
+    const found = iconProblems(fold, slides)
+    expect(found.map(({ node }) => doom.propOf(fold.nodes.get(node), "name"))).toEqual(["bar icon"])
   })
 })
 
@@ -250,13 +243,12 @@ describe("labelled architecture cards without an icon", () => {
           growth: 1.2,
           neighboursOnly: true,
           routing: "lanes",
-          cards: "labelled",
           refuse,
         },
         kit,
       ).child,
     stage: (kit: ReturnType<typeof kitFor>) =>
-      stageLayout({ parts: plain(staged, "Order schema"), links: stageLinks, cards: "labelled", refuse }, kit).child,
+      stageLayout({ parts: plain(staged, "Order schema"), links: stageLinks, refuse }, kit).child,
   }
   const iconless = { zone: ["Checkout ALB", "EC2 1a"], stage: ["Order schema", "orders_raw"] } as const
   for (const style of styles.filter(({ id }) => id === "consulting" || id === "midnight"))
@@ -348,12 +340,10 @@ describe("a labelled kind line that cannot fit on one line", () => {
 
   const drawings = {
     poster: (kit: ReturnType<typeof kitFor>) =>
-      stagePoster(
-        { parts: tight, links: chain, room: { x: 0, y: 0, w: 1760, h: 800 }, split: refuse, cards: "labelled", refuse },
-        kit,
-      ).system,
+      stagePoster({ parts: tight, links: chain, room: { x: 0, y: 0, w: 1760, h: 800 }, split: refuse, refuse }, kit)
+        .system,
     slide: (kit: ReturnType<typeof kitFor>) =>
-      stageLayout({ parts: tight.slice(0, 4), links: short, width: 1500, cards: "labelled", refuse }, kit).child,
+      stageLayout({ parts: tight.slice(0, 4), links: short, width: 1500, refuse }, kit).child,
   }
 
   for (const style of styles)
@@ -378,5 +368,21 @@ describe("a labelled kind line that cannot fit on one line", () => {
     expect(labelledWords(part, { kit, width: 120 }).context).toBe("CORPUS\nAMAZON S3")
     expect(labelledWords(part, { kit, width: 600 }).context).toBe("CORPUS · AMAZON S3")
     expect(labelledWords(part).context).toBe("CORPUS · AMAZON S3")
+  })
+})
+
+describe("every goal 4 architecture block", () => {
+  const keepsOwnBrackets = new Set(["architecture", "state-machine", "system-context"])
+  const names = blocks()
+    .map(({ name }) => name)
+    .filter((name) => blockDefinitions.get(name)!.family === "architecture-diagrams" && !keepsOwnBrackets.has(name))
+
+  it("draws its sample without a bracketed tag", () => {
+    const { theme } = style("consulting")!
+    const bracketed = names.filter((name) => {
+      const tree = block(name, {}, { theme, size }) as unknown as Child
+      return words(tree).some((each) => /[[\]]/u.test(each))
+    })
+    expect(bracketed).toEqual([])
   })
 })

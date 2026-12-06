@@ -142,7 +142,7 @@ const spec: StageBlock = {
   key: [
     { part: "swatch", props: { mark: "group" }, words: "Stage" },
     { part: "arrow", props: { heads: "none" }, words: "Lane boundary" },
-    { part: "arrow", words: linkKey("Release step: action", "tool", "labelled") },
+    { part: "arrow", words: linkKey("Release step: action", "tool") },
   ],
   posterKey: [
     { part: "swatch", props: { mark: "group" }, words: "Stage" },
@@ -156,8 +156,6 @@ const spec: StageBlock = {
     rowGap: kit.number("{sizing.ciCdPipeline.rowGap}"),
     labelLines: kit.number("{sizing.ciCdPipeline.labelLines}"),
   }),
-  cards: "labelled",
-  icons: "{sizing.ciCdPipeline.icons}",
   drops: true,
   laneBands: true,
   plainCards: true,
@@ -176,7 +174,6 @@ export const ciCdPipeline = defineBlock({
   need: "explain",
   family: "architecture-diagrams",
   checkLines: true,
-  cards: "labelled",
   purpose: "Follow one versioned artifact through test gates and promotion across environment lanes.",
   guidance:
     "Use to show how a commit becomes a running release. Put stages in order through elements.layer: Source, Build, Test gates and Deploy, and name the tool on each part in technology. Put each part in a lane, one per deployment environment, such as Staging and Production; the source, build and gates sit in the first lane. Set type to Build on the part that produces the artifact and Test gate on each check, and say what each gate checks in its does. Name one versioned artifact, such as cart:2.4, in the says of the build output and of every link that crosses into another lane. A link may drop straight down to the next card in its own stage to promote the release into the lane below. Use two words or more in says, and use over for the tool that moves it. On a slide the source folds into the build card; the poster keeps it. Size auto turns more than ten parts into a poster on a wide slide, up to three lanes and 16 parts. For generic stages use pipeline; for go/no-go criteria alone use stage-gate; for a model release use mlops-lifecycle. Write the finding the release shows in title.",

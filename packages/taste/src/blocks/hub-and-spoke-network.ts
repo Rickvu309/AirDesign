@@ -2,7 +2,6 @@ import { BlockPropertyError, choice, counts, items, names, text } from "../block
 import type { Child } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import type { LegendEntry } from "../parts/legend.js"
-import { type CardText } from "./card-labels.js"
 import { titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 import { hubPoster, poster } from "./hub-and-spoke-network-poster.js"
@@ -13,7 +12,6 @@ const limits = counts({ layers: 3, parts: 6, across: 2, spokes: 4, links: 6, pat
 const flat = { t: 0, r: 0, b: 0, l: 0 }
 const forwarding = /\b(?:firewall|transit gateway|network virtual appliance|virtual appliance|router)\b/i
 const onPremises = /\b(?:on[-\s‐‑–]prem(?:ises)?|data[-\s‐‑–]cent(?:er|re)|branch office)\b/i
-const cards: CardText = "labelled"
 const cidr = /\b\d{1,3}(?:\.\d{1,3}){3}\/\d{1,2}\b/
 const sizes = ["auto", "slide", "poster"] as const
 
@@ -154,7 +152,6 @@ export const hubAndSpokeNetwork = defineBlock({
   need: "explain",
   family: "architecture-diagrams",
   checkLines: true,
-  cards,
   purpose: "Show spokes that reach each other through a hub firewall or gateway.",
   guidance: [
     "Use `hub-and-spoke` for a generic hub with no network content and `hybrid-connectivity` for links to on-premises sites.",
@@ -206,7 +203,6 @@ export const hubAndSpokeNetwork = defineBlock({
         neighboursOnly: true,
         routing: "lanes",
         emphasisePath: true,
-        cards,
         refuse,
       },
       kit,

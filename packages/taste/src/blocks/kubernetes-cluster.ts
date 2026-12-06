@@ -87,7 +87,6 @@ export const kubernetesCluster = defineBlock({
   need: "explain",
   family: "architecture-diagrams",
   checkLines: true,
-  cards: "labelled",
   purpose: "Show a cluster's control plane, node groups, namespaces, replicas and Services.",
   guidance: [
     "Use `deployment-view` for generic hosts and the instances that run on them.",
@@ -152,7 +151,6 @@ export const kubernetesCluster = defineBlock({
                     limits: { most: poster.pools + 1, across: poster.workloads },
                     growth: 1,
                     form: "poster",
-                    cards: "labelled",
                     refuse: split,
                   },
                   within(page, {
@@ -176,7 +174,6 @@ export const kubernetesCluster = defineBlock({
         growth: kit.number("{sizing.kubernetesCluster.growth}"),
         neighboursOnly: true,
         routing: "lanes",
-        cards: "labelled",
         refuse,
       },
       narrowed(kit, 1),

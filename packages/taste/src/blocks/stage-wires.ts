@@ -1,4 +1,4 @@
-import { type CardText, protocolWord } from "./card-labels.js"
+import { protocolWord } from "./card-labels.js"
 import type { Kit } from "../parts/define-part.js"
 import type { keysFor, ZonePart } from "./zone-layout.js"
 import { type Channel, laneArrow } from "./zone-links.js"
@@ -25,11 +25,10 @@ export function labelIn(
   width: number,
   kit: Kit,
   most = kit.number("{sizing.stageLayout.labelLines}"),
-  cards: CardText = "bracketed",
 ): string | undefined {
   const lines: string[] = []
   let line = ""
-  for (const word of [...says.split(/\s+/), protocolWord(over, cards)]) {
+  for (const word of [...says.split(/\s+/), protocolWord(over)]) {
     const joined = line === "" ? word : `${line} ${word}`
     if (kit.labelSize(joined).w <= width) {
       line = joined
@@ -61,9 +60,8 @@ export function laneLimit(
   room: number,
   kit: Kit,
   most = kit.number("{sizing.stageLayout.labelLines}"),
-  cards: CardText = "bracketed",
 ): string {
-  const fits = (what: string, how: string) => labelIn({ says: what, over: how }, room, kit, most, cards) !== undefined
+  const fits = (what: string, how: string) => labelIn({ says: what, over: how }, room, kit, most) !== undefined
   const saysRoom = longestWords(says, (words) => fits(words, over))
   if (saysRoom > 0)
     return `shorten "${says}" on ${name} to ${String(saysRoom)} characters or fewer for this lane, in two words or more. Keep how it travels in over`

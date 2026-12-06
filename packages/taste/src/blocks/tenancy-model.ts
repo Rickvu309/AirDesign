@@ -152,7 +152,6 @@ export const tenancyModel = defineBlock({
   name: "tenancy-model",
   need: "compare",
   family: "architecture-diagrams",
-  cards: "labelled",
   checkLines: true,
   purpose: "Compare which tenants share or own each tier's resources: pooled, siloed or bridged.",
   guidance: [
@@ -185,7 +184,6 @@ export const tenancyModel = defineBlock({
         growth: kit.number("{sizing.tenancyModel.growth}"),
         neighboursOnly: true,
         routing: "lanes",
-        cards: "labelled",
         refuse,
       },
       kit,

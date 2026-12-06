@@ -195,14 +195,13 @@ const spec: StageBlock = {
   cardStyle: () => ({ tone: "quiet" }),
   key: [
     { part: "swatch", props: { mark: "group" }, words: "Stage" },
-    { part: "arrow", words: linkKey("Signal", "delivery", "labelled") },
+    { part: "arrow", words: linkKey("Signal", "delivery") },
   ],
   posterKey: [
     { part: "swatch", props: { mark: "group" }, words: "Stage" },
     { part: "arrow", words: "Signal hand-off, numbered as in Steps" },
   ],
   minimum: { w: "{sizing.observabilityPipeline.minimum.w}", h: "{sizing.observabilityPipeline.minimum.h}" },
-  cards: "labelled",
   drops: true,
   sizes: (kit) => ({
     gutterLimit: kit.number("{sizing.observabilityPipeline.gutter}"),
@@ -210,7 +209,6 @@ const spec: StageBlock = {
     cardFloor: kit.number("{sizing.observabilityPipeline.card}"),
     rowGap: kit.number("{sizing.observabilityPipeline.rowGap}"),
   }),
-  icons: "{sizing.observabilityPipeline.icons}",
   compact: "{sizing.observabilityPipeline.compact}",
   compactBare: true,
 }
@@ -222,7 +220,6 @@ export const observabilityPipeline = defineBlock({
   need: "explain",
   family: "architecture-diagrams",
   checkLines: true,
-  cards: "labelled",
   purpose: "Trace logs, metrics and traces to backends, dashboards and an alert.",
   guidance:
     "Use to trace each telemetry signal from its source through collection to the backend that stores it, with the dashboards that read it and an alert branch. Put the stages in order through elements.layer, such as Source, Collect, Store and Read, and the signals in lanes named Logs, Metrics and Traces through elements.lane. Set type to Backend for each store. Add a part of type Dashboard linked from the backend it reads. Add an alert rule (type Alert rule) in the last stage, linked from the backend it evaluates, and name the destination it notifies in its does. A shared collector is fine when each signal still has its own link. Use two words or more in says to name the signal, and use over for how it is delivered. Size auto turns a larger system, up to 14 parts, into a poster on a wide slide that numbers each link and lists its says in Steps. Split a larger one by workload or alert group. For one undifferentiated collection-and-storage chain, use data-pipeline. Write the operational question or finding in title.",

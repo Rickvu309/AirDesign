@@ -129,7 +129,6 @@ function drawing(input: Input, form: RowsForm, kit: Kit) {
   const graph = rowsLayout(
     {
       parts,
-      cards: "labelled",
       zones: input.zones.map(({ name, icon = "" }) => ({ name, icon: icons ? icon : "" })),
       links: input.links,
       limits: { across: 1, cardWidth: v("card.w") },
@@ -170,7 +169,6 @@ export const systemLandscape = defineBlock({
   need: "explain",
   family: "architecture-diagrams",
   checkLines: true,
-  cards: "labelled",
   layout: "graph",
   purpose: "Show an estate's business domains, the systems each owns and the flows between them.",
   guidance: `List two or more business domains in zones. Put each software system in its owning domain with layer and give it an owner; a blank owner reads "${unowned}". Keep systems whole. Leave layer empty for a Person or an outside system. Link at least two systems in different domains. Use says for what crosses and over for the protocol, and protocolMeaning to explain a protocol in the key. Name a finding the map shows. Size auto uses the slide limits first. ${neighbours}`,

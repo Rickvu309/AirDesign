@@ -28,7 +28,6 @@ export const dynamicView = defineBlock({
   need: "explain",
   family: "architecture-diagrams",
   checkLines: true,
-  cards: "labelled",
   layout: "graph",
   purpose: "Trace a named scenario on the links of a C4 view.",
   guidance:

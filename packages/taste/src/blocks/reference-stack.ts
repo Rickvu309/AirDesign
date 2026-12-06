@@ -461,7 +461,6 @@ export const referenceStack = defineBlock({
   guidance,
   layout: "grid",
   checkLines: true,
-  cards: "labelled",
   checkInput,
   formOf,
   minimum: (input, _form, kit) =>

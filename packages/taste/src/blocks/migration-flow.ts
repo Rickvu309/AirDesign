@@ -117,7 +117,7 @@ const spec: StageBlock = {
   cardStyle: (part) => (live(part) ? highlighted : quiet),
   key: [
     { part: "swatch", props: { mark: "group" }, words: "Role" },
-    { part: "arrow", words: linkKey("Move: data or action", "transport", "labelled") },
+    { part: "arrow", words: linkKey("Move: data or action", "transport") },
   ],
   posterKey: [
     { part: "swatch", props: { mark: "group" }, words: "Role" },
@@ -130,8 +130,6 @@ const spec: StageBlock = {
     cardFloor: kit.number("{sizing.migrationFlow.card}"),
     rowGap: kit.number("{sizing.migrationFlow.rowGap}"),
   }),
-  cards: "labelled",
-  icons: "{sizing.migrationFlow.icons}",
   drops: true,
   plainCards: true,
   clearOfFrames: true,
@@ -148,7 +146,6 @@ export const migrationFlow = defineBlock({
   need: "explain",
   family: "architecture-diagrams",
   checkLines: true,
-  cards: "labelled",
   purpose: "Move a named workload from source through a migration tool to its cloud target and cutover.",
   guidance:
     "Use to show how one workload or dataset moves to the cloud. Name three stages in order through elements.layer: the source, the migration or replication tool, then the cloud target. Name each source and target system with its technology. Set type to Migration tool on each tool and name its transfer mode in its does, such as Full load, then sync. Put the replication path in the first lane and the live destination in a second lane, such as Before cutover and After cutover. Set type to Live on the destination in service after cutover, and link the replicated target straight down to it with the action that makes it live in says, such as Cutover: repoint app. Use two words or more in says, and use over for how it travels. Size auto turns a larger move, up to 18 parts, into a poster on a wide slide. For general data movement use data-pipeline; to compare current and target architectures use migration-current-target. Write the finding the move shows in title.",

@@ -140,7 +140,6 @@ function system(elements: readonly ZonePart[], flows: readonly ZoneLink[], width
       gutterLimit: kit.number("{sizing.mlopsLifecycle.gutter.max}"),
       cardFloor: kit.number("{sizing.mlopsLifecycle.card}"),
       turns: true,
-      cards: "labelled",
       refuse,
     },
     kit,
@@ -152,7 +151,6 @@ export const mlopsLifecycle = defineBlock({
   need: "explain",
   family: "architecture-diagrams",
   checkLines: true,
-  cards: "labelled",
   purpose: "Follow a versioned dataset and model through training, registry and serving to retraining.",
   guidance:
     "Use for keeping a production model fresh. Give the parts types Dataset, Training, Registry, Endpoint and Monitor. Put each part in one of two lanes through elements.lane: development first (dataset, training, registry from left to right), then production (endpoint under the registry, monitor under the training). Name the dataset version in its name, the model version on the link into the registry, and where the registry keeps the model in its does. Link the registry down to the endpoint, the endpoint back to the monitor, and the monitor up to the training with the condition that triggers retraining in says, such as Drift > 0.2 alert. A link may join the card directly above or below in its stage. Use two words or more in says to name what moves, and over for how it travels. Name the platform once in runtime instead of on every card. Use up to three stages on a 4:3 slide and four on a wide slide. For a one-way build and release, use ci-cd-pipeline; for a loop of stages without system parts, use cycle. Write the finding the loop shows in title.",
@@ -190,7 +188,7 @@ export const mlopsLifecycle = defineBlock({
         entries: [
           { part: "swatch", props: { mark: "part" }, words: "Part" },
           { part: "swatch", props: { mark: "group" }, words: "Stage" },
-          { part: "arrow", words: linkKey("Link: what moves,", "protocol in bold", "labelled") },
+          { part: "arrow", words: linkKey("Link: what moves,", "protocol in bold") },
         ],
       },
       aligned,

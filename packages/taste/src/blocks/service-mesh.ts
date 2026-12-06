@@ -10,7 +10,6 @@ import type { ZoneLink } from "./zone-links.js"
 
 const limits = counts({ layers: 3, pods: 2, parts: 5, links: 8, path: 4 })
 const flat = { t: 0, r: 0, b: 0, l: 0 }
-const cards = "labelled"
 const mutualTls = /\bmTLS\b|\bmutual TLS\b/i
 
 function refuse(field: string, note: string): never {
@@ -141,7 +140,6 @@ export const serviceMesh = defineBlock({
   need: "explain",
   family: "architecture-diagrams",
   checkLines: true,
-  cards,
   purpose: "Show calls that run only through each workload's own sidecar proxy.",
   guidance: [
     "Use `control-data-plane` for a two-plane split without a proxy per workload.",
@@ -179,7 +177,6 @@ export const serviceMesh = defineBlock({
         limits: { most: limits.layers, across: limits.pods },
         growth: kit.number("{sizing.serviceMesh.growth}"),
         routing: "lanes",
-        cards,
         emphasisePath: true,
         plainLabels: true,
         dashed: ({ from }) => (from.trim() === plane ? "dot" : false),

@@ -2,7 +2,7 @@ import type { Box, Geometry, Point } from "@airdesign/doom"
 import { type Child, drawBlock } from "../block-tree.js"
 import { fixedFacts } from "../fixed-facts.js"
 import type { Kit } from "../parts/define-part.js"
-import { type CardText, protocolWord } from "./card-labels.js"
+import { protocolWord } from "./card-labels.js"
 import type { RowsInput } from "./rows-layout.js"
 import { longest, longestWords, twoWords } from "./stage-wires.js"
 
@@ -78,8 +78,8 @@ function segmentsOf(points: readonly Point[]): Segment[] {
   return segments
 }
 
-function labelOf(words: string, over: string, width: number, kit: Kit, threeLines: boolean, cards: CardText) {
-  const protocol = protocolWord(over, cards)
+function labelOf(words: string, over: string, width: number, kit: Kit, threeLines: boolean) {
+  const protocol = protocolWord(over)
   const label = `${words} ${protocol}`
   if (kit.labelSize(`${words} [${over}]`).w <= width) return label
   if (kit.labelSize(words).w <= width) return `${words}\n${protocol}`
@@ -302,9 +302,8 @@ export function rowsLanes(
     threeLines = false,
     wideLabel,
     padding,
-    cards = "bracketed",
     refuse,
-  }: Pick<RowsInput, "links" | "refuse" | "cards"> & {
+  }: Pick<RowsInput, "links" | "refuse"> & {
     readonly borders: readonly Rect[]
     readonly cardBoxes: ReadonlyMap<string, Rect>
     readonly obstacles: readonly Rect[]
@@ -329,7 +328,7 @@ export function rowsLanes(
         from,
         to,
         labels: [labelWidth, ...(wideLabel === undefined ? [] : [wideLabel])].map((width, index) =>
-          labelOf(what, how, width - padding * 2, kit, index === 0 && threeLines, cards),
+          labelOf(what, how, width - padding * 2, kit, index === 0 && threeLines),
         ),
         gutters,
         boxes: [...boxes, ...borders],

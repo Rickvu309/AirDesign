@@ -19,7 +19,7 @@ export function cardHeightOf(
   cardWidth: number,
   kit: Kit,
   reserveIcon = true,
-  cards: CardText = "bracketed",
+  cards: CardText = "labelled",
 ): number {
   const inset = kit.number("{part.node.inset.detail}")
   const iconSize = kit.number("{part.node.icon}")
@@ -60,9 +60,9 @@ export function cardsFor(
   keyFor: KeyFor,
   place: Place | ((name: string, offset: number) => Place),
   kit: Kit,
-  cards: CardText = "bracketed",
   cardWidth?: number,
   shaded: readonly string[] = [],
+  cards: CardText = "labelled",
 ) {
   return (layer: string, offset = 0) =>
     parts

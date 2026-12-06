@@ -113,7 +113,7 @@ function keyOf(kit: Kit): Child {
     {
       part: "text",
       key: "Labels",
-      words: `${linkKey("Label: what moves", "protocol", "labelled")} (HTTP, HTTPS, HTTP/2: web protocols)`,
+      words: `${linkKey("Label: what moves", "protocol")} (HTTP, HTTPS, HTTP/2: web protocols)`,
     },
   ]
   const legend = (name: string, entries: readonly LegendEntry[]) =>
@@ -133,7 +133,6 @@ export const controlDataPlane = defineBlock({
   name: "control-data-plane",
   need: "explain",
   family: "architecture-diagrams",
-  cards: "labelled",
   checkLines: true,
   purpose: "Show desired state sent down and telemetry sent up between two planes.",
   guidance: [
@@ -171,7 +170,6 @@ export const controlDataPlane = defineBlock({
         growth: kit.number("{sizing.controlDataPlane.growth}"),
         neighboursOnly: true,
         routing: "lanes",
-        cards: "labelled",
         plainLabels: true,
         refuse,
       },
