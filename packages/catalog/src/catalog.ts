@@ -6,7 +6,7 @@ import { readExecute } from "./execute-wire.js"
 import { inputRefusal, readInput } from "./wire.js"
 import { readAppState } from "./read-wire.js"
 import { sharedSchemas } from "./shared-schema.js"
-import { readRun, readRunTurn, type WireReader } from "./wire.js"
+import { readRunTurn, readStopRun, type WireReader } from "./wire.js"
 
 const readOptionalName = readInput(z.strictObject({ name: z.string().exactOptional() }), inputRefusal)
 
@@ -50,9 +50,8 @@ export const catalog = {
     title: "Finish run",
     idempotent: true,
     kind: "command",
-    read: readRun,
-    description:
-      "Call when your run is finished, with the runId from airdesign_execute, so a person's edits stop closing layers to you.",
+    read: readStopRun,
+    description: "Call when your run is finished, with its runId, so a person's edits stop closing layers.",
   },
   undo_run: {
     title: "Undo or redo run",

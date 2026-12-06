@@ -118,6 +118,12 @@ const runInput = z.strictObject({
 })
 
 export const readRun = readInput(runInput, inputRefusal)
+export const readStopRun = readInput(
+  runInput.extend({
+    accept: z.string().exactOptional(),
+  }),
+  inputRefusal,
+)
 export const readRunTurn = readInput(runInput.extend({ redo: z.boolean().exactOptional() }), inputRefusal)
 
 export const readCapture = readInput(z.strictObject({ deck: deckInput }), inputRefusal)

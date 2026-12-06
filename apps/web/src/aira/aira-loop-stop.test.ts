@@ -56,7 +56,7 @@ describe("Aira's loop when Stop comes while a tool call is still waiting for the
     expect(done.exchanges[0]?.steps).toEqual([{ kind: "tool", id: "call_1", name: edit, state: "done" }])
     expect(link.toolsSent()).toEqual([edit, stop])
     const closing = link.sent.at(-1)?.body.params as { arguments: Record<string, unknown> }
-    expect(closing.arguments).toEqual({ deck, runId: "run-1" })
+    expect(closing.arguments).toEqual({ deck, runId: "run-1", accept: expect.any(String) })
     expect(await undoExchange(done, 0, async () => ({ kept: [], left: [], waiting: [], undone: true }))).toMatchObject({
       exchanges: [{ end: "undone" }],
     })

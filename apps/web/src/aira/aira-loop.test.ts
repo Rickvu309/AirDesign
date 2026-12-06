@@ -65,7 +65,10 @@ describe("Aira's loop in the browser", () => {
       runs: ["run-1"],
     })
     expect(link.toolsSent()).toEqual([edit, stop])
-    expect(link.sent.at(-1)?.body.params).toEqual({ name: stop, arguments: { deck, runId: "run-1" } })
+    expect(link.sent.at(-1)?.body.params).toEqual({
+      name: stop,
+      arguments: { deck, runId: "run-1", accept: expect.any(String) },
+    })
   })
 
   it("answers several calls in order and leaves a run Aira stopped itself alone", async () => {

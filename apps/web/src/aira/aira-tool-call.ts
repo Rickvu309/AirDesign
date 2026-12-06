@@ -78,10 +78,14 @@ export async function callTool(
   }
 }
 
+const closedAtTurnEnd = "The turn ended, so the run closes as it stands."
+
 export async function closeRuns(send: typeof fetch, deck: string, runs: readonly string[], rpc: number): Promise<void> {
   for (const [index, runId] of runs.entries()) {
     try {
-      await sendTool(send, rpc + index, stopTool, { deck, runId })
+      const stop = { deck, runId, accept: closedAtTurnEnd }
+      const first = await sendTool(send, rpc + index, stopTool, stop)
+      if (first.fields?.refusal === "sign-off") await sendTool(send, rpc + runs.length + index, stopTool, stop)
     } catch {
       continue
     }

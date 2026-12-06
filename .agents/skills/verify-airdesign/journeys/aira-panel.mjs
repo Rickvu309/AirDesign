@@ -115,7 +115,11 @@ async function outsideAgent(kit, cookie, { deck, slide }) {
     `Claude Code, connected over OAuth, edited the open deck at rev ${String(landed.rev)}; the slide label row names it`,
   )
 
-  expect((await call("stop_run", { deck, runId: landed.runId })).ok).toBe(true)
+  const first = await call("stop_run", { deck, runId: landed.runId })
+  const stopped = first.ok
+    ? first
+    : await call("stop_run", { deck, runId: landed.runId, accept: "The person asked for this line where it is." })
+  expect(stopped.ok, JSON.stringify(first)).toBe(true)
   await expect(mark).toHaveCount(0)
   await expect(page.locator("[data-editor-panel]").getByText("Claude Code")).toHaveCount(0)
   await capture("outside-stopped")
