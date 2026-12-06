@@ -7,11 +7,17 @@ import type { Places, Span } from "./time-columns.js"
 const rules = counts({ fewestTeams: 2, mostTeams: 6 })
 const forms = ["regular", "compact"] as const
 const looks = {
-  regular: { band: "wide-solid", corner: "{part.swimlane.band.wide}", gap: "{part.time-axis.calendarInset}" },
-  compact: { band: "regular-solid", corner: "{part.swimlane.band}", gap: 0 },
+  regular: {
+    band: "wide-solid",
+    corner: "{part.swimlane.band.wide}",
+    start: "{sizing.workstreams.calendarStart}",
+    end: "{space.300}",
+  },
+  compact: { band: "regular-solid", corner: "{part.swimlane.band}", start: 0, end: 0 },
 } as const
 const inset = "{part.swimlane.inset}"
 const wordsPadding = { t: "{space.050}", r: "{space.150}", b: "{space.050}", l: "{space.150}" } as const
+const handoffInset = "{space.250}"
 
 const named = (words: string) => JSON.stringify(words)
 const listed = (words: readonly string[]) => words.map(named).join(", ")
@@ -53,6 +59,7 @@ export const workstreams = defineBlock({
     compact: { w: "{sizing.workstreams.minimum.compactW}" },
   },
   forms,
+  fitWidth: true,
   props: {
     work: items(
       ["team", "work", "start", "end"],
@@ -79,8 +86,10 @@ export const workstreams = defineBlock({
     focus: text("", 'text matching the team, piece of work or hand-off the title is about, or "" to light every lane'),
   },
   variants: [],
-  build: ({ work, handoffs, period, focus }, kit, form) => {
+  build: ({ work, handoffs, period, focus }, kit, form, width) => {
     const look = looks[form]
+    const calendarStart = look.start === 0 ? 0 : kit.number(look.start)
+    const calendarPadding = { ...noPadding, l: calendarStart, r: look.end }
     const nameless = work.find(({ team }) => team.trim() === "")
     if (nameless !== undefined)
       throw new BlockPropertyError(
@@ -126,6 +135,17 @@ export const workstreams = defineBlock({
     const earliest = Math.min(...dated.map(({ start }) => start), ...due.map(({ at }) => at))
     const latest = Math.max(...dated.map(({ end }) => end), ...due.map(({ at }) => at))
     const { months, first, count, total } = periodsOf("workstreams", period, earliest, latest)
+    const boundaries = Array.from({ length: count }, (_, at) => at * months)
+    const calendarWidth =
+      (width ?? kit.number("{layout.region.body.w}")) -
+      kit.number(look.corner) -
+      2 * kit.number(inset) -
+      calendarStart -
+      (look.end === 0 ? 0 : kit.number(look.end))
+    const monthWidth = Math.max(0, calendarWidth) / total
+    const labelInset = kit.number(wordsPadding.l)
+    const noteInset = kit.number(handoffInset)
+    const clearance = kit.number("{space.100}")
     const noteReach = kit.number("{layout.region.workstreams.noteReachPeriods}")
     const reach = months / kit.number("{layout.region.workstreams.markReachDivisor}")
 
@@ -195,7 +215,7 @@ export const workstreams = defineBlock({
               {
                 cell: cell(entry.note),
                 sizing: { w: "fill", h: "hug" },
-                padding: { ...wordsPadding, [entry.side === "after" ? "l" : "r"]: "{space.250}" },
+                padding: { ...wordsPadding, [entry.side === "after" ? "l" : "r"]: handoffInset },
               },
               [
                 kit.part("label", {
@@ -212,10 +232,42 @@ export const workstreams = defineBlock({
     const cellsOf = (entry: Entry): readonly Span[] =>
       entry.kind === "bar" ? [entry.span, entry.place] : [entry.mark, entry.note]
 
-    const rowOf = (key: string) => (row: readonly Entry[], at: number) =>
-      timeGrid(`Row ${String(at + 1)}: ${key}`, row.flatMap(cellsOf), total, (places) =>
-        row.flatMap((entry) => drawn(entry, places)),
+    const caption = (entry: Entry): Span => {
+      const bar = entry.kind === "bar"
+      const extent = bar ? entry.place : entry.note
+      const inset = bar ? labelInset : noteInset
+      const text = bar ? entry.work : entry.handoff
+      const width = kit.labelSize(text).w
+      const from = extent.from * monthWidth
+      const to = extent.to * monthWidth
+      return (bar ? entry.align === "left" : entry.side === "after")
+        ? { from: from + inset - clearance, to: from + inset + width + clearance }
+        : { from: to - inset - width - clearance, to: to - inset + clearance }
+    }
+
+    const rowOf = (key: string) => (row: readonly Entry[], at: number) => {
+      const captions = row.map(caption)
+      const guides = boundaries.filter((edge) =>
+        captions.every(({ from, to }) => edge * monthWidth < from || edge * monthWidth > to),
       )
+      return timeGrid(
+        `Row ${String(at + 1)}: ${key}`,
+        row.flatMap(cellsOf),
+        total,
+        (places) => [
+          ...guides.map((edge) =>
+            kit.part(
+              "reference-line",
+              { name: `Period guide ${String(edge / months + 1)}`, orientation: "vertical", emphasis: "muted" },
+              { cell: places.tick(edge) },
+            ),
+          ),
+          ...row.flatMap((entry) => drawn(entry, places)),
+        ],
+        0,
+        guides,
+      )
+    }
 
     const teamKeys = keysOf(teams)
     const lanes = teams.map((team, at) => {
@@ -231,7 +283,7 @@ export const workstreams = defineBlock({
           children: [
             columnFrame(
               `Rows: ${key}`,
-              { sizing: { w: "fill", h: "hug" }, padding: { ...noPadding, l: look.gap } },
+              { sizing: { w: "fill", h: "hug" }, padding: calendarPadding },
               rows.map(rowOf(key)),
             ),
           ],
@@ -243,35 +295,29 @@ export const workstreams = defineBlock({
       "Header",
       { sizing: { w: "fill", h: "hug" }, padding: { ...noPadding, b: "{space.100}" } },
       [
-        {
-          type: "frame",
-          name: "Corner",
-          props: {
-            box: originBox(look.corner, 0),
-            sizing: { w: "fixed", h: "fixed" },
-          },
-          children: [],
-        },
+        columnFrame("Corner", { box: originBox(look.corner, 0), sizing: { w: "fixed", h: "fixed" } }, []),
         columnFrame("Calendar", { sizing: { w: "fill", h: "hug" }, padding: { ...noPadding, r: inset, l: inset } }, [
           kit.part(
             "time-axis",
-            { name: "Axis", mode: form === "regular" ? "inset-calendar" : "calendar" },
+            { name: "Axis", mode: "calendar" },
             {
               sizing: { w: "fill", h: "hug" },
               children: [
-                periodGrid(
-                  "Periods",
-                  count,
-                  Array.from({ length: count }, (_, at) =>
-                    kit.part("label", {
-                      name: `Period ${String(at + 1)}`,
-                      text: periodName(period, first + at * months, at === 0),
-                      size: "caption",
-                      emphasis: "muted",
-                      align: "center",
-                    }),
+                columnFrame("Period labels", { sizing: { w: "fill", h: "hug" }, padding: calendarPadding }, [
+                  periodGrid(
+                    "Periods",
+                    count,
+                    Array.from({ length: count }, (_, at) =>
+                      kit.part("label", {
+                        name: `Period ${String(at + 1)}`,
+                        text: periodName(period, first + at * months, at === 0),
+                        size: "caption",
+                        emphasis: "muted",
+                        align: "center",
+                      }),
+                    ),
                   ),
-                ),
+                ]),
               ],
             },
           ),

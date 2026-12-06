@@ -177,7 +177,7 @@ export const useOfFunds = defineBlock({
       {
         box: { ...origin, w: "{layout.region.useOfFunds.w}", h: "{layout.region.useOfFunds.h}" },
         sizing: { w: "fixed", h: "hug" },
-        gap: "{gap.related}",
+        gap: "{space.500}",
       },
       [
         ...(heading.trim() === ""
@@ -188,21 +188,25 @@ export const useOfFunds = defineBlock({
           "Allocation",
           {
             sizing: { w: "fill", h: "hug", maxW: "{sizing.useOfFunds.allocation}" },
-            gap: "{gap.group}",
-            align: "center-left",
+            gap: kit.number("{sizing.useOfFunds.allocationGap}"),
+            align: chart ? "center-center" : "center-left",
           },
           [
             ...(chart ? [donut(parts, keys, `**${centreAmount}**\n${raiseLabel}`, kit)] : []),
-            kit.part("legend", {
-              name: "Uses",
-              treatment: "allocations",
-              allocations: parts.map(({ name, amount, share }) => ({
-                label: name,
-                amount: `${money.format(amount)} · ${percent.format(share)}`,
-              })),
-              marker: chart ? "numbered" : "none",
-              total: `${fullAmount} · ${percent.format(1)}`,
-            }),
+            kit.part(
+              "legend",
+              {
+                name: "Uses",
+                treatment: "allocations",
+                allocations: parts.map(({ name, amount, share }) => ({
+                  label: name,
+                  amount: `${money.format(amount)} · ${percent.format(share)}`,
+                })),
+                marker: chart ? "numbered" : "none",
+                total: `${fullAmount} · ${percent.format(1)}`,
+              },
+              { sizing: { w: "fill", h: "hug", maxW: "{layout.region.useOfFunds.usesW}" } },
+            ),
           ],
         ),
       ],

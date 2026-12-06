@@ -80,6 +80,7 @@
     "layout.region.useOfFunds.h": 505,
     "layout.region.useOfFunds.holeShare": 0.7,
     "layout.region.useOfFunds.smallestSliceShare": 0.06,
+    "layout.region.useOfFunds.usesW": "{part.legend.allocationWidth}",
     "layout.region.useOfFunds.w": 1200,
     "layout.region.workstreams.markReachDivisor": 4,
     "layout.region.workstreams.noteReachPeriods": 2,
@@ -131,9 +132,11 @@
     "sizing.thirtySixtyNinety.minimum.w": 1144,
     "sizing.timeline.minimum.w": 1240,
     "sizing.useOfFunds.allocation": 1080,
+    "sizing.useOfFunds.allocationGap": "{gap.group}",
     "sizing.useOfFunds.donut": 340,
     "sizing.useOfFunds.minimum.h": 505,
     "sizing.useOfFunds.minimum.w": 1040,
+    "sizing.workstreams.calendarStart": "{space.900}",
     "sizing.workstreams.minimum.compactW": 912,
     "sizing.workstreams.minimum.w": 1136
   },
@@ -142,9 +145,13 @@
     "layout.region.owners.w": 944,
     "layout.region.roadmapNames.w": 320,
     "layout.region.steps.w": 1254,
-    "sizing.useOfFunds.allocation": 1120,
+    "layout.region.useOfFunds.usesW": 744,
+    "layout.region.useOfFunds.w": 1560,
+    "sizing.useOfFunds.allocation": 1560,
+    "sizing.useOfFunds.allocationGap": "{space.400}",
     "sizing.useOfFunds.donut": 416,
-    "sizing.useOfFunds.minimum.w": 1120
+    "sizing.useOfFunds.minimum.w": 1120,
+    "sizing.workstreams.calendarStart": 80
   },
   "standard": {
     "layout.region.checklist.w": 1248,
