@@ -1,8 +1,8 @@
-import { BlockPropertyError, filled, gridMost, list, picture, records, text, counts } from "../block-props.js"
-import { type Child, originBox, rowFrame } from "../block-tree.js"
+import { BlockPropertyError, filled, gridMost, keysOf, list, picture, records, text, counts } from "../block-props.js"
+import { type Child, columnFrame, noPadding, originBox, rowFrame } from "../block-tree.js"
 import { type Answer, answerKey, answerMark, answerOf } from "./answer-marks.js"
 import { defineBlock } from "./define-block.js"
-import { gridOf, readTable, ruledRows, shared, stacked, underRule } from "./table.js"
+import { gridOf, readTable, ruledRows, shared, underRule } from "./table.js"
 import { numberColumn } from "./table-values.js"
 
 const rules = counts({ fewest: 3, most: 15, fewestAttributes: 2, mostAttributes: 6 })
@@ -25,10 +25,11 @@ export const competitorGrid = defineBlock({
   need: "compare",
   purpose: "Map where each competitor stands on what matters.",
   guidance:
-    "One row per competitor, the header row first with the attributes as columns: two to six attributes that mix figures, yes or no, and short words. Put our company first and set focus to its name, so its row is the only one set apart; order the rest by size or by the attribute the title argues about. A column of yes, partly and no draws marks the key spells out. Leave a cell empty where the answer is not known and it reads as a dash the key explains; write n/a where the attribute does not apply. Give a competitor's logo in logos to show it instead of its name. One figure per player goes to the ranking table, many yes-or-no features to the feature matrix.",
+    "Use title to state what the grid shows. One row per competitor, the header row first with the attributes as columns: two to six attributes that mix figures, yes or no, and short words. Put our company first and set focus to its name, so its row is the only one set apart; order the rest by size or by the attribute the title argues about. A column of yes, partly and no draws marks the key spells out. Leave a cell empty where the answer is not known and it reads as a dash the key explains; write n/a where the attribute does not apply. Give a competitor's logo in logos to show it instead of its name. One figure per player goes to the ranking table, many yes-or-no features to the feature matrix.",
   layout: "grid",
   minimum: { w: "{sizing.competitorGrid.minimum.w}" },
   props: {
+    title: text("", "the takeaway from the comparison, or empty when the slide already has a title"),
     rows: list(
       list(text(""), [], gridMost.columns),
       [
@@ -46,7 +47,7 @@ export const competitorGrid = defineBlock({
     logos: records({ company: filled(""), picture: picture() }, [], { min: 0, max: rules.most }),
   },
   variants: [],
-  build: ({ rows, focus, logos }, kit) => {
+  build: ({ title, rows, focus, logos }, kit) => {
     const block = "competitor-grid"
     const { header, body, names, rowNames } = readTable(block, rows, [], ["Highlight"], ["Header", "Key"])
     const attributes = header.length - 1
@@ -140,19 +141,30 @@ export const competitorGrid = defineBlock({
     const nameShare = kit.number("{layout.region.competitorGrid.nameShare}")
     const nameColumn = (attributes * nameShare) / (1 - nameShare)
     const grid = gridOf(shared([nameColumn, ...header.slice(1).map(() => 1)]), 0, underRule)
-    return {
-      type: "frame",
-      name: "Competitor grid",
-      props: {
-        box: originBox("{layout.region.body.w}", 0),
-        sizing: { w: "fixed", h: "hug" },
-        layout: stacked,
-      },
-      children: [
-        ...(shown.length === 0 ? [] : [answerKey(kit, shown, words)]),
+    const titleName = keysOf(["Title"], () => "Headline", rowNames)[0]!
+    return columnFrame(
+      "Competitor grid",
+      { box: originBox("{layout.region.body.w}", 0), sizing: { w: "fixed", h: "hug" } },
+      [
+        ...(title.trim() === ""
+          ? []
+          : [
+              rowFrame(
+                titleName,
+                { sizing: { w: "fill", h: "hug" }, padding: { ...noPadding, l: gutter, b: "{gap.group}" } },
+                [kit.part("header", { name: "Heading", text: title })],
+              ),
+            ]),
+        ...(shown.length === 0
+          ? []
+          : [
+              rowFrame("Key", { sizing: { w: "fill", h: "hug" }, align: "center-center" }, [
+                rowFrame("Glossary", { sizing: { w: "hug", h: "hug" } }, [answerKey(kit, shown, words)]),
+              ]),
+            ]),
         ...ruledRows(kit, { header: heads, body: players, rowNames, total: false, grid }),
       ],
-    }
+    )
   },
   advice: "Keep the players and attributes the title argues about, and sum the rest in one Other players row.",
 })

@@ -1,4 +1,4 @@
-import { BlockPropertyError, filled, type Item, items, keysOf, list, counts } from "../block-props.js"
+import { BlockPropertyError, filled, type Item, items, keysOf, list, text, counts } from "../block-props.js"
 import { type Child, columnFrame, gridFrame, noPadding, originBox, plotFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
@@ -20,6 +20,8 @@ type Slot = {
   readonly range: string
   readonly tone: "positive" | "negative" | "total"
 }
+
+const barTone = { positive: "positive", negative: "total", total: "pair" } as const
 
 function amountOf(said: string): { readonly value: number; readonly unit: Unit } | undefined {
   const found = money.exec(said.trim())
@@ -51,7 +53,7 @@ function plotted(kit: Kit, { key, value, said, tone }: Slot, left: number): read
       : [
           kit.part(
             "bar",
-            { name: `Bar: ${key}`, orientation: "vertical", tone: tone === "total" ? "accent" : tone },
+            { name: `Bar: ${key}`, orientation: "vertical", tone: barTone[tone] },
             { plot: { x: [left, left + 1], y: [0, value] } },
           ),
         ]),
@@ -84,7 +86,7 @@ function nameFrame(kit: Kit, { key, name, range, tone }: Slot, at: number): Chil
         text: name,
         size: "small",
         align: "center",
-        emphasis: tone === "total" ? "emphasised" : "default",
+        weight: tone === "total" ? "bold" : "regular",
       }),
       ...(range === ""
         ? []
@@ -98,10 +100,11 @@ export const costBenefit = defineBlock({
   need: "compare",
   purpose: "Show what an investment costs, what it returns and the net.",
   guidance:
-    'Give the benefits and the costs, each with its amount in one unit, such as £12.4m, and its range as "£10.1m to £14.6m" when the figures are estimates. The block draws every amount on one scale from one zero line, works out the net and sets it apart. State the period, price year and discount rate in basis, and name anything that matters but was not put in money in unvalued: it is written, never drawn as zero. Up to five money lines; sum the small ones into Other costs or Other benefits. Many steps from a start to an end go to the waterfall; several options with costs and benefits to the options table.',
+    'Use title to state the takeaway. Give the benefits and the costs, each with its amount in one unit, such as £12.4m, and its range as "£10.1m to £14.6m" when the figures are estimates. The block draws every amount on one scale from one zero line, works out the net and sets it apart. State the period, price year and discount rate in basis, and name anything that matters but was not put in money in unvalued: it is written, never drawn as zero. Up to five money lines; sum the small ones into Other costs or Other benefits. Many steps from a start to an end go to the waterfall; several options with costs and benefits to the options table.',
   layout: "plot",
   minimum: { w: "{sizing.costBenefit.minimum.w}" },
   props: {
+    title: text("", "the takeaway from the estimate, or empty when the slide already has a title"),
     benefits: items(["name", "amount", "range"], [{ name: "Benefits", amount: "£12.4m", range: "£10.1m to £14.6m" }], {
       min: 1,
       max: rules.mostLines - 1,
@@ -126,7 +129,7 @@ export const costBenefit = defineBlock({
     ),
   },
   variants: [],
-  build: ({ benefits, costs, basis, unvalued }, kit) => {
+  build: ({ title, benefits, costs, basis, unvalued }, kit) => {
     const lines = [...benefits, ...costs]
     if (lines.length > rules.mostLines)
       throw new BlockPropertyError(
@@ -213,6 +216,7 @@ export const costBenefit = defineBlock({
       "Cost benefit",
       { box: originBox("{layout.region.body.w}", 0), sizing: { w: "fixed", h: "hug" }, gap: "{gap.group}" },
       [
+        ...(title.trim() === "" ? [] : [kit.part("header", { name: "Title", text: title })]),
         gridFrame("Equation", { sizing: { w: "fill", h: "hug" }, columns, rows: ["hug", "hug"] }, [
           plotFrame(
             "Plot",
