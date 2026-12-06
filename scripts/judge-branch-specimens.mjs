@@ -1,10 +1,10 @@
 const branchBox = (x, y, w, h) => ({ x, y, w, h, rotation: 0, flipH: false, flipV: false })
 const branchFixed = { w: "fixed", h: "fixed" }
-const branchChip = { w: 108, h: 64 }
+const branchChip = { w: 84, h: 64 }
 const branchColumns = [
-  { span: 228, wrap: true },
-  { span: 240, wrap: true },
-  { span: 388, wrap: false },
+  { width: 444, wrap: true },
+  { width: 456, wrap: true },
+  { width: 604, wrap: false },
 ]
 
 function branchLabelGap(node) {
@@ -28,7 +28,7 @@ export function branchSpecimens(kit) {
     },
   ]
   return cases.flatMap(({ hard, route = "straight", label, ...sample }) =>
-    branchColumns.map(({ span, wrap }, column) => {
+    branchColumns.map(({ width, wrap }, column) => {
       const cardinality = sample.weight === "cardinality"
       const from = cardinality ? "Cart" : "Plan"
       const to = cardinality ? "Item" : "Ship"
@@ -53,12 +53,12 @@ export function branchSpecimens(kit) {
           type: "frame",
           name: "Branch and endpoints",
           props: {
-            box: branchBox(0, 0, branchChip.w * 2 + span, height),
+            box: branchBox(0, 0, width, height),
             sizing: branchFixed,
           },
           children: [
             endpoint(from, 0, fromY),
-            endpoint(to, branchChip.w + span, toY),
+            endpoint(to, width - branchChip.w, toY),
             branchLabelGap(kit.part("branch", props)),
           ],
         },
