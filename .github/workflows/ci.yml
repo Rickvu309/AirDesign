@@ -56,7 +56,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          fetch-depth: 0
+          fetch-depth: ${{ (matrix.part != 'source' && matrix.part != 'scripts') && 1 || 0 }}
       - id: work
         env:
           PART: ${{ matrix.part }}
@@ -73,11 +73,12 @@ jobs:
           cache: pnpm
       - if: steps.work.outputs.needed == 'true'
         run: pnpm install --frozen-lockfile
-      - if: steps.work.outputs.needed == 'true'
+      - if: steps.work.outputs.needed == 'true' && matrix.part != 'scripts' && !(matrix.part == 'source' && matrix.unitTests == '[]')
         uses: ./.github/actions/playwright
         with:
+          chromium: ${{ matrix.part != 'source' }}
           font-layout: ${{ matrix.part == 'browser' && (!matrix.browserSpecs || contains(matrix.browserSpecs, 'tests/browser/font-layout.spec.ts')) }}
-      - if: steps.work.outputs.needed == 'true'
+      - if: steps.work.outputs.needed == 'true' && (matrix.part == 'source' || matrix.part == 'scripts')
         uses: ./.github/actions/tla
       - if: steps.work.outputs.needed == 'true' && matrix.part == 'source'
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
@@ -87,7 +88,7 @@ jobs:
           path: ~/.cache/airdesign/spec-results
           key: spec-results-${{ hashFiles('specs/**') }}
           restore-keys: spec-results-
-      - if: steps.work.outputs.needed == 'true'
+      - if: steps.work.outputs.needed == 'true' && matrix.part != 'scripts' && !(matrix.part == 'source' && matrix.unitTests == '[]')
         uses: ./.github/actions/postgres
       - if: matrix.part != 'pdf' && steps.work.outputs.needed == 'true'
         run: pnpm check --part=${{ matrix.part }}${{ matrix.shard && format(' --shard={0}', matrix.shard) || '' }}

@@ -1,6 +1,9 @@
 name: playwright
 description: Puts Chromium where Playwright looks and the font shelf where the preview server looks.
 inputs:
+  chromium:
+    description: Install or restore Chromium for browser tests.
+    default: "true"
   font-layout:
     description: Fill the shelf for the font layout differential spec.
     default: "false"
@@ -8,15 +11,17 @@ runs:
   using: composite
   steps:
     - id: version
+      if: inputs.chromium == 'true'
       shell: bash
       run: echo "version=$(pnpm exec playwright --version | awk 'NF { print $NF }')" >> "$GITHUB_OUTPUT"
     - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+      if: inputs.chromium == 'true'
       continue-on-error: true
       id: chromium
       with:
         path: ~/.cache/ms-playwright
         key: playwright-chromium-shell-${{ runner.os }}-${{ steps.version.outputs.version }}
-    - if: steps.chromium.outputs.cache-hit != 'true'
+    - if: inputs.chromium == 'true' && steps.chromium.outputs.cache-hit != 'true'
       shell: bash
       run: pnpm exec playwright install --only-shell chromium
     - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9

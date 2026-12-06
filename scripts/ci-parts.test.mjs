@@ -221,5 +221,19 @@ same(
   steps.filter((step) => onlyOn(step, "pdf")).every((step) => step.if.includes("steps.work.outputs.needed == 'true'")),
   true,
 )
+const depthFor = (part) =>
+  new Function(
+    `return ${steps[0].with["fetch-depth"]
+      .replace(/^\$\{\{|\}\}$/g, "")
+      .replaceAll("matrix.part", JSON.stringify(part))
+      .replaceAll("!=", "!==")
+      .replaceAll("==", "===")
+      .replaceAll("!===", "!==")}`,
+  )()
+same(
+  "the source and scripts parts read the whole history for commit-authors, linear-branch and timings; the others take one commit",
+  ["source", "scripts", "browser", "design", "pdf"].map(depthFor),
+  [0, 0, 1, 1, 1],
+)
 if (failures > 0) process.exit(1)
 console.log("ci-parts: all assertions passed")
