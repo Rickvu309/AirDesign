@@ -246,7 +246,18 @@ const layouts = new Map([
       rowExtras: { "Long text": 24 },
     },
   ],
-  ["row", { ...byColumn, explicitHardCases: true, rowExtras: { "Long text": 24 } }],
+  [
+    "row",
+    {
+      ...byColumn,
+      explicitHardCases: true,
+      columns: [234, 666, 1210],
+      widths: [376, 488, 632],
+      ink: { left: 12 },
+      emptyHeight: 76,
+      rowExtras: { "Long text": 28 },
+    },
+  ],
   [
     "rule",
     {

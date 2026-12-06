@@ -1,4 +1,7 @@
-const widths = [376, 488, 710]
+import { layoutFor } from "./judge-part-layouts.mjs"
+
+const textColumns = [{ fr: 2 }, { fr: 1 }, { px: 48 }]
+const numberColumns = [{ fr: 3 }, { px: 96 }, { fr: 2 }]
 const lines = [
   ["Enterprise", "Europe", "18.6"],
   ["Mid-market", "Nordics", "12.4"],
@@ -12,6 +15,7 @@ const cases = [
     hard: "Long text",
     rows: [lines[0], ["Sign two Benelux staffing agencies", "Europe", "15.2"], lines[2]],
   },
+  { hard: "Empty text", rows: [["Enterprise", "", "18.6"]] },
   {
     hard: "Number text",
     rows: [
@@ -23,8 +27,10 @@ const cases = [
 ]
 
 export function rowSpecimens(kit) {
+  const { widths } = layoutFor("row")
   return cases.flatMap(({ emphasis = "default", marked, hard, rows = lines }) =>
     widths.map((width, column) => {
+      const numbers = hard === "Number text"
       const ruled = rows.map((entries, index) => {
         const ink = index === marked ? emphasis : "default"
         return kit.part(
@@ -34,10 +40,10 @@ export function rowSpecimens(kit) {
             sizing: { w: "fill", h: "hug" },
             layout: {
               mode: "grid",
-              columns: [{ px: 176 }, { fr: 1 }, { px: 64 }],
+              columns: numbers ? numberColumns : textColumns,
               rows: ["hug"],
-              gap: "{space.150}",
-              padding: { t: "{space.100}", r: 0, b: "{space.100}", l: 0 },
+              gap: numbers ? "{space.200}" : "{space.250}",
+              padding: { t: "{space.075}", r: 0, b: "{space.075}", l: 0 },
             },
             children: entries.map((text, at) =>
               kit.part("cell", {
@@ -45,7 +51,7 @@ export function rowSpecimens(kit) {
                 text,
                 role: "compact",
                 emphasis: ink,
-                align: at === 0 || (at === 1 && hard !== "Number text") ? "start" : "end",
+                align: at === 0 || (at === 1 && !numbers) ? "start" : "end",
               }),
             ),
           },
