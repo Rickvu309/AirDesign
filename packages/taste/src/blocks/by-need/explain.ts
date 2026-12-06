@@ -62,6 +62,7 @@ import { ragPipeline } from "../rag-pipeline.js"
 import { referenceStack } from "../reference-stack.js"
 import { requestPath } from "../request-path.js"
 import { sequenceDiagram } from "../sequence-diagram.js"
+import { serviceMesh } from "../service-mesh.js"
 import { sharedResponsibility } from "../shared-responsibility.js"
 import { stageGate } from "../stage-gate.js"
 import { stakeholderMap } from "../stakeholder-map.js"
@@ -144,6 +145,7 @@ export const explain = [
   referenceStack,
   requestPath,
   sequenceDiagram,
+  serviceMesh,
   sharedResponsibility,
   stageGate,
   stakeholderMap,

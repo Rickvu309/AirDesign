@@ -1,0 +1,127 @@
+{
+  "name": "service-mesh",
+  "kind": "block",
+  "exhibits": ["architecture-diagram", "technical-figure"],
+  "layout": "graph",
+  "job": "Use service-mesh to show how a sidecar mesh mediates network calls: each shown workload is bound to its own proxy, inter-workload traffic joins proxies, and a distinct policy link reaches the proxies. Mark mTLS where the depicted link actually uses it. Use control-data-plane for a two-plane split without per-workload proxies.",
+  "references": [
+    {
+      "title": "Istio, Deployment architecture in sidecar mode",
+      "url": "https://istio.io/latest/docs/ops/deployment/architecture/",
+      "what was measured": "Architecture overview: two service-proxy pairs across the data plane, with a separate Istiod discovery/configuration/certificate path. Source 1920 × 1080 px SVG raster, fitted to 1920 × 1080 without cropping. Element-name ink height: 28 px (Service A). Gap: 500 px (horizontal separation between the two proxy rectangles). Zone padding: 43 px (mesh left boundary to data-plane left boundary)."
+    },
+    {
+      "title": "Istio, Security concepts",
+      "url": "https://istio.io/latest/docs/concepts/security/",
+      "what was measured": "Security architecture: two service-proxy pairs, gateway boundaries, mTLS labels, separate control interface and key. Source 1800 × 856 px SVG raster, fitted to 1920 × 1080 without cropping. Element-name ink height: 23 px (Service A). Gap: 431 px (clearance along Service A proxy-to-Service B proxy traffic). Zone padding: 63 px (left edge of mesh border to data-plane panel left edge)."
+    },
+    {
+      "title": "Kuma 2.14, Architecture",
+      "url": "https://kuma.io/docs/2.14.x/introduction/architecture/",
+      "what was measured": "Components, diagram 07. Workload-to-Envoy bindings, an Envoy-to-Envoy serving link and a separate gRPC configuration path. Source 987 × 507 px, fitted to 1920 × 1080 without cropping. Element-name ink height: 20 px (SERVICE). Gap: 662 px (clear traffic span between the two Envoy boxes). Zone padding: 28 px (outer group’s left edge to the first service box)."
+    },
+    {
+      "title": "Linkerd, Architecture",
+      "url": "https://linkerd.io/docs/reference/architecture/index.html",
+      "what was measured": "Architecture figure. A single app/proxy Pod plus Linkerd namespace, destination, identity and proxy injector. Source 1200 × 1184 px, fitted to 1920 × 1080 without cropping. Element-name ink height: 25 px (Application). Gap: 42 px (vertical application-to-proxy gap). Zone padding: 27 px (left Pod panel edge to application box)."
+    }
+  ],
+  "rules": [
+    {
+      "id": "service-mesh-sidecar-pair",
+      "rule": "Does every depicted mesh workload have its own visibly paired proxy?",
+      "source": {
+        "id": "G4-ARC-ISTIO-ARCH",
+        "section": "Architecture: 'The data plane is composed of a set of intelligent proxies (Envoy) deployed as sidecars'; Components / Envoy: 'Envoy proxies are deployed as sidecars to services'."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "service-mesh-proxy-to-proxy",
+      "rule": "Does the depicted inter-workload call run between the paired proxies, with local workload attachment clear at each endpoint?",
+      "source": {
+        "id": "G4-ARC-KUMA-ARCH",
+        "section": "Architecture: 'All of your mesh traffic flows through these proxies on its way to its destination'; diagram 07 shows each service talking to its own data plane proxy. (The draft cited 'Components', which does not say this.)"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "service-mesh-policy-path",
+      "rule": "Can the reader distinguish a policy or configuration channel reaching the proxies from the route carrying application traffic?",
+      "source": {
+        "id": "G4-ARC-ISTIO-ARCH",
+        "section": "Istiod: it 'converts high level routing rules … into Envoy-specific configurations, and propagates them to the sidecars at runtime'; Envoy: 'Envoy proxies are the only Istio components that interact with data plane traffic'."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "service-mesh-mtls-on-hop",
+      "rule": "When the call uses mutual TLS, is the mTLS mark on the protected proxy-to-proxy hop?",
+      "source": {
+        "id": "G4-ARC-ISTIO-SEC",
+        "section": "Mutual TLS authentication: 'The client side Envoy and the server side Envoy establish a mutual TLS connection, and Istio forwards the traffic from the client side Envoy to the server side Envoy.'"
+      },
+      "basis": "standard",
+      "when": "The example depicts a mutual-TLS call."
+    },
+    {
+      "id": "service-mesh-key",
+      "rule": "Does the key explain every line style, border and mark the diagram uses, and repeat nothing already labelled in place? An icon inside a card that names its service is labelled by that card.",
+      "source": {
+        "id": "C4C",
+        "section": "General: 'Does the diagram have a key/legend?'; Elements: meaning of colours and border styles."
+      },
+      "basis": "standard"
+    }
+  ],
+  "range": [
+    {
+      "case": "Smallest box, 1248 × 680 px in 4:3 and 1400 × 680 px in wide (measured)",
+      "expected": "Two pods, each a workload beside its own sidecar proxy, stacked in the Workloads and Sidecar proxies columns, with the control plane in its own column. Measured in all six styles with 0 layout and 0 line problems: the 4:3 body, 1248 × 680 px; in wide the cards grow with the body and need 1395 px, rounded to 1400 px. Below these, ask for a box at least that big."
+    },
+    {
+      "case": "Two workloads",
+      "expected": "Draw one pair per workload, one proxy-to-proxy call, one distinct configuration link and the configured security mode."
+    },
+    {
+      "case": "Most on one slide",
+      "expected": "Two workload-proxy pairs, one control plane and the calls between the two proxies. Each pod is a band across the Workloads and Sidecar proxies columns, the workload beside its proxy, and the control plane sits in its own column with a dotted configuration link to each proxy. Measured: three pods need 769-805 px of the 680 px body height and four need 1005-1051 px, in wide and 4:3, so a third pod is refused; split the mesh by call."
+    },
+    {
+      "case": "Long workload or policy name",
+      "expected": "Wrap the workload name to two lines. Keep a short policy purpose by the link and place its full name in the key or control band."
+    },
+    {
+      "case": "Missing proxy binding, policy source or transport mode",
+      "expected": "Ask for the missing binding or policy channel. Label the path security only where the transport mode is known."
+    },
+    {
+      "case": "Outside the range",
+      "expected": "Split by one mesh call or policy question. Use control-data-plane for plane responsibilities without per-workload proxies."
+    }
+  ],
+  "measures": [
+    {
+      "id": "service-mesh-sampled-gap",
+      "what": "Clear gap between the indicated marks",
+      "how": "Read the clear distance between the referenced proxy pair, or the app–proxy pairing in Linkerd’s single-Pod exhibit. Measure at the proportional 1920 × 1080 fit.",
+      "min": 42,
+      "max": 662,
+      "unit": "px",
+      "basis": "Observed approximate min–max from 4 annotated reference measurements. References mark inapplicable geometry explicitly. These are observed drawing values."
+    },
+    {
+      "id": "service-mesh-zone-inset",
+      "what": "Inward distance from an enclosing boundary",
+      "how": "Read horizontal inset from the selected mesh or Pod boundary to the inner data-plane group or first workload box. Measure at the proportional 1920 × 1080 fit.",
+      "min": 16,
+      "max": 63,
+      "unit": "px",
+      "basis": "Observed approximate min–max from 4 annotated reference measurements. References mark inapplicable geometry explicitly. These are observed drawing values. The minimum is 16 px, the shared zone inset every zoned block draws (as trust-zones, ZD10); the references' 27 px was an outer mesh group, not a pod."
+    }
+  ],
+  "evidenceNotes": [
+    "Istio and Kuma depict the per-workload sharing boundary and separate configuration channel. Linkerd’s figure shows one endpoint only. The chosen sidecar grammar comes from the settled block scope."
+  ],
+  "instead": ["legend-only-if-needed"]
+}
