@@ -283,6 +283,11 @@ export const medicalImagePanel = defineBlock({
           : viewLimits.four
     const box = pictureBox(aspect, { w: kit.number(limit.w), h: kit.number(limit.h) })
     const inset = kit.number("{layout.region.medicalImagePanel.annotationInset}")
+    const sideInset = kit.number("{layout.region.medicalImagePanel.sideInset}")
+    const gutter = kit.number("{space.300}")
+    const imageWidth = views.length * box.w + (views.length - 1) * gutter
+    const captionWidth = Math.max(imageWidth, kit.number("{layout.region.medicalImagePanel.caption.minimum.w}"))
+    const captionPlace = { sizing: { w: "fill", h: "hug", maxW: captionWidth } } as const
     const keys = keysOf(
       views.map(
         ({ picture, modality, plane, sequence }) => picture || [modality, plane, sequence].filter(Boolean).join(" "),
@@ -326,7 +331,7 @@ export const medicalImagePanel = defineBlock({
 
     const row: LayoutFrame = rowFrame(
       "Clinical views",
-      { sizing: { w: "hug", h: "hug" }, gap: "{space.300}" },
+      { sizing: { w: "hug", h: "hug" }, gap: gutter },
       entries.map(({ letter, image, side, arrows, calibration, key }) => {
         const name = `View: ${key}`
         const marks =
@@ -371,7 +376,10 @@ export const medicalImagePanel = defineBlock({
                     "marker-number",
                     { name: `${name} side`, letter: side },
                     {
-                      plot: side === "R" ? { x: 0, y: 0, align: "bottom-left" } : { x: 1, y: 0, align: "bottom-right" },
+                      plot:
+                        side === "R"
+                          ? { x: sideInset, y: inset, align: "bottom-left" }
+                          : { x: 1 - sideInset, y: inset, align: "bottom-right" },
                     },
                   ),
                 ]),
@@ -391,7 +399,7 @@ export const medicalImagePanel = defineBlock({
     const sharedView = [sameModality ? first.modality.trim() : "", samePlane ? first.plane.trim() : ""].filter(Boolean)
     const sharedDetails = sharedView.length === 0 ? "" : `All views · ${sharedView.join(" · ")}`
     const commonMark = first?.mark && entries.every(({ mark }) => mark === first.mark) ? first.mark : ""
-    const captionFinding = commonMark === "" ? finding : `${finding} Arrows point to ${commonMark}.`
+    const captionFinding = commonMark === "" ? finding : `${finding}\nArrows point to ${commonMark}.`
     const scaleNote =
       size.trim() || (entries.some(({ calibration }) => calibration === undefined) ? "Physical scale unavailable." : "")
     const credits = [scaleNote, credit.trim()].filter(Boolean).join(" ")
@@ -407,12 +415,12 @@ export const medicalImagePanel = defineBlock({
         text: `**${letter}**  ${view}.${marks} ${detail.trim()}`.trim(),
       })
     })
-    const caption: LayoutFrame = columnFrame("Caption", { sizing: { w: "fill", h: "hug" } }, [
-      kit.part("caption", { name: "Finding", text: captionFinding, size: "compact" }),
+    const caption: LayoutFrame = columnFrame("Caption", captionPlace, [
+      kit.part("caption", { name: "Finding", text: captionFinding, size: "compact", ink: "inherit" }),
       ...(sharedDetails === ""
         ? []
         : [kit.part("caption", { name: "Shared view details", text: sharedDetails, size: "compact" })]),
-      ...captions,
+      rowFrame("View captions", { sizing: { w: "fill", h: "hug" }, gap: gutter }, captions),
     ])
     return columnFrame(
       "Medical image panel",
@@ -436,7 +444,9 @@ export const medicalImagePanel = defineBlock({
         kit.part("header", { name: "Title", text: title, size: "small" }),
         row,
         caption,
-        ...(credits === "" ? [] : [kit.part("caption", { name: "Credit", text: credits, size: "compact" })]),
+        ...(credits === ""
+          ? []
+          : [kit.part("caption", { name: "Credit", text: credits, size: "compact" }, captionPlace)]),
       ],
     )
   },

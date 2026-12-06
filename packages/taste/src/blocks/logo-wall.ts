@@ -9,7 +9,7 @@ import {
   text,
   counts,
 } from "../block-props.js"
-import { rowFrame, type Child, type LayoutFrame, columnFrame, originBox } from "../block-tree.js"
+import { rowFrame, columnFrame, originBox } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
@@ -43,24 +43,28 @@ function marksOf(logos: readonly Entry[]): readonly Mark[] {
   })
 }
 
-function rowsOf(kit: Kit, marks: readonly Mark[], keys: readonly string[], most: number): readonly LayoutFrame[] {
+function rowsOf(kit: Kit, marks: readonly Mark[], keys: readonly string[], most: number, gap: number) {
   const rows = Math.ceil(marks.length / most)
-  const perRow = Math.ceil(marks.length / rows)
-  return Array.from({ length: rows }, (_, row) =>
-    rowFrame(
+  const perRow = Math.floor(marks.length / rows)
+  const extra = marks.length % rows
+  return Array.from({ length: rows }, (_, row) => {
+    const start = row * perRow + Math.min(row, extra)
+    const end = start + perRow + Number(row < extra)
+    return rowFrame(
       `Row ${String(row + 1)}`,
-      { sizing: { w: "hug", h: "hug" }, gap: "{gap.related}", align: "center-center" },
-      marks.slice(row * perRow, (row + 1) * perRow).map(({ company, picture, ratio }, at): Child =>
+      { sizing: { w: "hug", h: "hug" }, gap, align: "center-center" },
+      marks.slice(start, end).map(({ company, picture, ratio }, at) =>
         kit.part("logo", {
-          name: `Logo: ${keys[row * perRow + at]!}`,
+          name: `Logo: ${keys[start + at]!}`,
           company,
           picture,
           ratio,
+          size: "large",
           padding: "regular",
         }),
       ),
-    ),
-  )
+    )
+  })
 }
 
 export const logoWall = defineBlock({
@@ -71,8 +75,7 @@ export const logoWall = defineBlock({
   layout: "grid",
   minimum: { w: "{sizing.logoWall.minimum.w}" },
   partBindings: {
-    "part.logo.width": "part.logo.large.w",
-    "part.logo.size": "part.logo.large.h",
+    "part.logo.large.h": "layout.region.logoWall.tile.h",
   },
   props: {
     title: text("AirDesign is built with these thirteen tools and standards", titleMeaning),
@@ -103,16 +106,22 @@ export const logoWall = defineBlock({
   build: ({ title, logos }, kit) => {
     const marks = marksOf(logos)
     const keys = keysOf(marks.map(({ company }) => company))
+    const columns = Math.ceil(marks.length / Math.ceil(marks.length / logoWallRules.inRow))
+    const gap = kit.number("{layout.region.logoWall.columnGap}")
+    const slotWidth = kit.number("{part.logo.large.w}") + kit.number("{part.logo.plate.inset}")
+    const width = columns * slotWidth + (columns - 1) * gap
     return columnFrame(
       "Logo wall",
-      { box: originBox("{layout.region.body.w}", 0), sizing: { w: "fixed", h: "hug" }, gap: "{gap.section}" },
+      { box: originBox("{layout.region.body.w}", 0), sizing: { w: "fixed", h: "hug" }, align: "top-center" },
       [
-        ...(title.trim() === "" ? [] : [kit.part("header", { name: "Title", text: title, size: "small" })]),
-        columnFrame(
-          "Logos",
-          { sizing: { w: "fill", h: "hug" }, gap: "{gap.related}", align: "top-center" },
-          rowsOf(kit, marks, keys, logoWallRules.inRow),
-        ),
+        columnFrame("Exhibit", { box: originBox(width, 0), sizing: { w: "fixed", h: "hug" }, gap: "{gap.section}" }, [
+          ...(title.trim() === "" ? [] : [kit.part("header", { name: "Title", text: title, size: "small" })]),
+          columnFrame(
+            "Logos",
+            { sizing: { w: "fill", h: "hug" }, gap: "{gap.related}", align: "top-center" },
+            rowsOf(kit, marks, keys, logoWallRules.inRow, gap),
+          ),
+        ]),
       ],
     )
   },

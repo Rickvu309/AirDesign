@@ -228,6 +228,7 @@ function namesBeside(
       part: "value-label",
       side,
       from: "centre",
+      emphasis: "emphasised",
       text: site.name,
     }
   })
@@ -364,7 +365,12 @@ export const locationMap = defineBlock({
     const attribution = [siteSource, siteSource === "" ? mapSource : `Boundaries: ${mapSource}`]
       .filter(Boolean)
       .join("\n")
-    const map = mapPlot("Main map", land, bounds, { size: mainSize, padding }, pinsOf(main), kit)
+    const solo = !compact && insetBounds === undefined && key === undefined && unmapped.length === 0
+    const viewsWidth = solo
+      ? kit.number("{layout.region.locationMap.views.solo.w}")
+      : kit.number("{layout.region.locationMap.views.w}")
+    const mapPadding = solo ? { ...padding, sides: (viewsWidth - mainSize.w) / 2 } : padding
+    const map = mapPlot("Main map", land, bounds, { size: mainSize, padding: mapPadding }, pinsOf(main), kit)
     const insetFrame: Child[] =
       insetBounds === undefined || insetSize === undefined
         ? []
@@ -400,7 +406,7 @@ export const locationMap = defineBlock({
       rowFrame(
         "Map views",
         {
-          box: originBox("{layout.region.locationMap.views.w}", 0),
+          box: originBox(viewsWidth, 0),
           sizing: { w: "fixed", h: "hug" },
           gap: "{space.300}",
         },
@@ -435,7 +441,11 @@ export const locationMap = defineBlock({
             ]
           : [chartHeader({ title, subtitle }, kit)]),
         exhibit,
-        ...sourceLine(kit, attribution, undefined, { name: "Attribution", breaks: "preserve", textSize: "caption" }),
+        ...sourceLine(kit, attribution, solo ? { sizing: { w: "fill", h: "hug", maxW: viewsWidth } } : undefined, {
+          name: "Attribution",
+          breaks: "preserve",
+          textSize: "caption",
+        }),
       ],
     }
   },
