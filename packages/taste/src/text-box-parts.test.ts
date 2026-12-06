@@ -142,23 +142,25 @@ describe("the quote", () => {
   for (const look of looks)
     it(`sets the words apart with who said them below, in every size and emphasis alone in ${look.label}`, () => {
       for (const emphasis of emphases)
-        for (const size of ["regular", "large"] as const) {
+        for (const size of ["small", "regular", "large"] as const) {
           const drawn = drawnPart((kit) => kit.part("quote", { name: "Voice", emphasis, size }), look)
           expect(drawn.problems, `${size} ${emphasis}`).toEqual([])
           const words = drawn.layer("Voice words")
           const by = drawn.layer("Voice by")
           expect(by.box.y).toBeGreaterThan(words.box.y + words.box.h)
           expect(by.box.x).toBe(words.box.x)
-          const quoted = words.resolved.text!.lines[0]!.runs[0]!.size
-          const named = by.resolved.text!.lines[0]!.runs[0]!.size
+          const quoteRun = words.resolved.text!.lines[0]!.runs[0]!
+          const bylineRun = by.resolved.text!.lines[0]!.runs[0]!
+          const quoted = quoteRun.size
+          const named = bylineRun.size
           expect(quoted).toBeGreaterThanOrEqual(24)
           expect(quoted).toBeLessThanOrEqual(61)
           expect(named / quoted).toBeGreaterThanOrEqual(0.46)
           expect(named / quoted).toBeLessThanOrEqual(1)
-          expect(spansOf(by.stored)).toEqual([
-            { end: 9, bold: true, color: { var: "text" } },
-            { end: 37, color: { var: "text2" } },
-          ])
+          expect.soft(quoteRun.font).toMatch(look.theme.fonts.body)
+          expect.soft(bylineRun.bold).toBe(emphasis !== "muted")
+          expect.soft(bylineRun.color).toEqual(emphasis === "muted" ? quoteRun.color : look.theme.colors.text)
+          expect(by.resolved.text!.lines[1]!.runs[0]!.color).toEqual(look.theme.colors.text2)
         }
     })
 

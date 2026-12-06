@@ -14,7 +14,7 @@ export const caption = definePart({
     lastWords: choice(["apart", "together"], "apart"),
     ink: choice(["quiet", "inherit"], "quiet"),
     weight: choice(["regular", "bold"], "regular"),
-    size: choice(["regular", "compact", "body", "label", "picture-label", "heading", "byline"], "regular"),
+    size: choice(["regular", "compact", "body", "label", "picture-label", "heading", "headline", "byline"], "regular"),
     detail: text(""),
   },
   variants: emphases,
@@ -26,14 +26,16 @@ export const caption = definePart({
       label: "label",
       "picture-label": "label",
       heading: "heading",
+      headline: "heading",
     },
     color: { var: "text2" },
   },
   build: ({ size, ink, weight, lastWords, detail, ...words }, { styles, color }) =>
     size === "byline"
-      ? byline(words.name, words.text, detail)
+      ? byline(words, detail)
       : textLayer(words, {
           style: styles[size],
+          ...(size === "heading" ? { fontRole: "body" } : {}),
           bold: weight === "bold",
           lastWordsTogether: lastWords === "together",
           ...(ink === "quiet" ? { color } : {}),

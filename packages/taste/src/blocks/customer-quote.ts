@@ -51,7 +51,14 @@ export const customerQuote = defineBlock({
     if (logo !== "" && (!named || firm === ""))
       refuse("logo", "a logo needs the person quoted and their company. Give person and company, or leave logo empty.")
     const byline = [role.trim(), firm].filter((part) => part !== "").join(", ")
-    const quote = kit.part("quote", { name: "Quote", words, person, role: byline, size: "large", attribution: "label" })
+    const quote = kit.part("quote", {
+      name: "Quote",
+      words,
+      person,
+      role: byline,
+      size: "headline",
+      attribution: "label",
+    })
     const voice: Child =
       picture === ""
         ? quote
