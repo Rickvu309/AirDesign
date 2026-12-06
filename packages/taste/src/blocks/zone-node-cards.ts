@@ -1,6 +1,14 @@
 import type { Place } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
-import { besideHeight, type CardText, iconBeside, labelled, labelledCaption, labelledWords } from "./card-labels.js"
+import {
+  besideHeight,
+  type CardText,
+  iconBeside,
+  labelled,
+  labelledCaption,
+  labelledWords,
+  marked,
+} from "./card-labels.js"
 import type { KeyFor, ZonePart } from "./zone-layout.js"
 
 export function cardHeightOf(
@@ -15,11 +23,11 @@ export function cardHeightOf(
   const iconGap = kit.number("{part.node.icon.gap}")
   return Math.max(
     ...parts.map(({ name, type, technology, does, icon = "" }) => {
-      if (labelled(cards, icon))
+      if (labelled(cards))
         return besideHeight(
           labelledCaption({ name, type, technology, does, icon }),
           cardWidth,
-          { inset: inset, icon: kit.number("{part.node.icon}"), gap: kit.number("{part.node.icon.gap}") },
+          { inset: inset, icon: marked(icon) ? iconSize : 0, gap: marked(icon) ? iconGap : 0 },
           kit,
         )
       const words = kit.labelSize(
@@ -45,7 +53,7 @@ export function cardsFor(
     parts
       .filter((each) => each.layer.trim() === layer)
       .map(({ name, type, technology, does, icon = "" }) => {
-        const beside = labelled(cards, icon)
+        const beside = labelled(cards)
         const node = kit.part(
           "node",
           {
@@ -59,6 +67,6 @@ export function cardsFor(
           },
           typeof place === "function" ? place(name, offset) : place,
         )
-        return beside ? iconBeside(node) : node
+        return beside && marked(icon) ? iconBeside(node) : node
       })
 }

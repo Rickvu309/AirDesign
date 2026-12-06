@@ -1,7 +1,15 @@
 import type { Cell } from "./stage-wires.js"
 import type { Kit } from "../parts/define-part.js"
 import type { Place } from "../block-tree.js"
-import { besideHeight, type CardText, iconBeside, labelled, labelledCaption, labelledWords } from "./card-labels.js"
+import {
+  besideHeight,
+  type CardText,
+  iconBeside,
+  labelled,
+  labelledCaption,
+  labelledWords,
+  marked,
+} from "./card-labels.js"
 import type { ZonePart } from "./zone-layout.js"
 
 export type CardStyle = {
@@ -28,11 +36,15 @@ export function cardHeightOf(
     Math.max(
       least,
       ...parts.map(({ name, type, technology, does, icon }) => {
-        if (labelled(cards, icon))
+        if (labelled(cards))
           return besideHeight(
             labelledCaption({ name, type, technology, does, icon }),
             cardWidth,
-            { inset: cardInset, icon: kit.number("{part.node.icon}"), gap: kit.number("{part.node.icon.gap}") },
+            {
+              inset: cardInset,
+              icon: marked(icon) ? kit.number("{part.node.icon}") : 0,
+              gap: marked(icon) ? kit.number("{part.node.icon.gap}") : 0,
+            },
             kit,
           )
         const detail = [type, technology].filter(Boolean).join(": ")
@@ -53,7 +65,7 @@ export function stageCard(
   cards: CardText = "bracketed",
 ) {
   const { name, type, technology, does, icon } = part
-  const beside = labelled(cards, icon)
+  const beside = labelled(cards)
   const node = kit.part(
     "node",
     {
@@ -71,5 +83,5 @@ export function stageCard(
       sizing: { ...fixed, minH: h, maxH: h },
     },
   )
-  return beside ? iconBeside(node) : node
+  return beside && marked(icon) ? iconBeside(node) : node
 }

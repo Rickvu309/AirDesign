@@ -203,3 +203,56 @@ describe("icons in a style that uses none", () => {
     expect(found.map(({ node }) => doom.propOf(fold.nodes.get(node), "name"))).toEqual(["bracketed-block icon"])
   })
 })
+
+function named(node: Child, name: string): Child | undefined {
+  if ((node as { name?: string }).name === name) return node
+  const children = (node as { children?: readonly Child[] }).children ?? []
+  return children.map((child) => named(child, name)).find((each) => each !== undefined)
+}
+
+const modeOf = (node: Child | undefined) =>
+  ((node as { props?: { layout?: { mode?: string } } } | undefined)?.props?.layout ?? {}).mode
+
+describe("labelled architecture cards without an icon", () => {
+  const plain = (parts: readonly ZonePart[], name: string) =>
+    parts.map((each) => (each.name === name ? { ...each, icon: "" } : each))
+  const cases = {
+    zone: (kit: ReturnType<typeof kitFor>) =>
+      zoneLayout(
+        {
+          parts: plain(zoned, "Checkout ALB"),
+          zones: [
+            { name: "eu-west-1a", icon: "" },
+            { name: "eu-west-1b", icon: "" },
+            { name: "Web tier", icon: "" },
+          ],
+          links: zoneLinks,
+          limits: { most: 3, across: 2 },
+          growth: 1.2,
+          neighboursOnly: true,
+          routing: "lanes",
+          cards: "labelled",
+          refuse,
+        },
+        kit,
+      ).child,
+    stage: (kit: ReturnType<typeof kitFor>) =>
+      stageLayout({ parts: plain(staged, "Order schema"), links: stageLinks, cards: "labelled", refuse }, kit).child,
+  }
+  const iconless = { zone: ["Checkout ALB", "EC2 1a"], stage: ["Order schema", "orders_raw"] } as const
+  for (const style of styles.filter(({ id }) => id === "consulting" || id === "midnight"))
+    for (const [name, layout] of Object.entries(cases)) {
+      const kit = kitFor(
+        { name: "card-labels-fixture" },
+        { theme: style.theme, variables: variablesOf(style.theme, size) },
+      )
+      it(`labels an icon-less ${name} card without brackets and keeps icons beside names in ${style.id}`, () => {
+        const child = layout(kit)
+        expect(drawn(child, style.theme).filter((each) => /[[\]]/u.test(each))).toEqual([])
+        const [bare, marked] = iconless[name as keyof typeof iconless]
+        expect(named(child, bare)).toBeDefined()
+        expect(modeOf(named(child, bare))).not.toBe("row")
+        expect(modeOf(named(child, marked))).toBe("row")
+      })
+    }
+})
