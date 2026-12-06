@@ -84,7 +84,14 @@ function writesOf(
   return [{ node, prop: "text", value: { ...doom.propOf(was, "text")!, ...doom.textFromMarkdown(each.chars, "body") } }]
 }
 
-const fresh = (view: doom.Doom): doom.Doom => structuredClone(view)
+const fresh = (view: doom.Doom): doom.Doom =>
+  structuredClone({
+    ...view,
+    nodes: new Map(view.nodes),
+    revs: new Map(view.revs),
+    children: new Map(view.children),
+    onces: new Map(view.onces),
+  })
 
 const wide = {
   ascent: 1,
