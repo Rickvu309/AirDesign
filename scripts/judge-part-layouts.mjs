@@ -81,7 +81,7 @@ const layouts = new Map([
     },
   ],
   ["cell", { ...byColumn, ...leftHeadings, explicitHardCases: true, ink: { left: 12 } }],
-  ["chevron", byColumn],
+  ["chevron", { ...byColumn, specimenScales: [0.82, 1, 1.17] }],
   [
     "code-mark",
     {
