@@ -79,7 +79,7 @@ export const cycle = defineBlock({
         sizing: { w: "fill", h: "hug", maxW: "{layout.region.cycle.ring.w}" },
         columns: Array.from({ length: columns }, () => ({ fr: 1 })),
         rows: ["hug", "hug", "hug"],
-        gap: "{space.400}",
+        gap: "{space.600}",
       },
       [
         ...named.map((name, at) =>
@@ -97,6 +97,7 @@ export const cycle = defineBlock({
                 {
                   name: "Hub",
                   text: hub.trim(),
+                  kind: "start",
                   size: "small",
                   align: "center",
                   tone: "light",

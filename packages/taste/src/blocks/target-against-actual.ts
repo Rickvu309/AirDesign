@@ -125,40 +125,86 @@ export const targetAgainstActual = defineBlock({
     )
     const plotRoom =
       kit.number("{sizing.targetAgainstActual.minimum.w}") - nameRoom - valueRoom - kit.number("{gap.group}")
-    const { key: legend, labels } = kit.legendNames(
-      [
-        {
-          part: "bar",
-          words: actual,
-          props: { emphasis: focus === "" ? "default" : "muted", orientation: "horizontal" },
-        },
-        { part: "target-mark", words: targetWords, key: target, props: { orientation: "vertical" } },
-      ],
-      form === "legend"
-        ? []
-        : rows.map(([name, value, aim], y) => {
-            if (value === null || value === 0 || aim === null) return []
-            const before = Math.min(value, aim)
-            const after = value - before
-            const center = before >= after ? before / 2 : before + after / 2
-            const clearance = (Math.abs(center - aim) / domain) * width
-            return [
+    const thinnest =
+      (kit.number("{sizing.targetAgainstActual.directMinimum.h}") * plotLabelHeight(kit)) /
+      kit.number("{layout.region.body.h}") /
+      rows.length
+    const aims = rows.flatMap(([, value, aim], y) => (value === null || aim === null ? [] : [{ aim, y }]))
+    const aimed = (words: string) =>
+      thinnest - Math.min(thinnest * barShare, barMax) / 2 - markMax / 2 >= kit.labelSize(words).h + valueGap
+    const atAim = (aim: number, y: number) => ({
+      plot: { x: aim, y, align: "bottom-center" as const, offset: { x: 0, y: -markMax / 2 - valueGap } },
+    })
+    const valued =
+      form !== "legend" &&
+      shared === null &&
+      aims.length > 0 &&
+      aims.every(({ aim }, at) => aimed(at === 0 ? `${target} ${said(aim)}` : said(aim)))
+    const targetEntry = {
+      part: "target-mark",
+      words: targetWords,
+      key: target,
+      props: { orientation: "vertical" },
+    } as const
+    const { key: legend, labels } = valued
+      ? kit.legendNames(
+          [targetEntry],
+          [
+            [
               {
-                place: { plot: { x: center, y } },
-                side: "inside",
-                on: light.mark(name) === "muted" ? "page" : "accent",
-                w: clearance,
-                h: Math.min(pitch * barShare, barMax),
+                place: atAim(aims[0]!.aim, aims[0]!.y),
+                text: `${target} ${said(aims[0]!.aim)}`,
+                w: width,
+                h: thinnest,
               },
-              {
-                place: { plot: { x: aim, y: y - (shared === null ? labelReach : reach) } },
-                side: "above",
-                w: clearance,
-                h: pitch,
-              },
-            ]
-          }),
-    )
+            ],
+          ],
+        )
+      : kit.legendNames(
+          [
+            {
+              part: "bar",
+              words: actual,
+              props: { emphasis: focus === "" ? "default" : "muted", orientation: "horizontal" },
+            },
+            { part: "target-mark", words: targetWords, key: target, props: { orientation: "vertical" } },
+          ],
+          form === "legend"
+            ? []
+            : rows.map(([name, value, aim], y) => {
+                if (value === null || value === 0 || aim === null) return []
+                const before = Math.min(value, aim)
+                const after = value - before
+                const center = before >= after ? before / 2 : before + after / 2
+                const clearance = (Math.abs(center - aim) / domain) * width
+                return [
+                  {
+                    place: { plot: { x: center, y } },
+                    side: "inside",
+                    on: light.mark(name) === "muted" ? "page" : "accent",
+                    w: clearance,
+                    h: Math.min(pitch * barShare, barMax),
+                  },
+                  {
+                    place: { plot: { x: aim, y: y - (shared === null ? labelReach : reach) } },
+                    side: "above",
+                    w: clearance,
+                    h: pitch,
+                  },
+                ]
+              }),
+        )
+    const aimValues: readonly Child[] = valued
+      ? aims
+          .slice(1)
+          .map(({ aim, y }) =>
+            kit.part(
+              "threshold-label",
+              { name: `Target value: ${keyAt(y)}`, text: said(aim), treatment: "direct", side: "none" },
+              atAim(aim, y),
+            ),
+          )
+      : []
     const marks: readonly Child[] = rows.flatMap(([name, value, aim], i) => {
       const key = keyAt(i)
       const valueText = value === null ? noValue : aim === null ? `${said(value)}, ${noTarget}` : said(value)
@@ -236,6 +282,7 @@ export const targetAgainstActual = defineBlock({
               ...marks,
               ...line,
               ...labels,
+              ...aimValues,
               kit.part("value-axis", {
                 side: "left",
                 at: 0,

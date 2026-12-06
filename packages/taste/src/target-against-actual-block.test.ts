@@ -88,6 +88,29 @@ describe("the target against actual block", () => {
     expect(chart.has("Key")).toBe(false)
   })
 
+  it("gives every target its value above its mark when the rows leave room, and names the bars only through their values", () => {
+    const chart = drawn("target-against-actual", {
+      rows: [
+        ["Women", 54.5, 50],
+        ["First Nations staff", 3.6, 2.6],
+        ["First language other than English", 3.8, 19],
+      ],
+      target: "Benchmark",
+      focus: "First language other than English",
+    })
+    expect(chart.text("Series: Benchmark").chars).toBe("Benchmark 50.0")
+    expect(chart.text("Target value: First Nations staff").chars).toBe("2.6")
+    expect(chart.text("Target value: First language other than English").chars).toBe("19.0")
+    expect(chart.has("Series: Actual")).toBe(false)
+    for (const [label, mark] of [
+      ["Series: Benchmark", "Target: Women"],
+      ["Target value: First language other than English", "Target: First language other than English"],
+    ] as const) {
+      expect(centre(chart.at(label))).toBeCloseTo(centre(chart.at(mark)))
+      expect(bottom(chart.at(label))).toBeLessThanOrEqual(chart.at(mark).y)
+    }
+  })
+
   it("names a shared target and its value above the line", () => {
     const chart = drawn("target-against-actual", {
       rows: [

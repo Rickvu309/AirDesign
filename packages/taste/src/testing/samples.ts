@@ -351,7 +351,7 @@ const samples: Readonly<Record<string, Sample>> = {
   },
   screenshot: {
     picture: samplePictures["airdesign-agent-at-work.png"],
-    callouts: [{ text: "Agent's slide named", x: 0.511, y: 0.065 }],
+    callouts: [{ text: "Agent at work", x: 0.511, y: 0.065 }],
     caption: "While you review slide 2, the editor shows that an agent is changing slide 3.",
   },
 }

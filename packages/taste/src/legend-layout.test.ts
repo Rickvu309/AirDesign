@@ -92,7 +92,7 @@ it.each([
   ["fan-chart", ["30% band", "60% band", "90% band"]],
   ["tornado", ["Lower input", "Higher input"]],
   ["survival-curve", ["Standard therapy", "Test therapy"]],
-  ["target-against-actual", ["Actual", "Benchmark"]],
+  ["target-against-actual", ["Benchmark"]],
 ] as const)("names the series on the %s sample", (name, labels) => {
   const block = definitions.find((block) => block.name === name)!
   const { frame } = block.build(sampleOf(name), kitFor(block))

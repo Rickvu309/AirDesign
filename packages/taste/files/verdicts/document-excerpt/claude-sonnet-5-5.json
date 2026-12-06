@@ -1,14 +1,178 @@
 {
   "block": "document-excerpt",
-  "definition": "sha256:663d9f53fe1caf2c1ed648a6f7e0c3e92bf5fca647097cbafa0186de217f4f13",
+  "definition": "sha256:a3b0e337024ed8f0d43a008db8405afd595f8cfb9d39d567c6eb82bf09516569",
   "checklist": "sha256:703c12413437763e984467f21e597d99bbd2ab273fdea41bd29a4492ca09628a",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-04",
-  "images": {},
-  "answers": {},
+  "date": "2026-12-06",
+  "images": {
+    "clinical": "sha256:026fafa4e79266640b4b8215514c763c12befb81032b62901e081e63f9abd2d7",
+    "consulting": "sha256:cb8a6cfb25e9383b15056b035b3e5a5bcc94ad50e96febbce58791368c416bbf",
+    "editorial": "sha256:212f87e1ece9c9d2c8c858fd63546930ec8efcbeac8630fd42d03ca1d1b025ad",
+    "midnight": "sha256:6d15bd6c5ec5678808f0d91062218bff2bee19bae1ca6ba053f24ce430dae5ec",
+    "neutral": "sha256:80ba770f5ad6ba9ea5314e5cd56366bcf87bf09483a7399f6a8ad3a113f45088",
+    "technical": "sha256:ccc8e03c5591579ba13a97498e1d8a9f93491b4389321595f49dc38481cd69b7"
+  },
+  "answers": {
+    "clinical": {
+      "document-excerpt-01": {
+        "answer": "yes",
+        "evidence": "Two mid-blue outline rectangles sit on the Constitution page: one around the three-line Section 1 paragraph (margin number 1711.1) and a thin one around 'have attained to the Age of twenty five Years' in clause 1711.3."
+      },
+      "document-excerpt-02": {
+        "answer": "yes",
+        "evidence": "Each pale grey-teal quote panel on the left has a thin blue leader line from its right edge to its matching outline on the page, so the enlarged Section 1 sentence and the age phrase trace straight to their boxes."
+      },
+      "document-excerpt-03": {
+        "answer": "yes",
+        "evidence": "The whole page is shown, from the 'CONSTITUTION OF THE UNITED STATES OF AMERICA' header and preamble down to the footnote block and folio 569, so the Article I passages are visible in the upper-middle of the page. The page has no paper edge on the white slide."
+      },
+      "document-excerpt-04": {
+        "answer": "yes",
+        "evidence": "The grey subtitle under the headline reads 'U.S. Constitution · Senate Manual p. 569', naming the document and page; the page itself also shows 569 at the bottom and the ARTICLE I heading."
+      },
+      "document-excerpt-05": {
+        "answer": "yes",
+        "evidence": "The author's bold headline 'Article I establishes Congress and sets eligibility' and grey source line sit above and apart from the quotes; the document's own words appear only in curly quotation marks on tinted panels."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black bold headline on white is far above 4.5:1; the slate-grey source line and dark quote text on the pale tint panels also read clearly."
+      }
+    },
+    "consulting": {
+      "document-excerpt-01": {
+        "answer": "yes",
+        "evidence": "Bright blue rectangles frame the Section 1 paragraph (beside margin number 1711.1) and the shorter 'have attained to the Age of twenty five Years' line, both clearly distinct from the black page text."
+      },
+      "document-excerpt-02": {
+        "answer": "yes",
+        "evidence": "Blue angled leader lines run from the right edge of the larger light-grey quote panels to the two blue frames, so the four-line Section 1 quote and the age phrase connect to their sources."
+      },
+      "document-excerpt-03": {
+        "answer": "yes",
+        "evidence": "The full page is visible from the Constitution title block and preamble to the footnotes and folio 569, putting the framed Article I text in context. There is no page border against the white slide."
+      },
+      "document-excerpt-04": {
+        "answer": "yes",
+        "evidence": "The subtitle 'U.S. Constitution · Senate Manual p. 569' names the document and page, matching the 569 folio at the foot of the page image."
+      },
+      "document-excerpt-05": {
+        "answer": "yes",
+        "evidence": "The dark bold claim headline and grey source line are in the author's own voice and sit apart from the light-grey quote panels, where the document's words are wrapped in quotation marks."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Very dark navy headline on white gives strong contrast; the mid-grey subtitle is large enough and about 5:1 or better on white, and the quote text is near-black on light grey."
+      }
+    },
+    "editorial": {
+      "document-excerpt-01": {
+        "answer": "yes",
+        "evidence": "Rust-brown outline boxes mark the three-line Section 1 paragraph at 1711.1 and the age phrase at 1711.3, standing out against the black serif text on the white page."
+      },
+      "document-excerpt-02": {
+        "answer": "yes",
+        "evidence": "Thin rust leader lines join the right edge of each beige quote panel to its brown box on the page; the second line is nearly horizontal into the age-phrase box, so the reader can follow each quote."
+      },
+      "document-excerpt-03": {
+        "answer": "yes",
+        "evidence": "A white page card with a visible edge sits on the cream slide and shows the whole page, header to footnotes and folio 569, so the highlighted spots show where they fall on the page."
+      },
+      "document-excerpt-04": {
+        "answer": "yes",
+        "evidence": "The warm-grey subtitle 'U.S. Constitution · Senate Manual p. 569' identifies the document and page, and 569 appears under the page card's text."
+      },
+      "document-excerpt-05": {
+        "answer": "yes",
+        "evidence": "The author's bold headline and subtitle stay outside the beige panels, which hold only the quoted wording in curly quotes, so the claim cannot be mistaken for a quote."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black headline on cream is well above 4.5:1; the brownish-grey source line is mid-dark on cream and about 5:1, and the quote text is dark on beige."
+      }
+    },
+    "midnight": {
+      "document-excerpt-01": {
+        "answer": "yes",
+        "evidence": "Light-blue outline rectangles on the white page card mark the Section 1 paragraph (1711.1) and the age phrase (1711.3); the blue is thin but clear against the black page text."
+      },
+      "document-excerpt-02": {
+        "answer": "yes",
+        "evidence": "Pale-blue leader lines run from the right edges of the dark navy quote panels to the two outlined passages, with the second line almost flat into the age phrase box, so each enlargement traces to its mark."
+      },
+      "document-excerpt-03": {
+        "answer": "yes",
+        "evidence": "A bright white page card on the dark navy slide displays the complete page including the title block, preamble, footnotes and folio 569, so the marked text sits in its place."
+      },
+      "document-excerpt-04": {
+        "answer": "yes",
+        "evidence": "The muted blue-grey subtitle 'U.S. Constitution · Senate Manual p. 569' gives the document and page, and the card also shows ARTICLE I and folio 569."
+      },
+      "document-excerpt-05": {
+        "answer": "yes",
+        "evidence": "The white bold headline and muted subtitle are the author's framing and are separate from the navy panels, which contain only the quoted words in curly quotes."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White bold headline on near-black navy is very high contrast; the muted blue-grey subtitle is light enough on the dark background to exceed 4.5:1, and the quote text is white on navy panels."
+      }
+    },
+    "neutral": {
+      "document-excerpt-01": {
+        "answer": "yes",
+        "evidence": "Royal-blue rectangles frame the Section 1 paragraph near margin number 1711.1 and the narrower age-phrase line near 1711.3, clearly set off from the plain black type."
+      },
+      "document-excerpt-02": {
+        "answer": "yes",
+        "evidence": "Blue leader lines connect the right edge of each light-grey quote panel to the matching blue frame on the page, so the larger quotes trace to the highlighted lines."
+      },
+      "document-excerpt-03": {
+        "answer": "yes",
+        "evidence": "The entire page is shown, with title block, preamble, Article I, footnotes and folio 569, so the reader sees the framed passages in the upper half. The page has no card edge on the white slide."
+      },
+      "document-excerpt-04": {
+        "answer": "yes",
+        "evidence": "'U.S. Constitution · Senate Manual p. 569' in grey below the headline names the document and page; folio 569 matches under the page."
+      },
+      "document-excerpt-05": {
+        "answer": "yes",
+        "evidence": "The black bold headline and grey source line are the author's own text set above the grey panels; quoted passages sit inside the panels in curly quotation marks."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Black headline on white is about 18:1; the grey subtitle is a mid-dark grey on white near 5:1, and the quote text is dark grey on a light grey panel."
+      }
+    },
+    "technical": {
+      "document-excerpt-01": {
+        "answer": "yes",
+        "evidence": "Dark-blue outline boxes enclose the Section 1 paragraph (1711.1) and the age phrase (1711.3) on the white page card, visible against the black text."
+      },
+      "document-excerpt-02": {
+        "answer": "yes",
+        "evidence": "Blue leader lines run from the right edge of each pale blue-grey quote panel to the matching dark-blue box; the first line slopes down to the Section 1 box, the second slopes slightly down to the age phrase."
+      },
+      "document-excerpt-03": {
+        "answer": "yes",
+        "evidence": "A white page card with a faint edge on the pale blue-grey slide shows the whole page from the title through the footnotes and folio 569, so the highlights sit in context."
+      },
+      "document-excerpt-04": {
+        "answer": "yes",
+        "evidence": "The slate-blue subtitle 'U.S. Constitution · Senate Manual p. 569' names the document and the page, echoed by the 569 folio on the card."
+      },
+      "document-excerpt-05": {
+        "answer": "yes",
+        "evidence": "The navy bold headline and slate subtitle are the author's words above the panels; only the document's own wording appears inside the tinted panels, in curly quotes."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy headline on the near-white background is very high contrast; the slate-blue subtitle and dark quote text on the pale panels read at over 4.5:1."
+      }
+    }
+  },
   "history": [
     {
       "definition": "sha256:59e130342c3ef05c22248bbd1b3707404953625e1128fa5c7e637b87d96a2f4b",
