@@ -1,23 +1,16 @@
 import { readForAgent } from "./agent-read.js"
 import * as doom from "@airdesign/doom"
-import {
-  block,
-  BlockPropertyError,
-  picturesOf,
-  placementRules,
-  rebuildOf,
-  startRules,
-  variablesOf,
-} from "@airdesign/taste"
+import { block, BlockPropertyError, picturesOf, blockPropsOf, rebuildOf, variablesOf } from "@airdesign/taste"
 
 import { doomRefused, refused, type Answer } from "./answer.js"
 import { balancedBoxes, knowPictures } from "./balance-logos.js"
 import { blockFreeBox } from "./block-free-box.js"
+import { composeSlide } from "./compose-op.js"
 import { brandAccents, brandEntries } from "./brand-accents.js"
 import { planImages } from "./plan-images.js"
 import { belowMinimum, resizedBelowMinimum } from "./box-minimum.js"
 import { imagesPerCall } from "./budget.js"
-import type { DeckHost, Opened } from "./deck-host.js"
+import type { Opened } from "./deck-host.js"
 import { readAnswer, themeValues } from "./deck-read.js"
 import { withCatalogFonts } from "./font-names.js"
 import { blockIconRefusal, iconsFound, withKnownIcons } from "./icon-names.js"
@@ -29,7 +22,6 @@ import { laidOnce, readNodes } from "./read-nodes.js"
 import {
   imageName,
   imageProblem,
-  type NamedImage,
   type NamedImages,
   pictureProblem,
   pictureSizes,
@@ -37,109 +29,11 @@ import {
   storedAssets,
   withAsset,
 } from "./named-image.js"
-import { onceIds } from "./once-ids.js"
 import { styleChoice } from "./style-choice.js"
-import { kindWords, unknownNote, verbFields, type Verb } from "./verb-fields.js"
+import { kindWords, verbFields, type Verb } from "./verb-fields.js"
+import { OpRefused, opRefusal, type Plan } from "./execute-plan.js"
 
-export type Plan = {
-  readonly opened: Opened
-  readonly host: DeckHost
-  readonly pendingFonts: ReadonlySet<string>
-  readonly run: string
-  readonly session: doom.IntentSession
-  readonly pictures: Map<string, doom.Natural>
-  readonly found: Map<string, NamedImage>
-  images: number
-  view: doom.Doom
-  ops: number
-  read: boolean
-  shared?: boolean
-  readonly intents: doom.Intent[]
-  readonly intentOps: { readonly op: number; readonly verb: Verb }[]
-  readonly changedWrites: Set<doom.Write>
-  readonly names: Map<string, string>
-  readonly shots: doom.NodeId[]
-  refused?: { readonly op: number; readonly said: string; readonly answer: Readonly<Record<string, unknown>> }
-}
-
-export type OpAnswer = { readonly said: string; readonly fields: Readonly<Record<string, unknown>> }
-
-export class OpRefused extends Error {
-  readonly said: string
-  readonly answer: Readonly<Record<string, unknown>>
-  constructor({ said, fields }: OpAnswer) {
-    super(String(fields.note))
-    this.said = said
-    this.answer = fields
-  }
-}
-
-export function newPlan(
-  opened: Opened,
-  host: DeckHost,
-  once: string,
-  agent: { readonly id: string; readonly name?: string | undefined },
-  runId: string | undefined,
-  pendingFonts: ReadonlySet<string>,
-): Plan {
-  const ids = onceIds(once)
-  const run = runId ?? ids.run
-  const pictures = new Map<string, doom.Natural>()
-  const session = doom.intentSession(opened.fold, {
-    author: {
-      kind: "agent",
-      id: agent.id,
-      run,
-      ...(runId === undefined && agent.name !== undefined ? { name: agent.name } : {}),
-    },
-    once,
-    mint: ids.mint,
-    placement: placementRules,
-    starts: startRules,
-    pictures,
-    ...(runId === undefined ? { phase: "start" as const } : {}),
-  })
-  return {
-    opened,
-    host,
-    pendingFonts,
-    run,
-    session,
-    pictures,
-    found: new Map(),
-    images: 0,
-    view: opened.fold,
-    ops: 0,
-    read: false,
-    intents: [],
-    intentOps: [],
-    changedWrites: new Set(),
-    names: new Map(),
-    shots: [],
-  }
-}
-
-export function opRefusal(
-  plan: Plan,
-  op: number,
-  verb: Verb,
-  answer: Readonly<Record<string, unknown>>,
-  asked?: unknown,
-): OpAnswer {
-  const { note, form, ...rest } = answer
-  const listed = unknownNote(plan.view.nodes, verb, answer, asked)
-  const said = listed ?? String(note)
-  return {
-    said,
-    fields: {
-      ...rest,
-      ...(listed !== undefined || form === undefined ? {} : { form }),
-      op,
-      verb,
-      note: `Operation ${String(op)} (${verb}): ${said}`,
-    },
-  }
-}
+export { newPlan, OpRefused, opRefusal, type OpAnswer, type Plan } from "./execute-plan.js"
 
 function stop(plan: Plan, op: number, verb: Verb, result: Answer, asked?: unknown): never {
   throw new OpRefused(opRefusal(plan, op, verb, result.fields, asked))
@@ -288,7 +182,7 @@ function targeted(fields: Readonly<Record<string, unknown>>): Readonly<Record<st
 async function insert(plan: Plan, op: number, fields: Readonly<Record<string, unknown>>) {
   if (fields.kind === "block") {
     const { kind: _kind, block: name, parent, box: rawBox, ...asked } = fields
-    const props = await blockPictures(plan, op, "insert", name, asked)
+    const props = await blockPictures(plan, op, "insert", name, blockPropsOf(name, asked))
     const given = pasteBox(rawBox)
     if ("fields" in given) stop(plan, op, "insert", given)
     const drawn = (room?: Partial<doom.Props["box"]>, free?: number) =>
@@ -448,6 +342,35 @@ async function balance(plan: Plan, op: number, fields: Readonly<Record<string, u
   for (const { target, box } of made) await compile(plan, op, "update", { target, box })
 }
 
+async function composed(plan: Plan, op: number, fields: Readonly<Record<string, unknown>>) {
+  try {
+    return await composeOne(plan, op, fields)
+  } catch (error) {
+    if (!(error instanceof OpRefused)) throw error
+    const after = typeof fields.after === "string" ? fields.after : (plan.lastComposed ?? null)
+    plan.composeRefusals.push({ op, title: fields.title, after, note: String(error.answer.note) })
+    return `refused-${String(op)}`
+  }
+}
+
+async function composeOne(plan: Plan, op: number, fields: Readonly<Record<string, unknown>>) {
+  const slide = await composeSlide(plan.view, plan.host, fields, plan.composed, {
+    insert: async (raw) => (await insert(plan, op, raw))[0],
+    remove: async (targets) => {
+      await compile(plan, op, "remove", { targets })
+    },
+    update: async (raw) => {
+      await compile(plan, op, "update", raw)
+    },
+    stop: (answer) => stop(plan, op, "compose", answer),
+    sparse: (slide, title, note) => plan.composeSparse.push({ slide, title, note }),
+    boxes: async (slide) =>
+      (await laidOnce(plan, plan.host, plan.opened.deck, plan.view, [slide as doom.NodeId])).boxes,
+  })
+  plan.lastComposed = slide
+  return slide
+}
+
 export async function runOperation(plan: Plan, verb: Verb, raw: unknown): Promise<unknown> {
   plan.ops += 1
   const op = plan.ops
@@ -477,6 +400,11 @@ export async function runOperation(plan: Plan, verb: Verb, raw: unknown): Promis
       return undefined
     case "balance":
       return balance(plan, op, fields)
+    case "compose":
+      return composed(plan, op, fields)
+    case "stopRun":
+      plan.stopAfter = true
+      return undefined
     case "variables":
       return variables(plan, op, fields)
     case "get": {

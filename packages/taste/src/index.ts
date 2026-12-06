@@ -3,9 +3,20 @@ export { block, blockOf, blocks, picturesOf, rebuildOf } from "./blocks/index.js
 export { slideLineProblems as lineProblems } from "./blocks/slide-line-problems.js"
 export { type Need, needs } from "./blocks/needs.js"
 export { guide, type Guide, guides } from "./guides.js"
+export { blockPropsOf } from "./lenient-props.js"
 export { balancedLogos } from "./logo-balance.js"
 export { iconProblems, type IconProblem } from "./icon-problems.js"
 export type { LineProblem } from "./line-problems.js"
+export {
+  type Band,
+  type Body,
+  composition,
+  type Composed,
+  type Layout,
+  layouts,
+  type Place,
+  type SlideSpec,
+} from "./compose.js"
 export { piece, type Piece, pieces } from "./pieces.js"
 export { placementRules } from "./placement-rules.js"
 export { problemRules } from "./problem-rules.js"

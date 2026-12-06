@@ -8,6 +8,8 @@ import { blocks, guide, guides, needs } from "./index.js"
 import { definitions } from "./blocks/block-list.js"
 import { families } from "./blocks/families.js"
 import { jobMap } from "./blocks/slide-jobs.js"
+import { exhibitSheet } from "./exhibit-sheet.js"
+import { embedded } from "./guides.js"
 
 const filesDir = fileURLToPath(new URL("../files", import.meta.url))
 const blockCases = blocks()
@@ -64,6 +66,15 @@ describe("guides", () => {
         expect(each.markdown.startsWith(before!)).toBe(true)
         expect(each.markdown.endsWith(after!)).toBe(true)
         for (const [need, when] of Object.entries(needs)) expect(each.markdown).toContain(needLine(need, when))
+      } else if (body.includes("{{")) {
+        expect(each.written).toBe(body)
+        expect(each.markdown).toBe(
+          embedded(
+            body.replace("{{exhibits}}", exhibitSheet()),
+            new Map(all.map((other) => [other.name, other.written])),
+          ),
+        )
+        expect(each.markdown).not.toContain("{{")
       } else expect(each.markdown).toBe(body)
     }
   })
@@ -153,6 +164,8 @@ describe("guides", () => {
                   .join("\n"),
               ),
           )
+        } else if (file.path === "SKILL.md" && each.markdown !== each.written) {
+          expect(new TextDecoder().decode(file.bytes)).toContain(each.markdown)
         } else expect(file.bytes).toEqual(new Uint8Array(bytes))
         expect(file.size).toBe(file.bytes.byteLength)
         expect(file.digest).toBe(sha256(file.bytes))
@@ -229,9 +242,9 @@ describe("guides", () => {
     ["5 to 8 slides", "deck-length"],
     ["zero baseline", "zero-baseline"],
     ["re-add every total", "recompute-totals"],
-  ])("states the limit %j in the %s rule alone", (limit, owner) => {
+  ])("writes the limit %j in the %s rule alone", (limit, owner) => {
     const saying = all
-      .filter((each) => each.markdown.toLowerCase().includes(limit.toLowerCase()))
+      .filter((each) => each.written.toLowerCase().includes(limit.toLowerCase()))
       .map((each) => each.name)
     expect(saying).toEqual([owner])
   })

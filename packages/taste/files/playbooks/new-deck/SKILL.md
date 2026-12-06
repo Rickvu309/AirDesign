@@ -7,12 +7,8 @@ description: "Read when the person asks for a new deck from a brief, notes, data
 
 **You own the story.** The deck exists to make one point land with its reader.
 
-1. Run `outline`. Apply the deck kind's trigger from `air-mode`, then `answer-first`, `end-on-the-ask` and `deck-length`.
-2. Read the titles alone and apply `titles-tell-the-story`. Flag gaps in the material before you build.
-3. Run `choose-style` and apply it with `variables({ style, variant })` in `execute`.
-4. For each slide, apply `block-first`: find the block in `kit` by its job and evidence, read `kit/<block>`, and place it with `insert({ kind: "block", ... })`.
-5. Run `check-slide` on each slide as you build it.
-6. Read the deck once more as its reader: the titles alone, then each exhibit against its title. Fix what you find.
-7. Run `final-check`.
+1. Read `compose` and `exhibits`. They hold the outline, the story principles, the limits, the style choice and the one script that builds every slide.
+2. Create the deck, then compose every slide in one `airdesign_execute` script, as `compose` says, and fix what its answer lists in at most one more.
+3. Run `final-check`. For a deck built by `compose`, the answer's `problems`, `refused` and `sparse` are that check: fix each, then stop.
 
-**Reply:** the deck's one point, one line per slide with its title and block, and any gap in the material.
+**Reply:** the deck's one point, one line per slide, and any gap in the material.

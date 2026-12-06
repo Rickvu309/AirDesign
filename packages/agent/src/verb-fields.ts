@@ -1,5 +1,7 @@
 import * as doom from "@airdesign/doom"
 
+import { composeFields } from "./compose-op.js"
+
 export const verbs = [
   "insert",
   "copy",
@@ -10,6 +12,8 @@ export const verbs = [
   "group",
   "ungroup",
   "balance",
+  "compose",
+  "stopRun",
   "variables",
   "get",
   "icons",
@@ -30,6 +34,8 @@ export const verbFields: Readonly<Record<Verb, readonly string[]>> = {
   group: ["target", "targets", ...looks],
   ungroup: ["target"],
   balance: ["targets"],
+  compose: composeFields,
+  stopRun: [],
   variables: ["style", "variant", "colors", "fonts", "name", "nameFollows", "language", "size"],
   get: ["target", "find", "cursor"],
   icons: ["query", "pack"],

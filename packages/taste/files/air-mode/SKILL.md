@@ -10,7 +10,7 @@ Read a guide with `airdesign_read_skill({ name })` when its trigger below fires,
 ## Non-negotiables
 
 - Match the request to its playbook: a new deck from a brief, notes or data → `new-deck`; a template the person names → `from-template`; changes to named slides → `edit-slides`; data to show on a slide → `add-exhibit`; brand, colours, fonts or style → `restyle`; a deck to fix, tidy or shorten → `redesign-deck`; a deck to check → `review-deck`. When unsure, use `new-deck`.
-- Before placing anything in a new or rebuilt deck, run `outline`. While building or changing a slide, run `check-slide` after each block. Before `airdesign_stop_run`, run `final-check`.
+- A new deck is built with `compose`, which holds its outline and checks. Before placing anything in a rebuilt deck, run `outline`. While changing a slide by hand, run `check-slide` after each block. Before `airdesign_stop_run`, run `final-check`.
 - A deck that asks a decider to approve, choose or fund → `answer-first`, `no-option-left-out`, `end-on-the-ask`. Lead with what this decider weighs: return for finance, customers for product, risk for operations.
 - A readout of what happened and why → `compare-to-something`, `control-comparison`. Misses read as plainly as wins.
 - A design or plan for engineers → `plain-words`. Show an unfamiliar system as its parts before any conclusion, and name units, versions and conditions.
@@ -40,6 +40,7 @@ Limits a slide can be measured against. Each one says whether `get()` checks it.
 
 Steps, with the reference they use.
 
+- `compose`: a new deck in two scripts, every slide composed on the style's grid. `exhibits`: the blocks most decks use, with their data.
 - `outline`: a brief becomes one row per slide.
 - `choose-style`: the audience picks a style and a variant.
 - `kit`: a slide's job and evidence pick a block, then `kit/<block>` gives its properties.
