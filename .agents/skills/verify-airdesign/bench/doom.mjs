@@ -1,5 +1,5 @@
 import { quantile } from "../bin/bench-verdict.mjs"
-import { openBoardDeck, ready } from "./doom-deck.mjs"
+import { openBoardDeck, openFullDeck, ready } from "./doom-deck.mjs"
 import { packageBuild } from "../../../../scripts/package-build.mjs"
 
 const slideCount = 40
@@ -188,4 +188,42 @@ export const doomIdle = {
   },
 }
 
+async function seatedFull(kit) {
+  const made = await openFullDeck(kit, 45, 100)
+  await kit.page.reload()
+  await ready(kit.page, made.deck)
+  await kit.page.locator('[data-slide-entry="2"]').click()
+  await kit.page.waitForTimeout(1500)
+  return made
+}
+
+export const doomDragFull = {
+  name: "doom-drag-full",
+  async setup(kit) {
+    await seatedFull(kit)
+    const from = await firstNodeCenter(kit.page)
+    await kit.page.mouse.click(from.x, from.y)
+    await kit.page.waitForTimeout(1500)
+    return from
+  },
+  measure: doomDrag.measure,
+}
+
+export const doomHoverFull = {
+  name: "doom-hover-full",
+  async setup(kit) {
+    await seatedFull(kit)
+    return kit.page.locator("[data-slide-box]").boundingBox()
+  },
+  async measure(kit, box) {
+    const moves = 40
+    const before = await taskMilliseconds(kit)
+    for (let step = 0; step < moves; step += 1)
+      await kit.page.mouse.move(box.x + 60 + step * 18, box.y + 70 + (step % 8) * 40)
+    return ((await taskMilliseconds(kit)) - before) / moves
+  },
+}
+
 export const doomCases = [doomOpen, doomDrag, doomType, doomAddSlide, doomAgentEdit, doomIdle]
+
+export const fullDeckCases = [doomDragFull, doomHoverFull]

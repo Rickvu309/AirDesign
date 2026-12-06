@@ -1,5 +1,5 @@
 import { slideListCopy } from "@/copy/slide-list-copy"
-import { GridAddButton, GridPlaceholder, share } from "@/editor/grid-group-add"
+import { GridAddButton, GridPlaceholder, share, useAddSpot } from "@/editor/grid-group-add"
 
 export function GridGapAdd({
   number,
@@ -19,15 +19,25 @@ export function GridGapAdd({
   readonly onAdd: () => void
 }) {
   const label = slideListCopy.addAfter(number)
+  const lit = useAddSpot()
   return (
     <div
       data-gap-insert={end ? "end" : "between"}
+      {...lit.marks}
       className="pointer-events-none absolute top-0"
       style={{ left: width, width: gap, height }}
     >
       <div data-grid-overlay>
-        <div data-add-spot style={{ left: "50%", width: "100%", height: share(gap, height) }}>
-          <GridAddButton tabIndex={reachable ? 0 : -1} data-add-gap aria-label={label} title={label} onClick={onAdd} />
+        <div data-add-spot {...lit.spot} style={{ left: "50%", width: "100%", height: share(gap, height) }}>
+          <GridAddButton
+            tabIndex={reachable ? 0 : -1}
+            data-add-gap
+            aria-label={label}
+            title={label}
+            onClick={onAdd}
+            onFocus={lit.focus}
+            onBlur={lit.blur}
+          />
         </div>
         {end ? (
           <div data-gap-preview className="absolute top-0 h-full" style={{ left: "100%", width: share(width, gap) }}>

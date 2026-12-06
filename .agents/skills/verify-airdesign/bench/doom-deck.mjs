@@ -49,6 +49,53 @@ export async function boardDeck(kit, cookie, slideCount, deck) {
   return slides
 }
 
+function cardIntents(slide, number, per) {
+  return Array.from({ length: per / 2 }, (_, at) => {
+    const box = { x: 80 + (at % 9) * 196, y: 120 + Math.floor(at / 9) * 190, w: 170 }
+    return [
+      {
+        op: "insert",
+        kind: "shape",
+        parent: slide,
+        name: `Card ${String(at)}`,
+        fill: at % 2 ? "accent1" : "accent2",
+        box: { ...box, h: 80 },
+      },
+      {
+        op: "insert",
+        kind: "text",
+        parent: slide,
+        text: `Label ${String(number)}-${String(at)}`,
+        textStyle: "caption",
+        box: { ...box, y: box.y + 90, h: 40 },
+      },
+    ]
+  }).flat()
+}
+
+export async function openFullDeck(kit, slideCount, per) {
+  const { cookie } = await kit.signIn()
+  await kit.page.goto("/s")
+  await kit.page.locator("[data-editor-ready]").waitFor()
+  const deck = new URL(kit.page.url()).pathname.slice("/s/".length)
+  const doom = await packageBuild(kit.repo, "@airdesign/doom")
+  const counter = { value: 0 }
+  const first = doom.slidesOf(await readOpen(kit, deck, cookie))[0].id
+  const added = await land(
+    kit,
+    deck,
+    cookie,
+    Array.from({ length: slideCount - 1 }, () => ({ op: "insert", kind: "slide" })),
+    "bench-full-slides",
+    counter,
+    "start",
+  )
+  const slides = [first, ...added]
+  for (const [number, slide] of slides.entries())
+    await land(kit, deck, cookie, cardIntents(slide, number, per), `bench-full-${String(number)}`, counter)
+  return { deck, cookie, slides }
+}
+
 export async function openBoardDeck(kit, slideCount) {
   const { cookie } = await kit.signIn()
   await kit.page.goto("/s")

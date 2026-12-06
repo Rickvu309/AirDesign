@@ -27,6 +27,7 @@ import { composing } from "@/lib/composing"
 import { slideAddressOf, slideAddressRead } from "@/lib/slide-address"
 import { canEditSideways } from "@/lib/screen-layout"
 import { slideNumber } from "@/lib/slide-numbering"
+import { usePageMark } from "@/lib/page-mark"
 import { DeckSaveLine } from "./deck-save-line"
 import { GuestPage } from "@/editor/guest-page"
 import { PhoneSlideGrid } from "./phone-slide-grid"
@@ -316,6 +317,7 @@ export default function MobileDeckView({
   readonly onSignIn: () => void
   readonly remote?: DoomRemote
 }) {
+  usePageMark("own-insets")
   const [chosen, setChosen] = useState(() => slideAddressRead(window.location.search))
   const [attempt, setAttempt] = useState(0)
   return (

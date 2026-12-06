@@ -417,7 +417,9 @@
   }
 
   .deck-view-board:not([data-panning])
-    .deck-view-card:not([data-current]):has([data-view-tile]:hover)
+    .deck-view-card:not([data-current])
+    > [data-view-tile]:hover
+    ~ .deck-view-label
     .deck-view-number {
     color: var(--deck-view-text);
   }
@@ -471,7 +473,7 @@
   }
 
   .deck-view-island :is([data-slot="button"], a):not([aria-disabled="true"]):active,
-  .deck-view-edge:has(:active),
+  .deck-view-edge:active,
   .deck-view [data-view-thumb]:active + [data-slide-card] {
     transform: scale(0.94);
   }

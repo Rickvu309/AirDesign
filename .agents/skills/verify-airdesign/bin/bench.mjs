@@ -2,7 +2,7 @@ import { appendFileSync, mkdirSync, writeFileSync } from "node:fs"
 import os from "node:os"
 import path from "node:path"
 import { pathToFileURL } from "node:url"
-import { doomCases } from "../bench/doom.mjs"
+import { doomCases, fullDeckCases } from "../bench/doom.mjs"
 import { benchTable, schedule, sides, summary, verdict } from "./bench-verdict.mjs"
 import { designContext, openBrowser } from "./browser.mjs"
 import { load } from "./load.mjs"
@@ -27,7 +27,7 @@ function read(args) {
 }
 
 export function casesFor(given, repo) {
-  const known = [...doomCases]
+  const known = [...doomCases, ...fullDeckCases]
   if (given === "all") return known
   return (given?.split(",") ?? defaultCases).map((name) => {
     const found = known.find((each) => each.name === name)

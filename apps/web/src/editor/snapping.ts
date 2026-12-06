@@ -67,11 +67,15 @@ function moved(box: Bounds, axis: Axis, by: number): Bounds {
     : { ...box, top: box.top + by, bottom: box.bottom + by }
 }
 
+const heldGoals = new WeakMap<SnapTargets, Partial<Record<Axis, readonly number[]>>>()
+
 function goalsOf(targets: SnapTargets, axis: Axis): readonly number[] {
-  const boxes = [...targets.layers, targets.slide].flatMap((box) =>
-    lines.map((line) => lineOf(spanOf(box, axis), line)),
-  )
-  return [...boxes, ...(targets.guides?.[axis] ?? [])]
+  const held = heldGoals.get(targets) ?? {}
+  heldGoals.set(targets, held)
+  return (held[axis] ??= [
+    ...[...targets.layers, targets.slide].flatMap((box) => lines.map((line) => lineOf(spanOf(box, axis), line))),
+    ...(targets.guides?.[axis] ?? []),
+  ])
 }
 
 function nearest(offsets: readonly number[], reach: number): number | null {

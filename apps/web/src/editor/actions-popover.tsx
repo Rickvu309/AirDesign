@@ -258,7 +258,7 @@ export function ActionsPanel(props: {
       <label htmlFor={id} className="sr-only">
         {editorCopy.actionsSearch}
       </label>
-      <div data-focus-ring className="flex items-center gap-2 rounded-lg bg-muted px-2.5">
+      <div data-focus-ring className="relative flex items-center gap-2 rounded-lg bg-muted px-2.5">
         <Search className="size-3.5 shrink-0 text-quiet" />
         <Input
           variant="embedded"
@@ -280,6 +280,7 @@ export function ActionsPanel(props: {
           onKeyDown={onKeyDown}
           className="h-8 w-full"
         />
+        <span data-field-ring aria-hidden />
       </div>
       <div
         id={listId}

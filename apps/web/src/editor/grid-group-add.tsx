@@ -1,4 +1,4 @@
-import { useCallback, useState, type ComponentProps } from "react"
+import { useCallback, useState, type ComponentProps, type FocusEvent } from "react"
 import { Button } from "@/components/ui/button"
 import { EditorIcon } from "@/components/ui/editor-icons"
 import { slideListCopy } from "@/copy/slide-list-copy"
@@ -6,6 +6,17 @@ import { gestureFor } from "@/lib/gestures"
 
 export function share(part: number, whole: number): string {
   return `${String((part / whole) * 100)}%`
+}
+
+export function useAddSpot() {
+  const [hovered, setHovered] = useState(false)
+  const [focused, setFocused] = useState(false)
+  return {
+    marks: { "data-hovered": hovered || undefined, "data-focused": focused || undefined },
+    spot: { onPointerEnter: () => setHovered(true), onPointerLeave: () => setHovered(false) },
+    focus: (event: FocusEvent<HTMLButtonElement>) => setFocused(event.currentTarget.matches(":focus-visible")),
+    blur: () => setFocused(false),
+  }
 }
 
 export function GridGroupAdd({
@@ -30,6 +41,7 @@ export function GridGroupAdd({
   readonly onAdd: () => void
 }) {
   const [used, setUsed] = useState(false)
+  const lit = useAddSpot()
   const leaves = useCallback((node: HTMLDivElement | null) => {
     if (node === null) return
     const leave = () => setUsed(false)
@@ -41,6 +53,7 @@ export function GridGroupAdd({
     <div
       data-group-insert={last ? "last" : "between"}
       data-used={used ? "" : undefined}
+      {...lit.marks}
       className="pointer-events-none absolute"
       style={{ left, top, width, height: gap }}
     >
@@ -55,6 +68,7 @@ export function GridGroupAdd({
         <div
           ref={leaves}
           data-add-spot
+          {...lit.spot}
           style={{
             left: last ? "50%" : "calc(var(--grid-add-size) / 2)",
             width: share(column, width),
@@ -65,7 +79,11 @@ export function GridGroupAdd({
             data-add-group
             aria-label={label}
             title={label}
-            onFocus={() => setUsed(false)}
+            onFocus={(event) => {
+              setUsed(false)
+              lit.focus(event)
+            }}
+            onBlur={lit.blur}
             onClick={() => {
               setUsed(true)
               onAdd()

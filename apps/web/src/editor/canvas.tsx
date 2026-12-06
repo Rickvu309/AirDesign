@@ -161,8 +161,7 @@ export function DoomCanvas(props: CanvasProps) {
     ]
     if (edits.length === 0) return view
     const shown = doom.viewOf(view, edits)
-    const layer = preview === null ? text.preview.find(({ prop }) => prop === "text")?.node : undefined
-    if (layer !== undefined) deckLocale(shown, { before: view, layer })
+    deckLocale(shown, { before: view, writes: edits.flatMap((edit) => edit.writes) })
     return shown
   }, [view, preview, text.preview])
   const painted = useDoomSlide(shown, slide, 1)

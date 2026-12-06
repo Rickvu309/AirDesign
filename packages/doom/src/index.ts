@@ -132,6 +132,7 @@ export { deckName, deckOf } from "./deck-of.js"
 export { deckPictures, imageAssets, liveClone, slideClone } from "./live-clone.js"
 export {
   childrenOf,
+  deckNode,
   descendantsOf,
   flows,
   holdsText,

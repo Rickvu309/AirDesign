@@ -58,8 +58,7 @@ export function TypedThumb(props: {
   const shown = useMemo(() => {
     if (writes.length === 0) return view
     const shown = doom.viewOf(view, [{ once: "typing", author, writes }])
-    const layer = writes.find(({ prop }) => prop === "text")?.node
-    if (layer !== undefined) deckLocale(shown, { before: view, layer })
+    deckLocale(shown, { before: view, writes })
     return shown
   }, [view, writes])
   return <Thumb view={shown} slide={slide} width={props.width} assetUrl={props.assetUrl} />

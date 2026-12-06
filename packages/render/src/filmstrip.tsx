@@ -60,7 +60,7 @@ export function Filmstrip(props: {
       data-slide-card
       data-slide-thumb
       style={{
-        ...grayscaleAntialiasing,
+        ...(shown ? grayscaleAntialiasing : {}),
         contentVisibility: "auto",
         containIntrinsicSize: `auto ${props.width}px auto ${props.height}px`,
         width: props.width,

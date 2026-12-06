@@ -1,8 +1,6 @@
 import { Button } from "@/components/ui/button"
 import { EditorIcon, SparkIcon } from "@/components/ui/editor-icons"
 
-const roomy = "group-has-[[data-text-format]]/toolbar:sr-only"
-
 export function PanelSwitch({
   active,
   onPick,
@@ -27,7 +25,7 @@ export function PanelSwitch({
         {...(onPick === undefined ? {} : { onClick: () => onPick("agent") })}
       >
         <SparkIcon size={14} tone={agent ? "accent" : "quiet"} />
-        <span className={roomy}>Agent</span>
+        Agent
       </Button>
       <Button
         type="button"
@@ -38,7 +36,7 @@ export function PanelSwitch({
         {...(onPick === undefined ? {} : { onClick: () => onPick("design") })}
       >
         <EditorIcon name="sliders" size={14} />
-        <span className={roomy}>Design</span>
+        Design
       </Button>
     </div>
   )

@@ -16,6 +16,7 @@ test_exempt:
   - "apps/web/src/rounded-inputs.test.ts"
   - "apps/web/src/posthog-imports.test.ts"
   - "apps/web/src/text-weight-rule.test.ts"
+  - "apps/web/src/no-has-selector.test.ts"
 todo_ceiling: 0
 layers:
   - app

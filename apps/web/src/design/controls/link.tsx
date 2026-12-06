@@ -66,7 +66,7 @@ export function LinkControl({ control, onChange }: ControlProps) {
       <div
         data-link-field
         data-focus-ring
-        className="flex h-[var(--control-dense)] w-full rounded-[var(--shape-control)] bg-muted"
+        className="relative flex h-[var(--control-dense)] w-full rounded-[var(--shape-control)] bg-muted"
       >
         <input
           aria-label={control.label}
@@ -95,6 +95,7 @@ export function LinkControl({ control, onChange }: ControlProps) {
             }
           }}
         />
+        <span data-field-ring aria-hidden />
         <DropdownMenu>
           <DropdownMenuTrigger type="button" aria-label={linkCopy.slides} variant="field-end">
             <EditorIcon name="chev" size={12} />
