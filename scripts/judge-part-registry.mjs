@@ -54,6 +54,7 @@ import { segmentSpecimens } from "./judge-segment-specimens.mjs"
 import { timeAxisSpecimens } from "./judge-time-axis-specimens.mjs"
 import { sourceLineSpecimens } from "./judge-source-line-specimens.mjs"
 import { rowSpecimens } from "./judge-row-specimens.mjs"
+import { headerSpecimens } from "./judge-header-specimens.mjs"
 import { headerRowSpecimens } from "./judge-header-row-specimens.mjs"
 import { legendSpecimens } from "./judge-legend-specimens.mjs"
 import { barSpecimens } from "./judge-bar-specimens.mjs"
@@ -140,6 +141,7 @@ export const specimenRegistry = {
   sparkline: sparklineSpecimens,
   boundary: boundarySpecimens,
   tier: tierSpecimens,
+  header: headerSpecimens,
   "header-row": headerRowSpecimens,
   cell: cellSpecimens,
   tile: tileSpecimens,

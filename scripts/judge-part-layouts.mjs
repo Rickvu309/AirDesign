@@ -150,6 +150,17 @@ const layouts = new Map([
   ["equation", { ...byColumn, ...equalColumns, explicitHardCases: true, sizes: ["Body", "Heading", "Title"] }],
   ["flow-arrow", flowArrow],
   ["heat-cell", { ...byColumn, ...equalColumns }],
+  [
+    "header",
+    {
+      ...byColumn,
+      ...leftHeadings,
+      explicitHardCases: true,
+      ink: { left: 12 },
+      emptyHeight: 64,
+      rowExtras: { "Long text": 90 },
+    },
+  ],
   ["header-row", { ...byColumn, explicitHardCases: true, emptyHeight: 120 }],
   [
     "icon-badge",
