@@ -9,7 +9,25 @@ import { readThemeKey, readThemeValue } from "./theme.js"
 export type Lookup = { readonly type: (node: NodeId) => NodeType | undefined }
 
 const writeKeys = new Set(["node", "prop", "value", "base", "blockUndo", "rebuildDrop"])
-const required: readonly PropName[] = ["type", "theme", "size"]
+const requiredSet: ReadonlySet<PropName> = new Set(["type", "theme", "size"])
+const nodeTypeSet: ReadonlySet<string> = new Set(nodeTypes)
+const acceptsSet = new Map<NodeType, ReadonlySet<PropName>>(
+  (Object.entries(accepts) as [NodeType, readonly PropName[]][]).map(([kind, list]) => [kind, new Set(list)]),
+)
+const smallValueProps: ReadonlySet<WriteKey> = new Set([
+  "box",
+  "sizing",
+  "opacity",
+  "radius",
+  "hidden",
+  "locked",
+  "clip",
+  "mask",
+  "absolute",
+  "parent",
+  "name",
+  "cell",
+])
 
 const plain = (raw: unknown): Record<string, unknown> | undefined =>
   typeof raw === "object" && raw !== null && !Array.isArray(raw) ? (raw as Record<string, unknown>) : undefined
@@ -37,7 +55,8 @@ const readDroppedEdits = list((raw) => readNodeId(raw) ?? reject(), limits.eleme
 
 export function readWriteIn(raw: unknown, lookup: Lookup): Write | Refusal {
   const found = plain(raw)
-  if (found === undefined || Object.keys(found).some((key) => !writeKeys.has(key))) return refuse("shape")
+  if (found === undefined) return refuse("shape")
+  for (const key in found) if (Object.hasOwn(found, key) && !writeKeys.has(key)) return refuse("shape")
   const node = readNodeId(found.node)
   if (node === undefined) return refuse("shape")
   const key = readWriteKey(found.prop)
@@ -69,19 +88,25 @@ export function readWriteIn(raw: unknown, lookup: Lookup): Write | Refusal {
 
   if (key === "type") {
     const value = found.value
-    if (typeof value !== "string" || !(nodeTypes as readonly string[]).includes(value))
-      return refuse("shape", node, key)
-    return type === undefined || type === value ? { ...made, value } : refuse("shape", node, key)
+    if (typeof value !== "string" || !nodeTypeSet.has(value)) return refuse("shape", node, key)
+    return type === undefined || type === value ? { ...made, value: value as NodeType } : refuse("shape", node, key)
   }
   if (type === undefined) return refuse("missing", node, key)
-  if (!(accepts[type] as readonly PropName[]).includes(baseKey(key))) return refuse("shape", node, key)
+  const baseProp = baseKey(key)
+  if (!acceptsSet.get(type)?.has(baseProp)) return refuse("shape", node, key)
 
   if (found.value === null && key !== "parent") {
-    return required.includes(baseKey(key)) ? refuse("shape", node, key) : { ...made, value: null }
+    return requiredSet.has(baseProp) ? refuse("shape", node, key) : { ...made, value: null }
   }
   const value = readValue(key, found.value)
   if (isRefusal(value)) return refuse(value.refused, node, key)
-  if (bytesOf(JSON.stringify(value)) >= limits.row) return refuse("limit", node, key)
+  const surelySmall =
+    value === null ||
+    typeof value === "number" ||
+    typeof value === "boolean" ||
+    (typeof value === "string" && value.length < 10_000) ||
+    smallValueProps.has(key)
+  if (!surelySmall && bytesOf(JSON.stringify(value)) >= limits.row) return refuse("limit", node, key)
   return { ...made, value }
 }
 

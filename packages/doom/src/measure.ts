@@ -110,11 +110,28 @@ function cased(char: string, mode: Cased, after: string | undefined): string {
   return [...turned].length === [...char].length ? turned : char
 }
 
+function isSimpleAscii(value: string): boolean {
+  for (let at = 0; at < value.length; at += 1) {
+    const code = value.charCodeAt(at)
+    if ((code < 0x20 || code > 0x7e) && code !== 0x0a) return false
+  }
+  return true
+}
 function styledChars(text: Text): readonly (Styled | "break")[] {
   const out: (Styled | "break")[] = []
   let run = 0
-  for (const { segment, index: at } of graphemes(text.chars)) {
-    while (text.spans[run] !== undefined && at >= text.spans[run]!.end) run += 1
+  const chars = text.chars
+  const spans = text.spans
+  if (isSimpleAscii(chars)) {
+    for (let at = 0; at < chars.length; at += 1) {
+      while (spans[run] !== undefined && at >= spans[run]!.end) run += 1
+      const ch = chars[at]!
+      out.push(ch === "\n" ? "break" : { char: ch, at, end: at + 1, run })
+    }
+    return out
+  }
+  for (const { segment, index: at } of graphemes(chars)) {
+    while (spans[run] !== undefined && at >= spans[run]!.end) run += 1
     out.push(segment === "\n" ? "break" : { char: segment, at, end: at + segment.length, run })
   }
   return out
@@ -229,7 +246,6 @@ function paragraphOf(
   offsets.push(chars.at(-1)?.end ?? 0)
   return { text, runs, sourceOffsetByTextOffset: offsets, width }
 }
-
 function measureOnce(widths: FontWidths, probe: MeasureProbe | undefined, layout?: MeasureLayout): Measure {
   return (text, theme, width, fit) => {
     const words = text.wrap === "words" || fit === "two-lines"
@@ -276,7 +292,7 @@ function measureOnce(widths: FontWidths, probe: MeasureProbe | undefined, layout
         const look = looks[item.run]!
         const face = faces[item.run]
         const char = shown[at]!
-        const sample = char.normalize("NFC")
+        const sample = char.length === 1 && char.charCodeAt(0) < 128 ? char : char.normalize("NFC")
         if (char === "\u00ad") {
           const hyphen = face?.advances["‐"] ?? face?.advances["-"] ?? fallbackAdvance
           glyphs.push({
@@ -300,10 +316,14 @@ function measureOnce(widths: FontWidths, probe: MeasureProbe | undefined, layout
                 previous.char + sample
               ] ?? 0)
             : 0
+        const rawSample =
+          item.char.length === 1 && item.char.charCodeAt(0) < 128 ? item.char : item.char.normalize("NFC")
         const measured =
-          (look.figures === "tabular" && /^[0-9]$/u.test(sample) ? face?.advances["0"] : undefined) ??
+          (look.figures === "tabular" && sample.length === 1 && sample >= "0" && sample <= "9"
+            ? face?.advances["0"]
+            : undefined) ??
           face?.advances[sample] ??
-          face?.advances[item.char.normalize("NFC")]
+          face?.advances[rawSample]
         const advance = measured ?? (words ? estimateAdvance(char) : isCjk(char) ? 1 : fallbackAdvance)
         glyphs.push({
           char,
@@ -353,14 +373,19 @@ function measureOnce(widths: FontWidths, probe: MeasureProbe | undefined, layout
             ? shapedRuns(paragraph, span, looks, chars, shaped?.pending !== true)
             : undefined
         const runs = shapedLine?.runs ?? []
-        for (let at = span.start; !("advance" in span) && at < span.end; at += 1) {
-          const glyph = glyphs[at]!
-          const look = looks[glyph.run]!
-          const last = runs[runs.length - 1]
-          const { case: _case, ...paint } = look
-          if (last !== undefined && looks[glyphs[at - 1]!.run] === look)
-            runs[runs.length - 1] = { ...last, text: last.text + glyph.char }
-          else runs.push({ ...paint, text: glyph.char })
+        if (!("advance" in span)) {
+          let at = span.start
+          while (at < span.end) {
+            const look = looks[glyphs[at]!.run]!
+            let runText = glyphs[at]!.char
+            at += 1
+            while (at < span.end && looks[glyphs[at]!.run] === look) {
+              runText += glyphs[at]!.char
+              at += 1
+            }
+            const { case: _case, ...paint } = look
+            runs.push({ ...paint, text: runText })
+          }
         }
         const lineWidth =
           "advance" in span

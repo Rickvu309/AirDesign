@@ -11,11 +11,25 @@ export function sameValue(one: unknown, two: unknown): boolean {
   if (typeof one !== "object" || typeof two !== "object" || one === null || two === null) return false
   if (Array.isArray(one) || Array.isArray(two)) {
     if (!Array.isArray(one) || !Array.isArray(two) || one.length !== two.length) return false
-    return one.every((each, at) => sameValue(each, two[at]))
+    for (let at = 0; at < one.length; at += 1) if (!sameValue(one[at], two[at])) return false
+    return true
   }
-  const named = (value: object) => Object.entries(value).filter(([, each]) => each !== undefined)
-  const ones = named(one)
-  return ones.length === named(two).length && ones.every(([key, each]) => sameValue(each, (two as Values)[key]))
+  const left = one as Values
+  const right = two as Values
+  let leftCount = 0
+  for (const key in left) {
+    if (!Object.hasOwn(left, key)) continue
+    const value = left[key]
+    if (value === undefined) continue
+    leftCount += 1
+    if (!sameValue(value, right[key])) return false
+  }
+  let rightCount = 0
+  for (const key in right) {
+    if (!Object.hasOwn(right, key)) continue
+    if (right[key] !== undefined) rightCount += 1
+  }
+  return leftCount === rightCount
 }
 
 function valueAt(values: Values, key: string): unknown {

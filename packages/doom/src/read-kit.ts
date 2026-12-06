@@ -113,15 +113,19 @@ export function explain(thrown: unknown, expect: Expectation | undefined): void 
     thrown.expect = expect
 }
 
+function annotateField(field: string, thrown: unknown): void {
+  if (thrown instanceof Reject) {
+    const suffix = thrown.field
+    thrown.field = suffix === undefined ? field : suffix.startsWith("[") ? `${field}${suffix}` : `${field}.${suffix}`
+    if (thrown.fault === undefined && thrown.kind === "shape") thrown.fault = "form"
+  }
+}
+
 export function naming<T>(field: string, read: () => T): T {
   try {
     return read()
   } catch (thrown) {
-    if (thrown instanceof Reject) {
-      const suffix = thrown.field
-      thrown.field = suffix === undefined ? field : suffix.startsWith("[") ? `${field}${suffix}` : `${field}.${suffix}`
-      if (thrown.fault === undefined && thrown.kind === "shape") thrown.fault = "form"
-    }
+    annotateField(field, thrown)
     throw thrown
   }
 }
@@ -298,14 +302,27 @@ export function object<R extends Shape, O extends Shape = Record<never, never>>(
   const accepted: Expectation = { code: "one-of", options: [...allowed] }
   const read = (raw: unknown) => {
     const found = plain(raw)
-    for (const key of Object.keys(found)) if (!allowed.has(key)) throw new Reject("shape", key, "unknown", accepted)
+    for (const key in found)
+      if (Object.hasOwn(found, key) && !allowed.has(key)) throw new Reject("shape", key, "unknown", accepted)
     const built: Record<string, unknown> = {}
     for (const [key, reader] of requiredFields) {
       if (!Object.hasOwn(found, key)) throw new Reject("shape", key, "missing", expectationOf(reader))
-      built[key] = naming(key, () => reader(found[key]))
+      try {
+        built[key] = reader(found[key])
+      } catch (thrown) {
+        annotateField(key, thrown)
+        throw thrown
+      }
     }
-    for (const [key, reader] of optionalFields)
-      if (Object.hasOwn(found, key)) built[key] = naming(key, () => reader(found[key]))
+    for (const [key, reader] of optionalFields) {
+      if (!Object.hasOwn(found, key)) continue
+      try {
+        built[key] = reader(found[key])
+      } catch (thrown) {
+        annotateField(key, thrown)
+        throw thrown
+      }
+    }
     return built as Required<R> & Optional<O>
   }
   requiredOf.set(read, requiredKeys)

@@ -12,7 +12,7 @@ import standard from "../files/variables/formats/standard.json" with { type: "js
 import wide from "../files/variables/formats/wide.json" with { type: "json" }
 import type { Need } from "./blocks/needs.js"
 import { partVariablesByName } from "./part-variables.js"
-import { style, styleMadeFrom, styleOf } from "./styles.js"
+import { style, styleMadeFrom, styleOf, styles } from "./styles.js"
 
 type Size = { readonly w: number; readonly h: number }
 
@@ -65,18 +65,25 @@ export function variableLayersOf(theme: Theme, size: Size): readonly VariableLay
 }
 
 const resolved = new WeakMap<Theme, Map<string, Variables>>()
-const latest = new Map<string, { readonly theme: string; readonly variables: Variables }>()
+const byThemeValue = new Map<string, Variables>()
+const maxThemeCache = formats.length * styles.reduce((sum, each) => sum + 1 + each.variants.length, 1)
 
 export function variablesOf(theme: Theme, size: Size): Variables {
-  const bySize = resolved.get(theme) ?? new Map<string, Variables>()
-  resolved.set(theme, bySize)
+  let bySize = resolved.get(theme)
+  if (bySize === undefined) resolved.set(theme, (bySize = new Map<string, Variables>()))
   const key = `${String(size.w)}x${String(size.h)}`
   const known = bySize.get(key)
   if (known !== undefined) return known
-  const value = JSON.stringify(theme)
-  const last = latest.get(key)
-  const variables = last?.theme === value ? last.variables : resolveVariables(variableLayersOf(theme, size)).variables
-  latest.set(key, { theme: value, variables })
+  const valueKey = `${key}\0${JSON.stringify(theme)}`
+  let variables = byThemeValue.get(valueKey)
+  if (variables === undefined) {
+    variables = resolveVariables(variableLayersOf(theme, size)).variables
+    if (byThemeValue.size >= maxThemeCache) {
+      const oldest = byThemeValue.keys().next().value
+      if (oldest !== undefined) byThemeValue.delete(oldest)
+    }
+    byThemeValue.set(valueKey, variables)
+  }
   bySize.set(key, variables)
   return variables
 }

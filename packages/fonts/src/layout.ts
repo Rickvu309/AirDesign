@@ -1,5 +1,6 @@
 import bidiFactory from "bidi-js"
 import * as hb from "harfbuzzjs/lazy"
+import { createAsciiShaper } from "./ascii-shape.js"
 import { loadBreaker } from "./icu-breaks.js"
 import {
   type FontLayoutEngine,
@@ -207,6 +208,14 @@ async function initializeLayout(): Promise<FontLayoutEngine> {
     return found
   }
 
+  const { hasAsciiGlyph, shapeAsciiLine } = createAsciiShaper({
+    buffer,
+    noLigatures,
+    tabularFigures,
+    verticalMetrics,
+    trackingByGlyph,
+  })
+
   const clusters = new Map<string, ReturnType<typeof analyzeCluster>>()
   const directions = new Map<string, ReturnType<typeof bidi.getEmbeddingLevels>>()
   const leftToRight = new Uint8Array()
@@ -257,16 +266,6 @@ async function initializeLayout(): Promise<FontLayoutEngine> {
   }) => {
     const { text, locale, sourceOffsetByTextOffset: source } = paragraph
     const sourceRange = (start: number, end: number) => ({ start: source[start] ?? start, end: source[end] ?? end })
-    let prepared = paragraphs.get(paragraph)
-    if (prepared === undefined) {
-      prepared = {
-        graphemes: breaker.graphemes(text),
-        levels: embedding(text, paragraph.direction)?.levels ?? leftToRight,
-        runs: shapingRuns(paragraph.runs),
-      }
-      paragraphs.set(paragraph, prepared)
-    }
-    const { graphemes, levels, runs } = prepared
     const items: Item[] = []
     const fonts = new Map<LayoutFace, hb.Font>()
     const fontFor = (face: LayoutFace) => {
@@ -278,6 +277,20 @@ async function initializeLayout(): Promise<FontLayoutEngine> {
     }
     const line = text.slice(range.start, range.end)
     let display = line
+    if (line.length === 0)
+      return { kind: "shaped", range: sourceRange(range.start, range.end), advance: 0, faces: [], glyphs: [] }
+    const fast = shapeAsciiLine(paragraph, range, line, fontFor, sourceRange)
+    if (fast !== undefined) return fast
+    let prepared = paragraphs.get(paragraph)
+    if (prepared === undefined) {
+      prepared = {
+        graphemes: breaker.graphemes(text),
+        levels: embedding(text, paragraph.direction)?.levels ?? leftToRight,
+        runs: shapingRuns(paragraph.runs),
+      }
+      paragraphs.set(paragraph, prepared)
+    }
+    const { graphemes, levels, runs } = prepared
     let runAt = 0
     let script: string | undefined
     for (let at = firstAfter(graphemes, range.start); at < graphemes.length; at++) {
@@ -352,7 +365,7 @@ async function initializeLayout(): Promise<FontLayoutEngine> {
                     (cp >= 0xe0020 && cp <= 0xe007f),
                 ))
             if (explicitSequence && face.presentation !== "color") continue
-            const mapped = visible.every((cp) => font.nominalGlyph(cp))
+            const mapped = visible.every((cp) => (cp < 128 ? hasAsciiGlyph(font, cp) : font.nominalGlyph(cp)))
             if (!mapped || explicitSequence) {
               const probe = shape(font, item, line, range.start, locale)
               if (
