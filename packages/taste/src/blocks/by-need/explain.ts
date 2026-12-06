@@ -28,6 +28,7 @@ import { driverEquation } from "../driver-equation.js"
 import { dynamicView } from "../dynamic-view.js"
 import { edgeNetwork } from "../edge-network.js"
 import { entityRelationship } from "../entity-relationship.js"
+import { eventDriven } from "../event-driven.js"
 import { fishbone } from "../fishbone.js"
 import { fiveForces } from "../five-forces.js"
 import { flowchart } from "../flowchart.js"
@@ -57,6 +58,7 @@ import { migrationFlow } from "../migration-flow.js"
 import { mlopsLifecycle } from "../mlops-lifecycle.js"
 import { multiAgentSystem } from "../multi-agent-system.js"
 import { multiRegionFailover } from "../multi-region-failover.js"
+import { observabilityPipeline } from "../observability-pipeline.js"
 import { orgChart } from "../org-chart.js"
 import { participantFlow } from "../participant-flow.js"
 import { pipeline } from "../pipeline.js"
@@ -117,6 +119,7 @@ export const explain = [
   dynamicView,
   edgeNetwork,
   entityRelationship,
+  eventDriven,
   fishbone,
   fiveForces,
   flowchart,
@@ -146,6 +149,7 @@ export const explain = [
   mlopsLifecycle,
   multiAgentSystem,
   multiRegionFailover,
+  observabilityPipeline,
   orgChart,
   participantFlow,
   pipeline,

@@ -203,12 +203,13 @@ const refusing = new Set([
   "mlops-lifecycle",
   "multi-agent-system",
   "multi-region-failover",
+  "observability-pipeline",
   "request-path",
   "service-mesh",
   "state-machine",
   "tenancy-model",
 ])
-const moving = new Set(["context-map", "data-flow"])
+const moving = new Set(["context-map", "data-flow", "event-driven"])
 
 const stability = (name: string) => {
   const { field, keys, added, removed, was } = edits(name)

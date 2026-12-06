@@ -101,6 +101,29 @@ const handEditFixtures: Readonly<Record<string, Readonly<Record<string, unknown>
       { from: "clickstream-1", to: "sessionizer-2", says: "Lane clicks", over: "SASL" },
     ],
   },
+  "event-driven": {
+    links: [
+      { from: "Checkout", to: "orders", says: "New order", over: "REST" },
+      { from: "Payments", to: "orders", says: "Paid order", over: "SDK" },
+      { from: "orders", to: "shipping-sub", says: "All events", over: "fan" },
+      { from: "orders", to: "email-sub", says: "Each event", over: "fan" },
+      { from: "shipping-sub", to: "Shipping", says: "Event batch", over: "gRPC" },
+      { from: "email-sub", to: "Email", says: "One event", over: "HTTP" },
+    ],
+  },
+  "observability-pipeline": {
+    links: [
+      { from: "Web pods", to: "Log agent", says: "Raw logs", over: "TCP" },
+      { from: "Checkout", to: "Scraper", says: "Request counts", over: "HTTP" },
+      { from: "Payments", to: "Trace agent", says: "All spans", over: "gRPC" },
+      { from: "Log agent", to: "CloudWatch", says: "Log lines", over: "API" },
+      { from: "Scraper", to: "Prometheus", says: "Samples out", over: "HTTP" },
+      { from: "Trace agent", to: "X-Ray", says: "Kept traces", over: "API" },
+      { from: "Prometheus", to: "Slow checkout", says: "Slow share", over: "query" },
+      { from: "X-Ray", to: "Trace view", says: "Long spans", over: "API" },
+      { from: "Slow checkout", to: "oncall-pages", says: "Alert page", over: "API" },
+    ],
+  },
 }
 
 export function handEditItems(name: string, key: string, value: readonly unknown[], header: number, sample: Sample) {

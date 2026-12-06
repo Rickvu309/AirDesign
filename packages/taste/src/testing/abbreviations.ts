@@ -67,10 +67,12 @@ type Kind = Parameters<typeof labelledWords>[0]
 
 export function inAuthorCasing(text: string, parts: readonly Kind[]): string {
   const kinds = new Map(
-    parts.map((part) => {
+    parts.flatMap((part) => {
       const { context } = labelledWords(part)
       const type = part.type.trim()
-      return [context, context === type.toUpperCase() ? type : `${type} · ${part.technology.trim()}`] as const
+      const technology = part.technology.trim()
+      const apart = [type, technology].filter(Boolean).map((word) => [word.toUpperCase(), word] as const)
+      return [[context, context === type.toUpperCase() ? type : `${type} · ${technology}`] as const, ...apart]
     }),
   )
   const stacked = new Map([...kinds].map(([context, author]) => [context.replace(" · ", "\n"), author] as const))
