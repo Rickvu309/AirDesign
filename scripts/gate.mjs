@@ -1,13 +1,12 @@
 import { execFileSync } from "node:child_process"
 import { randomUUID } from "node:crypto"
-import { once } from "node:events"
 import fs from "node:fs"
 import os from "node:os"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { requirePinnedNode } from "./node-version.cjs"
 import { changeMap, readChangeGraph } from "./change-map.mjs"
-import { run, runCheck, spawnGroup, stopEveryGroup } from "./check.mjs"
+import { run, runCheck, stopEveryGroup } from "./check.mjs"
 import { checkSteps } from "./check-steps.mjs"
 import { changedFiles, worktreeFiles } from "./git-files.mjs"
 import { fetchMainOnce, stampChecked, workingTree } from "./checked.mjs"
@@ -16,7 +15,8 @@ import { timeMetric } from "./metrics.mjs"
 import { unrecordedSeconds } from "./spec-seconds.mjs"
 import { firstUnitTimings } from "./timings.mjs"
 import { importGraph, scriptTestsReached } from "./reached-script-tests.mjs"
-import { readUnitSeconds, unitSecondsFile, unitTestFiles, unitTestsIn } from "./unit-test-files.mjs"
+import { importsOf, relatedTestsOf, vitestScopes } from "./related-tests.mjs"
+import { readUnitSeconds, testFilesByProject, unitSecondsFile, unitTestFiles, unitTestsIn } from "./unit-test-files.mjs"
 import { affectedDistances, loadWorkspace, unitOf } from "ts-packwerk"
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
@@ -168,37 +168,24 @@ const stopGate = (token) => {
   stopEveryGroup()
 }
 
-const node = async (args, cwd = root) => {
-  const child = spawnGroup("plan", process.execPath, args, { cwd, stdio: ["ignore", "pipe", "pipe"] })
-  let stdout = ""
-  let stderr = ""
-  child.stdout.setEncoding("utf8").on("data", (chunk) => {
-    stdout += chunk
+const relatedTests = (folderRoot, changed, candidates, inventory) => {
+  const files = worktreeFiles(folderRoot)
+  return relatedTestsOf({
+    changed,
+    tests: inventory.filter((file) => candidates.some((candidate) => file.includes(candidate))),
+    graph: importsOf(folderRoot, files),
+    scopes: vitestScopes(folderRoot, files),
+    projects: testFilesByProject(folderRoot),
   })
-  child.stderr.setEncoding("utf8").on("data", (chunk) => {
-    stderr += chunk
-  })
-  const [status, signal] = await once(child, "close")
-  if (status !== 0) throw new Error(`${args[0]} stopped with ${signal ?? status}: ${stderr.trim()}`)
-  return stdout
-}
-
-const relatedTests = async (base, folder, unitFolders, cwd = root) => {
-  const listed = path.join(folder, "related.json")
-  await node(
-    ["node_modules/vitest/vitest.mjs", "list", "--filesOnly", `--json=${listed}`, "--changed", base, ...unitFolders],
-    cwd,
-  )
-  return [...new Set(JSON.parse(fs.readFileSync(listed, "utf8")).map((entry) => path.relative(cwd, entry.file)))]
 }
 
 export const selectLocalUnitTests = async ({
   folderRoot = root,
   base,
   changed,
-  tempDir,
   graph = readChangeGraph(folderRoot),
 }) => {
+  const loading = changed.length === 0 ? undefined : loadWorkspace(folderRoot)
   const map = changeMap(changed, graph)
   const inventory = unitTestFiles(folderRoot)
   const blockScope = map.everything ? undefined : blockScopeFor(folderRoot, changed)
@@ -207,9 +194,9 @@ export const selectLocalUnitTests = async ({
       ? map.unitTests
       : testsNamingBlocks(folderRoot, unitTestsIn(map.unitTests, inventory), blockScope)
   const related =
-    candidates === "all" || candidates.length === 0 ? [] : await relatedTests(base, tempDir, candidates, folderRoot)
-  const workspace = await loadWorkspace(folderRoot)
-  const distances = affectedDistances(workspace, changed)
+    candidates === "all" || candidates.length === 0 ? [] : relatedTests(folderRoot, changed, candidates, inventory)
+  const workspace = await loading
+  const distances = workspace === undefined ? new Map() : affectedDistances(workspace, changed)
   const { files, reach } = testsFor({
     map,
     related,
@@ -218,7 +205,10 @@ export const selectLocalUnitTests = async ({
     blockScope,
     firstTimings: changed.includes(unitSecondsFile) ? firstUnitTimings(folderRoot, base) : {},
     seconds: related.length > 0 || map.readers.length > 0 ? estimatedSeconds(folderRoot) : {},
-    distance: (file) => distances.get(unitOf(workspace, file) ?? "") ?? Number.POSITIVE_INFINITY,
+    distance: (file) =>
+      workspace === undefined
+        ? Number.POSITIVE_INFINITY
+        : (distances.get(unitOf(workspace, file) ?? "") ?? Number.POSITIVE_INFINITY),
   })
   return { map, blockScope, related, files, reach }
 }
@@ -273,11 +263,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
         const base = execFileSync("git", ["merge-base", against, "HEAD"], { cwd: root, encoding: "utf8" }).trim()
         const graph = readChangeGraph(root)
         const changed = changedFiles(root, base, { untracked: true })
-        const {
-          map,
-          files: tests,
-          reach,
-        } = await selectLocalUnitTests({ folderRoot: root, base, changed, tempDir: ownTemp, graph })
+        const { map, files: tests, reach } = await selectLocalUnitTests({ folderRoot: root, base, changed, graph })
         left = ciAlsoRuns(map, tests.length, reach)
         const scripts = importGraph(root, new Set(worktreeFiles(root)), "scripts", /\.mjs$/)
         const tooling = map.parts.scripts ? scriptTestsReached(changed, scripts, graph.reads).files : []

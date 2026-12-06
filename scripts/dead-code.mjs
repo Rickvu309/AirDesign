@@ -1,4 +1,5 @@
-import { copyCompilerHost, unusedCopy } from "./dead-copy.mjs"
+import { copyCompilerHost, copyReaders, readersOf, unusedCopy } from "./dead-copy.mjs"
+import { importsOf } from "./related-tests.mjs"
 import { execFileSync } from "node:child_process"
 import fs from "node:fs"
 import { createRequire } from "node:module"
@@ -182,7 +183,7 @@ const followAlias = (checker, symbol) => {
   return followed
 }
 
-const loadedPaths = (root, file, written, folderLoads) => {
+const loadedPathsOf = (root, file, written, folderLoads) => {
   const folder = path.dirname(path.join(root, file))
   for (const candidate of [
     written,
@@ -201,6 +202,34 @@ const loadedPaths = (root, file, written, folderLoads) => {
   return []
 }
 
+const loaded = new Map()
+const loadedPaths = (root, file, written, folderLoads) => {
+  const key = [root, path.dirname(file), written, folderLoads].join("\0")
+  if (!loaded.has(key)) loaded.set(key, loadedPathsOf(root, file, written, folderLoads))
+  return loaded.get(key)
+}
+
+const localKinds = [
+  ts.SyntaxKind.VariableDeclaration,
+  ts.SyntaxKind.BindingElement,
+  ts.SyntaxKind.Parameter,
+  ts.SyntaxKind.FunctionDeclaration,
+  ts.SyntaxKind.ClassDeclaration,
+  ts.SyntaxKind.InterfaceDeclaration,
+  ts.SyntaxKind.TypeAliasDeclaration,
+  ts.SyntaxKind.EnumDeclaration,
+  ts.SyntaxKind.TypeParameter,
+]
+
+const namesLocal = (node) => {
+  const declaration = node.parent
+  if (!declaration || declaration.name !== node || !localKinds.includes(declaration.kind)) return false
+  if (ts.isParameter(declaration) && (ts.getModifiers?.(declaration) ?? []).length > 0) return false
+  for (let scope = declaration.parent; scope && !ts.isSourceFile(scope); scope = scope.parent)
+    if (ts.isFunctionLike(scope) || ts.isClassStaticBlockDeclaration(scope)) return true
+  return false
+}
+
 const isBody = (node) => !ts.isImportDeclaration(node) && !ts.isExportDeclaration(node)
 
 const link = ({ checker, root, units, byFile, unitOf }) => {
@@ -210,10 +239,10 @@ const link = ({ checker, root, units, byFile, unitOf }) => {
       if (target && target !== unit && !ts.isImportDeclaration(target.node)) unit.edges.add(target.id)
     }
   }
-  for (const unit of units.values()) {
+  for (const unit of units) {
     if (ts.isImportDeclaration(unit.node)) continue
     const visit = (node) => {
-      if (ts.isIdentifier(node) || ts.isPrivateIdentifier?.(node)) {
+      if ((ts.isIdentifier(node) || ts.isPrivateIdentifier?.(node)) && !namesLocal(node)) {
         let symbol = checker.getSymbolAtLocation(node)
         if (ts.isShorthandPropertyAssignment(node.parent) && node.parent.name === node)
           symbol = checker.getShorthandAssignmentValueSymbol(node.parent) ?? symbol
@@ -297,14 +326,15 @@ const loadSources = (root, files, makeHost) => {
 }
 
 export const deadCopy = (root, files = scannedFiles(root)) => {
-  const { checker, units } = loadSources(root, files, copyCompilerHost)
+  const { checker, units } = loadSources(root, copyReaders(files, importsOf(root, files)), copyCompilerHost)
   return unusedCopy(root, checker, units)
 }
 
 export const deadCode = (root, files = scannedFiles(root)) => {
   const { isTest, isProduct, isRoot } = roles(ruleTestsOf(root), pageScriptsOf(root))
   const { program, checker, units, byFile, unitOf } = loadSources(root, files)
-  link({ checker, root, units, byFile, unitOf })
+  const linked = { checker, root, byFile, unitOf }
+  link({ ...linked, units: [...units.values()].filter((unit) => !isTest(unit.file)) })
   const isScript = (file) => !isTest(file) && !isProduct(file)
 
   const reached = new Map()
@@ -329,14 +359,9 @@ export const deadCode = (root, files = scannedFiles(root)) => {
     for (const edge of unit.edges) reach(units.get(edge), unit.id)
   }
 
-  const testUsers = new Map()
-  for (const unit of units.values())
-    if (isTest(unit.file))
-      for (const edge of unit.edges) testUsers.set(edge, new Set([...(testUsers.get(edge) ?? []), unit.file]))
-  const testsOf = (list) => [...new Set(list.flatMap((unit) => [...(testUsers.get(unit.id) ?? [])]))].sort()
-
   const deadFiles = []
   const deadUnits = []
+  const testsFor = []
   for (const [file, list] of byFile) {
     if (!isProduct(file) || file.endsWith(".d.ts")) continue
     const declarations = list.filter((unit) => unit.declaration)
@@ -344,20 +369,31 @@ export const deadCode = (root, files = scannedFiles(root)) => {
     if (dead.length === 0) continue
     if (dead.length === declarations.length && !opened.has(file)) {
       const source = list[0].source
-      deadFiles.push({ file, lines: lineOf(list[0], source.getEnd()), tests: testsOf(dead) })
+      const entry = { file, lines: lineOf(list[0], source.getEnd()), tests: [] }
+      deadFiles.push(entry)
+      testsFor.push([entry, dead])
       continue
     }
     for (const unit of dead) {
       const line = lineOf(unit, unit.node.getStart(unit.source))
-      deadUnits.push({
-        file,
-        names: unit.names,
-        line,
-        lines: lineOf(unit, unit.node.getEnd()) - line + 1,
-        tests: testsOf([unit]),
-      })
+      const entry = { file, names: unit.names, line, lines: lineOf(unit, unit.node.getEnd()) - line + 1, tests: [] }
+      deadUnits.push(entry)
+      testsFor.push([entry, [unit]])
     }
   }
+
+  const deadList = testsFor.flatMap(([, dead]) => dead)
+  const global = deadList.some((unit) => !ts.isExternalModule(unit.source) || ts.isModuleDeclaration(unit.node))
+  const near = readersOf(importsOf(root, files), new Set(deadList.map((unit) => unit.file)))
+  const testFiles = new Set([...byFile.keys()].filter((file) => isTest(file) && (global || near.has(file))))
+  const testUnits = [...units.values()].filter((unit) => testFiles.has(unit.file))
+  link({ ...linked, units: testUnits })
+
+  const testUsers = new Map()
+  for (const unit of testUnits)
+    for (const edge of unit.edges) testUsers.set(edge, new Set([...(testUsers.get(edge) ?? []), unit.file]))
+  const testsOf = (list) => [...new Set(list.flatMap((unit) => [...(testUsers.get(unit.id) ?? [])]))].sort()
+  for (const [entry, dead] of testsFor) entry.tests = testsOf(dead)
 
   const chainTo = (file, name) => {
     const unit = (byFile.get(file) ?? []).find((each) => each.names.includes(name))

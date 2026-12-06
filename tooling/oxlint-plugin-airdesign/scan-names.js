@@ -13,10 +13,13 @@ const banned = Object.entries(glossary.words)
     pattern: new RegExp(`(?<![a-z0-9])${word.split(" ").join("[\\s_-]*")}s?(?![a-z0-9])`, "gu"),
   }))
 
+const anyBanned = new RegExp(banned.map((entry) => `(?:${entry.pattern.source})`).join("|"), "u")
+
 const spaced = (text) => text.replace(/([a-z0-9])([A-Z])/gu, "$1 $2").toLowerCase()
 
 export const wordsIn = (source) => {
   const text = spaced(source)
+  if (!anyBanned.test(text)) return []
   return banned.filter((entry) => text.search(entry.pattern) !== -1)
 }
 

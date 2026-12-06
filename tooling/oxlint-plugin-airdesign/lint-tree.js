@@ -1,5 +1,6 @@
 import { spawn } from "node:child_process"
 import fs from "node:fs"
+import os from "node:os"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { worktreeFiles } from "../../scripts/git-files.mjs"
@@ -12,9 +13,9 @@ const lintPaths = ["apps", "packages", "scripts", "tests", "tooling", "playwrigh
 const wordPaths = ["AGENTS.md", "CHECKS.md", "COMMANDS.md", ".github", "specs", "metrics.json", "package.json"]
 const skipDirectories = new Set(["node_modules", "dist"])
 
-const pnpm = (args) =>
+const pnpm = (args, cwd = root) =>
   new Promise((resolve) => {
-    const child = spawn("pnpm", args, { cwd: root, env: process.env })
+    const child = spawn("pnpm", args, { cwd, env: process.env })
     let stdout = ""
     let stderr = ""
     child.stdout.on("data", (chunk) => (stdout += chunk))
@@ -23,9 +24,43 @@ const pnpm = (args) =>
     child.on("close", (status) => resolve({ status: status ?? 1, stdout, stderr }))
   })
 
+const onCi = process.env.CI === "true" || process.env.CI === "1"
+const threads = onCi ? [] : ["--threads", String(Math.min(8, os.availableParallelism()))]
+const configNames = [".oxlintrc.json", "oxlintrc.json", ".oxlintrc.jsonc", "oxlint.config.ts"]
+
+const workspaceFolders = () => {
+  const workspace = path.join(root, "pnpm-workspace.yaml")
+  if (!fs.existsSync(workspace)) return undefined
+  const [, list = ""] = fs.readFileSync(workspace, "utf8").split(/^packages:\s*$/m)
+  const globs = [...list.split(/^\S/m)[0].matchAll(/^\s+-\s+["']?([^"'\s]+)\/\*["']?\s*$/gm)].map(([, glob]) => glob)
+  return globs.flatMap((glob) =>
+    fs.existsSync(path.join(root, glob))
+      ? fs
+          .readdirSync(path.join(root, glob), { withFileTypes: true })
+          .filter((entry) => entry.isDirectory() && fs.existsSync(path.join(root, glob, entry.name, "package.json")))
+          .map((entry) => `${glob}/${entry.name}`)
+      : [],
+  )
+}
+
+const workspacePasses = (folders) => {
+  const plain = []
+  const own = []
+  for (const folder of folders) {
+    const lint = JSON.parse(fs.readFileSync(path.join(root, folder, "package.json"), "utf8")).scripts?.lint
+    if (lint === undefined) continue
+    if (lint !== "oxlint") own.push(pnpm(["run", "lint"], path.join(root, folder)))
+    else if (configNames.some((name) => fs.existsSync(path.join(root, folder, name))))
+      own.push(pnpm(["exec", "oxlint", ...threads], path.join(root, folder)))
+    else plain.push(folder)
+  }
+  return [...(plain.length > 0 ? [pnpm(["exec", "oxlint", ...threads, ...plain])] : []), ...own]
+}
+
+const folders = workspaceFolders()
 const passes = [
-  ...(fs.existsSync(path.join(root, "pnpm-workspace.yaml")) ? [pnpm(["-r", "--if-present", "run", "lint"])] : []),
-  pnpm(["exec", "oxlint", "--config", "tooling/oxlint-plugin-airdesign/oxlintrc.json", ...lintPaths]),
+  ...(folders === undefined ? [] : workspacePasses(folders)),
+  pnpm(["exec", "oxlint", ...threads, "--config", "tooling/oxlint-plugin-airdesign/oxlintrc.json", ...lintPaths]),
 ]
 
 const hits = glossaryFindings()

@@ -8,6 +8,32 @@ const copyFile = /^(apps\/web\/src\/copy\/[^/]+|apps\/site\/src\/.*-copy)\.ts$/
 
 const isCopyTest = (file) => (file.includes("/copy/") && /\.test\.ts$/.test(file)) || file.endsWith("-copy.test.ts")
 
+export function readersOf(graph, starts) {
+  const readers = new Map()
+  for (const [file, targets] of graph)
+    for (const target of targets) {
+      if (!readers.has(target)) readers.set(target, [])
+      readers.get(target).push(file)
+    }
+  const reached = new Set(starts)
+  const queue = [...reached]
+  while (queue.length > 0)
+    for (const reader of readers.get(queue.pop()) ?? [])
+      if (!reached.has(reader)) {
+        reached.add(reader)
+        queue.push(reader)
+      }
+  return reached
+}
+
+export function copyReaders(files, graph) {
+  const reached = readersOf(
+    graph,
+    files.filter((file) => copyFile.test(file)),
+  )
+  return files.filter((file) => reached.has(file))
+}
+
 function objectLiteral(node) {
   while (node && (ts.isAsExpression(node) || ts.isSatisfiesExpression(node) || ts.isParenthesizedExpression(node)))
     node = node.expression

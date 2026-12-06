@@ -1,4 +1,5 @@
 import { spawn } from "node:child_process"
+import os from "node:os"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { onCi } from "./check-steps.mjs"
@@ -39,7 +40,12 @@ const runOne = (test, cwd, limit) =>
     )
   })
 
-export const runToolingTests = async (tests, { width = 4, cwd = root, limit = limitFor(process.env) } = {}) => {
+const defaultWidth = Math.max(4, Math.min(8, os.availableParallelism()))
+
+export const runToolingTests = async (
+  tests,
+  { width = defaultWidth, cwd = root, limit = limitFor(process.env) } = {},
+) => {
   const results = []
   let next = 0
   const worker = async () => {

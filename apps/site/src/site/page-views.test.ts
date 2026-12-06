@@ -1,11 +1,12 @@
 import { execFileSync } from "node:child_process"
-import { globSync, mkdtempSync, readFileSync, rmSync } from "node:fs"
-import { tmpdir } from "node:os"
+import { globSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from "node:fs"
 import { join } from "node:path"
+import { fileURLToPath } from "node:url"
 import { beforeAll, expect, it } from "vitest"
 
 const site = new URL("../../", import.meta.url)
 const postHogHost = "https://us.i.posthog.com"
+const scratch = fileURLToPath(new URL("node_modules/.cache/page-views/", site))
 
 beforeAll(() => {
   execFileSync("pnpm", ["--filter", "@airdesign/site^...", "run", "build"], { cwd: site })
@@ -14,7 +15,8 @@ beforeAll(() => {
 it.each(["production", "development", "preview", "test"])(
   "includes PostHog in the %s build only in production, and never the Intercom Messenger",
   (mode) => {
-    const output = mkdtempSync(join(tmpdir(), "airdesign-site-"))
+    mkdirSync(scratch, { recursive: true })
+    const output = mkdtempSync(join(scratch, "build-"))
     try {
       execFileSync("pnpm", ["exec", "astro", "build", "--mode", mode, "--outDir", output], {
         cwd: site,

@@ -1,5 +1,5 @@
 import { readFile } from "node:fs/promises"
-import { spawnSync } from "node:child_process"
+import { execFile } from "node:child_process"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { worktreeFiles } from "./git-files.mjs"
@@ -21,16 +21,27 @@ if (names.length === 0) {
   process.exit(1)
 }
 
+const compile = (directory) =>
+  new Promise((resolve) =>
+    execFile(
+      process.execPath,
+      [tsc, "-p", directory, "--pretty", "false", "--noEmit"],
+      { encoding: "utf8", cwd: root, maxBuffer: 64 * 1024 * 1024 },
+      (error, stdout, stderr) => resolve({ status: error ? (error.code ?? 1) : 0, stdout, stderr }),
+    ),
+  )
+
+const results = await Promise.all(
+  names.map(async (name) => {
+    const directory = path.join(fixturesDir, name)
+    const expected = JSON.parse(await readFile(path.join(directory, "expect.json"), "utf8"))
+    return { name, code: expected.code, result: await compile(directory) }
+  }),
+)
+
 let failed = false
 
-for (const name of names) {
-  const directory = path.join(fixturesDir, name)
-  const expected = JSON.parse(await readFile(path.join(directory, "expect.json"), "utf8"))
-  const code = expected.code
-  const result = spawnSync(process.execPath, [tsc, "-p", directory, "--pretty", "false", "--noEmit"], {
-    encoding: "utf8",
-    cwd: root,
-  })
+for (const { name, code, result } of results) {
   const output = `${result.stdout ?? ""}\n${result.stderr ?? ""}`
   if (result.status === 0) {
     console.error(`${name}: compiled, expected ${code}`)
