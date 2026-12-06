@@ -2,6 +2,7 @@ import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
 import { block, formats, problemRules, style, styles, variablesOf } from "./index.js"
+import { sampleOf } from "./testing/samples.js"
 
 const estimate = doom.measureWith({})
 
@@ -34,6 +35,14 @@ const refusal = (name: string, props: object) => {
 }
 
 describe("the table blocks", () => {
+  it("places the exhibit headline above the column headings", () => {
+    const { rows, problems } = drawn("table", sampleOf("table"))
+    expect(doom.propOf(rows[0]!, "name")).toBe("Title")
+    expect(text(rows[0]!).chars).toBe("Enterprise accounts for 37% of FY26 revenue")
+    expect(doom.propOf(rows[1]!, "name")).toBe("Header")
+    expect(problems).toEqual([])
+  })
+
   for (const name of ["table", "plan-table"])
     for (const format of formats)
       for (const { id } of styles)

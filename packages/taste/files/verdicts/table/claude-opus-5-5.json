@@ -1,415 +1,439 @@
 {
   "block": "table",
-  "definition": "sha256:56d44c7566510fb432fce53614535f91deeb53235df6574fc4d4f70b96936669",
-  "checklist": "sha256:c3252d97bbde5ba4ed59b9aedee319528d6f5661b90dc4e2dd1766e5d626a8d0",
+  "definition": "sha256:2930e3c4e4084b2378bbb998338bc116d80576dff23c458195fd0f684e5f1e35",
+  "checklist": "sha256:400e60b319620918c0ce54b0625a2299f20517409d83cdeb6c5b07ee4cdfa7ba",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"
   },
-  "date": "2026-12-04",
+  "date": "2026-12-06",
   "images": {
-    "clinical": "sha256:65712a50226093d71459d921f7c7366ffb1c9a477addb104e6b0b462617b4217",
-    "consulting": "sha256:99726c61d3652e30ce2f2b2205af0c98806ab1944324a80f994f0307f7e9e1c5",
-    "editorial": "sha256:c34fc1c2053be6e661d69aa6c1c810ba289a3e657c537986ab75fd63596942fd",
-    "midnight": "sha256:a5426fe80b6302ade4de23b44af65ea470e9e866cf8fad8c95dd538844f0c1b3",
-    "neutral": "sha256:90e70a84796c2e50bdf3b304377f680d02e3cb7beb856f1e3475f58ca9af4d59",
-    "technical": "sha256:836baaf58cd8dc4206cbe3943c674b85cc77b3dedc00f64641ee46d883ef2a8c"
+    "clinical": "sha256:90d5e30945f53b078f8ed78c5dd4131486e3951cf2120a55861bab99c2d964cb",
+    "consulting": "sha256:4d516df5796b4b527dfc01572e2b338c48258829094fee1a94629822dc67b669",
+    "editorial": "sha256:df1b38919e6a34580a1fa49df41e6fad141aae13778506389a06053ef68e2164",
+    "midnight": "sha256:e04db5219b3c27264018cc309221a99e9c8dd39a4e55deab251304c7f1c917fd",
+    "neutral": "sha256:1ac7d7084b7272d99cb0befabf4614e1975b2f1e2ac70e243b990cdde2fa2db8",
+    "technical": "sha256:0298d60ba46cfab816bc248bb6b83f490704acc68207cf0879ec8fbc2ad770ef"
   },
   "answers": {
     "clinical": {
       "table-exact": {
         "answer": "yes",
-        "evidence": "On the white clinical slide the table lists exact figures such as 18.6 and 2.6 $M revenue and a 100 share total, values a chart would blur."
+        "evidence": "Exact segment figures to one decimal ($M 18.6 down to 2.6) plus share and growth and a 49.9 total; reads as reference values, not a trend."
       },
       "table-compare-down": {
         "answer": "yes",
-        "evidence": "Revenue figures 18.6, 14.9, 7.9 down to 2.6 stack in one right-aligned column ending at x≈1034, so segments compare vertically."
+        "evidence": "Revenue for the six segments runs down the FY26 revenue column, right-aligned at x≈1034, so the reader compares vertically."
       },
       "table-order": {
         "answer": "yes",
-        "evidence": "Segments run Enterprise 18.6 to Online 2.6, ranked by FY26 revenue descending, the first numeric column."
+        "evidence": "Rows ranked by FY26 revenue, largest first: Enterprise 18.6, Mid-market 14.9 ... Online 2.6, matching the revenue-share headline."
       },
       "table-totals": {
         "answer": "yes",
-        "evidence": "Total row sits last below a dark full-width rule, with 49.9, 100 and 13 set in bold heavier than the detail rows."
+        "evidence": "Total row sits last, below a dark full-width rule under Online, with bold 49.9 / 100 / 13."
       },
       "table-no-vertical-rules": {
         "answer": "yes",
-        "evidence": "No vertical lines at all; the four columns are separated only by wide white gaps, with thin grey horizontal row rules."
+        "evidence": "Only thin grey horizontal row dividers and two dark horizontal rules; columns are separated by white space alone."
       },
       "table-equal-widths": {
         "answer": "yes",
-        "evidence": "The Share, % and Growth, % columns end at evenly spaced right edges (about 1417 and 1800), the same width despite different header lengths."
+        "evidence": "The two percent columns, Share and Growth, each span about 383 px (right edges at 1416 and 1800) despite different header lengths."
       },
       "table-units": {
         "answer": "yes",
-        "evidence": "Headers carry their units in slate grey: 'FY26 revenue, $M', 'Share, %', 'Growth, %'."
+        "evidence": "Headers carry units: 'FY26 revenue, $M', 'Share, %', 'Growth, %'; Segment is a text column."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black Source Sans headline on white, far above 4.5:1; slate column headers also read clearly."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Bold black row labels like 'Small business' sit at the left of their own row, separated by grey rules, so each names its row of numbers clearly."
+        "evidence": "Each bold row label (Enterprise, Mid-market, Small business...) sits on the same line as its three numbers, so the row it names is clear."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The 'Segment', 'FY26 revenue' and 'Growth' headers reuse the source line's own words 'FY26 revenue and growth by segment'."
+        "evidence": "Row label 'Enterprise' and header 'FY26 revenue' reuse the exact words of the title 'Enterprise accounts for 37% of FY26 revenue'."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars on this slide: it is a plain text table of segments with numeric columns on white."
+        "evidence": "No horizontal bars: a plain text table whose segment names are left-aligned at x≈120."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Row labels are near-black bold on white and the slate-grey headers are dark enough to read easily, well above 4.5:1."
+        "evidence": "Bold black segment names on a white ground, well over 4.5:1."
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "Rows are spaced by even padding with a hairline between each; no blank spacer row or column appears between Online and Total or elsewhere."
+        "evidence": "Six data rows sit at an even ~62 px pitch with hairline dividers; no blank rows or empty spacer columns."
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "Cell numbers are dark charcoal on pure white, clearly high contrast in every row including the bold Total."
+        "evidence": "Regular-weight dark grey numerals on white, comfortably above 4.5:1."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "Values like −6 and 37 in the Growth column are dark grey-black on white, crisp and far above AA."
+        "evidence": "Cell values such as 18.6, 37, −6 are dark text on white; bold total figures are near black."
       },
       "source-line-specific": {
         "answer": "yes",
-        "evidence": "Source reads 'AirDesign worked example: FY26 revenue and growth by segment (simulated)', naming the specific simulated analysis behind the table."
+        "evidence": "Source names the dataset: 'AirDesign worked example: FY26 revenue and growth by segment (simulated)'."
       },
       "source-line-contrast": {
         "answer": "yes",
-        "evidence": "The source line is mid slate grey on white below the Total row, darker than a light grey and comfortably readable at AA."
+        "evidence": "Source line in slate grey on white below the total, roughly 7:1."
       }
     },
     "consulting": {
       "table-exact": {
         "answer": "yes",
-        "evidence": "The consulting table reports precise $M revenue to one decimal (49.9 total) and integer shares, a summary-figure use rather than a trend."
+        "evidence": "Precise $M revenue, share and growth per segment with a bold 49.9 total row — summary figures rather than a pattern."
       },
       "table-compare-down": {
         "answer": "yes",
-        "evidence": "Share values 37, 30, 16, 6, 6, 5 line up in one right-aligned column, so the reader compares segment shares top to bottom."
+        "evidence": "Revenue, Share and Growth each run vertically; e.g. Share 37, 30, 16, 6, 6, 5 stacks down one right-aligned column."
       },
       "table-order": {
         "answer": "yes",
-        "evidence": "Rows are ranked largest to smallest by revenue: Enterprise 18.6 first, then Mid-market 14.9, down to Online 2.6."
+        "evidence": "Segments descend by revenue 18.6 → 14.9 → 7.9 → 3.0 → 2.9 → 2.6, the column the Enterprise-share headline is about."
       },
       "table-totals": {
         "answer": "yes",
-        "evidence": "Below Online a heavy navy-black rule separates the bold Total row (49.9 / 100 / 13) from the six detail rows above it."
+        "evidence": "Total follows Online at y≈789, separated by a heavy navy-black rule and set in bold."
       },
       "table-no-vertical-rules": {
         "answer": "yes",
-        "evidence": "Columns are divided by open white space only; the slide has no vertical rules, just light grey horizontal lines under each row."
+        "evidence": "No vertical lines anywhere; light grey horizontal dividers only, wide gutters between columns."
       },
       "table-equal-widths": {
         "answer": "yes",
-        "evidence": "The two percentage columns, Share and Growth, are the same width, their right-aligned numbers spaced evenly despite 'Growth, %' being longer."
+        "evidence": "Share, % and Growth, % columns are the same width (≈383 px each) though 'Growth, %' is the longer header."
       },
       "table-units": {
         "answer": "yes",
-        "evidence": "Each numeric header names its unit after a comma: '$M' for FY26 revenue and '%' for Share and Growth."
+        "evidence": "Every numeric header states its unit: $M for revenue, % for share and growth."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Large heavy dark-navy headline on white; grey header row (#666-ish) still above 4.5:1."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Navy-black bold segment names such as 'Public sector' lead each ruled row, unambiguously tying each label to the numbers on its line."
+        "evidence": "Bold navy row labels at the left edge of each divided row identify which segment each set of figures belongs to."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Labels use the same plain terms as the source note: 'Segment', 'FY26 revenue', 'Growth' match 'FY26 revenue and growth by segment'."
+        "evidence": "'Enterprise' row and 'FY26 revenue, $M' header match the headline wording exactly."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars here; the slide shows a four-column numeric table with bold segment names on the left."
+        "evidence": "No bars in this exhibit: a table with left-aligned bold navy segment names."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Bold dark navy segment labels on white and mid-grey column headers both read clearly, above the 4.5:1 AA threshold."
+        "evidence": "Dark navy bold labels on pure white, very high contrast."
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "Spacing comes from row padding and thin grey dividers; there are no empty spacer rows or blank columns in the grid."
+        "evidence": "Rows spaced by padding (~63 px pitch) with thin rules between; no empty spacer row before the total."
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "Numbers in cells are dark near-black on a white background, high contrast throughout the six rows and total."
+        "evidence": "Numbers in dark charcoal on white, well above AA."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "Revenue values 18.6 to 2.6 are dark on white and the bold total values are darker still, all well above AA."
+        "evidence": "Values like 14.9 and 21 are dark grey on white; totals bold navy."
       },
       "source-line-specific": {
         "answer": "yes",
-        "evidence": "The grey footnote names 'AirDesign worked example: FY26 revenue and growth by segment (simulated)', a specific analysis."
+        "evidence": "Line reads 'Source: AirDesign worked example: FY26 revenue and growth by segment (simulated)', naming the specific dataset."
       },
       "source-line-contrast": {
         "answer": "yes",
-        "evidence": "Source text is a medium grey on white, lighter than the cells but still clearly legible and at AA for its size."
+        "evidence": "Mid-grey source text on white at about 5.7:1."
       }
     },
     "editorial": {
       "table-exact": {
         "answer": "yes",
-        "evidence": "On the cream editorial page the table gives exact values ranging from 18.6 down to 2.6 $M, plus a 49.9 total, suited to lookup not trend."
+        "evidence": "On the cream page the table lists exact revenue, share and growth by segment and a 49.9 total, values of very different sizes (100 vs −6)."
       },
       "table-compare-down": {
         "answer": "yes",
-        "evidence": "Growth rates 18, 14, 4, −6, 21, 37 run down one right-aligned column so segment growth is compared vertically."
+        "evidence": "Each measure is a column; the revenue figures 18.6 to 2.6 line up down the right edge at x≈1034."
       },
       "table-order": {
         "answer": "yes",
-        "evidence": "Segments are sorted by FY26 revenue from Enterprise (18.6) down to Online (2.6), the table's lead metric."
+        "evidence": "Ranked by revenue descending from Enterprise to Online, consistent with the headline."
       },
       "table-totals": {
         "answer": "yes",
-        "evidence": "Total is the last row, separated by a dark brown-black rule and set bold: 49.9, 100, 13."
+        "evidence": "Total row at the bottom under a near-black rule, in bold 49.9 / 100 / 13."
       },
       "table-no-vertical-rules": {
         "answer": "yes",
-        "evidence": "Only horizontal hairlines in pale tan cross the cream page; columns are spaced apart with no vertical rules."
+        "evidence": "Warm grey horizontal dividers only; columns separated by generous cream space, no vertical rules."
       },
       "table-equal-widths": {
         "answer": "yes",
-        "evidence": "Share and Growth percentage columns occupy equal widths, their right edges evenly spaced across the cream page."
+        "evidence": "Share and Growth (both %) occupy equal ~383 px columns, right edges at 1416 and 1800."
       },
       "table-units": {
         "answer": "yes",
-        "evidence": "The brown-grey headers state units: 'FY26 revenue, $M', 'Share, %', 'Growth, %'."
+        "evidence": "Headers in warm brown-grey state 'FY26 revenue, $M', 'Share, %', 'Growth, %'."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black grotesque headline on cream #faf7f2-ish background, very high contrast."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Bold black sans labels like 'Partners' and 'Online' start each tan-ruled row, so it is clear which row each label names."
+        "evidence": "Bold black segment names start each divided row, aligned with their figures."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Headers 'Segment', 'FY26 revenue' and 'Growth' match the wording in the source line 'FY26 revenue and growth by segment'."
+        "evidence": "Labels 'Enterprise' and 'FY26 revenue' repeat the headline's plain terms."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars in this exhibit: a cream-background table of numbers with segment names, no bar marks."
+        "evidence": "No horizontal bars; the editorial table shows text segment names left-aligned on cream."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Black bold row labels on cream and warm brown-grey headers both stand out clearly against the light background, above AA."
+        "evidence": "Bold black labels on a light cream ground, well above 4.5:1."
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "Rows are separated by padding and light tan hairlines; there are no blank filler rows or columns in the table."
+        "evidence": "Even row padding with thin warm-grey rules; no blank spacer rows or columns."
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "Cell figures are dark brown-black on off-white cream, a strong contrast comfortably above 4.5:1."
+        "evidence": "Numerals in dark grey-black on cream, clearly above AA."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "Values such as 14.9 and 30 are near-black on the cream page, and the bold totals are equally dark, passing AA."
+        "evidence": "Values like 7.9 and 16 are dark on cream; totals bold black."
       },
       "source-line-specific": {
         "answer": "yes",
-        "evidence": "Under the table in grey: 'Source: AirDesign worked example: FY26 revenue and growth by segment (simulated)', identifying the analysis."
+        "evidence": "Source names 'AirDesign worked example: FY26 revenue and growth by segment (simulated)'."
       },
       "source-line-contrast": {
         "answer": "yes",
-        "evidence": "The source line is a mid warm grey on cream, lighter than the body but still readable at AA for normal text."
+        "evidence": "Brown-grey source text on cream reads at roughly 5:1."
       }
     },
     "midnight": {
       "table-exact": {
         "answer": "yes",
-        "evidence": "The dark navy slide shows exact revenue, share and growth figures in white, e.g. 18.6, 37, 18, used for precise reading."
+        "evidence": "Dark-navy slide with exact per-segment revenue ($M), share and growth plus a Total row — lookup values, not a trend."
       },
       "table-compare-down": {
         "answer": "yes",
-        "evidence": "White revenue numbers 18.6 through 2.6 are right-aligned in one column, so the comparison runs down the column."
+        "evidence": "Numbers compared down columns; white revenue figures stack vertically at the column's right edge."
       },
       "table-order": {
         "answer": "yes",
-        "evidence": "Rows descend by revenue: Enterprise 18.6, Mid-market 14.9, Small business 7.9, ending with Online 2.6."
+        "evidence": "Rows sorted by FY26 revenue from 18.6 (Enterprise) down to 2.6 (Online)."
       },
       "table-totals": {
         "answer": "yes",
-        "evidence": "A bright white rule above the last row sets off the bold white Total (49.9, 100, 13) from the detail rows."
+        "evidence": "Total row last, below a bright white full-width rule, with bold white 49.9 / 100 / 13."
       },
       "table-no-vertical-rules": {
         "answer": "yes",
-        "evidence": "On the navy background only faint dark-grey horizontal lines appear; columns have no vertical rules, just space."
+        "evidence": "Only faint slate horizontal dividers on navy and two white horizontal rules; no vertical lines."
       },
       "table-equal-widths": {
         "answer": "yes",
-        "evidence": "The Share and Growth columns in light text have equal widths, numbers ending at evenly spaced right edges."
+        "evidence": "The two % columns are equal width (~383 px), independent of header length."
       },
       "table-units": {
         "answer": "yes",
-        "evidence": "The pale grey headers on navy include units: '$M' for FY26 revenue, '%' for Share and Growth."
+        "evidence": "Light-grey headers read 'FY26 revenue, $M', 'Share, %', 'Growth, %'."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold white headline on #0f172a-like navy, far above 4.5:1."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Bold white segment names like 'Mid-market' begin each row on the navy slide, clearly attached to their row's numbers."
+        "evidence": "Bold white segment names lead each row on the navy ground, matched to their figures by row."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The header words 'Segment', 'FY26 revenue', 'Growth' are the same terms the grey source line uses."
+        "evidence": "'Enterprise' and 'FY26 revenue' in the table use the same words as the white headline."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars on this navy slide: white segment names sit beside right-aligned white numbers in four text columns."
+        "evidence": "No bars: white text table on navy with left-aligned segment names."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "White bold row labels on very dark navy are high contrast; the light blue-grey headers also read clearly above 4.5:1."
+        "evidence": "White bold labels on dark navy, very high contrast."
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "The navy table spaces rows with padding and thin dark dividers; no empty spacer rows or columns are inserted."
+        "evidence": "Rows separated by padding and slate hairlines; no empty rows inserted."
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "Cell figures are bright white on near-black navy, a very strong contrast in every row."
+        "evidence": "White numerals on dark navy, well over AA."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "White values such as −6 and 21 stand out sharply on the dark navy background, far above AA."
+        "evidence": "Cell values like 3.0 and 21 are near-white on navy; totals bold white."
       },
       "source-line-specific": {
         "answer": "yes",
-        "evidence": "The blue-grey line names 'AirDesign worked example: FY26 revenue and growth by segment (simulated)' as the analysis."
+        "evidence": "Grey line names 'AirDesign worked example: FY26 revenue and growth by segment (simulated)'."
       },
       "source-line-contrast": {
         "answer": "yes",
-        "evidence": "The source is light slate grey on dark navy, dimmer than the white cells but still clearly readable at AA."
+        "evidence": "Cool light-grey (#94a3b8-like) source text on navy, around 7:1."
       }
     },
     "neutral": {
       "table-exact": {
         "answer": "yes",
-        "evidence": "The neutral white slide uses the table for exact numbers like 3.0 and 2.9 $M that differ by a tenth, which a chart would not show."
+        "evidence": "Helvetica-style table giving exact segment revenue, share, growth and a 49.9 total on white."
       },
       "table-compare-down": {
         "answer": "yes",
-        "evidence": "Shares 37, 30, 16, 6, 6, 5 sit in one right-aligned column in black sans, so they compare vertically."
+        "evidence": "Each metric reads down a column; Growth 18, 14, 4, −6, 21, 37 stacks at x≈1800."
       },
       "table-order": {
         "answer": "yes",
-        "evidence": "Segments are ranked by FY26 revenue descending, from Enterprise at 18.6 to Online at 2.6."
+        "evidence": "Ranked by revenue, Enterprise 18.6 first to Online 2.6 last."
       },
       "table-totals": {
         "answer": "yes",
-        "evidence": "The Total row comes after Online, beneath a solid black rule, in bold black: 49.9, 100 and 13."
+        "evidence": "Total row after Online at y≈777, below a black rule and set bold."
       },
       "table-no-vertical-rules": {
         "answer": "yes",
-        "evidence": "There are no vertical lines; gaps of white space separate columns and only light grey horizontal rules divide rows."
+        "evidence": "Only light grey horizontal dividers; columns spaced apart with no vertical lines."
       },
       "table-equal-widths": {
         "answer": "yes",
-        "evidence": "Share and Growth columns match in width; their right-aligned values sit evenly spaced across the slide."
+        "evidence": "Share and Growth columns share a ~383 px width despite unequal header text."
       },
       "table-units": {
         "answer": "yes",
-        "evidence": "Grey headers read 'FY26 revenue, $M', 'Share, %', 'Growth, %', each stating its unit."
+        "evidence": "Grey headers state $M and % units on each numeric column."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold black neo-grotesque headline on white, very high contrast."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Bold black labels like 'Small business' head each grey-ruled row, so each clearly names its own line of values."
+        "evidence": "Bold black segment names at the left of each row identify the figures on that line."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "'Segment', 'FY26 revenue' and 'Growth' in the headers repeat the plain terms in the source line beneath the table."
+        "evidence": "Row 'Enterprise' and header 'FY26 revenue' echo the headline exactly."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars on the neutral slide; it shows only a black-on-white numeric table with segment row labels."
+        "evidence": "No bars; plain neutral table with left-aligned black segment names."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Bold black labels on white are maximal contrast and the medium-grey headers remain clearly readable above AA."
+        "evidence": "Black bold labels on white, maximum contrast."
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "Row padding and light grey rules do the spacing; no empty rows or empty columns are inserted anywhere."
+        "evidence": "Rows at ~62 px pitch with hairline dividers; no spacer rows or columns."
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "Black numerals on white in each cell give very high contrast, passing AA easily."
+        "evidence": "Black regular numerals on white, far above AA."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "Values like 14.9 and 16 are black on white and the bold totals are equally dark, well above 4.5:1."
+        "evidence": "Values such as 2.9 and 6 are black on white; bold totals."
       },
       "source-line-specific": {
         "answer": "yes",
-        "evidence": "Grey source reads 'AirDesign worked example: FY26 revenue and growth by segment (simulated)', a named analysis."
+        "evidence": "Source names 'AirDesign worked example: FY26 revenue and growth by segment (simulated)'."
       },
       "source-line-contrast": {
         "answer": "yes",
-        "evidence": "The source line is mid grey on white, clearly legible below the bold Total row and at AA for its size."
+        "evidence": "Mid grey (#666-like) source on white at about 5.5:1."
       }
     },
     "technical": {
       "table-exact": {
         "answer": "yes",
-        "evidence": "On the pale blue-white technical slide the table presents exact figures, revenue 18.6 to 2.6 $M and total 49.9, not a trend."
+        "evidence": "Pale blue-white slide with a wide-grotesque table of exact $M revenue, share and growth and a 49.9 total."
       },
       "table-compare-down": {
         "answer": "yes",
-        "evidence": "Growth percentages 18, 14, 4, -6, 21, 37 run down a single right-aligned column for vertical comparison."
+        "evidence": "Revenue values 18.6 to 2.6 compared vertically down a right-aligned column at x≈1034."
       },
       "table-order": {
         "answer": "yes",
-        "evidence": "Rows are ordered by revenue from Enterprise 18.6 down to Online 2.6, the message column."
+        "evidence": "Segments sorted by revenue descending, Enterprise to Online."
       },
       "table-totals": {
         "answer": "yes",
-        "evidence": "Total is the final row, under a dark navy rule and in bold navy text: 49.9, 100, 13."
+        "evidence": "Total row at the bottom (y≈755) after a dark navy rule, bold 49.9 / 100 / 13."
       },
       "table-no-vertical-rules": {
         "answer": "yes",
-        "evidence": "Columns are separated by space on the pale background; only faint grey horizontal lines divide rows, no vertical ones."
+        "evidence": "Thin cool-grey horizontal rules only; columns separated by space, no vertical lines."
       },
       "table-equal-widths": {
         "answer": "yes",
-        "evidence": "The Share, % and Growth, % columns have equal widths, their right edges spaced evenly in the tighter technical layout."
+        "evidence": "Both % columns are ~383 px wide, right edges at 1416 and 1800."
       },
       "table-units": {
         "answer": "yes",
-        "evidence": "Slate headers show units: 'FY26 revenue, $M', 'Share, %', 'Growth, %'."
+        "evidence": "Slate headers 'FY26 revenue, $M', 'Share, %', 'Growth, %' state units."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold dark navy headline on #f8faff-like background, very high contrast."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Bold dark-navy names like 'Public sector' open each tightly spaced row, clearly tied to the values on that row."
+        "evidence": "Bold navy segment names at the left of each tighter (~59 px) row identify their figures."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Header terms 'Segment', 'FY26 revenue', 'Growth' match the plain wording of the source line under the table."
+        "evidence": "'Enterprise' and 'FY26 revenue' in the table match the headline terms."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: the technical slide is a compact navy-text table of segment figures on a pale background."
+        "evidence": "No bars; a technical-style text table with left-aligned navy segment names."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy bold labels on the near-white blue-tint background and slate-blue headers are clearly above 4.5:1."
+        "evidence": "Dark navy bold labels on near-white, well above AA."
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "Rows use even padding with hairline dividers; no blank spacer row or column appears in the table."
+        "evidence": "Compact even row spacing with hairline rules; no blank spacer rows."
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "Cell numbers are dark navy-black on a very light blue-grey background, a high contrast throughout."
+        "evidence": "Dark slate numerals on pale background, comfortably above 4.5:1."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "Values like 7.9 and 16 are dark navy on the pale tint and the bold totals darker still, passing AA."
+        "evidence": "Values like 14.9 and −6 in dark slate on near-white; bold navy totals."
       },
       "source-line-specific": {
         "answer": "yes",
-        "evidence": "The slate source line names 'AirDesign worked example: FY26 revenue and growth by segment (simulated)'."
+        "evidence": "Slate source names 'AirDesign worked example: FY26 revenue and growth by segment (simulated)'."
       },
       "source-line-contrast": {
         "answer": "yes",
-        "evidence": "The source text is a medium slate blue-grey on the pale background, legible and at AA for normal text."
+        "evidence": "Slate-grey (#475569-like) source on pale blue-white, about 7:1."
       }
     }
   },
@@ -851,6 +875,417 @@
           "source-line-contrast": {
             "answer": "yes",
             "evidence": "Slate source text on pale ground is legible."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:56d44c7566510fb432fce53614535f91deeb53235df6574fc4d4f70b96936669",
+      "checklist": "sha256:c3252d97bbde5ba4ed59b9aedee319528d6f5661b90dc4e2dd1766e5d626a8d0",
+      "images": {
+        "clinical": "sha256:65712a50226093d71459d921f7c7366ffb1c9a477addb104e6b0b462617b4217",
+        "consulting": "sha256:99726c61d3652e30ce2f2b2205af0c98806ab1944324a80f994f0307f7e9e1c5",
+        "editorial": "sha256:c34fc1c2053be6e661d69aa6c1c810ba289a3e657c537986ab75fd63596942fd",
+        "midnight": "sha256:a5426fe80b6302ade4de23b44af65ea470e9e866cf8fad8c95dd538844f0c1b3",
+        "neutral": "sha256:90e70a84796c2e50bdf3b304377f680d02e3cb7beb856f1e3475f58ca9af4d59",
+        "technical": "sha256:836baaf58cd8dc4206cbe3943c674b85cc77b3dedc00f64641ee46d883ef2a8c"
+      },
+      "date": "2026-12-04",
+      "answers": {
+        "clinical": {
+          "table-exact": {
+            "answer": "yes",
+            "evidence": "On the white clinical slide the table lists exact figures such as 18.6 and 2.6 $M revenue and a 100 share total, values a chart would blur."
+          },
+          "table-compare-down": {
+            "answer": "yes",
+            "evidence": "Revenue figures 18.6, 14.9, 7.9 down to 2.6 stack in one right-aligned column ending at x≈1034, so segments compare vertically."
+          },
+          "table-order": {
+            "answer": "yes",
+            "evidence": "Segments run Enterprise 18.6 to Online 2.6, ranked by FY26 revenue descending, the first numeric column."
+          },
+          "table-totals": {
+            "answer": "yes",
+            "evidence": "Total row sits last below a dark full-width rule, with 49.9, 100 and 13 set in bold heavier than the detail rows."
+          },
+          "table-no-vertical-rules": {
+            "answer": "yes",
+            "evidence": "No vertical lines at all; the four columns are separated only by wide white gaps, with thin grey horizontal row rules."
+          },
+          "table-equal-widths": {
+            "answer": "yes",
+            "evidence": "The Share, % and Growth, % columns end at evenly spaced right edges (about 1417 and 1800), the same width despite different header lengths."
+          },
+          "table-units": {
+            "answer": "yes",
+            "evidence": "Headers carry their units in slate grey: 'FY26 revenue, $M', 'Share, %', 'Growth, %'."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Bold black row labels like 'Small business' sit at the left of their own row, separated by grey rules, so each names its row of numbers clearly."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The 'Segment', 'FY26 revenue' and 'Growth' headers reuse the source line's own words 'FY26 revenue and growth by segment'."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars on this slide: it is a plain text table of segments with numeric columns on white."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Row labels are near-black bold on white and the slate-grey headers are dark enough to read easily, well above 4.5:1."
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "Rows are spaced by even padding with a hairline between each; no blank spacer row or column appears between Online and Total or elsewhere."
+          },
+          "cell-contrast": {
+            "answer": "yes",
+            "evidence": "Cell numbers are dark charcoal on pure white, clearly high contrast in every row including the bold Total."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Values like −6 and 37 in the Growth column are dark grey-black on white, crisp and far above AA."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Source reads 'AirDesign worked example: FY26 revenue and growth by segment (simulated)', naming the specific simulated analysis behind the table."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "The source line is mid slate grey on white below the Total row, darker than a light grey and comfortably readable at AA."
+          }
+        },
+        "consulting": {
+          "table-exact": {
+            "answer": "yes",
+            "evidence": "The consulting table reports precise $M revenue to one decimal (49.9 total) and integer shares, a summary-figure use rather than a trend."
+          },
+          "table-compare-down": {
+            "answer": "yes",
+            "evidence": "Share values 37, 30, 16, 6, 6, 5 line up in one right-aligned column, so the reader compares segment shares top to bottom."
+          },
+          "table-order": {
+            "answer": "yes",
+            "evidence": "Rows are ranked largest to smallest by revenue: Enterprise 18.6 first, then Mid-market 14.9, down to Online 2.6."
+          },
+          "table-totals": {
+            "answer": "yes",
+            "evidence": "Below Online a heavy navy-black rule separates the bold Total row (49.9 / 100 / 13) from the six detail rows above it."
+          },
+          "table-no-vertical-rules": {
+            "answer": "yes",
+            "evidence": "Columns are divided by open white space only; the slide has no vertical rules, just light grey horizontal lines under each row."
+          },
+          "table-equal-widths": {
+            "answer": "yes",
+            "evidence": "The two percentage columns, Share and Growth, are the same width, their right-aligned numbers spaced evenly despite 'Growth, %' being longer."
+          },
+          "table-units": {
+            "answer": "yes",
+            "evidence": "Each numeric header names its unit after a comma: '$M' for FY26 revenue and '%' for Share and Growth."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Navy-black bold segment names such as 'Public sector' lead each ruled row, unambiguously tying each label to the numbers on its line."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Labels use the same plain terms as the source note: 'Segment', 'FY26 revenue', 'Growth' match 'FY26 revenue and growth by segment'."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars here; the slide shows a four-column numeric table with bold segment names on the left."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Bold dark navy segment labels on white and mid-grey column headers both read clearly, above the 4.5:1 AA threshold."
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "Spacing comes from row padding and thin grey dividers; there are no empty spacer rows or blank columns in the grid."
+          },
+          "cell-contrast": {
+            "answer": "yes",
+            "evidence": "Numbers in cells are dark near-black on a white background, high contrast throughout the six rows and total."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Revenue values 18.6 to 2.6 are dark on white and the bold total values are darker still, all well above AA."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "The grey footnote names 'AirDesign worked example: FY26 revenue and growth by segment (simulated)', a specific analysis."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Source text is a medium grey on white, lighter than the cells but still clearly legible and at AA for its size."
+          }
+        },
+        "editorial": {
+          "table-exact": {
+            "answer": "yes",
+            "evidence": "On the cream editorial page the table gives exact values ranging from 18.6 down to 2.6 $M, plus a 49.9 total, suited to lookup not trend."
+          },
+          "table-compare-down": {
+            "answer": "yes",
+            "evidence": "Growth rates 18, 14, 4, −6, 21, 37 run down one right-aligned column so segment growth is compared vertically."
+          },
+          "table-order": {
+            "answer": "yes",
+            "evidence": "Segments are sorted by FY26 revenue from Enterprise (18.6) down to Online (2.6), the table's lead metric."
+          },
+          "table-totals": {
+            "answer": "yes",
+            "evidence": "Total is the last row, separated by a dark brown-black rule and set bold: 49.9, 100, 13."
+          },
+          "table-no-vertical-rules": {
+            "answer": "yes",
+            "evidence": "Only horizontal hairlines in pale tan cross the cream page; columns are spaced apart with no vertical rules."
+          },
+          "table-equal-widths": {
+            "answer": "yes",
+            "evidence": "Share and Growth percentage columns occupy equal widths, their right edges evenly spaced across the cream page."
+          },
+          "table-units": {
+            "answer": "yes",
+            "evidence": "The brown-grey headers state units: 'FY26 revenue, $M', 'Share, %', 'Growth, %'."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Bold black sans labels like 'Partners' and 'Online' start each tan-ruled row, so it is clear which row each label names."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Headers 'Segment', 'FY26 revenue' and 'Growth' match the wording in the source line 'FY26 revenue and growth by segment'."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars in this exhibit: a cream-background table of numbers with segment names, no bar marks."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Black bold row labels on cream and warm brown-grey headers both stand out clearly against the light background, above AA."
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "Rows are separated by padding and light tan hairlines; there are no blank filler rows or columns in the table."
+          },
+          "cell-contrast": {
+            "answer": "yes",
+            "evidence": "Cell figures are dark brown-black on off-white cream, a strong contrast comfortably above 4.5:1."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Values such as 14.9 and 30 are near-black on the cream page, and the bold totals are equally dark, passing AA."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Under the table in grey: 'Source: AirDesign worked example: FY26 revenue and growth by segment (simulated)', identifying the analysis."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "The source line is a mid warm grey on cream, lighter than the body but still readable at AA for normal text."
+          }
+        },
+        "midnight": {
+          "table-exact": {
+            "answer": "yes",
+            "evidence": "The dark navy slide shows exact revenue, share and growth figures in white, e.g. 18.6, 37, 18, used for precise reading."
+          },
+          "table-compare-down": {
+            "answer": "yes",
+            "evidence": "White revenue numbers 18.6 through 2.6 are right-aligned in one column, so the comparison runs down the column."
+          },
+          "table-order": {
+            "answer": "yes",
+            "evidence": "Rows descend by revenue: Enterprise 18.6, Mid-market 14.9, Small business 7.9, ending with Online 2.6."
+          },
+          "table-totals": {
+            "answer": "yes",
+            "evidence": "A bright white rule above the last row sets off the bold white Total (49.9, 100, 13) from the detail rows."
+          },
+          "table-no-vertical-rules": {
+            "answer": "yes",
+            "evidence": "On the navy background only faint dark-grey horizontal lines appear; columns have no vertical rules, just space."
+          },
+          "table-equal-widths": {
+            "answer": "yes",
+            "evidence": "The Share and Growth columns in light text have equal widths, numbers ending at evenly spaced right edges."
+          },
+          "table-units": {
+            "answer": "yes",
+            "evidence": "The pale grey headers on navy include units: '$M' for FY26 revenue, '%' for Share and Growth."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Bold white segment names like 'Mid-market' begin each row on the navy slide, clearly attached to their row's numbers."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The header words 'Segment', 'FY26 revenue', 'Growth' are the same terms the grey source line uses."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars on this navy slide: white segment names sit beside right-aligned white numbers in four text columns."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "White bold row labels on very dark navy are high contrast; the light blue-grey headers also read clearly above 4.5:1."
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "The navy table spaces rows with padding and thin dark dividers; no empty spacer rows or columns are inserted."
+          },
+          "cell-contrast": {
+            "answer": "yes",
+            "evidence": "Cell figures are bright white on near-black navy, a very strong contrast in every row."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "White values such as −6 and 21 stand out sharply on the dark navy background, far above AA."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "The blue-grey line names 'AirDesign worked example: FY26 revenue and growth by segment (simulated)' as the analysis."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "The source is light slate grey on dark navy, dimmer than the white cells but still clearly readable at AA."
+          }
+        },
+        "neutral": {
+          "table-exact": {
+            "answer": "yes",
+            "evidence": "The neutral white slide uses the table for exact numbers like 3.0 and 2.9 $M that differ by a tenth, which a chart would not show."
+          },
+          "table-compare-down": {
+            "answer": "yes",
+            "evidence": "Shares 37, 30, 16, 6, 6, 5 sit in one right-aligned column in black sans, so they compare vertically."
+          },
+          "table-order": {
+            "answer": "yes",
+            "evidence": "Segments are ranked by FY26 revenue descending, from Enterprise at 18.6 to Online at 2.6."
+          },
+          "table-totals": {
+            "answer": "yes",
+            "evidence": "The Total row comes after Online, beneath a solid black rule, in bold black: 49.9, 100 and 13."
+          },
+          "table-no-vertical-rules": {
+            "answer": "yes",
+            "evidence": "There are no vertical lines; gaps of white space separate columns and only light grey horizontal rules divide rows."
+          },
+          "table-equal-widths": {
+            "answer": "yes",
+            "evidence": "Share and Growth columns match in width; their right-aligned values sit evenly spaced across the slide."
+          },
+          "table-units": {
+            "answer": "yes",
+            "evidence": "Grey headers read 'FY26 revenue, $M', 'Share, %', 'Growth, %', each stating its unit."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Bold black labels like 'Small business' head each grey-ruled row, so each clearly names its own line of values."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "'Segment', 'FY26 revenue' and 'Growth' in the headers repeat the plain terms in the source line beneath the table."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars on the neutral slide; it shows only a black-on-white numeric table with segment row labels."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Bold black labels on white are maximal contrast and the medium-grey headers remain clearly readable above AA."
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "Row padding and light grey rules do the spacing; no empty rows or empty columns are inserted anywhere."
+          },
+          "cell-contrast": {
+            "answer": "yes",
+            "evidence": "Black numerals on white in each cell give very high contrast, passing AA easily."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Values like 14.9 and 16 are black on white and the bold totals are equally dark, well above 4.5:1."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Grey source reads 'AirDesign worked example: FY26 revenue and growth by segment (simulated)', a named analysis."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "The source line is mid grey on white, clearly legible below the bold Total row and at AA for its size."
+          }
+        },
+        "technical": {
+          "table-exact": {
+            "answer": "yes",
+            "evidence": "On the pale blue-white technical slide the table presents exact figures, revenue 18.6 to 2.6 $M and total 49.9, not a trend."
+          },
+          "table-compare-down": {
+            "answer": "yes",
+            "evidence": "Growth percentages 18, 14, 4, -6, 21, 37 run down a single right-aligned column for vertical comparison."
+          },
+          "table-order": {
+            "answer": "yes",
+            "evidence": "Rows are ordered by revenue from Enterprise 18.6 down to Online 2.6, the message column."
+          },
+          "table-totals": {
+            "answer": "yes",
+            "evidence": "Total is the final row, under a dark navy rule and in bold navy text: 49.9, 100, 13."
+          },
+          "table-no-vertical-rules": {
+            "answer": "yes",
+            "evidence": "Columns are separated by space on the pale background; only faint grey horizontal lines divide rows, no vertical ones."
+          },
+          "table-equal-widths": {
+            "answer": "yes",
+            "evidence": "The Share, % and Growth, % columns have equal widths, their right edges spaced evenly in the tighter technical layout."
+          },
+          "table-units": {
+            "answer": "yes",
+            "evidence": "Slate headers show units: 'FY26 revenue, $M', 'Share, %', 'Growth, %'."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Bold dark-navy names like 'Public sector' open each tightly spaced row, clearly tied to the values on that row."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Header terms 'Segment', 'FY26 revenue', 'Growth' match the plain wording of the source line under the table."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: the technical slide is a compact navy-text table of segment figures on a pale background."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy bold labels on the near-white blue-tint background and slate-blue headers are clearly above 4.5:1."
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "Rows use even padding with hairline dividers; no blank spacer row or column appears in the table."
+          },
+          "cell-contrast": {
+            "answer": "yes",
+            "evidence": "Cell numbers are dark navy-black on a very light blue-grey background, a high contrast throughout."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Values like 7.9 and 16 are dark navy on the pale tint and the bold totals darker still, passing AA."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "The slate source line names 'AirDesign worked example: FY26 revenue and growth by segment (simulated)'."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "The source text is a medium slate blue-grey on the pale background, legible and at AA for normal text."
           }
         }
       }

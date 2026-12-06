@@ -105,7 +105,10 @@ const samples: Readonly<Record<string, Sample>> = {
   "ranked-list": { source: "AirDesign worked example: European store sales by city, FY26 (simulated)" },
   "share-box": { title: "We serve a quarter of the $20M addressable market" },
   "sparkline-table": { source: "AirDesign simulation: contact centre service levels, Nov 2024–Oct 2025" },
-  table: { source: "AirDesign worked example: FY26 revenue and growth by segment (simulated)" },
+  table: {
+    title: "Enterprise accounts for 37% of FY26 revenue",
+    source: "AirDesign worked example: FY26 revenue and growth by segment (simulated)",
+  },
   "value-map": { source: "AirDesign worked example: employees working from home by UK region (simulated)" },
   "document-excerpt": { picture: samplePictures["constitution-senate-manual-p569.png"] },
   "figure-panels": {

@@ -62,9 +62,6 @@ export const planDeviations: Readonly<Record<string, Readonly<Record<string, str
   "growth-arrow": {
     column: "The categories can be unordered and the block compares their values.",
   },
-  header: {
-    table: "The column headings name each measure and its unit. A slide title can provide exhibit context.",
-  },
   "heat-cell": {
     "sensitivity-table": "Exact results support comparison and a highlight identifies the base case.",
   },
