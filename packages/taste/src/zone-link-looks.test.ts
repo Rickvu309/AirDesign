@@ -74,6 +74,21 @@ describe("dashed links and in-column path emphasis", () => {
       if (!wanted) expect(line).toEqual(plain.get(name))
     }
   })
+  it("dots the links it is asked to dot, across columns and within one, and dashes a plain true", () => {
+    const dashed = arrows({ dashed: ({ from }) => from === "Istiod" })
+    const dotted = arrows({
+      dashed: ({ from, to }) => (from === "Istiod" ? "dot" : to === "Payments service" ? true : false),
+    })
+    for (const [name, line] of dotted) {
+      const dash = name.startsWith("Istiod") ? "dot" : name.endsWith("Payments service") ? "dash" : "solid"
+      expect(line.props?.stroke?.dash).toBe(dash)
+    }
+    for (const name of ["Istiod to Checkout proxy", "Istiod to Payments proxy"])
+      expect({ ...dotted.get(name), props: { ...dotted.get(name)?.props, stroke: undefined } }).toEqual({
+        ...dashed.get(name),
+        props: { ...dashed.get(name)?.props, stroke: undefined },
+      })
+  })
   it("emphasises a path hop between stacked cards in one column, as it does across columns", () => {
     const plain = arrows({ emphasisePath: false })
     const lit = arrows({})
