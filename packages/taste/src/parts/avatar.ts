@@ -92,6 +92,7 @@ export const avatar = definePart({
           box: circle.box,
           sizing: circle.sizing,
           radius: figureRadius,
+          ...(size === "large" ? { clip: true } : {}),
           fills: [{ kind: "solid", color: { var: fills[emphasis] } }],
           layout: {
             mode: "row",

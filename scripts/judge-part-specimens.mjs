@@ -165,7 +165,16 @@ export function avatarSpecimens(kit, { person, picture }) {
       const example =
         hard === undefined
           ? kit.part("avatar", { ...props, picture, name: "Photo" })
-          : kit.part("caption", { name: "Input", text: person, size: "compact" }, { sizing: { w: "hug", h: "hug" } })
+          : kit.part(
+              "caption",
+              { name: "Input", text: person, size: "compact" },
+              hard === "Long text"
+                ? {
+                    box: { x: 0, y: 0, w: 250, h: 0, rotation: 0, flipH: false, flipV: false },
+                    sizing: { w: "fixed", h: "hug" },
+                  }
+                : { sizing: { w: "hug", h: "hug" } },
+            )
       return {
         hard,
         props,
