@@ -1,15 +1,14 @@
 import { packageBuild } from "./package-build.mjs"
 
 const sizes = [
-  { span: 168, bar: 16, censor: 12, dial: 112 },
-  { span: 248, bar: 24, censor: 16, dial: 144 },
-  { span: 352, bar: 32, censor: 22, dial: 184 },
+  { span: 168, bar: 16, dial: 112 },
+  { span: 248, bar: 24, dial: 144 },
+  { span: 352, bar: 32, dial: 184 },
 ]
 
 export async function targetMarkSpecimens(kit, { repo }) {
   const { columnFrame, originBox } = await packageBuild(repo, "@airdesign/taste", "block-tree.js")
   const weight = kit.number("{part.target-mark.weight}")
-  const curveWeight = kit.number("{part.line.weight.onColumns}")
   const hole = kit.number("{layout.region.gauge.holeShare}")
   const width = 408
   const height = 132
@@ -21,10 +20,8 @@ export async function targetMarkSpecimens(kit, { repo }) {
   const label = (text, x, y, w) =>
     kit.part("label", { text, size: "caption", align: "center" }, place(x, y, w, 0, "hug"))
 
-  return sizes.flatMap(({ span, bar, censor, dial }, column) => {
+  return sizes.flatMap(({ span, bar, dial }, column) => {
     const center = width / 2
-    const left = center - span / 2
-    const baseline = 78
     const sample = (name, props, children, hard) => ({
       column,
       props,
@@ -32,51 +29,23 @@ export async function targetMarkSpecimens(kit, { repo }) {
       empty: hard === "Empty text",
       node: columnFrame(name, { box: originBox(width, height), sizing: { w: "fixed", h: "fixed" } }, children),
     })
-    const onBar = (name, shown, at, line, hard, caption) => {
-      const props = { orientation: "vertical" }
+    const onBar = (name, { shown = span, at = 0.5, line = 78, emphasis = "default", hard, caption }) => {
+      const props = { orientation: "vertical", emphasis }
       const barLeft = center - shown / 2
       const x = barLeft + shown * at
-      const markHeight = bar * 1.25
-      const labelW = caption === "Benchmark" ? 120 : 300
-      const labelX = Math.min(Math.max(16, x - labelW / 2), width - 16 - labelW)
-      const labelY = caption === "Benchmark" ? 27 : 8
+      const markHeight = bar + 16
+      const labelW = hard === "Long text" ? 300 : 120
+      const labelY = hard === "Long text" ? 8 : 12
       return sample(
         name,
         props,
         [
-          ...(caption ? [label(caption, labelX, labelY, labelW)] : []),
+          ...(caption ? [label(caption, center - labelW / 2, labelY, labelW)] : []),
           kit.part("bar", { orientation: "horizontal", emphasis: "muted" }, place(barLeft, line - bar / 2, shown, bar)),
           kit.part("target-mark", props, place(x - weight / 2, line - markHeight / 2, weight, markHeight)),
         ],
         hard,
       )
-    }
-    const censorTick = (emphasis) => {
-      const props = { emphasis, orientation: "vertical" }
-      const solid = emphasis === "emphasised"
-      return sample("Censor tick on a curve", props, [
-        kit.part(
-          "line",
-          {
-            dash: solid ? "solid" : "dash",
-            on: solid ? "page" : "columns",
-            points: [
-              [0, 0],
-              [0.25, 0],
-              [0.25, 0.45],
-              [0.73, 0.45],
-              [0.73, 1],
-              [1, 1],
-            ],
-          },
-          place(left, 40, span, 56),
-        ),
-        kit.part(
-          "target-mark",
-          props,
-          place(center - curveWeight / 2, 40 + 56 * 0.45 - censor / 2, curveWeight, censor),
-        ),
-      ])
     }
     const at = 0.67
     const radial = { orientation: "radial", at, hole }
@@ -88,11 +57,20 @@ export async function targetMarkSpecimens(kit, { repo }) {
     const tickY = arcTop + radius - radius * Math.cos(angle)
     const gaugeLabelW = 72
     return [
-      onBar("Benchmark on an actual bar", span, 0.61, baseline, undefined, "Benchmark"),
-      censorTick("emphasised"),
-      censorTick("muted"),
-      onBar("Benchmark with a long name", span, 0.61, 108, "Long text", "Minimum service level across all regions"),
-      onBar("Unlabeled target on a bar", Math.round(span * 0.46), 0.72, height / 2, "Empty text"),
+      onBar("Benchmark on an actual bar", { caption: "Benchmark" }),
+      onBar("Emphasised benchmark on an actual bar", { emphasis: "emphasised" }),
+      onBar("Muted benchmark on an actual bar", { emphasis: "muted" }),
+      onBar("Benchmark with a long name", {
+        line: 108,
+        hard: "Long text",
+        caption: "Minimum service level across all regions",
+      }),
+      onBar("Unlabeled target on a bar", {
+        shown: Math.round(span * 0.46),
+        at: 0.72,
+        line: height / 2,
+        hard: "Empty text",
+      }),
       sample(
         "Target on a dial",
         radial,
