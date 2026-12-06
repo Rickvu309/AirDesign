@@ -1,5 +1,15 @@
 import { describe, expect, it } from "vitest"
-import { type Theme, applyEdit, isRefusal, nodeId, resolveSlide, rev, slideBackground } from "./index.js"
+import {
+  type MeasureLayout,
+  type Theme,
+  applyEdit,
+  isRefusal,
+  measureWithLayout,
+  nodeId,
+  resolveSlide,
+  rev,
+  slideBackground,
+} from "./index.js"
 import { block, column, label, measure, plainTheme, row, spot, swatches } from "./testing/doom-fixtures-art.js"
 import { type TreeNode, doomFromTree } from "./doom-tree.js"
 
@@ -340,6 +350,23 @@ describe("resolveSlide", () => {
     ])
     expect(parts[0]?.box).toMatchObject({ w: 100, h: 90 })
     expect(parts[0]?.children.map((child) => child.box.y)).toEqual([0, 50])
+  })
+
+  it("answers text again once its font has loaded, though the measure is the same", () => {
+    let loaded = false
+    const face = { family: "f", weight: 400, style: "normal", variations: "" } as const
+    const layout: MeasureLayout = ({ text }) =>
+      loaded
+        ? {
+            direction: "ltr",
+            lines: [{ start: 0, end: text.length, advance: 20, faces: [{ start: 0, end: text.length, face }] }],
+          }
+        : undefined
+    const fonts = measureWithLayout(layout)
+    const { doom, slides } = doomFromTree({ theme: plainTheme, slides: [{ children: [label("t", "hi")] }] })
+    expect(resolveSlide(doom, slides[0]!, fonts)[0]?.text?.lines[0]?.pending).toBe(true)
+    loaded = true
+    expect(resolveSlide(doom, slides[0]!, fonts)[0]?.text?.lines[0]?.pending).toBeUndefined()
   })
 })
 

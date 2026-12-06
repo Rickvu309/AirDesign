@@ -1,9 +1,11 @@
 import { Content, type Matrix, Resources, num } from "./content.js"
 import { paintFills } from "./fills.js"
+import { FontBook } from "./fonts.js"
 import type { PdfInput } from "./input.js"
 import { loadLibrary } from "./library.js"
 import { linkAnnotations } from "./links.js"
 import { PdfObjects, type Ref, refText, textString } from "./objects.js"
+import { collectText } from "./text.js"
 import { type Placed, paintNodes } from "./walk.js"
 
 const pointsPerPixel = 0.75
@@ -21,13 +23,16 @@ export async function writePdf(input: PdfInput): Promise<Uint8Array> {
   const pages = new Map<string, Ref>(input.slides.map((slide) => [slide.id, objects.ref()]))
   const marks = input.slides.map(() => objects.ref())
   const library = await loadLibrary(objects, input)
+  const book = new FontBook()
+  for (const slide of input.slides) collectText(book, slide.nodes)
+  const fonts = await book.embed(objects, input.font, input.subsetter)
   input.slides.forEach((slide, at) => {
     const page = pages.get(slide.id)!
     const resources = new Resources(library, 4 * (w + h))
     const content = new Content(resources).transform(toPage)
     paintFills(content, slide.background, `0 0 ${num(w)} ${num(h)} re`, w, h)
     const placed: Placed[] = []
-    paintNodes({ content, matrix: [1, 0, 0, 1, 0, 0], placed }, slide.nodes)
+    paintNodes({ content, matrix: [1, 0, 0, 1, 0, 0], placed, fonts }, slide.nodes)
     resources.write()
     const stream = objects.ref()
     objects.stream(stream, "", content.text())

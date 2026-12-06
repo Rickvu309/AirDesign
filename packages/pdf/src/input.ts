@@ -1,6 +1,7 @@
 import type * as doom from "@airdesign/doom"
 import type { Pixels } from "./pixels.js"
 import type { SvgNode } from "./svg-art.js"
+import type { Subsetter } from "./subset.js"
 
 export type PdfSlide = {
   readonly id: string
@@ -28,5 +29,6 @@ export type PdfInput = {
   readonly icon: (name: string, tint: doom.Hex | undefined) => Promise<PdfIcon | null>
   readonly decode?: Decode
   readonly font: (face: doom.ResolvedFace) => Promise<Uint8Array>
+  readonly subsetter: Subsetter
   readonly link: (nodeId: string) => string | undefined
 }

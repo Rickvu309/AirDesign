@@ -1,6 +1,7 @@
 import type * as doom from "@airdesign/doom"
 import type { PdfInput, PdfSlide } from "../input.js"
 import { writePdf } from "../write-pdf.js"
+import { loadTestFont, testSubsetter } from "./text-fonts.js"
 
 type Rgb = readonly [number, number, number]
 
@@ -56,7 +57,8 @@ export function input(slides: readonly Partial<PdfSlide>[], extra: Partial<PdfIn
     })),
     asset: () => Promise.resolve(undefined),
     icon: () => Promise.resolve(null),
-    font: () => Promise.resolve(new Uint8Array()),
+    font: loadTestFont,
+    subsetter: testSubsetter,
     link: () => undefined,
     ...extra,
   }

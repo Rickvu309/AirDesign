@@ -4,12 +4,13 @@ import os from "node:os"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { PNG } from "pngjs"
+import { fontShelf, shelfFolder } from "./font-shelf.mjs"
 import { packageBuild } from "./package-build.mjs"
 
 const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
 export const pixelTolerance = 16
 export const blurTolerance = 48
-export const blockLimit = 64
+export const blockLimit = 24
 export const browserDrift = {
   "logo-wall": {
     limit: 1400,
@@ -72,10 +73,6 @@ export function difference(a, b) {
   return { off, diff }
 }
 
-export function withoutUnpainted(node) {
-  return { ...node, text: null, children: node.children.map(withoutUnpainted) }
-}
-
 const fixtures = path.join(repo, "tests/browser/fixtures")
 
 async function sampleAssets() {
@@ -98,30 +95,68 @@ function sideBySide(pictures) {
   return PNG.sync.write(sheet)
 }
 
-async function scenes(only) {
+export function facesOf(nodes) {
+  const faces = new Map()
+  const walk = (node) => {
+    for (const line of node.text?.lines ?? [])
+      for (const run of [...line.runs, ...(line.label === undefined ? [] : [line.label.run])])
+        if (run.face !== undefined) faces.set(run.face.family, run.face)
+    node.children.forEach(walk)
+  }
+  nodes.forEach(walk)
+  return faces
+}
+
+export const servedFile = (face) => {
+  const url = decodeURIComponent(face.family.slice("airdesign-face-".length))
+  const query = new URL(url, "http://parity.invalid").searchParams
+  return { url, family: query.get("family"), file: query.get("file") }
+}
+
+export async function fontSource() {
+  const { FontSource } = await import("../apps/api/src/platform/font-source.ts")
+  const fonts = new FontSource(fontShelf(shelfFolder))
+  return {
+    fonts,
+    bytes: async (face) => {
+      const { family, file } = servedFile(face)
+      const bytes = await fonts.file(family, file)
+      if (bytes === undefined) throw new Error(`No served font file ${file} in ${family}`)
+      return new Uint8Array(bytes)
+    },
+  }
+}
+
+export async function scenes(only, fonts) {
   const taste = await packageBuild(repo, "@airdesign/taste")
   const doom = await packageBuild(repo, "@airdesign/doom")
   const { sampleOf } = await packageBuild(repo, "@airdesign/taste", "testing/samples.js")
   const { laidOut } = await packageBuild(repo, "@airdesign/taste", "blocks/laid-out.js")
   const { effectScenes } = await packageBuild(repo, "@airdesign/pdf", "testing/effect-scenes.js")
+  const { loadMeasure } = await import("../apps/api/src/platform/bake-measure.ts")
   const { theme } = taste.styles[1]
   const size = taste.formats[0].size
-  const estimate = doom.measureWith({})
-  const blocks = taste
-    .blocks()
-    .filter(({ name }) => only.length === 0 || only.includes(name))
-    .map(({ name }) => {
-      const tree = taste.block(name, sampleOf(name), { theme, size })
-      const { doom: fold, slides } = laidOut(name, tree, { theme, size })
-      const nodes = (doom.resolveSlide(fold, slides[0], estimate) ?? []).map(withoutUnpainted)
-      const background = doom.slideBackground(fold, slides[0])
-      return { name, size, nodes, background }
-    })
+  const list = []
+  for (const { name } of taste.blocks().filter((block) => only.length === 0 || only.includes(block.name))) {
+    const tree = taste.block(name, sampleOf(name), { theme, size })
+    const { doom: fold, slides } = laidOut(name, tree, { theme, size })
+    let nodes = []
+    const measured = await loadMeasure(
+      fonts,
+      fold,
+      (measure) => {
+        nodes = doom.resolveSlide(fold, slides[0], measure) ?? []
+      },
+      () => false,
+    )
+    if (measured === "fonts") throw new Error(`The fonts of ${name} could not be loaded`)
+    list.push({ name, size, nodes, background: doom.slideBackground(fold, slides[0]) })
+  }
   const samples = effectScenes().filter(({ name }) => only.length === 0 || only.includes(name))
-  return [...blocks, ...samples]
+  return [...list, ...samples]
 }
 
-async function browserPictures(list, assets) {
+export async function browserPictures(list, fonts, assets) {
   const { SlidePaint, loadIcon } = await packageBuild(repo, "@airdesign/render")
   await Promise.all([...iconNames(list.flatMap(({ nodes }) => nodes))].map(loadIcon))
   const urls = new Map(
@@ -139,15 +174,39 @@ async function browserPictures(list, assets) {
   try {
     const page = await browser.newPage({ viewport: { width, height: width }, deviceScaleFactor: 1 })
     page.setDefaultTimeout(300_000)
+    const origin = "http://parity.invalid"
+    const faces = [...new Map(list.flatMap(({ nodes }) => [...facesOf(nodes)])).values()]
+    const files = new Map(faces.map((face) => [servedFile(face).url, face]))
+    await page.route(`${origin}/**`, async (route) => {
+      const url = route.request().url().slice(origin.length)
+      const face = files.get(url)
+      if (face === undefined)
+        return route.fulfill({
+          contentType: "text/html",
+          body: '<!doctype html><body style="margin:0;background:white">',
+        })
+      return route.fulfill({ contentType: "font/ttf", body: Buffer.from(await fonts.bytes(face)) })
+    })
+    await page.goto(`${origin}/`)
+    await page.evaluate(
+      async (faces) => {
+        for (const { family, style, url } of faces)
+          document.fonts.add(await new FontFace(family, `url("${url}")`, { style, weight: "1 1000" }).load())
+      },
+      faces.map((face) => ({ family: face.family, style: face.style, url: servedFile(face).url })),
+    )
     const pictures = []
     for (const scene of list) {
       const html = renderToStaticMarkup(createElement(SlidePaint, { ...scene, width, assetUrl }))
-      await page.setContent(`<!doctype html><html><body style="margin:0;background:white">${html}</body></html>`)
       const used = [...urls.values()].filter((url) => html.includes(url))
-      await page.evaluate(async (sources) => {
-        await Promise.all(sources.map((source) => Object.assign(new Image(), { src: source }).decode()))
-        await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)))
-      }, used)
+      await page.evaluate(
+        async ({ markup, sources }) => {
+          document.body.innerHTML = markup
+          await Promise.all(sources.map((source) => Object.assign(new Image(), { src: source }).decode()))
+          await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)))
+        },
+        { markup: html, sources: used },
+      )
       pictures.push(PNG.sync.read(await page.locator("[data-slide-paint]").screenshot()))
     }
     return pictures
@@ -156,12 +215,21 @@ async function browserPictures(list, assets) {
   }
 }
 
-async function pdfPictures(list, assets) {
-  const { writePdf } = await packageBuild(repo, "@airdesign/pdf")
+export async function pdfPictures(list, fonts, assets) {
+  const { writePdf, loadSubsetter } = await packageBuild(repo, "@airdesign/pdf")
   const { paintedIcon } = await packageBuild(repo, "@airdesign/render")
   const { size } = list[0]
   if (list.some((scene) => scene.size.w !== size.w || scene.size.h !== size.h))
     throw new Error("Every parity scene must share one slide size, since they go into one PDF.")
+  const wasm = fs.readFileSync(createRequire(import.meta.url).resolve("harfbuzzjs/dist/harfbuzz-subset.wasm"))
+  const subsetter = await loadSubsetter(wasm)
+  const files = new Map()
+  const font = (face) => {
+    const key = servedFile(face).url
+    if (!files.has(key)) files.set(key, fonts.bytes(face))
+    return files.get(key)
+  }
+  await Promise.all([...new Map(list.flatMap(({ nodes }) => [...facesOf(nodes)])).values()].map(font))
   const started = performance.now()
   const bytes = await writePdf({
     title: "Taste kit parity",
@@ -169,7 +237,8 @@ async function pdfPictures(list, assets) {
     slides: list.map(({ name, nodes, background }) => ({ id: name, name, nodes, background })),
     asset: async (asset) => (assets.has(asset) ? new Uint8Array(fs.readFileSync(assets.get(asset))) : undefined),
     icon: paintedIcon,
-    font: async () => new Uint8Array(),
+    font,
+    subsetter,
     link: () => undefined,
   })
   const wrote = performance.now() - started
@@ -194,10 +263,11 @@ async function main() {
   const out = path.join(os.tmpdir(), "pdf-parity")
   fs.rmSync(out, { recursive: true, force: true })
   fs.mkdirSync(out, { recursive: true })
-  const list = await scenes(only)
+  const fonts = await fontSource()
+  const list = await scenes(only, fonts.fonts)
   const assets = await sampleAssets()
-  const painted = await browserPictures(list, assets)
-  const written = await pdfPictures(list, assets)
+  const painted = await browserPictures(list, fonts, assets)
+  const written = await pdfPictures(list, fonts, assets)
   fs.writeFileSync(path.join(out, "kit.pdf"), written.bytes)
   const scores = list.map(({ name }, at) => {
     const { off, diff } = difference(painted[at], written.pictures[at])

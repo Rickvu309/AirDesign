@@ -272,7 +272,8 @@ function resolveNode(context: Context, node: Node, box: LayoutBox, parent: Matri
   )
     return before.resolved
   const resolved = resolveFresh(context, node, box, children, parent)
-  if (!reads(node)) kept.set(node, { theme, measure: context.measure, box, children, resolved })
+  const waiting = resolved.text?.lines.some((line) => line.pending) === true
+  if (!reads(node) && !waiting) kept.set(node, { theme, measure: context.measure, box, children, resolved })
   return resolved
 }
 
