@@ -19,7 +19,7 @@ export const targetMark = definePart({
     weight: "{part.target-mark.weight}",
     halo: "{part.target-mark.halo}",
     reach: "{part.target-mark.radial.reach}",
-    colors: { default: "text", emphasised: "accent1", muted: "text", halo: "background" },
+    colors: { default: "text", emphasised: "accent1", muted: "text2", halo: "background" },
   },
   build: ({ name, emphasis, orientation, at, hole }, { weight, halo, reach, colors }, _content, kit) => {
     const ink = { kind: "solid", color: { var: colors[emphasis] } } as const

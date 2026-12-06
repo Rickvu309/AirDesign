@@ -53,8 +53,9 @@ export function timeAxisSpecimens(kit) {
       const room = marks.length > 1 ? step : span
       const xOf = (index) => inset + index * step
       const widest = marks.reduce((max, mark) => Math.max(max, kit.labelSize(mark, "caption").w), 0)
-      const oneLine = widest > 0 && widest + 16 <= room
-      const labelWidth = oneLine ? widest + 16 : Math.max(Math.min(room, labelRoom), marks.length ? 72 : 0)
+      const availableLabelWidth = Math.min(room, labelRoom)
+      const oneLine = widest > 0 && widest + 16 <= availableLabelWidth
+      const labelWidth = oneLine ? widest + 16 : Math.max(availableLabelWidth, marks.length ? 72 : 0)
       const shareEnds = endInk.right * 2 + 16 <= span / 2
       return {
         hard,
