@@ -369,10 +369,12 @@ export function routeLinks<L extends PosterLink>(
     numberOf,
     emphasised = [],
     faded = [],
+    labelsOnLine = false,
     keyFor,
     refuse,
   }: {
     readonly faded?: readonly string[]
+    readonly labelsOnLine?: boolean
     readonly links: readonly L[]
     readonly cards: ReadonlyMap<string, Boxed>
     readonly boundaries: readonly Boxed[]
@@ -426,11 +428,13 @@ export function routeLinks<L extends PosterLink>(
           return key === undefined || (!start.inside.includes(key) && !end.inside.includes(key))
         }),
       ].map(({ at }) => at)
+      const plate = kit.number("{space.100}")
       const labelSize =
         number > 0 ? { w: badgeSide, h: badgeSide } : { w: Math.ceil(w) + labelInset, h: Math.ceil(h) + rim }
+      const lineSize = number > 0 ? labelSize : { w: Math.ceil(w) + 2 * plate, h: Math.ceil(h) + 2 * plate }
       const around = [...obstacles, ...headings]
       const routed =
-        (number > 0 && onLine ? route(start.at, end.at, around, labelSize, true) : undefined) ??
+        ((number > 0 || labelsOnLine) && onLine ? route(start.at, end.at, around, lineSize, true) : undefined) ??
         route(start.at, end.at, around, labelSize) ??
         route(start.at, end.at, around, labelSize, false, false)
       return { link, label, number, routed }
@@ -467,10 +471,13 @@ export function routeLinks<L extends PosterLink>(
   const arrows = planned.flatMap(({ link: { from, to }, label, number, routed }) => {
     if (routed === undefined) return refuse("links", `no two-bend gutter route from ${from} to ${to}`)
     const name = `${keyFor(from)} to ${keyFor(to)}`
+    const share = labelsOnLine && number === 0 ? shareAt(routed.segments, routed.marker) : undefined
+    const carried = share !== undefined
     const arrow = kit.part("arrow", {
       name,
       from: keyFor(from),
       to: keyFor(to),
+      ...(carried ? { label } : {}),
       ...(emphasised.some((each, at) => each === to && emphasised[at - 1] === from) ? { emphasis: "emphasised" } : {}),
     })
     const geometry = arrow.props?.geometry
@@ -496,12 +503,14 @@ export function routeLinks<L extends PosterLink>(
           start: { ...geometry.start, site: routed.start.site, along: routed.start.along },
           end: { ...geometry.end, site: routed.end.site, along: routed.end.along },
           channels: routed.channels,
+          ...(share === undefined ? {} : { labelAt: share }),
         },
         ...(stroke !== undefined && (faded.includes(from) || faded.includes(to))
           ? { stroke: { ...stroke, dash: "dash" } }
           : {}),
       },
     }
+    if (carried) return [drawBlock(node)]
     const mark =
       number > 0
         ? badge(`${name} step ${String(number)}`, number, routed.marker, badgeColors, text)
@@ -509,4 +518,19 @@ export function routeLinks<L extends PosterLink>(
     return [drawBlock(node), mark]
   })
   return { arrows, lanes }
+}
+
+function shareAt(segments: readonly Segment[], marker: Rect): number | undefined {
+  const centre = { x: marker.x + marker.w / 2, y: marker.y + marker.h / 2 }
+  const total = segments.reduce((sum, segment) => sum + distance(segment), 0)
+  let walked = 0
+  for (const segment of segments) {
+    const [a, b] = segment
+    const length = distance(segment)
+    const along = a.x === b.x ? Math.abs(centre.y - a.y) : Math.abs(centre.x - a.x)
+    const on = a.x === b.x ? Math.abs(centre.x - a.x) < 1 : Math.abs(centre.y - a.y) < 1
+    if (on && along <= length) return (walked + along) / total
+    walked += length
+  }
+  return undefined
 }

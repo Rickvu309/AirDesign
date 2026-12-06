@@ -3,13 +3,13 @@ import type { Kit } from "../parts/define-part.js"
 import { badge, place, posterSizes, posterText } from "./poster-marks.js"
 
 type Line = { readonly text: string; readonly size: "heading" | "small" }
-export type PosterMark = { readonly mark: "frame" | "step" | "route" | "words"; readonly words: string }
+export type PosterMark = { readonly mark: "frame" | "step" | "route" | "line" | "words"; readonly words: string }
 
 function keyPlaces(kit: Kit, marks: readonly PosterMark[]) {
   const { page, badgeSide, gap, inset, labelInset, iconSide } = posterSizes(kit)
   const swatch = { w: iconSide + badgeSide, h: iconSide }
   const sized = marks.map(({ mark, words }) => {
-    const sample = mark === "step" ? badgeSide : mark === "frame" || mark === "route" ? swatch.w : 0
+    const sample = mark === "step" ? badgeSide : mark === "words" ? 0 : swatch.w
     const beside = sample === 0 ? 0 : inset / 2
     const text = Math.ceil(kit.labelSize(words, "caption").w) + labelInset
     return { mark, words, sample, beside, text, width: sample + beside + text }
@@ -59,7 +59,7 @@ function keyRow(kit: Kit, marks: readonly PosterMark[]): LayoutFrame {
               },
             }),
           ]
-        : mark === "route"
+        : mark === "route" || mark === "line"
           ? [
               drawBlock({
                 type: "shape",
@@ -67,8 +67,12 @@ function keyRow(kit: Kit, marks: readonly PosterMark[]): LayoutFrame {
                 props: {
                   ...place({ x: left, y: top + badgeSide / 2, w: swatch.w, h: 0 }),
                   geometry: { kind: "path", d: "M0 0 H1" },
-                  strokes: [{ kind: "solid", color: { var: "accent1" } }],
-                  stroke: { weight: "{stroke.heavy}", align: "center", dash: "solid" },
+                  strokes: [{ kind: "solid", color: { var: mark === "route" ? "accent1" : "text2" } }],
+                  stroke: {
+                    weight: mark === "route" ? "{stroke.heavy}" : "{part.arrow.weight.default}",
+                    align: "center",
+                    dash: "solid",
+                  },
                 },
               }),
             ]

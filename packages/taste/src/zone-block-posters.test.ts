@@ -22,7 +22,7 @@ const samples: Readonly<Record<(typeof names)[number], Sample>> = {
   "multi-region-failover": multiRegionFailoverPoster,
 }
 const sample = (name: (typeof names)[number]): Sample => samples[name]
-const stepped = names.filter((name) => name !== "multi-region-failover")
+const stepped = names.filter((name) => name !== "multi-region-failover" && name !== "hub-and-spoke-network")
 const auto = (name: (typeof names)[number]) => ({ ...sample(name), size: "auto" })
 
 function laid(name: string, props: Sample, theme = styles[0]!.theme, size = wide!.size) {
@@ -154,7 +154,7 @@ describe("hybrid-connectivity poster limits", () => {
   })
 
   it("draws the backup condition on the backup link", () => {
-    const labels = textsNamed(laid("hybrid-connectivity", props), /protocol$/)
+    const labels = textsNamed(laid("hybrid-connectivity", props), /^VPN device to VPN gateway( protocol)?$/)
     expect(labels.some((label) => label.replaceAll("\n", " ").startsWith("Takes over on failure IPsec VPN"))).toBe(true)
   })
 })
@@ -178,6 +178,15 @@ describe("hub-and-spoke-network poster limits", () => {
     expect(() =>
       laid("hub-and-spoke-network", { ...props, elements: [...elements, ...crowd], links: linked(crowd) }),
     ).toThrow(/up to 10 parts.*split it into two diagrams, one per group of spokes/)
+  })
+
+  it("draws the route as thick lines and keys the plain link", () => {
+    const keys = textsNamed(laid("hub-and-spoke-network", props), /^Key words \d+$/)
+    expect(keys).toEqual([
+      expect.stringMatching(/^Dashed frame: /),
+      expect.stringMatching(/^Line: /),
+      expect.stringMatching(/^Thick line: /),
+    ])
   })
 
   it("asks for a verb phrase on each step", () => {
