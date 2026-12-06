@@ -32,14 +32,14 @@ export const stakeholderMap = defineBlock({
       },
       [
         { name: "Residents' association", group: "Community", stance: "against", influence: "medium" },
-        { name: "Local businesses", group: "Community", stance: "for", influence: "low" },
         { name: "Chamber of commerce", group: "Community", stance: "for", influence: "medium" },
+        { name: "Local businesses", group: "Community", stance: "for", influence: "low" },
         { name: "Planning committee", group: "Council", stance: "neutral", influence: "high" },
         { name: "Council leader", group: "Council", stance: "for", influence: "high" },
         { name: "Highways team", group: "Council", stance: "unknown", influence: "medium" },
+        { name: "Union branch", group: "Company", stance: "unknown", influence: "medium" },
         { name: "Board", group: "Company", stance: "for", influence: "high" },
         { name: "Logistics team", group: "Company", stance: "for", influence: "medium" },
-        { name: "Union branch", group: "Company", stance: "unknown", influence: "medium" },
       ],
       { min: rules.fewest, max: rules.most },
     ),
@@ -47,8 +47,10 @@ export const stakeholderMap = defineBlock({
       ["from", "to", "says"],
       [
         { from: "Residents' association", to: "Planning committee", says: "Objections" },
+        { from: "Union branch", to: "Planning committee", says: "Travel needs" },
         { from: "Chamber of commerce", to: "Council leader", says: "Jobs case" },
         { from: "Board", to: "Council leader", says: "Road funding" },
+        { from: "Local businesses", to: "Highways team", says: "Access" },
         { from: "Logistics team", to: "Highways team", says: "Traffic plan" },
       ],
       { min: 0, max: rules.links },
@@ -66,21 +68,22 @@ export const stakeholderMap = defineBlock({
         "stakeholders",
         `the map has ${String(groups.length)} groups; keep ${String(rules.groups)} at most and show a group's stance once, or move the full list to a table`,
       )
-    const rankOf = (name: string) => groups.indexOf(stakeholders[names.indexOf(name)]?.group?.trim() ?? "")
+    const ranks = stakeholders.map(({ group = "" }) => groups.indexOf(group.trim()))
+    const rows = ranks.map((rank, at) => ranks.slice(0, at).filter((earlier) => earlier === rank).length)
     const keys = keysOf(names)
-    const keyOf = (name: string) => keys[names.indexOf(name)]!
     const joins = (links as readonly Link[]).map(({ from, to, says }) => {
-      for (const end of [from, to])
-        if (!names.includes(end.trim()))
-          refuse("links", `"${end}" is not a stakeholder; a link joins two named stakeholders`)
+      const start = names.indexOf(from.trim())
+      const end = names.indexOf(to.trim())
+      if (start < 0) refuse("links", `"${from}" is not a stakeholder; a link joins two named stakeholders`)
+      if (end < 0) refuse("links", `"${to}" is not a stakeholder; a link joins two named stakeholders`)
       if (says.trim() === "") refuse("links", `say what passes from "${from}" to "${to}"`)
-      const step = rankOf(to.trim()) - rankOf(from.trim())
+      const step = ranks[end]! - ranks[start]!
       if (Math.abs(step) !== 1)
         refuse(
           "links",
           `"${from}" and "${to}" are not in neighbouring groups; order the groups so linked stakeholders sit side by side`,
         )
-      return { from: from.trim(), to: to.trim(), says, step }
+      return { from: keys[start]!, to: keys[end]!, says, step, sameRow: rows[start] === rows[end] }
     })
     const groupKeys = keysOf(groups)
     return columnFrame(
@@ -98,7 +101,7 @@ export const stakeholderMap = defineBlock({
               direction: "right",
               arrange: "ranks",
               ranks: groups.map(() => ({ fr: 1 })),
-              rankGap: "{space.600}",
+              rankGap: "{space.800}",
               gap: "{gap.related}",
               padding: { t: "{space.700}", r: 0, b: 0, l: 0 },
             },
@@ -124,16 +127,16 @@ export const stakeholderMap = defineBlock({
                     .join(", "),
                   size: "detail",
                 },
-                { sizing: { w: "fill", h: "hug" }, graph: { rank: rankOf(names[at]!) } },
+                { sizing: { w: "fill", h: "hug" }, graph: { rank: ranks[at]! } },
               ),
             ),
-            ...joins.map(({ from, to, says, step }) =>
+            ...joins.map(({ from, to, says, step, sameRow }) =>
               kit.part("connector", {
-                route: "elbow",
+                route: sameRow ? "straight" : "elbow",
                 head: "triangle",
-                name: `${keyOf(from)} to ${keyOf(to)}`,
-                from: keyOf(from),
-                to: keyOf(to),
+                name: `${from} to ${to}`,
+                from,
+                to,
                 direction: step > 0 ? "right" : "left",
                 label: says,
               }),

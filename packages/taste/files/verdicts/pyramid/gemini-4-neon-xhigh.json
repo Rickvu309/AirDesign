@@ -1,6 +1,6 @@
 {
   "block": "pyramid",
-  "definition": "sha256:215401be9a39b42cdf0323f117883009b7b26c5f8a5a414c37ea5f34ab1dd23f",
+  "definition": "sha256:caf725a26e003a1c6009c07a749fa8a1eb71bbfe63c35e2b5db907831eedd915",
   "checklist": "sha256:2dae6d27cd239c1e25309cb1a830d1cbc90de4f168d890b2c5097fad8310eba4",
   "judge": {
     "vendor": "google",

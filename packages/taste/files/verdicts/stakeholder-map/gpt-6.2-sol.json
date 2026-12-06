@@ -1,223 +1,223 @@
 {
   "block": "stakeholder-map",
-  "definition": "sha256:9fca5eaa3899a28afe1c331fd15128c9f9d7403517a079c60d459c6791fe42d8",
+  "definition": "sha256:9da81b384c721b5d974eb71603d2727f3530fc59dab602009ab542baf7cca236",
   "checklist": "sha256:99da6e927d6b8a047faaa3f26edd5adc47ab7f666e0886e6cb5b5f3e6e16de16",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
-  "date": "2026-12-03",
+  "date": "2026-12-06",
   "images": {
-    "clinical": "sha256:91aacb7b05c90d5b49d44fee8fcb515dd74ddd3f223b0068727cdf9059bf4311",
-    "consulting": "sha256:c8de3d4d6488cbf5cc5be522aa314e09d5504fbf9cef834f9806f6308528b1ee",
-    "editorial": "sha256:ddff90db541aea46a88541d501abafe95897d562352fb3472097a0340c49a89f",
-    "midnight": "sha256:6114d2451f4dfeebe883f8f0ada01190185994b06d222835c89e6372586bbdad",
-    "neutral": "sha256:39fde974d17a2c09ac234d43d8516030483fc36648c42822aa501d08c9a07ce6",
-    "technical": "sha256:e1ad6118763088dc581e0cbb4a8070469c9ddba66a331c4f84ddfb1e5fc1ffb8"
+    "clinical": "sha256:359d3feb81d1e5c9f3d1e2c876290591b655750c093dd3a370cd549a8b797fd9",
+    "consulting": "sha256:a22274ed290214c8c829539b17f8bf3a5354906cef53c1ec7dc190dd9f7e761c",
+    "editorial": "sha256:b65dfacbb7447ef0811b7b160048342f45f87ee9eb9299123069e87ba537a84d",
+    "midnight": "sha256:2941683ac4022890658cfd7db684eca1d602d62af36b32d30233258a182baf06",
+    "neutral": "sha256:45418dfb395fd0099c0688af6a4bf75e88c3bef288f46cdb61b98da40f40bfbe",
+    "technical": "sha256:a7d3f019b78be4e1899599fe26add2f85f8b7f4145b1be6f3a6d8c9ebdbe5b7f"
   },
   "answers": {
     "clinical": {
       "stake-topic-named": {
         "answer": "yes",
-        "evidence": "The heading names the opening of a distribution hub in Leeds."
+        "evidence": "The large line immediately above the Community column reads ‘Opening a distribution hub in Leeds.’"
       },
       "stake-stance-shown": {
         "answer": "yes",
-        "evidence": "All nine cards state For, Against, Neutral or Unknown below the name."
+        "evidence": "All nine cards begin their detail line with a stance. The top row reads Against for Residents' association, Neutral for Planning committee and Unknown for Union branch."
       },
       "stake-influence-shown": {
         "answer": "yes",
-        "evidence": "Each card states its influence. Local businesses are low and the Board is high."
+        "evidence": "Each card follows its stance with an influence level. Local businesses have low influence, Highways team medium and Council leader high."
       },
       "stake-groups-named": {
         "answer": "yes",
-        "evidence": "Community, Council and Company each head a column of three cards."
+        "evidence": "The left stack puts Residents' association, Chamber of commerce and Local businesses under Community. The middle and right stacks are headed Council and Company."
       },
       "stake-links-labelled": {
         "answer": "yes",
-        "evidence": "The four arrows read Objections, Jobs case, Road funding and Traffic plan."
+        "evidence": "Every cross-column arrow has words in its gap. On the top row, ‘Objections’ comes from Residents' association and ‘Travel needs’ from Union branch."
+      },
+      "stake-marks-keyed": {
+        "answer": "n/a",
+        "evidence": "No fill, border or line style encodes stakeholder attributes. The same pale card is used for the Against association and the Neutral committee, whose stances are written beneath their names."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The bold very dark heading is set on white."
+        "evidence": "The Leeds title is near-black on white, and the smaller ‘Community’ heading uses a deep slate against the same white ground."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "The dark name and influence text stand out against the light grey cards."
-      },
-      "stake-marks-keyed": {
-        "answer": "yes",
-        "evidence": "The gray cards all share one fill and the blue-gray arrows all share one line treatment. “Objections” and “Jobs case” are written on their own arrows."
+        "evidence": "‘Planning committee’ and the smaller ‘Neutral, high influence’ are both in dark charcoal on a pale gray-blue rectangle."
       }
     },
     "consulting": {
       "stake-topic-named": {
         "answer": "yes",
-        "evidence": "Opening a distribution hub in Leeds is the main line above the map."
+        "evidence": "The bold header spans most of the left side above the columns and expressly names the proposal to open a distribution hub in Leeds."
       },
       "stake-stance-shown": {
         "answer": "yes",
-        "evidence": "Each card has a second line starting with a stance, including Unknown for Union branch."
+        "evidence": "Every named stakeholder has a second line with a stance word. ‘For’ appears on the three middle cards and on two bottom cards, while Highways team is ‘Unknown.’"
       },
       "stake-influence-shown": {
         "answer": "yes",
-        "evidence": "The second line of every card names an influence level, from low at Local businesses to high at Planning committee."
+        "evidence": "The second lines specify influence for each actor, including ‘medium influence’ for Chamber of commerce and ‘high influence’ for the Board."
       },
       "stake-groups-named": {
         "answer": "yes",
-        "evidence": "Three named stacks separate Community, Council and Company."
+        "evidence": "Council heads a central stack of Planning committee, Council leader and Highways team. The flanking Community and Company stacks each have their own heading."
       },
       "stake-links-labelled": {
         "answer": "yes",
-        "evidence": "Objections and Jobs case name both links from the left, and Road funding and Traffic plan name those from the right."
+        "evidence": "All six arrows carry labels. ‘Jobs case’ and ‘Road funding’ sit on opposite sides of the Council leader and identify both incoming links in that row."
+      },
+      "stake-marks-keyed": {
+        "answer": "n/a",
+        "evidence": "There are no meaning-bearing changes in fill, border or line style. ‘Jobs case’ and ‘Road funding’ use matching solid arrows, with the relation spelled out on each."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The large deep navy heading is on white."
+        "evidence": "The heavier dark-navy title is distinct on white, and the gray ‘Council’ header above the middle column also has strong contrast on white."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Deep blue names and influence text contrast with light grey cards."
-      },
-      "stake-marks-keyed": {
-        "answer": "yes",
-        "evidence": "The gray Board and Union branch cards carry their different statuses in text. The gray road-funding and traffic-plan arrows also label their ties directly."
+        "evidence": "On the middle Company card the name ‘Board’ and its ‘For, high influence’ detail are dark navy on light gray."
       }
     },
     "editorial": {
       "stake-topic-named": {
         "answer": "yes",
-        "evidence": "The top line specifies opening a distribution hub in Leeds."
+        "evidence": "‘Opening a distribution hub in Leeds’ stands alone as the headline above the three beige stacks, giving the specific decision under discussion."
       },
       "stake-stance-shown": {
         "answer": "yes",
-        "evidence": "Written stances appear on all nine cards, including Against for Residents’ association and Neutral for Planning committee."
+        "evidence": "The lower line of each beige card opens with a stance, including ‘Unknown’ for Union branch and ‘For’ for the Board and Logistics team in the Company column."
       },
       "stake-influence-shown": {
         "answer": "yes",
-        "evidence": "Each second line gives low, medium or high influence. Highways team is medium."
+        "evidence": "Power is spelled out on all the cards. Just on the Community side, Residents' association and Chamber of commerce say medium while Local businesses says low influence."
       },
       "stake-groups-named": {
         "answer": "yes",
-        "evidence": "Community, Council and Company are set above their respective aligned sets of three."
+        "evidence": "The three company actors, Union branch, Board and Logistics team, sit together under Company. Council and Community label the other two vertical groups."
       },
       "stake-links-labelled": {
         "answer": "yes",
-        "evidence": "Each brown connector carries a caption, including Road funding pointing into Council leader."
+        "evidence": "Each arrow carries a relation name, including ‘Access’ from Local businesses and ‘Traffic plan’ from Logistics team into Highways team on the bottom row."
+      },
+      "stake-marks-keyed": {
+        "answer": "n/a",
+        "evidence": "No card fill, border or line style codes a category or strength. The neutral Planning committee and supportive Council leader have the same beige card, with their status in the text."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The heading is dark brown-black on a warm off-white field."
+        "evidence": "The dark brown-black project title is set over cream, as is the smaller but still dark ‘Company’ column heading."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Names and stance lines are near-black on pale tan."
-      },
-      "stake-marks-keyed": {
-        "answer": "yes",
-        "evidence": "The beige cards and brown arrows maintain a uniform treatment across all three columns. “Road funding” and “Traffic plan” name the Company ties in place."
+        "evidence": "The Logistics team card uses dark type both for its bold name and its regular-weight ‘For, medium influence’ on light beige."
       }
     },
     "midnight": {
       "stake-topic-named": {
         "answer": "yes",
-        "evidence": "A white heading over the columns names the Leeds distribution hub opening."
+        "evidence": "A white heading at the upper left of the navy field calls out the opening of a distribution hub in Leeds before the stakeholder names appear."
       },
       "stake-stance-shown": {
         "answer": "yes",
-        "evidence": "The second line of every card spells out a position, including For at the Board and Unknown at Union branch."
+        "evidence": "Each dark card includes a written stance under the bold name. The Council column reads Neutral, For and Unknown from its first to its last card."
       },
       "stake-influence-shown": {
         "answer": "yes",
-        "evidence": "All nine cards include an influence level. For example Council leader is high and Logistics team is medium."
+        "evidence": "All nine status lines give a level of influence. The Board's card says high and the Union branch and Logistics team cards both say medium."
       },
       "stake-groups-named": {
         "answer": "yes",
-        "evidence": "The dark cards are grouped below Community, Council and Company."
+        "evidence": "Three separated stacks sit below the Community, Council and Company headers, with the three council actors together in the middle stack that receives the arrows."
       },
       "stake-links-labelled": {
         "answer": "yes",
-        "evidence": "Objections, Jobs case, Road funding and Traffic plan are visible across the four arrows."
+        "evidence": "The labels occupy the narrow dark gutters. All incoming arrows are named, with ‘Travel needs,’ ‘Road funding’ and ‘Traffic plan’ down the Company side."
+      },
+      "stake-marks-keyed": {
+        "answer": "n/a",
+        "evidence": "There is no semantic variation in fill, border or line styles. All six links use one pale solid arrow treatment and print their individual relation names over the navy background."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The title is near-white on a deep navy background."
+        "evidence": "The white headline is brighter than the pale slate Council header, and both tones stand clearly above the almost-black navy field."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "White names and near-white secondary lines contrast with dark blue cards."
-      },
-      "stake-marks-keyed": {
-        "answer": "yes",
-        "evidence": "All cards use dark navy and all ties use light slate arrows. The relation into Planning committee is named “Objections” on the line."
+        "evidence": "Even the smaller line ‘Unknown, medium influence’ below Highways team is near-white over its dark slate rectangle."
       }
     },
     "neutral": {
       "stake-topic-named": {
         "answer": "yes",
-        "evidence": "The bold title says Opening a distribution hub in Leeds."
+        "evidence": "The heading names both the action, opening a distribution hub, and the location, Leeds. It sits directly above the row of group names."
       },
       "stake-stance-shown": {
         "answer": "yes",
-        "evidence": "Each named party has its stance on the second line. Council leader is For and Highways team is Unknown."
+        "evidence": "Every card labels its stance in text. In the left stack, Residents' association is Against and both Chamber of commerce and Local businesses are For."
       },
       "stake-influence-shown": {
         "answer": "yes",
-        "evidence": "Every party’s descriptor gives an influence level, including medium for Chamber of commerce."
+        "evidence": "The influence rating appears on the same line as the stance throughout the map. Planning committee and Council leader say high, whereas Highways team says medium."
       },
       "stake-groups-named": {
         "answer": "yes",
-        "evidence": "There are three labeled columns, each containing the corresponding stakeholder cards."
+        "evidence": "Community is written over the left column of local actors. Council and Company identify the central and right columns of actors, respectively."
       },
       "stake-links-labelled": {
         "answer": "yes",
-        "evidence": "All four links include inset text. Traffic plan labels the line from Logistics team."
+        "evidence": "All links are tagged in the spaces between the cards. Down the Community side the links are ‘Objections,’ ‘Jobs case’ and ‘Access.’"
+      },
+      "stake-marks-keyed": {
+        "answer": "n/a",
+        "evidence": "No fill, border or stroke styles encode meaning. The Local businesses and Chamber of commerce cards match visually, with their different influence levels written out as low and medium."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The black heading stands against the white slide."
+        "evidence": "The Leeds headline is black and the three column names are darker gray than the white immediately around them."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Dark stakeholder names and stance lines have a pale grey immediate background."
-      },
-      "stake-marks-keyed": {
-        "answer": "yes",
-        "evidence": "Board and Logistics team have the same light-gray fill. Each of their matching charcoal lines names its tie to the Council in text."
+        "evidence": "The thin strokes of the regular-weight ‘Against, medium influence’ are dark on the light cool-gray Residents' association card, matching the dark bold name above."
       }
     },
     "technical": {
       "stake-topic-named": {
         "answer": "yes",
-        "evidence": "The main navy heading identifies the Leeds distribution hub opening."
+        "evidence": "The single prominent title, ‘Opening a distribution hub in Leeds,’ sets the topic for all nine actors below."
       },
       "stake-stance-shown": {
         "answer": "yes",
-        "evidence": "All nine cards give a readable stance, including Neutral for Planning committee and For for Board."
+        "evidence": "The second line of each card starts with the position in words. For example, Highways team and Union branch both say Unknown, while Residents' association says Against."
       },
       "stake-influence-shown": {
         "answer": "yes",
-        "evidence": "Every card calls out influence, including low for Local businesses and medium for Union branch."
+        "evidence": "Influence follows the comma on each card. The top row shows medium for the association, high for the committee and medium for the union branch."
       },
       "stake-groups-named": {
         "answer": "yes",
-        "evidence": "Community, Council and Company are explicitly named above separate card stacks."
+        "evidence": "Community, Council and Company are separate headers aligned with three stacks. The Board card is stacked between Union branch and Logistics team beneath Company."
       },
       "stake-links-labelled": {
         "answer": "yes",
-        "evidence": "Objections, Jobs case, Road funding and Traffic plan label all four solid arrows."
+        "evidence": "Both arrows in each of the three rows have inline text. For example, ‘Objections’ is on the right-pointing top arrow while ‘Road funding’ is on the left-pointing middle arrow."
+      },
+      "stake-marks-keyed": {
+        "answer": "n/a",
+        "evidence": "There is no meaning-bearing fill, border or stroke change. The same solid connector style is used across the board, and the pale stakeholder cards put their power and position in a line of text."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The dark navy headline sits on a nearly white blue-grey background."
+        "evidence": "The title uses a dense navy weight and the ‘Company’ and ‘Council’ headers use dark slate, each against the pale blue-gray canvas."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "The names and stance lines use deep navy on light blue-grey cards."
-      },
-      "stake-marks-keyed": {
-        "answer": "yes",
-        "evidence": "All nine stakeholder cards use the same icy blue fill. The four slate links are distinguished by their written names, including “Jobs case” and “Objections.”"
+        "evidence": "The Union branch card keeps both its bold name and the longer regular ‘Unknown, medium influence’ in near-black navy on pale blue-gray."
       }
     }
   },
@@ -1011,50 +1011,225 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:9fca5eaa3899a28afe1c331fd15128c9f9d7403517a079c60d459c6791fe42d8",
+      "checklist": "sha256:99da6e927d6b8a047faaa3f26edd5adc47ab7f666e0886e6cb5b5f3e6e16de16",
+      "images": {
+        "clinical": "sha256:91aacb7b05c90d5b49d44fee8fcb515dd74ddd3f223b0068727cdf9059bf4311",
+        "consulting": "sha256:c8de3d4d6488cbf5cc5be522aa314e09d5504fbf9cef834f9806f6308528b1ee",
+        "editorial": "sha256:ddff90db541aea46a88541d501abafe95897d562352fb3472097a0340c49a89f",
+        "midnight": "sha256:6114d2451f4dfeebe883f8f0ada01190185994b06d222835c89e6372586bbdad",
+        "neutral": "sha256:39fde974d17a2c09ac234d43d8516030483fc36648c42822aa501d08c9a07ce6",
+        "technical": "sha256:e1ad6118763088dc581e0cbb4a8070469c9ddba66a331c4f84ddfb1e5fc1ffb8"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "stake-topic-named": {
+            "answer": "yes",
+            "evidence": "The heading names the opening of a distribution hub in Leeds."
+          },
+          "stake-stance-shown": {
+            "answer": "yes",
+            "evidence": "All nine cards state For, Against, Neutral or Unknown below the name."
+          },
+          "stake-influence-shown": {
+            "answer": "yes",
+            "evidence": "Each card states its influence. Local businesses are low and the Board is high."
+          },
+          "stake-groups-named": {
+            "answer": "yes",
+            "evidence": "Community, Council and Company each head a column of three cards."
+          },
+          "stake-links-labelled": {
+            "answer": "yes",
+            "evidence": "The four arrows read Objections, Jobs case, Road funding and Traffic plan."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The bold very dark heading is set on white."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "The dark name and influence text stand out against the light grey cards."
+          },
+          "stake-marks-keyed": {
+            "answer": "yes",
+            "evidence": "The gray cards all share one fill and the blue-gray arrows all share one line treatment. “Objections” and “Jobs case” are written on their own arrows."
+          }
+        },
+        "consulting": {
+          "stake-topic-named": {
+            "answer": "yes",
+            "evidence": "Opening a distribution hub in Leeds is the main line above the map."
+          },
+          "stake-stance-shown": {
+            "answer": "yes",
+            "evidence": "Each card has a second line starting with a stance, including Unknown for Union branch."
+          },
+          "stake-influence-shown": {
+            "answer": "yes",
+            "evidence": "The second line of every card names an influence level, from low at Local businesses to high at Planning committee."
+          },
+          "stake-groups-named": {
+            "answer": "yes",
+            "evidence": "Three named stacks separate Community, Council and Company."
+          },
+          "stake-links-labelled": {
+            "answer": "yes",
+            "evidence": "Objections and Jobs case name both links from the left, and Road funding and Traffic plan name those from the right."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The large deep navy heading is on white."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Deep blue names and influence text contrast with light grey cards."
+          },
+          "stake-marks-keyed": {
+            "answer": "yes",
+            "evidence": "The gray Board and Union branch cards carry their different statuses in text. The gray road-funding and traffic-plan arrows also label their ties directly."
+          }
+        },
+        "editorial": {
+          "stake-topic-named": {
+            "answer": "yes",
+            "evidence": "The top line specifies opening a distribution hub in Leeds."
+          },
+          "stake-stance-shown": {
+            "answer": "yes",
+            "evidence": "Written stances appear on all nine cards, including Against for Residents’ association and Neutral for Planning committee."
+          },
+          "stake-influence-shown": {
+            "answer": "yes",
+            "evidence": "Each second line gives low, medium or high influence. Highways team is medium."
+          },
+          "stake-groups-named": {
+            "answer": "yes",
+            "evidence": "Community, Council and Company are set above their respective aligned sets of three."
+          },
+          "stake-links-labelled": {
+            "answer": "yes",
+            "evidence": "Each brown connector carries a caption, including Road funding pointing into Council leader."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The heading is dark brown-black on a warm off-white field."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Names and stance lines are near-black on pale tan."
+          },
+          "stake-marks-keyed": {
+            "answer": "yes",
+            "evidence": "The beige cards and brown arrows maintain a uniform treatment across all three columns. “Road funding” and “Traffic plan” name the Company ties in place."
+          }
+        },
+        "midnight": {
+          "stake-topic-named": {
+            "answer": "yes",
+            "evidence": "A white heading over the columns names the Leeds distribution hub opening."
+          },
+          "stake-stance-shown": {
+            "answer": "yes",
+            "evidence": "The second line of every card spells out a position, including For at the Board and Unknown at Union branch."
+          },
+          "stake-influence-shown": {
+            "answer": "yes",
+            "evidence": "All nine cards include an influence level. For example Council leader is high and Logistics team is medium."
+          },
+          "stake-groups-named": {
+            "answer": "yes",
+            "evidence": "The dark cards are grouped below Community, Council and Company."
+          },
+          "stake-links-labelled": {
+            "answer": "yes",
+            "evidence": "Objections, Jobs case, Road funding and Traffic plan are visible across the four arrows."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The title is near-white on a deep navy background."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "White names and near-white secondary lines contrast with dark blue cards."
+          },
+          "stake-marks-keyed": {
+            "answer": "yes",
+            "evidence": "All cards use dark navy and all ties use light slate arrows. The relation into Planning committee is named “Objections” on the line."
+          }
+        },
+        "neutral": {
+          "stake-topic-named": {
+            "answer": "yes",
+            "evidence": "The bold title says Opening a distribution hub in Leeds."
+          },
+          "stake-stance-shown": {
+            "answer": "yes",
+            "evidence": "Each named party has its stance on the second line. Council leader is For and Highways team is Unknown."
+          },
+          "stake-influence-shown": {
+            "answer": "yes",
+            "evidence": "Every party’s descriptor gives an influence level, including medium for Chamber of commerce."
+          },
+          "stake-groups-named": {
+            "answer": "yes",
+            "evidence": "There are three labeled columns, each containing the corresponding stakeholder cards."
+          },
+          "stake-links-labelled": {
+            "answer": "yes",
+            "evidence": "All four links include inset text. Traffic plan labels the line from Logistics team."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The black heading stands against the white slide."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Dark stakeholder names and stance lines have a pale grey immediate background."
+          },
+          "stake-marks-keyed": {
+            "answer": "yes",
+            "evidence": "Board and Logistics team have the same light-gray fill. Each of their matching charcoal lines names its tie to the Council in text."
+          }
+        },
+        "technical": {
+          "stake-topic-named": {
+            "answer": "yes",
+            "evidence": "The main navy heading identifies the Leeds distribution hub opening."
+          },
+          "stake-stance-shown": {
+            "answer": "yes",
+            "evidence": "All nine cards give a readable stance, including Neutral for Planning committee and For for Board."
+          },
+          "stake-influence-shown": {
+            "answer": "yes",
+            "evidence": "Every card calls out influence, including low for Local businesses and medium for Union branch."
+          },
+          "stake-groups-named": {
+            "answer": "yes",
+            "evidence": "Community, Council and Company are explicitly named above separate card stacks."
+          },
+          "stake-links-labelled": {
+            "answer": "yes",
+            "evidence": "Objections, Jobs case, Road funding and Traffic plan label all four solid arrows."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The dark navy headline sits on a nearly white blue-grey background."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "The names and stance lines use deep navy on light blue-grey cards."
+          },
+          "stake-marks-keyed": {
+            "answer": "yes",
+            "evidence": "All nine stakeholder cards use the same icy blue fill. The four slate links are distinguished by their written names, including “Jobs case” and “Objections.”"
+          }
+        }
+      }
     }
-  ],
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:91aacb7b05c90d5b49d44fee8fcb515dd74ddd3f223b0068727cdf9059bf4311",
-      "freshHash": "sha256:91aacb7b05c90d5b49d44fee8fcb515dd74ddd3f223b0068727cdf9059bf4311",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:c8de3d4d6488cbf5cc5be522aa314e09d5504fbf9cef834f9806f6308528b1ee",
-      "freshHash": "sha256:c8de3d4d6488cbf5cc5be522aa314e09d5504fbf9cef834f9806f6308528b1ee",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:ddff90db541aea46a88541d501abafe95897d562352fb3472097a0340c49a89f",
-      "freshHash": "sha256:ddff90db541aea46a88541d501abafe95897d562352fb3472097a0340c49a89f",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:6114d2451f4dfeebe883f8f0ada01190185994b06d222835c89e6372586bbdad",
-      "freshHash": "sha256:6114d2451f4dfeebe883f8f0ada01190185994b06d222835c89e6372586bbdad",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "neutral": {
-      "judgedHash": "sha256:39fde974d17a2c09ac234d43d8516030483fc36648c42822aa501d08c9a07ce6",
-      "freshHash": "sha256:39fde974d17a2c09ac234d43d8516030483fc36648c42822aa501d08c9a07ce6",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:e1ad6118763088dc581e0cbb4a8070469c9ddba66a331c4f84ddfb1e5fc1ffb8",
-      "freshHash": "sha256:e1ad6118763088dc581e0cbb4a8070469c9ddba66a331c4f84ddfb1e5fc1ffb8",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    }
-  }
+  ]
 }

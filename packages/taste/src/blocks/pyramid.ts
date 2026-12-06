@@ -34,7 +34,7 @@ function checked(tiers: readonly Tier[], order: string): readonly Tier[] {
   return tiers
 }
 
-function lane(kit: Kit, name: string, key: string, at: number, count: number): LayoutFrame {
+function lane(kit: Kit, name: string, key: string, at: number, count: number, hasNote: boolean): LayoutFrame {
   const apex = kit.number("{layout.region.pyramid.apexShare}")
   const step = (1 - apex) / count
   const top = apex + at * step
@@ -42,14 +42,15 @@ function lane(kit: Kit, name: string, key: string, at: number, count: number): L
   const outside = ((count - 1 - at) * step) / 2
   const tracks = [
     { share: outside, role: "outside" },
-    { share: slant, role: "slant" },
+    { share: slant, role: "left" },
     { share: top, role: "top" },
-    { share: slant, role: "slant" },
+    { share: slant / 2, role: "inner" },
+    { share: slant / 2, role: "right" },
     { share: outside, role: "outside" },
   ] as const
   const kept = tracks.filter(({ share }) => share > 0)
-  const first = kept.findIndex(({ role }) => role === "slant")
-  const last = kept.findLastIndex(({ role }) => role === "slant")
+  const first = kept.findIndex(({ role }) => role === "left")
+  const last = kept.findIndex(({ role }) => role === "right")
   const inside = kept.findIndex(({ role }) => role === "top")
   return gridFrame(
     `Lane: ${key}`,
@@ -75,18 +76,20 @@ function lane(kit: Kit, name: string, key: string, at: number, count: number): L
         },
         [kit.part("label", { name: `Name: ${key}`, text: name, size: "minor", align: "center", on: "accent" })],
       ),
+      ...(hasNote
+        ? [columnFrame(`Guide origin: ${key}`, { sizing: { w: "fill", h: "fill" }, cell: { row: 0, col: last } }, [])]
+        : []),
     ],
   )
 }
 
-function note(kit: Kit, caption: string, key: string, at: number): readonly Child[] {
-  if (caption.trim() === "") return []
+function note(kit: Kit, caption: string, key: string, at: number, column: number): readonly Child[] {
   return [
     columnFrame(
       `Note: ${key}`,
       {
         sizing: { w: "fill", h: "fill" },
-        cell: { row: at + 1, col: 2 },
+        cell: { row: at + 1, col: column },
         padding: { ...noPadding, l: "{gap.group}" },
         align: "center-left",
       },
@@ -94,8 +97,8 @@ function note(kit: Kit, caption: string, key: string, at: number): readonly Chil
     ),
     kit.part("leader-line", {
       name: `Tier guide: ${key}`,
-      from: `Tier: ${key}`,
-      fromSite: "r",
+      from: `Guide origin: ${key}`,
+      fromSite: "l",
       to: `Note: ${key}`,
       toSite: "l",
     }),
@@ -129,12 +132,19 @@ export const pyramid = defineBlock({
   build: ({ tiers: raw, order }, kit) => {
     const tiers = checked(raw, order)
     const keys = keysOf(tiers.map(({ name }) => name))
+    const columns = [
+      "hug",
+      { fr: "{layout.region.pyramid.pyramidShare}" },
+      { px: kit.number("{space.500}") },
+      { fr: "{layout.region.pyramid.noteShare}" },
+    ] as const
+    const noteColumn = columns.length - 1
     return gridFrame(
       "Pyramid",
       {
         box: originBox("{layout.region.body.w}", "{layout.region.body.h}"),
         sizing: { w: "fixed", h: "fixed" },
-        columns: ["hug", { fr: "{layout.region.pyramid.pyramidShare}" }, { fr: "{layout.region.pyramid.noteShare}" }],
+        columns,
         rows: ["hug", ...tiers.map(() => ({ fr: 1 }))],
         gap: "{space.100}",
       },
@@ -150,13 +160,17 @@ export const pyramid = defineBlock({
         ),
         kit.part(
           "label",
-          { name: "Order name", text: order, size: "small", emphasis: "muted" },
-          { cell: { row: 0, col: 1, colSpan: 2 } },
+          { name: "Order name", text: order, size: "heading-compact" },
+          { cell: { row: 0, col: 1, colSpan: noteColumn } },
         ),
-        ...tiers.flatMap(({ name, caption }, at) => [
-          lane(kit, name, keys[at]!, at, tiers.length),
-          ...note(kit, caption, keys[at]!, at),
-        ]),
+        ...tiers.flatMap(({ name, caption }, at) => {
+          const key = keys[at]!
+          const hasNote = caption.trim() !== ""
+          return [
+            lane(kit, name, key, at, tiers.length, hasNote),
+            ...(hasNote ? note(kit, caption, key, at, noteColumn) : []),
+          ]
+        }),
       ],
     )
   },

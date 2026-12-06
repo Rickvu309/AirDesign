@@ -1,6 +1,6 @@
 {
   "block": "swimlane-flow",
-  "definition": "sha256:0514d4ac01fabebfcd5af1b1fb711306118106843a8c8e0ceed9ad8ff644c895",
+  "definition": "sha256:0e914b1018a9e055c8e9b171d352b4fe9d9e5c6890597e63191fd4273b81cca4",
   "checklist": "sha256:e9fd698bbd2e2c266c75f72509e57ed29ad021b61b85a191258a72e038947a8e",
   "judge": {
     "vendor": "anthropic",
