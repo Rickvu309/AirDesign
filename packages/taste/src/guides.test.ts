@@ -38,6 +38,7 @@ describe("guides", () => {
 
   it("reads every SKILL.md folder as a guide named by its path", () => {
     expect(listed).toEqual(guideFoldersIn(filesDir))
+    expect(listed).toEqual(expect.arrayContaining(["execute", "look"]))
     for (const each of all) {
       const raw = readFileSync(path.join(filesDir, each.name, "SKILL.md"), "utf8")
       expect(raw.startsWith(`---\nname: ${each.name.split("/").at(-1)!}\n`)).toBe(true)

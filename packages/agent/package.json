@@ -14,9 +14,7 @@
     }
   },
   "files": [
-    "dist",
-    "src/execute",
-    "src/look"
+    "dist"
   ],
   "scripts": {
     "build": "tsc -b",

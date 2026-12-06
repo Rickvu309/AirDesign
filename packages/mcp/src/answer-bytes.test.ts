@@ -80,12 +80,7 @@ const capReasons: Readonly<Record<string, string>> = {
 
 const warnedShare = 0.9
 
-const answerSources = [
-  new URL("../../agent/src/execute/", import.meta.url),
-  new URL("../../agent/src/look/", import.meta.url),
-  new URL("../../taste/files/", import.meta.url),
-  new URL("../../taste/src/", import.meta.url),
-]
+const answerSources = [new URL("../../taste/files/", import.meta.url), new URL("../../taste/src/", import.meta.url)]
 
 const plannedNeeds = { prove: 55, explain: 40, compare: 38, plan: 35, show: 28, state: 24 } satisfies Record<
   Need,
