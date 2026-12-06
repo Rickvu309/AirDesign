@@ -15,7 +15,7 @@ export function firstFilled<L extends { readonly fault: unknown }>(
   room: Room,
   draw: (level: number) => TreeNode,
   measure: (tree: TreeNode) => L,
-): { readonly tree: TreeNode; readonly laid: L } | undefined {
+): { readonly tree: TreeNode; readonly laid: L; readonly level: number } | undefined {
   for (let level = 0; level < levels; level += 1) {
     let tree: TreeNode
     try {
@@ -26,7 +26,7 @@ export function firstFilled<L extends { readonly fault: unknown }>(
     }
     if (!fitsRoom(tree, room)) continue
     const laid = measure(tree)
-    if (laid.fault === undefined) return { tree, laid }
+    if (laid.fault === undefined) return { tree, laid, level }
   }
   return undefined
 }

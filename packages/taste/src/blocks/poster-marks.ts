@@ -15,6 +15,7 @@ export function posterSizes(kit: Kit) {
     cardHeight: kit.number("{sizing.zonePoster.card.h}"),
     stepsWidth: kit.number("{sizing.zonePoster.steps.w}"),
     iconSide: kit.number("{sizing.zonePoster.icon}"),
+    iconAbove: kit.number("{sizing.zonePoster.iconAbove}"),
     badgeSide: kit.number("{sizing.zonePoster.badge}"),
     text: kit.number("{sizing.zonePoster.text}"),
     gap: kit.number("{layout.zonePoster.gap}"),
@@ -110,7 +111,7 @@ export function posterIcon(name: string, label: string, rect: Rect): Child {
 
 type Paint = {
   readonly kind: "solid"
-  readonly color: { readonly var: "accent1" | "background2" | "text2" }
+  readonly color: { readonly var: "accent1" | "background" | "background2" | "text2" }
   readonly opacity?: `{${string}}`
 }
 export type CardLook = {
@@ -119,6 +120,7 @@ export type CardLook = {
   readonly stroke?: { readonly weight: `{${string}}`; readonly align: "inside"; readonly dash: "solid" }
 }
 const plainCard: CardLook = { fills: [{ kind: "solid", color: { var: "background2" } }] }
+export const tintedCard: CardLook = { fills: [{ kind: "solid", color: { var: "background" } }] }
 export const shadedCard: CardLook = {
   fills: [{ kind: "solid", color: { var: lightNode.color }, opacity: lightNode.opacity }],
   strokes: [{ kind: "solid", color: { var: lightNode.color } }],
@@ -133,10 +135,34 @@ export function posterCard(
     words,
     look = plainCard,
     pad,
-  }: { readonly icon: string; readonly words: string; readonly look?: CardLook; readonly pad?: number },
-  { inset, iconSide, text }: PosterSizes,
+    above = false,
+  }: {
+    readonly icon: string
+    readonly words: string
+    readonly look?: CardLook
+    readonly pad?: number
+    readonly above?: boolean
+  },
+  { inset, iconSide, iconAbove, text }: PosterSizes,
 ): Child {
   const side = pad ?? inset / 2
+  if (above && icon !== "") {
+    const top = side + iconAbove + side
+    return drawBlock({
+      type: "frame",
+      name: key,
+      props: { ...place(at), layout: { mode: "none" }, ...look },
+      children: [
+        posterIcon(`${key} icon`, icon, { x: (at.w - iconAbove) / 2, y: side, w: iconAbove, h: iconAbove }),
+        posterText(
+          `${key} label`,
+          words,
+          { x: side, y: top, w: at.w - 2 * side, h: at.h - top - side },
+          { size: text, center: true, top: true },
+        ),
+      ],
+    })
+  }
   const iconSpace = icon === "" ? 0 : iconSide + inset / 2
   return drawBlock({
     type: "frame",
@@ -166,7 +192,13 @@ export function stepsPanel(
     columns = 1,
     heading = width,
     firstLine = false,
-  }: Rect & { readonly columns?: number; readonly heading?: number; readonly firstLine?: boolean },
+    titled = true,
+  }: Rect & {
+    readonly columns?: number
+    readonly heading?: number
+    readonly firstLine?: boolean
+    readonly titled?: boolean
+  },
   kit: Kit,
   refuse: Refuse,
   sizes: PosterSizes,
@@ -176,12 +208,13 @@ export function stepsPanel(
   const perColumn = Math.ceil(steps.length / columns)
   const ends: number[] = []
   const lift = (badgeSide - kit.labelSize("1", "caption").h) / 2
-  let y = stepGutter
+  const first = titled ? stepGutter : 0
+  let y = first
   const rows = steps.flatMap((step, index): readonly Child[] => {
     const column = Math.floor(index / perColumn)
     if (index % perColumn === 0 && index > 0) {
       ends.push(y)
-      y = stepGutter
+      y = first
     }
     const left = column * (columnWidth + gap)
     const words = step.words ?? `${step.says?.trim()} · ${step.over.trim()}`
@@ -215,7 +248,9 @@ export function stepsPanel(
       name: "Steps",
       props: { ...place({ x, y: top, w: width, h: height }), layout: { mode: "none" } },
       children: [
-        posterText("Steps heading", "**Steps**", { x: 0, y: 0, w: heading, h: badgeSide }, { size: text }),
+        ...(titled
+          ? [posterText("Steps heading", "**Steps**", { x: 0, y: 0, w: heading, h: badgeSide }, { size: text })]
+          : []),
         ...rows,
       ],
     },

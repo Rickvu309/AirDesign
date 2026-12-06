@@ -123,6 +123,7 @@
       "min": 17,
       "max": 41,
       "unit": "px",
+      "applicability": ["default"],
       "basis": "Measured on the named pairs in the references after contain-fitting to 1920 × 1080. The limits round out from the observations and apply to the matched layout, with room to place other parts as needed."
     }
   ]

@@ -11,9 +11,8 @@ import {
 } from "@airdesign/doom"
 
 import { BlockPropertyError } from "./block-props.js"
-import { kitFor } from "./parts/index.js"
 import { variablesOf } from "./variables.js"
-import { block, blockDefinitions, linkedTree } from "./blocks/index.js"
+import { block, blockDefinitions, filledKit, linkedTree } from "./blocks/index.js"
 
 const boxSides = ["x", "y", "w", "h"] as const
 
@@ -64,7 +63,11 @@ export const restyledBlocks: NonNullable<PlacementRules["restyle"]> = function* 
     try {
       was = definition.build(
         origin.props,
-        kitFor(definition, { theme: before.theme, variables: prior }),
+        filledKit(definition, origin.props, {
+          theme: before.theme,
+          size: before.size,
+          room: held === undefined ? {} : { w: held.w, h: held.h },
+        }),
         form,
         fitWidth ? held?.w : undefined,
       )
@@ -96,7 +99,7 @@ export const restyledBlocks: NonNullable<PlacementRules["restyle"]> = function* 
     }
     const next = definition.build(
       origin.props,
-      kitFor(definition, { theme, variables }),
+      filledKit(definition, origin.props, { theme, size, room: room ?? {} }),
       nextForm,
       fitWidth ? room?.w : undefined,
     )

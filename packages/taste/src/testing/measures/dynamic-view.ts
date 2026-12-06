@@ -1,10 +1,23 @@
 import type { Layer } from "../layers.js"
 import { clearGap, nameInk } from "./step-route.js"
+import { linkedCards } from "./zone-cards.js"
+
+const firstPair = (layers: readonly Layer[]) => {
+  const [pair] = linkedCards(layers)
+  return pair === undefined ? undefined : ([pair[0].name, pair[1].name] as const)
+}
 
 export const dynamicView = {
-  "dynamic-view-name-ink": (layers: readonly Layer[], slide: { readonly h: number }) =>
-    nameInk(layers, "Customer", slide),
-  "dynamic-view-connected-gap": (layers: readonly Layer[]) => clearGap(layers, "Customer", "Banking web"),
+  "dynamic-view-name-ink": (layers: readonly Layer[], slide: { readonly h: number }) => {
+    const named = linkedCards(layers)
+      .flat()
+      .find(({ name }) => name.startsWith("C"))
+    return named === undefined ? [] : nameInk(layers, named.name, slide)
+  },
+  "dynamic-view-connected-gap": (layers: readonly Layer[]) => {
+    const pair = firstPair(layers)
+    return pair === undefined ? [] : clearGap(layers, pair[0], pair[1])
+  },
   "dynamic-view-boundary-clearance": (layers: readonly Layer[]) => {
     const zone = layers.find(({ name }) => name === "Internet banking")
     const part = layers.find(({ name }) => name === "Banking web")
