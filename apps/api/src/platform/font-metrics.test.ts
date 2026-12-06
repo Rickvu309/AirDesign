@@ -74,13 +74,12 @@ it("reads a served face's advances and pair kerning as Chromium's canvas measure
   expect(regular.ascent).toBeGreaterThan(0)
 })
 
-it("finds both overflow and a lone last word using the deck's theme fonts", async () => {
+it("finds overflow using the deck's theme fonts", async () => {
   const grown = deckIn({ heading: family, body: family })
   const measured = await new FontMetrics(new FontSource(undefined)).measure([grown.doom])
   if (typeof measured === "string") throw new Error(measured)
   expect(doom.layoutProblems(grown.doom, grown.slides, measured.measure, problemRules)).toMatchObject([
     { code: "overflow", node: grown.ids.title, room: 100 },
-    { code: "lone-word", node: grown.ids.title, extra: 13 },
   ])
 })
 

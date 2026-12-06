@@ -41,8 +41,6 @@ export function problemWords(fold: Doom, problem: ContentProblem | LineProblem):
       return `${layerName(fold, problem.with)} runs through ${it}`
     case "off-slide":
       return `${it} runs past the slide's edge`
-    case "lone-word":
-      return `${it} leaves one word alone on its last line`
     case "broken-word":
       return `${it} breaks "${problem.word}" across two lines`
   }

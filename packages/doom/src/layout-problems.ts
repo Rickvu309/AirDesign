@@ -1,6 +1,5 @@
 import { arrowLabelClearance } from "./layout-arrowheads.js"
 import { splitsWord } from "./line-breaks.js"
-import { loneWordExtra } from "./lone-words.js"
 import { charsByFace } from "./measure.js"
 import { deckOf } from "./deck-of.js"
 import type { Doom, Write } from "./doom.js"
@@ -36,7 +35,6 @@ export type LayoutProblem = { readonly node: NodeId } & (
   | { readonly code: "rule-crosses-text"; readonly with: NodeId }
   | { readonly code: "off-slide"; readonly past: number; readonly whole: boolean }
   | { readonly code: "small-text"; readonly size: number; readonly min: number }
-  | { readonly code: "lone-word"; readonly extra: number }
   | { readonly code: "broken-word"; readonly word: string }
   | { readonly code: "low-contrast"; readonly ratio: number; readonly min: number }
 )
@@ -275,11 +273,6 @@ export function missingGlyphsIn(doom: Doom, id: NodeId, missing: MissingGlyphs):
 
 const unread = (slide: Slide, id: string) => missingGlyphsIn(slide.doom, id as NodeId, slide.missing).length > 0
 
-function judgeLoneWords(slide: Slide, id: NodeId, text: Text, lines: readonly ResolvedLine[], width: number): void {
-  const extra = loneWordExtra(slide.measure, slide.theme, text, lines, width)
-  if (extra !== undefined) slide.found.push({ code: "lone-word", node: id, extra })
-}
-
 function judgeBrokenWord(slide: Slide, id: NodeId, { chars }: Text, lines: readonly ResolvedLine[]): void {
   const split = lines.find((line, index) => index > 0 && splitsWord(chars, line.start))
   if (split === undefined) return
@@ -321,7 +314,6 @@ function judgeOwn(slide: Slide, node: Resolved, box: Rect, measured: boolean): v
     }
   }
   if (measured && node.text.sourceLines === undefined) {
-    judgeLoneWords(slide, stored.id, text, node.text.lines, textArea(geometry, box.w, box.h).w)
     judgeBrokenWord(slide, stored.id, text, node.text.lines)
   }
   const sizes = node.text.lines.flatMap((line) =>

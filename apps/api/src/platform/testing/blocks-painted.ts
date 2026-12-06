@@ -50,7 +50,6 @@ async function findingsAt({
   const planned = new Map(
     resolvedTexts(doom.resolveSlide(fold, slide, estimate), fold).map(({ id, lines }) => [id, lines.length]),
   )
-  const byId = new Map(texts.map((text) => [text.id, text]))
   const nameOf = (id: doom.NodeId) => doom.propOf(fold.nodes.get(id), "name") ?? id
   const lineCounts = texts.flatMap(({ id, chars, lines }) => {
     const count = planned.get(id)
@@ -60,9 +59,7 @@ async function findingsAt({
       : [`${JSON.stringify(chars)}: planned ${String(count)}, painted ${String(lines.length)} (${shown(lines, chars)})`]
   })
   const layoutProblems = doom.slideLayoutProblems(fold, slide, painted, measure, problemRules).map((problem) => {
-    const text = byId.get(problem.node)
     if (problem.code === "broken-word") return `breaks ${problem.word}`
-    if (problem.code === "lone-word" && text !== undefined) return `leaves ${shown(text.lines, text.chars)}`
     return `${nameOf(problem.node)} ${problem.code}${"with" in problem ? ` with ${nameOf(problem.with)}` : ""}`
   })
   const amountProblems = texts.flatMap((text) =>
