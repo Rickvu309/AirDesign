@@ -84,3 +84,14 @@ export function inAuthorCasing(text: string, parts: readonly Kind[]): string {
     })
     .join("\n")
 }
+
+export function unshouted(text: string, written: string): string {
+  const spelled = new Map(
+    (written.replace(/[\w-]+\/[\w-]+/g, " ").match(wordPattern) ?? [])
+      .filter((word) => /^[A-Za-z][a-z]{3}/.test(word))
+      .map((word) => [word.toLowerCase(), word] as const),
+  )
+  return text.replace(wordPattern, (word) =>
+    /^[A-Z][A-Z0-9]+$/.test(word) ? (spelled.get(word.toLowerCase()) ?? word) : word,
+  )
+}

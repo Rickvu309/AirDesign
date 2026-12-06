@@ -191,6 +191,8 @@ export const jobEvidence: Readonly<Record<SlideJob, readonly EvidenceGroup[]>> =
         "control-data-plane",
         "service-mesh",
         "subnet-plan",
+        "kubernetes-cluster",
+        "deployment-view",
       ],
     },
     { evidence: "Named datasets and the jobs that transform them by stage", blocks: ["data-pipeline"] },

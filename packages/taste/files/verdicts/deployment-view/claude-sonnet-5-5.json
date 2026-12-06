@@ -1,0 +1,608 @@
+{
+  "block": "deployment-view",
+  "definition": "sha256:a5b08285af61792a96e81fdee0814a267ab2073d40ea2408f860116e36f34782",
+  "checklist": "sha256:cbe96ed21f0dd61cf6420c0220ef7e38a90acfebc29189092ef2f2d7f60043da",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-06",
+  "images": {
+    "clinical": "sha256:4068c26b5ac92e558f6e067b96d8658a77b3edaf42fc6e4ec64c9bfcd3866504",
+    "consulting": "sha256:5e52e86fe398d3f599fc2d2177cf444cb9511c867eea543456902220fe686fcf",
+    "editorial": "sha256:7b6eb5787149caa1f6b21a377e9d35712dcf99115d32b8864f092041afa6d491",
+    "midnight": "sha256:2ed95b397d234aa7c16f5757550e28b494995b649329e10091eef8641be3298c",
+    "neutral": "sha256:0386fd07f799bd6920ba17c2622da9e49f108f01eeab75e98a9270b0cbc1e4a7",
+    "technical": "sha256:70aa5c2a53935a462f17a928a91a43aa34c0b8b2b8e576187ea4784a955059bf"
+  },
+  "answers": {
+    "clinical": {
+      "deployment-view-environment": {
+        "answer": "yes",
+        "evidence": "Dark teal-slate headline on white plus subtitle 'Internet banking system: deployment in the Production environment' names the view, the internet banking system scope and the single Production environment."
+      },
+      "deployment-view-host-tree": {
+        "answer": "yes",
+        "evidence": "Slate dashed frames nest AWS region eu-west-1, then the VPC, then Linux servers, AWS Fargate and Amazon Aurora nodes, each enclosing its own pale blue-grey container card."
+      },
+      "deployment-view-container-instance": {
+        "answer": "yes",
+        "evidence": "Each pale card starts with a CONTAINER kicker and a bold name such as Web application (Java), while the dashed frame around it names the host (Linux servers) and the key says card means container instance."
+      },
+      "deployment-view-instance-count": {
+        "answer": "yes",
+        "evidence": "Host frames carry 'x2', 'x3' and 'x2' after the node names while every card reads '1 per host', so hosts and instances per host are separate figures."
+      },
+      "deployment-view-runtime-level": {
+        "answer": "yes",
+        "evidence": "Region, VPC, Linux servers, Fargate and Aurora appear as typed frames with orange, purple, teal and magenta service icons, locating the three containers and the HTTPS and SQL links."
+      },
+      "deployment-view-key": {
+        "answer": "yes",
+        "evidence": "Unboxed key row explains the dashed frame (deployment node, xn = instance count) and the pale card (container instance); HTTPS and SQL arrows are labelled in place so need no entry."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Every frame carries a name (AWS region eu-west-1, Virtual private cloud (VPC), Linux servers, AWS Fargate, Amazon Aurora) and every card a bold name."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "All three cards are headed CONTAINER and the dashed frames are identified as deployment nodes by the key, with service icons on each frame."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "Each card gives a one-line duty: 'Serves pages', 'Runs the API' and 'Stores accounts'."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "Names carry technology: Web application (Java), API application (Java), PostgreSQL database, with Java and elephant logos beside them."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "Only two forms exist, dashed outline frame and filled card, and the key row at the top decodes both."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "All three container cards share the same pale blue-grey fill and all frames share the same slate dashed outline; only the AWS service icons vary in colour."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark slate card text on pale grey-blue and slate-grey frame labels on white are clearly legible, well above 4.5:1."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Subtitle 'Internet banking system: deployment in the Production environment' states diagram type (deployment) and scope (internet banking system)."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black teal bold headline and dark subtitle on a plain white slide give very high contrast."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "HTTPS sits inline on the arrow from the Web application card to the API card and SQL on the arrow into the PostgreSQL card, so each names a single link."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Labels use the same terms as the card text: HTTPS and SQL, and 'API' and 'PostgreSQL' match the card names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the slide shows nested dashed frames with three cards joined by two arrows."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "VPC is spelled out as 'Virtual private cloud (VPC)' at its frame; HTTPS, SQL and API are standard terms, and nothing is shortened to fit."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Slate-dark HTTPS and SQL text sits on white with a gap in the arrow, high contrast."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stacked bar or stack: the key is a two-entry row for a dashed frame and a pale card."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The key row floats under the subtitle with no enclosing box or border, just a dashed swatch and a pale swatch."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "The dashed swatch matches the dashed frames by outline style and the card swatch matches by position inside frames and by the CONTAINER text."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Key text is dark slate on white; the pale card swatch is a non-text sample."
+      }
+    },
+    "consulting": {
+      "deployment-view-environment": {
+        "answer": "yes",
+        "evidence": "Bold navy-black headline with subtitle 'Internet banking system: deployment in the Production environment' gives view, system scope and one environment."
+      },
+      "deployment-view-host-tree": {
+        "answer": "yes",
+        "evidence": "Grey dashed frames nest region, VPC and three host nodes; each host encloses one neutral grey card, so instances sit inside the node that runs them."
+      },
+      "deployment-view-container-instance": {
+        "answer": "yes",
+        "evidence": "Grey cards say CONTAINER over a bold name, framed by host nodes such as AWS Fargate x3; the key labels cards as container instance."
+      },
+      "deployment-view-instance-count": {
+        "answer": "yes",
+        "evidence": "Grey frame titles end in x2, x3 and x2 for hosts, and each card says '1 per host', which separates the two counts."
+      },
+      "deployment-view-runtime-level": {
+        "answer": "yes",
+        "evidence": "AWS region, VPC, Linux servers, Fargate and Aurora each get a typed frame with a coloured service icon, placing the containers in the infrastructure."
+      },
+      "deployment-view-key": {
+        "answer": "yes",
+        "evidence": "The key explains the dashed frame and the grey card, the only two non-text marks; arrows carry HTTPS and SQL inline."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Grey frame titles name every node and bold card titles name every container."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "CONTAINER kicker tops each grey card, and the dashed frames with service icons are explained as deployment nodes in the key."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "Lines 'Serves pages', 'Runs the API' and 'Stores accounts' sit under the card names."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "Card names read Web application (Java), API application (Java) and PostgreSQL database, with Java and PostgreSQL logos."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "Dashed outline means deployment node and flat grey rectangle means container instance, both given in the key."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "All cards use the same neutral light grey and all frames the same grey dashed line; colour is used only by service icons."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Mid-grey frame titles on white are the lightest text but still read about 4.5:1 or better; card text is near black on light grey."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Subtitle names the internet banking system and a deployment view, which fixes diagram type and scope."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy-black headline and black subtitle on white are far above AA."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Grey arrows with HTTPS between Web and API cards and SQL between API and PostgreSQL cards name each link directly."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "HTTPS, SQL and API reuse the terms printed on the cards, with no alternative names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bar chart: three grey cards in dashed frames with two connectors."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "VPC is introduced as 'Virtual private cloud (VPC)'; other short terms (HTTPS, SQL, API) are standard and not invented."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Black HTTPS and SQL labels interrupt the grey arrows on a white ground, high contrast."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack: the key holds a dashed outline sample and a grey card sample side by side."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Key entries sit loose on the slide below the subtitle with no surrounding rectangle."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Dashed outline swatch repeats the frame stroke style and the card entry is also marked by the in-card CONTAINER text."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Black key text on white; the grey card swatch is not text."
+      }
+    },
+    "editorial": {
+      "deployment-view-environment": {
+        "answer": "yes",
+        "evidence": "Dark brown-black headline on cream with the subtitle 'Internet banking system: deployment in the Production environment' names the view, system and the lone Production environment."
+      },
+      "deployment-view-host-tree": {
+        "answer": "yes",
+        "evidence": "Brown-grey dashed frames nest region, VPC and three hosts, each holding a beige card for the instance running there."
+      },
+      "deployment-view-container-instance": {
+        "answer": "yes",
+        "evidence": "Beige cards open with CONTAINER then a bold name (API application (Java)), set within a host frame such as AWS Fargate x3, and the key calls the card a container instance."
+      },
+      "deployment-view-instance-count": {
+        "answer": "yes",
+        "evidence": "Host titles show x2, x3, x2 and each beige card says '1 per host', so per-host and host counts are readable separately."
+      },
+      "deployment-view-runtime-level": {
+        "answer": "yes",
+        "evidence": "Typed frames for AWS region, Virtual private cloud, Linux servers, AWS Fargate and Amazon Aurora carry coloured service icons and locate each container."
+      },
+      "deployment-view-key": {
+        "answer": "yes",
+        "evidence": "Key covers the dashed frame and beige card only; HTTPS and SQL are labelled on their arrows so are not repeated."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Letter-spaced brown frame titles name all five nodes and bold names label the cards."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "CONTAINER heads each beige card; frames are typed deployment nodes by the key and service icons."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "Serves pages, Runs the API and Stores accounts appear beneath card titles."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "Titles carry Java and PostgreSQL, backed by Java cup and elephant icons in the cards."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "Dashed frame equals node and filled beige rectangle equals container instance, both decoded in the key."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "Every card is the same beige and every frame the same brown-grey dashed line, so colour never changes meaning."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Warm grey-brown frame titles on cream and near-black card text on beige hold well above 4.5:1."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Subtitle gives 'Internet banking system: deployment', identifying the diagram type and the scope."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark headline and subtitle on the cream slide have very strong contrast."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "HTTPS breaks the arrow from the Web card to the API card and SQL the arrow to the PostgreSQL card, so each label names one link."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "HTTPS and SQL match the cards' protocol vocabulary, and API and PostgreSQL appear identically in cards."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are no bars; the slide has nested dashed frames, beige cards and two brown arrows."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "VPC is defined at its frame as 'Virtual private cloud (VPC)'; HTTPS, SQL and API are common and not coined for fit."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark brown-black label text over cream is clear."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack exists; the key is just a dashed sample and a beige card sample."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The key line floats on the cream background with no panel behind it."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "The dashed swatch has the same dashed stroke as the frames and the card entry matches cards through shared CONTAINER wording and position."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Key words in near-black on cream; the beige swatch is non-text."
+      }
+    },
+    "midnight": {
+      "deployment-view-environment": {
+        "answer": "yes",
+        "evidence": "White headline on dark navy and subtitle 'Internet banking system: deployment in the Production environment' name the view, the system scope and one environment."
+      },
+      "deployment-view-host-tree": {
+        "answer": "yes",
+        "evidence": "Light dashed frames on navy nest region, VPC and three hosts, each enclosing a dark navy card for its container."
+      },
+      "deployment-view-container-instance": {
+        "answer": "yes",
+        "evidence": "Dark cards labelled CONTAINER with bold names sit in host frames like Amazon Aurora x2; the key says card means container instance."
+      },
+      "deployment-view-instance-count": {
+        "answer": "yes",
+        "evidence": "Host frame titles end x2, x3, x2 and cards state '1 per host', separating hosts from per-host instances."
+      },
+      "deployment-view-runtime-level": {
+        "answer": "yes",
+        "evidence": "Region, VPC, Linux servers, Fargate and Aurora are typed frames with bright service icons, locating the instances."
+      },
+      "deployment-view-key": {
+        "answer": "yes",
+        "evidence": "Key shows a dashed outline and a dark card swatch with explanations; arrow labels HTTPS and SQL are in place."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Light grey-blue titles name each frame and white bold text names each card."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "Every dark card starts with CONTAINER, and frames are keyed as deployment nodes."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "Card lines 'Serves pages', 'Runs the API', 'Stores accounts' state each job."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "Java appears in two card names and PostgreSQL in the third, alongside their logos."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "Dashed outline and filled rectangle are the only two forms and both are defined in the key."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "All cards share one dark navy fill and all frames one light dashed line; hue only appears in service icons."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "White card text on dark navy and light grey-blue frame titles on near-black navy exceed 4.5:1."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Subtitle reads 'Internet banking system: deployment', giving type and scope."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Pure white title and subtitle on very dark navy are very high contrast."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "HTTPS and SQL are inline on the two grey arrows, each beside one connection between named cards."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "HTTPS, SQL, API and PostgreSQL appear with matching wording on arrows and cards."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: it shows light dashed frames, dark navy cards and two grey arrows on a navy ground."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The VPC abbreviation is spelled out in its frame title; HTTPS, SQL and API are conventional."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Light HTTPS and SQL text on dark navy where the arrow breaks is clearly legible."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack: only a dashed sample and a dark card sample in a key line."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The key sits on the navy slide with no enclosing panel; swatches are the only shapes."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Dashed swatch matches the dashed stroke of frames and the card swatch is tied to cards by the CONTAINER text."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "White key text on dark navy; the dark card swatch is non-text."
+      }
+    },
+    "neutral": {
+      "deployment-view-environment": {
+        "answer": "yes",
+        "evidence": "Near-black bold headline and subtitle 'Internet banking system: deployment in the Production environment' on white give view, scope and one environment."
+      },
+      "deployment-view-host-tree": {
+        "answer": "yes",
+        "evidence": "Grey dashed frames nest region, VPC and hosts, each frame enclosing a light grey card with the container running there."
+      },
+      "deployment-view-container-instance": {
+        "answer": "yes",
+        "evidence": "Light grey cards headed CONTAINER carry bold names inside host frames such as Linux servers x2; key identifies cards as container instances."
+      },
+      "deployment-view-instance-count": {
+        "answer": "yes",
+        "evidence": "x2, x3 and x2 follow the host titles and each card says '1 per host', keeping the counts apart."
+      },
+      "deployment-view-runtime-level": {
+        "answer": "yes",
+        "evidence": "Region, VPC and the three host types are labelled frames with coloured icons, so the containers are located and linked by HTTPS and SQL."
+      },
+      "deployment-view-key": {
+        "answer": "yes",
+        "evidence": "The key explains the dashed frame and the light grey card; the arrows are labelled in place."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Grey frame titles name all nodes and bold black card titles name all containers."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "CONTAINER kicker on each card and key-defined deployment node frames."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "Cards add 'Serves pages', 'Runs the API' and 'Stores accounts'."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "Web application (Java), API application (Java) and PostgreSQL database name the technology in each card."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "Dashed frame versus flat card are the two shapes; the top key row decodes each."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "One grey card fill and one grey dashed stroke are used throughout, and only icons differ in colour."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Medium grey frame titles on white and black card text on light grey keep above the 4.5:1 line."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Subtitle's 'Internet banking system: deployment' fixes diagram type and scope."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black headline on white is high contrast."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "HTTPS on the Web-to-API arrow and SQL on the API-to-database arrow each name one connector."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "HTTPS and SQL are plain protocol words consistent with card text on the same slide."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars here; the figure is dashed frames, grey cards and two labelled arrows."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "VPC is expanded at its frame ('Virtual private cloud (VPC)') and no new shortening is used."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Black label text over white in the arrow gaps is clearly legible."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack: the key on this white slide has only two swatches, a dashed outline box and a light grey card."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Key row has no panel or border around it; swatches sit on the bare white slide."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Dashed-stroke swatch mirrors frame style and the card entry pairs with the CONTAINER wording in cards."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Black key text on white; light grey swatch is a non-text sample."
+      }
+    },
+    "technical": {
+      "deployment-view-environment": {
+        "answer": "yes",
+        "evidence": "Navy headline on pale blue-white with subtitle 'Internet banking system: deployment in the Production environment' states the view, scope and a single environment."
+      },
+      "deployment-view-host-tree": {
+        "answer": "yes",
+        "evidence": "Blue-slate dashed frames nest region, VPC and three hosts, each wrapping a pale blue card for its instance."
+      },
+      "deployment-view-container-instance": {
+        "answer": "yes",
+        "evidence": "Pale blue cards read CONTAINER plus bold name inside frames like AWS Fargate x3, and the key labels the card as container instance."
+      },
+      "deployment-view-instance-count": {
+        "answer": "yes",
+        "evidence": "Frame titles carry x2, x3, x2 and cards say '1 per host', distinguishing host count from per-host count."
+      },
+      "deployment-view-runtime-level": {
+        "answer": "yes",
+        "evidence": "Typed AWS region, VPC, Linux servers, Fargate and Aurora frames with service icons show where each container runs."
+      },
+      "deployment-view-key": {
+        "answer": "yes",
+        "evidence": "Key explains the dashed frame with xn counts and the pale card; arrow labels HTTPS and SQL are in place."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Blue-slate titles name every frame and bold navy text names each card."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "CONTAINER heads each card and frames are deployment nodes per the key."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "Serves pages, Runs the API and Stores accounts under the card names."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "Names include Java and PostgreSQL with matching icons."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "Dashed frame and pale card are the only forms and the key decodes both."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "Cards all use the same pale blue and frames the same slate dashed line, no inconsistent hues."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Blue-slate frame titles on near-white and dark text on pale blue cards pass 4.5:1."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Subtitle 'Internet banking system: deployment' identifies diagram type and scope."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy headline and subtitle on a near-white ground have high contrast."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "HTTPS and SQL sit in gaps of the slate arrows between named cards, each tied to one link."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "HTTPS, SQL, API and PostgreSQL match the vocabulary of the cards."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: dashed frames and cards with two arrows fill the slide."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "VPC is defined as 'Virtual private cloud (VPC)'; HTTPS and SQL are standard."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text for HTTPS and SQL against the pale slide background reads clearly."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack exists; the key is a dashed outline sample next to a pale blue card sample."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Key items float freely on the pale background with no containing box."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "The dashed swatch copies the frame stroke style, and the card entry corresponds to cards' CONTAINER text and nesting position."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Dark key text on near-white; the pale blue swatch is non-text."
+      }
+    }
+  }
+}

@@ -389,6 +389,7 @@ export function zoneLayout(
         within: zoned.within,
         links,
         path,
+        emphasise: emphasisePath,
         spread,
         keyFor,
         cards,

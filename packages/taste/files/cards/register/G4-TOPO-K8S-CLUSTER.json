@@ -1,0 +1,7 @@
+{
+  "id": "G4-TOPO-K8S-CLUSTER",
+  "title": "Kubernetes documentation, Cluster Architecture",
+  "url": "https://kubernetes.io/docs/concepts/architecture/",
+  "tier": 1,
+  "read": "summary"
+}
