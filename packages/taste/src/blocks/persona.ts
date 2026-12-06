@@ -41,6 +41,7 @@ export const persona = defineBlock({
     "Name one realistic fictional user and their role. Say what brings them to the product. Give up to three specific goals and three frustrations that would affect what you build. Add a portrait only when you have one for the persona. Use tentative for an illustrative persona. Use research-based when research supports it. Use findings-and-implications for more needs.",
   layout: "grid",
   minimum: { w: "{sizing.persona.minimum.w}", h: "{sizing.persona.minimum.h}" },
+  partBindings: { "part.avatar.size.large": "layout.region.persona.portrait" },
   props: {
     person: filled("Mara Ortiz"),
     role: filled("Warehouse dispatcher"),
@@ -82,16 +83,18 @@ export const persona = defineBlock({
         },
         children: [
           portrait,
-          columnFrame("Profile", { sizing: { w: "fill", h: "hug" }, gap: "{gap.group}", padding: none }, [
-            columnFrame("Identity", { sizing: { w: "fill", h: "hug" }, gap: "{space.050}", padding: none }, [
-              kit.part("tag", {
-                name: "Status",
-                text: status === "tentative" ? "Illustrative persona" : "Research-based persona",
-                appearance: "inline",
-                emphasis: "muted",
-              }),
-              kit.part("header", { name: "Name", text: person, lastWords: "together" }),
-              kit.part("label", { name: "Role", text: role, size: "small" }),
+          columnFrame("Profile", { sizing: { w: "fill", h: "hug" }, gap: "{space.400}", padding: none }, [
+            columnFrame("Introduction", { sizing: { w: "fill", h: "hug" }, gap: "{space.250}" }, [
+              columnFrame("Identity", { sizing: { w: "fill", h: "hug" }, gap: "{space.050}" }, [
+                kit.part("tag", {
+                  name: "Status",
+                  text: status === "tentative" ? "Illustrative persona" : "Research-based persona",
+                  appearance: "inline",
+                  emphasis: "muted",
+                }),
+                kit.part("header", { name: "Name", text: person, lastWords: "together" }),
+                kit.part("label", { name: "Role", text: role, size: "small" }),
+              ]),
               kit.part("label", { name: "Context", text: context, size: "minor" }),
             ]),
             points("Goals", goals, kit, marker),

@@ -36,7 +36,7 @@ function itemFrame(
       lastWords: "together",
     }),
     rowFrame("Tags", { sizing: { w: "fill", h: "hug" }, gap: "{space.100}", align: "center-left", wrap: true }, [
-      kit.part("tag", { name: "Team", text: team }),
+      kit.part("tag", { name: "Team", text: team, appearance: "inline", emphasis: "muted" }),
       ...(date.trim() === "" ? [] : [kit.part("tag", { name: "Date", text: date, emphasis: "emphasised" })]),
     ]),
   ])
@@ -122,7 +122,7 @@ export const nowNextLater = defineBlock({
         "titled-box",
         { name: `Horizon: ${horizonKeys[at]!}`, title: horizon },
         {
-          sizing: { w: "fill", h: "fill" },
+          sizing: { w: "fill", h: "hug" },
           children: [columnFrame("Priorities", { sizing: { w: "fill", h: "hug" }, gap: "{gap.group}" }, inside)],
         },
       )
