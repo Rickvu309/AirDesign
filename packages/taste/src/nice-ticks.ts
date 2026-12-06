@@ -19,13 +19,18 @@ export type Ticks = {
   readonly printed: readonly string[]
 }
 
+export function niceTickStep(span: number): number {
+  const rough = span / intervals || span
+  const power = decimal ** Math.floor(Math.log10(rough))
+  if (power === 0) return rough
+  return (niceSteps.find((each) => each * power >= rough) ?? decimal) * power
+}
+
 export function niceTicks(values: readonly number[], includeZero = true): Ticks {
   const extent = includeZero || values.length === 0 ? [0, ...values] : values
   const least = Math.min(...extent)
   const most = Math.max(...extent)
-  const rough = (most - least || 1) / intervals
-  const power = decimal ** Math.floor(Math.log10(rough))
-  const step = (niceSteps.find((each) => each * power >= rough) ?? decimal) * power
+  const step = niceTickStep(most - least || 1)
   const low = Math.floor(least / step) * step
   const high = Math.max(Math.ceil(most / step) * step, low + step)
   const at = Array.from({ length: Math.round((high - low) / step) + 1 }, (_, i) => low + i * step)

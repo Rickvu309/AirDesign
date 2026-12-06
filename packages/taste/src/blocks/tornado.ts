@@ -2,6 +2,7 @@ import { BlockPropertyError, filled, keysOf, reference, series, text, counts } f
 import type { Child } from "../block-tree.js"
 import { digitsOf, shown, subtitleMeaning, suffixMeaning, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
+import { plainAccentIn } from "./plain-accent.js"
 import { endpoint, intervalFrame, intervalRow, intervalTicks, intervalValuePlot, unavailable } from "./interval-plot.js"
 import { sourceProperty } from "./source-line.js"
 
@@ -153,6 +154,7 @@ export const tornado = defineBlock({
         ]
       })
     })
+    const baselineWords = `${baselineLabel}: ${shown(baseline, digits, suffix)}`
     const plot = intervalValuePlot(
       {
         rows,
@@ -161,11 +163,18 @@ export const tornado = defineBlock({
         nameWidth: "{layout.region.tornadoNames.w}",
         ticks,
         reference: baseline,
-        words: `${baselineLabel}: ${shown(baseline, digits, suffix)}`,
+        words: baselineWords,
         marks: [...marks, ...labels],
       },
       kit,
     )
-    return intervalFrame("Tornado", "{layout.region.stack.w}", { title, subtitle, source }, plot, kit, key)
+    return intervalFrame(
+      "Tornado",
+      "{layout.region.stack.w}",
+      { title, subtitle, source },
+      plainAccentIn(plot, "Reference label", baselineWords) as typeof plot,
+      kit,
+      key,
+    )
   },
 })

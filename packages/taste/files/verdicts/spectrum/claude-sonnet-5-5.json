@@ -1,439 +1,439 @@
 {
   "block": "spectrum",
-  "definition": "sha256:6394d05075df603872aed6d985b465fbfe4188e5b376161d639a7757d196ce79",
+  "definition": "sha256:2ffa57ac0110692ce8438cc752b36fc3f755208735cef9e8008ede1070b92946",
   "checklist": "sha256:05c487ca20f87ec38d1a0297d54942e458e478a1e083dc53549816c4fd07d696",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-03",
+  "date": "2026-12-06",
   "images": {
-    "clinical": "sha256:afa23307db0501a53cf07dc31dbab58a1c81e6e5d5cd4bdf207b815275d645df",
-    "consulting": "sha256:7453d4a9e2f01ff172314d7b074743b80356a6c20e8676223e6887d8212455c1",
-    "editorial": "sha256:34f2ea2200f973805e30c1823b574bd94eeb101fd141a0cb4fd05fa5bdefd512",
-    "midnight": "sha256:932168c4ef4cb0b0a52323a0ff82eed1be64b9b133cc2f0c82bc6126add5cf74",
-    "neutral": "sha256:0d7ad3830170368628590f4e4747129940c5eb032c340a765244c0a624b23393",
-    "technical": "sha256:53ef613b48220b9ea832c810dcdf0f4b19b695e75297de8b5f2e08fdb7d9edeb"
+    "clinical": "sha256:2d9202c57597083096f5d25693477f1dcef36b9976f1d02fff96bb4ad3cffbb5",
+    "consulting": "sha256:22fcfdc090bbb79c7026a4017ca609541acb886a46021da90199d3175861ccbc",
+    "editorial": "sha256:bfc83238ccde57ba0392f575ed1cb5522d12e4670bc086abffd628d8ee387a36",
+    "midnight": "sha256:7608a6a2e278f07f9ff05e590d63bae5ce590afbf755c119f5b0e650a5aa7770",
+    "neutral": "sha256:d4d5d4ee6d94c5f40023d05c3f82cd567c3ada1113e2e592f7f2c57806afaa92",
+    "technical": "sha256:43ad1f240818e22ec3f98ee6e7507dfe2b7529a6ea2bdda8e80fd014d5b1b536"
   },
   "answers": {
     "clinical": {
       "spectrum-poles-named": {
         "answer": "yes",
-        "evidence": "'Manual' sits at the left end and 'Automated' at the right end above the track."
+        "evidence": "'Manual' is written above the left end of the track and 'Automated' above the right end."
       },
       "spectrum-true-opposites": {
         "answer": "yes",
-        "evidence": "Manual and Automated are opposite ends of one quality, how much of claims handling is done by people."
+        "evidence": "Manual and Automated are opposite ends of one quality, how much work is done by hand."
       },
       "spectrum-anchored-positions": {
         "answer": "yes",
-        "evidence": "Five dots sit on the track, each with its name and description centred directly below."
+        "evidence": "Five dots sit on the grey track, each with its bold name and caption centred directly beneath it, from 'Manual handling' to 'Full automation'."
       },
       "spectrum-even-spacing": {
         "answer": "yes",
-        "evidence": "Dots fall at x=282, 621, 960, 1299, 1638, 339 px apart each."
+        "evidence": "Dots fall at about x 282, 621, 960, 1299 and 1638, a constant gap of roughly 339 px."
       },
       "spectrum-shade-one-hue": {
         "answer": "yes",
-        "evidence": "The track is a single flat grey, with no hue shading to judge."
+        "evidence": "The track is a single flat light grey band with no hue-switching gradient; all unselected dots are one dark slate."
       },
       "spectrum-not-colour-alone": {
         "answer": "yes",
-        "evidence": "Order along the track, the end words and the 'Current' tag carry the meaning without colour."
+        "evidence": "Position along the line plus the words Manual, Automated and the literal 'Current' tag convey meaning without colour."
       },
       "spectrum-one-focus": {
         "answer": "yes",
-        "evidence": "Only 'Rule-based triage' has a blue dot, blue title and 'Current' tag; the other four are neutral dark."
+        "evidence": "Only 'Rule-based triage' gets the blue dot, blue title and the 'Current' tag; the other four dots and labels share one dark slate treatment."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each name and description sits under its own dot; pole words sit at the ends."
+        "evidence": "Each bold label such as 'Digital forms' sits centred under its own dot, and the captions below it describe that step."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "'Manual handling' and 'Full automation' echo the 'Manual' and 'Automated' poles."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark text (33,43,50) on white 14.4:1; blue title (0,94,184) 6.4:1."
-      },
-      "tag-short": {
-        "answer": "yes",
-        "evidence": "The only tag reads 'Current'."
-      },
-      "tag-one-line": {
-        "answer": "yes",
-        "evidence": "'Current' renders on one line."
-      },
-      "tag-status-phrase": {
-        "answer": "yes",
-        "evidence": "'Current' is a descriptive status word."
-      },
-      "tag-visible-meaning": {
-        "answer": "yes",
-        "evidence": "The word 'Current' states the status without its blue fill."
-      },
-      "tag-consistent-colour": {
-        "answer": "yes",
-        "evidence": "One tag only, so no colour inconsistency."
-      },
-      "tag-contrast": {
-        "answer": "yes",
-        "evidence": "White on blue (0,94,184) about 6.4:1."
+        "evidence": "The end captions 'Manual' and 'Automated' reuse the plain words in 'Manual handling' and 'Full automation'."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "One grey band from Manual to Automated with five dots and centred stage captions below; not bars with side labels."
+        "evidence": "No horizontal bars with category labels beside them: labels are centred beneath dots on one thin horizontal track."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark slate bold labels and captions on white are far above 4.5:1; the blue 'Rule-based triage' is about 6:1."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "The single tag reads 'Current', one word of seven characters."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "'Current' sits on one line inside its small square-cornered blue box."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "'Current' is an adjective naming the status of the 'Rule-based triage' step."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "The word 'Current' itself says where the organisation stands, readable in greyscale."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "The 'Current' tag appears only once, under 'Rule-based triage', so no repeated status tag exists."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "White bold text on a deep blue (about #0b5cb8) fill is roughly 6.5:1."
       }
     },
     "consulting": {
       "spectrum-poles-named": {
         "answer": "yes",
-        "evidence": "'Manual' at the left end and 'Automated' right-aligned at the right end."
+        "evidence": "Left end carries 'Manual' and right end carries 'Automated', both bold and above the track."
       },
       "spectrum-true-opposites": {
         "answer": "yes",
-        "evidence": "Manual versus automated are two ends of one dimension."
+        "evidence": "Manual versus Automated are direct opposites on one scale of automation."
       },
       "spectrum-anchored-positions": {
         "answer": "yes",
-        "evidence": "Each of five items has a dot on the grey track with its label directly beneath."
+        "evidence": "All five items have a dot on the grey bar with a centred label directly underneath, in order from 'Manual handling' to 'Full automation'."
       },
       "spectrum-even-spacing": {
         "answer": "yes",
-        "evidence": "Equal 339 px steps between dots."
+        "evidence": "The dots are equally spaced at about 339 px steps (x about 282 through 1638)."
       },
       "spectrum-shade-one-hue": {
         "answer": "yes",
-        "evidence": "Track is one flat grey; no multi-hue shading."
+        "evidence": "The bar is one uniform cool grey with no gradient; the dots are navy-black, so no hue switch occurs."
       },
       "spectrum-not-colour-alone": {
         "answer": "yes",
-        "evidence": "Position, the pole words and the 'Current' tag text all work without colour."
+        "evidence": "Item order along the bar, the end words and the 'Current' tag text let a reader place everything in monochrome."
       },
       "spectrum-one-focus": {
         "answer": "yes",
-        "evidence": "Only the third item is bright blue with a 'Current' tag; the rest are dark navy."
+        "evidence": "Only the third item is picked out in bright royal blue (dot, heading and tag); the other four share dark navy."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each label sits under its dot and names that stage."
+        "evidence": "'Assisted decisions' and its caption 'Model suggests, staff decide' sit centred right under the fourth dot."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Item names reuse the pole vocabulary (manual, automation)."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Navy text (5,28,44) on white 17:1; bright blue title (34,81,255) 5.7:1."
-      },
-      "tag-short": {
-        "answer": "yes",
-        "evidence": "'Current' is one word."
-      },
-      "tag-one-line": {
-        "answer": "yes",
-        "evidence": "One line."
-      },
-      "tag-status-phrase": {
-        "answer": "yes",
-        "evidence": "'Current' is a status adjective."
-      },
-      "tag-visible-meaning": {
-        "answer": "yes",
-        "evidence": "Text says Current, so it reads without the fill."
-      },
-      "tag-consistent-colour": {
-        "answer": "yes",
-        "evidence": "Only one tag."
-      },
-      "tag-contrast": {
-        "answer": "yes",
-        "evidence": "White on bright blue (34,81,255) about 5.7:1."
+        "evidence": "The ends say 'Manual' and 'Automated', matching the wording of 'Manual handling' and 'Full automation'."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "A single horizontal band with a bright blue current dot and centred captions; no category-labelled horizontal bars."
+        "evidence": "The graphic has a single horizontal track with dots, not bars; labels are centre-aligned under each dot."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black navy labels on white pass easily; the bright blue 'Rule-based triage' on white is about 5.5:1 or higher."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "The tag is only the single word 'Current'."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "'Current' occupies one line in its compact blue rectangle."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "'Current' is a descriptive status adjective for the highlighted stage."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "The tag text 'Current' conveys the status; a reader needs no colour to understand it."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "There is one 'Current' tag below the third item and none repeated elsewhere."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "White bold 'Current' on a saturated royal-blue box (about #2850ff) is above 5:1."
       }
     },
     "editorial": {
       "spectrum-poles-named": {
         "answer": "yes",
-        "evidence": "'Manual' left and 'Automated' right, aligned to the ends of the track."
+        "evidence": "'Manual' marks the left end and 'Automated' the right end, set in bold sans above the beige-grey bar."
       },
       "spectrum-true-opposites": {
         "answer": "yes",
-        "evidence": "Manual and automated are opposites on one scale."
+        "evidence": "The two words are antonyms on a single axis of human versus machine effort."
       },
       "spectrum-anchored-positions": {
         "answer": "yes",
-        "evidence": "Five dots on the beige track, each label centred directly under its dot."
+        "evidence": "Each of the five dots lies on the warm grey bar and the name and caption are centred directly below it."
       },
       "spectrum-even-spacing": {
         "answer": "yes",
-        "evidence": "Dots evenly spaced at 339 px."
+        "evidence": "Centres at about x 282, 621, 960, 1299 and 1638 show equal intervals of around 339 px."
       },
       "spectrum-shade-one-hue": {
         "answer": "yes",
-        "evidence": "Track is flat warm grey; no hue shift."
+        "evidence": "The bar is a single flat warm grey; no stretch of it moves from one hue to another."
       },
       "spectrum-not-colour-alone": {
         "answer": "yes",
-        "evidence": "Position, the end words and the 'Current' tag give meaning without the rust colour."
+        "evidence": "Left-to-right order, the labelled poles and the printed 'Current' tag make the reading independent of the rust accent."
       },
       "spectrum-one-focus": {
         "answer": "yes",
-        "evidence": "Only 'Rule-based triage' is rust with a 'Current' tag; the other dots and titles are near-black."
+        "evidence": "Only 'Rule-based triage' wears the rust-orange dot, title and tag; every other dot is near-black."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Titles and descriptions plainly belong to the dot above."
+        "evidence": "'Full automation' with 'Claims settle unaided' is centred under the last dot, clearly belonging to it."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Item and pole wording are consistent."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Ink (35,31,28) on cream 15.4:1; rust title (167,77,38) 5.3:1."
-      },
-      "tag-short": {
-        "answer": "yes",
-        "evidence": "One word, 'Current'."
-      },
-      "tag-one-line": {
-        "answer": "yes",
-        "evidence": "Single line."
-      },
-      "tag-status-phrase": {
-        "answer": "yes",
-        "evidence": "'Current' is a status word."
-      },
-      "tag-visible-meaning": {
-        "answer": "yes",
-        "evidence": "The word carries the meaning."
-      },
-      "tag-consistent-colour": {
-        "answer": "yes",
-        "evidence": "A single tag."
-      },
-      "tag-contrast": {
-        "answer": "yes",
-        "evidence": "Cream on rust (167,77,38) about 5.3:1."
+        "evidence": "Pole words 'Manual' and 'Automated' echo the item names 'Manual handling' and 'Full automation'."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "A single grey band from Manual to Automated with five dots and centred captions beneath; not a set of horizontal bars with side labels."
+        "evidence": "There are no horizontal bars with side labels; the text sits centred below dots along one thin track."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark brown-black text on the cream page is high contrast; the rust heading is roughly 5.5:1 on cream."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "Only one tag, the seven-character 'Current'."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "The word 'Current' stays on a single line in its rust rectangle."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "'Current' is a descriptive status word attached to the third stage."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "The text 'Current' states the status plainly, with no dependence on the rust fill."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "No repeated status tag: a single rust-filled 'Current' box sits under 'Rules route simple claims', and the other four items have no tag."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "White text on a deep rust fill (about #a84b2a) gives about 5.9:1."
       }
     },
     "midnight": {
       "spectrum-poles-named": {
         "answer": "yes",
-        "evidence": "White 'Manual' and 'Automated' sit at the two ends above the track."
+        "evidence": "White 'Manual' sits at the left and 'Automated' at the right of the slate track on the navy slide."
       },
       "spectrum-true-opposites": {
         "answer": "yes",
-        "evidence": "Manual versus automated, one dimension."
+        "evidence": "Manual and Automated are true opposites of one quality."
       },
       "spectrum-anchored-positions": {
         "answer": "yes",
-        "evidence": "White dots on the dark slate track, labels directly below each."
+        "evidence": "Five white dots lie on the slate bar and each label and caption is centred directly beneath its dot."
       },
       "spectrum-even-spacing": {
         "answer": "yes",
-        "evidence": "Dots at equal 339 px intervals."
+        "evidence": "The five dots repeat at an even interval of about 339 px, from x about 282 to 1638."
       },
       "spectrum-shade-one-hue": {
         "answer": "yes",
-        "evidence": "Track is flat slate; no shading."
+        "evidence": "The track is one flat slate-grey tone with no hue shift; the unselected dots are all white."
       },
       "spectrum-not-colour-alone": {
         "answer": "yes",
-        "evidence": "Reading order, pole words and the 'Current' text work without colour."
+        "evidence": "Placement along the line, the end words and the pill reading 'Current' carry the meaning without any colour cue."
       },
       "spectrum-one-focus": {
         "answer": "yes",
-        "evidence": "Only the third item is light blue with a pill tag; the others are white."
+        "evidence": "Only the third dot, its title and the pill are periwinkle blue; the other four dots are plain white."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each label sits under the dot it names."
+        "evidence": "'Digital forms' and 'Customers file online' are centred beneath the second dot, which makes the owner of each label obvious."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Consistent plain terms."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Near-white (244,246,250) on navy 16.7:1; light-blue title (107,155,255) 6.7:1."
-      },
-      "tag-short": {
-        "answer": "yes",
-        "evidence": "'Current' only."
-      },
-      "tag-one-line": {
-        "answer": "yes",
-        "evidence": "One line."
-      },
-      "tag-status-phrase": {
-        "answer": "yes",
-        "evidence": "Status adjective."
-      },
-      "tag-visible-meaning": {
-        "answer": "yes",
-        "evidence": "Word says Current regardless of fill."
-      },
-      "tag-consistent-colour": {
-        "answer": "yes",
-        "evidence": "One tag."
-      },
-      "tag-contrast": {
-        "answer": "yes",
-        "evidence": "Dark navy on light blue (107,155,255) about 6.7:1."
+        "evidence": "'Manual' and 'Automated' at the ends reuse the plain terms from 'Manual handling' and 'Full automation'."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "Dark slate band with white dots and one light-blue current dot, captions centred beneath; no horizontal bars with labels."
+        "evidence": "No horizontal bars with category labels: this is a track with dots and centred captions on a dark slide."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White and off-white text on very dark navy (about #0f1626) exceeds 15:1; the periwinkle title is about 7:1."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "The one pill reads just 'Current'."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "'Current' is on one line inside a fully rounded pill."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "'Current' is a status adjective marking where things stand now."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "The word 'Current' inside the pill states the status without relying on its light blue fill."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "Only a single 'Current' pill is shown, under the third item, so nothing repeats."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy bold text on a light periwinkle pill (about #6b9bff) is roughly 6:1 or better."
       }
     },
     "neutral": {
       "spectrum-poles-named": {
         "answer": "yes",
-        "evidence": "'Manual' and 'Automated' at the two ends of the track."
+        "evidence": "'Manual' appears above the left end and 'Automated' above the right end of the pale grey track."
       },
       "spectrum-true-opposites": {
         "answer": "yes",
-        "evidence": "Manual and automated are opposites."
+        "evidence": "The ends are antonyms: Manual and Automated."
       },
       "spectrum-anchored-positions": {
         "answer": "yes",
-        "evidence": "Five dots on the grey track, each with its label centred beneath."
+        "evidence": "Every item has a dot on the light grey track with its title and caption centred directly below, in left-to-right order."
       },
       "spectrum-even-spacing": {
         "answer": "yes",
-        "evidence": "Equal 339 px spacing."
+        "evidence": "The five dots sit about 339 px apart (x about 282, 621, 960, 1299, 1638)."
       },
       "spectrum-shade-one-hue": {
         "answer": "yes",
-        "evidence": "Track is flat light grey."
+        "evidence": "One flat neutral grey track with no gradient, and every unfocused dot is a single near-black."
       },
       "spectrum-not-colour-alone": {
         "answer": "yes",
-        "evidence": "Place on the line, end words and the tag text carry meaning."
+        "evidence": "Location on the line, the end words and the written 'Current' tag identify meaning with no reliance on colour."
       },
       "spectrum-one-focus": {
         "answer": "yes",
-        "evidence": "Only 'Rule-based triage' is blue with a pill tag; the others are black."
+        "evidence": "Only 'Rule-based triage' is blue (dot, title and pill tag); the remaining four are uniformly black."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each label is attached under its dot."
+        "evidence": "'Assisted decisions' and 'Model suggests, staff decide' are stacked and centred under the fourth dot."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Consistent plain wording."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Black text 17.6:1; blue title (47,91,211) 5.9:1 on white."
-      },
-      "tag-short": {
-        "answer": "yes",
-        "evidence": "One word."
-      },
-      "tag-one-line": {
-        "answer": "yes",
-        "evidence": "One line."
-      },
-      "tag-status-phrase": {
-        "answer": "yes",
-        "evidence": "'Current' describes status."
-      },
-      "tag-visible-meaning": {
-        "answer": "yes",
-        "evidence": "Readable from the word."
-      },
-      "tag-consistent-colour": {
-        "answer": "yes",
-        "evidence": "Only one tag."
-      },
-      "tag-contrast": {
-        "answer": "yes",
-        "evidence": "White on blue (47,91,211) about 5.9:1."
+        "evidence": "End labels 'Manual' and 'Automated' use the same plain words as 'Manual handling' and 'Full automation'."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "One horizontal spectrum band with five dots and centred stage names below; no bar-and-label rows."
+        "evidence": "No horizontal bars with category labels are shown, only a single thin track with centred labels under dots."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black labels on white are very high contrast; the mid-blue 'Rule-based triage' is about 6:1."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "The tag is one word, 'Current'."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "'Current' fits on one line within its rounded blue pill."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "'Current' is a descriptive adjective giving the status of the third step."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "The tag's word 'Current' tells the status even if the blue fill were removed."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "A lone 'Current' pill appears beneath 'Rules route simple claims'; it is not repeated."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "White bold text on a medium-dark blue pill (about #2f55d0) gives about 6:1."
       }
     },
     "technical": {
       "spectrum-poles-named": {
         "answer": "yes",
-        "evidence": "'Manual' left and 'Automated' right above the track."
+        "evidence": "Bold 'Manual' at top left and 'Automated' at top right label the two ends of the grey-blue track."
       },
       "spectrum-true-opposites": {
         "answer": "yes",
-        "evidence": "Manual versus automated on one axis."
+        "evidence": "Manual and Automated are opposite poles of a single automation scale."
       },
       "spectrum-anchored-positions": {
         "answer": "yes",
-        "evidence": "Five dots on the track with labels directly below; 'Model suggests, staff decide' wraps to two lines but stays under its dot."
+        "evidence": "Each of the five dots lies on the track and its label and caption hang straight below it, ordered from 'Manual handling' to 'Full automation'."
       },
       "spectrum-even-spacing": {
         "answer": "yes",
-        "evidence": "Dots 339 px apart throughout."
+        "evidence": "Dot centres repeat at roughly 339 px intervals even though 'Model suggests, staff decide' wraps to two lines."
       },
       "spectrum-shade-one-hue": {
         "answer": "yes",
-        "evidence": "Flat blue-grey track, no hue switch."
+        "evidence": "The track is one flat blue-grey band with no gradient, and the four neutral dots are a single dark navy."
       },
       "spectrum-not-colour-alone": {
         "answer": "yes",
-        "evidence": "Position, pole words and the tag text give the meaning."
+        "evidence": "Order along the line, the end words and the 'Current' pill text are enough to read it in greyscale."
       },
       "spectrum-one-focus": {
         "answer": "yes",
-        "evidence": "Only the third item is dark blue with a 'Current' tag; the rest are near-black."
+        "evidence": "Only 'Rule-based triage' is in royal navy-blue (dot, title, pill); the other four dots and titles are dark ink."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each label sits under the dot it names."
+        "evidence": "'Full automation' and 'Claims settle unaided' are centred beneath the fifth dot and clearly belong to it."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Item names reuse the pole terms."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Navy text (21,30,50) on (248,250,255) 15.9:1; blue title (36,79,159) 7.5:1."
-      },
-      "tag-short": {
-        "answer": "yes",
-        "evidence": "'Current' only."
-      },
-      "tag-one-line": {
-        "answer": "yes",
-        "evidence": "One line."
-      },
-      "tag-status-phrase": {
-        "answer": "yes",
-        "evidence": "Descriptive status word."
-      },
-      "tag-visible-meaning": {
-        "answer": "yes",
-        "evidence": "Word shows status without fill."
-      },
-      "tag-consistent-colour": {
-        "answer": "yes",
-        "evidence": "One tag."
-      },
-      "tag-contrast": {
-        "answer": "yes",
-        "evidence": "Light on dark blue (36,79,159) about 7.5:1."
+        "evidence": "The pole labels 'Manual' and 'Automated' match the words in 'Manual handling' and 'Full automation'."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "A single blue-grey band with dots and centred captions beneath each; no horizontal bars with category labels beside them."
+        "evidence": "There are no horizontal bars with category labels; the item labels are centred under dots on a single track."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy-black labels on a near-white page are very high contrast; the navy-blue title is about 8:1."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "The only tag says 'Current', a single short word."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "'Current' sits on one line in its small rounded rectangle, even though a neighbouring caption wraps."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "'Current' is an adjective describing the status of the highlighted stage."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "The tag's text 'Current' is readable on its own, independent of the navy fill."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "No repeated status tag: one navy rounded 'Current' pill sits under the third column, and the other four columns have no tag."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "White bold text on a dark navy-blue pill (about #1f4a9c) is roughly 8:1."
       }
     }
   },
@@ -666,50 +666,441 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:6394d05075df603872aed6d985b465fbfe4188e5b376161d639a7757d196ce79",
+      "checklist": "sha256:05c487ca20f87ec38d1a0297d54942e458e478a1e083dc53549816c4fd07d696",
+      "images": {
+        "clinical": "sha256:afa23307db0501a53cf07dc31dbab58a1c81e6e5d5cd4bdf207b815275d645df",
+        "consulting": "sha256:7453d4a9e2f01ff172314d7b074743b80356a6c20e8676223e6887d8212455c1",
+        "editorial": "sha256:34f2ea2200f973805e30c1823b574bd94eeb101fd141a0cb4fd05fa5bdefd512",
+        "midnight": "sha256:932168c4ef4cb0b0a52323a0ff82eed1be64b9b133cc2f0c82bc6126add5cf74",
+        "neutral": "sha256:0d7ad3830170368628590f4e4747129940c5eb032c340a765244c0a624b23393",
+        "technical": "sha256:53ef613b48220b9ea832c810dcdf0f4b19b695e75297de8b5f2e08fdb7d9edeb"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "spectrum-poles-named": {
+            "answer": "yes",
+            "evidence": "'Manual' sits at the left end and 'Automated' at the right end above the track."
+          },
+          "spectrum-true-opposites": {
+            "answer": "yes",
+            "evidence": "Manual and Automated are opposite ends of one quality, how much of claims handling is done by people."
+          },
+          "spectrum-anchored-positions": {
+            "answer": "yes",
+            "evidence": "Five dots sit on the track, each with its name and description centred directly below."
+          },
+          "spectrum-even-spacing": {
+            "answer": "yes",
+            "evidence": "Dots fall at x=282, 621, 960, 1299, 1638, 339 px apart each."
+          },
+          "spectrum-shade-one-hue": {
+            "answer": "yes",
+            "evidence": "The track is a single flat grey, with no hue shading to judge."
+          },
+          "spectrum-not-colour-alone": {
+            "answer": "yes",
+            "evidence": "Order along the track, the end words and the 'Current' tag carry the meaning without colour."
+          },
+          "spectrum-one-focus": {
+            "answer": "yes",
+            "evidence": "Only 'Rule-based triage' has a blue dot, blue title and 'Current' tag; the other four are neutral dark."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each name and description sits under its own dot; pole words sit at the ends."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "'Manual handling' and 'Full automation' echo the 'Manual' and 'Automated' poles."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text (33,43,50) on white 14.4:1; blue title (0,94,184) 6.4:1."
+          },
+          "tag-short": {
+            "answer": "yes",
+            "evidence": "The only tag reads 'Current'."
+          },
+          "tag-one-line": {
+            "answer": "yes",
+            "evidence": "'Current' renders on one line."
+          },
+          "tag-status-phrase": {
+            "answer": "yes",
+            "evidence": "'Current' is a descriptive status word."
+          },
+          "tag-visible-meaning": {
+            "answer": "yes",
+            "evidence": "The word 'Current' states the status without its blue fill."
+          },
+          "tag-consistent-colour": {
+            "answer": "yes",
+            "evidence": "One tag only, so no colour inconsistency."
+          },
+          "tag-contrast": {
+            "answer": "yes",
+            "evidence": "White on blue (0,94,184) about 6.4:1."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "One grey band from Manual to Automated with five dots and centred stage captions below; not bars with side labels."
+          }
+        },
+        "consulting": {
+          "spectrum-poles-named": {
+            "answer": "yes",
+            "evidence": "'Manual' at the left end and 'Automated' right-aligned at the right end."
+          },
+          "spectrum-true-opposites": {
+            "answer": "yes",
+            "evidence": "Manual versus automated are two ends of one dimension."
+          },
+          "spectrum-anchored-positions": {
+            "answer": "yes",
+            "evidence": "Each of five items has a dot on the grey track with its label directly beneath."
+          },
+          "spectrum-even-spacing": {
+            "answer": "yes",
+            "evidence": "Equal 339 px steps between dots."
+          },
+          "spectrum-shade-one-hue": {
+            "answer": "yes",
+            "evidence": "Track is one flat grey; no multi-hue shading."
+          },
+          "spectrum-not-colour-alone": {
+            "answer": "yes",
+            "evidence": "Position, the pole words and the 'Current' tag text all work without colour."
+          },
+          "spectrum-one-focus": {
+            "answer": "yes",
+            "evidence": "Only the third item is bright blue with a 'Current' tag; the rest are dark navy."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each label sits under its dot and names that stage."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Item names reuse the pole vocabulary (manual, automation)."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Navy text (5,28,44) on white 17:1; bright blue title (34,81,255) 5.7:1."
+          },
+          "tag-short": {
+            "answer": "yes",
+            "evidence": "'Current' is one word."
+          },
+          "tag-one-line": {
+            "answer": "yes",
+            "evidence": "One line."
+          },
+          "tag-status-phrase": {
+            "answer": "yes",
+            "evidence": "'Current' is a status adjective."
+          },
+          "tag-visible-meaning": {
+            "answer": "yes",
+            "evidence": "Text says Current, so it reads without the fill."
+          },
+          "tag-consistent-colour": {
+            "answer": "yes",
+            "evidence": "Only one tag."
+          },
+          "tag-contrast": {
+            "answer": "yes",
+            "evidence": "White on bright blue (34,81,255) about 5.7:1."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "A single horizontal band with a bright blue current dot and centred captions; no category-labelled horizontal bars."
+          }
+        },
+        "editorial": {
+          "spectrum-poles-named": {
+            "answer": "yes",
+            "evidence": "'Manual' left and 'Automated' right, aligned to the ends of the track."
+          },
+          "spectrum-true-opposites": {
+            "answer": "yes",
+            "evidence": "Manual and automated are opposites on one scale."
+          },
+          "spectrum-anchored-positions": {
+            "answer": "yes",
+            "evidence": "Five dots on the beige track, each label centred directly under its dot."
+          },
+          "spectrum-even-spacing": {
+            "answer": "yes",
+            "evidence": "Dots evenly spaced at 339 px."
+          },
+          "spectrum-shade-one-hue": {
+            "answer": "yes",
+            "evidence": "Track is flat warm grey; no hue shift."
+          },
+          "spectrum-not-colour-alone": {
+            "answer": "yes",
+            "evidence": "Position, the end words and the 'Current' tag give meaning without the rust colour."
+          },
+          "spectrum-one-focus": {
+            "answer": "yes",
+            "evidence": "Only 'Rule-based triage' is rust with a 'Current' tag; the other dots and titles are near-black."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Titles and descriptions plainly belong to the dot above."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Item and pole wording are consistent."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Ink (35,31,28) on cream 15.4:1; rust title (167,77,38) 5.3:1."
+          },
+          "tag-short": {
+            "answer": "yes",
+            "evidence": "One word, 'Current'."
+          },
+          "tag-one-line": {
+            "answer": "yes",
+            "evidence": "Single line."
+          },
+          "tag-status-phrase": {
+            "answer": "yes",
+            "evidence": "'Current' is a status word."
+          },
+          "tag-visible-meaning": {
+            "answer": "yes",
+            "evidence": "The word carries the meaning."
+          },
+          "tag-consistent-colour": {
+            "answer": "yes",
+            "evidence": "A single tag."
+          },
+          "tag-contrast": {
+            "answer": "yes",
+            "evidence": "Cream on rust (167,77,38) about 5.3:1."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "A single grey band from Manual to Automated with five dots and centred captions beneath; not a set of horizontal bars with side labels."
+          }
+        },
+        "midnight": {
+          "spectrum-poles-named": {
+            "answer": "yes",
+            "evidence": "White 'Manual' and 'Automated' sit at the two ends above the track."
+          },
+          "spectrum-true-opposites": {
+            "answer": "yes",
+            "evidence": "Manual versus automated, one dimension."
+          },
+          "spectrum-anchored-positions": {
+            "answer": "yes",
+            "evidence": "White dots on the dark slate track, labels directly below each."
+          },
+          "spectrum-even-spacing": {
+            "answer": "yes",
+            "evidence": "Dots at equal 339 px intervals."
+          },
+          "spectrum-shade-one-hue": {
+            "answer": "yes",
+            "evidence": "Track is flat slate; no shading."
+          },
+          "spectrum-not-colour-alone": {
+            "answer": "yes",
+            "evidence": "Reading order, pole words and the 'Current' text work without colour."
+          },
+          "spectrum-one-focus": {
+            "answer": "yes",
+            "evidence": "Only the third item is light blue with a pill tag; the others are white."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each label sits under the dot it names."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Consistent plain terms."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Near-white (244,246,250) on navy 16.7:1; light-blue title (107,155,255) 6.7:1."
+          },
+          "tag-short": {
+            "answer": "yes",
+            "evidence": "'Current' only."
+          },
+          "tag-one-line": {
+            "answer": "yes",
+            "evidence": "One line."
+          },
+          "tag-status-phrase": {
+            "answer": "yes",
+            "evidence": "Status adjective."
+          },
+          "tag-visible-meaning": {
+            "answer": "yes",
+            "evidence": "Word says Current regardless of fill."
+          },
+          "tag-consistent-colour": {
+            "answer": "yes",
+            "evidence": "One tag."
+          },
+          "tag-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy on light blue (107,155,255) about 6.7:1."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Dark slate band with white dots and one light-blue current dot, captions centred beneath; no horizontal bars with labels."
+          }
+        },
+        "neutral": {
+          "spectrum-poles-named": {
+            "answer": "yes",
+            "evidence": "'Manual' and 'Automated' at the two ends of the track."
+          },
+          "spectrum-true-opposites": {
+            "answer": "yes",
+            "evidence": "Manual and automated are opposites."
+          },
+          "spectrum-anchored-positions": {
+            "answer": "yes",
+            "evidence": "Five dots on the grey track, each with its label centred beneath."
+          },
+          "spectrum-even-spacing": {
+            "answer": "yes",
+            "evidence": "Equal 339 px spacing."
+          },
+          "spectrum-shade-one-hue": {
+            "answer": "yes",
+            "evidence": "Track is flat light grey."
+          },
+          "spectrum-not-colour-alone": {
+            "answer": "yes",
+            "evidence": "Place on the line, end words and the tag text carry meaning."
+          },
+          "spectrum-one-focus": {
+            "answer": "yes",
+            "evidence": "Only 'Rule-based triage' is blue with a pill tag; the others are black."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each label is attached under its dot."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Consistent plain wording."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Black text 17.6:1; blue title (47,91,211) 5.9:1 on white."
+          },
+          "tag-short": {
+            "answer": "yes",
+            "evidence": "One word."
+          },
+          "tag-one-line": {
+            "answer": "yes",
+            "evidence": "One line."
+          },
+          "tag-status-phrase": {
+            "answer": "yes",
+            "evidence": "'Current' describes status."
+          },
+          "tag-visible-meaning": {
+            "answer": "yes",
+            "evidence": "Readable from the word."
+          },
+          "tag-consistent-colour": {
+            "answer": "yes",
+            "evidence": "Only one tag."
+          },
+          "tag-contrast": {
+            "answer": "yes",
+            "evidence": "White on blue (47,91,211) about 5.9:1."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "One horizontal spectrum band with five dots and centred stage names below; no bar-and-label rows."
+          }
+        },
+        "technical": {
+          "spectrum-poles-named": {
+            "answer": "yes",
+            "evidence": "'Manual' left and 'Automated' right above the track."
+          },
+          "spectrum-true-opposites": {
+            "answer": "yes",
+            "evidence": "Manual versus automated on one axis."
+          },
+          "spectrum-anchored-positions": {
+            "answer": "yes",
+            "evidence": "Five dots on the track with labels directly below; 'Model suggests, staff decide' wraps to two lines but stays under its dot."
+          },
+          "spectrum-even-spacing": {
+            "answer": "yes",
+            "evidence": "Dots 339 px apart throughout."
+          },
+          "spectrum-shade-one-hue": {
+            "answer": "yes",
+            "evidence": "Flat blue-grey track, no hue switch."
+          },
+          "spectrum-not-colour-alone": {
+            "answer": "yes",
+            "evidence": "Position, pole words and the tag text give the meaning."
+          },
+          "spectrum-one-focus": {
+            "answer": "yes",
+            "evidence": "Only the third item is dark blue with a 'Current' tag; the rest are near-black."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each label sits under the dot it names."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Item names reuse the pole terms."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Navy text (21,30,50) on (248,250,255) 15.9:1; blue title (36,79,159) 7.5:1."
+          },
+          "tag-short": {
+            "answer": "yes",
+            "evidence": "'Current' only."
+          },
+          "tag-one-line": {
+            "answer": "yes",
+            "evidence": "One line."
+          },
+          "tag-status-phrase": {
+            "answer": "yes",
+            "evidence": "Descriptive status word."
+          },
+          "tag-visible-meaning": {
+            "answer": "yes",
+            "evidence": "Word shows status without fill."
+          },
+          "tag-consistent-colour": {
+            "answer": "yes",
+            "evidence": "One tag."
+          },
+          "tag-contrast": {
+            "answer": "yes",
+            "evidence": "Light on dark blue (36,79,159) about 7.5:1."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "A single blue-grey band with dots and centred captions beneath each; no horizontal bars with category labels beside them."
+          }
+        }
+      }
     }
-  ],
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:afa23307db0501a53cf07dc31dbab58a1c81e6e5d5cd4bdf207b815275d645df",
-      "freshHash": "sha256:afa23307db0501a53cf07dc31dbab58a1c81e6e5d5cd4bdf207b815275d645df",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:7453d4a9e2f01ff172314d7b074743b80356a6c20e8676223e6887d8212455c1",
-      "freshHash": "sha256:7453d4a9e2f01ff172314d7b074743b80356a6c20e8676223e6887d8212455c1",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:c7b7c4856ae7f265d983cbc46d14cf7d391cec09a2ea65caec80b8805ec88a49",
-      "freshHash": "sha256:34f2ea2200f973805e30c1823b574bd94eeb101fd141a0cb4fd05fa5bdefd512",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 7
-    },
-    "midnight": {
-      "judgedHash": "sha256:4f93f37f87d99a785fbb39bd43fd838828a9aba65bd3d102e7526d2446d67d7f",
-      "freshHash": "sha256:932168c4ef4cb0b0a52323a0ff82eed1be64b9b133cc2f0c82bc6126add5cf74",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 6
-    },
-    "neutral": {
-      "judgedHash": "sha256:356a957ad0dc176b626c480dd19496242ee14718491dec5c045d6f4c352b22b8",
-      "freshHash": "sha256:0d7ad3830170368628590f4e4747129940c5eb032c340a765244c0a624b23393",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 8
-    },
-    "technical": {
-      "judgedHash": "sha256:c5e5bb1948790f24a44ec91c48b7f57d7c517557e10a7ab1bd7d159bd33c4e88",
-      "freshHash": "sha256:53ef613b48220b9ea832c810dcdf0f4b19b695e75297de8b5f2e08fdb7d9edeb",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 7
-    }
-  }
+  ]
 }

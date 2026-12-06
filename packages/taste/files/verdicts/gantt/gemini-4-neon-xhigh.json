@@ -1,28 +1,55 @@
 {
   "block": "gantt",
-  "definition": "sha256:0d2458c575f4e611e9112d8a170e52696f294ee155e6ef98a8d67426e26cc8e8",
+  "definition": "sha256:8feb4bfa1cef3f8fc4c8b1772bdcd5489c082e6d542db269bbd315bea88a552e",
   "checklist": "sha256:1648057b71320ac32744efd472c89f28a8ba7daf08d732648a6ab551feab8ba0",
   "judge": {
     "vendor": "google",
     "model": "gemini-4-neon-xhigh"
   },
-  "date": "2026-12-03",
-  "images": {
-    "clinical": "sha256:05122cee40159a0d798ce1c0252a74a3dac401e0b861bff079cdb5402fb48030",
-    "neutral": "sha256:68504c3b25297703029f8696fe17b6de04e6c8827177bb3e908a3dd0e9ba4049"
-  },
-  "answers": {
-    "clinical": {
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Every phase heading ('Prepare the pilot', 'Run the pilot'), right-aligned task/milestone label ('Choose pilot stores', 'Hire store crews', 'Train store crews', 'Pilot plan approved', 'Launch two-day delivery', 'Measure delivery times'), and date callout ('Today, 14 Apr', '15 Mar', '30 Jun' matching 'Jan'–'Jun') uses consistent plain English with no jargon or mismatched terms."
-      }
-    },
-    "neutral": {
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "On the periwinkle-bar schedule, the grouped phase text and bar/diamond labels share identical everyday vocabulary—'pilot' across both group titles and rows, 'store crews' for both hiring and training, 'delivery' across launch and measurement, and three-letter months matching the 2027 header."
-      }
+  "date": "2026-12-06",
+  "images": {},
+  "answers": {},
+  "history": [
+    {
+      "definition": "sha256:0d2458c575f4e611e9112d8a170e52696f294ee155e6ef98a8d67426e26cc8e8",
+      "checklist": "sha256:1648057b71320ac32744efd472c89f28a8ba7daf08d732648a6ab551feab8ba0",
+      "images": {
+        "clinical": "sha256:05122cee40159a0d798ce1c0252a74a3dac401e0b861bff079cdb5402fb48030",
+        "neutral": "sha256:68504c3b25297703029f8696fe17b6de04e6c8827177bb3e908a3dd0e9ba4049"
+      },
+      "date": "2026-12-06",
+      "answers": {
+        "clinical": {
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Every phase heading ('Prepare the pilot', 'Run the pilot'), right-aligned task/milestone label ('Choose pilot stores', 'Hire store crews', 'Train store crews', 'Pilot plan approved', 'Launch two-day delivery', 'Measure delivery times'), and date callout ('Today, 14 Apr', '15 Mar', '30 Jun' matching 'Jan'–'Jun') uses consistent plain English with no jargon or mismatched terms."
+          }
+        },
+        "neutral": {
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "On the periwinkle-bar schedule, the grouped phase text and bar/diamond labels share identical everyday vocabulary—'pilot' across both group titles and rows, 'store crews' for both hiring and training, 'delivery' across launch and measurement, and three-letter months matching the 2027 header."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "label-plain-terms",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-plain-terms",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        }
+      ]
     }
-  }
+  ]
 }

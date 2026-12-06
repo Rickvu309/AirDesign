@@ -1,6 +1,6 @@
 {
   "block": "peer-strip",
-  "definition": "sha256:76a409ff7ccf6a9552a15adc6cc41714ccac6d0cd296017662d63229b1061046",
+  "definition": "sha256:0a08c5aabd4a5c9d766292b74b82563e6692809032624a889ff85a09a6377011",
   "checklist": "sha256:c55b22c4934ad2f94837e9d3b14560f4ff8ea6bb2f8a9cae06da476df1ee790c",
   "judge": {
     "vendor": "google",

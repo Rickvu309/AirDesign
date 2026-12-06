@@ -1,28 +1,345 @@
 {
   "block": "gantt",
-  "definition": "sha256:0d2458c575f4e611e9112d8a170e52696f294ee155e6ef98a8d67426e26cc8e8",
+  "definition": "sha256:8feb4bfa1cef3f8fc4c8b1772bdcd5489c082e6d542db269bbd315bea88a552e",
   "checklist": "sha256:1648057b71320ac32744efd472c89f28a8ba7daf08d732648a6ab551feab8ba0",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"
   },
-  "date": "2026-12-03",
+  "date": "2026-12-06",
   "images": {
-    "clinical": "sha256:05122cee40159a0d798ce1c0252a74a3dac401e0b861bff079cdb5402fb48030",
-    "neutral": "sha256:68504c3b25297703029f8696fe17b6de04e6c8827177bb3e908a3dd0e9ba4049"
+    "clinical": "sha256:1d3ba7b4de3b14e51ee09ffd132e1ac6b05b6bc60e3405e20e5b29f2d73898ee",
+    "consulting": "sha256:5f69d78fa7fc0cc0c5d091c23ec97934f012f384061de64abc8f04e494bf6b63",
+    "editorial": "sha256:96cf000a9c2a2fc8e7cd162e98f5b22543619a52188897f2e15a1412dc78ceef",
+    "midnight": "sha256:c866c51a5d43e7f1f372781295021f05116c76aa51010feeb3dcd5d31b61498f",
+    "neutral": "sha256:9bae5b2e6ce929613bf4883d0441d6c578344c32a180fb92047239102d8dd7c4",
+    "technical": "sha256:28e533802c0015f11650dd4ae08899423948e21ab1ae8435d3ab945ef9abe4ee"
   },
   "answers": {
     "clinical": {
+      "gantt-one-task-per-row": {
+        "answer": "yes",
+        "evidence": "Each of 9 rows has one right-aligned name and one bar or diamond on the same line, e.g. 'Hire store crews' with its Feb–Mar bar."
+      },
+      "gantt-task-names": {
+        "answer": "yes",
+        "evidence": "Tasks are verb-noun actions: Map current order flow, Choose pilot stores, Hire store crews, Fit store shelving, Train store crews, Launch two-day delivery, Measure delivery times."
+      },
+      "gantt-milestones-points": {
+        "answer": "yes",
+        "evidence": "'Pilot plan approved' is a black diamond at 15 Mar and 'Go/no-go decision made' a diamond at 30 Jun; neither is a bar."
+      },
+      "gantt-even-calendar": {
+        "answer": "yes",
+        "evidence": "Jan to Jun 2027 run as six equal month columns divided by thin grey gridlines with no break."
+      },
+      "gantt-grouped": {
+        "answer": "yes",
+        "evidence": "Nine rows are split by bold headings 'Prepare the pilot' and 'Run the pilot' and a horizontal rule between them."
+      },
+      "gantt-status-date": {
+        "answer": "yes",
+        "evidence": "One blue vertical line labelled 'Today, 14 Apr' crosses every row, and no bar is drawn as finished; Train store crews runs on past it."
+      },
+      "gantt-row-limit": {
+        "answer": "yes",
+        "evidence": "Nine rows in total (seven tasks, two milestones), under 15."
+      },
+      "gantt-not-roadmap": {
+        "answer": "yes",
+        "evidence": "Each light-blue bar has its own start and end, e.g. Launch two-day delivery is a short bar in early May."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Task names sit on the same row as their bars, and milestone dates '15 Mar' and '30 Jun' sit right next to their diamonds."
+      },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Task labels reuse the same plain words: 'Hire store crews' and 'Train store crews' share 'store crews', and 'Pilot plan approved' matches the group headings 'Prepare the pilot' and 'Run the pilot'."
+        "evidence": "Names use plain words, and 'store crews' is used identically in 'Hire store crews' and 'Train store crews'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "All row labels are right-aligned to a common edge at x≈776 just left of the plot area."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark slate labels on white; the blue 'Today, 14 Apr' label is bold deep blue and readable."
+      }
+    },
+    "consulting": {
+      "gantt-one-task-per-row": {
+        "answer": "yes",
+        "evidence": "One task per line: 'Fit store shelving' owns the single bar from early Mar to mid Apr on its row, nothing else shares it."
+      },
+      "gantt-task-names": {
+        "answer": "yes",
+        "evidence": "Every task begins with a verb (Map, Choose, Hire, Fit, Train, Launch, Measure) and reads clearly without its group heading."
+      },
+      "gantt-milestones-points": {
+        "answer": "yes",
+        "evidence": "The two milestones are dark navy diamonds with dates beside them, on the 'Pilot plan approved' and 'Go/no-go decision made' rows."
+      },
+      "gantt-even-calendar": {
+        "answer": "yes",
+        "evidence": "The 2027 header gives six month labels at equal spacing with gridlines every ~168 px, a continuous scale."
+      },
+      "gantt-grouped": {
+        "answer": "yes",
+        "evidence": "Rows are grouped under 'Prepare the pilot' (5 rows) and 'Run the pilot' (4 rows), with a grey rule dividing them."
+      },
+      "gantt-status-date": {
+        "answer": "yes",
+        "evidence": "A single bright blue line 'Today, 14 Apr' cuts through all rows; bars carry no done-shading, so nothing to-do appears finished."
+      },
+      "gantt-row-limit": {
+        "answer": "yes",
+        "evidence": "The chart has 9 rows, well within the 15-row limit."
+      },
+      "gantt-not-roadmap": {
+        "answer": "yes",
+        "evidence": "Bars are individual tasks with distinct spans, e.g. Measure delivery times from early May to late Jun, not themes or lanes."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each name is level with its own periwinkle bar, so 'Choose pilot stores' clearly labels the mid-Jan to early-Mar bar."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Group headings and task names share plain terms like 'pilot' and 'stores'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "Task labels share a right edge aligned just before the timeline start."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black labels on white and the bright blue bold 'Today' label are clearly readable; date labels are mid grey on white."
+      }
+    },
+    "editorial": {
+      "gantt-one-task-per-row": {
+        "answer": "yes",
+        "evidence": "Rows like 'Train store crews' show one terracotta bar on that same line, spanning early to late April."
+      },
+      "gantt-task-names": {
+        "answer": "yes",
+        "evidence": "Names are consistent actions such as 'Launch two-day delivery' and 'Measure delivery times', each self-explanatory."
+      },
+      "gantt-milestones-points": {
+        "answer": "yes",
+        "evidence": "Black diamonds mark 15 Mar 'Pilot plan approved' and 30 Jun 'Go/no-go decision made', named as events."
+      },
+      "gantt-even-calendar": {
+        "answer": "yes",
+        "evidence": "Month columns Jan–Jun are of equal width on the cream ground with faint dividers and no skipped month."
+      },
+      "gantt-grouped": {
+        "answer": "yes",
+        "evidence": "The bold heading 'Run the pilot' and a rule separate the last four rows from the first five under 'Prepare the pilot'."
+      },
+      "gantt-status-date": {
+        "answer": "yes",
+        "evidence": "A rust line labelled 'Today, 14 Apr' in rust bold runs top to bottom; no bar shows a completed fill."
+      },
+      "gantt-row-limit": {
+        "answer": "yes",
+        "evidence": "Five rows plus four rows, nine in all."
+      },
+      "gantt-not-roadmap": {
+        "answer": "yes",
+        "evidence": "Each pale terracotta bar is one task with its own dates, for instance Hire store crews from early Feb to end Mar."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Names sit on their bar rows and the '15 Mar' date sits immediately left of its diamond."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'delivery' is used the same in 'Launch two-day delivery' and 'Measure delivery times'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "All task names end on one right edge at about x=776."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark brown-black labels on cream; the rust 'Today, 14 Apr' label is dark enough on cream."
+      }
+    },
+    "midnight": {
+      "gantt-one-task-per-row": {
+        "answer": "yes",
+        "evidence": "Every row pairs one light label with one slate-blue bar or white diamond, e.g. 'Map current order flow' with its January bar."
+      },
+      "gantt-task-names": {
+        "answer": "yes",
+        "evidence": "All seven tasks are worded verb + object ('Choose pilot stores', 'Fit store shelving'), consistent across both groups."
+      },
+      "gantt-milestones-points": {
+        "answer": "yes",
+        "evidence": "White diamonds on the navy ground mark both milestones on their dates, 15 Mar and 30 Jun."
+      },
+      "gantt-even-calendar": {
+        "answer": "yes",
+        "evidence": "Six equal months Jan–Jun with faint vertical dividers on navy form one unbroken scale."
+      },
+      "gantt-grouped": {
+        "answer": "yes",
+        "evidence": "White bold headings 'Prepare the pilot' and 'Run the pilot' with a thin grey rule split the nine rows."
+      },
+      "gantt-status-date": {
+        "answer": "yes",
+        "evidence": "One periwinkle line headed 'Today, 14 Apr' spans every row; bars have one uniform fill, so none is shown as done."
+      },
+      "gantt-row-limit": {
+        "answer": "yes",
+        "evidence": "Only nine rows appear on the dark slide."
+      },
+      "gantt-not-roadmap": {
+        "answer": "yes",
+        "evidence": "Slate-blue bars are discrete tasks; 'Launch two-day delivery' is a short early-May bar of its own."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Labels are level with their bars and milestone dates are placed right beside the white diamonds."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Group headings use 'pilot' and tasks echo it in 'Choose pilot stores' and 'Pilot plan approved'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "Row labels are right-aligned and share one edge left of the bars."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Off-white labels on deep navy; date labels are light grey and the 'Today' label periwinkle, both readable on navy."
       }
     },
     "neutral": {
+      "gantt-one-task-per-row": {
+        "answer": "yes",
+        "evidence": "'Measure delivery times' has one long lavender bar from early May to late June on its own row, as does every other task."
+      },
+      "gantt-task-names": {
+        "answer": "yes",
+        "evidence": "Seven action names, each verb first, e.g. 'Hire store crews', readable outside their group."
+      },
+      "gantt-milestones-points": {
+        "answer": "yes",
+        "evidence": "Black diamonds with '15 Mar' and '30 Jun' mark the approval and go/no-go events; no milestone bar exists."
+      },
+      "gantt-even-calendar": {
+        "answer": "yes",
+        "evidence": "Month labels Jan to Jun under '2027' sit at equal intervals with matching gridlines."
+      },
+      "gantt-grouped": {
+        "answer": "yes",
+        "evidence": "Two groups with bold headings and a separating rule: 'Prepare the pilot' and 'Run the pilot'."
+      },
+      "gantt-status-date": {
+        "answer": "yes",
+        "evidence": "One cobalt line marked 'Today, 14 Apr' crosses every row; Fit store shelving and Train store crews extend past it without any done shading."
+      },
+      "gantt-row-limit": {
+        "answer": "yes",
+        "evidence": "9 task and milestone rows total."
+      },
+      "gantt-not-roadmap": {
+        "answer": "yes",
+        "evidence": "Lavender bars are single tasks; e.g. Map current order flow runs only early to late January."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each label shares its row with its bar; '30 Jun' sits directly left of the last diamond."
+      },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Wording stays consistent: 'pilot' appears in 'Choose pilot stores' and both group heads, 'delivery' links 'Launch two-day delivery' and 'Measure delivery times', and the milestone reads plainly 'Go/no-go decision made'."
+        "evidence": "Plain words throughout, with 'store' used consistently in four task names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "Labels are right-aligned to one edge next to the timeline."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Black labels on white and a cobalt bold 'Today' label; grey date text remains readable on white."
+      }
+    },
+    "technical": {
+      "gantt-one-task-per-row": {
+        "answer": "yes",
+        "evidence": "Each row on the pale page carries one name and one steel-blue bar, e.g. 'Choose pilot stores' with a mid-Jan to early-Mar bar."
+      },
+      "gantt-task-names": {
+        "answer": "yes",
+        "evidence": "'Train store crews', 'Fit store shelving' and the rest are uniform verb-noun actions."
+      },
+      "gantt-milestones-points": {
+        "answer": "yes",
+        "evidence": "Dark navy diamonds mark 'Pilot plan approved' at 15 Mar and 'Go/no-go decision made' at 30 Jun."
+      },
+      "gantt-even-calendar": {
+        "answer": "yes",
+        "evidence": "The six months under '2027' are equally spaced with light dividers, one continuous calendar."
+      },
+      "gantt-grouped": {
+        "answer": "yes",
+        "evidence": "Navy bold headings and a thin rule divide the rows into 'Prepare the pilot' and 'Run the pilot'."
+      },
+      "gantt-status-date": {
+        "answer": "yes",
+        "evidence": "A single navy line under the bold 'Today, 14 Apr' label runs the full height; no bar is drawn as complete."
+      },
+      "gantt-row-limit": {
+        "answer": "yes",
+        "evidence": "Nine rows in two groups, under the 15 cap."
+      },
+      "gantt-not-roadmap": {
+        "answer": "yes",
+        "evidence": "Steel-blue bars each show one task's own window, such as Train store crews spanning April."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Names are aligned to their bar rows and the '15 Mar' label is placed next to its diamond."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Terms like 'pilot' and 'delivery' are used the same way in headings and tasks."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "Every task label ends at the same right edge before the plot."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark slate labels on the near-white page; navy bold 'Today, 14 Apr' is high contrast."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:0d2458c575f4e611e9112d8a170e52696f294ee155e6ef98a8d67426e26cc8e8",
+      "checklist": "sha256:1648057b71320ac32744efd472c89f28a8ba7daf08d732648a6ab551feab8ba0",
+      "images": {
+        "clinical": "sha256:05122cee40159a0d798ce1c0252a74a3dac401e0b861bff079cdb5402fb48030",
+        "neutral": "sha256:68504c3b25297703029f8696fe17b6de04e6c8827177bb3e908a3dd0e9ba4049"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Task labels reuse the same plain words: 'Hire store crews' and 'Train store crews' share 'store crews', and 'Pilot plan approved' matches the group headings 'Prepare the pilot' and 'Run the pilot'."
+          }
+        },
+        "neutral": {
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Wording stays consistent: 'pilot' appears in 'Choose pilot stores' and both group heads, 'delivery' links 'Launch two-day delivery' and 'Measure delivery times', and the milestone reads plainly 'Go/no-go decision made'."
+          }
+        }
+      }
+    }
+  ]
 }

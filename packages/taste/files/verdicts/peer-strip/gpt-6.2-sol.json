@@ -1,250 +1,14 @@
 {
   "block": "peer-strip",
-  "definition": "sha256:379159708edaf5e6f4ec9d5e8e97193a3593e568a51eb0a19dbebfacd42fca53",
+  "definition": "sha256:0a08c5aabd4a5c9d766292b74b82563e6692809032624a889ff85a09a6377011",
   "checklist": "sha256:c55b22c4934ad2f94837e9d3b14560f4ff8ea6bb2f8a9cae06da476df1ee790c",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
   "date": "2026-12-06",
-  "images": {
-    "clinical": "sha256:55feb3ef2a7983bbbd3f615624bf955ff3506e7d3a11554e66640940f33e5275",
-    "consulting": "sha256:f3cadbcbd6d863a53531881ac1f2d8575724e55e174f83f120a16c1f3124b9fc",
-    "editorial": "sha256:4335f1a6f11a1c0440a7ba30b6af9cb7d0f3514f78b2387314458acb437aaa04",
-    "midnight": "sha256:0f82436ce9ba4e83a2f861ecab1d50fe38e7d3fc1c1f7c589590b362ec8a0f63",
-    "neutral": "sha256:f909b5577bbf8d33ce0b066054f1f8f8a23af77739d1cc721adec63959648e5f",
-    "technical": "sha256:4d3765da889f55e03548237c30203c0270f96b3140e48170d5e43c227171c302"
-  },
-  "answers": {
-    "clinical": {
-      "peer-strip-01": {
-        "answer": "yes",
-        "evidence": "North hub · 96 is written in blue above the largest dot near the right end. West, South and East are represented by smaller pale gray circles."
-      },
-      "peer-strip-02": {
-        "answer": "yes",
-        "evidence": "West hub · 81 and East hub · 90 sit above their small circles, with South hub · 87 below its circle. Each peer's name and value are printed right on the strip."
-      },
-      "peer-strip-03": {
-        "answer": "yes",
-        "evidence": "The line under the headline specifies On-time dispatch (%) · Q3 2026 for the whole strip. The West, South, East and North values all sit on its common 80–100 scale."
-      },
-      "peer-strip-04": {
-        "answer": "n/a",
-        "evidence": "There are no tied hub values. West 81, South 87, East 90 and North 96 occupy four separated dot positions."
-      },
-      "peer-strip-05": {
-        "answer": "yes",
-        "evidence": "The 92 benchmark is a dark upright stroke that crosses the track just right of East. The words Service target · 92 start below its base, and hub values are plotted with circles."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "South hub · 87 centers directly under the second small dot. The separate service target label begins at the foot of the much taller tick farther right."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The headline says North hub and on-time dispatch. The highlighted mark is named North hub in full, and the metric line repeats On-time dispatch and adds the unit and period."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No category labels accompany horizontal bars. The graphic is a single scale with the West name above its point and the South name below its point."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "West's slate label stands on white at about 6.37:1 and North's blue label at 6.38:1. The darker Service target text against white reads at about 14.42:1."
-      }
-    },
-    "consulting": {
-      "peer-strip-01": {
-        "answer": "yes",
-        "evidence": "The vivid blue 96 marker sits apart from the three subdued markers and has a matching colored North hub · 96 label. The larger headline also names North hub as the leader."
-      },
-      "peer-strip-02": {
-        "answer": "yes",
-        "evidence": "Scanning the three gray dots from left to right gives West hub at 81, South hub at 87 and East hub at 90. Their direct labels alternate above, below and above the track."
-      },
-      "peer-strip-03": {
-        "answer": "yes",
-        "evidence": "A single caption under the large North hub headline says On-time dispatch (%), with Q3 2026 after the dot. All hub marks use the scale underneath that caption."
-      },
-      "peer-strip-04": {
-        "answer": "n/a",
-        "evidence": "No tied values appear. The leftmost quiet dot is West at 81, and the other quiet dots at 87 and 90 come before the vivid blue North marker at 96."
-      },
-      "peer-strip-05": {
-        "answer": "yes",
-        "evidence": "A charcoal vertical benchmark interrupts the gray baseline between the gray 90 circle and blue 96 circle. Service target · 92 is written below the tick rather than near a peer dot."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "West hub · 81 is centered above the first dot, separated from the 80 endpoint numeral beside the left cap. East's 90 label similarly centers over a dot instead of the benchmark."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The metric caption retains the headline wording on-time dispatch, while the bright label repeats North hub verbatim. The name is clear in both the takeaway and at the point."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "There are no horizontal bars with category labels. The only horizontal line is the shared 80-to-100 track, with named point markers and a target tick."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "The saturated blue label above the focal dot measures 5.69:1 on white, and the softer gray peer lettering measures 5.83:1. The target text uses deep navy on that same white."
-      }
-    },
-    "editorial": {
-      "peer-strip-01": {
-        "answer": "yes",
-        "evidence": "The largest rust circle is anchored under the rust text North hub · 96. The other dots along the cream track are smaller and muted, including the nearest peer dot at 90."
-      },
-      "peer-strip-02": {
-        "answer": "yes",
-        "evidence": "All three quiet dots have names and scores printed beside them. South's 87 is tucked below the second mark, while West 81 and East 90 each have their own labels above."
-      },
-      "peer-strip-03": {
-        "answer": "yes",
-        "evidence": "On-time dispatch (%) · Q3 2026 is set as one strong line over the tan strip. The four hub labels give single numbers on that common percent track, with no per-hub date or unit changes."
-      },
-      "peer-strip-04": {
-        "answer": "n/a",
-        "evidence": "No tied values appear. On the cream strip East's 90 point has its own position between South's 87 point and the upright benchmark, and West 81 and North 96 are farther apart."
-      },
-      "peer-strip-05": {
-        "answer": "yes",
-        "evidence": "The benchmark at 92 is a brown upright tick on the shared line. Its Service target · 92 text starts below it, between the labels for South and North, while the actual hubs use circles."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "East hub · 90 sits above the small circle nearest the target tick. Service target · 92 sits below the base of that distinct tick, making clear which of the two marks each caption names."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "North hub is spelled the same way in the headline and above the rust point. The metric caption repeats on-time dispatch and spells out its percentage unit with the percent sign."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No labels sit beside horizontal bars. The cream strip puts small circles at peer values with their names above or below and uses a taller stroke for the service target."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "On the warm cream canvas, the rust North marker text measures about 5.31:1 and the brown peer text about 5.98:1. The nearly black benchmark caption measures 15.44:1 on the same background."
-      }
-    },
-    "midnight": {
-      "peer-strip-01": {
-        "answer": "yes",
-        "evidence": "The only bright blue dot is the large one toward 100, named North hub · 96 in matching blue letters. The dots for West, South and East are small and dark gray."
-      },
-      "peer-strip-02": {
-        "answer": "yes",
-        "evidence": "The dark-gray peer circles have readable nearby captions, with the 87 South caption under the track and the West 81 and East 90 captions over their own dots."
-      },
-      "peer-strip-03": {
-        "answer": "yes",
-        "evidence": "The light caption above the navy plot gives one measure and date, On-time dispatch (%) for Q3 2026. The resulting hub values occupy a single track from 80 to 100."
-      },
-      "peer-strip-04": {
-        "answer": "n/a",
-        "evidence": "There are no tied values. South 87 is printed below its own dot on the dark track, with West 81 and East 90 above their dots, and North 96 alone beyond the light target stroke."
-      },
-      "peer-strip-05": {
-        "answer": "yes",
-        "evidence": "The benchmark is a pale vertical line crossing the dark track, with Service target · 92 written at its lower end. It has a different shape from both the small gray peer dots and the blue North dot."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "The bright blue name lies directly above its matching blue circle. The light Service target text has its own anchor at the foot of the vertical mark, away from the South label."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The title names North hub as the leader and the point label preserves the whole name. The common metric line uses on-time dispatch again and specifies Q3 2026."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "There are no category labels beside horizontal bars. A dark baseline with endpoint ticks carries individual dots, and the large North dot has its name centered above it."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "On deep navy the gray peer lettering gives about 7.35:1, the blue focal lettering 6.68:1 and the near-white benchmark lettering 16.71:1. Even the quiet peer labels clear the normal text threshold."
-      }
-    },
-    "neutral": {
-      "peer-strip-01": {
-        "answer": "yes",
-        "evidence": "North hub is identified both in the headline and in the blue label over the large circle at 96. The trio of gray peer dots has neutral gray text and smaller marks."
-      },
-      "peer-strip-02": {
-        "answer": "yes",
-        "evidence": "The first small dot is identified as West hub · 81, the next as South hub · 87 and the last as East hub · 90. Each label stays around its own position on the strip."
-      },
-      "peer-strip-03": {
-        "answer": "yes",
-        "evidence": "The bold caption supplies one period and one measure for the entire line. West at 81 and North at 96 are points on the same Q3 2026 on-time-dispatch percentage scale."
-      },
-      "peer-strip-04": {
-        "answer": "n/a",
-        "evidence": "The strip shows no tied values. It places West 81, South 87, East 90 and North 96 at different positions, with the 92 service benchmark between the two right-hand circles."
-      },
-      "peer-strip-05": {
-        "answer": "yes",
-        "evidence": "At 92 the mark is a dark vertical tick with the full Service target caption below, separated spatially from the 90 peer dot just left of it and the large focal dot to its right."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "The 80 and 100 numerals sit just outside their end ticks. Between them the hub names are centered over or under their circles, with the benchmark text anchored to a separate crossing tick."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The title's North hub is the full name written over the 96 value, and its on-time dispatch phrase is repeated in the metric caption. Neither is shortened to initials on the strip."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The chart has no category names at the ends of horizontal bars. Its single line supports circular value marks such as East hub at 90 and a vertical service target."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "The gray lettering used for the peers and endpoints measures about 5.96:1 on white, while the North labeling is blue at 5.90:1. The dark Service target text has more contrast still at 17.63:1."
-      }
-    },
-    "technical": {
-      "peer-strip-01": {
-        "answer": "yes",
-        "evidence": "North hub · 96 is written above the deep blue circle with a light edge. The other hubs have understated gray dots much smaller than the 96 marker."
-      },
-      "peer-strip-02": {
-        "answer": "yes",
-        "evidence": "The slight outline around each gray dot sets it apart from the track, with an adjacent name and value. The three peer captions read West hub · 81, South hub · 87 and East hub · 90."
-      },
-      "peer-strip-03": {
-        "answer": "yes",
-        "evidence": "One navy subtitle reads On-time dispatch (%) · Q3 2026 above all the points. The values share the pale blue 80–100 line and the subtitle defines the unit for every label."
-      },
-      "peer-strip-04": {
-        "answer": "n/a",
-        "evidence": "No tied values are shown. West 81 sits just inside the 80 endpoint, the gray circles at 87 and 90 have separate positions, and the large outlined blue circle is at 96 near the high end."
-      },
-      "peer-strip-05": {
-        "answer": "yes",
-        "evidence": "The Service target · 92 label starts directly below a narrow blue-gray vertical line. The benchmark intersects the track beyond the East dot and uses a different mark from the circular hubs."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "South hub · 87 sits below the circle centered on that label. The target caption is justified to the start of its vertical tick rather than centered under a peer circle."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The subtitle uses the headline's on-time dispatch wording in full, and the label at 96 keeps the headline's exact North hub name. The parenthetical percent clarifies the shared unit."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No category labels flank horizontal bars. The track has round markers at individual values, with East's name above its marker and the service target identified under a vertical tick."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Against the pale blue backdrop, the focal label's deep blue measures about 7.46:1, the slate peer labels about 7.22:1, and the benchmark lettering about 15.91:1."
-      }
-    }
-  },
+  "images": {},
+  "answers": {},
   "history": [
     {
       "definition": "sha256:9a27f027f9c5f57ea84e0b9c223904a05e1e0296037b5351bfc94f0bc3f020ee",
@@ -936,6 +700,683 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:379159708edaf5e6f4ec9d5e8e97193a3593e568a51eb0a19dbebfacd42fca53",
+      "checklist": "sha256:c55b22c4934ad2f94837e9d3b14560f4ff8ea6bb2f8a9cae06da476df1ee790c",
+      "images": {
+        "clinical": "sha256:55feb3ef2a7983bbbd3f615624bf955ff3506e7d3a11554e66640940f33e5275",
+        "consulting": "sha256:f3cadbcbd6d863a53531881ac1f2d8575724e55e174f83f120a16c1f3124b9fc",
+        "editorial": "sha256:4335f1a6f11a1c0440a7ba30b6af9cb7d0f3514f78b2387314458acb437aaa04",
+        "midnight": "sha256:0f82436ce9ba4e83a2f861ecab1d50fe38e7d3fc1c1f7c589590b362ec8a0f63",
+        "neutral": "sha256:f909b5577bbf8d33ce0b066054f1f8f8a23af77739d1cc721adec63959648e5f",
+        "technical": "sha256:4d3765da889f55e03548237c30203c0270f96b3140e48170d5e43c227171c302"
+      },
+      "date": "2026-12-06",
+      "answers": {
+        "clinical": {
+          "peer-strip-01": {
+            "answer": "yes",
+            "evidence": "North hub · 96 is written in blue above the largest dot near the right end. West, South and East are represented by smaller pale gray circles."
+          },
+          "peer-strip-02": {
+            "answer": "yes",
+            "evidence": "West hub · 81 and East hub · 90 sit above their small circles, with South hub · 87 below its circle. Each peer's name and value are printed right on the strip."
+          },
+          "peer-strip-03": {
+            "answer": "yes",
+            "evidence": "The line under the headline specifies On-time dispatch (%) · Q3 2026 for the whole strip. The West, South, East and North values all sit on its common 80–100 scale."
+          },
+          "peer-strip-04": {
+            "answer": "n/a",
+            "evidence": "There are no tied hub values. West 81, South 87, East 90 and North 96 occupy four separated dot positions."
+          },
+          "peer-strip-05": {
+            "answer": "yes",
+            "evidence": "The 92 benchmark is a dark upright stroke that crosses the track just right of East. The words Service target · 92 start below its base, and hub values are plotted with circles."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "South hub · 87 centers directly under the second small dot. The separate service target label begins at the foot of the much taller tick farther right."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The headline says North hub and on-time dispatch. The highlighted mark is named North hub in full, and the metric line repeats On-time dispatch and adds the unit and period."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category labels accompany horizontal bars. The graphic is a single scale with the West name above its point and the South name below its point."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "West's slate label stands on white at about 6.37:1 and North's blue label at 6.38:1. The darker Service target text against white reads at about 14.42:1."
+          }
+        },
+        "consulting": {
+          "peer-strip-01": {
+            "answer": "yes",
+            "evidence": "The vivid blue 96 marker sits apart from the three subdued markers and has a matching colored North hub · 96 label. The larger headline also names North hub as the leader."
+          },
+          "peer-strip-02": {
+            "answer": "yes",
+            "evidence": "Scanning the three gray dots from left to right gives West hub at 81, South hub at 87 and East hub at 90. Their direct labels alternate above, below and above the track."
+          },
+          "peer-strip-03": {
+            "answer": "yes",
+            "evidence": "A single caption under the large North hub headline says On-time dispatch (%), with Q3 2026 after the dot. All hub marks use the scale underneath that caption."
+          },
+          "peer-strip-04": {
+            "answer": "n/a",
+            "evidence": "No tied values appear. The leftmost quiet dot is West at 81, and the other quiet dots at 87 and 90 come before the vivid blue North marker at 96."
+          },
+          "peer-strip-05": {
+            "answer": "yes",
+            "evidence": "A charcoal vertical benchmark interrupts the gray baseline between the gray 90 circle and blue 96 circle. Service target · 92 is written below the tick rather than near a peer dot."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "West hub · 81 is centered above the first dot, separated from the 80 endpoint numeral beside the left cap. East's 90 label similarly centers over a dot instead of the benchmark."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The metric caption retains the headline wording on-time dispatch, while the bright label repeats North hub verbatim. The name is clear in both the takeaway and at the point."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no horizontal bars with category labels. The only horizontal line is the shared 80-to-100 track, with named point markers and a target tick."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The saturated blue label above the focal dot measures 5.69:1 on white, and the softer gray peer lettering measures 5.83:1. The target text uses deep navy on that same white."
+          }
+        },
+        "editorial": {
+          "peer-strip-01": {
+            "answer": "yes",
+            "evidence": "The largest rust circle is anchored under the rust text North hub · 96. The other dots along the cream track are smaller and muted, including the nearest peer dot at 90."
+          },
+          "peer-strip-02": {
+            "answer": "yes",
+            "evidence": "All three quiet dots have names and scores printed beside them. South's 87 is tucked below the second mark, while West 81 and East 90 each have their own labels above."
+          },
+          "peer-strip-03": {
+            "answer": "yes",
+            "evidence": "On-time dispatch (%) · Q3 2026 is set as one strong line over the tan strip. The four hub labels give single numbers on that common percent track, with no per-hub date or unit changes."
+          },
+          "peer-strip-04": {
+            "answer": "n/a",
+            "evidence": "No tied values appear. On the cream strip East's 90 point has its own position between South's 87 point and the upright benchmark, and West 81 and North 96 are farther apart."
+          },
+          "peer-strip-05": {
+            "answer": "yes",
+            "evidence": "The benchmark at 92 is a brown upright tick on the shared line. Its Service target · 92 text starts below it, between the labels for South and North, while the actual hubs use circles."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "East hub · 90 sits above the small circle nearest the target tick. Service target · 92 sits below the base of that distinct tick, making clear which of the two marks each caption names."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "North hub is spelled the same way in the headline and above the rust point. The metric caption repeats on-time dispatch and spells out its percentage unit with the percent sign."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No labels sit beside horizontal bars. The cream strip puts small circles at peer values with their names above or below and uses a taller stroke for the service target."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "On the warm cream canvas, the rust North marker text measures about 5.31:1 and the brown peer text about 5.98:1. The nearly black benchmark caption measures 15.44:1 on the same background."
+          }
+        },
+        "midnight": {
+          "peer-strip-01": {
+            "answer": "yes",
+            "evidence": "The only bright blue dot is the large one toward 100, named North hub · 96 in matching blue letters. The dots for West, South and East are small and dark gray."
+          },
+          "peer-strip-02": {
+            "answer": "yes",
+            "evidence": "The dark-gray peer circles have readable nearby captions, with the 87 South caption under the track and the West 81 and East 90 captions over their own dots."
+          },
+          "peer-strip-03": {
+            "answer": "yes",
+            "evidence": "The light caption above the navy plot gives one measure and date, On-time dispatch (%) for Q3 2026. The resulting hub values occupy a single track from 80 to 100."
+          },
+          "peer-strip-04": {
+            "answer": "n/a",
+            "evidence": "There are no tied values. South 87 is printed below its own dot on the dark track, with West 81 and East 90 above their dots, and North 96 alone beyond the light target stroke."
+          },
+          "peer-strip-05": {
+            "answer": "yes",
+            "evidence": "The benchmark is a pale vertical line crossing the dark track, with Service target · 92 written at its lower end. It has a different shape from both the small gray peer dots and the blue North dot."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The bright blue name lies directly above its matching blue circle. The light Service target text has its own anchor at the foot of the vertical mark, away from the South label."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The title names North hub as the leader and the point label preserves the whole name. The common metric line uses on-time dispatch again and specifies Q3 2026."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no category labels beside horizontal bars. A dark baseline with endpoint ticks carries individual dots, and the large North dot has its name centered above it."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "On deep navy the gray peer lettering gives about 7.35:1, the blue focal lettering 6.68:1 and the near-white benchmark lettering 16.71:1. Even the quiet peer labels clear the normal text threshold."
+          }
+        },
+        "neutral": {
+          "peer-strip-01": {
+            "answer": "yes",
+            "evidence": "North hub is identified both in the headline and in the blue label over the large circle at 96. The trio of gray peer dots has neutral gray text and smaller marks."
+          },
+          "peer-strip-02": {
+            "answer": "yes",
+            "evidence": "The first small dot is identified as West hub · 81, the next as South hub · 87 and the last as East hub · 90. Each label stays around its own position on the strip."
+          },
+          "peer-strip-03": {
+            "answer": "yes",
+            "evidence": "The bold caption supplies one period and one measure for the entire line. West at 81 and North at 96 are points on the same Q3 2026 on-time-dispatch percentage scale."
+          },
+          "peer-strip-04": {
+            "answer": "n/a",
+            "evidence": "The strip shows no tied values. It places West 81, South 87, East 90 and North 96 at different positions, with the 92 service benchmark between the two right-hand circles."
+          },
+          "peer-strip-05": {
+            "answer": "yes",
+            "evidence": "At 92 the mark is a dark vertical tick with the full Service target caption below, separated spatially from the 90 peer dot just left of it and the large focal dot to its right."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The 80 and 100 numerals sit just outside their end ticks. Between them the hub names are centered over or under their circles, with the benchmark text anchored to a separate crossing tick."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The title's North hub is the full name written over the 96 value, and its on-time dispatch phrase is repeated in the metric caption. Neither is shortened to initials on the strip."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The chart has no category names at the ends of horizontal bars. Its single line supports circular value marks such as East hub at 90 and a vertical service target."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The gray lettering used for the peers and endpoints measures about 5.96:1 on white, while the North labeling is blue at 5.90:1. The dark Service target text has more contrast still at 17.63:1."
+          }
+        },
+        "technical": {
+          "peer-strip-01": {
+            "answer": "yes",
+            "evidence": "North hub · 96 is written above the deep blue circle with a light edge. The other hubs have understated gray dots much smaller than the 96 marker."
+          },
+          "peer-strip-02": {
+            "answer": "yes",
+            "evidence": "The slight outline around each gray dot sets it apart from the track, with an adjacent name and value. The three peer captions read West hub · 81, South hub · 87 and East hub · 90."
+          },
+          "peer-strip-03": {
+            "answer": "yes",
+            "evidence": "One navy subtitle reads On-time dispatch (%) · Q3 2026 above all the points. The values share the pale blue 80–100 line and the subtitle defines the unit for every label."
+          },
+          "peer-strip-04": {
+            "answer": "n/a",
+            "evidence": "No tied values are shown. West 81 sits just inside the 80 endpoint, the gray circles at 87 and 90 have separate positions, and the large outlined blue circle is at 96 near the high end."
+          },
+          "peer-strip-05": {
+            "answer": "yes",
+            "evidence": "The Service target · 92 label starts directly below a narrow blue-gray vertical line. The benchmark intersects the track beyond the East dot and uses a different mark from the circular hubs."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "South hub · 87 sits below the circle centered on that label. The target caption is justified to the start of its vertical tick rather than centered under a peer circle."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The subtitle uses the headline's on-time dispatch wording in full, and the label at 96 keeps the headline's exact North hub name. The parenthetical percent clarifies the shared unit."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category labels flank horizontal bars. The track has round markers at individual values, with East's name above its marker and the service target identified under a vertical tick."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Against the pale blue backdrop, the focal label's deep blue measures about 7.46:1, the slate peer labels about 7.22:1, and the benchmark lettering about 15.91:1."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "peer-strip-01",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "peer-strip-02",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "peer-strip-03",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "peer-strip-04",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "peer-strip-05",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-identifies-target",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-plain-terms",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-contrast",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "peer-strip-01",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "peer-strip-02",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "peer-strip-03",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "peer-strip-04",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "peer-strip-05",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-identifies-target",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-plain-terms",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-contrast",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "peer-strip-01",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "peer-strip-02",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "peer-strip-03",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "peer-strip-04",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "peer-strip-05",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-identifies-target",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-plain-terms",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-contrast",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "peer-strip-01",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "peer-strip-02",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "peer-strip-03",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "peer-strip-04",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "peer-strip-05",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-identifies-target",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-plain-terms",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-contrast",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "peer-strip-01",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "peer-strip-02",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "peer-strip-03",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "peer-strip-04",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "peer-strip-05",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-identifies-target",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-plain-terms",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-contrast",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "peer-strip-01",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "peer-strip-02",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "peer-strip-03",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "peer-strip-04",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "peer-strip-05",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-identifies-target",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-plain-terms",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-contrast",
+          "reasons": [
+            "The label part change set emphasised labels in bold, so this drawing changed; Claude Opus 5.5 and Sonnet 5.5 answered it again."
+          ],
+          "settledBy": []
+        }
+      ]
     }
   ]
 }
