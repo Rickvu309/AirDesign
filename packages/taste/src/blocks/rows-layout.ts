@@ -14,7 +14,7 @@ const fixed = { w: "fixed", h: "fixed" } as const
 const origin = { x: 0, y: 0 }
 const place = (box: Rect): Place => ({ box: { ...box, rotation: 0, flipH: false, flipV: false }, sizing: fixed })
 
-export type RowsLink = ZoneLink & { readonly dashed?: boolean }
+export type RowsLink = ZoneLink & { readonly dashed?: boolean; readonly emphasised?: boolean }
 
 export type RowsInput = {
   readonly parts: readonly ZonePart[]

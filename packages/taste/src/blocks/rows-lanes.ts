@@ -81,6 +81,7 @@ function segmentsOf(points: readonly Point[]): Segment[] {
 
 function labelOf(words: string, over: string, width: number, kit: Kit, threeLines: boolean) {
   const protocol = protocolWord(over)
+  if (words === "") return protocol
   const label = `${words} ${protocol}`
   if (kit.labelSize(`${words} [${over}]`).w <= width) return label
   if (kit.labelSize(words).w <= width) return `${words}\n${protocol}`
@@ -264,7 +265,14 @@ function findLane({
   }
 }
 
-function laneArrow(name: string, from: string, to: string, route: Route, dashed: boolean, kit: Kit) {
+function laneArrow(
+  name: string,
+  from: string,
+  to: string,
+  route: Route,
+  { dashed, emphasised }: { readonly dashed: boolean; readonly emphasised: boolean },
+  kit: Kit,
+) {
   const { direction, label, departure, landing, channel, labelAt, segments } = route
   const arrow = kit.part("arrow", {
     name,
@@ -273,6 +281,7 @@ function laneArrow(name: string, from: string, to: string, route: Route, dashed:
     direction,
     label,
     route: segments.length === 1 ? "straight" : "elbow",
+    ...(emphasised ? { emphasis: "emphasised" } : {}),
   })
   const geometry = arrow.props?.geometry
   if (
@@ -349,7 +358,7 @@ export function rowsLanes(
   const boxes = [...cardBoxes.values(), ...obstacles]
   const used: Route[] = []
   const lanes = new Map<string, readonly Channel[]>()
-  const arrows = links.map(({ from: start, to: end, says = "", over, dashed = false }) => {
+  const arrows = links.map(({ from: start, to: end, says = "", over, dashed = false, emphasised = false }) => {
     const from = cardBoxes.get(start)!
     const to = cardBoxes.get(end)!
     const laneFor = (what: string, how: string) =>
@@ -373,7 +382,7 @@ export function rowsLanes(
     used.push(route)
     const name = `${key(start)} to ${key(end)}`
     lanes.set(name, [route.channel])
-    return laneArrow(name, key(start), key(end), route, dashed, kit)
+    return laneArrow(name, key(start), key(end), route, { dashed, emphasised }, kit)
   })
   return { arrows, lanes }
 }

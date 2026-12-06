@@ -22,6 +22,7 @@ const samples: Readonly<Record<(typeof names)[number], Sample>> = {
   "multi-region-failover": multiRegionFailoverPoster,
 }
 const sample = (name: (typeof names)[number]): Sample => samples[name]
+const stepped = names.filter((name) => name !== "multi-region-failover")
 const auto = (name: (typeof names)[number]) => ({ ...sample(name), size: "auto" })
 
 function laid(name: string, props: Sample, theme = styles[0]!.theme, size = wide!.size) {
@@ -79,6 +80,19 @@ describe.each(names)("%s at poster size", (name) => {
     },
   )
 
+  it("needs a wide slide", () => {
+    expect(() => laid(name, sample(name), styles[0]!.theme, standard!.size)).toThrow(/needs a wide slide/)
+  })
+
+  it("asks for a does line on every poster card", () => {
+    const elements = (sample(name).elements as readonly Record<string, string>[]).map((part, at) =>
+      at === 0 ? { ...part, does: "" } : part,
+    )
+    expect(() => laid(name, { ...sample(name), elements })).toThrow(/does line/)
+  })
+})
+
+describe.each(stepped)("%s poster steps", (name) => {
   it("keeps the key to the marks nothing labels in place", () => {
     const keys = textsNamed(laid(name, sample(name)), /^Key words \d+$/)
     expect(keys).toEqual([expect.stringMatching(/^Dashed frame: /), expect.stringMatching(/^Numbered step /)])
@@ -102,17 +116,6 @@ describe.each(names)("%s at poster size", (name) => {
 
   it("refuses a slide for an input past the slide limits", () => {
     expect(() => laid(name, { ...sample(name), size: "slide" })).toThrow(/use auto or poster/)
-  })
-
-  it("needs a wide slide", () => {
-    expect(() => laid(name, sample(name), styles[0]!.theme, standard!.size)).toThrow(/needs a wide slide/)
-  })
-
-  it("asks for a does line on every poster card", () => {
-    const elements = (sample(name).elements as readonly Record<string, string>[]).map((part, at) =>
-      at === 0 ? { ...part, does: "" } : part,
-    )
-    expect(() => laid(name, { ...sample(name), elements })).toThrow(/does line/)
   })
 })
 
@@ -246,15 +249,13 @@ describe("multi-region-failover poster limits", () => {
     expect(() => laid("multi-region-failover", { ...props, links })).toThrow(/use says to name what Front Door/)
   })
 
-  it("draws the failover condition on a link off the route", () => {
-    const labels = textsNamed(laid("multi-region-failover", props), /protocol$/).map((label) =>
-      label.replaceAll("\n", " "),
-    )
-    expect(labels).toContain("Shop traffic HTTPS")
-  })
-
-  it("states the recovery objectives under the finding", () => {
-    const notes = textsNamed(laid("multi-region-failover", props), /^Route policy$/)
-    expect(notes).toEqual(["Recovery time objective (RTO) 5 min · Recovery point objective (RPO) 5 s"])
+  it("states the recovery objectives under the finding and keys both routes", () => {
+    const drawn = laid("multi-region-failover", props)
+    expect(textsNamed(drawn, /^Objectives$/)).toEqual([
+      "Recovery time objective (RTO) 5 min · Recovery point objective (RPO) 5 s",
+    ])
+    const key = textsNamed(drawn, /^Key/).join(" ")
+    expect(key).toContain("Normal route")
+    expect(key).toContain("Failover route")
   })
 })
