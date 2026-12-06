@@ -1,5 +1,6 @@
 import { BlockPropertyError, filled, focusIn, items, keysOf, text, counts } from "../block-props.js"
 import { type Child, columnFrame, gridFrame, noPadding, originBox, rowFrame } from "../block-tree.js"
+import { chartHeader, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 
 const rules = counts({ fewest: 3, most: 7 })
@@ -12,6 +13,7 @@ export const spectrum = defineBlock({
   layout: "sequence",
   minimum: { w: "{sizing.spectrum.minimum.w}" },
   props: {
+    title: text("", titleMeaning),
     left: filled("Manual", "the left end of the scale"),
     right: filled("Automated", "the right end, the opposite of the left end"),
     items: items(
@@ -28,7 +30,7 @@ export const spectrum = defineBlock({
     focus: text("Rule-based triage", 'the one position to single out, or "" for none'),
   },
   variants: [],
-  build: ({ left, right, items: positions, focus }, kit) => {
+  build: ({ title, left, right, items: positions, focus }, kit) => {
     const keys = keysOf(positions.map(({ name }) => name))
     const wanted = focusIn(
       "spectrum",
@@ -68,15 +70,15 @@ export const spectrum = defineBlock({
         {
           cell: { row: 2, col: at },
           sizing: { w: "fill", h: "hug" },
-          gap: "{space.100}",
-          padding: { ...noPadding, l: "{space.100}", r: "{space.100}" },
+          gap: "{space.150}",
+          padding: { ...noPadding, t: "{space.100}", l: "{space.100}", r: "{space.100}" },
           align: "top-center",
         },
         [
           kit.part("label", {
             name: "Name",
             text: name.trim(),
-            size: "small",
+            size: "subheading",
             align: "center",
             emphasis: lit(at) ? "emphasised" : "default",
           }),
@@ -87,24 +89,38 @@ export const spectrum = defineBlock({
                   name: "Caption",
                   text: caption.trim(),
                   size: "compact",
-                  ink: "inherit",
                   align: "center",
                 }),
               ]),
-          ...(lit(at) ? [kit.part("tag", { name: "Current", text: "Current", emphasis: "emphasised" })] : []),
+          ...(lit(at)
+            ? [
+                kit.part("tag", {
+                  name: "Current",
+                  text: "Current",
+                  appearance: "inline",
+                  emphasis: "muted",
+                  align: "center",
+                }),
+              ]
+            : []),
         ],
       ),
     )
-    return gridFrame(
-      "Spectrum",
+    const scale = gridFrame(
+      "Scale",
       {
-        box: originBox("{layout.region.body.w}", 0),
-        sizing: { w: "fixed", h: "hug" },
+        sizing: { w: "fill", h: "hug" },
         columns: positions.map(() => ({ fr: 1 })),
         rows: ["hug", "hug", "hug"],
         gap: "{space.200}",
       },
       [pole(left, 0, half, "left"), pole(right, half, count - half, "right"), band, ...pins, ...words],
+    )
+    const finding = title.trim()
+    return columnFrame(
+      "Spectrum",
+      { box: originBox("{layout.region.body.w}", 0), sizing: { w: "fixed", h: "hug" }, gap: "{gap.group}" },
+      [...(finding === "" ? [] : [chartHeader({ title: finding, subtitle: "" }, kit)]), scale],
     )
   },
   advice: "Group neighbouring positions into at most three named tiers, or cut to the positions the message needs.",

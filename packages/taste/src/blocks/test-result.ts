@@ -15,9 +15,10 @@ import {
 } from "../block-props.js"
 import { fixedFacts } from "../fixed-facts.js"
 import { type Child, columnFrame, noPadding, originBox, plotFrame, rowFrame } from "../block-tree.js"
+import { niceTicks } from "../nice-ticks.js"
 import type { Kit } from "../parts/define-part.js"
 import { cardColumns } from "./card-columns.js"
-import { chartHeader, digitsOf, shown, signed, subtitleMeaning, titleMeaning } from "./chart.js"
+import { axisTicks, chartHeader, digitsOf, shown, signed, subtitleMeaning, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 
 const rules = counts({ guardrails: 2 })
@@ -34,39 +35,62 @@ function orderedInterval(values: readonly (number | null)[], effect: number | nu
   return [lower, upper]
 }
 
-function intervalOf(kit: Kit, [lower, upper]: Point, effect: number): Child {
+function intervalOf(kit: Kit, [lower, upper]: Point, effect: number, width: number): Child {
   const markLine = kit.number("{layout.region.testResult.markLine}")
   const boundsLine = kit.number("{layout.region.testResult.boundsLine}")
   const smallest = Math.min(lower, 0)
   const largest = Math.max(upper, 0)
-  const pad = (largest - smallest) * kit.number("{layout.region.testResult.scaleRoom}")
+  const range = largest - smallest
+  const pad = range * kit.number("{layout.region.testResult.scaleRoom}")
   const digits = Math.min(fixedFacts.testResultFractionDigits, digitsOf([lower, upper]))
   const lowerLabel = signed(lower, digits, "")
   const upperLabel = signed(upper, digits, "")
   const inset = kit.number("{space.200}")
-  const plotWidth = kit.number("{layout.region.testResult.interval.w}") - 2 * inset
-  const span = ((upper - lower) / (largest - smallest + 2 * pad)) * plotWidth
+  const plotWidth = width - 2 * inset
+  const scale = range + 2 * pad
+  const span = ((upper - lower) / scale) * plotWidth
   const labelsFit = span >= (kit.labelSize(lowerLabel).w + kit.labelSize(upperLabel).w) / 2 + inset
+  const zeroLineStart = kit.number("{layout.region.testResult.zeroLineStart}")
+  const zeroLabel = "No difference"
+  const zeroWidth = kit.labelSize(zeroLabel).w
+  const ticks =
+    range < fixedFacts.chartPrecisionFloor
+      ? []
+      : axisTicks(niceTicks([smallest, largest])).flatMap((tick) => {
+          const at = tick.at
+          const label = at > 0 ? `+${tick.text}` : tick.text
+          const clearance = (zeroWidth + kit.labelSize(label).w) / 2 + inset
+          return at >= smallest && at <= largest && (Math.abs(at) / scale) * plotWidth >= clearance
+            ? [{ ...tick, text: label }]
+            : []
+        })
   return plotFrame(
     "Effect plot",
     {
-      box: originBox("{layout.region.testResult.interval.w}", "{layout.region.testResult.interval.h}"),
+      box: originBox(width, "{layout.region.testResult.interval.h}"),
       sizing: { w: "fixed", h: "fixed" },
       x: { kind: "linear", min: smallest - pad, max: largest + pad },
       y: { kind: "linear", min: 0, max: 2 },
       padding: { ...noPadding, l: "{space.200}", r: "{space.200}" },
     },
     [
+      kit.part("value-axis", {
+        name: "Effect axis",
+        side: "bottom",
+        at: zeroLineStart,
+        baseline: "muted",
+        mark: "short",
+        spacing: "close",
+        emphasis: "muted",
+        ticks,
+      }),
       kit.part(
         "reference-line",
         { name: "No change", orientation: "vertical" },
         {
           plot: {
             x: 0,
-            y: [
-              kit.number("{layout.region.testResult.zeroLineStart}"),
-              kit.number("{layout.region.testResult.zeroLineEnd}"),
-            ],
+            y: [zeroLineStart, kit.number("{layout.region.testResult.zeroLineEnd}")],
           },
         },
       ),
@@ -74,7 +98,7 @@ function intervalOf(kit: Kit, [lower, upper]: Point, effect: number): Child {
       kit.part("point", { name: "Estimate" }, { plot: { x: effect, y: markLine } }),
       kit.part(
         "label",
-        { name: "Zero", text: "No difference", size: "caption", fit: "hug", emphasis: "muted" },
+        { name: "Zero", text: zeroLabel, size: "caption", fit: "hug", emphasis: "muted" },
         { plot: { x: 0, y: kit.number("{layout.region.testResult.zeroLabelLine}") } },
       ),
       kit.part(
@@ -107,6 +131,7 @@ export const testResult = defineBlock({
   guidance:
     "Name the control and treatment and say where and when the test ran. State why it ended. Supply one primary outcome and up to two guardrails, each with results for both arms. The effect is treatment minus control, in the same numerical units. For percentage rates use percentage points for effectUnit. Supply the two interval bounds as absolute differences, and the confidence level separately. Give null for an unknown result or an empty list for unavailable bounds. Use a comparison table or small multiples for three or more arms or more outcomes.",
   layout: "grid",
+  fitWidth: true,
   minimum: { w: "{sizing.testResult.minimum.w}", h: "{sizing.testResult.minimum.h}" },
   props: {
     title: text("One-step checkout lifted completion", titleMeaning),
@@ -158,6 +183,8 @@ export const testResult = defineBlock({
       guardrails,
     },
     kit,
+    _form,
+    width,
   ) => {
     const values = [controlResult, treatmentResult]
     const digits = Math.min(fixedFacts.testResultFractionDigits, digitsOf(values))
@@ -233,6 +260,9 @@ export const testResult = defineBlock({
       : effect === null
         ? "Insufficient data to compare the versions"
         : title
+    const preferredWidth = kit.number("{layout.region.testResult.w}")
+    const widthShare = Math.min(width ?? preferredWidth, preferredWidth) / preferredWidth
+    const intervalWidth = kit.number("{layout.region.testResult.interval.w}") * widthShare
     const estimate: Child[] =
       effect === null || invalid
         ? []
@@ -247,7 +277,7 @@ export const testResult = defineBlock({
                     direction: effect > 0 ? "up" : "down",
                     better,
                     mark: "sign",
-                    size: "small",
+                    size: "regular",
                     emphasis: bounds === undefined || (bounds[0] <= 0 && bounds[1] >= 0) ? "muted" : "emphasised",
                   }),
             ]),
@@ -261,19 +291,15 @@ export const testResult = defineBlock({
                   }),
                 ]
               : [
-                  columnFrame(
-                    "Precision",
-                    { box: originBox("{layout.region.testResult.interval.w}", 0), sizing: { w: "fixed", h: "hug" } },
-                    [
-                      kit.part("label", {
-                        name: "Confidence",
-                        text: `${confidence} confidence interval`,
-                        size: "caption",
-                        emphasis: "muted",
-                      }),
-                      intervalOf(kit, bounds, effect),
-                    ],
-                  ) satisfies Child,
+                  columnFrame("Precision", { box: originBox(intervalWidth, 0), sizing: { w: "fixed", h: "hug" } }, [
+                    kit.part("label", {
+                      name: "Confidence",
+                      text: `${confidence} confidence interval`,
+                      size: "caption",
+                      emphasis: "muted",
+                    }),
+                    intervalOf(kit, bounds, effect, intervalWidth),
+                  ]) satisfies Child,
                 ]),
           ]
     return columnFrame(
@@ -288,7 +314,7 @@ export const testResult = defineBlock({
         { ...cards, props: { ...cards.props, sizing: { w: "fill", h: "hug" } } },
         rowFrame("Outcome", { sizing: { w: "fill", h: "hug" }, gap: "{gap.group}", align: "center-left", wrap: true }, [
           ...(invalid ? [kit.part("tag", { name: "Validity", text: "Sample ratio mismatch" })] : []),
-          ...(bounds !== undefined && effect !== null && effect > 0 ? estimate.toReversed() : estimate),
+          ...(bounds === undefined ? estimate : estimate.toReversed()),
         ]),
         kit.part("caption", { name: "End of test", text: ended }),
       ],

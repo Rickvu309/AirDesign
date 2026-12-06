@@ -1,6 +1,7 @@
 import { pairedCalendarSample } from "../blocks/calendar-heat-map.js"
 import { blocks } from "../blocks/index.js"
 import { orgChartComparisonSample } from "../org-chart-comparison-sample.js"
+import { compareSamples } from "./compare-samples.js"
 import { fixtureVariants, type Sample } from "./fixture-variants.js"
 import { samplePictures } from "./sample-pictures.js"
 import { proveChartSamples, proveChartVariantSamples } from "./prove-chart-samples.js"
@@ -77,6 +78,7 @@ const samples: Readonly<Record<string, Sample>> = {
   "do-and-dont": { title: "Make the finding clear and the numbers easy to check" },
   "myth-and-fact": { title: "What to know about flu and vaccination" },
   "scenario-comparison": { title: "2028 operating profit ranges from $31m to $62m" },
+  ...compareSamples,
   "two-by-two": { title: "Invest in the Nordics and Benelux" },
   "annotated-picture": {
     picture: samplePictures["perseverance-three-forks.jpg"],
