@@ -1,248 +1,583 @@
 {
   "block": "do-and-dont",
-  "definition": "sha256:37789aeb75e119f6e933099ffc4b5e82feb5f87dd98c258c750898b9daa34789",
-  "checklist": "sha256:985a8a411a76f81095fa0863cbd0fc9d3d7d36dc889553ff2c53d6e762fa9a33",
+  "definition": "sha256:f3aebeb053001005f30fe7d09e3aaf755117eaa055b99db0bfb4c8f74236fd6e",
+  "checklist": "sha256:4a4abc42e9741bbc302d0f8cd0f8ca87dd7e725fc83052ccca53f1345c50d8a7",
   "judge": {
     "vendor": "google",
     "model": "gemini-4-hydrogen-high"
   },
-  "date": "2026-12-03",
-  "images": {
-    "clinical": "sha256:185d5841f0f293c82cdcb44117539bb587dc686817afacc4d434732f10e5bd5f",
-    "consulting": "sha256:69ac2ae82b28ce28e877ad02cf04642e0f25c0ade59cdde214f1adcbc82062e6",
-    "editorial": "sha256:5d75513d631fe813045334a497c7c8b1b3c97472d3ba67dd4eaa2b49d78e66e4",
-    "midnight": "sha256:21d3c655b2b3470cce172650515f7a27174e57474d8bb1d59b1af7099ef550aa",
-    "neutral": "sha256:e3e5ba5a086c233bf6af37cfcef919551b00d8f87b1956ec1da226f7f5fda868",
-    "technical": "sha256:c905659dadf82c2e7915e76e51df3c402ccd895fcdd3d373f0c5ac2fc29026ce"
-  },
-  "answers": {
-    "clinical": {
-      "do-and-dont-paired-subject": {
-        "answer": "yes",
-        "evidence": "All four rows pair opposing guidance on the same charting practice: slide titles (finding vs topic), precision ($4.2M vs full cents), bar baseline (zero vs cut axis), and sourcing."
+  "date": "2026-12-06",
+  "images": {},
+  "answers": {},
+  "history": [
+    {
+      "definition": "sha256:37789aeb75e119f6e933099ffc4b5e82feb5f87dd98c258c750898b9daa34789",
+      "checklist": "sha256:985a8a411a76f81095fa0863cbd0fc9d3d7d36dc889553ff2c53d6e762fa9a33",
+      "images": {
+        "clinical": "sha256:185d5841f0f293c82cdcb44117539bb587dc686817afacc4d434732f10e5bd5f",
+        "consulting": "sha256:69ac2ae82b28ce28e877ad02cf04642e0f25c0ade59cdde214f1adcbc82062e6",
+        "editorial": "sha256:5d75513d631fe813045334a497c7c8b1b3c97472d3ba67dd4eaa2b49d78e66e4",
+        "midnight": "sha256:21d3c655b2b3470cce172650515f7a27174e57474d8bb1d59b1af7099ef550aa",
+        "neutral": "sha256:e3e5ba5a086c233bf6af37cfcef919551b00d8f87b1956ec1da226f7f5fda868",
+        "technical": "sha256:c905659dadf82c2e7915e76e51df3c402ccd895fcdd3d373f0c5ac2fc29026ce"
       },
-      "do-and-dont-sides-named": {
-        "answer": "yes",
-        "evidence": "Column headers clearly label the left column \"Do\" and the right column \"Don’t\" above a solid horizontal header rule."
+      "date": "2026-12-06",
+      "answers": {
+        "clinical": {
+          "do-and-dont-paired-subject": {
+            "answer": "yes",
+            "evidence": "All four rows pair opposing guidance on the same charting practice: slide titles (finding vs topic), precision ($4.2M vs full cents), bar baseline (zero vs cut axis), and sourcing."
+          },
+          "do-and-dont-sides-named": {
+            "answer": "yes",
+            "evidence": "Column headers clearly label the left column \"Do\" and the right column \"Don’t\" above a solid horizontal header rule."
+          },
+          "do-and-dont-mark-pair": {
+            "answer": "n/a",
+            "evidence": "Only with marks carrying the sides: the two sides are identified by \"Do\" and \"Don’t\" column headings with no checkmarks or cross icons."
+          },
+          "do-and-dont-not-colour-alone": {
+            "answer": "yes",
+            "evidence": "Both columns render in uniform dark slate text on white, relying explicitly on the \"Do\" and \"Don’t\" headings rather than colour coding."
+          },
+          "do-and-dont-names-the-fault": {
+            "answer": "yes",
+            "evidence": "Every Don’t cell explicitly states the flaw: \"leaves the reader to find the point\", \"hides the size behind its precision\", \"a 3% change looks like 30%\", and \"the board cannot check them\"."
+          },
+          "do-and-dont-do-first": {
+            "answer": "yes",
+            "evidence": "The \"Do\" column sits on the left and the \"Don’t\" column sits on the right."
+          },
+          "do-and-dont-text-stands-alone": {
+            "answer": "yes",
+            "evidence": "Each cell states a complete, self-contained rule and rationale in plain text with no icons or diagrams required."
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "Four data rows and two columns are separated cleanly by cell padding and thin horizontal borders without blank spacer rows or columns."
+          },
+          "cell-contrast": {
+            "answer": "yes",
+            "evidence": "Dark slate sans-serif headings and body text sit on a pure white clinical canvas with high contrast well over 4.5:1."
+          }
+        },
+        "consulting": {
+          "do-and-dont-paired-subject": {
+            "answer": "yes",
+            "evidence": "Each row directly contrasts a right and wrong rule on the identical topic across slide titling, rounding, y-axis zeroing, and source attribution."
+          },
+          "do-and-dont-sides-named": {
+            "answer": "yes",
+            "evidence": "Bold column titles \"Do\" and \"Don’t\" sit above a crisp dark rule to name each side."
+          },
+          "do-and-dont-mark-pair": {
+            "answer": "n/a",
+            "evidence": "Only with marks carrying the sides: text column headers (\"Do\" and \"Don’t\") identify the columns instead of paired symbols."
+          },
+          "do-and-dont-not-colour-alone": {
+            "answer": "yes",
+            "evidence": "All cells share neutral dark navy typography on white, so the \"Do\" and \"Don’t\" headings distinguish the columns without colour."
+          },
+          "do-and-dont-names-the-fault": {
+            "answer": "yes",
+            "evidence": "Each Don’t explains the specific harm—forcing the reader to hunt for the point, obscuring magnitude, exaggerating a 3% gap to 30%, and preventing verification."
+          },
+          "do-and-dont-do-first": {
+            "answer": "yes",
+            "evidence": "\"Do\" occupies the left column ahead of \"Don’t\" on the right."
+          },
+          "do-and-dont-text-stands-alone": {
+            "answer": "yes",
+            "evidence": "Every rule carries full guidance and concrete examples entirely through its prose."
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "The two-column table relies on balanced padding and hairline row rules rather than empty spacer rows or columns."
+          },
+          "cell-contrast": {
+            "answer": "yes",
+            "evidence": "Deep navy text on pure white achieves crisp readability well above WCAG AA."
+          }
+        },
+        "editorial": {
+          "do-and-dont-paired-subject": {
+            "answer": "yes",
+            "evidence": "Four matched pairs contrast title style, number rounding, axis start at zero, and chart sourcing side by side."
+          },
+          "do-and-dont-sides-named": {
+            "answer": "yes",
+            "evidence": "The left side is titled \"Do\" and the right side \"Don’t\" above a thin horizontal divider."
+          },
+          "do-and-dont-mark-pair": {
+            "answer": "n/a",
+            "evidence": "Only with marks carrying the sides: \"Do\" and \"Don’t\" column headings name the sides with no marks present."
+          },
+          "do-and-dont-not-colour-alone": {
+            "answer": "yes",
+            "evidence": "Identical charcoal ink is used in both columns, making the \"Do\" and \"Don’t\" headers sufficient without colour."
+          },
+          "do-and-dont-names-the-fault": {
+            "answer": "yes",
+            "evidence": "Every Don’t spells out why the practice fails (e.g., \"$4,213,587.62 hides the size behind its precision\", \"the board cannot check them\")."
+          },
+          "do-and-dont-do-first": {
+            "answer": "yes",
+            "evidence": "Good practices (\"Do\") lead in the left column before bad practices (\"Don’t\") on the right."
+          },
+          "do-and-dont-text-stands-alone": {
+            "answer": "yes",
+            "evidence": "Each item reads as a complete, standalone recommendation with concrete figures like $4.2M and 3% vs 30%."
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "Rows are spaced purely through cell padding and faint warm rules, containing no empty spacer cells."
+          },
+          "cell-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black headings and body copy contrast sharply against the light warm-cream editorial canvas."
+          }
+        },
+        "midnight": {
+          "do-and-dont-paired-subject": {
+            "answer": "yes",
+            "evidence": "Each row pairs a matched Do and Don’t on the same chart-design topic: finding-first titles, rounded figures, zero baselines, and source lines."
+          },
+          "do-and-dont-sides-named": {
+            "answer": "yes",
+            "evidence": "Crisp white \"Do\" and \"Don’t\" headers label the two columns above a white header rule."
+          },
+          "do-and-dont-mark-pair": {
+            "answer": "n/a",
+            "evidence": "Only with marks carrying the sides: the table uses word headings (\"Do\" and \"Don’t\") rather than checkmark/X icons."
+          },
+          "do-and-dont-not-colour-alone": {
+            "answer": "yes",
+            "evidence": "Both columns appear in uniform white text on dark navy, clearly distinguished by the \"Do\" and \"Don’t\" column headings alone."
+          },
+          "do-and-dont-names-the-fault": {
+            "answer": "yes",
+            "evidence": "Each Don’t identifies its failure mode in words (reader left to find the point, precision hiding size, 3% looking like 30%, board unable to check)."
+          },
+          "do-and-dont-do-first": {
+            "answer": "yes",
+            "evidence": "The \"Do\" column appears first on the left, followed by \"Don’t\" on the right."
+          },
+          "do-and-dont-text-stands-alone": {
+            "answer": "yes",
+            "evidence": "Every instruction and fault stands completely on its own wording with no illustrative graphics needed."
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "Generous cell padding and subtle dark-slate row dividers separate items with no blank spacer rows or columns."
+          },
+          "cell-contrast": {
+            "answer": "yes",
+            "evidence": "Pure white headings and text read with very high contrast against the deep midnight-navy background."
+          }
+        },
+        "neutral": {
+          "do-and-dont-paired-subject": {
+            "answer": "yes",
+            "evidence": "Four paired rows compare opposite approaches to titles, numeric rounding, bar baselines, and data sourcing."
+          },
+          "do-and-dont-sides-named": {
+            "answer": "yes",
+            "evidence": "\"Do\" and \"Don’t\" headings sit atop the left and right columns above a crisp black divider."
+          },
+          "do-and-dont-mark-pair": {
+            "answer": "n/a",
+            "evidence": "Only with marks carrying the sides: column headers name the sides directly without paired icons."
+          },
+          "do-and-dont-not-colour-alone": {
+            "answer": "yes",
+            "evidence": "Neutral black ink is used across both columns, so side identity relies entirely on the \"Do\" and \"Don’t\" headings."
+          },
+          "do-and-dont-names-the-fault": {
+            "answer": "yes",
+            "evidence": "Every Don’t explicitly states what goes wrong, such as cutting the axis making a 3% change look like 30%."
+          },
+          "do-and-dont-do-first": {
+            "answer": "yes",
+            "evidence": "\"Do\" is placed in the left column and \"Don’t\" in the right column."
+          },
+          "do-and-dont-text-stands-alone": {
+            "answer": "yes",
+            "evidence": "Every entry expresses complete, actionable guidance purely in words."
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "Clean vertical spacing and thin gray borders separate rows without inserting empty spacer rows or columns."
+          },
+          "cell-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black typography on a pure white background comfortably exceeds WCAG AA contrast."
+          }
+        },
+        "technical": {
+          "do-and-dont-paired-subject": {
+            "answer": "yes",
+            "evidence": "Each row pairs a matched Do and Don’t covering finding-based titles, decision-level rounding, zero-based bars, and chart citations."
+          },
+          "do-and-dont-sides-named": {
+            "answer": "yes",
+            "evidence": "Left and right columns carry \"Do\" and \"Don’t\" headings over a dark header line."
+          },
+          "do-and-dont-mark-pair": {
+            "answer": "n/a",
+            "evidence": "Only with marks carrying the sides: text headers label the two columns with no checkmark or cross marks."
+          },
+          "do-and-dont-not-colour-alone": {
+            "answer": "yes",
+            "evidence": "Both columns share uniform dark navy ink on pale cool gray, distinguished solely by the \"Do\" and \"Don’t\" headers."
+          },
+          "do-and-dont-names-the-fault": {
+            "answer": "yes",
+            "evidence": "Each Don’t describes the concrete problem—leaving the reader to find the point, hiding size behind digits, distorting 3% into 30%, or leaving numbers unverifiable."
+          },
+          "do-and-dont-do-first": {
+            "answer": "yes",
+            "evidence": "The \"Do\" guidance appears on the left before the \"Don’t\" contrast on the right."
+          },
+          "do-and-dont-text-stands-alone": {
+            "answer": "yes",
+            "evidence": "Complete, self-explanatory copy conveys all rules without relying on visual examples or icons."
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "The table formats four rows across two columns with padded cells and fine dividers, using no empty spacer rows or columns."
+          },
+          "cell-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy text reads crisply against the pale ice-gray slide surface well above 4.5:1."
+          }
+        }
       },
-      "do-and-dont-mark-pair": {
-        "answer": "n/a",
-        "evidence": "Only with marks carrying the sides: the two sides are identified by \"Do\" and \"Don’t\" column headings with no checkmarks or cross icons."
-      },
-      "do-and-dont-not-colour-alone": {
-        "answer": "yes",
-        "evidence": "Both columns render in uniform dark slate text on white, relying explicitly on the \"Do\" and \"Don’t\" headings rather than colour coding."
-      },
-      "do-and-dont-names-the-fault": {
-        "answer": "yes",
-        "evidence": "Every Don’t cell explicitly states the flaw: \"leaves the reader to find the point\", \"hides the size behind its precision\", \"a 3% change looks like 30%\", and \"the board cannot check them\"."
-      },
-      "do-and-dont-do-first": {
-        "answer": "yes",
-        "evidence": "The \"Do\" column sits on the left and the \"Don’t\" column sits on the right."
-      },
-      "do-and-dont-text-stands-alone": {
-        "answer": "yes",
-        "evidence": "Each cell states a complete, self-contained rule and rationale in plain text with no icons or diagrams required."
-      },
-      "cell-spacers": {
-        "answer": "yes",
-        "evidence": "Four data rows and two columns are separated cleanly by cell padding and thin horizontal borders without blank spacer rows or columns."
-      },
-      "cell-contrast": {
-        "answer": "yes",
-        "evidence": "Dark slate sans-serif headings and body text sit on a pure white clinical canvas with high contrast well over 4.5:1."
-      }
-    },
-    "consulting": {
-      "do-and-dont-paired-subject": {
-        "answer": "yes",
-        "evidence": "Each row directly contrasts a right and wrong rule on the identical topic across slide titling, rounding, y-axis zeroing, and source attribution."
-      },
-      "do-and-dont-sides-named": {
-        "answer": "yes",
-        "evidence": "Bold column titles \"Do\" and \"Don’t\" sit above a crisp dark rule to name each side."
-      },
-      "do-and-dont-mark-pair": {
-        "answer": "n/a",
-        "evidence": "Only with marks carrying the sides: text column headers (\"Do\" and \"Don’t\") identify the columns instead of paired symbols."
-      },
-      "do-and-dont-not-colour-alone": {
-        "answer": "yes",
-        "evidence": "All cells share neutral dark navy typography on white, so the \"Do\" and \"Don’t\" headings distinguish the columns without colour."
-      },
-      "do-and-dont-names-the-fault": {
-        "answer": "yes",
-        "evidence": "Each Don’t explains the specific harm—forcing the reader to hunt for the point, obscuring magnitude, exaggerating a 3% gap to 30%, and preventing verification."
-      },
-      "do-and-dont-do-first": {
-        "answer": "yes",
-        "evidence": "\"Do\" occupies the left column ahead of \"Don’t\" on the right."
-      },
-      "do-and-dont-text-stands-alone": {
-        "answer": "yes",
-        "evidence": "Every rule carries full guidance and concrete examples entirely through its prose."
-      },
-      "cell-spacers": {
-        "answer": "yes",
-        "evidence": "The two-column table relies on balanced padding and hairline row rules rather than empty spacer rows or columns."
-      },
-      "cell-contrast": {
-        "answer": "yes",
-        "evidence": "Deep navy text on pure white achieves crisp readability well above WCAG AA."
-      }
-    },
-    "editorial": {
-      "do-and-dont-paired-subject": {
-        "answer": "yes",
-        "evidence": "Four matched pairs contrast title style, number rounding, axis start at zero, and chart sourcing side by side."
-      },
-      "do-and-dont-sides-named": {
-        "answer": "yes",
-        "evidence": "The left side is titled \"Do\" and the right side \"Don’t\" above a thin horizontal divider."
-      },
-      "do-and-dont-mark-pair": {
-        "answer": "n/a",
-        "evidence": "Only with marks carrying the sides: \"Do\" and \"Don’t\" column headings name the sides with no marks present."
-      },
-      "do-and-dont-not-colour-alone": {
-        "answer": "yes",
-        "evidence": "Identical charcoal ink is used in both columns, making the \"Do\" and \"Don’t\" headers sufficient without colour."
-      },
-      "do-and-dont-names-the-fault": {
-        "answer": "yes",
-        "evidence": "Every Don’t spells out why the practice fails (e.g., \"$4,213,587.62 hides the size behind its precision\", \"the board cannot check them\")."
-      },
-      "do-and-dont-do-first": {
-        "answer": "yes",
-        "evidence": "Good practices (\"Do\") lead in the left column before bad practices (\"Don’t\") on the right."
-      },
-      "do-and-dont-text-stands-alone": {
-        "answer": "yes",
-        "evidence": "Each item reads as a complete, standalone recommendation with concrete figures like $4.2M and 3% vs 30%."
-      },
-      "cell-spacers": {
-        "answer": "yes",
-        "evidence": "Rows are spaced purely through cell padding and faint warm rules, containing no empty spacer cells."
-      },
-      "cell-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black headings and body copy contrast sharply against the light warm-cream editorial canvas."
-      }
-    },
-    "midnight": {
-      "do-and-dont-paired-subject": {
-        "answer": "yes",
-        "evidence": "Each row pairs a matched Do and Don’t on the same chart-design topic: finding-first titles, rounded figures, zero baselines, and source lines."
-      },
-      "do-and-dont-sides-named": {
-        "answer": "yes",
-        "evidence": "Crisp white \"Do\" and \"Don’t\" headers label the two columns above a white header rule."
-      },
-      "do-and-dont-mark-pair": {
-        "answer": "n/a",
-        "evidence": "Only with marks carrying the sides: the table uses word headings (\"Do\" and \"Don’t\") rather than checkmark/X icons."
-      },
-      "do-and-dont-not-colour-alone": {
-        "answer": "yes",
-        "evidence": "Both columns appear in uniform white text on dark navy, clearly distinguished by the \"Do\" and \"Don’t\" column headings alone."
-      },
-      "do-and-dont-names-the-fault": {
-        "answer": "yes",
-        "evidence": "Each Don’t identifies its failure mode in words (reader left to find the point, precision hiding size, 3% looking like 30%, board unable to check)."
-      },
-      "do-and-dont-do-first": {
-        "answer": "yes",
-        "evidence": "The \"Do\" column appears first on the left, followed by \"Don’t\" on the right."
-      },
-      "do-and-dont-text-stands-alone": {
-        "answer": "yes",
-        "evidence": "Every instruction and fault stands completely on its own wording with no illustrative graphics needed."
-      },
-      "cell-spacers": {
-        "answer": "yes",
-        "evidence": "Generous cell padding and subtle dark-slate row dividers separate items with no blank spacer rows or columns."
-      },
-      "cell-contrast": {
-        "answer": "yes",
-        "evidence": "Pure white headings and text read with very high contrast against the deep midnight-navy background."
-      }
-    },
-    "neutral": {
-      "do-and-dont-paired-subject": {
-        "answer": "yes",
-        "evidence": "Four paired rows compare opposite approaches to titles, numeric rounding, bar baselines, and data sourcing."
-      },
-      "do-and-dont-sides-named": {
-        "answer": "yes",
-        "evidence": "\"Do\" and \"Don’t\" headings sit atop the left and right columns above a crisp black divider."
-      },
-      "do-and-dont-mark-pair": {
-        "answer": "n/a",
-        "evidence": "Only with marks carrying the sides: column headers name the sides directly without paired icons."
-      },
-      "do-and-dont-not-colour-alone": {
-        "answer": "yes",
-        "evidence": "Neutral black ink is used across both columns, so side identity relies entirely on the \"Do\" and \"Don’t\" headings."
-      },
-      "do-and-dont-names-the-fault": {
-        "answer": "yes",
-        "evidence": "Every Don’t explicitly states what goes wrong, such as cutting the axis making a 3% change look like 30%."
-      },
-      "do-and-dont-do-first": {
-        "answer": "yes",
-        "evidence": "\"Do\" is placed in the left column and \"Don’t\" in the right column."
-      },
-      "do-and-dont-text-stands-alone": {
-        "answer": "yes",
-        "evidence": "Every entry expresses complete, actionable guidance purely in words."
-      },
-      "cell-spacers": {
-        "answer": "yes",
-        "evidence": "Clean vertical spacing and thin gray borders separate rows without inserting empty spacer rows or columns."
-      },
-      "cell-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black typography on a pure white background comfortably exceeds WCAG AA contrast."
-      }
-    },
-    "technical": {
-      "do-and-dont-paired-subject": {
-        "answer": "yes",
-        "evidence": "Each row pairs a matched Do and Don’t covering finding-based titles, decision-level rounding, zero-based bars, and chart citations."
-      },
-      "do-and-dont-sides-named": {
-        "answer": "yes",
-        "evidence": "Left and right columns carry \"Do\" and \"Don’t\" headings over a dark header line."
-      },
-      "do-and-dont-mark-pair": {
-        "answer": "n/a",
-        "evidence": "Only with marks carrying the sides: text headers label the two columns with no checkmark or cross marks."
-      },
-      "do-and-dont-not-colour-alone": {
-        "answer": "yes",
-        "evidence": "Both columns share uniform dark navy ink on pale cool gray, distinguished solely by the \"Do\" and \"Don’t\" headers."
-      },
-      "do-and-dont-names-the-fault": {
-        "answer": "yes",
-        "evidence": "Each Don’t describes the concrete problem—leaving the reader to find the point, hiding size behind digits, distorting 3% into 30%, or leaving numbers unverifiable."
-      },
-      "do-and-dont-do-first": {
-        "answer": "yes",
-        "evidence": "The \"Do\" guidance appears on the left before the \"Don’t\" contrast on the right."
-      },
-      "do-and-dont-text-stands-alone": {
-        "answer": "yes",
-        "evidence": "Complete, self-explanatory copy conveys all rules without relying on visual examples or icons."
-      },
-      "cell-spacers": {
-        "answer": "yes",
-        "evidence": "The table formats four rows across two columns with padded cells and fine dividers, using no empty spacer rows or columns."
-      },
-      "cell-contrast": {
-        "answer": "yes",
-        "evidence": "Dark navy text reads crisply against the pale ice-gray slide surface well above 4.5:1."
-      }
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "do-and-dont-paired-subject",
+          "reasons": ["Superseded by the goal-2 re-ask on the revised drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "do-and-dont-sides-named",
+          "reasons": ["Superseded by the goal-2 re-ask on the revised drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "do-and-dont-mark-pair",
+          "reasons": ["Superseded by the goal-2 re-ask on the revised drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "do-and-dont-not-colour-alone",
+          "reasons": ["Superseded by the goal-2 re-ask on the revised drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "do-and-dont-names-the-fault",
+          "reasons": ["Superseded by the goal-2 re-ask on the revised drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "do-and-dont-do-first",
+          "reasons": ["Superseded by the goal-2 re-ask on the revised drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "do-and-dont-text-stands-alone",
+          "reasons": ["Superseded by the goal-2 re-ask on the revised drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "cell-spacers",
+          "reasons": ["Superseded by the goal-2 re-ask on the revised drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "cell-contrast",
+          "reasons": ["Superseded by the goal-2 re-ask on the revised drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "do-and-dont-paired-subject",
+          "reasons": ["Superseded by the goal-2 re-ask on the revised drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "do-and-dont-sides-named",
+          "reasons": ["Superseded by the goal-2 re-ask on the revised drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "do-and-dont-mark-pair",
+          "reasons": ["Superseded by the goal-2 re-ask on the revised drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "do-and-dont-not-colour-alone",
+          "reasons": ["Superseded by the goal-2 re-ask on the revised drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "do-and-dont-names-the-fault",
+          "reasons": ["Superseded by the goal-2 re-ask on the revised drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "do-and-dont-do-first",
+          "reasons": ["Superseded by the goal-2 re-ask on the revised drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "do-and-dont-text-stands-alone",
+          "reasons": ["Superseded by the goal-2 re-ask on the revised drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "cell-spacers",
+          "reasons": ["Superseded by the goal-2 re-ask on the revised drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "cell-contrast",
+          "reasons": ["Superseded by the goal-2 re-ask on the revised drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "do-and-dont-paired-subject",
+          "reasons": ["Superseded by the goal-2 re-ask on the revised drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "do-and-dont-sides-named",
+          "reasons": ["Superseded by the goal-2 re-ask on the revised drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "do-and-dont-mark-pair",
+          "reasons": ["Superseded by the goal-2 re-ask on the revised drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "do-and-dont-not-colour-alone",
+          "reasons": ["Superseded by the goal-2 re-ask on the revised drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "do-and-dont-names-the-fault",
+          "reasons": ["Superseded by the goal-2 re-ask on the revised drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "do-and-dont-do-first",
+          "reasons": ["Superseded by the goal-2 re-ask on the revised drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "do-and-dont-text-stands-alone",
+          "reasons": ["Superseded by the goal-2 re-ask on the revised drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "cell-spacers",
+          "reasons": ["Superseded by the goal-2 re-ask on the revised drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "cell-contrast",
+          "reasons": ["Superseded by the goal-2 re-ask on the revised drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "do-and-dont-paired-subject",
+          "reasons": ["Superseded by the goal-2 re-ask on the revised drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "do-and-dont-sides-named",
+          "reasons": ["Superseded by the goal-2 re-ask on the revised drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "do-and-dont-mark-pair",
+          "reasons": ["Superseded by the goal-2 re-ask on the revised drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "do-and-dont-not-colour-alone",
+          "reasons": ["Superseded by the goal-2 re-ask on the revised drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "do-and-dont-names-the-fault",
+          "reasons": ["Superseded by the goal-2 re-ask on the revised drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "do-and-dont-do-first",
+          "reasons": ["Superseded by the goal-2 re-ask on the revised drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "do-and-dont-text-stands-alone",
+          "reasons": ["Superseded by the goal-2 re-ask on the revised drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "cell-spacers",
+          "reasons": ["Superseded by the goal-2 re-ask on the revised drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "cell-contrast",
+          "reasons": ["Superseded by the goal-2 re-ask on the revised drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "do-and-dont-paired-subject",
+          "reasons": ["Superseded by the goal-2 re-ask on the revised drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "do-and-dont-sides-named",
+          "reasons": ["Superseded by the goal-2 re-ask on the revised drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "do-and-dont-mark-pair",
+          "reasons": ["Superseded by the goal-2 re-ask on the revised drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "do-and-dont-not-colour-alone",
+          "reasons": ["Superseded by the goal-2 re-ask on the revised drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "do-and-dont-names-the-fault",
+          "reasons": ["Superseded by the goal-2 re-ask on the revised drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "do-and-dont-do-first",
+          "reasons": ["Superseded by the goal-2 re-ask on the revised drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "do-and-dont-text-stands-alone",
+          "reasons": ["Superseded by the goal-2 re-ask on the revised drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "cell-spacers",
+          "reasons": ["Superseded by the goal-2 re-ask on the revised drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "cell-contrast",
+          "reasons": ["Superseded by the goal-2 re-ask on the revised drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "do-and-dont-paired-subject",
+          "reasons": ["Superseded by the goal-2 re-ask on the revised drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "do-and-dont-sides-named",
+          "reasons": ["Superseded by the goal-2 re-ask on the revised drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "do-and-dont-mark-pair",
+          "reasons": ["Superseded by the goal-2 re-ask on the revised drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "do-and-dont-not-colour-alone",
+          "reasons": ["Superseded by the goal-2 re-ask on the revised drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "do-and-dont-names-the-fault",
+          "reasons": ["Superseded by the goal-2 re-ask on the revised drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "do-and-dont-do-first",
+          "reasons": ["Superseded by the goal-2 re-ask on the revised drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "do-and-dont-text-stands-alone",
+          "reasons": ["Superseded by the goal-2 re-ask on the revised drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "cell-spacers",
+          "reasons": ["Superseded by the goal-2 re-ask on the revised drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "cell-contrast",
+          "reasons": ["Superseded by the goal-2 re-ask on the revised drawing."],
+          "settledBy": []
+        }
+      ]
     }
-  }
+  ]
 }

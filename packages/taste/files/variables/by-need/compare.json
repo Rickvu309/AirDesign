@@ -78,7 +78,7 @@
     "sizing.gapAnalysis.minimum.w": 960,
     "sizing.headToHead.minimum.h": 320,
     "sizing.headToHead.minimum.w": 1232,
-    "sizing.headToHead.row": 63,
+    "sizing.headToHead.row": 67,
     "sizing.maturityAssessment.minimum.h": 360,
     "sizing.maturityAssessment.minimum.w": 1216,
     "sizing.maturityCell": 52,

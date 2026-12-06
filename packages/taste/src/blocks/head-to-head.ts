@@ -12,11 +12,19 @@ const figures = new Intl.NumberFormat("en", {
   maximumSignificantDigits: fixedFacts.headToHeadSignificantDigits,
 })
 
-function barsOf(kit: Kit, name: string, key: string, row: number, values: readonly (number | null)[]): Child {
+const isPercentage = (name: string) => name.includes("%")
+
+function barsOf(
+  kit: Kit,
+  name: string,
+  key: string,
+  row: number,
+  values: readonly (number | null)[],
+  ceiling: number,
+): Child {
   const bandEdge = kit.number("{layout.region.headToHead.labelBandShare}")
   const labelEdge = kit.number("{layout.region.headToHead.labelEdge}")
   const barEnd = kit.number("{layout.region.headToHead.barEnd}")
-  const ceiling = Math.max(...values.map((value) => value ?? 0)) || 1
   return plotFrame(
     `Bars: ${key}`,
     {
@@ -69,7 +77,7 @@ export const headToHead = defineBlock({
   need: "compare",
   purpose: "Compare two rivals on the same measures, with a shared scale within each pair.",
   guidance:
-    "Keep one rival on each side. Give two to seven measures as [label, [left value, right value]]. Name the unit in the label and say whether higher or lower is better wherever you name a winner. Each row has its own scale. Use null for an unknown, and zero for a measured zero. Optional logos sit with the rival names. For a wider field use competitor grid, and for signed differences use variance chart.",
+    "Keep one rival on each side. Give two to seven measures as [label, [left value, right value]]. Name the unit in the label and say whether higher or lower is better wherever you name a winner. Rows labeled with % share a scale. Compare other measures within each row. Use null for an unknown, and zero for a measured zero. Optional logos sit with the rival names. For a wider field use competitor grid, and for signed differences use variance chart.",
   layout: "grid",
   minimum: { w: "{sizing.headToHead.minimum.w}", h: "{sizing.headToHead.minimum.h}" },
   props: {
@@ -126,6 +134,17 @@ export const headToHead = defineBlock({
       )
     const rivalKeys = keysOf(rivals)
     const rowKeys = keysOf(rows.map(([name]) => name))
+    const percentages = rows.filter(([name]) => isPercentage(name))
+    const percentageCeiling = Math.max(
+      fixedFacts.percentPerWhole,
+      ...percentages.flatMap(([, values]) => values.map((value) => value ?? 0)),
+    )
+    const scaleNote =
+      percentages.length === rows.length
+        ? "All bars share a percentage scale."
+        : percentages.length > 1
+          ? "Percentage rows share a scale. Compare other bars within their row."
+          : "Compare bar lengths within each row."
     const heads = [
       heading(rivals[0]!, rivalKeys[0]!, leftLogo, leftLogoRatio, 0),
       heading(rivals[1]!, rivalKeys[1]!, rightLogo, rightLogoRatio, 2),
@@ -162,11 +181,19 @@ export const headToHead = defineBlock({
                       ),
                     ]
                   : []),
-                barsOf(kit, name, key, row, values),
+                barsOf(
+                  kit,
+                  name,
+                  key,
+                  row,
+                  values,
+                  isPercentage(name) ? percentageCeiling : Math.max(...values.map((value) => value ?? 0)) || 1,
+                ),
               ]
             }),
           ],
         ),
+        kit.part("caption", { name: "Scale note", text: scaleNote }),
       ],
     )
   },

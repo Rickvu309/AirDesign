@@ -20,6 +20,7 @@ it("draws equal amounts at equal lengths on either side of a shared measure", ()
   expect(left?.box.w).toBeCloseTo(right?.box.w ?? 0)
   expect(left!.box.x + left!.box.w).toBeLessThan(right!.box.x)
   expect(bars[0]!.box.w / bars[1]!.box.w).toBeCloseTo(97 / 91)
+  expect(bars[0]!.box.w / bars[4]!.box.w).toBeCloseTo(97 / 92)
   expect(
     wordsOf("head-to-head", {
       rows: [

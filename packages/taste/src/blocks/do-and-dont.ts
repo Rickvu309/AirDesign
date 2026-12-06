@@ -1,4 +1,5 @@
-import { BlockPropertyError, items, names } from "../block-props.js"
+import { BlockPropertyError, items, names, text } from "../block-props.js"
+import { titleMeaning, withTitle } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 import { pairedFrame } from "./table.js"
 
@@ -11,13 +12,14 @@ export const doAndDont = defineBlock({
   layout: "grid",
   minimum: { w: "{sizing.doAndDont.minimum.w}" },
   props: {
+    title: text("", titleMeaning),
     headings: names(["Do", "Don’t"], { min: 2, max: 2 }),
     pairs: items(
       ["do", "dont"],
       [
         {
-          do: "State the finding in the title: “Churn fell 4 points after the new onboarding”",
-          dont: "Title the slide with its topic: “Churn update” leaves the reader to find the point",
+          do: "Lead with the finding: “New onboarding cut churn by 4 points”",
+          dont: "Use a topic title: “Churn update” leaves out what changed",
         },
         {
           do: "Round to what the decision needs: $4.2M",
@@ -36,7 +38,7 @@ export const doAndDont = defineBlock({
     ),
   },
   variants: [],
-  build: ({ headings, pairs }, kit) => {
+  build: ({ title, headings, pairs }, kit) => {
     const half = pairs.findIndex(({ do: right, dont: wrong }) => right.trim() === "" || wrong.trim() === "")
     if (half >= 0)
       throw new BlockPropertyError(
@@ -44,12 +46,13 @@ export const doAndDont = defineBlock({
         `do-and-dont: pair ${String(half + 1)} has only one half. Write both the do and the don't about the same thing; a point with no fix belongs in a warning.`,
       )
     const [doHeading = "", dontHeading = ""] = headings
-    return pairedFrame(kit, {
+    const table = pairedFrame(kit, {
       root: "Do and don't",
       sides: ["Do", "Don’t"],
       headings: [doHeading, dontHeading],
       pairs: pairs.map(({ do: right, dont: wrong }) => [right.trim(), wrong.trim()] as const),
     })
+    return withTitle(kit, title, table)
   },
   advice: "Keep the pairs that matter on this slide and move the rest to a second do and don't.",
 })
