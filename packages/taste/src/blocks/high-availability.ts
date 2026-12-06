@@ -189,7 +189,7 @@ export const highAvailability = defineBlock({
           links,
           path,
           limits: poster,
-          frame: "Dashed frame: availability zone",
+          frame: "Dashed frame: region or availability zone",
           route: "Numbered step on the surviving route, as in Steps",
           job: "Serves checkout",
           split: "split it into two diagrams, one per group of tiers, and repeat the load balancer in both",

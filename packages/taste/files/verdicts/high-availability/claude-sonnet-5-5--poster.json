@@ -1,0 +1,297 @@
+{
+  "block": "high-availability",
+  "variant": "poster",
+  "definition": "sha256:ad925a6c477b331ad43518f3c5393ab412f165af2c29fa21828ae3a55c4c4a62",
+  "checklist": "sha256:d328f003d9fe2c68d17bfeed2bd50cca854d6685d37bb76937a5b07f36b0bef9",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-06",
+  "images": {
+    "clinical": "sha256:6ebc813efe30e927d8ccf5f63c462e4415242165ea4257665a09667b5f557d88",
+    "consulting": "sha256:79f460b5a9526823020f8389edca1efe0a01ccf91d4c9bfb1351c620f247874d",
+    "editorial": "sha256:1b1f384610a6914ceaed91bf012c56fe55f98325e54f9191c1c68577061be833",
+    "midnight": "sha256:3572d5d9b748046f9c4599f27e953231795a4f7714a61a6694c8ea0f2a9c90ee",
+    "neutral": "sha256:822da157043b600409581652024f379014a7c1821ce90465518f98b4513bfa6e",
+    "technical": "sha256:648c5ade34d5c806cd5ec308b0872cdb010497f48450bcb9d32ace1c0b0a5edd"
+  },
+  "answers": {
+    "clinical": {
+      "high-availability-one-region": {
+        "answer": "yes",
+        "evidence": "Dashed frame titled 'AWS Region eu-west-1 (Ireland) · normally all zones serve traffic' holds eu-west-1a, 1b and 1c on a white clinical page, each with web, API and orders cards."
+      },
+      "high-availability-mirrored-roles": {
+        "answer": "yes",
+        "evidence": "Each zone row repeats WEB SERVER Web 1a/1b/1c, CONTAINER API 1a/1b/1c and DATABASE Orders 1a/1b/1c in the same columns, so roles pair by column."
+      },
+      "high-availability-shared-group": {
+        "answer": "yes",
+        "evidence": "Pale blue 'Web group' band runs vertically through the web server cards of all three zones; the single Checkout balancer sits at region level left of the zones, with arrows to each zone."
+      },
+      "high-availability-health-and-route": {
+        "answer": "yes",
+        "evidence": "Zone header reads 'eu-west-1a · lost'; balancer says 'Checks health' and its branch arrows are labelled 'If alive HTTP'; navy steps 1-2-3 trace the route through eu-west-1b."
+      },
+      "high-availability-scoped-path": {
+        "answer": "yes",
+        "evidence": "Only web, container API and database cards per zone with HTTP and SQL links; no subnets or other infrastructure; the database appears only as the last hop of the surviving route."
+      },
+      "high-availability-key": {
+        "answer": "yes",
+        "evidence": "Key has 'Dashed frame: availability zone' and 'Numbered step on the surviving route, as in Steps'; the blue band and region frame are labelled in place; nothing repeated."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Labels such as 'If alive HTTP' sit on the balancer branch arrows, and HTTP/SQL labels sit above the arrows between cards in each row."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Cards use 'Serves pages', 'Prices orders', 'Stores orders' and the Steps list reuses 'healthy zone', 'order', HTTP and SQL consistently."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the poster is a card-and-arrow zone diagram with a Steps list at right."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only HTTP, SQL, API and the AWS zone names appear, all standard or named on the cards; no invented short forms."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark charcoal text on white and pale grey-blue cards; white digits on navy step circles; all well above 4.5:1."
+      }
+    },
+    "consulting": {
+      "high-availability-one-region": {
+        "answer": "yes",
+        "evidence": "Serif-titled consulting poster; dashed region frame 'AWS Region eu-west-1 (Ireland) · normally all zones serve traffic' contains zones 1a, 1b, 1c, each a full web/API/orders row."
+      },
+      "high-availability-mirrored-roles": {
+        "answer": "yes",
+        "evidence": "Grey cards line up in three identical columns, Web 1a/1b/1c, API 1a/1b/1c, Orders 1a/1b/1c, so each role pairs across zones."
+      },
+      "high-availability-shared-group": {
+        "answer": "yes",
+        "evidence": "Lavender 'Web group' band passes behind the web server card in each zone; the Checkout balancer is at region level on the left, outside any zone frame."
+      },
+      "high-availability-health-and-route": {
+        "answer": "yes",
+        "evidence": "'eu-west-1a · lost' header, balancer 'Checks health', 'If alive HTTP' on the branch lines, and black numbered steps 1-3 passing through eu-west-1b."
+      },
+      "high-availability-scoped-path": {
+        "answer": "yes",
+        "evidence": "Rows stop at web server, API container and orders database with HTTP and SQL arrows; no extra network detail beyond the surviving route."
+      },
+      "high-availability-key": {
+        "answer": "yes",
+        "evidence": "Bottom key explains the dashed zone frame and the numbered step marker, matching the Steps list at right; no duplicate entries."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "'If alive HTTP' text sits beside each branch arrow leaving the balancer; HTTP and SQL words sit directly over their arrows."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Step text 'Sends the order on · HTTP' and 'Writes the order · SQL' echoes the card words 'Prices orders' and 'Stores orders'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside bars: this is a three-row zone diagram of cards joined by arrows."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Abbreviations are HTTP, SQL and API only, familiar protocol or service terms also used in the Steps list."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black serif title and dark sans labels on white and light grey; white numerals on black circles; strong contrast throughout."
+      }
+    },
+    "editorial": {
+      "high-availability-one-region": {
+        "answer": "yes",
+        "evidence": "On a cream page, the region frame 'AWS Region eu-west-1 (Ireland) · normally all zones serve traffic' encloses the three named zones eu-west-1a/1b/1c with full stacks."
+      },
+      "high-availability-mirrored-roles": {
+        "answer": "yes",
+        "evidence": "Beige cards repeat Web, API and Orders per zone with matching suffixes 1a/1b/1c in aligned columns."
+      },
+      "high-availability-shared-group": {
+        "answer": "yes",
+        "evidence": "Blush-pink 'Web group' column spans all three web server cards; balancer at region level shows scope by its arrows into every zone."
+      },
+      "high-availability-health-and-route": {
+        "answer": "yes",
+        "evidence": "eu-west-1a is headed 'lost', 'If alive HTTP' labels sit on branch arrows from the health-checking balancer, and steps 1-2-3 run through eu-west-1b."
+      },
+      "high-availability-scoped-path": {
+        "answer": "yes",
+        "evidence": "Only serving cards (web, API, orders) and HTTP/SQL arrows are drawn; the database is just the end of the route."
+      },
+      "high-availability-key": {
+        "answer": "yes",
+        "evidence": "Key lists 'Dashed frame: availability zone' and the numbered step mark; Web group band and region are named in place."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "'If alive HTTP' is set next to the two branch arrows leaving the Checkout balancer; HTTP and SQL sit on their own arrows."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Routes to the healthy zone · HTTP' and 'Writes the order · SQL' use the same words as the cards and arrow labels."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: cream-background zone diagram with arrows between cards."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only HTTP, SQL, API appear; no coined abbreviations such as AZ or LB."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark brown-black text on cream and beige cards, white digits on black circles; contrast is clearly above 4.5:1."
+      }
+    },
+    "midnight": {
+      "high-availability-one-region": {
+        "answer": "yes",
+        "evidence": "Dark navy page; dashed region frame 'AWS Region eu-west-1 (Ireland) · normally all zones serve traffic' holds zones eu-west-1a, 1b, 1c, each a populated row."
+      },
+      "high-availability-mirrored-roles": {
+        "answer": "yes",
+        "evidence": "Slightly lighter navy cards repeat Web/API/Orders with 1a, 1b, 1c suffixes in the same three columns."
+      },
+      "high-availability-shared-group": {
+        "answer": "yes",
+        "evidence": "A faint blue 'Web group' column crosses the web server cards of all zones; the balancer sits at region level feeding every zone."
+      },
+      "high-availability-health-and-route": {
+        "answer": "yes",
+        "evidence": "'eu-west-1a · lost' header, balancer 'Checks health', 'If alive HTTP' labels, and white numbered circles 1-2-3 through eu-west-1b."
+      },
+      "high-availability-scoped-path": {
+        "answer": "yes",
+        "evidence": "Rows show only web server, container API and orders database with HTTP and SQL; nothing beyond the serving tier."
+      },
+      "high-availability-key": {
+        "answer": "yes",
+        "evidence": "Key shows the dashed zone frame swatch and a white numbered circle for 'Numbered step on the surviving route, as in Steps'; no redundant entries."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Branch labels 'If alive HTTP' sit beside their arrows from the balancer; HTTP/SQL labels sit above the arrows in each row."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Steps 'Sends the order on · HTTP' and 'Writes the order · SQL' use the same terms as arrow labels and cards."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars: dark-mode card diagram with arrows and a Steps list."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only HTTP, SQL and API; no new shortened names."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White and pale text on near-black navy and slightly lighter navy cards; dark digits on white step circles; high contrast."
+      }
+    },
+    "neutral": {
+      "high-availability-one-region": {
+        "answer": "yes",
+        "evidence": "White neutral page; the dashed 'AWS Region eu-west-1 (Ireland) · normally all zones serve traffic' frame contains three named zones, each with web, API and orders cards."
+      },
+      "high-availability-mirrored-roles": {
+        "answer": "yes",
+        "evidence": "Light grey cards Web 1a/1b/1c, API 1a/1b/1c, Orders 1a/1b/1c align in columns so same-role replicas pair up."
+      },
+      "high-availability-shared-group": {
+        "answer": "yes",
+        "evidence": "Pale periwinkle 'Web group' band covers the web cards across zones; the Checkout balancer at region level connects into each zone."
+      },
+      "high-availability-health-and-route": {
+        "answer": "yes",
+        "evidence": "eu-west-1a marked 'lost', balancer 'Checks health' with 'If alive HTTP' branch labels, dark steps 1-2-3 through eu-west-1b."
+      },
+      "high-availability-scoped-path": {
+        "answer": "yes",
+        "evidence": "Only serving-tier cards with HTTP and SQL arrows; no storage or network internals beyond the route."
+      },
+      "high-availability-key": {
+        "answer": "yes",
+        "evidence": "Key has the dashed-frame swatch for availability zone and a numbered step marker matching the Steps column."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "'If alive HTTP' labels sit by the arrows leaving the balancer; HTTP and SQL sit over the arrows between cards."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Steps text 'Routes to the healthy zone · HTTP' matches the arrow labels and the cards' plain verbs."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: a zone-by-zone card diagram with arrows."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "HTTP, SQL, API only; each is a standard term used also in the Steps list."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black grotesque text on white and light grey cards, white digits on black circles; contrast comfortably over 4.5:1."
+      }
+    },
+    "technical": {
+      "high-availability-one-region": {
+        "answer": "yes",
+        "evidence": "Off-white technical page; dashed 'AWS Region eu-west-1 (Ireland) · normally all zones serve traffic' frame holds eu-west-1a, 1b, 1c with three-card rows."
+      },
+      "high-availability-mirrored-roles": {
+        "answer": "yes",
+        "evidence": "Web, API and Orders cards repeat per zone with 1a/1b/1c suffixes in aligned columns, making replica pairs obvious."
+      },
+      "high-availability-shared-group": {
+        "answer": "yes",
+        "evidence": "Blue-lavender 'Web group' column spans the three web server cards; the balancer is outside the zones at region scope with arrows into each."
+      },
+      "high-availability-health-and-route": {
+        "answer": "yes",
+        "evidence": "'eu-west-1a · lost' header, 'Checks health' on the balancer, 'If alive HTTP' branch labels, and numbered steps 1-3 through eu-west-1b."
+      },
+      "high-availability-scoped-path": {
+        "answer": "yes",
+        "evidence": "The drawing holds only web, API container and orders database per zone plus HTTP/SQL links; no extra infrastructure."
+      },
+      "high-availability-key": {
+        "answer": "yes",
+        "evidence": "Key explains the dashed availability-zone frame and the numbered step circle; the band and region frame carry their own labels."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each 'If alive HTTP' label is beside the balancer branch arrow it names; HTTP/SQL labels sit on the row arrows."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Writes the order · SQL' and 'Sends the order on · HTTP' match the SQL and HTTP labels and card text 'Stores orders'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category-label bars: it is a three-zone diagram of boxes and arrows."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only HTTP, SQL, API are used; no invented abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Black and dark grey text on near-white and pale grey-blue cards; white numerals on dark circles; high contrast."
+      }
+    }
+  }
+}
