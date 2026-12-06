@@ -5,10 +5,7 @@ import {
   bigNumberSpecimens,
   flowArrowSpecimens,
   lineSpecimens,
-  milestoneSpecimens,
   statusMarkSpecimens,
-  tableSpecimens,
-  tickSpecimens,
   titledBoxSpecimens,
 } from "./judge-part-specimens.mjs"
 import { nodeSpecimens } from "./judge-node-specimens.mjs"
@@ -31,6 +28,7 @@ import { kickerSpecimens } from "./judge-kicker-specimens.mjs"
 import { heatCellSpecimens } from "./judge-heat-cell-specimens.mjs"
 import { cellSpecimens } from "./judge-cell-specimens.mjs"
 import { mapPinSpecimens } from "./judge-map-pin-specimens.mjs"
+import { milestoneSpecimens } from "./judge-milestone-specimens.mjs"
 import { regionSpecimens } from "./judge-region-specimens.mjs"
 import { setSpecimens } from "./judge-set-specimens.mjs"
 import { operatorSpecimens } from "./judge-operator-specimens.mjs"
@@ -43,6 +41,7 @@ import { progressBarSpecimens } from "./judge-progress-bar-specimens.mjs"
 import { whiskerSpecimens } from "./judge-whisker-specimens.mjs"
 import { logoSpecimens } from "./judge-logo-specimens.mjs"
 import { iconBadgeSpecimens } from "./judge-icon-badge-specimens.mjs"
+import { tickSpecimens } from "./judge-tick-specimens.mjs"
 import { tickBoxSpecimens } from "./judge-tick-box-specimens.mjs"
 import { swimlaneSpecimens } from "./judge-swimlane-specimens.mjs"
 import { colorScaleSpecimens } from "./judge-color-scale-specimens.mjs"
@@ -60,6 +59,7 @@ import { segmentSpecimens } from "./judge-segment-specimens.mjs"
 import { timeAxisSpecimens } from "./judge-time-axis-specimens.mjs"
 import { sourceLineSpecimens } from "./judge-source-line-specimens.mjs"
 import { rowSpecimens } from "./judge-row-specimens.mjs"
+import { headerRowSpecimens } from "./judge-header-row-specimens.mjs"
 import { legendSpecimens } from "./judge-legend-specimens.mjs"
 import { barSpecimens } from "./judge-bar-specimens.mjs"
 import { arrowSpecimens } from "./judge-arrow-specimens.mjs"
@@ -145,7 +145,7 @@ export const specimenRegistry = {
   sparkline: sparklineSpecimens,
   boundary: boundarySpecimens,
   tier: tierSpecimens,
-  "header-row": (kit) => tableSpecimens(kit, "header-row"),
+  "header-row": headerRowSpecimens,
   cell: cellSpecimens,
   tile: tileSpecimens,
   set: setSpecimens,

@@ -9,7 +9,7 @@ const box = (x, y, w, h) => ({ x, y, w, h, rotation: 0, flipH: false, flipV: fal
 const fixed = { w: "fixed", h: "fixed" }
 const at = (x, y, w, h) => ({ absolute: true, box: box(x, y, w, h), sizing: fixed })
 
-function specimen(column, width, children, { emphasis = "default", hard, empty } = {}) {
+function specimen(column, width, children, { emphasis = "default", hard, empty, tall = height } = {}) {
   return {
     column,
     hard,
@@ -18,7 +18,7 @@ function specimen(column, width, children, { emphasis = "default", hard, empty }
     node: {
       type: "frame",
       name: hard ?? "Step line treatments",
-      props: { box: box(0, 0, width, height), sizing: fixed },
+      props: { box: box(0, 0, width, tall), sizing: fixed },
       children,
     },
   }
@@ -45,14 +45,21 @@ export function stepLineSpecimens(kit) {
       ]
     }
     const top = (height - drop) / 2
-    const barWidth = Math.round(span * 0.16)
-    const barMid = Math.round((span - barWidth) / 2)
-    const barEnd = span - barWidth
-    const low = 76
-    const high = low - drop / 2
-    const base = 100
-    const bar = (name, tone, x, y, h) => kit.part("bar", { name, orientation: "vertical", tone }, at(x, y, barWidth, h))
-
+    const rising = (emphasis, bottom) => {
+      const rise = drop / 3
+      const run = span / 4
+      return [0, 1, 2, 3].flatMap((index) => {
+        const level = bottom - rise * index
+        const x = Math.round(run * index)
+        const next = Math.round(run * (index + 1))
+        const tread = step(`Level ${index + 1}`, emphasis, x, level - weight / 2, next - x, weight)
+        if (index === 3) return [tread]
+        return [
+          tread,
+          step(`Rise ${index + 1}`, emphasis, next - weight / 2, level - rise - weight / 2, weight, rise + weight),
+        ]
+      })
+    }
     return [
       ...["default", "emphasised", "muted"].map((emphasis) =>
         specimen(column, span, stairs(emphasis, top), { emphasis }),
@@ -60,28 +67,13 @@ export function stepLineSpecimens(kit) {
       specimen(
         column,
         Math.max(span, longLabelWidth),
-        [label("Relapse-free survival after second-line treatment", 0, 6, longLabelWidth), ...stairs("emphasised", 70)],
-        { hard: "Long text" },
+        [label("Relapse-free survival after second-line treatment", 0, 0, longLabelWidth), ...stairs("emphasised", 88)],
+        { hard: "Long text", tall: 88 + drop },
       ),
-      specimen(
-        column,
-        span,
-        [
-          step("Leading connector", "default", barWidth, low - weight / 2, barMid - barWidth, weight),
-          step(
-            "Trailing connector",
-            "default",
-            barMid + barWidth,
-            high - weight / 2,
-            barEnd - barMid - barWidth,
-            weight,
-          ),
-          bar("Opening total", "total", 0, low, base - low),
-          bar("Increase", "positive", barMid, high, low - high),
-          bar("Closing total", "total", barEnd, high, base - high),
-        ],
-        { hard: "Empty text", empty: true },
-      ),
+      specimen(column, span, rising("default", top + drop), {
+        hard: "Empty text",
+        empty: true,
+      }),
       specimen(column, span + 80, [...stairs("emphasised", top), label("62.4%", span + 12, top + drop - 13, 68)], {
         hard: "Number text",
       }),

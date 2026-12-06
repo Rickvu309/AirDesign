@@ -85,11 +85,13 @@ const layouts = new Map([
   ["equation", { ...byColumn, ...equalColumns, explicitHardCases: true, sizes: ["Body", "Heading", "Title"] }],
   ["flow-arrow", flowArrow],
   ["heat-cell", { ...byColumn, ...equalColumns }],
+  ["header-row", { explicitHardCases: true, emptyHeight: 88, rowExtras: { "Long text": 64 } }],
   [
     "icon-badge",
     {
       ...byColumn,
-      ...equalColumns,
+      columns: [234, 770, 1306],
+      widths: [536, 536, 536],
       explicitHardCases: true,
       sizes: ["Small", "Medium", "Large"],
       emptyTitle: "Without label",
@@ -163,7 +165,7 @@ const layouts = new Map([
   ],
   ["picture-mask", { ...byColumn, explicitHardCases: true }],
   ["point", { ...byColumn, explicitHardCases: true }],
-  ["progress-bar", { ...byColumn, explicitHardCases: true, sizes: ["Thin", "Small", "Regular"] }],
+  ["progress-bar", { ...byColumn, explicitHardCases: true, sizes: ["Thin", "Small", "Regular"], emptyHeight: 64 }],
   [
     "range-bar",
     {
@@ -251,9 +253,25 @@ const layouts = new Map([
       ink: { left: 12 },
     },
   ],
-  ["step-line", { ...equalColumns, ...byColumn, explicitHardCases: true, emptyTitle: "No labels" }],
+  [
+    "step-line",
+    {
+      ...equalColumns,
+      ...byColumn,
+      ...leftHeadings,
+      explicitHardCases: true,
+      emptyTitle: "No labels",
+      emptyHeight: 120,
+      rowExtras: { "Long text": 24 },
+      ink: { left: 12 },
+    },
+  ],
   ["tag", equalColumns],
-  ["tick-box", { ...equalColumns, ...byColumn, explicitHardCases: true, content: { align: "center-left" } }],
+  ["tick", { ...byColumn, explicitHardCases: true, columns: [234, 700, 1226], widths: [430, 490, 616] }],
+  [
+    "tick-box",
+    { ...equalColumns, ...byColumn, explicitHardCases: true, content: { align: "center-left" }, ink: { left: 40 } },
+  ],
   ["target-mark", { ...byColumn, ...equalColumns, explicitHardCases: true, emptyTitle: "No label", emptyHeight: 64 }],
   [
     "threshold-label",

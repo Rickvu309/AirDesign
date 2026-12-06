@@ -1,3 +1,5 @@
+const labelWidth = 384
+
 export function iconBadgeSpecimens(kit) {
   const treatments = ["default", "emphasised", "muted"].map((emphasis) => ({
     emphasis,
@@ -13,7 +15,17 @@ export function iconBadgeSpecimens(kit) {
     ["small", "medium", "large"].map((size, column) => {
       const props = { emphasis, size }
       const children = shapes.map((shape) => kit.part("icon-badge", { ...props, name: `${shape} badge`, icon, shape }))
-      if (label) children.push(kit.part("label", { text: label, size: "small" }, { sizing: { w: "fill", h: "hug" } }))
+      if (label)
+        children.push(
+          kit.part(
+            "label",
+            { text: label, size: "small" },
+            {
+              box: { x: 0, y: 0, w: labelWidth, h: 0, rotation: 0, flipH: false, flipV: false },
+              sizing: { w: "fixed", h: "hug" },
+            },
+          ),
+        )
       return {
         hard,
         props,

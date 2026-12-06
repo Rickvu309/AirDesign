@@ -13,9 +13,11 @@ const cases = [
   { hard: "Number text", share: 0.9825, label: "98.25%" },
 ]
 
+const box = (x, y, w, h) => ({ x, y, w, h, rotation: 0, flipH: false, flipV: false })
+const padding = { t: 0, r: 0, b: 0, l: 0 }
+const labelGap = 12
+
 export function progressBarSpecimens(kit) {
-  const box = (y, w, h) => ({ x: 0, y, w, h, rotation: 0, flipH: false, flipV: false })
-  const fixed = { w: "fixed", h: "fixed" }
   return cases.flatMap(({ hard, emphasis = "default", share, label }) =>
     sizes.map(({ size, width, height }, column) => {
       const thickness = kit.number(height)
@@ -29,7 +31,11 @@ export function progressBarSpecimens(kit) {
         node: {
           type: "frame",
           name: "Progress toward target",
-          props: { box: box(0, width, 104), sizing: fixed },
+          props: {
+            box: box(0, 0, width, 0),
+            sizing: { w: "fixed", h: "hug" },
+            layout: { mode: "column", gap: labelGap, padding, align: "top-left" },
+          },
           children: [
             ...(empty
               ? []
@@ -37,13 +43,14 @@ export function progressBarSpecimens(kit) {
                   kit.part(
                     "label",
                     { name: "Share of target", text: label, size: "caption", emphasis },
-                    { absolute: true, box: box(0, width, 0), sizing: { w: "fixed", h: "hug" } },
+                    {
+                      sizing: { w: "fill", h: "hug" },
+                    },
                   ),
                 ]),
             kit.part("progress-bar", props, {
-              absolute: true,
-              box: box(76 - thickness / 2, width, thickness),
-              sizing: fixed,
+              box: box(0, 0, width, thickness),
+              sizing: { w: "fill", h: "fixed" },
             }),
           ],
         },

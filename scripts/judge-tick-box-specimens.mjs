@@ -28,8 +28,10 @@ export function tickBoxSpecimens(kit) {
     { hard: "Empty text", items: states.map(({ state }) => ({ state, text: "" })) },
     { hard: "Number text", items: [{ state: "done", text: "1,248.75" }] },
   ]
+  const scales = [0.8, 1, 1.5]
+  const slot = Math.ceil(kit.number("{part.tick-box.size}") * Math.max(...scales))
   return cases.flatMap(({ hard, items, emphasis = "default" }) =>
-    [0.8, 1, 1.5].map((scale, column) => ({
+    scales.map((scale, column) => ({
       hard,
       column,
       props: { emphasis },
@@ -39,11 +41,13 @@ export function tickBoxSpecimens(kit) {
         props: { sizing: hug, layout: { mode: "column", gap: 6, padding, align: "top-left" } },
         children: items.map(({ state, text }) => {
           const mark = scaleMark(kit.part("tick-box", { name: "Mark", state, emphasis }), scale, kit)
+          const stacked = items.length > 1
           return {
             type: "frame",
             name: state,
             props: {
-              sizing: hug,
+              sizing: stacked ? { w: "hug", h: "fixed" } : hug,
+              ...(stacked ? { box: { x: 0, y: 0, w: 0, h: slot, rotation: 0, flipH: false, flipV: false } } : {}),
               layout: { mode: "row", gap: 16, padding, align: hard === "Long text" ? "top-left" : "center-left" },
             },
             children: [
