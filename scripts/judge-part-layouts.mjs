@@ -142,6 +142,7 @@ const layouts = new Map([
         { treatment: "badge", size: "regular" },
         { treatment: "badge", size: "large" },
       ],
+      ink: { top: 48 },
     },
   ],
   ["map-pin", { ...byColumn, ...equalColumns }],
