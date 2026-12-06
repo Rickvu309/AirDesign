@@ -4,6 +4,7 @@ import { checkLayout, type LayoutFrame, type PartNode, type TemplateNode } from 
 import type { Kit } from "../parts/define-part.js"
 import type { Family } from "./families.js"
 import type { Need } from "./needs.js"
+import type { Spacing } from "./near-fit.js"
 
 type Measure = `{${string}}`
 export type Minimum = { readonly w: Measure | number; readonly h?: Measure | number }
@@ -57,6 +58,7 @@ export function defineBlock<const S extends Schema, const F extends string = "de
   readonly fitNotes?: readonly string[]
   readonly bodyWidthAdvice?: { readonly field: keyof S & string; readonly note: string }
   readonly fit?: (laid: Laid) => void
+  readonly spacing?: Spacing
 }) {
   const forms: readonly string[] = definition.forms ?? ["default"]
   const minimumFor = (form: string, props: Values<S>, kit: Kit): Minimum => {

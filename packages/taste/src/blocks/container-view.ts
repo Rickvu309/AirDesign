@@ -91,7 +91,7 @@ function drawing(input: ContainerInput, finding: string, form: RowsForm, kit: Ki
   const icons = kit.number("{sizing.containerView.icons}") > 0
   const parts = drawnParts(input, icons)
   const compactKey = compact && protocols !== ""
-  const rankGap = kit.number(
+  const rankGap = kit.tight(
     compactKey ? "{sizing.containerView.glossaryRankGap}" : "{sizing.containerView.denseRankGap}",
   )
   const graph = rowsLayout(
@@ -101,8 +101,8 @@ function drawing(input: ContainerInput, finding: string, form: RowsForm, kit: Ki
       limits: { across, ...(compact ? { cardWidth: kit.number("{sizing.containerView.denseCard.w}") } : {}) },
       gap: {
         column: kit.number(compact ? "{sizing.containerView.denseColumnGap}" : "{sizing.containerView.columnGap}"),
-        row: compact ? rankGap : kit.number("{sizing.containerView.rowGap}"),
-        people: compact ? rankGap : kit.number("{sizing.containerView.peopleGap}"),
+        row: compact ? rankGap : kit.tight("{sizing.containerView.rowGap}"),
+        people: compact ? rankGap : kit.tight("{sizing.containerView.peopleGap}"),
         side: kit.number(compact ? "{space.400}" : "{sizing.containerView.sideGap}"),
         ...(compact
           ? { externalColumn: kit.number("{sizing.containerView.denseExternalGap}"), label: kit.number("{space.075}") }
@@ -179,6 +179,12 @@ export const containerView = defineBlock({
   fitNotes: [
     "List parts in the order the main flow runs. Cards fill each boundary left to right, then wrap; outside parts sit to the right and people above. A link must join cards that sit side by side or one above the other. A link that skips a card, or crosses a wrapped row, is refused with the order to use. Keep `says` to 10 characters or fewer here.",
   ],
+  spacing: {
+    "sizing.containerView.peopleGap": "{space.600}",
+    "sizing.containerView.rowGap": "{space.600}",
+    "sizing.containerView.denseRankGap": "{space.600}",
+    "sizing.containerView.glossaryRankGap": "{space.600}",
+  },
   advice: split,
   formOf,
   bodyWidthAdvice: { field: "elements", note: "Use up to four containers, two per row, on a 4:3 slide." },

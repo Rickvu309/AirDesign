@@ -106,10 +106,12 @@ export function partKits({
       theme = newDeckTheme,
       variables = variablesOf(theme, formats[0]!.size),
       used = () => {},
+      squeeze = {},
     }: {
       readonly theme?: Theme
       readonly variables?: Variables
       readonly used?: (part: string, owner: string, props: unknown) => void
+      readonly squeeze?: Readonly<Record<string, number>>
     } = {},
   ): Kit {
     return {
@@ -127,6 +129,8 @@ export function partKits({
       },
       labelSize: (text, style = "caption", width) => estimateLabel(textFromMarkdown(text, style), theme, width ?? null),
       number: (reference) => numberVariable(variables, reference.slice(1, -1)),
+      tight: (reference) => squeeze[reference.slice(1, -1)] ?? numberVariable(variables, reference.slice(1, -1)),
+      space: (reference) => squeeze[reference.slice(1, -1)] ?? reference,
       part(name, props = {}, { children, layout, ...at } = {}) {
         if (owner.tier === "simple") throw new Error(`${owner.name}: a simple part draws only layers`)
         const part = registered.get(name)

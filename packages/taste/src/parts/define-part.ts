@@ -22,6 +22,8 @@ type LayerKit = {
 }
 
 export type Kit = LayerKit & {
+  readonly tight: (reference: `{${string}}`) => number
+  readonly space: <R extends `{${string}}`>(reference: R) => R | number
   readonly icons: IconPolicy
   readonly legendNames: (
     entries: readonly LegendEntry[],

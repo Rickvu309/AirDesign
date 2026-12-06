@@ -131,6 +131,12 @@ export const dynamicView = defineBlock({
     ),
   },
   variants: [],
+  spacing: {
+    "space.150": "{space.050}",
+    "space.100": "{space.050}",
+    "space.050": "{space.025}",
+    "sizing.stepRoute.zoneInset": "{part.boundary.zone.inset}",
+  },
   advice: "Shorten step labels or split the view by scenario.",
   build: ({ parts, zones, links, steps, scenario, view, scope, title }, kit) => {
     checkSteps(steps, links, refuse, alternatives)

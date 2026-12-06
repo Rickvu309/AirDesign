@@ -156,6 +156,7 @@ export const highAvailability = defineBlock({
     path: names(["Checkout ALB", "EC2 1b", "New primary"], { min: 2, max: poster.path, deferMax: true }),
   },
   variants: [],
+  spacing: { "gap.group": "{space.100}" },
   advice: "Use shorter link labels, fewer parts, or split it across slides.",
   build: (input, kit) => {
     const { title, region, elements, zones: raw, lost, links, path } = input
@@ -234,7 +235,7 @@ export const highAvailability = defineBlock({
           flipV: false,
         },
         sizing: { w: "fixed", h: "fixed" },
-        layout: { mode: "column", gap: "{gap.group}", padding: flat, align: "center-center" },
+        layout: { mode: "column", gap: kit.space("{gap.group}"), padding: flat, align: "center-center" },
       },
       children: [
         ...(title.trim() === "" ? [] : [kit.part("header", { name: "Title", text: title, size: "small" })]),

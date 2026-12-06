@@ -217,6 +217,12 @@ export const authFlow = defineBlock({
     ),
   },
   variants: [],
+  spacing: {
+    "space.150": "{space.050}",
+    "space.100": "{space.050}",
+    "space.050": "{space.025}",
+    "sizing.stepRoute.zoneInset": "{part.boundary.zone.inset}",
+  },
   advice: "Shorten the step labels or give issuance and refresh their own slides.",
   build: ({ title, scenario, parts, steps, links, zones, tokens }, kit) => {
     const route = lifecycle(steps, tokens, parts)

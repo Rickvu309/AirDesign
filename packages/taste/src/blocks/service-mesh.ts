@@ -164,6 +164,7 @@ export const serviceMesh = defineBlock({
     security: text("Mutual Transport Layer Security (mTLS) between proxies · xDS (discovery service) config"),
   },
   variants: [],
+  spacing: { "gap.group": "{space.100}", "gap.related": "{space.050}" },
   advice: "Use shorter link labels or split it by call.",
   build: ({ title, elements, links, path, security }, kit) => {
     const { plane } = mesh(elements, links, path)
@@ -198,7 +199,7 @@ export const serviceMesh = defineBlock({
           flipV: false,
         },
         sizing: { w: "fixed", h: "fixed" },
-        layout: { mode: "column", gap: "{gap.group}", padding: flat, align: "center-center" },
+        layout: { mode: "column", gap: kit.space("{gap.group}"), padding: flat, align: "center-center" },
       },
       children: [
         {
@@ -206,7 +207,7 @@ export const serviceMesh = defineBlock({
           name: "Heading",
           props: {
             sizing: { w: "fill", h: "hug" },
-            layout: { mode: "column", gap: "{gap.related}", padding: flat, align: "top-left" },
+            layout: { mode: "column", gap: kit.space("{gap.related}"), padding: flat, align: "top-left" },
           },
           children: [
             ...(title.trim() === "" ? [] : [kit.part("header", { name: "Title", text: title, size: "small" })]),

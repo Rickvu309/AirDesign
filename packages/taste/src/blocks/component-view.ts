@@ -138,8 +138,8 @@ function drawing(input: ComponentInput, finding: string, regionWidth: number, ki
       limits: { across, cardWidth: slot },
       gap: {
         column: kit.number("{sizing.componentView.columnGap}"),
-        row: kit.number("{sizing.componentView.rowGap}"),
-        people: kit.number("{sizing.componentView.peopleGap}"),
+        row: kit.tight("{sizing.componentView.rowGap}"),
+        people: kit.tight("{sizing.componentView.peopleGap}"),
         side: kit.number("{sizing.componentView.sideGap}"),
       },
       sideTop: true,
@@ -178,6 +178,7 @@ export const componentView = defineBlock({
   fitNotes: [
     "List parts in the order the main flow runs. Cards fill each boundary left to right, then wrap; outside parts sit to the right and people above. A link must join cards that sit side by side or one above the other. A link that skips a card, or crosses a wrapped row, is refused with the order to use. Keep `says` to 10 characters or fewer here.",
   ],
+  spacing: { "sizing.componentView.peopleGap": "{space.600}", "sizing.componentView.rowGap": "{space.600}" },
   advice: split,
   bodyWidthAdvice: {
     field: "elements",
