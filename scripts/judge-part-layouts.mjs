@@ -2,7 +2,7 @@ export const widths = [376, 488, 710]
 
 const equalColumns = { columns: [234, 772, 1310], widths: [488, 488, 488] }
 const byColumn = { matchColumn: true }
-const flowArrow = { arrowSpans: [430, 490, 560], columns: [234, 712, 1250], widths: [462, 522, 592] }
+const flowArrow = { arrowSpans: [300, 400, 488], columns: [234, 778, 1322], widths: [520, 520, 520] }
 const leftHeadings = { headingInset: 12, headingAlign: "left" }
 const captionSizes = { sizes: ["Caption", "Small", "Regular"], sampleSizes: ["caption", "small", "regular"] }
 const wideRegular = { sizes: ["Small", "Regular", "Regular (wide)"] }

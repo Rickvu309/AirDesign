@@ -3,7 +3,6 @@ import {
   branchSpecimens,
   leaderLineSpecimens,
   bigNumberSpecimens,
-  flowArrowSpecimens,
   lineSpecimens,
   statusMarkSpecimens,
   titledBoxSpecimens,
@@ -63,6 +62,7 @@ import { headerRowSpecimens } from "./judge-header-row-specimens.mjs"
 import { legendSpecimens } from "./judge-legend-specimens.mjs"
 import { barSpecimens } from "./judge-bar-specimens.mjs"
 import { arrowSpecimens } from "./judge-arrow-specimens.mjs"
+import { flowArrowSpecimens } from "./judge-flow-arrow-specimens.mjs"
 import { pictureMaskSpecimens } from "./judge-picture-mask-specimens.mjs"
 import { panelSpecimens } from "./judge-panel-specimens.mjs"
 import { deviceFrameSpecimens } from "./judge-device-frame-specimens.mjs"
