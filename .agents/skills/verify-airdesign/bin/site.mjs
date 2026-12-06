@@ -1,16 +1,6 @@
 import { execFileSync } from "node:child_process"
 import { createHash } from "node:crypto"
-import {
-  cpSync,
-  existsSync,
-  mkdirSync,
-  readFileSync,
-  readdirSync,
-  renameSync,
-  rmSync,
-  statSync,
-  writeFileSync,
-} from "node:fs"
+import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, statSync } from "node:fs"
 import os from "node:os"
 import path from "node:path"
 
@@ -44,7 +34,7 @@ export function siteCache(key, root = path.join(os.homedir(), "tmp", "verify-air
   return path.join(root, `site-${key}`)
 }
 
-export function astroBuild(repo, outDir) {
+function astroBuild(repo, outDir) {
   execFileSync("pnpm", ["exec", "astro", "build", "--mode", "test", "--outDir", outDir], {
     cwd: path.join(repo, "apps/site"),
     stdio: ["ignore", "pipe", "pipe"],
@@ -53,65 +43,23 @@ export function astroBuild(repo, outDir) {
   })
 }
 
-const waitBuffer = new Int32Array(new SharedArrayBuffer(4))
-
-function pidAlive(pid) {
-  if (!Number.isInteger(pid) || pid <= 0) return false
-  try {
-    process.kill(pid, 0)
-    return true
-  } catch (error) {
-    return error?.code === "EPERM"
-  }
-}
-
-function withSiteLock(lockDir, work) {
-  const pidFile = path.join(lockDir, "pid")
-  mkdirSync(path.dirname(lockDir), { recursive: true })
-  for (;;) {
-    try {
-      mkdirSync(lockDir)
-      writeFileSync(pidFile, String(process.pid))
-      break
-    } catch (error) {
-      if (error?.code !== "EEXIST") throw error
-      try {
-        const owner = Number(readFileSync(pidFile, "utf8").trim())
-        if (Number.isInteger(owner) && owner > 0 && !pidAlive(owner)) {
-          rmSync(lockDir, { recursive: true, force: true })
-          continue
-        }
-      } catch {}
-      Atomics.wait(waitBuffer, 0, 0, 100)
-    }
-  }
-  try {
-    return work()
-  } finally {
-    rmSync(lockDir, { recursive: true, force: true })
-  }
-}
-
 export function builtSite(repo, root, build = astroBuild) {
   const cached = siteCache(siteKey(repo), root)
   if (existsSync(path.join(cached, "index.html"))) return { dist: cached, built: false }
-  return withSiteLock(`${cached}.lock`, () => {
-    if (existsSync(path.join(cached, "index.html"))) return { dist: cached, built: false }
-    const partial = `${cached}.partial-${String(process.pid)}`
-    const outDir = path.join(repo, "apps/site/dist", `verify-${String(process.pid)}`)
-    rmSync(partial, { recursive: true, force: true })
+  const partial = `${cached}.partial-${String(process.pid)}`
+  const outDir = path.join(repo, "apps/site/dist", `verify-${String(process.pid)}`)
+  rmSync(partial, { recursive: true, force: true })
+  rmSync(outDir, { recursive: true, force: true })
+  mkdirSync(path.dirname(cached), { recursive: true })
+  try {
+    build(repo, outDir)
+    cpSync(outDir, partial, { recursive: true })
+  } finally {
     rmSync(outDir, { recursive: true, force: true })
-    mkdirSync(path.dirname(cached), { recursive: true })
-    try {
-      build(repo, outDir)
-      cpSync(outDir, partial, { recursive: true })
-    } finally {
-      rmSync(outDir, { recursive: true, force: true })
-    }
-    rmSync(cached, { recursive: true, force: true })
-    renameSync(partial, cached)
-    return { dist: cached, built: true }
-  })
+  }
+  rmSync(cached, { recursive: true, force: true })
+  renameSync(partial, cached)
+  return { dist: cached, built: true }
 }
 
 export function siteFile(dist, pathname) {
