@@ -1,7 +1,7 @@
 {
   "block": "hybrid-connectivity",
   "variant": "poster",
-  "definition": "sha256:44276a2e7142d090b63e1521ce890916e8b5b95598e628dcc7e346ef000c6c83",
+  "definition": "sha256:20c9ac26b9a255c8ddbe2d478b1fda72f2a7eea8db2184f8c1dc89247c46d474",
   "checklist": "sha256:cd1179d86489ec3a83e7637633d767f9d5d6389ad383e688925214929af18166",
   "judge": {
     "vendor": "anthropic",
@@ -9,289 +9,582 @@
   },
   "date": "2026-12-06",
   "images": {
-    "clinical": "sha256:35b3b9f1a3fe22cf4df4965802c94a2cf017a607ba7ee327534a2ce81063053f",
-    "consulting": "sha256:3dc6953e6e6638d31e9e2937164667c9b0c0f0378a446616898e91345b47f21f",
-    "editorial": "sha256:457139f6f24835e6126e4272ef13e673cf95acc393a752566109bffe2e13ca61",
-    "midnight": "sha256:3606985e8330e5bfbc1df73c1ecf87cd3451580d975a19b020ec8acced2b3dfa",
-    "neutral": "sha256:bfe1aae0d57fc2e0100225ed3cf1fb68fe40b85db9fe07aef8c19f12f82d7b40",
-    "technical": "sha256:8194251680a07894ed5c13969d1c4aa22e2b5e2665d47b7025952f68e9e7267e"
+    "clinical": "sha256:efba0e2d5e4cce136113ce149745d99fcd4dcd36aa3a10519114dfb412839a4a",
+    "consulting": "sha256:4a7e300acbc75fd6b5602310bf864868509a9b0e16ae7c7ae52eaa550b7b04c3",
+    "editorial": "sha256:94069f45138b59f2bff6ce4da22c868190ce7d8a40b682eaa36e230935f9aa90",
+    "midnight": "sha256:4150bd790333e520adaea5a9ae84413c18155dd031b96dcc1dc5a66a98bf028e",
+    "neutral": "sha256:cd97eced73e539e3ebe970b54073619040f3d8968f65055600bed460b9629b49",
+    "technical": "sha256:612ce5d5fac4c3e075b2affe7468898b47b83146a470e42b65535dce95846d75"
   },
   "answers": {
     "clinical": {
       "hybrid-connectivity-demarcation": {
         "answer": "yes",
-        "evidence": "Separate frames 'On-premises' and 'AWS Cloud' with an 'Equinix DC2' provider frame between them as the handoff point."
+        "evidence": "Separate dashed frames 'On-premises' and 'AWS Cloud', with an 'Equinix DC2' frame between them whose router 'Hands off to AWS' marks the handoff, step 2."
       },
       "hybrid-connectivity-termination": {
         "answer": "yes",
-        "evidence": "Core router leads to Equinix Direct Connect router then Direct Connect gateway; FortiGate VPN device goes to VPN gateway (ends the tunnels)."
+        "evidence": "Direct Connect runs Cisco ASR Core router to Equinix Direct Connect router to AWS Direct Connect gateway 'Ends the circuit'; VPN runs FortiGate VPN device to AWS VPN gateway 'Ends the tunnels'."
       },
       "hybrid-connectivity-capacity": {
         "answer": "yes",
-        "evidence": "Direct Connect circuit 10 Gbps (title and steps 1-2), VPN labelled 'IPsec VPN, 1.25 Gbps/tunnel' with per-tunnel scope."
+        "evidence": "Title and step 1 give Direct Connect circuit 10 Gbps, step 2 private virtual interface 10 Gbps, and the backup is 'IPsec VPN, 1.25 Gbps/tunnel' per tunnel."
       },
       "hybrid-connectivity-path-role": {
         "answer": "yes",
-        "evidence": "Title says Direct Connect carries traffic and VPN is backup; the VPN line is labelled 'Takes over on failure' and steps 1-3 mark the normal route."
+        "evidence": "Numbered steps 'Carries normal traffic' mark Direct Connect as primary (router captioned Primary edge); the VPN line says 'Takes over on failure' and the title calls it the backup."
       },
       "hybrid-connectivity-scope": {
         "answer": "yes",
-        "evidence": "Focus is circuit and tunnel termination; the transit gateway and workload VPCs appear only as the path's continuation."
+        "evidence": "Focus is the two transports into the Transit hub; transit gateway to Production and Shared network VPC links are single plain arrows with no routing tables."
       },
       "hybrid-connectivity-key": {
         "answer": "yes",
-        "evidence": "Key covers dashed frame (estate, provider or network), unlabelled line (network attachment) and numbered step; labelled lines are named in place."
+        "evidence": "Key has three entries: dashed frame (estate, provider or network), unlabelled line as network attachment, and numbered step circle on the normal route."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "'Tunnel attachment / Takes over on failure / IPsec VPN, 1.25 Gbps/tunnel' sits above the VPN line, 'Campus network' beside the short arrow between on-prem routers."
+        "evidence": "'Takes over on failure / IPsec VPN, 1.25 Gbps/tunnel' sits just above the FortiGate to VPN gateway line and 'Tunnel attachment' just under it, so both name that link."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Title and steps use 'Direct Connect', 'virtual private network (VPN)', 'Gateway association' matching card names."
+        "evidence": "Title spells out 'virtual private network (VPN)', cards use 'VPN device' and 'VPN gateway'; 'Direct Connect' is used identically in title, steps and cards."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No category labels beside horizontal bars: this page shows On-premises, Equinix DC2 and AWS Cloud frames with cards and arrows instead."
+        "evidence": "No horizontal bars; the figure is estate frames with router and gateway cards joined by lines, in white clinical styling."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "VPN is spelled out in the title as 'virtual private network (VPN)'; Gbps, IPsec, AWS are standard terms."
+        "evidence": "VPN is expanded in the title; AWS, IPsec, ASR and Gbps are the product and unit names, none invented to fit."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Charcoal text on white and pale grey cards; white numerals on dark circles; all pass 4.5:1."
+        "evidence": "Near-black text on white and pale grey cards; the lighter step text and labels are still dark enough, above 4.5:1."
       }
     },
     "consulting": {
       "hybrid-connectivity-demarcation": {
         "answer": "yes",
-        "evidence": "'On-premises' and 'AWS Cloud' are separate dashed frames, with 'Equinix DC2' framed in between as the handoff."
+        "evidence": "Dashed 'On-premises' and 'AWS Cloud' frames are named separately, with the 'Equinix DC2' frame between them and step 2 'Hands traffic to AWS' as the handoff."
       },
       "hybrid-connectivity-termination": {
         "answer": "yes",
-        "evidence": "Core router to Equinix Direct Connect router to Direct Connect gateway; FortiGate VPN device to VPN gateway 'Ends the tunnels'."
+        "evidence": "Cards chain Core router (CISCO ASR) to Equinix Direct Connect router to Direct Connect gateway, and VPN device (FORTIGATE) to VPN gateway 'Ends the tunnels'."
       },
       "hybrid-connectivity-capacity": {
         "answer": "yes",
-        "evidence": "'10 Gbps' for Direct Connect circuit and private virtual interface in the Steps list; 'IPsec VPN, 1.25 Gbps/tunnel' on the backup line."
+        "evidence": "Steps state 10 Gbps for the Direct Connect circuit and private virtual interface; the VPN line is labelled 'IPsec VPN, 1.25 Gbps/tunnel', so per-tunnel scope is given."
       },
       "hybrid-connectivity-path-role": {
         "answer": "yes",
-        "evidence": "Serif title 'Direct Connect carries 10 Gbps; ... VPN is the backup' plus 'Takes over on failure' on the VPN link."
+        "evidence": "Steps 1-3 'Carries normal traffic' trace Direct Connect; 'Takes over on failure' sits on the grey VPN line and the title names VPN the backup."
       },
       "hybrid-connectivity-scope": {
         "answer": "yes",
-        "evidence": "Transport and termination dominate; transit hub and workloads shown only briefly as the end of the route."
+        "evidence": "Transport is the focus; inside AWS only a transit gateway with two plain arrows to Production and Shared networks, no routing detail."
       },
       "hybrid-connectivity-key": {
         "answer": "yes",
-        "evidence": "Key explains the dashed frame, the unlabelled network attachment line and the numbered step circle; no duplicates."
+        "evidence": "Three key items: dashed frame, unlabelled line as Network attachment, numbered step circle; they cover every mark in the serif consulting version."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Three-line label 'Tunnel attachment / Takes over on failure / IPsec VPN, 1.25 Gbps/tunnel' hovers over the FortiGate to VPN gateway line; 'Campus network' labels the short vertical arrow."
+        "evidence": "The 'Takes over on failure' and 'IPsec VPN' text sits above the FortiGate line and 'Tunnel attachment' below it, both clearly about the VPN link."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Steps text 'Hands traffic to AWS · Private virtual interface' matches card text 'Hands off to AWS' and 'Direct Connect router'."
+        "evidence": "Serif title says 'virtual private network (VPN)'; cards say 'VPN device' and 'VPN gateway'; 'Direct Connect' wording is the same in title, cards and Steps."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No bars: a framed network diagram with arrows."
+        "evidence": "No horizontal bars; the slide shows frames, cards and connector lines for a network path."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "VPN is defined in the title; AWS, Gbps, IPsec and ASR/FortiGate are product or standard names."
+        "evidence": "VPN is defined in the title; AWS, IPsec, ASR and Gbps are standard names and units, none made up."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Near-black on white and light grey cards, white numerals on black circles; contrast strong."
+        "evidence": "Dark text on white and light grey cards; the grey connector labels are dark enough, comfortably above 4.5:1."
       }
     },
     "editorial": {
       "hybrid-connectivity-demarcation": {
         "answer": "yes",
-        "evidence": "On a cream page, 'On-premises' and 'AWS Cloud' are separate frames with 'Equinix DC2' as the intermediate handoff frame."
+        "evidence": "On cream, dashed frames 'On-premises' and 'AWS Cloud' are named apart, with 'Equinix DC2' between them; step 2 arrow into the Direct Connect gateway is the handoff."
       },
       "hybrid-connectivity-termination": {
         "answer": "yes",
-        "evidence": "Core router to Equinix Direct Connect router to Direct Connect gateway; VPN device to VPN gateway labelled 'Ends the tunnels'."
+        "evidence": "Core router to Equinix Direct Connect router to Direct Connect gateway ('Ends the circuit'); VPN device to VPN gateway ('Ends the tunnels'), each named in beige cards."
       },
       "hybrid-connectivity-capacity": {
         "answer": "yes",
-        "evidence": "Steps 1 and 2 cite 10 Gbps for the circuit and private virtual interface; VPN label 'IPsec VPN, 1.25 Gbps/tunnel' states per-tunnel scope."
+        "evidence": "'10 Gbps' appears in the title and steps 1-2 for Direct Connect and the private virtual interface; the VPN label reads 'IPsec VPN, 1.25 Gbps/tunnel'."
       },
       "hybrid-connectivity-path-role": {
         "answer": "yes",
-        "evidence": "Title names VPN as the backup; backup line says 'Takes over on failure'; numbered 1-3 mark the normal route."
+        "evidence": "Steps say 'Carries normal traffic' along Direct Connect; the VPN line is tagged 'Takes over on failure' and the title calls VPN the backup."
       },
       "hybrid-connectivity-scope": {
         "answer": "yes",
-        "evidence": "Cards concentrate on routers, gateways and circuits; routing detail limited to the transit gateway's association."
+        "evidence": "Cross-estate transport dominates; Transit gateway to two VPC cards is drawn as two plain arrows with no route detail."
       },
       "hybrid-connectivity-key": {
         "answer": "yes",
-        "evidence": "Key explains dashed frames, unlabelled network attachment line and numbered steps; no repeated entries."
+        "evidence": "Key explains dashed frame, unlabelled line (Network attachment) and numbered circle, the three mark types used; cards are labelled in place."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The 'Tunnel attachment / Takes over on failure / IPsec VPN' stack sits right above the VPN line it describes; 'Campus network' by the short arrow."
+        "evidence": "Failure and IPsec text sits just above the FortiGate line and 'Tunnel attachment' below, so the pair reads as the caption of the VPN link between FortiGate and the VPN gateway."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "'Gateway association' in step 3 and 'Transit gateway · Routes networks' use consistent words with the cards."
+        "evidence": "The same 'VPN', 'Direct Connect' and 'gateway' wording runs through the serif title, cards and steps; 'Hands off to AWS' matches step 2."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: framed estate diagram on beige cards."
+        "evidence": "No horizontal bars; the exhibit is a topology of cards and connectors on a cream slide."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "VPN is expanded in the title; AWS, Gbps, IPsec are standard."
+        "evidence": "VPN is spelled out in the title before use; AWS, IPsec, ASR and Gbps are established names and units."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark text on cream and beige cards and white numerals on black circles; contrast clearly above 4.5:1."
+        "evidence": "Near-black text on cream and beige cards; the brown connector labels remain dark, above 4.5:1."
       }
     },
     "midnight": {
       "hybrid-connectivity-demarcation": {
         "answer": "yes",
-        "evidence": "Dark navy page with frames 'On-premises' and 'AWS Cloud' and a framed 'Equinix DC2' between them."
+        "evidence": "Dark navy slide with dashed 'On-premises' and 'AWS Cloud' frames and an 'Equinix DC2' frame between; 'Hands off to AWS' and step 2 show the handoff."
       },
       "hybrid-connectivity-termination": {
         "answer": "yes",
-        "evidence": "Core router to Equinix Direct Connect router to Direct Connect gateway; FortiGate VPN device to VPN gateway 'Ends the tunnels'."
+        "evidence": "Core router to Equinix Direct Connect router to Direct Connect gateway; VPN device elbows down and right into the VPN gateway 'Ends the tunnels'."
       },
       "hybrid-connectivity-capacity": {
         "answer": "yes",
-        "evidence": "'10 Gbps' on circuit and private virtual interface in Steps; 'IPsec VPN, 1.25 Gbps/tunnel' beside the backup line."
+        "evidence": "10 Gbps in title and steps 1-2; the VPN label 'IPsec VPN, 1.25 Gbps/tunnel' sits above the elbow line, giving per-tunnel scope."
       },
       "hybrid-connectivity-path-role": {
         "answer": "yes",
-        "evidence": "Title says VPN is the backup, link text 'Takes over on failure', white numbered circles trace the normal route."
+        "evidence": "White numbered circles 1-3 mark the normal route over Direct Connect; 'Takes over on failure' is on the VPN label and the title calls VPN the backup."
       },
       "hybrid-connectivity-scope": {
         "answer": "yes",
-        "evidence": "Poster centres on circuit and tunnel handoff; workloads and transit gateway only close the path."
+        "evidence": "Transport stays the focus; the transit gateway has only two plain arrows to Production and Shared networks, no routing detail."
       },
       "hybrid-connectivity-key": {
         "answer": "yes",
-        "evidence": "Key lists dashed frame, light unlabelled line as network attachment and a white numbered circle; nothing duplicated."
+        "evidence": "Key lists dashed frame, unlabelled line as Network attachment and white numbered circle, matching all marks on the dark slide."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "'Tunnel attachment / Takes over on failure / IPsec VPN, 1.25 Gbps/tunnel' sits over the VPN line; 'Campus network' sits beside the on-prem bracket line."
+        "evidence": "Here 'Tunnel attachment' sits above the transit elbow and 'Takes over on failure / IPsec VPN' sits just over the lower line into the VPN gateway; the lower pair still reads as the VPN link."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Step wording 'Carries normal traffic · Direct Connect circuit' matches the title and cards."
+        "evidence": "Title expands 'virtual private network (VPN)', cards and labels reuse 'VPN device', 'VPN gateway' and 'Direct Connect' consistently."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No category labels beside horizontal bars: this dark navy page shows estate frames with cards and light arrows instead."
+        "evidence": "No horizontal bars; the figure is estate frames with navy cards and connector lines."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "VPN spelled out in the title; AWS, Gbps, IPsec are standard."
+        "evidence": "VPN is introduced in the title; AWS, IPsec, ASR and Gbps are standard names and units, none invented."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "White and pale text on near-black and dark navy cards; high contrast, dark digits on white circles."
+        "evidence": "White and light-grey text on near-black navy cards and slide, including the connector labels; far above 4.5:1."
       }
     },
     "neutral": {
       "hybrid-connectivity-demarcation": {
         "answer": "yes",
-        "evidence": "White page with distinct 'On-premises' and 'AWS Cloud' frames and an 'Equinix DC2' frame as the handoff."
+        "evidence": "White slide with separate dashed 'On-premises' and 'AWS Cloud' frames and an 'Equinix DC2' frame between them; step 2 into the Direct Connect gateway marks the handoff."
       },
       "hybrid-connectivity-termination": {
         "answer": "yes",
-        "evidence": "Core router leads through Equinix router to Direct Connect gateway; VPN device leads to VPN gateway that ends the tunnels."
+        "evidence": "Cisco ASR Core router, Equinix Direct Connect router, Direct Connect gateway in sequence; FortiGate VPN device runs to the VPN gateway 'Ends the tunnels'."
       },
       "hybrid-connectivity-capacity": {
         "answer": "yes",
-        "evidence": "10 Gbps on steps 1-2 and in the title; VPN line reads 'IPsec VPN, 1.25 Gbps/tunnel'."
+        "evidence": "Title and steps give Direct Connect 10 Gbps and PVIF 10 Gbps; the VPN is 'IPsec VPN, 1.25 Gbps/tunnel', stating per-tunnel scope."
       },
       "hybrid-connectivity-path-role": {
         "answer": "yes",
-        "evidence": "Title calls VPN the backup; 'Takes over on failure' labels the VPN line; steps mark the normal path."
+        "evidence": "Steps 'Carries normal traffic' trace primary Direct Connect; 'Takes over on failure' tags the VPN and the title names it the backup."
       },
       "hybrid-connectivity-scope": {
         "answer": "yes",
-        "evidence": "Cross-estate links dominate; routing shown only as transit gateway association."
+        "evidence": "Only transport and two plain transit gateway arrows to Production and Shared networks; no route tables or BGP detail."
       },
       "hybrid-connectivity-key": {
         "answer": "yes",
-        "evidence": "Key explains dashed frame, unlabelled network attachment line and numbered step; no repeats."
+        "evidence": "Three key entries cover dashed frames, the unlabelled network attachment line and numbered step circles used in the neutral version."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Stacked label above the FortiGate-to-VPN-gateway line names tunnel attachment, failover role and capacity; 'Campus network' by the short arrow."
+        "evidence": "'Takes over on failure / IPsec VPN, 1.25 Gbps/tunnel' sits directly above the FortiGate line and 'Tunnel attachment' under it, tying both to that link."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Terms 'Direct Connect', 'Private virtual interface' and 'Gateway association' match across Steps and cards."
+        "evidence": "'virtual private network (VPN)' in the title is echoed by 'VPN device' and 'VPN gateway'; Direct Connect terms match across title, cards and steps."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No category labels beside horizontal bars: this white page shows boxes and arrows in dashed estate frames instead."
+        "evidence": "No horizontal bars; the exhibit is a network topology of frames, cards and connectors."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "VPN expanded in title; AWS, Gbps, IPsec are established terms."
+        "evidence": "VPN is expanded in the title; AWS, IPsec, ASR and Gbps are established terms, none coined to fit."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Black text on white and pale grey cards; white numerals on black circles; contrast passes."
+        "evidence": "Black text on white and pale grey cards; connector labels are dark and sit on white, well above 4.5:1."
       }
     },
     "technical": {
       "hybrid-connectivity-demarcation": {
         "answer": "yes",
-        "evidence": "Off-white page with separate 'On-premises' and 'AWS Cloud' frames plus 'Equinix DC2' between as the visible handoff."
+        "evidence": "Pale slide with dashed 'On-premises' and 'AWS Cloud' frames named separately and 'Equinix DC2' between; the Equinix router 'Hands off to AWS' with step 2."
       },
       "hybrid-connectivity-termination": {
         "answer": "yes",
-        "evidence": "Core router to Equinix Direct Connect router to Direct Connect gateway; FortiGate VPN device to VPN gateway 'Ends the tunnels'."
+        "evidence": "Core router to Equinix Direct Connect router to Direct Connect gateway ends the circuit; VPN device to VPN gateway 'Ends the tunnels', all in named cards."
       },
       "hybrid-connectivity-capacity": {
         "answer": "yes",
-        "evidence": "Steps cite 10 Gbps for circuit and virtual interface; backup labelled 'IPsec VPN, 1.25 Gbps/tunnel' per tunnel."
+        "evidence": "10 Gbps appears for the circuit and private virtual interface in the title and steps; VPN label reads 'IPsec VPN, 1.25 Gbps/tunnel'."
       },
       "hybrid-connectivity-path-role": {
         "answer": "yes",
-        "evidence": "Title names VPN backup; link label 'Takes over on failure'; numbered steps mark the normal route."
+        "evidence": "Navy numbered circles 1-3 follow the normal Direct Connect route; 'Takes over on failure' sits on the VPN line, and the title says VPN is the backup."
       },
       "hybrid-connectivity-scope": {
         "answer": "yes",
-        "evidence": "Termination and transport are the focus; transit and workloads only show where the path ends."
+        "evidence": "Cross-estate transport is the focus; Transit gateway links to the two VPC cards are plain arrows, with no routing detail."
       },
       "hybrid-connectivity-key": {
         "answer": "yes",
-        "evidence": "Key covers dashed frame, unlabelled network attachment line and numbered step circle; no duplicate entries."
+        "evidence": "Key has dashed frame, unlabelled line as Network attachment and numbered step circle, covering the marks used."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "'Tunnel attachment / Takes over on failure / IPsec VPN, 1.25 Gbps/tunnel' sits above the VPN line it describes; 'Campus network' next to the vertical arrow."
+        "evidence": "Failure and IPsec text sits above the FortiGate to VPN gateway line and 'Tunnel attachment' sits below, so the link they name is clear."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Steps wording 'Reaches the hub · Gateway association' matches the 'Transit hub' frame and card text."
+        "evidence": "Title 'virtual private network (VPN)' matches 'VPN device' and 'VPN gateway'; 'Direct Connect' wording is the same in title, cards and steps."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No bars: framed network diagram with straight arrows."
+        "evidence": "No horizontal bars; the exhibit is a hybrid network diagram of cards and connectors with no category bars."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "VPN defined in the title; AWS, Gbps, IPsec are standard."
+        "evidence": "VPN is expanded in the title, and AWS, IPsec, ASR and Gbps are standard product names and units."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Black and charcoal text on near-white and pale blue-grey cards; white numerals on dark circles; contrast strong."
+        "evidence": "Dark text on white and pale blue-grey cards; even the wrapped 'Transit gateway' card text is dark on light, above 4.5:1."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:44276a2e7142d090b63e1521ce890916e8b5b95598e628dcc7e346ef000c6c83",
+      "checklist": "sha256:cd1179d86489ec3a83e7637633d767f9d5d6389ad383e688925214929af18166",
+      "images": {
+        "clinical": "sha256:35b3b9f1a3fe22cf4df4965802c94a2cf017a607ba7ee327534a2ce81063053f",
+        "consulting": "sha256:3dc6953e6e6638d31e9e2937164667c9b0c0f0378a446616898e91345b47f21f",
+        "editorial": "sha256:457139f6f24835e6126e4272ef13e673cf95acc393a752566109bffe2e13ca61",
+        "midnight": "sha256:3606985e8330e5bfbc1df73c1ecf87cd3451580d975a19b020ec8acced2b3dfa",
+        "neutral": "sha256:bfe1aae0d57fc2e0100225ed3cf1fb68fe40b85db9fe07aef8c19f12f82d7b40",
+        "technical": "sha256:8194251680a07894ed5c13969d1c4aa22e2b5e2665d47b7025952f68e9e7267e"
+      },
+      "date": "2026-12-06",
+      "answers": {
+        "clinical": {
+          "hybrid-connectivity-demarcation": {
+            "answer": "yes",
+            "evidence": "Separate frames 'On-premises' and 'AWS Cloud' with an 'Equinix DC2' provider frame between them as the handoff point."
+          },
+          "hybrid-connectivity-termination": {
+            "answer": "yes",
+            "evidence": "Core router leads to Equinix Direct Connect router then Direct Connect gateway; FortiGate VPN device goes to VPN gateway (ends the tunnels)."
+          },
+          "hybrid-connectivity-capacity": {
+            "answer": "yes",
+            "evidence": "Direct Connect circuit 10 Gbps (title and steps 1-2), VPN labelled 'IPsec VPN, 1.25 Gbps/tunnel' with per-tunnel scope."
+          },
+          "hybrid-connectivity-path-role": {
+            "answer": "yes",
+            "evidence": "Title says Direct Connect carries traffic and VPN is backup; the VPN line is labelled 'Takes over on failure' and steps 1-3 mark the normal route."
+          },
+          "hybrid-connectivity-scope": {
+            "answer": "yes",
+            "evidence": "Focus is circuit and tunnel termination; the transit gateway and workload VPCs appear only as the path's continuation."
+          },
+          "hybrid-connectivity-key": {
+            "answer": "yes",
+            "evidence": "Key covers dashed frame (estate, provider or network), unlabelled line (network attachment) and numbered step; labelled lines are named in place."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "'Tunnel attachment / Takes over on failure / IPsec VPN, 1.25 Gbps/tunnel' sits above the VPN line, 'Campus network' beside the short arrow between on-prem routers."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Title and steps use 'Direct Connect', 'virtual private network (VPN)', 'Gateway association' matching card names."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category labels beside horizontal bars: this page shows On-premises, Equinix DC2 and AWS Cloud frames with cards and arrows instead."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "VPN is spelled out in the title as 'virtual private network (VPN)'; Gbps, IPsec, AWS are standard terms."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Charcoal text on white and pale grey cards; white numerals on dark circles; all pass 4.5:1."
+          }
+        },
+        "consulting": {
+          "hybrid-connectivity-demarcation": {
+            "answer": "yes",
+            "evidence": "'On-premises' and 'AWS Cloud' are separate dashed frames, with 'Equinix DC2' framed in between as the handoff."
+          },
+          "hybrid-connectivity-termination": {
+            "answer": "yes",
+            "evidence": "Core router to Equinix Direct Connect router to Direct Connect gateway; FortiGate VPN device to VPN gateway 'Ends the tunnels'."
+          },
+          "hybrid-connectivity-capacity": {
+            "answer": "yes",
+            "evidence": "'10 Gbps' for Direct Connect circuit and private virtual interface in the Steps list; 'IPsec VPN, 1.25 Gbps/tunnel' on the backup line."
+          },
+          "hybrid-connectivity-path-role": {
+            "answer": "yes",
+            "evidence": "Serif title 'Direct Connect carries 10 Gbps; ... VPN is the backup' plus 'Takes over on failure' on the VPN link."
+          },
+          "hybrid-connectivity-scope": {
+            "answer": "yes",
+            "evidence": "Transport and termination dominate; transit hub and workloads shown only briefly as the end of the route."
+          },
+          "hybrid-connectivity-key": {
+            "answer": "yes",
+            "evidence": "Key explains the dashed frame, the unlabelled network attachment line and the numbered step circle; no duplicates."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Three-line label 'Tunnel attachment / Takes over on failure / IPsec VPN, 1.25 Gbps/tunnel' hovers over the FortiGate to VPN gateway line; 'Campus network' labels the short vertical arrow."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Steps text 'Hands traffic to AWS · Private virtual interface' matches card text 'Hands off to AWS' and 'Direct Connect router'."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars: a framed network diagram with arrows."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "VPN is defined in the title; AWS, Gbps, IPsec and ASR/FortiGate are product or standard names."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black on white and light grey cards, white numerals on black circles; contrast strong."
+          }
+        },
+        "editorial": {
+          "hybrid-connectivity-demarcation": {
+            "answer": "yes",
+            "evidence": "On a cream page, 'On-premises' and 'AWS Cloud' are separate frames with 'Equinix DC2' as the intermediate handoff frame."
+          },
+          "hybrid-connectivity-termination": {
+            "answer": "yes",
+            "evidence": "Core router to Equinix Direct Connect router to Direct Connect gateway; VPN device to VPN gateway labelled 'Ends the tunnels'."
+          },
+          "hybrid-connectivity-capacity": {
+            "answer": "yes",
+            "evidence": "Steps 1 and 2 cite 10 Gbps for the circuit and private virtual interface; VPN label 'IPsec VPN, 1.25 Gbps/tunnel' states per-tunnel scope."
+          },
+          "hybrid-connectivity-path-role": {
+            "answer": "yes",
+            "evidence": "Title names VPN as the backup; backup line says 'Takes over on failure'; numbered 1-3 mark the normal route."
+          },
+          "hybrid-connectivity-scope": {
+            "answer": "yes",
+            "evidence": "Cards concentrate on routers, gateways and circuits; routing detail limited to the transit gateway's association."
+          },
+          "hybrid-connectivity-key": {
+            "answer": "yes",
+            "evidence": "Key explains dashed frames, unlabelled network attachment line and numbered steps; no repeated entries."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The 'Tunnel attachment / Takes over on failure / IPsec VPN' stack sits right above the VPN line it describes; 'Campus network' by the short arrow."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "'Gateway association' in step 3 and 'Transit gateway · Routes networks' use consistent words with the cards."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: framed estate diagram on beige cards."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "VPN is expanded in the title; AWS, Gbps, IPsec are standard."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text on cream and beige cards and white numerals on black circles; contrast clearly above 4.5:1."
+          }
+        },
+        "midnight": {
+          "hybrid-connectivity-demarcation": {
+            "answer": "yes",
+            "evidence": "Dark navy page with frames 'On-premises' and 'AWS Cloud' and a framed 'Equinix DC2' between them."
+          },
+          "hybrid-connectivity-termination": {
+            "answer": "yes",
+            "evidence": "Core router to Equinix Direct Connect router to Direct Connect gateway; FortiGate VPN device to VPN gateway 'Ends the tunnels'."
+          },
+          "hybrid-connectivity-capacity": {
+            "answer": "yes",
+            "evidence": "'10 Gbps' on circuit and private virtual interface in Steps; 'IPsec VPN, 1.25 Gbps/tunnel' beside the backup line."
+          },
+          "hybrid-connectivity-path-role": {
+            "answer": "yes",
+            "evidence": "Title says VPN is the backup, link text 'Takes over on failure', white numbered circles trace the normal route."
+          },
+          "hybrid-connectivity-scope": {
+            "answer": "yes",
+            "evidence": "Poster centres on circuit and tunnel handoff; workloads and transit gateway only close the path."
+          },
+          "hybrid-connectivity-key": {
+            "answer": "yes",
+            "evidence": "Key lists dashed frame, light unlabelled line as network attachment and a white numbered circle; nothing duplicated."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "'Tunnel attachment / Takes over on failure / IPsec VPN, 1.25 Gbps/tunnel' sits over the VPN line; 'Campus network' sits beside the on-prem bracket line."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Step wording 'Carries normal traffic · Direct Connect circuit' matches the title and cards."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category labels beside horizontal bars: this dark navy page shows estate frames with cards and light arrows instead."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "VPN spelled out in the title; AWS, Gbps, IPsec are standard."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "White and pale text on near-black and dark navy cards; high contrast, dark digits on white circles."
+          }
+        },
+        "neutral": {
+          "hybrid-connectivity-demarcation": {
+            "answer": "yes",
+            "evidence": "White page with distinct 'On-premises' and 'AWS Cloud' frames and an 'Equinix DC2' frame as the handoff."
+          },
+          "hybrid-connectivity-termination": {
+            "answer": "yes",
+            "evidence": "Core router leads through Equinix router to Direct Connect gateway; VPN device leads to VPN gateway that ends the tunnels."
+          },
+          "hybrid-connectivity-capacity": {
+            "answer": "yes",
+            "evidence": "10 Gbps on steps 1-2 and in the title; VPN line reads 'IPsec VPN, 1.25 Gbps/tunnel'."
+          },
+          "hybrid-connectivity-path-role": {
+            "answer": "yes",
+            "evidence": "Title calls VPN the backup; 'Takes over on failure' labels the VPN line; steps mark the normal path."
+          },
+          "hybrid-connectivity-scope": {
+            "answer": "yes",
+            "evidence": "Cross-estate links dominate; routing shown only as transit gateway association."
+          },
+          "hybrid-connectivity-key": {
+            "answer": "yes",
+            "evidence": "Key explains dashed frame, unlabelled network attachment line and numbered step; no repeats."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Stacked label above the FortiGate-to-VPN-gateway line names tunnel attachment, failover role and capacity; 'Campus network' by the short arrow."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Terms 'Direct Connect', 'Private virtual interface' and 'Gateway association' match across Steps and cards."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category labels beside horizontal bars: this white page shows boxes and arrows in dashed estate frames instead."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "VPN expanded in title; AWS, Gbps, IPsec are established terms."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Black text on white and pale grey cards; white numerals on black circles; contrast passes."
+          }
+        },
+        "technical": {
+          "hybrid-connectivity-demarcation": {
+            "answer": "yes",
+            "evidence": "Off-white page with separate 'On-premises' and 'AWS Cloud' frames plus 'Equinix DC2' between as the visible handoff."
+          },
+          "hybrid-connectivity-termination": {
+            "answer": "yes",
+            "evidence": "Core router to Equinix Direct Connect router to Direct Connect gateway; FortiGate VPN device to VPN gateway 'Ends the tunnels'."
+          },
+          "hybrid-connectivity-capacity": {
+            "answer": "yes",
+            "evidence": "Steps cite 10 Gbps for circuit and virtual interface; backup labelled 'IPsec VPN, 1.25 Gbps/tunnel' per tunnel."
+          },
+          "hybrid-connectivity-path-role": {
+            "answer": "yes",
+            "evidence": "Title names VPN backup; link label 'Takes over on failure'; numbered steps mark the normal route."
+          },
+          "hybrid-connectivity-scope": {
+            "answer": "yes",
+            "evidence": "Termination and transport are the focus; transit and workloads only show where the path ends."
+          },
+          "hybrid-connectivity-key": {
+            "answer": "yes",
+            "evidence": "Key covers dashed frame, unlabelled network attachment line and numbered step circle; no duplicate entries."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "'Tunnel attachment / Takes over on failure / IPsec VPN, 1.25 Gbps/tunnel' sits above the VPN line it describes; 'Campus network' next to the vertical arrow."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Steps wording 'Reaches the hub · Gateway association' matches the 'Transit hub' frame and card text."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars: framed network diagram with straight arrows."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "VPN defined in the title; AWS, Gbps, IPsec are standard."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Black and charcoal text on near-white and pale blue-grey cards; white numerals on dark circles; contrast strong."
+          }
+        }
+      }
+    }
+  ]
 }
