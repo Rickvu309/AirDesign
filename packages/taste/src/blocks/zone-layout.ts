@@ -385,6 +385,7 @@ export function zoneLayout(
         links,
         path,
         keyFor,
+        cards,
         refuse,
       },
       kit,

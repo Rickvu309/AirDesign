@@ -16,6 +16,7 @@ import type { Rect as Box } from "./poster-routes.js"
 import { pairedRoutes } from "./poster-pairs.js"
 import { routeLinks, type Boxed, type Rect } from "./poster-routes.js"
 import { stageColumn, stageGrid, type StageLayoutInput } from "./stage-layout.js"
+import { type CardText, labelledWords } from "./card-labels.js"
 import { keysFor, type ZonePart } from "./zone-layout.js"
 import { type Channel, laneArrow } from "./zone-links.js"
 
@@ -48,16 +49,24 @@ function lookOf(
 }
 
 const nameOf = ({ name }: ZonePart) => `**${name.trim()}**`
-const bodyOf = ({ type, technology, does }: ZonePart) =>
-  [joinLastWords([type.trim(), technology.trim()].filter(Boolean).join(" · ")), joinLastWords(does.trim())]
-    .filter(Boolean)
-    .join("\n")
+const bodyOf = (part: ZonePart, cards: CardText) => {
+  const { type, technology, does } = part
+  const kind =
+    cards === "labelled" ? labelledWords(part).context : [type.trim(), technology.trim()].filter(Boolean).join(" · ")
+  return [joinLastWords(kind), joinLastWords(does.trim())].filter(Boolean).join("\n")
+}
 
 type CardRows = { readonly name: number; readonly body: number }
 
-function cardRowsOf(parts: readonly ZonePart[], width: number, kit: Kit, { iconSide }: PosterSizes): CardRows {
+function cardRowsOf(
+  parts: readonly ZonePart[],
+  width: number,
+  kit: Kit,
+  { iconSide }: PosterSizes,
+  cards: CardText,
+): CardRows {
   const name = Math.ceil(Math.max(iconSide, ...parts.map((part) => kit.labelSize(nameOf(part), "caption").h)))
-  const body = Math.ceil(Math.max(...parts.map((part) => kit.labelSize(bodyOf(part), "caption", width).h)))
+  const body = Math.ceil(Math.max(...parts.map((part) => kit.labelSize(bodyOf(part, cards), "caption", width).h)))
   return { name, body }
 }
 
@@ -69,7 +78,14 @@ function stageCard(
     look,
     pad,
     rows,
-  }: { readonly part: ZonePart; readonly look: CardLook; readonly pad: number; readonly rows: CardRows },
+    cards,
+  }: {
+    readonly part: ZonePart
+    readonly look: CardLook
+    readonly pad: number
+    readonly rows: CardRows
+    readonly cards: CardText
+  },
   { inset, iconSide }: PosterSizes,
 ): Child {
   const icon = part.icon?.trim() ?? ""
@@ -86,7 +102,7 @@ function stageCard(
       posterText(`${key} name`, nameOf(part), { x: nameX, y: top, w: at.w - nameX - pad, h: rows.name }),
       posterText(
         `${key} label`,
-        bodyOf(part),
+        bodyOf(part, cards),
         { x: pad, y: top + rows.name, w: at.w - 2 * pad, h: rows.body },
         { top: true },
       ),
@@ -130,7 +146,7 @@ function bandChildren(
     lanes,
     cards,
     headings,
-    look: { pad, rows, cardStyle, posterLook },
+    look: { pad, rows, cardStyle, posterLook, cardText },
     size,
     keys,
   }: {
@@ -145,6 +161,7 @@ function bandChildren(
       readonly rows: CardRows
       readonly cardStyle: NonNullable<StageLayoutInput["cardStyle"]>
       readonly posterLook?: PosterLook
+      readonly cardText: CardText
     }
     readonly size: { readonly w: number; readonly card: number; readonly gap: number; readonly lanes: number }
     readonly keys: (name: string) => string
@@ -159,7 +176,12 @@ function bandChildren(
     below: { x: 0, y: lanesY + size.lanes + size.gap, w: size.w, h: size.card },
   }
   const band = (part: ZonePart, at: Rect) =>
-    stageCard(keys(part.name), at, { part, look: lookOf(cardStyle(part), posterLook), pad, rows }, sizes)
+    stageCard(
+      keys(part.name),
+      at,
+      { part, look: lookOf(cardStyle(part), posterLook), pad, rows, cards: cardText },
+      sizes,
+    )
   const lines = [...cards].flatMap(([name, { at }]) => {
     const card = { ...at, y: at.y + lanesY }
     const heading = headings.findLast((each) => each.x <= at.x)
@@ -235,7 +257,7 @@ export function stagePoster(
 ): StagePoster {
   const sizes = { ...posterSizes(kit), badgeColors: stageBadge }
   const { gap } = sizes
-  const { refuse, cardStyle = () => ({}) } = input
+  const { refuse, cardStyle = () => ({}), cards: cardText = "bracketed" } = input
   const { inner, handoffs } =
     bands === undefined ? { inner: input.links, handoffs: [] } : handoffsOf(input.links, bands, refuse)
   const { parts, stages, rows, namedRows, rowNames, keyFor, cells, edges } = stageGrid(
@@ -283,8 +305,8 @@ export function stagePoster(
   if (longStage !== undefined) refuse("elements", `shorten the stage name ${longStage} to fit its column`)
   const pad = kit.number("{sizing.stageLayout.poster.cardInset}")
   const banded = bands === undefined ? [] : [bands.above, bands.below]
-  const cardRows = cardRowsOf(parts, cardWidth - 2 * pad, kit, sizes)
-  const bandRows = banded.length === 0 ? cardRows : cardRowsOf(banded, width - 2 * pad, kit, sizes)
+  const cardRows = cardRowsOf(parts, cardWidth - 2 * pad, kit, sizes, cardText)
+  const bandRows = banded.length === 0 ? cardRows : cardRowsOf(banded, width - 2 * pad, kit, sizes, cardText)
   const bandHeight = Math.max(sizes.badgeSide, bandRows.name + bandRows.body + sizes.inset)
   const cardHeight = Math.max(sizes.badgeSide, cardRows.name + cardRows.body + sizes.inset)
   const headingOf = stages.map((stage) =>
@@ -323,7 +345,7 @@ export function stagePoster(
       return stageCard(
         keyFor(cell.part.name),
         { x: inset - ownInset, y: y(cell) - contentY, w: cardWidth, h: cardHeight },
-        { part: cell.part, look: lookOf(cardStyle(cell.part), look), pad, rows: cardRows },
+        { part: cell.part, look: lookOf(cardStyle(cell.part), look), pad, rows: cardRows, cards: cardText },
         sizes,
       )
     })
@@ -402,7 +424,7 @@ export function stagePoster(
                 lanes: [...columnFrames, ...laneNames, ...arrows],
                 cards,
                 headings,
-                look: { pad, rows: bandRows, cardStyle, ...(look === undefined ? {} : { posterLook: look }) },
+                look: { pad, rows: bandRows, cardStyle, cardText, ...(look === undefined ? {} : { posterLook: look }) },
                 size: { w: systemWidth, card: bandHeight, gap: bandGap, lanes: lanesHeight },
                 keys: keysFor([...parts, ...banded], stages),
               },

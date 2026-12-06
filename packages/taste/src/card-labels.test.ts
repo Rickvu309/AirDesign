@@ -4,9 +4,11 @@ import type { Child } from "./block-tree.js"
 import { resolvedTree } from "./blocks/index.js"
 import type { CardText } from "./blocks/card-labels.js"
 import { rowsLayout } from "./blocks/rows-layout.js"
+import { stagePoster } from "./blocks/stage-poster.js"
 import { stageLayout } from "./blocks/stage-layout.js"
 import { zoneLayout, type ZonePart } from "./blocks/zone-layout.js"
 import type { ZoneLink } from "./blocks/zone-links.js"
+import { iconProblems } from "./icon-problems.js"
 import { kitFor } from "./parts/index.js"
 import { problemRules } from "./problem-rules.js"
 import { styles, type Style } from "./styles.js"
@@ -132,4 +134,72 @@ describe("labelled architecture cards", () => {
         expect(words(layout("bracketed", kit)).some((each) => /\[/u.test(each))).toBe(true)
       })
     }
+})
+
+const posters = {
+  zone: (cards: CardText, kit: ReturnType<typeof kitFor>) =>
+    zoneLayout(
+      {
+        parts: zoned.map(({ zone: _zone, ...each }) => ({ ...each, does: "Serves checkout" })),
+        zones: [{ name: "Web tier", icon: "" }],
+        links: zoneLinks,
+        limits: { most: 3, across: 2 },
+        growth: 1.2,
+        form: "poster",
+        cards,
+        refuse,
+      },
+      kit,
+    ).child,
+  stage: (cards: CardText, kit: ReturnType<typeof kitFor>) => {
+    const { system } = stagePoster(
+      { parts: staged, links: stageLinks, room: { x: 0, y: 0, w: 1600, h: 800 }, split: refuse, cards, refuse },
+      kit,
+    )
+    return system
+  },
+}
+
+describe("labelled architecture posters", () => {
+  for (const style of styles.filter(({ id }) => id === "consulting" || id === "midnight"))
+    for (const [name, poster] of Object.entries(posters)) {
+      const kit = kitFor(
+        { name: "card-labels-fixture" },
+        { theme: style.theme, variables: variablesOf(style.theme, size) },
+      )
+
+      it(`labels the kind on ${name} poster cards with no brackets in ${style.id}`, () => {
+        const labelled = words(poster("labelled", kit))
+        expect(labelled.filter((each) => /[[\]]/u.test(each))).toEqual([])
+        expect(labelled.some((each) => /^(WEB SERVER|DATASET)\n/u.test(each))).toBe(true)
+        expect(words(poster("bracketed", kit)).some((each) => /^(WEB SERVER|DATASET)\n/u.test(each))).toBe(false)
+      })
+    }
+})
+
+describe("icons in a style that uses none", () => {
+  const consulting = styles.find(({ id }) => id === "consulting")!.theme
+  const box = (x: number) => ({ x, y: 0, w: 48, h: 48, rotation: 0, flipH: false, flipV: false })
+  const block = (name: string, x: number) => ({
+    type: "frame" as const,
+    name,
+    props: { box: box(x), origin: { block: name, props: {} } },
+    children: [
+      {
+        type: "shape" as const,
+        name: `${name} icon`,
+        props: { box: box(0), geometry: { kind: "icon", name: "aws/ec2" } },
+      },
+    ],
+  })
+
+  it("names icons in a block that keeps bracketed cards, not in one that declares labelled cards", () => {
+    const { doom: fold, slides } = doom.doomFromTree({
+      theme: consulting,
+      size,
+      slides: [{ children: [block("labelled-block", 0), block("bracketed-block", 100)] as never }],
+    })
+    const found = iconProblems(fold, slides, (name) => name === "labelled-block")
+    expect(found.map(({ node }) => doom.propOf(fold.nodes.get(node), "name"))).toEqual(["bracketed-block icon"])
+  })
 })

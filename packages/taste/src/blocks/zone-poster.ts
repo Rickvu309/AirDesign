@@ -4,6 +4,7 @@ import type { Kit } from "../parts/define-part.js"
 import { place, posterCard, posterIcon, posterSizes, posterText, stepsPanel, type PosterSizes } from "./poster-marks.js"
 import { routeLinks, type Boxed, type Rect } from "./poster-routes.js"
 import type { Band } from "./zone-bands.js"
+import { type CardText, labelledWords } from "./card-labels.js"
 import type { Channel, ZoneLink } from "./zone-links.js"
 import type { Member } from "./zone-column-room.js"
 import type { Refuse, ZonePart } from "./zone-layout.js"
@@ -14,8 +15,9 @@ type KeyFor = (name: string) => string
 const fixed = { w: "fixed", h: "fixed" } as const
 const none = { mode: "none" } as const
 
-function cardWords(part: ZonePart, kit: Kit, { cardWidth, cardHeight, inset, iconSide }: PosterSizes) {
-  const name = `**${part.name.trim()}**`
+function cardWords(part: ZonePart, kit: Kit, { cardWidth, cardHeight, inset, iconSide }: PosterSizes, cards: CardText) {
+  const kind = cards === "labelled" ? labelledWords(part).context : ""
+  const name = kind === "" ? `**${part.name.trim()}**` : `${kind}\n**${part.name.trim()}**`
   const job = part.does.trim()
   const icon = part.icon?.trim() ? iconSide + inset / 2 : 0
   const width = cardWidth - inset - icon
@@ -32,6 +34,7 @@ function layOut(
   width: number,
   kit: Kit,
   sizes: PosterSizes,
+  cards: CardText,
 ): Layout {
   const { gap, inset, heading, cardWidth } = sizes
   let x = 0
@@ -63,12 +66,12 @@ function layOut(
     prior = member.kind
     if (member.kind === "layer") {
       for (const part of parts.filter(({ layer }) => layer.trim() === member.name)) {
-        const { words, height } = cardWords(part, kit, sizes)
+        const { words, height } = cardWords(part, kit, sizes, cards)
         add({ kind: "card", part, words }, { w: cardWidth, h: height })
       }
       continue
     }
-    const inner = layOut(member.children, parts, (separate ? branchWidth : width) - 2 * inset, kit, sizes)
+    const inner = layOut(member.children, parts, (separate ? branchWidth : width) - 2 * inset, kit, sizes, cards)
     add(
       { kind: "zone", name: member.name, icon: member.icon, inner },
       {
@@ -165,8 +168,10 @@ export function posterLayout(
     links,
     path,
     keyFor,
+    cards: cardText = "bracketed",
     refuse,
   }: {
+    readonly cards?: CardText
     readonly members: readonly Member[]
     readonly bands?: readonly Band[]
     readonly within?: ReadonlyMap<string, string>
@@ -187,11 +192,11 @@ export function posterLayout(
     bands.length === 0
       ? undefined
       : bandedLayout(
-          { members, parts, bands, within, room, shaped: (part) => cardWords(part, kit, sizes), refuse },
+          { members, parts, bands, within, room, shaped: (part) => cardWords(part, kit, sizes, cardText), refuse },
           kit,
           sizes,
         )
-  const layout = banded?.layout ?? layOut(members, parts, width, kit, sizes)
+  const layout = banded?.layout ?? layOut(members, parts, width, kit, sizes, cardText)
   if (layout.h > page.h)
     refuse("elements", `these zones need ${String(layout.h)} px of height and the poster has ${String(page.h)}`)
   const composed = compose(layout, kit, keyFor, sizes)
