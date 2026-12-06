@@ -150,12 +150,13 @@ const layouts = new Map([
   [
     "note",
     {
-      ...wideRegular,
       ...leftHeadings,
+      sizes: ["Small", "Regular, narrow", "Regular, wide"],
       widths: [320, 416, 620],
       sampleSizes: ["small", "regular", "regular"],
       ink: { left: 12, top: 10 },
       emptyHeight: 64,
+      rowExtras: { "Long text": 24, "Number text": 342 },
     },
   ],
   ["operator", { emptyTitle: "Figures only" }],
