@@ -189,7 +189,7 @@ const layouts = new Map([
       ink: { left: 12, top: 10 },
     },
   ],
-  ["rating", { ...byColumn, ...equalColumns }],
+  ["rating", { ...byColumn, ...equalColumns, ink: { top: 15.5 }, emptyHeight: 96 }],
   [
     "reference-line",
     {
@@ -241,7 +241,17 @@ const layouts = new Map([
     },
   ],
   ["status-mark", equalColumns],
-  ["swimlane", { ...byColumn, ...wideRegular, explicitHardCases: true, emptyTitle: "Empty lane", emptyHeight: 76 }],
+  [
+    "swimlane",
+    {
+      ...byColumn,
+      ...wideRegular,
+      explicitHardCases: true,
+      emptyTitle: "Empty lane",
+      emptyHeight: 96,
+      ink: { left: 12 },
+    },
+  ],
   [
     "swatch",
     {

@@ -1,6 +1,7 @@
 import { choice, emphasis, emphases, level, text } from "../block-props.js"
 import { type TemplateNode, gridFrame, originBox } from "../block-tree.js"
 import { definePart } from "./define-part.js"
+import { wedge } from "./slice.js"
 
 const quarters = [
   { name: "First quarter", row: 0, col: 1, flipH: true, flipV: false },
@@ -32,13 +33,14 @@ export function ratingGlyph(
 ): TemplateNode {
   const paint = { kind: "solid", color: ink, ...(emphasis === "muted" ? { opacity: faded } : {}) } as const
   const filled: readonly TemplateNode[] =
-    level === ratingLevels
+    level === ratingLevels || (emphasis === "muted" && level > 0)
       ? [
           {
             type: "shape",
-            name: "Disc",
+            name: level === ratingLevels ? "Disc" : "Wedge",
             props: {
-              geometry: { kind: "ellipse" },
+              geometry:
+                level === ratingLevels ? { kind: "ellipse" } : { kind: "path", d: wedge(0, level / ratingLevels, 0) },
               cell: whole,
               sizing: { w: "fill", h: "fill" },
               fills: [paint],
