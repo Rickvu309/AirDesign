@@ -57,7 +57,12 @@ export const storyboard = defineBlock({
       const items = numbered.slice(row * columns, (row + 1) * columns)
       return gridFrame(
         `Scene row ${String(row + 1)}`,
-        { sizing: { w: "fill", h: "fill" }, columns: tracks, rows: [{ fr: 1 }, "hug"] },
+        {
+          sizing: { w: "fill", h: "fill" },
+          columns: tracks,
+          rows: [{ fr: 1 }, "hug"],
+          padding: row === 0 ? noPadding : { ...noPadding, t: "{gap.section}" },
+        },
         [
           ...gutters,
           ...items.flatMap(({ picture, caption, name, number }, at) => {

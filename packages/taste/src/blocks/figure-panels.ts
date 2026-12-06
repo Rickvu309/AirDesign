@@ -1,5 +1,5 @@
 import { aspect, BlockPropertyError, filled, keysOf, picture, records, text, counts } from "../block-props.js"
-import { type LayoutFrame, columnFrame, gridFrame, noPadding, originBox } from "../block-tree.js"
+import { type LayoutFrame, columnFrame, gridFrame, noPadding, originBox, rowFrame } from "../block-tree.js"
 import { defineBlock } from "./define-block.js"
 import { pictureBox } from "./picture-box.js"
 const letters = "ABCDEF"
@@ -25,7 +25,12 @@ export const figurePanels = defineBlock({
     "Give two to six panels in reading order on 16:9, or up to four on 4:3. Start the caption with the figure's finding. Give each panel a picture and a short description. Use a shared aspect ratio to align the pictures without cutting off their content. Define any symbols and abbreviations in those descriptions or in the figure. If an absent panel is evidence, describe it and give the reason in missing. Provide a credit for reused imagery. For one panel, use annotated-picture or a chart that fits the data.",
   layout: "grid",
   minimum: ({ panels }) => ({
-    w: panels.length > rules.standard ? "{sizing.figurePanels.minimum.wide.w}" : "{sizing.figurePanels.minimum.w}",
+    w:
+      panels.length > rules.standard
+        ? "{sizing.figurePanels.minimum.wide.w}"
+        : panels.length === rules.fewest
+          ? "{sizing.figurePanels.minimum.pair.w}"
+          : "{sizing.figurePanels.minimum.w}",
     h: "{sizing.figurePanels.minimum.h}",
   }),
   props: {
@@ -64,10 +69,10 @@ export const figurePanels = defineBlock({
     const panelsTracks = Array.from({ length: columns * 2 - 1 }, (_, at) => ({
       px: at % 2 === 0 ? panelBox.w : gutter,
     }))
-    const captionTracks =
-      panels.length === rules.fewest
-        ? panelsTracks
-        : Array.from({ length: columns * 2 - 1 }, (_, at) => ({ fr: at % 2 === 0 ? panelShare : gutterShare }) as const)
+    const captionTracks = Array.from(
+      { length: columns * 2 - 1 },
+      (_, at) => ({ fr: at % 2 === 0 ? panelShare : gutterShare }) as const,
+    )
     const keys = keysOf(panels.map(({ picture, caption }) => picture || caption || ""))
     const shown = panels.map(({ picture: image = "", caption = "", missing = "" }, at) => {
       const letter = letters.charAt(at)
@@ -115,8 +120,42 @@ export const figurePanels = defineBlock({
         ),
       ),
     )
+    const pair = panels.length === rules.fewest
+    const findingLine = kit.part("caption", { name: "Finding", size: "compact", text: finding })
+    const panelCaptions = shown.map(({ letter, caption, missing, key }, at) =>
+      kit.part(
+        "caption",
+        {
+          name: `Panel caption: ${key}`,
+          size: "compact",
+          text: `**${letter}** ${caption.trim()}${missing === "" ? "" : ` ${missing.trim()}`}`,
+        },
+        pair ? {} : { cell: cellOf(at) },
+      ),
+    )
+    const credits = credit === "" ? [] : [kit.part("caption", { name: "Credit", size: "compact", text: credit })]
+    if (pair)
+      return columnFrame(
+        "Figure panels",
+        {
+          box: originBox("{layout.region.body.w}", "{layout.region.figurePanels.h}"),
+          sizing: { w: "fixed", h: "fixed" },
+          gap: "{space.200}",
+        },
+        [
+          kit.part("header", { name: "Title", text: title, size: "small" }),
+          rowFrame("Figure", { sizing: { w: "fill", h: "hug" }, gap: "{gap.section}" }, [
+            grid,
+            columnFrame("Caption", { sizing: { w: "fill", h: "hug" }, gap: "{space.200}" }, [
+              findingLine,
+              columnFrame("Panel captions", { sizing: { w: "fill", h: "hug" }, gap: "{space.100}" }, panelCaptions),
+              ...credits,
+            ]),
+          ]),
+        ],
+      )
     const caption: LayoutFrame = columnFrame("Caption", { sizing: { w: "fill", h: "hug" }, gap: "{space.100}" }, [
-      kit.part("caption", { name: "Finding", size: "compact", text: finding }),
+      findingLine,
       gridFrame(
         "Panel captions",
         {
@@ -124,35 +163,17 @@ export const figurePanels = defineBlock({
           columns: captionTracks,
           rows: Array.from({ length: Math.ceil(shown.length / columns) }, () => "hug"),
         },
-        shown.map(({ letter, caption, missing, key }, at) =>
-          kit.part(
-            "caption",
-            {
-              name: `Panel caption: ${key}`,
-              size: "compact",
-              text: `**${letter}** ${caption.trim()}${missing === "" ? "" : ` ${missing.trim()}`}`,
-            },
-            { cell: cellOf(at) },
-          ),
-        ),
+        panelCaptions,
       ),
     ])
     return columnFrame(
       "Figure panels",
       {
-        box: originBox(
-          panels.length === rules.fewest ? "{layout.region.figurePanels.pair.w}" : "{layout.region.body.w}",
-          "{layout.region.figurePanels.h}",
-        ),
+        box: originBox("{layout.region.body.w}", "{layout.region.figurePanels.h}"),
         sizing: { w: "fixed", h: "fixed" },
         gap: "{space.200}",
       },
-      [
-        kit.part("header", { name: "Title", text: title, size: "small" }),
-        grid,
-        caption,
-        ...(credit === "" ? [] : [kit.part("caption", { name: "Credit", size: "compact", text: credit })]),
-      ],
+      [kit.part("header", { name: "Title", text: title, size: "small" }), grid, caption, ...credits],
     )
   },
 })
