@@ -8,7 +8,7 @@ export function connectorSpecimens(kit) {
   const cases = [
     ...["default", "emphasised", "muted"].map((emphasis) => ({ emphasis, label: "Road funding" })),
     { hard: "Long text", label: "Routes traffic\nbefore the launch", route: "elbow" },
-    { hard: "Empty text", label: "", route: "curve", head: "none" },
+    { hard: "Empty text", label: "", route: "curve" },
     { hard: "Number text", label: "£1,248.75" },
   ]
   return cases.flatMap(({ hard, label, emphasis = "default", route = "straight", head = "triangle" }) =>

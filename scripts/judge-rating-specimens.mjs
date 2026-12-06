@@ -15,6 +15,15 @@ export function ratingSpecimens(kit) {
     { hard: "Number text", numbered: true },
   ]
   const label = (text) => kit.part("label", { text, size: "caption", fit: "hug" })
+  const wrappedCaption = (text) => ({
+    type: "frame",
+    name: "Wrapped caption",
+    props: {
+      sizing: { w: "fill", h: "hug" },
+      layout: { mode: "column", gap: 0, align: "top-left", padding: { ...padding, t: 4 } },
+    },
+    children: [kit.part("label", { text, size: "caption" })],
+  })
   return cases.flatMap(({ hard, words, numbered, emphasis = "default" }) =>
     ["small", "regular", "regular"].map((size, column) => {
       const mark = (level, treatment = emphasis) =>
@@ -38,14 +47,14 @@ export function ratingSpecimens(kit) {
                 ...(numbered ? [label(String(level))] : []),
               ],
             }))
-          : [mark(2), ...(words ? [kit.part("label", { text: words, size: "caption" })] : [])]
+          : [mark(2), ...(words ? [wrappedCaption(words)] : [])]
       const node = {
         type: "frame",
         name: words === undefined ? "Rating scale" : "Rating with a caption",
         props: {
-          ...(words ? { box: box(424, 0) } : {}),
-          sizing: { w: words ? "fixed" : "hug", h: "hug" },
-          layout: { mode: "row", gap: words ? 16 : 0, align: "center-center", padding },
+          box: box(words ? 424 : 0, 97),
+          sizing: { w: words ? "fixed" : "hug", h: "fixed" },
+          layout: { mode: "row", gap: words ? 16 : 0, align: "top-center", padding },
         },
         children,
       }
