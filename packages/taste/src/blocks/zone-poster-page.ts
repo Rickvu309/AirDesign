@@ -3,44 +3,74 @@ import type { Kit } from "../parts/define-part.js"
 import { badge, place, posterSizes, posterText } from "./poster-marks.js"
 
 type Line = { readonly text: string; readonly size: "heading" | "small" }
-export type PosterMark = { readonly mark: "frame" | "step"; readonly words: string }
+export type PosterMark = { readonly mark: "frame" | "step" | "words"; readonly words: string }
 
-function keyRow(kit: Kit, marks: readonly PosterMark[], refuse: (field: string, note: string) => never): LayoutFrame {
-  const { page, badgeSide, gap, inset, labelInset, iconSide, badgeColors } = posterSizes(kit)
+function keyPlaces(kit: Kit, marks: readonly PosterMark[]) {
+  const { page, badgeSide, gap, inset, labelInset, iconSide } = posterSizes(kit)
   const swatch = { w: iconSide + badgeSide, h: iconSide }
-  const stroke = { weight: "{stroke.hairline}", dash: "dash", align: "inside" } as const
-  let x = 0
-  const children = marks.flatMap(({ mark, words }, index): readonly Child[] => {
-    const sample = mark === "step" ? badgeSide : swatch.w
+  const sized = marks.map(({ mark, words }) => {
+    const sample = mark === "step" ? badgeSide : mark === "frame" ? swatch.w : 0
+    const beside = sample === 0 ? 0 : inset / 2
     const text = Math.ceil(kit.labelSize(words, "caption").w) + labelInset
-    const left = x
-    x += sample + inset / 2 + text + gap
-    return [
-      mark === "step"
-        ? badge(`Key mark ${String(index + 1)}`, 1, { x: left, y: 0, w: badgeSide, h: badgeSide }, badgeColors)
-        : drawBlock({
-            type: "shape",
-            name: `Key mark ${String(index + 1)}`,
-            props: {
-              ...place({ x: left, y: (badgeSide - swatch.h) / 2, ...swatch }),
-              geometry: { kind: "rect" },
-              strokes: [{ kind: "solid", color: { var: "text2" } }],
-              stroke,
-            },
-          }),
-      posterText(`Key words ${String(index + 1)}`, words, {
-        x: left + sample + inset / 2,
-        y: 0,
-        w: text,
-        h: badgeSide,
-      }),
-    ]
+    return { mark, words, sample, beside, text, width: sample + beside + text }
   })
-  if (x - gap > page.w) refuse("size", "the poster key is wider than the page: shorten its words")
+  const flow = (limit: number) => {
+    let x = 0
+    let row = 0
+    const places = sized.map((each) => {
+      if (x > 0 && x + each.width > limit) {
+        x = 0
+        row += 1
+      }
+      const left = x
+      x += each.width + gap
+      return { ...each, left, top: row * (badgeSide + inset) }
+    })
+    return { places, rows: row + 1 }
+  }
+  const natural = flow(page.w)
+  const total = sized.reduce((sum, { width }) => sum + width + gap, 0)
+  let limit = Math.max(Math.ceil(total / natural.rows), ...sized.map(({ width }) => width))
+  let laid = natural.rows === 1 ? natural : flow(limit)
+  while (laid.rows > natural.rows && limit < page.w) {
+    limit += inset
+    laid = flow(limit)
+  }
+  return { places: laid.places, swatch, height: laid.rows * badgeSide + (laid.rows - 1) * inset }
+}
+
+function keyRow(kit: Kit, marks: readonly PosterMark[]): LayoutFrame {
+  const { page, badgeSide, badgeColors } = posterSizes(kit)
+  const { places, swatch, height } = keyPlaces(kit, marks)
+  const stroke = { weight: "{stroke.hairline}", dash: "dash", align: "inside" } as const
+  const children = places.flatMap(({ mark, words, sample, beside, text, left, top }, index): readonly Child[] => [
+    ...(mark === "step"
+      ? [badge(`Key mark ${String(index + 1)}`, 1, { x: left, y: top, w: badgeSide, h: badgeSide }, badgeColors)]
+      : mark === "frame"
+        ? [
+            drawBlock({
+              type: "shape",
+              name: `Key mark ${String(index + 1)}`,
+              props: {
+                ...place({ x: left, y: top + (badgeSide - swatch.h) / 2, ...swatch }),
+                geometry: { kind: "rect" },
+                strokes: [{ kind: "solid", color: { var: "text2" } }],
+                stroke,
+              },
+            }),
+          ]
+        : []),
+    posterText(`Key words ${String(index + 1)}`, words, {
+      x: left + sample + beside,
+      y: top,
+      w: text,
+      h: badgeSide,
+    }),
+  ])
   return {
     type: "frame",
     name: "Key",
-    props: { ...place({ x: 0, y: 0, w: page.w, h: badgeSide }), layout: { mode: "none" } },
+    props: { ...place({ x: 0, y: 0, w: page.w, h: height }), layout: { mode: "none" } },
     children,
   }
 }
@@ -53,8 +83,9 @@ export function zonePosterPage(
   refuse: (field: string, note: string) => never,
   drawing: (room: Kit) => Child,
   width?: number,
+  numbers: Readonly<Record<string, number>> = {},
 ): LayoutFrame {
-  const { page, gap, badgeSide } = posterSizes(kit)
+  const { page, gap } = posterSizes(kit)
   if (kit.number("{layout.slide.w}") < page.w)
     refuse("size", "the poster needs a wide slide (16:9). Switch the deck to wide, or use size slide and split it")
   const shown = lines.filter(({ text }) => text.trim() !== "")
@@ -64,7 +95,7 @@ export function zonePosterPage(
         sum + Math.ceil(kit.labelSize(text, size === "heading" ? "heading" : "label", page.w).h) + gap,
       0,
     ) +
-    badgeSide +
+    keyPlaces(kit, marks).height +
     gap
   const room: Kit = {
     ...kit,
@@ -73,7 +104,7 @@ export function zonePosterPage(
         ? page.h - taken
         : reference === "{sizing.zonePoster.w}" && width !== undefined
           ? Math.min(page.w, width)
-          : kit.number(reference),
+          : (numbers[reference] ?? kit.number(reference)),
   }
   return columnFrame(
     name,
@@ -92,7 +123,7 @@ export function zonePosterPage(
         ),
       ),
       drawing(room),
-      keyRow(kit, marks, refuse),
+      keyRow(kit, marks),
     ],
   )
 }
