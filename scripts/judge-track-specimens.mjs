@@ -9,8 +9,8 @@ export function trackSpecimens(kit) {
   const caption = "Manual review with a second approval"
   return [232, 340, 496].flatMap((span, column) => {
     const rail = (emphasis) => kit.part("track", { emphasis }, at(0, 0, span, thickness))
-    const words = (text, align, size = "caption") =>
-      kit.part("label", { name: text, text, size, align }, at(0, thickness + gap, span, 0, "hug"))
+    const words = (text, align, { size = "caption", emphasis = "default" } = {}) =>
+      kit.part("label", { name: text, text, size, align, emphasis }, at(0, thickness + gap, span, 0, "hug"))
     const sample = (children, { emphasis = "default", hard, empty, height } = {}) => ({
       props: { emphasis },
       hard,
@@ -25,10 +25,14 @@ export function trackSpecimens(kit) {
     })
     const labelY = thickness + gap
     return [
-      ...["default", "emphasised", "muted"].map((emphasis) =>
-        sample([rail(emphasis), words("Low", "left"), words("High", "right")], { emphasis, height: labelY + 28 }),
-      ),
-      sample([rail("default"), words(caption, "left", "small")], {
+      ...["default", "emphasised", "muted"].map((emphasis) => {
+        const labels = { emphasis: emphasis === "muted" ? "muted" : "default" }
+        return sample([rail(emphasis), words("Low", "left", labels), words("High", "right", labels)], {
+          emphasis,
+          height: labelY + 28,
+        })
+      }),
+      sample([rail("default"), words(caption, "left", { size: "small" })], {
         hard: "Long text",
         height: labelY + 56,
       }),

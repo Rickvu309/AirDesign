@@ -56,7 +56,17 @@ const layouts = new Map([
       emptyHeight: 120,
     },
   ],
-  ["callout", { ...byColumn, columns: [234, 775, 1316], widths: [526, 526, 526], ink: { left: 7 } }],
+  [
+    "callout",
+    {
+      ...equalColumns,
+      explicitHardCases: true,
+      widths: [526, 526, 526],
+      ink: { left: 7 },
+      emptyHeight: 104,
+      specimenScales: [0.82, 1, 1.18],
+    },
+  ],
   [
     "caption",
     {
@@ -81,7 +91,7 @@ const layouts = new Map([
     },
   ],
   ["cell", { ...byColumn, ...leftHeadings, explicitHardCases: true, ink: { left: 12 } }],
-  ["chevron", byColumn],
+  ["chevron", { ...byColumn, specimenScales: [0.82, 1, 1.17] }],
   [
     "code-mark",
     {
@@ -95,7 +105,10 @@ const layouts = new Map([
   ],
   ["code-snippet", { ...byColumn, explicitHardCases: true }],
   ["connector", { ...byColumn, ...equalColumns, explicitHardCases: true, rowExtras: { "Long text": 84 } }],
-  ["color-scale", { ...byColumn, ...equalColumns, explicitHardCases: true }],
+  [
+    "color-scale",
+    { ...byColumn, ...equalColumns, explicitHardCases: true, specimenScales: [0.76, 0.9, 1.06], emptyHeight: 64 },
+  ],
   ["cycle-arc", { ...byColumn, columns: [234, 704, 1234], widths: [440, 500, 576] }],
   [
     "definition",
@@ -383,16 +396,19 @@ const layouts = new Map([
     "threshold-label",
     {
       ...byColumn,
+      ...leftHeadings,
       explicitHardCases: true,
       emptyTitle: "No label",
       sizes: ["Narrow", "Regular", "Wide"],
       columns: [224, 708, 1236],
       widths: [468, 512, 564],
+      rowExtras: { "Long text": 12 },
+      ink: { left: 12 },
     },
   ],
   ["tier", byColumn],
   ["tile", byColumn],
-  ["titled-box", { ...captionSizes, emptyHeight: 128, rowExtras: { "Long text": 14 }, specimenScales: [1, 1, 0.97] }],
+  ["titled-box", { ...captionSizes, emptyHeight: 96, rowExtras: { "Long text": 30 }, specimenScales: [1, 1, 0.97] }],
   ["time-axis", { ...byColumn, explicitHardCases: true, emptyTitle: "No dates", emptyHeight: 64 }],
   ["track", { ...byColumn, explicitHardCases: true, emptyHeight: 112, ink: { top: 56 } }],
   ["value-axis", { plotAxis: true }],

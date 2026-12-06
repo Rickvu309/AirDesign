@@ -92,6 +92,7 @@ export const titledBox = definePart({
     )
     const written = heading.props?.text
     if (typeof written !== "object") throw new Error("titled-box: its title draws as text")
+    const hasBody = content.length > 0
     return {
       type: "frame",
       name,
@@ -109,7 +110,7 @@ export const titledBox = definePart({
           ...heading,
           props: {
             ...heading.props,
-            radius: [radius, radius, 0, 0],
+            radius: hasBody ? [radius, radius, 0, 0] : radius,
             fills: [{ kind: "solid", color: { var: strips[emphasis] } }],
             text: {
               ...written,
@@ -119,7 +120,11 @@ export const titledBox = definePart({
         },
         columnFrame(
           `${name} content`,
-          { sizing: { w: "fill", h: "hug" }, gap, padding: { t: titleInset, r: inset, b: inset, l: inset } },
+          {
+            sizing: { w: "fill", h: "hug" },
+            gap,
+            padding: { t: hasBody ? titleInset : 0, r: inset, b: hasBody ? inset : 0, l: inset },
+          },
           content,
         ),
       ],

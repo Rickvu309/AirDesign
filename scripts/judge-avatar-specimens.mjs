@@ -1,3 +1,9 @@
+const captions = {
+  small: { size: "compact", width: 250 },
+  medium: { size: "regular", width: 290 },
+  large: { size: "body", width: 375 },
+}
+
 export function avatarSpecimens(kit, { person, picture }) {
   const cases = [
     ...["default", "emphasised", "muted"].map((emphasis) => ({ emphasis, person })),
@@ -14,15 +20,16 @@ export function avatarSpecimens(kit, { person, picture }) {
         appearance === "person" && size === "large" ? { clip: true } : {},
       )
       if (hard === "Empty text") return { hard, props, node: avatar, empty: true }
+      const caption = captions[size]
       const example =
         hard === undefined
           ? kit.part("avatar", { ...props, picture, name: "Photo" })
           : kit.part(
               "caption",
-              { name: "Input", text: person, size: "compact" },
+              { name: "Input", text: person, size: caption.size },
               hard === "Long text"
                 ? {
-                    box: { x: 0, y: 0, w: 250, h: 0, rotation: 0, flipH: false, flipV: false },
+                    box: { x: 0, y: 0, w: caption.width, h: 0, rotation: 0, flipH: false, flipV: false },
                     sizing: { w: "fixed", h: "hug" },
                   }
                 : { sizing: { w: "hug", h: "hug" } },

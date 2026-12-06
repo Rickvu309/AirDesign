@@ -131,9 +131,10 @@ export const colorScale = definePart({
       )
     }
 
+    const hasMiddle = middle.trim() !== ""
     const ends = [
       { at: "low", words: low, align: "left" },
-      ...(middle.trim() === "" ? [] : [{ at: "middle", words: middle, align: "center" }]),
+      ...(hasMiddle ? [{ at: "middle", words: middle, align: "center" }] : []),
       { at: "high", words: high, align: "right" },
     ] as const
     const words = gridFrame(
@@ -152,10 +153,12 @@ export const colorScale = definePart({
           size: "caption",
           align,
           emphasis: emphasis === "muted" ? "muted" : "default",
+          weight: emphasis === "emphasised" && (at === "middle" || !hasMiddle) ? "bold" : "regular",
         }),
       ),
     ) satisfies LayoutFrame
     const labelsInSteps = labels === "steps"
+    const stepEmphasis = !labelsInSteps && emphasis === "emphasised" ? "default" : emphasis
     const placement = labelsInSteps
       ? { sizing: { w: "hug", h: "hug" } as const, gap: near }
       : { box: { ...steps, h: 0 }, sizing: { w: "fixed", h: "hug" } as const, gap: near }
@@ -173,7 +176,7 @@ export const colorScale = definePart({
             name: `${name} step ${String(n)}`,
             value: labelsInSteps ? (ranges[n - 1] ?? "") : "",
             fill: rampFill(ramp, n),
-            emphasis,
+            emphasis: stepEmphasis,
           }),
         ),
       ),
