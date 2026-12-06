@@ -1,0 +1,417 @@
+{
+  "block": "migration-flow",
+  "variant": "poster",
+  "definition": "sha256:622765562b9b6d96f7755c57bb9a9122c6e61de0e172d31c9af6c77a1b84f61f",
+  "checklist": "sha256:504272373d2a89c8dc69276da0f0c541b8520c978dcc6e19be66ab91a9c4e430",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-06",
+  "images": {
+    "clinical": "sha256:6471d07a7f0fa9d81004185316a9b0f5abcaf396ce8d7086f1e5bf435b2abe4e",
+    "consulting": "sha256:a4dbdc5eea6a63dad7208da64c8540d3e9ffc7a488ca297bbf76290cf8c9aa9e",
+    "editorial": "sha256:1d5cfe0f41ebb3f4a1a8a878b6d7d2d28ddc9c1b8d591aa98d127d138a1216dc",
+    "midnight": "sha256:041e85c60239f15cb19ce74b6858c40d2da9bd3ef51f3642159eb2b54a10f73a",
+    "neutral": "sha256:c5b90839cb072c20d6adb8d3f4764a4119b5dc2f23f2eb7ea92814d4b915631a",
+    "technical": "sha256:d031d8103f9c01e51590f49a4586a0906db1970d7cd1551fa327f6feec0d5209"
+  },
+  "answers": {
+    "clinical": {
+      "migration-flow-source-tool-target": {
+        "answer": "yes",
+        "evidence": "Two rows of cards run through On premises, Migration tool and Cloud target: NetApp to Apache Airflow to S3, and Oracle to AWS DMS to Aurora."
+      },
+      "migration-flow-workload-inventories": {
+        "answer": "yes",
+        "evidence": "Cards name 'invoice files 18 terabytes' and 'orders 2.1 terabytes' as sources, with 'invoices bucket', 'orders replica' and 'orders primary' as destinations."
+      },
+      "migration-flow-replication-mode": {
+        "answer": "yes",
+        "evidence": "Airflow says 'Nightly incremental copy', DMS says 'Full load, then sync', and steps 2 and 4 read redo logs and apply changes."
+      },
+      "migration-flow-cutover-meaning": {
+        "answer": "yes",
+        "evidence": "Step 5 'Cutover: repoint app' bracket arrow runs from the orders replica to the orders primary card, only on the orders path."
+      },
+      "migration-flow-live-destination": {
+        "answer": "yes",
+        "evidence": "'orders primary LIVE' is the only card with steel-blue fill and heavy border, in the After cutover row; the invoices bucket stays grey."
+      },
+      "migration-flow-workload-focus": {
+        "answer": "yes",
+        "evidence": "The title says invoice files move first and only orders waits for cutover, which is exactly the two rows drawn at service level."
+      },
+      "migration-flow-notation-key": {
+        "answer": "yes",
+        "evidence": "Key gives the dashed Role box and the numbered Move arrow, and the Steps list decodes badges 1 to 5; the blue fill is named LIVE in place."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Black numbered badges sit on each of the five arrows, and badge 5 is next to its bracket, so each number points to one link."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Steps text (Reads changed files, Reads redo logs, Applies changes) agrees with card text such as 'Nightly incremental copy' and 'In sync until cutover'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the clinical poster is a grid of cards in three dashed columns with numbered arrows."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "DMS is written out on the card as 'Database Migration Service (DMS)'; S3 and Airflow are product names."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark slate step text on white, and white numerals inside black circles."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack; the key is a Steps list of five entries plus Role and arrow samples."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Steps and key samples sit freely on the white slide without a border."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Numbered circles in the Steps list repeat the numerals beside the arrows, giving a match by number, and Role is a dashed swatch."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "The Steps heading and entries such as 'Cutover: repoint app' are dark slate on white."
+      }
+    },
+    "consulting": {
+      "migration-flow-source-tool-target": {
+        "answer": "yes",
+        "evidence": "Serif-titled poster reads left to right through On premises, Migration tool and Cloud target for both invoices (Airflow) and orders (DMS)."
+      },
+      "migration-flow-workload-inventories": {
+        "answer": "yes",
+        "evidence": "Sources 'invoice files 18 terabytes of invoices' and 'orders 2.1 terabytes' pair with 'invoices bucket' and 'orders replica/primary'."
+      },
+      "migration-flow-replication-mode": {
+        "answer": "yes",
+        "evidence": "'Nightly incremental copy' for Airflow and 'Full load, then sync' for DMS show the different modes per path."
+      },
+      "migration-flow-cutover-meaning": {
+        "answer": "yes",
+        "evidence": "Step 5 bracket arrow links 'orders replica' to 'orders primary', labelled 'Cutover: repoint app' in the Steps list."
+      },
+      "migration-flow-live-destination": {
+        "answer": "yes",
+        "evidence": "Periwinkle-filled 'orders primary LIVE' card with blue border in After cutover contrasts with grey replica and bucket cards."
+      },
+      "migration-flow-workload-focus": {
+        "answer": "yes",
+        "evidence": "Title and both rows concern the same move at service level, invoices first and orders last."
+      },
+      "migration-flow-notation-key": {
+        "answer": "yes",
+        "evidence": "Key shows dashed Role and numbered Move arrow; Steps explains badges 1 to 5; the live fill is named in place."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Badges 1 to 4 sit above their horizontal arrows and 5 beside the bracket, each mapped by the Steps list."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Steps like 'Writes invoice files' reuse words found in 'Holds invoice copies' and 'invoice files'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars with category labels; this consulting poster has grey cards, dashed columns and numbered arrows."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "DMS is expanded on its card; no other abbreviation has been invented."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Black step text on white and white digits on black badges."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack; the key is a numbered Steps list with two small samples."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The Steps row and samples have no enclosing box on the white page."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Black numbered circles in the list match circles on the arrows, so the cue is the number."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Black list words such as 'Reads redo logs' on white, with white numerals in black circles."
+      }
+    },
+    "editorial": {
+      "migration-flow-source-tool-target": {
+        "answer": "yes",
+        "evidence": "On cream, both rows move through On premises, Migration tool, Cloud target columns in order with brown arrows."
+      },
+      "migration-flow-workload-inventories": {
+        "answer": "yes",
+        "evidence": "The beige cards name invoice files (18 terabytes), orders (2.1 terabytes), invoices bucket, orders replica and orders primary."
+      },
+      "migration-flow-replication-mode": {
+        "answer": "yes",
+        "evidence": "Nightly incremental copy on Airflow and Full load then sync on DMS, with step 4 'Applies changes'."
+      },
+      "migration-flow-cutover-meaning": {
+        "answer": "yes",
+        "evidence": "Step 5 bracket takes the release from replica to the live primary and is described as 'Cutover: repoint app'."
+      },
+      "migration-flow-live-destination": {
+        "answer": "yes",
+        "evidence": "Terracotta fill with a rust border sets 'orders primary LIVE' apart from beige cards, in the After cutover row."
+      },
+      "migration-flow-workload-focus": {
+        "answer": "yes",
+        "evidence": "Title about files first and orders waiting for cutover fits the two rows shown."
+      },
+      "migration-flow-notation-key": {
+        "answer": "yes",
+        "evidence": "Key gives dashed Role and numbered Move arrow; the Steps list decodes each badge; LIVE is named on the card."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Dark badges 1 to 5 stand by each arrow, with 5 at the bracket, and the Steps list names them."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Step phrases such as 'Applies changes' and 'Reads redo logs' use the same words as the cards."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars with category labels; the editorial poster has beige cards in dashed columns."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "DMS is paired with Database Migration Service on its card; no invented short form."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Editorial card lines like 'Nightly incremental copy' are dark brown on beige, and the badge numerals are cream inside near-black circles."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack; the key is a Steps list with Role and arrow samples."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Steps list floats on the cream page without a frame."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Numbered circles repeat the digits on the arrows, and Role uses a dashed swatch."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Brown-black Steps text such as 'Writes invoice files' on cream."
+      }
+    },
+    "midnight": {
+      "migration-flow-source-tool-target": {
+        "answer": "yes",
+        "evidence": "Dark poster runs two card rows across On premises, Migration tool and Cloud target, with pale arrows 1 to 4 and the step 5 bracket."
+      },
+      "migration-flow-workload-inventories": {
+        "answer": "yes",
+        "evidence": "Cards invoice files (18 terabytes), orders (2.1 terabytes), invoices bucket, orders replica and orders primary identify the datasets."
+      },
+      "migration-flow-replication-mode": {
+        "answer": "yes",
+        "evidence": "'Nightly incremental copy' and 'Full load, then sync' are stated on the tool cards."
+      },
+      "migration-flow-cutover-meaning": {
+        "answer": "yes",
+        "evidence": "Step 5 elbow arrow goes from the replica to the primary card and is defined as 'Cutover: repoint app'."
+      },
+      "migration-flow-live-destination": {
+        "answer": "yes",
+        "evidence": "'orders primary LIVE' has a brighter blue fill and light border against dark navy cards, in the After cutover row."
+      },
+      "migration-flow-workload-focus": {
+        "answer": "yes",
+        "evidence": "Title and cards cover invoice files then orders at the same service level."
+      },
+      "migration-flow-notation-key": {
+        "answer": "yes",
+        "evidence": "Key shows dashed Role and numbered arrow; Steps decodes the white badges; LIVE labelled in place."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "White numbered badges sit on their arrows, matching entries in the Steps list."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Steps use the same plain words as the cards (redo logs, changes, invoice files)."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars with category labels; the midnight poster shows navy cards in dashed columns."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "DMS appears with its expansion on the card; nothing is invented."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Light text on dark navy; black digits on white badges."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack; the key is a numbered Steps list on navy."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Key and Steps rest on the page with no panel."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "White numbered circles in the list repeat those by the arrows; Role is a dashed swatch."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "White Steps words such as 'Applies changes' on dark navy."
+      }
+    },
+    "neutral": {
+      "migration-flow-source-tool-target": {
+        "answer": "yes",
+        "evidence": "Neutral poster shows NetApp, Airflow, S3 on the top row and Oracle, DMS, Aurora on the second, under three named dashed columns."
+      },
+      "migration-flow-workload-inventories": {
+        "answer": "yes",
+        "evidence": "Named inventories: invoice files 18 terabytes, orders 2.1 terabytes, invoices bucket, orders replica, orders primary."
+      },
+      "migration-flow-replication-mode": {
+        "answer": "yes",
+        "evidence": "Airflow card states nightly incremental copy; DMS card states full load then sync."
+      },
+      "migration-flow-cutover-meaning": {
+        "answer": "yes",
+        "evidence": "Badge 5 on the bracket from replica to primary equals 'Cutover: repoint app' in the Steps list."
+      },
+      "migration-flow-live-destination": {
+        "answer": "yes",
+        "evidence": "Lavender-blue filled 'orders primary LIVE' card with blue border is separated from grey cards in the After cutover row."
+      },
+      "migration-flow-workload-focus": {
+        "answer": "yes",
+        "evidence": "Title and drawing both separate the early invoice move from the orders cutover at the same level of tools."
+      },
+      "migration-flow-notation-key": {
+        "answer": "yes",
+        "evidence": "Key shows the dashed Role box and numbered Move arrow, plus Steps for badges 1 to 5."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Black numbered badges by each arrow, resolved through the Steps list, leave no doubt which link each names."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The steps reuse card language: Writes invoice files and Holds invoice copies, Applies changes and In sync until cutover."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars with category labels; this neutral poster is cards, dashed columns and arrows."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "DMS is spelled out on its own card, no new abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Neutral poster card text such as 'Holds invoice copies' is black on pale grey, and the arrow badges carry white numerals on black."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack; the key is a numbered list with two samples."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "No frame surrounds the Steps list or the two samples."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Numeric badges repeat beside arrows and Role is shown by a dashed rectangle."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Black Steps text such as 'Reads changed files' on white."
+      }
+    },
+    "technical": {
+      "migration-flow-source-tool-target": {
+        "answer": "yes",
+        "evidence": "Off-white technical poster follows invoice files via Airflow to S3 and orders via DMS to Aurora, in three titled columns."
+      },
+      "migration-flow-workload-inventories": {
+        "answer": "yes",
+        "evidence": "Cards give invoice files at 18 terabytes, orders at 2.1 terabytes and name invoices bucket, orders replica, orders primary."
+      },
+      "migration-flow-replication-mode": {
+        "answer": "yes",
+        "evidence": "'Nightly incremental copy' and 'Full load, then sync' show each path's mode, followed by step 4 'Applies changes'."
+      },
+      "migration-flow-cutover-meaning": {
+        "answer": "yes",
+        "evidence": "Step 5 elbow arrow to the orders primary card is named 'Cutover: repoint app' in the Steps list."
+      },
+      "migration-flow-live-destination": {
+        "answer": "yes",
+        "evidence": "Dusty-blue fill with navy border on 'orders primary LIVE', in After cutover, contrasts with pale blue-grey cards."
+      },
+      "migration-flow-workload-focus": {
+        "answer": "yes",
+        "evidence": "Title says invoice files go first and orders waits, matching the two rows and the single cutover."
+      },
+      "migration-flow-notation-key": {
+        "answer": "yes",
+        "evidence": "Key has dashed Role and numbered Move arrow; Steps decodes navy badges; LIVE labelled on card."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Navy badges next to each arrow and at the bracket map one to one onto the Steps list."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Step verbs match card text (Writes invoice files, Applies changes, Reads redo logs)."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars with category labels; the technical poster shows cards in dashed columns with navy arrows."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "DMS is introduced in full on its card and nothing else is shortened."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy text on near-white; white digits on navy circles."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack; the key is a Steps list with two stroke samples."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Key and Steps float on the off-white page, unframed."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Navy numbered circles repeat on arrows, and Role is a dashed swatch."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Navy Steps text such as 'Cutover: repoint app' on off-white."
+      }
+    }
+  }
+}

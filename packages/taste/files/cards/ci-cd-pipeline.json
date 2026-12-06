@@ -1,0 +1,147 @@
+{
+  "name": "ci-cd-pipeline",
+  "kind": "block",
+  "exhibits": ["architecture-diagram", "technical-figure"],
+  "layout": "graph",
+  "job": "Show how a commit becomes one running software release. Follow a versioned build artifact through named test gates and promotion into named deployment environments. Use pipeline for generic stages, stage-gate for go/no-go criteria alone, and mlops-lifecycle for a model release.",
+  "references": [
+    {
+      "title": "Microsoft Learn, Azure Pipelines CI/CD baseline architecture",
+      "url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/architectures/devops-pipelines-baseline-architecture?view=azure-devops",
+      "what was measured": "Baseline architecture SVG artboard 866.44 × 310.51, fit 2.216×. Raster measurements on its 1000 px wide equivalent, fit 1.92×: Pipelines (CI) name ink 13 → 25.0 px, CI to CD tool tiles x334–394 → 115.2 px, staging outer edge to its inner light field x515–535 → 38.4 px. Shows PR, CI and CD, acceptance checks, and separate staging and production environments. The image names build artifacts without identifying one version."
+    },
+    {
+      "title": "Google Cloud, Modern CI/CD with GKE: A software delivery framework",
+      "url": "https://docs.cloud.google.com/kubernetes-engine/docs/tutorials/modern-cicd-gke-user-guide",
+      "what was measured": "Software delivery workflow SVG artboard 883 × 382, fit 2.174×. On a 1000 px wide raster, fit 1.92×: CI label ink 10 → 19.2 px, Git to CI card gap x235–301 → 126.7 px, Generate left boundary to CI card x280–301 → 40.3 px. The five columns encode delivery stages and the rows encode teams. Gates and environment lanes are absent.",
+      "licence": "CC BY 4.0 (Google Cloud documentation)"
+    },
+    {
+      "title": "AWS Prescriptive Guidance, Set up a CI/CD pipeline by using AWS CodePipeline and AWS CDK",
+      "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/patterns/set-up-a-ci-cd-pipeline-by-using-aws-codepipeline-and-aws-cdk.html",
+      "what was measured": "Target architecture PNG 1250 × 571. On a 1000 px wide equivalent, fit 1.92×: Build name ink 9 → 17.3 px, Build to Update icon gap x204–243 → 74.9 px, Dev frame edge to first check x329–344 → 28.8 px. Dev, Test and Prod enclosures show progressively validated deployments. The artifact version is implicit."
+    },
+    {
+      "title": "AWS Data and Analytics Reference Architecture Diagrams, Database DevOps on AWS, production workflow",
+      "url": "https://docs.aws.amazon.com/pdfs/reference-architecture-diagrams/latest/data-analytics/data-analytics.pdf#page=24",
+      "page": 24,
+      "what was measured": "Production workflow reference figure. The PDF crops to a 1027 × 601 raster figure fitted at 1.797×. On its 1000 × 585 equivalent, fit 1.846×: AWS CodePipeline ink 10 → 18.5 px, CodeCommit to CodePipeline frame gap x184–286 → 188.3 px, development frame edge to MyApp x602–621 → 35.1 px. The small Performance Insights line is about 11.1 px of ink at figure fit, or 4.4 px with the full 612 × 792 pt page fitted. Count 27 distinct content marks and nine outlined frames, including two monitoring frames. The production job can be read separately from the development path."
+    }
+  ],
+  "rules": [
+    {
+      "id": "ci-cd-pipeline-release-stages",
+      "rule": "Can a reader follow one change from source through build, verification and deployment to a running release, with the tools named at the stages where they act?",
+      "source": {
+        "id": "G4-DELIVERY-AWS-DEPLOYMENT-PIPELINES",
+        "section": "Overview (“Pipelines consist of a series of stages like source, build, test, or deploy. Stages consist of automated tasks”; “When an AWS service/tool is available, we list it”). Azure baseline / Dataflow supplies a worked example with named tools."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "ci-cd-pipeline-versioned-artifact",
+      "rule": "Can you identify one artifact name and version at build output and follow that same version through its test gates to the promoted deployments?",
+      "source": {
+        "id": "G4-DELIVERY-AWS-DEPLOYMENT-PIPELINES",
+        "section": "Business Outcomes / Consistency (“Build artifacts only once and then promote them through the pipeline. The output of the pipeline should be versioned and able to be traced back to the source it was built from”)."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "ci-cd-pipeline-test-gates",
+      "rule": "Do the named test gates show what is checked and where success allows the release to progress?",
+      "source": {
+        "id": "G4-DELIVERY-AZURE-CICD",
+        "section": "Architecture / Dataflow, CI pipeline (“If any check fails, the pipeline ends … A successful run of this pipeline creates and publishes the build artifacts”) and CD release to staging (“runs acceptance tests against the staging environment”). AWS Deployment Pipeline Reference Architecture / Business Outcomes / Orchestration agrees (“transitions to the next stage of the pipeline upon success, or stops on failure”)."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "ci-cd-pipeline-environment-lanes",
+      "rule": "Do stage columns show the order of the work, with promotion moving the release between named lanes that represent deployment environments?",
+      "source": {
+        "id": "G4-DELIVERY-AWS-CDK",
+        "section": "Architecture / Target architecture (“deploys a solution to three independent environments: Dev … Test … Prod”, in order). Stage columns and environment lanes are the A1 convention."
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "ci-cd-pipeline-release-focus",
+      "rule": "Does the main route stay at the level of delivery tools, checks and running environments, and follow the release named in the title?",
+      "source": {
+        "id": "FIELD-azure-well-architected-architecture-design-diagrams",
+        "section": "Diagramming practices / Layer, don’t overload, and Types of design diagrams, on choosing a purposeful view for the audience."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "ci-cd-pipeline-notation-key",
+      "rule": "Does the key explain every line style, border and mark the diagram uses, and repeat nothing already labelled in place? An icon inside a card that names its service is labelled by that card.",
+      "source": {
+        "id": "C4C",
+        "section": "General, Elements and Relationships, with the key recommendation in C4N / Notation / Diagrams."
+      },
+      "basis": "standard"
+    }
+  ],
+  "instead": ["legend-only-if-needed"],
+  "range": [
+    {
+      "case": "Smallest box, 1608 × 568 px (estimate)",
+      "expected": "Estimate with Geist, not rendered. Three lanes (build, staging, production) across four stage columns. A 144 px lane-name column (“Production” is 129 px at 24 px semibold), four 248 px cards, three 120 px gutters, two 32 px lane insets and two 24 px margins use 1608 px. The gutter is inside the measured 74–189 px gap and holds a link label such as “promote” (95 px at 24 px). The lane inset is inside the measured 28–41 px. A card holds a 28 px name and one 24 px tool or version line in 216 px of text: “Acceptance tests” is 242 px at 28 px semibold, so it wraps, and “orders-api:1.8.2” is 171 px at 24 px. A 96 px card with 16 px lane padding makes a 128 px lane. A 40 px column-name row, three lanes, two 16 px lane gaps, a 16 px gap, a 48 px key and 48 px of margins use 568 px. A 16:9 slide only. On 4:3, three stage columns fit (1240 px) and the source becomes the trigger line on the build card. Refuse a smaller box and give the minimum."
+    },
+    {
+      "case": "Two deployment environments",
+      "expected": "Show source, build, verification and deployment. Use one versioned artifact, two named test gates, a staging deployment and the promotion to running production. Assign each gate to the point where it actually runs. Link labels stay short, such as “passes” or “promote”, to fit the 120 px gutter."
+    },
+    {
+      "case": "Largest slide case",
+      "expected": "At most four stage columns and three lanes (build plus two environments), and up to 10 parts (estimate). A fifth column needs 1976 px at 120 px gutters, or 1856 px at the measured 74 px minimum, so it does not fit 1680 px. Height: a 40 px column-name row, three 128 px lanes, two 16 px gaps, a 16 px gap, a 48 px key and 48 px of margins use 568 of 680 px. When a card name wraps to two lines, a lane grows to 162 px and three lanes still fit (670 px). A third environment needs the poster."
+    },
+    {
+      "case": "Poster range",
+      "expected": "On the standard 1920 × 1080 page, in a poster body of about 1760 × 880 px (estimate, until layout.region.poster.* exists), with no text under 24 px (G4-7): up to four stage columns, five lanes (build plus up to four environments), nine named zones and 16 parts. Width is the slide's 1608 px. Height: a 40 px column-name row, five 128 px lanes, four 16 px gaps, a 16 px gap, a 48 px key and 48 px of margins use 856 px. A fifth stage column does not fit at a 248 px card. Recomputed for 24 px text from AWS Database DevOps on AWS (PDF p. 24): 27 content marks and nine frames, smallest ink 11.1 px (15.4 px nominal) at a 1846 × 1080 fit. Scaled: 27 × (15.4 ÷ 24)² × (1760 × 880 ÷ 1846 × 1080) ≈ 8.6 parts and 2.9 frames. The scaled exhibit is sparser than our slide, so the 248 px card grid sets the limit."
+    },
+    {
+      "case": "Long tool, test or artifact name",
+      "expected": "Wrap at word boundaries. Keep the version or digest together next to the artifact name. Use an unambiguous digest abbreviation and identify what it denotes in the key when needed."
+    },
+    {
+      "case": "Missing artifact version, test gate or promotion target",
+      "expected": "Refuse the release view and name the missing information. Use pipeline for a generic series of stages or stage-gate for go/no-go criteria alone."
+    },
+    {
+      "case": "Outside the range",
+      "expected": "Use the poster for a third or fourth environment. Above the poster limit, split into two views with the same artifact ID at the handoff. Never shrink text below 24 px. Use mlops-lifecycle when the item being released is a model."
+    }
+  ],
+  "measures": [
+    {
+      "id": "ci-cd-pipeline-element-name-ink",
+      "what": "Sampled tool or stage-node name ink height",
+      "how": "Fit the original figure artboard, or the indicated full PDF page, uniformly within 1920 × 1080 px. Measure the height of visible ink in the named single line of text, excluding the icon, rather than treating ink as nominal font size.",
+      "min": 17,
+      "max": 25,
+      "unit": "px",
+      "basis": "Measured, no published source. Four figures give approximately 25.0, 19.2, 17.3 and 18.5 px. These observed ink heights describe the source art. Kept because the range is reachable: a 24 px Geist name inks about 17 px of caps, and a 28 px name with descenders about 24.4 px."
+    },
+    {
+      "id": "ci-cd-pipeline-element-gap",
+      "what": "Clear gap between linked stage elements",
+      "how": "Fit the source artboard or indicated full PDF page uniformly within 1920 × 1080 px, then measure the stated clear edge-to-edge distance along its axis. Use the tool tile, card, icon or enclosing tool frame shown in the exhibit.",
+      "min": 74,
+      "max": 189,
+      "unit": "px",
+      "basis": "Measured, no published source. Sampled gaps in reference order are 115.2, 126.7, 74.9 and 188.3 px."
+    },
+    {
+      "id": "ci-cd-pipeline-zone-padding",
+      "what": "Clear leading inset from a stage or environment frame to its content",
+      "how": "Fit the source artboard or indicated full PDF page uniformly within 1920 × 1080 px, then measure the stated clear edge-to-edge distance along its axis.",
+      "min": 16,
+      "max": 41,
+      "unit": "px",
+      "basis": "Measured, no published source. The four frame-to-content insets are approximately 38.4, 40.3, 28.8 and 35.1 px. Labelled cards (G4-54) add a kind line; at 28 px stage insets the 4:3 slide needs 848 px against the 680 px body, so 16 px is the floor that fits every format. Reference figures show 28-41 px."
+    }
+  ]
+}

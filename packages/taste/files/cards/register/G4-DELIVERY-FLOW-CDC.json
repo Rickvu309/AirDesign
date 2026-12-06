@@ -1,0 +1,7 @@
+{
+  "id": "G4-DELIVERY-FLOW-CDC",
+  "title": "AWS Reference Architecture Diagrams, Change data capture using AWS Database Migration Service",
+  "url": "https://docs.aws.amazon.com/reference-architecture-diagrams/latest/data-analytics/change-data-capture-dms.html",
+  "tier": 2,
+  "read": "summary"
+}

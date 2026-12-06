@@ -7,6 +7,7 @@ import { cachePattern } from "../cache-pattern.js"
 import { capabilityMap } from "../capability-map.js"
 import { causalLoop } from "../causal-loop.js"
 import { causeAndEffect } from "../cause-and-effect.js"
+import { ciCdPipeline } from "../ci-cd-pipeline.js"
 import { classDiagram } from "../class-diagram.js"
 import { componentView } from "../component-view.js"
 import { concentricCircles } from "../concentric-circles.js"
@@ -50,6 +51,7 @@ import { layers } from "../layers.js"
 import { logicModel } from "../logic-model.js"
 import { maturityLadder } from "../maturity-ladder.js"
 import { microservicesMap } from "../microservices-map.js"
+import { migrationFlow } from "../migration-flow.js"
 import { mlopsLifecycle } from "../mlops-lifecycle.js"
 import { multiAgentSystem } from "../multi-agent-system.js"
 import { multiRegionFailover } from "../multi-region-failover.js"
@@ -92,6 +94,7 @@ export const explain = {
   "capability-map": capabilityMap,
   "causal-loop": causalLoop,
   "cause-and-effect": causeAndEffect,
+  "ci-cd-pipeline": ciCdPipeline,
   "class-diagram": classDiagram,
   "component-view": componentView,
   "concentric-circles": concentricCircles,
@@ -135,6 +138,7 @@ export const explain = {
   "logic-model": logicModel,
   "maturity-ladder": maturityLadder,
   "microservices-map": microservicesMap,
+  "migration-flow": migrationFlow,
   "mlops-lifecycle": mlopsLifecycle,
   "multi-agent-system": multiAgentSystem,
   "multi-region-failover": multiRegionFailover,

@@ -3,21 +3,14 @@ import { themeProblems } from "@airdesign/doom/testing"
 import { iconProblems, lineProblems, problemRules, style } from "@airdesign/taste"
 
 import { isMonoFont } from "../problem-words.js"
-import { agentArchitectureScenario } from "./agent-architecture-example.js"
 import { bpmnProcess } from "./bpmn-scenario.js"
 import { classDiagram } from "./class-diagram-scenario.js"
 import { dataPipelineScenario } from "./data-pipeline-example.js"
 import { gitGraph } from "./git-graph-scenario.js"
-import { iotEdgeScenario } from "./iot-edge-example.js"
-import { mlopsLifecycleScenario } from "./mlops-lifecycle-example.js"
-import { multiAgentSystemScenario } from "./multi-agent-system-example.js"
 import { numberedRouteScenarios } from "./numbered-route-scenarios.js"
-import { queueWorkersScenario } from "./queue-workers-example.js"
-import { ragPipelineScenario } from "./rag-pipeline-example.js"
 import { cachePatternScenario, requestPathScenario } from "./request-cache-scenarios.js"
 import { type Attempt, type Reason, run } from "./score.js"
 import { stateMachineScenario } from "./state-machine-scenario.js"
-import { streamingPipelineScenario } from "./streaming-pipeline-example.js"
 import { componentView } from "./suite-component-view.js"
 import { containerView } from "./suite-container-view.js"
 import { dataFlow } from "./suite-data-flow.js"
@@ -28,6 +21,7 @@ import { trustZonesScenario } from "./suite-trust-zones.js"
 import { hybridConnectivityScenario } from "./suite-hybrid-connectivity.js"
 import { controlDataPlaneScenario, tenancyModelScenario } from "./suite-planes-tenancy.js"
 import { serviceMeshScenario } from "./suite-service-mesh.js"
+import { stageScenarios } from "./suite-stage-scenarios.js"
 import { threatModel } from "./suite-threat-model.js"
 import type { SuiteRow } from "./suite.js"
 import { multiRegionFailoverScenario } from "./suite-multi-region-failover.js"
@@ -461,13 +455,7 @@ export const architectureScenarios: readonly Scenario[] = [
   hubAndSpokeNetworkScenario,
   controlDataPlaneScenario,
   tenancyModelScenario,
-  agentArchitectureScenario,
-  multiAgentSystemScenario,
-  ragPipelineScenario,
-  streamingPipelineScenario,
-  queueWorkersScenario,
-  mlopsLifecycleScenario,
-  iotEdgeScenario,
+  ...stageScenarios,
   trustZonesScenario,
   referenceStackScenario,
   serviceMeshScenario,

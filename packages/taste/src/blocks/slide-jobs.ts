@@ -207,6 +207,14 @@ export const jobEvidence: Readonly<Record<SlideJob, readonly EvidenceGroup[]>> =
       blocks: ["streaming-pipeline", "queue-workers"],
     },
     {
+      evidence: "One versioned release through its test gates and environments",
+      blocks: ["ci-cd-pipeline"],
+    },
+    {
+      evidence: "A workload moved through a migration tool to its cloud target and cutover",
+      blocks: ["migration-flow"],
+    },
+    {
       evidence: "A system and the people or systems outside it",
       blocks: ["system-context", "system-landscape", "container-view", "use-case", "hub-and-spoke", "context-map"],
     },

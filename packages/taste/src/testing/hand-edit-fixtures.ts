@@ -11,6 +11,16 @@ const handEditFixtures: Readonly<Record<string, Readonly<Record<string, unknown>
       { from: "Support agent", to: "Session memory", says: "New notes", over: "Put" },
     ],
   },
+  "ci-cd-pipeline": {
+    links: [
+      { from: "cart", to: "Image build", says: "Runs on merge", over: "hook" },
+      { from: "Image build", to: "Unit tests", says: "Checks cart:2.4", over: "job" },
+      { from: "Image build", to: "Image scan", says: "Audits cart:2.4", over: "scan" },
+      { from: "Unit tests", to: "Staging", says: "Ships cart:2.4", over: "Helm" },
+      { from: "Image scan", to: "Staging", says: "Passes cart:2.4", over: "gate" },
+      { from: "Staging", to: "Production", says: "Moves cart:2.4", over: "Git" },
+    ],
+  },
   "data-pipeline": {
     links: [
       { from: "orders_raw", to: "Order schema", says: "Raw orders", over: "CSV" },
@@ -37,6 +47,13 @@ const handEditFixtures: Readonly<Record<string, Readonly<Record<string, unknown>
     links: [
       { from: "payments Pods", to: "ledger Pods", over: "SQL" },
       { from: "ledger Pods", to: "payments Pods", over: "gRPC" },
+    ],
+  },
+  "migration-flow": {
+    links: [
+      { from: "orders", to: "AWS DMS", says: "Streams changes", over: "redo log" },
+      { from: "AWS DMS", to: "orders replica", says: "Writes rows", over: "JDBC" },
+      { from: "orders replica", to: "orders primary", says: "Cutover: switch writes", over: "Route 53" },
     ],
   },
   "mlops-lifecycle": {

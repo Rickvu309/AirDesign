@@ -246,6 +246,8 @@ export function stagePoster(
     pairedReturns = false,
     firstLine = false,
     gutter: posterGutter,
+    clearOfFrames = false,
+    routeApart = false,
     ...input
   }: Omit<StageLayoutInput, "width"> & {
     readonly look?: PosterLook
@@ -253,6 +255,8 @@ export function stagePoster(
     readonly pairedReturns?: boolean
     readonly firstLine?: boolean
     readonly gutter?: number
+    readonly clearOfFrames?: boolean
+    readonly routeApart?: boolean
     readonly returnsAnywhere?: boolean
     readonly room: Rect
     readonly split: Refuse
@@ -295,7 +299,7 @@ export function stagePoster(
   const said = ordered.map(({ says, over }) => ({ says, over, words: says.trim() }))
   const { height: stepsHeight } = stepsPanel(said, { ...room, columns }, kit, split, sizes)
   const roomHeight = room.h - stepsHeight - gap
-  const inset = kit.number("{sizing.stageLayout.inset}")
+  const inset = input.inset ?? kit.number("{sizing.stageLayout.inset}")
   const ownInset = kit.number("{part.boundary.zone.inset}")
   const least = kit.number("{sizing.stageLayout.poster.rowGap}")
   const most = kit.number("{sizing.stageLayout.rowGap}")
@@ -393,6 +397,8 @@ export function stagePoster(
       headings,
       room: { x: 0, y: 0, w: systemWidth, h: lanesHeight },
       keepClear: [...boundaries.map(({ at }) => at), ...(pairs?.segments ?? [])],
+      clearOfFrames,
+      routeApart,
       numberOf: (link) => ordered.indexOf(link) + 1,
       keyFor,
       refuse,

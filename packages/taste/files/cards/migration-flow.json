@@ -1,0 +1,146 @@
+{
+  "name": "migration-flow",
+  "kind": "block",
+  "exhibits": ["architecture-diagram", "technical-figure"],
+  "layout": "graph",
+  "job": "Show how one workload or dataset moves from a named source inventory, through migration or replication tooling, to its named cloud target. Show the replication mode, cutover event and destination in service afterward. Use data-pipeline for general data movement and migration-current-target for a comparison keyed by change status.",
+  "references": [
+    {
+      "title": "AWS Reference Architecture Diagrams, Change data capture using AWS Database Migration Service",
+      "url": "https://docs.aws.amazon.com/reference-architecture-diagrams/latest/data-analytics/change-data-capture-dms.html",
+      "what was measured": "Migrate and replicate PNG 1058 × 509. On its 1000 px wide equivalent, fit 1.92×: Amazon Aurora name ink 11 → 21.1 px, DMS icon to Data Targets frame x397–455 → 111.4 px, Data Sources left edge to first source icon x15–29 → 26.9 px. Shows sources, schema conversion, DMS and a target inventory. Ongoing replication is described in the guide."
+    },
+    {
+      "title": "AWS Reference Architecture Diagrams, Oracle data workload migration to AWS Cloud",
+      "url": "https://docs.aws.amazon.com/reference-architecture-diagrams/latest/data-analytics/oracle-data-workload-migration.html",
+      "what was measured": "Architecture PNG 917 × 570, fit 1.895×. The Amazon Aurora name ink is about 8 → 15.2 px, the Aurora-to-Glue icon gap x426–471 → 85.3 px, and the on-premises frame to first backend icon x3–31 → 53.1 px. The drawing shows source systems, migration tooling and named reporting targets."
+    },
+    {
+      "title": "AWS Prescriptive Guidance, Rehost on-premises workloads in the AWS Cloud: migration checklist",
+      "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/patterns/rehost-on-premises-workloads-in-the-aws-cloud-migration-checklist.html",
+      "what was measured": "Rehosting diagram PNG 1070 × 717. On the 1000 × 670 grid, fit 1.612×: AWS Application label line ink 12 → 19.3 px, replication server to staging disk group x485–584 → 159.6 px, staging frame to first replication symbol x382–398 → 25.8 px. Staging area and migrated resources appear in distinct zones. The checklist calls out replication verification and launching the cutover instances."
+    },
+    {
+      "title": "Microsoft, Architecture approaches for Microsoft cloud tenant-to-tenant migrations, single-event migration",
+      "url": "https://learn.microsoft.com/Office365/Enterprise/downloads/Microsoft-365-tenant-to-tenant-migration.pdf",
+      "page": 3,
+      "what was measured": "Single-event migration, pp. 3–4. Full 11 × 17 in portrait PDF page (792 × 1224 pt), fit 0.882×. On p. 3 the Active Directory line is 9.0 pt nominal → 7.9 px and about 7.7 px of ink. The initial on-premises zone ends at x257.9 pt and the cloud zone starts at x322.6 pt → 57.1 px clear. The first user icon starts at x48.8 pt inside the zone edge at x37.5 pt → 10.0 px. Page 3 shows six inventory zones and 23 service/server/user marks, counting appearances across initial, pre-cutover and cutover stages. Page 4 shows the end state."
+    }
+  ],
+  "rules": [
+    {
+      "id": "migration-flow-source-tool-target",
+      "rule": "Can a reader follow the move in order through three named columns for source, migration or replication tool, and cloud target?",
+      "source": {
+        "id": "G4-DELIVERY-FLOW-CDC",
+        "section": "Migrate and replicate, steps 1–4 and accompanying diagram. The fixed three-column arrangement is the A1 convention."
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "migration-flow-workload-inventories",
+      "rule": "Do the named source and destination inventories identify the systems or datasets involved in this workload’s move?",
+      "source": {
+        "id": "G4-DELIVERY-FLOW-REHOST",
+        "section": "Architecture / Source platform and Target platform, and Epics / Get server list and Create a logical diagram that shows the target state."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "migration-flow-replication-mode",
+      "rule": "Can you tell which transfer mode the tool uses on this path, including when an initial copy continues as change replication?",
+      "source": {
+        "id": "G4-DELIVERY-FLOW-CDC",
+        "section": "Migrate and replicate, item 3 (“AWS DMS helps you with one-time data migration of databases and continuous data replication”)."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "migration-flow-cutover-meaning",
+      "rule": "Is cutover shown at the point where the named workload switches to its cloud target, with the action that makes the target live identified?",
+      "source": {
+        "id": "G4-DELIVERY-FLOW-REHOST",
+        "section": "Epics / Mark as ready for cutover, Replicate production machines, Shut down in-scope source servers (“After you verify the source servers’ replication status, you can shut down the source servers”), Launch instances for cutover and Verify target server connections."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "migration-flow-live-destination",
+      "rule": "Is the post-cutover destination visibly set apart from the replication and staging path, so you can see where the workload runs after the move?",
+      "source": {
+        "id": "G4-DELIVERY-MS-TENANT-POSTER",
+        "section": "Single-event migration / Cutover event and End state, PDF pp. 3–4. AirDesign gives the live destination its own region in the target column."
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "migration-flow-workload-focus",
+      "rule": "Do the tools and inventories stay at a comparable architecture level and support the workload move named in the title?",
+      "source": {
+        "id": "FIELD-azure-well-architected-architecture-design-diagrams",
+        "section": "Diagramming practices / Layer, don’t overload, and Types of design diagrams, on choosing a targeted view."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "migration-flow-notation-key",
+      "rule": "Does the key explain every line style, border and mark the diagram uses, and repeat nothing already labelled in place? An icon inside a card that names its service is labelled by that card.",
+      "source": {
+        "id": "C4C",
+        "section": "General, Elements and Relationships, with the key recommendation in C4N / Notation / Diagrams."
+      },
+      "basis": "standard"
+    }
+  ],
+  "instead": ["legend-only-if-needed"],
+  "range": [
+    {
+      "case": "Smallest box, 1208 × 540 px (estimate)",
+      "expected": "Estimate with Geist, not rendered. Three role zones (source, migration tool, cloud target), each one 248 px card wide with 24 px zone insets (296 px), two 136 px gutters and two 24 px margins use 1208 px. The gutter is inside the measured 57–160 px handoff gap and holds a short link label such as “replicates” (111 px at 24 px). The replication mode is the tool card's second line: “Full load + CDC” is 170 px at 24 px in a 216 px text area, while a gutter could not hold it. “Orders PostgreSQL” is 265 px at 28 px semibold, so it wraps. The target zone stacks the replica card, a 56 px cutover link (“cutover” is 85 px) and a live sub-zone holding the live destination: 24 + 38 + 96 + 56 + 182 + 24 = 420 px. A 24 px gap, a 48 px key and 48 px of margins make 540 px. Refuse a smaller box and give the minimum."
+    },
+    {
+      "case": "Two inventory endpoints",
+      "expected": "Draw one named source item and one named destination item, the tool between them with its replication mode, and the cutover from the replicated target to the separately identified live destination. Use one target identity when the same service changes state."
+    },
+    {
+      "case": "Largest slide case",
+      "expected": "Up to 10 parts and four named zones (the three role zones and the live sub-zone), estimate. A role zone holds four stacked 96 px cards with 24 px gaps in the 560 px left after the key and margins. The target zone holds three cards split between replica and live. Five or more source items take a second card column in the source zone (568 px), which fits 16:9 at 1480 px. A 4:3 slide holds the 1208 px single-column layout only."
+    },
+    {
+      "case": "Poster range",
+      "expected": "On the standard 1920 × 1080 page, in a poster body of about 1760 × 880 px (estimate), with no text under 24 px (G4-7): up to 18 parts and six named zones (three role zones, up to two inventory sub-zones, and the live destination zone). Source and target zones take two card columns (568 px), the tool zone one (296 px), with two 136 px gutters and 48 px of margins: 1752 px. Height: 760 px for zones after the key and margins. That holds four source rows across two sub-zones (714 px) and four target rows split between replica and live, two cards wide, so for example 8 sources, 2 tools and 8 targets. Recomputed for 24 px text from the Microsoft tenant-to-tenant poster p. 3: 23 marks and six zones, smallest text 9 pt (7.9 px nominal) at a 699 × 1080 fit. Scaled: 23 × (7.9 ÷ 24)² × (1760 × 880 ÷ 699 × 1080) ≈ 5 parts and 1.3 zones. The scaled exhibit is sparser than our slide, so the 248 px card grid sets the limit."
+    },
+    {
+      "case": "Long inventory or migration tool names",
+      "expected": "Wrap at word boundaries. Carry the same short identifier through replication and cutover and keep the full service name visible once."
+    },
+    {
+      "case": "Unknown inventory endpoint, replication mode or cutover event",
+      "expected": "Refuse the migration claim and identify the missing information. For general data movement use data-pipeline. For a keyed current and target comparison use migration-current-target."
+    },
+    {
+      "case": "Outside the range",
+      "expected": "Use the poster for more named inventory items. Above the poster limit, split the move by workload or migration wave, with source, tooling, target and cutover named in each view. Never shrink text below 24 px."
+    }
+  ],
+  "measures": [
+    {
+      "id": "migration-flow-handoff-gap",
+      "what": "Clear distance at a depicted migration handoff",
+      "how": "Fit the source artboard or indicated full PDF page uniformly within 1920 × 1080 px, then measure the stated clear edge-to-edge distance along its axis. Measure the two linked icon bodies or the receiving zone where the path enters a framed inventory.",
+      "min": 57,
+      "max": 160,
+      "unit": "px",
+      "basis": "Measured, no published source. Four role handoffs measure approximately 111.4, 85.3, 159.6 and 57.1 px."
+    },
+    {
+      "id": "migration-flow-zone-padding",
+      "what": "Leading inset from an inventory frame to the first content icon",
+      "how": "Fit the source artboard or indicated full PDF page uniformly within 1920 × 1080 px, then measure the stated clear edge-to-edge distance along its axis.",
+      "min": 9,
+      "max": 54,
+      "unit": "px",
+      "basis": "Measured, no published source. Insets are approximately 26.9, 53.1, 25.8 and 10.0 px. The unrounded Microsoft value is 9.97 px."
+    }
+  ]
+}
