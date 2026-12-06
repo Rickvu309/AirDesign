@@ -2,11 +2,11 @@ import fc from "fast-check"
 import { describe, expect, it } from "vitest"
 import { wrapDegrees, wrapRotation } from "./angle.js"
 import { changingWrites, sameValue } from "./changing-writes.js"
+import { deltaOver } from "./delta-map.js"
 import { onDeck, propOf } from "./doom-walk.js"
 import { doomFromTree } from "./doom-tree.js"
 import { foldToJson } from "./fold-json.js"
 import { applyEdit, countsOf, isRefusal, nodeId, rev, type Doom, type Write } from "./index.js"
-import { layeredOver } from "./layered-map.js"
 import { measureWith } from "./measure.js"
 import { noPlaceholders, redactDeck } from "./redact-deck.js"
 import { box, create, ids, land, once, person, place, sampleDeck, textOf } from "./sample-deck.js"
@@ -48,39 +48,49 @@ const edited = (doom: Doom, list: readonly Write[]) =>
   applyEdit(doom, { once: once(), author: person, writes: list, rev: rev(doom.rev + 1) })
 const valuesOf = (doom: Doom) => JSON.stringify((foldToJson(doom) as { nodes: unknown }).nodes)
 
-describe("a map layered over another", () => {
-  type Command = { readonly op: "set" | "delete" | "layer"; readonly key: number; readonly value: number }
+describe("a map derived from another", () => {
+  type Command = {
+    readonly op: "set" | "delete" | "derive" | "branch" | "iterate"
+    readonly key: number
+    readonly value: number
+  }
   const commands = fc.array(
     fc.record({
-      op: fc.constantFrom("set" as const, "delete" as const, "layer" as const),
-      key: fc.nat(6),
+      op: fc.constantFrom("set" as const, "delete" as const, "derive" as const, "branch" as const, "iterate" as const),
+      key: fc.nat(9),
       value: fc.nat(99),
     }),
-    { maxLength: 60 },
+    { minLength: 20, maxLength: 120, size: "max" },
   )
 
-  it("answers get, has, size and its entries like a plain map with the same history, and leaves the maps below alone", () => {
+  it("answers get, has, size and its entries in order like a plain map with the same history, and leaves older versions alone", () => {
     fc.assert(
       fc.property(commands, (list: readonly Command[]) => {
-        const model = new Map<number, number>()
-        let layered: Map<number, number> = layeredOver(new Map())
-        const below: [Map<number, number>, string][] = []
+        let model = new Map<number, number>()
+        let derived: Map<number, number> = deltaOver(new Map())
+        const older: [Map<number, number>, Map<number, number>][] = []
         for (const { op, key, value } of list) {
-          if (op === "layer") {
-            below.push([layered, JSON.stringify([...layered])])
-            layered = layeredOver(layered)
+          if (op === "derive") {
+            older.push([derived, new Map(model)])
+            derived = deltaOver(derived)
+          } else if (op === "branch" && older.length > 0) {
+            const [map, was] = older[key % older.length]!
+            derived = deltaOver(map)
+            model = new Map(was)
           } else if (op === "set") {
-            layered.set(key, value)
+            derived.set(key, value)
             model.set(key, value)
-          } else expect(layered.delete(key)).toBe(model.delete(key))
-          for (let key = 0; key <= 6; key += 1) {
-            expect(layered.get(key)).toBe(model.get(key))
-            expect(layered.has(key)).toBe(model.has(key))
+          } else if (op === "delete") expect(derived.delete(key)).toBe(model.delete(key))
+          else expect([...derived]).toEqual([...model])
+          for (let key = 0; key <= 9; key += 1) {
+            expect(derived.get(key)).toBe(model.get(key))
+            expect(derived.has(key)).toBe(model.has(key))
           }
-          expect(layered.size).toBe(model.size)
-          expect([...layered].toSorted(([a], [b]) => a - b)).toEqual([...model].toSorted(([a], [b]) => a - b))
+          expect(derived.size).toBe(model.size)
         }
-        for (const [map, was] of below) expect(JSON.stringify([...map])).toBe(was)
+        expect([...derived.keys()]).toEqual([...model.keys()])
+        expect([...derived.values()]).toEqual([...model.values()])
+        for (const [map, was] of older) expect([...map]).toEqual([...was])
       }),
     )
   })
