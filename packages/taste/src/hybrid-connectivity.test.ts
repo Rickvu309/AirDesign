@@ -80,9 +80,9 @@ it("explains how to name the provider and when to split a slide", () => {
     does: "Feeds the router",
   }
   expect(() => block(name, { elements: [...elements, extra] }, deck)).toThrow(/more than 2 parts.*split it/)
-  expect(() => block(name, { links: [primary, backup, { ...backup, from: "Core router" }] }, deck)).toThrow(
-    /two transport links.*split it/,
-  )
+  expect(() =>
+    block(name, { size: "slide", links: [primary, backup, { ...backup, from: "Core router" }] }, deck),
+  ).toThrow(/use auto or poster for a larger estate/)
 })
 
 it("asks for the normal link label and the backup condition", () => {

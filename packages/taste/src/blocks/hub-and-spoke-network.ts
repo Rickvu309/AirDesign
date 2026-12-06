@@ -1,10 +1,11 @@
-import { BlockPropertyError, counts, items, names, text } from "../block-props.js"
+import { BlockPropertyError, choice, counts, items, names, text } from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import type { LegendEntry } from "../parts/legend.js"
 import { type CardText } from "./card-labels.js"
 import { titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
+import { hubPoster, poster } from "./hub-and-spoke-network-poster.js"
 import { zoneLayout, type ZonePart } from "./zone-layout.js"
 import type { ZoneLink } from "./zone-links.js"
 
@@ -14,6 +15,7 @@ const forwarding = /\b(?:firewall|transit gateway|network virtual appliance|virt
 const onPremises = /\b(?:on[-\s‐‑–]prem(?:ises)?|data[-\s‐‑–]cent(?:er|re)|branch office)\b/i
 const cards: CardText = "labelled"
 const cidr = /\b\d{1,3}(?:\.\d{1,3}){3}\/\d{1,2}\b/
+const sizes = ["auto", "slide", "poster"] as const
 
 type Part = ZonePart
 
@@ -48,7 +50,29 @@ const links: readonly ZoneLink[] = [
 
 const zoneOf = ({ zone }: Part) => zone?.trim() ?? ""
 
-function network(elements: readonly Part[], links: readonly ZoneLink[], path: readonly string[], route: string) {
+type Counts = {
+  readonly size: (typeof sizes)[number]
+  readonly elements: readonly Part[]
+  readonly links: readonly unknown[]
+}
+
+const fitsSlide = ({ elements, links }: Counts) =>
+  elements.length <= limits.parts &&
+  links.length <= limits.links &&
+  new Set(elements.map(zoneOf)).size <= limits.spokes + 1
+
+function formOf(input: Counts) {
+  if (input.size === "poster") return "poster"
+  return input.size === "auto" && !fitsSlide(input) ? "poster" : undefined
+}
+
+function network(
+  elements: readonly Part[],
+  links: readonly ZoneLink[],
+  path: readonly string[],
+  route: string,
+  most: number,
+) {
   const layers = [...new Set(elements.map(({ layer }) => layer.trim()))]
   const close = [...layers, ...elements.map(zoneOf)].find((name) => onPremises.test(name))
   if (close !== undefined)
@@ -78,8 +102,11 @@ function network(elements: readonly Part[], links: readonly ZoneLink[], path: re
   const spokes = [...new Set(spokeParts.map(zoneOf))]
   if (spokes.length < 2)
     refuse("elements", "name at least two spoke networks; for a generic hub with no network content, use hub-and-spoke")
-  if (spokes.length > limits.spokes)
-    refuse("elements", `a slide takes up to ${String(limits.spokes)} spokes, not ${String(spokes.length)}: split it`)
+  if (spokes.length > most)
+    refuse(
+      "elements",
+      `a ${most === limits.spokes ? "slide" : "poster"} takes up to ${String(most)} spokes, not ${String(spokes.length)}: split it`,
+    )
   const spokeOf = new Map(spokeParts.map((each) => [each.name, zoneOf(each)]))
   for (const spoke of spokes)
     if (
@@ -131,27 +158,43 @@ export const hubAndSpokeNetwork = defineBlock({
   purpose: "Show spokes that reach each other through a hub firewall or gateway.",
   guidance: [
     "Use `hub-and-spoke` for a generic hub with no network content and `hybrid-connectivity` for links to on-premises sites.",
-    `Give three layers in order: spokes on the left, the hub network in the middle, spokes on the right. Put the hub's firewall or transit gateway in the middle layer with type Firewall or Transit gateway. Give every part its network with its address range in \`zone\`, such as Hub 10.0.0.0/16 or Web 10.1.0.0/16; up to two spokes a side. Attach each spoke to the hub's control with the peering or attachment type in \`over\`, such as VNet peering or Transit Gateway attachment. Give the spoke-to-spoke route in \`path\`: source part, hub control, destination part. Say the route policy for that path in \`route\`, with the destination and next hop, such as "10.2.0.0/16 via Azure Firewall". Up to ${String(limits.parts)} parts; split it beyond that.`,
+    `Give three layers in order: spokes on the left, the hub network in the middle, spokes on the right. Put the hub's firewall or transit gateway in the middle layer with type Firewall or Transit gateway. Give every part its network with its address range in \`zone\`, such as Hub 10.0.0.0/16 or Web 10.1.0.0/16; up to two spokes a side. Attach each spoke to the hub's control with the peering or attachment type in \`over\`, such as VNet peering or Transit Gateway attachment. Give the spoke-to-spoke route in \`path\`: source part, hub control, destination part. Say the route policy for that path in \`route\`, with the destination and next hop, such as "10.2.0.0/16 via Azure Firewall". Up to ${String(limits.parts)} parts on a slide. Size auto moves a larger network to a wide-slide poster of up to ${String(poster.parts)} parts and ${String(poster.spokes)} spokes; give each spoke a short name with its range, give each part a does line and write the says of the path links as verb phrases.`,
   ].join("\n\n"),
   layout: "graph",
-  minimum: { w: "{sizing.hubAndSpokeNetwork.minimum.w}", h: "{sizing.hubAndSpokeNetwork.minimum.h}" },
+  formOf,
+  minimum: (props) =>
+    formOf(props) === "poster"
+      ? { w: "{sizing.zonePoster.w}", h: "{sizing.zonePoster.h}" }
+      : { w: "{sizing.hubAndSpokeNetwork.minimum.w}", h: "{sizing.hubAndSpokeNetwork.minimum.h}" },
   props: {
+    size: choice(sizes, "auto"),
     title: text("Web reaches Shop only through Azure Firewall in the hub", titleMeaning),
     elements: items(
       ["name", "layer", "type", "technology", "does"],
       elements,
-      { min: 3, max: limits.parts },
+      { min: 3, max: poster.parts, deferMax: true },
       ["zone", "icon"],
       "Split it across slides if there are more parts.",
     ),
-    links: items(["from", "to", "over"], links, { min: 2, max: limits.links }, ["says"]),
+    links: items(["from", "to", "over"], links, { min: 2, max: poster.links, deferMax: true }, ["says"]),
     path: names(["Web app", "Azure Firewall", "Shop API"], { min: limits.path, max: limits.path }),
     route: text("10.2.0.0/16 via Azure Firewall"),
   },
   variants: [],
   advice: "Use shorter link labels, fewer spokes, or split it across slides.",
-  build: ({ title, elements, links, path, route }, kit) => {
-    const { hub, spokes, source } = network(elements, links, path, route.trim())
+  build: (input, kit) => {
+    const { title, elements, links, path, route } = input
+    const onPoster = formOf(input) === "poster"
+    if (!onPoster && !fitsSlide(input)) refuse("size", "use auto or poster for a larger network")
+    const { hub, spokes, source } = network(
+      elements,
+      links,
+      path,
+      route.trim(),
+      onPoster ? poster.spokes : limits.spokes,
+    )
+    if (onPoster)
+      return hubPoster({ title, elements, links, path, route: route.trim(), hub, spokes, source }, refuse, kit)
     const { child } = zoneLayout(
       {
         parts: elements,
