@@ -3,6 +3,7 @@ import { type Schema, type Values, readProps } from "../block-props.js"
 import { checkLayout, type LayoutFrame, type PartNode, type TemplateNode } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import type { Family } from "./families.js"
+import type { CardText } from "./card-labels.js"
 import type { Need } from "./needs.js"
 
 type Measure = `{${string}}`
@@ -38,6 +39,7 @@ export function defineBlock<const S extends Schema, const F extends string = "de
   readonly family?: Family
   readonly purpose: string
   readonly checkLines?: true
+  readonly cards?: CardText
   readonly guidance?: string
   readonly layout: "plot" | "grid" | "graph" | "sequence"
   readonly fills?: "slide"
