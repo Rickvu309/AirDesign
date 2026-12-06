@@ -202,6 +202,8 @@ export function posterLayout(
   if (layout.h > page.h)
     refuse("elements", `these zones need ${String(layout.h)} px of height and the poster has ${String(page.h)}`)
   const composed = compose(layout, kit, keyFor, sizes)
+  const labelRoom =
+    cardText === "labelled" ? { ...sizes, labelInset: sizes.labelInset + kit.number("{space.200}") } : sizes
   const marked =
     banded && bands.length > 0 ? bandMarks(banded.placed, banded.sides, keyFor, kit, sizes, refuse) : undefined
   const cards = new Map(
@@ -216,7 +218,7 @@ export function posterLayout(
   const { arrows, lanes } = routeLinks(
     { links, cards, boundaries, headings, room, numberOf: (link) => steps.indexOf(link) + 1, keyFor, refuse },
     kit,
-    sizes,
+    labelRoom,
   )
   return {
     child: {

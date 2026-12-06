@@ -10,7 +10,7 @@ import { formats, variablesOf } from "../variables.js"
 const measure = doom.measureWith({})
 const size = formats[0]!.size
 
-export type PosterInput = Pick<Parameters<typeof zoneLayout>[0], "parts" | "zones" | "links" | "spread">
+export type PosterInput = Pick<Parameters<typeof zoneLayout>[0], "parts" | "zones" | "links" | "spread" | "cards">
 
 export function posterDrawing(theme: doom.Theme, input: PosterInput) {
   const kit = kitFor({ name: "zone-fixture" }, { theme, variables: variablesOf(theme, size) })
@@ -45,8 +45,19 @@ export function posterDrawing(theme: doom.Theme, input: PosterInput) {
     ...(layer.text?.lines.map((line) => line.runs.map((run) => run.text).join("")) ?? []),
     ...layer.children.flatMap(linesOf),
   ]
+  const inked = (nodes: readonly doom.Resolved[]): readonly (readonly [string, number])[] =>
+    nodes.flatMap((node): readonly (readonly [string, number])[] => {
+      const id = doom.readNodeId(node.id)
+      const name = doom.propOf(id === undefined ? undefined : grown.doom.nodes.get(id), "name") ?? ""
+      const lines = node.text?.lines ?? []
+      return [
+        ...(lines.length === 0 ? [] : [[name, Math.max(...lines.map(({ ink }) => ink))] as const]),
+        ...inked(node.children),
+      ]
+    })
   return {
     boxes: new Map(named(resolved, 0, 0)),
+    textWidths: new Map(inked(resolved)),
     problems: [
       ...lineProblems(grown.doom, resolved),
       ...doom.slideLayoutProblems(grown.doom, slide, resolved, measure, problemRules),

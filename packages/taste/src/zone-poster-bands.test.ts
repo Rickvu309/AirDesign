@@ -70,6 +70,17 @@ describe.each([
     },
   )
 
+  it.each(styles.map(({ id, theme }) => [id, theme] as const))(
+    "gives each band heading room to paint wider than its measured words in %s",
+    (_, theme) => {
+      const { boxes, textWidths } = drawing(theme, input)
+      for (const band of bands) {
+        const heading = `${band} heading`
+        expect(boxes.get(heading)!.w, band).toBeGreaterThanOrEqual(1.15 * textWidths.get(heading)!)
+      }
+    },
+  )
+
   it("lines each band's rows up across the columns and frames its cards", () => {
     const { boxes } = drawing(styles[0]!.theme, input)
     for (const band of bands) {
@@ -84,4 +95,16 @@ describe.each([
       }
     }
   })
+})
+
+describe("a labelled poster's protocol labels", () => {
+  it.each(styles.map(({ id, theme }) => [id, theme] as const))(
+    "leave room to paint wider than their measured words in %s",
+    (_, theme) => {
+      const { boxes, textWidths } = drawing(theme, { ...twoBands, cards: "labelled" })
+      const labels = [...textWidths].filter(([name]) => name.endsWith(" protocol"))
+      expect(labels.length).toBe(twoBands.links.length)
+      for (const [name, ink] of labels) expect(boxes.get(name)!.w, name).toBeGreaterThanOrEqual(ink + 24)
+    },
+  )
 })

@@ -207,6 +207,7 @@ export function bandMarks(
         `${name} needs a shorter name: its heading must fit across its columns, clear of their zone borders`,
       )
     headings.push({ x: start, y: y + inset / 2, w: ink, h: heading + clearance })
+    const room = Math.min(x + w, ...sides(band).filter((edge) => edge >= start + ink)) - overhang - start
     const edges = [
       { side: "top", d: "M0 0 H1", at: { x, y, w, h: 0 } },
       { side: "bottom", d: "M0 0 H1", at: { x, y: y + h, w, h: 0 } },
@@ -232,7 +233,7 @@ export function bandMarks(
           posterText(`${key} heading`, `**${name}**`, {
             x: start - x + iconSpace,
             y: inset / 2,
-            w: ink - iconSpace,
+            w: Math.max(ink, room) - iconSpace,
             h: heading,
           }),
         ],
