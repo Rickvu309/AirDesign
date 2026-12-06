@@ -1,417 +1,830 @@
 {
   "block": "multi-agent-system",
   "variant": "poster",
-  "definition": "sha256:6ca8622fdd34a8a21444148feafa86fc96adf36d6d2ffa843560c208ca7c4d09",
+  "definition": "sha256:1ffdad9c6891a7c2ebf9a374733875e52c9c900c832c2e95b539af7db3f2733b",
   "checklist": "sha256:84ab6c6d837e5023052d866daf9fb4480c2d0cd41de9f64e3b2afb8ae6857a6f",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-05",
+  "date": "2026-12-06",
   "images": {
-    "clinical": "sha256:2d8b3c66af7c24a5d1b084b6bf1a8f08f4f9b06442409ac82cf3e6513fa06069",
-    "consulting": "sha256:9fbb42c441e7129e0ad60a31eda488835f5320f7f298ad0ad08d122bbd256725",
-    "editorial": "sha256:c2e25fc5fc82a762f0be423c4cc206f337f3b0d774c7d61555371b0552c4d5a2",
-    "midnight": "sha256:2877ae96c289e579842cbc3e527272eadcfa09334d3c083fdcaebdad98404aa9",
-    "neutral": "sha256:36788c416a644ab02326cc7a6690c65bdb7f1f93b3fea5a0919b06ad1839eb63",
-    "technical": "sha256:86b29a8bd235cf0fceeda94f3b47e03bffb9c5bdf35351a2e52eff9f4e039f5a"
+    "clinical": "sha256:1e9a172ba07b514d42722168b395bf0d6fec840fc8f4e842e1ed741239dfa5e9",
+    "consulting": "sha256:d3f1b2d8b5c7c7089b1e027df7edac6c326125225102e9ec1bd0000b760a79a0",
+    "editorial": "sha256:59c583b614c53bf1d4ecb36a92ca7b92e3c481e875321539c6d8067500f2ce0a",
+    "midnight": "sha256:32a68a6d5b7b3943a4b3817e11ddd274f897634bf56a4981aac96bd0f693061e",
+    "neutral": "sha256:35835a968ae08b8ab41db8d89d4724ef030eb9143cbfa53212ad69eac5d96717",
+    "technical": "sha256:94866756420951e792a9cf1134bc3fdedb328940084c7a68efabf34ed2e6499d"
   },
   "answers": {
     "clinical": {
       "multi-agent-system-roles-and-lanes": {
         "answer": "yes",
-        "evidence": "'Planning lead Orchestrator' band on top; four dashed lanes (Demand, Stock, Supply, Pricing) hold Demand analyst, Stock planner, Supplier scout, Price checker."
+        "evidence": "Planning lead is tagged ORCHESTRATOR on the top band; four dashed lanes Demand, Stock, Supply, Pricing hold Demand analyst, Stock planner, Supplier scout, Price checker, each with its own job line."
       },
       "multi-agent-system-delegated-work": {
         "answer": "yes",
-        "evidence": "Numbered down arrows 1, 4, 7, 10 map to the Steps list: 'Requests forecast', 'Requests gaps', 'Requests quotes', 'Requests margins'."
+        "evidence": "Down arrows 1, 4, 7, 10 map to Steps 'Requests forecast', 'Requests gaps', 'Requests quotes', 'Requests margins', and each card states the task such as 'Quotes new suppliers'."
       },
       "multi-agent-system-returned-results": {
         "answer": "yes",
-        "evidence": "Dashed up arrows 3, 6, 9, 12 run from each lane to the Planning lead, listed as 'Returns forecast/gaps/quotes/margins'."
+        "evidence": "Dashed up arrows 3, 6, 9, 12 run from each lane to Planning lead, listed as Returns forecast, gaps, quotes and margins."
       },
       "multi-agent-system-shared-memory": {
         "answer": "yes",
-        "evidence": "Full-width 'Task ledger Shared memory' bar receives write arrows 2, 5, 8, 11 from all four specialists."
+        "evidence": "One SHARED MEMORY Task ledger band at the bottom receives solid arrows 2, 5, 8 and 11 from all four agents."
       },
       "multi-agent-system-focus": {
         "answer": "yes",
-        "evidence": "Title scenario of lead splitting restocking over four agents is shown at role level; Vertex/Gemini/Firestore are only in the subtitle."
+        "evidence": "Title about four agents sharing one task ledger matches the diagram; it stays at role level with no tool internals."
       },
       "multi-agent-system-notation-key": {
         "answer": "yes",
-        "evidence": "Key covers Lane box, solid 'Request or write, numbered as in Steps' arrow and dashed 'Returned result'; the Steps list explains the number badges without repeating in-place labels."
+        "evidence": "Key covers the Steps list, dashed Lane, solid request or write arrow, dashed returned result arrow and the Vertex AI and Firestore icons; the numbered badges are explained by the Steps list."
       },
       "multi-agent-system-step-order": {
         "answer": "yes",
-        "evidence": "Badges run 1-12 left to right, each lane taking three consecutive numbers (request, write, return)."
+        "evidence": "Numbers run 1 to 12 left to right, each lane taking three consecutive numbers (request, write, return) in the order Demand, Stock, Supply, Pricing."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each numbered badge sits beside its arrow and the Steps list names it, e.g. 8 'Writes quotes' next to the Supplier scout write arrow."
+        "evidence": "Each numbered badge sits on its own arrow and the Steps list names it, e.g. badge 8 beside the Supply write arrow is 'Writes quotes'."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Steps use the same nouns as lanes and cards: forecast, gaps, quotes, margins."
+        "evidence": "Steps use the card vocabulary: forecast, gaps, quotes, margins match Builds the sales forecast, Finds stock gaps, Quotes new suppliers, Checks price margins."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars; four dashed lane frames with slate arrows and number badges."
+        "evidence": "No bar chart; four lane cards with connectors and a numbered list."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "No coined abbreviations; step text is full words like 'Requests margins'."
+        "evidence": "Step names are plain verbs and nouns (Requests forecast, Writes gaps); no coined abbreviation."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark slate text on white and pale grey; white digits on dark circular badges."
+        "evidence": "Dark slate step text on white and white badge numerals on black pass easily."
       },
       "legend-stack-order": {
         "answer": "n/a",
-        "evidence": "No stacked series: the key is a lane box, a solid arrow and a dashed arrow, plus a numbered steps list."
+        "evidence": "No stack; the key is a line-style row plus a three-row step list in four columns."
       },
       "legend-unboxed": {
         "answer": "yes",
-        "evidence": "Key and Steps list sit on the white page without a container."
+        "evidence": "The key and Steps list lie on the white poster with no enclosing frame."
       },
       "legend-second-cue": {
         "answer": "yes",
-        "evidence": "Number badges, dashed vs solid line shape and direct text let the reader match entries without relying on colour."
+        "evidence": "Numbers on badges, solid versus dashed lines and icon shapes link entries to marks, not colour alone."
       },
       "legend-contrast": {
         "answer": "yes",
-        "evidence": "Dark slate key text on white; white badge digits on near-black circles."
+        "evidence": "Key text is dark on white and the digits are white on near-black discs, all high contrast."
       }
     },
     "consulting": {
       "multi-agent-system-roles-and-lanes": {
         "answer": "yes",
-        "evidence": "Grey 'Planning lead Orchestrator' bar over four dashed lanes: Demand analyst, Stock planner, Supplier scout, Price checker, each its own lane."
+        "evidence": "Top band shows Planning lead as ORCHESTRATOR; below, four dashed lanes (Demand, Stock, Supply, Pricing) each frame a specialist with a different one-line duty."
       },
       "multi-agent-system-delegated-work": {
         "answer": "yes",
-        "evidence": "Badges 1, 4, 7, 10 on grey down arrows are defined in Steps as requests for forecast, gaps, quotes, margins."
+        "evidence": "Arrows 1, 4, 7 and 10 go down into the lanes and the Steps legend names them Requests forecast, gaps, quotes, margins; cards add the specific task."
       },
       "multi-agent-system-returned-results": {
         "answer": "yes",
-        "evidence": "Dashed grey lines with badges 3, 6, 9, 12 head up into the Planning lead bar, matching 'Returns ...' entries."
+        "evidence": "Dashed arrows 3, 6, 9, 12 rise from each lane to the orchestrator band and are defined as Returns forecast, gaps, quotes, margins."
       },
       "multi-agent-system-shared-memory": {
         "answer": "yes",
-        "evidence": "'Task ledger Shared memory' spans the bottom and is written by all four lanes via badges 2, 5, 8, 11."
+        "evidence": "Task ledger SHARED MEMORY spans the bottom and is hit by four write arrows numbered 2, 5, 8, 11."
       },
       "multi-agent-system-focus": {
         "answer": "yes",
-        "evidence": "Serif-title scenario shown as roles and ledger only; the platform stack appears solely in the subtitle."
+        "evidence": "Serif title says four agents share one task ledger, and the figure shows just that without tool or runtime detail."
       },
       "multi-agent-system-notation-key": {
         "answer": "yes",
-        "evidence": "Key lists dashed Lane, solid request-or-write arrow and dashed returned-result arrow; number badges are decoded in the Steps block."
+        "evidence": "Key defines Lane, the solid arrow numbered as in Steps, the dashed returned result, and both service icons; the badge numbers are covered by the Steps list."
       },
       "multi-agent-system-step-order": {
         "answer": "yes",
-        "evidence": "Numbers 1 to 12 progress across the lanes from Demand to Pricing, three per lane in order."
+        "evidence": "Numbering climbs 1 to 12 in reading order across the four lanes, three steps per specialist, with no jumps back."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Dark number badges sit on each arrow and map to Steps rows such as 5 'Writes gaps' by the Stock planner arrow."
+        "evidence": "Badge 11 lies on the Pricing lane's write arrow and the list gives 'Writes margins', so the target is unambiguous."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Steps text 'Requests quotes', 'Returns margins' echoes the Supplier scout and Price checker lanes' subjects."
+        "evidence": "Verb-plus-noun steps reuse the card words forecast, stock gaps, quotes and price margins."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: the poster shows grey boxes, four dashed lanes and numbered arrows, with no category labels beside bars."
+        "evidence": "No horizontal bars; the figure is lane cards and arrows with a step list."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "Steps text uses full words; nothing shortened to fit."
+        "evidence": "The step list spells everything out; no abbreviation is invented."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Serif title and agent names are near-black on the light grey cards, with white digits inside the dark navy circles."
+        "evidence": "Step text is dark on white, badges white on dark navy, both well above the ratio."
       },
       "legend-stack-order": {
         "answer": "n/a",
-        "evidence": "No stack with a key; legend row shows lane box and two grey line styles in a greyscale flow."
+        "evidence": "No stack with a separate key: the key is a row of line samples above a numbered Steps grid of 12 entries."
       },
       "legend-unboxed": {
         "answer": "yes",
-        "evidence": "Key line and Steps list float on white with no frame."
+        "evidence": "Key and Steps grid sit straight on the white poster, no decorative container."
       },
       "legend-second-cue": {
         "answer": "yes",
-        "evidence": "Grey-only palette, so distinction comes from dash pattern, box shape and numbers with text."
+        "evidence": "Each entry pairs a numbered badge or distinct line style with text, so matching does not depend on colour."
       },
       "legend-contrast": {
         "answer": "yes",
-        "evidence": "Near-black step rows on a white page, plus white numerals on navy-black badges, in the greyscale consulting poster."
+        "evidence": "Dark grey-black key text on white and white numerals on dark discs pass."
       }
     },
     "editorial": {
       "multi-agent-system-roles-and-lanes": {
         "answer": "yes",
-        "evidence": "Beige 'Planning lead Orchestrator' band; four dashed lanes Demand, Stock, Supply, Pricing with Demand analyst, Stock planner, Supplier scout, Price checker."
+        "evidence": "The beige top band names Planning lead ORCHESTRATOR; four dashed lanes Demand, Stock, Supply, Pricing each contain a named specialist and its own job such as Checks price margins."
       },
       "multi-agent-system-delegated-work": {
         "answer": "yes",
-        "evidence": "Badges 1, 4, 7, 10 on brown arrows resolve in the Steps list to 'Requests forecast/gaps/quotes/margins'."
+        "evidence": "Brown arrows labelled 1, 4, 7, 10 are defined as Requests forecast, gaps, quotes, margins, with the card line saying what each does."
       },
       "multi-agent-system-returned-results": {
         "answer": "yes",
-        "evidence": "Dashed taupe up-arrows numbered 3, 6, 9, 12 reach the Planning lead and read 'Returns ...' in Steps."
+        "evidence": "Dashed arrows 3, 6, 9 and 12 return up to Planning lead and the Steps list calls them Returns forecast, gaps, quotes, margins."
       },
       "multi-agent-system-shared-memory": {
         "answer": "yes",
-        "evidence": "Beige 'Task ledger Shared memory' bar is the target of write arrows 2, 5, 8, 11 from four specialists."
+        "evidence": "A single beige Task ledger SHARED MEMORY bar underlies all lanes, receiving writes 2, 5, 8, 11."
       },
       "multi-agent-system-focus": {
         "answer": "yes",
-        "evidence": "Role-level view of four agents plus one ledger; Vertex AI and other runtime names stay in the subtitle."
+        "evidence": "Serif title about four agents sharing a ledger is exactly what is drawn, at agent-role level only."
       },
       "multi-agent-system-notation-key": {
         "answer": "yes",
-        "evidence": "Key explains Lane outline, solid request-or-write arrow and dashed returned result; badges are explained by the Steps list."
+        "evidence": "Key explains Lane, solid request or write line, dashed returned result, the Vertex AI and Firestore icons, and the Steps list decodes each badge; nothing is shown twice."
       },
       "multi-agent-system-step-order": {
         "answer": "yes",
-        "evidence": "Sequence 1-12 moves left to right lane by lane, request, write, return in each."
+        "evidence": "Badges ascend 1 through 12 left to right, grouped by lane in threes, matching the narrative of the title."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Black numeric badges beside each arrow tie to a Steps row, e.g. 10 'Requests margins' on the Pricing lane arrow."
+        "evidence": "Badge 5 sits on the Stock lane's write line and 'Writes gaps' in the list names it, so each label points at one arrow."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Steps nouns forecast, gaps, quotes, margins match the lane subjects Demand, Stock, Supply, Pricing."
+        "evidence": "Step wording echoes the cards: gaps with Finds stock gaps, quotes with Quotes new suppliers."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: the cream poster shows beige boxes, four dashed lane frames and brown arrows, with no category labels beside bars."
+        "evidence": "No bars; cards, lanes and a numbered list make up the poster."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "No coined abbreviations among Steps wording or node names."
+        "evidence": "Steps use ordinary words only, nothing shortened or coined."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark brown-black text on beige/cream; white numerals on black circles."
+        "evidence": "Dark brown-black text on cream page, white digits on black discs."
       },
       "legend-stack-order": {
         "answer": "n/a",
-        "evidence": "No stacked chart; the key is a dashed lane square and two brown arrow samples."
+        "evidence": "No stack; the key shows line styles and a four-column step list."
       },
       "legend-unboxed": {
         "answer": "yes",
-        "evidence": "Key row and Steps list have no border and sit on the cream page."
+        "evidence": "The legend lies directly on the cream page with no outline or filled panel."
       },
       "legend-second-cue": {
         "answer": "yes",
-        "evidence": "Entries separated by shape, dash pattern, numbers and adjacent words, not a lone brown tint."
+        "evidence": "Numbers in badges plus solid and dashed line shapes and unique icons identify entries beyond colour."
       },
       "legend-contrast": {
         "answer": "yes",
-        "evidence": "Dark text on cream, well above 4.5:1."
+        "evidence": "Key text is dark on cream, numerals white on black, both high ratio."
       }
     },
     "midnight": {
       "multi-agent-system-roles-and-lanes": {
         "answer": "yes",
-        "evidence": "Navy 'Planning lead Orchestrator' band over four dashed lanes with Demand analyst, Stock planner, Supplier scout, Price checker."
+        "evidence": "On the navy poster, Planning lead is labelled ORCHESTRATOR atop four dashed lanes Demand, Stock, Supply and Pricing, each holding a different specialist and duty."
       },
       "multi-agent-system-delegated-work": {
         "answer": "yes",
-        "evidence": "White-on-dark badges 1, 4, 7, 10 sit on downward arrows and are defined as the four 'Requests ...' steps."
+        "evidence": "Downward arrows 1, 4, 7, 10 are named Requests forecast, gaps, quotes, margins in the Steps list, with each card stating its task."
       },
       "multi-agent-system-returned-results": {
         "answer": "yes",
-        "evidence": "Dashed light lines with badges 3, 6, 9, 12 rise to the orchestrator, matching 'Returns ...' entries."
+        "evidence": "Dashed arrows 3, 6, 9 and 12 climb to the Planning lead band and are listed as Returns forecast, gaps, quotes, margins."
       },
       "multi-agent-system-shared-memory": {
         "answer": "yes",
-        "evidence": "The single 'Task ledger Shared memory' bar at the base is written to by all four lanes (badges 2, 5, 8, 11)."
+        "evidence": "Task ledger is the one SHARED MEMORY bar and four specialists connect to it with writes 2, 5, 8, 11."
       },
       "multi-agent-system-focus": {
         "answer": "yes",
-        "evidence": "Scenario drawn at agent-role level on dark background; Gemini, Firestore and Vertex only in the subtitle."
+        "evidence": "White title on four agents sharing a task ledger matches a role-level drawing with no runtime choices."
       },
       "multi-agent-system-notation-key": {
         "answer": "yes",
-        "evidence": "Key shows dashed Lane, solid request-or-write arrow, dashed returned-result arrow; Steps list decodes badges, no duplicate labelling."
+        "evidence": "Key covers Lane, the solid arrow numbered as in Steps, dashed returned result and the two icons; the Steps legend explains white numbered discs."
       },
       "multi-agent-system-step-order": {
         "answer": "yes",
-        "evidence": "White badges count 1 through 12 sequentially across lanes left to right."
+        "evidence": "Discs count 1 to 12 in one left-to-right sweep, each lane getting request, write, return in consecutive numbers."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each white badge is adjacent to its arrow and its Steps row names the work, e.g. 11 'Writes margins' near Price checker."
+        "evidence": "White disc 8 straddles the Supply write arrow and the list entry 'Writes quotes' ties the number to that edge."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Steps vocabulary (forecast, gaps, quotes, margins) is consistent with lane and agent names."
+        "evidence": "Terms such as margins and quotes in the step list repeat those in the Price checker and Supplier scout cards."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: the midnight poster has navy cards in four dashed lanes joined by light arrows with white number badges."
+        "evidence": "No category labels beside horizontal bars: the navy poster shows lane cards, arrows and numbered white discs."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "Full words everywhere; no invented abbreviations."
+        "evidence": "Every label is a spelled-out phrase like Returns margins; no invented abbreviation."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Off-white text on near-black navy; dark numerals on white badges."
+        "evidence": "Light text on dark navy and dark digits on white discs, well above 4.5:1."
       },
       "legend-stack-order": {
         "answer": "n/a",
-        "evidence": "No stack; the key has a dashed lane square, solid arrow and dashed arrow in light slate on dark."
+        "evidence": "No stacked segments; the key is arrow samples and a 12-entry step grid."
       },
       "legend-unboxed": {
         "answer": "yes",
-        "evidence": "Key and Steps text sit straight on the dark page with no enclosing box."
+        "evidence": "Key text floats on the navy background with no box around it."
       },
       "legend-second-cue": {
         "answer": "yes",
-        "evidence": "Shape, dash style, numbers and text identify each entry, not colour alone."
+        "evidence": "Numbered discs, solid versus dashed arrows and icon glyph shapes do the matching, not hue."
       },
       "legend-contrast": {
         "answer": "yes",
-        "evidence": "White key and Steps text on dark navy, high contrast."
+        "evidence": "Key text is near-white on dark navy; contrast is far above the threshold."
       }
     },
     "neutral": {
       "multi-agent-system-roles-and-lanes": {
         "answer": "yes",
-        "evidence": "Pale grey 'Planning lead Orchestrator' bar plus four dashed lanes (Demand, Stock, Supply, Pricing) with their four named specialists."
+        "evidence": "Planning lead sits in the top grey band marked ORCHESTRATOR; Demand, Stock, Supply and Pricing dashed lanes each box one specialist (Demand analyst, Stock planner, Supplier scout, Price checker) with a distinct job."
       },
       "multi-agent-system-delegated-work": {
         "answer": "yes",
-        "evidence": "Badges 1, 4, 7, 10 on down arrows map to 'Requests forecast', 'Requests gaps', 'Requests quotes', 'Requests margins'."
+        "evidence": "Down arrows 1, 4, 7, 10 decode as Requests forecast, gaps, quotes, margins and each card carries the assigned task."
       },
       "multi-agent-system-returned-results": {
         "answer": "yes",
-        "evidence": "Dashed up-arrows 3, 6, 9, 12 lead back to the orchestrator and are listed 'Returns ...' in Steps."
+        "evidence": "Four dashed returns numbered 3, 6, 9, 12 rise to Planning lead, defined as Returns forecast, gaps, quotes, margins."
       },
       "multi-agent-system-shared-memory": {
         "answer": "yes",
-        "evidence": "One 'Task ledger Shared memory' bar takes writes 2, 5, 8, 11 from every specialist."
+        "evidence": "One Task ledger SHARED MEMORY strip is the target of the writes 2, 5, 8 and 11 from every lane."
       },
       "multi-agent-system-focus": {
         "answer": "yes",
-        "evidence": "Agent-role flow only; runtime stack named solely in the subtitle line."
+        "evidence": "Sans title on four agents and one task ledger agrees with the picture, which stays at role level."
       },
       "multi-agent-system-notation-key": {
         "answer": "yes",
-        "evidence": "Key defines Lane, solid request-or-write arrow and dashed returned-result arrow; Steps legend explains the dark badges."
+        "evidence": "Key defines Lane, solid request-or-write arrows, dashed returned result and the two icons, and the Steps list explains the badges, with no duplicates."
       },
       "multi-agent-system-step-order": {
         "answer": "yes",
-        "evidence": "Numbers 1-12 go in order lane by lane from Demand through Pricing."
+        "evidence": "Badges 1 to 12 run left to right lane by lane, three per specialist, in a single forward sequence."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Badges next to arrows with a Steps list, e.g. 6 'Returns gaps' beside the dashed Stock return line."
+        "evidence": "Badge 12 on the Pricing return arrow pairs with 'Returns margins' in the list, so the label's target is clear."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Step wording reuses forecast, gaps, quotes and margins consistently with the lane titles."
+        "evidence": "The step words forecast, gaps, quotes, margins are the same ones used on the specialist cards."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: the neutral poster has pale grey cards in four dashed lanes, with grey arrows and black badges numbered 1 to 12."
+        "evidence": "No horizontal bars; the layout is lane boxes with numbered arrows."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "Step rows spell out full words such as 'Requests margins' and 'Writes quotes'; nothing is shortened."
+        "evidence": "All step labels are complete words; nothing abbreviated."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Lane titles in mid grey over white and agent names in black over pale grey stay legible; the circled step digits are white on black."
+        "evidence": "Near-black text on a white poster and white numerals on black discs."
       },
       "legend-stack-order": {
         "answer": "n/a",
-        "evidence": "No stack present; key covers a lane box and two grey arrow styles."
+        "evidence": "No stack; the legend is a row of line samples above a numbered grid."
       },
       "legend-unboxed": {
         "answer": "yes",
-        "evidence": "Key row has no frame and rests on the white page."
+        "evidence": "Legend elements sit directly on the white page without any container."
       },
       "legend-second-cue": {
         "answer": "yes",
-        "evidence": "Dashes, outline shape, badge numbers and text separate entries in a grey palette."
+        "evidence": "Numeric badges, line dash patterns and icon shapes provide cues beyond colour."
       },
       "legend-contrast": {
         "answer": "yes",
-        "evidence": "Dark text on white, clear contrast."
+        "evidence": "Black key text on white and white numerals on black discs give very high contrast."
       }
     },
     "technical": {
       "multi-agent-system-roles-and-lanes": {
         "answer": "yes",
-        "evidence": "Blue-grey 'Planning lead Orchestrator' band above four dashed lanes: Demand analyst, Stock planner, Supplier scout, Price checker."
+        "evidence": "Planning lead is marked ORCHESTRATOR in the top band and four separately dashed lanes (Demand, Stock, Supply, Pricing) each name a specialist with a distinct role line."
       },
       "multi-agent-system-delegated-work": {
         "answer": "yes",
-        "evidence": "Navy badges 1, 4, 7, 10 on down arrows are explained as requests for forecast, gaps, quotes, margins in the Steps block."
+        "evidence": "Arrows 1, 4, 7, 10 map to Requests forecast, gaps, quotes, margins, and card text like 'Checks price margins' says what the receiver does."
       },
       "multi-agent-system-returned-results": {
         "answer": "yes",
-        "evidence": "Dashed navy arrows numbered 3, 6, 9, 12 return to the orchestrator, listed as 'Returns forecast/gaps/quotes/margins'."
+        "evidence": "Dashed arrows 3, 6, 9, 12 go from each specialist back to Planning lead and are listed as Returns forecast, gaps, quotes, margins."
       },
       "multi-agent-system-shared-memory": {
         "answer": "yes",
-        "evidence": "Single pale 'Task ledger Shared memory' bar is written to by all four lanes through arrows 2, 5, 8, 11."
+        "evidence": "Single Task ledger SHARED MEMORY bar collects writes 2, 5, 8, 11 from all four agents."
       },
       "multi-agent-system-focus": {
         "answer": "yes",
-        "evidence": "Stays at role level for the four-agent split; Vertex AI Agent Engine, Gemini and Firestore are only in the subtitle."
+        "evidence": "Title on four agents sharing a ledger matches the drawing, kept to agent roles and handoffs."
       },
       "multi-agent-system-notation-key": {
         "answer": "yes",
-        "evidence": "Key lists dashed Lane, solid request-or-write arrow, dashed returned result; badges are covered by the Steps list, with no repeats."
+        "evidence": "Key explains Lane, solid request or write arrow, dashed returned result, the two service icons, and the Steps grid decodes the badges; nothing is duplicated."
       },
       "multi-agent-system-step-order": {
         "answer": "yes",
-        "evidence": "Badges run 1 to 12 left to right, three per lane in request-write-return order."
+        "evidence": "Numbers progress 1 to 12 in reading order across lanes, three per lane, no backtracking."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each navy badge touches its arrow and maps to a Steps row such as 2 'Writes forecast' at the Demand analyst's ledger arrow."
+        "evidence": "Badge 6 hugs the Stock lane's dashed return line and the list says 'Returns gaps', making the target obvious."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Steps terms forecast, gaps, quotes, margins line up with the lane and agent names."
+        "evidence": "Words in the Steps list (forecast, gaps, quotes, margins) match those in the cards' task lines."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars; the poster is boxes, dashed lanes and navy arrows with number badges."
+        "evidence": "No category labels beside horizontal bars: the off-white poster shows four lane cards, connectors and a numbered step list."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "No invented abbreviations in node, lane or step text."
+        "evidence": "Labels use full words throughout; no coined shortening."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy text on near-white and pale blue; white digits on navy badges."
+        "evidence": "Dark navy step text on an off-white page, strong ratio."
       },
       "legend-stack-order": {
         "answer": "n/a",
-        "evidence": "No stacked chart: the key shows a dashed lane box, a solid navy arrow and a dashed navy arrow, plus a numbered Steps list."
+        "evidence": "No stack; legend is arrow-style samples and a 12-item numbered list."
       },
       "legend-unboxed": {
         "answer": "yes",
-        "evidence": "Key row and Steps list are unframed on the light page."
+        "evidence": "The legend and Steps list are set directly on the off-white page with no frame."
       },
       "legend-second-cue": {
         "answer": "yes",
-        "evidence": "Dashed vs solid line shapes, lane outline, badge numbers and text give cues beyond navy colour."
+        "evidence": "Numbers in discs, solid versus dashed line shapes and icon forms identify entries without colour."
       },
       "legend-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy text on near-white background."
+        "evidence": "Key text in dark navy on near-white and white digits on navy discs pass AA."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:6ca8622fdd34a8a21444148feafa86fc96adf36d6d2ffa843560c208ca7c4d09",
+      "checklist": "sha256:84ab6c6d837e5023052d866daf9fb4480c2d0cd41de9f64e3b2afb8ae6857a6f",
+      "images": {
+        "clinical": "sha256:2d8b3c66af7c24a5d1b084b6bf1a8f08f4f9b06442409ac82cf3e6513fa06069",
+        "consulting": "sha256:9fbb42c441e7129e0ad60a31eda488835f5320f7f298ad0ad08d122bbd256725",
+        "editorial": "sha256:c2e25fc5fc82a762f0be423c4cc206f337f3b0d774c7d61555371b0552c4d5a2",
+        "midnight": "sha256:2877ae96c289e579842cbc3e527272eadcfa09334d3c083fdcaebdad98404aa9",
+        "neutral": "sha256:36788c416a644ab02326cc7a6690c65bdb7f1f93b3fea5a0919b06ad1839eb63",
+        "technical": "sha256:86b29a8bd235cf0fceeda94f3b47e03bffb9c5bdf35351a2e52eff9f4e039f5a"
+      },
+      "date": "2026-12-05",
+      "answers": {
+        "clinical": {
+          "multi-agent-system-roles-and-lanes": {
+            "answer": "yes",
+            "evidence": "'Planning lead Orchestrator' band on top; four dashed lanes (Demand, Stock, Supply, Pricing) hold Demand analyst, Stock planner, Supplier scout, Price checker."
+          },
+          "multi-agent-system-delegated-work": {
+            "answer": "yes",
+            "evidence": "Numbered down arrows 1, 4, 7, 10 map to the Steps list: 'Requests forecast', 'Requests gaps', 'Requests quotes', 'Requests margins'."
+          },
+          "multi-agent-system-returned-results": {
+            "answer": "yes",
+            "evidence": "Dashed up arrows 3, 6, 9, 12 run from each lane to the Planning lead, listed as 'Returns forecast/gaps/quotes/margins'."
+          },
+          "multi-agent-system-shared-memory": {
+            "answer": "yes",
+            "evidence": "Full-width 'Task ledger Shared memory' bar receives write arrows 2, 5, 8, 11 from all four specialists."
+          },
+          "multi-agent-system-focus": {
+            "answer": "yes",
+            "evidence": "Title scenario of lead splitting restocking over four agents is shown at role level; Vertex/Gemini/Firestore are only in the subtitle."
+          },
+          "multi-agent-system-notation-key": {
+            "answer": "yes",
+            "evidence": "Key covers Lane box, solid 'Request or write, numbered as in Steps' arrow and dashed 'Returned result'; the Steps list explains the number badges without repeating in-place labels."
+          },
+          "multi-agent-system-step-order": {
+            "answer": "yes",
+            "evidence": "Badges run 1-12 left to right, each lane taking three consecutive numbers (request, write, return)."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each numbered badge sits beside its arrow and the Steps list names it, e.g. 8 'Writes quotes' next to the Supplier scout write arrow."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Steps use the same nouns as lanes and cards: forecast, gaps, quotes, margins."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars; four dashed lane frames with slate arrows and number badges."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No coined abbreviations; step text is full words like 'Requests margins'."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark slate text on white and pale grey; white digits on dark circular badges."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stacked series: the key is a lane box, a solid arrow and a dashed arrow, plus a numbered steps list."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "Key and Steps list sit on the white page without a container."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Number badges, dashed vs solid line shape and direct text let the reader match entries without relying on colour."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Dark slate key text on white; white badge digits on near-black circles."
+          }
+        },
+        "consulting": {
+          "multi-agent-system-roles-and-lanes": {
+            "answer": "yes",
+            "evidence": "Grey 'Planning lead Orchestrator' bar over four dashed lanes: Demand analyst, Stock planner, Supplier scout, Price checker, each its own lane."
+          },
+          "multi-agent-system-delegated-work": {
+            "answer": "yes",
+            "evidence": "Badges 1, 4, 7, 10 on grey down arrows are defined in Steps as requests for forecast, gaps, quotes, margins."
+          },
+          "multi-agent-system-returned-results": {
+            "answer": "yes",
+            "evidence": "Dashed grey lines with badges 3, 6, 9, 12 head up into the Planning lead bar, matching 'Returns ...' entries."
+          },
+          "multi-agent-system-shared-memory": {
+            "answer": "yes",
+            "evidence": "'Task ledger Shared memory' spans the bottom and is written by all four lanes via badges 2, 5, 8, 11."
+          },
+          "multi-agent-system-focus": {
+            "answer": "yes",
+            "evidence": "Serif-title scenario shown as roles and ledger only; the platform stack appears solely in the subtitle."
+          },
+          "multi-agent-system-notation-key": {
+            "answer": "yes",
+            "evidence": "Key lists dashed Lane, solid request-or-write arrow and dashed returned-result arrow; number badges are decoded in the Steps block."
+          },
+          "multi-agent-system-step-order": {
+            "answer": "yes",
+            "evidence": "Numbers 1 to 12 progress across the lanes from Demand to Pricing, three per lane in order."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Dark number badges sit on each arrow and map to Steps rows such as 5 'Writes gaps' by the Stock planner arrow."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Steps text 'Requests quotes', 'Returns margins' echoes the Supplier scout and Price checker lanes' subjects."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: the poster shows grey boxes, four dashed lanes and numbered arrows, with no category labels beside bars."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Steps text uses full words; nothing shortened to fit."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Serif title and agent names are near-black on the light grey cards, with white digits inside the dark navy circles."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack with a key; legend row shows lane box and two grey line styles in a greyscale flow."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "Key line and Steps list float on white with no frame."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Grey-only palette, so distinction comes from dash pattern, box shape and numbers with text."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black step rows on a white page, plus white numerals on navy-black badges, in the greyscale consulting poster."
+          }
+        },
+        "editorial": {
+          "multi-agent-system-roles-and-lanes": {
+            "answer": "yes",
+            "evidence": "Beige 'Planning lead Orchestrator' band; four dashed lanes Demand, Stock, Supply, Pricing with Demand analyst, Stock planner, Supplier scout, Price checker."
+          },
+          "multi-agent-system-delegated-work": {
+            "answer": "yes",
+            "evidence": "Badges 1, 4, 7, 10 on brown arrows resolve in the Steps list to 'Requests forecast/gaps/quotes/margins'."
+          },
+          "multi-agent-system-returned-results": {
+            "answer": "yes",
+            "evidence": "Dashed taupe up-arrows numbered 3, 6, 9, 12 reach the Planning lead and read 'Returns ...' in Steps."
+          },
+          "multi-agent-system-shared-memory": {
+            "answer": "yes",
+            "evidence": "Beige 'Task ledger Shared memory' bar is the target of write arrows 2, 5, 8, 11 from four specialists."
+          },
+          "multi-agent-system-focus": {
+            "answer": "yes",
+            "evidence": "Role-level view of four agents plus one ledger; Vertex AI and other runtime names stay in the subtitle."
+          },
+          "multi-agent-system-notation-key": {
+            "answer": "yes",
+            "evidence": "Key explains Lane outline, solid request-or-write arrow and dashed returned result; badges are explained by the Steps list."
+          },
+          "multi-agent-system-step-order": {
+            "answer": "yes",
+            "evidence": "Sequence 1-12 moves left to right lane by lane, request, write, return in each."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Black numeric badges beside each arrow tie to a Steps row, e.g. 10 'Requests margins' on the Pricing lane arrow."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Steps nouns forecast, gaps, quotes, margins match the lane subjects Demand, Stock, Supply, Pricing."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: the cream poster shows beige boxes, four dashed lane frames and brown arrows, with no category labels beside bars."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No coined abbreviations among Steps wording or node names."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark brown-black text on beige/cream; white numerals on black circles."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stacked chart; the key is a dashed lane square and two brown arrow samples."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "Key row and Steps list have no border and sit on the cream page."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Entries separated by shape, dash pattern, numbers and adjacent words, not a lone brown tint."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text on cream, well above 4.5:1."
+          }
+        },
+        "midnight": {
+          "multi-agent-system-roles-and-lanes": {
+            "answer": "yes",
+            "evidence": "Navy 'Planning lead Orchestrator' band over four dashed lanes with Demand analyst, Stock planner, Supplier scout, Price checker."
+          },
+          "multi-agent-system-delegated-work": {
+            "answer": "yes",
+            "evidence": "White-on-dark badges 1, 4, 7, 10 sit on downward arrows and are defined as the four 'Requests ...' steps."
+          },
+          "multi-agent-system-returned-results": {
+            "answer": "yes",
+            "evidence": "Dashed light lines with badges 3, 6, 9, 12 rise to the orchestrator, matching 'Returns ...' entries."
+          },
+          "multi-agent-system-shared-memory": {
+            "answer": "yes",
+            "evidence": "The single 'Task ledger Shared memory' bar at the base is written to by all four lanes (badges 2, 5, 8, 11)."
+          },
+          "multi-agent-system-focus": {
+            "answer": "yes",
+            "evidence": "Scenario drawn at agent-role level on dark background; Gemini, Firestore and Vertex only in the subtitle."
+          },
+          "multi-agent-system-notation-key": {
+            "answer": "yes",
+            "evidence": "Key shows dashed Lane, solid request-or-write arrow, dashed returned-result arrow; Steps list decodes badges, no duplicate labelling."
+          },
+          "multi-agent-system-step-order": {
+            "answer": "yes",
+            "evidence": "White badges count 1 through 12 sequentially across lanes left to right."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each white badge is adjacent to its arrow and its Steps row names the work, e.g. 11 'Writes margins' near Price checker."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Steps vocabulary (forecast, gaps, quotes, margins) is consistent with lane and agent names."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: the midnight poster has navy cards in four dashed lanes joined by light arrows with white number badges."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Full words everywhere; no invented abbreviations."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Off-white text on near-black navy; dark numerals on white badges."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack; the key has a dashed lane square, solid arrow and dashed arrow in light slate on dark."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "Key and Steps text sit straight on the dark page with no enclosing box."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Shape, dash style, numbers and text identify each entry, not colour alone."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "White key and Steps text on dark navy, high contrast."
+          }
+        },
+        "neutral": {
+          "multi-agent-system-roles-and-lanes": {
+            "answer": "yes",
+            "evidence": "Pale grey 'Planning lead Orchestrator' bar plus four dashed lanes (Demand, Stock, Supply, Pricing) with their four named specialists."
+          },
+          "multi-agent-system-delegated-work": {
+            "answer": "yes",
+            "evidence": "Badges 1, 4, 7, 10 on down arrows map to 'Requests forecast', 'Requests gaps', 'Requests quotes', 'Requests margins'."
+          },
+          "multi-agent-system-returned-results": {
+            "answer": "yes",
+            "evidence": "Dashed up-arrows 3, 6, 9, 12 lead back to the orchestrator and are listed 'Returns ...' in Steps."
+          },
+          "multi-agent-system-shared-memory": {
+            "answer": "yes",
+            "evidence": "One 'Task ledger Shared memory' bar takes writes 2, 5, 8, 11 from every specialist."
+          },
+          "multi-agent-system-focus": {
+            "answer": "yes",
+            "evidence": "Agent-role flow only; runtime stack named solely in the subtitle line."
+          },
+          "multi-agent-system-notation-key": {
+            "answer": "yes",
+            "evidence": "Key defines Lane, solid request-or-write arrow and dashed returned-result arrow; Steps legend explains the dark badges."
+          },
+          "multi-agent-system-step-order": {
+            "answer": "yes",
+            "evidence": "Numbers 1-12 go in order lane by lane from Demand through Pricing."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Badges next to arrows with a Steps list, e.g. 6 'Returns gaps' beside the dashed Stock return line."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Step wording reuses forecast, gaps, quotes and margins consistently with the lane titles."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: the neutral poster has pale grey cards in four dashed lanes, with grey arrows and black badges numbered 1 to 12."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Step rows spell out full words such as 'Requests margins' and 'Writes quotes'; nothing is shortened."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Lane titles in mid grey over white and agent names in black over pale grey stay legible; the circled step digits are white on black."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack present; key covers a lane box and two grey arrow styles."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "Key row has no frame and rests on the white page."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Dashes, outline shape, badge numbers and text separate entries in a grey palette."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text on white, clear contrast."
+          }
+        },
+        "technical": {
+          "multi-agent-system-roles-and-lanes": {
+            "answer": "yes",
+            "evidence": "Blue-grey 'Planning lead Orchestrator' band above four dashed lanes: Demand analyst, Stock planner, Supplier scout, Price checker."
+          },
+          "multi-agent-system-delegated-work": {
+            "answer": "yes",
+            "evidence": "Navy badges 1, 4, 7, 10 on down arrows are explained as requests for forecast, gaps, quotes, margins in the Steps block."
+          },
+          "multi-agent-system-returned-results": {
+            "answer": "yes",
+            "evidence": "Dashed navy arrows numbered 3, 6, 9, 12 return to the orchestrator, listed as 'Returns forecast/gaps/quotes/margins'."
+          },
+          "multi-agent-system-shared-memory": {
+            "answer": "yes",
+            "evidence": "Single pale 'Task ledger Shared memory' bar is written to by all four lanes through arrows 2, 5, 8, 11."
+          },
+          "multi-agent-system-focus": {
+            "answer": "yes",
+            "evidence": "Stays at role level for the four-agent split; Vertex AI Agent Engine, Gemini and Firestore are only in the subtitle."
+          },
+          "multi-agent-system-notation-key": {
+            "answer": "yes",
+            "evidence": "Key lists dashed Lane, solid request-or-write arrow, dashed returned result; badges are covered by the Steps list, with no repeats."
+          },
+          "multi-agent-system-step-order": {
+            "answer": "yes",
+            "evidence": "Badges run 1 to 12 left to right, three per lane in request-write-return order."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each navy badge touches its arrow and maps to a Steps row such as 2 'Writes forecast' at the Demand analyst's ledger arrow."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Steps terms forecast, gaps, quotes, margins line up with the lane and agent names."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars; the poster is boxes, dashed lanes and navy arrows with number badges."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No invented abbreviations in node, lane or step text."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy text on near-white and pale blue; white digits on navy badges."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stacked chart: the key shows a dashed lane box, a solid navy arrow and a dashed navy arrow, plus a numbered Steps list."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "Key row and Steps list are unframed on the light page."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Dashed vs solid line shapes, lane outline, badge numbers and text give cues beyond navy colour."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy text on near-white background."
+          }
+        }
+      }
+    }
+  ]
 }

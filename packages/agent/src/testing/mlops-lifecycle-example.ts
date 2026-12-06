@@ -12,10 +12,10 @@ export const mlopsLifecycleScenario: Scenario = {
   wrong: (slide) => blockInsert("mlops-lifecycle", slide, { links: oneWay() }),
   landed: (end) =>
     ["Churn data v12", "Training job", "Model registry", "Churn endpoint", "Drift monitor"].every((name) =>
-      texts(end).some((text) => text.startsWith(name)),
+      texts(end).some((text) => text.includes(name)),
     ) &&
     ["Development", "Production"].every((lane) => texts(end).includes(lane)) &&
     lineLabels(end).length === 5 &&
-    lineLabels(end).some((label) => label.replaceAll("\n", " ") === "Drift > 0.2 alert [Event Grid]"),
+    lineLabels(end).some((label) => label.replaceAll("\n", " ") === "Drift > 0.2 alert Event Grid"),
   reason: "tool",
 }

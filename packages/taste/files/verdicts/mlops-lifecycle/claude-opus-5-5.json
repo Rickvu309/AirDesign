@@ -1,0 +1,440 @@
+{
+  "block": "mlops-lifecycle",
+  "definition": "sha256:825b20df40cdb3516087a072c328905e5e3a28db526169e6097124ae1919406d",
+  "checklist": "sha256:157dc1c98735c592543a9f7a8f5d1ba3bab97f984cc7164513fc3b55fd4328a0",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-06",
+  "images": {
+    "clinical": "sha256:135940d1664ff8ed725f434430564025922745944c30af2fea3fcaa9559df466",
+    "consulting": "sha256:076c116b78d44b5d21a94001f317160f4824b57f89639d5151a7a4ec15056887",
+    "editorial": "sha256:4d03fbd052bed8a0af45201d97f7321894ae9c610b358e2a5704a28e0f5e55cb",
+    "midnight": "sha256:d3274864b3c15c6d31f420c9560096daf6b207388c0d7bc97c0db49db3b81b16",
+    "neutral": "sha256:f1f94bd2c11571b3f08fbd5d4653bdc4399c28f6715b3dda4f2a2c38956629fa",
+    "technical": "sha256:31126ffb0828bc925f8d8f29db0051b9ec8a54d5fa5056ea1c71cd731d60bc48"
+  },
+  "answers": {
+    "clinical": {
+      "mlops-lifecycle-model-path": {
+        "answer": "yes",
+        "evidence": "Top row runs Training job, 'Model v8 files upload' arrow into Model registry, then a downward 'Model v8 deployment' arrow into Churn endpoint in the Production lane."
+      },
+      "mlops-lifecycle-version-lineage": {
+        "answer": "yes",
+        "evidence": "Churn data v12 feeds a Training job that 'Builds model v8'; the upload and deployment links both say Model v8 and the endpoint card reads 'Serves v8'."
+      },
+      "mlops-lifecycle-registry-location": {
+        "answer": "yes",
+        "evidence": "The registry card is named 'Model registry churn-prod' and carries the Azure Machine Learning workspace icon, so the release lands in the churn-prod workspace."
+      },
+      "mlops-lifecycle-retrain-signal": {
+        "answer": "yes",
+        "evidence": "Churn endpoint sends 'Live inputs logs' left to Drift monitor, which raises 'Drift > 0.2 alert Event Grid' on an up arrow into Training job."
+      },
+      "mlops-lifecycle-focus": {
+        "answer": "yes",
+        "evidence": "Five cards only, dataset, training, registry, endpoint and monitor, in Data, Train and watch, and Release stages; no compute clusters or pipeline steps."
+      },
+      "mlops-lifecycle-notation-key": {
+        "answer": "yes",
+        "evidence": "Two key rows explain the grey Part fill, dashed Stage, link arrow with bold protocol, and the Blob Storage, Machine Learning workspace and Monitor icons that no card names."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Each card has a bold name such as Churn data v12 or Drift monitor, and stages are titled Data, Train and watch and Release."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black names and captions sit on very light grey cards; slate stage titles on white remain AA-dark."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each link caption interrupts its own line, e.g. 'Churn data v12 mount' between the dataset and training cards and 'Model v8 deployment' between registry and endpoint."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Captions repeat card wording: 'Churn data v12' matches the dataset card, 'Model v8' matches 'Builds model v8' and 'Serves v8', 'Drift' matches Drift monitor."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars appear: labels annotate straight connectors between lifecycle cards in a two-lane layout."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Labels use full words; v12 and v8 are standard version marks, with no coined short form."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Connector captions are dark grey on white with black bold protocols like 'upload' and 'Event Grid'."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stacked segments on this slide: the key lists a Part swatch, a Stage outline, a Link arrow and three Azure service icons."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The two key rows sit directly on white below the Data stage with no surrounding frame."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Icons match by their exact shapes, the Stage entry by its dashed outline and the Link entry by its arrowhead, each with its name beside it."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Key words such as 'Azure Machine Learning workspace' are dark grey on white, with the protocol phrase in bold black."
+      }
+    },
+    "consulting": {
+      "mlops-lifecycle-model-path": {
+        "answer": "yes",
+        "evidence": "Under the serif headline, the grey arrow from Training job carries Model v8 files into Model registry, and a short vertical arrow drops from the registry to Churn endpoint."
+      },
+      "mlops-lifecycle-version-lineage": {
+        "answer": "yes",
+        "evidence": "One release reads end to end: dataset Churn data v12, training 'Builds model v8', 'Model v8 deployment' to the endpoint, which 'Serves v8'."
+      },
+      "mlops-lifecycle-registry-location": {
+        "answer": "yes",
+        "evidence": "The Release stage's registry card is labelled churn-prod under 'Model registry' with the purple Machine Learning workspace mark, naming the actual registry."
+      },
+      "mlops-lifecycle-retrain-signal": {
+        "answer": "yes",
+        "evidence": "In the bottom row, logs travel from Churn endpoint to Drift monitor ('Compares v12'), and the 'Drift > 0.2 alert' via Event Grid climbs back to Training job."
+      },
+      "mlops-lifecycle-focus": {
+        "answer": "yes",
+        "evidence": "The path stays at lifecycle level with three dashed stages and five cards; nothing about clusters, containers or build steps is drawn."
+      },
+      "mlops-lifecycle-notation-key": {
+        "answer": "yes",
+        "evidence": "The key names the grey Part card, the dashed Stage box, the grey link arrow and the three service icons used on the cards, and nothing it lists is already named in place."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Bold black names head all five cards, from Churn data v12 at left to Churn endpoint at lower right."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Black card text on light grey is strong; mid-grey stage headings such as 'Train and watch' on white still pass AA."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "'Live inputs logs' sits on the left-pointing line from endpoint to monitor and 'Model v8 files upload' on the line into the registry, so each label belongs to one link."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The terms stay identical: 'Churn data v12' in label and card, 'Model v8' in labels and 'Serves v8', 'Drift' in the alert and in Drift monitor."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "This slide has no bar chart; its labels caption grey arrows between lifecycle cards."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No new short forms appear; captions use whole words plus version numbers v8 and v12."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Black and dark grey captions on plain white, with bold 'mount', 'upload' and 'logs', read clearly."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack here: the key explains card fill, dashed stage, arrow and the Blob, Machine Learning and Monitor icons."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Key entries run in two lines under the diagram on bare white, without a border."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "The gauge, blue storage tile and purple tri-arm icons match the card icons by shape, and the dashed square matches the stages by pattern."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Key text reads black-grey on white, e.g. 'Azure Blob Storage', comfortably above 4.5:1."
+      }
+    },
+    "editorial": {
+      "mlops-lifecycle-model-path": {
+        "answer": "yes",
+        "evidence": "On the cream page a brown arrow takes Model v8 files from the beige Training job card into Model registry, then a brown down arrow deploys to Churn endpoint."
+      },
+      "mlops-lifecycle-version-lineage": {
+        "answer": "yes",
+        "evidence": "The beige dataset card says v12, training says it builds model v8, and the registry-to-endpoint link and endpoint card both carry v8."
+      },
+      "mlops-lifecycle-registry-location": {
+        "answer": "yes",
+        "evidence": "Model registry is identified as churn-prod, marked with the Machine Learning workspace icon that the key decodes."
+      },
+      "mlops-lifecycle-retrain-signal": {
+        "answer": "yes",
+        "evidence": "A brown arrow brings live-input logs from the endpoint to Drift monitor, and the 'Drift > 0.2 alert Event Grid' arrow points up into Training job."
+      },
+      "mlops-lifecycle-focus": {
+        "answer": "yes",
+        "evidence": "Beige cards cover only dataset, training, registry, serving and monitoring; no infrastructure or pipeline internals sit on the path."
+      },
+      "mlops-lifecycle-notation-key": {
+        "answer": "yes",
+        "evidence": "Below the stages, the key decodes the beige Part swatch, dashed Stage outline, brown link arrow and all three Azure icons shown on cards."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Every beige card leads with a bold dark name, and the Data, Train and watch, and Release stages are titled in muted brown."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark brown-black text on beige cards and brown stage titles on cream stay above AA."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "'Drift > 0.2 alert Event Grid' sits on the short vertical arrow between monitor and training, and 'Churn data v12 mount' on the arrow out of the dataset."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Captions borrow the cards' words, Churn data v12, Model v8 and Drift, so label and card name the same thing the same way."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars on the cream slide; labels sit on brown connectors between beige cards."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Brown-line captions spell words out, 'Churn data v12 mount', 'Model v8 files upload', 'Live inputs logs', using only the standard v-prefixed version tags."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black captions on cream with bold protocol words have strong contrast."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stacked chart on this cream slide: the key lists a beige Part swatch, dashed Stage, brown Link arrow and three service icons."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The key sits unframed on the cream background beneath the Data stage."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Each icon in the key has the same shape as on its card, and the dashed square and arrow match stages and links by form, all with text names."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Key words are dark on cream, with 'protocol in bold' set heavy black."
+      }
+    },
+    "midnight": {
+      "mlops-lifecycle-model-path": {
+        "answer": "yes",
+        "evidence": "On navy, pale arrows lead from Training job via 'Model v8 files upload' to Model registry and down via 'Model v8 deployment' to Churn endpoint."
+      },
+      "mlops-lifecycle-version-lineage": {
+        "answer": "yes",
+        "evidence": "White text traces v12 data into training that builds v8, with v8 on the upload, deployment and the endpoint's 'Serves v8'."
+      },
+      "mlops-lifecycle-registry-location": {
+        "answer": "yes",
+        "evidence": "The slate registry card names churn-prod beneath 'Model registry' beside the Machine Learning workspace icon."
+      },
+      "mlops-lifecycle-retrain-signal": {
+        "answer": "yes",
+        "evidence": "White 'Live inputs logs' runs from endpoint to Drift monitor, then the 'Drift > 0.2 alert Event Grid' arrow rises to Training job."
+      },
+      "mlops-lifecycle-focus": {
+        "answer": "yes",
+        "evidence": "Dark slate cards show just the five lifecycle steps across three dashed stages; nothing about compute or build pipelines."
+      },
+      "mlops-lifecycle-notation-key": {
+        "answer": "yes",
+        "evidence": "The navy key covers the slate Part swatch, dashed Stage, pale link arrow and the three Azure icons used inside cards."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "White bold names label all slate cards and grey titles label each dashed stage."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "White text on dark slate cards is high contrast; grey stage titles on navy are light enough for AA."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "White captions break their own pale lines, e.g. 'Model v8 deployment' on the registry-to-endpoint arrow."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Churn data v12' and 'Model v8' in the captions are the same terms written on the dataset, training and endpoint cards."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars on the navy slide; captions label pale connectors between slate cards."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "White captions avoid coined short forms; only v8 and v12 version marks appear."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White captions with bold white protocols on near-black navy far exceed 4.5:1."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stacked segments on navy: the key shows a slate swatch, dashed stage, arrow and three service icons."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Key rows float on the navy background without a panel or border."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Key icons share their exact shapes with card icons, and the dashed outline sample mirrors the stage boxes, each named in white text."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Key text is white on navy, easily above AA."
+      }
+    },
+    "neutral": {
+      "mlops-lifecycle-model-path": {
+        "answer": "yes",
+        "evidence": "Dark grey arrows run Training job to Model registry with 'upload', then the registry drops to Churn endpoint with 'deployment', on a plain white slide."
+      },
+      "mlops-lifecycle-version-lineage": {
+        "answer": "yes",
+        "evidence": "Dataset card Churn data v12, training caption 'Builds model v8', link 'Model v8 deployment' and endpoint 'Serves v8' let one release be traced."
+      },
+      "mlops-lifecycle-registry-location": {
+        "answer": "yes",
+        "evidence": "churn-prod is named under Model registry, whose purple icon the key ties to Azure Machine Learning workspace."
+      },
+      "mlops-lifecycle-retrain-signal": {
+        "answer": "yes",
+        "evidence": "Endpoint logs flow left to Drift monitor and a dark arrow labelled 'Drift > 0.2 alert Event Grid' climbs into Training job."
+      },
+      "mlops-lifecycle-focus": {
+        "answer": "yes",
+        "evidence": "The neutral diagram holds only the dataset, training, registry, endpoint and monitor cards, no infra or pipeline steps."
+      },
+      "mlops-lifecycle-notation-key": {
+        "answer": "yes",
+        "evidence": "Key rows explain the near-white Part fill, dashed Stage, dark arrow Link and the storage, workspace and monitor icons shown in cards."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Black bold names, like Model registry and Drift monitor, top every card."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Black text on near-white cards and grey stage headings on white meet AA."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "'Live inputs logs' sits on the bottom arrow into the monitor and 'Model v8 files upload' on the top arrow into the registry."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Captions say Churn data v12, Model v8 and Drift, exactly as the cards do."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "This slide carries no bars; labels sit on dark grey lifecycle connectors."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Captions spell words in full and use only standard v8 and v12 version tags."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Black captions with bold protocols on white read at high contrast."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stacked chart in this neutral slide: the key holds a faint Part swatch, dashed Stage, dark Link arrow and Azure icons."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The legend sits on white at the bottom left with no frame around its two rows."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Icon shapes and the dashed-square pattern let each key entry be matched without colour, with words beside each."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Legend text is black on white, the protocol phrase bold."
+      }
+    },
+    "technical": {
+      "mlops-lifecycle-model-path": {
+        "answer": "yes",
+        "evidence": "Navy arrows carry the model from Training job to Model registry ('Model v8 files upload') and down to Churn endpoint ('Model v8 deployment') on the off-white page."
+      },
+      "mlops-lifecycle-version-lineage": {
+        "answer": "yes",
+        "evidence": "Navy-black text shows dataset v12 at training, model v8 built and uploaded, then v8 deployed and served at the endpoint."
+      },
+      "mlops-lifecycle-registry-location": {
+        "answer": "yes",
+        "evidence": "The pale grey-blue registry card names churn-prod with the Machine Learning workspace icon, locating the registry."
+      },
+      "mlops-lifecycle-retrain-signal": {
+        "answer": "yes",
+        "evidence": "A navy arrow brings 'Live inputs logs' to Drift monitor and another lifts the 'Drift > 0.2 alert Event Grid' back into Training job."
+      },
+      "mlops-lifecycle-focus": {
+        "answer": "yes",
+        "evidence": "Grey-blue cards stay at the five lifecycle steps with no deployment infrastructure or pipeline internals."
+      },
+      "mlops-lifecycle-notation-key": {
+        "answer": "yes",
+        "evidence": "The key explains the grey-blue Part fill, dashed Stage, navy link arrow and three Azure icons; Development and Production lane names are labelled in place, not repeated."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Navy-black bold names head every grey-blue card and slate titles name each stage."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Navy-black text on pale grey-blue cards and slate stage titles on off-white clear AA."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Captions such as 'Churn data v12 mount' and 'Live inputs logs' break their own navy lines, tying each to one link."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Link wording reuses card terms: Churn data v12, Model v8 and Drift."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars in this technical slide; labels caption navy arrows between cards."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No invented abbreviations; only v8 and v12 version marks appear in captions."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Navy-black captions on the off-white page with bold protocol names are high contrast."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack on this off-white slide: the key shows a grey-blue Part swatch, a dashed Stage, a navy Link arrow and three service icons."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The key rows sit directly on the off-white page under the stages, unframed."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Key icons repeat the card icons' shapes and the Stage sample repeats the dashed border, each with a text name."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Key text is navy-black on off-white, well above AA."
+      }
+    }
+  }
+}

@@ -60,7 +60,7 @@ const handEditFixtures: Readonly<Record<string, Readonly<Record<string, unknown>
       { from: "Indexing job", to: "Policy index", says: "Chunk vectors", over: "Aurora" },
       { from: "Chat app", to: "Query service", says: "Staff query", over: "HTTPS" },
       { from: "Query service", to: "Policy index", says: "Question vector", over: "Aurora" },
-      { from: "Query service", to: "Answer model", says: "Prompt with chunks", over: "Claude" },
+      { from: "Query service", to: "Answer model", says: "Prompt chunks", over: "Claude" },
       { from: "Answer model", to: "Chat app", says: "Sourced answer", over: "HTTPS" },
     ],
   },

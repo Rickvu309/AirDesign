@@ -1,6 +1,9 @@
 import { BlockPropertyError, counts, filled, items, text } from "../block-props.js"
+import { drawBlock, noPadding } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
+import { linkKey } from "./card-labels.js"
 import { defineBlock } from "./define-block.js"
+import { type IconEntry, iconKey } from "./icon-key.js"
 import { stageLayout } from "./stage-layout.js"
 import type { ZonePart } from "./zone-layout.js"
 import type { ZoneLink } from "./zone-links.js"
@@ -12,7 +15,7 @@ const parts = [
     lane: "Development",
     type: "Dataset",
     technology: "",
-    does: "Frozen snapshot",
+    does: "Frozen copy",
     icon: "azure/blob-storage",
   },
   {
@@ -30,7 +33,7 @@ const parts = [
     lane: "Production",
     type: "Monitor",
     technology: "",
-    does: "Compares to v12",
+    does: "Compares v12",
     icon: "azure/monitor",
   },
   {
@@ -39,7 +42,7 @@ const parts = [
     lane: "Development",
     type: "Registry",
     technology: "",
-    does: "In churn-prod",
+    does: "churn-prod",
     icon: "azure/machine-learning",
   },
   {
@@ -48,7 +51,7 @@ const parts = [
     lane: "Production",
     type: "Endpoint",
     technology: "",
-    does: "Serves model v8",
+    does: "Serves v8",
     icon: "azure/machine-learning",
   },
 ] satisfies readonly ZonePart[]
@@ -61,7 +64,20 @@ const links = [
   { from: "Drift monitor", to: "Training job", says: "Drift > 0.2 alert", over: "Event Grid" },
 ] satisfies readonly ZoneLink[]
 
-const runtime = "Every part runs in the churn-prod Azure Machine Learning workspace"
+const runtime = ""
+
+const iconWords: Readonly<Record<string, string>> = {
+  "azure/blob-storage": "Azure Blob Storage",
+  "azure/machine-learning": "Azure Machine Learning workspace",
+  "azure/monitor": "Azure Monitor",
+}
+
+function iconEntries(elements: readonly ZonePart[]): readonly IconEntry[] {
+  const icons = elements.map(({ icon }) => icon?.trim() ?? "")
+  return [...new Set(icons)].flatMap((icon) =>
+    iconWords[icon] === undefined ? [] : [{ icon, words: iconWords[icon] }],
+  )
+}
 
 const refuse = (field: string, note: string): never => {
   throw new BlockPropertyError(field, `mlops-lifecycle: ${note}`)
@@ -124,6 +140,7 @@ function system(elements: readonly ZonePart[], flows: readonly ZoneLink[], width
       gutterLimit: kit.number("{sizing.mlopsLifecycle.gutter.max}"),
       cardFloor: kit.number("{sizing.mlopsLifecycle.card}"),
       turns: true,
+      cards: "labelled",
       refuse,
     },
     kit,
@@ -135,6 +152,7 @@ export const mlopsLifecycle = defineBlock({
   need: "explain",
   family: "architecture-diagrams",
   checkLines: true,
+  cards: "labelled",
   purpose: "Follow a versioned dataset and model through training, registry and serving to retraining.",
   guidance:
     "Use for keeping a production model fresh. Give the parts types Dataset, Training, Registry, Endpoint and Monitor. Put each part in one of two lanes through elements.lane: development first (dataset, training, registry from left to right), then production (endpoint under the registry, monitor under the training). Name the dataset version in its name, the model version on the link into the registry, and where the registry keeps the model in its does. Link the registry down to the endpoint, the endpoint back to the monitor, and the monitor up to the training with the condition that triggers retraining in says, such as Drift > 0.2 alert. A link may join the card directly above or below in its stage. Use two words or more in says to name what moves, and over for how it travels. Name the platform once in runtime instead of on every card. Use up to three stages on a 4:3 slide and four on a wide slide. For a one-way build and release, use ci-cd-pipeline; for a loop of stages without system parts, use cycle. Write the finding the loop shows in title.",
@@ -172,11 +190,50 @@ export const mlopsLifecycle = defineBlock({
         entries: [
           { part: "swatch", props: { mark: "part" }, words: "Part" },
           { part: "swatch", props: { mark: "group" }, words: "Stage" },
-          { part: "arrow", words: "Link: what moves [how]" },
+          { part: "arrow", words: linkKey("Link: what moves,", "protocol in bold", "labelled") },
         ],
       },
       aligned,
     )
+    const icons = iconEntries(elements)
+    const iconRow =
+      icons.length === 0
+        ? []
+        : [
+            drawBlock({
+              type: "frame" as const,
+              name: "Icon key",
+              props: {
+                ...aligned,
+                layout: {
+                  mode: "row" as const,
+                  gap: kit.number("{part.legend.gap}"),
+                  padding: noPadding,
+                  align: "center-left" as const,
+                },
+              },
+              children: iconKey(kit, icons, kit.number("{part.legend.near}")),
+            }),
+          ]
+    const keys =
+      iconRow.length === 0
+        ? [key]
+        : [
+            drawBlock({
+              type: "frame" as const,
+              name: "Keys",
+              props: {
+                ...aligned,
+                layout: {
+                  mode: "column" as const,
+                  gap: kit.number("{part.legend.columnGap}"),
+                  padding: noPadding,
+                  align: "top-left" as const,
+                },
+              },
+              children: [key, ...iconRow],
+            }),
+          ]
     return {
       type: "frame",
       name: "MLOps lifecycle",
@@ -185,7 +242,7 @@ export const mlopsLifecycle = defineBlock({
         sizing: { w: "fixed", h: "fixed" },
         layout: { mode: "column", gap: "{space.100}", padding: { t: 0, r: 0, b: 0, l: 0 }, align: "center-center" },
       },
-      children: [heading, ...subtitle, child, key],
+      children: [heading, ...subtitle, child, ...keys],
     }
   },
 })

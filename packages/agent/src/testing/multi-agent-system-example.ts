@@ -18,9 +18,9 @@ export const multiAgentSystemScenario: Scenario = {
     }),
   landed: (end) =>
     ["Planning lead", "Demand analyst", "Stock planner", "Task ledger"].every((name) =>
-      texts(end).some((text) => text.startsWith(name)),
+      texts(end).some((text) => text.includes(name)),
     ) &&
     lineLabels(end).length === 6 &&
-    lineLabels(end).filter((label) => label.endsWith("[task]")).length === 2,
+    lineLabels(end).filter((label) => label.endsWith("task")).length === 2,
   reason: "tool",
 }

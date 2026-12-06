@@ -470,8 +470,14 @@ export function stagePosterPage(
   const note =
     subtitle.trim() === ""
       ? []
-      : [kit.part("label", { name: "Runtime", text: subtitle, size: "small", align: "center" }, aligned)]
-  const noteHeight = note.length === 0 ? 0 : Math.ceil(kit.labelSize(subtitle, "label", page.w).h) + gap
+      : [
+          kit.part(
+            "label",
+            { name: "Runtime", text: subtitle, size: "caption", emphasis: "muted", align: "center" },
+            aligned,
+          ),
+        ]
+  const noteHeight = note.length === 0 ? 0 : Math.ceil(kit.labelSize(subtitle, "caption", page.w).h) + gap
   const room = {
     x: 0,
     y: 0,
@@ -489,13 +495,13 @@ export function stagePosterPage(
     },
     children: [
       heading,
-      ...note,
       {
         type: "frame",
         name: "Poster",
         props: { ...place({ x: 0, y: 0, w: page.w, h: room.h }), layout: { mode: "none" } },
         children: [system, steps],
       },
+      ...note,
     ],
   }
 }
