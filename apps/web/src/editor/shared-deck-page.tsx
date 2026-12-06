@@ -11,6 +11,7 @@ import { DeckPresentLayer, useDeckPresent } from "./deck-present"
 import { Thumb } from "./thumb"
 
 const swipe = 40
+const site = "https://airdesign.app/"
 
 function FittedSlide({
   view,
@@ -87,7 +88,7 @@ export function SharedDeckPage({
         </a>
         {action}
       </header>
-      <div className="flex flex-1 flex-col items-center justify-center px-4 pt-2 pb-[calc(3.5rem+8px)] sm:px-8">
+      <div className="flex flex-1 flex-col items-center justify-center px-4 pt-2 pb-2 sm:px-8">
         <h1 className="max-w-full text-center text-2xl font-semibold tracking-page-title text-balance wrap-anywhere">
           {name}
         </h1>
@@ -170,6 +171,19 @@ export function SharedDeckPage({
           </>
         )}
       </div>
+      <footer className="flex h-14 shrink-0 items-center justify-center px-4">
+        <a
+          href={site}
+          target="_blank"
+          rel="noopener"
+          className="group inline-flex h-7 items-center gap-1.5 rounded-full ps-2 pe-2.5 text-[length:var(--type-dense)] text-muted-foreground [transition:color_var(--ease-micro),background-color_var(--ease-micro),scale_var(--ease-micro)] [-webkit-tap-highlight-color:transparent] hover:bg-black/4 hover:text-foreground motion-safe:active:scale-[0.96]"
+        >
+          <span className="flex opacity-60 grayscale [transition:filter_var(--ease-micro),opacity_var(--ease-micro)] group-hover:opacity-100 group-hover:grayscale-0 group-focus-visible:opacity-100 group-focus-visible:grayscale-0">
+            <AirdesignMark size={14} />
+          </span>
+          {sharedDeckCopy.madeWith}
+        </a>
+      </footer>
       <DeckPresentLayer
         present={present}
         title={name}

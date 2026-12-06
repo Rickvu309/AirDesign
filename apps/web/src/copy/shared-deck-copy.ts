@@ -7,4 +7,5 @@ export const sharedDeckCopy = {
   counter: (at: number, count: number) => `${at} / ${count}`,
   closedTitle: "Sign in to open this deck",
   opening: "Opening shared deck",
+  madeWith: "Made with AirDesign",
 } as const
