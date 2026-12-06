@@ -3,13 +3,13 @@ import type { Kit } from "../parts/define-part.js"
 import { badge, place, posterSizes, posterText } from "./poster-marks.js"
 
 type Line = { readonly text: string; readonly size: "heading" | "small" }
-export type PosterMark = { readonly mark: "frame" | "step" | "words"; readonly words: string }
+export type PosterMark = { readonly mark: "frame" | "step" | "route" | "words"; readonly words: string }
 
 function keyPlaces(kit: Kit, marks: readonly PosterMark[]) {
   const { page, badgeSide, gap, inset, labelInset, iconSide } = posterSizes(kit)
   const swatch = { w: iconSide + badgeSide, h: iconSide }
   const sized = marks.map(({ mark, words }) => {
-    const sample = mark === "step" ? badgeSide : mark === "frame" ? swatch.w : 0
+    const sample = mark === "step" ? badgeSide : mark === "frame" || mark === "route" ? swatch.w : 0
     const beside = sample === 0 ? 0 : inset / 2
     const text = Math.ceil(kit.labelSize(words, "caption").w) + labelInset
     return { mark, words, sample, beside, text, width: sample + beside + text }
@@ -59,7 +59,20 @@ function keyRow(kit: Kit, marks: readonly PosterMark[]): LayoutFrame {
               },
             }),
           ]
-        : []),
+        : mark === "route"
+          ? [
+              drawBlock({
+                type: "shape",
+                name: `Key mark ${String(index + 1)}`,
+                props: {
+                  ...place({ x: left, y: top + badgeSide / 2, w: swatch.w, h: 0 }),
+                  geometry: { kind: "path", d: "M0 0 H1" },
+                  strokes: [{ kind: "solid", color: { var: "accent1" } }],
+                  stroke: { weight: "{stroke.heavy}", align: "center", dash: "solid" },
+                },
+              }),
+            ]
+          : []),
     posterText(`Key words ${String(index + 1)}`, words, {
       x: left + sample + beside,
       y: top,
@@ -94,9 +107,7 @@ export function zonePosterPage(
       (sum, { text, size }) =>
         sum + Math.ceil(kit.labelSize(text, size === "heading" ? "heading" : "label", page.w).h) + gap,
       0,
-    ) +
-    keyPlaces(kit, marks).height +
-    gap
+    ) + (marks.length === 0 ? 0 : keyPlaces(kit, marks).height + gap)
   const room: Kit = {
     ...kit,
     number: (reference) =>
@@ -123,7 +134,7 @@ export function zonePosterPage(
         ),
       ),
       drawing(room),
-      keyRow(kit, marks),
+      ...(marks.length === 0 ? [] : [keyRow(kit, marks)]),
     ],
   )
 }

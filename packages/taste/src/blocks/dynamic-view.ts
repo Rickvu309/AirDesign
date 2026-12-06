@@ -1,12 +1,17 @@
 import { choice, counts, filled, items } from "../block-props.js"
 import { defineBlock } from "./define-block.js"
+import { posterFills } from "./poster-fill.js"
 import { checkStepInput, checkSteps, refusal, stepRoute } from "./step-route.js"
+import { zoneLayout, type ZoneLink } from "./zone-layout.js"
+import { zonePosterPage } from "./zone-poster-page.js"
 
 const refuse = refusal("dynamic-view")
 const alternatives =
   "For message order between lifelines with no topology, use sequence-diagram. For per-hop latency, use request-path."
 const limits = counts({ most: 5, across: 3, parts: 9, links: 10, steps: 8, zones: 4 })
 const c4Types = ["Person", "Software system", "Container", "Component"]
+const sizes = ["slide", "poster"] as const
+const hop = (from: string, to: string) => JSON.stringify([from, to])
 
 function latencyField(value: unknown): string | undefined {
   if (value === null || typeof value !== "object") return undefined
@@ -31,14 +36,20 @@ export const dynamicView = defineBlock({
   layout: "graph",
   purpose: "Trace a named scenario on the links of a C4 view.",
   guidance:
-    "Name the system or container in view and label each part Person, Software system, Container or Component. Put components inside the named container in a component view. Use parts and zones from the static view. Each numbered step repeats an existing link’s from and to. Include a return on the same link if it represents the whole exchange. For timed hops, use request-path.",
-  minimum: { w: "{sizing.dynamicView.minimum.w}", h: "{sizing.dynamicView.minimum.h}" },
+    "Name the system or container in view and label each part Person, Software system, Container or Component. Put components inside the named container in a component view. Use parts and zones from the static view. Each numbered step repeats an existing link’s from and to. Include a return on the same link if it represents the whole exchange. For timed hops, use request-path. Size poster fills a wide slide with large icons and lists the steps below; there each step needs its own link.",
+  formOf: ({ size }) => (size === "poster" ? "poster" : undefined),
+  fill: ({ size }, kit) => (size === "poster" ? posterFills(kit) : []),
+  minimum: ({ size }) =>
+    size === "poster"
+      ? { w: "{sizing.zonePoster.w}", h: "{sizing.zonePoster.h}" }
+      : { w: "{sizing.dynamicView.minimum.w}", h: "{sizing.dynamicView.minimum.h}" },
   checkInput(raw) {
     const timed = latencyField(raw)
     if (timed !== undefined) refuse(timed, "use request-path for measurements in milliseconds")
     checkStepInput(raw, refuse, `give at least one numbered step. ${alternatives}`)
   },
   props: {
+    size: choice(sizes, "slide"),
     title: filled("Balances load only after Cognito verifies sign-in"),
     scenario: filled("Sign in"),
     view: filled("Internet banking"),
@@ -138,7 +149,7 @@ export const dynamicView = defineBlock({
     "sizing.stepRoute.zoneInset": "{part.boundary.zone.inset}",
   },
   advice: "Shorten step labels or split the view by scenario.",
-  build: ({ parts, zones, links, steps, scenario, view, scope, title }, kit) => {
+  build: ({ size, parts, zones, links, steps, scenario, view, scope, title }, kit) => {
     checkSteps(steps, links, refuse, alternatives)
     const outer = new Map(zones.map(({ name, within }) => [name.trim(), within?.trim()]))
     for (const { name, type, layer } of parts) {
@@ -155,6 +166,51 @@ export const dynamicView = defineBlock({
         if (!visited.has(view.trim())) refuse("parts", `place ${name} inside the named ${view} container`)
       }
     }
+    const caption = `**${scenario}** · ${view} dynamic view (${scope}s)`
+    if (size === "poster") {
+      const told = new Map<string, string>()
+      for (const { from, to, does } of steps) {
+        if (from === to) refuse("steps", `the poster numbers links only: drop the check at ${from}, or use size slide`)
+        if (told.has(hop(from, to)))
+          refuse("steps", `the poster numbers each link once: ${from} to ${to} repeats, so use size slide`)
+        told.set(hop(from, to), does.trim())
+      }
+      const drawn = links.map((link) => {
+        const does = told.get(hop(link.from, link.to))
+        return does === undefined ? link : { ...link, says: does }
+      })
+      const numbered = steps.map(({ from, to }) => drawn.find((link) => link.from === from && link.to === to)!)
+      return zonePosterPage(
+        kit,
+        "Dynamic view poster",
+        [
+          { text: title, size: "heading" },
+          { text: caption, size: "small" },
+        ],
+        zones.length === 0 ? [] : [{ mark: "frame", words: "Dashed frame: system or container" }],
+        refuse,
+        (room) =>
+          zoneLayout(
+            {
+              parts: parts.map((part) => (part.type.trim().toLowerCase() === scope ? { ...part, type: "" } : part)),
+              zones,
+              links: drawn,
+              limits,
+              growth: 1,
+              form: "poster",
+              spread: true,
+              poster: {
+                numbered: numbered satisfies readonly ZoneLink[],
+                stepColumns: Math.min(steps.length, kit.number("{sizing.stepRoute.columns}")),
+                iconsAbove: true,
+                columnGap: room.number("{layout.zonePoster.numberedGap}"),
+              },
+              refuse,
+            },
+            room,
+          ).child,
+      )
+    }
     return stepRoute(
       {
         parts,
@@ -164,7 +220,7 @@ export const dynamicView = defineBlock({
         limits,
         refuse,
         title,
-        caption: `**${scenario}** · ${view} dynamic view (${scope}s)`,
+        caption,
         boundary: "System or container boundary",
         gap: kit.number("{sizing.dynamicView.linkGap}"),
       },

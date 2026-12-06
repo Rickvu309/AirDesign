@@ -1,0 +1,542 @@
+{
+  "block": "dynamic-view",
+  "variant": "poster",
+  "definition": "sha256:452ac7a398087a67a12d077e30c00f83ebd4bfe4ec91df1512bf47206684f73a",
+  "checklist": "sha256:4cb3df3dd9d1921b7fa990e4e0876787bde5a1f0e94c316d9964149fd1aacf70",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-06",
+  "images": {
+    "clinical": "sha256:6fe276de7528507a160d4e38f682e986d33a6af0bf3219afc5d9f0479e8c4ad0",
+    "consulting": "sha256:274b39dd0b309172d0648edeec20717768deb20e42db1229f8f87e421f996406",
+    "editorial": "sha256:dc1e341f933fd26fbb7be7b8bcf990e478d2f28ecb83d3b4ec379f2a475a502d",
+    "midnight": "sha256:7be9eb5e97fe9f79b1c500355d1fee9aa7bda802283861db11cfc7ca17b1e33b",
+    "neutral": "sha256:4fef172584d51e211debb38726f0cdf932b8171e7ea2b08d71547423b7ffc011",
+    "technical": "sha256:7ab0b7ffe5d3a190718fc2c2a0e6db40bf3d91e2e02e39123ad0de46ab86a2fb"
+  },
+  "answers": {
+    "clinical": {
+      "dynamic-view-scenario": {
+        "answer": "yes",
+        "evidence": "Bold caption 'Open the web app · Serverless web application dynamic view (containers)' names the scenario and the system; the sans title on white says Cognito signs users in, then CloudFront serves the app."
+      },
+      "dynamic-view-static-topology": {
+        "answer": "yes",
+        "evidence": "Six numbered badges sit on the arrows between pale grey-blue tiles (Client, Cognito, CloudFront, S3, API Gateway, Lambda, DynamoDB), each tile drawn once, and no inactive context tiles appear."
+      },
+      "dynamic-view-level": {
+        "answer": "yes",
+        "evidence": "Only the PERSON Client tile plus six AWS container tiles (Cognito, CloudFront, S3, API Gateway, Lambda, DynamoDB) are drawn; no component boxes sit inside any tile."
+      },
+      "dynamic-view-story-order": {
+        "answer": "yes",
+        "evidence": "Black circular badges read 1 Client to Cognito, 2 Client to CloudFront, 3 CloudFront to S3, 4 CloudFront to API Gateway, 5 Gateway to Lambda, 6 Lambda to DynamoDB, in execution order with no repeated link."
+      },
+      "dynamic-view-activity-key": {
+        "answer": "yes",
+        "evidence": "The three-column list under the diagram gives each badge 1 to 6 a step name and protocol such as 'Sign in · HTTPS'; the only style used is the numbered arrow, and no background topology or zone boundary is drawn."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each tile carries its bold name (Amazon Cognito, Amazon S3, AWS Lambda) with a one-line role under the AWS icon, so every label sits directly with the thing it names."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Tile roles such as 'Signs users in' and 'Serves the app' match the title's wording 'signs users in' and 'serves the app', and the key repeats 'Sign in' and 'Request the app'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars are present: the slide is a left-to-right tile diagram with six numbered arrows and a text key."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The clinical slide's key reads 'Sign in · HTTPS' and 'Read and write data · SDK', and tiles read 'Amazon S3' and 'Routes API calls'; these are the established AWS product and protocol terms already in the title and tiles."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark charcoal tile text on a very light grey-blue fill, and white numerals in black badges in the key, are all well above 4.5:1."
+      }
+    },
+    "consulting": {
+      "dynamic-view-scenario": {
+        "answer": "yes",
+        "evidence": "The serif title states the story (Cognito signs users in, then CloudFront serves the app from S3 and the API) and the bold caption names 'Open the web app' on the Serverless web application container view."
+      },
+      "dynamic-view-static-topology": {
+        "answer": "yes",
+        "evidence": "On neutral grey tiles, badges 1 to 6 sit on the connecting arrows, for example 3 on the elbow from CloudFront up to S3; each of the seven participants appears once and no faded context tiles exist."
+      },
+      "dynamic-view-level": {
+        "answer": "yes",
+        "evidence": "The tiles are one person (Client) and six containers (Cognito, CloudFront, S3, API Gateway, Lambda, DynamoDB); nothing is drawn inside a container."
+      },
+      "dynamic-view-story-order": {
+        "answer": "yes",
+        "evidence": "Badge order runs 1 sign-in, 2 request app, 3 static files, 4 API forward, 5 Lambda invoke, 6 DynamoDB read and write, matching the sentence in the serif title; no relationship is used twice."
+      },
+      "dynamic-view-activity-key": {
+        "answer": "yes",
+        "evidence": "The bottom key lists six numbered entries with protocol suffixes (HTTPS, Invoke, SDK) for the only link style used; the slide has no zone boundary or background topology to explain."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Names like 'Amazon API Gateway' sit in bold directly under each coloured service icon, with the role line below, so each label is attached to its tile."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Routes API calls' on the Gateway tile and 'Forward API calls' in the key use the same wording, and 'Stores static files' matches 'Fetch static files'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are no bar charts; the slide shows grey tiles with AWS icons joined by numbered arrows."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The slide uses HTTPS, SDK, API and S3, all established AWS terms; the label 'Invoke' is a full word, and nothing is shortened to fit."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black text on light grey tiles and white-on-black badge numerals give very high contrast, as does the dark serif title on white."
+      }
+    },
+    "editorial": {
+      "dynamic-view-scenario": {
+        "answer": "yes",
+        "evidence": "On the warm cream page the serif title says Cognito signs users in then CloudFront serves the app, and the caption 'Open the web app · Serverless web application dynamic view (containers)' gives scenario and system."
+      },
+      "dynamic-view-static-topology": {
+        "answer": "yes",
+        "evidence": "Beige tiles hold seven participants, each once, and brown-grey arrows carry badges 1 to 6 between them; DynamoDB wraps its name over three lines but remains a single tile and nothing inactive is shown."
+      },
+      "dynamic-view-level": {
+        "answer": "yes",
+        "evidence": "The beige tiles are one person and six AWS containers; no components are drawn inside Lambda, API Gateway or the other tiles."
+      },
+      "dynamic-view-story-order": {
+        "answer": "yes",
+        "evidence": "Black badges climb 1 to 6 along the flow: Client to Cognito, Client to CloudFront, CloudFront to S3, to API Gateway, to Lambda, to DynamoDB, with no relationship needing two numbers."
+      },
+      "dynamic-view-activity-key": {
+        "answer": "yes",
+        "evidence": "The warm-cream footer repeats badges 1 to 6 with step names and protocols (HTTPS, Invoke, SDK); the numbered arrow is the sole link style and no zone or background style is used."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Bold service names such as 'Amazon CloudFront' wrap to two lines beneath their icons on beige tiles, with the role line below each, so each label clearly belongs to its tile."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Opens the app' on Client and 'Request the app' in the key use the same noun phrase, and 'Read and write data' matches the DynamoDB role 'Stores app data'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars exist; the slide holds beige tiles in a left-to-right flow with a six-item key."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Abbreviations are limited to HTTPS, SDK, API and S3, which are the AWS names themselves; no short form was coined for this view."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark brown-black text on beige tiles and the cream page is far above 4.5:1; white numerals on black badges are also high contrast."
+      }
+    },
+    "midnight": {
+      "dynamic-view-scenario": {
+        "answer": "yes",
+        "evidence": "White title on the navy page names the Cognito, CloudFront, S3 and API story, and the bold caption 'Open the web app · Serverless web application dynamic view (containers)' names the use case and view."
+      },
+      "dynamic-view-static-topology": {
+        "answer": "yes",
+        "evidence": "Six white-on-dark badges sit on grey-blue arrows between dark navy tiles; each participant appears once, though the arrow for step 3 leaves CloudFront's top and ends with a small upward arrowhead under S3."
+      },
+      "dynamic-view-level": {
+        "answer": "yes",
+        "evidence": "Seven dark tiles are shown, one person and six containers (Cognito, S3, CloudFront, API Gateway, Lambda, DynamoDB); nothing is nested within them."
+      },
+      "dynamic-view-story-order": {
+        "answer": "yes",
+        "evidence": "White circular badges count 1 to 6 from sign-in through CloudFront, S3, API Gateway and Lambda to DynamoDB, in execution order with no repeats."
+      },
+      "dynamic-view-activity-key": {
+        "answer": "yes",
+        "evidence": "The key at the bottom lists badges 1 to 6 in white circles with step names and protocols; the numbered grey arrow is the only link style, and no zone or background topology appears."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "White bold service names and lighter role lines sit inside each dark tile under the icon, for example 'AWS Lambda / Runs app logic', so the label's target is unambiguous."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The key's 'Invoke the handler' pairs with Lambda's 'Runs app logic' and 'Fetch static files' with S3's 'Stores static files', so the same plain terms recur."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are no horizontal bars here: the slide is a dark navy tile flow with arrows and a numbered key."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only HTTPS, SDK, API and S3 are used, all AWS-standard; the midnight style adds no abbreviation to fit the narrower dark tiles."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White and near-white text on dark navy tiles and background is well above 4.5:1; the dark numerals inside white badges are likewise high contrast."
+      }
+    },
+    "neutral": {
+      "dynamic-view-scenario": {
+        "answer": "yes",
+        "evidence": "The Inter-style black title says Cognito signs users in, then CloudFront serves the app from S3 and the API, and the bold caption names the 'Open the web app' scenario on the serverless web application containers view."
+      },
+      "dynamic-view-static-topology": {
+        "answer": "yes",
+        "evidence": "Pale grey tiles are joined by thin dark arrows with badges 1 to 6, for example 4 between CloudFront and API Gateway; each participant is drawn once and no inactive context is present."
+      },
+      "dynamic-view-level": {
+        "answer": "yes",
+        "evidence": "The slide shows the Client person and six containers; all tiles are at one level with no components or deeper elements inside them."
+      },
+      "dynamic-view-story-order": {
+        "answer": "yes",
+        "evidence": "Black badges 1 to 6 follow Client to Cognito, Client to CloudFront, CloudFront to S3, CloudFront to API Gateway, Gateway to Lambda, Lambda to DynamoDB; each link has one number."
+      },
+      "dynamic-view-activity-key": {
+        "answer": "yes",
+        "evidence": "A three-column key under the diagram explains badges 1 to 6 with names like 'Forward API calls · HTTPS'; the numbered arrow is the only style, with no zones or background links drawn."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each pale grey tile has its bold service name under a coloured icon and a role line, such as 'Amazon S3 / Stores static files', so the reader can match the label to its tile."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Serves the app' on CloudFront echoes the title's 'serves the app', and the key's 'Read and write data' matches DynamoDB's 'Stores app data'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars appear: the slide has grey tiles, AWS icons, numbered arrows and a legend."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "HTTPS, SDK, API and S3 are the only abbreviations, each a standard AWS or web term; none looks coined for space."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Black text on pale grey tiles and white-on-black badge numerals give contrast far above 4.5:1; the muted text in the key stays dark on white."
+      }
+    },
+    "technical": {
+      "dynamic-view-scenario": {
+        "answer": "yes",
+        "evidence": "The navy title and the bold caption 'Open the web app · Serverless web application dynamic view (containers)' together name the single sign-in-then-serve scenario and its container view."
+      },
+      "dynamic-view-static-topology": {
+        "answer": "yes",
+        "evidence": "Pale blue-grey tiles carry navy arrows and badges 1 to 6, with step 3 as an elbow from CloudFront to S3; each of the seven participants is drawn once and nothing inactive is shown."
+      },
+      "dynamic-view-level": {
+        "answer": "yes",
+        "evidence": "The tiles are Client plus Cognito, S3, CloudFront, API Gateway, Lambda and DynamoDB containers only, with no inner components drawn."
+      },
+      "dynamic-view-story-order": {
+        "answer": "yes",
+        "evidence": "Dark navy badges number 1 to 6 in flow order, ending at 6 on the Lambda to DynamoDB arrow, and no relationship repeats."
+      },
+      "dynamic-view-activity-key": {
+        "answer": "yes",
+        "evidence": "The navy-badged key lists steps 1 to 6 with protocols (HTTPS, Invoke, SDK); there is only the one numbered-arrow style and no zone boundary or background topology to explain."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Names such as 'Amazon DynamoDB' wrap over two bold lines under the magenta icon, followed by 'Stores app data', so the label sits clearly inside its own tile."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Routes API calls' on API Gateway and 'Forward API calls' in the key share wording, and 'Signs users in' matches the key's 'Sign in'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are no bars; the figure is a tile-and-arrow topology with navy numbered badges and a legend."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only HTTPS, SDK, API and S3 are present; they are official AWS terms, and the technical style invents no extra short forms."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy text on very light blue-grey tiles, and white numerals in navy badges, comfortably exceed 4.5:1."
+      }
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:3f300642d1d3daef2d862d4b139d6468feb4f35e466fe97767108e8f7af439d3",
+      "checklist": "sha256:4cb3df3dd9d1921b7fa990e4e0876787bde5a1f0e94c316d9964149fd1aacf70",
+      "images": {
+        "clinical": "sha256:396220b4d03c487914a897c52f353c295aaa18ca23b96ecb1f2347e375090162",
+        "consulting": "sha256:17c76d0bed6693dd2553a6bf47f6c88b09537d6d4fe1e99121a5fe02efec0948",
+        "editorial": "sha256:32b393ff7bf7ccf39d6c54c9cad5222ede2327e448f5ceaa2edb315bacf3d7a0",
+        "midnight": "sha256:a855820b62a0de879e062ba81a22cfbb96f70c63743d5c61c06273be72ccb513",
+        "neutral": "sha256:9c2a35b8312f58a52e466aca65d8ba884ad4261765d406aa53209c1c0fb08eb6",
+        "technical": "sha256:06899cdc4b9679ea4408dc8dfac64e83935ba7fc49c59ce9adee092065fe6398"
+      },
+      "date": "2026-12-06",
+      "answers": {
+        "clinical": {
+          "dynamic-view-scenario": {
+            "answer": "yes",
+            "evidence": "Title 'Cognito signs users in, then CloudFront serves the app from S3 and the API' plus subtitle 'Open the web app · Serverless web application dynamic view (containers)' names the scenario and the system."
+          },
+          "dynamic-view-static-topology": {
+            "answer": "yes",
+            "evidence": "Numbered badges 1-6 sit on the arrows between Client, Cognito, CloudFront, S3, API Gateway, Lambda and DynamoDB, each shown once on grey-green tiles; there is no inactive context."
+          },
+          "dynamic-view-level": {
+            "answer": "yes",
+            "evidence": "One PERSON (Client) and six containers (Cognito, CloudFront, S3, API Gateway, Lambda, DynamoDB), as the subtitle's 'containers' says; nothing is drawn deeper."
+          },
+          "dynamic-view-story-order": {
+            "answer": "yes",
+            "evidence": "Badges run 1 Sign in, 2 Request the app, 3 Fetch static files, 4 Forward API calls, 5 Invoke, 6 Read and write data, matching the user's order; no link is reused."
+          },
+          "dynamic-view-activity-key": {
+            "answer": "yes",
+            "evidence": "The three-column list under the diagram gives each numbered step with its action and protocol (HTTPS, Invoke, SDK); all links share one style, and no background topology or zones appear."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each tile has a bold service name beneath its icon and a short role line, e.g. 'Amazon S3 / Stores static files'; badges tie to key lines by number."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Title 'Cognito', 'CloudFront', 'S3' match the 'Amazon Cognito', 'Amazon CloudFront', 'Amazon S3' tiles, and step 'Sign in' matches 'Signs users in'."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars: the slide shows service tiles joined by numbered arrows."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "HTTPS, SDK, S3 and API are standard cloud terms used as is, and DynamoDB and API Gateway are written in full on their tiles."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black text on light grey tiles and white page; white numerals on dark circles; all far above 4.5:1."
+          }
+        },
+        "consulting": {
+          "dynamic-view-scenario": {
+            "answer": "yes",
+            "evidence": "Serif title about Cognito, CloudFront, S3 and the API, with the subline 'Open the web app · Serverless web application dynamic view (containers)' naming the use case and system."
+          },
+          "dynamic-view-static-topology": {
+            "answer": "yes",
+            "evidence": "Black circled steps 1-6 sit on the connectors between the neutral grey tiles; Client, Cognito, CloudFront, S3, API Gateway, Lambda, DynamoDB each appear once, with no faded context."
+          },
+          "dynamic-view-level": {
+            "answer": "yes",
+            "evidence": "A Client person and six containers only; no components or internal parts are drawn inside any tile."
+          },
+          "dynamic-view-story-order": {
+            "answer": "yes",
+            "evidence": "Step numbers 1 to 6 go from sign in through request, static fetch, API forward, invoke and data write, in execution order."
+          },
+          "dynamic-view-activity-key": {
+            "answer": "yes",
+            "evidence": "The bottom list of six numbered lines gives action and protocol for every step; arrows are one style, and there are no zone boundaries or topology styles to explain."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Names such as 'AWS Lambda / Runs app logic' sit under the coloured icons inside each grey tile, so each label names its own tile."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The title's short 'Cognito' and 'DynamoDB'-less wording matches the tiles' 'Amazon Cognito' and the key's 'Sign in' matches 'Signs users in'; same terms throughout."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: seven grey tiles with coloured AWS icons are linked by black numbered discs on thin grey arrows."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only HTTPS, SDK, S3, API appear, all standard; service names are spelled in full."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Black serif title and dark sans labels on white and light grey tiles; step numerals are white on black."
+          }
+        },
+        "editorial": {
+          "dynamic-view-scenario": {
+            "answer": "yes",
+            "evidence": "Serif headline on a cream page names Cognito sign-in then CloudFront serving S3 and the API; the bold subline names 'Open the web app' and the serverless web application view."
+          },
+          "dynamic-view-static-topology": {
+            "answer": "yes",
+            "evidence": "Black numbered discs 1-6 sit on arrows linking beige tiles for Client, Cognito, CloudFront, S3, API Gateway, Lambda and DynamoDB, each once; nothing is faded or inactive."
+          },
+          "dynamic-view-level": {
+            "answer": "yes",
+            "evidence": "The tiles are one person and six containers; DynamoDB and Lambda appear as whole containers with no inner components."
+          },
+          "dynamic-view-story-order": {
+            "answer": "yes",
+            "evidence": "The steps count up 1-6 in the order of the story, with 3 branching from CloudFront to S3 before 4 goes to API Gateway."
+          },
+          "dynamic-view-activity-key": {
+            "answer": "yes",
+            "evidence": "The six-line list with black discs states each step, action and protocol; the brown-grey arrows share a style and there are no zones in this view."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each beige tile has a wrapped bold name like 'Amazon DynamoDB' and a role line below its icon, so labels attach unambiguously."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The headline's 'CloudFront' and 'S3' repeat in tiles as 'Amazon CloudFront' and 'Amazon S3', and 'Request the app' matches the tile 'Serves the site' context."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: seven beige tiles with coloured icons are joined by brown-grey arrows carrying black numbered discs."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "HTTPS and SDK are the only short forms and are standard; service names such as 'API Gateway' are shown in full."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark brown-black text on cream and beige tiles; white numerals on near-black discs, high contrast."
+          }
+        },
+        "midnight": {
+          "dynamic-view-scenario": {
+            "answer": "yes",
+            "evidence": "White title on navy says Cognito signs users in then CloudFront serves the app from S3 and the API, with the subline 'Open the web app · Serverless web application dynamic view (containers)'."
+          },
+          "dynamic-view-static-topology": {
+            "answer": "yes",
+            "evidence": "White circular badges 1-6 sit on links among dark slate tiles for Client, Cognito, S3, CloudFront, API Gateway, Lambda and DynamoDB, each drawn once and none dimmed."
+          },
+          "dynamic-view-level": {
+            "answer": "yes",
+            "evidence": "Only a Client person and six service containers appear; no inner components inside Lambda, API Gateway or the rest."
+          },
+          "dynamic-view-story-order": {
+            "answer": "yes",
+            "evidence": "Badges read 1 to 6 in scenario order, with 3 on the elbow up to S3 and 4 on the straight link to API Gateway."
+          },
+          "dynamic-view-activity-key": {
+            "answer": "yes",
+            "evidence": "The numbered list lower left lists all six steps with protocol; the pale grey-blue arrows share one style and no zones or background topology exist."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "White bold names beneath each coloured icon, such as 'Amazon S3 / Stores static files', identify each dark tile."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Title terms 'Cognito', 'CloudFront', 'S3' correspond to tiles named 'Amazon Cognito' and so on, and step 'Forward API calls' pairs with 'Routes API calls'."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars; a flow of dark tiles with arrows."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "HTTPS, SDK, API and S3 are well-known terms; no new shortened tile names such as 'DDB' were made."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "White and light text on dark navy and slate tiles, with dark numerals on white discs; contrast is very high."
+          }
+        },
+        "neutral": {
+          "dynamic-view-scenario": {
+            "answer": "yes",
+            "evidence": "Bold black title on white names the Cognito sign-in and CloudFront serving from S3 and the API; the subtitle names 'Open the web app' and the serverless web application view."
+          },
+          "dynamic-view-static-topology": {
+            "answer": "yes",
+            "evidence": "Black numbered badges 1-6 sit on arrows between pale grey tiles for Client, Cognito, CloudFront, S3, API Gateway, Lambda and DynamoDB; each appears once with no greyed context."
+          },
+          "dynamic-view-level": {
+            "answer": "yes",
+            "evidence": "The tiles are a Client person and six containers, with DynamoDB and CloudFront each shown as a single box and no sub-components."
+          },
+          "dynamic-view-story-order": {
+            "answer": "yes",
+            "evidence": "Numbers ascend 1 through 6 following sign in, app request, static file fetch, API forward, invoke, and data write."
+          },
+          "dynamic-view-activity-key": {
+            "answer": "yes",
+            "evidence": "A three-column list at the bottom explains all six numbered links with protocol; arrows have a single style and the view has no zones."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Every pale tile has its bold name and role under the icon, e.g. 'AWS Lambda / Runs app logic', so labels clearly belong to their tiles."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The title's 'API' and 'S3' match 'Amazon API Gateway' and 'Amazon S3' on the tiles; 'Invoke the handler' fits the 'Runs app logic' wording."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars present; it is a tile-and-arrow flow."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only HTTPS, SDK, API, S3 appear, all standard; DynamoDB and API Gateway are spelled out."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black text on white and pale grey tiles, white numerals on black circles; all well above 4.5:1."
+          }
+        },
+        "technical": {
+          "dynamic-view-scenario": {
+            "answer": "yes",
+            "evidence": "Dark navy title on a blue-white page names Cognito sign-in then CloudFront serving S3 and the API, with the subline 'Open the web app · Serverless web application dynamic view (containers)'."
+          },
+          "dynamic-view-static-topology": {
+            "answer": "yes",
+            "evidence": "Navy numbered badges 1-6 sit on slate arrows between pale blue-grey tiles for the seven participants, each drawn once with no subordinate context."
+          },
+          "dynamic-view-level": {
+            "answer": "yes",
+            "evidence": "One Client person plus six containers (Cognito, CloudFront, S3, API Gateway, Lambda, DynamoDB); no component-level boxes inside."
+          },
+          "dynamic-view-story-order": {
+            "answer": "yes",
+            "evidence": "The badges follow 1 to 6 in execution order, from sign in at Cognito to the SDK write to DynamoDB."
+          },
+          "dynamic-view-activity-key": {
+            "answer": "yes",
+            "evidence": "The six numbered lines at the bottom give each step's action and protocol; links all share one slate style and no zones or topology styles are used."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Bold names with role lines sit under the icons in each tile, such as 'Amazon CloudFront / Serves the site', tying them to the right box."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Title 'Cognito', 'CloudFront', 'S3' and tiles 'Amazon Cognito', 'Amazon CloudFront', 'Amazon S3' use the same names; key step 'Sign in' echoes 'Signs users in'."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars; the slide holds icon tiles and numbered connectors."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "HTTPS, SDK, API and S3 are established; no invented short names, with CloudFront and DynamoDB written out."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy and black text on pale blue-grey tiles and a near-white page; white numerals on dark discs."
+          }
+        }
+      }
+    }
+  ]
+}
