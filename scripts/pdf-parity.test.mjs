@@ -1,7 +1,7 @@
 import assert from "node:assert/strict"
 import { test } from "node:test"
 import { PNG } from "pngjs"
-import { difference, withoutUnpainted } from "./pdf-parity.mjs"
+import { difference } from "./pdf-parity.mjs"
 
 function picture(paint) {
   const png = new PNG({ width: 20, height: 20 })
@@ -31,15 +31,4 @@ test("a missing line or a wrong colour is", () => {
     20,
   )
   assert.equal(difference(line(10), line(10, [255, 0, 0])).off, 20)
-})
-
-test("the check leaves out only text, which the writer does not paint yet", () => {
-  const stripped = withoutUnpainted({
-    text: { lines: [] },
-    fills: [{ kind: "image" }, { kind: "solid" }],
-    children: [{ geometry: { kind: "icon" }, text: {}, fills: [], children: [] }],
-  })
-  assert.equal(stripped.text, null)
-  assert.deepEqual(stripped.fills, [{ kind: "image" }, { kind: "solid" }])
-  assert.deepEqual(stripped.children, [{ geometry: { kind: "icon" }, text: null, fills: [], children: [] }])
 })

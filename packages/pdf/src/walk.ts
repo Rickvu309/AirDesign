@@ -1,16 +1,23 @@
 import * as doom from "@airdesign/doom"
 import type { Content, Matrix } from "./content.js"
 import { paintBody } from "./fills.js"
+import type { EmbeddedFont } from "./fonts.js"
 import { paintIcon } from "./icons.js"
 import { paintBodyWithShadows } from "./shadows.js"
 import { paintStrokes } from "./strokes.js"
 import { pathOps } from "./svg-path.js"
+import { paintText } from "./text.js"
 
 type Resolved = doom.Resolved
 
 export type Placed = { readonly node: Resolved; readonly matrix: Matrix }
 
-type Walk = { readonly content: Content; readonly matrix: Matrix; readonly placed: Placed[] }
+type Walk = {
+  readonly content: Content
+  readonly matrix: Matrix
+  readonly placed: Placed[]
+  readonly fonts: ReadonlyMap<string, EmbeddedFont>
+}
 
 const multiply = ([a, b, c, d, e, f]: Matrix, [g, h, i, j, k, l]: Matrix): Matrix => [
   a * g + c * h,
@@ -31,7 +38,7 @@ function paintNode(walk: Walk, node: Resolved): void {
   const box = node.box
   const turn = doom.artMatrix(doom.identityMatrix, unflipped(box))
   const flip = doom.artMatrix(doom.identityMatrix, { ...box, x: 0, y: 0, rotation: 0 })
-  walk.placed.push({ node, matrix: multiply(matrix, doom.artMatrix(doom.identityMatrix, box)) })
+  walk.placed.push({ node, matrix: multiply(matrix, turn) })
   const paint = (into: Content) => {
     into.saved(() => {
       into.transform(flip)
@@ -40,6 +47,7 @@ function paintNode(walk: Walk, node: Resolved): void {
       paintStrokes(into, node, outline)
       paintIcon(into, node)
     })
+    paintText(into, node, walk.fonts)
     if (node.children.length === 0) return
     const shift =
       box.fit === undefined ? doom.identityMatrix : ([1, 0, 0, 1, -box.fit.origin.x, -box.fit.origin.y] as const)

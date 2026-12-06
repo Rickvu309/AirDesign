@@ -16,6 +16,7 @@ export class Resources {
   private readonly states = new Map<string, string>()
   private readonly xobjects = new Map<Ref, string>()
   private readonly shadings = new Map<Ref, string>()
+  private readonly fonts = new Map<Ref, string>()
   private readonly extent: number
   readonly objects: PdfObjects
   readonly library: Library
@@ -65,6 +66,10 @@ export class Resources {
     return named(this.shadings, ref, "Sh")
   }
 
+  font(ref: Ref): string {
+    return named(this.fonts, ref, "F")
+  }
+
   private form(content: Content, group: string): Ref {
     const ref = this.objects.ref()
     const e = num(this.extent)
@@ -90,7 +95,7 @@ export class Resources {
     const list = (names: Map<Ref, string>) => [...names].map(([ref, name]) => `${name} ${refText(ref)}`).join(" ")
     this.objects.put(
       this.ref,
-      `<< /ExtGState << ${states} >> /XObject << ${list(this.xobjects)} >> /Shading << ${list(this.shadings)} >> >>`,
+      `<< /ExtGState << ${states} >> /XObject << ${list(this.xobjects)} >> /Shading << ${list(this.shadings)} >> /Font << ${list(this.fonts)} >> >>`,
     )
   }
 }
