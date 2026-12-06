@@ -103,6 +103,11 @@ export type CardLook = {
   readonly stroke?: { readonly weight: `{${string}}`; readonly align: "inside"; readonly dash: "solid" }
 }
 const plainCard: CardLook = { fills: [{ kind: "solid", color: { var: "background2" } }] }
+export const shadedCard: CardLook = {
+  fills: [{ kind: "solid", color: { var: "accent1" }, opacity: "{part.node.done}" }],
+  strokes: [{ kind: "solid", color: { var: "accent1" } }],
+  stroke: { weight: "{part.node.weight}", align: "inside", dash: "solid" },
+}
 
 export function posterCard(
   key: string,

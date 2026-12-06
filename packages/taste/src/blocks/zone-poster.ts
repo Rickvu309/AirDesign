@@ -1,7 +1,16 @@
 import { drawBlock, type Child, type LayoutFrame } from "../block-tree.js"
 import { joinLastWords } from "../last-words.js"
 import type { Kit } from "../parts/define-part.js"
-import { place, posterCard, posterIcon, posterSizes, posterText, stepsPanel, type PosterSizes } from "./poster-marks.js"
+import {
+  place,
+  posterCard,
+  posterIcon,
+  posterSizes,
+  posterText,
+  shadedCard,
+  stepsPanel,
+  type PosterSizes,
+} from "./poster-marks.js"
 import { routeLinks, type Boxed, type Rect } from "./poster-routes.js"
 import type { Band } from "./zone-bands.js"
 import { type CardText, labelledWords } from "./card-labels.js"
@@ -85,7 +94,7 @@ function layOut(
   return { w, h: y + row, nodes }
 }
 
-function compose(layout: Layout, kit: Kit, keyFor: KeyFor, sizes: PosterSizes) {
+function compose(layout: Layout, kit: Kit, keyFor: KeyFor, sizes: PosterSizes, shaded: readonly string[]) {
   const { inset, heading, iconSide, clearance, labelInset } = sizes
   const cards = new Map<string, Boxed>()
   const boundaries: Boxed[] = []
@@ -98,7 +107,12 @@ function compose(layout: Layout, kit: Kit, keyFor: KeyFor, sizes: PosterSizes) {
         const { name, icon = "" } = node.part
         cards.set(name, { at: area, inside })
         const key = keyFor(name)
-        return posterCard(key, at, { icon, words: node.words }, sizes)
+        return posterCard(
+          key,
+          at,
+          { icon, words: node.words, ...(shaded.includes(name) ? { look: shadedCard } : {}) },
+          sizes,
+        )
       }
       const key = keyFor(node.name)
       const descendants = [...inside, key]
@@ -173,9 +187,11 @@ export function posterLayout(
     spread = false,
     keyFor,
     cards: cardText = "bracketed",
+    shaded = [],
     refuse,
   }: {
     readonly cards?: CardText
+    readonly shaded?: readonly string[]
     readonly members: readonly Member[]
     readonly bands?: readonly Band[]
     readonly within?: ReadonlyMap<string, string>
@@ -205,7 +221,7 @@ export function posterLayout(
   const layout = banded?.layout ?? layOut(members, parts, width, kit, sizes, cardText)
   if (layout.h > page.h)
     refuse("elements", `these zones need ${String(layout.h)} px of height and the poster has ${String(page.h)}`)
-  const composed = compose(layout, kit, keyFor, sizes)
+  const composed = compose(layout, kit, keyFor, sizes, shaded)
   const labelRoom =
     cardText === "labelled" ? { ...sizes, labelInset: sizes.labelInset + kit.number("{space.200}") } : sizes
   const marked =

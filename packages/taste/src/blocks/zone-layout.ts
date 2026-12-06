@@ -324,6 +324,7 @@ export function zoneLayout(
     dashed = () => false,
     cards = "bracketed",
     spread = false,
+    shaded = [],
     refuse,
   }: {
     readonly parts: readonly ZonePart[]
@@ -340,6 +341,7 @@ export function zoneLayout(
     readonly dashed?: (link: ZoneLink) => boolean | Dash
     readonly cards?: CardText
     readonly spread?: boolean
+    readonly shaded?: readonly string[]
     readonly refuse: Refuse
   },
   kit: Kit,
@@ -393,6 +395,7 @@ export function zoneLayout(
         spread,
         keyFor,
         cards,
+        shaded,
         refuse,
       },
       kit,
@@ -448,6 +451,7 @@ export function zoneLayout(
       kit,
       cards,
       card,
+      shaded,
     )
     const { child, gutters, columns, zoneSides, cardTop } = zonedSystem(
       row,
