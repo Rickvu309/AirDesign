@@ -1,0 +1,147 @@
+{
+  "name": "migration-current-target",
+  "kind": "block",
+  "exhibits": ["architecture-diagram", "technical-figure"],
+  "layout": "graph",
+  "job": "Compare the current and target architecture of the same workload. Put matching functional zones in paired panels and use stable part IDs and keyed change marks to show what is kept, moved, replaced, added or removed. Use before-and-after for two views with no part correspondence and migration-flow to explain the route of the move.",
+  "references": [
+    {
+      "title": "Azure Architecture Center, General mainframe refactor to Azure",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/mainframe/general-mainframe-refactor",
+      "what was measured": "Two SVGs under Mainframe architecture and Refactored Azure architecture, fitted as published. Current artboard 1000.54 × 505.31, fit 1.919×. On the 1000 px wide raster grid, Relational database ink 9 → 17.3 px, application-column to data-zone gutter x710–722 → 23.0 px, and application-frame inset to first app box x463–474 → 21.1 px. Target artboard 1218.88 × 881.97, fit 1.225×. On its 1000 × 723 equivalent, logical server ink 7 → 10.5 px, the AKS/VM peer compute frame gap x475–488 → 19.4 px, and AKS frame to first card x272–287 → 22.4 px. Published as separate images with descriptive mapping and no per-part delta marks."
+    },
+    {
+      "title": "Azure Architecture Center, Strangler Fig pattern",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/strangler-fig",
+      "what was measured": "Four-phase Solution SVG, artboard 617.47 × 564.87, fit 1.912×. Measured on its 874 × 800 raster equivalent, fit 1.35×. Client app ink 15 → 20.3 px. The phase-one Client app and façade boxes have a vertical gap y109–138 → 39.2 px. The client and façade repeat in several phases while the legacy system contracts and disappears. The phase panels are visually grouped without enclosing frames, so zone padding is unmeasured."
+    },
+    {
+      "title": "Boston Consulting Group, Building a Medtech GenAI Platform",
+      "url": "https://media-publications.bcg.com/Building-a-Medtech-GenAI-Platform.pdf",
+      "page": 3,
+      "what was measured": "Exhibit 1, printed p. 2. The 595.28 × 841.89 pt PDF page fits at 1.283 px/pt. On the 566 × 800 full-page grid, fit 1.35×: Data Platform ink 7 → 9.5 px, gap between the facing edges of the applications panels x205–320 → 155.3 px, and target Applications frame to first band x320–324 → 5.4 px. Draws aligned functional bands with impacts and marks the new model layer. It covers a technology stack rather than a migration route."
+    },
+    {
+      "title": "Microsoft, Architecture approaches for Microsoft cloud tenant-to-tenant migrations, single-event migration",
+      "url": "https://learn.microsoft.com/Office365/Enterprise/downloads/Microsoft-365-tenant-to-tenant-migration.pdf",
+      "page": 4,
+      "what was measured": "Single-event migration, initial state on p. 3 and end state on p. 4. Both 792 × 1224 pt pages fit at 0.882 px/pt. Active Directory at 9.0 pt gives 7.9 px nominal and 7.7 px ink. In the End state, the current-side zone boundary x257.9 pt and cloud zone boundary x322.5 pt leave 57.0 px clear. The first user icon x48.8 pt is inset 10.0 px from frame x37.5 pt. The two views together contain six named inventory zone appearances and 22 service/server/user marks. Repeated names support comparison across the pages. Per-part change badges are absent."
+    }
+  ],
+  "rules": [
+    {
+      "id": "migration-current-target-one-workload",
+      "rule": "Do both panels show the same named workload and keep corresponding parts at the same level of architectural detail?",
+      "source": {
+        "id": "FIELD-azure-well-architected-architecture-design-diagrams",
+        "section": "Diagramming practices / Include metadata (purpose and scope) and Layer, don’t overload (progressive disclosure)."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "migration-current-target-paired-zones",
+      "rule": "Are Current and Target titled separately, with the same functional zones occupying matching positions in both panels?",
+      "source": {
+        "id": "G4-DELIVERY-AZURE-MAINFRAME",
+        "section": "Mainframe architecture and Refactored Azure architecture, two views of the same workload with workflows A–H and the refactored workflow. BCG Exhibit 1 (PDF p. 3) puts Traditional Tech Stack and GenAI Tech Stack side by side with the same bands in matching rows. The matched zone positions in one pair of panels are the A1 convention."
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "migration-current-target-part-identity",
+      "rule": "Can you match every kept, moved or replaced part by a stable ID appearing in both panels, including where its service name changes?",
+      "source": {
+        "id": "G4-DELIVERY-FLOW-REHOST",
+        "section": "Epics / Get the logical diagram that shows the current state and Create a logical diagram that shows the target state, including mapping factors. Printed stable IDs are the A1 convention."
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "migration-current-target-delta-meaning",
+      "rule": "Does each part carry a keyed change mark using Kept, Moved, Replaced, Added or Removed as applicable?",
+      "source": {
+        "id": "G4-DELIVERY-AZURE-STRANGLER",
+        "section": "Solution, phases 1–4 and drawing (“incrementally shifts requests from the legacy system to the new system”; “decommission the legacy system”; “You remove the façade”). BCG Exhibit 1 marks bands New and Impacted between the paired stacks. The five keyed statuses are the settled A1 convention."
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "migration-current-target-added-and-removed",
+      "rule": "For added and removed parts, can you tell from the relevant panel and its mark whether each part appears only in the target or only in the current state?",
+      "source": {
+        "id": "G4-DELIVERY-BCG-MEDTECH",
+        "section": "Exhibit 1, PDF p. 3 (printed p. 2), marks the target-only Model/AI layer New. Azure Strangler Fig / Solution, last step (“You remove the façade”), shows a current-only part removed. A1 makes the two states explicit."
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "migration-current-target-delta-readable",
+      "rule": "Can a reader recognise change marks by a word or a keyed pattern or symbol when fill colours are unavailable?",
+      "source": {
+        "id": "FIELD-azure-well-architected-architecture-design-diagrams",
+        "section": "Diagramming practices / Design for accessibility (pair colour with another cue)."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "migration-current-target-notation-key",
+      "rule": "Does the key explain every line style, border and mark the diagram uses, and repeat nothing already labelled in place? An icon inside a card that names its service is labelled by that card.",
+      "source": {
+        "id": "C4C",
+        "section": "General, Elements and Relationships, with the key recommendation in C4N / Notation / Diagrams."
+      },
+      "basis": "standard"
+    }
+  ],
+  "range": [
+    {
+      "case": "Smallest box, 1296 × 390 px (estimate)",
+      "expected": "Estimate with Geist, not rendered. Two titled panels, each holding one zone row with two 248 px cards, a 24 px card gap and 16 px zone and panel insets (584 px), an 80 px panel gutter and two 24 px margins use 1296 px. The insets are inside the measured 5–23 px padding, and the gutter and card gap inside the measured 19–156 px gap. A card is a 28 px name and an ID and status row in 216 px of text: “Order ingestion API” is 265 px at 28 px semibold, so it wraps to two lines, and “A3 · Replaced” is 152 px at 24 px. A two-line card is 130 px. Panel insets, a 38 px panel title, a 38 px zone heading and the card make 270 px. A 24 px gap, a 48 px one-row key (Kept, Moved, Replaced, Added, Removed) and 48 px of margins make 390 px. Refuse a smaller box and give the minimum."
+    },
+    {
+      "case": "Two logical parts",
+      "expected": "Show one retained part with the same ID in both panels and one replacement with a new service name under its existing logical ID. Mark every visible appearance."
+    },
+    {
+      "case": "Largest slide case",
+      "expected": "Up to 12 part appearances and eight named frames (two panels and up to three matching zone rows per panel), estimate. Two cards per zone make 584 px panels and 1248 px in all. Three cards per zone need 1712 px, wider than 1680. Three zone rows fit only when names stay on one line (96 px cards, 166 px rows, 20 px row gaps, inside the measured gap): 38 px title + 32 px insets + 538 px rows + a 16 px gap + a 48 px key = 672 of 680 px. With two-line names, two zone rows fit (8 appearances). A 4:3 slide holds the same two-card panels."
+    },
+    {
+      "case": "Poster range",
+      "expected": "On the standard 1920 × 1080 page, in a poster body of about 1760 × 880 px (estimate), with no text under 24 px (G4-7): up to 16 part appearances and ten frames (two panels plus four matching zone rows per panel, two cards per zone). Three 248 px cards per zone would need 1712 px of panels before the gutter, so the width stays at two. Height: 880 − 48 key − 16 gap − 38 title − 32 insets leaves 746 px, which holds four 166 px rows with 24 px gaps (736 px) for one-line names, or three rows for two-line names. Recomputed for 24 px text from the Microsoft tenant-to-tenant poster pp. 3–4: 22 marks and six zones, smallest text 9 pt (7.9 px nominal) at a 699 × 1080 fit. Scaled: 22 × (7.9 ÷ 24)² × (1760 × 880 ÷ 699 × 1080) ≈ 5 parts and 1.3 zones. The scaled exhibit is sparser than our slide, so the 248 px card grid sets the limit."
+    },
+    {
+      "case": "Long part names and a move with a replacement",
+      "expected": "Wrap each name at word boundaries. Keep IDs short and stable. Where a logical part changes both zone and implementation, show keyed Moved and Replaced marks. Kept applies when both stay the same."
+    },
+    {
+      "case": "Missing correspondence or unclassified change",
+      "expected": "Refuse to infer stable IDs or statuses from similar names. Ask for the part mapping, or use before-and-after for a comparison without correspondence. Use migration-flow for the actual move."
+    },
+    {
+      "case": "Outside the range",
+      "expected": "Split by functional zone and repeat the aligned Current and Target layout. Keep the same comparison scope, ID vocabulary and key in the resulting pairings. Never shrink text below 24 px."
+    }
+  ],
+  "measures": [
+    {
+      "id": "migration-current-target-element-or-zone-gap",
+      "what": "Clear gap between adjacent comparison elements or purpose zones",
+      "how": "Fit the source artboard or indicated full PDF page uniformly within 1920 × 1080 px, then measure the stated clear edge-to-edge distance along its axis. Use the named first and second edges in the reference evidence.",
+      "min": 19,
+      "max": 156,
+      "unit": "px",
+      "basis": "Measured, no published source. The source and target mainframe gutters, Strangler adjacent box gap, BCG corresponding panel gap and Microsoft boundary gap give 23.0, 19.4, 39.2, 155.3 and 57.0 px."
+    },
+    {
+      "id": "migration-current-target-zone-padding",
+      "what": "Left inset from a visible frame to its first content mark",
+      "how": "Fit the source artboard or indicated full PDF page uniformly within 1920 × 1080 px, then measure the stated clear edge-to-edge distance along its axis. Where the source uses unframed groups, omit this measurement.",
+      "min": 5,
+      "max": 23,
+      "unit": "px",
+      "basis": "Measured, no published source. Measured in three references, with the mainframe pair sampled twice: 21.1, 22.4, 5.4 and 10.0 px."
+    }
+  ],
+  "instead": ["legend-only-if-needed"]
+}

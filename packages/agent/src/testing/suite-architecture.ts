@@ -22,6 +22,7 @@ import { hybridConnectivityScenario } from "./suite-hybrid-connectivity.js"
 import { controlDataPlaneScenario, tenancyModelScenario } from "./suite-planes-tenancy.js"
 import { serviceMeshScenario } from "./suite-service-mesh.js"
 import { stageScenarios } from "./suite-stage-scenarios.js"
+import { migrationCurrentTargetScenario } from "./suite-migration-current-target.js"
 import { threatModel } from "./suite-threat-model.js"
 import type { SuiteRow } from "./suite.js"
 import { multiRegionFailoverScenario } from "./suite-multi-region-failover.js"
@@ -455,6 +456,7 @@ export const architectureScenarios: readonly Scenario[] = [
   hubAndSpokeNetworkScenario,
   controlDataPlaneScenario,
   tenancyModelScenario,
+  migrationCurrentTargetScenario,
   ...stageScenarios,
   trustZonesScenario,
   referenceStackScenario,
