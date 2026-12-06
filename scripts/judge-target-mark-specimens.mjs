@@ -12,6 +12,8 @@ export async function targetMarkSpecimens(kit, { repo }) {
   const hole = kit.number("{layout.region.gauge.holeShare}")
   const width = 408
   const height = 144
+  const arcTop = 44
+  const dialHeight = arcTop + Math.max(...sizes.map((size) => size.dial)) / 2
   const place = (x, y, w, h, fit = "fixed") => ({
     absolute: true,
     box: { ...originBox(w, h), x, y },
@@ -22,19 +24,19 @@ export async function targetMarkSpecimens(kit, { repo }) {
 
   return sizes.flatMap(({ span, bar, dial }, column) => {
     const center = width / 2
-    const sample = (name, props, children, hard) => ({
+    const sample = (name, props, children, hard, tall = height) => ({
       column,
       props,
       hard,
       empty: hard === "Empty text",
-      node: columnFrame(name, { box: originBox(width, height), sizing: { w: "fixed", h: "fixed" } }, children),
+      node: columnFrame(name, { box: originBox(width, tall), sizing: { w: "fixed", h: "fixed" } }, children),
     })
     const onBar = (name, { shown = span, at = 0.5, line = 78, emphasis = "default", hard, caption = "Benchmark" }) => {
       const props = { orientation: "vertical", emphasis }
       const barLeft = center - shown / 2
       const x = barLeft + shown * at
       const markHeight = bar + 16
-      const labelW = hard === "Long text" ? 300 : 120
+      const labelW = hard === "Long text" ? 300 : 160
       const labelY = hard === "Long text" ? 8 : 12
       return sample(
         name,
@@ -50,12 +52,11 @@ export async function targetMarkSpecimens(kit, { repo }) {
     const at = 0.67
     const radial = { orientation: "radial", at, hole }
     const radius = dial / 2
-    const arcTop = height - radius
     const arc = place(center - radius, arcTop, dial, radius)
     const angle = (0.75 + at * 0.5) * Math.PI * 2
     const tickX = center + radius * Math.sin(angle)
     const tickY = arcTop + radius - radius * Math.cos(angle)
-    const gaugeLabelW = 72
+    const gaugeLabelW = 56
     return [
       onBar("Benchmark on an actual bar", {}),
       onBar("Emphasised benchmark on an actual bar", { emphasis: "emphasised" }),
@@ -76,13 +77,14 @@ export async function targetMarkSpecimens(kit, { repo }) {
         "Target on a dial",
         radial,
         [
-          label("Service level", center - 70, 4, 140),
+          label("Service level", center - 70, 0, 140),
           kit.part("track", { shape: "dial", hole }, arc),
           kit.part("slice", { name: "Actual", turn: "half", to: 0.54, hole, emphasis: "emphasised" }, arc),
           kit.part("target-mark", radial, arc),
-          label("67%", tickX - gaugeLabelW / 2, tickY - 36, gaugeLabelW),
+          label("67%", tickX + 6, tickY - 8, gaugeLabelW),
         ],
         "Number text",
+        dialHeight,
       ),
     ]
   })

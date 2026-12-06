@@ -414,7 +414,17 @@ const layouts = new Map([
     "tick-box",
     { ...equalColumns, ...byColumn, explicitHardCases: true, content: { align: "center-left" }, ink: { left: 40 } },
   ],
-  ["target-mark", { ...byColumn, ...equalColumns, explicitHardCases: true, emptyTitle: "No label", emptyHeight: 64 }],
+  [
+    "target-mark",
+    {
+      ...byColumn,
+      ...equalColumns,
+      explicitHardCases: true,
+      emptyTitle: "No label",
+      emptyHeight: 64,
+      rowExtras: { "Number text": 48 },
+    },
+  ],
   [
     "threshold-label",
     {
