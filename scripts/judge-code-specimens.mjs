@@ -1,5 +1,4 @@
 const emphases = ["default", "emphasised", "muted"]
-const flat = { t: 0, r: 0, b: 0, l: 0 }
 
 export function codeMarkSpecimens(kit) {
   const make = (props, hard) => ({ props, hard, node: kit.part("code-mark", props) })
@@ -7,22 +6,7 @@ export function codeMarkSpecimens(kit) {
   return [
     ...emphases.map((emphasis) => make({ ...inline, emphasis })),
     make({ before: "Replace ", code: "FILESYSTEM_TYPE", after: " with a type such as squashfs." }, "Long text"),
-    {
-      props: {},
-      hard: "Empty text",
-      empty: true,
-      node: {
-        type: "frame",
-        name: "Listing with a blank line",
-        props: {
-          sizing: { w: "hug", h: "hug" },
-          layout: { mode: "column", gap: 0, padding: flat, align: "top-left" },
-        },
-        children: ["const jobs = ready();", "", "return sort(jobs);"].map((line, index) =>
-          kit.part("code-mark", { name: `Line ${index + 1}`, line, treatment: "line", density: "compact" }),
-        ),
-      },
-    },
+    make({ treatment: "line", line: "" }, "Empty text"),
     make({ code: "1,248.75" }, "Number text"),
   ]
 }

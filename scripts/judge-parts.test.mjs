@@ -44,7 +44,7 @@ const partSamples = [
   partText("Reported value", "1,248.75"),
   { ...partText("Misformatted value", "83.41,248.75"), hard: "Number text" },
 ]
-const part = { name: "value-label", variants: ["default", "muted", "emphasised"], group: "text" }
+const part = { name: "sample-label", variants: ["default", "muted", "emphasised"], group: "text" }
 const heuristic = { ...part, name: "sample-text" }
 const cases = partCases(heuristic, partSamples)
 assert.deepEqual(
@@ -72,7 +72,7 @@ const pageCatalog = {
   resolvedTree: (_owner, tree) => tree,
 }
 const page = partPage(pageCatalog, part.name)
-assert.equal(page.children[0].props.text.chars, "Value label")
+assert.equal(page.children[0].props.text.chars, "Sample label")
 for (const [index, heading] of page.children.slice(1, 4).entries()) {
   const cell = page.children.find(({ name }) => name === `Cell 1.${index + 1}`)
   assert.equal(heading.props.text.paras[0].align, "center")

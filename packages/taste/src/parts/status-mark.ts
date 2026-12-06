@@ -184,7 +184,7 @@ export const statusMark = definePart({
       negative: [stroke("Across", length, weight, glyph)],
       neutral: [stroke("Upper", length, weight, glyph), stroke("Lower", length, weight, glyph)],
     }
-    return {
+    const disc = {
       type: "frame",
       name,
       props: {
@@ -200,6 +200,38 @@ export const statusMark = definePart({
         },
       },
       children: glyphs[state],
+    } satisfies TemplateNode
+    if (emphasis !== "emphasised") return disc
+    const side = kit.number(sizes[size])
+    const inset = kit.number(weight) + kit.number(gap)
+    const outer = side + 2 * inset
+    return {
+      type: "frame",
+      name,
+      props: { box: originBox(outer, outer), sizing: { w: "fixed", h: "fixed" } },
+      children: [
+        {
+          type: "shape",
+          name: `${name} ring`,
+          props: {
+            geometry: { kind: "ellipse" },
+            absolute: true,
+            box: originBox(outer, outer),
+            sizing: { w: "fixed", h: "fixed" },
+            strokes: [{ kind: "solid", color: fills[state] }],
+            stroke: { weight, align: "inside", dash: "solid" },
+          },
+        },
+        {
+          ...disc,
+          name: `${name} disc`,
+          props: {
+            ...disc.props,
+            absolute: true,
+            box: { ...originBox(side, side), x: inset, y: inset },
+          },
+        },
+      ],
     }
   },
 })

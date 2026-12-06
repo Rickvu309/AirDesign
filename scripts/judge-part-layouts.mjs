@@ -12,7 +12,18 @@ const layouts = new Map([
   ["area", { ...byColumn, explicitHardCases: true, emptyTitle: "Missing interval" }],
   ["arrow", { ...byColumn, explicitHardCases: true, columns: [234, 730, 1270], widths: [480, 516, 572] }],
   ["avatar", { ...equalColumns, ...leftHeadings, ink: { left: 12 }, specimenScales: [0.75, 0.75, 0.65] }],
-  ["axis", { ...byColumn, ...equalColumns, explicitHardCases: true, sizes: ["Short", "Medium", "Long"] }],
+  [
+    "axis",
+    {
+      ...byColumn,
+      ...equalColumns,
+      ...leftHeadings,
+      explicitHardCases: true,
+      sizes: ["Short", "Medium", "Long"],
+      ink: { left: 12, top: 12 },
+      rowExtras: { Default: 36 },
+    },
+  ],
   ["bar", { ...byColumn, explicitHardCases: true, ink: { left: 8 } }],
   ["branch", { ...byColumn, explicitHardCases: true, columns: [234, 718, 1214], widths: [468, 480, 628] }],
   [
@@ -58,7 +69,17 @@ const layouts = new Map([
   ],
   ["cell", { ...byColumn, ...leftHeadings, explicitHardCases: true, ink: { left: 12 } }],
   ["chevron", byColumn],
-  ["code-mark", { headingInset: 24, headingAlign: "left", explicitHardCases: true, ink: { left: 24 } }],
+  [
+    "code-mark",
+    {
+      ...equalColumns,
+      ...leftHeadings,
+      explicitHardCases: true,
+      ink: { left: 12 },
+      emptyHeight: 64,
+      specimenScales: [0.8, 1, 1.2],
+    },
+  ],
   ["code-snippet", { ...byColumn, explicitHardCases: true }],
   ["connector", { ...byColumn, ...equalColumns, explicitHardCases: true, rowExtras: { "Long text": 84 } }],
   ["color-scale", { ...byColumn, ...equalColumns, explicitHardCases: true }],
@@ -165,7 +186,14 @@ const layouts = new Map([
   ["operator", { emptyTitle: "Figures only" }],
   [
     "panel",
-    { ...byColumn, explicitHardCases: true, emptyTitle: "No title", emptyHeight: 112, rowExtras: { "Long text": 36 } },
+    {
+      ...byColumn,
+      explicitHardCases: true,
+      emptyTitle: "No title",
+      emptyHeight: 112,
+      rowExtras: { "Long text": 36 },
+      specimenScales: [1, 0.92, 0.92],
+    },
   ],
   ["picture-mask", { ...byColumn, explicitHardCases: true, ink: { top: 16 } }],
   ["point", { ...byColumn, explicitHardCases: true }],
@@ -239,15 +267,23 @@ const layouts = new Map([
     {
       ...byColumn,
       ...equalColumns,
+      ...leftHeadings,
       explicitHardCases: true,
       explicitNumberCase: true,
       sizes: ["Word", "Small", "Regular"],
-      emptyHeight: 116,
+      emptyHeight: 126,
       rowExtras: { "Long text": 28 },
-      content: { padding: padding(0, 12), align: "center-left" },
+      ink: { left: 12, top: 12 },
     },
   ],
-  ["status-mark", equalColumns],
+  [
+    "status-mark",
+    {
+      columns: [210, 670, 1230],
+      widths: [440, 560, 640],
+      content: { padding: padding(0, 4), align: "center-center" },
+    },
+  ],
   [
     "swimlane",
     {
@@ -307,7 +343,7 @@ const layouts = new Map([
   ["time-axis", { ...byColumn, explicitHardCases: true, emptyTitle: "No dates", emptyHeight: 64 }],
   ["track", { ...byColumn, explicitHardCases: true, emptyHeight: 112, ink: { top: 56 } }],
   ["value-axis", { plotAxis: true }],
-  ["value-label", { sampleSizes: ["regular", "large", "headline"], requiredSize: "headline", explicitHardCases: true }],
+  ["value-label", { ...byColumn, explicitHardCases: true }],
   ["whisker", { ...byColumn, ...equalColumns, explicitHardCases: true }],
 ])
 
