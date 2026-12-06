@@ -25,23 +25,26 @@ const cases = [
 ]
 
 const fixed = { w: "fixed", h: "fixed" }
+const targetHeight = 28
 
 export async function sparklineSpecimens(kit, { repo }) {
   const { columnFrame, originBox } = await packageBuild(repo, "@airdesign/taste", "block-tree.js")
   const place = (x, y, w, h, sizing = fixed) => ({ absolute: true, box: { ...originBox(w, h), x, y }, sizing })
-  const area = kit.part("area", {
-    name: "Emphasis",
-    points: points.map(([x, y]) => [x, y, 1]),
-    emphasis: "emphasised",
-    shade: "dark",
-  })
+  const area = (baseline) =>
+    kit.part("area", {
+      name: "Emphasis",
+      points: points.map(([x, y]) => [x, y, baseline]),
+      emphasis: "emphasised",
+      shade: "dark",
+    })
   return cases.flatMap(({ hard, emphasis = "default", label }) =>
     sizes.map(({ size, width, height }, column) => {
       const w = typeof width === "number" ? width : kit.number(width)
       const h = kit.number(height)
       const top = label === "" ? 0 : hard === "Long text" ? 60 : 32
       const reference = size === "word" || label === "" ? null : 0.78
-      const labelTop = reference === null ? 0 : top + h * reference - 14
+      const targetTop = reference === null ? 0 : top + h * reference - targetHeight / 2
+      const specimenHeight = Math.max(top + h, targetTop + targetHeight)
       const props = { emphasis, size, points, reference }
       const chart = kit.part("sparkline", props, place(0, top, w, h))
       return {
@@ -49,7 +52,7 @@ export async function sparklineSpecimens(kit, { repo }) {
         props,
         column,
         empty: label === "",
-        node: columnFrame("Trend specimen", { box: originBox(472, Math.max(top + h, labelTop + 28)), sizing: fixed }, [
+        node: columnFrame("Trend specimen", { box: originBox(472, specimenHeight), sizing: fixed }, [
           ...(label === ""
             ? []
             : [
@@ -59,14 +62,14 @@ export async function sparklineSpecimens(kit, { repo }) {
                   place(0, 0, 340, 0, { w: "fixed", h: "hug" }),
                 ),
               ]),
-          emphasis === "emphasised" ? { ...chart, children: [area, ...chart.children] } : chart,
+          emphasis === "emphasised" ? { ...chart, children: [area(reference ?? 1), ...chart.children] } : chart,
           ...(reference === null
             ? []
             : [
                 kit.part(
                   "label",
-                  { name: "Target", text: "Target", size: "caption", emphasis: "muted" },
-                  place(w + 12, labelTop, 72, 28),
+                  { name: "Target", text: "Target", size: "caption", emphasis: "muted", alignV: "center" },
+                  place(w, targetTop, 72, targetHeight),
                 ),
               ]),
         ]),

@@ -22,25 +22,25 @@ export function codeSnippetSpecimens(kit) {
       hard: "Long text",
       code: "eta = 3\nship(eta)",
       noteLine: 1,
-      note: "Delivery time in business days.",
+      note: "Delivery time is measured in business days.",
     },
     { hard: "Empty text", code: "jobs = ready();\n", empty: true },
     { hard: "Number text", code: "1248.75" },
   ]
   return rows.flatMap(({ hard, empty, ...props }) =>
     ["compact", "regular", "regular"].map((density, column) => {
-      const snippet = { ...props, density, numbers: props.note ? "hide" : "show" }
-      return {
-        props: snippet,
-        hard,
-        empty,
-        column,
-        node: kit.part(
-          "panel",
-          { name: "Listing", title: "", density: "compact" },
-          { children: [kit.part("code-snippet", snippet)] },
-        ),
+      const snippet = { ...props, density }
+      const listing = kit.part("code-snippet", snippet)
+      const node = kit.part("panel", { name: "Listing", title: "", density: "compact" }, { children: [listing] })
+      if (props.noteLine !== undefined) {
+        const row = listing.children[props.noteLine - 1]
+        const [gutter] = row.children
+        row.props.layout.gap = "{part.code-snippet.gap}"
+        gutter.props.text.alignV = "top"
+        node.props.layout.padding.t = "{part.panel.inset}"
+        node.props.layout.padding.b = "{part.panel.inset}"
       }
+      return { props: snippet, hard, empty, column, node }
     }),
   )
 }

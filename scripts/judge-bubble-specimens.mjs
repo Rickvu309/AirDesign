@@ -1,3 +1,5 @@
+import { packageBuild } from "./package-build.mjs"
+
 const sizes = [
   { diameter: 26, value: "10" },
   { diameter: 52, value: "40" },
@@ -12,34 +14,29 @@ const cases = [
   { hard: "Number text" },
 ]
 
-export function bubbleSpecimens(kit) {
+export async function bubbleSpecimens(kit, { repo }) {
+  const { originBox, rowFrame } = await packageBuild(repo, "@airdesign/taste", "block-tree.js")
   return cases.flatMap(({ hard, words, emphasis = "default" }) =>
     sizes.map(({ diameter, value }, column) => {
       const props = { emphasis }
+      const caption = words ?? value
       return {
         hard,
         props,
         column,
-        node: kit.part(
-          "legend",
-          {
-            flow: "column",
-            sampleSize: "proportional",
-            entries: [
-              {
-                part: "bubble",
-                diameter,
-                words: words ?? value,
-                props,
-                ...(emphasis === "muted" ? { labelEmphasis: "muted" } : {}),
-              },
-            ],
-          },
-          {
-            box: { x: 0, y: 0, w: 328, h: 0, rotation: 0, flipH: false, flipV: false },
-            sizing: { w: "fixed", h: "hug" },
-          },
-        ),
+        empty: caption === "",
+        node: rowFrame("Bubble sample", { sizing: { w: "hug", h: "hug" }, gap: 16, align: "center-left" }, [
+          kit.part("bubble", props, { box: originBox(diameter, diameter), sizing: { w: "fixed", h: "fixed" } }),
+          ...(caption === ""
+            ? []
+            : [
+                kit.part(
+                  "label",
+                  { text: caption, size: "caption", fit: "wrap", emphasis: emphasis === "muted" ? "muted" : "default" },
+                  { box: originBox(232, 0), sizing: { w: "fixed", h: "hug" } },
+                ),
+              ]),
+        ]),
       }
     }),
   )

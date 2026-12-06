@@ -9,7 +9,17 @@ const wideRegular = { sizes: ["Small", "Regular", "Regular (wide)"] }
 const padding = (t, r = t, b = t, l = r) => ({ t, r, b, l })
 
 const layouts = new Map([
-  ["area", { ...byColumn, explicitHardCases: true, emptyTitle: "Missing interval" }],
+  [
+    "area",
+    {
+      ...byColumn,
+      explicitHardCases: true,
+      emptyTitle: "Missing interval",
+      headingAlign: "left",
+      headingInset: 32,
+      ink: { left: 12 },
+    },
+  ],
   ["arrow", { ...byColumn, explicitHardCases: true, columns: [234, 730, 1270], widths: [480, 516, 572] }],
   ["avatar", { ...equalColumns, ...leftHeadings, ink: { left: 12 }, specimenScales: [0.75, 0.75, 0.65] }],
   [
@@ -42,6 +52,8 @@ const layouts = new Map([
       explicitHardCases: true,
       emptyTitle: "No label",
       emptyHeight: 112,
+      headingAlign: "left",
+      headingInset: 148,
       ink: { left: 148 },
     },
   ],
@@ -103,7 +115,7 @@ const layouts = new Map([
       specimenScales: [0.8, 1, 1.2],
     },
   ],
-  ["code-snippet", { ...byColumn, explicitHardCases: true }],
+  ["code-snippet", { ...byColumn, explicitHardCases: true, rowExtras: { "Long text": 42 } }],
   ["connector", { ...byColumn, ...equalColumns, explicitHardCases: true, rowExtras: { "Long text": 84 } }],
   [
     "color-scale",
@@ -113,12 +125,14 @@ const layouts = new Map([
   [
     "definition",
     {
+      ...equalColumns,
       ...leftHeadings,
       explicitHardCases: true,
-      content: { padding: padding(10, 12, 0), align: "top-left" },
+      content: { padding: padding(10, 76, 0, 12), align: "top-left" },
       emptyHeight: 80,
-      rowExtras: { Default: 40 },
+      rowExtras: { Default: 50, "Long text": 44 },
       ink: { left: 12, top: 10 },
+      specimenScales: [0.85, 1, 1.2],
     },
   ],
   [
@@ -324,7 +338,7 @@ const layouts = new Map([
     "segment",
     { ...byColumn, ...equalColumns, explicitHardCases: true, emptyTitle: "Unlabelled", rowExtras: { "Long text": 40 } },
   ],
-  ["set", { ...byColumn, explicitHardCases: true, emptyHeight: 76, rowExtras: { "Long text": 76 } }],
+  ["set", { ...byColumn, explicitHardCases: true, rowExtras: { "Long text": 78 } }],
   ["slice", { ...byColumn, ...equalColumns, explicitHardCases: true, rowExtras: { "Long text": 40 } }],
   [
     "source-line",

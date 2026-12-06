@@ -1,5 +1,10 @@
 const flat = { t: 0, r: 0, b: 0, l: 0 }
 const box = (w, h = 0) => ({ x: 0, y: 0, w, h, rotation: 0, flipH: false, flipV: false })
+const sizes = [
+  [80, "caption"],
+  [96, "body2"],
+  [112, "regular"],
+]
 
 export function setSpecimens(kit) {
   const cases = [
@@ -11,13 +16,13 @@ export function setSpecimens(kit) {
     { hard: "Number text", text: "1,248" },
   ]
   return cases.flatMap(({ hard, text, detail, emphasis = "default" }) =>
-    [88, 108, 126].map((diameter, column) => {
+    sizes.map(([diameter, size], column) => {
       const props = { emphasis }
       const children = text
         ? [
             kit.part("label", {
               text,
-              size: "caption",
+              size,
               weight: "bold",
               fit: "hug",
               figures: hard === "Number text" ? "tabular" : "default",
