@@ -1,4 +1,5 @@
-import { lazy, Suspense, useEffect, useState } from "react"
+import { loadFontLayout } from "@airdesign/fonts"
+import { lazy, Suspense, useEffect, useEffectEvent, useState } from "react"
 import { OAuthAuthorize } from "./connect/oauth-authorize"
 import { isOAuthConsentPath } from "./connect/oauth-consent-path"
 import { AiraPage } from "./decks/aira-page"
@@ -17,11 +18,16 @@ import { AccountProfile } from "./account/account-profile"
 import { signInAddress } from "./account/sign-in-address"
 import { messengerRoute } from "./account/messenger-route"
 import { useMessenger } from "./account/use-messenger"
+import { followDeckLinks } from "./lib/deck-links"
 import { useScreenLayout } from "./lib/screen-layout"
 
 const ScreenRoute = lazy(() => import("./screen-routes"))
 const MobileDeckView = lazy(() => import("./deck-view/mobile-deck-view"))
-const Editor = lazy(() => import("./editor/editor").then((module) => ({ default: module.Editor })))
+const editorModule = () => import("./editor/editor")
+const Editor = lazy(() => {
+  void loadFontLayout().catch(() => undefined)
+  return editorModule().then((module) => ({ default: module.Editor }))
+})
 const PresentPage = lazy(() => import("./editor/present-page").then((module) => ({ default: module.PresentPage })))
 
 function signIn() {
@@ -55,6 +61,19 @@ function AppRoutes() {
     window.history.pushState(null, "", next)
     setRoute({ path: next, layout, fromAira: false })
   }
+  const openDeck = useEffectEvent(navigate)
+  const home = !aira && (path === "/" || path === "/all")
+  const [editorLoaded, setEditorLoaded] = useState(false)
+  useEffect(() => {
+    if (home)
+      void editorModule().then(
+        () => setEditorLoaded(true),
+        () => undefined,
+      )
+  }, [home])
+  useEffect(() => {
+    if (home && editorLoaded) return followDeckLinks(document, openDeck)
+  }, [home, editorLoaded])
   const presented = /^\/p\/([A-Za-z0-9_-]{1,64})$/.exec(path)?.[1]
   if (presented !== undefined)
     return (

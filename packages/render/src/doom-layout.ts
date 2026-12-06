@@ -1,16 +1,14 @@
 import * as doom from "@airdesign/doom"
 import {
   exactFace,
-  fallbackFont,
   fontRevision,
   loadFontLayout,
   hanLanguage,
-  missingFaceRequest,
+  layoutRequests,
   servedLayout,
   type LayoutRequest,
   pickServedFace,
   pinnedOpticalSize,
-  servedFontName,
   weightRange,
   type FontLayoutEngine,
   type LayoutFace,
@@ -169,9 +167,7 @@ class BrowserLayout {
       }
       const measure = doom.measureWithLayout((input) => {
         if (this.engine !== undefined) return paragraphLayout(this.engine, input, input.locale ?? locale, get)
-        for (const run of input.runs)
-          get({ family: servedFontName(run.font) ?? fallbackFont, weight: run.bold ? 700 : 400, italic: run.italic })
-        get(missingFaceRequest)
+        for (const request of layoutRequests(input.runs)) get(request)
         return undefined
       })
       cached = { measure, dependencies }
@@ -204,9 +200,17 @@ class BrowserLayout {
 
   private async prepare(entry: Entry): Promise<Prepared | null> {
     const { family, italic, weight } = entry.request
-    const [engine, files] = await Promise.all([loadFontLayout(), this.loader.files(family)])
+    let early: Promise<Uint8Array<ArrayBuffer>> | undefined
+    const picked = this.loader.files(family).then((files) => {
+      const file = pickServedFace(files, weight, italic)
+      if (file !== undefined && this.engine === undefined) {
+        early = readServedFile(file.url)
+        early.catch(() => undefined)
+      }
+      return file
+    })
+    const [engine, file] = await Promise.all([loadFontLayout(), picked])
     this.engine = engine
-    const file = pickServedFace(files, weight, italic)
     if (file === undefined) return null
     entry.url = file.url
     this.pin(entry)
@@ -217,7 +221,7 @@ class BrowserLayout {
       key: file.url,
       axes: { wght: clamped, opsz: pinnedOpticalSize },
       read: async () => {
-        const bytes = await readServedFile(file.url)
+        const bytes = await (early ?? readServedFile(file.url))
         await installExactFace(this.doc, file, bytes)
         return bytes
       },
@@ -400,6 +404,34 @@ export function useDoomMeasure(value: doom.Doom, slide?: doom.NodeId, priority =
   const version = useSyncExternalStore(layout?.subscribe ?? noSubscription, layout?.current ?? zero, zero)
   useEffect(() => use?.start(), [use])
   return useMemo(() => use?.measure() ?? layout?.measure(locale) ?? withoutFonts, [use, version, layout, locale])
+}
+
+export async function warmDoomFonts(
+  doc: Document,
+  value: doom.Doom,
+  slides: readonly doom.NodeId[],
+  limit: number,
+): Promise<void> {
+  const layout = layoutFor(doc)
+  if (layout === undefined) return
+  const wanted = new Set<Entry>()
+  const { theme } = doom.deckOf(value)
+  for (const slide of slides)
+    for (const node of doom.descendantsOf(value, slide)) {
+      const text = doom.propOf(node, "text")
+      if (text !== undefined)
+        for (const request of layoutRequests(doom.textLooks(text, theme))) wanted.add(layout.entry(request))
+    }
+  const waiting = [...wanted].filter((entry) => layout.ready(entry) === undefined)
+  for (const entry of waiting) layout.retain(entry, 1)
+  try {
+    await beforeFontDeadline(
+      Promise.all(waiting.map((entry) => layout.load(entry))).then(() => true),
+      limit,
+    )
+  } finally {
+    for (const entry of waiting) layout.release(entry, 1)
+  }
 }
 
 export function pendingDoomFonts(doc: Document): readonly string[] {

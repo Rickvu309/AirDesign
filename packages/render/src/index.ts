@@ -10,6 +10,7 @@ export {
   prepareDoomFonts,
   useDoomMeasure,
   waitForDoomFonts,
+  warmDoomFonts,
 } from "./doom-layout.js"
 export { IconPreview } from "./icon-art.js"
 export { loadIcon, paintedIcon, useIcons } from "./icon-nodes.js"

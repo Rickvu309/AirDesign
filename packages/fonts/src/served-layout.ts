@@ -17,6 +17,29 @@ type Paragraph = Omit<Input, "paragraph" | "missingFace"> & {
 
 export const missingFaceRequest: LayoutRequest = { family: fallbackFont, weight: regularWeight, italic: false }
 
+type RunLook = { readonly font: string; readonly bold: boolean; readonly italic: boolean }
+
+function runFaces(run: RunLook) {
+  const primary = servedFontName(run.font) ?? fallbackFont
+  const look = { weight: run.bold ? boldWeight : regularWeight, italic: run.italic }
+  return {
+    primary,
+    look,
+    preferred: { family: primary, ...look },
+    fallback: primary === fallbackFont ? undefined : { family: fallbackFont, ...look },
+  }
+}
+
+export function layoutRequests(runs: readonly RunLook[]): readonly LayoutRequest[] {
+  return [
+    missingFaceRequest,
+    ...runs.flatMap((run) => {
+      const { preferred, fallback } = runFaces(run)
+      return fallback === undefined ? [preferred] : [preferred, fallback]
+    }),
+  ]
+}
+
 export function servedLayout(
   engine: FontLayoutEngine,
   { text, runs, width, emergency, twoLines, pretty }: Paragraph,
@@ -31,10 +54,10 @@ export function servedLayout(
   }
   const missingFace = faceFor(missingFaceRequest)
   const shaped = runs.flatMap((run): LayoutParagraph["runs"][number][] => {
-    const primary = servedFontName(run.font) ?? fallbackFont
-    const look = { weight: run.bold ? boldWeight : regularWeight, italic: run.italic }
-    const preferred = faceFor({ family: primary, ...look })
-    const fallback = primary === fallbackFont ? undefined : faceFor({ family: fallbackFont, ...look })
+    const faces = runFaces(run)
+    const { primary, look } = faces
+    const preferred = faceFor(faces.preferred)
+    const fallback = faces.fallback === undefined ? undefined : faceFor(faces.fallback)
     const first = preferred ?? fallback ?? missingFace
     if (first === undefined) return []
     return [
