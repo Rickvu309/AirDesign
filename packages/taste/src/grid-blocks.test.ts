@@ -50,10 +50,7 @@ describe("scenario, classification and teaching grids", () => {
     for (const label of ["Billing", "Returns", "Shipping"])
       expect(layers.filter(({ chars }) => chars === label)).toHaveLength(2)
     expect(layers.filter(({ name }) => name.startsWith("Count: "))).toHaveLength(9)
-    expect(layers.filter(({ name }) => name.startsWith("Ticket count scale range")).map(({ chars }) => chars)).toEqual([
-      "0–199",
-      "600–780",
-    ])
+    expect(layers.some(({ name }) => name.startsWith("Ticket count scale"))).toBe(false)
     const predicted = layers.find(({ name }) => name === "Predicted axis")!
     const rule = layers.find(({ name }) => name === "Rule: Predicted class")!
     expect(rule.box.x).toBe(predicted.box.x)

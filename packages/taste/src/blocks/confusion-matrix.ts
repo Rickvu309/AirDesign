@@ -1,7 +1,7 @@
 import { BlockPropertyError, filled, list, names, reference, text, counts } from "../block-props.js"
 import { type Child, type LayoutFrame, rowFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
-import { rampFill, rampSteps } from "../ramps.js"
+import { rampFill } from "../ramps.js"
 import { titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 import { heatReading } from "./heat-reading.js"
@@ -155,32 +155,6 @@ export const confusionMatrix = defineBlock({
       Array.from({ length: classes.length + 1 }, () => "hug"),
       rows,
     )
-    const usedSteps = new Set(observed.map(scale.stepOf))
-    const entries = rampSteps.flatMap((step, at) => {
-      if (!usedSteps.has(step)) return []
-      const [low, upper] = scale.ranges[at]!
-      const high = Math.min(upper, maxCount)
-      const words = low === high ? integer.format(low) : `${integer.format(low)}–${integer.format(high)}`
-      return [
-        {
-          part: "heat-cell" as const,
-          words,
-          label: `Ticket count scale range ${String(step)}`,
-          props: { fill: rampFill(scale.ramp, step) },
-        },
-      ]
-    })
-    const key =
-      entries.length === 0
-        ? []
-        : [
-            axis(kit, "Key label", "**Count**"),
-            kit.part(
-              "legend",
-              { name: "Ticket count scale", flow: "column", entries },
-              { sizing: { w: "hug", h: "hug" } },
-            ),
-          ]
     return {
       type: "frame",
       name: "Confusion matrix",
@@ -194,18 +168,10 @@ export const confusionMatrix = defineBlock({
         kit.part("label", { name: "Subtitle", text: subtitle, size: "caption", emphasis: "muted" }),
         rowFrame(
           "Matrix and key",
-          { sizing: { w: "fill", h: "hug" }, gap: "{space.600}", padding: none, align: "center-center" },
+          { sizing: { w: "fill", h: "hug" }, gap: "{space.600}", padding: none, align: "bottom-left" },
           [
             { ...grid, props: { ...grid.props, sizing: { w: "hug", h: "hug" } } },
-            {
-              type: "frame",
-              name: "Key",
-              props: { sizing: { w: "hug", h: "hug" }, layout: { ...stacked, gap: "{space.100}" } },
-              children: [
-                ...key,
-                ...(observed.length === classes.length ** 2 ? [] : [axis(kit, "Unavailable key", "n/a = unreported")]),
-              ],
-            },
+            ...(observed.length === classes.length ** 2 ? [] : [axis(kit, "Unavailable key", "n/a = unreported")]),
           ],
         ),
       ],
