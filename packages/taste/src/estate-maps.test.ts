@@ -77,7 +77,16 @@ describe("system-landscape", () => {
     const { words } = drawn("system-landscape", {}, wide, deck.theme)
     expect(words.filter((text) => text.includes("Owner: ")).length).toBe(6)
     expect(words.some((text) => text.includes("Owner to be agreed"))).toBe(false)
-    expect(words.filter((text) => text.includes("[Software System]")).length).toBe(6)
+    expect(words.filter((text) => text.includes("SOFTWARE SYSTEM")).length).toBe(6)
+  })
+
+  it("explains the technology icons in the key on the slide and the poster", () => {
+    for (const props of [{}, landscapePoster])
+      expect(
+        drawn("system-landscape", props, wide, deck.theme).words.some((text) =>
+          text.replaceAll("\u00a0", " ").includes("Icon: main technology"),
+        ),
+      ).toBe(true)
   })
 
   it("shows a blank owner as to be agreed", () => {

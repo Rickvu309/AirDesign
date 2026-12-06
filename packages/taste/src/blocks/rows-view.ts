@@ -2,13 +2,14 @@ import type { Child, LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import type { ZoneLink } from "./zone-links.js"
 
-export function protocolKey(links: readonly ZoneLink[]) {
+export function protocolKey(links: readonly ZoneLink[], bold = false) {
   const meanings = new Map<string, string>()
   for (const { over, protocolMeaning } of links) {
     const meaning = protocolMeaning?.trim()
     if (meaning) meanings.set(over.trim(), meaning)
   }
-  return [...meanings].map(([protocol, meaning]) => `${protocol}: ${meaning}`).join(" · ")
+  const lines = [...meanings].map(([protocol, meaning]) => `${protocol}: ${meaning}`)
+  return [...(bold ? ["Bold word: protocol"] : []), ...lines].join(" · ")
 }
 
 export const keyLines = (marks: string, protocols: string) => [marks, protocols].filter(Boolean).join("\n")

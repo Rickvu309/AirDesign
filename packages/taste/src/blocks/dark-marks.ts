@@ -20,13 +20,12 @@ export function markPlate(
   kit: Kit,
 ): readonly Child[] {
   if (!darkMarks.has(icon) || kit.number("{sizing.rows.lightMarks}") <= 0) return []
-  const side = kit.number("{part.icon-badge.size.medium}")
-  const room = (side - node.icon) / 2
-  if (room > node.inset || room > node.gap)
-    throw new Error("rows: a mark plate stays inside the card's padding and icon gap")
+  const side = node.icon
+  if (kit.number("{part.icon-badge.size.small}") !== side)
+    throw new Error("rows: a mark plate takes exactly the card's icon slot")
   const box = {
     x: card.x + (card.w - side) / 2,
-    y: card.y + node.inset - room,
+    y: card.y + node.inset,
     w: side,
     h: side,
     rotation: 0,
@@ -36,7 +35,7 @@ export function markPlate(
   return [
     kit.part(
       "icon-badge",
-      { name: `${name} plate`, icon, size: "medium", shape: "square" },
+      { name: `${name} plate`, icon, size: "small", shape: "square" },
       { box, sizing: { w: "fixed", h: "fixed" } },
     ),
   ]

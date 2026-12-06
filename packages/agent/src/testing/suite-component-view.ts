@@ -80,7 +80,7 @@ export const componentView: Scenario = {
     const placed = placedOf(end)
     const icons = placed.filter(({ icon }) => icon)
     const labels = placed.filter(({ line, text }) => line && text !== "")
-    const components = placed.filter(({ text }) => text.includes("[Component:"))
+    const components = placed.filter(({ text }) => text.includes("COMPONENT"))
     return (
       icons.length === 2 &&
       icons.every(({ node }) => depthOf(end, node.id) === 0) &&
@@ -88,7 +88,7 @@ export const componentView: Scenario = {
       components.every(({ node }) => depthOf(end, node.id) === 1) &&
       placed.some(({ text }) => text.includes("Provides: Invoices")) &&
       placed.some(({ text }) => text.includes("Requires: Storage")) &&
-      ["[HTTPS]", "[Method call]", "[SQL]"].every((protocol) => labels.some(({ text }) => text.includes(protocol)))
+      ["HTTPS", "Method call", "SQL"].every((protocol) => labels.some(({ text }) => text.includes(protocol)))
     )
   },
   wrong: (_, script) => script.replace('"provides":"Invoices"', '"provides":""'),

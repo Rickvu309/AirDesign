@@ -47,7 +47,12 @@ const partsOf = (name: string, props: object) => [
     ),
     ...props,
   }).flatMap((value) =>
-    Array.isArray(value) ? value.filter(isKind).map((part) => ({ ...part, does: part.does ?? "" })) : [],
+    Array.isArray(value)
+      ? value
+          .map((item) => ({ type: "Container", technology: "", ...item }))
+          .filter(isKind)
+          .map((part) => ({ ...part, does: part.does ?? "" }))
+      : [],
   ),
 ]
 

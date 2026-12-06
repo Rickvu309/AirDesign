@@ -50,7 +50,7 @@ export const systemLandscapeScenario: Scenario = {
       placed.filter(({ zone }) => zone).length === 2 &&
       placed.some(({ text }) => text.includes("Owner to be agreed")) &&
       placed.some(({ text }) => text.includes("Owner: Network team")) &&
-      placed.filter(({ line, text }) => line && text.includes("[")).length === 2
+      placed.filter(({ line, text }) => line && text !== "").length === 2
     )
   },
   wrong: (_, script) => script.replace('{"name":"Operations"}', '{"name":"Customers"}'),

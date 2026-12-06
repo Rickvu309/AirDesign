@@ -71,24 +71,25 @@ function scope({ parts, zones, links }: ContainerInput, form: RowsForm, kit: Kit
   return { system, across: compact ? 2 : limit, compact }
 }
 
-function keyText(icons: boolean, compact: boolean, width: number, kit: Kit) {
-  const iconKey = icons ? " · Icons: technologies" : ""
+function keyText(compact: boolean, width: number, kit: Kit, boldHere: boolean) {
+  const bold = boldHere ? " · Bold word: protocol" : ""
   if (!compact)
-    return (
-      "**Key** · Dashed frame: system · Tinted card: container · Plain card: outside system\n" +
-      `Arrow: call [protocol]${iconKey}`
-    )
-  const wide =
-    "**Key** · Dashed frame: system · Tinted card: container · Plain card: outside" + ` · → Call [protocol]${iconKey}`
+    return `**Key** · Dashed frame: system · Tinted card: container · Plain card: outside system\nArrow: call${bold}`
+  const wide = `**Key** · Dashed frame: system · Tinted card: container · Plain card: outside · → Call${bold}`
   return kit.labelSize(wide, "caption").w <= width
     ? wide
-    : `**Key** · Dashed system · Tinted container · Plain outsider · → [protocol]${iconKey}`
+    : `**Key** · Dashed system · Tinted container · Plain outsider · → Call${boldHere ? " · Bold: protocol" : ""}`
 }
+
+const drawnParts = ({ parts }: ContainerInput, icons: boolean) =>
+  parts.map((part) => ({ ...part, icon: icons ? (part.icon ?? "") : "" }))
 
 function drawing(input: ContainerInput, finding: string, form: RowsForm, kit: Kit) {
   const { system, across, compact } = scope(input, form, kit)
   if (form === "poster") return posterDrawing(input, finding, system, kit)
   const protocols = protocolKey(input.links)
+  const icons = kit.number("{sizing.containerView.icons}") > 0
+  const parts = drawnParts(input, icons)
   const compactKey = compact && protocols !== ""
   const rankGap = kit.number(
     compactKey ? "{sizing.containerView.glossaryRankGap}" : "{sizing.containerView.denseRankGap}",
@@ -96,6 +97,8 @@ function drawing(input: ContainerInput, finding: string, form: RowsForm, kit: Ki
   const graph = rowsLayout(
     {
       ...input,
+      parts,
+      cards: "labelled",
       limits: { across, ...(compact ? { cardWidth: kit.number("{sizing.containerView.denseCard.w}") } : {}) },
       gap: {
         column: kit.number(compact ? "{sizing.containerView.denseColumnGap}" : "{sizing.containerView.columnGap}"),
@@ -112,7 +115,7 @@ function drawing(input: ContainerInput, finding: string, form: RowsForm, kit: Ki
   )
   const heading = `${system} container diagram · ${finding.trim()}`
   const width = Math.max(graph.width, kit.number("{sizing.containerView.minimum.w}"))
-  const key = keyLines(keyText(graph.icons, compact, width, kit), protocols)
+  const key = keyLines(keyText(compact, width, kit, true), protocols)
   const gap = kit.number(compactKey ? "{space.0}" : compact ? "{space.100}" : "{gap.related}")
   const height = Math.ceil(
     graph.height +
@@ -132,11 +135,13 @@ function drawing(input: ContainerInput, finding: string, form: RowsForm, kit: Ki
 }
 
 function posterDrawing(input: ContainerInput, finding: string, system: string, kit: Kit) {
-  const protocols = protocolKey(input.links)
+  const protocols = protocolKey(input.links, true)
   const graph = rowsLayout(
     {
       ...input,
-      limits: { across: poster.across },
+      parts: drawnParts(input, kit.number("{sizing.containerView.poster.icons}") > 0),
+      cards: "labelled",
+      limits: { across: poster.across, cardWidth: kit.number("{sizing.containerView.poster.card.w}") },
       gap: {
         column: kit.number("{sizing.containerView.poster.columnGap}"),
         row: kit.number("{sizing.containerView.poster.rowGap}"),
@@ -150,7 +155,7 @@ function posterDrawing(input: ContainerInput, finding: string, system: string, k
   )
   const heading = `${system} container diagram · ${finding.trim()}`
   const width = graph.width
-  const key = keyLines(keyText(graph.icons, false, width, kit).replace("\n", " · "), protocols)
+  const key = keyLines(keyText(false, width, kit, false).replace("\n", " · "), protocols)
   const gap = kit.number("{gap.related}")
   const height = Math.ceil(
     graph.height + 2 * gap + kit.labelSize(`**${heading}**`, "body", width).h + kit.labelSize(key, "caption", width).h,
@@ -170,6 +175,7 @@ export const containerView = defineBlock({
   need: "explain",
   family: "architecture-diagrams",
   checkLines: true,
+  cards: "labelled",
   layout: "graph",
   purpose: "Show a C4 system's deployable applications, stores and external collaborators.",
   guidance: `Give one system boundary in zones. Match a container's layer to that name. Leave layer empty for a Person or an external software system. Give each container a technology or write "Technology undecided". Link each outsider directly to a container. Use says for the action and over for the protocol. Name a finding the diagram shows. Size auto moves past six containers to the poster, up to nine. ${neighbours}`,
@@ -191,14 +197,56 @@ export const containerView = defineBlock({
     elements: items(
       ["name", "layer", "type", "technology", "does"],
       [
-        { name: "Ranger app", layer: "Trailwatch", type: "Web app", technology: "Vue", does: "Logs closures" },
-        { name: "Closure service", layer: "Trailwatch", type: "Service", technology: "Go", does: "Accepts closures" },
-        { name: "Closure store", layer: "Trailwatch", type: "Database", technology: "MySQL", does: "Holds closures" },
-        { name: "Alert worker", layer: "Trailwatch", type: "Worker", technology: "Go", does: "Saves closures" },
+        {
+          name: "Ranger app",
+          layer: "Trailwatch",
+          type: "Web app",
+          technology: "React",
+          does: "Logs closures",
+          icon: "tech/react",
+        },
+        {
+          name: "Closure service",
+          layer: "Trailwatch",
+          type: "Service",
+          technology: "Go",
+          does: "Accepts closures",
+          icon: "tech/go",
+        },
+        {
+          name: "Closure store",
+          layer: "Trailwatch",
+          type: "Database",
+          technology: "MySQL",
+          does: "Holds closures",
+          icon: "tech/mysql",
+        },
+        {
+          name: "Alert worker",
+          layer: "Trailwatch",
+          type: "Worker",
+          technology: "Go",
+          does: "Saves closures",
+          icon: "tech/go",
+        },
         { name: "Ranger", layer: "", type: "Person", technology: "", does: "Patrols park" },
         { name: "Dispatcher", layer: "", type: "Person", technology: "", does: "Routes crews" },
-        { name: "Identity service", layer: "", type: "Software System", technology: "", does: "Checks logins" },
-        { name: "Email relay", layer: "", type: "Software System", technology: "", does: "Sends alerts" },
+        {
+          name: "Identity service",
+          layer: "",
+          type: "Software System",
+          technology: "",
+          does: "Checks logins",
+          icon: "aws/cognito",
+        },
+        {
+          name: "Email relay",
+          layer: "",
+          type: "Software System",
+          technology: "",
+          does: "Sends alerts",
+          icon: "aws/ses",
+        },
       ],
       { min: 2, max: poster.elements, deferMax: true },
       ["icon"],
