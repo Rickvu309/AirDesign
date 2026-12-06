@@ -335,7 +335,10 @@ function chooser(definition: Definition, draw: Draw, deck: Deck) {
       tried = { tree, laid }
       if (laid.fault === undefined) return tried
     }
-    return tried ?? { tree: treeOf(forms.at(-1)!) }
+    if (tried !== undefined) return tried
+    const tree = treeOf(forms.at(-1)!)
+    const across = room.w === undefined ? {} : { w: room.w }
+    return fitsRoom(tree, across) ? { tree, laid: measured(tree, across, deck, definition) } : { tree }
   }
 }
 
