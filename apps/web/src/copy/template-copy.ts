@@ -6,7 +6,7 @@ export const templateCopy = {
   makeTemplate: "Make template",
   makingTemplate: "Making template…",
   makeTemplateFailed: "Unable to make a template. Try again.",
-  exportedShort: "PDF saved",
+  exportedShort: "Exported",
   exportedNudgeHeadline: "Reuse this look next time",
   dismiss: "Dismiss",
   templateWord: "Template",

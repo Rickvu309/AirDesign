@@ -2,7 +2,7 @@ import * as doom from "@airdesign/doom"
 import { DoomSlide, waitForDoomFonts } from "@airdesign/render"
 import { createElement } from "react"
 import { paintedElement, PictureFontError } from "./painted-picture"
-import { encodeScreenshot, jpegOf, screenshotFit } from "./slide-screenshots"
+import { encodeScreenshot, screenshotFit, whiteCanvas } from "./slide-screenshots"
 import { unresolvedAssets } from "./slide-screenshot-report"
 import type { SlideCapture } from "./slide-screenshot-report"
 
@@ -22,22 +22,32 @@ function paintSlide(
   )
 }
 
+export async function slideCanvas(
+  view: doom.Doom,
+  slide: doom.NodeId,
+  assetUrl: (asset: string) => string | undefined,
+  width: number,
+): Promise<OffscreenCanvas | "fonts" | null> {
+  if (!(await waitForDoomFonts(document, view, [slide]))) return "fonts"
+  const { size } = doom.deckOf(view)
+  const height = Math.ceil((width * size.h) / size.w)
+  try {
+    const { image } = await paintSlide(view, slide, assetUrl, width, height)
+    return await whiteCanvas(image, width, height)
+  } catch (error) {
+    if (error instanceof PictureFontError) return "fonts"
+    throw error
+  }
+}
+
 export async function captureSlide(
   view: doom.Doom,
   slide: doom.NodeId,
   assetUrl: (asset: string) => string | undefined,
 ): Promise<SlideCapture> {
-  if (!(await waitForDoomFonts(document, view, [slide]))) return { failure: "fonts" }
-  const { size } = doom.deckOf(view)
-  const width = Math.min(screenshotFit.width, size.w)
-  const height = Math.ceil((width * size.h) / size.w)
-  try {
-    const { image } = await paintSlide(view, slide, assetUrl, width, height)
-    return jpegOf(image, width, height)
-  } catch (error) {
-    if (error instanceof PictureFontError) return { failure: "fonts" }
-    throw error
-  }
+  const canvas = await slideCanvas(view, slide, assetUrl, Math.min(screenshotFit.width, doom.deckOf(view).size.w))
+  if (canvas === "fonts") return { failure: "fonts" }
+  return canvas === null ? null : encodeScreenshot(canvas)
 }
 
 export async function captureReviewSlides(

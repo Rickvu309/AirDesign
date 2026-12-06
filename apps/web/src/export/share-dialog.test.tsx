@@ -157,11 +157,12 @@ it("offers Update when the template has changes nobody has seen", async () => {
   expect(settled.textContent).not.toContain(templateCopy.unpublishedChanges)
 })
 
-it("exports PDF and calls PNG and PPTX coming soon", async () => {
+it("exports PDF or PNG and calls PPTX coming soon", async () => {
   const page = await shown(shareSamples.deck, quietShareActions, "export" as never)
   expect(page.textContent).toContain(templateCopy.exportAllSlides(4))
   expect(page.querySelector('[data-export-format="pdf"]')?.getAttribute("aria-checked")).toBe("true")
-  expect(page.querySelector('[data-export-format="png"]')?.getAttribute("data-coming-soon")).toBe("true")
+  expect(page.querySelector('[data-export-format="png"]')?.getAttribute("aria-checked")).toBe("false")
+  expect(page.querySelector('[data-export-format="png"]')?.hasAttribute("data-coming-soon")).toBe(false)
   expect(page.querySelector('[data-export-format="pptx"]')?.getAttribute("data-coming-soon")).toBe("true")
 })
 

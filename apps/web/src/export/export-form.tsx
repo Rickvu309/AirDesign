@@ -4,19 +4,24 @@ import { Button } from "@/components/ui/button"
 import { toast } from "@/components/ui/toast"
 import { exportCopy } from "@/copy/export-copy"
 import { templateCopy } from "@/copy/template-copy"
-import { choiceProblem, problemOn, type ExportChoice, type SlideChoice } from "@/export/export-choice"
+import {
+  choiceProblem,
+  problemOn,
+  type ExportChoice,
+  type ExportFormat,
+  type SlideChoice,
+} from "@/export/export-choice"
 import { Input } from "@/components/ui/input"
 import { cn } from "@/lib/class-names"
 
 const exportFormats: readonly {
-  readonly id: "pdf" | "png" | "pptx"
+  readonly id: ExportFormat | "pptx"
   readonly label: string
   readonly icon: typeof FileText
-  readonly supported: boolean
 }[] = [
-  { id: "pdf", label: "PDF", icon: FileText, supported: true },
-  { id: "png", label: "PNG", icon: Image, supported: false },
-  { id: "pptx", label: "PPTX", icon: Presentation, supported: false },
+  { id: "pdf", label: "PDF", icon: FileText },
+  { id: "png", label: "PNG", icon: Image },
+  { id: "pptx", label: "PPTX", icon: Presentation },
 ]
 
 function OptionRow({ label, labelId, children }: { label: string; labelId: string; children: ReactNode }) {
@@ -174,23 +179,23 @@ export function ExportForm({
             aria-labelledby={formatId}
             className="grid w-full grid-cols-3 gap-1 rounded-[var(--shape-card)] bg-canvas p-1"
           >
-            {exportFormats.map(({ id, label, icon: Icon, supported }) => (
+            {exportFormats.map(({ id, label, icon: Icon }) => (
               <Button
                 key={id}
                 variant="choice"
                 size="choice"
                 role="radio"
-                aria-checked={supported}
+                aria-checked={choice.format === id}
+                disabled={exporting}
                 data-export-format={id}
-                data-coming-soon={!supported ? "true" : undefined}
+                data-coming-soon={id === "pptx" ? "true" : undefined}
                 onClick={() => {
-                  if (!supported) {
-                    toast.refusal(templateCopy.formatComingSoon(label), { id: `export-format-${id}` })
-                  }
+                  if (id !== "pptx") onChoice({ ...choice, format: id })
+                  else toast.refusal(templateCopy.formatComingSoon(label), { id: `export-format-${id}` })
                 }}
               >
                 <Icon
-                  className={cn("size-3.5 shrink-0", supported ? "text-primary-strong" : "text-faint")}
+                  className={cn("size-3.5 shrink-0", id === "pptx" ? "text-faint" : "text-primary-strong")}
                   aria-hidden="true"
                 />
                 <span>{label}</span>
@@ -199,9 +204,11 @@ export function ExportForm({
           </div>
         </OptionRow>
 
-        <p className="text-pretty text-[length:var(--type-caption)] leading-[1.45] text-muted-foreground">
-          {exportCopy.printWindow}
-        </p>
+        {choice.format === "pdf" ? (
+          <p className="text-pretty text-[length:var(--type-caption)] leading-[1.45] text-muted-foreground">
+            {exportCopy.printWindow}
+          </p>
+        ) : null}
       </div>
       <div className="flex h-15 items-center justify-end gap-2 border-t border-line px-5">
         {exporting ? (
