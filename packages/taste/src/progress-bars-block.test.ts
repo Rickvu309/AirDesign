@@ -92,6 +92,15 @@ describe("the progress bars block", () => {
       map.at(`Bar: ${materials}`).x + map.at(`Bar: ${materials}`).w,
     )
     expect(map.text(`Name: ${materials}`)).toBe("Sustainable materials")
+    expect(map.text("Actual label")).toBe("Actual")
+    expect(map.at("Actual label").x).toBeCloseTo(map.at(`Value: ${materials}`).x)
+    for (const goal of [materials, power]) {
+      const bar = map.at(`Bar: ${goal}`)
+      const value = map.at(`Value: ${goal}`)
+      const mid = bar.y + bar.h / 2
+      expect(value.y + value.h / 2).toBeCloseTo(mid)
+      expect(map.at(`Target: ${goal}`).y).toBeGreaterThan(value.y + value.h)
+    }
   })
 
   it("sets each goal's name against its track, so the names share a right edge", () => {

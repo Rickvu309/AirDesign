@@ -1,7 +1,7 @@
 import type { LegendAnchor } from "../parts/legend.js"
 import { BlockPropertyError, choice, keysOf, names, series, text, counts } from "../block-props.js"
 import { fixedFacts } from "../fixed-facts.js"
-import { type LayoutFrame, plotFrame } from "../block-tree.js"
+import { type LayoutFrame, columnFrame, plotFrame } from "../block-tree.js"
 import { isStrong, rampFill, rampSteps } from "../ramps.js"
 import { chartFrame, plotLabelHeight, digitsOf, shown, subtitleMeaning, suffixMeaning, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
@@ -18,6 +18,16 @@ const ticks = {
 } as const
 const axisTicks = (prefix: string) =>
   ticks.at.map((at, index) => ({ at, text: ticks.printed[index]!, name: `${prefix} ${String(index + 1)}` }))
+const acrossTicks = (ends: readonly number[], closeCuts: number) => {
+  const kept: { readonly at: number; readonly text: string }[] = []
+  ends.forEach((at, index) => {
+    const last = index === ends.length - 1
+    const before = kept.at(-1)
+    if (!last && before !== undefined && at - before.at < closeCuts) return
+    kept.push({ at, text: `${String(Math.round(at * fixedFacts.percentPerWhole))}%` })
+  })
+  return kept.map((tick, index) => ({ ...tick, name: `Across tick ${String(index + 1)}` }))
+}
 const advice = "Combine small groups or components as Other, or use stacked columns when only the shares matter."
 
 export const mekko = defineBlock({
@@ -94,7 +104,7 @@ export const mekko = defineBlock({
       label: `Component: ${partKeys[at]!}`,
       props: { ramp: colors[at]! },
     }))
-    const plotW = kit.number("{layout.region.stack.w}")
+    const plotW = kit.number("{layout.region.mekko.w}")
     const plotH = plotLabelHeight(kit)
     let edge = 0
     const anchors = ordered.map(({ amounts, total: group }) => {
@@ -117,6 +127,8 @@ export const mekko = defineBlock({
       })
     })
     const { key, labels, group: namedGroup } = kit.legendNames(entries, anchors)
+    const cuts = ordered.reduce<number[]>((ends, { total: group }) => [...ends, ends.at(-1)! + group / total], [0])
+    cuts[cuts.length - 1] = 1
     let left = 0
     const plot = plotFrame(
       "Plot",
@@ -184,13 +196,23 @@ export const mekko = defineBlock({
         kit.part("value-axis", { name: "Up", ticks: axisTicks("Tick"), side: "left", emphasis: "muted" }),
         kit.part("value-axis", {
           name: "Across",
-          ticks: axisTicks("Across tick"),
+          ticks: acrossTicks(cuts, kit.number("{layout.region.mekko.closeCuts}")),
           side: "top",
           emphasis: "muted",
         }),
       ],
     ) satisfies LayoutFrame
-    const frame = chartFrame("Mekko", "{layout.region.stack.w}", { title, subtitle, source }, plot, kit, "", key)
+    const chart = columnFrame("Chart", { sizing: { w: "fill", h: "fill" }, gap: "{gap.related}" }, [
+      kit.part("label", {
+        name: "Across label",
+        text: "Share of the total",
+        size: "caption",
+        emphasis: "muted",
+        align: "right",
+      }),
+      plot,
+    ])
+    const frame = chartFrame("Mekko", "{layout.region.mekko.w}", { title, subtitle, source }, chart, kit, "", key)
     const box = frame.props?.box
     if (typeof box !== "object") throw new Error("mekko: the chart frame needs a box")
     return { ...frame, props: { ...frame.props, box: { ...box, h: "{sizing.mekko.h}" } } }

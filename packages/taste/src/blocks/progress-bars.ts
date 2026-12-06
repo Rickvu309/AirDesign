@@ -25,6 +25,7 @@ function cell(
   col: number,
   align: "center-left" | "center-right",
   children: readonly Child[],
+  below = 0,
 ): LayoutFrame {
   return columnFrame(
     name,
@@ -33,6 +34,7 @@ function cell(
       sizing: { w: "fill", h: "fill" },
       gap: "{space.050}",
       align,
+      padding: { ...noPadding, b: below },
     },
     children,
   )
@@ -92,6 +94,7 @@ export const progressBars = defineBlock({
     const digits = digitsOf(given.flatMap(({ value, target }) => [value, target]))
     const dim = (goal: string) => focus !== "" && goal !== focus
     const keys = keysOf(given.map(({ goal }) => goal))
+    const below = kit.labelSize("Target", "caption").h + kit.number("{space.050}")
     const rowOf = (each: Goal, at: number): LayoutFrame => {
       const key = keys[at]!
       const faded = dim(each.goal)
@@ -105,14 +108,20 @@ export const progressBars = defineBlock({
             emphasis: faded ? "muted" : "default",
           }),
         ]),
-        cell("Track", 1, "center-left", [
-          kit.part("progress-bar", {
-            name: `Bar: ${key}`,
-            share: shareOf(each),
-            emphasis: faded ? "muted" : "emphasised",
-            size: "small",
-          }),
-        ]),
+        cell(
+          "Track",
+          1,
+          "center-left",
+          [
+            kit.part("progress-bar", {
+              name: `Bar: ${key}`,
+              share: shareOf(each),
+              emphasis: faded ? "muted" : "emphasised",
+              size: "small",
+            }),
+          ],
+          below,
+        ),
         cell("Words", 2, "center-left", [
           kit.part("value-label", {
             name: `Value: ${key}`,
@@ -131,6 +140,9 @@ export const progressBars = defineBlock({
     const scale = gridFrame("Scale", rowLayout, [
       cell("Track heading", 1, "center-left", [
         kit.part("label", { name: "Scale label", text: "Share of target", size: "small", emphasis: "muted" }),
+      ]),
+      cell("Words heading", 2, "center-left", [
+        kit.part("label", { name: "Actual label", text: "Actual", size: "small", emphasis: "muted" }),
       ]),
     ])
     return columnFrame(

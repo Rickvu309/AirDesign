@@ -15,6 +15,16 @@ it("gives Mekko groups their total width and components their share of the full 
   expect(first.w / second.w).toBeCloseTo(325 / 285)
   expect(first.h / second.h).toBeCloseTo(203 / 325 / (118 / 285))
   expect(first.x + first.w).toBeCloseTo(second.x)
+  const said = (name: string) => layers.find((layer) => layer.name === name)
+  expect(said("Across tick 1")?.chars).toBe("0%")
+  expect(said("Across tick 2")?.chars).toBe("25%")
+  expect(said("Across tick 3")?.chars).toBe("46%")
+  expect(said("Across tick 4")?.chars).toBe("100%")
+  expect(said("Across tick 5")).toBeUndefined()
+  expect(said("Across label")?.chars).toBe("Share of the total")
+  const split = said("Across tick 2")!
+  expect(split.box.x + split.box.w / 2).toBeCloseTo(first.x + first.w)
+  expect(said("Mekko")!.box.w).toBeCloseTo(1680)
   expect(() =>
     block(
       "mekko",
