@@ -36,6 +36,8 @@ export const logo = definePart({
     plate: "{part.logo.plate.fill}",
     plateRadius: "{part.logo.plate.radius}",
     plateInset: "{part.logo.plate.inset}",
+    outline: "accent1",
+    outlineWeight: "{part.logo.plate.outline}",
     plateInks: {
       default: "{part.logo.plate.ink}",
       emphasised: "{part.logo.plate.ink}",
@@ -49,7 +51,7 @@ export const logo = definePart({
   },
   build: (
     { name, company, picture, ratio, align, on, size, padding, emphasis },
-    { boxes, plate, plateRadius, plateInset, plateInks, outerPadding },
+    { boxes, plate, plateRadius, plateInset, plateInks, outline, outlineWeight, outerPadding },
     _content,
     kit,
   ) => {
@@ -88,6 +90,12 @@ export const logo = definePart({
         box: originBox(box.w, box.h),
         sizing: { w: "fixed", h: "fixed" },
         ...(plated ? { radius: plateRadius, fills: [{ kind: "solid", color: plate }] } : {}),
+        ...(plated && emphasis === "emphasised"
+          ? {
+              strokes: [{ kind: "solid", color: { var: outline } }],
+              stroke: { weight: outlineWeight, align: "inside", dash: "solid" },
+            }
+          : {}),
         x: { kind: "linear", min: 0, max: 1 },
         y: { kind: "linear", min: 0, max: 1 },
         ...(plated ? { padding: { t: plateInset, r: plateInset, b: plateInset, l: plateInset } } : {}),

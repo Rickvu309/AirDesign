@@ -60,7 +60,7 @@ const layouts = new Map([
   ["code-snippet", { ...byColumn, explicitHardCases: true }],
   ["connector", { ...byColumn, ...equalColumns, explicitHardCases: true, rowExtras: { "Long text": 84 } }],
   ["color-scale", { ...byColumn, ...equalColumns, explicitHardCases: true }],
-  ["cycle-arc", byColumn],
+  ["cycle-arc", { ...byColumn, columns: [234, 704, 1234], widths: [440, 500, 576] }],
   [
     "definition",
     {
@@ -68,6 +68,17 @@ const layouts = new Map([
       content: { padding: padding(10, 12, 0), align: "top-left" },
       emptyHeight: 80,
       rowExtras: { Default: 40 },
+      ink: { left: 12 },
+    },
+  ],
+  [
+    "device-frame",
+    {
+      ...byColumn,
+      explicitHardCases: true,
+      sizes: ["Browser", "Laptop", "Phone", "None"],
+      columns: [234, 642, 1098, 1458],
+      widths: [384, 432, 336, 384],
     },
   ],
   ["delta", { ...byColumn, ...wideRegular }],
@@ -101,8 +112,9 @@ const layouts = new Map([
       ...byColumn,
       ...leftHeadings,
       headingWidthInset: 12,
-      sizes: ["Small headline", "Section headline", "Display headline"],
-      content: { padding: padding(6, 12, 0), align: "top-left" },
+      sizes: ["Small headline", "Section headline", "Title headline"],
+      content: { padding: padding(6, 12, 16), align: "top-left" },
+      emptyHeight: 112,
     },
   ],
   [
@@ -118,7 +130,7 @@ const layouts = new Map([
   ["leader-line", { ...leftHeadings, ink: { left: 12 }, emptyHeight: 64 }],
   ["legend", { explicitHardCases: true, content: { padding: padding(16, 8, 0), align: "top-left" } }],
   ["list-item", { ...captionSizes, ink: { left: 12 }, emptyTitle: "No text", emptyHeight: 64 }],
-  ["logo", { emptyTitle: "No artwork", specimenScales: [0.7, 1, 1.25] }],
+  ["logo", { emptyTitle: "No artwork", specimenScales: [0.85, 1, 1.25] }],
   [
     "marker-number",
     {
