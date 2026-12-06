@@ -121,6 +121,7 @@ const layouts = new Map([
     "color-scale",
     { ...byColumn, ...equalColumns, explicitHardCases: true, specimenScales: [0.76, 0.9, 1.06], emptyHeight: 64 },
   ],
+  ["highlight", { ...byColumn, explicitHardCases: true, emptyHeight: 150, specimenScales: [0.8, 1, 1.2] }],
   ["cycle-arc", { ...byColumn, columns: [234, 704, 1234], widths: [440, 500, 576] }],
   [
     "definition",
