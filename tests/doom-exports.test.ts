@@ -19,7 +19,7 @@ const exportedNames = (file: string) => {
 it("hands other packs only the Doom names they import", () => {
   expect(exportedNames("packages/doom/src/index.ts")).toEqual(
     `AcceptedMedia Align9 Arrowhead Author Bake Bounds Box Clipboard Color ColorVar Copies Corners Direction Doom
-    Draw Edit Effect End Expectation Face FaceNeeds FontFace FontWidths Geometry Grown Hex ImageCrop ImagePaint
+    Draw Edit Effect End Expectation Face FaceNeeds FadeLevel FadeStep FontFace FontWidths Geometry Grown Hex ImageCrop ImagePaint
     Intent IntentEdit IntentRefusal IntentSession IntentWrites LandBy Landed Landing LayerPositions Layout
     LayoutProblem Matrix Measure MeasureLayout MeasureProbe MediaType Misbinding MissingGlyphs Natural Node NodeId
     NodeKind NodeType OrderKey Outline Paint Para Paragraphs PictureProblem PixelSize PlacedBox PlaceholderVocabulary
@@ -37,7 +37,7 @@ it("hands other packs only the Doom names they import", () => {
     lookFieldsOf lookNames lookWrite lostBy mayLeaveDeck measureWith measureWithLayout mediaAlpha mediaSize
     mediaTypeOf mediaTypes misbinding missingGlyphsIn moveToSlide namedColor noPlaceholders nodeId nodeKinds
     numberVariable oldVariableNames onDeck onTop orderKeyBetween outlineOf paintedFace
-    paletteColorVars paraWrite paragraphAligns parentOf parseTheme pasteWrites pictureFit pictureProblems
+    paletteColorVars paraWrite paragraphAligns parentOf parseTheme pasteWrites pathFadeSteps pictureFit pictureProblems
     placeArrowheads placeBox presetHolds presetOutline propOf props readColor readEdit readFold
     readIntent readLanded readLinkAddress readNodeId readRunEdit readRuns readStoredNode readableAccent redactDeck redactable
     refitBox refusalKinds reorderWrites replacedBy resolveColor resolveRoleTarget resolveSlide resolveVariables returningRoots

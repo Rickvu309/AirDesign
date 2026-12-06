@@ -44,6 +44,23 @@ export class Resources {
     return named(this.xobjects, ref, "X")
   }
 
+  tint(width: number, height: number, hex: Hex, alpha: Uint8Array): string {
+    const size = `/Width ${String(width)} /Height ${String(height)} /BitsPerComponent 8 /Interpolate true`
+    const mask = this.objects.ref()
+    this.objects.stream(mask, `/Type /XObject /Subtype /Image ${size} /ColorSpace /DeviceGray`, alpha)
+    const color = [1, 3, 5].map((at) => Number.parseInt(hex.slice(at, at + 2), 16))
+    const pixels = new Uint8Array(width * height * 3)
+    pixels.set(color)
+    for (let filled = 3; filled < pixels.length; filled *= 2) pixels.copyWithin(filled, 0, filled)
+    const image = this.objects.ref()
+    this.objects.stream(
+      image,
+      `/Type /XObject /Subtype /Image ${size} /ColorSpace /DeviceRGB /SMask ${refText(mask)}`,
+      pixels,
+    )
+    return this.xobject(image)
+  }
+
   shading(ref: Ref): string {
     return named(this.shadings, ref, "Sh")
   }

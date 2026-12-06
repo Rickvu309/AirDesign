@@ -2,6 +2,7 @@ import * as doom from "@airdesign/doom"
 import type { Content, Matrix } from "./content.js"
 import { paintBody } from "./fills.js"
 import { paintIcon } from "./icons.js"
+import { paintBodyWithShadows } from "./shadows.js"
 import { paintStrokes } from "./strokes.js"
 import { pathOps } from "./svg-path.js"
 
@@ -35,7 +36,7 @@ function paintNode(walk: Walk, node: Resolved): void {
     into.saved(() => {
       into.transform(flip)
       const outline = doom.outlineOf(node)
-      paintBody(into, node, outline)
+      paintBodyWithShadows(into, node, () => paintBody(into, node, outline))
       paintStrokes(into, node, outline)
       paintIcon(into, node)
     })
@@ -61,21 +62,56 @@ function paintNode(walk: Walk, node: Resolved): void {
   })
 }
 
+function paintJoined(walk: Walk, step: Extract<doom.FadeStep, { kind: "joined" }>): void {
+  const { content } = walk
+  content.saved(() => {
+    content.transform(doom.artMatrix(doom.identityMatrix, step.first.box))
+    for (const level of step.levels)
+      content.group(level.opacity, (inner) => {
+        for (const { d, fill } of level.pieces)
+          inner
+            .fillColor(fill)
+            .strokeColor(fill)
+            .op(`2 w 1 j ${pathOps(d)} B`)
+      })
+  })
+  for (const node of step.rest) paintNode(walk, node)
+}
+
+function paintRun(walk: Walk, nodes: readonly Resolved[]): void {
+  for (const step of doom.pathFadeSteps(nodes))
+    if (step.kind === "node") paintNode(walk, step.node)
+    else paintJoined(walk, step)
+}
+
+function reveal(mask: Resolved): number {
+  return Math.min(1, Math.max(0, mask.opacity * (mask.fills[0]?.opacity ?? 1)))
+}
+
 export function paintNodes(walk: Walk, nodes: readonly Resolved[]): void {
-  let masked = false
+  const runs: { mask: Resolved | null; nodes: Resolved[] }[] = []
+  let mask: Resolved | null = null
   for (const node of nodes) {
-    if (node.mask) {
-      if (masked) walk.content.op("Q")
-      masked = true
-      const art = doom.artMatrix(doom.identityMatrix, node.box)
-      walk.content
-        .op("q")
-        .transform(art)
-        .op(`${silhouette(node)} W n`)
-        .transform(doom.invertMatrix(art))
+    if (node.mask) mask = node
+    else if (runs.at(-1)?.mask === mask) runs.at(-1)!.nodes.push(node)
+    else runs.push({ mask, nodes: [node] })
+  }
+  for (const run of runs) {
+    const shown = run.mask
+    if (shown === null) {
+      paintRun(walk, run.nodes)
       continue
     }
-    paintNode(walk, node)
+    const through = reveal(shown)
+    if (through === 0) continue
+    const art = doom.artMatrix(doom.identityMatrix, shown.box)
+    walk.content.saved(() => {
+      walk.content
+        .transform(art)
+        .op(`${silhouette(shown)} W n`)
+        .transform(doom.invertMatrix(art))
+      if (through === 1) paintRun(walk, run.nodes)
+      else walk.content.group(through, (inner) => paintRun({ ...walk, content: inner }, run.nodes))
+    })
   }
-  if (masked) walk.content.op("Q")
 }

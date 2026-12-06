@@ -94,6 +94,7 @@ export type {
 } from "./resolved.js"
 export { resolveSlide, slideBackground } from "./resolve-slide.js"
 export { type Outline, ellipsePath, outlineOf, roundedRectPath } from "./outline.js"
+export { type FadeLevel, type FadeStep, pathFadeSteps } from "./path-fades.js"
 export {
   type Site,
   adjustDefaults,
