@@ -8,7 +8,7 @@ export function mapPinSpecimens(kit) {
     { hard: "Number text", label: "12" },
   ]
   return cases.flatMap(({ hard, ...props }) =>
-    [0.75, 1, 1.5].map((scale, column) => {
+    [1, 1.5, 2].map((scale, column) => {
       const pin = kit.part("map-pin", props)
       const marker = pin.children.at(-1)
       const scaled = {

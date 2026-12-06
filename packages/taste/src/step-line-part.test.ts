@@ -28,13 +28,13 @@ describe.each(looks)("step line in $label", (look) => {
     expect(fill.color).toBe(look.theme.colors.accent1)
   })
 
-  it("keeps the default connector at 40% and the muted connector at 20%", () => {
+  it("keeps the default connector at 40% and the muted connector at 30%", () => {
     const connector = drawnPart((kit) => kit.part("step-line"), look).layer("Step line")
     const muted = drawnPart((kit) => kit.part("step-line", { emphasis: "muted" }), look).layer("Step line")
     expect(connector.resolved).toMatchObject({
       opacity: 0.4,
       fills: [{ kind: "solid", color: look.theme.colors.text, opacity: 1 }],
     })
-    expect(muted.resolved.opacity).toBe(0.2)
+    expect(muted.resolved.opacity).toBe(0.3)
   })
 })
