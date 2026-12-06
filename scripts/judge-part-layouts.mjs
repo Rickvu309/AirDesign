@@ -169,7 +169,7 @@ const layouts = new Map([
   ],
   ["picture-mask", { ...byColumn, explicitHardCases: true, ink: { top: 16 } }],
   ["point", { ...byColumn, explicitHardCases: true }],
-  ["progress-bar", { ...byColumn, explicitHardCases: true, sizes: ["Thin", "Small", "Regular"], emptyHeight: 64 }],
+  ["progress-bar", { ...byColumn, explicitHardCases: true, sizes: ["Thin", "Small", "Regular"], emptyHeight: 72 }],
   [
     "range-bar",
     {
