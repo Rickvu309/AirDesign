@@ -1,5 +1,5 @@
 import type { Layer } from "../layers.js"
-import { linkedCards, zonePadding } from "./zone-cards.js"
+import { linkedCards, posterInsets } from "./zone-cards.js"
 
 const said = (layers: readonly Layer[]) =>
   new Set(
@@ -18,5 +18,5 @@ export const highAvailability = {
       return [across > 0 ? across : down]
     })
   },
-  "high-availability-zone-padding": zonePadding,
+  "high-availability-zone-padding": posterInsets,
 }

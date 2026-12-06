@@ -1,5 +1,5 @@
 import { isText, type Layer } from "../layers.js"
-import { linkedCards, zonePadding } from "./zone-cards.js"
+import { linkedCards, posterInsets } from "./zone-cards.js"
 
 export const multiRegionFailover = {
   "multi-region-failover-element-name-size": (layers: readonly Layer[], slide: { readonly h: number }) => {
@@ -10,5 +10,5 @@ export const multiRegionFailover = {
         : [],
     )
   },
-  "multi-region-failover-zone-padding": zonePadding,
+  "multi-region-failover-zone-padding": posterInsets,
 }

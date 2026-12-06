@@ -1,14 +1,17 @@
-import { BlockPropertyError, counts, items, names, text } from "../block-props.js"
+import { BlockPropertyError, choice, counts, items, names, text } from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import type { LegendEntry } from "../parts/legend.js"
 import { linkKey, type CardText } from "./card-labels.js"
 import { titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
+import { failoverPoster } from "./failover-poster.js"
 import { zoneLayout, type ZonePart } from "./zone-layout.js"
 import type { ZoneLink } from "./zone-links.js"
 
 const limits = counts({ zones: 2, layers: 3, parts: 6, links: 8, path: 3 })
+const poster = counts({ zones: 3, layers: 4, across: 3, parts: 10, links: 14, path: 4 })
+const sizes = ["auto", "slide", "poster"] as const
 const flat = { t: 0, r: 0, b: 0, l: 0 }
 const regional = /\bregions?\b/i
 const cellular = /\bcells?\b/i
@@ -90,6 +93,26 @@ function availability(
     refuse("path", `give the surviving route in path, from the load balancer through a zone other than ${lost}`)
 }
 
+type Counts = {
+  readonly size: (typeof sizes)[number]
+  readonly elements: readonly Part[]
+  readonly zones: readonly string[]
+  readonly links: readonly unknown[]
+  readonly path: readonly string[]
+}
+
+const fitsSlide = ({ elements, zones, links, path }: Counts) =>
+  elements.length <= limits.parts &&
+  new Set(elements.map(({ layer }) => layer.trim())).size <= limits.layers &&
+  zones.length <= limits.zones &&
+  links.length <= limits.links &&
+  path.length <= limits.path
+
+function formOf(input: Counts) {
+  if (input.size === "poster") return "poster"
+  return input.size === "auto" && !fitsSlide(input) ? "poster" : undefined
+}
+
 function keyOf(kit: Kit): Child {
   const entries: LegendEntry[] = [
     { part: "arrow", words: linkKey("Link: when", "protocol", cards) },
@@ -108,32 +131,71 @@ export const highAvailability = defineBlock({
   purpose: "Show how one region keeps serving after it loses an availability zone.",
   guidance: [
     "Use `architecture` for fewer than two mirrored zones, `multi-region-failover` when regions fail over, and `cell-architecture` when routing keys contain a failure.",
-    `Name the region and two availability zones. Give each tier a layer named after its serving group, such as a web Auto Scaling group, with one part per zone and that zone in \`zone\`; its frame spans the zones. Put the load balancer in the first layer with no zone, linked to a replica in each zone, and say in its links how health checks route traffic. Name the failed zone in \`lost\` and give the surviving route in \`path\`, from the load balancer. Let the title say how health checks move traffic. Up to ${String(limits.layers)} layers and ${String(limits.parts)} parts; split it beyond that.`,
+    `Name the region and two availability zones. Give each tier a layer named after its serving group, such as a web Auto Scaling group, with one part per zone and that zone in \`zone\`; its frame spans the zones. Put the load balancer in the first layer with no zone, linked to a replica in each zone, and say in its links how health checks route traffic. Name the failed zone in \`lost\` and give the surviving route in \`path\`, from the load balancer. Let the title say how health checks move traffic. Up to ${String(limits.layers)} layers and ${String(limits.parts)} parts on a slide. Size auto moves a larger system to a wide-slide poster of up to ${String(poster.zones)} zones, ${String(poster.layers)} layers and ${String(poster.parts)} parts; give each part a does line and write the says of the surviving-route links as verb phrases.`,
   ].join("\n\n"),
   layout: "graph",
-  minimum: { w: "{sizing.highAvailability.minimum.w}", h: "{sizing.highAvailability.minimum.h}" },
+  formOf,
+  minimum: (props) =>
+    formOf(props) === "poster"
+      ? { w: "{sizing.zonePoster.w}", h: "{sizing.zonePoster.h}" }
+      : { w: "{sizing.highAvailability.minimum.w}", h: "{sizing.highAvailability.minimum.h}" },
   props: {
+    size: choice(sizes, "auto"),
     title: text("Health checks keep checkout serving when eu-west-1a fails", titleMeaning),
     region: text("AWS Region eu-west-1 (Ireland)"),
     elements: items(
       ["name", "layer", "type", "technology", "does"],
       elements,
-      { min: 3, max: limits.parts },
+      { min: 3, max: poster.parts, deferMax: true },
       ["zone", "icon"],
       "Split it across slides if there are more parts.",
     ),
-    zones: names(["eu-west-1a", "eu-west-1b"], { min: 2, max: limits.zones }),
+    zones: names(["eu-west-1a", "eu-west-1b"], { min: 2, max: poster.zones, deferMax: true }),
     lost: text("eu-west-1a"),
-    links: items(["from", "to", "over"], links, { min: 2, max: limits.links }, ["says"]),
-    path: names(["Checkout ALB", "EC2 1b", "New primary"], { min: 2, max: limits.path }),
+    links: items(["from", "to", "over"], links, { min: 2, max: poster.links, deferMax: true }, ["says"]),
+    path: names(["Checkout ALB", "EC2 1b", "New primary"], { min: 2, max: poster.path, deferMax: true }),
   },
   variants: [],
   advice: "Use shorter link labels, fewer parts, or split it across slides.",
-  build: ({ title, region, elements, zones: raw, lost, links, path }, kit) => {
+  build: (input, kit) => {
+    const { title, region, elements, zones: raw, lost, links, path } = input
     const zones = raw.map((zone) => zone.trim())
     const failed = lost.trim()
+    const onPoster = formOf(input) === "poster"
+    if (!onPoster && !fitsSlide({ ...input, zones })) refuse("size", "use auto or poster for a larger system")
     availability(elements, zones, links, path, failed)
     const drawn = (zone: string) => (zone === failed ? lostName(zone) : zone)
+    if (onPoster) {
+      const layers = new Set(elements.map(({ layer }) => layer.trim())).size
+      const cut = (field: string, note: string) =>
+        refuse(
+          field,
+          `${note}. To fit it, split it into two diagrams, one per group of tiers, and repeat the load balancer in both`,
+        )
+      if (zones.length > poster.zones) cut("zones", `the poster takes up to ${String(poster.zones)} zones`)
+      if (layers > poster.layers) cut("elements", `the poster takes up to ${String(poster.layers)} layers`)
+      if (elements.length > poster.parts) cut("elements", `the poster takes up to ${String(poster.parts)} parts`)
+      if (links.length > poster.links) cut("links", `the poster takes up to ${String(poster.links)} links`)
+      return failoverPoster(
+        {
+          name: "High availability poster",
+          title,
+          note: `${region.trim()} · normally ${zones.length === 2 ? "both" : "all"} zones serve traffic`,
+          parts: elements.map((part) => (zoneOf(part) === "" ? part : { ...part, zone: drawn(zoneOf(part)) })),
+          bands: zones.map(drawn),
+          links,
+          path,
+          limits: poster,
+          frame: "Dashed frame: availability zone",
+          route: "Numbered step on the surviving route, as in Steps",
+          job: "Serves checkout",
+          split: "split it into two diagrams, one per group of tiers, and repeat the load balancer in both",
+          snug: true,
+        },
+        refuse,
+        kit,
+      )
+    }
     const inset = kit.number("{part.boundary.zone.inset}")
     const inner: Kit = {
       ...kit,

@@ -52,6 +52,7 @@ export function zonePosterPage(
   marks: readonly PosterMark[],
   refuse: (field: string, note: string) => never,
   drawing: (room: Kit) => Child,
+  width?: number,
 ): LayoutFrame {
   const { page, gap, badgeSide } = posterSizes(kit)
   if (kit.number("{layout.slide.w}") < page.w)
@@ -67,7 +68,12 @@ export function zonePosterPage(
     gap
   const room: Kit = {
     ...kit,
-    number: (reference) => (reference === "{sizing.zonePoster.h}" ? page.h - taken : kit.number(reference)),
+    number: (reference) =>
+      reference === "{sizing.zonePoster.h}"
+        ? page.h - taken
+        : reference === "{sizing.zonePoster.w}" && width !== undefined
+          ? Math.min(page.w, width)
+          : kit.number(reference),
   }
   return columnFrame(
     name,
