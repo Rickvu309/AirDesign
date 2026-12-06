@@ -1,6 +1,6 @@
 {
   "block": "goal-tree",
-  "definition": "sha256:acb4a7250652dcf5bc6d273f4be0b86028d883ce8e4385eca17539d18e419b71",
+  "definition": "sha256:213de174d26f23b440a03ce76ba47d7b8fee5c42c0892788c862f814afceecd4",
   "checklist": "sha256:52c23b5c0e535232df5ce550fda5f141870fe88fc988d49e74ecded9dea541d0",
   "judge": {
     "vendor": "anthropic",
