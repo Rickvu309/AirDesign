@@ -172,6 +172,9 @@ export const systemLandscape = defineBlock({
   layout: "graph",
   purpose: "Show an estate's business domains, the systems each owns and the flows between them.",
   guidance: `List two or more business domains in zones. Put each software system in its owning domain with layer and give it an owner; a blank owner reads "${unowned}". Keep systems whole. Leave layer empty for a Person or an outside system. Link at least two systems in different domains. Use says for what crosses and over for the protocol, and protocolMeaning to explain a protocol in the key. Name a finding the map shows. Size auto uses the slide limits first. ${neighbours}`,
+  fitNotes: [
+    "List parts in the order the main flow runs. Cards fill each boundary left to right, then wrap; outside parts sit to the right and people above. A link must join cards that sit side by side or one above the other. A link that skips a card, or crosses a wrapped row, is refused with the order to use. Keep `says` to 10 characters or fewer here.",
+  ],
   advice: split,
   formOf,
   minimum: (props, _form, kit) => {

@@ -271,6 +271,7 @@ export const multiAgentSystem = defineBlock({
     links: items(["from", "to", "says", "over"], links, { min: 1, max: poster.links, deferMax: true }),
   },
   variants: [],
+  fitNotes: ["Four layers fill the slide: leave `runtime` empty and drop the icons."],
   advice: "Shorten a handoff label, or split it by orchestration scenario or specialist group.",
   build: (input, kit, _form, width) => {
     const { title, runtime: note, elements, links } = input

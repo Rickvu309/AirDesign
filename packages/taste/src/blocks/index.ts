@@ -21,9 +21,11 @@ import { problemRules } from "../problem-rules.js"
 import { newDeckTheme } from "../styles.js"
 import { baseVariables, variablesOf } from "../variables.js"
 import { definitions } from "./block-list.js"
-import { guideVariantMinimums, resolvedMinimum } from "./block-minimums.js"
+import { guideOf } from "./block-guide.js"
+import { resolvedMinimum } from "./block-minimums.js"
 import { laidOut } from "./laid-out.js"
 import type { Laid, Room } from "./define-block.js"
+import { heightNote, routeNote, type Verdict } from "./block-advice.js"
 import { causedByContent, problemWords, px } from "./problem-words.js"
 import { jobsOf } from "./slide-jobs.js"
 import { keepTableSlots } from "./table-rebuild.js"
@@ -96,52 +98,7 @@ export function blockOf(name: string, variables: Variables = defaults(), theme =
 
 export function blockGuide(name: string) {
   const definition = blockDefinitions.get(name)
-  if (definition === undefined) return undefined
-  const kit = kitFor(definition)
-  const { frame } = definition.build({}, kit)
-  const { box: rawBox, sizing: rawSizing } = frame.props ?? {}
-  const box = typeof rawBox === "object" ? rawBox : undefined
-  const sizing = typeof rawSizing === "object" ? rawSizing : undefined
-  const measure = (value: number | string | undefined) =>
-    typeof value === "string" ? `\`${value.slice(1, -1)}\`` : `${String(value ?? 0)} px`
-  const { w: least, h: lowest } = resolvedMinimum(definition.minimumOf(definition.forms.at(-1)!, kit), defaults())
-  const minimum = `Width ${String(least)} px${lowest === undefined ? "" : `, height ${String(lowest)} px`}.`
-  const width = sizing?.w === "hug" ? "fits the content" : measure(box?.w)
-  const height = sizing?.h === "hug" ? "fits the content" : measure(box?.h)
-  const properties = Object.entries(definition.props).map(
-    ([key, { type, default: value }]) => `- \`${key}\` (${type}). Default \`${JSON.stringify(value)}\`.`,
-  )
-  const variants = definition.variants.length === 0 ? [] : ["", `Variants: ${definition.variants.join(", ")}.`]
-  const guidance = definition.guidance === undefined ? [] : ["", definition.guidance]
-  const fit =
-    definition.family === "architecture-diagrams" && "links" in definition.props
-      ? [
-          "",
-          "## Fit",
-          "",
-          '- Give each link\'s `says` 2 to 4 words, verb first, such as "Writes orders"; one word is refused. Keep `says` to 16 characters or fewer and `over` to one word of 7 characters or fewer, such as SQL, S3 or gRPC. Lanes between columns are narrow, and a refusal names the characters its lane holds.',
-          "- Keep part names to 3 words and `does` to 5 words. Each wrapped line makes a card taller, and a block taller than the slide body is refused.",
-        ]
-      : []
-  return {
-    description: definition.purpose,
-    markdown: [
-      `# ${name}`,
-      "",
-      `${definition.purpose} Layout: ${definition.layout}.`,
-      ...guidance,
-      "",
-      `Minimum box. ${minimum}`,
-      `Default box. Width ${width}, height ${height}.`,
-      ...fit,
-      "",
-      "## Properties",
-      "",
-      ...properties,
-      ...variants,
-      ...guideVariantMinimums(definition, (theme, variables) => kitFor(definition, { theme, variables })),
-    ].join("\n"),
-  }
+  return definition === undefined ? undefined : guideOf(definition, defaults(), kitFor)
 }
 
 export function partsOf(
@@ -391,7 +348,7 @@ function widthThatFits(
   return enough
 }
 
-function fitted(definition: Definition, draw: Draw, room: Room, deck: Deck): TreeNode {
+function fitted(definition: Definition, draw: Draw, room: Room, deck: Deck, raw?: unknown): TreeNode {
   const choose = chooser(definition, draw, deck)
   const { tree, laid } = choose(room)
   const width = (tree.props as Settable).sizing?.minW ?? 0
@@ -424,9 +381,37 @@ function fitted(definition: Definition, draw: Draw, room: Room, deck: Deck): Tre
       : "Use shorter text"
     const fix = wider === undefined ? `${shorter}.` : `${shorter}, or a box at least ${String(wider)} px wide.`
     const own = definition.advice === undefined ? "" : ` ${definition.advice}`
-    throw new BlockPropertyError("box", `${definition.name}: at ${String(at)} px wide ${laid.fault}. ${fix}${own}`)
+    const cheapest =
+      raw !== undefined && definition.family === "architecture-diagrams"
+        ? heightNote(laid.fault, raw, (props) => fitsAs(definition, props, room, deck))
+        : ""
+    throw new BlockPropertyError(
+      "box",
+      `${definition.name}: at ${String(at)} px wide ${laid.fault}.${cheapest} ${fix}${own}`,
+    )
   }
   return tree
+}
+
+function advised(error: unknown, definition: Definition, raw: unknown, room: Room, deck: Deck): unknown {
+  return routeNote(error, raw, (props) => fitsAs(definition, props, room, deck))
+}
+
+function fittedAdvised(definition: Definition, raw: unknown, room: Room, deck: Deck): TreeNode {
+  try {
+    return fitted(definition, drawing(definition, raw, deck), room, deck, raw)
+  } catch (error) {
+    throw advised(error, definition, raw, room, deck)
+  }
+}
+
+function fitsAs(definition: Definition, props: unknown, room: Room, deck: Deck): Verdict {
+  try {
+    fitted(definition, drawing(definition, props, deck), room, deck)
+    return "fits"
+  } catch (error) {
+    return error instanceof BlockPropertyError && error.field === "box" ? "tall" : "invalid"
+  }
 }
 
 type NamedPicture = { readonly name: string; readonly field: string }
@@ -447,8 +432,7 @@ export function picturesOf(name: unknown, raw: unknown, assets: ReadonlyMap<stri
 }
 
 export function block(name: unknown, raw: unknown, { room = {}, ...deck }: Deck & { readonly room?: Room }): TreeNode {
-  const definition = definitionOf(name)
-  return fitted(definition, drawing(definition, raw, deck), room, deck)
+  return fittedAdvised(definitionOf(name), raw, room, deck)
 }
 
 export function rebuildOf(origin: Props["origin"], raw: unknown, { room, ...deck }: Deck & { readonly room: Room }) {
@@ -456,6 +440,6 @@ export function rebuildOf(origin: Props["origin"], raw: unknown, { room, ...deck
   const given = typeof raw === "object" && raw !== null && !Array.isArray(raw) ? { ...origin.props, ...raw } : raw
   const was = origin.form !== undefined && definition.forms.includes(origin.form) ? origin.form : definition.forms[0]!
   const base = drawing(definition, origin.props, deck)(was, definition.fitWidth === true ? room.w : undefined)
-  const next = fitted(definition, drawing(definition, given, deck), room, deck)
+  const next = fittedAdvised(definition, given, room, deck)
   return keepTableSlots(origin, base, next)
 }

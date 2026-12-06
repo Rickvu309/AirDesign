@@ -16,6 +16,7 @@ import {
 import { type Member, roomFor, type Row, type Sides, zoneBottoms } from "./zone-column-room.js"
 import type { CardText } from "./card-labels.js"
 import { cardHeightOf, cardsFor } from "./zone-node-cards.js"
+import { layerClash } from "./layer-clash.js"
 import { type Dash, dashedLines } from "./zone-dashes.js"
 import { posterLayout } from "./zone-poster.js"
 import { type Channel, connect, type Gutter, linkRoom, zoneArrows, type ZoneLink } from "./zone-links.js"
@@ -53,7 +54,7 @@ export function layersOf(
   if (crowded !== undefined)
     refuse("elements", `${crowded} holds more than ${String(across)} parts: merge parts, or split the system`)
   const clash = named.find((name) => layers.includes(name))
-  if (clash !== undefined) refuse("elements", `"${clash}" names a part and a layer; name the part apart from its layer`)
+  if (clash !== undefined) refuse("elements", layerClash(clash, elements, [...named, ...layers]))
   return layers
 }
 

@@ -2,7 +2,8 @@ import type { Box, Point } from "@airdesign/doom"
 import { type Child, type LayoutFrame, type Place } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { markPlate } from "./dark-marks.js"
-import { type Channel, type Gutter, rowsLanes } from "./rows-lanes.js"
+import { type Channel, type Gutter, NoGutter, rowsLanes } from "./rows-lanes.js"
+import { gutterLead, reorderable } from "./rows-order.js"
 import { besideHeight, cardRoom, iconBeside, labelledCaption, labelledWords, marked } from "./card-labels.js"
 import { checkLinks, keysFor, type Zone, type ZonePart } from "./zone-layout.js"
 import type { ZoneLink } from "./zone-links.js"
@@ -100,16 +101,32 @@ function cardHeight(part: ZonePart, width: number, kit: Kit) {
   )
 }
 
-export function rowsLayout(
-  { parts, zones, links, limits, gap, sideTop = false, spines = {}, refuse }: RowsInput,
-  kit: Kit,
-): {
+type Rows = {
   readonly child: LayoutFrame
   readonly lanes: ReadonlyMap<string, readonly Channel[]>
   readonly width: number
   readonly height: number
   readonly icons: boolean
-} {
+}
+
+export function rowsLayout(input: RowsInput, kit: Kit): Rows {
+  try {
+    return rowsOnce(input, kit)
+  } catch (error) {
+    if (!(error instanceof NoGutter)) throw error
+    try {
+      return input.refuse("links", gutterLead(error, input.links))
+    } catch (refusal) {
+      if (refusal instanceof Error) reorderable.set(refusal, "gutter")
+      throw refusal
+    }
+  }
+}
+
+function rowsOnce(
+  { parts, zones, links, limits, gap, sideTop = false, spines = {}, refuse }: RowsInput,
+  kit: Kit,
+): Rows {
   const { enclosed, people, side: outside } = bands(parts, zones, refuse)
   const spineOf = (name = "") => outside.find((part) => name.trim() !== "" && part.name.trim() === name.trim())
   const topSpine = spineOf(spines.top)

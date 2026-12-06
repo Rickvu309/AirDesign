@@ -378,7 +378,7 @@ describe("the architecture block with zones", () => {
       links: [...cloud.links, { from: "Load balancer", to: "Refunds", over: "HTTP" }],
     }
     expect(await refused(blockScript("architecture", stacked))).toMatch(
-      /need \d+ px of height and it holds 680 px\. Use shorter text or fewer items\. Let fewer links leave or reach one part, or split the system over two slides/,
+      /need \d+ px of height and it holds 680 px\. Over by \d+ px\..* Use shorter text or fewer items\. Let fewer links leave or reach one part, or split the system over two slides/,
     )
     const oneWord = { ...cloud, links: [{ ...cloud.links[0]!, says: "Sends" }, ...cloud.links.slice(1)] }
     expect(await refused(blockScript("architecture", oneWord))).toContain(

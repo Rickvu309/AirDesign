@@ -175,6 +175,9 @@ export const componentView = defineBlock({
   layout: "graph",
   purpose: "Show one container's components, their interfaces and what calls them.",
   guidance: `Give one container in zones, with its technology and its job in does. Match a component's layer to that name. Leave layer empty for a Person, a neighbouring container or an external software system. Write each component's type as "Component" and give it a technology or write "Technology undecided". For every call that crosses the container's edge, put the interface in provides on the component that receives the call and in requires on the component that makes it; the card keeps its does line and adds them. Use says for the action and over for the protocol. Name a finding the diagram shows. ${neighbours}`,
+  fitNotes: [
+    "List parts in the order the main flow runs. Cards fill each boundary left to right, then wrap; outside parts sit to the right and people above. A link must join cards that sit side by side or one above the other. A link that skips a card, or crosses a wrapped row, is refused with the order to use. Keep `says` to 10 characters or fewer here.",
+  ],
   advice: split,
   bodyWidthAdvice: {
     field: "elements",

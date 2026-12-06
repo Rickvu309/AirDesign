@@ -90,7 +90,7 @@ function roles(elements: readonly ZonePart[], flows: readonly ZoneLink[]) {
       : undefined) ??
     refuse("links", `add one Dead-letter queue and a link to it from ${first!.layer} that states when a job goes there`)
   if (!/\b(after|receives?|attempts?|tries|times|count|exceeds?|fails?)\b/i.test(exit.says ?? ""))
-    refuse("links", 'state when a job goes to the dead-letter queue, such as "Failed on 5th receive"')
+    refuse("links", 'state when a job goes to the dead-letter queue, in two short words, such as "After 5 tries"')
   return { work, dead: dead[0]! }
 }
 

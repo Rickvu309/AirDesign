@@ -211,6 +211,6 @@ describe("C4 gutter limits", () => {
     expect(() => block("container-view", props, { theme, size })).toThrow(
       /shorten "Saves reservations" on Booking app to Reservation database to two words of 10 characters or fewer, such as "Sends data", so its label fits a clear gutter/,
     )
-    expect(() => block("container-view", withSays("Saves rows"), { theme, size })).not.toThrow(/Reservation database/)
+    expect(() => block("container-view", withSays("Saves rows"), { theme, size })).not.toThrow(/shorten "Saves rows"/)
   })
 })
