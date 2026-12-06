@@ -154,6 +154,7 @@ export const architecture = defineBlock({
           limits: { most: poster.layers, across: poster.across },
           growth: 1,
           form: "poster",
+          cards: "bracketed",
           refuse: split,
         },
         kit,
@@ -172,6 +173,7 @@ export const architecture = defineBlock({
           growth: kit.number("{sizing.architecture.growth}"),
           neighboursOnly: true,
           routing: "lanes",
+          cards: "bracketed",
           refuse,
         },
         kit,
@@ -192,8 +194,17 @@ export const architecture = defineBlock({
     checkLinks(links, rankOf, { zoned: false, neighboursOnly: true, refuse })
     checkPath(path, links, refuse)
     const keyFor = keysFor(elements, layers)
-    const height = cardHeightOf(elements, kit.number("{sizing.serviceCard.w}"), kit)
-    const cardsIn = cardsFor(elements, path, keyFor, { sizing: { w: "fill", h: "fill", maxW: "{sizing.node}" } }, kit)
+    const height = cardHeightOf(elements, kit.number("{sizing.serviceCard.w}"), kit, true, "bracketed")
+    const cardsIn = cardsFor(
+      elements,
+      path,
+      keyFor,
+      { sizing: { w: "fill", h: "fill", maxW: "{sizing.node}" } },
+      kit,
+      undefined,
+      [],
+      "bracketed",
+    )
     const bands = layers.map((layer, rank) =>
       kit.part(
         "boundary",

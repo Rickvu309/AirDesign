@@ -138,7 +138,6 @@ export const dataMesh = defineBlock({
   purpose: "Show domains owning data products, read through ports and listed in one catalogue.",
   guidance,
   checkLines: true,
-  cards: "labelled",
   checkInput,
   formOf,
   minimum: (input, _form, kit) =>

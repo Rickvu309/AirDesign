@@ -135,7 +135,6 @@ function drawing(input: ComponentInput, finding: string, regionWidth: number, ki
         },
       ],
       links: input.links,
-      cards: "labelled",
       limits: { across, cardWidth: slot },
       gap: {
         column: kit.number("{sizing.componentView.columnGap}"),
@@ -173,7 +172,6 @@ export const componentView = defineBlock({
   need: "explain",
   family: "architecture-diagrams",
   checkLines: true,
-  cards: "labelled",
   layout: "graph",
   purpose: "Show one container's components, their interfaces and what calls them.",
   guidance: `Give one container in zones, with its technology and its job in does. Match a component's layer to that name. Leave layer empty for a Person, a neighbouring container or an external software system. Write each component's type as "Component" and give it a technology or write "Technology undecided". For every call that crosses the container's edge, put the interface in provides on the component that receives the call and in requires on the component that makes it; the card keeps its does line and adds them. Use says for the action and over for the protocol. Name a finding the diagram shows. ${neighbours}`,

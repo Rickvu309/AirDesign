@@ -137,7 +137,6 @@ const block = defineBlock({
   purpose: "Map a partition key's ranges or hash buckets to shards and their replicas.",
   layout: "graph",
   checkLines: true,
-  cards: "labelled",
   guidance:
     'Supply key, strategy, ranges, parts, zones and links together. Order ranges or hash buckets by their bounds. For range strategy, give bounds (for example “Lower bound inclusive, upper bound exclusive”) and list shard parts in key order. For hash, keep each shard’s buckets contiguous so their lines can reach it. Use parts of type "shard" and "replica", with each replica’s layer naming its host zone and role naming its actual role. Link from the shard to each replica with over "Replica group". Mark a measured hot spot with one hot entry whose target is "range" or "shard", name matches its label or name, and load describes the observed load. Use at most five buckets or ranges. Four shards fit the standard slide and five fit the wide slide. Split larger diagrams into titled key-space windows.',
   minimum: ({ parts }, _form, kit) => ({

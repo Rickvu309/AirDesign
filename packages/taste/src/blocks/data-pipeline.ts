@@ -10,8 +10,6 @@ import { stagePoster } from "./stage-poster.js"
 import type { ZonePart } from "./zone-layout.js"
 import type { ZoneLink } from "./zone-links.js"
 
-const cards = "labelled" as const
-
 const parts = [
   {
     name: "orders_raw",
@@ -146,7 +144,6 @@ function system(elements: readonly ZonePart[], flows: readonly ZoneLink[], width
         across: kit.number("{sizing.dataPipeline.partsPerStage}"),
       },
       cardStyle: (part) => (dataset(part) ? { tone: "light", emphasis: "emphasised" } : { tone: "quiet" }),
-      cards,
       refuse,
     },
     kit,
@@ -161,7 +158,7 @@ function key(kit: Kit, sizing: Parameters<Kit["part"]>[2]) {
       sampleSize: "diagram",
       entries: [
         { part: "swatch", props: { mark: "group" }, words: "Stage" },
-        { part: "arrow", words: linkKey("Lineage: data", "transport", cards) },
+        { part: "arrow", words: linkKey("Lineage: data", "transport") },
       ],
     },
     sizing,
@@ -228,7 +225,6 @@ function posterOf(
       room,
       limits: { most: poster.stages, across: poster.across },
       cardStyle: (part) => (dataset(part) ? { tone: "light", emphasis: "emphasised" } : { tone: "quiet" }),
-      cards,
       refuse,
       split: cut,
       key: (at) => posterKey(kit, at),
@@ -263,7 +259,6 @@ export const dataPipeline = defineBlock({
   name: "data-pipeline",
   need: "explain",
   family: "architecture-diagrams",
-  cards,
   checkLines: true,
   purpose: "Trace named datasets and transform jobs across pipeline stages.",
   guidance:

@@ -129,10 +129,9 @@ export function stepRoute(
         local: new Map([...local].map(([name, marks]) => [name, [badges(kit, marks, card)]])),
         link: ({ from, to, over, says }) => ({
           active: numbers.has(hopId(from, to)),
-          label: says?.trim() ? linkKey(says, over, "labelled") : over.trim(),
+          label: says?.trim() ? linkKey(says, over) : over.trim(),
         }),
       },
-      cards: "labelled",
       refuse,
     },
     kit,

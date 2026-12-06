@@ -322,7 +322,7 @@ export function zoneLayout(
     emphasisePath = false,
     plainLabels = false,
     dashed = () => false,
-    cards = "bracketed",
+    cards = "labelled",
     spread = false,
     shaded = [],
     refuse,
@@ -449,9 +449,9 @@ export function zoneLayout(
             absolute: true,
           }),
       kit,
-      cards,
       card,
       shaded,
+      cards,
     )
     const { child, gutters, columns, zoneSides, cardTop } = zonedSystem(
       row,

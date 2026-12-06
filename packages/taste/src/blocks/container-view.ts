@@ -98,7 +98,6 @@ function drawing(input: ContainerInput, finding: string, form: RowsForm, kit: Ki
     {
       ...input,
       parts,
-      cards: "labelled",
       limits: { across, ...(compact ? { cardWidth: kit.number("{sizing.containerView.denseCard.w}") } : {}) },
       gap: {
         column: kit.number(compact ? "{sizing.containerView.denseColumnGap}" : "{sizing.containerView.columnGap}"),
@@ -140,7 +139,6 @@ function posterDrawing(input: ContainerInput, finding: string, system: string, k
     {
       ...input,
       parts: drawnParts(input, kit.number("{sizing.containerView.poster.icons}") > 0),
-      cards: "labelled",
       limits: { across: poster.across, cardWidth: kit.number("{sizing.containerView.poster.card.w}") },
       gap: {
         column: kit.number("{sizing.containerView.poster.columnGap}"),
@@ -175,7 +173,6 @@ export const containerView = defineBlock({
   need: "explain",
   family: "architecture-diagrams",
   checkLines: true,
-  cards: "labelled",
   layout: "graph",
   purpose: "Show a C4 system's deployable applications, stores and external collaborators.",
   guidance: `Give one system boundary in zones. Match a container's layer to that name. Leave layer empty for a Person or an external software system. Give each container a technology or write "Technology undecided". Link each outsider directly to a container. Use says for the action and over for the protocol. Name a finding the diagram shows. Size auto moves past six containers to the poster, up to nine. ${neighbours}`,

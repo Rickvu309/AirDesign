@@ -80,7 +80,6 @@ export function failoverPoster(
           limits: { most: Math.max(layers.length, limits.layers), across: limits.across },
           growth: 1,
           form: "poster",
-          cards: "labelled",
           refuse: (field, reason) => (/ px of /.test(reason) ? cut(field, reason) : refuse(field, reason)),
         },
         room,

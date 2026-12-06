@@ -1,7 +1,7 @@
 import type { Child, LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { labelIn, laneLimit, stageLayout, type StageLayout, type StageLayoutInput } from "./stage-layout.js"
-import { besideHeight, cardRoom, iconBeside, labelled, labelledCaption, labelledWords, marked } from "./card-labels.js"
+import { besideHeight, cardRoom, iconBeside, labelledCaption, labelledWords, marked } from "./card-labels.js"
 import { keysFor, type ZonePart } from "./zone-layout.js"
 import { laneArrow, type ZoneLink } from "./zone-links.js"
 
@@ -72,36 +72,27 @@ export function stageBands(input: StageBandsInput, kit: Kit): Pick<StageLayout, 
   const labelRun = kit.number("{sizing.stageLayout.labelRun}")
   const most = kit.number("{sizing.stageLayout.bandLabelLines}")
   const inset = kit.number("{part.node.inset.compact}")
-  const cardText = input.cards ?? "bracketed"
-  const bandHeight = (part: ZonePart) => {
-    if (labelled(cardText))
-      return Math.ceil(
-        besideHeight(
-          labelledCaption(
-            part,
-            cardRoom(
-              kit,
-              width,
-              marked(part.icon) ? kit.number("{part.node.icon}") + kit.number("{part.node.icon.gap}") : 0,
-              inset,
-            ),
+  const bandHeight = (part: ZonePart) =>
+    Math.ceil(
+      besideHeight(
+        labelledCaption(
+          part,
+          cardRoom(
+            kit,
+            width,
+            marked(part.icon) ? kit.number("{part.node.icon}") + kit.number("{part.node.icon.gap}") : 0,
+            inset,
           ),
-          width,
-          {
-            inset: inset,
-            icon: marked(part.icon) ? kit.number("{part.node.icon}") : 0,
-            gap: marked(part.icon) ? kit.number("{part.node.icon.gap}") : 0,
-          },
-          kit,
         ),
-      )
-    const detail = [part.type, part.technology].filter(Boolean).join(": ")
-    const caption = [`**${part.name.trim()}**`, detail === "" ? "" : `[${detail}]`, part.does]
-      .filter(Boolean)
-      .join("\n")
-    const icon = part.icon ? kit.number("{part.node.icon}") + kit.number("{part.node.icon.gap}") : 0
-    return Math.ceil(kit.labelSize(caption, "caption", width - 2 * inset).h + 2 * inset + icon)
-  }
+        width,
+        {
+          inset: inset,
+          icon: marked(part.icon) ? kit.number("{part.node.icon}") : 0,
+          gap: marked(part.icon) ? kit.number("{part.node.icon.gap}") : 0,
+        },
+        kit,
+      ),
+    )
   const placed = [...cards].flatMap(([name, card]) => {
     const own = (band: "above" | "below") => handoffs.filter((each) => each.card === name && each.band === band)
     const title = titles.findLast((each) => each.x <= card.x)
@@ -113,8 +104,8 @@ export function stageBands(input: StageBandsInput, kit: Kit): Pick<StageLayout, 
       const room = each.room - clearance
       const said = { says: each.link.says?.trim() ?? "", over: each.link.over.trim() }
       const label =
-        labelIn(said, room, kit, most, cardText) ??
-        refuse("links", laneLimit({ ...said, name: `${each.link.from} to ${each.link.to}` }, room, kit, most, cardText))
+        labelIn(said, room, kit, most) ??
+        refuse("links", laneLimit({ ...said, name: `${each.link.from} to ${each.link.to}` }, room, kit, most))
       return { ...each, label, at: card }
     })
   })
@@ -132,32 +123,29 @@ export function stageBands(input: StageBandsInput, kit: Kit): Pick<StageLayout, 
   const bottomY = systemY + child.props.box.h + gapBelow
   const bandBoxes = { above: box(0, 0, width, top), below: box(0, bottomY, width, bandHeight(below)) }
   const bandCard = (part: ZonePart, at: Box) => {
-    const beside = labelled(cardText)
     const node = kit.part(
       "node",
       {
         name: keyFor(part.name),
         text: part.name,
-        ...(beside
-          ? labelledWords(
-              part,
-              cardRoom(
-                kit,
-                at.w,
-                marked(part.icon) ? kit.number("{part.node.icon}") + kit.number("{part.node.icon.gap}") : 0,
-                inset,
-              ),
-            )
-          : { type: part.type, technology: part.technology, does: part.does }),
+        ...labelledWords(
+          part,
+          cardRoom(
+            kit,
+            at.w,
+            marked(part.icon) ? kit.number("{part.node.icon}") + kit.number("{part.node.icon.gap}") : 0,
+            inset,
+          ),
+        ),
         icon: part.icon ?? "",
         size: "detail",
         inset: "compact",
-        align: beside ? "left" : "center",
+        align: "left",
         ...input.cardStyle?.(part),
       },
       { box: at, sizing: { w: "fixed", h: "fixed", minH: at.h, maxH: at.h }, absolute: true },
     )
-    return beside && marked(part.icon) ? iconBeside(node) : node
+    return marked(part.icon) ? iconBeside(node) : node
   }
   const arrows: Child[] = placed.map(({ link, band, x, label, at, down }) => {
     const card = { ...at, y: at.y + systemY }

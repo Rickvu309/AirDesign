@@ -6,8 +6,6 @@ import { stageLayout } from "./stage-layout.js"
 import type { ZonePart } from "./zone-layout.js"
 import type { ZoneLink } from "./zone-links.js"
 
-const cards = "labelled" as const
-
 const topic = "clickstream"
 const group = "sessionizer"
 
@@ -108,7 +106,6 @@ export const streamingPipeline = defineBlock({
   name: "streaming-pipeline",
   need: "explain",
   family: "architecture-diagrams",
-  cards,
   checkLines: true,
   purpose: "Map a keyed topic's partitions to the consumer-group members that own them.",
   guidance:
@@ -168,7 +165,6 @@ export const streamingPipeline = defineBlock({
         width: w,
         limits: { most, across: kit.number("{sizing.streamingPipeline.lanes}") },
         cardStyle: () => ({ tone: "quiet" }),
-        cards,
         notes,
         refuse,
       },
@@ -186,7 +182,7 @@ export const streamingPipeline = defineBlock({
         sampleSize: "diagram",
         entries: [
           { part: "swatch", props: { mark: "group" }, words: "Stage" },
-          { part: "arrow", words: linkKey("Records", "protocol", cards) },
+          { part: "arrow", words: linkKey("Records", "protocol") },
         ],
       },
       aligned,

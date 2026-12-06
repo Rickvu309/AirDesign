@@ -63,7 +63,6 @@ export function hubPoster(
           limits: { most: poster.layers, across: poster.across },
           growth: 1,
           form: "poster",
-          cards: "labelled",
           refuse: (field, note) => (/ px of /.test(note) ? split(field, note) : refuse(field, note)),
         },
         room,

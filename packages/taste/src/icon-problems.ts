@@ -5,13 +5,9 @@ import { deckStyle } from "./styles.js"
 
 export type IconProblem = { readonly node: NodeId; readonly code: "icon-off-style"; readonly style: string }
 
-const declaresLabelledCards = (block: string) => blockDefinitions.get(block)?.cards === "labelled"
+const isArchitectureDiagram = (block: string) => blockDefinitions.get(block)?.family === "architecture-diagrams"
 
-export function iconProblems(
-  doom: Doom,
-  slides: readonly NodeId[],
-  labelledCards = declaresLabelledCards,
-): readonly IconProblem[] {
+export function iconProblems(doom: Doom, slides: readonly NodeId[]): readonly IconProblem[] {
   const style = deckStyle(deckOf(doom).theme)
   if (style.icons !== "none") return []
   const found: IconProblem[] = []
@@ -19,7 +15,7 @@ export function iconProblems(
     for (const child of childrenOf(doom, id)) {
       if (propOf(child, "hidden") === true) continue
       const origin = propOf(child, "origin")
-      if (origin !== undefined && labelledCards(origin.block)) continue
+      if (origin !== undefined && isArchitectureDiagram(origin.block)) continue
       if (propOf(child, "geometry")?.kind === "icon")
         found.push({ node: child.id, code: "icon-off-style", style: style.name })
       walk(child.id)

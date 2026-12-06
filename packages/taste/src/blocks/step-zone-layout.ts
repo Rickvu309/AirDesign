@@ -1,6 +1,5 @@
 import { type Child, type LayoutFrame, type Place, noPadding } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
-import { labelled, type CardText } from "./card-labels.js"
 import {
   checkLinks,
   keysFor,
@@ -172,7 +171,6 @@ export function stepZoneLayout(
     links,
     limits,
     routeLook,
-    cards = "bracketed",
     refuse,
   }: {
     readonly parts: readonly ZonePart[]
@@ -180,7 +178,6 @@ export function stepZoneLayout(
     readonly links: readonly ZoneLink[]
     readonly limits: LayerLimits
     readonly routeLook: RouteLook
-    readonly cards?: CardText
     readonly refuse: Refuse
   },
   kit: Kit,
@@ -203,15 +200,10 @@ export function stepZoneLayout(
   const keyFor = keysFor(parts, layers, zones)
   const { card, gap } = routeLook.spacing
   const spaced = { card: Math.floor(card), gap: Math.floor(gap) }
-  const height = cardHeightOf(parts, spaced.card, kit, true, cards)
+  const height = cardHeightOf(parts, spaced.card, kit)
   const place: Place = { box: box(spaced.card, height), sizing: { w: "fixed", h: "fixed" } }
-  const cardsIn = cardsFor(parts, [], keyFor, place, kit, cards, spaced.card)
-  const iconRoom = kit.number("{part.node.icon}") + kit.number("{part.node.icon.gap}")
-  const heightOf = (part: ZonePart) => {
-    const own = cardHeightOf([part], spaced.card, kit, true, cards)
-    if (labelled(cards)) return own
-    return part.icon?.trim() ? height : own - iconRoom
-  }
+  const cardsIn = cardsFor(parts, [], keyFor, place, kit, spaced.card)
+  const heightOf = (part: ZonePart) => cardHeightOf([part], spaced.card, kit)
   const partsByKey = new Map(parts.map((part) => [keyFor(part.name), part]))
   const columns = (layer: string) =>
     cardsIn(layer).flatMap<Child>((card) => {

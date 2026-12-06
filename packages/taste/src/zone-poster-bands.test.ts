@@ -101,7 +101,7 @@ describe("a labelled poster's protocol labels", () => {
   it.each(styles.map(({ id, theme }) => [id, theme] as const))(
     "leave room to paint wider than their measured words in %s",
     (_, theme) => {
-      const { boxes, textWidths } = drawing(theme, { ...twoBands, cards: "labelled" })
+      const { boxes, textWidths } = drawing(theme, twoBands)
       const labels = [...textWidths].filter(([name]) => name.endsWith(" protocol"))
       expect(labels.length).toBe(twoBands.links.length)
       for (const [name, ink] of labels) expect(boxes.get(name)!.w, name).toBeGreaterThanOrEqual(ink + 24)

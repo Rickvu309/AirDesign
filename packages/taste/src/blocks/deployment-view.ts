@@ -80,7 +80,6 @@ export const deploymentView = defineBlock({
   need: "explain",
   family: "architecture-diagrams",
   checkLines: true,
-  cards: "labelled",
   purpose: "Show where containers run in one environment: nested hosts with instance counts.",
   guidance: [
     "Use `kubernetes-cluster` for control planes, Pods and Service selection, and `architecture` for cloud-service cards in layers.",
@@ -139,7 +138,6 @@ export const deploymentView = defineBlock({
               growth: 1,
               form: "poster",
               spread: true,
-              cards: "labelled",
               refuse: split,
             },
             page,
@@ -155,7 +153,6 @@ export const deploymentView = defineBlock({
         growth: kit.number("{sizing.deploymentView.growth}"),
         neighboursOnly: true,
         routing: "lanes",
-        cards: "labelled",
         refuse,
       },
       kit,

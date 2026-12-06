@@ -320,7 +320,7 @@ function markedSites(
     const { leg, start: a, end: b, direction, fetch } = route
     const x = b.x - a.x
     const y = b.y - a.y
-    const text = linkKey(leg.says?.trim() ?? "", leg.over, "labelled").trim()
+    const text = linkKey(leg.says?.trim() ?? "", leg.over).trim()
     const w = Math.min(nameWidth, kit.labelSize(text, "caption").w + textRoom)
     const { h } = kit.labelSize(text, "caption", w)
     const name = names[index]!
@@ -383,7 +383,6 @@ export const edgeNetwork = defineBlock({
   purpose: "Map a request from viewers through edge sites to its origin.",
   guidance,
   checkLines: true,
-  cards: "labelled",
   checkInput,
   forms: ["default", "compact"],
   minimum: {

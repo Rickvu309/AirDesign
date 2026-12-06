@@ -186,7 +186,7 @@ export function posterLayout(
     emphasise = false,
     spread = false,
     keyFor,
-    cards: cardText = "bracketed",
+    cards: cardText = "labelled",
     shaded = [],
     refuse,
   }: {

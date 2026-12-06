@@ -136,7 +136,6 @@ function system(elements: readonly ZonePart[], flows: readonly ZoneLink[], width
       rowGap: kit.number("{sizing.agentArchitecture.rowGap}"),
       cardFloor: kit.number("{sizing.agentArchitecture.card}"),
       inset: kit.number("{sizing.agentArchitecture.inset}"),
-      cards: "labelled",
       refuse,
     },
     kit,
@@ -148,7 +147,6 @@ export const agentArchitecture = defineBlock({
   need: "explain",
   family: "architecture-diagrams",
   checkLines: true,
-  cards: "labelled",
   purpose: "Show one deciding AI agent with its model, tools, memory and guardrail.",
   guidance:
     "Use for what one AI agent is made of. Give exactly one part type Agent, and others type Model, Tool, Memory or Guardrail. Optionally give the app the prompt comes from type Channel and link it to the guardrail. List stages left to right in elements.layer: inputs such as the channel, the guardrail and memory, the agent, then its model and tools. Link the agent to every capability, return each tool result and memory write to the bottom card of its stage, and put the guardrail on the exchange it checks. Use two words or more in says for the call, result, read or write, and over for how it travels. For two or more deciding agents, use multi-agent-system. For retrieval over an indexed corpus, use rag-pipeline. Write the finding in title.",
@@ -189,7 +187,7 @@ export const agentArchitecture = defineBlock({
         entries: [
           { part: "swatch", props: { mark: "part" }, words: "Part" },
           { part: "swatch", props: { mark: "group" }, words: "Stage" },
-          { part: "arrow", words: linkKey("Link: what moves,", "protocol in bold", "labelled") },
+          { part: "arrow", words: linkKey("Link: what moves,", "protocol in bold") },
         ],
       },
       aligned,

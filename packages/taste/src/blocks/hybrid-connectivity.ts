@@ -1,7 +1,7 @@
 import { choice, counts, items, names, text, type Item } from "../block-props.js"
 import type { Kit } from "../parts/define-part.js"
 import type { LegendEntry } from "../parts/legend.js"
-import { protocolWord, type CardText } from "./card-labels.js"
+import { protocolWord } from "./card-labels.js"
 import { titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 import { hybridPoster, poster } from "./hybrid-connectivity-poster.js"
@@ -11,7 +11,6 @@ import type { ZoneLink } from "./zone-links.js"
 
 const limits = counts({ estates: 2, parts: 8, links: 2, path: 2, zones: 4 })
 const flat = { t: 0, r: 0, b: 0, l: 0 }
-const cards: CardText = "labelled"
 const sizes = ["auto", "slide", "poster"] as const
 
 type Zone = Item<"name" | "icon", "within">
@@ -179,7 +178,7 @@ function keyOf(kit: Kit, highlighted: boolean) {
     { part: "swatch", props: { mark: "part" }, words: "Backup" },
   ]
   const entries: LegendEntry[] = [
-    { part: "arrow", words: protocolWord("Transport, capacity", cards) },
+    { part: "arrow", words: protocolWord("Transport, capacity") },
     ...(highlighted ? routes : []),
     { part: "swatch", props: { mark: "group" }, words: "Estate edge" },
   ]
@@ -191,7 +190,6 @@ export const hybridConnectivity = defineBlock({
   need: "explain",
   family: "architecture-diagrams",
   checkLines: true,
-  cards,
   purpose: "Show the circuits and gateways between on-premises and cloud estates.",
   guidance: `Name two top-level zones, one On-premises and one Cloud. Give each estate one layer with up to two parts. Give up to two transport links. Set each endpoint’s type to Gateway, Router or VPN device. Put the circuit or tunnel, provider location if known, and bandwidth in Mbps or Gbps in over. With several links, give the two normal-route gateways in path and use says to name the traffic on the normal link and the condition on the backup. Size auto turns a larger estate into a wide-slide poster of up to ${String(poster.parts)} parts, ${String(poster.frames)} frames and ${String(poster.links)} links, with one provider-location frame between the estates. Give each part a does line, give the normal route as up to ${String(poster.path)} hops in path, and write each hop's says as a verb phrase.`,
   layout: "graph",
@@ -246,7 +244,6 @@ export const hybridConnectivity = defineBlock({
         growth: isSingle({ elements, zones, links }) ? 1 : kit.number("{sizing.hybridConnectivity.growth}"),
         neighboursOnly: true,
         routing: "lanes",
-        cards,
         refuse,
       },
       kit,

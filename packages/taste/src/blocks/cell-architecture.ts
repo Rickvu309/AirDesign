@@ -69,7 +69,6 @@ export const cellArchitecture = defineBlock({
   need: "explain",
   family: "architecture-diagrams",
   checkLines: true,
-  cards: "labelled",
   purpose: "Show a router sending keys to identical cells, and one failed cell.",
   guidance: [
     "Use `high-availability` for mirrored zones with no router or blast radius.",
@@ -115,7 +114,6 @@ export const cellArchitecture = defineBlock({
           neighboursOnly: form === "slide",
           shaded: drawn.failed,
           ...(form === "poster" ? { form } : { routing: "lanes" as const }),
-          cards: "labelled",
           refuse: form === "poster" ? split : refuse,
         },
         page,

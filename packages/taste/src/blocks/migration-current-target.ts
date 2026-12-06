@@ -3,7 +3,6 @@ import type { Child } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import type { LegendEntry } from "../parts/legend.js"
 import { titleMeaning } from "./chart.js"
-import type { CardText } from "./card-labels.js"
 import { defineBlock } from "./define-block.js"
 import { migrationPoster, poster } from "./migration-current-target-poster.js"
 import { zoneLayout, type ZonePart } from "./zone-layout.js"
@@ -11,7 +10,6 @@ import type { PosterMark } from "./zone-poster-page.js"
 
 const limits = counts({ zones: 4, standardZones: 3, id: 4 })
 const flat = { t: 0, r: 0, b: 0, l: 0 }
-const cards: CardText = "labelled"
 const panels = ["Current", "Target"] as const
 const sizes = ["auto", "slide", "poster"] as const
 const statuses = ["Kept", "Moved", "Replaced", "Added", "Removed"] as const
@@ -236,7 +234,6 @@ export const migrationCurrentTarget = defineBlock({
   need: "compare",
   family: "architecture-diagrams",
   checkLines: true,
-  cards,
   purpose: "Compare current and target architecture by stable part IDs and change marks.",
   guidance: [
     "Use `before-and-after` for two views with no part mapping and `migration-flow` for the route of the move and its cutover.",
@@ -300,7 +297,6 @@ export const migrationCurrentTarget = defineBlock({
         limits: { most: limits.zones, across: panels.length },
         growth: kit.number("{sizing.migrationCurrentTarget.growth}"),
         routing: "lanes",
-        cards,
         plainLabels: true,
         refuse,
       },

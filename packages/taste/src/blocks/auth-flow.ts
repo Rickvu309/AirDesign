@@ -115,7 +115,6 @@ export const authFlow = defineBlock({
   need: "explain",
   family: "architecture-diagrams",
   checkLines: true,
-  cards: "labelled",
   layout: "graph",
   purpose: "Trace token issuance, presentation and validation across named trust domains.",
   guidance:

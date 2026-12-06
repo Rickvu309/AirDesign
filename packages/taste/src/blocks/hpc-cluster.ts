@@ -77,7 +77,6 @@ export const hpcCluster = defineBlock({
   need: "explain",
   family: "architecture-diagrams",
   checkLines: true,
-  cards: "labelled",
   purpose: "Show a parallel compute cluster: scheduler, partitions, fabric and storage.",
   guidance: [
     "Use `kubernetes-cluster` for orchestrated Pods and a control plane, and `rack` for equipment in slots.",
@@ -131,7 +130,6 @@ export const hpcCluster = defineBlock({
           growth: form === "poster" ? 1 : kit.number("{sizing.hpcCluster.growth}"),
           neighboursOnly: true,
           ...(form === "poster" ? { form } : { routing: "lanes" as const }),
-          cards: "labelled",
           refuse: form === "poster" ? split : refuse,
         },
         page,

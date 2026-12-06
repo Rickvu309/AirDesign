@@ -17,7 +17,7 @@ export const rowPlace = (w: number, h: number, x: number, y: number): Place => (
 export function serviceRow(parts: readonly ZonePart[], gap: number, kit: Kit, minimumHeight = 0) {
   const layers = parts.map(({ layer }) => layer.trim())
   const w = kit.number("{sizing.serviceCard.w}")
-  const h = Math.max(minimumHeight, cardHeightOf(parts, w, kit, true, "labelled"))
+  const h = Math.max(minimumHeight, cardHeightOf(parts, w, kit))
   const name = keysFor(parts, layers)
   const x = (at: number) => at * (w + gap)
   return {
@@ -34,7 +34,6 @@ export function serviceRow(parts: readonly ZonePart[], gap: number, kit: Kit, mi
           name,
           rowPlace(w, h, x(at), y),
           kit,
-          "labelled",
           w,
         )(layer).map((card): Child => {
           const text = card.props?.text

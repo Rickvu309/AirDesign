@@ -6,8 +6,6 @@ import { stageLayout } from "./stage-layout.js"
 import type { ZonePart } from "./zone-layout.js"
 import type { ZoneLink } from "./zone-links.js"
 
-const cards = "labelled" as const
-
 const pool = "Workers"
 
 const parts = [
@@ -100,7 +98,6 @@ export const queueWorkers = defineBlock({
   name: "queue-workers",
   need: "explain",
   family: "architecture-diagrams",
-  cards,
   checkLines: true,
   purpose: "Show one work queue feeding a worker pool, with its retry and dead-letter exit.",
   guidance:
@@ -134,7 +131,6 @@ export const queueWorkers = defineBlock({
         width: w,
         limits: { most, across: kit.number("{sizing.queueWorkers.workers}") },
         cardStyle: () => ({ tone: "quiet" }),
-        cards,
         refuse,
       },
       kit,
@@ -151,7 +147,7 @@ export const queueWorkers = defineBlock({
         sampleSize: "diagram",
         entries: [
           { part: "swatch", props: { mark: "group" }, words: "Stage" },
-          { part: "arrow", words: linkKey("Job moves", "protocol", cards) },
+          { part: "arrow", words: linkKey("Job moves", "protocol") },
         ],
       },
       aligned,
