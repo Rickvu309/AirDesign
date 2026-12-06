@@ -1,74 +1,84 @@
 import { choice, focusIn, items, text, keysOf } from "../block-props.js"
-import { type Child, type LayoutProps, noPadding, originBox } from "../block-tree.js"
+import {
+  type Child,
+  type LayoutFrame,
+  type LayoutProps,
+  columnFrame,
+  gridFrame,
+  originBox,
+  rowFrame,
+} from "../block-tree.js"
 import { signs } from "../parts/operator.js"
 import { defineBlock } from "./define-block.js"
 
 const joins = { "×": "Times", "+": "Plus", "−": "Minus", "÷": "Over" } as const
 const hug = { w: "hug", h: "hug" } as const
 const inset = { t: "{inset.card}", r: "{inset.card}", b: "{inset.card}", l: "{inset.card}" } as const
+const rowInset = { ...inset, t: "{space.600}", b: "{space.600}" } as const
 
 type Form = "row" | "result below" | "stacked"
 type Places = {
-  readonly root: LayoutProps
+  readonly frame: (children: readonly Child[]) => LayoutFrame
   readonly term: (at: number) => LayoutProps
   readonly join: (at: number) => LayoutProps
   readonly equals: LayoutProps
-  readonly result: LayoutProps
+  readonly result: Parameters<typeof columnFrame<Child>>[1]
 }
+
+const place = { box: originBox("{layout.region.body.w}" as const, 0), sizing: { w: "fixed", h: "hug" } } as const
 
 function placesOf(form: Form, count: number): Places {
   const across = count * 2 - 1
   if (form === "row")
     return {
-      root: { layout: { mode: "row", gap: "{space.200}", padding: noPadding, align: "top-left" } },
+      frame: (children) => rowFrame("Driver equation", { ...place, gap: "{space.200}" }, children),
       term: () => ({}),
       join: () => ({}),
       equals: {},
       result: {
-        sizing: { w: "hug", h: "fill" },
-        layout: {
-          mode: "column",
-          gap: "{space.100}",
-          padding: inset,
-          align: "top-left",
-        },
+        sizing: { w: "fill", h: "fill", minW: "{sizing.driverEquation.resultCard}" },
+        gap: "{space.200}",
+        padding: rowInset,
       },
     }
   if (form === "result below")
     return {
-      root: {
-        layout: {
-          mode: "grid",
-          columns: Array.from({ length: across }, (_, at) => (at % 2 === 0 ? { fr: 1 } : "hug")),
-          rows: ["hug"],
-          gap: "{space.200}",
-          padding: noPadding,
-        },
-      },
+      frame: (children) =>
+        gridFrame(
+          "Driver equation",
+          {
+            ...place,
+            columns: Array.from({ length: across }, (_, at) => (at % 2 === 0 ? { fr: 1 } : "hug")),
+            rows: ["hug"],
+            gap: "{space.200}",
+          },
+          children,
+        ),
       term: (at) => ({ cell: { row: 0, col: at * 2 } }),
       join: (at) => ({ cell: { row: 0, col: at * 2 - 1 } }),
       equals: { sizing: { w: "fill", h: "hug" }, cell: { row: 1, col: 0, colSpan: across } },
       result: {
         sizing: { w: "fill", h: "hug" },
         cell: { row: 2, col: 0, colSpan: across },
-        layout: { mode: "column", gap: "{space.100}", padding: noPadding, align: "top-center" },
+        gap: "{space.100}",
+        align: "top-center",
       },
     }
   return {
-    root: {
-      layout: { mode: "grid", columns: ["hug", { fr: 1 }], rows: ["hug"], gap: "{space.200}", padding: noPadding },
-    },
+    frame: (children) =>
+      gridFrame(
+        "Driver equation",
+        { ...place, columns: ["hug", { fr: 1 }], rows: ["hug"], gap: "{space.200}" },
+        children,
+      ),
     term: (at) => ({ cell: { row: at, col: 1 } }),
     join: (at) => ({ cell: { row: at, col: 0 } }),
     equals: { cell: { row: count, col: 0 } },
     result: {
+      sizing: { w: "hug", h: "fill" },
       cell: { row: count, col: 1 },
-      layout: {
-        mode: "column",
-        gap: "{space.100}",
-        padding: { t: 0, r: 0, b: 0, l: "{inset.card}" },
-        align: "top-left",
-      },
+      gap: "{space.100}",
+      padding: { t: 0, r: 0, b: 0, l: "{inset.card}" },
     },
   }
 }
@@ -112,6 +122,7 @@ export const driverEquation = defineBlock({
       drivers.map(({ name }) => name),
     )
     const places = placesOf(form, drivers.length)
+    const boxed = form === "row"
     const keys = keysOf(drivers.map(({ name }) => name))
     const terms = drivers.flatMap(({ name, note }, at): Child[] => [
       ...(at === 0
@@ -125,8 +136,8 @@ export const driverEquation = defineBlock({
           ...places.term(at),
           layout: {
             mode: "column",
-            gap: "{space.100}",
-            padding: inset,
+            gap: boxed ? "{space.200}" : "{space.100}",
+            padding: boxed ? rowInset : inset,
             align: "top-left",
           },
           children: [
@@ -136,8 +147,7 @@ export const driverEquation = defineBlock({
         },
       ),
     ])
-    const boxed = form === "row"
-    const textPlace = { sizing: hug }
+    const textPlace = boxed ? {} : { sizing: hug }
     const resultParts = [
       kit.part(
         "big-number",
@@ -154,26 +164,17 @@ export const driverEquation = defineBlock({
         ? kit.part("caption", { name: "Note", text: resultNote }, textPlace)
         : kit.part("delta", { name: "Note", comparison: resultNote }, textPlace),
     ]
-    return {
-      type: "frame",
-      name: "Driver equation",
-      props: {
-        box: originBox("{layout.region.body.w}", 0),
-        sizing: { w: "fixed", h: "hug" },
-        ...places.root,
-      },
-      children: [
-        ...terms,
-        kit.part("operator", { name: "Equals", sign: "=" }, places.equals),
-        boxed
-          ? kit.part("node", { name: "Result", treatment: "card" }, { ...places.result, children: resultParts })
-          : {
-              type: "frame",
-              name: "Result",
-              props: { sizing: { w: "hug", h: "fill" }, ...places.result },
-              children: resultParts,
-            },
-      ],
-    }
+    const resultFrame = columnFrame("Result", places.result, resultParts)
+    return places.frame([
+      ...terms,
+      kit.part("operator", { name: "Equals", sign: "=" }, places.equals),
+      boxed
+        ? kit.part(
+            "node",
+            { name: resultFrame.name, treatment: "card" },
+            { ...resultFrame.props, children: resultParts },
+          )
+        : resultFrame,
+    ])
   },
 })

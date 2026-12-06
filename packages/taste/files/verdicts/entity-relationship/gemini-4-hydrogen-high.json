@@ -1,60 +1,113 @@
 {
   "block": "entity-relationship",
-  "definition": "sha256:b74aa883b3acf1df52e81220a5a5c658a065b06d7813580017b69542b2480df5",
+  "definition": "sha256:1f7cc932e541b11d0bbd7d89f461cf8da3d3410392c589d331301cfb11384fb8",
   "checklist": "sha256:d9daba07f84f648bc8889f124826a3b63b75fe4712aad65548eee9b814624fc0",
   "judge": {
     "vendor": "google",
     "model": "gemini-4-hydrogen-high"
   },
-  "date": "2026-12-03",
-  "images": {
-    "clinical": "sha256:915b35a92b0056aeee80d2a104a73262dc5fe4358612a84101f33f66d34f3fee",
-    "consulting": "sha256:cc928bf1e45e6c8791875f0343cbee8ca8a9d46c6a52af144f9a02c01cd8dbdb",
-    "editorial": "sha256:675a1cb6b12e5d4d3a177de3a66eefd9c51b5f94bb268d906b6604966b928840",
-    "midnight": "sha256:6481c6d486a90cd8e06673ddeef12fdef1406f697cb74e53feb186d6cdaa8239",
-    "neutral": "sha256:2c7ec41c39a258c7a256a849e449f666f8aeb3539c9cf4f15171ab8d9ab31215",
-    "technical": "sha256:b19c628c7d5060e9910a1cae455d2c9c3704e2a1dba724030575332cf9c885b0"
-  },
-  "answers": {
-    "clinical": {
-      "entity-relationship-subset": {
-        "answer": "yes",
-        "evidence": "With pale cool-grey entity headers and slate-blue crow's-foot connectors on white, both foreign keys (Order.customer_id and Order line.order_id) are listed and connected by the places and contains lines."
-      }
-    },
-    "consulting": {
-      "entity-relationship-subset": {
-        "answer": "yes",
-        "evidence": "With light-grey entity headers and crisp charcoal lines on white, both associations (Customer places Order and Order contains Order line) appear as labelled relationship lines."
+  "date": "2026-12-06",
+  "images": {},
+  "answers": {},
+  "history": [
+    {
+      "definition": "sha256:b74aa883b3acf1df52e81220a5a5c658a065b06d7813580017b69542b2480df5",
+      "checklist": "sha256:d9daba07f84f648bc8889f124826a3b63b75fe4712aad65548eee9b814624fc0",
+      "images": {
+        "clinical": "sha256:915b35a92b0056aeee80d2a104a73262dc5fe4358612a84101f33f66d34f3fee",
+        "consulting": "sha256:cc928bf1e45e6c8791875f0343cbee8ca8a9d46c6a52af144f9a02c01cd8dbdb",
+        "editorial": "sha256:675a1cb6b12e5d4d3a177de3a66eefd9c51b5f94bb268d906b6604966b928840",
+        "midnight": "sha256:6481c6d486a90cd8e06673ddeef12fdef1406f697cb74e53feb186d6cdaa8239",
+        "neutral": "sha256:2c7ec41c39a258c7a256a849e449f666f8aeb3539c9cf4f15171ab8d9ab31215",
+        "technical": "sha256:b19c628c7d5060e9910a1cae455d2c9c3704e2a1dba724030575332cf9c885b0"
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars with category labels are present; the white slide shows three entity tables (`Customer`, `Order`, `Order line`) connected by crow's-foot `places` and `contains` lines above a two-line key."
-      }
-    },
-    "editorial": {
-      "entity-relationship-subset": {
-        "answer": "yes",
-        "evidence": "On the cream canvas with warm beige headers and dark brown borders, every foreign-key association (places from Customer to Order, contains from Order to Order line) is drawn as a relationship line."
-      }
-    },
-    "midnight": {
-      "entity-relationship-subset": {
-        "answer": "yes",
-        "evidence": "On the midnight-navy slide with rounded dark-slate entity cards and pale-slate crow's-foot connectors, both places and contains relationships are shown as connecting lines."
-      }
-    },
-    "neutral": {
-      "entity-relationship-subset": {
-        "answer": "yes",
-        "evidence": "With rounded off-white entity headers and dark grey lines on white, every association between Customer, Order, and Order line is represented by a crow's-foot connector."
-      }
-    },
-    "technical": {
-      "entity-relationship-subset": {
-        "answer": "yes",
-        "evidence": "On the pale icy canvas with rounded slate headers and navy crow's-foot lines, both Customer-Order (places) and Order-Order line (contains) links are explicitly drawn."
-      }
+      "date": "2026-12-06",
+      "answers": {
+        "clinical": {
+          "entity-relationship-subset": {
+            "answer": "yes",
+            "evidence": "With pale cool-grey entity headers and slate-blue crow's-foot connectors on white, both foreign keys (Order.customer_id and Order line.order_id) are listed and connected by the places and contains lines."
+          }
+        },
+        "consulting": {
+          "entity-relationship-subset": {
+            "answer": "yes",
+            "evidence": "With light-grey entity headers and crisp charcoal lines on white, both associations (Customer places Order and Order contains Order line) appear as labelled relationship lines."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars with category labels are present; the white slide shows three entity tables (`Customer`, `Order`, `Order line`) connected by crow's-foot `places` and `contains` lines above a two-line key."
+          }
+        },
+        "editorial": {
+          "entity-relationship-subset": {
+            "answer": "yes",
+            "evidence": "On the cream canvas with warm beige headers and dark brown borders, every foreign-key association (places from Customer to Order, contains from Order to Order line) is drawn as a relationship line."
+          }
+        },
+        "midnight": {
+          "entity-relationship-subset": {
+            "answer": "yes",
+            "evidence": "On the midnight-navy slide with rounded dark-slate entity cards and pale-slate crow's-foot connectors, both places and contains relationships are shown as connecting lines."
+          }
+        },
+        "neutral": {
+          "entity-relationship-subset": {
+            "answer": "yes",
+            "evidence": "With rounded off-white entity headers and dark grey lines on white, every association between Customer, Order, and Order line is represented by a crow's-foot connector."
+          }
+        },
+        "technical": {
+          "entity-relationship-subset": {
+            "answer": "yes",
+            "evidence": "On the pale icy canvas with rounded slate headers and navy crow's-foot lines, both Customer-Order (places) and Order-Order line (contains) links are explicitly drawn."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "entity-relationship-subset",
+          "reasons": ["Claude and Codex rejudged the updated drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "entity-relationship-subset",
+          "reasons": ["Claude and Codex rejudged the updated drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["Claude and Codex rejudged the updated drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "entity-relationship-subset",
+          "reasons": ["Claude and Codex rejudged the updated drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "entity-relationship-subset",
+          "reasons": ["Claude and Codex rejudged the updated drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "entity-relationship-subset",
+          "reasons": ["Claude and Codex rejudged the updated drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "entity-relationship-subset",
+          "reasons": ["Claude and Codex rejudged the updated drawing"],
+          "settledBy": []
+        }
+      ]
     }
-  }
+  ]
 }

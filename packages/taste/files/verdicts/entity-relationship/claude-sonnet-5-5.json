@@ -1,346 +1,14 @@
 {
   "block": "entity-relationship",
-  "definition": "sha256:b74aa883b3acf1df52e81220a5a5c658a065b06d7813580017b69542b2480df5",
+  "definition": "sha256:1f7cc932e541b11d0bbd7d89f461cf8da3d3410392c589d331301cfb11384fb8",
   "checklist": "sha256:d9daba07f84f648bc8889f124826a3b63b75fe4712aad65548eee9b814624fc0",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-03",
-  "images": {
-    "clinical": "sha256:915b35a92b0056aeee80d2a104a73262dc5fe4358612a84101f33f66d34f3fee",
-    "consulting": "sha256:cc928bf1e45e6c8791875f0343cbee8ca8a9d46c6a52af144f9a02c01cd8dbdb",
-    "editorial": "sha256:675a1cb6b12e5d4d3a177de3a66eefd9c51b5f94bb268d906b6604966b928840",
-    "midnight": "sha256:6481c6d486a90cd8e06673ddeef12fdef1406f697cb74e53feb186d6cdaa8239",
-    "neutral": "sha256:2c7ec41c39a258c7a256a849e449f666f8aeb3539c9cf4f15171ab8d9ab31215",
-    "technical": "sha256:b19c628c7d5060e9910a1cae455d2c9c3704e2a1dba724030575332cf9c885b0"
-  },
-  "answers": {
-    "clinical": {
-      "entity-relationship-entity-scope": {
-        "answer": "yes",
-        "evidence": "Customer, Order and Order line are each one box with a name header and their fields listed inside."
-      },
-      "entity-relationship-cardinality": {
-        "answer": "yes",
-        "evidence": "Both ends of both lines carry paired marks (bar-bar, circle-fork, bar-bar, bar-fork) read with the key's inner (fewest) and outer (most) rule."
-      },
-      "entity-relationship-identity": {
-        "answer": "yes",
-        "evidence": "'places' is dashed (non-identifying, plain FK) and 'contains' is solid (identifying, order_id is in Order line's PK), as the key states."
-      },
-      "entity-relationship-label": {
-        "answer": "yes",
-        "evidence": "Lines say 'places' and 'contains', reading 'Customer places Order' and 'Order contains Order line'."
-      },
-      "entity-relationship-key-roles": {
-        "answer": "yes",
-        "evidence": "Keys marked PK, FK or UK; order_id in Order line carries both 'PK, FK'."
-      },
-      "entity-relationship-trace": {
-        "answer": "yes",
-        "evidence": "Each line runs straight between two neighbouring boxes without passing another entity."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black title on white."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each verb sits on its own line between the two entities it relates."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Entity names Customer, Order, Order line match the title's wording."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "PK, FK and UK are defined in the key under the diagram."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark text on white or pale header, above 4.5:1."
-      },
-      "entity-relationship-subset": {
-        "answer": "yes",
-        "evidence": "Both associations appear as lines: a dashed places line Customer to Order (crow's foot with circle) and a solid contains line Order to Order line; the FK fields customer_id and order_id are listed and each has its line."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No category labels beside horizontal bars: three bordered Customer, Order and Order line tables joined by dashed 'places' and solid 'contains' crow's-foot connectors."
-      }
-    },
-    "consulting": {
-      "entity-relationship-entity-scope": {
-        "answer": "yes",
-        "evidence": "Three boxes, each with a name header and fields inside."
-      },
-      "entity-relationship-cardinality": {
-        "answer": "yes",
-        "evidence": "Both ends of both lines carry inner and outer marks, explained in the key."
-      },
-      "entity-relationship-identity": {
-        "answer": "yes",
-        "evidence": "'places' is dashed and 'contains' is solid, matching the keys."
-      },
-      "entity-relationship-label": {
-        "answer": "yes",
-        "evidence": "'places' and 'contains' read as sentences."
-      },
-      "entity-relationship-key-roles": {
-        "answer": "yes",
-        "evidence": "PK, FK, UK marked; 'PK, FK' on order_id of Order line."
-      },
-      "entity-relationship-trace": {
-        "answer": "yes",
-        "evidence": "Lines join neighbouring boxes directly."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Dark navy title on white."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each verb sits on the line it names."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Entity names match the title."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "PK, FK, UK defined in the key."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark text on white and pale grey."
-      },
-      "entity-relationship-subset": {
-        "answer": "yes",
-        "evidence": "Customer-places-Order (dashed) and Order-contains-Order line (solid) connectors are both drawn, matching the customer_id FK and order_id PK, FK fields; no association lacks a line."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Three entity tables (Customer, Order, Order line) joined by crow's-foot relationships and a key; no horizontal bars."
-      }
-    },
-    "editorial": {
-      "entity-relationship-entity-scope": {
-        "answer": "yes",
-        "evidence": "Three boxes with beige name headers and fields inside."
-      },
-      "entity-relationship-cardinality": {
-        "answer": "yes",
-        "evidence": "Both ends of both lines carry inner and outer marks, explained in the key."
-      },
-      "entity-relationship-identity": {
-        "answer": "yes",
-        "evidence": "Dashed 'places', solid 'contains', as the key says."
-      },
-      "entity-relationship-label": {
-        "answer": "yes",
-        "evidence": "'places' and 'contains' read as sentences."
-      },
-      "entity-relationship-key-roles": {
-        "answer": "yes",
-        "evidence": "PK, FK, UK marked; double 'PK, FK' on Order line's order_id."
-      },
-      "entity-relationship-trace": {
-        "answer": "yes",
-        "evidence": "Lines join neighbouring boxes directly."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black title on cream."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each verb sits on the line it names."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Entity names match the title."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "PK, FK, UK defined in the key."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black text on cream and beige."
-      },
-      "entity-relationship-subset": {
-        "answer": "yes",
-        "evidence": "Brown connector lines labelled places and contains link all three entity tables, covering the customer_id FK in Order and the order_id FK in Order line."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Cream-slide beige-headed tables Customer, Order and Order line joined by crow's-foot lines labelled 'places' and 'contains', plus a key; there are no horizontal bars with category labels."
-      }
-    },
-    "midnight": {
-      "entity-relationship-entity-scope": {
-        "answer": "yes",
-        "evidence": "Three rounded boxes with name headers and fields inside."
-      },
-      "entity-relationship-cardinality": {
-        "answer": "yes",
-        "evidence": "Both ends of both lines carry inner and outer marks, explained in the key."
-      },
-      "entity-relationship-identity": {
-        "answer": "yes",
-        "evidence": "Dashed 'places', solid 'contains', as the key says."
-      },
-      "entity-relationship-label": {
-        "answer": "yes",
-        "evidence": "'places' and 'contains' read as sentences."
-      },
-      "entity-relationship-key-roles": {
-        "answer": "yes",
-        "evidence": "PK, FK, UK marked; 'PK, FK' on Order line's order_id."
-      },
-      "entity-relationship-trace": {
-        "answer": "yes",
-        "evidence": "Lines join neighbouring boxes directly."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "White title on dark navy."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each verb sits on the line it names."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Entity names match the title."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "PK, FK, UK defined in the key."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "White text on dark navy."
-      },
-      "entity-relationship-subset": {
-        "answer": "yes",
-        "evidence": "On the dark slide light grey lines labelled places (dashed, circle and fork) and contains (solid) connect Customer, Order and Order line, so each foreign-key association is drawn."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Dark rounded tables Customer, Order and Order line joined by crow's-foot lines labelled 'places' and 'contains', plus a key; there are no horizontal bars with category labels."
-      }
-    },
-    "neutral": {
-      "entity-relationship-entity-scope": {
-        "answer": "yes",
-        "evidence": "Three rounded boxes with name headers and fields inside."
-      },
-      "entity-relationship-cardinality": {
-        "answer": "yes",
-        "evidence": "Both ends of both lines carry inner and outer marks, explained in the key."
-      },
-      "entity-relationship-identity": {
-        "answer": "yes",
-        "evidence": "Dashed 'places', solid 'contains', as the key says."
-      },
-      "entity-relationship-label": {
-        "answer": "yes",
-        "evidence": "'places' and 'contains' read as sentences."
-      },
-      "entity-relationship-key-roles": {
-        "answer": "yes",
-        "evidence": "PK, FK, UK marked; 'PK, FK' on Order line's order_id."
-      },
-      "entity-relationship-trace": {
-        "answer": "yes",
-        "evidence": "Lines join neighbouring boxes directly."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black title on white."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each verb sits on the line it names."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Entity names match the title."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "PK, FK, UK defined in the key."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black text on white and pale grey."
-      },
-      "entity-relationship-subset": {
-        "answer": "yes",
-        "evidence": "Rounded tables are joined by a dashed places line and a solid contains line with crow's-foot ends; both FK-based associations visible as lines."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Rounded grey-headed tables Customer, Order and Order line joined by crow's-foot lines labelled 'places' and 'contains', plus a key; there are no horizontal bars with category labels."
-      }
-    },
-    "technical": {
-      "entity-relationship-entity-scope": {
-        "answer": "yes",
-        "evidence": "Three boxes with name headers and fields inside."
-      },
-      "entity-relationship-cardinality": {
-        "answer": "yes",
-        "evidence": "Both ends of both lines carry inner and outer marks, explained in the key."
-      },
-      "entity-relationship-identity": {
-        "answer": "yes",
-        "evidence": "Dashed 'places', solid 'contains', as the key says."
-      },
-      "entity-relationship-label": {
-        "answer": "yes",
-        "evidence": "'places' and 'contains' read as sentences."
-      },
-      "entity-relationship-key-roles": {
-        "answer": "yes",
-        "evidence": "PK, FK, UK marked; 'PK, FK' on Order line's order_id."
-      },
-      "entity-relationship-trace": {
-        "answer": "yes",
-        "evidence": "Lines join neighbouring boxes directly."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Dark navy title on near-white."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each verb sits on the line it names."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Entity names match the title."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "PK, FK, UK defined in the key."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark navy text on near-white and pale grey."
-      },
-      "entity-relationship-subset": {
-        "answer": "yes",
-        "evidence": "Navy connectors labelled places (dashed, optional many) and contains (solid, one-or-many) join the three tables; the FKs in Order and Order line each have a relationship line."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars with category labels: three entity tables with PK, FK and UK field rows sit on a pale blue-white ground, linked by 'places' and 'contains' relationship lines."
-      }
-    }
-  },
+  "date": "2026-12-06",
+  "images": {},
+  "answers": {},
   "history": [
     {
       "definition": "sha256:b74aa883b3acf1df52e81220a5a5c658a065b06d7813580017b69542b2480df5",
@@ -732,50 +400,859 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:b74aa883b3acf1df52e81220a5a5c658a065b06d7813580017b69542b2480df5",
+      "checklist": "sha256:d9daba07f84f648bc8889f124826a3b63b75fe4712aad65548eee9b814624fc0",
+      "images": {
+        "clinical": "sha256:915b35a92b0056aeee80d2a104a73262dc5fe4358612a84101f33f66d34f3fee",
+        "consulting": "sha256:cc928bf1e45e6c8791875f0343cbee8ca8a9d46c6a52af144f9a02c01cd8dbdb",
+        "editorial": "sha256:675a1cb6b12e5d4d3a177de3a66eefd9c51b5f94bb268d906b6604966b928840",
+        "midnight": "sha256:6481c6d486a90cd8e06673ddeef12fdef1406f697cb74e53feb186d6cdaa8239",
+        "neutral": "sha256:2c7ec41c39a258c7a256a849e449f666f8aeb3539c9cf4f15171ab8d9ab31215",
+        "technical": "sha256:b19c628c7d5060e9910a1cae455d2c9c3704e2a1dba724030575332cf9c885b0"
+      },
+      "imageDiffs": {
+        "clinical": {
+          "judgedHash": "sha256:915b35a92b0056aeee80d2a104a73262dc5fe4358612a84101f33f66d34f3fee",
+          "freshHash": "sha256:915b35a92b0056aeee80d2a104a73262dc5fe4358612a84101f33f66d34f3fee",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "consulting": {
+          "judgedHash": "sha256:cc928bf1e45e6c8791875f0343cbee8ca8a9d46c6a52af144f9a02c01cd8dbdb",
+          "freshHash": "sha256:cc928bf1e45e6c8791875f0343cbee8ca8a9d46c6a52af144f9a02c01cd8dbdb",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "editorial": {
+          "judgedHash": "sha256:675a1cb6b12e5d4d3a177de3a66eefd9c51b5f94bb268d906b6604966b928840",
+          "freshHash": "sha256:675a1cb6b12e5d4d3a177de3a66eefd9c51b5f94bb268d906b6604966b928840",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "midnight": {
+          "judgedHash": "sha256:6481c6d486a90cd8e06673ddeef12fdef1406f697cb74e53feb186d6cdaa8239",
+          "freshHash": "sha256:6481c6d486a90cd8e06673ddeef12fdef1406f697cb74e53feb186d6cdaa8239",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "neutral": {
+          "judgedHash": "sha256:2c7ec41c39a258c7a256a849e449f666f8aeb3539c9cf4f15171ab8d9ab31215",
+          "freshHash": "sha256:2c7ec41c39a258c7a256a849e449f666f8aeb3539c9cf4f15171ab8d9ab31215",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "technical": {
+          "judgedHash": "sha256:b19c628c7d5060e9910a1cae455d2c9c3704e2a1dba724030575332cf9c885b0",
+          "freshHash": "sha256:b19c628c7d5060e9910a1cae455d2c9c3704e2a1dba724030575332cf9c885b0",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        }
+      },
+      "date": "2026-12-06",
+      "answers": {
+        "clinical": {
+          "entity-relationship-entity-scope": {
+            "answer": "yes",
+            "evidence": "Customer, Order and Order line are each one box with a name header and their fields listed inside."
+          },
+          "entity-relationship-cardinality": {
+            "answer": "yes",
+            "evidence": "Both ends of both lines carry paired marks (bar-bar, circle-fork, bar-bar, bar-fork) read with the key's inner (fewest) and outer (most) rule."
+          },
+          "entity-relationship-identity": {
+            "answer": "yes",
+            "evidence": "'places' is dashed (non-identifying, plain FK) and 'contains' is solid (identifying, order_id is in Order line's PK), as the key states."
+          },
+          "entity-relationship-label": {
+            "answer": "yes",
+            "evidence": "Lines say 'places' and 'contains', reading 'Customer places Order' and 'Order contains Order line'."
+          },
+          "entity-relationship-key-roles": {
+            "answer": "yes",
+            "evidence": "Keys marked PK, FK or UK; order_id in Order line carries both 'PK, FK'."
+          },
+          "entity-relationship-trace": {
+            "answer": "yes",
+            "evidence": "Each line runs straight between two neighbouring boxes without passing another entity."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black title on white."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each verb sits on its own line between the two entities it relates."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Entity names Customer, Order, Order line match the title's wording."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "PK, FK and UK are defined in the key under the diagram."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text on white or pale header, above 4.5:1."
+          },
+          "entity-relationship-subset": {
+            "answer": "yes",
+            "evidence": "Both associations appear as lines: a dashed places line Customer to Order (crow's foot with circle) and a solid contains line Order to Order line; the FK fields customer_id and order_id are listed and each has its line."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category labels beside horizontal bars: three bordered Customer, Order and Order line tables joined by dashed 'places' and solid 'contains' crow's-foot connectors."
+          }
+        },
+        "consulting": {
+          "entity-relationship-entity-scope": {
+            "answer": "yes",
+            "evidence": "Three boxes, each with a name header and fields inside."
+          },
+          "entity-relationship-cardinality": {
+            "answer": "yes",
+            "evidence": "Both ends of both lines carry inner and outer marks, explained in the key."
+          },
+          "entity-relationship-identity": {
+            "answer": "yes",
+            "evidence": "'places' is dashed and 'contains' is solid, matching the keys."
+          },
+          "entity-relationship-label": {
+            "answer": "yes",
+            "evidence": "'places' and 'contains' read as sentences."
+          },
+          "entity-relationship-key-roles": {
+            "answer": "yes",
+            "evidence": "PK, FK, UK marked; 'PK, FK' on order_id of Order line."
+          },
+          "entity-relationship-trace": {
+            "answer": "yes",
+            "evidence": "Lines join neighbouring boxes directly."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy title on white."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each verb sits on the line it names."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Entity names match the title."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "PK, FK, UK defined in the key."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text on white and pale grey."
+          },
+          "entity-relationship-subset": {
+            "answer": "yes",
+            "evidence": "Customer-places-Order (dashed) and Order-contains-Order line (solid) connectors are both drawn, matching the customer_id FK and order_id PK, FK fields; no association lacks a line."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Three entity tables (Customer, Order, Order line) joined by crow's-foot relationships and a key; no horizontal bars."
+          }
+        },
+        "editorial": {
+          "entity-relationship-entity-scope": {
+            "answer": "yes",
+            "evidence": "Three boxes with beige name headers and fields inside."
+          },
+          "entity-relationship-cardinality": {
+            "answer": "yes",
+            "evidence": "Both ends of both lines carry inner and outer marks, explained in the key."
+          },
+          "entity-relationship-identity": {
+            "answer": "yes",
+            "evidence": "Dashed 'places', solid 'contains', as the key says."
+          },
+          "entity-relationship-label": {
+            "answer": "yes",
+            "evidence": "'places' and 'contains' read as sentences."
+          },
+          "entity-relationship-key-roles": {
+            "answer": "yes",
+            "evidence": "PK, FK, UK marked; double 'PK, FK' on Order line's order_id."
+          },
+          "entity-relationship-trace": {
+            "answer": "yes",
+            "evidence": "Lines join neighbouring boxes directly."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black title on cream."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each verb sits on the line it names."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Entity names match the title."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "PK, FK, UK defined in the key."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black text on cream and beige."
+          },
+          "entity-relationship-subset": {
+            "answer": "yes",
+            "evidence": "Brown connector lines labelled places and contains link all three entity tables, covering the customer_id FK in Order and the order_id FK in Order line."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Cream-slide beige-headed tables Customer, Order and Order line joined by crow's-foot lines labelled 'places' and 'contains', plus a key; there are no horizontal bars with category labels."
+          }
+        },
+        "midnight": {
+          "entity-relationship-entity-scope": {
+            "answer": "yes",
+            "evidence": "Three rounded boxes with name headers and fields inside."
+          },
+          "entity-relationship-cardinality": {
+            "answer": "yes",
+            "evidence": "Both ends of both lines carry inner and outer marks, explained in the key."
+          },
+          "entity-relationship-identity": {
+            "answer": "yes",
+            "evidence": "Dashed 'places', solid 'contains', as the key says."
+          },
+          "entity-relationship-label": {
+            "answer": "yes",
+            "evidence": "'places' and 'contains' read as sentences."
+          },
+          "entity-relationship-key-roles": {
+            "answer": "yes",
+            "evidence": "PK, FK, UK marked; 'PK, FK' on Order line's order_id."
+          },
+          "entity-relationship-trace": {
+            "answer": "yes",
+            "evidence": "Lines join neighbouring boxes directly."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "White title on dark navy."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each verb sits on the line it names."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Entity names match the title."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "PK, FK, UK defined in the key."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "White text on dark navy."
+          },
+          "entity-relationship-subset": {
+            "answer": "yes",
+            "evidence": "On the dark slide light grey lines labelled places (dashed, circle and fork) and contains (solid) connect Customer, Order and Order line, so each foreign-key association is drawn."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Dark rounded tables Customer, Order and Order line joined by crow's-foot lines labelled 'places' and 'contains', plus a key; there are no horizontal bars with category labels."
+          }
+        },
+        "neutral": {
+          "entity-relationship-entity-scope": {
+            "answer": "yes",
+            "evidence": "Three rounded boxes with name headers and fields inside."
+          },
+          "entity-relationship-cardinality": {
+            "answer": "yes",
+            "evidence": "Both ends of both lines carry inner and outer marks, explained in the key."
+          },
+          "entity-relationship-identity": {
+            "answer": "yes",
+            "evidence": "Dashed 'places', solid 'contains', as the key says."
+          },
+          "entity-relationship-label": {
+            "answer": "yes",
+            "evidence": "'places' and 'contains' read as sentences."
+          },
+          "entity-relationship-key-roles": {
+            "answer": "yes",
+            "evidence": "PK, FK, UK marked; 'PK, FK' on Order line's order_id."
+          },
+          "entity-relationship-trace": {
+            "answer": "yes",
+            "evidence": "Lines join neighbouring boxes directly."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black title on white."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each verb sits on the line it names."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Entity names match the title."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "PK, FK, UK defined in the key."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black text on white and pale grey."
+          },
+          "entity-relationship-subset": {
+            "answer": "yes",
+            "evidence": "Rounded tables are joined by a dashed places line and a solid contains line with crow's-foot ends; both FK-based associations visible as lines."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Rounded grey-headed tables Customer, Order and Order line joined by crow's-foot lines labelled 'places' and 'contains', plus a key; there are no horizontal bars with category labels."
+          }
+        },
+        "technical": {
+          "entity-relationship-entity-scope": {
+            "answer": "yes",
+            "evidence": "Three boxes with name headers and fields inside."
+          },
+          "entity-relationship-cardinality": {
+            "answer": "yes",
+            "evidence": "Both ends of both lines carry inner and outer marks, explained in the key."
+          },
+          "entity-relationship-identity": {
+            "answer": "yes",
+            "evidence": "Dashed 'places', solid 'contains', as the key says."
+          },
+          "entity-relationship-label": {
+            "answer": "yes",
+            "evidence": "'places' and 'contains' read as sentences."
+          },
+          "entity-relationship-key-roles": {
+            "answer": "yes",
+            "evidence": "PK, FK, UK marked; 'PK, FK' on Order line's order_id."
+          },
+          "entity-relationship-trace": {
+            "answer": "yes",
+            "evidence": "Lines join neighbouring boxes directly."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy title on near-white."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each verb sits on the line it names."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Entity names match the title."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "PK, FK, UK defined in the key."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy text on near-white and pale grey."
+          },
+          "entity-relationship-subset": {
+            "answer": "yes",
+            "evidence": "Navy connectors labelled places (dashed, optional many) and contains (solid, one-or-many) join the three tables; the FKs in Order and Order line each have a relationship line."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars with category labels: three entity tables with PK, FK and UK field rows sit on a pale blue-white ground, linked by 'places' and 'contains' relationship lines."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "entity-relationship-entity-scope",
+          "reasons": ["Claude and Codex rejudged the updated drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "entity-relationship-cardinality",
+          "reasons": ["Claude and Codex rejudged the updated drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "entity-relationship-identity",
+          "reasons": ["Claude and Codex rejudged the updated drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "entity-relationship-label",
+          "reasons": ["Claude and Codex rejudged the updated drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "entity-relationship-key-roles",
+          "reasons": ["Claude and Codex rejudged the updated drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "entity-relationship-trace",
+          "reasons": ["Claude and Codex rejudged the updated drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-contrast",
+          "reasons": ["Claude and Codex rejudged the updated drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-identifies-target",
+          "reasons": ["Claude and Codex rejudged the updated drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-plain-terms",
+          "reasons": ["Claude and Codex rejudged the updated drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-new-abbreviations",
+          "reasons": ["Claude and Codex rejudged the updated drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-contrast",
+          "reasons": ["Claude and Codex rejudged the updated drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "entity-relationship-subset",
+          "reasons": ["Claude and Codex rejudged the updated drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["Claude and Codex rejudged the updated drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "entity-relationship-entity-scope",
+          "reasons": ["Claude and Codex rejudged the updated drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "entity-relationship-cardinality",
+          "reasons": ["Claude and Codex rejudged the updated drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "entity-relationship-identity",
+          "reasons": ["Claude and Codex rejudged the updated drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "entity-relationship-label",
+          "reasons": ["Claude and Codex rejudged the updated drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "entity-relationship-key-roles",
+          "reasons": ["Claude and Codex rejudged the updated drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "entity-relationship-trace",
+          "reasons": ["Claude and Codex rejudged the updated drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-contrast",
+          "reasons": ["Claude and Codex rejudged the updated drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-identifies-target",
+          "reasons": ["Claude and Codex rejudged the updated drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-plain-terms",
+          "reasons": ["Claude and Codex rejudged the updated drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-new-abbreviations",
+          "reasons": ["Claude and Codex rejudged the updated drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-contrast",
+          "reasons": ["Claude and Codex rejudged the updated drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "entity-relationship-subset",
+          "reasons": ["Claude and Codex rejudged the updated drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["Claude and Codex rejudged the updated drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "entity-relationship-entity-scope",
+          "reasons": ["Claude and Codex rejudged the updated drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "entity-relationship-cardinality",
+          "reasons": ["Claude and Codex rejudged the updated drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "entity-relationship-identity",
+          "reasons": ["Claude and Codex rejudged the updated drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "entity-relationship-label",
+          "reasons": ["Claude and Codex rejudged the updated drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "entity-relationship-key-roles",
+          "reasons": ["Claude and Codex rejudged the updated drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "entity-relationship-trace",
+          "reasons": ["Claude and Codex rejudged the updated drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-contrast",
+          "reasons": ["Claude and Codex rejudged the updated drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-identifies-target",
+          "reasons": ["Claude and Codex rejudged the updated drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-plain-terms",
+          "reasons": ["Claude and Codex rejudged the updated drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-new-abbreviations",
+          "reasons": ["Claude and Codex rejudged the updated drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-contrast",
+          "reasons": ["Claude and Codex rejudged the updated drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "entity-relationship-subset",
+          "reasons": ["Claude and Codex rejudged the updated drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["Claude and Codex rejudged the updated drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "entity-relationship-entity-scope",
+          "reasons": ["Claude and Codex rejudged the updated drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "entity-relationship-cardinality",
+          "reasons": ["Claude and Codex rejudged the updated drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "entity-relationship-identity",
+          "reasons": ["Claude and Codex rejudged the updated drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "entity-relationship-label",
+          "reasons": ["Claude and Codex rejudged the updated drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "entity-relationship-key-roles",
+          "reasons": ["Claude and Codex rejudged the updated drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "entity-relationship-trace",
+          "reasons": ["Claude and Codex rejudged the updated drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-contrast",
+          "reasons": ["Claude and Codex rejudged the updated drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-identifies-target",
+          "reasons": ["Claude and Codex rejudged the updated drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-plain-terms",
+          "reasons": ["Claude and Codex rejudged the updated drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-new-abbreviations",
+          "reasons": ["Claude and Codex rejudged the updated drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-contrast",
+          "reasons": ["Claude and Codex rejudged the updated drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "entity-relationship-subset",
+          "reasons": ["Claude and Codex rejudged the updated drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["Claude and Codex rejudged the updated drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "entity-relationship-entity-scope",
+          "reasons": ["Claude and Codex rejudged the updated drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "entity-relationship-cardinality",
+          "reasons": ["Claude and Codex rejudged the updated drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "entity-relationship-identity",
+          "reasons": ["Claude and Codex rejudged the updated drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "entity-relationship-label",
+          "reasons": ["Claude and Codex rejudged the updated drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "entity-relationship-key-roles",
+          "reasons": ["Claude and Codex rejudged the updated drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "entity-relationship-trace",
+          "reasons": ["Claude and Codex rejudged the updated drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-contrast",
+          "reasons": ["Claude and Codex rejudged the updated drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-identifies-target",
+          "reasons": ["Claude and Codex rejudged the updated drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-plain-terms",
+          "reasons": ["Claude and Codex rejudged the updated drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-new-abbreviations",
+          "reasons": ["Claude and Codex rejudged the updated drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-contrast",
+          "reasons": ["Claude and Codex rejudged the updated drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "entity-relationship-subset",
+          "reasons": ["Claude and Codex rejudged the updated drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["Claude and Codex rejudged the updated drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "entity-relationship-entity-scope",
+          "reasons": ["Claude and Codex rejudged the updated drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "entity-relationship-cardinality",
+          "reasons": ["Claude and Codex rejudged the updated drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "entity-relationship-identity",
+          "reasons": ["Claude and Codex rejudged the updated drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "entity-relationship-label",
+          "reasons": ["Claude and Codex rejudged the updated drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "entity-relationship-key-roles",
+          "reasons": ["Claude and Codex rejudged the updated drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "entity-relationship-trace",
+          "reasons": ["Claude and Codex rejudged the updated drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-contrast",
+          "reasons": ["Claude and Codex rejudged the updated drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-identifies-target",
+          "reasons": ["Claude and Codex rejudged the updated drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-plain-terms",
+          "reasons": ["Claude and Codex rejudged the updated drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-new-abbreviations",
+          "reasons": ["Claude and Codex rejudged the updated drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-contrast",
+          "reasons": ["Claude and Codex rejudged the updated drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "entity-relationship-subset",
+          "reasons": ["Claude and Codex rejudged the updated drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["Claude and Codex rejudged the updated drawing"],
+          "settledBy": []
+        }
+      ]
     }
-  ],
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:915b35a92b0056aeee80d2a104a73262dc5fe4358612a84101f33f66d34f3fee",
-      "freshHash": "sha256:915b35a92b0056aeee80d2a104a73262dc5fe4358612a84101f33f66d34f3fee",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:cc928bf1e45e6c8791875f0343cbee8ca8a9d46c6a52af144f9a02c01cd8dbdb",
-      "freshHash": "sha256:cc928bf1e45e6c8791875f0343cbee8ca8a9d46c6a52af144f9a02c01cd8dbdb",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:675a1cb6b12e5d4d3a177de3a66eefd9c51b5f94bb268d906b6604966b928840",
-      "freshHash": "sha256:675a1cb6b12e5d4d3a177de3a66eefd9c51b5f94bb268d906b6604966b928840",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:6481c6d486a90cd8e06673ddeef12fdef1406f697cb74e53feb186d6cdaa8239",
-      "freshHash": "sha256:6481c6d486a90cd8e06673ddeef12fdef1406f697cb74e53feb186d6cdaa8239",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "neutral": {
-      "judgedHash": "sha256:2c7ec41c39a258c7a256a849e449f666f8aeb3539c9cf4f15171ab8d9ab31215",
-      "freshHash": "sha256:2c7ec41c39a258c7a256a849e449f666f8aeb3539c9cf4f15171ab8d9ab31215",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:b19c628c7d5060e9910a1cae455d2c9c3704e2a1dba724030575332cf9c885b0",
-      "freshHash": "sha256:b19c628c7d5060e9910a1cae455d2c9c3704e2a1dba724030575332cf9c885b0",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    }
-  }
+  ]
 }
