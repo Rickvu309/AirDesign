@@ -273,7 +273,7 @@
     "sizing.sensitivityTable.minimum.rows7.h": 679,
     "sizing.sensitivityTable.minimum.w": 1000,
     "sizing.sensitivityTable.w": 1214,
-    "sizing.shareBox.bar.h": "{sizing.progress}",
+    "sizing.shareBox.bar.h": 92,
     "sizing.shareBox.minimum.w": 624,
     "sizing.slope.minimum.regular.h": 560,
     "sizing.slope.minimum.regular.w": 720,

@@ -1,57 +1,110 @@
 {
   "block": "share-box",
-  "definition": "sha256:8f55ae55a33140125ea5690ccfa8e315cf4de27f4aea4e3394f0cee0a2e94b38",
+  "definition": "sha256:8e04f78d4a48a834c998334adb90a41e5579ba1a40772e8fdefcc7110f7006ad",
   "checklist": "sha256:0244f4aac7b2b7296c5bd9bbdb1ed8b03851d27c609ae86386a8a8fb3b816b43",
   "judge": {
     "vendor": "google",
     "model": "gemini-4-hydrogen-high"
   },
-  "date": "2026-12-03",
-  "images": {
-    "consulting": "sha256:4b91d45f3dae22daeda7aa1f8981ee418ab9480eca1d29e10a22735add8ff9b8",
-    "midnight": "sha256:92804bc48027212088bbb1ca3bd3b71cd5a7fb0dfb28e90768fe9e6adc2ef8ce",
-    "clinical": "sha256:de8a1e67ed90ace5914f712dd2b2355409a6284168d99500706e8fe7b87abe75",
-    "technical": "sha256:dfee0d5086e012883f0dd334e506cd022bb947dca335928f783ac3b95b11219e",
-    "editorial": "sha256:e97b5a67f223c4ecda8e5409de53ea7e90b435d7d8ca9bb7b7f786d82df5b97a"
-  },
-  "answers": {
-    "clinical": {
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Only with a very long category name: the clinical share-box captions below the 25% blue bar are short."
-      }
-    },
-    "consulting": {
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "Only with a subtitle: the consulting share-box has only a single headline ('We serve a quarter of the $20M addressable market') and bar captions, with no subtitle."
+  "date": "2026-12-06",
+  "images": {},
+  "answers": {},
+  "history": [
+    {
+      "definition": "sha256:8f55ae55a33140125ea5690ccfa8e315cf4de27f4aea4e3394f0cee0a2e94b38",
+      "checklist": "sha256:0244f4aac7b2b7296c5bd9bbdb1ed8b03851d27c609ae86386a8a8fb3b816b43",
+      "images": {
+        "consulting": "sha256:4b91d45f3dae22daeda7aa1f8981ee418ab9480eca1d29e10a22735add8ff9b8",
+        "midnight": "sha256:92804bc48027212088bbb1ca3bd3b71cd5a7fb0dfb28e90768fe9e6adc2ef8ce",
+        "clinical": "sha256:de8a1e67ed90ace5914f712dd2b2355409a6284168d99500706e8fe7b87abe75",
+        "technical": "sha256:dfee0d5086e012883f0dd334e506cd022bb947dca335928f783ac3b95b11219e",
+        "editorial": "sha256:e97b5a67f223c4ecda8e5409de53ea7e90b435d7d8ca9bb7b7f786d82df5b97a"
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Only with a very long category name: captions under the bar are concise ('Our share: 25%, $5M' and 'Addressable market: $20M')."
-      }
-    },
-    "editorial": {
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Only with category labels beside horizontal bars: the cream editorial share-box places captions underneath the left and right edges of a single proportional bar."
-      }
-    },
-    "midnight": {
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "Only with a subtitle: on dark navy, only a single headline sits above the cornflower-blue share bar, with no subtitle."
+      "date": "2026-12-06",
+      "answers": {
+        "clinical": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Only with a very long category name: the clinical share-box captions below the 25% blue bar are short."
+          }
+        },
+        "consulting": {
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "Only with a subtitle: the consulting share-box has only a single headline ('We serve a quarter of the $20M addressable market') and bar captions, with no subtitle."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Only with a very long category name: captions under the bar are concise ('Our share: 25%, $5M' and 'Addressable market: $20M')."
+          }
+        },
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Only with category labels beside horizontal bars: the cream editorial share-box places captions underneath the left and right edges of a single proportional bar."
+          }
+        },
+        "midnight": {
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "Only with a subtitle: on dark navy, only a single headline sits above the cornflower-blue share bar, with no subtitle."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Only with a very long category name: 'Our share: 25%, $5M' and 'Addressable market: $20M' are short single-line captions."
+          }
+        },
+        "technical": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Only with a very long category name: on cool grey, 'Our share: 25%, $5M' and 'Addressable market: $20M' are concise labels."
+          }
+        }
       },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Only with a very long category name: 'Our share: 25%, $5M' and 'Addressable market: $20M' are short single-line captions."
-      }
-    },
-    "technical": {
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Only with a very long category name: on cool grey, 'Our share: 25%, $5M' and 'Addressable market: $20M' are concise labels."
-      }
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "label-long-category",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the full share-box checklist on the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-statistical-context",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the full share-box checklist on the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-long-category",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the full share-box checklist on the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the full share-box checklist on the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-statistical-context",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the full share-box checklist on the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-long-category",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the full share-box checklist on the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-long-category",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the full share-box checklist on the updated drawing."],
+          "settledBy": []
+        }
+      ]
     }
-  }
+  ]
 }
