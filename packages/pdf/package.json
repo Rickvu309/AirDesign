@@ -1,0 +1,29 @@
+{
+  "name": "@airdesign/pdf",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -b",
+    "lint": "oxlint",
+    "typecheck": "tsc -b"
+  },
+  "dependencies": {
+    "@airdesign/doom": "workspace:*"
+  },
+  "devDependencies": {
+    "oxlint": "^1.90.0",
+    "pdfjs-dist": "6.5.438",
+    "typescript": "catalog:"
+  }
+}

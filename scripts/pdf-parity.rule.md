@@ -1,0 +1,3 @@
+# Every taste kit block paints the same in the vector PDF as on the slide
+
+`pnpm check:pdf-parity` resolves every block of `packages/taste`, paints it with `SlidePaint` in Chromium and with `writePdf` from `packages/pdf` read back by pdf.js, both at 1920 px wide, and fails on a block with more than 24 pixels that differ by more than 16 of 255 from every pixel around them in the other picture. It writes the browser, PDF and difference sheets of the worst blocks to a temp folder. Text, pictures and icons are left out on both sides until the writer paints them. `scripts/pdf-parity.test.mjs` holds the measure.

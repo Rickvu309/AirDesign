@@ -1,0 +1,62 @@
+import { Content, type Matrix, Resources, num } from "./content.js"
+import { paintFills } from "./fills.js"
+import type { PdfInput } from "./input.js"
+import { linkAnnotations } from "./links.js"
+import { PdfObjects, type Ref, refText, textString } from "./objects.js"
+import { type Placed, paintNodes } from "./walk.js"
+
+const pointsPerPixel = 0.75
+
+export async function writePdf(input: PdfInput): Promise<Uint8Array> {
+  const objects = new PdfObjects()
+  const catalog = objects.ref()
+  const info = objects.ref()
+  const pagesRef = objects.ref()
+  const outlines = objects.ref()
+  const { w, h } = input.size
+  const width = w * pointsPerPixel
+  const height = h * pointsPerPixel
+  const toPage: Matrix = [pointsPerPixel, 0, 0, -pointsPerPixel, 0, height]
+  const pages = new Map<string, Ref>(input.slides.map((slide) => [slide.id, objects.ref()]))
+  const marks = input.slides.map(() => objects.ref())
+  input.slides.forEach((slide, at) => {
+    const page = pages.get(slide.id)!
+    const resources = new Resources(objects, 4 * (w + h))
+    const content = new Content(resources).transform(toPage)
+    paintFills(content, slide.background, `0 0 ${num(w)} ${num(h)} re`)
+    const placed: Placed[] = []
+    paintNodes({ content, matrix: [1, 0, 0, 1, 0, 0], placed }, slide.nodes)
+    resources.write()
+    const stream = objects.ref()
+    objects.stream(stream, "", content.text())
+    const annots = linkAnnotations(placed, input.link, pages, toPage)
+    objects.put(
+      page,
+      `<< /Type /Page /Parent ${refText(pagesRef)} /MediaBox [0 0 ${num(width)} ${num(height)}] /Resources ${refText(resources.ref)} /Contents ${refText(stream)}${annots.length === 0 ? "" : ` /Annots [${annots.join(" ")}]`} >>`,
+    )
+    const near = (step: number) => {
+      const mark = marks[at + step]
+      return mark === undefined ? "" : ` /${step < 0 ? "Prev" : "Next"} ${refText(mark)}`
+    }
+    objects.put(
+      marks[at]!,
+      `<< /Title ${textString(slide.name)} /Parent ${refText(outlines)}${near(-1)}${near(1)} /Dest [${refText(page)} /Fit] >>`,
+    )
+  })
+  const kids = [...pages.values()].map(refText).join(" ")
+  objects.put(pagesRef, `<< /Type /Pages /Kids [${kids}] /Count ${String(pages.size)} >>`)
+  const first = marks[0]
+  const last = marks.at(-1)
+  objects.put(
+    outlines,
+    first === undefined || last === undefined
+      ? "<< /Type /Outlines /Count 0 >>"
+      : `<< /Type /Outlines /First ${refText(first)} /Last ${refText(last)} /Count ${String(marks.length)} >>`,
+  )
+  objects.put(
+    catalog,
+    `<< /Type /Catalog /Pages ${refText(pagesRef)} /Outlines ${refText(outlines)} /ViewerPreferences << /DisplayDocTitle true >> >>`,
+  )
+  objects.put(info, `<< /Title ${textString(input.title)} /Producer (AirDesign) >>`)
+  return objects.bytes(catalog, info)
+}

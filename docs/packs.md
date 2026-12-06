@@ -46,6 +46,7 @@ flowchart TD
   end
   subgraph p_layer_model["model"]
     p_packages_catalog["packages/catalog"]
+    p_packages_pdf["packages/pdf"]
     p_packages_render["packages/render"]
     p_packages_taste["packages/taste"]
   end
@@ -187,6 +188,7 @@ flowchart TD
   p_packages_live --> p_packages_doom
   p_packages_mcp --> p_packages_doom
   p_packages_mcp --> p_packages_agent
+  p_packages_pdf --> p_packages_doom
   p_packages_render --> p_packages_doom
   p_packages_taste --> p_packages_doom
 ```
@@ -227,6 +229,7 @@ flowchart TD
 | `packages/live` | service | src/index.ts | packages/doom | none |
 | `packages/mcp` | service | runtime: packages/mcp/src/index.ts | packages/doom, packages/agent | none |
 | `packages/oauth` | core | src/index.ts | none | none |
+| `packages/pdf` | model | src/index.ts | packages/doom | none |
 | `packages/render` | model | src/index.ts | packages/doom | none |
 | `packages/taste` | model | runtime: packages/taste/src/index.ts; testing: packages/taste/src/testing/index.ts | packages/doom | none |
 | `packages/theme` | core | none | none | none |

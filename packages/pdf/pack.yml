@@ -1,0 +1,4 @@
+layer: model
+dependencies:
+  - packages/doom#runtime
+  - packages/doom#testing
