@@ -25,7 +25,6 @@ export function useWatched(subscribe: RunSlides["subscribe"], read: () => string
 const planLimit = 6
 const viewfinderCorners = ["top-left", "top-right", "bottom-left", "bottom-right"] as const
 const rowThumbWidth = 42
-const rowEnterDelays = [0, 40, 90, 120, 170, 200]
 const runCard = "min-w-0 rounded-[var(--shape-card)] border border-line bg-background px-3 py-2.5 text-xs"
 
 function useLandsLive(on: boolean, fresh: boolean): boolean {
@@ -88,7 +87,7 @@ function PlanRow({
       data-stamp-landed={lands ? "" : undefined}
       className="aira-plan-row relative grid min-h-8 grid-cols-[44px_minmax(0,1fr)_22px] items-center gap-2.5"
       data-row-enter={enter === undefined ? undefined : ""}
-      style={enter === undefined ? undefined : ({ "--row-enter": `${String(enter)}ms` } as CSSProperties)}
+      style={enter === undefined ? undefined : ({ "--row-index": enter } as CSSProperties)}
     >
       <span className="aira-plan-thumb relative flex">
         {slide === undefined || shown === undefined || slides === undefined ? (
@@ -159,7 +158,7 @@ function PlanRows({
           building={row.key === building}
           live={live}
           fresh={!lookedAtOpen.has(row.key)}
-          enter={entering ? (rowEnterDelays[index] ?? undefined) : undefined}
+          enter={entering ? index : undefined}
         />
       ))}
     </ol>

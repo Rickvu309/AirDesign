@@ -33,7 +33,8 @@ export function AiraQuestionCard({
               type="button"
               variant="panel-choice"
               size="wrap-dense"
-              className="justify-start"
+              className="justify-start active:translate-y-0"
+              data-aira-chip
               onClick={() => onAnswer(step.id, option)}
             >
               {option}

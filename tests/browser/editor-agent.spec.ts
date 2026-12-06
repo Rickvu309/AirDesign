@@ -367,28 +367,24 @@ test("Stop ends Aira's turn before its edit lands and the deck stays as it was",
   stack.aira({
     name: "add-results-grid.sse",
     fill: { deck: opened.deck, base: String(base), slide: opened.slide },
-    holdAfter: 3,
+    holdAfter: 0,
   })
   await page.emulateMedia({ reducedMotion: "no-preference" })
   await page.clock.install()
   const reached = stack.hold()
   await ask(page, asked)
   await reached
-  await expect(side.getByText("I will add", { exact: true })).toBeVisible()
-  await expect(reply.locator("[data-aira-activity]")).toHaveCount(0)
-  const slow = reply.getByText(airaCopy.slow, { exact: true })
-  await expect(slow).toHaveCount(0)
-  await page.clock.fastForward(10_000)
-  await expect(slow).toBeVisible()
-  await expect(reply.getByText(airaCopy.writing, { exact: true })).toBeVisible()
-  const leg = reply.locator("[data-aira-halo-leg]")
-  await expect(leg).toHaveCSS("animation-name", "aira-halo-leg")
+  const activity = reply.locator("[data-aira-activity]")
+  await expect(activity).toHaveText(airaCopy.thinking)
+  await page.clock.fastForward(30_000)
+  await expect(activity).toHaveText(airaCopy.thinking)
+  const star = activity.locator('[data-aira-mark="aira"][data-moving] [data-aira-star]')
+  await expect(star).toHaveCSS("animation-name", "aira-star-twinkle")
   await page.emulateMedia({ reducedMotion: "reduce" })
-  await expect(leg).toHaveCSS("animation-name", "aira-quiet-fade")
+  await expect(star).toHaveCSS("animation-name", "aira-quiet-fade")
   await side.getByRole("button", { name: "Stop" }).click()
   await expect(side.getByRole("button", { name: "Stop" })).toHaveCount(0)
   await expect(side.getByRole("textbox", { name: airaCopy.askAira })).toBeVisible()
-  await expect(slow).toHaveCount(0)
   await expect(reply.getByText(airaCopy.requestStopped, { exact: true })).toBeVisible()
   stack.release()
   await expect(canvas.getByText("$4.2M", { exact: true })).toHaveCount(0)

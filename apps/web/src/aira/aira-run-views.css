@@ -105,53 +105,59 @@
 
 @media (prefers-reduced-motion: no-preference) {
   [data-row-enter] {
-    animation: aira-row-enter 260ms cubic-bezier(0.23, 1, 0.32, 1) var(--row-enter) both;
+    animation: aira-row-enter var(--aira-enter) var(--aira-ease-out) calc(var(--row-index) * var(--aira-stagger)) both;
   }
 
   .aira-viewfinder {
-    animation: aira-viewfinder 640ms cubic-bezier(0.23, 1, 0.32, 1) both;
+    animation:
+      aira-viewfinder-in var(--aira-enter) var(--aira-ease-out) both,
+      aira-viewfinder-out var(--aira-exit) var(--aira-ease-out) calc(var(--aira-enter) + var(--aira-viewfinder-hold))
+        forwards;
   }
 
   .aira-corner {
-    animation: aira-corner-snap 640ms cubic-bezier(0.23, 1, 0.32, 1) both;
+    animation: aira-corner-snap var(--aira-enter) var(--aira-ease-out) both;
   }
 
   .aira-look-flash {
-    animation: aira-look-flash 260ms ease-out;
+    animation: aira-look-flash var(--aira-enter) var(--aira-ease-out);
   }
 
   [data-stamp-landed] .aira-stamp {
-    animation: aira-stamp 170ms cubic-bezier(0.23, 1, 0.32, 1) 220ms both;
+    animation: aira-stamp var(--aira-ink) var(--aira-ease-out) var(--aira-stamp-delay) both;
   }
 
   [data-stamp-landed] {
-    animation: aira-nudge 160ms cubic-bezier(0.23, 1, 0.32, 1) 370ms;
+    animation: aira-nudge var(--aira-ink) var(--aira-ease-out) var(--aira-nudge-delay);
   }
 
   [data-dealt] .aira-deal-card {
-    animation: aira-deal 380ms cubic-bezier(0.32, 0.72, 0, 1) var(--deal-delay) both;
+    animation: aira-deal var(--aira-theatre) var(--aira-ease-drawer) var(--deal-delay) both;
   }
 
   [data-dealt] .aira-deal-line {
-    animation: aira-deal-line 260ms cubic-bezier(0.23, 1, 0.32, 1) var(--deal-line) both;
+    animation: aira-deal-line var(--aira-enter) var(--aira-ease-out) var(--deal-line) both;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .aira-viewfinder {
-    animation: aira-viewfinder 640ms ease both;
+    animation:
+      aira-viewfinder-in var(--aira-quiet) var(--aira-ease-out) both,
+      aira-viewfinder-out var(--aira-quiet) var(--aira-ease-out) calc(var(--aira-enter) + var(--aira-viewfinder-hold))
+        forwards;
   }
 
   [data-row-enter] {
-    animation: aira-receipt-fade 150ms ease both;
+    animation: aira-receipt-fade var(--aira-quiet) var(--aira-ease-out) both;
   }
 
   [data-stamp-landed] .aira-stamp {
-    animation: aira-receipt-fade 150ms ease 220ms both;
+    animation: aira-receipt-fade var(--aira-quiet) var(--aira-ease-out) var(--aira-stamp-delay) both;
   }
 
   [data-dealt] :is(.aira-deal-card, .aira-deal-line) {
-    animation: aira-receipt-fade 150ms ease both;
+    animation: aira-receipt-fade var(--aira-quiet) var(--aira-ease-out) both;
   }
 }
 
@@ -162,17 +168,22 @@
   }
 }
 
-@keyframes aira-viewfinder {
-  0% {
+@keyframes aira-viewfinder-in {
+  from {
     opacity: 0;
   }
 
-  45%,
-  62% {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes aira-viewfinder-out {
+  from {
     opacity: 1;
   }
 
-  100% {
+  to {
     opacity: 0;
   }
 }
@@ -182,11 +193,10 @@
     transform: translate(calc(var(--corner-x) * 4.5px), calc(var(--corner-y) * 4.5px));
   }
 
-  45% {
+  70% {
     transform: translate(calc(var(--corner-x) * -0.5px), calc(var(--corner-y) * -0.5px));
   }
 
-  62%,
   100% {
     transform: none;
   }

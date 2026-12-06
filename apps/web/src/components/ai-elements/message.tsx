@@ -4,6 +4,7 @@ import remarkBreaks from "remark-breaks"
 import remarkGfm from "remark-gfm"
 import { visit } from "unist-util-visit"
 import { cn } from "@/lib/class-names"
+import "./aira-motion.css"
 import "./message.css"
 
 export function Message({

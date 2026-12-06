@@ -27,7 +27,12 @@ export function AiraWelcome({
           type="button"
           variant="outline"
           size="wrap-dense"
-          className={place === "docked" ? "min-h-11 justify-between gap-2" : "justify-between gap-2"}
+          className={
+            place === "docked"
+              ? "min-h-11 justify-between gap-2 active:translate-y-0"
+              : "justify-between gap-2 active:translate-y-0"
+          }
+          data-aira-chip
           onClick={() => onStarter(text)}
         >
           {text}
