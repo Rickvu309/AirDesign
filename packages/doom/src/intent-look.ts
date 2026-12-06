@@ -274,6 +274,7 @@ const textKeys = [
   "font",
   "weight",
   "lineHeight",
+  "wrap",
   "letterSpacing",
   "case",
   "underline",
@@ -314,6 +315,11 @@ function keptMarks(text: Text, now: Text, keeping: boolean): Text {
 function keptLineHeight(now: Text): number | undefined {
   const first = now.paras[0]?.lineHeight
   return first !== undefined && now.paras.every((para) => para.lineHeight === first) ? first : undefined
+}
+
+function keptWrap(now: Text): Para["wrap"] {
+  const first = now.paras[0]?.wrap
+  return first !== undefined && now.paras.every((para) => para.wrap === first) ? first : undefined
 }
 
 const askedLook = (look: IntentLook): TextPatch =>
@@ -366,8 +372,10 @@ export function textOfLook(
   const patch = { ...(keeping ? keptLook(now) : {}), ...askedLook(look) }
   if (Object.keys(patch).length > 0) text = lookWrite(text, patch)
   const lineHeight = look.lineHeight ?? (keeping ? keptLineHeight(now) : undefined)
+  const wrap = look.wrap ?? (replacing ? keptWrap(now) : undefined)
   const para: Para = {
     ...(lineHeight === undefined ? {} : { lineHeight }),
+    ...(wrap === undefined ? {} : { wrap }),
     ...(look.spaceBefore === undefined ? {} : { spaceBefore: look.spaceBefore }),
     ...(look.spaceAfter === undefined ? {} : { spaceAfter: look.spaceAfter }),
   }

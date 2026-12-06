@@ -60,9 +60,25 @@ export function wordBoundary(char: string, next: string): boolean {
 
 export const fitSlack = (words: boolean): number => (words ? subpixel : tolerance)
 
-export function spansOf(glyphs: readonly Glyph[], first: number, rest: number, words: boolean): readonly LineSpan[] {
+function tokenWidth(glyphs: readonly Glyph[], chars: readonly string[], at: number): number {
+  let from = at
+  while (from > 0 && !/\s/u.test(chars[from - 1]!)) from -= 1
+  let width = 0
+  for (let end = from; end < chars.length && !/\s/u.test(chars[end]!); end += 1) width += glyphs[end]?.width ?? 0
+  return width
+}
+
+export function spansOf(
+  glyphs: readonly Glyph[],
+  first: number,
+  rest: number,
+  words: boolean,
+  whole = false,
+): readonly LineSpan[] {
   const slack = fitSlack(words)
   const chars = glyphs.map((glyph) => glyph.char)
+  const inside = (at: number) =>
+    whole && !/\s/u.test(chars[at]!) && !/\s/u.test(chars[at + 1]!) && tokenWidth(glyphs, chars, at) <= rest + slack
   const spans: LineSpan[] = []
   let start = 0
   let width = 0
@@ -79,7 +95,7 @@ export function spansOf(glyphs: readonly Glyph[], first: number, rest: number, w
   while (from < glyphs.length) {
     let to = from
     while (to < glyphs.length - 1) {
-      if (words ? wordBoundary(chars[to]!, chars[to + 1]!) : breaksAfter(chars, to)) break
+      if (words ? wordBoundary(chars[to]!, chars[to + 1]!) : breaksAfter(chars, to) && !inside(to)) break
       to += 1
     }
     let full = 0

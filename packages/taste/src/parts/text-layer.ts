@@ -121,7 +121,7 @@ function written({ name, text, emphasis, align = "left" }: Words, look: TextLook
     ...para,
     ...band,
     ...(aligned === "left" ? {} : { align: aligned }),
-    wrap: "pretty" as const,
+    wrap: "whole" as const,
   }))
   const hug = placed?.hug === true || look.hug === true
   return {

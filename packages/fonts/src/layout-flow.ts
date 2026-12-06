@@ -16,7 +16,7 @@ function firstAfter(offsets: readonly number[], target: number): number {
 }
 
 export function flowWith(layout: FontLayout, directionOf: (text: string) => "ltr" | "rtl"): FontLayoutEngine["flow"] {
-  return ({ paragraph, width, emergency, twoLines, pretty = false, missingFace }) => {
+  return ({ paragraph, width, emergency, twoLines, pretty = false, whole = false, missingFace }) => {
     const { text } = paragraph
     const direction = paragraph.direction === "auto" ? directionOf(text) : paragraph.direction
     const atSource = (offset: number) => paragraph.sourceOffsetByTextOffset[offset] ?? offset
@@ -38,7 +38,16 @@ export function flowWith(layout: FontLayout, directionOf: (text: string) => "ltr
     const boundaries = new Set(graphemes)
     const urls = [...text.matchAll(url)].map((match) => ({ start: match.index, end: match.index + match[0].length }))
     const insideUrl = (end: number) => urls.some((token) => token.start < end && end < token.end)
-    const ends = opportunities.filter((end) => end > 0 && boundaries.has(end) && !insideUrl(end))
+    const compound = (end: number) => {
+      if (/\s/u.test(text[end - 1] ?? " ") || /\s/u.test(text[end] ?? " ")) return false
+      const from = text.lastIndexOf(" ", end - 1) + 1
+      const space = text.indexOf(" ", end)
+      const whole = shape(from, space < 0 ? text.length : space)
+      return whole !== undefined && whole.advance <= width
+    }
+    const ends = opportunities.filter(
+      (end) => end > 0 && boundaries.has(end) && !insideUrl(end) && !(whole && compound(end)),
+    )
     if (ends.at(-1) !== text.length) ends.push(text.length)
 
     let twoLineWidth: number | undefined

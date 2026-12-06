@@ -63,6 +63,7 @@ const seen: Readonly<Record<string, Seen>> = {
   font: { declined: "agent-only by the owner's lean workspace direction (2026-11-24)" },
   weight: { person: ["panel:text.weight"] },
   lineHeight: { declined: "Layer styling belongs to the deck design and its agent." },
+  wrap: { declined: "Line breaking is typesetting the deck design and its agent own." },
   letterSpacing: { declined: "Layer styling belongs to the deck design and its agent." },
   case: { declined: "Layer styling belongs to the deck design and its agent." },
   underline: { person: ["panel:text.underline"] },

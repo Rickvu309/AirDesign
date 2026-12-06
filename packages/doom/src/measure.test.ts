@@ -54,6 +54,19 @@ describe("measureWith", () => {
     expect(measure(words("aaaa bbbbbbbbbbbbbb", { paras: [{ wrap: "pretty" }] }), plain, 160).lines).toHaveLength(2)
   })
 
+  it("keeps a hyphenated word whole on a line when the paragraph asks for whole words and it fits there", () => {
+    const lines = (wrap?: "pretty" | "whole") =>
+      measure(words("aa round-up b", wrap === undefined ? {} : { paras: [{ wrap }] }), plain, 120).lines.map(
+        ({ start, end }) => [start, end],
+      )
+    expect(lines()[0]).toEqual([0, 9])
+    expect(lines("pretty")[0]).toEqual([0, 9])
+    expect(lines("whole")).toEqual([
+      [0, 3],
+      [3, 13],
+    ])
+  })
+
   it("keeps two words on a line that is wide enough, and hugs the widest line when no width is given", () => {
     expect(measure(words("aaaa bbbb cccc"), plain, 100).lines).toHaveLength(2)
     const hug = measure(words("aaaa bbbb\ncc"), plain, null)

@@ -1,0 +1,439 @@
+{
+  "block": "landing-zone",
+  "definition": "sha256:2d341553c31893bb9fe8b57d96c712e7ace4479e6ea5d7fef9993a5644097169",
+  "checklist": "sha256:3d71cf33467b80773dc7ab077e1866c4968f36dc76ef84d9854d6034d7a372f9",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-07",
+  "images": {
+    "clinical": "sha256:db45cedd2b1f31195fdd8269a45a1f3bf210a29afcca72b5697ca14837c6fbe4",
+    "consulting": "sha256:d567c54199151254683c3b6a3e22c5b10db7735854678dd85a859c86e75b7ea4",
+    "editorial": "sha256:2569db86a11de1350a36b0a7f523a6d2da0194fdb8ae76d9faa6d34b48b324da",
+    "midnight": "sha256:7c6c287c9ad9a03f503917bb4a5f70525be4577edf6611cac9c6535477ff3be1",
+    "neutral": "sha256:8a184e0412b1df92f3e35021ef89c913b9b4c356029ff9c9ba813e45004fa6d3",
+    "technical": "sha256:73f4f72cb858b975dc4e348ceb6261e0a6de89c2b5a1de1ac3d37d1158cbcbaa"
+  },
+  "answers": {
+    "clinical": {
+      "landing-zone-resource-hierarchy": {
+        "answer": "yes",
+        "evidence": "'Halden Foods organization root' connects by lines to three groups (Security, Infrastructure, Workloads) holding accounts typed 'Shared service' or 'Workload'."
+      },
+      "landing-zone-policy-scope": {
+        "answer": "yes",
+        "evidence": "Filled blue badges mark where each guardrail is assigned: 1 on the root, 2 on Security, 3 on Workloads, 4 inside Live shop."
+      },
+      "landing-zone-inheritance": {
+        "answer": "yes",
+        "evidence": "Guardrail 3 (region allow-list) is filled at Workloads and appears as outlined 3 in both Live shop and Test shop strips."
+      },
+      "landing-zone-shared-platform": {
+        "answer": "yes",
+        "evidence": "Log Archive, Audit and Network have solid blue headers and blue borders; workload accounts Live shop and Test shop have pale grey headers."
+      },
+      "landing-zone-account-control-strip": {
+        "answer": "yes",
+        "evidence": "Every account card ends with a row of numbered circles, e.g. Log Archive shows ① ②, Live shop shows ① ③ and a filled 4."
+      },
+      "landing-zone-key": {
+        "answer": "yes",
+        "evidence": "Key below explains the connector line ('Parent above child'), filled badge ('Assigned here') and outlined badge ('Inherited from above'); account types are labelled in place."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold dark title on white and slate subtitle about the SCP, both clearly above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each group name sits in its own grey header bar and each account name in its card header, so names attach to one box."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Badge captions like 'Keep AWS CloudTrail on' use plain words, and 'guardrail' in the subtitle maps to the numbered marks."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: this is a nested box hierarchy with left-aligned card headers."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "SCP is defined in the subtitle; the other labels use AWS product names and region codes, nothing invented."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White account names on solid blue headers and dark text on grey headers both read well; grey 'Shared service' type text is about 5:1 on white."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack in this drawing: a tree of group and account boxes with a three-entry key."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The key sits as a free line of text and swatches below the diagram, with no frame around it."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Key entries differ by shape: a line sample, a filled circle and an outlined circle, not only by colour."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Key text such as 'Inherited from above' is dark grey on white, above AA."
+      }
+    },
+    "consulting": {
+      "landing-zone-resource-hierarchy": {
+        "answer": "yes",
+        "evidence": "Root bar at top, elbow connectors down to Security, Infrastructure and Workloads, each holding typed account cards."
+      },
+      "landing-zone-policy-scope": {
+        "answer": "yes",
+        "evidence": "Bright blue filled badges locate assignments: '1 Deny leaving the organization' beside the root, '3 Region allow-list' at the top of Workloads."
+      },
+      "landing-zone-inheritance": {
+        "answer": "yes",
+        "evidence": "Guardrail 1 from the root shows as an outlined ① in every account card, from Log Archive to Test shop."
+      },
+      "landing-zone-shared-platform": {
+        "answer": "yes",
+        "evidence": "Shared-service cards (Log Archive, Audit, Network) carry vivid royal-blue headers; Live shop and Test shop use light grey headers."
+      },
+      "landing-zone-account-control-strip": {
+        "answer": "yes",
+        "evidence": "Each card has its control circles along the bottom, e.g. Network shows only ①, Audit shows ① ②."
+      },
+      "landing-zone-key": {
+        "answer": "yes",
+        "evidence": "The three-entry key covers the connector line and both badge styles; the card header colours are explained by the in-card 'Shared service'/'Workload' text."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Heavy black headline 'Both workload accounts inherit one region allow-list' on white, grey subtitle readable."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "'Audit' sits in its own royal-blue header bar directly above its 'Shared service' body, and 'Infrastructure' heads the grey bar of the box that holds Network."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Deny public buckets' and 'Region allow-list' are plain names, and the headline's 'region allow-list' matches guardrail 3's label."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars: group and account boxes arranged as a tree."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only SCP (spelled out in the subtitle) and AWS appear; no ad-hoc abbreviation is made to fit a card."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White bold names on the saturated blue header bars are high contrast; dark group names on light grey also pass."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stacked segments: the diagram is nested boxes with numbered badges."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Key runs as an open line under the Security/Workloads boxes with no surrounding border."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Filled versus outlined circle and a plain line sample distinguish entries by form."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Black-grey key text on white."
+      }
+    },
+    "editorial": {
+      "landing-zone-resource-hierarchy": {
+        "answer": "yes",
+        "evidence": "On cream, the root bar links to three beige-headed groups whose children are account cards typed Shared service or Workload."
+      },
+      "landing-zone-policy-scope": {
+        "answer": "yes",
+        "evidence": "Rust filled badges show assignment points: 2 under the Security header, 4 inside the Live shop card."
+      },
+      "landing-zone-inheritance": {
+        "answer": "yes",
+        "evidence": "Rust 2 assigned at Security reappears as outlined ② in both Log Archive and Audit."
+      },
+      "landing-zone-shared-platform": {
+        "answer": "yes",
+        "evidence": "Shared accounts have rust header bars with white names and rust outlines; workload cards have beige headers and thin grey borders."
+      },
+      "landing-zone-account-control-strip": {
+        "answer": "yes",
+        "evidence": "Rows of circled numbers at the foot of each card, e.g. Test shop ① ③, Live shop ① ③ and rust 4."
+      },
+      "landing-zone-key": {
+        "answer": "yes",
+        "evidence": "Key explains the line, rust filled badge and outlined badge; nothing in it repeats an in-place label."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Black headline on cream; warm grey subtitle still readable above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "'Network' heads its own rust bar within the Infrastructure box, clearly naming that card."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Guardrail captions are plain phrases ('Keep AWS CloudTrail on'), consistent with 'guardrail' in the subtitle."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Absent condition: no category labels beside horizontal bars. Instead the cream slide shows a hierarchy of rust-headed shared-service cards and beige-headed workload cards, each name inside its card header."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "SCP is expanded in the subtitle; no other shortened term appears."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White names on the deep rust headers and black text on beige headers both pass; warm-grey type text on white cards is about 5:1."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack: rust-and-beige tree of boxes with a line/badge key."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The key floats on the cream background beneath the diagram without a frame."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Rust solid circle vs hollow circle and a line sample, so shape distinguishes entries."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Dark key text on cream, high contrast."
+      }
+    },
+    "midnight": {
+      "landing-zone-resource-hierarchy": {
+        "answer": "yes",
+        "evidence": "Rounded root pill on navy connects to Security, Infrastructure and Workloads, which hold accounts typed 'Shared service' or 'Workload'."
+      },
+      "landing-zone-policy-scope": {
+        "answer": "yes",
+        "evidence": "Periwinkle filled badges sit at the assignment point: 1 in the root pill, 3 under the Workloads header."
+      },
+      "landing-zone-inheritance": {
+        "answer": "yes",
+        "evidence": "Guardrail 1 assigned at the root appears as outlined ① in Network, Log Archive, Audit, Live shop and Test shop."
+      },
+      "landing-zone-shared-platform": {
+        "answer": "yes",
+        "evidence": "Shared accounts have light periwinkle headers with dark names and blue outlines; workload cards have dark slate headers."
+      },
+      "landing-zone-account-control-strip": {
+        "answer": "yes",
+        "evidence": "Each rounded card closes with its circled numbers, e.g. Log Archive ① ②, Network ①."
+      },
+      "landing-zone-key": {
+        "answer": "yes",
+        "evidence": "Key on navy explains the connector, the filled periwinkle badge and the hollow badge; types are named inside cards."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White headline on dark navy; light grey subtitle about 7:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "'Live shop' and 'Test shop' each head a separate rounded card inside Workloads."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Region allow-list: eu-west-1, eu-central-1' repeats the headline's 'region allow-list' wording."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars: rounded dark cards in a tree layout."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "SCP is defined in the subtitle; region codes are standard AWS names, not invented shorthand."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack: dark rounded tree of accounts with a three-item key."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Key text sits directly on the navy slide with no border."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Filled periwinkle disc vs white-outlined ring, plus a line sample, distinguish entries by shape."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Key words 'Parent above child', 'Assigned here', 'Inherited from above' are white on navy."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White bold titles (Security, Infrastructure, Workloads, Live shop, Test shop, org root) and white policy lines sit on near-black navy panels; light grey 'Shared service' and 'Workload' role lines stay clearly readable on the dark cards; dark navy 'Log Archive', 'Audit' and 'Network' read strongly on the bright periwinkle header bars; the white numerals on the filled blue badges are bold and large, the lowest-contrast pair but still meeting the large-text bar."
+      }
+    },
+    "neutral": {
+      "landing-zone-resource-hierarchy": {
+        "answer": "yes",
+        "evidence": "Rounded grey root bar, connectors to three group boxes, and account cards typed Shared service/Workload inside them."
+      },
+      "landing-zone-policy-scope": {
+        "answer": "yes",
+        "evidence": "Medium-blue filled badges at the root (1), Security (2), Workloads (3) and Live shop (4) mark each assignment."
+      },
+      "landing-zone-inheritance": {
+        "answer": "yes",
+        "evidence": "Workloads' filled 3 descends as outlined ③ in Live shop and Test shop, matching the headline."
+      },
+      "landing-zone-shared-platform": {
+        "answer": "yes",
+        "evidence": "Log Archive, Audit and Network have blue headers with white names; Live shop and Test shop have light grey headers."
+      },
+      "landing-zone-account-control-strip": {
+        "answer": "yes",
+        "evidence": "Control circles line the bottom of each card, e.g. Audit ① ②, Test shop ① ③."
+      },
+      "landing-zone-key": {
+        "answer": "yes",
+        "evidence": "Key under the diagram names the line, the filled blue badge and the outlined badge, with no repeat of in-place labels."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Black title on white; grey subtitle around 5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Group names sit in the header bar of each grey-outlined box; account names head their own cards."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Deny leaving the organization' and other captions are plain, matching 'guardrail' language in the subtitle."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: account cards in a three-branch tree."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Abbreviations limited to AWS and SCP, the latter defined in the subtitle."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White names on medium-blue headers and black on light grey both pass; grey type text on white is about 5:1."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack: a tree of rounded boxes with badges."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The key is an open row of samples and text below the Workloads box, unframed."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Shape differs between entries: line sample, solid disc, hollow ring."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black key text on white."
+      }
+    },
+    "technical": {
+      "landing-zone-resource-hierarchy": {
+        "answer": "yes",
+        "evidence": "On the pale blue page, the root bar connects to Security, Infrastructure, Workloads, each with typed account cards."
+      },
+      "landing-zone-policy-scope": {
+        "answer": "yes",
+        "evidence": "Navy filled badges mark assignment: 4 'Deny public buckets' sits inside Live shop only, 2 under Security."
+      },
+      "landing-zone-inheritance": {
+        "answer": "yes",
+        "evidence": "Navy 3 at Workloads shows as outlined ③ in both workload cards; root's 1 as ① in all five accounts."
+      },
+      "landing-zone-shared-platform": {
+        "answer": "yes",
+        "evidence": "Shared accounts have dark navy headers with white names; workload cards have pale grey-blue headers with dark names."
+      },
+      "landing-zone-account-control-strip": {
+        "answer": "yes",
+        "evidence": "Each card ends with its numbered circles, e.g. Live shop ① ③ and navy 4."
+      },
+      "landing-zone-key": {
+        "answer": "yes",
+        "evidence": "Key explains line, navy filled badge and hollow badge; account kinds are labelled in each card."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy title on near-white; slate subtitle above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "'Log Archive' sits in the navy header of its own card inside Security."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Guardrail captions such as 'Region allow-list' match the headline wording."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars: navy-and-grey account cards nested in group boxes."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "SCP is spelled out as service control policy in the subtitle; no other shortening is introduced."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White on dark navy headers is very high contrast; slate 'Workload' text on white cards about 5:1."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack: hierarchy boxes with navy badges and a key."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Key is a free row on the pale background beneath the diagram."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Solid navy disc vs outlined ring vs line, so entries differ by shape."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy key text on near-white."
+      }
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:2d341553c31893bb9fe8b57d96c712e7ace4479e6ea5d7fef9993a5644097169",
+      "checklist": "sha256:3d71cf33467b80773dc7ab077e1866c4968f36dc76ef84d9854d6034d7a372f9",
+      "images": {
+        "clinical": "sha256:db45cedd2b1f31195fdd8269a45a1f3bf210a29afcca72b5697ca14837c6fbe4",
+        "consulting": "sha256:d567c54199151254683c3b6a3e22c5b10db7735854678dd85a859c86e75b7ea4",
+        "editorial": "sha256:2569db86a11de1350a36b0a7f523a6d2da0194fdb8ae76d9faa6d34b48b324da",
+        "midnight": "sha256:7c6c287c9ad9a03f503917bb4a5f70525be4577edf6611cac9c6535477ff3be1",
+        "neutral": "sha256:8a184e0412b1df92f3e35021ef89c913b9b4c356029ff9c9ba813e45004fa6d3",
+        "technical": "sha256:73f4f72cb858b975dc4e348ceb6261e0a6de89c2b5a1de1ac3d37d1158cbcbaa"
+      },
+      "date": "2026-12-07",
+      "answers": {
+        "midnight": {
+          "label-contrast": {
+            "answer": "no",
+            "evidence": "White numerals in the filled periwinkle badges (e.g. 3 and 4) sit on a light mid-blue fill and look near 3:1, below 4.5:1 for that small text."
+          }
+        }
+      }
+    }
+  ]
+}

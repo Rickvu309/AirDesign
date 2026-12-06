@@ -129,6 +129,7 @@ export const sample: Readonly<Record<string, unknown>> = {
   font: "Montserrat",
   weight: "SemiBold",
   lineHeight: 1.4,
+  wrap: "pretty",
   letterSpacing: 2,
   case: "upper",
   underline: true,

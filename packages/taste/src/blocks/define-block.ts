@@ -97,6 +97,9 @@ export function defineBlock<const S extends Schema, const F extends string = "de
     fillsOf(raw: unknown, kit: Kit): readonly Kit[] {
       return definition.fill === undefined ? [] : definition.fill(read(raw), kit)
     },
+    formOf(raw: unknown): string | undefined {
+      return definition.formOf?.(read(raw))
+    },
     minimumOf(form: string, kit: Kit, raw?: unknown): Minimum {
       const props = raw === undefined ? (defaults ??= read({})) : read(raw)
       return minimumFor(form, props, kit)

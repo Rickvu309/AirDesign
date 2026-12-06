@@ -54,6 +54,7 @@ export type IntentLook = {
   readonly font?: string
   readonly weight?: WeightName
   readonly lineHeight?: number
+  readonly wrap?: "none" | "pretty" | "whole"
   readonly letterSpacing?: Px
   readonly case?: "none" | "upper" | "lower" | "title"
   readonly underline?: boolean

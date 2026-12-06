@@ -32,6 +32,7 @@ const words = [
   "font",
   "weight",
   "lineHeight",
+  "wrap",
   "letterSpacing",
   "case",
   "underline",

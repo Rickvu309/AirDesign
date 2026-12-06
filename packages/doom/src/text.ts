@@ -31,7 +31,7 @@ export type Para = {
   readonly lineHeight?: number
   readonly spaceBefore?: Px
   readonly spaceAfter?: Px
-  readonly wrap?: "none" | "pretty"
+  readonly wrap?: "none" | "pretty" | "whole"
   readonly minLines?: number
   readonly maxLines?: number
 }
@@ -85,7 +85,7 @@ const readPara = object(
     lineHeight: finite(textLimits.lineHeight.min, textLimits.lineHeight.max),
     spaceBefore: size,
     spaceAfter: size,
-    wrap: literal(["none", "pretty"]),
+    wrap: literal(["none", "pretty", "whole"]),
     minLines: integer(1, 16),
     maxLines: integer(1, 16),
   },

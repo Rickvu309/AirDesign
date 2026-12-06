@@ -244,6 +244,41 @@ test("moves a word down so a pretty paragraph's last line never holds one word a
   }
 })
 
+test("keeps a hyphenated word whole on a line whenever it fits there, when the paragraph asks for whole words", async () => {
+  const layout = await loadFontLayout()
+  const face = await layout.prepareFace({
+    revision: fontRevision,
+    key: "geist",
+    axes: {},
+    read: () => readFile(new URL("../../../apps/api/fonts/Geist[wght].ttf", import.meta.url)),
+  })
+  const text = "Pots pay out on rate round-ups every month"
+  const flow = (width: number, whole: boolean) =>
+    layout.flow({
+      paragraph: {
+        text,
+        locale: "und",
+        direction: "auto",
+        sourceOffsetByTextOffset: [],
+        runs: [{ range: { start: 0, end: text.length }, size: 44, tracking: 0, faces: [face] }],
+      },
+      width,
+      emergency: true,
+      twoLines: false,
+      pretty: true,
+      whole,
+      missingFace: face,
+    })!
+  const splitsCompound = (width: number, whole: boolean) =>
+    flow(width, whole).lines.some(({ range }) => text.slice(range.start, range.end).trim().endsWith("round-"))
+  const split = Array.from({ length: 120 }, (_, at) => 300 + at * 10).filter((width) => splitsCompound(width, false))
+  expect(split.length).toBeGreaterThan(0)
+  for (const width of split) {
+    expect(splitsCompound(width, true), `${String(width)} px`).toBe(false)
+    for (const line of flow(width, true).lines) expect(line.advance).toBeLessThanOrEqual(width)
+  }
+})
+
 test("keeps pinned faces above the soft budget and admits more only after a pin is released", async () => {
   await loadFontLayout()
   const bytes = await readFile(narrow)

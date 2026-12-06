@@ -33,6 +33,13 @@ describe("raw text values: an agent sets what the panel's text controls set", ()
     expect(textAt(doom).paras).toEqual([{ align: "justify", lineHeight: 1.1 }])
   })
 
+  it("sets pretty wrapping and keeps it when the words change", () => {
+    const pretty = build(agentDeck(), set(ids.title, { wrap: "pretty" }))
+    expect(textAt(pretty).paras).toEqual([{ wrap: "pretty" }])
+    const reworded = build(pretty, set(ids.title, { text: "Revenue grew\nCosts fell" }))
+    expect(textAt(reworded).paras).toEqual([{ wrap: "pretty" }, { wrap: "pretty" }])
+  })
+
   it("lets a text style clear the size, font, spacing and case, as the panel's style picker does", () => {
     let doom = build(agentDeck(), set(ids.title, { size: 72, font: "Montserrat", lineHeight: 1.1, underline: true }))
     doom = build(doom, set(ids.title, { textStyle: "heading" }))

@@ -102,6 +102,7 @@ export type FontLayoutEngine = FontLayout & {
     readonly emergency: boolean
     readonly twoLines: boolean
     readonly pretty?: boolean
+    readonly whole?: boolean
     readonly missingFace: LayoutFace
   }) =>
     | {

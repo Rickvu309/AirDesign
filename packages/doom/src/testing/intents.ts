@@ -209,6 +209,7 @@ const look = {
   font,
   weight: fc.constantFrom(...weightNames),
   lineHeight: numberIn(0.5, 5),
+  wrap: fc.constantFrom("none", "pretty", "whole"),
   letterSpacing: numberIn(-100, 100),
   case: fc.constantFrom("none", "upper", "lower", "title"),
   underline: fc.boolean(),

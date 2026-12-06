@@ -223,6 +223,7 @@ const lookFields: LookFields = {
   font: field({ type: "string" }, readFontName),
   weight: choice(weightNames),
   lineHeight: number(0.5, 5),
+  wrap: choice(["none", "pretty", "whole"]),
   letterSpacing: number(-100, 100),
   case: choice(["none", "upper", "lower", "title"]),
   underline: flag(),

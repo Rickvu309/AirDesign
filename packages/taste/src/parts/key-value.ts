@@ -14,7 +14,7 @@ function fieldLine(name: string, chars: string, style: TextStyleName, ...spans: 
       text: {
         chars,
         spans,
-        paras: [{ wrap: "pretty" }],
+        paras: [{ wrap: "whole" }],
         style,
         resize: "height",
         alignV: "top",

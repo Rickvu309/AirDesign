@@ -48,6 +48,7 @@ export type MeasureLayout = (
     readonly emergency: boolean
     readonly twoLines: boolean
     readonly pretty?: boolean
+    readonly whole?: boolean
   },
 ) => ShapedParagraph | undefined
 
@@ -289,6 +290,7 @@ function measureOnce(widths: FontWidths, probe: MeasureProbe | undefined, layout
               twoLines: mayFit,
               emergency: !words,
               ...(para?.wrap === "pretty" ? { pretty: true } : {}),
+              ...(para?.wrap === "whole" ? { pretty: true, whole: true } : {}),
             })
       const glyphs: Glyph[] = []
       let previous: { readonly look: CasedLook; readonly char: string } | undefined
@@ -369,8 +371,9 @@ function measureOnce(widths: FontWidths, probe: MeasureProbe | undefined, layout
             })
       const labelFace = labelLayout?.lines[0]?.faces[0]?.face
       const labelGlyphs = labelLayout?.pending === true ? undefined : labelLayout?.lines[0]?.glyphs
-      const greedy = (): readonly LineSpan[] => spansOf(glyphs, room, room, words)
-      const spans = shaped?.lines ?? (para?.wrap === "pretty" ? keepLastWordCompany(greedy(), glyphs, room) : greedy())
+      const greedy = (): readonly LineSpan[] => spansOf(glyphs, room, room, words, para?.wrap === "whole")
+      const pretty = para?.wrap === "pretty" || para?.wrap === "whole"
+      const spans = shaped?.lines ?? (pretty ? keepLastWordCompany(greedy(), glyphs, room) : greedy())
       for (const [spanIndex, span] of spans.entries()) {
         const shapedLine =
           "advance" in span && paragraph !== undefined

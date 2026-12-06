@@ -185,6 +185,7 @@ describe("the advertised schema", () => {
       "font",
       "weight",
       "lineHeight",
+      "wrap",
       "letterSpacing",
       "case",
       "underline",

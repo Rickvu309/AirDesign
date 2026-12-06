@@ -56,8 +56,8 @@ describe("guide links", () => {
     expect(inFolder("playbooks").flatMap(linksOf)).toContain("kit")
   })
 
-  it("keeps consulting craft to the principles", () => {
+  it("writes consulting craft only in the principles, which other guides embed by name", () => {
     for (const each of all.filter((guide) => guide.folder !== "principles"))
-      expect(each.markdown, each.name).not.toMatch(consultingCraft)
+      expect(each.written, each.name).not.toMatch(consultingCraft)
   })
 })

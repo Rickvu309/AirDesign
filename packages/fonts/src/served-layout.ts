@@ -42,7 +42,7 @@ export function layoutRequests(runs: readonly RunLook[]): readonly LayoutRequest
 
 export function servedLayout(
   engine: FontLayoutEngine,
-  { text, runs, width, emergency, twoLines, pretty }: Paragraph,
+  { text, runs, width, emergency, twoLines, pretty, whole }: Paragraph,
   locale: string,
   get: (request: LayoutRequest) => LayoutFace | null | undefined,
 ): (NonNullable<ReturnType<FontLayoutEngine["flow"]>> & { readonly pending?: true }) | undefined {
@@ -94,6 +94,7 @@ export function servedLayout(
     emergency,
     twoLines,
     ...(pretty === undefined ? {} : { pretty }),
+    ...(whole === undefined ? {} : { whole }),
     missingFace,
   })
   return result === undefined || !waiting ? result : { ...result, pending: true }

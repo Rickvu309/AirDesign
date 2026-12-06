@@ -30,7 +30,10 @@ export function loneWordExtra(
 ): number | undefined {
   const alone = paragraphsEndingAlone(text.chars, lines)
   if (alone.size === 0) return undefined
-  const paras = text.chars.split("\n").map((_, at) => ({ ...text.paras[at], wrap: "pretty" as const }))
+  const paras = text.chars.split("\n").map((_, at) => ({
+    ...text.paras[at],
+    wrap: text.paras[at]?.wrap === "whole" ? ("whole" as const) : ("pretty" as const),
+  }))
   const kept = paragraphsEndingAlone(text.chars, measure({ ...text, paras }, theme, width).lines)
   const lone = [...alone].find((paragraph) => !kept.has(paragraph))
   if (lone === undefined) return undefined
