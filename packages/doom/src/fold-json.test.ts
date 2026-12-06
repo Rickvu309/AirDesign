@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { applyEdit, isRefusal, readFold, readLanded, rev, type Landed, type Doom } from "./index.js"
+import { applyEdit, isRefusal, nodeId, readFold, readLanded, rev, type Landed, type Doom } from "./index.js"
 import { foldToJson } from "./fold-json.js"
 import { agent, box, create, ids, land, once, person, sampleDeck } from "./sample-deck.js"
 import { valuesOf } from "./testing/values-of.js"
@@ -113,8 +113,63 @@ describe("the fold's JSON form", () => {
     ],
     ["a rev that is not a whole number", { rev: 1.5, nodes: {}, revs: {}, onces: {}, runs: {} }],
     ["revs for a node that is not there", { rev: 1, nodes: {}, revs: { "t:9": { name: 1 } }, onces: {}, runs: {} }],
+    ["a part beside the five it keeps", { rev: 1, nodes: {}, revs: {}, onces: {}, runs: {}, extra: {} }],
+    ["a once whose rev is not a whole number", { rev: 1, nodes: {}, revs: {}, onces: { o: 0.5 }, runs: {} }],
+    [
+      "revs for a prop no node has",
+      {
+        rev: 1,
+        nodes: { "t:1": { id: "t:1", rev: 1, type: "deck" } },
+        revs: { "t:1": { wall: 1 } },
+        onces: {},
+        runs: {},
+      },
+    ],
+    [
+      "a node that is its own parent",
+      {
+        rev: 1,
+        nodes: { "t:1": { id: "t:1", rev: 1, type: "slideRow", parent: { id: "t:1", at: "a0" } } },
+        revs: {},
+        onces: {},
+        runs: {},
+      },
+    ],
+    [
+      "a name past its byte limit in three-byte letters",
+      {
+        rev: 1,
+        nodes: { "t:1": { id: "t:1", rev: 1, type: "deck", name: "€".repeat(67) } },
+        revs: {},
+        onces: {},
+        runs: {},
+      },
+    ],
+    [
+      "a text with more paragraphs than lines",
+      {
+        rev: 1,
+        nodes: {
+          "t:1": {
+            id: "t:1",
+            rev: 1,
+            type: "shape",
+            text: { chars: "one", spans: [], paras: [{}, {}], style: "body", resize: "height", alignV: "top" },
+          },
+        },
+        revs: {},
+        onces: {},
+        runs: {},
+      },
+    ],
   ])("refuses a fold with %s", (_name, raw) => {
     expect(readFold(raw)).toBeUndefined()
+  })
+
+  it("opens a name at its byte limit in three-byte letters and a node holding only inherited extras", () => {
+    const deck = Object.assign(Object.create({ box: 7 }), { id: "t:1", rev: 1, type: "deck", name: "€".repeat(66) })
+    const read = readFold({ rev: 1, nodes: { "t:1": deck }, revs: {}, onces: {}, runs: {} })
+    expect(read?.nodes.get(nodeId("t:1"))).toEqual({ id: "t:1", rev: 1, type: "deck", name: "€".repeat(66) })
   })
 
   it("reads each stored fold's props with the same readers as a write", () => {
