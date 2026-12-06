@@ -134,7 +134,7 @@ const layouts = new Map([
   ["leader-line", { ...leftHeadings, ink: { left: 12 }, emptyHeight: 64 }],
   ["legend", { explicitHardCases: true, content: { padding: padding(16, 8, 0), align: "top-left" } }],
   ["list-item", { ...captionSizes, ink: { left: 12 }, emptyTitle: "No text", emptyHeight: 64 }],
-  ["logo", { emptyTitle: "No artwork", specimenScales: [0.85, 1, 1.25] }],
+  ["logo", { emptyTitle: "No artwork", specimenScales: [0.8, 0.95, 1.25] }],
   [
     "marker-number",
     {

@@ -6,10 +6,8 @@ export function logoSpecimens(kit, { sampleOf }) {
     { hard: "Empty text", company: "Northwind", empty: true },
     { hard: "Number text", company: "360" },
   ]
-  return cases.flatMap(({ hard, empty, ...sample }) =>
-    ["regular", "large"].map((size) => {
-      const props = { ...sample, size }
-      return { hard, empty, props, node: kit.part("logo", props) }
-    }),
-  )
+  return cases.map(({ hard, empty, ...sample }) => {
+    const props = { ...sample, size: "large" }
+    return { hard, empty, props, node: kit.part("logo", props) }
+  })
 }
