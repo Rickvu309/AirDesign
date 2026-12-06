@@ -219,6 +219,7 @@ export type PosterOptions = {
   readonly iconsAbove?: boolean
   readonly columnGap?: number
   readonly faded?: readonly string[]
+  readonly labelsOnLine?: boolean
 }
 
 export function posterLayout(
@@ -240,6 +241,7 @@ export function posterLayout(
     iconsAbove = false,
     columnGap,
     faded = [],
+    labelsOnLine = false,
     refuse,
   }: PosterOptions & {
     readonly cards?: CardText
@@ -334,6 +336,7 @@ export function posterLayout(
       numberOf: (link) => steps.indexOf(link) + 1,
       emphasised: emphasise ? path : [],
       faded,
+      labelsOnLine,
       keyFor,
       refuse,
     },

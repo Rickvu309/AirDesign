@@ -21,7 +21,8 @@ type Input = {
 
 const marks: readonly PosterMark[] = [
   { mark: "frame", words: "Dashed frame: virtual network (VNet)" },
-  { mark: "step", words: "Numbered step on the route, as in Steps" },
+  { mark: "line", words: "Line: link, labelled with how it travels" },
+  { mark: "route", words: "Thick line: the route" },
 ]
 
 export function hubPoster(
@@ -63,6 +64,8 @@ export function hubPoster(
           limits: { most: poster.layers, across: poster.across },
           growth: 1,
           form: "poster",
+          emphasisePath: true,
+          poster: { labelsOnLine: true },
           refuse: (field, note) => (/ px of /.test(note) ? split(field, note) : refuse(field, note)),
         },
         room,

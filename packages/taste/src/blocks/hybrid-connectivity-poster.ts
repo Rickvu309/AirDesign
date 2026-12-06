@@ -141,6 +141,7 @@ export function hybridPoster({ title, elements, zones, links, path }: Input, kit
           growth: 1,
           form: "poster",
           spread: true,
+          poster: { labelsOnLine: true },
           refuse: (field, note) => (/ px of /.test(note) ? split(field, note) : refuse(field, note)),
         },
         room,
