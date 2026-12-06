@@ -1,0 +1,135 @@
+import * as doom from "@airdesign/doom"
+import { describe, expect, it } from "vitest"
+import type { Child } from "./block-tree.js"
+import { resolvedTree } from "./blocks/index.js"
+import type { CardText } from "./blocks/card-labels.js"
+import { rowsLayout } from "./blocks/rows-layout.js"
+import { stageLayout } from "./blocks/stage-layout.js"
+import { zoneLayout, type ZonePart } from "./blocks/zone-layout.js"
+import type { ZoneLink } from "./blocks/zone-links.js"
+import { kitFor } from "./parts/index.js"
+import { problemRules } from "./problem-rules.js"
+import { styles, type Style } from "./styles.js"
+import { formats, variablesOf } from "./variables.js"
+
+type Theme = Style["theme"]
+const { size } = formats[0]!
+const refuse = (field: string, note: string): never => {
+  throw new Error(`${field}: ${note}`)
+}
+
+const part = (name: string, layer: string, type: string, technology: string, icon: string, zone = ""): ZonePart => ({
+  name,
+  layer,
+  type,
+  technology,
+  does: "",
+  icon,
+  ...(zone === "" ? {} : { zone }),
+})
+
+const zoned = [
+  part("Checkout ALB", "Load balancing", "Load balancer", "Amazon ALB", "aws/elb"),
+  part("EC2 1a", "Web tier", "Web server", "Amazon EC2", "aws/ec2", "eu-west-1a"),
+  part("EC2 1b", "Web tier", "Web server", "Amazon EC2", "aws/ec2", "eu-west-1b"),
+]
+const zoneLinks: readonly ZoneLink[] = [
+  { from: "Checkout ALB", to: "EC2 1a", says: "If healthy", over: "HTTPS" },
+  { from: "Checkout ALB", to: "EC2 1b", says: "If healthy", over: "HTTPS" },
+]
+
+const rowParts = [
+  { ...part("Ranger app", "Trailwatch", "Web app", "Vue", "lucide/app-window"), does: "Logs closures" },
+  { ...part("Closure service", "Trailwatch", "Service", "Go", "tech/go"), does: "Accepts closures" },
+  { ...part("Ranger", "", "Person", "", ""), does: "Patrols park" },
+  { ...part("Email relay", "", "Software System", "", "lucide/mail"), does: "Sends alerts" },
+]
+const rowLinks: readonly ZoneLink[] = [
+  { from: "Ranger", to: "Ranger app", says: "Logs closures", over: "HTTPS" },
+  { from: "Ranger app", to: "Closure service", says: "Posts closures", over: "HTTPS" },
+  { from: "Closure service", to: "Email relay", says: "Sends alerts", over: "SMTP" },
+]
+
+const staged = [
+  { ...part("orders_raw", "Bronze", "Dataset", "Amazon S3", "aws/s3"), does: "Raw orders" },
+  { ...part("Order schema", "Checks", "Job", "Glue", "aws/glue"), does: "Enforces schema" },
+  { ...part("orders_clean", "Silver", "Dataset", "Amazon S3", "aws/s3"), does: "Clean orders" },
+]
+const stageLinks: readonly ZoneLink[] = [
+  { from: "orders_raw", to: "Order schema", says: "Raw orders", over: "S3" },
+  { from: "Order schema", to: "orders_clean", says: "Clean orders", over: "S3" },
+]
+
+function words(node: Child): string[] {
+  const props = (node as { props?: Record<string, unknown> }).props ?? {}
+  const text = props.text as { chars?: string } | undefined
+  const own = [typeof text?.chars === "string" ? text.chars : "", typeof props.label === "string" ? props.label : ""]
+  const children = (node as { children?: readonly Child[] }).children ?? []
+  return [...own, ...children.flatMap(words)].filter((each) => each !== "")
+}
+
+function drawn(child: Child, theme: Theme) {
+  const tree = resolvedTree("card-labels-fixture", child as never, { theme, size })
+  const { doom: fold, slides } = doom.doomFromTree({ theme, size, slides: [{ children: [tree] }] })
+  const measure = doom.measureWith({})
+  const layers = doom.resolveSlide(fold, slides[0]!, measure)
+  expect(doom.slideLayoutProblems(fold, slides[0]!, layers, measure, problemRules)).toEqual([])
+  return [...fold.nodes.values()].flatMap((node) => {
+    const text = doom.propOf(node, "text")
+    return text === undefined ? [] : [text.chars]
+  })
+}
+
+const layouts = {
+  zone: (cards: CardText, kit: ReturnType<typeof kitFor>) =>
+    zoneLayout(
+      {
+        parts: zoned,
+        zones: [
+          { name: "eu-west-1a", icon: "" },
+          { name: "eu-west-1b", icon: "" },
+          { name: "Web tier", icon: "" },
+        ],
+        links: zoneLinks,
+        limits: { most: 3, across: 2 },
+        growth: 1.2,
+        neighboursOnly: true,
+        routing: "lanes",
+        cards,
+        refuse,
+      },
+      kit,
+    ).child,
+  rows: (cards: CardText, kit: ReturnType<typeof kitFor>) =>
+    rowsLayout(
+      {
+        parts: rowParts,
+        zones: [{ name: "Trailwatch", icon: "" }],
+        links: rowLinks,
+        limits: { across: 2 },
+        gap: { column: 220, row: 96, people: 96, side: 80 },
+        cards,
+        refuse,
+      },
+      kit,
+    ).child,
+  stage: (cards: CardText, kit: ReturnType<typeof kitFor>) =>
+    stageLayout({ parts: staged, links: stageLinks, cards, refuse }, kit).child,
+}
+
+describe("labelled architecture cards", () => {
+  for (const style of styles.filter(({ id }) => id === "consulting" || id === "midnight"))
+    for (const [name, layout] of Object.entries(layouts)) {
+      const kit = kitFor(
+        { name: "card-labels-fixture" },
+        { theme: style.theme, variables: variablesOf(style.theme, size) },
+      )
+
+      it(`draws no brackets in ${name} card or link text in ${style.id}`, () => {
+        const labelled = layout("labelled", kit)
+        expect(words(labelled).filter((each) => /[[\]]/u.test(each))).toEqual([])
+        expect(drawn(labelled, style.theme).filter((each) => /[[\]]/u.test(each))).toEqual([])
+        expect(words(layout("bracketed", kit)).some((each) => /\[/u.test(each))).toBe(true)
+      })
+    }
+})

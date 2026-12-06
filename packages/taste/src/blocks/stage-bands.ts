@@ -1,6 +1,7 @@
 import type { Child, LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { labelIn, stageLayout, type StageLayout, type StageLayoutInput } from "./stage-layout.js"
+import { besideHeight, iconBeside, labelled, labelledCaption, labelledWords } from "./card-labels.js"
 import { keysFor, type ZonePart } from "./zone-layout.js"
 import { laneArrow, type ZoneLink } from "./zone-links.js"
 
@@ -71,7 +72,17 @@ export function stageBands(input: StageBandsInput, kit: Kit): Pick<StageLayout, 
   const labelRun = kit.number("{sizing.stageLayout.labelRun}")
   const most = kit.number("{sizing.stageLayout.bandLabelLines}")
   const inset = kit.number("{part.node.inset.compact}")
+  const cardText = input.cards ?? "bracketed"
   const bandHeight = (part: ZonePart) => {
+    if (labelled(cardText, part.icon))
+      return Math.ceil(
+        besideHeight(
+          labelledCaption(part),
+          width,
+          { inset: inset, icon: kit.number("{part.node.icon}"), gap: kit.number("{part.node.icon.gap}") },
+          kit,
+        ),
+      )
     const detail = [part.type, part.technology].filter(Boolean).join(": ")
     const caption = [`**${part.name.trim()}**`, detail === "" ? "" : `[${detail}]`, part.does]
       .filter(Boolean)
@@ -89,7 +100,7 @@ export function stageBands(input: StageBandsInput, kit: Kit): Pick<StageLayout, 
     return [...slots(own("above"), left, right), ...slots(own("below"), card.x + clearance, right)].map((each) => {
       const room = each.room - clearance
       const label =
-        labelIn({ says: each.link.says?.trim() ?? "", over: each.link.over.trim() }, room, kit, most) ??
+        labelIn({ says: each.link.says?.trim() ?? "", over: each.link.over.trim() }, room, kit, most, cardText) ??
         refuse(
           "links",
           `shorten says on ${each.link.from} to ${each.link.to} to fit ${String(most)} lines in ${String(Math.max(0, Math.floor(room)))} px. Keep how it travels in over`,
@@ -110,23 +121,24 @@ export function stageBands(input: StageBandsInput, kit: Kit): Pick<StageLayout, 
   const gapBelow = gapFor("below")
   const bottomY = systemY + child.props.box.h + gapBelow
   const bandBoxes = { above: box(0, 0, width, top), below: box(0, bottomY, width, bandHeight(below)) }
-  const bandCard = (part: ZonePart, at: Box) =>
-    kit.part(
+  const bandCard = (part: ZonePart, at: Box) => {
+    const beside = labelled(cardText, part.icon)
+    const node = kit.part(
       "node",
       {
         name: keyFor(part.name),
         text: part.name,
-        type: part.type,
-        technology: part.technology,
-        does: part.does,
+        ...(beside ? labelledWords(part) : { type: part.type, technology: part.technology, does: part.does }),
         icon: part.icon ?? "",
         size: "detail",
         inset: "compact",
-        align: "center",
+        align: beside ? "left" : "center",
         ...input.cardStyle?.(part),
       },
       { box: at, sizing: { w: "fixed", h: "fixed", minH: at.h, maxH: at.h }, absolute: true },
     )
+    return beside ? iconBeside(node) : node
+  }
   const arrows: Child[] = placed.map(({ link, band, x, label, at, down }) => {
     const card = { ...at, y: at.y + systemY }
     const edge = bandBoxes[band]

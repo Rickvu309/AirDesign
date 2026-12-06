@@ -1,6 +1,8 @@
 import type { Child, LayoutFrame, Place } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { level, stacked, stageTurns, turnLinks } from "./stage-turns.js"
+import type { CardText } from "./card-labels.js"
+import { cardHeightOf, type CardStyle, stageCard } from "./stage-card.js"
 import { keysFor, layersOf, type ZonePart } from "./zone-layout.js"
 import {
   type Cell,
@@ -16,12 +18,6 @@ import {
 import type { Channel, ZoneLink } from "./zone-links.js"
 
 export { labelIn } from "./stage-wires.js"
-
-type CardStyle = {
-  readonly tone?: "quiet" | "plain" | "light"
-  readonly outline?: "solid" | "dashed"
-  readonly emphasis?: "default" | "emphasised"
-}
 
 export type StageLayoutInput = {
   readonly parts: readonly ZonePart[]
@@ -39,6 +35,7 @@ export type StageLayoutInput = {
   readonly laneStep?: number
   readonly endLabels?: boolean
   readonly turns?: boolean
+  readonly cards?: CardText
 }
 
 type Box = ReturnType<typeof place>["box"]
@@ -65,13 +62,17 @@ export function stageGrid(
     returnsAnywhere = false,
     frameEnds = false,
     turns = false,
-  }: Pick<StageLayoutInput, "parts" | "links" | "refuse" | "limits" | "turns"> & {
+    cards,
+  }: Pick<StageLayoutInput, "parts" | "links" | "refuse" | "limits" | "turns" | "cards"> & {
     readonly returnsAnywhere?: boolean
     readonly frameEnds?: boolean
   },
   kit: Kit,
 ) {
-  const parts = kit.number("{sizing.stageLayout.icons}") === 0 ? source.map((part) => ({ ...part, icon: "" })) : source
+  const parts =
+    kit.number("{sizing.stageLayout.icons}") === 0 && cards !== "labelled"
+      ? source.map((part) => ({ ...part, icon: "" }))
+      : source
   const stages = layersOf(parts, limits, refuse)
   const rows = [...new Set(parts.map(({ lane }) => lane?.trim() ?? ""))]
   const namedRows = rows.some((row) => row !== "")
@@ -121,50 +122,6 @@ export function stageGrid(
   return { parts, stages, rows, namedRows, rowNames, keyFor, cells, edges }
 }
 
-export function cardHeightOf(parts: readonly ZonePart[], cardWidth: number, least: number, kit: Kit) {
-  const cardInset = kit.number("{part.node.inset.compact}")
-  return Math.ceil(
-    Math.max(
-      least,
-      ...parts.map(({ name, type, technology, does, icon }) => {
-        const detail = [type, technology].filter(Boolean).join(": ")
-        const caption = [`**${name.trim()}**`, detail === "" ? "" : `[${detail}]`, does].filter(Boolean).join("\n")
-        const iconHeight = icon ? kit.number("{part.node.icon}") + kit.number("{part.node.icon.gap}") : 0
-        return kit.labelSize(caption, "caption", cardWidth - 2 * cardInset).h + 2 * cardInset + iconHeight
-      }),
-    ),
-  )
-}
-
-export function stageCard(
-  { part }: Cell,
-  keyFor: (name: string) => string,
-  cardStyle: (part: ZonePart) => CardStyle,
-  { x, y, w, h }: { readonly x: number; readonly y: number; readonly w: number; readonly h: number },
-  kit: Kit,
-) {
-  const { name, type, technology, does, icon } = part
-  return kit.part(
-    "node",
-    {
-      name: keyFor(name),
-      text: name,
-      type,
-      technology,
-      does,
-      icon: icon ?? "",
-      size: "detail",
-      inset: "compact",
-      align: "center",
-      ...cardStyle(part),
-    },
-    {
-      ...place(x, y, w, h),
-      sizing: { ...fixed, minH: h, maxH: h },
-    },
-  )
-}
-
 export function stageColumn(
   title: string,
   { x, w, h }: { readonly x: number; readonly w: number; readonly h: number },
@@ -206,6 +163,7 @@ export function stageLayout(
     notes = new Map(),
     icons = new Map(),
     turns = false,
+    cards = "bracketed",
     ...sizes
   }: StageLayoutInput,
   kit: Kit,
@@ -223,7 +181,7 @@ export function stageLayout(
   const headIcon = (stage: string) =>
     kit.number("{sizing.stageLayout.icons}") === 0 ? "" : (icons.get(stage)?.trim() ?? "")
   const { parts, stages, rows, namedRows, rowNames, keyFor, cells, edges } = stageGrid(
-    { parts: source, links, refuse, limits, frameEnds: true, turns },
+    { parts: source, links, refuse, limits, frameEnds: true, turns, cards },
     kit,
   )
   const { gutters, loops, drops } = stageTurns(edges, stages.length, turns)
@@ -265,13 +223,13 @@ export function stageLayout(
   )
   const compact = gutters.map((group, index) => {
     const space = spaces[index]!
-    const long = group.find((link) => labelIn(link, maxGutter - space, kit, labelLines) === undefined)
+    const long = group.find((link) => labelIn(link, maxGutter - space, kit, labelLines, cards) === undefined)
     if (long !== undefined) shorten(long, maxGutter - space)
     let low = gutterFloor
     let high = Math.floor(maxGutter)
     while (low < high) {
       const middle = Math.floor((low + high) / 2)
-      if (group.every((link) => labelIn(link, middle - space, kit, labelLines) !== undefined)) high = middle
+      if (group.every((link) => labelIn(link, middle - space, kit, labelLines, cards) !== undefined)) high = middle
       else low = middle + 1
     }
     return low
@@ -280,7 +238,7 @@ export function stageLayout(
   if (gutterWidth > gutterRoom) {
     const widest = compact.indexOf(Math.max(...compact))
     const long = gutters[widest]!.find(
-      (link) => labelIn(link, compact[widest]! - spaces[widest]! - 1, kit, labelLines) === undefined,
+      (link) => labelIn(link, compact[widest]! - spaces[widest]! - 1, kit, labelLines, cards) === undefined,
     )
     if (long !== undefined) shorten(long, compact[widest]! - spaces[widest]! - (gutterWidth - gutterRoom))
     refuse(
@@ -308,16 +266,20 @@ export function stageLayout(
   )
   const labels = gutters.map((group, index) => {
     const room = gaps[index]! - spaces[index]!
-    return new Map(group.map((link) => [link.name, labelIn(link, room, kit, labelLines) ?? shorten(link, room)]))
+    return new Map(group.map((link) => [link.name, labelIn(link, room, kit, labelLines, cards) ?? shorten(link, room)]))
   })
   const tallestLabel = Math.max(
     0,
     ...labels.flatMap((group) => [...group.values()].map((label) => kit.labelSize(label).h)),
   )
   const dropRoom = cardWidth + 2 * inset - 2 * clearance
-  const turned = turnLinks(drops, (link) => labelIn(link, dropRoom, kit, labelLines) ?? shorten(link, dropRoom), kit)
+  const turned = turnLinks(
+    drops,
+    (link) => labelIn(link, dropRoom, kit, labelLines, cards) ?? shorten(link, dropRoom),
+    kit,
+  )
   const portClearance = tallestLabel + 2 * clearance
-  const cardHeight = cardHeightOf(parts, cardWidth, portClearance, kit)
+  const cardHeight = cardHeightOf(parts, cardWidth, portClearance, kit, cards)
   const headingGap = kit.number("{part.boundary.zone.gap}")
   const noteHeight = Math.max(
     0,
@@ -360,8 +322,8 @@ export function stageLayout(
   const children = stages.map((stage, column) => {
     const title = keyFor(stage)
     const contentY = ownInset + headings[column]! + headingGap
-    const cards = cells[column]!.flat().map((cell) =>
-      stageCard(cell, keyFor, cardStyle, { x: extra, y: y(cell) - contentY, w: cardWidth, h: cardHeight }, kit),
+    const stageCards = cells[column]!.flat().map((cell) =>
+      stageCard(cell, keyFor, cardStyle, { x: extra, y: y(cell) - contentY, w: cardWidth, h: cardHeight }, kit, cards),
     )
     const note = notes.get(stage)?.trim() ?? ""
     const noted =
@@ -378,7 +340,7 @@ export function stageLayout(
       title,
       { x: xs[column]!, w: columnWidth, h: diagramHeight },
       contentY,
-      [...noted, ...cards],
+      [...noted, ...stageCards],
       kit,
       headIcon(stage),
     )
@@ -445,7 +407,7 @@ export function stageLayout(
     const inside = returns.filter(({ wire: other }) => other.left < wire.right && wire.left < other.right)
     returns.push({
       wire,
-      label: labelIn(wire, room, kit, labelLines) ?? shorten(wire, room),
+      label: labelIn(wire, room, kit, labelLines, cards) ?? shorten(wire, room),
       depth: Math.max(-1, ...inside.map(({ depth }) => depth)) + 1,
     })
   }
