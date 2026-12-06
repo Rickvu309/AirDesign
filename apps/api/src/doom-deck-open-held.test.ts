@@ -2,6 +2,7 @@ import { randomBytes } from "node:crypto"
 import * as doom from "@airdesign/doom"
 import type { Pool } from "pg"
 import { Client } from "pg"
+import { doomRoutes } from "@airdesign/catalog"
 import { afterAll, beforeAll, expect, it } from "vitest"
 
 import { postgresInfo } from "./testing/harness.js"
@@ -81,4 +82,31 @@ it("opens a deck with 1,200 deleted layers with its live layers and the deleted 
   expect(live.revs.sort()).toEqual(live.nodes)
   expect(named.nodes.sort()).toEqual([...Object.values(startIds), layer(7, 3)].sort())
   expect(live.bytes * 50).toBeLessThan(everything.bytes)
+})
+
+it("opens a deck whose first slide was removed with its title and subtitle still inside it", async () => {
+  const deck = `held${randomBytes(6).toString("hex")}` as never
+  await createDoom(pool, { deck }, email)
+  const second = doom.nodeId("t:9001")
+  await edit(deck, "add-second", [
+    { node: second, prop: "type", value: "slide" },
+    {
+      node: second,
+      prop: "parent",
+      value: { id: startIds.row, at: doom.orderKeyBetween(doom.orderKeyBetween(null, null), null) },
+    },
+  ])
+  await edit(deck, "remove-first", [{ node: startIds.slide, prop: "parent", value: null }])
+
+  const answer = await openDoom(pool, { deck, onces: [], held: [] }, email)
+  const kept = await openDoom(pool, { deck, onces: [], held: [startIds.slide] }, email)
+
+  expect(answer.ok && doomRoutes.open.result(answer)).toMatchObject({ ok: true })
+  expect(answer.ok && Object.keys((answer.fold as { nodes: object }).nodes).sort()).toEqual(
+    [startIds.deck, startIds.row, second].sort(),
+  )
+  expect(kept.ok && Object.keys((kept.fold as { nodes: object }).nodes).sort()).toEqual(
+    [...Object.values(startIds), second].sort(),
+  )
+  expect(kept.ok && doomRoutes.open.result(kept)).toMatchObject({ ok: true })
 })

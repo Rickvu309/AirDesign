@@ -36,8 +36,13 @@ const callerRole = "deck.deck_role(s.id, $2)"
 export const openSql = openWith("'{}'::jsonb", "null")
 const readSql = openWith(allOnces, callerRole)
 const askedSql = openWith(askedOnces, callerRole)
-const heldNodes = (at: string) =>
-  ` and ((r.node -> 'parent') is distinct from 'null'::jsonb or r.id = any(${at}::text[]))`
+const heldNodes = (at: string) => ` and r.id not in (
+  with recursive gone(id) as (
+    select g.id from deck.doom_node g
+    where g.deck = s.id and (g.node -> 'parent') = 'null'::jsonb and not (g.id = any(${at}::text[]))
+    union
+    select c.id from deck.doom_node c join gone on c.deck = s.id and (c.node -> 'parent' ->> 'id') = gone.id
+  ) select id from gone)`
 const heldSql = openWith(allOnces, callerRole, heldNodes("$3"))
 const askedHeldSql = openWith(askedOnces, callerRole, heldNodes("$5"))
 
