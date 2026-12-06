@@ -50,7 +50,7 @@ function landingMoves(now: Doom, moves: ReadonlyMap<NodeId, NodeId>): ReadonlySe
   return lands
 }
 
-function heldFrames(
+export function heldFrames(
   now: Doom,
   writes: readonly Write[],
   moves: ReadonlyMap<NodeId, NodeId>,
@@ -58,19 +58,26 @@ function heldFrames(
   since: Rev,
 ): ReadonlySet<NodeId> {
   const written = new Set(writes.flatMap((each) => (each.prop === "parent" ? [each.node] : [])))
-  const staying = [
-    ...[...moves.keys()].filter((node) => !lands.has(node)),
-    ...[...now.nodes.keys()].filter((node) => !written.has(node) && (now.revs.get(node)?.get("parent") ?? 0) > since),
+  const stays = (node: NodeId) =>
+    written.has(node) ? moves.has(node) && !lands.has(node) : (now.revs.get(node)?.get("parent") ?? 0) > since
+  const under = (frame: NodeId) => [
+    ...(now.children.get(frame) ?? []).filter((node) => !lands.has(node)),
+    ...[...lands].filter((node) => moves.get(node) === frame),
   ]
-  const held = new Set<NodeId>()
-  for (const node of staying) {
-    let at: { readonly id: NodeId } | null | undefined = parentOf(now.nodes.get(node))
-    for (let hops = 0; at != null && hops <= now.nodes.size; hops += 1) {
-      held.add(at.id)
-      at = lands.has(at.id) ? { id: moves.get(at.id)! } : parentOf(now.nodes.get(at.id))
+  const holds = (frame: NodeId) => {
+    const seen = new Set<NodeId>()
+    const open = under(frame)
+    for (let node = open.pop(); node !== undefined; node = open.pop()) {
+      if (seen.has(node)) continue
+      if (stays(node)) return true
+      seen.add(node)
+      open.push(...under(node))
     }
+    return false
   }
-  return held
+  return new Set(
+    writes.flatMap((each) => (each.prop === "parent" && each.value === null && holds(each.node) ? [each.node] : [])),
+  )
 }
 
 export type Step = { readonly before: LayerPositions | Doom; readonly writes: readonly Write[] }

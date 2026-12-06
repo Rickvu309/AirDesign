@@ -8,6 +8,7 @@ import { type NodeId, nodeId, rev } from "./ids.js"
 import { type RunEdit, replacedBy } from "./invert-run.js"
 import { orderKeyBetween } from "./order-key.js"
 import { isRefusal } from "./refusal.js"
+import { heldFrames } from "./standing-layers.js"
 import { measure, plainTheme, spot, words } from "./testing/doom-fixtures-art.js"
 import { undo } from "./undo.js"
 import { onTop } from "./view-of.js"
@@ -230,4 +231,75 @@ it("tells the truth about a run's undo: what it says it kept stays, what it says
     { numRuns: 300 },
   )
   expect(seen.kept).toBeGreaterThan(0)
+})
+
+function heldByFullScan(
+  now: Doom,
+  writes: readonly Write[],
+  moves: ReadonlyMap<NodeId, NodeId>,
+  lands: ReadonlySet<NodeId>,
+  since: number,
+): ReadonlySet<NodeId> {
+  const written = new Set(writes.flatMap((each) => (each.prop === "parent" ? [each.node] : [])))
+  const staying = [
+    ...[...moves.keys()].filter((id) => !lands.has(id)),
+    ...[...now.nodes.keys()].filter((id) => !written.has(id) && (now.revs.get(id)?.get("parent") ?? 0) > since),
+  ]
+  const held = new Set<NodeId>()
+  for (const id of staying) {
+    let at: { readonly id: NodeId } | null | undefined = parentOf(now.nodes.get(id))
+    for (let hops = 0; at != null && hops <= now.nodes.size; hops += 1) {
+      held.add(at.id)
+      at = lands.has(at.id) ? { id: moves.get(at.id)! } : parentOf(now.nodes.get(at.id))
+    }
+  }
+  return held
+}
+
+it("holds back the same frames as a scan of every layer would", () => {
+  const seen = { held: 0, free: 0 }
+  const named = [...[...layers, "title"].map(node), ...madeIds, first, second]
+  const undoWrite = fc.oneof(
+    fc.constantFrom(...named).map((id) => write(id, "parent", null)),
+    fc.tuple(fc.constantFrom(...named), anyFrame, fc.boolean()).map(([id, frame, landing]) => ({
+      write: write(id, "parent", into(frame)),
+      landing,
+    })),
+  )
+  fc.assert(
+    fc.property(
+      fc.array(batch, { minLength: 1, maxLength: 4 }),
+      fc.array(undoWrite, { maxLength: 6 }),
+      fc.nat(),
+      (history, picked, back) => {
+        let now = grown.doom
+        history.forEach((writes, at) => {
+          const next = land(now, at % 2 === 0 ? tab : other, writes, at)
+          if (next !== undefined) now = next.doom
+        })
+        const writes = picked.map((each) => ("write" in each ? each.write : each))
+        const moves = new Map(
+          picked.flatMap((each) =>
+            "write" in each ? [[each.write.node, (each.write.value as { id: NodeId }).id]] : [],
+          ),
+        )
+        const lands = new Set(
+          picked.flatMap((each) =>
+            "write" in each && each.landing && moves.has(each.write.node) ? [each.write.node] : [],
+          ),
+        )
+        const since = rev(back % (now.rev + 1))
+        const full = heldByFullScan(now, writes, moves, lands, since)
+        const held = heldFrames(now, writes, moves, lands, since)
+        for (const each of writes) {
+          if (each.prop !== "parent" || each.value !== null) continue
+          expect(held.has(each.node), `${each.node} held`).toBe(full.has(each.node))
+          seen[full.has(each.node) ? "held" : "free"] += 1
+        }
+      },
+    ),
+    { numRuns: 400 },
+  )
+  expect(seen.held).toBeGreaterThan(0)
+  expect(seen.free).toBeGreaterThan(0)
 })
