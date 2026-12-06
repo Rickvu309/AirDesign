@@ -275,3 +275,108 @@ describe("labelled architecture cards without an icon", () => {
       })
     }
 })
+
+describe("a labelled kind line that cannot fit on one line", () => {
+  const tight = [
+    {
+      name: "Policies",
+      layer: "Sources",
+      type: "Corpus",
+      technology: "Amazon S3",
+      does: "Policy files",
+      icon: "aws/s3",
+    },
+    {
+      name: "Input check",
+      layer: "Extraction",
+      type: "Guardrail",
+      technology: "Bedrock",
+      does: "Screens input",
+      icon: "aws/bedrock",
+    },
+    {
+      name: "Retriever",
+      layer: "Indexing",
+      type: "Service",
+      technology: "Lambda",
+      does: "Builds prompt",
+      icon: "aws/lambda",
+    },
+    {
+      name: "Generator",
+      layer: "Grounding",
+      type: "Model",
+      technology: "Claude",
+      does: "Cites sources",
+      icon: "aws/bedrock",
+    },
+    {
+      name: "Final check",
+      layer: "Answer",
+      type: "Guardrail",
+      technology: "Bedrock",
+      does: "Screens output",
+      icon: "aws/bedrock",
+    },
+  ]
+  const chain: readonly ZoneLink[] = [
+    { from: "Policies", to: "Input check", says: "Sends files", over: "S3" },
+    { from: "Input check", to: "Retriever", says: "Forwards question", over: "Lambda" },
+    { from: "Retriever", to: "Generator", says: "Sends the prompt", over: "prompt" },
+    { from: "Generator", to: "Final check", says: "Passes the answer", over: "Bedrock" },
+  ]
+
+  const short: readonly ZoneLink[] = [
+    { from: "Policies", to: "Input check", says: "Sends files", over: "S3" },
+    { from: "Input check", to: "Retriever", says: "Sends text", over: "web" },
+    { from: "Retriever", to: "Generator", says: "Sends prompt", over: "API" },
+  ]
+
+  function lineTexts(child: Child, theme: Theme) {
+    const tree = resolvedTree("card-labels-fixture", child as never, { theme, size })
+    const { doom: fold, slides } = doom.doomFromTree({ theme, size, slides: [{ children: [tree] }] })
+    const found: string[] = []
+    const visit = (layer: doom.Resolved) => {
+      const text = doom.propOf(fold.nodes.get(doom.readNodeId(layer.id)!), "text")
+      if (text !== undefined && layer.text !== null)
+        for (const { start, end } of layer.text.lines) found.push(text.chars.slice(start, end).trim())
+      layer.children.forEach(visit)
+    }
+    doom.resolveSlide(fold, slides[0]!, doom.measureWith({})).forEach(visit)
+    return found
+  }
+
+  const drawings = {
+    poster: (kit: ReturnType<typeof kitFor>) =>
+      stagePoster(
+        { parts: tight, links: chain, room: { x: 0, y: 0, w: 1760, h: 800 }, split: refuse, cards: "labelled", refuse },
+        kit,
+      ).system,
+    slide: (kit: ReturnType<typeof kitFor>) =>
+      stageLayout({ parts: tight.slice(0, 4), links: short, width: 1500, cards: "labelled", refuse }, kit).child,
+  }
+
+  for (const style of styles)
+    for (const [name, draw] of Object.entries(drawings))
+      it(`never starts or ends a line with the separator on a ${name} in ${style.id}`, () => {
+        const kit = kitFor(
+          { name: "card-labels-fixture" },
+          { theme: style.theme, variables: variablesOf(style.theme, size) },
+        )
+        const lines = lineTexts(draw(kit), style.theme)
+        expect(lines.some((line) => line.startsWith("GUARDRAIL") || line.startsWith("SERVICE"))).toBe(true)
+        expect(lines.filter((line) => /^·|·$/u.test(line))).toEqual([])
+      })
+
+  it("breaks a kind and technology that do not fit without the separator, and keeps them on one line when they fit", () => {
+    const style = styles.find(({ id }) => id === "consulting")!
+    const kit = kitFor(
+      { name: "card-labels-fixture" },
+      { theme: style.theme, variables: variablesOf(style.theme, size) },
+    )
+    const part = tight[0]!
+    expect(labelledWords(part, { kit, width: 120 }).context).toBe("CORPUS\nAMAZON S3")
+    expect(labelledWords(part, { kit, width: 600 }).context).toBe("CORPUS · AMAZON S3")
+    expect(labelledWords(part).context).toBe("CORPUS · AMAZON S3")
+  })
+})

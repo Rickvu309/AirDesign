@@ -3,6 +3,7 @@ import type { Kit } from "../parts/define-part.js"
 import type { Place } from "../block-tree.js"
 import {
   besideHeight,
+  cardRoom,
   type CardText,
   iconBeside,
   labelled,
@@ -38,7 +39,15 @@ export function cardHeightOf(
       ...parts.map(({ name, type, technology, does, icon }) => {
         if (labelled(cards))
           return besideHeight(
-            labelledCaption({ name, type, technology, does, icon }),
+            labelledCaption(
+              { name, type, technology, does, icon },
+              cardRoom(
+                kit,
+                cardWidth,
+                marked(icon) ? kit.number("{part.node.icon}") + kit.number("{part.node.icon.gap}") : 0,
+                cardInset,
+              ),
+            ),
             cardWidth,
             {
               inset: cardInset,
@@ -71,7 +80,17 @@ export function stageCard(
     {
       name: keyFor(name),
       text: name,
-      ...(beside ? labelledWords(part) : { type, technology, does }),
+      ...(beside
+        ? labelledWords(
+            part,
+            cardRoom(
+              kit,
+              w,
+              marked(icon) ? kit.number("{part.node.icon}") + kit.number("{part.node.icon.gap}") : 0,
+              kit.number("{part.node.inset.compact}"),
+            ),
+          )
+        : { type, technology, does }),
       icon: icon ?? "",
       size: "detail",
       inset: "compact",

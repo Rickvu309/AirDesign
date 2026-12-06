@@ -16,7 +16,7 @@ import type { Rect as Box } from "./poster-routes.js"
 import { pairedRoutes } from "./poster-pairs.js"
 import { routeLinks, type Boxed, type Rect } from "./poster-routes.js"
 import { stageColumn, stageGrid, type StageLayoutInput } from "./stage-layout.js"
-import { type CardText, labelledWords } from "./card-labels.js"
+import { type CardText, type KindRoom, labelledWords } from "./card-labels.js"
 import { keysFor, type ZonePart } from "./zone-layout.js"
 import { type Channel, laneArrow } from "./zone-links.js"
 
@@ -49,10 +49,12 @@ function lookOf(
 }
 
 const nameOf = ({ name }: ZonePart) => `**${name.trim()}**`
-const bodyOf = (part: ZonePart, cards: CardText) => {
+const bodyOf = (part: ZonePart, cards: CardText, room: KindRoom) => {
   const { type, technology, does } = part
   const kind =
-    cards === "labelled" ? labelledWords(part).context : [type.trim(), technology.trim()].filter(Boolean).join(" · ")
+    cards === "labelled"
+      ? labelledWords(part, room).context
+      : [type.trim(), technology.trim()].filter(Boolean).join(" · ")
   return [joinLastWords(kind), joinLastWords(does.trim())].filter(Boolean).join("\n")
 }
 
@@ -66,7 +68,9 @@ function cardRowsOf(
   cards: CardText,
 ): CardRows {
   const name = Math.ceil(Math.max(iconSide, ...parts.map((part) => kit.labelSize(nameOf(part), "caption").h)))
-  const body = Math.ceil(Math.max(...parts.map((part) => kit.labelSize(bodyOf(part, cards), "caption", width).h)))
+  const body = Math.ceil(
+    Math.max(...parts.map((part) => kit.labelSize(bodyOf(part, cards, { kit, width }), "caption", width).h)),
+  )
   return { name, body }
 }
 
@@ -79,12 +83,14 @@ function stageCard(
     pad,
     rows,
     cards,
+    kit,
   }: {
     readonly part: ZonePart
     readonly look: CardLook
     readonly pad: number
     readonly rows: CardRows
     readonly cards: CardText
+    readonly kit: Kit
   },
   { inset, iconSide }: PosterSizes,
 ): Child {
@@ -102,7 +108,7 @@ function stageCard(
       posterText(`${key} name`, nameOf(part), { x: nameX, y: top, w: at.w - nameX - pad, h: rows.name }),
       posterText(
         `${key} label`,
-        bodyOf(part, cards),
+        bodyOf(part, cards, { kit, width: at.w - 2 * pad }),
         { x: pad, y: top + rows.name, w: at.w - 2 * pad, h: rows.body },
         { top: true },
       ),
@@ -179,7 +185,7 @@ function bandChildren(
     stageCard(
       keys(part.name),
       at,
-      { part, look: lookOf(cardStyle(part), posterLook), pad, rows, cards: cardText },
+      { part, look: lookOf(cardStyle(part), posterLook), pad, rows, cards: cardText, kit },
       sizes,
     )
   const lines = [...cards].flatMap(([name, { at }]) => {
@@ -345,7 +351,7 @@ export function stagePoster(
       return stageCard(
         keyFor(cell.part.name),
         { x: inset - ownInset, y: y(cell) - contentY, w: cardWidth, h: cardHeight },
-        { part: cell.part, look: lookOf(cardStyle(cell.part), look), pad, rows: cardRows, cards: cardText },
+        { part: cell.part, look: lookOf(cardStyle(cell.part), look), pad, rows: cardRows, cards: cardText, kit },
         sizes,
       )
     })

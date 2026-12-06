@@ -2,6 +2,7 @@ import type { Place } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import {
   besideHeight,
+  cardRoom,
   type CardText,
   iconBeside,
   labelled,
@@ -25,7 +26,15 @@ export function cardHeightOf(
     ...parts.map(({ name, type, technology, does, icon = "" }) => {
       if (labelled(cards))
         return besideHeight(
-          labelledCaption({ name, type, technology, does, icon }),
+          labelledCaption(
+            { name, type, technology, does, icon },
+            cardRoom(
+              kit,
+              cardWidth,
+              marked(icon) ? kit.number("{part.node.icon}") + kit.number("{part.node.icon.gap}") : 0,
+              inset,
+            ),
+          ),
           cardWidth,
           { inset: inset, icon: marked(icon) ? iconSize : 0, gap: marked(icon) ? iconGap : 0 },
           kit,
@@ -48,6 +57,7 @@ export function cardsFor(
   place: Place | ((name: string, offset: number) => Place),
   kit: Kit,
   cards: CardText = "bracketed",
+  cardWidth?: number,
 ) {
   return (layer: string, offset = 0) =>
     parts
@@ -59,7 +69,19 @@ export function cardsFor(
           {
             name: keyFor(name),
             text: name,
-            ...(beside ? labelledWords({ name, type, technology, does, icon }) : { type, technology, does }),
+            ...(beside
+              ? labelledWords(
+                  { name, type, technology, does, icon },
+                  cardWidth === undefined
+                    ? undefined
+                    : cardRoom(
+                        kit,
+                        cardWidth,
+                        marked(icon) ? kit.number("{part.node.icon}") + kit.number("{part.node.icon.gap}") : 0,
+                        kit.number("{part.node.inset.detail}"),
+                      ),
+                )
+              : { type, technology, does }),
             size: "detail",
             align: beside ? "left" : "center",
             emphasis: path.includes(name) ? "emphasised" : "default",
