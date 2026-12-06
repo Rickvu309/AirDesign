@@ -1,0 +1,464 @@
+{
+  "block": "observability-pipeline",
+  "definition": "sha256:74baf6ffd5426ae11da11838e0c176c7569672408d1372335ea41d05ef023612",
+  "checklist": "sha256:d492bbf9a14d46630e30a67398749aff9f50596db981734b0b25a7c59032abc0",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-06",
+  "images": {
+    "clinical": "sha256:18c030a435332be0de71cf51755862e973617bdeb049a99c14fa95355dbd257b",
+    "consulting": "sha256:86ece8699fbf9b27d48686263505306a146c3b0e1697640f59d6ca4080b89573",
+    "editorial": "sha256:9495757f7003ab52df1035a0b62bda760d3a6e85016445f5a1daa8052d892e4b",
+    "midnight": "sha256:6b1e6e7221aacbb68be1950ca795daea913de7ed7279fe2451d30075634b90c4",
+    "neutral": "sha256:16241a1d1ad9d856b7e08f936d0a29e2c797579993f1c689e9ab4a1a9727072b",
+    "technical": "sha256:01f7014965a88372c51f543d0cbd607dbc26a186e72dc1eda1124ccc1a40664d"
+  },
+  "answers": {
+    "clinical": {
+      "observability-pipeline-titled-path": {
+        "answer": "yes",
+        "evidence": "Bold slate sans title 'Checkout latency pages on-call; traces show why' names the checkout workload and the latency question on a white slide."
+      },
+      "observability-pipeline-signal-lanes": {
+        "answer": "yes",
+        "evidence": "Row labels Metrics, Logs, Traces sit at the left; each row runs from its Kubernetes source (Checkout, Web pods, Payments) with pull/push arrows into Prometheus Scraper, CloudWatch Log agent and X-Ray Trace agent."
+      },
+      "observability-pipeline-typed-collection": {
+        "answer": "yes",
+        "evidence": "Each row has its own collector and its own Store card: Prometheus keeps 15 days, CloudWatch 30 days, X-Ray keeps traces, joined by 'write' arrows with typed labels like Time series and Parsed logs."
+      },
+      "observability-pipeline-dashboard-path": {
+        "answer": "yes",
+        "evidence": "The Trace view card (Dashboard, Grafana) in the bottom Read cell is fed from X-Ray by an arrow labelled 'Slow traces query'."
+      },
+      "observability-pipeline-alert-branch": {
+        "answer": "yes",
+        "evidence": "Alert rule Grafana 'Slow checkout' reads Prometheus via 'Tail latency query', then a vertical arrow 'Pages on-call page' drops to Destination EventBridge 'oncall-pages'."
+      },
+      "observability-pipeline-scope": {
+        "answer": "yes",
+        "evidence": "Boxes are services such as Kubernetes Checkout, Prometheus, CloudWatch, X-Ray, Grafana and EventBridge, ordered Source to Read, ending at the on-call page."
+      },
+      "observability-pipeline-notation-key": {
+        "answer": "yes",
+        "evidence": "Bottom-left key shows a dashed box 'Stage' and an arrow 'Signal delivery', which are the only two line styles drawn; icons are labelled by their cards."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "All twelve cards show a bold name such as Checkout, Scraper, Prometheus, Trace view or oncall-pages above or beside a small kind caption."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark slate card text on pale grey-green fills is clearly high contrast, and stage titles in mid slate on white remain readable."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Edge labels like 'Log lines push' and 'Sampled traces write' sit on their arrows, so each names the signal and action of that hand-off."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Edge words (latency metrics, log lines, request spans) match the lane names and card words such as Latency, Log agent and Trace agent."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: this slide is a box-and-arrow pipeline with grey cards in four dashed stage columns."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only established product names appear (Kubernetes, Prometheus, CloudWatch, X-Ray, Grafana, EventBridge); nothing is shortened to fit."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Bold slate edge labels over white gaps between columns, such as 'query' and 'write', are dark enough to read easily."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stacked bar or stack: the only key is a dashed Stage swatch and a Signal delivery arrow beneath the grid."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The key row at lower left sits directly on the white background with no enclosing frame."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "The key pairs a dashed rectangle shape and an arrow shape with text, matching the dashed stage columns and the arrows, not colour."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "'Stage' and 'Signal delivery' are dark slate text on white, easily above 4.5:1."
+      }
+    },
+    "consulting": {
+      "observability-pipeline-titled-path": {
+        "answer": "yes",
+        "evidence": "Serif navy headline reads 'Checkout latency pages on-call; traces show why', stating the monitored checkout path and its purpose."
+      },
+      "observability-pipeline-signal-lanes": {
+        "answer": "yes",
+        "evidence": "Three left-hand lane names run across the grid; Web pods feeds the CloudWatch Log agent with 'Log lines push', Payments feeds the X-Ray Trace agent with 'Request spans push'."
+      },
+      "observability-pipeline-typed-collection": {
+        "answer": "yes",
+        "evidence": "Metrics go Scraper to Backend Prometheus (15 days), logs Log agent to Backend CloudWatch (30 days), traces Trace agent to Backend X-Ray, each with its own labelled write arrow."
+      },
+      "observability-pipeline-dashboard-path": {
+        "answer": "yes",
+        "evidence": "Bottom-right card reads Dashboard Grafana 'Trace view' and receives the 'Slow traces query' arrow from the X-Ray backend."
+      },
+      "observability-pipeline-alert-branch": {
+        "answer": "yes",
+        "evidence": "Top-right Alert rule 'Slow checkout' takes the Tail latency query from Prometheus, and a downward arrow 'Pages on-call page' reaches Eventbridge destination oncall-pages."
+      },
+      "observability-pipeline-scope": {
+        "answer": "yes",
+        "evidence": "The grid stays at service level, from Kubernetes workloads through collectors and backends to Grafana and the EventBridge page, with no internals drawn."
+      },
+      "observability-pipeline-notation-key": {
+        "answer": "yes",
+        "evidence": "Key under the grid defines the dashed outline as Stage and the grey arrow as Signal delivery, the only two marks used."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Every grey card carries a bold name line (Checkout, Web pods, Payments, Scraper, Log agent, Trace agent, Slow checkout and others)."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black card text on light grey fills and dark grey stage headings on white give strong contrast."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Labels such as 'Parsed logs write' and 'Tail latency query' sit mid-arrow, so the signal and verb of each link are clear."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The same plain words recur: Log lines leaves Web pods and the next column calls the card Log agent; Time series becomes Prometheus."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bar chart is present; the exhibit is cards in dashed columns joined by grey arrows."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Names are full product names; the only hyphenated term X-Ray is the real AWS service name."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Black edge labels with bold verbs on the white slide read clearly, including 'push' and 'query'."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stacked chart exists; the key at the bottom holds just a dashed Stage box and a Signal delivery arrow."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The two key entries float on the white background below the left columns, with no border around them."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "The key samples show a dashed rectangle and an arrowed line, each next to text, and both shapes are the ones drawn in the diagram."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Black 'Stage' and 'Signal delivery' text on white has very high contrast."
+      }
+    },
+    "editorial": {
+      "observability-pipeline-titled-path": {
+        "answer": "yes",
+        "evidence": "Serif title on the cream slide, 'Checkout latency pages on-call; traces show why', names the checkout workload and the paging question."
+      },
+      "observability-pipeline-signal-lanes": {
+        "answer": "yes",
+        "evidence": "Metrics, Logs and Traces are named at left in bold; the Logs row runs Web pods to Log agent via 'Log lines push' and Traces runs Payments to Trace agent."
+      },
+      "observability-pipeline-typed-collection": {
+        "answer": "yes",
+        "evidence": "Three beige rows keep collectors and stores separate: Scraper to Prometheus, Log agent to CloudWatch, Trace agent to X-Ray, with labels Time series, Parsed logs and Sampled traces."
+      },
+      "observability-pipeline-dashboard-path": {
+        "answer": "yes",
+        "evidence": "The Dashboard Grafana 'Trace view' card in the Read column is linked to the X-Ray store through 'Slow traces query'."
+      },
+      "observability-pipeline-alert-branch": {
+        "answer": "yes",
+        "evidence": "Alert rule Grafana 'Slow checkout' follows Prometheus, with a short brown arrow 'Pages on-call page' down to Destination EventBridge 'oncall-pages'."
+      },
+      "observability-pipeline-scope": {
+        "answer": "yes",
+        "evidence": "Beige cards are all services (Kubernetes, Prometheus, CloudWatch, X-Ray, Grafana, EventBridge) in Source, Collect, Store and Read order ending at the on-call destination."
+      },
+      "observability-pipeline-notation-key": {
+        "answer": "yes",
+        "evidence": "The warm-grey key defines a dashed Stage box and a Signal delivery arrow, matching the only two strokes drawn."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Each beige card has a bold name, for example Prometheus, Web pods, Trace agent, Slow checkout or oncall-pages."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark brown-black text on pale beige cards is high contrast, and the grey-brown stage headings are legible on cream."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "'Request spans push' and 'Latency metrics pull' sit on their own arrows, so the reader sees which link each describes."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Edge words match card words: Log lines flow into the Log agent, and Request spans into the Trace agent."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars: the cream slide shows dashed stage columns with beige cards and brown arrows."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only standard product names such as Kubernetes, CloudWatch, EventBridge and X-Ray appear; no coined short forms."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text for arrow labels like 'write' and 'query' on the cream background is comfortably readable."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack present; the lower-left key has a dashed Stage swatch and a brown Signal delivery arrow only."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The key items sit loose on the cream background below the grid, with no card or border around them."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "The key pairs a dashed-outline sample and an arrow sample with words, so the match depends on shape, not hue."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Dark brown 'Stage' and 'Signal delivery' on cream is far above 4.5:1."
+      }
+    },
+    "midnight": {
+      "observability-pipeline-titled-path": {
+        "answer": "yes",
+        "evidence": "White title on the navy slide, 'Checkout latency pages on-call; traces show why', states the checkout workload and the question it answers."
+      },
+      "observability-pipeline-signal-lanes": {
+        "answer": "yes",
+        "evidence": "White Metrics, Logs and Traces row names lead dark navy cards from Kubernetes Checkout, Web pods and Payments into their collectors via push or pull arrows."
+      },
+      "observability-pipeline-typed-collection": {
+        "answer": "yes",
+        "evidence": "Each lane keeps its own collector and backend: Scraper to Prometheus 15 days, Log agent to CloudWatch 30 days, Trace agent to X-Ray, labelled write."
+      },
+      "observability-pipeline-dashboard-path": {
+        "answer": "yes",
+        "evidence": "Dashboard Grafana 'Trace view' in the lower Read card takes the 'Slow traces query' arrow from the X-Ray backend."
+      },
+      "observability-pipeline-alert-branch": {
+        "answer": "yes",
+        "evidence": "Alert rule Grafana 'Slow checkout' reads Prometheus ('Tail latency query'), and a light arrow 'Pages on-call page' drops to EventBridge destination oncall-pages."
+      },
+      "observability-pipeline-scope": {
+        "answer": "yes",
+        "evidence": "Cards stay at the service level from Kubernetes sources to the EventBridge page, matching the checkout title end to end."
+      },
+      "observability-pipeline-notation-key": {
+        "answer": "yes",
+        "evidence": "Light-on-dark key names the dashed outline as Stage and the arrow as Signal delivery, covering both marks used."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Every navy card has a bold white name such as Scraper, CloudWatch, Trace agent, Slow checkout or Trace view."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "White text on dark navy cards is very high contrast, and pale blue-grey stage headings on the near-black background stay readable."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Labels like 'Log lines push' and 'Parsed logs write' hug their arrows, so each names its own hand-off."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Terms are consistent: Latency metrics leads to the Scraper and Sampled traces to the X-Ray store, using the same words as the cards."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the dark slide shows dashed columns of navy cards connected by grey-blue arrows."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Labels use full service names; X-Ray and EventBridge are the products' own spellings."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White edge labels with bold verbs on the dark navy background are bright and clear."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stacked series exists; the key at lower left is a dashed Stage swatch and a Signal delivery arrow."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The key text and swatches sit straight on the navy background with no panel behind them."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "A dashed rectangle and an arrow swatch are each paired with words, matching the dashed columns and arrows in the grid."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "White 'Stage' and 'Signal delivery' text on near-black navy gives very strong contrast."
+      }
+    },
+    "neutral": {
+      "observability-pipeline-titled-path": {
+        "answer": "yes",
+        "evidence": "Black sans title 'Checkout latency pages on-call; traces show why' above the grid names the checkout workload and the paging question."
+      },
+      "observability-pipeline-signal-lanes": {
+        "answer": "yes",
+        "evidence": "Metrics, Logs, Traces are named at left, and each row starts at a Kubernetes card and arrives at Scraper, Log agent or Trace agent via labelled pull/push arrows."
+      },
+      "observability-pipeline-typed-collection": {
+        "answer": "yes",
+        "evidence": "Row by row the grid shows Scraper to Backend Prometheus, Log agent to Backend CloudWatch and Trace agent to Backend X-Ray, with retention (15 and 30 days) on the store cards."
+      },
+      "observability-pipeline-dashboard-path": {
+        "answer": "yes",
+        "evidence": "The bottom-right Dashboard Grafana 'Trace view' card receives 'Slow traces query' from the X-Ray backend."
+      },
+      "observability-pipeline-alert-branch": {
+        "answer": "yes",
+        "evidence": "Alert rule Grafana 'Slow checkout' in the top Read cell leads, by 'Pages on-call page', to the Destination EventBridge 'oncall-pages' card in the middle row."
+      },
+      "observability-pipeline-scope": {
+        "answer": "yes",
+        "evidence": "Grey cards name services only, running Source, Collect, Store, Read, from Kubernetes workloads to the EventBridge destination."
+      },
+      "observability-pipeline-notation-key": {
+        "answer": "yes",
+        "evidence": "Key at lower left explains the dashed box as Stage and the dark grey arrow as Signal delivery, the two marks used."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "All cards carry a bold title, among them Checkout, Web pods, Payments, Scraper, CloudWatch, X-Ray and Trace view."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Black text on very light grey cards and dark grey stage headings on white pass contrast comfortably."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each arrow label, such as 'Tail latency query' or 'Request spans push', is set on its own link and names what travels."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The terms Latency metrics, Log lines and Request spans in the gaps match the lane names and the agent cards they feed."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars appear: the exhibit is a grid of grey cards in dashed columns with arrows."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No invented short forms; names such as Kubernetes, Prometheus and EventBridge are written out."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Black edge labels on the white slide, including bold 'write' and 'query', are clearly readable."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack drawn; the only key entries are the dashed Stage sample and the Signal delivery arrow."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The key is plain text and swatches on white, with no frame or fill around it."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "The dashed rectangle and arrow samples differ in shape and sit beside words, matching the stage columns and links."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Black key text on white is far above the AA threshold."
+      }
+    },
+    "technical": {
+      "observability-pipeline-titled-path": {
+        "answer": "yes",
+        "evidence": "Dark navy sans title on a pale blue-white slide reads 'Checkout latency pages on-call; traces show why', naming the workload and question."
+      },
+      "observability-pipeline-signal-lanes": {
+        "answer": "yes",
+        "evidence": "Lane names Metrics, Logs, Traces at left each begin at a Kubernetes card and reach Scraper, Log agent or Trace agent through labelled arrows."
+      },
+      "observability-pipeline-typed-collection": {
+        "answer": "yes",
+        "evidence": "Separate paths show Time series into Prometheus, Parsed logs into CloudWatch and Sampled traces into X-Ray, so every signal has its own accepting backend."
+      },
+      "observability-pipeline-dashboard-path": {
+        "answer": "yes",
+        "evidence": "Grafana Trace view (Dashboard) sits in the third row of Read and is fed by the 'Slow traces query' arrow from Backend X-Ray."
+      },
+      "observability-pipeline-alert-branch": {
+        "answer": "yes",
+        "evidence": "The Alert rule card 'Slow checkout' queries Prometheus and a navy arrow marked 'Pages on-call page' goes down to Destination EventBridge oncall-pages."
+      },
+      "observability-pipeline-scope": {
+        "answer": "yes",
+        "evidence": "Cards remain at service level, from Kubernetes sources to the Grafana alert and EventBridge destination, following the checkout title."
+      },
+      "observability-pipeline-notation-key": {
+        "answer": "yes",
+        "evidence": "Key shows a dashed Stage box and a navy Signal delivery arrow, the only two notations used in the grid."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Each pale card has a bold name such as Checkout, Web pods, Scraper, Prometheus, X-Ray, Slow checkout or oncall-pages."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black card text on pale blue-grey fills and navy stage headings on the light slide have strong contrast."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Words like 'Log lines push' and 'Sampled traces write' sit on the matching arrow, identifying each link."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Edge wording (Latency metrics, Log lines, Request spans) lines up with the lane names and the Scraper, Log agent and Trace agent cards."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars exist; the slide holds dashed stage columns of pale blue cards and arrows."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only full, real product names (Kubernetes, CloudWatch, EventBridge, X-Ray) are used; nothing is abbreviated for fit."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text for arrow labels on the pale slide background reads clearly."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stacked chart present; the lower-left key is only the dashed Stage swatch and the arrowed Signal delivery line."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The key items rest directly on the pale slide with no surrounding border."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "A dashed box and an arrow are drawn next to the words, matching the dashed columns and the arrows by shape."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy-black key text on near-white has high contrast."
+      }
+    }
+  }
+}

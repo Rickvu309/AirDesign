@@ -35,6 +35,8 @@ export type StageBlock = {
   readonly minimum: { readonly w: `{${string}}`; readonly h: `{${string}}` }
   readonly icons: `{${string}}`
   readonly compact?: `{${string}}`
+  readonly compactBare?: boolean
+  readonly kinds?: `{${string}}`
   readonly cards?: CardText
   readonly drops?: boolean
   readonly plainCards?: boolean
@@ -147,10 +149,14 @@ export function buildStageBlock(spec: StageBlock, input: StageInput, kit: Kit, w
   const w = Math.min(body, Math.max(kit.number(spec.minimum.w), width ?? body))
   const icons = spec.cards === "labelled" || kit.number(spec.icons) > 0
   const compact = spec.compact !== undefined && kit.number(spec.compact) > 0
+  const bare = compact && spec.compactBare === true
+  const kinds = spec.kinds === undefined || kit.number(spec.kinds) > 0
   const parts = elements.map((part) => ({
     ...part,
-    ...(icons ? {} : { icon: "" }),
+    ...(icons && !bare ? {} : { icon: "" }),
+    ...(kinds ? {} : { type: "" }),
     ...(compact ? { technology: "", does: "" } : {}),
+    ...(bare ? { type: "" } : {}),
   }))
   const { child } = stageLayout(
     {
