@@ -44,15 +44,22 @@ function listing(
     note,
     noteName: `${name} note`,
   })
-  if (!roomy || noteLine === null || snippet.children === undefined) return snippet
+  if (noteLine === null || snippet.children === undefined) return snippet
   return {
     ...snippet,
     children: snippet.children.map((line, index) => {
       const layout = line.props?.layout
-      if (index + 1 !== noteLine || typeof layout !== "object" || layout.mode !== "row") return line
+      if (index + 1 !== noteLine || typeof layout !== "object" || !("padding" in layout)) return line
       return {
         ...line,
-        props: { ...line.props, layout: { ...layout, gap: "{space.600}" } },
+        props: {
+          ...line.props,
+          layout: {
+            ...layout,
+            ...(roomy ? { gap: "{space.600}" } : {}),
+            padding: { ...layout.padding, t: density === "regular" ? "{space.050}" : 0 },
+          },
+        },
       }
     }),
   } satisfies typeof snippet
@@ -150,7 +157,7 @@ export const apiExample = defineBlock({
               "panel",
               { name, title: "", density: roomy ? "regular" : "compact" },
               {
-                sizing: { w: "fill", h: "fill" },
+                sizing: { w: "fill", h: "hug" },
                 children: [
                   rowFrame(
                     `${name} heading group`,

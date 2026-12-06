@@ -1,14 +1,6 @@
 import { textLayer } from "../parts/text-layer.js"
 import { BlockPropertyError, filled, items, counts } from "../block-props.js"
-import {
-  drawBlock,
-  type Child,
-  type LayoutFrame,
-  type PartNode,
-  columnFrame,
-  originBox,
-  rowFrame,
-} from "../block-tree.js"
+import { drawBlock, type Child, type LayoutFrame, columnFrame, originBox, rowFrame } from "../block-tree.js"
 import { codeExcerpt, codeLines } from "../code-property.js"
 import { defineBlock } from "./define-block.js"
 
@@ -40,23 +32,24 @@ function footnote(number: number, text: string) {
   )
 }
 
-function besideListing(snippet: PartNode, notes: ReadonlyMap<number, Child>, lines: readonly string[]): LayoutFrame {
-  return rowFrame("Annotated listing", { sizing: { w: "fill", h: "hug" }, gap: "{gap.related}" }, [
-    snippet,
-    columnFrame(
-      "Line notes",
-      { box: originBox("{sizing.codeBlock.notes}", 0), sizing: { w: "fixed", h: "hug" } },
-      lines.map((_, at) => {
-        const number = at + 1
-        const note = notes.get(number)
-        return columnFrame(
-          `Note at line ${String(number)}`,
-          { box: originBox(0, "{part.code-snippet.height}"), sizing: { w: "fill", h: "fixed" }, align: "center-left" },
-          note === undefined ? [] : [note],
-        )
-      }),
-    ),
-  ])
+function lineNotes(notes: ReadonlyMap<number, Child>, lines: readonly string[], inset: `{${string}}`): LayoutFrame {
+  return columnFrame(
+    "Line notes",
+    {
+      box: originBox("{sizing.codeBlock.notes}", 0),
+      sizing: { w: "fixed", h: "hug" },
+      padding: { t: inset, r: 0, b: inset, l: 0 },
+    },
+    lines.map((_, at) => {
+      const number = at + 1
+      const note = notes.get(number)
+      return columnFrame(
+        `Note at line ${String(number)}`,
+        { box: originBox(0, "{part.code-snippet.height}"), sizing: { w: "fill", h: "fixed" }, align: "center-left" },
+        note === undefined ? [] : [note],
+      )
+    }),
+  )
 }
 
 export const codeBlock = defineBlock({
@@ -114,12 +107,21 @@ export const codeBlock = defineBlock({
     const beside = form === "beside" && annotations.length > 0
     const snippet = kit.part("code-snippet", { code, highlights: annotations.map(({ number }) => number) })
     const notesByLine = new Map(annotations.map(({ number, text }) => [number, footnote(number, text)]))
-    const listing = kit.part(
-      "panel",
-      { name: "Listing", title: "" },
-      { children: beside ? [besideListing(snippet, notesByLine, lines)] : [snippet] },
-    )
-    const listingInset = "{space.300}"
+    const listingInset = "{space.300}" as const
+    const panel = kit.part("panel", { name: "Listing", title: "" }, { children: [snippet] })
+    const listing = {
+      ...panel,
+      props: {
+        ...panel.props,
+        ...(beside ? { sizing: { w: "fill", h: "hug" } } : {}),
+        layout: {
+          mode: "column",
+          gap: "{part.panel.gap}",
+          padding: { t: listingInset, r: listingInset, b: listingInset, l: listingInset },
+          align: "top-left",
+        },
+      },
+    } satisfies typeof panel
 
     return columnFrame(
       "Code block",
@@ -136,18 +138,12 @@ export const codeBlock = defineBlock({
           after: `, ${introduction}`,
           emphasis: "emphasised",
         }),
-        {
-          ...listing,
-          props: {
-            ...listing.props,
-            layout: {
-              mode: "column",
-              gap: "{part.panel.gap}",
-              padding: { t: listingInset, r: listingInset, b: listingInset, l: listingInset },
-              align: "top-left",
-            },
-          },
-        },
+        beside
+          ? rowFrame("Annotated listing", { sizing: { w: "fill", h: "hug" }, gap: "{gap.related}" }, [
+              listing,
+              lineNotes(notesByLine, lines, listingInset),
+            ])
+          : listing,
         ...(beside ? [] : notesByLine.values()),
       ],
     )
