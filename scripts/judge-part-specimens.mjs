@@ -275,15 +275,25 @@ export function statusMarkSpecimens(kit) {
 }
 
 export function flowArrowSpecimens(kit) {
+  const room = kit.number("{space.200}")
   const cases = [
     ...["default", "emphasised", "muted"].map((emphasis) => ({ emphasis, label: "Hands off to" })),
-    { hard: "Long text", label: "Route after the review closes" },
+    { hard: "Long text", label: "Route after the\nreview closes" },
     { hard: "Empty text", label: "" },
     { hard: "Number text", label: "1,248.75" },
   ]
   return cases.map(({ hard, label, emphasis = "default" }) => {
     const route = label === "" ? "elbow" : "straight"
     const props = { from: "Source", to: "Target", route, label, emphasis }
-    return { hard, props, node: kit.part("flow-arrow", props), empty: label === "" }
+    const node = kit.part("flow-arrow", props)
+    const text = node.props?.text
+    const opened =
+      label === "" || text === undefined
+        ? node
+        : {
+            ...node,
+            props: { ...node.props, text: { ...text, padding: { t: 0, r: room, b: 0, l: room } } },
+          }
+    return { hard, props, node: opened, empty: label === "" }
   })
 }
