@@ -32,9 +32,13 @@ describe("value map", () => {
     expect(layers.find(({ chars }) => chars === "No data")).toBeDefined()
   })
 
-  it("identifies the one highest reading in the regular map key", () => {
+  it("connects the highest reading to its region when the route is clear", () => {
     const layers = layersOf("value-map", theme, format)
-    expect(layers.find(({ name }) => name === "Highest value")?.chars).toBe("Highest · 36.4%\nSouth East (England)")
+    const highest = layers.find(({ name }) => name === "Highest value")
+    const southeast = layers.find(({ name }) => name === "Region: South East (England) (TLJ)")
+    const leader = layers.find(({ name }) => name === "Leader: Highest value")
+    expect(highest?.chars).toBe("Highest · 36.4%\nSouth East (England)")
+    expect(leader?.ends).toEqual([southeast?.id, highest?.id])
     const tied = block(
       "value-map",
       {

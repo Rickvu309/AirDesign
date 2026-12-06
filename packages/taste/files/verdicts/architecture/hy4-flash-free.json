@@ -1,6 +1,6 @@
 {
   "block": "architecture",
-  "definition": "sha256:9d0d9051f2a6b1b6673d6a8a91a16e8fd4373710e35c5e487d54f07c61b19bb8",
+  "definition": "sha256:4bc0414fed78d333b9e4bdc4c487c58819effe91fcbeb3c5825638de065f3444",
   "checklist": "sha256:50a9dee536a133545b5f40ab5bc6175249ef30fb555c2561ab49f7994f41472d",
   "judge": {
     "vendor": "tencent",

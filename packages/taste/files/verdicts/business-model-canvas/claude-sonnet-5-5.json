@@ -1,358 +1,14 @@
 {
   "block": "business-model-canvas",
-  "definition": "sha256:040670ecf2a54a446f1efd68d326e0cf653a91ffc3a6ee7efd8436fd7eddebb5",
-  "checklist": "sha256:d2a1d564f356b3c9fbab7c04f2156baed40bd6ef654967e4d0a2da7f98ed4f6b",
+  "definition": "sha256:64436c7fc0cb35963911bd6eaeae0ff1ab51dffbd82c53a795234fd21b89418f",
+  "checklist": "sha256:55bd31102fa3c421a8a27af948e0838687ef0c00606eb23d8bfa69f228aa1e07",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-03",
-  "images": {
-    "clinical": "sha256:b26835a5cbab75f07432c6118042d8c441b7d19566e2cd4efefe8c8e53e827b4",
-    "consulting": "sha256:acb8aa73ba50e898240672adea5017802dd39cde210b2fb4507e6f5e20daf8a0",
-    "editorial": "sha256:01f19c361a4c5c31d529d19b9d2716f7433cd1494459e5a0e37c197867f417de",
-    "midnight": "sha256:bfd346e290971b55af79fe6cf54f111c494e88557ab530db612523f05e0e8604",
-    "neutral": "sha256:968048ef17034f55d9160dabcd0fba53787fe2a6990faad06911de302313852f",
-    "technical": "sha256:3fc2004321f7fda44d5eda918bc77e896870430ce21a73c55935700e3d853ea2"
-  },
-  "answers": {
-    "clinical": {
-      "business-model-canvas-structure": {
-        "answer": "yes",
-        "evidence": "Nine named cells appear once each; Value Propositions is the boxed centre cell, Customer Segments/Relationships/Channels sit right, Key Partners/Activities/Resources left, Cost Structure and Revenue Streams span the bottom."
-      },
-      "business-model-canvas-value-customer": {
-        "answer": "yes",
-        "evidence": "Value Propositions 'Repairs at work' and 'Less downtime' sit beside named segments 'Office employers' and 'Campus operators'."
-      },
-      "business-model-canvas-customer-side": {
-        "answer": "yes",
-        "evidence": "Channels lists 'Direct sales, HR referrals' while Customer Relationships lists 'Account manager, Service reminders' in separate cells."
-      },
-      "business-model-canvas-operating-side": {
-        "answer": "yes",
-        "evidence": "Key Resources (Mechanics, Vans), Key Activities (Repairs, Inspections) and Key Partners (Parts dealers, Bike shops) are three separate labelled cells."
-      },
-      "business-model-canvas-financials": {
-        "answer": "yes",
-        "evidence": "Cost Structure (Wages, Van leases, Spare parts) and Revenue Streams (Annual contracts, Parts sales) are separate bottom cells side by side."
-      },
-      "business-model-canvas-scope": {
-        "answer": "yes",
-        "evidence": "One bike-servicing model; every entry is one to three words; no cell is empty so nothing needs an unvalidated marker."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Title 'Employers pay for on-site bike servicing' is near-black navy on white, well above 4.5:1."
-      },
-      "list-item-parallel": {
-        "answer": "yes",
-        "evidence": "Within each cell the items are parallel noun phrases, e.g. 'Repairs at work' / 'Less downtime', 'Wages' / 'Van leases' / 'Spare parts'."
-      },
-      "list-item-unordered": {
-        "answer": "yes",
-        "evidence": "Order is immaterial and every cell uses round bullets."
-      },
-      "list-item-lead-in": {
-        "answer": "yes",
-        "evidence": "Each bullet list sits under a bold cell heading such as 'Key Partners' or 'Channels'."
-      },
-      "list-item-contrast": {
-        "answer": "yes",
-        "evidence": "Dark slate bullet text on pale grey-blue cells, comfortably above 4.5:1."
-      },
-      "list-item-terminators": {
-        "answer": "yes",
-        "evidence": "Bullets such as 'Parts dealers', 'Bike shops', 'Wages', 'Van leases' and 'Spare parts' end with no comma, semicolon or conjunction."
-      },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "Bullets in all nine cells use the same small round dot; no icons lead any list item."
-      },
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "No ordered items: the nine pale grey-blue canvas boxes hold plain dot bullets such as Parts dealers and Bike shops, with a blue outline on Value Propositions only."
-      }
-    },
-    "consulting": {
-      "business-model-canvas-structure": {
-        "answer": "yes",
-        "evidence": "All nine cells named once; boxed Value Propositions in the centre, segments/relationships/channels right, partners/activities/resources left, Cost Structure and Revenue Streams across the bottom."
-      },
-      "business-model-canvas-value-customer": {
-        "answer": "yes",
-        "evidence": "'Repairs at work' and 'Less downtime' sit next to segments 'Office employers' and 'Campus operators'."
-      },
-      "business-model-canvas-customer-side": {
-        "answer": "yes",
-        "evidence": "Channels ('Direct sales', 'HR referrals') is a separate cell from Customer Relationships ('Account manager', 'Service reminders')."
-      },
-      "business-model-canvas-operating-side": {
-        "answer": "yes",
-        "evidence": "Key Resources, Key Activities and Key Partners are distinct labelled cells with Mechanics/Vans, Repairs/Inspections, Parts dealers/Bike shops."
-      },
-      "business-model-canvas-financials": {
-        "answer": "yes",
-        "evidence": "Cost Structure and Revenue Streams are separate bottom cells with their own entries."
-      },
-      "business-model-canvas-scope": {
-        "answer": "yes",
-        "evidence": "One bike-servicing model, one to three words per entry, no empty cells."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Dark navy title on white, far above 4.5:1."
-      },
-      "list-item-parallel": {
-        "answer": "yes",
-        "evidence": "Items are parallel noun phrases in every cell, e.g. 'Direct sales' / 'HR referrals'."
-      },
-      "list-item-unordered": {
-        "answer": "yes",
-        "evidence": "Bullets are used in every cell."
-      },
-      "list-item-lead-in": {
-        "answer": "yes",
-        "evidence": "Each list is introduced by a bold cell heading."
-      },
-      "list-item-terminators": {
-        "answer": "yes",
-        "evidence": "No trailing semicolons, commas or conjunctions on any bullet."
-      },
-      "list-item-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black text on light grey (#f0f0f0-like) cells, well above 4.5:1."
-      },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "Grey canvas cells list items with plain dot bullets only ('Direct sales', 'HR referrals'); no icons."
-      },
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "Nothing is sequential or ranked: neutral grey boxes list Wages, Van leases and Spare parts as dot bullets, and the blue outlined Value Propositions box is emphasis rather than order."
-      }
-    },
-    "editorial": {
-      "business-model-canvas-structure": {
-        "answer": "yes",
-        "evidence": "Nine named cells once each on a cream slide; rust-outlined Value Propositions centre, customer cells right, infrastructure cells left, Cost Structure and Revenue Streams across the bottom."
-      },
-      "business-model-canvas-value-customer": {
-        "answer": "yes",
-        "evidence": "'Repairs at work' and 'Less downtime' pair with segments 'Office employers' and 'Campus operators'."
-      },
-      "business-model-canvas-customer-side": {
-        "answer": "yes",
-        "evidence": "Channels (Direct sales, HR referrals) and Customer Relationships (Account manager, Service reminders) are separate cells."
-      },
-      "business-model-canvas-operating-side": {
-        "answer": "yes",
-        "evidence": "Key Resources, Key Activities and Key Partners are three distinct headed cells."
-      },
-      "business-model-canvas-financials": {
-        "answer": "yes",
-        "evidence": "Cost Structure and Revenue Streams are distinct bottom cells with their own bullets."
-      },
-      "business-model-canvas-scope": {
-        "answer": "yes",
-        "evidence": "One bike-servicing model with one to three word entries; no cell is empty."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black title on cream background, well above 4.5:1."
-      },
-      "list-item-parallel": {
-        "answer": "yes",
-        "evidence": "Noun-phrase items in every cell, e.g. 'Wages' / 'Van leases' / 'Spare parts'."
-      },
-      "list-item-unordered": {
-        "answer": "yes",
-        "evidence": "Bullets in every cell."
-      },
-      "list-item-lead-in": {
-        "answer": "yes",
-        "evidence": "Bold cell headings introduce each list."
-      },
-      "list-item-contrast": {
-        "answer": "yes",
-        "evidence": "Dark brown-black text on beige cells, well above 4.5:1."
-      },
-      "list-item-terminators": {
-        "answer": "yes",
-        "evidence": "Beige canvas bullets such as 'Parts dealers', 'Repairs', 'Wages' and 'Annual contracts' are bare phrases with no trailing comma, semicolon or conjunction."
-      },
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "Items are not ordered: warm beige boxes list Annual contracts and Parts sales with round bullets, and only Value Propositions gets a rust outline."
-      }
-    },
-    "midnight": {
-      "business-model-canvas-structure": {
-        "answer": "yes",
-        "evidence": "Nine rounded cells named once each; blue-outlined Value Propositions centre, customer cells right, partners/activities/resources left, Cost Structure and Revenue Streams along the bottom."
-      },
-      "business-model-canvas-value-customer": {
-        "answer": "yes",
-        "evidence": "'Repairs at work' and 'Less downtime' alongside 'Office employers' and 'Campus operators'."
-      },
-      "business-model-canvas-customer-side": {
-        "answer": "yes",
-        "evidence": "Channels and Customer Relationships are separate cells with different entries (Direct sales/HR referrals vs Account manager/Service reminders)."
-      },
-      "business-model-canvas-operating-side": {
-        "answer": "yes",
-        "evidence": "Key Resources, Key Activities and Key Partners are three headed cells."
-      },
-      "business-model-canvas-financials": {
-        "answer": "yes",
-        "evidence": "Cost Structure and Revenue Streams are separate bottom cells."
-      },
-      "business-model-canvas-scope": {
-        "answer": "yes",
-        "evidence": "One model, short one to three word entries, no empty cells."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "White title on near-black navy, far above 4.5:1."
-      },
-      "list-item-parallel": {
-        "answer": "yes",
-        "evidence": "Parallel noun phrases in each cell."
-      },
-      "list-item-unordered": {
-        "answer": "yes",
-        "evidence": "Bullets in every cell."
-      },
-      "list-item-lead-in": {
-        "answer": "yes",
-        "evidence": "Each list sits under a bold cell heading."
-      },
-      "list-item-terminators": {
-        "answer": "yes",
-        "evidence": "No trailing semicolons, commas or conjunctions."
-      },
-      "list-item-contrast": {
-        "answer": "yes",
-        "evidence": "Off-white text on dark navy cells (#1b2538-like), well above 4.5:1."
-      },
-      "list-item-icon-consistency": {
-        "answer": "yes",
-        "evidence": "On dark navy rounded boxes every list item has the same white round bullet; the blue-outlined Value Propositions box uses the same bullet too."
-      }
-    },
-    "neutral": {
-      "business-model-canvas-structure": {
-        "answer": "yes",
-        "evidence": "All nine cells present once; blue-outlined Value Propositions centre, customer cells right, infrastructure left, Cost Structure and Revenue Streams spanning the bottom."
-      },
-      "business-model-canvas-value-customer": {
-        "answer": "yes",
-        "evidence": "'Repairs at work' / 'Less downtime' with segments 'Office employers' / 'Campus operators'."
-      },
-      "business-model-canvas-customer-side": {
-        "answer": "yes",
-        "evidence": "Channels and Customer Relationships are separate headed cells with distinct entries."
-      },
-      "business-model-canvas-operating-side": {
-        "answer": "yes",
-        "evidence": "Key Resources, Key Activities, Key Partners are separate headed cells."
-      },
-      "business-model-canvas-financials": {
-        "answer": "yes",
-        "evidence": "Cost Structure and Revenue Streams are separate bottom cells."
-      },
-      "business-model-canvas-scope": {
-        "answer": "yes",
-        "evidence": "One bike-servicing model; short fragments; no empty cells."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black title on white, far above 4.5:1."
-      },
-      "list-item-parallel": {
-        "answer": "yes",
-        "evidence": "Noun-phrase items in every cell."
-      },
-      "list-item-unordered": {
-        "answer": "yes",
-        "evidence": "Bullets in every cell."
-      },
-      "list-item-lead-in": {
-        "answer": "yes",
-        "evidence": "Bold cell headings introduce each list."
-      },
-      "list-item-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black text on very light grey cells, well above 4.5:1."
-      },
-      "list-item-terminators": {
-        "answer": "yes",
-        "evidence": "Every bullet in the nine canvas cells ('Repairs', 'Inspections', 'Direct sales', 'HR referrals') is a bare phrase with no trailing punctuation or 'and'."
-      },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "Rounded cells list items behind simple bullets such as 'Mechanics' and 'Vans'; there are no icons on list items."
-      },
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "No ordering exists in the content: light grey rounded boxes give Office employers and Campus operators as bullets, and the blue outline marks one box, not a rank."
-      }
-    },
-    "technical": {
-      "business-model-canvas-structure": {
-        "answer": "yes",
-        "evidence": "Nine named cells once each; outlined Value Propositions in the centre, customer cells right, infrastructure left, Cost Structure and Revenue Streams across the bottom."
-      },
-      "business-model-canvas-value-customer": {
-        "answer": "yes",
-        "evidence": "'Repairs at work' and 'Less downtime' next to 'Office employers' and 'Campus operators'."
-      },
-      "business-model-canvas-customer-side": {
-        "answer": "yes",
-        "evidence": "Channels and Customer Relationships are separate headed cells."
-      },
-      "business-model-canvas-operating-side": {
-        "answer": "yes",
-        "evidence": "Key Resources, Key Activities, Key Partners are separate headed cells."
-      },
-      "business-model-canvas-financials": {
-        "answer": "yes",
-        "evidence": "Cost Structure and Revenue Streams are separate bottom cells."
-      },
-      "business-model-canvas-scope": {
-        "answer": "yes",
-        "evidence": "One model, one to three word entries, no empty cells."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Dark navy title on near-white, far above 4.5:1."
-      },
-      "list-item-parallel": {
-        "answer": "yes",
-        "evidence": "Noun-phrase items in every cell."
-      },
-      "list-item-unordered": {
-        "answer": "yes",
-        "evidence": "Bullets in every cell."
-      },
-      "list-item-lead-in": {
-        "answer": "yes",
-        "evidence": "Bold cell headings introduce each list."
-      },
-      "list-item-terminators": {
-        "answer": "yes",
-        "evidence": "No trailing punctuation or conjunctions."
-      },
-      "list-item-contrast": {
-        "answer": "yes",
-        "evidence": "Dark navy text on pale blue-grey cells, above 4.5:1."
-      },
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "No ordered or ranked items: each canvas box holds unordered bullets (Parts dealers, Bike shops; Repairs, Inspections; Wages, Van leases, Spare parts) in a nine-box technical canvas under the title about on-site bike servicing."
-      }
-    }
-  },
+  "date": "2026-12-06",
+  "images": {},
+  "answers": {},
   "history": [
     {
       "definition": "sha256:040670ecf2a54a446f1efd68d326e0cf653a91ffc3a6ee7efd8436fd7eddebb5",
@@ -781,50 +437,889 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:040670ecf2a54a446f1efd68d326e0cf653a91ffc3a6ee7efd8436fd7eddebb5",
+      "checklist": "sha256:d2a1d564f356b3c9fbab7c04f2156baed40bd6ef654967e4d0a2da7f98ed4f6b",
+      "images": {
+        "clinical": "sha256:b26835a5cbab75f07432c6118042d8c441b7d19566e2cd4efefe8c8e53e827b4",
+        "consulting": "sha256:acb8aa73ba50e898240672adea5017802dd39cde210b2fb4507e6f5e20daf8a0",
+        "editorial": "sha256:01f19c361a4c5c31d529d19b9d2716f7433cd1494459e5a0e37c197867f417de",
+        "midnight": "sha256:bfd346e290971b55af79fe6cf54f111c494e88557ab530db612523f05e0e8604",
+        "neutral": "sha256:968048ef17034f55d9160dabcd0fba53787fe2a6990faad06911de302313852f",
+        "technical": "sha256:3fc2004321f7fda44d5eda918bc77e896870430ce21a73c55935700e3d853ea2"
+      },
+      "imageDiffs": {
+        "clinical": {
+          "judgedHash": "sha256:b26835a5cbab75f07432c6118042d8c441b7d19566e2cd4efefe8c8e53e827b4",
+          "freshHash": "sha256:b26835a5cbab75f07432c6118042d8c441b7d19566e2cd4efefe8c8e53e827b4",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "consulting": {
+          "judgedHash": "sha256:acb8aa73ba50e898240672adea5017802dd39cde210b2fb4507e6f5e20daf8a0",
+          "freshHash": "sha256:acb8aa73ba50e898240672adea5017802dd39cde210b2fb4507e6f5e20daf8a0",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "editorial": {
+          "judgedHash": "sha256:01f19c361a4c5c31d529d19b9d2716f7433cd1494459e5a0e37c197867f417de",
+          "freshHash": "sha256:01f19c361a4c5c31d529d19b9d2716f7433cd1494459e5a0e37c197867f417de",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "midnight": {
+          "judgedHash": "sha256:bfd346e290971b55af79fe6cf54f111c494e88557ab530db612523f05e0e8604",
+          "freshHash": "sha256:bfd346e290971b55af79fe6cf54f111c494e88557ab530db612523f05e0e8604",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "neutral": {
+          "judgedHash": "sha256:968048ef17034f55d9160dabcd0fba53787fe2a6990faad06911de302313852f",
+          "freshHash": "sha256:968048ef17034f55d9160dabcd0fba53787fe2a6990faad06911de302313852f",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "technical": {
+          "judgedHash": "sha256:3fc2004321f7fda44d5eda918bc77e896870430ce21a73c55935700e3d853ea2",
+          "freshHash": "sha256:3fc2004321f7fda44d5eda918bc77e896870430ce21a73c55935700e3d853ea2",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        }
+      },
+      "date": "2026-12-06",
+      "answers": {
+        "clinical": {
+          "business-model-canvas-structure": {
+            "answer": "yes",
+            "evidence": "Nine named cells appear once each; Value Propositions is the boxed centre cell, Customer Segments/Relationships/Channels sit right, Key Partners/Activities/Resources left, Cost Structure and Revenue Streams span the bottom."
+          },
+          "business-model-canvas-value-customer": {
+            "answer": "yes",
+            "evidence": "Value Propositions 'Repairs at work' and 'Less downtime' sit beside named segments 'Office employers' and 'Campus operators'."
+          },
+          "business-model-canvas-customer-side": {
+            "answer": "yes",
+            "evidence": "Channels lists 'Direct sales, HR referrals' while Customer Relationships lists 'Account manager, Service reminders' in separate cells."
+          },
+          "business-model-canvas-operating-side": {
+            "answer": "yes",
+            "evidence": "Key Resources (Mechanics, Vans), Key Activities (Repairs, Inspections) and Key Partners (Parts dealers, Bike shops) are three separate labelled cells."
+          },
+          "business-model-canvas-financials": {
+            "answer": "yes",
+            "evidence": "Cost Structure (Wages, Van leases, Spare parts) and Revenue Streams (Annual contracts, Parts sales) are separate bottom cells side by side."
+          },
+          "business-model-canvas-scope": {
+            "answer": "yes",
+            "evidence": "One bike-servicing model; every entry is one to three words; no cell is empty so nothing needs an unvalidated marker."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Title 'Employers pay for on-site bike servicing' is near-black navy on white, well above 4.5:1."
+          },
+          "list-item-parallel": {
+            "answer": "yes",
+            "evidence": "Within each cell the items are parallel noun phrases, e.g. 'Repairs at work' / 'Less downtime', 'Wages' / 'Van leases' / 'Spare parts'."
+          },
+          "list-item-unordered": {
+            "answer": "yes",
+            "evidence": "Order is immaterial and every cell uses round bullets."
+          },
+          "list-item-lead-in": {
+            "answer": "yes",
+            "evidence": "Each bullet list sits under a bold cell heading such as 'Key Partners' or 'Channels'."
+          },
+          "list-item-contrast": {
+            "answer": "yes",
+            "evidence": "Dark slate bullet text on pale grey-blue cells, comfortably above 4.5:1."
+          },
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "Bullets such as 'Parts dealers', 'Bike shops', 'Wages', 'Van leases' and 'Spare parts' end with no comma, semicolon or conjunction."
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "Bullets in all nine cells use the same small round dot; no icons lead any list item."
+          },
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "No ordered items: the nine pale grey-blue canvas boxes hold plain dot bullets such as Parts dealers and Bike shops, with a blue outline on Value Propositions only."
+          }
+        },
+        "consulting": {
+          "business-model-canvas-structure": {
+            "answer": "yes",
+            "evidence": "All nine cells named once; boxed Value Propositions in the centre, segments/relationships/channels right, partners/activities/resources left, Cost Structure and Revenue Streams across the bottom."
+          },
+          "business-model-canvas-value-customer": {
+            "answer": "yes",
+            "evidence": "'Repairs at work' and 'Less downtime' sit next to segments 'Office employers' and 'Campus operators'."
+          },
+          "business-model-canvas-customer-side": {
+            "answer": "yes",
+            "evidence": "Channels ('Direct sales', 'HR referrals') is a separate cell from Customer Relationships ('Account manager', 'Service reminders')."
+          },
+          "business-model-canvas-operating-side": {
+            "answer": "yes",
+            "evidence": "Key Resources, Key Activities and Key Partners are distinct labelled cells with Mechanics/Vans, Repairs/Inspections, Parts dealers/Bike shops."
+          },
+          "business-model-canvas-financials": {
+            "answer": "yes",
+            "evidence": "Cost Structure and Revenue Streams are separate bottom cells with their own entries."
+          },
+          "business-model-canvas-scope": {
+            "answer": "yes",
+            "evidence": "One bike-servicing model, one to three words per entry, no empty cells."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy title on white, far above 4.5:1."
+          },
+          "list-item-parallel": {
+            "answer": "yes",
+            "evidence": "Items are parallel noun phrases in every cell, e.g. 'Direct sales' / 'HR referrals'."
+          },
+          "list-item-unordered": {
+            "answer": "yes",
+            "evidence": "Bullets are used in every cell."
+          },
+          "list-item-lead-in": {
+            "answer": "yes",
+            "evidence": "Each list is introduced by a bold cell heading."
+          },
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "No trailing semicolons, commas or conjunctions on any bullet."
+          },
+          "list-item-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black text on light grey (#f0f0f0-like) cells, well above 4.5:1."
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "Grey canvas cells list items with plain dot bullets only ('Direct sales', 'HR referrals'); no icons."
+          },
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "Nothing is sequential or ranked: neutral grey boxes list Wages, Van leases and Spare parts as dot bullets, and the blue outlined Value Propositions box is emphasis rather than order."
+          }
+        },
+        "editorial": {
+          "business-model-canvas-structure": {
+            "answer": "yes",
+            "evidence": "Nine named cells once each on a cream slide; rust-outlined Value Propositions centre, customer cells right, infrastructure cells left, Cost Structure and Revenue Streams across the bottom."
+          },
+          "business-model-canvas-value-customer": {
+            "answer": "yes",
+            "evidence": "'Repairs at work' and 'Less downtime' pair with segments 'Office employers' and 'Campus operators'."
+          },
+          "business-model-canvas-customer-side": {
+            "answer": "yes",
+            "evidence": "Channels (Direct sales, HR referrals) and Customer Relationships (Account manager, Service reminders) are separate cells."
+          },
+          "business-model-canvas-operating-side": {
+            "answer": "yes",
+            "evidence": "Key Resources, Key Activities and Key Partners are three distinct headed cells."
+          },
+          "business-model-canvas-financials": {
+            "answer": "yes",
+            "evidence": "Cost Structure and Revenue Streams are distinct bottom cells with their own bullets."
+          },
+          "business-model-canvas-scope": {
+            "answer": "yes",
+            "evidence": "One bike-servicing model with one to three word entries; no cell is empty."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black title on cream background, well above 4.5:1."
+          },
+          "list-item-parallel": {
+            "answer": "yes",
+            "evidence": "Noun-phrase items in every cell, e.g. 'Wages' / 'Van leases' / 'Spare parts'."
+          },
+          "list-item-unordered": {
+            "answer": "yes",
+            "evidence": "Bullets in every cell."
+          },
+          "list-item-lead-in": {
+            "answer": "yes",
+            "evidence": "Bold cell headings introduce each list."
+          },
+          "list-item-contrast": {
+            "answer": "yes",
+            "evidence": "Dark brown-black text on beige cells, well above 4.5:1."
+          },
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "Beige canvas bullets such as 'Parts dealers', 'Repairs', 'Wages' and 'Annual contracts' are bare phrases with no trailing comma, semicolon or conjunction."
+          },
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "Items are not ordered: warm beige boxes list Annual contracts and Parts sales with round bullets, and only Value Propositions gets a rust outline."
+          }
+        },
+        "midnight": {
+          "business-model-canvas-structure": {
+            "answer": "yes",
+            "evidence": "Nine rounded cells named once each; blue-outlined Value Propositions centre, customer cells right, partners/activities/resources left, Cost Structure and Revenue Streams along the bottom."
+          },
+          "business-model-canvas-value-customer": {
+            "answer": "yes",
+            "evidence": "'Repairs at work' and 'Less downtime' alongside 'Office employers' and 'Campus operators'."
+          },
+          "business-model-canvas-customer-side": {
+            "answer": "yes",
+            "evidence": "Channels and Customer Relationships are separate cells with different entries (Direct sales/HR referrals vs Account manager/Service reminders)."
+          },
+          "business-model-canvas-operating-side": {
+            "answer": "yes",
+            "evidence": "Key Resources, Key Activities and Key Partners are three headed cells."
+          },
+          "business-model-canvas-financials": {
+            "answer": "yes",
+            "evidence": "Cost Structure and Revenue Streams are separate bottom cells."
+          },
+          "business-model-canvas-scope": {
+            "answer": "yes",
+            "evidence": "One model, short one to three word entries, no empty cells."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "White title on near-black navy, far above 4.5:1."
+          },
+          "list-item-parallel": {
+            "answer": "yes",
+            "evidence": "Parallel noun phrases in each cell."
+          },
+          "list-item-unordered": {
+            "answer": "yes",
+            "evidence": "Bullets in every cell."
+          },
+          "list-item-lead-in": {
+            "answer": "yes",
+            "evidence": "Each list sits under a bold cell heading."
+          },
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "No trailing semicolons, commas or conjunctions."
+          },
+          "list-item-contrast": {
+            "answer": "yes",
+            "evidence": "Off-white text on dark navy cells (#1b2538-like), well above 4.5:1."
+          },
+          "list-item-icon-consistency": {
+            "answer": "yes",
+            "evidence": "On dark navy rounded boxes every list item has the same white round bullet; the blue-outlined Value Propositions box uses the same bullet too."
+          }
+        },
+        "neutral": {
+          "business-model-canvas-structure": {
+            "answer": "yes",
+            "evidence": "All nine cells present once; blue-outlined Value Propositions centre, customer cells right, infrastructure left, Cost Structure and Revenue Streams spanning the bottom."
+          },
+          "business-model-canvas-value-customer": {
+            "answer": "yes",
+            "evidence": "'Repairs at work' / 'Less downtime' with segments 'Office employers' / 'Campus operators'."
+          },
+          "business-model-canvas-customer-side": {
+            "answer": "yes",
+            "evidence": "Channels and Customer Relationships are separate headed cells with distinct entries."
+          },
+          "business-model-canvas-operating-side": {
+            "answer": "yes",
+            "evidence": "Key Resources, Key Activities, Key Partners are separate headed cells."
+          },
+          "business-model-canvas-financials": {
+            "answer": "yes",
+            "evidence": "Cost Structure and Revenue Streams are separate bottom cells."
+          },
+          "business-model-canvas-scope": {
+            "answer": "yes",
+            "evidence": "One bike-servicing model; short fragments; no empty cells."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black title on white, far above 4.5:1."
+          },
+          "list-item-parallel": {
+            "answer": "yes",
+            "evidence": "Noun-phrase items in every cell."
+          },
+          "list-item-unordered": {
+            "answer": "yes",
+            "evidence": "Bullets in every cell."
+          },
+          "list-item-lead-in": {
+            "answer": "yes",
+            "evidence": "Bold cell headings introduce each list."
+          },
+          "list-item-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black text on very light grey cells, well above 4.5:1."
+          },
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "Every bullet in the nine canvas cells ('Repairs', 'Inspections', 'Direct sales', 'HR referrals') is a bare phrase with no trailing punctuation or 'and'."
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "Rounded cells list items behind simple bullets such as 'Mechanics' and 'Vans'; there are no icons on list items."
+          },
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "No ordering exists in the content: light grey rounded boxes give Office employers and Campus operators as bullets, and the blue outline marks one box, not a rank."
+          }
+        },
+        "technical": {
+          "business-model-canvas-structure": {
+            "answer": "yes",
+            "evidence": "Nine named cells once each; outlined Value Propositions in the centre, customer cells right, infrastructure left, Cost Structure and Revenue Streams across the bottom."
+          },
+          "business-model-canvas-value-customer": {
+            "answer": "yes",
+            "evidence": "'Repairs at work' and 'Less downtime' next to 'Office employers' and 'Campus operators'."
+          },
+          "business-model-canvas-customer-side": {
+            "answer": "yes",
+            "evidence": "Channels and Customer Relationships are separate headed cells."
+          },
+          "business-model-canvas-operating-side": {
+            "answer": "yes",
+            "evidence": "Key Resources, Key Activities, Key Partners are separate headed cells."
+          },
+          "business-model-canvas-financials": {
+            "answer": "yes",
+            "evidence": "Cost Structure and Revenue Streams are separate bottom cells."
+          },
+          "business-model-canvas-scope": {
+            "answer": "yes",
+            "evidence": "One model, one to three word entries, no empty cells."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy title on near-white, far above 4.5:1."
+          },
+          "list-item-parallel": {
+            "answer": "yes",
+            "evidence": "Noun-phrase items in every cell."
+          },
+          "list-item-unordered": {
+            "answer": "yes",
+            "evidence": "Bullets in every cell."
+          },
+          "list-item-lead-in": {
+            "answer": "yes",
+            "evidence": "Bold cell headings introduce each list."
+          },
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "No trailing punctuation or conjunctions."
+          },
+          "list-item-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy text on pale blue-grey cells, above 4.5:1."
+          },
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "No ordered or ranked items: each canvas box holds unordered bullets (Parts dealers, Bike shops; Repairs, Inspections; Wages, Van leases, Spare parts) in a nine-box technical canvas under the title about on-site bike servicing."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "business-model-canvas-structure",
+          "reasons": ["Claude Opus and Codex judged the updated business model canvas."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "business-model-canvas-value-customer",
+          "reasons": ["Claude Opus and Codex judged the updated business model canvas."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "business-model-canvas-customer-side",
+          "reasons": ["Claude Opus and Codex judged the updated business model canvas."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "business-model-canvas-operating-side",
+          "reasons": ["Claude Opus and Codex judged the updated business model canvas."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "business-model-canvas-financials",
+          "reasons": ["Claude Opus and Codex judged the updated business model canvas."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "business-model-canvas-scope",
+          "reasons": ["Claude Opus and Codex judged the updated business model canvas."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-contrast",
+          "reasons": ["Claude Opus and Codex judged the updated business model canvas."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "list-item-parallel",
+          "reasons": ["Claude Opus and Codex judged the updated business model canvas."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "list-item-unordered",
+          "reasons": ["Claude Opus and Codex judged the updated business model canvas."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "list-item-lead-in",
+          "reasons": ["Claude Opus and Codex judged the updated business model canvas."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "list-item-contrast",
+          "reasons": ["Claude Opus and Codex judged the updated business model canvas."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "list-item-terminators",
+          "reasons": ["Claude Opus and Codex judged the updated business model canvas."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "list-item-icon-consistency",
+          "reasons": ["Claude Opus and Codex judged the updated business model canvas."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "list-item-numbering",
+          "reasons": ["Claude Opus and Codex judged the updated business model canvas."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "business-model-canvas-structure",
+          "reasons": ["Claude Opus and Codex judged the updated business model canvas."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "business-model-canvas-value-customer",
+          "reasons": ["Claude Opus and Codex judged the updated business model canvas."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "business-model-canvas-customer-side",
+          "reasons": ["Claude Opus and Codex judged the updated business model canvas."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "business-model-canvas-operating-side",
+          "reasons": ["Claude Opus and Codex judged the updated business model canvas."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "business-model-canvas-financials",
+          "reasons": ["Claude Opus and Codex judged the updated business model canvas."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "business-model-canvas-scope",
+          "reasons": ["Claude Opus and Codex judged the updated business model canvas."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-contrast",
+          "reasons": ["Claude Opus and Codex judged the updated business model canvas."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "list-item-parallel",
+          "reasons": ["Claude Opus and Codex judged the updated business model canvas."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "list-item-unordered",
+          "reasons": ["Claude Opus and Codex judged the updated business model canvas."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "list-item-lead-in",
+          "reasons": ["Claude Opus and Codex judged the updated business model canvas."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "list-item-terminators",
+          "reasons": ["Claude Opus and Codex judged the updated business model canvas."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "list-item-contrast",
+          "reasons": ["Claude Opus and Codex judged the updated business model canvas."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "list-item-icon-consistency",
+          "reasons": ["Claude Opus and Codex judged the updated business model canvas."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "list-item-numbering",
+          "reasons": ["Claude Opus and Codex judged the updated business model canvas."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "business-model-canvas-structure",
+          "reasons": ["Claude Opus and Codex judged the updated business model canvas."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "business-model-canvas-value-customer",
+          "reasons": ["Claude Opus and Codex judged the updated business model canvas."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "business-model-canvas-customer-side",
+          "reasons": ["Claude Opus and Codex judged the updated business model canvas."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "business-model-canvas-operating-side",
+          "reasons": ["Claude Opus and Codex judged the updated business model canvas."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "business-model-canvas-financials",
+          "reasons": ["Claude Opus and Codex judged the updated business model canvas."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "business-model-canvas-scope",
+          "reasons": ["Claude Opus and Codex judged the updated business model canvas."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-contrast",
+          "reasons": ["Claude Opus and Codex judged the updated business model canvas."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "list-item-parallel",
+          "reasons": ["Claude Opus and Codex judged the updated business model canvas."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "list-item-unordered",
+          "reasons": ["Claude Opus and Codex judged the updated business model canvas."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "list-item-lead-in",
+          "reasons": ["Claude Opus and Codex judged the updated business model canvas."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "list-item-contrast",
+          "reasons": ["Claude Opus and Codex judged the updated business model canvas."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "list-item-terminators",
+          "reasons": ["Claude Opus and Codex judged the updated business model canvas."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "list-item-numbering",
+          "reasons": ["Claude Opus and Codex judged the updated business model canvas."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "business-model-canvas-structure",
+          "reasons": ["Claude Opus and Codex judged the updated business model canvas."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "business-model-canvas-value-customer",
+          "reasons": ["Claude Opus and Codex judged the updated business model canvas."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "business-model-canvas-customer-side",
+          "reasons": ["Claude Opus and Codex judged the updated business model canvas."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "business-model-canvas-operating-side",
+          "reasons": ["Claude Opus and Codex judged the updated business model canvas."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "business-model-canvas-financials",
+          "reasons": ["Claude Opus and Codex judged the updated business model canvas."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "business-model-canvas-scope",
+          "reasons": ["Claude Opus and Codex judged the updated business model canvas."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-contrast",
+          "reasons": ["Claude Opus and Codex judged the updated business model canvas."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "list-item-parallel",
+          "reasons": ["Claude Opus and Codex judged the updated business model canvas."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "list-item-unordered",
+          "reasons": ["Claude Opus and Codex judged the updated business model canvas."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "list-item-lead-in",
+          "reasons": ["Claude Opus and Codex judged the updated business model canvas."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "list-item-terminators",
+          "reasons": ["Claude Opus and Codex judged the updated business model canvas."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "list-item-contrast",
+          "reasons": ["Claude Opus and Codex judged the updated business model canvas."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "list-item-icon-consistency",
+          "reasons": ["Claude Opus and Codex judged the updated business model canvas."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "business-model-canvas-structure",
+          "reasons": ["Claude Opus and Codex judged the updated business model canvas."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "business-model-canvas-value-customer",
+          "reasons": ["Claude Opus and Codex judged the updated business model canvas."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "business-model-canvas-customer-side",
+          "reasons": ["Claude Opus and Codex judged the updated business model canvas."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "business-model-canvas-operating-side",
+          "reasons": ["Claude Opus and Codex judged the updated business model canvas."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "business-model-canvas-financials",
+          "reasons": ["Claude Opus and Codex judged the updated business model canvas."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "business-model-canvas-scope",
+          "reasons": ["Claude Opus and Codex judged the updated business model canvas."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-contrast",
+          "reasons": ["Claude Opus and Codex judged the updated business model canvas."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "list-item-parallel",
+          "reasons": ["Claude Opus and Codex judged the updated business model canvas."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "list-item-unordered",
+          "reasons": ["Claude Opus and Codex judged the updated business model canvas."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "list-item-lead-in",
+          "reasons": ["Claude Opus and Codex judged the updated business model canvas."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "list-item-contrast",
+          "reasons": ["Claude Opus and Codex judged the updated business model canvas."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "list-item-terminators",
+          "reasons": ["Claude Opus and Codex judged the updated business model canvas."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "list-item-icon-consistency",
+          "reasons": ["Claude Opus and Codex judged the updated business model canvas."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "list-item-numbering",
+          "reasons": ["Claude Opus and Codex judged the updated business model canvas."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "business-model-canvas-structure",
+          "reasons": ["Claude Opus and Codex judged the updated business model canvas."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "business-model-canvas-value-customer",
+          "reasons": ["Claude Opus and Codex judged the updated business model canvas."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "business-model-canvas-customer-side",
+          "reasons": ["Claude Opus and Codex judged the updated business model canvas."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "business-model-canvas-operating-side",
+          "reasons": ["Claude Opus and Codex judged the updated business model canvas."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "business-model-canvas-financials",
+          "reasons": ["Claude Opus and Codex judged the updated business model canvas."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "business-model-canvas-scope",
+          "reasons": ["Claude Opus and Codex judged the updated business model canvas."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-contrast",
+          "reasons": ["Claude Opus and Codex judged the updated business model canvas."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "list-item-parallel",
+          "reasons": ["Claude Opus and Codex judged the updated business model canvas."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "list-item-unordered",
+          "reasons": ["Claude Opus and Codex judged the updated business model canvas."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "list-item-lead-in",
+          "reasons": ["Claude Opus and Codex judged the updated business model canvas."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "list-item-terminators",
+          "reasons": ["Claude Opus and Codex judged the updated business model canvas."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "list-item-contrast",
+          "reasons": ["Claude Opus and Codex judged the updated business model canvas."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "list-item-numbering",
+          "reasons": ["Claude Opus and Codex judged the updated business model canvas."],
+          "settledBy": []
+        }
+      ]
     }
-  ],
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:b26835a5cbab75f07432c6118042d8c441b7d19566e2cd4efefe8c8e53e827b4",
-      "freshHash": "sha256:b26835a5cbab75f07432c6118042d8c441b7d19566e2cd4efefe8c8e53e827b4",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:acb8aa73ba50e898240672adea5017802dd39cde210b2fb4507e6f5e20daf8a0",
-      "freshHash": "sha256:acb8aa73ba50e898240672adea5017802dd39cde210b2fb4507e6f5e20daf8a0",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:01f19c361a4c5c31d529d19b9d2716f7433cd1494459e5a0e37c197867f417de",
-      "freshHash": "sha256:01f19c361a4c5c31d529d19b9d2716f7433cd1494459e5a0e37c197867f417de",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:bfd346e290971b55af79fe6cf54f111c494e88557ab530db612523f05e0e8604",
-      "freshHash": "sha256:bfd346e290971b55af79fe6cf54f111c494e88557ab530db612523f05e0e8604",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "neutral": {
-      "judgedHash": "sha256:968048ef17034f55d9160dabcd0fba53787fe2a6990faad06911de302313852f",
-      "freshHash": "sha256:968048ef17034f55d9160dabcd0fba53787fe2a6990faad06911de302313852f",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:3fc2004321f7fda44d5eda918bc77e896870430ce21a73c55935700e3d853ea2",
-      "freshHash": "sha256:3fc2004321f7fda44d5eda918bc77e896870430ce21a73c55935700e3d853ea2",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    }
-  }
+  ]
 }

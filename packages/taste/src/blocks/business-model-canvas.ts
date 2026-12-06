@@ -9,17 +9,17 @@ const advice = "Use one model per canvas and a few words per entry. Put alternat
 const fill = { w: "fill", h: "fill" } as const
 const share = { fr: 1 }
 const gap = "{space.100}"
+const inside = { t: "{space.150}", r: "{inset.text}", b: "{space.150}", l: "{inset.text}" } as const
 
 const entries = (sample: string) =>
   text(sample, `up to ${limit.entries} short entries, one per line, or empty when still to validate`)
 
 function area(
-  kit: Kit,
+  { kit, roomy, marker }: { readonly kit: Kit; readonly roomy: boolean; readonly marker: ListMarker },
   field: string,
   title: string,
   written: string,
   cell: NonNullable<LayoutProps["cell"]>,
-  marker: ListMarker,
 ) {
   const lines = written
     .split("\n")
@@ -35,14 +35,16 @@ function area(
     {
       name: title,
       title,
-      treatment: "panel",
+      treatment: roomy ? "inset" : "panel",
       spacing: "list",
       emphasis: field === "value" ? "emphasised" : "default",
     },
     {
       sizing: fill,
       cell,
+      ...(roomy ? { layout: { mode: "column", gap: "{space.050}", padding: inside, align: "top-left" } } : {}),
       children: [
+        ...(roomy ? [kit.part("label", { name: `${title} title`, text: title, size: "caption", weight: "bold" })] : []),
         lines.length === 0
           ? kit.part("label", {
               name: `${title} entries`,
@@ -75,6 +77,7 @@ export const businessModelCanvas = defineBlock({
   advice,
   variants: [],
   forms: ["default", "compact"],
+  fitWidth: true,
   props: {
     heading: filled("Employers pay for on-site bike servicing", "the finding about how the model works"),
     partners: entries("Parts dealers\nBike shops"),
@@ -92,8 +95,11 @@ export const businessModelCanvas = defineBlock({
     { heading, partners, activities, resources, value, relationships, channels, customers, costs, revenue, marker },
     kit,
     form,
-  ) =>
-    columnFrame(
+    width = kit.number("{layout.region.body.w}"),
+  ) => {
+    const roomy = form === "default" && width >= kit.number("{sizing.businessModelCanvas.paddedMinimum.w}")
+    const tile = { kit, roomy, marker }
+    return columnFrame(
       "Business model canvas",
       {
         box: originBox("{layout.region.body.w}", "{layout.region.body.h}"),
@@ -121,27 +127,13 @@ export const businessModelCanvas = defineBlock({
               gap,
             },
             [
-              area(kit, "partners", "Key Partners", partners, { row: 0, col: bays.partners, rowSpan: 2 }, marker),
-              area(kit, "activities", "Key Activities", activities, { row: 0, col: bays.activities }, marker),
-              area(kit, "resources", "Key Resources", resources, { row: 1, col: bays.activities }, marker),
-              area(kit, "value", "Value Propositions", value, { row: 0, col: bays.value, rowSpan: 2 }, marker),
-              area(
-                kit,
-                "relationships",
-                "Customer Relationships",
-                relationships,
-                { row: 0, col: bays.relationships },
-                marker,
-              ),
-              area(kit, "channels", "Channels", channels, { row: 1, col: bays.relationships }, marker),
-              area(
-                kit,
-                "customers",
-                "Customer Segments",
-                customers,
-                { row: 0, col: bays.customers, rowSpan: 2 },
-                marker,
-              ),
+              area(tile, "partners", "Key Partners", partners, { row: 0, col: bays.partners, rowSpan: 2 }),
+              area(tile, "activities", "Key Activities", activities, { row: 0, col: bays.activities }),
+              area(tile, "resources", "Key Resources", resources, { row: 1, col: bays.activities }),
+              area(tile, "value", "Value Propositions", value, { row: 0, col: bays.value, rowSpan: 2 }),
+              area(tile, "relationships", "Customer Relationships", relationships, { row: 0, col: bays.relationships }),
+              area(tile, "channels", "Channels", channels, { row: 1, col: bays.relationships }),
+              area(tile, "customers", "Customer Segments", customers, { row: 0, col: bays.customers, rowSpan: 2 }),
             ],
           ),
           gridFrame(
@@ -154,11 +146,12 @@ export const businessModelCanvas = defineBlock({
               gap,
             },
             [
-              area(kit, "costs", "Cost Structure", costs, { row: 0, col: 0 }, marker),
-              area(kit, "revenue", "Revenue Streams", revenue, { row: 0, col: 1 }, marker),
+              area(tile, "costs", "Cost Structure", costs, { row: 0, col: 0 }),
+              area(tile, "revenue", "Revenue Streams", revenue, { row: 0, col: 1 }),
             ],
           ),
         ]),
       ],
-    ),
+    )
+  },
 })

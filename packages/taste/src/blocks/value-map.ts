@@ -106,6 +106,21 @@ export const valueMap = defineBlock({
     const high = Math.max(...values)
     const peaks = regions.filter(({ code }) => byCode.get(code) === high)
     const peak = form === "regular" && ramp === "sequential" && peaks.length === 1 ? peaks[0] : undefined
+    const peakLatitude = peak === undefined ? extent.north : (peak.bounds.south + peak.bounds.north) / 2
+    const besideMap =
+      geography === "uk" &&
+      peak !== undefined &&
+      peakLatitude < extent.south + (extent.north - extent.south) * kit.number("{sizing.valueMap.peak.southShare}") &&
+      regions.every(({ bounds }) => bounds.south > peakLatitude || bounds.east <= peak.bounds.east)
+    const leader = besideMap
+      ? kit.part("leader-line", {
+          name: "Leader: Highest value",
+          from: `Region: ${peak.name} (${peak.code})`,
+          to: "Highest value",
+          fromSite: "r",
+          toSite: "l",
+        })
+      : undefined
     const map = mapPlot(
       extent,
       regions.map((region) => {
@@ -128,14 +143,19 @@ export const valueMap = defineBlock({
       ...(peak === undefined
         ? []
         : [
-            kit.part(
-              "label",
-              { name: "Highest value", text: `**Highest · ${printed(high)}**\n${peak.name}`, size: "caption" },
-              { box: originBox("{sizing.scale.w}", 0), sizing: { w: "fixed", h: "hug" } },
-            ),
+            columnFrame("Peak reading", { sizing: hug, padding: { ...flat, t: besideMap ? "{space.500}" : 0 } }, [
+              kit.part(
+                "label",
+                { name: "Highest value", text: `**Highest · ${printed(high)}**\n${peak.name}`, size: "caption" },
+                { box: originBox("{sizing.scale.w}", 0), sizing: { w: "fixed", h: "hug" } },
+              ),
+            ]),
           ]),
     ])
-    return mapFrame("Value map", { title, subtitle }, map, key, geography, source, kit)
+    return mapFrame("Value map", { title, subtitle }, map, key, geography, source, kit, {
+      ...(leader === undefined ? {} : { leader }),
+      rightInset: geography === "uk" && form === "regular" ? "{space.2000}" : 0,
+    })
   },
   advice: "Use shorter key text or split the map into smaller geographies.",
 })

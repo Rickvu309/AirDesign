@@ -1,5 +1,5 @@
 import { BlockPropertyError, choice, items, names, counts } from "../block-props.js"
-import { type Child, columnFrame, noPadding, originBox } from "../block-tree.js"
+import { type Child, columnFrame, noPadding, originBox, rowFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { architectureIcons, architectureZones } from "./architecture-icons.js"
 import { defineBlock } from "./define-block.js"
@@ -16,6 +16,8 @@ import {
 import { cardHeightOf, cardsFor } from "./zone-node-cards.js"
 
 const rules = counts({ layers: 3, zoned: 4, across: 3, elements: 9, links: 12, path: 6, zones: 6 })
+
+const entered = { ...noPadding, t: "{space.100}" } as const
 
 const poster = counts({ layers: 16, across: 8, elements: 20, links: 26, path: 20, zones: 14 })
 const sizes = ["auto", "slide", "poster"] as const
@@ -196,7 +198,22 @@ export const architecture = defineBlock({
       kit.part(
         "boundary",
         { name: keyFor(layer) },
-        { sizing: { w: "fill", h: "hug" }, graph: { rank }, children: cardsIn(layer) },
+        {
+          sizing: { w: "fill", h: "hug" },
+          graph: { rank },
+          children: [
+            rowFrame(
+              `${keyFor(layer)} cards`,
+              {
+                sizing: { w: "fill", h: "hug" },
+                gap: "{gap.group}",
+                padding: rank === 0 ? noPadding : entered,
+                align: "center-center",
+              },
+              cardsIn(layer),
+            ),
+          ],
+        },
       ),
     )
     const lines = links.map(({ from, to, says = "", over }) =>
@@ -213,7 +230,7 @@ export const architecture = defineBlock({
       {
         box: originBox("{layout.region.body.w}", 0),
         sizing: { w: "fixed", h: "hug", minH: height },
-        gap: "{gap.group}",
+        gap: "{gap.related}",
       },
       [
         {
@@ -225,7 +242,7 @@ export const architecture = defineBlock({
               mode: "graph",
               direction: "down",
               arrange: "ranks",
-              rankGap: "{space.350}",
+              rankGap: "{space.300}",
               gap: "{gap.group}",
               padding: noPadding,
             },
