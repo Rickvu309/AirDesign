@@ -93,7 +93,7 @@ const layouts = new Map([
       specimenScales: [0.8, 1, 1.2],
     },
   ],
-  ["code-snippet", { ...byColumn, explicitHardCases: true }],
+  ["code-snippet", { ...byColumn, explicitHardCases: true, rowExtras: { "Long text": 42 } }],
   ["connector", { ...byColumn, ...equalColumns, explicitHardCases: true, rowExtras: { "Long text": 84 } }],
   ["color-scale", { ...byColumn, ...equalColumns, explicitHardCases: true }],
   ["cycle-arc", { ...byColumn, columns: [234, 704, 1234], widths: [440, 500, 576] }],
