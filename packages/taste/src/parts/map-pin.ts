@@ -37,14 +37,20 @@ export const mapPin = definePart({
     }
     const words = textLayer(
       { name: `${name} label`, text: label, emphasis: "default", align: "center" },
-      { style: "label", hug: true, color: settings.ink, inset: settings.inset, bold: emphasis === "emphasised" },
+      {
+        style: "label",
+        hug: true,
+        color: emphasis === "muted" ? settings.quiet : emphasis === "emphasised" ? settings.plate : settings.ink,
+        inset: settings.inset,
+        bold: emphasis === "emphasised",
+      },
     )
     const plate: TemplateNode = {
       ...words,
       props: {
         ...words.props,
         radius: settings.radius,
-        fills: [{ kind: "solid", color: settings.plate }],
+        fills: [{ kind: "solid", color: emphasis === "emphasised" ? settings.mark : settings.plate }],
       },
     }
     return columnFrame(

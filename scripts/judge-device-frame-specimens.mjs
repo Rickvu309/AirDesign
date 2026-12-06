@@ -7,7 +7,7 @@ const padding = (t, r, b = t) => ({ t, r, b, l: r })
 const devices = [
   { device: "browser", width: 364, chrome: 50 },
   { device: "laptop", width: 416, chrome: 56 },
-  { device: "phone", width: 264, chrome: 44 },
+  { device: "phone", width: 336, chrome: 44 },
   { device: "none", width: 364, chrome: 2 },
 ]
 
@@ -45,32 +45,37 @@ function screenCases(kit) {
 export async function deviceFrameSpecimens(kit, { repo }) {
   const { columnFrame, drawBlock, originBox } = await packageBuild(repo, "@airdesign/taste", "block-tree.js")
   return screenCases(kit).flatMap(({ hard, children }) => {
-    const screen = columnFrame("Screen", { sizing: fill, gap: 4, padding: padding(12, 16) }, children)
-    const paper = drawBlock({
-      ...screen,
-      props: { ...screen.props, fills: [{ kind: "solid", color: { var: "background" } }] },
-    })
+    const drawPaper = (screenPadding, radius) => {
+      const screen = columnFrame("Screen", { sizing: fill, gap: 4, padding: screenPadding }, children)
+      return drawBlock({
+        ...screen,
+        props: { ...screen.props, radius, fills: [{ kind: "solid", color: { var: "background" } }] },
+      })
+    }
     return devices.map(({ device, width, chrome }, column) => {
       const props = { name: "Device", device }
       const height = (hard === "Empty text" ? 68 : 158) + chrome
+      const phone = device === "phone"
       const outline = kit.part("device-frame", props, {
         box: originBox(width, height),
         sizing: fixed,
-        children: [paper],
+        children: [phone ? drawPaper(padding(24, 20, 12), [0, 0, 48, 48]) : drawPaper(padding(12, 16), 0)],
       })
-      const node =
-        device === "phone"
-          ? kit.part(
-              "card",
-              { name: "Phone panel" },
-              {
-                box: originBox(312, height + 12),
-                sizing: fixed,
-                layout: { mode: "column", gap: 0, padding: padding(12, 0, 0), align: "top-center" },
-                children: [outline],
-              },
-            )
-          : outline
+      const node = phone
+        ? drawBlock({
+            type: "frame",
+            name: "Phone body",
+            props: {
+              box: originBox(width, height + 16),
+              sizing: fixed,
+              radius: 64,
+              clip: true,
+              fills: [{ kind: "solid", color: { var: "text" } }],
+              layout: { mode: "column", gap: 0, padding: { t: 0, r: 0, b: 16, l: 0 }, align: "top-left" },
+            },
+            children: [outline],
+          })
+        : outline
       return { hard, column, props, node }
     })
   })
