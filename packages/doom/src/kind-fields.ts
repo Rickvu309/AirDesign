@@ -94,8 +94,12 @@ export function lookFieldsOf(verb: LookVerb, kind: NodeKind): readonly LookField
 
 const looks: ReadonlySet<string> = new Set(Object.values(kindFields).flat())
 
+const fieldSets = (verb: LookVerb) =>
+  new Map((Object.keys(kindFields) as NodeKind[]).map((kind) => [kind, new Set<string>(lookFieldsOf(verb, kind))]))
+const takenBy = { insert: fieldSets("insert"), update: fieldSets("update") }
+
 export function unfitField(verb: LookVerb, kind: NodeKind, look: object): LookField | undefined {
-  const taken = new Set<string>(lookFieldsOf(verb, kind))
+  const taken = takenBy[verb].get(kind)!
   return (Object.keys(look) as LookField[]).find(
     (field) => looks.has(field) && (look as Record<string, unknown>)[field] !== undefined && !taken.has(field),
   )

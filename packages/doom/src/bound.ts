@@ -103,8 +103,10 @@ export function unboundWrites(fold: Doom, writes: readonly Write[]): readonly Wr
   const bound = new Map<NodeId, Bound>()
   const values = new Map<NodeId, Values>()
   const dropped = new Set<NodeId>()
+  const rebinding = new Set(writes.flatMap((write) => (write.prop === "bound" ? [write.node] : [])))
   for (const write of writes) {
     const node = fold.nodes.get(write.node)
+    if (!rebinding.has(write.node) && propOf(node, "bound") === undefined) continue
     const held = bound.get(write.node) ?? (node === undefined ? {} : boundOf(node))
     if (write.prop === "bound") {
       bound.set(write.node, (write.value ?? {}) as Bound)

@@ -310,8 +310,9 @@ function overLimit(delta: Counts, known: Known): Refusal | undefined {
   return undefined
 }
 
-function protect(work: Working, landed: Landed, touched: ReadonlySet<NodeId>): void {
+function protect(work: Working, landed: Landed): void {
   if (landed.author.kind !== "person") return
+  const touched = landed.writes.flatMap((each) => (work.nodes.has(each.node) ? [each.node] : []))
   for (const [name, run] of work.runs)
     if (run.phase === "running") work.runs.set(name, { ...run, guarded: new Set([...run.guarded, ...touched]) })
 }
@@ -409,7 +410,7 @@ export function landEdit(doom: Doom, landed: Landed, known: Known): Landing | Re
       ...(landed.phase === "stop" ? { phase: "stopped" as const } : {}),
     })
   }
-  protect(work, landed, new Set(landed.writes.flatMap((each) => (work.nodes.has(each.node) ? [each.node] : []))))
+  protect(work, landed)
   const discarded = discardInsertedBlocks(work, doom, landed.writes)
   if (discarded !== undefined) return discarded
   const landedDoom: Doom = {
