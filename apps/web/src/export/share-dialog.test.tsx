@@ -2,6 +2,7 @@ import { act } from "react"
 import { afterAll, afterEach, expect, it, vi } from "vitest"
 import { templateCopy } from "@/copy/template-copy"
 import type { ShareActions, ShareState } from "./share-state"
+import type { ExportChoice } from "./export-choice"
 
 const refusals = vi.hoisted(() => [] as string[])
 vi.mock("@/components/ui/toast", () => ({ toast: { refusal: (text: string) => refusals.push(text) } }))
@@ -51,6 +52,7 @@ async function shown(
   actions: ShareActions = quietShareActions,
   tab = "share" as const,
   unread?: { readonly onRetry: () => void },
+  onChoice?: (choice: ExportChoice) => void,
 ) {
   const host = window.document.createElement("div")
   window.document.body.append(host)
@@ -67,6 +69,7 @@ async function shown(
         count={4}
         onMakeTemplate={() => undefined}
         {...(unread === undefined ? {} : { failed: true, onRetry: unread.onRetry })}
+        {...(onChoice === undefined ? {} : { onChoice })}
       />,
     ),
   )
@@ -157,13 +160,14 @@ it("offers Update when the template has changes nobody has seen", async () => {
   expect(settled.textContent).not.toContain(templateCopy.unpublishedChanges)
 })
 
-it("exports PDF or PNG and calls PPTX coming soon", async () => {
-  const page = await shown(shareSamples.deck, quietShareActions, "export" as never)
+it("offers PDF, PNG and PPTX, and picking PPTX chooses it", async () => {
+  const onChoice = vi.fn()
+  const page = await shown(shareSamples.deck, quietShareActions, "export" as never, undefined, onChoice)
   expect(page.textContent).toContain(templateCopy.exportAllSlides(4))
   expect(page.querySelector('[data-export-format="pdf"]')?.getAttribute("aria-checked")).toBe("true")
   expect(page.querySelector('[data-export-format="png"]')?.getAttribute("aria-checked")).toBe("false")
-  expect(page.querySelector('[data-export-format="png"]')?.hasAttribute("data-coming-soon")).toBe(false)
-  expect(page.querySelector('[data-export-format="pptx"]')?.getAttribute("data-coming-soon")).toBe("true")
+  await act(async () => page.querySelector<HTMLButtonElement>('[data-export-format="pptx"]')!.click())
+  expect(onChoice).toHaveBeenCalledWith({ ...firstChoice(4), format: "pptx" })
 })
 
 it("says who has access could not load, and tries again on request", async () => {

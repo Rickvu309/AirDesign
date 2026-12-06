@@ -41,7 +41,7 @@ async function panelFor(words: string) {
   const run = {
     icon: vi.fn(),
     picture: vi.fn(),
-    exportPdf: vi.fn(),
+    exportAs: vi.fn(),
     stored: () => [
       { asset: "c".repeat(64), name: "Stripe", url: "blob:held" },
       { asset: "d".repeat(64), name: "Acme photo", url: "blob:photo" },

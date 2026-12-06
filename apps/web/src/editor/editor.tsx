@@ -258,7 +258,7 @@ function Editing({
     onCommands: onCanvasCommands,
     actionsOpen,
     onActionsOpen: setActionsOpen,
-    onExport: () => exporting.control.openDialog("export"),
+    onExport: (format: "pdf" | "pptx") => exporting.control.openDialog("export", format),
     onTryAgain: tryAgain,
     onTyping,
     onWords: setWords,

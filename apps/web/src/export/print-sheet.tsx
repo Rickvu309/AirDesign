@@ -4,7 +4,9 @@ import { prepareDoomFonts, SlidePaint, useDoomSlide } from "@airdesign/render"
 import { useEffect, useRef, useState } from "react"
 import { createPortal } from "react-dom"
 import { propOf } from "@airdesign/doom"
+import type { ExportFormat } from "@/export/export-choice"
 import { exportBaseName } from "@/export/export-file-name"
+import { downloadPptx, pptxFile } from "@/export/pptx-media"
 import { linkHref, pageAnchor } from "@/export/print-links"
 import { pageRule, printHeight, printWidth } from "@/export/print-page"
 
@@ -114,6 +116,7 @@ function PrintSlide({
 export function PrintSheet({
   view,
   slides,
+  format,
   name,
   assetUrl,
   onReady,
@@ -122,6 +125,7 @@ export function PrintSheet({
 }: {
   readonly view: doom.Doom
   readonly slides: readonly doom.NodeId[]
+  readonly format: ExportFormat
   readonly name: string
   readonly assetUrl: AssetUrl
   readonly onReady: () => boolean
@@ -130,7 +134,16 @@ export function PrintSheet({
 }) {
   const sheet = useRef<HTMLDivElement>(null)
   const failing = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
-  const calls = useRef({ onReady, onPrinted, onFailed, name, urls: [] as readonly string[] })
+  const calls = useRef({
+    onReady,
+    onPrinted,
+    onFailed,
+    name,
+    view,
+    assetUrl,
+    painted: new Map() as ReadonlyMap<doom.NodeId, Painted>,
+    urls: [] as readonly string[],
+  })
   const [fontsReady, setFontsReady] = useState(false)
   const [painted, setPainted] = useState<ReadonlyMap<doom.NodeId, Painted>>(new Map())
   const [links, setLinks] = useState<ReadonlyMap<string, readonly LinkBox[]> | null>(null)
@@ -141,7 +154,16 @@ export function PrintSheet({
   const urls = pictures.map(assetUrl)
   const settled = painted.size === slides.length && urls.every((url) => url !== undefined)
   useEffect(() => {
-    calls.current = { onReady, onPrinted, onFailed, name, urls: urls.filter((url) => url !== undefined) }
+    calls.current = {
+      onReady,
+      onPrinted,
+      onFailed,
+      name,
+      view,
+      assetUrl,
+      painted,
+      urls: urls.filter((url) => url !== undefined),
+    }
   })
 
   useEffect(() => {
@@ -176,13 +198,13 @@ export function PrintSheet({
     if (!settled || links !== null || host === null) return
     const printed = new Set<string>(slides)
     const found = new Map<string, readonly LinkBox[]>()
-    for (const page of host.querySelectorAll<HTMLElement>("[data-print-page]")) {
+    for (const page of format === "pdf" ? host.querySelectorAll<HTMLElement>("[data-print-page]") : []) {
       const slide = page.dataset["printPage"] as doom.NodeId
       const made = painted.get(slide)
       if (made !== undefined) found.set(slide, linksOn(page, view, made.nodes, printed))
     }
     setLinks(found)
-  }, [settled, links, slides, painted, view])
+  }, [settled, links, slides, painted, view, format])
 
   useEffect(() => {
     if (links === null) return
@@ -199,7 +221,7 @@ export function PrintSheet({
       void fetch(deckExportRoute.path, {
         method: deckExportRoute.method,
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ slides: slides.length }),
+        body: JSON.stringify({ slides: slides.length, format }),
         keepalive: true,
       }).catch(() => undefined)
     }
@@ -210,6 +232,34 @@ export function PrintSheet({
       () => {
         clearTimeout(failing.current)
         if (!live || !calls.current.onReady()) return
+        const host = sheet.current
+        if (format === "pptx") {
+          if (host === null) {
+            calls.current.onFailed("paint")
+            return
+          }
+          failing.current = setTimeout(() => {
+            live = false
+            calls.current.onFailed("paint")
+          }, paintLimit)
+          const made = slides.flatMap((id) => {
+            const page = calls.current.painted.get(id)
+            return page === undefined ? [] : [{ id, nodes: page.nodes, background: page.background }]
+          })
+          pptxFile(calls.current.view, made, host, calls.current.assetUrl).then(
+            (bytes) => {
+              clearTimeout(failing.current)
+              if (!live) return
+              downloadPptx(bytes, calls.current.name)
+              after()
+            },
+            () => {
+              clearTimeout(failing.current)
+              if (live) calls.current.onFailed("paint")
+            },
+          )
+          return
+        }
         title = document.title
         document.title = exportBaseName(calls.current.name)
         window.addEventListener("afterprint", after, { once: true })
@@ -224,7 +274,7 @@ export function PrintSheet({
       restore()
       window.removeEventListener("afterprint", after)
     }
-  }, [links, slides.length])
+  }, [links, slides, format])
 
   return createPortal(
     <div ref={sheet} data-print-sheet="" aria-hidden="true" inert>

@@ -1,7 +1,6 @@
 import { FileText, Image, Presentation } from "lucide-react"
 import { useId, type FormEvent, type ReactNode, type RefObject } from "react"
 import { Button } from "@/components/ui/button"
-import { toast } from "@/components/ui/toast"
 import { exportCopy } from "@/copy/export-copy"
 import { templateCopy } from "@/copy/template-copy"
 import {
@@ -12,10 +11,9 @@ import {
   type SlideChoice,
 } from "@/export/export-choice"
 import { Input } from "@/components/ui/input"
-import { cn } from "@/lib/class-names"
 
 const exportFormats: readonly {
-  readonly id: ExportFormat | "pptx"
+  readonly id: ExportFormat
   readonly label: string
   readonly icon: typeof FileText
 }[] = [
@@ -188,16 +186,9 @@ export function ExportForm({
                 aria-checked={choice.format === id}
                 disabled={exporting}
                 data-export-format={id}
-                data-coming-soon={id === "pptx" ? "true" : undefined}
-                onClick={() => {
-                  if (id !== "pptx") onChoice({ ...choice, format: id })
-                  else toast.refusal(templateCopy.formatComingSoon(label), { id: `export-format-${id}` })
-                }}
+                onClick={() => onChoice({ ...choice, format: id })}
               >
-                <Icon
-                  className={cn("size-3.5 shrink-0", id === "pptx" ? "text-faint" : "text-primary-strong")}
-                  aria-hidden="true"
-                />
+                <Icon className="size-3.5 shrink-0 text-primary-strong" aria-hidden="true" />
                 <span>{label}</span>
               </Button>
             ))}

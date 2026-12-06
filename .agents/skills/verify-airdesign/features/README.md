@@ -35,6 +35,7 @@ Driving commands are in `../SKILL.md`; `V` is `.agents/skills/verify-airdesign/b
 - [Slide paint](./slide-paint.md): `path-paint`, `path-seams`
 - Slide size: `slide-size`; test `apps/api/src/slide-format.test.ts`
 - [Export a PDF](./export-pdf.md)
+- [Export a PowerPoint file](./export-pptx.md)
 - [Mask layers](./layer-masks.md)
 - [Send feedback](./send-feedback.md): `send-feedback`
 - [Delete account](./delete-account.md)

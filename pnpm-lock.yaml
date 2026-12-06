@@ -202,6 +202,9 @@ importers:
       fast-check:
         specifier: 4.10.2
         version: 4.10.2
+      fflate:
+        specifier: 0.8.2
+        version: 0.8.2
       harfbuzzjs:
         specifier: 1.6.4
         version: 1.6.4(patch_hash=a2c1f7c2b6837155a3e9972ca770ec78c73f95c0558beb8da517820d085b3651)

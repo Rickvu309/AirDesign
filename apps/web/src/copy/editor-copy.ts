@@ -18,6 +18,7 @@ export const editorCopy = {
   actionsSearch: "Search actions, icons and logos",
   deckGroup: "Deck",
   exportPdf: "Export as PDF",
+  exportPowerPoint: "Export as PowerPoint",
   imageGroup: "Image",
   placeImage: "Place image",
   iconsGroup: "Icons",

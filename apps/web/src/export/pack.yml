@@ -5,6 +5,7 @@ dependencies:
   - apps/web/src/decks
   - apps/web/src/editing
   - apps/web/src/lib
+  - apps/web/src/samples
 public:
   - export-control.tsx
   - export-flow.ts

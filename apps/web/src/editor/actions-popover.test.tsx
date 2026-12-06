@@ -43,7 +43,7 @@ async function openPanel() {
   const host = window.document.createElement("div")
   window.document.body.append(host)
   const root = createRoot(host)
-  const run = { ...idleRun, icon: vi.fn(), picture: vi.fn(), exportPdf: vi.fn() }
+  const run = { ...idleRun, icon: vi.fn(), picture: vi.fn(), exportAs: vi.fn() }
   const finish = vi.fn()
   await act(async () => root.render(createElement(ActionsPanel, { run, finish, onFeedback: vi.fn() })))
   await act(async () => {
@@ -116,7 +116,7 @@ it("moves the highlight through the results with the arrow keys and runs the hig
     await panel.press("ArrowDown")
     await panel.press("ArrowDown")
     await panel.press("Enter")
-    expect(panel.run.exportPdf).toHaveBeenCalledTimes(1)
+    expect(panel.run.exportAs).toHaveBeenCalledWith("pdf")
   } finally {
     await act(async () => panel.root.unmount())
   }
@@ -149,7 +149,19 @@ it("finds the Deck row by its group title", async () => {
   try {
     await panel.type("deck")
     await panel.press("Enter")
-    expect(panel.run.exportPdf).toHaveBeenCalledTimes(1)
+    expect(panel.run.exportAs).toHaveBeenCalledWith("pdf")
+  } finally {
+    await act(async () => panel.root.unmount())
+  }
+})
+
+it("finds Export as PowerPoint by its name and opens the PowerPoint export", async () => {
+  const panel = await openPanel()
+  try {
+    await panel.type("pptx")
+    expect(panel.option(editorCopy.exportPowerPoint).textContent).toBe(editorCopy.exportPowerPoint)
+    await panel.press("Enter")
+    expect(panel.run.exportAs).toHaveBeenCalledWith("pptx")
   } finally {
     await act(async () => panel.root.unmount())
   }
@@ -204,7 +216,7 @@ it("moves the one highlight to the row under the pointer", async () => {
     expect(panel.host.querySelectorAll("[aria-selected='true']")).toHaveLength(1)
     await panel.press("ArrowDown")
     await panel.press("Enter")
-    expect(panel.run.exportPdf).toHaveBeenCalledTimes(1)
+    expect(panel.run.exportAs).toHaveBeenCalledWith("pdf")
   } finally {
     await act(async () => panel.root.unmount())
   }
@@ -233,7 +245,7 @@ it("runs an option on click", async () => {
   const panel = await openPanel()
   try {
     await panel.click(panel.option(editorCopy.exportPdf))
-    expect(panel.run.exportPdf).toHaveBeenCalledTimes(1)
+    expect(panel.run.exportAs).toHaveBeenCalledWith("pdf")
   } finally {
     await act(async () => panel.root.unmount())
   }
@@ -325,7 +337,7 @@ it("opens Send feedback from the editor's Actions panel", async () => {
           onTool: vi.fn(),
           actionsOpen: true,
           onActionsOpen,
-          run: { ...idleRun, icon: vi.fn(), picture: vi.fn(), exportPdf: vi.fn() },
+          run: { ...idleRun, icon: vi.fn(), picture: vi.fn(), exportAs: vi.fn() },
           panel: "design",
           onPanel: vi.fn(),
         }),

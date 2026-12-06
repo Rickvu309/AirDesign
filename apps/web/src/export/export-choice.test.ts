@@ -51,6 +51,10 @@ describe("export choice", () => {
     expect(choiceProblem({ ...firstChoice(3), slides: "current" }, 3, [true, true, true])).toBeNull()
   })
 
+  it("exports skipped slides to PowerPoint, where they stay hidden in the slide show", () => {
+    expect(choiceProblem({ ...firstChoice(3), format: "pptx" }, 3, [true, true, true])).toBeNull()
+  })
+
   it("blames the number fields for a range that does not fit the deck, and the Slides choice for a selection that is all skipped", () => {
     const skipped = [true, false, true]
     expect(problemOn({ ...firstChoice(3), slides: "range", from: "3", to: "1" }, 3, skipped)).toBe("range")

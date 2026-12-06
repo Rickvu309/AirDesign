@@ -1,7 +1,7 @@
 import { IconPreview } from "@airdesign/render"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
-import { FileDown, Image, MessageSquare, Search } from "lucide-react"
+import { FileDown, Image, MessageSquare, Presentation, Search } from "lucide-react"
 import { useEffect, useId, useRef, useState, type ComponentType, type KeyboardEvent } from "react"
 import { editorCopy } from "@/copy/editor-copy"
 import { feedbackCopy } from "@/copy/feedback-copy"
@@ -17,7 +17,7 @@ export type StoredLogo = { readonly asset: string; readonly name: string; readon
 export type ActionRun = {
   readonly icon: (name: string) => void
   readonly picture: (file: File, name?: string) => void
-  readonly exportPdf: () => void
+  readonly exportAs: (format: "pdf" | "pptx") => void
   readonly stored: () => readonly StoredLogo[]
   readonly reuse: (asset: string, name: string) => void
 }
@@ -25,7 +25,7 @@ export type ActionRun = {
 export const idleRun: ActionRun = {
   icon: () => undefined,
   picture: () => undefined,
-  exportPdf: () => undefined,
+  exportAs: () => undefined,
   stored: () => [],
   reuse: () => undefined,
 }
@@ -62,23 +62,34 @@ const imageGroup: Group = {
       : [],
 }
 
+const exports = [
+  { key: "export-pdf", format: "pdf", label: editorCopy.exportPdf, words: "pdf print", glyph: FileDown },
+  {
+    key: "export-pptx",
+    format: "pptx",
+    label: editorCopy.exportPowerPoint,
+    words: "powerpoint pptx",
+    glyph: Presentation,
+  },
+] as const
+
 const deckGroup: Group = {
   id: "deck",
   title: editorCopy.deckGroup,
   find: (words) =>
-    words === "" || `${editorCopy.deckGroup} ${editorCopy.exportPdf} print`.toLowerCase().includes(words)
-      ? [
-          {
-            key: "export-pdf",
-            label: editorCopy.exportPdf,
-            glyph: FileDown,
-            run(run, finish) {
-              finish()
-              run.exportPdf()
-            },
-          },
-        ]
-      : [],
+    exports
+      .filter(
+        (each) => words === "" || `${editorCopy.deckGroup} ${each.label} ${each.words}`.toLowerCase().includes(words),
+      )
+      .map(({ key, format, label, glyph }) => ({
+        key,
+        label,
+        glyph,
+        run(run, finish) {
+          finish()
+          run.exportAs(format)
+        },
+      })),
 }
 
 const actionGroups: readonly Group[] = [imageGroup, deckGroup]

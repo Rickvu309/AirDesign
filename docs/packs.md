@@ -166,6 +166,7 @@ flowchart TD
   p_apps_web_src_export --> p_apps_web_src_decks
   p_apps_web_src_export --> p_apps_web_src_editing
   p_apps_web_src_export --> p_apps_web_src_lib
+  p_apps_web_src_export --> p_apps_web_src_samples
   p_apps_web_src_present --> p_packages_doom
   p_apps_web_src_present --> p_apps_web_src_components
   p_apps_web_src_present --> p_apps_web_src_copy
@@ -217,7 +218,7 @@ flowchart TD
 | `apps/web/src/design` | shared | color-choices.ts, color-names.ts, color-picker.tsx, control-desc.ts, control-views.ts, controls/color.tsx, controls/union.tsx, design-shown.ts, layer-kind.ts, panel-arrangement.ts, panel-folds.ts, panel-order.ts, panel.ts, preset-icons.ts, shape-grid.tsx, served-faces.ts, shape-marks.tsx | packages/doom, apps/web/src/components, apps/web/src/copy, apps/web/src/editing, apps/web/src/lib | none |
 | `apps/web/src/editing` | shared | agent-arrivals.ts, canvas-zoom.ts, grid-camera.ts, grid-layout.ts, hit-test.ts, painted-picture.ts, save-shown.ts, picture-file.ts, slide-capture.ts, slide-geometry.ts, slide-layout.ts, slide-screenshot-report.ts, slide-screenshots.ts, trace-spark.ts, use-asset-urls.ts, use-slide-screenshots.ts | packages/doom, apps/web/src/components, apps/web/src/copy, apps/web/src/lib | none |
 | `apps/web/src/editor` | feature | editor.tsx, editor-sample.tsx, editor-screens.tsx, guest-page.tsx, present-page.tsx, shared-deck-screens.tsx, template-mode-screens.tsx | packages/doom, apps/web/src/account, apps/web/src/aira, apps/web/src/components, apps/web/src/copy, apps/web/src/decks, apps/web/src/design, apps/web/src/editing, apps/web/src/export, apps/web/src/lib, apps/web/src/present, apps/web/src/samples | none |
-| `apps/web/src/export` | feature | export-control.tsx, export-flow.ts, export-routes.ts, share-dialog.tsx, share-samples.ts, share-state.ts, use-share.ts | apps/web/src/components, apps/web/src/copy, apps/web/src/decks, apps/web/src/editing, apps/web/src/lib | none |
+| `apps/web/src/export` | feature | export-control.tsx, export-flow.ts, export-routes.ts, share-dialog.tsx, share-samples.ts, share-state.ts, use-share.ts | apps/web/src/components, apps/web/src/copy, apps/web/src/decks, apps/web/src/editing, apps/web/src/lib, apps/web/src/samples | none |
 | `apps/web/src/lib` | platform | class-names.ts, composing.ts, doom-slice.ts, first-request.ts, fields-of.ts, gestures.ts, quiet-focus.ts, screen-layout.ts, slide-numbering.ts, slide-address.ts | none | none |
 | `apps/web/src/present` | feature | morph-pairs.ts, present-button.tsx, present-keys.ts, present-layer.tsx, present-screens.tsx, slide-arrival.ts, use-present.ts | packages/doom, apps/web/src/components, apps/web/src/copy, apps/web/src/editing, apps/web/src/lib | none |
 | `apps/web/src/samples` | feature | sample-screens.tsx, sample-slides.ts | none | none |

@@ -10,7 +10,7 @@ const distinct_id = createHmac("sha256", secret).update(email).digest("hex")
 const events = [
   { event: "signed_up", properties: {} },
   { event: "deck_created", properties: { source: "web" } },
-  { event: "deck_exported", properties: { slides: 7 } },
+  { event: "deck_exported", properties: { slides: 7, format: "pdf" } },
   {
     event: "aira_turn_completed",
     properties: { outcome: "settled", cost_cents: 0.4, latency_ms: 123, model: "test-model" },
