@@ -164,7 +164,7 @@ export const entityRelationship = defineBlock({
       {
         box: originBox("{layout.region.entityRelationship.w}", "{layout.region.entityRelationship.h}"),
         sizing: { w: "fixed", h: "hug" },
-        gap: "{space.050}",
+        gap: "{space.300}",
         padding: flat,
       },
       [
@@ -195,6 +195,7 @@ export const entityRelationship = defineBlock({
         kit.part("label", {
           name: "Key",
           size: "caption",
+          emphasis: "muted",
           text: `**Key** · Inner mark (fewest) circle 0, bar 1 · Outer mark (most) bar 1, fork many\nSolid identifying · Dashed non-identifying · PK primary key · FK foreign key · UK unique key${note.trim() ? ` · ${note.trim()}` : ""}`,
         }),
       ],

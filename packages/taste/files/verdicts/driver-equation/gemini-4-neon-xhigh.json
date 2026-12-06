@@ -1,14 +1,58 @@
 {
   "block": "driver-equation",
-  "definition": "sha256:f2c9ba945f94429a021b37d2bb3f2fbfddc6a456d0e24bcecaa20d5f98059b6b",
+  "definition": "sha256:6ceecd579275251ec57fb74b6de959e16db7777a6594d77979dc66c17306d6df",
   "checklist": "sha256:33d7c07e7369c65ca264b4032140d69470222418311d17850a063b70d3aeea02",
   "judge": {
     "vendor": "google",
     "model": "gemini-4-neon-xhigh"
   },
-  "date": "2026-12-04",
-  "images": {},
-  "answers": {},
+  "date": "2026-12-06",
+  "images": {
+    "clinical": "sha256:01b713942a0d586f81ccdd4a72e402a677294e9a51688172519af54f5a8fdf10",
+    "consulting": "sha256:bf13d38513673d923ea6c408f9a225dd47d0ec6cfd1bfaf26d93480617858dee",
+    "editorial": "sha256:b808c19bfc7212e3f1500ef19742079c6d50b253e603eb2a8652ff633021b7dd",
+    "midnight": "sha256:649054512131380975e31910adec7c013755f6696c8e7c7ac970ba4a74153056",
+    "neutral": "sha256:a16c3b3c0e4791d8b3d7143429608dcc9c45fb6f0eb4e1e97d842355df133783",
+    "technical": "sha256:af2fb2aa81dc49289a0c8c74d1b42e6c9746e63f3653078a1c10e231b9dda3a0"
+  },
+  "answers": {
+    "clinical": {
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Each card pairs an everyday sans-serif heading (Stores, Visits, Spend, blue Revenue) with subtext that reuses the same plain words—'a store' under the blue-bordered Visits card and 'a visit' under Spend—with no jargon or mismatched terms."
+      }
+    },
+    "consulting": {
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Serif card titles (Stores, Visits, Spend, royal-blue Revenue) align with the sans-serif subtext inside the gray boxes: the Visits detail cites '40K a store each year, flat' and the Spend detail cites '$20 a visit, up 6%', keeping every noun plain and consistent."
+      }
+    },
+    "editorial": {
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Across the warm beige cards on ivory, dark serif labels and terracotta Revenue match the accompanying lines without switching terms: '120, nine opened this year' pairs with Stores, '40K a store each year, flat' echoes Stores, and '$20 a visit, up 6%' echoes Visits."
+      }
+    },
+    "midnight": {
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "On the dark navy slide, white card labels and periwinkle Revenue use ordinary English words that carry straight into the silver subtext—'store' in the framed Visits box and 'visit' in the Spend box—avoiding abbreviations or alternate synonyms."
+      }
+    },
+    "neutral": {
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Geometric black headings and cobalt Revenue on pale-gray cards use plain, matching vocabulary throughout the exhibit: the second card's subtext refers back to 'a store', the third card's subtext refers to 'a visit', and the result card pairs Revenue with '$96M, up 15%'."
+      }
+    },
+    "technical": {
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Even in this cool blue-tinted technical layout, the dark-navy headings and steel-blue Revenue stay in plain language with no shorthand codes, matching the slate subtext wording ('40K a store each year, flat' for Stores and '$20 a visit, up 6%' for Visits)."
+      }
+    }
+  },
   "history": [
     {
       "definition": "sha256:87cda10a886f46c294a8dc3d24d1d6ef7983c8edaca27942341cc268e547cdce",
@@ -73,5 +117,12 @@
         }
       ]
     }
-  ]
+  ],
+  "decisions": {
+    "label-plain-terms": {
+      "decidedBy": "majority",
+      "judges": ["claude-opus-5-5", "gpt-6.2-sol", "gemini-4-neon-xhigh"],
+      "reason": "Claude and Codex split; Neon decides yes"
+    }
+  }
 }
