@@ -75,6 +75,11 @@ const readUse = readInput(z.strictObject({ template: templateInput, name: deckNa
 const readMake = readInput(z.strictObject({ deck: deckInput, keepImages: z.boolean() }), inputRefusal)
 const readCreator = readInput(z.strictObject({ handle: handleInput }), inputRefusal)
 
+const doomFold = z
+  .unknown()
+  .transform(doom.readFold)
+  .pipe(z.custom<doom.Doom>((fold) => fold !== undefined))
+
 const refusals = z.object({ ok: z.literal(false), refusal: z.string() })
 
 function decodeAnswer<Shape extends z.ZodType>(shape: Shape): (raw: unknown) => WireResult<z.infer<Shape>> {
@@ -154,7 +159,7 @@ const templateUsed = z.object({ deck: deckId })
 const templatePreview = z.object({
   template: z.string(),
   rev: z.number(),
-  fold: z.unknown().refine((raw) => doom.readFold(raw) !== undefined),
+  fold: doomFold,
 })
 const creatorProfile = z.object({
   creator: z.object({
@@ -186,7 +191,7 @@ const presentLink = z.object({ deck: deckId, token: presentToken.nullable() })
 const presentShow = z.object({
   name: z.string(),
   rev: z.number(),
-  fold: z.unknown().refine((raw) => doom.readFold(raw) !== undefined),
+  fold: doomFold,
 })
 
 export const presentRoutes = {

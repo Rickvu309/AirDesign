@@ -1,10 +1,22 @@
 import * as doom from "@airdesign/doom"
 import { testTheme } from "@airdesign/doom/testing"
 import { renderToStaticMarkup } from "react-dom/server"
-import { describe, expect, it } from "vitest"
+import { describe, expect, it, vi } from "vitest"
 import { sharedDeckCopy } from "@/copy/shared-deck-copy"
 import { readGuestDeck, type GuestDeck } from "./guest-deck"
 import { GuestView } from "./guest-page"
+
+const reads = vi.hoisted(() => ({ count: 0 }))
+vi.mock("@airdesign/doom", async (original) => {
+  const real = await original<typeof doom>()
+  return {
+    ...real,
+    readFold: (raw: unknown) => {
+      reads.count += 1
+      return real.readFold(raw)
+    },
+  }
+})
 
 const view = doom.doomFromTree({ theme: testTheme, slides: [{ name: "One", children: [] }] }).doom
 const fold = doom.foldToJson(view)
@@ -57,7 +69,9 @@ describe("the page a signed-out guest sees", () => {
 describe("reading a guest deck", () => {
   it("reads a shared deck, a refusal, and treats anything else as a failed request", async () => {
     const ok = { ok: true, name: "Pitch", owner: null, role: "can-edit", rev: 1, fold }
+    reads.count = 0
     const read = await readGuestDeck("deck1", answering(200, ok))
+    expect(reads.count).toBe(1)
     expect(read).toMatchObject({ ok: true, name: "Pitch", owner: null, role: "can-edit" })
     expect(await readGuestDeck("deck1", answering(404, { ok: false, refusal: "deck" }))).toEqual({ ok: false })
     expect(await readGuestDeck("deck1", answering(500, { ok: false, refusal: "internal" }))).toBeUndefined()

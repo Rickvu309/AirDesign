@@ -1,8 +1,20 @@
 import * as doom from "@airdesign/doom"
-import { expect, it } from "vitest"
+import { expect, it, vi } from "vitest"
 
 import { startEdit, startIds } from "./doom-start.js"
 import { presentFold } from "./present-fold.js"
+
+const reads = vi.hoisted(() => ({ count: 0 }))
+vi.mock("@airdesign/doom", async (original) => {
+  const real = await original<typeof doom>()
+  return {
+    ...real,
+    readFold: (raw: unknown) => {
+      reads.count += 1
+      return real.readFold(raw)
+    },
+  }
+})
 
 const secret = "$47.3M ACQUISITION PRICE"
 const first = doom.orderKeyBetween(null, null)
@@ -75,6 +87,14 @@ it("keeps the shown slides and what paints them, nothing a presenter alone sees 
   expect(shown.runs.size).toBe(0)
   expect(shown.nodes.get(startIds.title)).toEqual(source.nodes.get(startIds.title))
   expect(shown.nodes.has(doom.nodeId("b:1"))).toBe(true)
+})
+
+it("builds the shown deck a reader would read from its JSON, without reading it again", () => {
+  const source = deck()
+  reads.count = 0
+  const shown = presentFold(source)!
+  expect(reads.count).toBe(0)
+  expect(shown).toEqual(doom.readFold(doom.foldToJson(shown)))
 })
 
 it("answers nothing for a fold with no deck", () => {

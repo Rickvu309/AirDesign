@@ -4,6 +4,18 @@ import { act } from "react"
 import { afterAll, expect, it, vi } from "vitest"
 import { presentCopy } from "@/copy/present-copy"
 
+const reads = vi.hoisted(() => ({ count: 0 }))
+vi.mock("@airdesign/doom", async (original) => {
+  const real = await original<typeof doom>()
+  return {
+    ...real,
+    readFold: (raw: unknown) => {
+      reads.count += 1
+      return real.readFold(raw)
+    },
+  }
+})
+
 let answer: () => Promise<{ status: number; json: () => Promise<unknown> }>
 const fetched: string[] = []
 
@@ -82,10 +94,12 @@ const said = () => window.document.querySelector("[data-present-show] [aria-live
 
 it("opens straight into the show at slide 1, keeps it on Esc and starts over after the end", async () => {
   answer = async () => ({ status: 200, json: async () => ({ ok: true, name: "Board update", rev: 3, fold }) })
+  reads.count = 0
   const view = await shown()
   try {
     await settle()
     expect(view.state()).toBe("show")
+    expect(reads.count).toBe(1)
     expect(window.document.title).toBe("Board update")
     expect(said()).toBe(presentCopy.position(1, 2))
     expect(window.document.querySelector(`[aria-label="${presentCopy.stop}"]`)).toBeNull()

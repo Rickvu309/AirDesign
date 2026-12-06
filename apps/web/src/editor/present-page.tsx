@@ -11,8 +11,7 @@ export async function readPresented(token: string): Promise<PresentedDeck | unde
   try {
     const response = await fetch(presentFoldPath(token), { headers: { accept: "application/json" } })
     const answer = presentRoutes.fold.result(await response.json())
-    const view = answer.ok ? doom.readFold(answer.fold) : undefined
-    return answer.ok && view !== undefined ? { name: answer.name, view } : undefined
+    return answer.ok ? { name: answer.name, view: answer.fold } : undefined
   } catch {
     return undefined
   }
