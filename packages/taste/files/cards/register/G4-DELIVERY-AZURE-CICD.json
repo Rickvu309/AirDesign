@@ -1,0 +1,7 @@
+{
+  "id": "G4-DELIVERY-AZURE-CICD",
+  "title": "Microsoft Learn, Azure Pipelines CI/CD baseline architecture",
+  "url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/architectures/devops-pipelines-baseline-architecture?view=azure-devops",
+  "tier": 1,
+  "read": "summary"
+}

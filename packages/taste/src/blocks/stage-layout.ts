@@ -3,6 +3,10 @@ import type { Kit } from "../parts/define-part.js"
 import { level, stacked, stageTurns, turnLinks } from "./stage-turns.js"
 import type { CardText } from "./card-labels.js"
 import { cardHeightOf, type CardStyle, stageCard } from "./stage-card.js"
+import { checkDrop, dropArrow, dropRoom } from "./stage-drops.js"
+import { headingWidth, laneNamesOf } from "./stage-lanes.js"
+import { endLabelling } from "./stage-ends.js"
+import { rowPlacer, shortfallOf } from "./stage-rows.js"
 import { keysFor, layersOf, type ZonePart } from "./zone-layout.js"
 import {
   type Cell,
@@ -37,6 +41,9 @@ export type StageLayoutInput = {
   readonly endLabels?: boolean
   readonly turns?: boolean
   readonly cards?: CardText
+  readonly drops?: boolean
+  readonly laneBands?: boolean
+  readonly rowGap?: number
 }
 
 type Box = ReturnType<typeof place>["box"]
@@ -64,7 +71,8 @@ export function stageGrid(
     frameEnds = false,
     turns = false,
     cards,
-  }: Pick<StageLayoutInput, "parts" | "links" | "refuse" | "limits" | "turns" | "cards"> & {
+    drops = false,
+  }: Pick<StageLayoutInput, "parts" | "links" | "refuse" | "limits" | "turns" | "cards" | "drops"> & {
     readonly returnsAnywhere?: boolean
     readonly frameEnds?: boolean
   },
@@ -107,8 +115,9 @@ export function stageGrid(
     if (joined.has(name)) refuse("links", `${name} is linked twice: say both in one label`)
     joined.add(name)
     const turn = turns && stacked(cells[from.stage]!.flat(), from, to)
-    if ((to.stage === from.stage && !turn) || to.stage > from.stage + 1)
+    if ((to.stage === from.stage && !turn && !drops) || to.stage > from.stage + 1)
       refuse("links", `${name} must join neighbouring stages: move a part or connect through the intervening stage`)
+    if (to.stage === from.stage && !turn) checkDrop({ name, from, to }, cells, refuse)
     if (to.stage < from.stage && !returnsAnywhere && !(turns && level(from, to)))
       for (const { stage, row, slot, part } of [from, to].filter((cell) => cell.frame !== true)) {
         const column = cells[stage]!
@@ -165,6 +174,8 @@ export function stageLayout(
     icons = new Map(),
     turns = false,
     cards = "bracketed",
+    drops: dropping = false,
+    laneBands = false,
     ...sizes
   }: StageLayoutInput,
   kit: Kit,
@@ -177,24 +188,23 @@ export function stageLayout(
     laneStep = kit.number("{sizing.stageLayout.laneStep}"),
     endLabels = false,
     labelRun = kit.number("{sizing.stageLayout.labelRun}"),
+    rowGap: gap = kit.number("{sizing.stageLayout.rowGap}"),
   } = sizes
   const width = available ?? kit.number("{layout.region.body.w}")
   const headIcon = (stage: string) =>
     kit.number("{sizing.stageLayout.icons}") === 0 ? "" : (icons.get(stage)?.trim() ?? "")
   const { parts, stages, rows, namedRows, rowNames, keyFor, cells, edges } = stageGrid(
-    { parts: source, links, refuse, limits, frameEnds: true, turns, cards },
+    { parts: source, links, refuse, limits, frameEnds: true, turns, cards, drops: dropping },
     kit,
   )
-  const { gutters, loops, drops } = stageTurns(edges, stages.length, turns)
+  const { gutters, loops, drops: turnDrops } = stageTurns(edges, stages.length, turns)
+  const drops = turns ? [] : edges.filter(({ from, to }) => from.stage === to.stage)
   const ownInset = kit.number("{part.boundary.zone.inset}")
   const extra = inset - ownInset
-  const gap = kit.number("{sizing.stageLayout.rowGap}")
   const gutterFloor = kit.number("{sizing.stageLayout.gutter}")
   const clearance = kit.number("{sizing.stageLayout.labelClearance}")
   const growth = kit.number("{sizing.stageLayout.growth}")
-  const rowHeading = namedRows
-    ? Math.ceil(Math.max(...rowNames.map((name) => kit.labelSize(name, "label").w))) + gap
-    : 0
+  const rowHeading = headingWidth(namedRows ? rowNames : [], laneBands ? Math.max(gap, 2 * clearance) : gap, kit)
   const headings = stages.map((stage) =>
     Math.ceil(Math.max(kit.number("{part.boundary.zone.icon}"), kit.labelSize(keyFor(stage), "label").h)),
   )
@@ -206,22 +216,8 @@ export function stageLayout(
       "links",
       `shorten says on ${link.name} to fit ${String(labelLines)} lines in ${String(Math.max(0, Math.floor(room)))} px. Keep how it travels in over`,
     )
-  const straight = (link: Link, group: readonly Link[]) =>
-    endLabels &&
-    link.from.frame !== true &&
-    link.to.frame !== true &&
-    link.from.row === link.to.row &&
-    link.from.slot === link.to.slot &&
-    group.filter(({ from, to }) => from === link.from || to === link.to).length === 1
-  const bent = (group: readonly Link[]) => group.filter((link) => !straight(link, group))
-  const lanesWidth = (group: readonly Link[]) => Math.max(0, bent(group).length - 1) * laneStep
-  const laneStart = (group: readonly Link[]) =>
-    clearance / 2 + (group.some(({ from }) => from.frame === true) ? inset : 0)
-  const spaces = gutters.map((group) =>
-    endLabels && bent(group).length > 0
-      ? laneStart(group) + lanesWidth(group) + 2 * labelRun
-      : clearance + lanesWidth(group),
-  )
+  const { straight, lanesWidth, laneStart, spaceOf } = endLabelling({ endLabels, laneStep, clearance, inset, labelRun })
+  const spaces = gutters.map(spaceOf)
   const compact = gutters.map((group, index) => {
     const space = spaces[index]!
     const long = group.find((link) => labelIn(link, maxGutter - space, kit, labelLines, cards) === undefined)
@@ -269,14 +265,18 @@ export function stageLayout(
     const room = gaps[index]! - spaces[index]!
     return new Map(group.map((link) => [link.name, labelIn(link, room, kit, labelLines, cards) ?? shorten(link, room)]))
   })
+  const fall = cardWidth + 2 * extra - clearance
+  const dropLabels = new Map(
+    drops.map((link) => [link.name, labelIn(link, fall, kit, labelLines, cards) ?? shorten(link, fall)]),
+  )
   const tallestLabel = Math.max(
     0,
     ...labels.flatMap((group) => [...group.values()].map((label) => kit.labelSize(label).h)),
   )
-  const dropRoom = cardWidth + 2 * inset - 2 * clearance
+  const turnRoom = cardWidth + 2 * inset - 2 * clearance
   const turned = turnLinks(
-    drops,
-    (link) => labelIn(link, dropRoom, kit, labelLines, cards) ?? shorten(link, dropRoom),
+    turns ? turnDrops : [],
+    (link) => labelIn(link, turnRoom, kit, labelLines, cards) ?? shorten(link, turnRoom),
     kit,
   )
   const portClearance = tallestLabel + 2 * clearance
@@ -290,36 +290,32 @@ export function stageLayout(
     }),
   )
   const top = inset + Math.max(...headings) + headingGap + noteHeight
-  const placeRows = (rowGap: number) => {
-    const heights = rows.map(
-      (_, row) => Math.max(...cells.map((column) => column[row]!.length)) * (cardHeight + rowGap),
-    )
-    const starts = rows.map((_, row) => top + heights.slice(0, row).reduce((sum, next) => sum + next, 0))
-    const card = ({ row, slot }: Cell) => starts[row]! + slot * (cardHeight + rowGap)
-    const at = (cell: Cell) => {
-      if (cell.frame !== true) return card(cell)
-      const placed = cells[cell.stage]!.flat().map(card)
-      if (placed.length === 0) refuse("links", `${keyFor(stages[cell.stage]!)} holds no part to link from`)
-      return (Math.min(...placed) + Math.max(...placed)) / 2
-    }
-    return { rowY: starts, y: at, height: top + heights.reduce((sum, next) => sum + next, 0) - rowGap + inset }
-  }
-  const shortfall = (rowAt: (cell: Cell) => number) =>
-    Math.max(
-      0,
-      ...gutters.flatMap((group, column) =>
-        forwardWires(group, rowAt).map((wire) => {
-          const rise = Math.abs(rowAt(wire.from) + cardHeight * wire.start - rowAt(wire.to) - cardHeight * wire.end)
-          if (rise < 1 || endLabels) return 0
-          return kit.labelSize(labels[column]!.get(wire.name)!).h + clearance + 2 * labelRun - rise
-        }),
-      ),
-      ...turned.shortfalls(rowAt, cardHeight, clearance + 2 * labelRun),
-    )
+  const placeRows = rowPlacer({
+    cells,
+    cardHeight,
+    top,
+    inset,
+    held: (stage) => refuse("links", `${keyFor(stages[stage]!)} holds no part to link from`),
+  })
+  const shortfall = shortfallOf(gutters, (column, name) => kit.labelSize(labels[column]!.get(name)!).h, {
+    cardHeight,
+    room: clearance + 2 * labelRun,
+    endLabels,
+    turned,
+  })
   let rowGap = gap
   for (let round = 0; round < kit.number("{sizing.stageLayout.gapRounds}"); round += 1)
-    rowGap += Math.ceil(shortfall(placeRows(rowGap).y))
-  const { rowY, y, height: diagramHeight } = placeRows(rowGap)
+    rowGap += Math.ceil(shortfall(placeRows(rowGap).y, laneBands ? true : undefined))
+  const boundary = laneBands ? gap + Math.ceil(shortfall(placeRows(rowGap, [], gap).y, false)) : rowGap
+  const run = clearance + kit.number("{sizing.stageLayout.dropRuns}") * labelRun
+  const dropRooms = dropRoom(
+    drops,
+    rows.length,
+    (room) => placeRows(rowGap, room, boundary).y,
+    cardHeight,
+    (link) => kit.labelSize(dropLabels.get(link.name)!).h + run,
+  )
+  const { rowY, y, height: diagramHeight } = placeRows(rowGap, dropRooms, boundary)
   const children = stages.map((stage, column) => {
     const title = keyFor(stage)
     const contentY = ownInset + headings[column]! + headingGap
@@ -346,15 +342,24 @@ export function stageLayout(
       headIcon(stage),
     )
   })
-  const laneNames = namedRows
-    ? rowNames.map((name, row) =>
-        kit.part(
-          "label",
-          { name: `Lane ${String(row + 1)}`, text: name, size: "small", weight: "bold", alignV: "center" },
-          place(0, rowY[row]!, rowHeading - clearance, cardHeight),
-        ),
-      )
-    : []
+  const laneNames = laneNamesOf(
+    {
+      names: namedRows ? rowNames : [],
+      starts: rowY,
+      slots: rows.map((_, row) => Math.max(...cells.map((column) => column[row]!.length))),
+      rules: laneBands,
+      labelWidth: rowHeading - clearance,
+      cardHeight,
+      gap: rowGap,
+      drops,
+      labels: dropLabels,
+      cardY: y,
+      xs,
+      columnWidth,
+      clearance,
+    },
+    kit,
+  )
   const lanes = new Map<string, readonly Channel[]>()
   const across = (cell: Cell, fraction: number) =>
     cell.frame === true ? (y(cell) + cardHeight * fraction) / diagramHeight : fraction
@@ -395,6 +400,7 @@ export function stageLayout(
     })
   })
   const turnArrows = turned.arrows(y, keyFor, lanes)
+  const dropArrows = drops.map((link) => dropArrow(link, dropLabels.get(link.name)!, keyFor, kit))
   const bodyWidth = xs.at(-1)! + columnWidth
   const loopClearance = kit.number("{sizing.stageLayout.loopClearance}")
   const x = (cell: Cell, port: number) => xs[cell.stage]! + inset + cardWidth * port
@@ -436,7 +442,7 @@ export function stageLayout(
       type: "frame",
       name: "System",
       props: { ...place(0, 0, bodyWidth, Math.ceil(bottom)), absolute: false, layout: { mode: "none" } },
-      children: [...children, ...laneNames, ...arrows, ...turnArrows, ...loopArrows],
+      children: [...children, ...laneNames, ...arrows, ...turnArrows, ...dropArrows, ...loopArrows],
     },
     lanes,
     cards: new Map(

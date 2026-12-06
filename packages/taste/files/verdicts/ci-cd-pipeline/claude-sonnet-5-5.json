@@ -1,0 +1,440 @@
+{
+  "block": "ci-cd-pipeline",
+  "definition": "sha256:d2ffc1085c91d2400846b90ed0bfe1c80a7d178b9b1287314a9d1e4f0ab799e3",
+  "checklist": "sha256:ed86add1d36a56e3e239bb2f9abf3d63de56d758cb1bc586a9fcfada23e7ae5a",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-06",
+  "images": {
+    "clinical": "sha256:b6b294b1c8fddc560877399ab0153b87d1ee449be3dc4b4218ca01d2a4176db0",
+    "consulting": "sha256:5f955d5479b1a51f6e0b99c925eb9d961c19424b6a95a38d9deec80f4c8efb6b",
+    "editorial": "sha256:ddce5b872380cbf0178d0f36441e85b4a3258c6dddbb9131cf5e7924861cbab9",
+    "midnight": "sha256:046bec64f96a17221d8a01974c7c781e383c5827a0f47f7e8545f8e19baca77b",
+    "neutral": "sha256:7fc61e63872fe177d5003f3c9828033b438e64dbe002002124d89065da6b2461",
+    "technical": "sha256:daf80dc5542fa757e72d634520a4e951e9c56671f6c2f1b5ee331f4ce8f5bc3e"
+  },
+  "answers": {
+    "clinical": {
+      "ci-cd-pipeline-release-stages": {
+        "answer": "yes",
+        "evidence": "Build (Jenkins, GitLab commit 3f9c2a1) flows right to Test gates then Deploy; Jenkins, Docker and Argo CD are bolded on the arrows where they act."
+      },
+      "ci-cd-pipeline-versioned-artifact": {
+        "answer": "yes",
+        "evidence": "The arrow leaving the Build card says cart:2.4 and the same tag repeats on every gate arrow and in both Kubernetes cards ('Runs cart:2.4'); the build card itself shows only the commit hash."
+      },
+      "ci-cd-pipeline-test-gates": {
+        "answer": "yes",
+        "evidence": "Two slate-blue filled gates: Unit tests 'All 1,240 pass' and Image scan 'Finds 0 flaws'; 'Deploys' and 'Clears' arrows carry passing releases on to Staging."
+      },
+      "ci-cd-pipeline-environment-lanes": {
+        "answer": "yes",
+        "evidence": "Staging and Production lane names at left with a solid boundary line; the 'Promotes cart:2.4 Argo CD' arrow crosses it down to the Production Kubernetes card."
+      },
+      "ci-cd-pipeline-release-focus": {
+        "answer": "yes",
+        "evidence": "Only tools, gates and environments appear (Jenkins, Docker, Argo CD, Kubernetes), and the title 'Two test gates guard cart:2.4 before production' matches the route."
+      },
+      "ci-cd-pipeline-notation-key": {
+        "answer": "yes",
+        "evidence": "Key row under the diagram shows dashed box = Stage, thin line = Lane boundary, arrow = 'Release step: action tool'; the filled gate boxes are named in place by 'TEST GATE'."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Each of the five cards has a bold name: Image build, Unit tests, Image scan, Staging, Production, plus a small caps tool line."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark slate text on light grey cards and on the pale blue gate fills reads clearly; grey stage titles on white are still legible."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Edge labels like 'Tests cart:2.4 Jenkins' sit on the arrow they describe, breaking the line, so the step they name is obvious."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Edge verbs (Tests, Scans, Clears, Deploys, Promotes) match card text such as 'Unit tests' and 'Image scan'; cart:2.4 is used consistently."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars with category labels; the image shows dashed stage columns with cards and routed arrows."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only product names (Jenkins, Docker, Argo CD, Kubernetes, GitLab) and 'cart:2.4' appear; no invented short forms."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Bold black tool names beside arrows on white and dark text inside blue gates are well above 4.5:1."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stacked chart; the key beneath is a single row of three marks for stage box, lane line and arrow."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The key row sits directly on the white page below the diagram with no enclosing frame."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Entries are matched by shape: a dashed rectangle, a plain line and an arrowhead line, each distinct without colour."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Key text 'Stage', 'Lane boundary' and 'Release step: action tool' is near-black on white."
+      }
+    },
+    "consulting": {
+      "ci-cd-pipeline-release-stages": {
+        "answer": "yes",
+        "evidence": "Reads left to right from Build Jenkins (GitLab cart 3f9c2a1) through two Test gates to Kubernetes Staging then Production, with tool names in bold on each hop."
+      },
+      "ci-cd-pipeline-versioned-artifact": {
+        "answer": "yes",
+        "evidence": "cart:2.4 is on the arrows out of Build and through both gates, then 'Runs cart:2.4' in Staging and Production; at build the commit is shown, the version rides the outgoing arrow."
+      },
+      "ci-cd-pipeline-test-gates": {
+        "answer": "yes",
+        "evidence": "Two periwinkle-filled gates state results (All 1,240 pass; Finds 0 flaws) and arrows labelled Deploys and Clears lead onward."
+      },
+      "ci-cd-pipeline-environment-lanes": {
+        "answer": "yes",
+        "evidence": "Staging above and Production below a grey boundary rule; the vertical 'Promotes' arrow in the Deploy column crosses into Production."
+      },
+      "ci-cd-pipeline-release-focus": {
+        "answer": "yes",
+        "evidence": "Serif title names cart:2.4 and the route stays on Jenkins, Docker, Argo CD and Kubernetes environments, with no internal service detail."
+      },
+      "ci-cd-pipeline-notation-key": {
+        "answer": "yes",
+        "evidence": "Grey key row explains dashed Stage box, Lane boundary line and the Release step arrow; the violet gate fill is covered by the 'TEST GATE' text in each card."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Every card carries a bold title (Image build, Unit tests, Image scan, Staging, Production) over its tool caption."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black text on pale grey cards and on the saturated periwinkle gates stays comfortably legible."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Labels such as 'Scans cart:2.4 Docker' are set at the elbow of the specific line leading into the Image scan card."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Tests' leads to the Unit tests card and 'Scans' to Image scan; the same artifact term cart:2.4 is used throughout."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are no bars; the diagram is cards in dashed columns joined by grey arrows."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Names are real products (Argo CD, Kubernetes, Jenkins, Docker); nothing is shortened to fit."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Black bold tool names next to grey arrows on the off-white page have strong contrast."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack in this diagram; the key is three inline symbols below the columns."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The key sits loose on the page beneath the dashed Production lane with no border or fill around it."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Dashed square, thin plain line and arrowed line are told apart by pattern and arrowhead, not hue."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Dark grey key text on white, easily over 4.5:1."
+      }
+    },
+    "editorial": {
+      "ci-cd-pipeline-release-stages": {
+        "answer": "yes",
+        "evidence": "Cream page, left-to-right Build, Test gates, Deploy; Jenkins, Docker and Argo CD are bolded on arrows and each card names its tool in caps."
+      },
+      "ci-cd-pipeline-versioned-artifact": {
+        "answer": "yes",
+        "evidence": "cart:2.4 appears on the arrow out of Build, on all gate arrows and in both Kubernetes cards; the Build card itself lists GitLab cart 3f9c2a1."
+      },
+      "ci-cd-pipeline-test-gates": {
+        "answer": "yes",
+        "evidence": "Terracotta-filled Unit tests ('All 1,240 pass') and Image scan ('Finds 0 flaws') gates, with 'Deploys' and 'Clears' arrows moving onward to Staging."
+      },
+      "ci-cd-pipeline-environment-lanes": {
+        "answer": "yes",
+        "evidence": "Staging and Production named at left with a brown divider; the Promotes arrow drops from the Staging card across it to Production."
+      },
+      "ci-cd-pipeline-release-focus": {
+        "answer": "yes",
+        "evidence": "The route holds only delivery tools, gates and Kubernetes environments, matching the serif title about two gates guarding cart:2.4."
+      },
+      "ci-cd-pipeline-notation-key": {
+        "answer": "yes",
+        "evidence": "Key lists dashed Stage, Lane boundary and the arrow for 'Release step: action tool'; terracotta fills are labelled 'TEST GATE' on the cards themselves."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "All five cards have a visible bold name line: Image build, Unit tests, Image scan, Staging, Production."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark brown-black text on the tan cards and on the mid terracotta gate fill is clearly readable; stage titles are muted brown on cream but still legible."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "'Clears cart:2.4 Docker' sits on the line that leaves the Image scan card, so it clearly names that hop."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Verbs on arrows echo card wording (Scans/Image scan, Tests/Unit tests) and the artifact is always cart:2.4."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bar chart here; content is five cards in three dashed columns with brown connector lines."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only product names appear (Argo CD, Kubernetes, GitLab, Jenkins, Docker); no coined abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Black bold tool words over the cream background beside arrows are high contrast."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stacked segments; the key is a plain row of dashed box, line and arrow symbols."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Key text floats on the cream background under the lanes without any container."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Marks differ in form: dashed outline, solid plain rule, and a line with arrowhead."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Dark brown key text on cream, comfortably above 4.5:1."
+      }
+    },
+    "midnight": {
+      "ci-cd-pipeline-release-stages": {
+        "answer": "yes",
+        "evidence": "On the navy slide the flow runs Build (Jenkins) to Test gates to Deploy, with Jenkins, Docker and Argo CD bolded on the connecting arrows."
+      },
+      "ci-cd-pipeline-versioned-artifact": {
+        "answer": "yes",
+        "evidence": "cart:2.4 is on every arrow leaving Build and the gates and in both Kubernetes cards; the Build card shows GitLab cart 3f9c2a1."
+      },
+      "ci-cd-pipeline-test-gates": {
+        "answer": "yes",
+        "evidence": "Two blue-bordered gate cards say 'All 1,240 pass' and 'Finds 0 flaws', and arrows labelled Deploys and Clears carry the release on."
+      },
+      "ci-cd-pipeline-environment-lanes": {
+        "answer": "yes",
+        "evidence": "Staging and Production labels at left with a light horizontal boundary; the Promotes arrow crosses it to the lower Kubernetes card."
+      },
+      "ci-cd-pipeline-release-focus": {
+        "answer": "yes",
+        "evidence": "Stays on pipeline tools and the two environments; the white title matches the cart:2.4 release."
+      },
+      "ci-cd-pipeline-notation-key": {
+        "answer": "yes",
+        "evidence": "Light key row explains the dashed Stage outline, Lane boundary line and the action-tool arrow; gate borders are named by their 'TEST GATE' captions."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Each dark card has a bold white name (Image build, Unit tests, Image scan, Staging, Production)."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "White and pale text on the deep navy and mid-blue gate cards is high contrast; muted blue-grey stage titles remain readable on navy."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "'Deploys cart:2.4 Argo CD' sits on the arrow into Staging; the long Promotes label is stacked in two lines on the vertical arrow."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Same words reused across cards and arrows: Scans/Image scan, Tests/Unit tests, cart:2.4 everywhere."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars on this slide; it is dashed stage boxes holding dark cards joined by light arrows."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Labels use existing tool names only (Jenkins, Docker, Argo CD, Kubernetes); nothing newly abbreviated."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White bold tool names against the navy page give very high contrast."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack or segmented bar; just three inline key symbols at the foot of the navy slide."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Key items sit bare on the navy background below the lanes with no frame."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Dashed rectangle, solid thin line and arrowhead each have a different shape."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Light grey-white key text on navy exceeds 4.5:1."
+      }
+    },
+    "neutral": {
+      "ci-cd-pipeline-release-stages": {
+        "answer": "yes",
+        "evidence": "White canvas, clear Build to Test gates to Deploy sequence with tools (Jenkins, Docker, Argo CD) in bold on arrows and tool names in card captions."
+      },
+      "ci-cd-pipeline-versioned-artifact": {
+        "answer": "yes",
+        "evidence": "cart:2.4 is repeated on arrows from Build, through both gates and into the Staging and Production Kubernetes cards; the Build card lists commit-style GitLab cart 3f9c2a1."
+      },
+      "ci-cd-pipeline-test-gates": {
+        "answer": "yes",
+        "evidence": "Periwinkle gate cards show their checks (All 1,240 pass, Finds 0 flaws) and outbound arrows to Staging."
+      },
+      "ci-cd-pipeline-environment-lanes": {
+        "answer": "yes",
+        "evidence": "Staging and Production lane names with a grey boundary rule; Promotes arrow drops across it into the Production card."
+      },
+      "ci-cd-pipeline-release-focus": {
+        "answer": "yes",
+        "evidence": "Only the tools, gates and the two Kubernetes environments appear, in line with the title about cart:2.4."
+      },
+      "ci-cd-pipeline-notation-key": {
+        "answer": "yes",
+        "evidence": "Three key entries (Stage dashed box, Lane boundary line, Release step arrow) cover every line style; periwinkle fill is named in place as TEST GATE."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Every card shows a bold name: Image build, Unit tests, Image scan, Staging, Production."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Black text on light grey and on the periwinkle fill is sharp; grey stage headings on white pass."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each arrow label sits mid-line, e.g. 'Tests cart:2.4 Jenkins' on the Build to Unit tests hop, so the target is clear."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Arrow verbs mirror card wording and cart:2.4 is never renamed."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bar labels; the picture is dashed columns of cards connected by grey arrows."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only established product names such as Argo CD and Kubernetes; no invented acronyms."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Black bold tool names on the white page beside grey arrows."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack in this figure; the key is a plain three-symbol row beneath the Production lane."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Key text and symbols sit directly on white, no border or panel."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Dashed, plain and arrowed line marks are distinguishable by form alone."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on white in the key, well above the threshold."
+      }
+    },
+    "technical": {
+      "ci-cd-pipeline-release-stages": {
+        "answer": "yes",
+        "evidence": "Pale-blue canvas, left-to-right Build, Test gates, Deploy, with Jenkins, Docker and Argo CD in bold on the arrows and in card captions."
+      },
+      "ci-cd-pipeline-versioned-artifact": {
+        "answer": "yes",
+        "evidence": "cart:2.4 travels on the arrows out of Build and both gates and ends as 'Runs cart:2.4' in Staging and Production; the Build card shows GitLab cart 3f9c2a1."
+      },
+      "ci-cd-pipeline-test-gates": {
+        "answer": "yes",
+        "evidence": "Dusty-blue gate cards show 'All 1,240 pass' and 'Finds 0 flaws' with dark-bordered boxes; Deploys and Clears arrows follow."
+      },
+      "ci-cd-pipeline-environment-lanes": {
+        "answer": "yes",
+        "evidence": "Staging and Production lane labels at left, navy boundary line, and a Promotes arrow from Staging Kubernetes into Production."
+      },
+      "ci-cd-pipeline-release-focus": {
+        "answer": "yes",
+        "evidence": "Route limited to Jenkins, Docker, Argo CD and Kubernetes environments, as the title about cart:2.4 promises."
+      },
+      "ci-cd-pipeline-notation-key": {
+        "answer": "yes",
+        "evidence": "Key explains dashed Stage, Lane boundary and the Release step arrow; the darker gate borders are labelled by 'TEST GATE' in the cards."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Cards are named in bold: Image build, Unit tests, Image scan, Staging, Production."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black text on pale grey cards and on the mid dusty-blue gate fill remains readable."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "'Scans cart:2.4 Docker' hangs at the bend of the line that enters Image scan, making its target plain."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Verbs on lines (Tests, Scans, Clears, Deploys) match the cards they link and cart:2.4 stays consistent."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bar chart; the slide is three dashed stage columns with cards and navy connector arrows."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Labels use product names only (GitLab, Jenkins, Docker, Argo CD, Kubernetes)."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Bold dark navy tool names on the near-white page contrast strongly."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stacked chart present; key is a single row with dashed box, line and arrow samples."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Key row is bare text and glyphs on the pale background under the lower lane."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Marks differ by dash pattern and arrowhead rather than colour."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Dark slate key text on pale background clears 4.5:1."
+      }
+    }
+  }
+}

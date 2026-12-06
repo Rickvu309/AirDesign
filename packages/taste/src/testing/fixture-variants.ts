@@ -1,7 +1,9 @@
+import { ciCdPoster } from "./ci-cd-poster-sample.js"
 import { dataPipelinePoster } from "./data-pipeline-poster-sample.js"
 import { deploymentViewPoster } from "./deployment-view-poster-sample.js"
 import { iotEdgePoster } from "./iot-edge-poster-sample.js"
 import { kubernetesClusterPoster } from "./kubernetes-cluster-poster-sample.js"
+import { migrationFlowPoster } from "./migration-flow-poster-sample.js"
 import { multiAgentSystemPoster } from "./multi-agent-system-poster-sample.js"
 import { ragPipelinePoster } from "./rag-pipeline-poster-sample.js"
 import { referenceStackPoster } from "./reference-stack-poster-sample.js"
@@ -38,10 +40,12 @@ export const fixtureVariants: Readonly<Record<string, Readonly<Record<string, Sa
       path: ["Front end", "Orders API"],
     },
   },
+  "ci-cd-pipeline": { poster: ciCdPoster },
   "data-pipeline": { poster: dataPipelinePoster },
   "deployment-view": { poster: deploymentViewPoster },
   "iot-edge": { poster: iotEdgePoster },
   "kubernetes-cluster": { poster: kubernetesClusterPoster },
+  "migration-flow": { poster: migrationFlowPoster },
   "multi-agent-system": { poster: multiAgentSystemPoster },
   "reference-stack": { poster: referenceStackPoster },
   radar: {

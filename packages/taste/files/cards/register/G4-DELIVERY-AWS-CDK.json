@@ -1,0 +1,7 @@
+{
+  "id": "G4-DELIVERY-AWS-CDK",
+  "title": "AWS Prescriptive Guidance, Set up a CI/CD pipeline by using AWS CodePipeline and AWS CDK",
+  "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/patterns/set-up-a-ci-cd-pipeline-by-using-aws-codepipeline-and-aws-cdk.html",
+  "tier": 2,
+  "read": "summary"
+}

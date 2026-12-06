@@ -89,6 +89,57 @@ describe("stage columns", () => {
     expect((positions[0]! + positions[1]!) / 2).toBeCloseTo((right + left) / 2)
   })
 
+  it("drops a link straight down to the next card in its stage when the block allows it", () => {
+    const links = [link("Orders", "Returns", "Promotes the build"), link("Returns", "Check keys")]
+    expect(() => stageLayout({ parts, links, refuse }, kit)).toThrow("must join neighbouring stages")
+    const { named } = drawing(links, parts, { drops: true })
+    const stage = named("Collect")
+    const { geometry, box } = named("Orders to Returns")
+    if (geometry?.kind !== "line") throw new Error("Expected a drop")
+    expect(geometry.points).toHaveLength(2)
+    const [start, end] = geometry.points
+    expect(start!.x).toBe(end!.x)
+    expect(start!.x + box.x).toBeCloseTo(stage.box.x + stage.box.w / 2)
+    expect(end!.y).toBeGreaterThan(start!.y)
+    expect(geometry.label).toBeDefined()
+    expect(geometry.over).toBeUndefined()
+  })
+
+  it("widens a gutter to hold its labels in a block's own line count", () => {
+    const links = [link("Orders", "Check schema", "Reads every order row")]
+    const gutter = (labelLines?: number) => {
+      const own = { width: 1400, gutterLimit: 220, ...(labelLines === undefined ? {} : { labelLines }) }
+      const { child } = stageLayout({ parts, links, refuse, ...own }, kit)
+      const [collect, clean] = child.children.map((each) => each.props?.box as { x: number; w: number })
+      return clean!.x - collect!.x - collect!.w
+    }
+    expect(gutter(2)).toBeGreaterThan(gutter())
+  })
+
+  it("names each lane in plain text and breaks the rule between lanes around a drop's label", () => {
+    const links = [link("Orders", "Returns", "Promotes the build"), link("Returns", "Check keys")]
+    const { named } = drawing(links, parts, { drops: true, laneBands: true })
+    expect(named("Lane 1").box.w).toBeLessThan(named("Collect").box.x)
+    const rules = ["Lane rule 1.1", "Lane rule 1.2"].map((name) => named(name).box)
+    const drop = named("Orders to Returns")
+    expect(rules[0]!.x + rules[0]!.w).toBeLessThan(drop.box.x + drop.box.w / 2)
+    expect(rules[1]!.x).toBeGreaterThan(drop.box.x + drop.box.w / 2)
+  })
+
+  it("refuses a drop inside one lane", () => {
+    const stacked = [...parts, { ...parts[0]!, name: "Refunds" }]
+    expect(() => stageLayout({ parts: stacked, links: [link("Orders", "Refunds")], refuse, drops: true }, kit)).toThrow(
+      "Orders to Refunds: a link inside one stage moves to the lane below",
+    )
+  })
+
+  it("refuses a drop that would pass another card in its stage", () => {
+    const stacked = [...parts, { ...parts[0]!, name: "Refunds", lane: "Secondary" }]
+    expect(() => stageLayout({ parts: stacked, links: [link("Orders", "Refunds")], refuse, drops: true }, kit)).toThrow(
+      "Orders to Refunds: a link inside one stage joins a card to the card straight below it",
+    )
+  })
+
   it("takes a loop under every row on a single y channel", () => {
     const { lanes, named } = drawing([link("Check keys", "Returns", "Retries rows")])
     const { axis, at } = lanes.get("Check keys to Returns")![0]!
@@ -103,6 +154,34 @@ describe("stage columns", () => {
     expect(first!.y + box.y).toBeCloseTo(at)
     expect(first!.y).toBe(second!.y)
     expect(second!.x).toBe(end!.x)
+  })
+
+  it("takes a block's own card floor, inset, gutter limit and row gap", () => {
+    const own = { cardFloor: 200, inset: 12, gutterLimit: 160, rowGap: 16 }
+    const links = [
+      link("Orders", "Check schema"),
+      link("Returns", "Check keys"),
+      link("Check schema", "Order facts", "Reconciles rows"),
+    ]
+    expect(() => stageLayout({ parts, links, refuse, width: 1200 }, kit)).toThrow("shorten says")
+    const { child } = stageLayout({ parts, links, refuse, width: 1200, ...own }, kit)
+    const tree = resolvedTree("stage-fixture", child, { theme, size })
+    const { doom: fold, slides } = doom.doomFromTree({ theme, size, slides: [{ children: [tree] }] })
+    const layers = doom.resolveSlide(fold, slides[0]!, doom.measureWith({}))
+    const named = (name: string) =>
+      layers[0]!.children.find((layer) => doom.propOf(fold.nodes.get(doom.readNodeId(layer.id)!), "name") === name)!
+    const [collect, clean] = [named("Collect").box, named("Clean").box]
+    const gutter = clean.x - collect.x - collect.w
+    expect(collect.w - 2 * own.inset).toBeGreaterThanOrEqual(own.cardFloor)
+    expect(gutter).toBeLessThanOrEqual(own.gutterLimit)
+    const find = (layer: doom.Resolved, name: string): doom.Resolved | undefined =>
+      doom.propOf(fold.nodes.get(doom.readNodeId(layer.id)!), "name") === name
+        ? layer
+        : layer.children.map((each) => find(each, name)).find((found) => found !== undefined)
+    const top = find(named("Collect"), "Orders")!
+    const below = find(named("Collect"), "Returns")!
+    expect(below.box.y - top.box.y - top.box.h).toBe(own.rowGap)
+    expect(lineProblems(fold, layers)).toEqual([])
   })
 
   it("keeps a shorter return above a longer return from the same card", () => {

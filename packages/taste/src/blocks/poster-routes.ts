@@ -29,6 +29,9 @@ function routingOf(kit: Kit) {
       kit.number("{layout.zonePoster.port.nearEnd}"),
     ],
     clearance: kit.number("{layout.zonePoster.lineClearance}"),
+    frameClear: kit.number("{layout.zonePoster.route.frameClear}"),
+    gutterLeast: kit.number("{layout.zonePoster.route.gutterLeast}"),
+    gutterStep: kit.number("{layout.zonePoster.route.gutterStep}"),
     channelOverlap: kit.number("{layout.zonePoster.route.channelOverlap}"),
     crossing: kit.number("{layout.zonePoster.route.crossing}"),
     lengthScale: kit.number("{layout.zonePoster.route.lengthScale}"),
@@ -83,13 +86,43 @@ function costOf([a, b]: Segment, [c, d]: Segment, { clearance, channelOverlap, c
     : 0
 }
 
-function lanesOf(cards: readonly Rect[], room: Rect, clearance: number) {
-  const lanes = (axis: "x" | "y", length: "w" | "h") =>
-    [...new Set(cards.flatMap((box) => [box[axis], box[axis] + box[length]]))]
+function lanesOf(
+  cards: readonly Rect[],
+  room: Rect,
+  { clearance, frameClear, gutterLeast, gutterStep }: Routing,
+  frames: readonly Rect[] = [],
+  apart = false,
+) {
+  const lanes = (axis: "x" | "y", length: "w" | "h", boxes: readonly Rect[]) =>
+    [...new Set(boxes.flatMap((box) => [box[axis], box[axis] + box[length]]))]
       .sort((a, b) => a - b)
       .flatMap((at) => [at - clearance, at + clearance, at - 2 * clearance, at + 2 * clearance])
       .filter((at) => at > room[axis] && at < room[axis] + room[length])
-  return { x: lanes("x", "w"), y: lanes("y", "h") }
+  if (frames.length === 0) return { x: lanes("x", "w", cards), y: lanes("y", "h", cards) }
+  const sorted = frames.toSorted((a, b) => a.x - b.x)
+  const middles = sorted.flatMap((frame, index) => {
+    const next = sorted[index + 1]
+    const edge = frame.x + frame.w
+    return next === undefined || next.x - edge < gutterLeast
+      ? []
+      : (apart ? [-gutterStep, 0, gutterStep] : [0]).map((offset) => (edge + next.x) / 2 + offset)
+  })
+  return {
+    x: [
+      ...lanes(
+        "x",
+        "w",
+        cards.filter((box) => !frames.includes(box)),
+      ),
+      ...middles,
+    ].filter(
+      (at) =>
+        at > room.x &&
+        at < room.x + room.w &&
+        frames.every(({ x, w }) => Math.abs(at - x) >= frameClear && Math.abs(at - x - w) >= frameClear),
+    ),
+    y: lanes("y", "h", cards),
+  }
 }
 
 function candidates(
@@ -154,10 +187,18 @@ function overlap(a: Rect, b: Rect) {
 
 const distance = ([a, b]: Segment) => Math.abs(a.x - b.x) + Math.abs(a.y - b.y)
 
-export function posterRouter(cards: readonly Rect[], ink: readonly Rect[], room: Rect, kit: Kit) {
-  const routing = routingOf(kit)
+export function posterRouter(
+  cards: readonly Rect[],
+  ink: readonly Rect[],
+  room: Rect,
+  kit: Kit,
+  frames: readonly Rect[] = [],
+  apart = false,
+) {
+  const plain = routingOf(kit)
+  const routing = !apart ? plain : { ...plain, crossing: kit.number("{layout.zonePoster.route.crossingClear}") }
   const { lengthScale, bendScale, labelGap, labelScale, shares } = routing
-  const lanes = lanesOf(cards, room, routing.clearance)
+  const lanes = lanesOf(cards, room, routing, frames, apart)
   const used: Segment[] = []
   const markers: Rect[] = []
   return (from: Rect, to: Rect, obstacles: readonly Rect[], label: { readonly w: number; readonly h: number }) => {
@@ -228,6 +269,8 @@ export function routeLinks<L extends PosterLink>(
     headings,
     room,
     keepClear = [],
+    clearOfFrames = false,
+    routeApart = false,
     numberOf,
     emphasised = [],
     keyFor,
@@ -239,6 +282,8 @@ export function routeLinks<L extends PosterLink>(
     readonly headings: readonly Rect[]
     readonly room: Rect
     readonly keepClear?: readonly Rect[]
+    readonly clearOfFrames?: boolean
+    readonly routeApart?: boolean
     readonly numberOf: (link: L) => number
     readonly emphasised?: readonly string[]
     readonly keyFor: (name: string) => string
@@ -267,6 +312,8 @@ export function routeLinks<L extends PosterLink>(
       [...cardBoxes, ...headings, ...rims, ...keepClear],
       room,
       kit,
+      clearOfFrames ? zoneBoxes : [],
+      routeApart,
     )
     const planned = order.map((link) => {
       const { from, to, over } = link
@@ -289,7 +336,7 @@ export function routeLinks<L extends PosterLink>(
     })
     return planned
   }
-  const byLength = links.toSorted((a, b) => length(b) - length(a))
+  const byLength = links.toSorted((a, b) => (routeApart ? length(a) - length(b) : length(b) - length(a)))
   let order = byLength
   let planned = plan(order)
   for (let attempt = 0; attempt < routeLimit.attempts; attempt += 1) {
