@@ -28,12 +28,14 @@ const drawnText = (node: doom.TreeNode): string[] => {
   return [...(chars ? [chars] : []), ...((node.children ?? []) as doom.TreeNode[]).flatMap(drawnText)]
 }
 
-const isKind = (value: unknown): value is Parameters<typeof inAuthorCasing>[1][number] =>
+type Kind = Parameters<typeof inAuthorCasing>[1][number]
+
+const isKind = (value: unknown): value is Omit<Kind, "does"> & { readonly does?: string } =>
   typeof value === "object" &&
   value !== null &&
-  ["name", "type", "technology", "does"].every((key) => typeof (value as Record<string, unknown>)[key] === "string")
+  ["name", "type", "technology"].every((key) => typeof (value as Record<string, unknown>)[key] === "string")
 
-const sampled = (name: string): Parameters<typeof inAuthorCasing>[1] =>
+const sampled = (name: string): readonly Kind[] =>
   name === "request-path" ? [...checkoutSample.standard.elements, ...checkoutSample.wide.elements] : []
 
 const partsOf = (name: string, props: object) => [
@@ -43,7 +45,9 @@ const partsOf = (name: string, props: object) => [
       Object.entries(blockDefinitions.get(name)!.props).map(([key, { default: value }]) => [key, value]),
     ),
     ...props,
-  }).flatMap((value) => (Array.isArray(value) ? value.filter(isKind) : [])),
+  }).flatMap((value) =>
+    Array.isArray(value) ? value.filter(isKind).map((part) => ({ ...part, does: part.does ?? "" })) : [],
+  ),
 ]
 
 const sampleText = (name: string, props: object = {}) =>
@@ -78,6 +82,16 @@ describe("an architecture diagram sample", () => {
         : [],
     )
     expect(stale).toEqual([])
+  })
+
+  it("reads kind lines in author casing for parts that leave out does", () => {
+    const elements = (
+      (blockDefinitions.get("tenancy-model")!.props as Record<string, { default: unknown }>).elements!
+        .default as readonly Record<string, string>[]
+    ).map(({ does = "", ...part }) => (does === "" ? part : { ...part, does }))
+    const text = sampleText("tenancy-model", { elements })
+    expect(text).toContain("Database · Aurora")
+    expect(text).not.toContain("DATABASE")
   })
 
   it("fails a threat-model drawn with the abbreviations it had before they were spelled out", () => {
