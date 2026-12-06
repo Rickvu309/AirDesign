@@ -21,11 +21,9 @@ function nameSaysProduct(name: string, technology: string) {
     .some((word) => own.has(word.toLowerCase()))
 }
 
-const productIcon = (icon = "") => icon.includes("/") && !icon.startsWith("lucide/")
-
 export function labelledWords(part: Kind) {
   const technology = part.technology.trim()
-  const told = productIcon(part.icon) || technology === "" || nameSaysProduct(part.name, technology)
+  const told = technology === "" || nameSaysProduct(part.name, technology)
   const context = [part.type.trim(), told ? "" : technology].filter(Boolean).join(" · ").toUpperCase()
   return { context, type: "", technology: "", does: part.does.trim() }
 }

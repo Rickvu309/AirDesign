@@ -2,7 +2,7 @@ import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 import type { Child } from "./block-tree.js"
 import { resolvedTree } from "./blocks/index.js"
-import type { CardText } from "./blocks/card-labels.js"
+import { labelledWords, type CardText } from "./blocks/card-labels.js"
 import { rowsLayout } from "./blocks/rows-layout.js"
 import { stagePoster } from "./blocks/stage-poster.js"
 import { stageLayout } from "./blocks/stage-layout.js"
@@ -136,6 +136,23 @@ describe("labelled architecture cards", () => {
     }
 })
 
+describe("labelled kind line", () => {
+  const kind = { name: "Web", type: "Container", technology: "React", does: "", icon: "tech/react" }
+
+  it("names the technology beside the kind when the part has a product icon", () => {
+    expect(labelledWords(kind).context).toBe("CONTAINER · REACT")
+    expect(
+      labelledWords({ ...kind, name: "Checkout", type: "Web server", technology: "Amazon EC2", icon: "aws/ec2" })
+        .context,
+    ).toBe("WEB SERVER · AMAZON EC2")
+  })
+
+  it("does not repeat a product the name already says, or an empty technology", () => {
+    expect(labelledWords({ ...kind, name: "React app" }).context).toBe("CONTAINER")
+    expect(labelledWords({ ...kind, technology: "" }).context).toBe("CONTAINER")
+  })
+})
+
 const posters = {
   zone: (cards: CardText, kit: ReturnType<typeof kitFor>) =>
     zoneLayout(
@@ -171,8 +188,10 @@ describe("labelled architecture posters", () => {
       it(`labels the kind on ${name} poster cards with no brackets in ${style.id}`, () => {
         const labelled = words(poster("labelled", kit))
         expect(labelled.filter((each) => /[[\]]/u.test(each))).toEqual([])
-        expect(labelled.some((each) => /^(WEB SERVER|DATASET)\n/u.test(each))).toBe(true)
-        expect(words(poster("bracketed", kit)).some((each) => /^(WEB SERVER|DATASET)\n/u.test(each))).toBe(false)
+        expect(labelled.some((each) => /^(WEB SERVER|DATASET)( · [^\n]+)?\n/u.test(each))).toBe(true)
+        expect(words(poster("bracketed", kit)).some((each) => /^(WEB SERVER|DATASET)( · [^\n]+)?\n/u.test(each))).toBe(
+          false,
+        )
       })
     }
 })
