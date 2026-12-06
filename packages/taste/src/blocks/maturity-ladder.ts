@@ -1,9 +1,9 @@
 import { BlockPropertyError, type Item, items, keysOf, text, counts } from "../block-props.js"
-import { type Child, type LayoutFrame, columnFrame, gridFrame, originBox, rowFrame } from "../block-tree.js"
+import { type Child, type LayoutFrame, columnFrame, gridFrame, noPadding, originBox, rowFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
 
-const rules = counts({ fewest: 3, most: 6, stepRows: 2 })
+const rules = counts({ fewest: 3, most: 6, typical: 4, stepRows: 2 })
 
 type Level = Item<"name" | "description" | "next">
 const inset = { t: "{inset.text}", r: "{inset.text}", b: "{inset.text}", l: "{inset.text}" } as const
@@ -51,7 +51,10 @@ function checked(levels: readonly Level[], current: string, target: string) {
 
 function standingOf(kit: Kit, key: string, at: number, { now, aim }: { readonly now: number; readonly aim: number }) {
   if (at === now) return [kit.part("tag", { name: `Standing: ${key}`, text: "Current", emphasis: "emphasised" })]
-  if (at === aim) return [kit.part("tag", { name: `Standing: ${key}`, text: "Target", emphasis: "emphasised" })]
+  if (at === aim)
+    return [
+      kit.part("tag", { name: `Standing: ${key}`, text: "**Target**", appearance: "inline", emphasis: "emphasised" }),
+    ]
   return []
 }
 
@@ -62,6 +65,7 @@ function step(
   at: number,
   count: number,
   marked: { readonly now: number; readonly aim: number },
+  compact: boolean,
 ): LayoutFrame {
   const focus = at === marked.now
   return gridFrame(
@@ -71,6 +75,7 @@ function step(
       cell: { row: count - 1 - at, col: at, rowSpan: rules.stepRows },
       columns: [{ fr: 1 }],
       rows: [{ fr: 1 }],
+      padding: { ...noPadding, b: compact ? "{space.800}" : 0 },
     },
     [
       kit.part("tier", { name: `Step: ${key}`, emphasis: "muted" }, { cell: { row: 0, col: 0 } }),
@@ -155,10 +160,14 @@ export const maturityLadder = defineBlock({
     target: text("Defined"),
   },
   variants: [],
-  build: ({ levels, current, target }, kit) => {
+  forms: ["compact", "regular"],
+  fitWidth: true,
+  build: ({ levels, current, target }, kit, form, width = kit.number("{layout.region.body.w}")) => {
     const marked = checked(levels, current, target)
     const keys = keysOf(levels.map(({ name }) => name))
     const count = levels.length
+    const compact =
+      form === "compact" && count <= rules.typical && width >= kit.number("{sizing.maturityLadder.compact.w}")
     return gridFrame(
       "Maturity ladder",
       {
@@ -170,7 +179,7 @@ export const maturityLadder = defineBlock({
       },
       levels.flatMap((level, at) => [
         ...moveUp(kit, level, keys[at]!, at, count),
-        step(kit, level, keys[at]!, at, count, marked),
+        step(kit, level, keys[at]!, at, count, marked, compact),
       ]),
     )
   },

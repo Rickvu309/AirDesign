@@ -1,334 +1,14 @@
 {
   "block": "terminal-output",
-  "definition": "sha256:0de23691052431019af62bafa32edb3b9977b7bed29c7d95d37a7e1f195c0512",
+  "definition": "sha256:d456b8d8f0706c09d11ee3da6c6611c67500a7dd32a21fd49c95037316bb31c4",
   "checklist": "sha256:3759ee7ce368410db78be5f0138c311437c21de67369e1f7554c34b360e397a3",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
-  "date": "2026-12-02",
-  "answers": {
-    "clinical": {
-      "terminal-output-input-output": {
-        "answer": "yes",
-        "evidence": "The command has its own short panel, and an introductory sentence precedes the separate output panel."
-      },
-      "terminal-output-prompt": {
-        "answer": "n/a",
-        "evidence": "There is one command in its own panel and it already starts with a dollar prompt."
-      },
-      "terminal-output-order": {
-        "answer": "yes",
-        "evidence": "Command, FILESYSTEM_TYPE explanation, output and the Use% check appear in that order."
-      },
-      "terminal-output-selective": {
-        "answer": "yes",
-        "evidence": "The root row shows 90% under Use%, and the note directs the reader to check it."
-      },
-      "terminal-output-omission": {
-        "answer": "yes",
-        "evidence": "A line of three individually spaced periods appears between the output header and /dev/sda1."
-      },
-      "terminal-output-continuations": {
-        "answer": "n/a",
-        "evidence": "The df command fits on one line."
-      },
-      "terminal-output-placeholders": {
-        "answer": "yes",
-        "evidence": "FILESYSTEM_TYPE is in uppercase and the line immediately below the command explains what to substitute."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The large dark navy title has strong contrast against white."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Filesystem, Use% and Mounted on align above their corresponding output columns."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The check sentence uses the exact output label Use% and repeats mounted at for the mount location."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Usage is shown as text percentages and there are no horizontal bars."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark monospace header text is plainly legible on the pale gray output fill."
-      }
-    },
-    "consulting": {
-      "terminal-output-input-output": {
-        "answer": "yes",
-        "evidence": "The short gray command panel is separate from the larger output panel, which has a lead-in."
-      },
-      "terminal-output-prompt": {
-        "answer": "n/a",
-        "evidence": "The single df command has its own panel and begins with a dollar sign."
-      },
-      "terminal-output-order": {
-        "answer": "yes",
-        "evidence": "The command is followed by the substitution instruction, sample output and the final check."
-      },
-      "terminal-output-selective": {
-        "answer": "yes",
-        "evidence": "The output includes /dev/sda1 mounted at / and its 90% value."
-      },
-      "terminal-output-omission": {
-        "answer": "yes",
-        "evidence": "The output gap immediately below the headers is marked with a standalone three-period row."
-      },
-      "terminal-output-continuations": {
-        "answer": "n/a",
-        "evidence": "The full command stays on one line."
-      },
-      "terminal-output-placeholders": {
-        "answer": "yes",
-        "evidence": "The all-caps FILESYSTEM_TYPE is explained below, with squashfs as an example."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The large near-black serif heading reads clearly on white."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "The three header fields line up over filesystem names, percentages and mount paths."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The note repeats Use% verbatim to point to the column the reader should check."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark column headings remain clear on the light gray output block."
-      }
-    },
-    "editorial": {
-      "terminal-output-input-output": {
-        "answer": "yes",
-        "evidence": "Two separate beige blocks hold the command and output with explanatory lines between them."
-      },
-      "terminal-output-order": {
-        "answer": "yes",
-        "evidence": "The command precedes the replacement note and sample output, with the check instruction last."
-      },
-      "terminal-output-selective": {
-        "answer": "yes",
-        "evidence": "The percentage to check is 90% in the line mounted at /."
-      },
-      "terminal-output-omission": {
-        "answer": "yes",
-        "evidence": "Three monospace periods occupy their own line before the first visible filesystem row."
-      },
-      "terminal-output-continuations": {
-        "answer": "n/a",
-        "evidence": "The top beige block holds a single-line df command."
-      },
-      "terminal-output-placeholders": {
-        "answer": "yes",
-        "evidence": "The uppercase FILESYSTEM_TYPE is explained just below the panel, with squashfs supplied as an example."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Large dark serif text stands clearly on warm off-white."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "The header labels sit immediately above the source names, percentage values and paths they describe."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Use% is named exactly the same way in the output header and the instruction below it."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark monospace headers stand out against the pale beige panel."
-      }
-    },
-    "midnight": {
-      "terminal-output-input-output": {
-        "answer": "yes",
-        "evidence": "The single command has a dark rounded strip and the output has a separate panel after its introduction."
-      },
-      "terminal-output-prompt": {
-        "answer": "n/a",
-        "evidence": "The input is an isolated single command with a dollar sign before df."
-      },
-      "terminal-output-order": {
-        "answer": "yes",
-        "evidence": "The upper strip shows the command, then the prose explains the replacement, followed by the output and check."
-      },
-      "terminal-output-selective": {
-        "answer": "yes",
-        "evidence": "The output shows 90% for the root row and the final line tells the reader to check it."
-      },
-      "terminal-output-omission": {
-        "answer": "yes",
-        "evidence": "The gap is marked by three separated white periods on a line of their own."
-      },
-      "terminal-output-placeholders": {
-        "answer": "yes",
-        "evidence": "The uppercase placeholder is followed by a separate replacement sentence that names squashfs."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The large white root-filesystem headline is prominent on deep navy."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "White column labels sit directly above device names, percentages and mount points."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The final white sentence repeats Use% exactly and points to the mounted-at row."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "White monospace column labels contrast strongly with the navy fill."
-      }
-    },
-    "neutral": {
-      "terminal-output-input-output": {
-        "answer": "yes",
-        "evidence": "The input is in its own rounded strip and the larger output is introduced separately."
-      },
-      "terminal-output-prompt": {
-        "answer": "n/a",
-        "evidence": "There is only one input line in a separate panel, beginning with a dollar prompt."
-      },
-      "terminal-output-order": {
-        "answer": "yes",
-        "evidence": "The df line comes first, then the placeholder explanation, sample output and Use% check note."
-      },
-      "terminal-output-selective": {
-        "answer": "yes",
-        "evidence": "The root entry provides the 90% value the note asks the reader to check."
-      },
-      "terminal-output-omission": {
-        "answer": "yes",
-        "evidence": "A line with only three separated periods follows the output header."
-      },
-      "terminal-output-continuations": {
-        "answer": "n/a",
-        "evidence": "The complete df command appears on one line."
-      },
-      "terminal-output-placeholders": {
-        "answer": "yes",
-        "evidence": "The top strip uses FILESYSTEM_TYPE and the next line explains the intended substitution."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The large near-black title stands out against white."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Filesystem, Use% and Mounted on sit above their matching groups of values."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The prose below the rounded panel uses the same Use% wording as the output header."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark output headers contrast clearly with the very light gray panel."
-      }
-    },
-    "technical": {
-      "terminal-output-input-output": {
-        "answer": "yes",
-        "evidence": "The blue-gray command strip and output block are distinct, with an output lead-in between them."
-      },
-      "terminal-output-order": {
-        "answer": "yes",
-        "evidence": "The command and placeholder explanation precede the sample output, and the check follows it."
-      },
-      "terminal-output-selective": {
-        "answer": "yes",
-        "evidence": "The sample gives 90% for /dev/sda1 mounted at /, the specific row the reader is asked to check."
-      },
-      "terminal-output-omission": {
-        "answer": "yes",
-        "evidence": "Three individual periods mark the omitted lines directly below the column headings."
-      },
-      "terminal-output-continuations": {
-        "answer": "n/a",
-        "evidence": "The df command with both options is a single line."
-      },
-      "terminal-output-placeholders": {
-        "answer": "yes",
-        "evidence": "FILESYSTEM_TYPE is marked in uppercase and the next line explains the value to substitute."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The dark navy headline is clearly visible on the near-white cool canvas."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "The column headers align with filesystem names, percentage values and mount locations."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The check instruction below the block names Use% exactly as the terminal header does."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "The dark monospace labels read clearly against the pale blue-gray output block."
-      }
-    }
-  },
-  "images": {
-    "clinical": "sha256:fa01ab77d3c3e03bedb47a28b715ea2dda4771f3e115db58d6b1bba0efb26ede",
-    "consulting": "sha256:78e2a652e4ed27242435af39a7a0ae0d2196f7565efa241cd9a9cfafa2cc9f8a",
-    "editorial": "sha256:4962da484c44c702344bd74f8ca9b1ffc3e13dd207a2f88cd740ff46401eec24",
-    "midnight": "sha256:38efcb16c93a6f41bfd5ecc394ae18537c13001fc0c419ae6a6a59ee00f17864",
-    "neutral": "sha256:b3a49922347ccb7bcd732e91e7670994f05395fd6d98c9dad3cdf6a65f3a3766",
-    "technical": "sha256:0b1ea9e33dd5bca9a9d589e6bfa53d5f899df04f6644dc2806fd215820ce9243"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:42f7f0586c67dd58764383fd0e7667ecd37af4bb166850f2b99f853ead9fa4ca",
-      "freshHash": "sha256:fa01ab77d3c3e03bedb47a28b715ea2dda4771f3e115db58d6b1bba0efb26ede",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 5
-    },
-    "consulting": {
-      "judgedHash": "sha256:87c4e4b02ff42ae9c45a14328c3cfcc951e9db4523c410021fbaf13db172f6c8",
-      "freshHash": "sha256:78e2a652e4ed27242435af39a7a0ae0d2196f7565efa241cd9a9cfafa2cc9f8a",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 5
-    },
-    "editorial": {
-      "judgedHash": "sha256:7bec7f74309c2d04ed8618316c4cf32b083eaf99350edf845fb211d8a29f5400",
-      "freshHash": "sha256:4962da484c44c702344bd74f8ca9b1ffc3e13dd207a2f88cd740ff46401eec24",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 6
-    },
-    "midnight": {
-      "judgedHash": "sha256:26cbc13c6165078a557a995ba7ac1dbd91ed873c93bb97e0e937805305d1c9c4",
-      "freshHash": "sha256:38efcb16c93a6f41bfd5ecc394ae18537c13001fc0c419ae6a6a59ee00f17864",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 4
-    },
-    "neutral": {
-      "judgedHash": "sha256:9f983c8437714f5f3eec0f3617700cd4dc100307a1315950d01d8468f13b17ec",
-      "freshHash": "sha256:b3a49922347ccb7bcd732e91e7670994f05395fd6d98c9dad3cdf6a65f3a3766",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 5
-    },
-    "technical": {
-      "judgedHash": "sha256:6be4ad7b4558532e88f15723c3fdee81720c8a93918caa46ddaf3a2f4f6305e6",
-      "freshHash": "sha256:0b1ea9e33dd5bca9a9d589e6bfa53d5f899df04f6644dc2806fd215820ce9243",
-      "channelDelta": 8,
-      "percentOverDelta": 0.00024112654320987653,
-      "maxChannelDelta": 23
-    }
-  },
+  "date": "2026-12-06",
+  "images": {},
+  "answers": {},
   "history": [
     {
       "definition": "sha256:0de23691052431019af62bafa32edb3b9977b7bed29c7d95d37a7e1f195c0512",
@@ -774,6 +454,719 @@
           "rule": "label-bar-category-alignment",
           "reasons": ["absence-evidence-required"],
           "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:0de23691052431019af62bafa32edb3b9977b7bed29c7d95d37a7e1f195c0512",
+      "checklist": "sha256:3759ee7ce368410db78be5f0138c311437c21de67369e1f7554c34b360e397a3",
+      "images": {
+        "clinical": "sha256:fa01ab77d3c3e03bedb47a28b715ea2dda4771f3e115db58d6b1bba0efb26ede",
+        "consulting": "sha256:78e2a652e4ed27242435af39a7a0ae0d2196f7565efa241cd9a9cfafa2cc9f8a",
+        "editorial": "sha256:4962da484c44c702344bd74f8ca9b1ffc3e13dd207a2f88cd740ff46401eec24",
+        "midnight": "sha256:38efcb16c93a6f41bfd5ecc394ae18537c13001fc0c419ae6a6a59ee00f17864",
+        "neutral": "sha256:b3a49922347ccb7bcd732e91e7670994f05395fd6d98c9dad3cdf6a65f3a3766",
+        "technical": "sha256:0b1ea9e33dd5bca9a9d589e6bfa53d5f899df04f6644dc2806fd215820ce9243"
+      },
+      "imageDiffs": {
+        "clinical": {
+          "judgedHash": "sha256:42f7f0586c67dd58764383fd0e7667ecd37af4bb166850f2b99f853ead9fa4ca",
+          "freshHash": "sha256:fa01ab77d3c3e03bedb47a28b715ea2dda4771f3e115db58d6b1bba0efb26ede",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 5
+        },
+        "consulting": {
+          "judgedHash": "sha256:87c4e4b02ff42ae9c45a14328c3cfcc951e9db4523c410021fbaf13db172f6c8",
+          "freshHash": "sha256:78e2a652e4ed27242435af39a7a0ae0d2196f7565efa241cd9a9cfafa2cc9f8a",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 5
+        },
+        "editorial": {
+          "judgedHash": "sha256:7bec7f74309c2d04ed8618316c4cf32b083eaf99350edf845fb211d8a29f5400",
+          "freshHash": "sha256:4962da484c44c702344bd74f8ca9b1ffc3e13dd207a2f88cd740ff46401eec24",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 6
+        },
+        "midnight": {
+          "judgedHash": "sha256:26cbc13c6165078a557a995ba7ac1dbd91ed873c93bb97e0e937805305d1c9c4",
+          "freshHash": "sha256:38efcb16c93a6f41bfd5ecc394ae18537c13001fc0c419ae6a6a59ee00f17864",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 4
+        },
+        "neutral": {
+          "judgedHash": "sha256:9f983c8437714f5f3eec0f3617700cd4dc100307a1315950d01d8468f13b17ec",
+          "freshHash": "sha256:b3a49922347ccb7bcd732e91e7670994f05395fd6d98c9dad3cdf6a65f3a3766",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 5
+        },
+        "technical": {
+          "judgedHash": "sha256:6be4ad7b4558532e88f15723c3fdee81720c8a93918caa46ddaf3a2f4f6305e6",
+          "freshHash": "sha256:0b1ea9e33dd5bca9a9d589e6bfa53d5f899df04f6644dc2806fd215820ce9243",
+          "channelDelta": 8,
+          "percentOverDelta": 0.00024112654320987653,
+          "maxChannelDelta": 23
+        }
+      },
+      "date": "2026-12-06",
+      "answers": {
+        "clinical": {
+          "terminal-output-input-output": {
+            "answer": "yes",
+            "evidence": "The command has its own short panel, and an introductory sentence precedes the separate output panel."
+          },
+          "terminal-output-prompt": {
+            "answer": "n/a",
+            "evidence": "There is one command in its own panel and it already starts with a dollar prompt."
+          },
+          "terminal-output-order": {
+            "answer": "yes",
+            "evidence": "Command, FILESYSTEM_TYPE explanation, output and the Use% check appear in that order."
+          },
+          "terminal-output-selective": {
+            "answer": "yes",
+            "evidence": "The root row shows 90% under Use%, and the note directs the reader to check it."
+          },
+          "terminal-output-omission": {
+            "answer": "yes",
+            "evidence": "A line of three individually spaced periods appears between the output header and /dev/sda1."
+          },
+          "terminal-output-continuations": {
+            "answer": "n/a",
+            "evidence": "The df command fits on one line."
+          },
+          "terminal-output-placeholders": {
+            "answer": "yes",
+            "evidence": "FILESYSTEM_TYPE is in uppercase and the line immediately below the command explains what to substitute."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The large dark navy title has strong contrast against white."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Filesystem, Use% and Mounted on align above their corresponding output columns."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The check sentence uses the exact output label Use% and repeats mounted at for the mount location."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Usage is shown as text percentages and there are no horizontal bars."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark monospace header text is plainly legible on the pale gray output fill."
+          }
+        },
+        "consulting": {
+          "terminal-output-input-output": {
+            "answer": "yes",
+            "evidence": "The short gray command panel is separate from the larger output panel, which has a lead-in."
+          },
+          "terminal-output-prompt": {
+            "answer": "n/a",
+            "evidence": "The single df command has its own panel and begins with a dollar sign."
+          },
+          "terminal-output-order": {
+            "answer": "yes",
+            "evidence": "The command is followed by the substitution instruction, sample output and the final check."
+          },
+          "terminal-output-selective": {
+            "answer": "yes",
+            "evidence": "The output includes /dev/sda1 mounted at / and its 90% value."
+          },
+          "terminal-output-omission": {
+            "answer": "yes",
+            "evidence": "The output gap immediately below the headers is marked with a standalone three-period row."
+          },
+          "terminal-output-continuations": {
+            "answer": "n/a",
+            "evidence": "The full command stays on one line."
+          },
+          "terminal-output-placeholders": {
+            "answer": "yes",
+            "evidence": "The all-caps FILESYSTEM_TYPE is explained below, with squashfs as an example."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The large near-black serif heading reads clearly on white."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The three header fields line up over filesystem names, percentages and mount paths."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The note repeats Use% verbatim to point to the column the reader should check."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark column headings remain clear on the light gray output block."
+          }
+        },
+        "editorial": {
+          "terminal-output-input-output": {
+            "answer": "yes",
+            "evidence": "Two separate beige blocks hold the command and output with explanatory lines between them."
+          },
+          "terminal-output-order": {
+            "answer": "yes",
+            "evidence": "The command precedes the replacement note and sample output, with the check instruction last."
+          },
+          "terminal-output-selective": {
+            "answer": "yes",
+            "evidence": "The percentage to check is 90% in the line mounted at /."
+          },
+          "terminal-output-omission": {
+            "answer": "yes",
+            "evidence": "Three monospace periods occupy their own line before the first visible filesystem row."
+          },
+          "terminal-output-continuations": {
+            "answer": "n/a",
+            "evidence": "The top beige block holds a single-line df command."
+          },
+          "terminal-output-placeholders": {
+            "answer": "yes",
+            "evidence": "The uppercase FILESYSTEM_TYPE is explained just below the panel, with squashfs supplied as an example."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Large dark serif text stands clearly on warm off-white."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The header labels sit immediately above the source names, percentage values and paths they describe."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Use% is named exactly the same way in the output header and the instruction below it."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark monospace headers stand out against the pale beige panel."
+          }
+        },
+        "midnight": {
+          "terminal-output-input-output": {
+            "answer": "yes",
+            "evidence": "The single command has a dark rounded strip and the output has a separate panel after its introduction."
+          },
+          "terminal-output-prompt": {
+            "answer": "n/a",
+            "evidence": "The input is an isolated single command with a dollar sign before df."
+          },
+          "terminal-output-order": {
+            "answer": "yes",
+            "evidence": "The upper strip shows the command, then the prose explains the replacement, followed by the output and check."
+          },
+          "terminal-output-selective": {
+            "answer": "yes",
+            "evidence": "The output shows 90% for the root row and the final line tells the reader to check it."
+          },
+          "terminal-output-omission": {
+            "answer": "yes",
+            "evidence": "The gap is marked by three separated white periods on a line of their own."
+          },
+          "terminal-output-placeholders": {
+            "answer": "yes",
+            "evidence": "The uppercase placeholder is followed by a separate replacement sentence that names squashfs."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The large white root-filesystem headline is prominent on deep navy."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "White column labels sit directly above device names, percentages and mount points."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The final white sentence repeats Use% exactly and points to the mounted-at row."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "White monospace column labels contrast strongly with the navy fill."
+          }
+        },
+        "neutral": {
+          "terminal-output-input-output": {
+            "answer": "yes",
+            "evidence": "The input is in its own rounded strip and the larger output is introduced separately."
+          },
+          "terminal-output-prompt": {
+            "answer": "n/a",
+            "evidence": "There is only one input line in a separate panel, beginning with a dollar prompt."
+          },
+          "terminal-output-order": {
+            "answer": "yes",
+            "evidence": "The df line comes first, then the placeholder explanation, sample output and Use% check note."
+          },
+          "terminal-output-selective": {
+            "answer": "yes",
+            "evidence": "The root entry provides the 90% value the note asks the reader to check."
+          },
+          "terminal-output-omission": {
+            "answer": "yes",
+            "evidence": "A line with only three separated periods follows the output header."
+          },
+          "terminal-output-continuations": {
+            "answer": "n/a",
+            "evidence": "The complete df command appears on one line."
+          },
+          "terminal-output-placeholders": {
+            "answer": "yes",
+            "evidence": "The top strip uses FILESYSTEM_TYPE and the next line explains the intended substitution."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The large near-black title stands out against white."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Filesystem, Use% and Mounted on sit above their matching groups of values."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The prose below the rounded panel uses the same Use% wording as the output header."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark output headers contrast clearly with the very light gray panel."
+          }
+        },
+        "technical": {
+          "terminal-output-input-output": {
+            "answer": "yes",
+            "evidence": "The blue-gray command strip and output block are distinct, with an output lead-in between them."
+          },
+          "terminal-output-order": {
+            "answer": "yes",
+            "evidence": "The command and placeholder explanation precede the sample output, and the check follows it."
+          },
+          "terminal-output-selective": {
+            "answer": "yes",
+            "evidence": "The sample gives 90% for /dev/sda1 mounted at /, the specific row the reader is asked to check."
+          },
+          "terminal-output-omission": {
+            "answer": "yes",
+            "evidence": "Three individual periods mark the omitted lines directly below the column headings."
+          },
+          "terminal-output-continuations": {
+            "answer": "n/a",
+            "evidence": "The df command with both options is a single line."
+          },
+          "terminal-output-placeholders": {
+            "answer": "yes",
+            "evidence": "FILESYSTEM_TYPE is marked in uppercase and the next line explains the value to substitute."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The dark navy headline is clearly visible on the near-white cool canvas."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The column headers align with filesystem names, percentage values and mount locations."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The check instruction below the block names Use% exactly as the terminal header does."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The dark monospace labels read clearly against the pale blue-gray output block."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "terminal-output-input-output",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "terminal-output-prompt",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "terminal-output-order",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "terminal-output-selective",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "terminal-output-omission",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "terminal-output-continuations",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "terminal-output-placeholders",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-contrast",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-identifies-target",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-plain-terms",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-contrast",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "terminal-output-input-output",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "terminal-output-prompt",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "terminal-output-order",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "terminal-output-selective",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "terminal-output-omission",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "terminal-output-continuations",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "terminal-output-placeholders",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-contrast",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-identifies-target",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-plain-terms",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-contrast",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "terminal-output-input-output",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "terminal-output-order",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "terminal-output-selective",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "terminal-output-omission",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "terminal-output-continuations",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "terminal-output-placeholders",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-contrast",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-identifies-target",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-plain-terms",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-contrast",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "terminal-output-input-output",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "terminal-output-prompt",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "terminal-output-order",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "terminal-output-selective",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "terminal-output-omission",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "terminal-output-placeholders",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-contrast",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-identifies-target",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-plain-terms",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-contrast",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "terminal-output-input-output",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "terminal-output-prompt",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "terminal-output-order",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "terminal-output-selective",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "terminal-output-omission",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "terminal-output-continuations",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "terminal-output-placeholders",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-contrast",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-identifies-target",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-plain-terms",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-contrast",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "terminal-output-input-output",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "terminal-output-order",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "terminal-output-selective",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "terminal-output-omission",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "terminal-output-continuations",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "terminal-output-placeholders",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-contrast",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-identifies-target",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-plain-terms",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-contrast",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
         }
       ]
     }

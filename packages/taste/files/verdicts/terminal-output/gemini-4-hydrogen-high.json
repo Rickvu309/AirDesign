@@ -1,72 +1,143 @@
 {
   "block": "terminal-output",
-  "definition": "sha256:0de23691052431019af62bafa32edb3b9977b7bed29c7d95d37a7e1f195c0512",
+  "definition": "sha256:d456b8d8f0706c09d11ee3da6c6611c67500a7dd32a21fd49c95037316bb31c4",
   "checklist": "sha256:3759ee7ce368410db78be5f0138c311437c21de67369e1f7554c34b360e397a3",
   "judge": {
     "vendor": "google",
     "model": "gemini-4-hydrogen-high"
   },
-  "date": "2026-12-03",
-  "images": {
-    "clinical": "sha256:fa01ab77d3c3e03bedb47a28b715ea2dda4771f3e115db58d6b1bba0efb26ede",
-    "consulting": "sha256:78e2a652e4ed27242435af39a7a0ae0d2196f7565efa241cd9a9cfafa2cc9f8a",
-    "editorial": "sha256:4962da484c44c702344bd74f8ca9b1ffc3e13dd207a2f88cd740ff46401eec24",
-    "midnight": "sha256:38efcb16c93a6f41bfd5ecc394ae18537c13001fc0c419ae6a6a59ee00f17864",
-    "neutral": "sha256:b3a49922347ccb7bcd732e91e7670994f05395fd6d98c9dad3cdf6a65f3a3766",
-    "technical": "sha256:0b1ea9e33dd5bca9a9d589e6bfa53d5f899df04f6644dc2806fd215820ce9243"
-  },
-  "answers": {
-    "clinical": {
-      "terminal-output-prompt": {
-        "answer": "n/a",
-        "evidence": "On white, the single input command ($ df --output=source,pcent,target --exclude-type=FILESYSTEM_TYPE) sits in its own top panel separated by explanatory text from the lower output panel."
-      }
-    },
-    "consulting": {
-      "terminal-output-prompt": {
-        "answer": "n/a",
-        "evidence": "On white with a serif heading, the one-line df command occupies a separate grey bar above prose and a distinct output box, so input and output do not share a panel."
+  "date": "2026-12-06",
+  "images": {},
+  "answers": {},
+  "history": [
+    {
+      "definition": "sha256:0de23691052431019af62bafa32edb3b9977b7bed29c7d95d37a7e1f195c0512",
+      "checklist": "sha256:3759ee7ce368410db78be5f0138c311437c21de67369e1f7554c34b360e397a3",
+      "images": {
+        "clinical": "sha256:fa01ab77d3c3e03bedb47a28b715ea2dda4771f3e115db58d6b1bba0efb26ede",
+        "consulting": "sha256:78e2a652e4ed27242435af39a7a0ae0d2196f7565efa241cd9a9cfafa2cc9f8a",
+        "editorial": "sha256:4962da484c44c702344bd74f8ca9b1ffc3e13dd207a2f88cd740ff46401eec24",
+        "midnight": "sha256:38efcb16c93a6f41bfd5ecc394ae18537c13001fc0c419ae6a6a59ee00f17864",
+        "neutral": "sha256:b3a49922347ccb7bcd732e91e7670994f05395fd6d98c9dad3cdf6a65f3a3766",
+        "technical": "sha256:0b1ea9e33dd5bca9a9d589e6bfa53d5f899df04f6644dc2806fd215820ce9243"
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "With a serif heading on white, a light-grey command bar sits above a monospace df output box, with no horizontal bars."
-      }
-    },
-    "editorial": {
-      "terminal-output-prompt": {
-        "answer": "n/a",
-        "evidence": "On warm cream, the typed df command appears alone in an upper beige bar while the Filesystem output sits in a separate lower panel."
+      "date": "2026-12-06",
+      "answers": {
+        "clinical": {
+          "terminal-output-prompt": {
+            "answer": "n/a",
+            "evidence": "On white, the single input command ($ df --output=source,pcent,target --exclude-type=FILESYSTEM_TYPE) sits in its own top panel separated by explanatory text from the lower output panel."
+          }
+        },
+        "consulting": {
+          "terminal-output-prompt": {
+            "answer": "n/a",
+            "evidence": "On white with a serif heading, the one-line df command occupies a separate grey bar above prose and a distinct output box, so input and output do not share a panel."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "With a serif heading on white, a light-grey command bar sits above a monospace df output box, with no horizontal bars."
+          }
+        },
+        "editorial": {
+          "terminal-output-prompt": {
+            "answer": "n/a",
+            "evidence": "On warm cream, the typed df command appears alone in an upper beige bar while the Filesystem output sits in a separate lower panel."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "On warm cream, two warm-beige monospace blocks display a df command and filesystem table output, with no horizontal bars."
+          }
+        },
+        "midnight": {
+          "terminal-output-prompt": {
+            "answer": "n/a",
+            "evidence": "On dark navy, the single-line command sits in an upper pill container separate from the dark-slate Filesystem output block below."
+          },
+          "terminal-output-continuations": {
+            "answer": "n/a",
+            "evidence": "On dark navy, the single command ($ df --output=source,pcent,target --exclude-type=FILESYSTEM_TYPE) fits on one line inside its dark-slate bar, with no multi-line command."
+          }
+        },
+        "neutral": {
+          "terminal-output-prompt": {
+            "answer": "n/a",
+            "evidence": "On white, the command pill and the Filesystem output block are two separate rounded panels divided by instructional text."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "On white, rounded cool-grey panels show a one-line df command and multi-row filesystem output, with no horizontal bars."
+          }
+        },
+        "technical": {
+          "terminal-output-prompt": {
+            "answer": "n/a",
+            "evidence": "On cool off-white, the one-line df command is isolated in its own top bar apart from the lower terminal output box."
+          }
+        }
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "On warm cream, two warm-beige monospace blocks display a df command and filesystem table output, with no horizontal bars."
-      }
-    },
-    "midnight": {
-      "terminal-output-prompt": {
-        "answer": "n/a",
-        "evidence": "On dark navy, the single-line command sits in an upper pill container separate from the dark-slate Filesystem output block below."
-      },
-      "terminal-output-continuations": {
-        "answer": "n/a",
-        "evidence": "On dark navy, the single command ($ df --output=source,pcent,target --exclude-type=FILESYSTEM_TYPE) fits on one line inside its dark-slate bar, with no multi-line command."
-      }
-    },
-    "neutral": {
-      "terminal-output-prompt": {
-        "answer": "n/a",
-        "evidence": "On white, the command pill and the Filesystem output block are two separate rounded panels divided by instructional text."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "On white, rounded cool-grey panels show a one-line df command and multi-row filesystem output, with no horizontal bars."
-      }
-    },
-    "technical": {
-      "terminal-output-prompt": {
-        "answer": "n/a",
-        "evidence": "On cool off-white, the one-line df command is isolated in its own top bar apart from the lower terminal output box."
-      }
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "terminal-output-prompt",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "terminal-output-prompt",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "terminal-output-prompt",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "terminal-output-prompt",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "terminal-output-continuations",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "terminal-output-prompt",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "terminal-output-prompt",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        }
+      ]
     }
-  }
+  ]
 }

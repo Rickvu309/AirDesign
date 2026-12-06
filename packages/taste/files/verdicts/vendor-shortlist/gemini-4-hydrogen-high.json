@@ -1,6 +1,6 @@
 {
   "block": "vendor-shortlist",
-  "definition": "sha256:43d46a05561db26ddf287c1e95b06d5d30369382111f9e51674fc8eeae80f712",
+  "definition": "sha256:f4af30f979cce89bf458898383d0318c3e7b356a50452c2942a1a9e5ca620c6e",
   "checklist": "sha256:4914a4b721162bf12cd4f74cac91579cdc22ead11f7f9f766a8887044869a005",
   "judge": {
     "vendor": "google",

@@ -1,6 +1,6 @@
 {
   "block": "bubble-map",
-  "definition": "sha256:b8d0f7e6e34e5ac00f0c8e3f9c56283c7c02d95aa3dbac915d6e12789a1cb236",
+  "definition": "sha256:d32d8be4705bf65f758f84577dab1c802fb8cfc727a43f76f9871589d0fc2a23",
   "checklist": "sha256:8608abafc1667d934f66b0e5b69708dcfef8381825ba0e1e31c89b2a1fc118d3",
   "judge": {
     "vendor": "google",

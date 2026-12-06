@@ -1,14 +1,466 @@
 {
   "block": "maturity-ladder",
-  "definition": "sha256:e2c9ee51647fb09c805201d714897e122849513a6a0e068a5d89ff23fe6b636f",
+  "definition": "sha256:ca6e727fa5afb3bfd5a78546e313f9cbd7994b241f864363e3fe3c72c5f6554b",
   "checklist": "sha256:e8bd6eb7be3b99ff6c97aefcbfbb669228855881fa30df7fce85e14539bc6bb0",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-04",
-  "images": {},
-  "answers": {},
+  "date": "2026-12-06",
+  "images": {
+    "clinical": "sha256:9f792f1b3ba7c06346ee2c4a355e8fab2540652d32040d4497220de22e3b2dd3",
+    "consulting": "sha256:cecdc60c553314866cfe9f3d48902267961845c50856d542b55594a42160c7ea",
+    "editorial": "sha256:5d4f5c31cf4dbe5188b0091ea3d161d91eba3f39080a2a2054d612c8186c77ab",
+    "midnight": "sha256:42d4a0b56e3137d3dba72095462413a2e1a49927e2e541f1c47dcdef4aa5cc2a",
+    "neutral": "sha256:d1cfc5432aa35164e4d423c2de254afdcd590858e7d462f81a1fac501299263a",
+    "technical": "sha256:4f25bfa51ef9da2c62c07c267136010a67d00de997e0309752735312c675aa2e"
+  },
+  "answers": {
+    "clinical": {
+      "mat-builds-upward": {
+        "answer": "yes",
+        "evidence": "Four cards step up from lower left to upper right, Ad hoc at the bottom and Automated at the top, in one direction."
+      },
+      "mat-named-and-numbered": {
+        "answer": "yes",
+        "evidence": "Dark circles number 1 Ad hoc, 2 Repeatable, 3 Defined, 4 Automated in order from the lowest step."
+      },
+      "mat-level-described": {
+        "answer": "yes",
+        "evidence": "Each card has a sentence, such as 'Each team keeps its own spreadsheets' and 'Checks flag bad data within a day'."
+      },
+      "mat-what-it-takes": {
+        "answer": "yes",
+        "evidence": "Slate 'To move up:' notes sit above levels 1 to 3, such as 'name an owner for each data set'."
+      },
+      "mat-level-count": {
+        "answer": "yes",
+        "evidence": "Four levels are shown, within the 3 to 6 range."
+      },
+      "mat-current-marked": {
+        "answer": "yes",
+        "evidence": "Level 2 carries a solid blue 'Current' tag plus a blue outline and level 3 has blue 'Target' text, so the marks are in words, not colour alone."
+      },
+      "mat-equal-steps": {
+        "answer": "yes",
+        "evidence": "All four grey-green cards are the same width and height and rise by equal amounts; only level 2 is set apart by its blue outline as the focus."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each level name, Ad hoc, Repeatable, Defined, Automated, sits beside its number chip at the top of its own card."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Names like 'Defined' match the card text 'Every report uses the same definitions', in plain words."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the exhibit is four stepped grey-green cards with number chips."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black level names on light grey-green cards and slate 'To move up' notes on white are above 4.5:1."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black headings Ad hoc to Automated on pale grey-green cards give very high contrast, and the white digits sit on dark circles."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "The tags read 'Current' (7 characters) and 'Target' (6)."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "'Current' in its blue box and 'Target' on level 3 each sit on a single line."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "'Current' is an adjective naming the status and 'Target' names the goal state, both descriptive status words."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "The words Current and Target carry the meaning; the blue fill only supports them."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "No repeated status tag: 'Current' appears once as a solid blue fill and 'Target' once as plain blue text on level 3."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "White 'Current' on solid blue is about 6:1 and the blue 'Target' text on the pale grey-green card is above 4.5:1."
+      }
+    },
+    "consulting": {
+      "mat-builds-upward": {
+        "answer": "yes",
+        "evidence": "Four neutral grey cards climb stair-wise from the bottom-left Ad hoc to the top-right Automated."
+      },
+      "mat-named-and-numbered": {
+        "answer": "yes",
+        "evidence": "Navy circles give 1 Ad hoc, 2 Repeatable, 3 Defined, 4 Automated, lowest first."
+      },
+      "mat-level-described": {
+        "answer": "yes",
+        "evidence": "Each card states what is true, e.g. 'Owners update the key data sets monthly'."
+      },
+      "mat-what-it-takes": {
+        "answer": "yes",
+        "evidence": "Grey 'To move up:' notes above levels 1, 2 and 3 give the step, e.g. 'agree one definition per measure'."
+      },
+      "mat-level-count": {
+        "answer": "yes",
+        "evidence": "There are four levels, inside the 3 to 6 limit."
+      },
+      "mat-current-marked": {
+        "answer": "yes",
+        "evidence": "Level 2 has a bright-blue 'Current' tag and a thin blue border and level 3 shows 'Target' in blue text, so words mark both."
+      },
+      "mat-equal-steps": {
+        "answer": "yes",
+        "evidence": "The four #f0f0f0 cards share one size and each steps up by the same distance; only level 2 has an outline as focus."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Names such as 'Repeatable' and 'Defined' sit in the heading beside each numbered circle on their cards."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Automated' matches the body 'Checks flag bad data within a day', both in plain terms."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are no horizontal bars; the exhibit is four stepped light-grey cards."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Black names on light grey and mid-grey 'To move up' notes on white are above 4.5:1."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold black headings on light grey cards and white numerals on dark navy circles have strong contrast."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "Only two tags, 'Current' and 'Target', both under 8 characters."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "The blue 'Current' box and the blue 'Target' text are each one line."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "'Current' is an adjective and 'Target' a descriptive status word for the goal level."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "Reading the words Current or Target gives the status without relying on the blue colour."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "No tag repeats: 'Current' is a single filled blue tag on level 2 and 'Target' a single blue-text label on level 3."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "White on the saturated blue 'Current' box is about 6:1 and blue 'Target' on light grey is about 5:1."
+      }
+    },
+    "editorial": {
+      "mat-builds-upward": {
+        "answer": "yes",
+        "evidence": "Four beige cards rise in steps to the right from Ad hoc at the bottom to Automated at the top."
+      },
+      "mat-named-and-numbered": {
+        "answer": "yes",
+        "evidence": "Black circles number the levels 1 to 4 beside Ad hoc, Repeatable, Defined, Automated."
+      },
+      "mat-level-described": {
+        "answer": "yes",
+        "evidence": "Each card has a plain statement, e.g. 'Every report uses the same definitions'."
+      },
+      "mat-what-it-takes": {
+        "answer": "yes",
+        "evidence": "Brown-grey 'To move up:' notes sit above the first three cards, e.g. 'automate the data quality checks'."
+      },
+      "mat-level-count": {
+        "answer": "yes",
+        "evidence": "The ladder has four levels."
+      },
+      "mat-current-marked": {
+        "answer": "yes",
+        "evidence": "A rust-filled 'Current' tag and rust outline mark level 2 and rust 'Target' text marks level 3, both stated in words."
+      },
+      "mat-equal-steps": {
+        "answer": "yes",
+        "evidence": "All four beige cards are identical in size with even rises; level 2 is distinguished only by its rust outline."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Level names such as 'Repeatable' appear in each card header next to the numeral."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Ad hoc' pairs with 'Each team keeps its own spreadsheets', a plain restatement."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: four beige stair cards on a cream slide."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black names on beige and brown-grey notes on cream stay above 4.5:1."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black headings on beige and white numerals on black circles are high contrast."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "'Current' and 'Target' are one word each."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "The rust 'Current' box holds one line; 'Target' is a single line of rust text."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "'Current' is an adjective for status and 'Target' describes the goal level."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "The words carry meaning, not just the rust fill."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "No repeated tag: one 'Current' box in rust on level 2 and one 'Target' label in rust text on level 3."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "White on rust 'Current' is about 6:1; rust 'Target' on beige is about 4.6:1."
+      }
+    },
+    "midnight": {
+      "mat-builds-upward": {
+        "answer": "yes",
+        "evidence": "Four dark navy cards ascend from bottom-left Ad hoc to top-right Automated on the dark slide."
+      },
+      "mat-named-and-numbered": {
+        "answer": "yes",
+        "evidence": "White circles hold 1 to 4 (level 2 is blue) before Ad hoc, Repeatable, Defined, Automated."
+      },
+      "mat-level-described": {
+        "answer": "yes",
+        "evidence": "Each card has a line such as 'Owners update the key data sets monthly'."
+      },
+      "mat-what-it-takes": {
+        "answer": "yes",
+        "evidence": "Blue-grey 'To move up:' notes above levels 1 to 3 give the next step, e.g. 'name an owner for each data set'."
+      },
+      "mat-level-count": {
+        "answer": "yes",
+        "evidence": "Four levels are drawn."
+      },
+      "mat-current-marked": {
+        "answer": "yes",
+        "evidence": "Level 2 has a rounded blue 'Current' pill with a blue outline and level 3 has light-blue 'Target' text, so the words mark both."
+      },
+      "mat-equal-steps": {
+        "answer": "yes",
+        "evidence": "All navy cards match in width and height with equal rises; only level 2 is outlined as the focus."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each name in white bold sits at the top of its card beside its number."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Repeatable' lines up with the plain body text about monthly updates."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside bars: the four dark navy cards sit on a rising staircase, each headed by a white numbered circle and its level name."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White names on navy cards and blue-grey notes on the dark slide stay above 4.5:1."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White bold headings on dark navy are very high contrast, and the dark digits on white circles also read clearly."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "The tags 'Current' and 'Target' are a single word each."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "The rounded blue 'Current' pill and the 'Target' text each stay on one line."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "'Current' is an adjective and 'Target' is descriptive status wording."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "The pill's word Current and the word Target explain themselves without the blue."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "No repeated tag: one filled blue 'Current' pill on level 2 and one blue-text 'Target' on level 3."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy text on the bright blue pill is about 5.7:1 and light blue 'Target' on navy is above 4.5:1."
+      }
+    },
+    "neutral": {
+      "mat-builds-upward": {
+        "answer": "yes",
+        "evidence": "Four pale grey-lavender cards climb in steps from Ad hoc at the bottom-left to Automated at the top-right."
+      },
+      "mat-named-and-numbered": {
+        "answer": "yes",
+        "evidence": "Black circles number 1 to 4 next to Ad hoc, Repeatable, Defined, Automated, in order."
+      },
+      "mat-level-described": {
+        "answer": "yes",
+        "evidence": "Every card carries a sentence, e.g. 'Checks flag bad data within a day'."
+      },
+      "mat-what-it-takes": {
+        "answer": "yes",
+        "evidence": "Grey 'To move up:' captions above the first three cards state the step, e.g. 'agree one definition per measure'."
+      },
+      "mat-level-count": {
+        "answer": "yes",
+        "evidence": "There are four levels."
+      },
+      "mat-current-marked": {
+        "answer": "yes",
+        "evidence": "Level 2 has a rounded blue 'Current' tag and outline; level 3 has blue 'Target' text, both marked with words."
+      },
+      "mat-equal-steps": {
+        "answer": "yes",
+        "evidence": "All four cards share size and equal step rises; only level 2 is outlined as focus."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Names such as 'Defined' sit in each card heading beside its number."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Defined' goes with 'Every report uses the same definitions', the same plain term."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bar chart with category labels: the slide shows four pale lavender-grey blocks that rise one step at a time, each with a black number disc."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Black names on pale lavender-grey cards and grey notes on white are above 4.5:1."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold black headings on pale cards and white numerals on black circles read at high contrast."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "'Current' and 'Target' are each one short word."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "The blue rounded 'Current' tag and the 'Target' label are one line each."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "'Current' is an adjective status and 'Target' a descriptive goal word."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "The tag text itself says Current or Target; the blue is secondary."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "No repeated status tag: a single filled blue 'Current' on level 2 and a single blue-text 'Target' on level 3."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "White on mid-blue 'Current' is about 6:1 and blue 'Target' on pale grey exceeds 4.5:1."
+      }
+    },
+    "technical": {
+      "mat-builds-upward": {
+        "answer": "yes",
+        "evidence": "Four pale blue-grey cards rise as steps from bottom-left Ad hoc to top-right Automated."
+      },
+      "mat-named-and-numbered": {
+        "answer": "yes",
+        "evidence": "Navy circles number the cards 1 to 4: Ad hoc, Repeatable, Defined, Automated."
+      },
+      "mat-level-described": {
+        "answer": "yes",
+        "evidence": "Each level says what holds true, e.g. 'Each team keeps its own spreadsheets'."
+      },
+      "mat-what-it-takes": {
+        "answer": "yes",
+        "evidence": "Slate 'To move up:' notes above levels 1 to 3, e.g. 'automate the data quality checks'."
+      },
+      "mat-level-count": {
+        "answer": "yes",
+        "evidence": "Four levels in the ladder."
+      },
+      "mat-current-marked": {
+        "answer": "yes",
+        "evidence": "Level 2 has a navy-blue 'Current' tag and blue outline and level 3 has blue 'Target' text, in words rather than colour alone."
+      },
+      "mat-equal-steps": {
+        "answer": "yes",
+        "evidence": "Cards are the same size with equal rises; only level 2 is set apart by its outline."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Level names in bold navy-black sit in each card header beside its number chip."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Automated' matches the plain body line about checks flagging bad data."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: four stepped pale blue-grey cards on a near-white slide."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black names on pale blue-grey and slate notes on near-white exceed 4.5:1."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold dark headings on pale cards and white numerals on navy circles are high contrast."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "'Current' and 'Target' are one word each."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "The rounded navy 'Current' tag and 'Target' text each stay on one line."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "'Current' is an adjective; 'Target' is descriptive status wording."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "The navy 'Current' tag on level 2 and the blue 'Target' label on level 3 say their status in their own text, so a reader gets the meaning from the words alone."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "No tag repeats: one navy-filled 'Current' on level 2 and one blue-text 'Target' on level 3."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "White on dark blue 'Current' is above 7:1 and blue 'Target' on pale blue-grey exceeds 4.5:1."
+      }
+    }
+  },
   "history": [
     {
       "definition": "sha256:eea910f9f07375eb74152b57291a3832e8679db8b38e195d3513b48e73fa8479",

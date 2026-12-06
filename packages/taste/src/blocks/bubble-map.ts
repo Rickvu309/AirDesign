@@ -1,5 +1,5 @@
 import { BlockPropertyError, choice, filled, names, text, counts } from "../block-props.js"
-import { rowFrame } from "../block-tree.js"
+import { columnFrame, rowFrame } from "../block-tree.js"
 import { fixedFacts } from "../fixed-facts.js"
 import { sized, type Sized } from "../plotted-property.js"
 import { subtitleMeaning, titleMeaning } from "./chart.js"
@@ -227,13 +227,19 @@ export const bubbleMap = defineBlock({
       },
     )
     const frame = mapFrame("Bubble map", { title, subtitle }, map, key, geography, source, kit)
+    if (form === "compact") return frame
     const [header, , ...credits] = frame.children
+    const guide = columnFrame(
+      "Size key and credits",
+      { sizing: { w: "fill", h: "hug", maxW: "{layout.region.bubbleMap.guide.w}" }, gap: "{gap.group}" },
+      [key, ...credits],
+    )
     const body = rowFrame(
       "Map and key",
-      { sizing: { w: "fill", h: "fill" }, gap: "{space.200}", align: "center-left" },
-      [map, key],
+      { sizing: { w: "fill", h: "fill" }, gap: "{gap.group}", align: "center-center" },
+      [map, guide],
     )
-    return { ...frame, children: [header!, body, ...credits] }
+    return { ...frame, children: [header!, body] }
   },
   advice: "Name fewer hubs or split the map by geography.",
 })

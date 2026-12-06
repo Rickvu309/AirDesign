@@ -1,42 +1,77 @@
 {
   "block": "two-by-two",
-  "definition": "sha256:a83b044d87c484cb1f4841d27f51c689fc3c5d35b02e1124e7051f3b6701d138",
+  "definition": "sha256:a11243b1713e6e1ad383487afe3ddb8eb75aa47af6c16d1332b1ccd9a7d0c857",
   "checklist": "sha256:b6df94dc823361a091e818ce07d49c9869afadf53828d166524a469d0338d973",
   "judge": {
     "vendor": "google",
     "model": "gemini-4-hydrogen-high"
   },
-  "date": "2026-12-03",
-  "images": {
-    "consulting": "sha256:c05c21ec0b1674e07d75517348428a522e3aa064a04e72cd03323a0345f349e1",
-    "neutral": "sha256:8cb98d6ca642aad1908a1e17d74b187a22f18e5de3877f054153bd69aa054811",
-    "clinical": "sha256:9ee6c4221fc6db8d9882fc8104d5d001f9bf8a9da931ccde59f358341c81bc00",
-    "midnight": "sha256:08d2e771b071a468a4ff21625a49f09134bd8263629473d178122d25979ea5da"
-  },
-  "answers": {
-    "clinical": {
-      "two-by-two-empty-quadrant": {
-        "answer": "n/a",
-        "evidence": "No empty quadrant; all four quadrants hold at least one market ('Partner': Poland; 'Invest': Nordics, Benelux; 'Exit': Baltics; 'Harvest': Germany)."
-      }
-    },
-    "consulting": {
-      "axis-round-ticks": {
-        "answer": "n/a",
-        "evidence": "No linear numeric scale; the axes are labelled qualitatively ('Market growth' and 'Our share today') with arrow tips and no numeric tick marks."
-      }
-    },
-    "midnight": {
-      "axis-time-direction": {
-        "answer": "n/a",
-        "evidence": "No time axis; the dark navy 2×2 grid plots 'Our share today' along the horizontal axis and 'Market growth' along the vertical axis."
-      }
-    },
-    "neutral": {
-      "axis-round-ticks": {
-        "answer": "n/a",
-        "evidence": "No linear numeric scale; on the neutral 2×2 grid, 'Market growth' and 'Our share today' have qualitative arrow axes with no numeric ticks."
-      }
+  "date": "2026-12-06",
+  "images": {},
+  "answers": {},
+  "history": [
+    {
+      "definition": "sha256:a83b044d87c484cb1f4841d27f51c689fc3c5d35b02e1124e7051f3b6701d138",
+      "checklist": "sha256:b6df94dc823361a091e818ce07d49c9869afadf53828d166524a469d0338d973",
+      "images": {
+        "consulting": "sha256:c05c21ec0b1674e07d75517348428a522e3aa064a04e72cd03323a0345f349e1",
+        "neutral": "sha256:8cb98d6ca642aad1908a1e17d74b187a22f18e5de3877f054153bd69aa054811",
+        "clinical": "sha256:9ee6c4221fc6db8d9882fc8104d5d001f9bf8a9da931ccde59f358341c81bc00",
+        "midnight": "sha256:08d2e771b071a468a4ff21625a49f09134bd8263629473d178122d25979ea5da"
+      },
+      "date": "2026-12-06",
+      "answers": {
+        "clinical": {
+          "two-by-two-empty-quadrant": {
+            "answer": "n/a",
+            "evidence": "No empty quadrant; all four quadrants hold at least one market ('Partner': Poland; 'Invest': Nordics, Benelux; 'Exit': Baltics; 'Harvest': Germany)."
+          }
+        },
+        "consulting": {
+          "axis-round-ticks": {
+            "answer": "n/a",
+            "evidence": "No linear numeric scale; the axes are labelled qualitatively ('Market growth' and 'Our share today') with arrow tips and no numeric tick marks."
+          }
+        },
+        "midnight": {
+          "axis-time-direction": {
+            "answer": "n/a",
+            "evidence": "No time axis; the dark navy 2×2 grid plots 'Our share today' along the horizontal axis and 'Market growth' along the vertical axis."
+          }
+        },
+        "neutral": {
+          "axis-round-ticks": {
+            "answer": "n/a",
+            "evidence": "No linear numeric scale; on the neutral 2×2 grid, 'Market growth' and 'Our share today' have qualitative arrow axes with no numeric ticks."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "two-by-two-empty-quadrant",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "axis-round-ticks",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "axis-time-direction",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "axis-round-ticks",
+          "reasons": ["wave 3 changed the drawing; re-judged by claude-opus-5-5 and claude-sonnet-5-5"],
+          "settledBy": []
+        }
+      ]
     }
-  }
+  ]
 }
