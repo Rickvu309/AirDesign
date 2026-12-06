@@ -21,8 +21,15 @@ export const timeAxis = definePart({
     scheduleGap: "{part.time-axis.scheduleGap}",
     scheduleBottom: "{part.time-axis.scheduleBottom}",
   },
-  build: ({ name, mode }, { height, weight, color, faded, calendarInset, scheduleGap, scheduleBottom }, content) => {
+  build: (
+    { name, mode, emphasis },
+    { height, weight, color, faded, calendarInset, scheduleGap, scheduleBottom },
+    content,
+  ) => {
     if (mode === "plot") return plotPart(name, content)
+    const railColor =
+      emphasis === "emphasised" ? ("accent1" as const) : emphasis === "muted" ? ("text2" as const) : color
+    const railOpacity = emphasis === "emphasised" || emphasis === "muted" ? undefined : faded
     return mode !== "rail"
       ? columnFrame(
           name,
@@ -46,7 +53,13 @@ export const timeAxis = definePart({
               geometry: { kind: "rect" },
               box: originBox(0, weight),
               sizing: { w: "fill", h: "fixed" },
-              fills: [{ kind: "solid", color: { var: color }, opacity: faded }],
+              fills: [
+                {
+                  kind: "solid",
+                  color: { var: railColor },
+                  ...(railOpacity === undefined ? {} : { opacity: railOpacity }),
+                },
+              ],
             },
           },
         ])
