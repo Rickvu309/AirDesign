@@ -12,7 +12,18 @@ const layouts = new Map([
   ["area", { ...byColumn, explicitHardCases: true, emptyTitle: "Missing interval" }],
   ["arrow", { ...byColumn, explicitHardCases: true, columns: [234, 730, 1270], widths: [480, 516, 572] }],
   ["avatar", { ...equalColumns, ...leftHeadings, ink: { left: 12 }, specimenScales: [0.75, 0.75, 0.65] }],
-  ["axis", { ...byColumn, ...equalColumns, explicitHardCases: true, sizes: ["Short", "Medium", "Long"] }],
+  [
+    "axis",
+    {
+      ...byColumn,
+      ...equalColumns,
+      ...leftHeadings,
+      explicitHardCases: true,
+      sizes: ["Short", "Medium", "Long"],
+      ink: { left: 12, top: 12 },
+      rowExtras: { Default: 36 },
+    },
+  ],
   ["bar", { ...byColumn, explicitHardCases: true, ink: { left: 8 } }],
   ["branch", { ...byColumn, explicitHardCases: true, columns: [234, 718, 1214], widths: [468, 480, 628] }],
   [
