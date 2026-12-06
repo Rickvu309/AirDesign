@@ -334,6 +334,39 @@ describe("the swimlane", () => {
       expect(name.box.h + numberOf(look, "part.swimlane.weight")).toBeCloseTo(lane.h)
     })
 
+  for (const look of looks)
+    it(`keeps a wide lane's name on the left of its band in ${look.label}`, () => {
+      const wide = numberOf(look, "part.swimlane.band.wide")
+      const drawn = drawnPart(
+        (kit) =>
+          kit.part(
+            "swimlane",
+            { name: "Lane", owner: "Store team", band: "wide" },
+            { children: [steps(kit, "Lane", ["Train crews", "Run pilot"])] },
+          ),
+        look,
+      )
+      expect(drawn.problems).toEqual([])
+      const lane = drawn.layer("Lane")
+      const name = drawn.layer("Lane owner")
+      expect(name.box).toMatchObject({ x: lane.box.x, w: wide })
+      expect(drawn.layer("Lane content").box.x).toBeCloseTo(lane.box.x + wide)
+    })
+
+  for (const look of looks)
+    it(`draws an empty lane only as wide as its name band in ${look.label}`, () => {
+      for (const band of ["regular", "wide"] as const) {
+        const drawn = drawnPart((kit) => kit.part("swimlane", { name: "Lane", owner: "Operations", band }), look)
+        expect(drawn.problems, band).toEqual([])
+        const lane = drawn.layer("Lane").box
+        const name = drawn.layer("Lane owner").box
+        const expected = numberOf(look, band === "wide" ? "part.swimlane.band.wide" : "part.swimlane.band")
+        expect(name, band).toMatchObject({ x: lane.x, w: expected })
+        expect(lane.w, band).toBeCloseTo(name.w)
+        expect(lane.h, band).toBeCloseTo(name.h + numberOf(look, "part.swimlane.weight"))
+      }
+    })
+
   it("refuses a lane with no owner, or an owner on two lines, naming the field", () => {
     expect(refusal("swimlane", { owner: " " })).toMatchObject({ field: "owner" })
     expect(refusal("swimlane", { owner: "Finance\nteam" })).toMatchObject({ field: "owner" })

@@ -21,28 +21,24 @@ export const swimlane = definePart({
     rule: "{part.swimlane.rule}",
     weight: "{part.swimlane.weight}",
     bandTint: "{part.swimlane.band.tint}",
-    calendarLeadIn: "{part.swimlane.band.leadIn}",
     fills: { default: "background2", emphasised: "accent1", muted: "background2" },
     inks: { default: "text", emphasised: "background", muted: "text2" },
   },
-  build: (
-    { name, owner, band, emphasis },
-    { bands, inset, gap, rule, weight, bandTint, calendarLeadIn, fills, inks },
-    content,
-  ) => {
+  build: ({ name, owner, band, emphasis }, { bands, inset, gap, rule, weight, bandTint, fills, inks }, content) => {
     const solid = band === "regular-solid" || band === "wide-solid"
     const width = band === "wide" || band === "wide-solid" ? bands.wide : bands.regular
-    const alignRight = band === "wide"
+    const open = content.length > 0
     const named = textLayer(
-      { name: `${name} owner`, text: owner, emphasis: "default", align: alignRight ? "right" : "left" },
+      { name: `${name} owner`, text: owner, emphasis: "default", align: "left" },
       { style: "caption", bold: true, color: { var: inks[emphasis] }, alignV: "center", inset },
     )
     const lane = rowFrame(
       name,
       {
-        sizing: { w: "fill", h: "hug" },
-        padding: { t: 0, r: 0, b: weight, l: alignRight ? calendarLeadIn : 0 },
+        sizing: { w: open ? "fill" : "hug", h: "hug" },
+        padding: { t: 0, r: 0, b: weight, l: 0 },
         align: "center-left",
+        ...(open ? {} : { gap }),
       },
       [
         {
@@ -50,7 +46,7 @@ export const swimlane = definePart({
           props: {
             ...named.props,
             box: originBox(width, 0),
-            sizing: { w: "fixed", h: "fill" },
+            sizing: { w: "fixed", h: open ? "fill" : "hug" },
             fills: [
               {
                 kind: "solid",
@@ -60,11 +56,15 @@ export const swimlane = definePart({
             ],
           },
         },
-        columnFrame(
-          `${name} content`,
-          { sizing: { w: "fill", h: "hug" }, gap, padding: { t: inset, r: inset, b: inset, l: inset } },
-          content,
-        ),
+        ...(open
+          ? [
+              columnFrame(
+                `${name} content`,
+                { sizing: { w: "fill", h: "hug" }, gap, padding: { t: inset, r: inset, b: inset, l: inset } },
+                content,
+              ),
+            ]
+          : []),
       ],
     )
     return {
