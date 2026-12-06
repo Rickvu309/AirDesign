@@ -180,8 +180,7 @@ export function statusMarkSpecimens(kit) {
           type: "frame",
           name: "Status examples",
           props: {
-            box: { x: 0, y: 0, w: 432, h: 0, rotation: 0, flipH: false, flipV: false },
-            sizing: { w: "fixed", h: "hug" },
+            sizing: { w: "fill", h: "hug" },
             layout: long
               ? { mode: "row", gap: 12, padding, align: "center-left" }
               : { mode: "grid", columns: entries.map(() => ({ fr: 1 })), rows: ["hug", "hug"], gap: 8, padding },

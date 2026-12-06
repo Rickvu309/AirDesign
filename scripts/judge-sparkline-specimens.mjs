@@ -1,3 +1,5 @@
+import { packageBuild } from "./package-build.mjs"
+
 const sizes = [
   { size: "word", width: "{part.sparkline.word.width}", height: "{part.sparkline.word.height}" },
   { size: "small", width: 304, height: "{part.sparkline.height.small}" },
@@ -22,77 +24,52 @@ const cases = [
   { hard: "Number text", label: "96.1%" },
 ]
 
-const box = (x, y, w, h) => ({ x, y, w, h, rotation: 0, flipH: false, flipV: false })
 const fixed = { w: "fixed", h: "fixed" }
 
-export function sparklineSpecimens(kit) {
+export async function sparklineSpecimens(kit, { repo }) {
+  const { columnFrame, originBox } = await packageBuild(repo, "@airdesign/taste", "block-tree.js")
+  const place = (x, y, w, h, sizing = fixed) => ({ absolute: true, box: { ...originBox(w, h), x, y }, sizing })
+  const area = kit.part("area", {
+    name: "Emphasis",
+    points: points.map(([x, y]) => [x, y, 1]),
+    emphasis: "emphasised",
+    shade: "dark",
+  })
   return cases.flatMap(({ hard, emphasis = "default", label }) =>
     sizes.map(({ size, width, height }, column) => {
       const w = typeof width === "number" ? width : kit.number(width)
       const h = kit.number(height)
-      const textBand = label === "" ? 0 : hard === "Long text" ? 56 : 28
-      const gap = label === "" ? 0 : size === "word" ? 28 : 12
-      const top = textBand + gap
+      const top = label === "" ? 0 : hard === "Long text" ? 60 : 32
       const reference = size === "word" || label === "" ? null : 0.78
       const labelTop = reference === null ? 0 : top + h * reference - 14
       const props = { emphasis, size, points, reference }
+      const chart = kit.part("sparkline", props, place(0, top, w, h))
       return {
         hard,
         props,
         column,
         empty: label === "",
-        node: {
-          type: "frame",
-          name: "Trend specimen",
-          props: { box: box(0, 0, 464, Math.max(top + h, labelTop + 28)), sizing: fixed },
-          children: [
-            ...(label === ""
-              ? []
-              : [
-                  kit.part(
-                    "label",
-                    { name: "Measure", text: label, size: "caption" },
-                    {
-                      absolute: true,
-                      box: box(0, 0, 340, 0),
-                      sizing: { w: "fixed", h: "hug" },
-                    },
-                  ),
-                ]),
-            ...(emphasis === "emphasised"
-              ? [
-                  kit.part(
-                    "area",
-                    {
-                      name: "Emphasis",
-                      points: points.map((point) => [point[0], point[1], 1]),
-                      emphasis: "emphasised",
-                      shade: "dark",
-                    },
-                    { absolute: true, box: box(0, top, w, h), sizing: fixed },
-                  ),
-                ]
-              : []),
-            kit.part("sparkline", props, {
-              absolute: true,
-              box: box(0, top, w, h),
-              sizing: fixed,
-            }),
-            ...(reference === null
-              ? []
-              : [
-                  kit.part(
-                    "label",
-                    { name: "Target", text: "Target", size: "caption", emphasis: "muted" },
-                    {
-                      absolute: true,
-                      box: box(w + 16, labelTop, 72, 28),
-                      sizing: fixed,
-                    },
-                  ),
-                ]),
-          ],
-        },
+        node: columnFrame("Trend specimen", { box: originBox(472, Math.max(top + h, labelTop + 28)), sizing: fixed }, [
+          ...(label === ""
+            ? []
+            : [
+                kit.part(
+                  "label",
+                  { name: "Measure", text: label, size: "caption" },
+                  place(0, 0, 340, 0, { w: "fixed", h: "hug" }),
+                ),
+              ]),
+          emphasis === "emphasised" ? { ...chart, children: [area, ...chart.children] } : chart,
+          ...(reference === null
+            ? []
+            : [
+                kit.part(
+                  "label",
+                  { name: "Target", text: "Target", size: "caption", emphasis: "muted" },
+                  place(w + 12, labelTop, 72, 28),
+                ),
+              ]),
+        ]),
       }
     }),
   )

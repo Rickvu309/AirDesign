@@ -1,7 +1,7 @@
 const spans = [
-  { width: 320, height: 64 },
-  { width: 368, height: 76 },
-  { width: 440, height: 88 },
+  { width: 320, height: 92 },
+  { width: 368, height: 106 },
+  { width: 440, height: 120 },
 ]
 const longRail = [400, 444, 468]
 const cases = [
@@ -10,7 +10,7 @@ const cases = [
   { title: "Implementation effort", labels: ["Low", "Medium", "High"], emphasis: "muted" },
   {
     title: "Rollout stage",
-    labels: ["Pilot", "Regional rollout\nreadiness review", "Launch"],
+    labels: ["Pilot", "Regional rollout readiness review", "Launch"],
     hard: "Long text",
   },
   { title: "Readiness bands", labels: ["Low", "", "High"], hard: "Empty text" },
@@ -28,15 +28,17 @@ export function axisSpecimens(kit) {
   const head = kit.number("{part.axis.arrow}")
   const weight = kit.number("{part.axis.weight}")
   const titleHeight = 32
-  const tickLength = 8
   return cases.flatMap(({ title, labels, direction = "right", emphasis = "default", hard }) =>
     spans.map(({ width, height }, column) => {
       const vertical = direction === "up"
       const props = { direction, emphasis }
       const axisWidth = hard === "Long text" ? longRail[column] : width
       const labelWidth = hard === "Long text" ? 176 : Math.max(168, width * 0.48)
-      const inset = hard === "Long text" ? 32 : 40
-      const besideTick = 32
+      const inset = hard === "Long text" ? 48 : 40
+      const tickLength = vertical ? 16 : 8
+      const firstTick = head + 4
+      const lastTick = height - 8
+      const labelX = head / 2 + tickLength + 14
       const rail = vertical ? place(0, titleHeight, head, height) : place(0, titleHeight, axisWidth, head)
       return {
         hard,
@@ -59,15 +61,14 @@ export function axisSpecimens(kit) {
             kit.part("axis", { direction }, rail),
             ...labels.flatMap((text, index) => {
               const x = [inset, axisWidth / 2, axisWidth - inset][index]
-              const y = titleHeight + head + (index * (height - head)) / 2 - weight
+              const y = titleHeight + firstTick + (index * (lastTick - firstTick)) / 2
               const ink = emphasis === "emphasised" && index !== 1 ? "muted" : emphasis
-              const labelX = head / 2 + tickLength + besideTick
               return [
                 kit.part(
                   "reference-line",
                   { name: `Tick ${index + 1}`, treatment: "axis", orientation: vertical ? "horizontal" : "vertical" },
                   vertical
-                    ? place(head / 2, y, tickLength, weight)
+                    ? place(head / 2, y - weight / 2, tickLength, weight)
                     : place(x - weight / 2, titleHeight + head / 2, weight, tickLength),
                 ),
                 kit.part(
