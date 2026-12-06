@@ -1,5 +1,5 @@
 import { choice, rows, text, keysOf } from "../block-props.js"
-import { plotFrame } from "../block-tree.js"
+import { type Place, originBox, plotFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import {
   chartFrame,
@@ -123,13 +123,20 @@ export const bar = defineBlock({
     const shown = ordered(given, order)
     const values = printed(shown, suffix)
     const keys = keysOf(given.map(([name]) => name))
-    const nameWidth = kit.number("{layout.region.barNames.w}")
+    const chartWidth = kit.number("{layout.region.bar.w}")
+    const nameColumn = kit.number("{layout.region.bar.nameColumn}")
+    const wideChart = nameColumn > 0 && (width ?? Infinity) >= chartWidth
+    const nameWidth = wideChart ? nameColumn : kit.number("{layout.region.barNames.w}")
     const twoLines = 2 * kit.labelSize("Ag", "body").h
     const nameSize =
-      (width ?? Infinity) < kit.number("{layout.region.bar.w}") ||
+      wideChart ||
+      (width ?? Infinity) < kit.number("{layout.region.bar.compactWidth}") ||
       shown.some(([name]) => kit.labelSize(name, "body", nameWidth).h > twoLines)
         ? "caption"
         : "regular"
+    const nameBox: Place = wideChart
+      ? { box: originBox(nameWidth, 0), sizing: { w: "fixed", h: "hug" } }
+      : { sizing: { w: "hug", h: "hug", maxW: "{layout.region.barNames.w}" } }
     return chartFrame(
       "Bar chart",
       "{layout.region.bar.w}",
@@ -150,7 +157,7 @@ export const bar = defineBlock({
               kit.part(
                 "label",
                 { name: `Name: ${key}`, text: name, size: nameSize, side: left ? "right" : "left" },
-                { plot: { x: 0, y: i }, sizing: { w: "hug", h: "hug", maxW: "{layout.region.barNames.w}" } },
+                { ...nameBox, plot: { x: 0, y: i } },
               ),
               ...(value === null || value === 0
                 ? []

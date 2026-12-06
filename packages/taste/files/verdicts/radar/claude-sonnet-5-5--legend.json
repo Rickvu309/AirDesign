@@ -1,7 +1,7 @@
 {
   "block": "radar",
   "variant": "legend",
-  "definition": "sha256:5d11bf1db40cfaa73e546bbf48b525a14903b688417da0363ddde9f0e81a5db5",
+  "definition": "sha256:9a166fe98d28a9da81490389addc3215db112e48bd82d459c1e7ab0d471baa61",
   "checklist": "sha256:e85fbff1bfec8cc441f1791187b3627ebee06919ac408ac7ddf4751adb6bdf26",
   "judge": {
     "vendor": "anthropic",

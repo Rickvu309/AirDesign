@@ -1,6 +1,6 @@
 {
   "block": "radar",
-  "definition": "sha256:eb2e1b820a3bfdad5a02e54f7d4c5099304ce8b0e19842f3fff247c3bf392644",
+  "definition": "sha256:cb9e6d36b13a8521850e60560aae3cbf617f5d07e459fe06be868b0c30f28b80",
   "checklist": "sha256:014b4aca8bf48c28087c5c10d32c17e0a35c02fdcf69b2d6b0b21e59336b0447",
   "judge": {
     "vendor": "anthropic",
@@ -8,409 +8,822 @@
   },
   "date": "2026-12-06",
   "images": {
-    "clinical": "sha256:bf601b1810afe19d29fdeb6dd1371f23f95a07d85bd28fc5c275b508a62f8a1b",
-    "consulting": "sha256:bf3f7ee8256a4b0635932c4540c1b399b5b436625066df0437bf290a5f20d310",
-    "editorial": "sha256:51bdca70b07a2f01186bffe4ee312c7d775258ae1f1d08ee0b470e66d4c66e1c",
-    "midnight": "sha256:6faf5ea4436e82605823e0f873dec444cad4ffd4a8812d1041b4d837ecf14681",
-    "neutral": "sha256:90bd655c3c7730f22cf6e04b5382bc8428ef2dfb5111957cf0cfb98208b79e5f",
-    "technical": "sha256:9ca9e5a51bde500972148e9ff64566e1ec2f99ac62aae371d1de1b6942c73f7f"
+    "clinical": "sha256:898c0551f857d3d531a9c4828d62d8a89b673eef277d3b5758640bcc992da6c1",
+    "consulting": "sha256:1df88846942f365de558cfba1cb0269c2a4afbf783d64da264a6adce714a1493",
+    "editorial": "sha256:23f8a0d6e3c2ca471912ab01c79db2053501fafe6c209f4c8d560521e4d9a03b",
+    "midnight": "sha256:fab5d7eace02520ee341bca40922a3b3763cf385b269c01d81e8da626966c18d",
+    "neutral": "sha256:c4e632fefc16826d42140fef5a1403723741c6f8a2aedd8e763d9ca9d50dee9b",
+    "technical": "sha256:a3b83de3c58a9db787ccf9c202722709504838130792b4624fc92077b993dd3f"
   },
   "answers": {
     "clinical": {
       "radar-common-scale": {
         "answer": "yes",
-        "evidence": "One set of pale grey hexagonal rings shared by all six spokes, ticked 50 and 100 on the Discharge-to-Appointment wedge; subtitle says common scale 0 to 100."
+        "evidence": "One set of concentric hexagon rings with 50 and 100 ticks serves all six spokes; subtitle says common scale 0 to 100."
       },
       "radar-order": {
         "answer": "yes",
-        "evidence": "Clockwise from the right the spokes run Appointment access, Intake, Assessment, Follow-up, Referral closure, Discharge, a care pathway sequence used by both the blue and dashed profiles."
+        "evidence": "Clockwise from Appointment access: Intake, Assessment, Follow-up, Referral closure, Discharge, a care-pathway sequence shared by North and South."
       },
       "radar-few-spokes": {
         "answer": "yes",
-        "evidence": "Six spokes; the longest name, Appointment access, sits alone to the right and Referral closure and Discharge have a clear gap at the top."
+        "evidence": "Six spokes; names like Referral closure and Discharge sit well apart above the hexagon."
       },
       "radar-overlay-readable": {
         "answer": "yes",
-        "evidence": "Neither profile is filled: North is a solid medium-blue outline with filled dots, South a dark dashed outline with hollow rings, so both stay visible where they meet near Assessment."
+        "evidence": "Both profiles are unfilled outlines: solid mid-blue North and dashed dark South, both visible where they cross near Appointment access."
       },
       "radar-line-key": {
         "answer": "yes",
-        "evidence": "Bold blue North label sits beside the blue line at Referral closure, bold dark South sits inside the dashed polygon; solid vs dashed and blue vs near-black separate them at the Appointment access crossing."
+        "evidence": "Blue 'North' label beside the solid line and bold dark 'South' beside the dashed line; solid vs dashed separates them at crossings."
       },
       "radar-no-area": {
         "answer": "yes",
-        "evidence": "Title 'North leads on follow-up and referral closure' names two criteria where North scores higher, not shape or area."
+        "evidence": "Title names scores on follow-up and referral closure, not polygon size."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Spoke names sit at each spoke tip; North in blue touches its blue line and South in near-black bold sits inside the dashed shape, though the Referral closure spoke crosses its letters."
+        "evidence": "Each criterion name sits at its spoke tip, and North/South labels sit next to their own lines."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The title's 'follow-up' and 'referral closure' match the spoke labels Follow-up and Referral closure exactly."
+        "evidence": "Spoke labels 'Follow-up' and 'Referral closure' use the same words as the title."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All six spoke names, North, South and the 50/100 ticks are set level in the Source Sans-style face, none rotated along spokes."
+        "evidence": "All spoke names, tick numbers 50/100 and series names are horizontal."
       },
       "label-long-category": {
         "answer": "n/a",
-        "evidence": "No very long category name: the longest is the two-word 'Appointment access', shown in full to the right of the chart."
+        "evidence": "No very long category name: longest spoke name is 'Appointment access', two words in full."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: the exhibit is a six-spoke radar with labels placed around the outer hexagon."
+        "evidence": "No category labels beside horizontal bars: labels sit around a six-spoke radar."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Spoke names are near-black on white and the slate 50/100 ticks are mid-grey on white, comfortably readable; North is saturated blue on white."
+        "evidence": "Dark humanist sans spoke labels on white are high contrast; the blue North label is a saturated mid-blue."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Bold dark headline at top left, 'North leads on follow-up and referral closure', with a slate subtitle beneath."
+        "evidence": "Bold title 'North leads on follow-up and referral closure' above the radar."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The blue line sits near 90 on Follow-up and Referral closure while the dashed South line sits near 55 and 50, the biggest gaps in the chart, matching the headline."
+        "evidence": "North's solid line sits far outside South's dashed line on Follow-up and Referral closure, as the title says."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle gives the measure (care pathway audit scores), place (East Wharf clinics), period (2025) and the 0 to 100 scale."
+        "evidence": "Subtitle gives measure (care pathway audit scores), coverage (East Wharf clinics) and period (2025)."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Headline is bold charcoal on white; the subtitle is a slate blue-grey on white that still reads clearly at its large size."
+        "evidence": "Near-black bold title and slate subtitle read clearly on the white slide."
       }
     },
     "consulting": {
       "radar-common-scale": {
         "answer": "yes",
-        "evidence": "All spokes share the same concentric light-grey hexagons, with 50 and 100 printed in grey beside the upper-right spoke and 'common scale 0 to 100' in the subtitle."
+        "evidence": "Shared grey rings with 50 and 100 labels apply to every axis; North's Follow-up dot near the outer ring means a high score."
       },
       "radar-order": {
         "answer": "yes",
-        "evidence": "Spokes follow the pathway clockwise from Appointment access at three o'clock through Intake, Assessment, Follow-up, Referral closure to Discharge, identical for the bright blue and dashed navy lines."
+        "evidence": "Spokes follow the patient pathway around the circle (access, intake, assessment, follow-up, referral closure, discharge), same for both profiles."
       },
       "radar-few-spokes": {
         "answer": "yes",
-        "evidence": "Only six criteria; Follow-up at left and Appointment access at right have wide margins and the two top names do not touch."
+        "evidence": "Only six criteria; 'Appointment access' at right and 'Follow-up' at left have ample room."
       },
       "radar-overlay-readable": {
         "answer": "yes",
-        "evidence": "Bright royal-blue solid outline and dark navy dashed outline, both unfilled, so the white background shows through and both lines read where they cross near Discharge."
+        "evidence": "Both profiles are bare outlines: the electric-blue solid line and black dashed line stay visible, including where they meet at Assessment."
       },
       "radar-line-key": {
         "answer": "yes",
-        "evidence": "Direct labels: blue bold 'North' left of the top-left vertex and navy bold 'South' at the centre; the blue line is solid with filled dots, South dashed with open circles."
+        "evidence": "Electric-blue 'North' text at upper left by the solid line, black 'South' inside by the dashed line; style differs throughout."
       },
       "radar-no-area": {
         "answer": "yes",
-        "evidence": "The navy headline speaks of leading on follow-up and referral closure, two named scores, with no mention of the polygon's size."
+        "evidence": "Headline cites follow-up and referral closure criteria, no mention of shape or area."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each criterion name sits just past its spoke end, and the bright blue North name sits right next to the bright blue polygon corner it names."
+        "evidence": "Spoke names like Intake and Assessment sit beyond their axis ends; series names sit beside their own lines."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Headline wording 'follow-up and referral closure' uses the same words as the chart's Follow-up and Referral closure spoke labels."
+        "evidence": "Title's 'follow-up' and 'referral closure' appear verbatim as spoke labels."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "Text such as 'Appointment access' and 'Assessment' runs left to right horizontally even at the angled spokes."
+        "evidence": "Text around the radar is level, including 'Appointment access' at the right spoke."
       },
       "label-long-category": {
         "answer": "n/a",
-        "evidence": "No overly long category: names range from 'Intake' to 'Referral closure', all short enough to print untrimmed."
+        "evidence": "No very long category name: the right-hand spoke reads 'Appointment access' in full, the widest of six one- or two-word criteria."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No bar chart here: labels ring a hexagonal radar rather than lining up beside horizontal bars."
+        "evidence": "No category labels beside horizontal bars: a radar with labels at spoke ends."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Category names are dark navy on pure white; the grey 50 and 100 ticks are lighter but still clearly legible against white."
+        "evidence": "Black spoke names on white contrast strongly; electric-blue North label is dark enough on white."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "A large bold navy title opens the slide above a grey subtitle line."
+        "evidence": "Heavy navy-black headline at top left names the finding."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "Blue North reaches about 90 on Follow-up and Referral closure where dashed South stays near the middle rings, which is exactly what the title states."
+        "evidence": "Electric-blue North dots reach about 90 on Follow-up and Referral closure, against South near 50-60, matching the title."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Grey subtitle: 'Care pathway audit scores, East Wharf clinics, 2025, common scale 0 to 100' covers measure, geography and year."
+        "evidence": "Grey subtitle: care pathway audit scores, East Wharf clinics, 2025, common scale 0 to 100."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Title is very dark navy on white; subtitle is medium grey on white at a large size, readable."
+        "evidence": "Navy-black headline and mid-grey subtitle are legible on white."
       }
     },
     "editorial": {
       "radar-common-scale": {
         "answer": "yes",
-        "evidence": "Warm-grey hexagon rings on the cream ground serve every spoke, labelled 50 and 100 once, and the subtitle confirms a common 0 to 100 scale."
+        "evidence": "Warm grey rings marked 50 and 100 are shared by all spokes on the cream slide; subtitle states one 0 to 100 scale."
       },
       "radar-order": {
         "answer": "yes",
-        "evidence": "Rust and dashed charcoal profiles use one order: Appointment access, Intake, Assessment, Follow-up, Referral closure, Discharge going clockwise, a patient-journey sequence."
+        "evidence": "Criteria run around in care-pathway sequence, with Follow-up next to Referral closure; both rust and dashed profiles use that order."
       },
       "radar-few-spokes": {
         "answer": "yes",
-        "evidence": "Six spokes with grotesque-style names well apart; 'Referral closure' and 'Discharge' sit side by side above the chart with a visible gap."
+        "evidence": "Six spokes on the cream ground; Assessment and Intake labels below are separated by clear space."
       },
       "radar-overlay-readable": {
         "answer": "yes",
-        "evidence": "The rust North line and charcoal dashed South line are thin outlines over cream with no fill, so the lines stay distinct where they converge at Assessment."
+        "evidence": "Rust solid outline and charcoal dashed outline have no fill, so both lines show where they cross near Discharge."
       },
       "radar-line-key": {
         "answer": "yes",
-        "evidence": "Rust bold 'North' beside the rust line top left, charcoal bold 'South' inside the dashed shape; rust solid vs black dashed separates them at every crossing."
+        "evidence": "Rust 'North' label beside the rust solid line and charcoal 'South' beside the dashed one; dash pattern tells them apart."
       },
       "radar-no-area": {
         "answer": "yes",
-        "evidence": "Headline names follow-up and referral closure scores as the result; nothing about how big or round the rust shape is."
+        "evidence": "Title is about leading on two named criteria, not polygon area."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The rust-coloured North label matches and touches the rust profile; spoke names like Intake sit directly below their spoke."
+        "evidence": "Spoke names sit at the tips of their axes; 'North' sits next to the rust line it names."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Spoke labels Follow-up and Referral closure repeat the headline's terms word for word."
+        "evidence": "Same words in spoke labels and title: Follow-up, Referral closure."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "Every label on the cream slide, including the 100 and 50 tick numbers, is upright and horizontal."
+        "evidence": "All grotesque-sans labels on cream are horizontal."
       },
       "label-long-category": {
         "answer": "n/a",
-        "evidence": "No very long name: 'Appointment access' is the widest and it prints whole to the right of the rust profile."
+        "evidence": "No very long category name: Referral closure and Appointment access are the longest, shown unabbreviated."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: this editorial slide shows a radar with labels placed at spoke ends."
+        "evidence": "No category labels beside horizontal bars: criterion names ring a hexagonal radar on cream, with Follow-up at the left vertex."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Near-black spoke names on the off-white cream background; the taupe tick numbers are lighter but large and legible."
+        "evidence": "Charcoal labels on cream contrast well; rust North label is a dark rust tone."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Bold black title across the top left of the cream slide with a taupe subtitle under it."
+        "evidence": "Bold charcoal title sits above the cream-background radar."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "On Follow-up and Referral closure the rust line is near the outer ring while the dashed line is near the half ring, the clearest gaps, as the title says."
+        "evidence": "The rust North polygon extends far beyond the dashed South line on Follow-up and Referral closure, as titled."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Taupe subtitle names care pathway audit scores, East Wharf clinics, 2025 and the 0 to 100 scale."
+        "evidence": "Warm-grey subtitle names audit scores, East Wharf clinics and 2025."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Black bold title on cream is strong; the warm grey-brown subtitle on cream is lighter but large and readable."
+        "evidence": "Charcoal bold title on cream is clearly legible; warm grey subtitle also readable."
       }
     },
     "midnight": {
       "radar-common-scale": {
         "answer": "yes",
-        "evidence": "Faint slate rings on the dark navy ground are shared by all spokes, with light-grey 50 and 100 ticks and 'common scale 0 to 100' in the subtitle."
+        "evidence": "Faint rings on navy with 50 and 100 ticks give a single scale for all six axes."
       },
       "radar-order": {
         "answer": "yes",
-        "evidence": "Both the periwinkle and white dashed profiles follow Appointment access, Intake, Assessment, Follow-up, Referral closure, Discharge clockwise, the order care happens."
+        "evidence": "Six criteria in pathway order clockwise from Appointment access, identical for periwinkle North and white dashed South."
       },
       "radar-few-spokes": {
         "answer": "yes",
-        "evidence": "Six white spoke names on navy, each with clear space; 'Appointment access' runs right with nothing near it."
+        "evidence": "Six spokes; white labels such as Discharge and Appointment access do not collide."
       },
       "radar-overlay-readable": {
         "answer": "yes",
-        "evidence": "Unfilled outlines: a periwinkle solid line and a white dashed line on navy, both visible where they cross between Discharge and Appointment access."
+        "evidence": "Periwinkle solid and white dashed outlines, no fills, stay visible over each other on navy."
       },
       "radar-line-key": {
         "answer": "yes",
-        "evidence": "Periwinkle bold 'North' next to its line top left and white bold 'South' inside the dashed polygon; colour and dash differ at each crossing."
+        "evidence": "Periwinkle 'North' and white bold 'South' sit by their lines; solid versus white dashes distinguish them at every crossing."
       },
       "radar-no-area": {
         "answer": "yes",
-        "evidence": "White headline 'North leads on follow-up and referral closure' states criterion scores, not the shape of the periwinkle polygon."
+        "evidence": "White headline focuses on scores for follow-up and referral closure."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "North in periwinkle sits against the periwinkle vertex it names; South in white sits within the white dashed outline, crossed by a faint spoke."
+        "evidence": "White spoke names sit at their axis ends; 'South' sits inside the dashed polygon near its Follow-up vertex."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "White spoke labels Follow-up and Referral closure reuse the exact words of the headline."
+        "evidence": "Spoke labels repeat the headline's criteria names, Follow-up and Referral closure."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All white label text on the navy slide reads horizontally, none set along the diagonal spokes."
+        "evidence": "All white and periwinkle labels on navy are horizontal."
       },
       "label-long-category": {
         "answer": "n/a",
-        "evidence": "No very long category: the widest name, 'Appointment access', is two short words printed in full at right."
+        "evidence": "No very long category name: the six white labels are one or two words."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars on this dark slide; it is a hexagonal radar with labels at spoke tips."
+        "evidence": "No category labels beside horizontal bars: white criterion names sit at six spoke tips of a radar, Discharge at upper right."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Spoke names are white on near-black navy; the 50 and 100 ticks are light grey on navy, still well above 4.5:1."
+        "evidence": "White spoke labels on dark navy are high contrast; periwinkle North also reads well on navy."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Bold white headline at top left over the navy background, light-grey subtitle under it."
+        "evidence": "Bold white headline above the radar on the dark slide."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The periwinkle line reaches roughly 90 on Follow-up and Referral closure while the white dashed line stays near 50 to 55 there, matching the title."
+        "evidence": "Periwinkle North reaches near the outer ring on Follow-up and Referral closure while white dashed South is near mid-scale."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Light-grey subtitle lists measure, East Wharf clinics as place, 2025 as period, and the 0 to 100 scale."
+        "evidence": "Light grey subtitle on navy gives audit scores, East Wharf clinics and 2025."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "White bold title on dark navy; the cool grey subtitle on navy is lighter but clearly legible."
+        "evidence": "White title and light grey subtitle both stand out against navy."
       }
     },
     "neutral": {
       "radar-common-scale": {
         "answer": "yes",
-        "evidence": "Light grey rings shared by all six spokes on the white slide, ticks 50 and 100 in mid-grey, and the subtitle states one 0 to 100 scale."
+        "evidence": "Light grey rings with 50 and 100 apply to all six spokes; the subtitle confirms a common 0 to 100 scale."
       },
       "radar-order": {
         "answer": "yes",
-        "evidence": "Clockwise sequence Appointment access, Intake, Assessment, Follow-up, Referral closure, Discharge applies to both the cobalt and black dashed lines."
+        "evidence": "Neighbouring spokes are related pathway steps, e.g. Assessment beside Intake and Follow-up, same order for both profiles."
       },
       "radar-few-spokes": {
         "answer": "yes",
-        "evidence": "Six spokes in a neo-grotesque face; names such as Assessment and Intake at the bottom stand well apart."
+        "evidence": "Six spokes; neo-grotesque labels such as Follow-up and Assessment have clear gaps."
       },
       "radar-overlay-readable": {
         "answer": "yes",
-        "evidence": "Cobalt-blue solid and black dashed outlines without fills overlap at Assessment and near Appointment access yet each line remains traceable."
+        "evidence": "Royal-blue solid outline and black dashed outline, unfilled, both show where they overlap near Intake."
       },
       "radar-line-key": {
         "answer": "yes",
-        "evidence": "Cobalt bold North beside the top-left vertex and black bold South in the middle; cobalt solid with dots vs black dashed with open circles."
+        "evidence": "Royal-blue 'North' near the solid line, bold black 'South' inside by the dashed line; the dash pattern separates them."
       },
       "radar-no-area": {
         "answer": "yes",
-        "evidence": "The black title cites the two leading criteria, follow-up and referral closure, rather than area or roundness."
+        "evidence": "Title names follow-up and referral closure leads, not area."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Cobalt North label coloured like the cobalt line it touches; Discharge and Referral closure labels sit above their own spoke ends."
+        "evidence": "Each label is placed at the tip of its own spoke, e.g. Intake at bottom right."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Title terms 'follow-up' and 'referral closure' are the same as the Follow-up and Referral closure labels on the chart."
+        "evidence": "Follow-up and Referral closure match title wording."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "Black spoke names and grey ticks on the white slide are all set horizontally."
+        "evidence": "Spoke names and tick values are set horizontally."
       },
       "label-long-category": {
         "answer": "n/a",
-        "evidence": "No very long category name; 'Referral closure' and 'Appointment access' are short two-word labels printed whole."
+        "evidence": "No very long category name: 'Appointment access' is the longest of six short criteria."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: neutral-style radar with names at the six spoke ends."
+        "evidence": "No category labels beside horizontal bars: spoke names such as Intake and Assessment sit below the radar's lower vertices."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Black spoke names on white; grey ticks on white remain readable; cobalt North on white is dark enough."
+        "evidence": "Black labels on white contrast strongly; royal-blue North label is saturated and dark enough."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Bold black title top left with a grey subtitle line beneath it."
+        "evidence": "Bold black headline above a grey subtitle."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "Cobalt North sits near the outer ring on Follow-up and Referral closure while dashed South sits near the middle, the gaps the title names."
+        "evidence": "Royal-blue North dots on Follow-up and Referral closure sit near 90, well outside South's dashed line, as titled."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Grey subtitle supplies measure (audit scores), East Wharf clinics, 2025, and scale 0 to 100."
+        "evidence": "Subtitle gives the measure, East Wharf clinics and 2025."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Black title on white is maximal contrast; the mid-grey subtitle on white is lighter but large and readable."
+        "evidence": "The headline in bold black neo-grotesque is near-maximum contrast on white; the grey 'Care pathway audit scores' line is large enough to read easily."
       }
     },
     "technical": {
       "radar-common-scale": {
         "answer": "yes",
-        "evidence": "Pale blue-grey hexagon rings on the cool off-white ground are common to every spoke; 50 and 100 ticks in slate and the subtitle say 0 to 100."
+        "evidence": "Blue-grey rings with 50 and 100 serve all spokes on the pale slide, one 0 to 100 scale."
       },
       "radar-order": {
         "answer": "yes",
-        "evidence": "Deep navy-blue and dashed black profiles share one clockwise order from Appointment access through Intake, Assessment, Follow-up, Referral closure to Discharge."
+        "evidence": "Pathway order around the radar from Appointment access through Discharge, shared by navy North and dashed South."
       },
       "radar-few-spokes": {
         "answer": "yes",
-        "evidence": "Six spokes; the wide geometric font still leaves space between 'Referral closure' and 'Discharge' at the top."
+        "evidence": "Six spokes; 'Appointment access' butts against its spoke tip but stays clear of Discharge and Intake labels."
       },
       "radar-overlay-readable": {
         "answer": "yes",
-        "evidence": "Navy-blue solid and black dashed outlines with no fill; where they meet at Assessment and Appointment access the dashes still show over the solid line."
+        "evidence": "Navy solid line and dark dashed line are unfilled outlines; both visible at the Appointment access crossing."
       },
       "radar-line-key": {
         "answer": "yes",
-        "evidence": "Navy-blue bold North at the top-left vertex and black bold South near the centre; solid vs dashed keeps them apart at crossings."
+        "evidence": "Navy 'North' at upper left and dark 'South' by the dashed line; solid versus dashed at each crossing."
       },
       "radar-no-area": {
         "answer": "yes",
-        "evidence": "Headline names follow-up and referral closure scores; no reference to how much area the navy profile covers."
+        "evidence": "Navy-black title names follow-up and referral closure, not shape."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The navy North label sits on the navy polygon corner it names; spoke names sit at their spoke ends on the pale ground."
+        "evidence": "Wide-grotesque spoke names sit at their axis ends; North and South labels sit beside their own lines."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Spoke labels Follow-up and Referral closure use the headline's own words."
+        "evidence": "Spoke labels use title words Follow-up and Referral closure."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All labels in the wide technical font, including 'Appointment access' at right, run horizontally."
+        "evidence": "All text on the pale blue-white slide is horizontal."
       },
       "label-long-category": {
         "answer": "n/a",
-        "evidence": "No very long category name: the widest, 'Appointment access', fits in full to the right of the chart."
+        "evidence": "No very long category name: longest spoke label 'Appointment access' is shown whole."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars; the technical slide is a radar with labels ringed around it."
+        "evidence": "No category labels beside horizontal bars: a navy-and-dashed radar."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark slate spoke names on the very pale blue-white ground; slate ticks 50 and 100 also read clearly."
+        "evidence": "Navy-black spoke text on pale blue-white is high contrast."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Bold dark navy title at top left over a slate subtitle."
+        "evidence": "Bold navy-black title above the slate subtitle."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The navy line is near 90 on Follow-up and Referral closure where the dashed line is near half, the two largest leads, as the title says."
+        "evidence": "Navy North line far outside dashed South on Follow-up and Referral closure, as the title states."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Slate subtitle gives care pathway audit scores, East Wharf clinics, 2025, common scale 0 to 100."
+        "evidence": "Slate-blue subtitle names audit scores, East Wharf clinics, 2025."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy title on pale blue-white; slate subtitle is lighter but sizable and legible."
+        "evidence": "Dark navy heading text stands out on the faint blue-tinted slide, and the slate-blue subtitle naming East Wharf clinics stays legible."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:eb2e1b820a3bfdad5a02e54f7d4c5099304ce8b0e19842f3fff247c3bf392644",
+      "checklist": "sha256:014b4aca8bf48c28087c5c10d32c17e0a35c02fdcf69b2d6b0b21e59336b0447",
+      "images": {
+        "clinical": "sha256:bf601b1810afe19d29fdeb6dd1371f23f95a07d85bd28fc5c275b508a62f8a1b",
+        "consulting": "sha256:bf3f7ee8256a4b0635932c4540c1b399b5b436625066df0437bf290a5f20d310",
+        "editorial": "sha256:51bdca70b07a2f01186bffe4ee312c7d775258ae1f1d08ee0b470e66d4c66e1c",
+        "midnight": "sha256:6faf5ea4436e82605823e0f873dec444cad4ffd4a8812d1041b4d837ecf14681",
+        "neutral": "sha256:90bd655c3c7730f22cf6e04b5382bc8428ef2dfb5111957cf0cfb98208b79e5f",
+        "technical": "sha256:9ca9e5a51bde500972148e9ff64566e1ec2f99ac62aae371d1de1b6942c73f7f"
+      },
+      "date": "2026-12-06",
+      "answers": {
+        "clinical": {
+          "radar-common-scale": {
+            "answer": "yes",
+            "evidence": "One set of pale grey hexagonal rings shared by all six spokes, ticked 50 and 100 on the Discharge-to-Appointment wedge; subtitle says common scale 0 to 100."
+          },
+          "radar-order": {
+            "answer": "yes",
+            "evidence": "Clockwise from the right the spokes run Appointment access, Intake, Assessment, Follow-up, Referral closure, Discharge, a care pathway sequence used by both the blue and dashed profiles."
+          },
+          "radar-few-spokes": {
+            "answer": "yes",
+            "evidence": "Six spokes; the longest name, Appointment access, sits alone to the right and Referral closure and Discharge have a clear gap at the top."
+          },
+          "radar-overlay-readable": {
+            "answer": "yes",
+            "evidence": "Neither profile is filled: North is a solid medium-blue outline with filled dots, South a dark dashed outline with hollow rings, so both stay visible where they meet near Assessment."
+          },
+          "radar-line-key": {
+            "answer": "yes",
+            "evidence": "Bold blue North label sits beside the blue line at Referral closure, bold dark South sits inside the dashed polygon; solid vs dashed and blue vs near-black separate them at the Appointment access crossing."
+          },
+          "radar-no-area": {
+            "answer": "yes",
+            "evidence": "Title 'North leads on follow-up and referral closure' names two criteria where North scores higher, not shape or area."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Spoke names sit at each spoke tip; North in blue touches its blue line and South in near-black bold sits inside the dashed shape, though the Referral closure spoke crosses its letters."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The title's 'follow-up' and 'referral closure' match the spoke labels Follow-up and Referral closure exactly."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All six spoke names, North, South and the 50/100 ticks are set level in the Source Sans-style face, none rotated along spokes."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long category name: the longest is the two-word 'Appointment access', shown in full to the right of the chart."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: the exhibit is a six-spoke radar with labels placed around the outer hexagon."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Spoke names are near-black on white and the slate 50/100 ticks are mid-grey on white, comfortably readable; North is saturated blue on white."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold dark headline at top left, 'North leads on follow-up and referral closure', with a slate subtitle beneath."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The blue line sits near 90 on Follow-up and Referral closure while the dashed South line sits near 55 and 50, the biggest gaps in the chart, matching the headline."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle gives the measure (care pathway audit scores), place (East Wharf clinics), period (2025) and the 0 to 100 scale."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Headline is bold charcoal on white; the subtitle is a slate blue-grey on white that still reads clearly at its large size."
+          }
+        },
+        "consulting": {
+          "radar-common-scale": {
+            "answer": "yes",
+            "evidence": "All spokes share the same concentric light-grey hexagons, with 50 and 100 printed in grey beside the upper-right spoke and 'common scale 0 to 100' in the subtitle."
+          },
+          "radar-order": {
+            "answer": "yes",
+            "evidence": "Spokes follow the pathway clockwise from Appointment access at three o'clock through Intake, Assessment, Follow-up, Referral closure to Discharge, identical for the bright blue and dashed navy lines."
+          },
+          "radar-few-spokes": {
+            "answer": "yes",
+            "evidence": "Only six criteria; Follow-up at left and Appointment access at right have wide margins and the two top names do not touch."
+          },
+          "radar-overlay-readable": {
+            "answer": "yes",
+            "evidence": "Bright royal-blue solid outline and dark navy dashed outline, both unfilled, so the white background shows through and both lines read where they cross near Discharge."
+          },
+          "radar-line-key": {
+            "answer": "yes",
+            "evidence": "Direct labels: blue bold 'North' left of the top-left vertex and navy bold 'South' at the centre; the blue line is solid with filled dots, South dashed with open circles."
+          },
+          "radar-no-area": {
+            "answer": "yes",
+            "evidence": "The navy headline speaks of leading on follow-up and referral closure, two named scores, with no mention of the polygon's size."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each criterion name sits just past its spoke end, and the bright blue North name sits right next to the bright blue polygon corner it names."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Headline wording 'follow-up and referral closure' uses the same words as the chart's Follow-up and Referral closure spoke labels."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Text such as 'Appointment access' and 'Assessment' runs left to right horizontally even at the angled spokes."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No overly long category: names range from 'Intake' to 'Referral closure', all short enough to print untrimmed."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bar chart here: labels ring a hexagonal radar rather than lining up beside horizontal bars."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Category names are dark navy on pure white; the grey 50 and 100 ticks are lighter but still clearly legible against white."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "A large bold navy title opens the slide above a grey subtitle line."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Blue North reaches about 90 on Follow-up and Referral closure where dashed South stays near the middle rings, which is exactly what the title states."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Grey subtitle: 'Care pathway audit scores, East Wharf clinics, 2025, common scale 0 to 100' covers measure, geography and year."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Title is very dark navy on white; subtitle is medium grey on white at a large size, readable."
+          }
+        },
+        "editorial": {
+          "radar-common-scale": {
+            "answer": "yes",
+            "evidence": "Warm-grey hexagon rings on the cream ground serve every spoke, labelled 50 and 100 once, and the subtitle confirms a common 0 to 100 scale."
+          },
+          "radar-order": {
+            "answer": "yes",
+            "evidence": "Rust and dashed charcoal profiles use one order: Appointment access, Intake, Assessment, Follow-up, Referral closure, Discharge going clockwise, a patient-journey sequence."
+          },
+          "radar-few-spokes": {
+            "answer": "yes",
+            "evidence": "Six spokes with grotesque-style names well apart; 'Referral closure' and 'Discharge' sit side by side above the chart with a visible gap."
+          },
+          "radar-overlay-readable": {
+            "answer": "yes",
+            "evidence": "The rust North line and charcoal dashed South line are thin outlines over cream with no fill, so the lines stay distinct where they converge at Assessment."
+          },
+          "radar-line-key": {
+            "answer": "yes",
+            "evidence": "Rust bold 'North' beside the rust line top left, charcoal bold 'South' inside the dashed shape; rust solid vs black dashed separates them at every crossing."
+          },
+          "radar-no-area": {
+            "answer": "yes",
+            "evidence": "Headline names follow-up and referral closure scores as the result; nothing about how big or round the rust shape is."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The rust-coloured North label matches and touches the rust profile; spoke names like Intake sit directly below their spoke."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Spoke labels Follow-up and Referral closure repeat the headline's terms word for word."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Every label on the cream slide, including the 100 and 50 tick numbers, is upright and horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long name: 'Appointment access' is the widest and it prints whole to the right of the rust profile."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: this editorial slide shows a radar with labels placed at spoke ends."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black spoke names on the off-white cream background; the taupe tick numbers are lighter but large and legible."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold black title across the top left of the cream slide with a taupe subtitle under it."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "On Follow-up and Referral closure the rust line is near the outer ring while the dashed line is near the half ring, the clearest gaps, as the title says."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Taupe subtitle names care pathway audit scores, East Wharf clinics, 2025 and the 0 to 100 scale."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Black bold title on cream is strong; the warm grey-brown subtitle on cream is lighter but large and readable."
+          }
+        },
+        "midnight": {
+          "radar-common-scale": {
+            "answer": "yes",
+            "evidence": "Faint slate rings on the dark navy ground are shared by all spokes, with light-grey 50 and 100 ticks and 'common scale 0 to 100' in the subtitle."
+          },
+          "radar-order": {
+            "answer": "yes",
+            "evidence": "Both the periwinkle and white dashed profiles follow Appointment access, Intake, Assessment, Follow-up, Referral closure, Discharge clockwise, the order care happens."
+          },
+          "radar-few-spokes": {
+            "answer": "yes",
+            "evidence": "Six white spoke names on navy, each with clear space; 'Appointment access' runs right with nothing near it."
+          },
+          "radar-overlay-readable": {
+            "answer": "yes",
+            "evidence": "Unfilled outlines: a periwinkle solid line and a white dashed line on navy, both visible where they cross between Discharge and Appointment access."
+          },
+          "radar-line-key": {
+            "answer": "yes",
+            "evidence": "Periwinkle bold 'North' next to its line top left and white bold 'South' inside the dashed polygon; colour and dash differ at each crossing."
+          },
+          "radar-no-area": {
+            "answer": "yes",
+            "evidence": "White headline 'North leads on follow-up and referral closure' states criterion scores, not the shape of the periwinkle polygon."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "North in periwinkle sits against the periwinkle vertex it names; South in white sits within the white dashed outline, crossed by a faint spoke."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "White spoke labels Follow-up and Referral closure reuse the exact words of the headline."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All white label text on the navy slide reads horizontally, none set along the diagonal spokes."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long category: the widest name, 'Appointment access', is two short words printed in full at right."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars on this dark slide; it is a hexagonal radar with labels at spoke tips."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Spoke names are white on near-black navy; the 50 and 100 ticks are light grey on navy, still well above 4.5:1."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold white headline at top left over the navy background, light-grey subtitle under it."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The periwinkle line reaches roughly 90 on Follow-up and Referral closure while the white dashed line stays near 50 to 55 there, matching the title."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Light-grey subtitle lists measure, East Wharf clinics as place, 2025 as period, and the 0 to 100 scale."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "White bold title on dark navy; the cool grey subtitle on navy is lighter but clearly legible."
+          }
+        },
+        "neutral": {
+          "radar-common-scale": {
+            "answer": "yes",
+            "evidence": "Light grey rings shared by all six spokes on the white slide, ticks 50 and 100 in mid-grey, and the subtitle states one 0 to 100 scale."
+          },
+          "radar-order": {
+            "answer": "yes",
+            "evidence": "Clockwise sequence Appointment access, Intake, Assessment, Follow-up, Referral closure, Discharge applies to both the cobalt and black dashed lines."
+          },
+          "radar-few-spokes": {
+            "answer": "yes",
+            "evidence": "Six spokes in a neo-grotesque face; names such as Assessment and Intake at the bottom stand well apart."
+          },
+          "radar-overlay-readable": {
+            "answer": "yes",
+            "evidence": "Cobalt-blue solid and black dashed outlines without fills overlap at Assessment and near Appointment access yet each line remains traceable."
+          },
+          "radar-line-key": {
+            "answer": "yes",
+            "evidence": "Cobalt bold North beside the top-left vertex and black bold South in the middle; cobalt solid with dots vs black dashed with open circles."
+          },
+          "radar-no-area": {
+            "answer": "yes",
+            "evidence": "The black title cites the two leading criteria, follow-up and referral closure, rather than area or roundness."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Cobalt North label coloured like the cobalt line it touches; Discharge and Referral closure labels sit above their own spoke ends."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Title terms 'follow-up' and 'referral closure' are the same as the Follow-up and Referral closure labels on the chart."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Black spoke names and grey ticks on the white slide are all set horizontally."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long category name; 'Referral closure' and 'Appointment access' are short two-word labels printed whole."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: neutral-style radar with names at the six spoke ends."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Black spoke names on white; grey ticks on white remain readable; cobalt North on white is dark enough."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold black title top left with a grey subtitle line beneath it."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Cobalt North sits near the outer ring on Follow-up and Referral closure while dashed South sits near the middle, the gaps the title names."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Grey subtitle supplies measure (audit scores), East Wharf clinics, 2025, and scale 0 to 100."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Black title on white is maximal contrast; the mid-grey subtitle on white is lighter but large and readable."
+          }
+        },
+        "technical": {
+          "radar-common-scale": {
+            "answer": "yes",
+            "evidence": "Pale blue-grey hexagon rings on the cool off-white ground are common to every spoke; 50 and 100 ticks in slate and the subtitle say 0 to 100."
+          },
+          "radar-order": {
+            "answer": "yes",
+            "evidence": "Deep navy-blue and dashed black profiles share one clockwise order from Appointment access through Intake, Assessment, Follow-up, Referral closure to Discharge."
+          },
+          "radar-few-spokes": {
+            "answer": "yes",
+            "evidence": "Six spokes; the wide geometric font still leaves space between 'Referral closure' and 'Discharge' at the top."
+          },
+          "radar-overlay-readable": {
+            "answer": "yes",
+            "evidence": "Navy-blue solid and black dashed outlines with no fill; where they meet at Assessment and Appointment access the dashes still show over the solid line."
+          },
+          "radar-line-key": {
+            "answer": "yes",
+            "evidence": "Navy-blue bold North at the top-left vertex and black bold South near the centre; solid vs dashed keeps them apart at crossings."
+          },
+          "radar-no-area": {
+            "answer": "yes",
+            "evidence": "Headline names follow-up and referral closure scores; no reference to how much area the navy profile covers."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The navy North label sits on the navy polygon corner it names; spoke names sit at their spoke ends on the pale ground."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Spoke labels Follow-up and Referral closure use the headline's own words."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All labels in the wide technical font, including 'Appointment access' at right, run horizontally."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long category name: the widest, 'Appointment access', fits in full to the right of the chart."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars; the technical slide is a radar with labels ringed around it."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark slate spoke names on the very pale blue-white ground; slate ticks 50 and 100 also read clearly."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold dark navy title at top left over a slate subtitle."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The navy line is near 90 on Follow-up and Referral closure where the dashed line is near half, the two largest leads, as the title says."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Slate subtitle gives care pathway audit scores, East Wharf clinics, 2025, common scale 0 to 100."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy title on pale blue-white; slate subtitle is lighter but sizable and legible."
+          }
+        }
+      }
+    }
+  ]
 }

@@ -1,537 +1,1556 @@
 {
   "block": "radar",
   "variant": "legend",
-  "definition": "sha256:5d11bf1db40cfaa73e546bbf48b525a14903b688417da0363ddde9f0e81a5db5",
+  "definition": "sha256:9a166fe98d28a9da81490389addc3215db112e48bd82d459c1e7ab0d471baa61",
   "checklist": "sha256:e85fbff1bfec8cc441f1791187b3627ebee06919ac408ac7ddf4751adb6bdf26",
   "judge": {
     "vendor": "xai",
     "model": "grok-4.7"
   },
   "date": "2026-12-06",
-  "images": {
-    "clinical": "sha256:5cddef8debc38a83a73b2038461bd80529b35555494fbed13dcdfa9ae98f69ed",
-    "consulting": "sha256:34f41b0847feb6abeaf9a2941c3fb8d4c419bb2557f536498d50e0e8bcad74c8",
-    "editorial": "sha256:cc35421f3ebefc1a33fb645e159ba77882071304135bc759f36db344658a2ea2",
-    "midnight": "sha256:158b58a39e39d4f0c6e72dfbad1a276c7aba09d64aebf52dbc833e3bc3addbd1",
-    "neutral": "sha256:c2f12b2ba384b80deebea0a5f9636ede18d24528b8c46824f9d1453f99c9775e",
-    "technical": "sha256:1551f2c90db5425f41cec9e36d08f08885766e1cec094572e0b3fcd166b1a37a"
-  },
-  "answers": {
-    "clinical": {
-      "radar-common-scale": {
-        "answer": "yes",
-        "evidence": "Both profiles sit on the same concentric rings, marked 100 near the top of the hexagon and 50 below it, so a mark farther from the centre is a higher score on every spoke."
-      },
-      "radar-order": {
-        "answer": "no",
-        "evidence": "Clockwise from the upper left the spokes run Referral closure, Discharge, Appointment access, Intake, Assessment, then Follow-up, so Intake comes after Appointment access and Assessment comes after Intake, and the headline states no pathway sequence."
-      },
-      "radar-few-spokes": {
-        "answer": "yes",
-        "evidence": "Six spokes, fewer than eight. Referral closure and Discharge have a gap between them at the top, and Assessment and Intake have a gap between them at the bottom."
-      },
-      "radar-overlay-readable": {
-        "answer": "yes",
-        "evidence": "Follow-up shows the two hexagons a hairline apart around that spoke, with the centre left empty."
-      },
-      "radar-line-key": {
-        "answer": "yes",
-        "evidence": "The left key pairs a continuous swatch with North and a broken swatch with South, matching the hexagons that nearly meet at Follow-up."
-      },
-      "radar-no-area": {
-        "answer": "yes",
-        "evidence": "The headline is North and South scored within four points on every measure, naming scores rather than the polygon's area or roundness."
-      },
-      "legend-only-if-needed": {
-        "answer": "no",
-        "evidence": "A separate key on the left names North with a continuous swatch and South with a broken swatch, although those one-word names could sit at a vertex because the strokes already differ."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stack with a separate key: the continuous outline and the broken outline both reach the outer ring at Follow-up."
-      },
-      "legend-unboxed": {
-        "answer": "yes",
-        "evidence": "The key shows a continuous swatch, the word North, a broken swatch and the word South, resting in open space on the left."
-      },
-      "legend-second-cue": {
-        "answer": "yes",
-        "evidence": "The key's continuous stroke matches the outer hexagon and its broken stroke matches the inner one, which is obvious at Follow-up."
-      },
-      "legend-contrast": {
-        "answer": "yes",
-        "evidence": "In the left key, North beside the continuous swatch and South beside the broken swatch are both easy to read."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each spoke name sits outside its vertex, 100 and 50 sit on the upper rings inside the hexagon, and the left key ties the continuous swatch to North and the broken swatch to South."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The headline says North and South, and the key uses those same words for the continuous stroke and the broken stroke."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Follow-up, Referral closure, Discharge, Appointment access, Intake, Assessment, the figures 50 and 100, and the key words North and South all sit on horizontal baselines."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No very long category name: the top of the dial reads Referral closure then Discharge with room between them."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No category labels beside horizontal bars: the two outlines form hexagons near the outer ring."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "The key words North and South on the left, together with Discharge above the dial, read clearly."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "A bold headline at the upper left reads North and South scored within four points on every measure."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The headline says the two clinics scored within four points on every measure. The outlines stay a thin gap apart on every spoke, from Follow-up around to Discharge."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The subtitle reads Care pathway audit scores, East Wharf clinics, 2025, common scale 0 to 100, naming the measure, the clinics and the year."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The within-four-points headline is heavy, and the caption care pathway audit scores is readable beneath it."
-      }
-    },
-    "consulting": {
-      "radar-common-scale": {
-        "answer": "yes",
-        "evidence": "Both profiles sit on the same concentric rings, marked 100 near the top of the hexagon and 50 below it, so a mark farther from the centre is a higher score on every spoke."
-      },
-      "radar-order": {
-        "answer": "no",
-        "evidence": "Clockwise from the upper left the spokes run Referral closure, Discharge, Appointment access, Intake, Assessment, then Follow-up, so Intake comes after Appointment access and Assessment comes after Intake, and the headline states no pathway sequence."
-      },
-      "radar-few-spokes": {
-        "answer": "yes",
-        "evidence": "Six spokes, fewer than eight. Referral closure and Discharge have a gap between them at the top, and Assessment and Intake have a gap between them at the bottom."
-      },
-      "radar-overlay-readable": {
-        "answer": "yes",
-        "evidence": "Discharge has the broken stroke tucked just inside the continuous stroke, both continuing past the outer ring."
-      },
-      "radar-line-key": {
-        "answer": "yes",
-        "evidence": "The key shows an unbroken stroke for North and a broken stroke for South, the same pair visible as they pass Discharge."
-      },
-      "radar-no-area": {
-        "answer": "yes",
-        "evidence": "The headline is North and South scored within four points on every measure, naming scores rather than the polygon's area or roundness."
-      },
-      "legend-only-if-needed": {
-        "answer": "no",
-        "evidence": "A separate key on the left names North with a continuous swatch and South with a broken swatch, although those one-word names could sit at a vertex because the strokes already differ."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stack with a separate key: Discharge shows two nearly overlapping outlines rather than piled segments."
-      },
-      "legend-unboxed": {
-        "answer": "yes",
-        "evidence": "The key shows a continuous swatch, the word North, a broken swatch and the word South, resting in open space on the left."
-      },
-      "legend-second-cue": {
-        "answer": "yes",
-        "evidence": "North matches the unbroken outline and South the broken outline, and those two separate at Discharge."
-      },
-      "legend-contrast": {
-        "answer": "yes",
-        "evidence": "South in the key is as readable as North, both set at the same size to the left of Discharge."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each spoke name sits outside its vertex, 100 and 50 sit on the upper rings inside the hexagon, and the left key ties the continuous swatch to North and the broken swatch to South."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The headline says North and South, and the key uses those same words for the continuous stroke and the broken stroke."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Follow-up, Referral closure, Discharge, Appointment access, Intake, Assessment, the figures 50 and 100, and the key words North and South all sit on horizontal baselines."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No very long category name: Assessment sits apart from Intake along the bottom edge."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No category labels beside horizontal bars: a key on the left names the two clinic outlines."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Appointment access to the right of the dial and the key word South are clear type."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "A bold headline at the upper left reads North and South scored within four points on every measure."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The headline says the two clinics scored within four points on every measure. The outlines stay a thin gap apart on every spoke, from Follow-up around to Discharge."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The subtitle reads Care pathway audit scores, East Wharf clinics, 2025, common scale 0 to 100, naming the measure, the clinics and the year."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The four-points headline reads strongly, and the caption's year 2025 plus the 0 to 100 scale are readable below."
-      }
-    },
-    "editorial": {
-      "radar-common-scale": {
-        "answer": "yes",
-        "evidence": "Both profiles sit on the same concentric rings, marked 100 near the top of the hexagon and 50 below it, so a mark farther from the centre is a higher score on every spoke."
-      },
-      "radar-order": {
-        "answer": "no",
-        "evidence": "Clockwise from the upper left the spokes run Referral closure, Discharge, Appointment access, Intake, Assessment, then Follow-up, so Intake comes after Appointment access and Assessment comes after Intake, and the headline states no pathway sequence."
-      },
-      "radar-few-spokes": {
-        "answer": "yes",
-        "evidence": "Six spokes, fewer than eight. Referral closure and Discharge have a gap between them at the top, and Assessment and Intake have a gap between them at the bottom."
-      },
-      "radar-overlay-readable": {
-        "answer": "yes",
-        "evidence": "Intake keeps a thin gap between the two outlines, and the spokes remain visible across the middle."
-      },
-      "radar-line-key": {
-        "answer": "yes",
-        "evidence": "North's key entry is an unbroken stroke and South's is a broken stroke, and that broken stroke stays visible just inside the other at Intake."
-      },
-      "radar-no-area": {
-        "answer": "yes",
-        "evidence": "The headline is North and South scored within four points on every measure, naming scores rather than the polygon's area or roundness."
-      },
-      "legend-only-if-needed": {
-        "answer": "no",
-        "evidence": "A separate key on the left names North with a continuous swatch and South with a broken swatch, although those one-word names could sit at a vertex because the strokes already differ."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stack with a separate key: Intake has a continuous outline just outside a broken outline."
-      },
-      "legend-unboxed": {
-        "answer": "yes",
-        "evidence": "The key shows a continuous swatch, the word North, a broken swatch and the word South, resting in open space on the left."
-      },
-      "legend-second-cue": {
-        "answer": "yes",
-        "evidence": "Broken versus continuous swatches repeat on the dial at Intake, a pattern cue in addition to hue."
-      },
-      "legend-contrast": {
-        "answer": "yes",
-        "evidence": "The key words share one horizontal row, and both North and South can be read there."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each spoke name sits outside its vertex, 100 and 50 sit on the upper rings inside the hexagon, and the left key ties the continuous swatch to North and the broken swatch to South."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The headline says North and South, and the key uses those same words for the continuous stroke and the broken stroke."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Follow-up, Referral closure, Discharge, Appointment access, Intake, Assessment, the figures 50 and 100, and the key words North and South all sit on horizontal baselines."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No very long category name: Follow-up stands as one word to the left of the dial."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No category labels beside horizontal bars: Discharge names the upper-right spoke of the dial."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Figure 100 under the top edge of the hexagon and the key word North are easy to read."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "A bold headline at the upper left reads North and South scored within four points on every measure."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The headline says the two clinics scored within four points on every measure. The outlines stay a thin gap apart on every spoke, from Follow-up around to Discharge."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The subtitle reads Care pathway audit scores, East Wharf clinics, 2025, common scale 0 to 100, naming the measure, the clinics and the year."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The headline naming both clinics is heavy, and the East Wharf clinics caption under it can be read in full."
-      }
-    },
-    "midnight": {
-      "radar-common-scale": {
-        "answer": "yes",
-        "evidence": "Both profiles sit on the same concentric rings, marked 100 near the top of the hexagon and 50 below it, so a mark farther from the centre is a higher score on every spoke."
-      },
-      "radar-order": {
-        "answer": "no",
-        "evidence": "Clockwise from the upper left the spokes run Referral closure, Discharge, Appointment access, Intake, Assessment, then Follow-up, so Intake comes after Appointment access and Assessment comes after Intake, and the headline states no pathway sequence."
-      },
-      "radar-few-spokes": {
-        "answer": "yes",
-        "evidence": "Six spokes, fewer than eight. Referral closure and Discharge have a gap between them at the top, and Assessment and Intake have a gap between them at the bottom."
-      },
-      "radar-overlay-readable": {
-        "answer": "yes",
-        "evidence": "Appointment access shows the broken outline inside the continuous outline, both complete around the dial."
-      },
-      "radar-line-key": {
-        "answer": "yes",
-        "evidence": "The key's unbroken stroke is named North and its broken stroke is named South, and the broken stroke can be traced inside the other at Appointment access."
-      },
-      "radar-no-area": {
-        "answer": "yes",
-        "evidence": "The headline is North and South scored within four points on every measure, naming scores rather than the polygon's area or roundness."
-      },
-      "legend-only-if-needed": {
-        "answer": "no",
-        "evidence": "A separate key on the left names North with a continuous swatch and South with a broken swatch, although those one-word names could sit at a vertex because the strokes already differ."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stack with a separate key: Appointment access shows two thin outlines close to the rim."
-      },
-      "legend-unboxed": {
-        "answer": "yes",
-        "evidence": "The key shows a continuous swatch, the word North, a broken swatch and the word South, resting in open space on the left."
-      },
-      "legend-second-cue": {
-        "answer": "yes",
-        "evidence": "Appointment access shows the broken outline inside the continuous one, the same two patterns drawn in the key."
-      },
-      "legend-contrast": {
-        "answer": "yes",
-        "evidence": "North and South in the key read at a glance, placed in one row on the left of the dial."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each spoke name sits outside its vertex, 100 and 50 sit on the upper rings inside the hexagon, and the left key ties the continuous swatch to North and the broken swatch to South."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The headline says North and South, and the key uses those same words for the continuous stroke and the broken stroke."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Follow-up, Referral closure, Discharge, Appointment access, Intake, Assessment, the figures 50 and 100, and the key words North and South all sit on horizontal baselines."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No very long category name: Appointment access stands as two words to the right of the dial."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No category labels beside horizontal bars: figure 100 sits inside the top of the hexagon."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Follow-up left of the dial and figure 50 inside the upper hexagon read clearly."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "A bold headline at the upper left reads North and South scored within four points on every measure."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The headline says the two clinics scored within four points on every measure. The outlines stay a thin gap apart on every spoke, from Follow-up around to Discharge."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The subtitle reads Care pathway audit scores, East Wharf clinics, 2025, common scale 0 to 100, naming the measure, the clinics and the year."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The four-points headline is bright, and the audit-scores caption beneath it remains readable."
-      }
-    },
-    "neutral": {
-      "radar-common-scale": {
-        "answer": "yes",
-        "evidence": "Both profiles sit on the same concentric rings, marked 100 near the top of the hexagon and 50 below it, so a mark farther from the centre is a higher score on every spoke."
-      },
-      "radar-order": {
-        "answer": "no",
-        "evidence": "Clockwise from the upper left the spokes run Referral closure, Discharge, Appointment access, Intake, Assessment, then Follow-up, so Intake comes after Appointment access and Assessment comes after Intake, and the headline states no pathway sequence."
-      },
-      "radar-few-spokes": {
-        "answer": "yes",
-        "evidence": "Six spokes, fewer than eight. Referral closure and Discharge have a gap between them at the top, and Assessment and Intake have a gap between them at the bottom."
-      },
-      "radar-overlay-readable": {
-        "answer": "yes",
-        "evidence": "Assessment carries the broken line inside the continuous line on a dial whose middle shows the grid."
-      },
-      "radar-line-key": {
-        "answer": "yes",
-        "evidence": "Left of the dial, North is named on an unbroken swatch and South on a broken swatch, echoed by the outlines at Assessment."
-      },
-      "radar-no-area": {
-        "answer": "yes",
-        "evidence": "The headline is North and South scored within four points on every measure, naming scores rather than the polygon's area or roundness."
-      },
-      "legend-only-if-needed": {
-        "answer": "no",
-        "evidence": "A separate key on the left names North with a continuous swatch and South with a broken swatch, although those one-word names could sit at a vertex because the strokes already differ."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stack with a separate key: the left key names two clinic profiles on one shared dial."
-      },
-      "legend-unboxed": {
-        "answer": "yes",
-        "evidence": "The key shows a continuous swatch, the word North, a broken swatch and the word South, resting in open space on the left."
-      },
-      "legend-second-cue": {
-        "answer": "yes",
-        "evidence": "Assessment carries a continuous outer mark and a broken inner mark, matching the two key swatches by shape."
-      },
-      "legend-contrast": {
-        "answer": "yes",
-        "evidence": "The key spells North then South in readable type to the left of Referral closure."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each spoke name sits outside its vertex, 100 and 50 sit on the upper rings inside the hexagon, and the left key ties the continuous swatch to North and the broken swatch to South."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The headline says North and South, and the key uses those same words for the continuous stroke and the broken stroke."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Follow-up, Referral closure, Discharge, Appointment access, Intake, Assessment, the figures 50 and 100, and the key words North and South all sit on horizontal baselines."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No very long category name: Discharge over the upper-right vertex is one ordinary word."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No category labels beside horizontal bars: Follow-up names the left spoke of the shared dial."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Assessment along the bottom and the key word North read immediately."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "A bold headline at the upper left reads North and South scored within four points on every measure."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The headline says the two clinics scored within four points on every measure. The outlines stay a thin gap apart on every spoke, from Follow-up around to Discharge."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The subtitle reads Care pathway audit scores, East Wharf clinics, 2025, common scale 0 to 100, naming the measure, the clinics and the year."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The headline about every measure is heavy, and the common scale 0 to 100 caption is readable under it."
-      }
-    },
-    "technical": {
-      "radar-common-scale": {
-        "answer": "yes",
-        "evidence": "Both profiles sit on the same concentric rings, marked 100 near the top of the hexagon and 50 below it, so a mark farther from the centre is a higher score on every spoke."
-      },
-      "radar-order": {
-        "answer": "no",
-        "evidence": "Clockwise from the upper left the spokes run Referral closure, Discharge, Appointment access, Intake, Assessment, then Follow-up, so Intake comes after Appointment access and Assessment comes after Intake, and the headline states no pathway sequence."
-      },
-      "radar-few-spokes": {
-        "answer": "yes",
-        "evidence": "Six spokes, fewer than eight. Referral closure and Discharge have a gap between them at the top, and Assessment and Intake have a gap between them at the bottom."
-      },
-      "radar-overlay-readable": {
-        "answer": "yes",
-        "evidence": "Referral closure reaches the outer ring with the two outlines a few points apart and the centre left open."
-      },
-      "radar-line-key": {
-        "answer": "yes",
-        "evidence": "The key names North with an unbroken swatch and South with a broken swatch, and both patterns remain visible at the Referral closure vertex."
-      },
-      "radar-no-area": {
-        "answer": "yes",
-        "evidence": "The headline is North and South scored within four points on every measure, naming scores rather than the polygon's area or roundness."
-      },
-      "legend-only-if-needed": {
-        "answer": "no",
-        "evidence": "A separate key on the left names North with a continuous swatch and South with a broken swatch, although those one-word names could sit at a vertex because the strokes already differ."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stack with a separate key: Referral closure has both profiles near the outer vertex a few points apart."
-      },
-      "legend-unboxed": {
-        "answer": "yes",
-        "evidence": "The key shows a continuous swatch, the word North, a broken swatch and the word South, resting in open space on the left."
-      },
-      "legend-second-cue": {
-        "answer": "yes",
-        "evidence": "The Referral closure vertex has a filled dot on the continuous path and the broken path just inside, echoing the key."
-      },
-      "legend-contrast": {
-        "answer": "yes",
-        "evidence": "Both key names read clearly in a single row under the caption, North first and South second."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each spoke name sits outside its vertex, 100 and 50 sit on the upper rings inside the hexagon, and the left key ties the continuous swatch to North and the broken swatch to South."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The headline says North and South, and the key uses those same words for the continuous stroke and the broken stroke."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Follow-up, Referral closure, Discharge, Appointment access, Intake, Assessment, the figures 50 and 100, and the key words North and South all sit on horizontal baselines."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No very long category name: Referral closure over the upper-left vertex stays two ordinary words."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No category labels beside horizontal bars: the caption states a common scale from 0 to 100."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Referral closure over the upper-left vertex and the key word South read clearly."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "A bold headline at the upper left reads North and South scored within four points on every measure."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The headline says the two clinics scored within four points on every measure. The outlines stay a thin gap apart on every spoke, from Follow-up around to Discharge."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The subtitle reads Care pathway audit scores, East Wharf clinics, 2025, common scale 0 to 100, naming the measure, the clinics and the year."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The scored-within-four-points headline and the 2025 clinic caption are both readable."
-      }
+  "images": {},
+  "answers": {},
+  "history": [
+    {
+      "definition": "sha256:5d11bf1db40cfaa73e546bbf48b525a14903b688417da0363ddde9f0e81a5db5",
+      "checklist": "sha256:e85fbff1bfec8cc441f1791187b3627ebee06919ac408ac7ddf4751adb6bdf26",
+      "images": {
+        "clinical": "sha256:5cddef8debc38a83a73b2038461bd80529b35555494fbed13dcdfa9ae98f69ed",
+        "consulting": "sha256:34f41b0847feb6abeaf9a2941c3fb8d4c419bb2557f536498d50e0e8bcad74c8",
+        "editorial": "sha256:cc35421f3ebefc1a33fb645e159ba77882071304135bc759f36db344658a2ea2",
+        "midnight": "sha256:158b58a39e39d4f0c6e72dfbad1a276c7aba09d64aebf52dbc833e3bc3addbd1",
+        "neutral": "sha256:c2f12b2ba384b80deebea0a5f9636ede18d24528b8c46824f9d1453f99c9775e",
+        "technical": "sha256:1551f2c90db5425f41cec9e36d08f08885766e1cec094572e0b3fcd166b1a37a"
+      },
+      "date": "2026-12-06",
+      "answers": {
+        "clinical": {
+          "radar-common-scale": {
+            "answer": "yes",
+            "evidence": "Both profiles sit on the same concentric rings, marked 100 near the top of the hexagon and 50 below it, so a mark farther from the centre is a higher score on every spoke."
+          },
+          "radar-order": {
+            "answer": "no",
+            "evidence": "Clockwise from the upper left the spokes run Referral closure, Discharge, Appointment access, Intake, Assessment, then Follow-up, so Intake comes after Appointment access and Assessment comes after Intake, and the headline states no pathway sequence."
+          },
+          "radar-few-spokes": {
+            "answer": "yes",
+            "evidence": "Six spokes, fewer than eight. Referral closure and Discharge have a gap between them at the top, and Assessment and Intake have a gap between them at the bottom."
+          },
+          "radar-overlay-readable": {
+            "answer": "yes",
+            "evidence": "Follow-up shows the two hexagons a hairline apart around that spoke, with the centre left empty."
+          },
+          "radar-line-key": {
+            "answer": "yes",
+            "evidence": "The left key pairs a continuous swatch with North and a broken swatch with South, matching the hexagons that nearly meet at Follow-up."
+          },
+          "radar-no-area": {
+            "answer": "yes",
+            "evidence": "The headline is North and South scored within four points on every measure, naming scores rather than the polygon's area or roundness."
+          },
+          "legend-only-if-needed": {
+            "answer": "no",
+            "evidence": "A separate key on the left names North with a continuous swatch and South with a broken swatch, although those one-word names could sit at a vertex because the strokes already differ."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack with a separate key: the continuous outline and the broken outline both reach the outer ring at Follow-up."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The key shows a continuous swatch, the word North, a broken swatch and the word South, resting in open space on the left."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "The key's continuous stroke matches the outer hexagon and its broken stroke matches the inner one, which is obvious at Follow-up."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "In the left key, North beside the continuous swatch and South beside the broken swatch are both easy to read."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each spoke name sits outside its vertex, 100 and 50 sit on the upper rings inside the hexagon, and the left key ties the continuous swatch to North and the broken swatch to South."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The headline says North and South, and the key uses those same words for the continuous stroke and the broken stroke."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Follow-up, Referral closure, Discharge, Appointment access, Intake, Assessment, the figures 50 and 100, and the key words North and South all sit on horizontal baselines."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long category name: the top of the dial reads Referral closure then Discharge with room between them."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category labels beside horizontal bars: the two outlines form hexagons near the outer ring."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The key words North and South on the left, together with Discharge above the dial, read clearly."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "A bold headline at the upper left reads North and South scored within four points on every measure."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The headline says the two clinics scored within four points on every measure. The outlines stay a thin gap apart on every spoke, from Follow-up around to Discharge."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The subtitle reads Care pathway audit scores, East Wharf clinics, 2025, common scale 0 to 100, naming the measure, the clinics and the year."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The within-four-points headline is heavy, and the caption care pathway audit scores is readable beneath it."
+          }
+        },
+        "consulting": {
+          "radar-common-scale": {
+            "answer": "yes",
+            "evidence": "Both profiles sit on the same concentric rings, marked 100 near the top of the hexagon and 50 below it, so a mark farther from the centre is a higher score on every spoke."
+          },
+          "radar-order": {
+            "answer": "no",
+            "evidence": "Clockwise from the upper left the spokes run Referral closure, Discharge, Appointment access, Intake, Assessment, then Follow-up, so Intake comes after Appointment access and Assessment comes after Intake, and the headline states no pathway sequence."
+          },
+          "radar-few-spokes": {
+            "answer": "yes",
+            "evidence": "Six spokes, fewer than eight. Referral closure and Discharge have a gap between them at the top, and Assessment and Intake have a gap between them at the bottom."
+          },
+          "radar-overlay-readable": {
+            "answer": "yes",
+            "evidence": "Discharge has the broken stroke tucked just inside the continuous stroke, both continuing past the outer ring."
+          },
+          "radar-line-key": {
+            "answer": "yes",
+            "evidence": "The key shows an unbroken stroke for North and a broken stroke for South, the same pair visible as they pass Discharge."
+          },
+          "radar-no-area": {
+            "answer": "yes",
+            "evidence": "The headline is North and South scored within four points on every measure, naming scores rather than the polygon's area or roundness."
+          },
+          "legend-only-if-needed": {
+            "answer": "no",
+            "evidence": "A separate key on the left names North with a continuous swatch and South with a broken swatch, although those one-word names could sit at a vertex because the strokes already differ."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack with a separate key: Discharge shows two nearly overlapping outlines rather than piled segments."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The key shows a continuous swatch, the word North, a broken swatch and the word South, resting in open space on the left."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "North matches the unbroken outline and South the broken outline, and those two separate at Discharge."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "South in the key is as readable as North, both set at the same size to the left of Discharge."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each spoke name sits outside its vertex, 100 and 50 sit on the upper rings inside the hexagon, and the left key ties the continuous swatch to North and the broken swatch to South."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The headline says North and South, and the key uses those same words for the continuous stroke and the broken stroke."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Follow-up, Referral closure, Discharge, Appointment access, Intake, Assessment, the figures 50 and 100, and the key words North and South all sit on horizontal baselines."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long category name: Assessment sits apart from Intake along the bottom edge."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category labels beside horizontal bars: a key on the left names the two clinic outlines."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Appointment access to the right of the dial and the key word South are clear type."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "A bold headline at the upper left reads North and South scored within four points on every measure."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The headline says the two clinics scored within four points on every measure. The outlines stay a thin gap apart on every spoke, from Follow-up around to Discharge."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The subtitle reads Care pathway audit scores, East Wharf clinics, 2025, common scale 0 to 100, naming the measure, the clinics and the year."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The four-points headline reads strongly, and the caption's year 2025 plus the 0 to 100 scale are readable below."
+          }
+        },
+        "editorial": {
+          "radar-common-scale": {
+            "answer": "yes",
+            "evidence": "Both profiles sit on the same concentric rings, marked 100 near the top of the hexagon and 50 below it, so a mark farther from the centre is a higher score on every spoke."
+          },
+          "radar-order": {
+            "answer": "no",
+            "evidence": "Clockwise from the upper left the spokes run Referral closure, Discharge, Appointment access, Intake, Assessment, then Follow-up, so Intake comes after Appointment access and Assessment comes after Intake, and the headline states no pathway sequence."
+          },
+          "radar-few-spokes": {
+            "answer": "yes",
+            "evidence": "Six spokes, fewer than eight. Referral closure and Discharge have a gap between them at the top, and Assessment and Intake have a gap between them at the bottom."
+          },
+          "radar-overlay-readable": {
+            "answer": "yes",
+            "evidence": "Intake keeps a thin gap between the two outlines, and the spokes remain visible across the middle."
+          },
+          "radar-line-key": {
+            "answer": "yes",
+            "evidence": "North's key entry is an unbroken stroke and South's is a broken stroke, and that broken stroke stays visible just inside the other at Intake."
+          },
+          "radar-no-area": {
+            "answer": "yes",
+            "evidence": "The headline is North and South scored within four points on every measure, naming scores rather than the polygon's area or roundness."
+          },
+          "legend-only-if-needed": {
+            "answer": "no",
+            "evidence": "A separate key on the left names North with a continuous swatch and South with a broken swatch, although those one-word names could sit at a vertex because the strokes already differ."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack with a separate key: Intake has a continuous outline just outside a broken outline."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The key shows a continuous swatch, the word North, a broken swatch and the word South, resting in open space on the left."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Broken versus continuous swatches repeat on the dial at Intake, a pattern cue in addition to hue."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "The key words share one horizontal row, and both North and South can be read there."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each spoke name sits outside its vertex, 100 and 50 sit on the upper rings inside the hexagon, and the left key ties the continuous swatch to North and the broken swatch to South."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The headline says North and South, and the key uses those same words for the continuous stroke and the broken stroke."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Follow-up, Referral closure, Discharge, Appointment access, Intake, Assessment, the figures 50 and 100, and the key words North and South all sit on horizontal baselines."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long category name: Follow-up stands as one word to the left of the dial."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category labels beside horizontal bars: Discharge names the upper-right spoke of the dial."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Figure 100 under the top edge of the hexagon and the key word North are easy to read."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "A bold headline at the upper left reads North and South scored within four points on every measure."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The headline says the two clinics scored within four points on every measure. The outlines stay a thin gap apart on every spoke, from Follow-up around to Discharge."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The subtitle reads Care pathway audit scores, East Wharf clinics, 2025, common scale 0 to 100, naming the measure, the clinics and the year."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The headline naming both clinics is heavy, and the East Wharf clinics caption under it can be read in full."
+          }
+        },
+        "midnight": {
+          "radar-common-scale": {
+            "answer": "yes",
+            "evidence": "Both profiles sit on the same concentric rings, marked 100 near the top of the hexagon and 50 below it, so a mark farther from the centre is a higher score on every spoke."
+          },
+          "radar-order": {
+            "answer": "no",
+            "evidence": "Clockwise from the upper left the spokes run Referral closure, Discharge, Appointment access, Intake, Assessment, then Follow-up, so Intake comes after Appointment access and Assessment comes after Intake, and the headline states no pathway sequence."
+          },
+          "radar-few-spokes": {
+            "answer": "yes",
+            "evidence": "Six spokes, fewer than eight. Referral closure and Discharge have a gap between them at the top, and Assessment and Intake have a gap between them at the bottom."
+          },
+          "radar-overlay-readable": {
+            "answer": "yes",
+            "evidence": "Appointment access shows the broken outline inside the continuous outline, both complete around the dial."
+          },
+          "radar-line-key": {
+            "answer": "yes",
+            "evidence": "The key's unbroken stroke is named North and its broken stroke is named South, and the broken stroke can be traced inside the other at Appointment access."
+          },
+          "radar-no-area": {
+            "answer": "yes",
+            "evidence": "The headline is North and South scored within four points on every measure, naming scores rather than the polygon's area or roundness."
+          },
+          "legend-only-if-needed": {
+            "answer": "no",
+            "evidence": "A separate key on the left names North with a continuous swatch and South with a broken swatch, although those one-word names could sit at a vertex because the strokes already differ."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack with a separate key: Appointment access shows two thin outlines close to the rim."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The key shows a continuous swatch, the word North, a broken swatch and the word South, resting in open space on the left."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Appointment access shows the broken outline inside the continuous one, the same two patterns drawn in the key."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "North and South in the key read at a glance, placed in one row on the left of the dial."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each spoke name sits outside its vertex, 100 and 50 sit on the upper rings inside the hexagon, and the left key ties the continuous swatch to North and the broken swatch to South."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The headline says North and South, and the key uses those same words for the continuous stroke and the broken stroke."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Follow-up, Referral closure, Discharge, Appointment access, Intake, Assessment, the figures 50 and 100, and the key words North and South all sit on horizontal baselines."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long category name: Appointment access stands as two words to the right of the dial."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category labels beside horizontal bars: figure 100 sits inside the top of the hexagon."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Follow-up left of the dial and figure 50 inside the upper hexagon read clearly."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "A bold headline at the upper left reads North and South scored within four points on every measure."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The headline says the two clinics scored within four points on every measure. The outlines stay a thin gap apart on every spoke, from Follow-up around to Discharge."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The subtitle reads Care pathway audit scores, East Wharf clinics, 2025, common scale 0 to 100, naming the measure, the clinics and the year."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The four-points headline is bright, and the audit-scores caption beneath it remains readable."
+          }
+        },
+        "neutral": {
+          "radar-common-scale": {
+            "answer": "yes",
+            "evidence": "Both profiles sit on the same concentric rings, marked 100 near the top of the hexagon and 50 below it, so a mark farther from the centre is a higher score on every spoke."
+          },
+          "radar-order": {
+            "answer": "no",
+            "evidence": "Clockwise from the upper left the spokes run Referral closure, Discharge, Appointment access, Intake, Assessment, then Follow-up, so Intake comes after Appointment access and Assessment comes after Intake, and the headline states no pathway sequence."
+          },
+          "radar-few-spokes": {
+            "answer": "yes",
+            "evidence": "Six spokes, fewer than eight. Referral closure and Discharge have a gap between them at the top, and Assessment and Intake have a gap between them at the bottom."
+          },
+          "radar-overlay-readable": {
+            "answer": "yes",
+            "evidence": "Assessment carries the broken line inside the continuous line on a dial whose middle shows the grid."
+          },
+          "radar-line-key": {
+            "answer": "yes",
+            "evidence": "Left of the dial, North is named on an unbroken swatch and South on a broken swatch, echoed by the outlines at Assessment."
+          },
+          "radar-no-area": {
+            "answer": "yes",
+            "evidence": "The headline is North and South scored within four points on every measure, naming scores rather than the polygon's area or roundness."
+          },
+          "legend-only-if-needed": {
+            "answer": "no",
+            "evidence": "A separate key on the left names North with a continuous swatch and South with a broken swatch, although those one-word names could sit at a vertex because the strokes already differ."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack with a separate key: the left key names two clinic profiles on one shared dial."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The key shows a continuous swatch, the word North, a broken swatch and the word South, resting in open space on the left."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Assessment carries a continuous outer mark and a broken inner mark, matching the two key swatches by shape."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "The key spells North then South in readable type to the left of Referral closure."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each spoke name sits outside its vertex, 100 and 50 sit on the upper rings inside the hexagon, and the left key ties the continuous swatch to North and the broken swatch to South."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The headline says North and South, and the key uses those same words for the continuous stroke and the broken stroke."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Follow-up, Referral closure, Discharge, Appointment access, Intake, Assessment, the figures 50 and 100, and the key words North and South all sit on horizontal baselines."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long category name: Discharge over the upper-right vertex is one ordinary word."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category labels beside horizontal bars: Follow-up names the left spoke of the shared dial."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Assessment along the bottom and the key word North read immediately."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "A bold headline at the upper left reads North and South scored within four points on every measure."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The headline says the two clinics scored within four points on every measure. The outlines stay a thin gap apart on every spoke, from Follow-up around to Discharge."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The subtitle reads Care pathway audit scores, East Wharf clinics, 2025, common scale 0 to 100, naming the measure, the clinics and the year."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The headline about every measure is heavy, and the common scale 0 to 100 caption is readable under it."
+          }
+        },
+        "technical": {
+          "radar-common-scale": {
+            "answer": "yes",
+            "evidence": "Both profiles sit on the same concentric rings, marked 100 near the top of the hexagon and 50 below it, so a mark farther from the centre is a higher score on every spoke."
+          },
+          "radar-order": {
+            "answer": "no",
+            "evidence": "Clockwise from the upper left the spokes run Referral closure, Discharge, Appointment access, Intake, Assessment, then Follow-up, so Intake comes after Appointment access and Assessment comes after Intake, and the headline states no pathway sequence."
+          },
+          "radar-few-spokes": {
+            "answer": "yes",
+            "evidence": "Six spokes, fewer than eight. Referral closure and Discharge have a gap between them at the top, and Assessment and Intake have a gap between them at the bottom."
+          },
+          "radar-overlay-readable": {
+            "answer": "yes",
+            "evidence": "Referral closure reaches the outer ring with the two outlines a few points apart and the centre left open."
+          },
+          "radar-line-key": {
+            "answer": "yes",
+            "evidence": "The key names North with an unbroken swatch and South with a broken swatch, and both patterns remain visible at the Referral closure vertex."
+          },
+          "radar-no-area": {
+            "answer": "yes",
+            "evidence": "The headline is North and South scored within four points on every measure, naming scores rather than the polygon's area or roundness."
+          },
+          "legend-only-if-needed": {
+            "answer": "no",
+            "evidence": "A separate key on the left names North with a continuous swatch and South with a broken swatch, although those one-word names could sit at a vertex because the strokes already differ."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack with a separate key: Referral closure has both profiles near the outer vertex a few points apart."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The key shows a continuous swatch, the word North, a broken swatch and the word South, resting in open space on the left."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "The Referral closure vertex has a filled dot on the continuous path and the broken path just inside, echoing the key."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Both key names read clearly in a single row under the caption, North first and South second."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each spoke name sits outside its vertex, 100 and 50 sit on the upper rings inside the hexagon, and the left key ties the continuous swatch to North and the broken swatch to South."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The headline says North and South, and the key uses those same words for the continuous stroke and the broken stroke."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Follow-up, Referral closure, Discharge, Appointment access, Intake, Assessment, the figures 50 and 100, and the key words North and South all sit on horizontal baselines."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long category name: Referral closure over the upper-left vertex stays two ordinary words."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category labels beside horizontal bars: the caption states a common scale from 0 to 100."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Referral closure over the upper-left vertex and the key word South read clearly."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "A bold headline at the upper left reads North and South scored within four points on every measure."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The headline says the two clinics scored within four points on every measure. The outlines stay a thin gap apart on every spoke, from Follow-up around to Discharge."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The subtitle reads Care pathway audit scores, East Wharf clinics, 2025, common scale 0 to 100, naming the measure, the clinics and the year."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The scored-within-four-points headline and the 2025 clinic caption are both readable."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "radar-common-scale",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "radar-order",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "radar-few-spokes",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "radar-overlay-readable",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "radar-line-key",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "radar-no-area",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "legend-only-if-needed",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "legend-stack-order",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "legend-unboxed",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "legend-second-cue",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "legend-contrast",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-identifies-target",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-plain-terms",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-horizontal",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-long-category",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-contrast",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-present",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-finding",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-statistical-context",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-contrast",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "radar-common-scale",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "radar-order",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "radar-few-spokes",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "radar-overlay-readable",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "radar-line-key",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "radar-no-area",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "legend-only-if-needed",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "legend-stack-order",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "legend-unboxed",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "legend-second-cue",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "legend-contrast",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-identifies-target",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-plain-terms",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-horizontal",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-long-category",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-contrast",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-present",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-finding",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-statistical-context",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-contrast",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "radar-common-scale",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "radar-order",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "radar-few-spokes",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "radar-overlay-readable",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "radar-line-key",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "radar-no-area",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "legend-only-if-needed",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "legend-stack-order",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "legend-unboxed",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "legend-second-cue",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "legend-contrast",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-identifies-target",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-plain-terms",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-horizontal",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-long-category",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-contrast",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-present",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-finding",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-statistical-context",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-contrast",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "radar-common-scale",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "radar-order",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "radar-few-spokes",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "radar-overlay-readable",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "radar-line-key",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "radar-no-area",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "legend-only-if-needed",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "legend-stack-order",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "legend-unboxed",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "legend-second-cue",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "legend-contrast",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-identifies-target",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-plain-terms",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-horizontal",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-long-category",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-contrast",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-present",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-finding",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-statistical-context",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-contrast",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "radar-common-scale",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "radar-order",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "radar-few-spokes",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "radar-overlay-readable",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "radar-line-key",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "radar-no-area",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "legend-only-if-needed",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "legend-stack-order",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "legend-unboxed",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "legend-second-cue",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "legend-contrast",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-identifies-target",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-plain-terms",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-horizontal",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-long-category",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-contrast",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-present",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-finding",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-statistical-context",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-contrast",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "radar-common-scale",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "radar-order",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "radar-few-spokes",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "radar-overlay-readable",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "radar-line-key",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "radar-no-area",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "legend-only-if-needed",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "legend-stack-order",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "legend-unboxed",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "legend-second-cue",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "legend-contrast",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-identifies-target",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-plain-terms",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-horizontal",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-long-category",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-contrast",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-present",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-finding",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-statistical-context",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-contrast",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        }
+      ]
     }
-  }
+  ]
 }

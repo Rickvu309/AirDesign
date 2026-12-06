@@ -1,28 +1,513 @@
 {
   "block": "assumptions",
-  "definition": "sha256:7bbb6afe912af2f035e87b2a3b4e1b2a211f4593c774757474c45180c312ebdf",
+  "definition": "sha256:0e9de16e94d120ae2cb6683b54d44e7783e89a1e7eff65636222aa1fbd27c187",
   "checklist": "sha256:d966945480c8de312efa1269962238d74e5f5fb72e2c7fa685058334bf6c8701",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"
   },
-  "date": "2026-12-03",
+  "date": "2026-12-06",
   "images": {
-    "consulting": "sha256:10e71d4d3fbc2a6ef0881f48526b1b430af876c9a8f2ad874db14b600b9abd89",
-    "neutral": "sha256:2a5b575c53e4021b0e2e576bcb01419ed1646bc0051cf258fc4cc96929800af1"
+    "clinical": "sha256:359cd6357a814e0c7ce5a5fd5f2fcfeaee208cf00eb63b746b385f89b3c0c2af",
+    "consulting": "sha256:21c871c2fc1be44b8a99aee61af32931689c80770ae58b6a0f65abe72659bb46",
+    "editorial": "sha256:91ee029571b18f45c0bcb1d79867eeeeb23812ff87675811793750834cbf4129",
+    "midnight": "sha256:3478772b946f2efbd285cad4a667089ece556f6cd6b6dc4ab20bdfd2581afc84",
+    "neutral": "sha256:cb1ff8dcebc950e2b4a43279dbce715f0a7b106f454a088ecd75c272a9c46eb4",
+    "technical": "sha256:9fd868d9cee8c11b3f560cb9e0cd282586fd75e0f6222034d9a694401016ec99"
   },
   "answers": {
-    "consulting": {
+    "clinical": {
+      "as-marked": {
+        "answer": "yes",
+        "evidence": "First column is headed 'Assumption' in slate grey above a dark rule, so each bold row reads as an assumption."
+      },
+      "as-stated": {
+        "answer": "yes",
+        "evidence": "Rows state what is taken as true with values: 'Online orders grow at this year's rate' 25% a year, 'Fitting out a store as a hub costs' €1.2–1.5M."
+      },
+      "as-confidence": {
+        "answer": "yes",
+        "evidence": "Every row carries Medium, High or Low in the Confidence column, explained by the grey key 'Confidence: High, tested; Medium, partly tested; Low, untested'."
+      },
+      "as-confidence-few-levels": {
+        "answer": "yes",
+        "evidence": "Only three levels appear: two Medium, one High, two Low."
+      },
+      "as-not-colour-alone": {
+        "answer": "yes",
+        "evidence": "Each orange, green or red icon sits beside a square grey chip spelling Medium, High or Low."
+      },
+      "as-basis": {
+        "answer": "yes",
+        "evidence": "Last grey line reads 'Set by Finance from FY26 actuals and the Lyon pilot'."
+      },
+      "as-short": {
+        "answer": "yes",
+        "evidence": "Longest assumption, 'Shoppers move to delivery when a store shuts', is eight words on one line."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Header labels Assumption, Value and Confidence sit directly above their own columns of text, values and chips."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Column label 'Confidence' is the same word the key line below the table opens with."
+      },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: a three-column table of five bold assumptions, right-aligned values such as '25% a year' and '€62', and grey square-cornered confidence chips (Medium, High, Low)."
+        "evidence": "No horizontal bars: a three-column text table with hairline row dividers on white."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Slate-grey header labels on the white slide read clearly at medium weight."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Five rows are separated by thin grey hairlines and padding, with no blank spacer rows or columns."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Bold dark slate assumption text and regular value text sit on plain white with strong contrast."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "Tags are single words: Medium, High, Low."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "Each square grey chip, e.g. 'Medium' on the first row, renders on one line."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "Tags use the adjectives High, Medium and Low as confidence status."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "The chip text names the level, so 'Low' on the leases row reads without the red icon."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "Both Medium rows use the orange '!' icon with the same grey chip; both Low rows use the red minus icon."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "Dark bold chip text on a very light grey square chip is high contrast."
+      }
+    },
+    "consulting": {
+      "as-marked": {
+        "answer": "yes",
+        "evidence": "Grey 'Assumption' header heads the left column over a black rule, marking the five bold rows as assumptions."
+      },
+      "as-stated": {
+        "answer": "yes",
+        "evidence": "'Delivery baskets keep their value' gives €62 and 'Leases end early without a penalty' gives 5 leases, each a stated premise with a unit."
+      },
+      "as-confidence": {
+        "answer": "yes",
+        "evidence": "Confidence column shows a word chip per row; the key line 'Confidence: High, tested; Medium, partly tested; Low, untested' explains them."
+      },
+      "as-confidence-few-levels": {
+        "answer": "yes",
+        "evidence": "Scale is High, Medium, Low: three levels."
+      },
+      "as-not-colour-alone": {
+        "answer": "yes",
+        "evidence": "The green plus on row two is paired with the word 'High' in its chip, so colour is not needed."
+      },
+      "as-basis": {
+        "answer": "yes",
+        "evidence": "Footer line 'Set by Finance from FY26 actuals and the Lyon pilot' names who set them and from what."
+      },
+      "as-short": {
+        "answer": "yes",
+        "evidence": "Assumptions run five to eight words, e.g. 'Delivery baskets keep their value' is five."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "'Value' label sits over €62, 30% and 5 leases, clearly naming that column."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Header term 'Confidence' matches the 'Confidence:' key under the table word for word."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars: rows of near-black text with values and chip tags, no bar marks."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Mid-grey column labels on white are legible at about 20 px medium weight."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Rows have even padding with light grey rules between them; no empty row is inserted."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black navy body text on white; the two grey footnote lines are still clearly readable."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "Longest tag is 'Medium', six characters."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "'High' and both 'Low' chips are compact single-line boxes."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "Status tags are descriptive levels Medium/High/Low."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "'Medium' on the hub-cost row is readable as text independent of the orange icon."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "Rows 1 and 3 Medium share orange '!' and the same light grey chip fill; rows 4 and 5 Low share red."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "Black text inside light grey chips on white reads with high contrast."
+      }
+    },
+    "editorial": {
+      "as-marked": {
+        "answer": "yes",
+        "evidence": "Letter-spaced brown-grey header 'Assumption' on the cream slide labels the column of statements."
+      },
+      "as-stated": {
+        "answer": "yes",
+        "evidence": "'Shoppers move to delivery when a store shuts' 30% and 'Online orders grow at this year's rate' 25% a year state premises with values."
+      },
+      "as-confidence": {
+        "answer": "yes",
+        "evidence": "Beige chips give Medium/High/Low per row; the brown-grey key line defines tested, partly tested, untested."
+      },
+      "as-confidence-few-levels": {
+        "answer": "yes",
+        "evidence": "Three levels only across five rows."
+      },
+      "as-not-colour-alone": {
+        "answer": "yes",
+        "evidence": "Words in the beige chips carry the level next to the amber, dark green and crimson icons."
+      },
+      "as-basis": {
+        "answer": "yes",
+        "evidence": "Under the key, 'Set by Finance from FY26 actuals and the Lyon pilot' shows the basis."
+      },
+      "as-short": {
+        "answer": "yes",
+        "evidence": "Each assumption fits on one line in the cream table, none over nine words."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Spaced header labels over the cream table align left with Assumption, Value, Confidence columns."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Confidence' header and the 'Confidence:' key line use the same plain word."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: a text table on cream with beige tag chips."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Brown-grey header text on the off-white cream background is clearly legible."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Thin warm-grey rules divide rows; spacing is padding, no blank rows."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black bold sans assumptions on cream have strong contrast."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "Beige chips hold one word each: 'Medium', 'High', 'Low'."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "The 'Medium' chip on row 3 is one line of text in a short beige box."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "Chip words are confidence adjectives."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "Text 'High' on the beige chip reads without its dark green plus."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "Both Medium tags use amber '!' with beige fill; both Low tags use crimson minus with the same beige fill."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on pale beige chips contrasts strongly."
+      }
+    },
+    "midnight": {
+      "as-marked": {
+        "answer": "yes",
+        "evidence": "Grey 'Assumption' header above a white rule on the navy slide labels the bold white rows."
+      },
+      "as-stated": {
+        "answer": "yes",
+        "evidence": "White rows like 'Leases end early without a penalty' with '5 leases' state what is assumed with a value."
+      },
+      "as-confidence": {
+        "answer": "yes",
+        "evidence": "Dark pill chips say Medium/High/Low; the grey key line on navy explains each level."
+      },
+      "as-confidence-few-levels": {
+        "answer": "yes",
+        "evidence": "High, Medium, Low: three levels."
+      },
+      "as-not-colour-alone": {
+        "answer": "yes",
+        "evidence": "White words in the pills accompany yellow '!', mint plus and pink minus icons."
+      },
+      "as-basis": {
+        "answer": "yes",
+        "evidence": "Grey line 'Set by Finance from FY26 actuals and the Lyon pilot' sits under the table on navy."
+      },
+      "as-short": {
+        "answer": "yes",
+        "evidence": "White assumption lines are short; 'Fitting out a store as a hub costs' is eight words."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Grey header labels on navy sit above their columns, e.g. 'Confidence' over the pill chips."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Header 'Confidence' repeats as 'Confidence:' in the grey key on navy."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars: white text rows on navy with pill-shaped tags."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Light grey header labels on very dark navy are readable."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Subtle slate rules between rows on navy; no blank spacer rows."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Bold white assumption text on near-black navy has very high contrast."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "Pills read 'Medium', 'High', 'Low'."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "Each rounded dark pill holds one line of white text."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "Pills use status adjectives for confidence."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "'Low' in white text is readable regardless of the pink minus icon."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "Both Medium pills pair with yellow '!' and the same dark slate fill; both Low with pink minus."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "White text on a slate-navy pill is strongly contrasted."
       }
     },
     "neutral": {
+      "as-marked": {
+        "answer": "yes",
+        "evidence": "Grey header 'Assumption' on white heads the column of bold black statements."
+      },
+      "as-stated": {
+        "answer": "yes",
+        "evidence": "'Delivery baskets keep their value' €62 and 'Fitting out a store as a hub costs' €1.2–1.5M are premises with currency units."
+      },
+      "as-confidence": {
+        "answer": "yes",
+        "evidence": "Rounded pale pills give Medium/High/Low; key line 'Confidence: High, tested; Medium, partly tested; Low, untested' sits below."
+      },
+      "as-confidence-few-levels": {
+        "answer": "yes",
+        "evidence": "Three-level scale used in all five rows."
+      },
+      "as-not-colour-alone": {
+        "answer": "yes",
+        "evidence": "Rounded pills carry the words next to the brown '!', dark teal plus and red minus icons."
+      },
+      "as-basis": {
+        "answer": "yes",
+        "evidence": "'Set by Finance from FY26 actuals and the Lyon pilot' is the second grey footnote line."
+      },
+      "as-short": {
+        "answer": "yes",
+        "evidence": "All five black assumptions are single lines of five to eight words."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "'Assumption', 'Value', 'Confidence' labels align left with the content beneath each."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The key below uses 'Confidence' just like the column label."
+      },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: the same assumption table drawn with rounded pill chips for confidence, the last row 'Five leases end early without a penalty' has an empty Value cell, and two grey footnotes sit below."
+        "evidence": "No bars: a white text table with rounded tag pills."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Medium grey header text on white is legible."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Light grey row rules and padding; no empty rows between entries."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Black bold text on pure white, grey footnote readable."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "Pill tags are one word each."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "Rounded 'High' pill on row two holds a single line."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "Tags read as adjectives of confidence: High, Medium, Low."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "'Medium' text inside the pill names the level without the brown icon."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "Medium pills on rows 1 and 3 match in pale grey fill and brown '!'; Low pills on rows 4 and 5 match."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "Black text on a pale grey rounded pill has high contrast."
+      }
+    },
+    "technical": {
+      "as-marked": {
+        "answer": "yes",
+        "evidence": "Slate header 'Assumption' in a wide grotesk on the pale blue-white slide marks the rows as assumptions."
+      },
+      "as-stated": {
+        "answer": "yes",
+        "evidence": "'Online orders grow at this year's rate' 25% a year and 'Shoppers move to delivery when a store shuts' 30% state premises with units."
+      },
+      "as-confidence": {
+        "answer": "yes",
+        "evidence": "Blue-grey chips show Medium/High/Low; grey key explains tested, partly tested, untested."
+      },
+      "as-confidence-few-levels": {
+        "answer": "yes",
+        "evidence": "Only High, Medium, Low appear."
+      },
+      "as-not-colour-alone": {
+        "answer": "yes",
+        "evidence": "Words sit in pale blue-grey chips beside the coloured circular icons."
+      },
+      "as-basis": {
+        "answer": "yes",
+        "evidence": "Basis line 'Set by Finance from FY26 actuals and the Lyon pilot' under the key."
+      },
+      "as-short": {
+        "answer": "yes",
+        "evidence": "Widest row 'Shoppers move to delivery when a store shuts' still one line of eight words."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Slate labels sit directly above the three columns of the table."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Confidence' header matches the 'Confidence:' key beneath the table."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: grotesk text rows with chip tags on a pale blue-white slide."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark slate header labels on near-white background are clearly readable."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Blue-grey hairlines between rows; no inserted empty rows or columns."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy bold text on the pale background contrasts strongly."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "Chips say 'Medium', 'High', 'Low'."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "Each pale blue-grey chip is a single line."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "Confidence tags are descriptive adjectives."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "'Low' on the leases row is readable as text without the red minus."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "Repeated Medium chips share blue-grey fill and brown '!'; repeated Low chips share red minus."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on pale blue-grey chips contrasts well."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:7bbb6afe912af2f035e87b2a3b4e1b2a211f4593c774757474c45180c312ebdf",
+      "checklist": "sha256:d966945480c8de312efa1269962238d74e5f5fb72e2c7fa685058334bf6c8701",
+      "images": {
+        "consulting": "sha256:10e71d4d3fbc2a6ef0881f48526b1b430af876c9a8f2ad874db14b600b9abd89",
+        "neutral": "sha256:2a5b575c53e4021b0e2e576bcb01419ed1646bc0051cf258fc4cc96929800af1"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: a three-column table of five bold assumptions, right-aligned values such as '25% a year' and '€62', and grey square-cornered confidence chips (Medium, High, Low)."
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: the same assumption table drawn with rounded pill chips for confidence, the last row 'Five leases end early without a penalty' has an empty Value cell, and two grey footnotes sit below."
+          }
+        }
+      }
+    }
+  ]
 }

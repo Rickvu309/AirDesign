@@ -1,36 +1,377 @@
 {
   "block": "list",
   "variant": "bullet",
-  "definition": "sha256:f3c6771ad83c2576d5167e82c6acb9fd177729919ba69fececb12add0ccd2640",
-  "checklist": "sha256:29390ebdf368e3847ab6d87f30fd89a48fb94e9f0251e255dc046b65e3b09734",
+  "definition": "sha256:c1bba13de2416ea398392bda87aa2ea5fd0f24ef10468be63f1baf7604384bbc",
+  "checklist": "sha256:fc3aba300e68b96b4581cfd3d333ffd1461c8dba62776fd0a8586e8653971376",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"
   },
-  "date": "2026-12-03",
+  "date": "2026-12-06",
   "images": {
-    "editorial": "sha256:e800c1877e0aba7fd5a1e7f9811bd7686679d54c67a87ebcb6975f79a50b82ff",
-    "clinical": "sha256:cdf03a00a0a7a34e829b587f4648ce5c6b3329b25aa05c072e8c55a95ff25ec0",
-    "consulting": "sha256:8bfd50658ce228aa9afcc3df5aa04452ee9d73fd7e57784d850993d2a4d44004"
+    "clinical": "sha256:8b18cdcd6132fff5dbc57bf88982f7aee0e0c82c0e2033976d247955816e4302",
+    "consulting": "sha256:b3576b41f765e518ad39d743ce6d65c9fac2d7da7e1495db03ea9f907e60e734",
+    "editorial": "sha256:2cbdf2d773c34aea60f6523dbc117aff6a343f5449f42bd76c951ef86553f6b8",
+    "midnight": "sha256:931e6a7ec0c85dc1279d039517432425dd1434a0812ff6fcf1f42090f3790a0b",
+    "neutral": "sha256:d75a082d2ebb54a3ae49485ac5849f3028e9446287386faf2d052a9aad01e1f5",
+    "technical": "sha256:a9de631e6887dba0a136785f4af76850ad9c59364897b4a2c44e470d471f3646"
   },
   "answers": {
     "clinical": {
+      "list-length": {
+        "answer": "yes",
+        "evidence": "Five bullets from 'Delivery dates' to 'Live chat answers'."
+      },
+      "list-flat": {
+        "answer": "yes",
+        "evidence": "All five bullets sit at one indent with the same small dot."
+      },
+      "list-similar-lengths": {
+        "answer": "yes",
+        "evidence": "Shortest 'Delivery dates stay vague until checkout' vs longest 'Returns by post take longer than returns in a store', under twice."
+      },
+      "list-varied-starts": {
+        "answer": "yes",
+        "evidence": "Items start Delivery, Returns, App, Loyalty, Live; no articles."
+      },
+      "list-no-argument": {
+        "answer": "yes",
+        "evidence": "Each bullet names one friction; no chain of causes."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Each is bold noun subject plus present-tense verb, e.g. 'App prices differ from…'."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Not ordered: frictions marked with small round bullets, no ranking."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Small dark bullet dots mark each unranked friction."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Heading 'Customers named five frictions in 42 interviews' above a grey rule."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Bullets end on 'checkout', 'store', 'shelf' with no punctuation."
+      },
       "list-item-icon-consistency": {
         "answer": "n/a",
-        "evidence": "No icons on list items: the five frictions use small plain round bullets in a sans font, starting 'Delivery dates stay vague until checkout'."
+        "evidence": "No icons: plain round bullet dots before bold lead words."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Dark slate humanist text on white is high contrast."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark slate semibold heading on white is clearly readable."
       }
     },
     "consulting": {
+      "list-length": {
+        "answer": "yes",
+        "evidence": "The serif heading introduces exactly five bullet items."
+      },
+      "list-flat": {
+        "answer": "yes",
+        "evidence": "One level: five bullets aligned at the same left edge, no sub-items."
+      },
+      "list-similar-lengths": {
+        "answer": "yes",
+        "evidence": "Lines span roughly 480–590 px; none is double another."
+      },
+      "list-varied-starts": {
+        "answer": "yes",
+        "evidence": "Bold first words differ: Delivery, Returns, App, Loyalty, Live."
+      },
+      "list-no-argument": {
+        "answer": "yes",
+        "evidence": "'Loyalty points are hard to find at checkout' is a plain observation, not a causal argument."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "All items follow bold noun phrase + verb clause, e.g. 'Returns by post take longer…'."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "No order or ranking: five frictions from delivery dates to live chat marked with plain round bullet dots and no numbers or shares."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Round bullets mark the five unranked items."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Serif heading 'Customers named five frictions in 42 interviews' leads in."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "'Live chat answers come too late to save an order' ends with no trailing mark; same for others."
+      },
       "list-item-icon-consistency": {
         "answer": "n/a",
-        "evidence": "No icons on list items: serif title over five sans entries marked with identical small dot bullets, the longest being 'Returns by post take longer than returns in a store'."
+        "evidence": "No icons: plain bullet dots with bold-led sans text."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black navy text on white is strong contrast."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Large near-black serif heading on white has high contrast."
       }
     },
     "editorial": {
+      "list-length": {
+        "answer": "yes",
+        "evidence": "Five bullet items on the cream slide."
+      },
+      "list-flat": {
+        "answer": "yes",
+        "evidence": "Single level of larger round bullets, no nesting."
+      },
+      "list-similar-lengths": {
+        "answer": "yes",
+        "evidence": "'App prices differ from the prices on the shelf' and 'Delivery dates stay vague until checkout' are close in length."
+      },
+      "list-varied-starts": {
+        "answer": "yes",
+        "evidence": "No two items share a first word; no 'The' or 'A' leads."
+      },
+      "list-no-argument": {
+        "answer": "yes",
+        "evidence": "Items list separate frictions without cause-and-effect reasoning."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Each bullet pairs a bold subject with a predicate in the same tense."
+      },
       "list-item-numbering": {
         "answer": "n/a",
-        "evidence": "Not ordered: 'Customers named five frictions in 42 interviews' lists five unranked frictions with no shares or sequence, shown with round bullets on the cream slide."
+        "evidence": "Not ordered: dark round bullets on cream, no rank."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Round bullets mark each friction."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Serif heading above a warm-grey rule introduces the list."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Each bullet on cream stops on a plain final word: 'checkout', 'store', 'shelf', 'checkout', 'order'."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons: solid dark bullet dots on cream."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Item text in a dark brown-black grotesk, bold lead words and regular rest, reads crisply over the warm off-white page."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark serif heading on cream reads clearly."
+      }
+    },
+    "midnight": {
+      "list-length": {
+        "answer": "yes",
+        "evidence": "Five white bullets on navy."
+      },
+      "list-flat": {
+        "answer": "yes",
+        "evidence": "One level of white dots, all at one indent."
+      },
+      "list-similar-lengths": {
+        "answer": "yes",
+        "evidence": "Longest white line 'Returns by post take longer than returns in a store' is under twice 'Delivery dates stay vague until checkout'."
+      },
+      "list-varied-starts": {
+        "answer": "yes",
+        "evidence": "White bold starts Delivery, Returns, App, Loyalty, Live differ."
+      },
+      "list-no-argument": {
+        "answer": "yes",
+        "evidence": "Five standalone friction statements, no reasoning chain."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Same pattern: bold noun phrase then clause, e.g. 'Delivery dates stay vague…'."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Not ordered: the five frictions on navy are marked with white round bullets, starting 'Delivery dates' and ending 'Live chat answers'."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "White round bullets mark unranked items."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "White heading 'Customers named five frictions in 42 interviews' above a slate rule."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "White bullet lines close cleanly on their last noun, e.g. 'a store' and 'the shelf'."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons: white round bullets on navy."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "White text on near-black navy is very high contrast."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White semibold heading on navy is very high contrast."
+      }
+    },
+    "neutral": {
+      "list-length": {
+        "answer": "yes",
+        "evidence": "Five black bullets under the heading."
+      },
+      "list-flat": {
+        "answer": "yes",
+        "evidence": "All items share one bullet style at one level."
+      },
+      "list-similar-lengths": {
+        "answer": "yes",
+        "evidence": "'Loyalty points are hard to find at checkout' and 'Live chat answers come too late to save an order' are similar lengths."
+      },
+      "list-varied-starts": {
+        "answer": "yes",
+        "evidence": "Five distinct opening words, none an article."
+      },
+      "list-no-argument": {
+        "answer": "yes",
+        "evidence": "'Returns by post take longer than returns in a store' is a comparison, not an argument."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Every bullet is bold subject + verb phrase."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Not ordered: black round bullets on white, no numbers."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Black bullet dots precede each item."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Bold black heading with grey rule introduces the five items."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "'App prices differ from the prices on the shelf' and others end without punctuation."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons: each of the five items starts with a plain black round bullet followed by a bold lead phrase such as 'App prices'."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Black sans text on white is maximal contrast."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Large black heading on white is high contrast."
+      }
+    },
+    "technical": {
+      "list-length": {
+        "answer": "yes",
+        "evidence": "Five bullets in the wide grotesk."
+      },
+      "list-flat": {
+        "answer": "yes",
+        "evidence": "One level of small navy dots, tightly spaced."
+      },
+      "list-similar-lengths": {
+        "answer": "yes",
+        "evidence": "Lines run about 530–660 px wide; none doubles another."
+      },
+      "list-varied-starts": {
+        "answer": "yes",
+        "evidence": "Bold leads Delivery dates, Returns by post, App prices, Loyalty points, Live chat answers all differ."
+      },
+      "list-no-argument": {
+        "answer": "yes",
+        "evidence": "Five separate friction points with no reasoning chain."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Parallel bold noun + verb clause in each, e.g. 'Loyalty points are hard to find'."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Not ordered: small navy bullet dots on pale blue-white."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Small dot bullets mark each unranked item."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Navy heading 'Customers named five frictions in 42 interviews' sits above a blue-grey rule."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No trailing marks; last item ends on 'order'."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons: tiny navy dots before bold grotesk text."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy text on near-white pale blue is high contrast."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy semibold heading on the pale background reads clearly."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:f3c6771ad83c2576d5167e82c6acb9fd177729919ba69fececb12add0ccd2640",
+      "checklist": "sha256:29390ebdf368e3847ab6d87f30fd89a48fb94e9f0251e255dc046b65e3b09734",
+      "images": {
+        "editorial": "sha256:e800c1877e0aba7fd5a1e7f9811bd7686679d54c67a87ebcb6975f79a50b82ff",
+        "clinical": "sha256:cdf03a00a0a7a34e829b587f4648ce5c6b3329b25aa05c072e8c55a95ff25ec0",
+        "consulting": "sha256:8bfd50658ce228aa9afcc3df5aa04452ee9d73fd7e57784d850993d2a4d44004"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "No icons on list items: the five frictions use small plain round bullets in a sans font, starting 'Delivery dates stay vague until checkout'."
+          }
+        },
+        "consulting": {
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "No icons on list items: serif title over five sans entries marked with identical small dot bullets, the longest being 'Returns by post take longer than returns in a store'."
+          }
+        },
+        "editorial": {
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "Not ordered: 'Customers named five frictions in 42 interviews' lists five unranked frictions with no shares or sequence, shown with round bullets on the cream slide."
+          }
+        }
+      }
+    }
+  ]
 }

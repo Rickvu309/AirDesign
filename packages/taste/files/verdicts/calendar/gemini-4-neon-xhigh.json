@@ -1,21 +1,40 @@
 {
   "block": "calendar",
-  "definition": "sha256:c7627339dd246dbd8c543fccd30ea9343618df8a293bb19d475b7a580d466343",
+  "definition": "sha256:9d1735cf750507c9a90df98fe7d5d7e6b0d5f94a9e1701b6088884f83d5749c6",
   "checklist": "sha256:e27b7c8e3655a6f131ef26cd4c68e239ca849ba3d4f205082be1b64beacf8f1e",
   "judge": {
     "vendor": "google",
     "model": "gemini-4-neon-xhigh"
   },
-  "date": "2026-12-03",
-  "images": {
-    "neutral": "sha256:f8a38acf89e1f2cc514f74ee7615b7cfadb15e8714ce081048843c218c9c5021"
-  },
-  "answers": {
-    "neutral": {
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No category labels beside horizontal bars: beneath 'Library opens on 22 September', the slide draws a seven-column September 2027 monthly grid (Mon–Sun, days 1–30) with events placed inside cells, such as blue '↔ Book drive' on days 11–13 and bold blue 'Opening day' on 22."
-      }
+  "date": "2026-12-06",
+  "images": {},
+  "answers": {},
+  "history": [
+    {
+      "definition": "sha256:c7627339dd246dbd8c543fccd30ea9343618df8a293bb19d475b7a580d466343",
+      "checklist": "sha256:e27b7c8e3655a6f131ef26cd4c68e239ca849ba3d4f205082be1b64beacf8f1e",
+      "images": {
+        "neutral": "sha256:f8a38acf89e1f2cc514f74ee7615b7cfadb15e8714ce081048843c218c9c5021"
+      },
+      "date": "2026-12-06",
+      "answers": {
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category labels beside horizontal bars: beneath 'Library opens on 22 September', the slide draws a seven-column September 2027 monthly grid (Mon–Sun, days 1–30) with events placed inside cells, such as blue '↔ Book drive' on days 11–13 and bold blue 'Opening day' on 22."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": [
+            "The wave 2 re-ask replaces these answers with judgments on the current drawing from Claude Opus 5.5 and GPT-6.2 Sol."
+          ],
+          "settledBy": []
+        }
+      ]
     }
-  }
+  ]
 }

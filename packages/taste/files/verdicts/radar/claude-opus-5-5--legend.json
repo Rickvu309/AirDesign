@@ -1,7 +1,7 @@
 {
   "block": "radar",
   "variant": "legend",
-  "definition": "sha256:5d11bf1db40cfaa73e546bbf48b525a14903b688417da0363ddde9f0e81a5db5",
+  "definition": "sha256:9a166fe98d28a9da81490389addc3215db112e48bd82d459c1e7ab0d471baa61",
   "checklist": "sha256:e85fbff1bfec8cc441f1791187b3627ebee06919ac408ac7ddf4751adb6bdf26",
   "judge": {
     "vendor": "anthropic",
@@ -9,529 +9,1062 @@
   },
   "date": "2026-12-06",
   "images": {
-    "clinical": "sha256:5cddef8debc38a83a73b2038461bd80529b35555494fbed13dcdfa9ae98f69ed",
-    "consulting": "sha256:34f41b0847feb6abeaf9a2941c3fb8d4c419bb2557f536498d50e0e8bcad74c8",
-    "editorial": "sha256:cc35421f3ebefc1a33fb645e159ba77882071304135bc759f36db344658a2ea2",
-    "midnight": "sha256:158b58a39e39d4f0c6e72dfbad1a276c7aba09d64aebf52dbc833e3bc3addbd1",
-    "neutral": "sha256:c2f12b2ba384b80deebea0a5f9636ede18d24528b8c46824f9d1453f99c9775e",
-    "technical": "sha256:1551f2c90db5425f41cec9e36d08f08885766e1cec094572e0b3fcd166b1a37a"
+    "clinical": "sha256:1817ce24f3948228fcb3e1c40216f9c10ae6379455ebdf81c657b8a2b69491f2",
+    "consulting": "sha256:4a4d12fcce7518db99fe3e81c4e9a5731935a911f2920355b5421eac8060d2b9",
+    "editorial": "sha256:dd26d01e89acf1a99ff931ef32efe73ff8f6ff46de947ddf5ee1f48e6ce1f68b",
+    "midnight": "sha256:85df9abf32686da5a7bc656077c0fde127f0fc8f461280e37f3cd6fc0f953a4e",
+    "neutral": "sha256:86645c6db4db502a40dbcf35322e204ef40a48c53dd468fb1dd57e4b52fabc2a",
+    "technical": "sha256:fc372cfc646f54151ef64f7795166a4a1bd4f850ff110e3e682041b2c1c7f560"
   },
   "answers": {
     "clinical": {
       "radar-common-scale": {
         "answer": "yes",
-        "evidence": "Shared pale rings with 100 printed at the top of the outer ring and 50 on the vertical midline; subtitle states common scale 0 to 100."
+        "evidence": "One ring scale with 50 and 100 labelled at the top centre covers all six spokes; subtitle says common scale 0 to 100."
       },
       "radar-order": {
         "answer": "yes",
-        "evidence": "Spokes go clockwise Appointment access, Intake, Assessment, Follow-up, Referral closure, Discharge, a pathway order used by both near-parallel lines."
+        "evidence": "Spokes go Appointment access, Intake, Assessment, Follow-up, Referral closure, Discharge, a pathway order used by both profiles."
       },
       "radar-few-spokes": {
         "answer": "yes",
-        "evidence": "Six spokes, each name clear; the top pair Referral closure and Discharge sit above the 100 tick with space between them."
+        "evidence": "Six spokes; humanist sans names like Discharge and Referral closure are well separated."
       },
       "radar-overlay-readable": {
         "answer": "yes",
-        "evidence": "Blue solid and dark dashed outlines run only a few pixels apart with no fill, so both remain visible as two separate rings."
+        "evidence": "The two nearly parallel profiles are unfilled: mid-blue solid and dark dashed, both visible even a few points apart."
       },
       "radar-line-key": {
         "answer": "yes",
-        "evidence": "Key at top left shows a blue solid swatch for North and a dark dashed swatch for South; the lines keep that styling everywhere they touch."
+        "evidence": "Key at top left shows a mid-blue solid swatch for North and a dark dashed swatch for South; dash pattern separates the lines."
       },
       "radar-no-area": {
         "answer": "yes",
-        "evidence": "Title 'North and South scored within four points on every measure' is about per-measure scores, not polygon area."
+        "evidence": "Title says scores were within four points on every measure, a criteria-level claim."
       },
       "legend-only-if-needed": {
         "answer": "yes",
-        "evidence": "The two outlines nearly coincide all round, leaving no room for direct labels, so the separate North/South key is warranted."
+        "evidence": "The solid and dashed lines run only a few points apart around the whole hexagon, leaving no room for clear direct labels, so the key is justified."
       },
       "legend-stack-order": {
         "answer": "n/a",
-        "evidence": "No stack: the chart is two overlapping radar outlines, and the key lists just North then South."
+        "evidence": "No stack with a separate key: two line profiles on a radar, keyed North then South."
       },
       "legend-unboxed": {
         "answer": "yes",
-        "evidence": "The North and South key sits as bare swatches and text above the chart, with no frame around it."
+        "evidence": "North and South key entries sit on the white background without any border box."
       },
       "legend-second-cue": {
         "answer": "yes",
-        "evidence": "Key swatches are solid for North and dashed for South, matching line styles, so they can be matched without colour."
+        "evidence": "Key swatches show solid versus dashed line style, matching the line patterns, not colour alone."
       },
       "legend-contrast": {
         "answer": "yes",
-        "evidence": "Key text 'North' and 'South' is near-black on white."
+        "evidence": "Key text 'North' and 'South' is dark grey on white, clearly readable."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each criterion name sits at its spoke end, e.g. Intake directly under the lower-right spoke; 100 and 50 sit on the scale rings."
+        "evidence": "Each criterion name sits at its spoke's tip; the 100 and 50 ticks sit on the top rings."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The title's 'every measure' refers to the six criteria named on the spokes; North and South in the key match the title."
+        "evidence": "Key names North and South are the same words as in the title."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "Spoke names, the key words and the 100/50 ticks are all horizontal."
+        "evidence": "Spoke names, tick labels and key text are all horizontal."
       },
       "label-long-category": {
         "answer": "n/a",
-        "evidence": "No very long category: 'Appointment access' is the longest and is printed fully at right."
+        "evidence": "No very long category name: 'Appointment access' is the longest of six short spoke names."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: a hexagonal radar with a line key."
+        "evidence": "No category labels beside horizontal bars: labels sit around a radar."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Spoke labels are dark grey on white; the slate 100 tick overlaps the outer ring but remains readable."
+        "evidence": "Dark spoke labels on white have strong contrast; the slate 100 and 50 ticks are also legible."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Bold charcoal title top left above a slate subtitle."
+        "evidence": "Bold title 'North and South scored within four points on every measure'."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The blue outline sits just outside the dashed one on all six spokes, a small even gap, which supports 'within four points on every measure'."
+        "evidence": "The solid and dashed outlines nearly coincide on all six spokes, showing the small gap the title states."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle names care pathway audit scores, East Wharf clinics, 2025 and the 0 to 100 scale."
+        "evidence": "Subtitle gives care pathway audit scores, East Wharf clinics, 2025."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Charcoal bold headline on white; slate subtitle on white at large size reads clearly."
+        "evidence": "Near-black bold title and slate subtitle on white read clearly."
       }
     },
     "consulting": {
       "radar-common-scale": {
         "answer": "yes",
-        "evidence": "All spokes measured against the same grey rings, with grey 100 at the top ring and 50 at the halfway ring on the vertical, scale 0 to 100 per subtitle."
+        "evidence": "Shared rings with 50 and 100 at the top apply across spokes; both profiles near 90 on Follow-up read on the same scale."
       },
       "radar-order": {
         "answer": "yes",
-        "evidence": "Bright blue and navy dashed lines share the clockwise order Appointment access, Intake, Assessment, Follow-up, Referral closure, Discharge."
+        "evidence": "Pathway order around the radar, with Follow-up between Assessment and Referral closure, same for North and South."
       },
       "radar-few-spokes": {
         "answer": "yes",
-        "evidence": "Only six criteria; Follow-up and Appointment access have generous side margins and none collide."
+        "evidence": "Six criteria; Intake and Assessment labels at the bottom are well apart."
       },
       "radar-overlay-readable": {
         "answer": "yes",
-        "evidence": "Royal-blue solid and navy dashed rings, both unfilled and nearly concentric, stay individually visible across the whole hexagon."
+        "evidence": "Electric-blue solid and black dashed outlines, no fill; both lines remain distinct though close."
       },
       "radar-line-key": {
         "answer": "yes",
-        "evidence": "Top-left key pairs a bright blue solid stroke with North and a navy dashed stroke with South; the chart lines keep those styles."
+        "evidence": "Top-left key: electric-blue solid line = North, black dashed line = South; the dashes distinguish them all round."
       },
       "radar-no-area": {
         "answer": "yes",
-        "evidence": "Navy headline reports a score gap of four points per measure, not area or roundness."
+        "evidence": "Headline speaks of points on every measure, not polygon area."
       },
       "legend-only-if-needed": {
         "answer": "yes",
-        "evidence": "The blue and navy outlines are almost on top of each other at every vertex, so direct labels would crowd; a key is the clearer choice here."
+        "evidence": "Profiles track within a hair of each other on all six spokes, so direct labels could not name them clearly; the key is warranted."
       },
       "legend-stack-order": {
         "answer": "n/a",
-        "evidence": "No stacked chart: two radar outlines with a two-entry key, North then South."
+        "evidence": "No stack with a separate key: the key lists two radar lines, electric-blue North and dashed South."
       },
       "legend-unboxed": {
         "answer": "yes",
-        "evidence": "Key entries float on the white slide above the chart with no border or shaded panel."
+        "evidence": "The key line samples and names float on white with no frame."
       },
       "legend-second-cue": {
         "answer": "yes",
-        "evidence": "Solid vs dashed swatches in the key match the solid blue and dashed navy lines, a cue beyond colour."
+        "evidence": "Key uses solid versus dashed swatches, matching the line styles on the radar."
       },
       "legend-contrast": {
         "answer": "yes",
-        "evidence": "Key labels are dark navy on white."
+        "evidence": "Black key labels on white are high contrast."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Spoke names sit beyond their spoke tips and the key words sit right after their swatches."
+        "evidence": "Spoke labels such as Discharge sit at their own axis tips."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "North and South in the key are the same names used in the navy headline."
+        "evidence": "North and South in the key match the headline terms."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All chart text, including 'Referral closure' at the angled top-left spoke, is horizontal."
+        "evidence": "All labels, including the right-hand 'Appointment access', are horizontal."
       },
       "label-long-category": {
         "answer": "n/a",
-        "evidence": "No very long name; the six criteria are one or two words and print untrimmed."
+        "evidence": "No very long category name: six short criteria like Intake and Discharge."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No category labels beside horizontal bars: instead six criterion names sit at the tips of a radar, with Follow-up at left and Appointment access at right of the blue and navy rings."
+        "evidence": "No category labels beside horizontal bars: a legend-keyed radar whose criterion names, Referral closure through Intake, ring an electric-blue and dashed pair of outlines."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Navy spoke names on white; grey 100/50 ticks are lighter but legible on white."
+        "evidence": "Black spoke names on white are clearly legible."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Large bold navy title spans the top of the white slide."
+        "evidence": "Heavy navy-black headline across the top."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "Blue and navy lines stay a hair apart at every spoke near 85 to 95, consistent with 'within four points on every measure'."
+        "evidence": "Electric-blue and dashed black outlines almost overlap on every spoke, supporting the four-point claim."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Grey subtitle covers measure, East Wharf clinics, 2025 and the 0 to 100 scale."
+        "evidence": "Grey subtitle names audit scores, East Wharf clinics, 2025."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Very dark navy title on white; grey subtitle on white is readable at its size."
+        "evidence": "The four-points headline is heavy navy-black on white, very high contrast; the grey subtitle beneath is a large size and readable."
       }
     },
     "editorial": {
       "radar-common-scale": {
         "answer": "yes",
-        "evidence": "One set of warm-grey rings on cream for all spokes, taupe 100 at the top ring and 50 halfway; subtitle says common scale 0 to 100."
+        "evidence": "Warm grey rings labelled 50 and 100 at top centre on cream give one scale to all spokes."
       },
       "radar-order": {
         "answer": "yes",
-        "evidence": "Rust solid and charcoal dashed profiles follow the same clockwise pathway order from Appointment access round to Discharge."
+        "evidence": "Spokes follow care-pathway order clockwise from Appointment access; rust and dashed profiles share it."
       },
       "radar-few-spokes": {
         "answer": "yes",
-        "evidence": "Six names in the editorial sans; 'Referral closure' and 'Discharge' sit side by side above the 100 tick without touching."
+        "evidence": "Six spokes; grotesque-sans labels such as Referral closure and Discharge have clear space."
       },
       "radar-overlay-readable": {
         "answer": "yes",
-        "evidence": "Rust and charcoal dashed outlines run close but unfilled over the cream, so both rings show clearly."
+        "evidence": "Rust solid outline and charcoal dashed outline are unfilled, both visible running side by side."
       },
       "radar-line-key": {
         "answer": "yes",
-        "evidence": "Key at top left shows a rust solid line for North and a black dashed line for South, matching the profiles."
+        "evidence": "Key on cream: rust solid swatch North, charcoal dashed swatch South; dash pattern distinguishes the close lines."
       },
       "radar-no-area": {
         "answer": "yes",
-        "evidence": "Title states the two clinics scored within four points on every measure; nothing about shape."
+        "evidence": "Title cites score gaps on every measure, not shape."
       },
       "legend-only-if-needed": {
         "answer": "yes",
-        "evidence": "The rust and dashed rings nearly overlap, leaving no clear place for direct labels, so the key earns its place."
+        "evidence": "Rust and dashed lines nearly coincide on every spoke, so direct labels would crowd; a separate key is needed."
       },
       "legend-stack-order": {
         "answer": "n/a",
-        "evidence": "No stack: two rust and charcoal radar outlines with a North/South key."
+        "evidence": "No stack with a separate key: the cream slide pairs a two-entry line key with a radar of outlines, the rust line hugging just outside the dashed one."
       },
       "legend-unboxed": {
         "answer": "yes",
-        "evidence": "The key is plain swatches and words on the cream ground, without an enclosing box."
+        "evidence": "Key sits directly on the cream background with no enclosing border."
       },
       "legend-second-cue": {
         "answer": "yes",
-        "evidence": "North's swatch is solid and South's is dashed, matching the line styles on the radar."
+        "evidence": "Rust solid and charcoal dashed swatches match line style as well as colour."
       },
       "legend-contrast": {
         "answer": "yes",
-        "evidence": "Key words are near-black on cream."
+        "evidence": "Charcoal key text on cream is readable."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Spoke names sit at their spoke ends on cream; key words sit right of their rust and dashed swatches."
+        "evidence": "Criterion names sit at their spoke ends, e.g. Follow-up at the left vertex."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Key names North and South repeat the headline's names exactly."
+        "evidence": "Key terms North and South match the title."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "Every label on the cream slide reads horizontally."
+        "evidence": "All text on the cream slide is horizontal."
       },
       "label-long-category": {
         "answer": "n/a",
-        "evidence": "No very long category; 'Appointment access' prints in full at right of the rust ring."
+        "evidence": "No very long category name: longest spoke label is 'Appointment access', fully shown."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "There are no bars at all on the cream slide; the criterion names Referral closure and Discharge float above a rust-and-charcoal radar hexagon rather than beside bars."
+        "evidence": "No category labels beside horizontal bars: on the cream slide six criterion names sit around a hexagon, Discharge at the top right."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Near-black spoke names on cream; taupe 100 and 50 ticks are lighter yet legible."
+        "evidence": "Charcoal spoke labels on cream contrast well."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Bold black headline across the top of the cream slide."
+        "evidence": "Bold charcoal title above the cream radar."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "Rust ring sits just outside the dashed ring by a small, even margin on all six spokes, as the four-point headline states."
+        "evidence": "The rust and dashed outlines sit a few points apart on all six spokes, as the title says."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Taupe subtitle names audit scores, East Wharf clinics, 2025, scale 0 to 100."
+        "evidence": "Warm-grey subtitle gives measure, East Wharf clinics and 2025."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Black title on cream is strong; warm-grey subtitle on cream is large and readable."
+        "evidence": "Charcoal title on cream legible; warm-grey subtitle readable at its size."
       }
     },
     "midnight": {
       "radar-common-scale": {
         "answer": "yes",
-        "evidence": "Faint slate rings on navy shared by all spokes; light-grey 100 at the top ring and 50 halfway, subtitle common scale 0 to 100."
+        "evidence": "Faint rings on navy marked 50 and 100 at top centre are one scale for all six spokes."
       },
       "radar-order": {
         "answer": "yes",
-        "evidence": "Periwinkle and white dashed rings follow the same clockwise order Appointment access, Intake, Assessment, Follow-up, Referral closure, Discharge."
+        "evidence": "Spoke sequence follows the pathway around the hexagon, same for periwinkle North and white dashed South."
       },
       "radar-few-spokes": {
         "answer": "yes",
-        "evidence": "Six white names on navy, all clear; the top pair sits above the 100 tick with a gap."
+        "evidence": "Six spokes; white labels like Follow-up and Assessment do not touch."
       },
       "radar-overlay-readable": {
         "answer": "yes",
-        "evidence": "Periwinkle solid and white dashed outlines run side by side without fill; the white dashes stay visible next to the blue on the dark ground."
+        "evidence": "Periwinkle solid and white dashed outlines on navy, no fill, both visible side by side."
       },
       "radar-line-key": {
         "answer": "yes",
-        "evidence": "Top-left key: periwinkle solid stroke for North, white dashed stroke for South, matching the rings."
+        "evidence": "Key on navy: periwinkle solid = North, white dashed = South; solid vs dashed distinguishes them along the hexagon."
       },
       "radar-no-area": {
         "answer": "yes",
-        "evidence": "White headline describes four-point score gaps on each measure, not area."
+        "evidence": "White headline names score differences per measure."
       },
       "legend-only-if-needed": {
         "answer": "yes",
-        "evidence": "The periwinkle and white rings almost coincide, so direct labels would collide; the key is justified."
+        "evidence": "Periwinkle and white dashed lines run tightly together around the radar, so a key is the clear way to name them."
       },
       "legend-stack-order": {
         "answer": "n/a",
-        "evidence": "No stack: navy slide with two radar outlines and a North/South key."
+        "evidence": "No stack with a separate key: key names two radar lines, periwinkle North and white dashed South."
       },
       "legend-unboxed": {
         "answer": "yes",
-        "evidence": "Key swatches and white words sit directly on navy with no frame."
+        "evidence": "Key entries sit on the navy background with no box."
       },
       "legend-second-cue": {
         "answer": "yes",
-        "evidence": "Solid periwinkle vs dashed white swatches mirror the line styles, a cue beyond hue."
+        "evidence": "Key shows white dashes for South and a solid periwinkle line for North, matching line style."
       },
       "legend-contrast": {
         "answer": "yes",
-        "evidence": "The key's 'North' beside a periwinkle stroke and 'South' beside a white dashed stroke are set in white over the deep navy, very high contrast."
+        "evidence": "White key text on navy is high contrast."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "White spoke names sit at each spoke tip; North and South follow their swatches in the key."
+        "evidence": "White spoke names sit at their axis tips, e.g. Intake at bottom right."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Key labels North and South match the white headline's wording."
+        "evidence": "North and South key words match the white headline."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All white label text on navy, including ticks, is horizontal."
+        "evidence": "All white labels on navy are horizontal."
       },
       "label-long-category": {
         "answer": "n/a",
-        "evidence": "No very long category; 'Appointment access' is printed whole at right in white."
+        "evidence": "No very long category name: six white one- or two-word spoke names."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "Bar alignment does not apply: the navy slide holds a periwinkle-and-white spider chart whose white names Assessment and Intake sit under its two lower spokes."
+        "evidence": "No category labels beside horizontal bars: the keyed North and South lines form a hexagonal radar whose six spoke names include Assessment at lower left."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "White spoke names on navy; grey 100/50 ticks on navy remain legible."
+        "evidence": "White labels on navy strongly contrast; grey 50 and 100 ticks also readable."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Bold white headline at top left on navy."
+        "evidence": "Bold white headline at top of the navy slide."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "Periwinkle ring sits just outside the white dashed ring all round, consistent with 'within four points on every measure'."
+        "evidence": "Periwinkle and white dashed outlines almost overlap on every spoke, matching the four-point claim."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Light-grey subtitle supplies measure, East Wharf clinics, 2025 and 0 to 100."
+        "evidence": "Light grey subtitle names audit scores, East Wharf clinics, 2025."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "White bold title on navy; cool grey subtitle on navy is clearly legible."
+        "evidence": "White title and light grey subtitle stand out on navy."
       }
     },
     "neutral": {
       "radar-common-scale": {
         "answer": "yes",
-        "evidence": "Light grey rings on white shared by all six spokes; grey 100 at the top ring, 50 halfway; subtitle common scale 0 to 100."
+        "evidence": "Light grey rings with 50 and 100 at the top serve all spokes; subtitle names a common 0 to 100 scale."
       },
       "radar-order": {
         "answer": "yes",
-        "evidence": "Cobalt solid and black dashed rings share one clockwise pathway order starting at Appointment access."
+        "evidence": "Neighbouring spokes are adjacent pathway steps, Intake next to Assessment; order shared by both lines."
       },
       "radar-few-spokes": {
         "answer": "yes",
-        "evidence": "Six spokes in a neo-grotesque face; Assessment and Intake below are well separated."
+        "evidence": "Six spokes; neo-grotesque labels sit clear of one another."
       },
       "radar-overlay-readable": {
         "answer": "yes",
-        "evidence": "Cobalt and black dashed outlines without fill run close together and both remain visible on white."
+        "evidence": "Royal-blue solid outline and black dashed outline are unfilled; both visible where they nearly touch at Appointment access."
       },
       "radar-line-key": {
         "answer": "yes",
-        "evidence": "Key at top left: cobalt solid for North, black dashed for South, matching the lines."
+        "evidence": "Key: royal-blue solid line North, black dashed line South; line style tells them apart all around."
       },
       "radar-no-area": {
         "answer": "yes",
-        "evidence": "Black headline states scores within four points on every measure, not polygon area."
+        "evidence": "Title states scores within four points on each measure."
       },
       "legend-only-if-needed": {
         "answer": "yes",
-        "evidence": "The cobalt and dashed rings almost overlap on every spoke, so a key reads more cleanly than direct labels."
+        "evidence": "Royal-blue and dashed lines hug each other on all spokes, so direct labels would be ambiguous; the key is justified."
       },
       "legend-stack-order": {
         "answer": "n/a",
-        "evidence": "No stack: two cobalt and black radar outlines with a two-entry key."
+        "evidence": "No stack with a separate key: key names two radar lines, royal-blue North and dashed South."
       },
       "legend-unboxed": {
         "answer": "yes",
-        "evidence": "North and South key sits on white with no border."
+        "evidence": "Key entries are unframed on white."
       },
       "legend-second-cue": {
         "answer": "yes",
-        "evidence": "Key swatches differ by solid vs dashed stroke, matching the profile lines."
+        "evidence": "Swatches show solid versus dashed lines, matching the radar outlines."
       },
       "legend-contrast": {
         "answer": "yes",
-        "evidence": "Just under the grey subtitle, the cobalt-swatch North and dashed-swatch South entries use solid black type on the plain white page."
+        "evidence": "The words North and South beside the royal-blue and dashed swatches are set in black on a plain white field, well above AA."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Black spoke names sit at spoke ends; key labels sit beside their swatches."
+        "evidence": "Each spoke name sits at its own axis end, e.g. Referral closure at top left."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "North and South in the key match the headline's names."
+        "evidence": "North and South in the key match the headline."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All black labels and grey ticks on the white slide are horizontal."
+        "evidence": "Every label is level."
       },
       "label-long-category": {
         "answer": "n/a",
-        "evidence": "No very long category; 'Referral closure' and 'Appointment access' print in full."
+        "evidence": "No very long category name: longest is 'Appointment access' at two words."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "Nothing bar-shaped here: the white slide shows cobalt and black dashed rings on a six-axis web, and Follow-up is the only label on the left, beside a spoke tip."
+        "evidence": "No category labels beside horizontal bars: neo-grotesque spoke names circle a hexagonal radar, with Follow-up alone at the left vertex."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Black spoke names on white; grey ticks readable on white."
+        "evidence": "Black spoke labels on white have strong contrast."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Bold black headline top left on white."
+        "evidence": "Bold black headline above the grey subtitle."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "Cobalt ring hugs the outside of the dashed ring on all six spokes, matching the four-point headline."
+        "evidence": "Royal-blue and dashed outlines nearly coincide on all six spokes, matching the title."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Grey subtitle gives measure, East Wharf clinics, 2025, 0 to 100."
+        "evidence": "Subtitle names audit scores, East Wharf clinics and 2025."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Black bold title on white; mid-grey subtitle large and readable."
+        "evidence": "Bold black 'North and South scored within four points' heading on white contrasts strongly, and the mid-grey 2025 subtitle is legible at its size."
       }
     },
     "technical": {
       "radar-common-scale": {
         "answer": "yes",
-        "evidence": "Pale blue-grey rings on the cool off-white ground for all spokes; slate 100 atop the outer ring, 50 halfway; subtitle common scale 0 to 100."
+        "evidence": "Blue-grey rings with 50 and 100 on the pale slide give one scale to every spoke."
       },
       "radar-order": {
         "answer": "yes",
-        "evidence": "Navy-blue solid and black dashed rings share the clockwise order Appointment access, Intake, Assessment, Follow-up, Referral closure, Discharge."
+        "evidence": "Pathway order around the radar from Appointment access to Discharge, used for both navy North and dashed South."
       },
       "radar-few-spokes": {
         "answer": "yes",
-        "evidence": "Six spokes in the wide technical font; even 'Appointment access' at right has room."
+        "evidence": "Six spokes; 'Appointment access' touches its spoke tip but stays clear of the other labels."
       },
       "radar-overlay-readable": {
         "answer": "yes",
-        "evidence": "Navy solid and black dashed outlines, unfilled, run close yet both visible on the pale ground."
+        "evidence": "Navy solid and dark dashed outlines are unfilled; both remain visible though only a few points apart."
       },
       "radar-line-key": {
         "answer": "yes",
-        "evidence": "Top-left key: navy solid stroke for North, black dashed for South, matching the rings."
+        "evidence": "Key: navy solid line North, dark dashed line South; solid versus dashed distinguishes the near-parallel lines."
       },
       "radar-no-area": {
         "answer": "yes",
-        "evidence": "Navy headline states a four-point gap per measure, not area."
+        "evidence": "Navy title names score gaps on every measure."
       },
       "legend-only-if-needed": {
         "answer": "yes",
-        "evidence": "The navy and dashed rings nearly coincide, so direct labels would be cramped; the key is needed."
+        "evidence": "Navy and dashed lines run so close on all spokes that direct labels could not separate them; the key is needed."
       },
       "legend-stack-order": {
         "answer": "n/a",
-        "evidence": "No stack: technical radar with two outlines and a North/South key."
+        "evidence": "No stack with a separate key: what is keyed here are radar outlines, navy solid and dark dashed, sitting a few points apart on six spokes."
       },
       "legend-unboxed": {
         "answer": "yes",
-        "evidence": "Key swatches and words sit on the pale ground with no box."
+        "evidence": "Key sits on the pale blue-white background with no border."
       },
       "legend-second-cue": {
         "answer": "yes",
-        "evidence": "Solid vs dashed swatches match the solid navy and dashed black lines."
+        "evidence": "Solid navy and dashed dark swatches match line style, not colour alone."
       },
       "legend-contrast": {
         "answer": "yes",
-        "evidence": "Legend text in the wide geometric face, North after a navy line and South after black dashes, is deep slate-navy on a faintly blue page, easily over 4.5:1."
+        "evidence": "Key labels at top left use dark navy on the very light blue-tinted ground, so North and South read sharply."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Slate spoke names sit at spoke tips; key labels follow their swatches."
+        "evidence": "Wide-grotesque spoke names sit at their axis tips, e.g. Intake at bottom right."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Key names North and South repeat the headline's names."
+        "evidence": "Key names North and South match the title."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All labels in the wide technical font are horizontal."
+        "evidence": "All labels on the pale slide are horizontal."
       },
       "label-long-category": {
         "answer": "n/a",
-        "evidence": "No very long category; 'Appointment access' fits whole at right."
+        "evidence": "No very long category name: longest spoke label is 'Appointment access'."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "Without any horizontal bars, the pale technical slide shows a polar web where 'Appointment access' trails right from the three o'clock spoke and 100 caps the top ring."
+        "evidence": "No category labels beside horizontal bars: wide-grotesque criterion names surround a radar, 'Appointment access' butting the right spoke tip."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark slate spoke names on very pale ground; slate ticks readable."
+        "evidence": "Navy-black spoke labels on pale blue-white are high contrast."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Bold dark navy title top left on the pale slide."
+        "evidence": "Bold navy-black headline above a slate subtitle."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "Navy ring sits just outside the dashed ring on every spoke, consistent with the four-point headline."
+        "evidence": "Navy and dashed outlines nearly overlap on every spoke, matching the four-point claim."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Slate subtitle names measure, East Wharf clinics, 2025, 0 to 100."
+        "evidence": "Slate-blue subtitle gives audit scores, East Wharf clinics, 2025."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy title on pale blue-white; slate subtitle legible."
+        "evidence": "Headline set in wide navy-black grotesque reads crisply on the near-white blue tint; slate-blue subtitle with 'common scale 0 to 100' is readable."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:5d11bf1db40cfaa73e546bbf48b525a14903b688417da0363ddde9f0e81a5db5",
+      "checklist": "sha256:e85fbff1bfec8cc441f1791187b3627ebee06919ac408ac7ddf4751adb6bdf26",
+      "images": {
+        "clinical": "sha256:5cddef8debc38a83a73b2038461bd80529b35555494fbed13dcdfa9ae98f69ed",
+        "consulting": "sha256:34f41b0847feb6abeaf9a2941c3fb8d4c419bb2557f536498d50e0e8bcad74c8",
+        "editorial": "sha256:cc35421f3ebefc1a33fb645e159ba77882071304135bc759f36db344658a2ea2",
+        "midnight": "sha256:158b58a39e39d4f0c6e72dfbad1a276c7aba09d64aebf52dbc833e3bc3addbd1",
+        "neutral": "sha256:c2f12b2ba384b80deebea0a5f9636ede18d24528b8c46824f9d1453f99c9775e",
+        "technical": "sha256:1551f2c90db5425f41cec9e36d08f08885766e1cec094572e0b3fcd166b1a37a"
+      },
+      "date": "2026-12-06",
+      "answers": {
+        "clinical": {
+          "radar-common-scale": {
+            "answer": "yes",
+            "evidence": "Shared pale rings with 100 printed at the top of the outer ring and 50 on the vertical midline; subtitle states common scale 0 to 100."
+          },
+          "radar-order": {
+            "answer": "yes",
+            "evidence": "Spokes go clockwise Appointment access, Intake, Assessment, Follow-up, Referral closure, Discharge, a pathway order used by both near-parallel lines."
+          },
+          "radar-few-spokes": {
+            "answer": "yes",
+            "evidence": "Six spokes, each name clear; the top pair Referral closure and Discharge sit above the 100 tick with space between them."
+          },
+          "radar-overlay-readable": {
+            "answer": "yes",
+            "evidence": "Blue solid and dark dashed outlines run only a few pixels apart with no fill, so both remain visible as two separate rings."
+          },
+          "radar-line-key": {
+            "answer": "yes",
+            "evidence": "Key at top left shows a blue solid swatch for North and a dark dashed swatch for South; the lines keep that styling everywhere they touch."
+          },
+          "radar-no-area": {
+            "answer": "yes",
+            "evidence": "Title 'North and South scored within four points on every measure' is about per-measure scores, not polygon area."
+          },
+          "legend-only-if-needed": {
+            "answer": "yes",
+            "evidence": "The two outlines nearly coincide all round, leaving no room for direct labels, so the separate North/South key is warranted."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack: the chart is two overlapping radar outlines, and the key lists just North then South."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The North and South key sits as bare swatches and text above the chart, with no frame around it."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Key swatches are solid for North and dashed for South, matching line styles, so they can be matched without colour."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Key text 'North' and 'South' is near-black on white."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each criterion name sits at its spoke end, e.g. Intake directly under the lower-right spoke; 100 and 50 sit on the scale rings."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The title's 'every measure' refers to the six criteria named on the spokes; North and South in the key match the title."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Spoke names, the key words and the 100/50 ticks are all horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long category: 'Appointment access' is the longest and is printed fully at right."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: a hexagonal radar with a line key."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Spoke labels are dark grey on white; the slate 100 tick overlaps the outer ring but remains readable."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold charcoal title top left above a slate subtitle."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The blue outline sits just outside the dashed one on all six spokes, a small even gap, which supports 'within four points on every measure'."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle names care pathway audit scores, East Wharf clinics, 2025 and the 0 to 100 scale."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Charcoal bold headline on white; slate subtitle on white at large size reads clearly."
+          }
+        },
+        "consulting": {
+          "radar-common-scale": {
+            "answer": "yes",
+            "evidence": "All spokes measured against the same grey rings, with grey 100 at the top ring and 50 at the halfway ring on the vertical, scale 0 to 100 per subtitle."
+          },
+          "radar-order": {
+            "answer": "yes",
+            "evidence": "Bright blue and navy dashed lines share the clockwise order Appointment access, Intake, Assessment, Follow-up, Referral closure, Discharge."
+          },
+          "radar-few-spokes": {
+            "answer": "yes",
+            "evidence": "Only six criteria; Follow-up and Appointment access have generous side margins and none collide."
+          },
+          "radar-overlay-readable": {
+            "answer": "yes",
+            "evidence": "Royal-blue solid and navy dashed rings, both unfilled and nearly concentric, stay individually visible across the whole hexagon."
+          },
+          "radar-line-key": {
+            "answer": "yes",
+            "evidence": "Top-left key pairs a bright blue solid stroke with North and a navy dashed stroke with South; the chart lines keep those styles."
+          },
+          "radar-no-area": {
+            "answer": "yes",
+            "evidence": "Navy headline reports a score gap of four points per measure, not area or roundness."
+          },
+          "legend-only-if-needed": {
+            "answer": "yes",
+            "evidence": "The blue and navy outlines are almost on top of each other at every vertex, so direct labels would crowd; a key is the clearer choice here."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stacked chart: two radar outlines with a two-entry key, North then South."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "Key entries float on the white slide above the chart with no border or shaded panel."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Solid vs dashed swatches in the key match the solid blue and dashed navy lines, a cue beyond colour."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Key labels are dark navy on white."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Spoke names sit beyond their spoke tips and the key words sit right after their swatches."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "North and South in the key are the same names used in the navy headline."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All chart text, including 'Referral closure' at the angled top-left spoke, is horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long name; the six criteria are one or two words and print untrimmed."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category labels beside horizontal bars: instead six criterion names sit at the tips of a radar, with Follow-up at left and Appointment access at right of the blue and navy rings."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Navy spoke names on white; grey 100/50 ticks are lighter but legible on white."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Large bold navy title spans the top of the white slide."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Blue and navy lines stay a hair apart at every spoke near 85 to 95, consistent with 'within four points on every measure'."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Grey subtitle covers measure, East Wharf clinics, 2025 and the 0 to 100 scale."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Very dark navy title on white; grey subtitle on white is readable at its size."
+          }
+        },
+        "editorial": {
+          "radar-common-scale": {
+            "answer": "yes",
+            "evidence": "One set of warm-grey rings on cream for all spokes, taupe 100 at the top ring and 50 halfway; subtitle says common scale 0 to 100."
+          },
+          "radar-order": {
+            "answer": "yes",
+            "evidence": "Rust solid and charcoal dashed profiles follow the same clockwise pathway order from Appointment access round to Discharge."
+          },
+          "radar-few-spokes": {
+            "answer": "yes",
+            "evidence": "Six names in the editorial sans; 'Referral closure' and 'Discharge' sit side by side above the 100 tick without touching."
+          },
+          "radar-overlay-readable": {
+            "answer": "yes",
+            "evidence": "Rust and charcoal dashed outlines run close but unfilled over the cream, so both rings show clearly."
+          },
+          "radar-line-key": {
+            "answer": "yes",
+            "evidence": "Key at top left shows a rust solid line for North and a black dashed line for South, matching the profiles."
+          },
+          "radar-no-area": {
+            "answer": "yes",
+            "evidence": "Title states the two clinics scored within four points on every measure; nothing about shape."
+          },
+          "legend-only-if-needed": {
+            "answer": "yes",
+            "evidence": "The rust and dashed rings nearly overlap, leaving no clear place for direct labels, so the key earns its place."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack: two rust and charcoal radar outlines with a North/South key."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The key is plain swatches and words on the cream ground, without an enclosing box."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "North's swatch is solid and South's is dashed, matching the line styles on the radar."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Key words are near-black on cream."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Spoke names sit at their spoke ends on cream; key words sit right of their rust and dashed swatches."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Key names North and South repeat the headline's names exactly."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Every label on the cream slide reads horizontally."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long category; 'Appointment access' prints in full at right of the rust ring."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no bars at all on the cream slide; the criterion names Referral closure and Discharge float above a rust-and-charcoal radar hexagon rather than beside bars."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black spoke names on cream; taupe 100 and 50 ticks are lighter yet legible."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold black headline across the top of the cream slide."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Rust ring sits just outside the dashed ring by a small, even margin on all six spokes, as the four-point headline states."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Taupe subtitle names audit scores, East Wharf clinics, 2025, scale 0 to 100."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Black title on cream is strong; warm-grey subtitle on cream is large and readable."
+          }
+        },
+        "midnight": {
+          "radar-common-scale": {
+            "answer": "yes",
+            "evidence": "Faint slate rings on navy shared by all spokes; light-grey 100 at the top ring and 50 halfway, subtitle common scale 0 to 100."
+          },
+          "radar-order": {
+            "answer": "yes",
+            "evidence": "Periwinkle and white dashed rings follow the same clockwise order Appointment access, Intake, Assessment, Follow-up, Referral closure, Discharge."
+          },
+          "radar-few-spokes": {
+            "answer": "yes",
+            "evidence": "Six white names on navy, all clear; the top pair sits above the 100 tick with a gap."
+          },
+          "radar-overlay-readable": {
+            "answer": "yes",
+            "evidence": "Periwinkle solid and white dashed outlines run side by side without fill; the white dashes stay visible next to the blue on the dark ground."
+          },
+          "radar-line-key": {
+            "answer": "yes",
+            "evidence": "Top-left key: periwinkle solid stroke for North, white dashed stroke for South, matching the rings."
+          },
+          "radar-no-area": {
+            "answer": "yes",
+            "evidence": "White headline describes four-point score gaps on each measure, not area."
+          },
+          "legend-only-if-needed": {
+            "answer": "yes",
+            "evidence": "The periwinkle and white rings almost coincide, so direct labels would collide; the key is justified."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack: navy slide with two radar outlines and a North/South key."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "Key swatches and white words sit directly on navy with no frame."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Solid periwinkle vs dashed white swatches mirror the line styles, a cue beyond hue."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "The key's 'North' beside a periwinkle stroke and 'South' beside a white dashed stroke are set in white over the deep navy, very high contrast."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "White spoke names sit at each spoke tip; North and South follow their swatches in the key."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Key labels North and South match the white headline's wording."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All white label text on navy, including ticks, is horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long category; 'Appointment access' is printed whole at right in white."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Bar alignment does not apply: the navy slide holds a periwinkle-and-white spider chart whose white names Assessment and Intake sit under its two lower spokes."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "White spoke names on navy; grey 100/50 ticks on navy remain legible."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold white headline at top left on navy."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Periwinkle ring sits just outside the white dashed ring all round, consistent with 'within four points on every measure'."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Light-grey subtitle supplies measure, East Wharf clinics, 2025 and 0 to 100."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "White bold title on navy; cool grey subtitle on navy is clearly legible."
+          }
+        },
+        "neutral": {
+          "radar-common-scale": {
+            "answer": "yes",
+            "evidence": "Light grey rings on white shared by all six spokes; grey 100 at the top ring, 50 halfway; subtitle common scale 0 to 100."
+          },
+          "radar-order": {
+            "answer": "yes",
+            "evidence": "Cobalt solid and black dashed rings share one clockwise pathway order starting at Appointment access."
+          },
+          "radar-few-spokes": {
+            "answer": "yes",
+            "evidence": "Six spokes in a neo-grotesque face; Assessment and Intake below are well separated."
+          },
+          "radar-overlay-readable": {
+            "answer": "yes",
+            "evidence": "Cobalt and black dashed outlines without fill run close together and both remain visible on white."
+          },
+          "radar-line-key": {
+            "answer": "yes",
+            "evidence": "Key at top left: cobalt solid for North, black dashed for South, matching the lines."
+          },
+          "radar-no-area": {
+            "answer": "yes",
+            "evidence": "Black headline states scores within four points on every measure, not polygon area."
+          },
+          "legend-only-if-needed": {
+            "answer": "yes",
+            "evidence": "The cobalt and dashed rings almost overlap on every spoke, so a key reads more cleanly than direct labels."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack: two cobalt and black radar outlines with a two-entry key."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "North and South key sits on white with no border."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Key swatches differ by solid vs dashed stroke, matching the profile lines."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Just under the grey subtitle, the cobalt-swatch North and dashed-swatch South entries use solid black type on the plain white page."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Black spoke names sit at spoke ends; key labels sit beside their swatches."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "North and South in the key match the headline's names."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All black labels and grey ticks on the white slide are horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long category; 'Referral closure' and 'Appointment access' print in full."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Nothing bar-shaped here: the white slide shows cobalt and black dashed rings on a six-axis web, and Follow-up is the only label on the left, beside a spoke tip."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Black spoke names on white; grey ticks readable on white."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold black headline top left on white."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Cobalt ring hugs the outside of the dashed ring on all six spokes, matching the four-point headline."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Grey subtitle gives measure, East Wharf clinics, 2025, 0 to 100."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Black bold title on white; mid-grey subtitle large and readable."
+          }
+        },
+        "technical": {
+          "radar-common-scale": {
+            "answer": "yes",
+            "evidence": "Pale blue-grey rings on the cool off-white ground for all spokes; slate 100 atop the outer ring, 50 halfway; subtitle common scale 0 to 100."
+          },
+          "radar-order": {
+            "answer": "yes",
+            "evidence": "Navy-blue solid and black dashed rings share the clockwise order Appointment access, Intake, Assessment, Follow-up, Referral closure, Discharge."
+          },
+          "radar-few-spokes": {
+            "answer": "yes",
+            "evidence": "Six spokes in the wide technical font; even 'Appointment access' at right has room."
+          },
+          "radar-overlay-readable": {
+            "answer": "yes",
+            "evidence": "Navy solid and black dashed outlines, unfilled, run close yet both visible on the pale ground."
+          },
+          "radar-line-key": {
+            "answer": "yes",
+            "evidence": "Top-left key: navy solid stroke for North, black dashed for South, matching the rings."
+          },
+          "radar-no-area": {
+            "answer": "yes",
+            "evidence": "Navy headline states a four-point gap per measure, not area."
+          },
+          "legend-only-if-needed": {
+            "answer": "yes",
+            "evidence": "The navy and dashed rings nearly coincide, so direct labels would be cramped; the key is needed."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack: technical radar with two outlines and a North/South key."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "Key swatches and words sit on the pale ground with no box."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Solid vs dashed swatches match the solid navy and dashed black lines."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Legend text in the wide geometric face, North after a navy line and South after black dashes, is deep slate-navy on a faintly blue page, easily over 4.5:1."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Slate spoke names sit at spoke tips; key labels follow their swatches."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Key names North and South repeat the headline's names."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All labels in the wide technical font are horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long category; 'Appointment access' fits whole at right."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Without any horizontal bars, the pale technical slide shows a polar web where 'Appointment access' trails right from the three o'clock spoke and 100 caps the top ring."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark slate spoke names on very pale ground; slate ticks readable."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold dark navy title top left on the pale slide."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Navy ring sits just outside the dashed ring on every spoke, consistent with the four-point headline."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Slate subtitle names measure, East Wharf clinics, 2025, 0 to 100."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy title on pale blue-white; slate subtitle legible."
+          }
+        }
+      }
+    }
+  ]
 }

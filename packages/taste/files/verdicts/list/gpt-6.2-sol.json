@@ -1,380 +1,345 @@
 {
   "block": "list",
-  "definition": "sha256:f3c6771ad83c2576d5167e82c6acb9fd177729919ba69fececb12add0ccd2640",
-  "checklist": "sha256:29390ebdf368e3847ab6d87f30fd89a48fb94e9f0251e255dc046b65e3b09734",
+  "variant": "bullet",
+  "definition": "sha256:c1bba13de2416ea398392bda87aa2ea5fd0f24ef10468be63f1baf7604384bbc",
+  "checklist": "sha256:fc3aba300e68b96b4581cfd3d333ffd1461c8dba62776fd0a8586e8653971376",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
-  "date": "2026-11-30",
+  "date": "2026-12-06",
+  "images": {
+    "clinical": "sha256:8b18cdcd6132fff5dbc57bf88982f7aee0e0c82c0e2033976d247955816e4302",
+    "consulting": "sha256:b3576b41f765e518ad39d743ce6d65c9fac2d7da7e1495db03ea9f907e60e734",
+    "editorial": "sha256:2cbdf2d773c34aea60f6523dbc117aff6a343f5449f42bd76c951ef86553f6b8",
+    "midnight": "sha256:931e6a7ec0c85dc1279d039517432425dd1434a0812ff6fcf1f42090f3790a0b",
+    "neutral": "sha256:d75a082d2ebb54a3ae49485ac5849f3028e9446287386faf2d052a9aad01e1f5",
+    "technical": "sha256:a9de631e6887dba0a136785f4af76850ad9c59364897b4a2c44e470d471f3646"
+  },
   "answers": {
     "clinical": {
       "list-length": {
         "answer": "yes",
-        "evidence": "Five dots mark five items, from delivery dates to live chat."
+        "evidence": "Five dots introduce five entries below the fine rule, starting with delivery dates and ending with live chat answers."
       },
       "list-flat": {
         "answer": "yes",
-        "evidence": "All five dots are in a single vertical line with one text indent."
+        "evidence": "Delivery dates and the four following topics start on the same text edge, just to the right of one column of small round markers."
       },
       "list-similar-lengths": {
         "answer": "yes",
-        "evidence": "The delivery item has seven words, and the returns and live-chat items have ten each."
+        "evidence": "The delivery dates entry takes six words, and the longest entries, postal returns and live chat, each take ten. Every item fits on one line."
       },
       "list-varied-starts": {
         "answer": "yes",
-        "evidence": "The five opening words are Delivery, Returns, App, Loyalty and Live."
+        "evidence": "The first words are Delivery, Returns, App, Loyalty and Live. The bold text begins directly with each subject."
       },
       "list-no-argument": {
         "answer": "yes",
-        "evidence": "Each bullet describes a separate customer friction, from delivery uncertainty to late chat answers."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The charcoal heading on white measures 14.4:1."
+        "evidence": "Vague delivery dates and slower postal returns sit as separate customer observations, with no reasoning connecting the two items."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "Every item is a present-tense statement with an explicit subject, such as Delivery dates and App prices."
+        "evidence": "Each entry begins with a bold noun subject and follows it with a present-tense verb, as in Delivery dates stay and App prices differ."
       },
       "list-item-numbering": {
-        "answer": "yes",
-        "evidence": "Delivery, returns, pricing, loyalty and chat are independent topics without a stated rank."
+        "answer": "n/a",
+        "evidence": "The slide shows no ordering or rankings. The delivery-dates line below the divider and the postal-returns line each start with a small dot."
       },
       "list-item-unordered": {
         "answer": "yes",
-        "evidence": "A round dot precedes each of the five independent findings."
+        "evidence": "Each of the five independent interview findings gets the same small filled bullet, including the points about returns and app prices."
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "The heading announces five customer frictions before listing them."
+        "evidence": "The sans-serif heading above the rule says that customers named five frictions in 42 interviews, introducing the bullets below."
       },
       "list-item-terminators": {
         "answer": "yes",
-        "evidence": "The lines end in checkout, store, shelf, checkout and order, all unpunctuated."
+        "evidence": "The five bullets end on checkout, store, shelf, checkout and order as bare words, with no punctuation joining the lines."
       },
       "list-item-icon-consistency": {
-        "answer": "yes",
-        "evidence": "All five markers are the same small filled dot."
+        "answer": "n/a",
+        "evidence": "No icons mark the items. The Delivery dates line and all four others begin with small solid dots."
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "The charcoal item text on white measures 14.4:1."
+        "evidence": "The bold Delivery dates and the lighter-weight phrase that follows are both dark and easy to read on the near-white background."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The large dark blue-black sans-serif headline reads crisply on an almost-white slide."
       }
     },
     "consulting": {
       "list-length": {
         "answer": "yes",
-        "evidence": "There are five separate bullet lines below the serif heading."
+        "evidence": "Beneath the serif title are five separate bullet lines, with the price comparison in the middle."
       },
       "list-flat": {
         "answer": "yes",
-        "evidence": "Every bullet and its text start at the same respective left edges."
+        "evidence": "The bullet for loyalty points aligns with the one for postal returns, and the other three share that same indentation."
       },
       "list-similar-lengths": {
         "answer": "yes",
-        "evidence": "Every entry fits on a single line and runs from seven to ten words."
+        "evidence": "The postal-return comparison reaches the farthest right but is only ten words. The six-word delivery observation is the shortest."
       },
       "list-varied-starts": {
         "answer": "yes",
-        "evidence": "Delivery, Returns, App, Loyalty and Live each open a different item."
+        "evidence": "The lines go straight into their topics, from Delivery and Returns at the top through App, Loyalty and Live underneath."
       },
       "list-no-argument": {
         "answer": "yes",
-        "evidence": "Postal return delays, shelf-price discrepancies and the other issues each stand independently."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The dark navy title on white measures 17.4:1."
+        "evidence": "App prices differing from shelf prices and loyalty points being hard to find are independent observations, each presented in a single line."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "Each item starts with a subject and follows with a present-tense verb such as stay, take or differ."
+        "evidence": "Returns by post take longer and Loyalty points are hard to find follow the same subject-first pattern as the other three present-tense observations."
       },
       "list-item-numbering": {
-        "answer": "yes",
-        "evidence": "The five items are problems in different areas with no ranking or steps signalled."
+        "answer": "n/a",
+        "evidence": "The findings carry no rankings or step order. In-store return timing and app pricing are discussed in separate, unnumbered bullets."
       },
       "list-item-unordered": {
         "answer": "yes",
-        "evidence": "The delivery through live-chat entries all have round bullets."
+        "evidence": "Five matching dark dot bullets introduce the topics without assigning priority, with the live chat line using the same mark as the rest."
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "Customers named five frictions in 42 interviews appears immediately above the five details."
+        "evidence": "A large serif line tells the reader these are five issues customers named in 42 interviews, before the separator and list."
       },
       "list-item-terminators": {
         "answer": "yes",
-        "evidence": "Each item ends on a content word, including shelf and order, with no trailing punctuation."
+        "evidence": "The postal-return line ends immediately after store and the app-price line after shelf. All five entries stop at their final content word."
       },
       "list-item-icon-consistency": {
-        "answer": "yes",
-        "evidence": "A uniform set of five navy dots marks the list."
+        "answer": "n/a",
+        "evidence": "The slide uses no item icons. Postal returns and the price discrepancy use identical, small circular bullets."
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "The navy list copy on white measures 17.4:1."
+        "evidence": "The returns comparison has dark type against white throughout the row, including the regular-weight wording after its bold topic."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The nearly black serif title about the interviews stands strongly against white, above the thinner pale rule."
       }
     },
     "editorial": {
       "list-length": {
         "answer": "yes",
-        "evidence": "Five bullet marks are visible on the cream canvas."
+        "evidence": "The cream exhibit stacks five entries under the heading, with Loyalty points fourth and Live chat answers last."
       },
       "list-flat": {
         "answer": "yes",
-        "evidence": "The five entries share one text indent and a uniform column of dots."
+        "evidence": "There is one column of dark round dots and one start edge for the body text from the opening delivery observation to the final chat observation."
       },
       "list-similar-lengths": {
         "answer": "yes",
-        "evidence": "Delivery dates takes seven words and the longest, the returns sentence, takes ten."
+        "evidence": "The compact delivery item has six words. Even the final line about chat answers stays within ten words and occupies a single row."
       },
       "list-varied-starts": {
         "answer": "yes",
-        "evidence": "The list opens successively with Delivery, Returns, App, Loyalty and Live."
+        "evidence": "Delivery dates, Returns by post, App prices, Loyalty points and Live chat answers lead their lines in bold without any introductory articles."
       },
       "list-no-argument": {
         "answer": "yes",
-        "evidence": "The bullets name individual interview findings, with no chain of premises or conclusions."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The dark brown-black title on cream measures 15.4:1."
+        "evidence": "The last line reports chat answers coming too late to save an order as a standalone complaint. It does not build on the previous loyalty-points complaint."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "Each bullet is a present-tense declarative statement about its named subject."
+        "evidence": "The bold phrases name subjects, followed by verbs such as stay, take, differ, are and come in regular weight."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "There is no ordering or ranking of the complaints. App prices and Loyalty points appear as adjacent dot bullets under the serif headline."
       },
       "list-item-unordered": {
         "answer": "yes",
-        "evidence": "A filled circular bullet marks each standalone interview finding."
+        "evidence": "Dark round bullets on the cream field mark every interview issue, including the price mismatch and the checkout points issue."
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "The serif interview headline gives the source and count of the findings before the list."
+        "evidence": "The serif sentence at the top states the number of frictions and the 42 interviews that yielded them, then a hairline separates it from the list."
       },
       "list-item-terminators": {
         "answer": "yes",
-        "evidence": "The five lines end without punctuation or a final conjunction."
+        "evidence": "Each bullet ends directly on its final word. They end in checkout, store, shelf, checkout and order, in that order."
       },
       "list-item-icon-consistency": {
-        "answer": "yes",
-        "evidence": "The five round markers use one shape and colour."
+        "answer": "n/a",
+        "evidence": "There are no icons on the entries. The only marks in the left gutter are five plain filled dots on cream."
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "The dark item text against the cream canvas measures 15.4:1."
+        "evidence": "The dark app-prices line, including the thinner words about shelf prices, has clear contrast against the warm cream background."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The large dark serif words and the numerals 42 remain clearly defined on the warm off-white field."
       }
     },
     "midnight": {
       "list-length": {
         "answer": "yes",
-        "evidence": "Five light bullets appear below the interview headline."
+        "evidence": "Five white dots correspond to five lines on the dark background, with one observation to the right of each marker."
       },
       "list-flat": {
         "answer": "yes",
-        "evidence": "All five markers share one left edge and all five text lines share one indent."
+        "evidence": "The vertically aligned white dot beside Live chat answers has the same inset as the dot beside Delivery dates. All three middle items share that level."
       },
       "list-similar-lengths": {
         "answer": "yes",
-        "evidence": "The one-line entries run from seven words for delivery dates to ten for postal returns."
+        "evidence": "All five entries occupy one line. The six-word delivery line and the ten-word returns and chat lines bound the spread."
       },
       "list-varied-starts": {
         "answer": "yes",
-        "evidence": "Delivery, Returns, App, Loyalty and Live are the distinct first words."
+        "evidence": "Different bold words lead the white lines, in the order Delivery, Returns, App, Loyalty and Live, without any leading article."
       },
       "list-no-argument": {
         "answer": "yes",
-        "evidence": "The list presents five independent complaints, each conveyed in a short statement."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The near-white title against dark navy measures 16.7:1."
+        "evidence": "The delivery and loyalty lines both mention checkout, but each states a distinct friction without building a causal chain."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "All five items use a named subject and a present-tense predicate."
+        "evidence": "Delivery dates stay vague and Live chat answers come too late frame the list with the same subject-plus-present-verb construction used on the intervening lines."
       },
       "list-item-numbering": {
-        "answer": "yes",
-        "evidence": "Returns, prices and the other issues appear as unranked findings."
+        "answer": "n/a",
+        "evidence": "The slide gives no ordering or rankings. The first delivery observation and the last chat observation each have a white dot at the same inset."
       },
       "list-item-unordered": {
         "answer": "yes",
-        "evidence": "Light round dots introduce the five unranked observations."
+        "evidence": "The five findings have white circular bullets beneath the slate rule, giving them equal presentation."
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "The bold line about five frictions introduces the bullets immediately below."
+        "evidence": "A bright heading tells readers that customers named five frictions in 42 interviews before they reach the first dot."
       },
       "list-item-terminators": {
         "answer": "yes",
-        "evidence": "Each bullet ends with a plain word such as checkout or order."
+        "evidence": "The line on app prices ends at shelf and the line on live chat at order, with plain word endings throughout the list."
       },
       "list-item-icon-consistency": {
-        "answer": "yes",
-        "evidence": "Every line uses an identical filled light dot."
+        "answer": "n/a",
+        "evidence": "No item uses a pictogram. The dark slide marks the five findings with solid white dots."
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "The light bullet text against the dark navy canvas measures 16.7:1."
+        "evidence": "White text carries through both weights of the loyalty-points entry and is starkly visible on the dark navy field."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The large bright interview headline sits directly on deep navy, with strong light-to-dark separation."
       }
     },
     "neutral": {
       "list-length": {
         "answer": "yes",
-        "evidence": "There are five items, starting with delivery dates and ending with live chat."
+        "evidence": "There are five one-line complaints under the light divider, with the app-price complaint between two above and two below."
       },
       "list-flat": {
         "answer": "yes",
-        "evidence": "Five evenly stacked dots and aligned text starts show a single list level."
+        "evidence": "The opening words of all entries share the same left edge and their full round bullets form one straight column."
       },
       "list-similar-lengths": {
         "answer": "yes",
-        "evidence": "The longest line is the ten-word returns item, below twice the seven-word delivery item."
+        "evidence": "All five lines cluster in length. The shortest describes delivery dates in six words, and the postal return line reaches ten."
       },
       "list-varied-starts": {
         "answer": "yes",
-        "evidence": "The list uses five distinct starters, Delivery, Returns, App, Loyalty and Live."
+        "evidence": "The items are keyed by distinct first words, Delivery, Returns, App, Loyalty and Live, with the bolded phrases starting immediately after the dots."
       },
       "list-no-argument": {
         "answer": "yes",
-        "evidence": "Each item makes sense on its own as an observation about one customer issue."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The near-black heading against white measures 17.6:1."
+        "evidence": "The line about finding loyalty points reports a problem on its own. None of the other bullets is used as a premise for it."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "The bullets consistently state what a named subject does or is, in present tense."
+        "evidence": "The app-price entry says prices differ, the loyalty entry says points are hard to find, and the other rows similarly pair a subject with a present-tense predicate."
       },
       "list-item-numbering": {
-        "answer": "yes",
-        "evidence": "No rank or step is stated for any of the five separate issues."
+        "answer": "n/a",
+        "evidence": "The slide provides no ordering or rankings. The heading calls them five frictions, and each is an independent observation introduced by a dot."
       },
       "list-item-unordered": {
         "answer": "yes",
-        "evidence": "Round black bullets mark each of the five independent points."
+        "evidence": "The round black bullets apply equally to vague delivery dates, slow postal returns, different app prices, hidden points and late chat replies."
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "The line naming the five customer frictions sits directly above their details."
+        "evidence": "The large sans-serif heading explicitly introduces the findings as five frictions from 42 customer interviews."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Delivery dates and loyalty points both end their lines with the bare word checkout. The other three end just as cleanly."
       },
       "list-item-icon-consistency": {
-        "answer": "yes",
-        "evidence": "Five identical dark dots mark the five lines."
+        "answer": "n/a",
+        "evidence": "No item has an icon, including the chat complaint, which begins with the same black dot as the four other items."
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "Near-black copy on white gives 17.6:1 contrast in the item text."
+        "evidence": "The near-black body text is clear on white throughout, including the regular-weight tail about saving an order."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The heavy dark sans-serif heading above the pale divider is crisp against plain white."
       }
     },
     "technical": {
       "list-length": {
         "answer": "yes",
-        "evidence": "Five bullets are visible under the bold title."
+        "evidence": "The compact block has five marked entries, from the first line about deliveries through the final one about saving an order."
       },
       "list-flat": {
         "answer": "yes",
-        "evidence": "The small bullet markers and item text form two straight left edges with no sublevel."
+        "evidence": "Five small bullets and five corresponding bold starts align in two vertical columns, without any inset second tier."
       },
       "list-similar-lengths": {
         "answer": "yes",
-        "evidence": "The items range from seven words to ten and occupy comparable line widths."
+        "evidence": "Each item is one line. The two longest lines cover returning by post and live chat in ten words each, versus six for the shortest line."
       },
       "list-varied-starts": {
         "answer": "yes",
-        "evidence": "The first words are Delivery, Returns, App, Loyalty and Live, with no leading articles."
+        "evidence": "The opening terms name different topics directly, delivery dates, returns by post, app prices, loyalty points and live chat answers."
       },
       "list-no-argument": {
         "answer": "yes",
-        "evidence": "The slide sets out five individual frictions and links none into an argument."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The navy heading on the very pale blue canvas measures 15.9:1."
+        "evidence": "The returns line compares post to stores and the next line compares app prices to the shelf. Each comparison stands on its own."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "Every entry uses a noun phrase subject and present-tense verb, including Loyalty points are."
+        "evidence": "Bold subject phrases sit ahead of present-tense observations throughout. Returns by post take longer and App prices differ illustrate that structure."
       },
       "list-item-numbering": {
-        "answer": "yes",
-        "evidence": "The text gives no sequential instructions or ranking for the five frictions."
+        "answer": "n/a",
+        "evidence": "There are no rankings or step order. The comparison to shelf prices and the finding about loyalty points share the same small navy bullet treatment."
       },
       "list-item-unordered": {
         "answer": "yes",
-        "evidence": "Five small round bullets mark the independent findings."
+        "evidence": "All five complaints use small navy dot bullets below the blue-gray rule, with the same marker for the returns and checkout findings."
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "The bold interview heading explains what the following five lines cover."
+        "evidence": "The heading over the blue-gray divider states both the count of five frictions and the basis of 42 interviews."
       },
       "list-item-terminators": {
         "answer": "yes",
-        "evidence": "All five items end in unpunctuated content words."
+        "evidence": "The second item stops after store, the third after shelf and the fifth after order. The ends of all five are free of punctuation or conjunctions."
       },
       "list-item-icon-consistency": {
-        "answer": "yes",
-        "evidence": "Each item has the same small dot marker."
+        "answer": "n/a",
+        "evidence": "Item icons are absent. The blue-gray slide uses a column of small navy dot bullets, one for each observation."
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "The dark navy body text on very pale blue measures 15.9:1."
+        "evidence": "The dark navy words in both weights, including the phrase about prices on the shelf, are clearly visible on the near-white blue-tinted canvas."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The bold navy headline remains clear against the pale blue-gray field, including the 42 toward the right end."
       }
-    }
-  },
-  "images": {
-    "clinical": "sha256:cdf03a00a0a7a34e829b587f4648ce5c6b3329b25aa05c072e8c55a95ff25ec0",
-    "consulting": "sha256:8bfd50658ce228aa9afcc3df5aa04452ee9d73fd7e57784d850993d2a4d44004",
-    "editorial": "sha256:e800c1877e0aba7fd5a1e7f9811bd7686679d54c67a87ebcb6975f79a50b82ff",
-    "midnight": "sha256:55bb89a103e077735f01e0fcd700563b413c9afddc42dfe0d5cffae1073ccce3",
-    "neutral": "sha256:67215ee4ab0d8ffaa0b4c8ba6cd81699fd3ae7c394c26a743ec9edfc32256dc0",
-    "technical": "sha256:3ff815b514a8d924dbd39ed0481689583a33f10d218da8f9bbe8d0c3adc4da29"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:ad94f4bf98d0f6712bca273f2bdde270c2015da438b1592ff5ac2cbd248142a2",
-      "freshHash": "sha256:cdf03a00a0a7a34e829b587f4648ce5c6b3329b25aa05c072e8c55a95ff25ec0",
-      "channelDelta": 8,
-      "percentOverDelta": 0.00009645061728395061,
-      "maxChannelDelta": 13
-    },
-    "consulting": {
-      "judgedHash": "sha256:b5924ca463772d20056ac961afe9a4b86d4fe1f8eda81163e355dda9759ce6c0",
-      "freshHash": "sha256:8bfd50658ce228aa9afcc3df5aa04452ee9d73fd7e57784d850993d2a4d44004",
-      "channelDelta": 8,
-      "percentOverDelta": 0.00009645061728395061,
-      "maxChannelDelta": 14
-    },
-    "editorial": {
-      "judgedHash": "sha256:7017af79f4d8b41dda7e5282205c59cd407c46b2c7a15abd0914c50cc6cf4ba9",
-      "freshHash": "sha256:e800c1877e0aba7fd5a1e7f9811bd7686679d54c67a87ebcb6975f79a50b82ff",
-      "channelDelta": 8,
-      "percentOverDelta": 0.000048225308641975306,
-      "maxChannelDelta": 21
-    },
-    "midnight": {
-      "judgedHash": "sha256:2da3296c7322694bfe37961451399a4cec595f8a88e423bed04c7884c9ff797c",
-      "freshHash": "sha256:55bb89a103e077735f01e0fcd700563b413c9afddc42dfe0d5cffae1073ccce3",
-      "channelDelta": 8,
-      "percentOverDelta": 0.000048225308641975306,
-      "maxChannelDelta": 18
-    },
-    "neutral": {
-      "judgedHash": "sha256:668fae584e953af54cc34577455f782c48be7b2a64b49a39332647fc37974c8d",
-      "freshHash": "sha256:67215ee4ab0d8ffaa0b4c8ba6cd81699fd3ae7c394c26a743ec9edfc32256dc0",
-      "channelDelta": 8,
-      "percentOverDelta": 0.000048225308641975306,
-      "maxChannelDelta": 19
-    },
-    "technical": {
-      "judgedHash": "sha256:500a2b075dc0aa2da060cb3693a4a190402253cbf641fbc8666ba54f0a26fd51",
-      "freshHash": "sha256:3ff815b514a8d924dbd39ed0481689583a33f10d218da8f9bbe8d0c3adc4da29",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 5
     }
   },
   "history": [
@@ -646,6 +611,337 @@
           "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
         }
       ]
+    },
+    {
+      "definition": "sha256:f3c6771ad83c2576d5167e82c6acb9fd177729919ba69fececb12add0ccd2640",
+      "checklist": "sha256:29390ebdf368e3847ab6d87f30fd89a48fb94e9f0251e255dc046b65e3b09734",
+      "images": {
+        "clinical": "sha256:cdf03a00a0a7a34e829b587f4648ce5c6b3329b25aa05c072e8c55a95ff25ec0",
+        "consulting": "sha256:8bfd50658ce228aa9afcc3df5aa04452ee9d73fd7e57784d850993d2a4d44004",
+        "editorial": "sha256:e800c1877e0aba7fd5a1e7f9811bd7686679d54c67a87ebcb6975f79a50b82ff",
+        "midnight": "sha256:55bb89a103e077735f01e0fcd700563b413c9afddc42dfe0d5cffae1073ccce3",
+        "neutral": "sha256:67215ee4ab0d8ffaa0b4c8ba6cd81699fd3ae7c394c26a743ec9edfc32256dc0",
+        "technical": "sha256:3ff815b514a8d924dbd39ed0481689583a33f10d218da8f9bbe8d0c3adc4da29"
+      },
+      "date": "2026-11-30",
+      "answers": {
+        "clinical": {
+          "list-length": {
+            "answer": "yes",
+            "evidence": "Five dots mark five items, from delivery dates to live chat."
+          },
+          "list-flat": {
+            "answer": "yes",
+            "evidence": "All five dots are in a single vertical line with one text indent."
+          },
+          "list-similar-lengths": {
+            "answer": "yes",
+            "evidence": "The delivery item has seven words, and the returns and live-chat items have ten each."
+          },
+          "list-varied-starts": {
+            "answer": "yes",
+            "evidence": "The five opening words are Delivery, Returns, App, Loyalty and Live."
+          },
+          "list-no-argument": {
+            "answer": "yes",
+            "evidence": "Each bullet describes a separate customer friction, from delivery uncertainty to late chat answers."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The charcoal heading on white measures 14.4:1."
+          },
+          "list-item-parallel": {
+            "answer": "yes",
+            "evidence": "Every item is a present-tense statement with an explicit subject, such as Delivery dates and App prices."
+          },
+          "list-item-numbering": {
+            "answer": "yes",
+            "evidence": "Delivery, returns, pricing, loyalty and chat are independent topics without a stated rank."
+          },
+          "list-item-unordered": {
+            "answer": "yes",
+            "evidence": "A round dot precedes each of the five independent findings."
+          },
+          "list-item-lead-in": {
+            "answer": "yes",
+            "evidence": "The heading announces five customer frictions before listing them."
+          },
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "The lines end in checkout, store, shelf, checkout and order, all unpunctuated."
+          },
+          "list-item-icon-consistency": {
+            "answer": "yes",
+            "evidence": "All five markers are the same small filled dot."
+          },
+          "list-item-contrast": {
+            "answer": "yes",
+            "evidence": "The charcoal item text on white measures 14.4:1."
+          }
+        },
+        "consulting": {
+          "list-length": {
+            "answer": "yes",
+            "evidence": "There are five separate bullet lines below the serif heading."
+          },
+          "list-flat": {
+            "answer": "yes",
+            "evidence": "Every bullet and its text start at the same respective left edges."
+          },
+          "list-similar-lengths": {
+            "answer": "yes",
+            "evidence": "Every entry fits on a single line and runs from seven to ten words."
+          },
+          "list-varied-starts": {
+            "answer": "yes",
+            "evidence": "Delivery, Returns, App, Loyalty and Live each open a different item."
+          },
+          "list-no-argument": {
+            "answer": "yes",
+            "evidence": "Postal return delays, shelf-price discrepancies and the other issues each stand independently."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The dark navy title on white measures 17.4:1."
+          },
+          "list-item-parallel": {
+            "answer": "yes",
+            "evidence": "Each item starts with a subject and follows with a present-tense verb such as stay, take or differ."
+          },
+          "list-item-numbering": {
+            "answer": "yes",
+            "evidence": "The five items are problems in different areas with no ranking or steps signalled."
+          },
+          "list-item-unordered": {
+            "answer": "yes",
+            "evidence": "The delivery through live-chat entries all have round bullets."
+          },
+          "list-item-lead-in": {
+            "answer": "yes",
+            "evidence": "Customers named five frictions in 42 interviews appears immediately above the five details."
+          },
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "Each item ends on a content word, including shelf and order, with no trailing punctuation."
+          },
+          "list-item-icon-consistency": {
+            "answer": "yes",
+            "evidence": "A uniform set of five navy dots marks the list."
+          },
+          "list-item-contrast": {
+            "answer": "yes",
+            "evidence": "The navy list copy on white measures 17.4:1."
+          }
+        },
+        "editorial": {
+          "list-length": {
+            "answer": "yes",
+            "evidence": "Five bullet marks are visible on the cream canvas."
+          },
+          "list-flat": {
+            "answer": "yes",
+            "evidence": "The five entries share one text indent and a uniform column of dots."
+          },
+          "list-similar-lengths": {
+            "answer": "yes",
+            "evidence": "Delivery dates takes seven words and the longest, the returns sentence, takes ten."
+          },
+          "list-varied-starts": {
+            "answer": "yes",
+            "evidence": "The list opens successively with Delivery, Returns, App, Loyalty and Live."
+          },
+          "list-no-argument": {
+            "answer": "yes",
+            "evidence": "The bullets name individual interview findings, with no chain of premises or conclusions."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The dark brown-black title on cream measures 15.4:1."
+          },
+          "list-item-parallel": {
+            "answer": "yes",
+            "evidence": "Each bullet is a present-tense declarative statement about its named subject."
+          },
+          "list-item-unordered": {
+            "answer": "yes",
+            "evidence": "A filled circular bullet marks each standalone interview finding."
+          },
+          "list-item-lead-in": {
+            "answer": "yes",
+            "evidence": "The serif interview headline gives the source and count of the findings before the list."
+          },
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "The five lines end without punctuation or a final conjunction."
+          },
+          "list-item-icon-consistency": {
+            "answer": "yes",
+            "evidence": "The five round markers use one shape and colour."
+          },
+          "list-item-contrast": {
+            "answer": "yes",
+            "evidence": "The dark item text against the cream canvas measures 15.4:1."
+          }
+        },
+        "midnight": {
+          "list-length": {
+            "answer": "yes",
+            "evidence": "Five light bullets appear below the interview headline."
+          },
+          "list-flat": {
+            "answer": "yes",
+            "evidence": "All five markers share one left edge and all five text lines share one indent."
+          },
+          "list-similar-lengths": {
+            "answer": "yes",
+            "evidence": "The one-line entries run from seven words for delivery dates to ten for postal returns."
+          },
+          "list-varied-starts": {
+            "answer": "yes",
+            "evidence": "Delivery, Returns, App, Loyalty and Live are the distinct first words."
+          },
+          "list-no-argument": {
+            "answer": "yes",
+            "evidence": "The list presents five independent complaints, each conveyed in a short statement."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The near-white title against dark navy measures 16.7:1."
+          },
+          "list-item-parallel": {
+            "answer": "yes",
+            "evidence": "All five items use a named subject and a present-tense predicate."
+          },
+          "list-item-numbering": {
+            "answer": "yes",
+            "evidence": "Returns, prices and the other issues appear as unranked findings."
+          },
+          "list-item-unordered": {
+            "answer": "yes",
+            "evidence": "Light round dots introduce the five unranked observations."
+          },
+          "list-item-lead-in": {
+            "answer": "yes",
+            "evidence": "The bold line about five frictions introduces the bullets immediately below."
+          },
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "Each bullet ends with a plain word such as checkout or order."
+          },
+          "list-item-icon-consistency": {
+            "answer": "yes",
+            "evidence": "Every line uses an identical filled light dot."
+          },
+          "list-item-contrast": {
+            "answer": "yes",
+            "evidence": "The light bullet text against the dark navy canvas measures 16.7:1."
+          }
+        },
+        "neutral": {
+          "list-length": {
+            "answer": "yes",
+            "evidence": "There are five items, starting with delivery dates and ending with live chat."
+          },
+          "list-flat": {
+            "answer": "yes",
+            "evidence": "Five evenly stacked dots and aligned text starts show a single list level."
+          },
+          "list-similar-lengths": {
+            "answer": "yes",
+            "evidence": "The longest line is the ten-word returns item, below twice the seven-word delivery item."
+          },
+          "list-varied-starts": {
+            "answer": "yes",
+            "evidence": "The list uses five distinct starters, Delivery, Returns, App, Loyalty and Live."
+          },
+          "list-no-argument": {
+            "answer": "yes",
+            "evidence": "Each item makes sense on its own as an observation about one customer issue."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The near-black heading against white measures 17.6:1."
+          },
+          "list-item-parallel": {
+            "answer": "yes",
+            "evidence": "The bullets consistently state what a named subject does or is, in present tense."
+          },
+          "list-item-numbering": {
+            "answer": "yes",
+            "evidence": "No rank or step is stated for any of the five separate issues."
+          },
+          "list-item-unordered": {
+            "answer": "yes",
+            "evidence": "Round black bullets mark each of the five independent points."
+          },
+          "list-item-lead-in": {
+            "answer": "yes",
+            "evidence": "The line naming the five customer frictions sits directly above their details."
+          },
+          "list-item-icon-consistency": {
+            "answer": "yes",
+            "evidence": "Five identical dark dots mark the five lines."
+          },
+          "list-item-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black copy on white gives 17.6:1 contrast in the item text."
+          }
+        },
+        "technical": {
+          "list-length": {
+            "answer": "yes",
+            "evidence": "Five bullets are visible under the bold title."
+          },
+          "list-flat": {
+            "answer": "yes",
+            "evidence": "The small bullet markers and item text form two straight left edges with no sublevel."
+          },
+          "list-similar-lengths": {
+            "answer": "yes",
+            "evidence": "The items range from seven words to ten and occupy comparable line widths."
+          },
+          "list-varied-starts": {
+            "answer": "yes",
+            "evidence": "The first words are Delivery, Returns, App, Loyalty and Live, with no leading articles."
+          },
+          "list-no-argument": {
+            "answer": "yes",
+            "evidence": "The slide sets out five individual frictions and links none into an argument."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The navy heading on the very pale blue canvas measures 15.9:1."
+          },
+          "list-item-parallel": {
+            "answer": "yes",
+            "evidence": "Every entry uses a noun phrase subject and present-tense verb, including Loyalty points are."
+          },
+          "list-item-numbering": {
+            "answer": "yes",
+            "evidence": "The text gives no sequential instructions or ranking for the five frictions."
+          },
+          "list-item-unordered": {
+            "answer": "yes",
+            "evidence": "Five small round bullets mark the independent findings."
+          },
+          "list-item-lead-in": {
+            "answer": "yes",
+            "evidence": "The bold interview heading explains what the following five lines cover."
+          },
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "All five items end in unpunctuated content words."
+          },
+          "list-item-icon-consistency": {
+            "answer": "yes",
+            "evidence": "Each item has the same small dot marker."
+          },
+          "list-item-contrast": {
+            "answer": "yes",
+            "evidence": "The dark navy body text on very pale blue measures 15.9:1."
+          }
+        }
+      }
     }
   ]
 }

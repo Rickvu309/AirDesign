@@ -1,6 +1,6 @@
 {
   "block": "radar",
-  "definition": "sha256:eb2e1b820a3bfdad5a02e54f7d4c5099304ce8b0e19842f3fff247c3bf392644",
+  "definition": "sha256:cb9e6d36b13a8521850e60560aae3cbf617f5d07e459fe06be868b0c30f28b80",
   "checklist": "sha256:014b4aca8bf48c28087c5c10d32c17e0a35c02fdcf69b2d6b0b21e59336b0447",
   "judge": {
     "vendor": "anthropic",

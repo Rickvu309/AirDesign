@@ -1,9 +1,11 @@
 import { BlockPropertyError, type Item, items, text, counts } from "../block-props.js"
+import { columnFrame, originBox } from "../block-tree.js"
 import { defineBlock } from "./define-block.js"
 import { ratedRows } from "./rated-rows.js"
 
 const rules = counts({ fewest: 2, most: 8, words: 20 })
 const levels = ["High", "Medium", "Low"] as const
+const confidenceMarks = { High: "positive", Medium: "caution", Low: "negative" } as const
 
 type Assumption = Item<"assumption" | "value" | "confidence">
 
@@ -13,7 +15,7 @@ const refuse = (note: string): never => {
   throw new BlockPropertyError("assumptions", `assumptions: ${note}`)
 }
 
-function levelOf(confidence: string, at: number): string {
+function levelOf(confidence: string, at: number): (typeof levels)[number] {
   const said = confidence.trim().toLowerCase()
   return (
     levels.find((level) => level.toLowerCase() === said) ??
@@ -52,7 +54,7 @@ export const assumptions = defineBlock({
         { assumption: "Delivery baskets keep their value", value: "€62", confidence: "High" },
         { assumption: "Fitting out a store as a hub costs", value: "€1.2–1.5M", confidence: "Medium" },
         { assumption: "Shoppers move to delivery when a store shuts", value: "30%", confidence: "Low" },
-        { assumption: "Five leases end early without a penalty", value: "", confidence: "Low" },
+        { assumption: "Leases end early without a penalty", value: "5 leases", confidence: "Low" },
       ],
       { min: 1, max: 24 },
     ),
@@ -66,8 +68,8 @@ export const assumptions = defineBlock({
     ),
   },
   variants: [],
-  build: ({ assumptions: given, key, basis }, kit) =>
-    ratedRows(kit, {
+  build: ({ assumptions: given, key, basis }, kit) => {
+    const table = ratedRows(kit, {
       root: "Assumptions",
       heads: ["Assumption", "Value", "Confidence"],
       columns: [
@@ -75,16 +77,27 @@ export const assumptions = defineBlock({
         { fr: "{layout.region.assumptions.valueShare}" },
         { fr: "{layout.region.assumptions.levelShare}" },
       ],
-      rows: checked(given).map(({ assumption, value, confidence }, at) => ({
-        claim: assumption,
-        detail: value,
-        rating: levelOf(confidence, at),
-      })),
+      rows: checked(given).map(({ assumption, value, confidence }, at) => {
+        const rating = levelOf(confidence, at)
+        return { claim: assumption, detail: value, rating, mark: confidenceMarks[rating] }
+      }),
       role: "Assumption",
-      notes: [
-        { name: "Key", text: key },
-        { name: "Basis", text: basis },
+      notes: [],
+      detailAlign: "start",
+    })
+    const notes = [
+      { name: "Key", text: key.trim() },
+      { name: "Basis", text: basis.trim() },
+    ].flatMap(({ name, text }) => (text === "" ? [] : [kit.part("caption", { name, text, size: "compact" })]))
+    return {
+      ...table,
+      props: { ...table.props, box: originBox("{layout.region.assumptions.w}", 0) },
+      children: [
+        ...table.children,
+        ...(notes.length === 0
+          ? []
+          : [columnFrame("Notes", { sizing: { w: "fill", h: "hug" }, gap: "{space.100}" }, notes)]),
       ],
-      detailAlign: "end",
-    }),
+    }
+  },
 })
