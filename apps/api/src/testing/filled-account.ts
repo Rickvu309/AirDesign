@@ -166,6 +166,7 @@ export const accountTables = [
   ["deck.doom_node", "deck in (select id from deck.doom where owner = $1)", "email"],
   ["deck.media", "deck = any($1::text[])", "decks"],
   ["deck.original_delete", "owner = $1", "email"],
+  ["deck.image_upload", "email = $1", "email"],
 ] as const
 
 export async function personalRows(sql: Sql, filled: Filled): Promise<Record<string, number>> {
@@ -216,6 +217,7 @@ async function agentEdit(served: Served, access: string): Promise<string> {
     deck: made.deck,
     script: scriptOf([{ op: "insert", kind: "text", parent: made.slides[0], text: "agent" }]),
   })
+  await agentCall(served, access, "airdesign_execute", { deck: made.deck, script: "uploadLink()" })
   return made.deck
 }
 

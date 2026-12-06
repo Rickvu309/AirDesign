@@ -18,6 +18,7 @@ public:
   - doom-start.ts
   - doom-write.ts
   - idle-runs.ts
+  - image-upload.ts
   - logo-route.ts
   - media.ts
   - original.ts
@@ -31,6 +32,7 @@ owns_tables:
   - deck.doom_agent_read
   - deck.doom_edit
   - deck.doom_node
+  - deck.image_upload
   - deck.invite_mail
   - deck.logo_file
   - deck.logo_find

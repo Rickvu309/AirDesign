@@ -7,3 +7,9 @@ const imageAddress = new RegExp(imageAddressPattern)
 export function webImage(text: string): boolean {
   return text.length <= imageAddressLength && imageAddress.test(text)
 }
+
+export const imageUploadPath = "/decks/images/upload"
+
+export function imageUploadUrl(origin: string, token: string): string {
+  return `${origin}${imageUploadPath}?token=${encodeURIComponent(token)}`
+}

@@ -12,6 +12,7 @@ import { guide, guides } from "@airdesign/taste"
 import ts from "typescript-api"
 import { expect, it } from "vitest"
 
+import { uploadVerb } from "./upload-link.js"
 import { verbFields } from "./verb-fields.js"
 import { callTool, type DeckHost } from "./index.js"
 import { memoryDecks } from "./testing/memory-decks.js"
@@ -22,6 +23,7 @@ operations.set("createDeck", Object.keys(readCreateDeck.input.shape))
 operations.set("templates", Object.keys(readTemplatesAsk.input.shape))
 operations.set("template", Object.keys(readTemplateAsk.input.shape))
 for (const [verb, fields] of Object.entries(shareAskFields)) operations.set(verb, fields)
+operations.set(uploadVerb, [])
 const tools = new Map(projectTools(catalog).map(({ name, op }) => [name, toolInputSchema(op)]))
 
 const codeSpans = (text: string) => [...text.matchAll(/`([^`\n]+)`/g)].map(([, code]) => code!)

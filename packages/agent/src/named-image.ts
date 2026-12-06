@@ -34,7 +34,7 @@ export type NamedImage =
 
 export type NamedImages = ReadonlyMap<string, NamedImage>
 
-const imageReasons = {
+export const imageReasons = {
   address: "it is not an https address on the default port with no user name.",
   private: "it leads to a private or local network, which AirDesign never fetches.",
   unreachable: "its server could not be reached, or it redirected more than three times.",
@@ -42,7 +42,7 @@ const imageReasons = {
   type: "the file is not a PNG, JPEG, GIF, WebP or SVG that AirDesign can read.",
   size: "the file is 10 MB or more, the image is over 40 megapixels, or the SVG is over 1 MB or 10,000 elements.",
   timeout: "its server did not send the file within 10 seconds.",
-  unknown: "it is not an https address, brand:<name or domain>, or an asset read from this deck.",
+  unknown: "it is not an https address, brand:<name or domain>, or an image hash from this deck or uploadLink().",
   absent: "this deck holds no picture with that hash.",
   many: `the call names more than ${String(imagesPerCall)} images. Send the rest in another call.`,
   full: "the deck is at its storage limit. Tell the person.",

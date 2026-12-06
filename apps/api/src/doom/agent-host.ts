@@ -28,6 +28,7 @@ import {
 import { runUndoRevs, withDoomWrite } from "./doom-write.js"
 import { readRunRedo } from "./doom-run-redo.js"
 import { findLogos, type LogoFinder } from "./brand-logo.js"
+import { imageUploadLink } from "./image-upload.js"
 import { dropMedia, keepMedia, storedPixelSize } from "./media.js"
 import { type RedactTemplate, findTemplates, getTemplate, useTemplate } from "./templates.js"
 import { agentSharing } from "./agent-sharing.js"
@@ -272,6 +273,13 @@ export function agentHost(deps: AgentHostDeps): Omit<DeckHost, "admit" | "sendFe
       fetching.add(found)
       void found.finally(() => fetching.delete(found))
       return found
+    },
+    uploadLink: async (deck) => {
+      try {
+        return await imageUploadLink(db, deck, email, deps.origin)
+      } catch {
+        return { ok: false, refusal: "server" }
+      }
     },
     releaseImages: async (deck) => {
       await Promise.allSettled([...fetching])

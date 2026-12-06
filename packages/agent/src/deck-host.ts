@@ -63,6 +63,10 @@ export type Shared =
   | { readonly ok: true; readonly value: Readonly<Record<string, unknown>> }
   | { readonly ok: false; readonly refusal: "deck" | "owner" | "missing" | "limit" | "field" | "server" }
 
+export type UploadLink =
+  | { readonly ok: true; readonly url: string; readonly expires: string }
+  | { readonly ok: false; readonly refusal: "owner" | "server" }
+
 export type Admitted = { readonly ok: true } | { readonly ok: false; readonly text: string }
 
 export type DeckHost = {
@@ -102,6 +106,7 @@ export type DeckHost = {
   ) => Promise<doom.LayerPositions | doom.Doom | undefined>
   readonly images?: (deck: DeckId, names: readonly string[]) => Promise<NamedImages>
   readonly releaseImages?: (deck: DeckId) => Promise<void>
+  readonly uploadLink?: (deck: DeckId) => Promise<UploadLink>
   readonly measure?: (
     folds: readonly doom.Doom[],
     layers?: readonly doom.NodeId[],

@@ -48,6 +48,8 @@ import { authorizationMetadata, resourceChallenge, resourceMetadata } from "./oa
 import { doomRouteList, doomViewHost } from "./doom/doom-route.js"
 import { shareRouteList } from "./doom/share-route.js"
 import { presentRouteList } from "./doom/present-route.js"
+import { imageUploadRoute } from "./doom/image-upload.js"
+import { healthRoutes } from "./health-route.js"
 import { templateRedactor } from "./aira/template-redaction.js"
 import { mailTeller } from "./doom/share-mail.js"
 import { logoRoute } from "./doom/logo-route.js"
@@ -418,14 +420,6 @@ async function serverCardRoute({ options, req, res, body }: Visit): Promise<void
   serveServerCard(req, res, options.resource, originsOf(options))
 }
 
-async function healthRoute({ res }: Visit): Promise<void> {
-  sendJson(res, 200, { ok: true })
-}
-
-async function versionRoute({ options, res }: Visit): Promise<void> {
-  sendJson(res, 200, { commit: options.commit ?? "unknown" })
-}
-
 async function resourceMetadataRoute({ options, res }: Visit): Promise<void> {
   sendJson(res, 200, resourceMetadata(options))
 }
@@ -441,11 +435,11 @@ export const routes: readonly Route[] = [
   { method: "GET", path: mcpRoutes.resourceMetadata.path, serve: resourceMetadataRoute },
   { method: "GET", path: mcpRoutes.resourceMetadataByPath.path, serve: resourceMetadataRoute },
   { method: "GET", path: mcpRoutes.authorizationMetadata.path, serve: authorizationMetadataRoute },
-  { method: "GET", path: "/health", serve: healthRoute },
-  { method: "GET", path: "/version", serve: versionRoute },
+  ...healthRoutes,
   { method: "POST", path: "/smoke/session", serve: smokeRoute },
   { method: "any", path: mcpRoutes.mcp.path, serve: mcpRoute },
   { method: "any", path: mcpRoutes.serverCard.path, serve: serverCardRoute },
+  imageUploadRoute(sendJson),
   ...airaRouteList(http),
   airaUsageRoute(http),
   feedbackHttp(http),

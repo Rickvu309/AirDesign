@@ -3,6 +3,7 @@ import { accountPaths, airaPaths, deckPaths, oauthPaths, signInPaths, signOutPat
 import { doomPaths } from "./doom-wire.js"
 import { crashRoute } from "./crash.js"
 import { feedbackRoute } from "./feedback.js"
+import { imageUploadPath } from "./image-address.js"
 import { intercomTokenRoute } from "./intercom.js"
 import { logoRoutes } from "./logo-wire.js"
 import { mcpPaths } from "./mcp-routes.js"
@@ -23,4 +24,5 @@ export const browserApiPaths: readonly string[] = [
   crashRoute.path,
   intercomTokenRoute.path,
   logoRoutes.find.path,
+  imageUploadPath,
 ]
