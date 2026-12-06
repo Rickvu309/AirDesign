@@ -1,4 +1,25 @@
+import type { LayoutFace } from "./layout-contract.js"
 import { regularWeight, type ServedFace } from "./named-face.js"
+
+export const exactFamily = (url: string): string => `airdesign-face-${encodeURIComponent(url)}`
+
+type ExactFace = {
+  readonly family: string
+  readonly weight: number
+  readonly style: "normal" | "italic"
+  readonly variations: string
+}
+
+export function exactFace(file: ServedFace & { readonly url: string }, weight: number, face: LayoutFace): ExactFace {
+  return {
+    family: exactFamily(file.url),
+    weight,
+    style: file.style === "italic" ? "italic" : "normal",
+    variations: Object.entries(face.axes)
+      .map(([axis, value]) => `"${axis}" ${String(value)}`)
+      .join(", "),
+  }
+}
 
 export function weightRange(face: ServedFace): readonly [number, number] {
   const [low = regularWeight, high = low] = face.weight.split(" ").map(Number)

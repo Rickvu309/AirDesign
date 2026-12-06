@@ -44,6 +44,8 @@ export type LayoutBreaks = {
 type LayoutFaceInterval = {
   readonly range: Utf16Range
   readonly face: LayoutFace
+  readonly ascent: number
+  readonly descent: number
 }
 
 export type ShapedLine = {
@@ -74,7 +76,10 @@ export type FontLayout = {
 export type LayoutGlyph = {
   readonly cluster: number
   readonly id: number
-  readonly unsafeToBreak: boolean
+  readonly x: number
+  readonly advance: number
+  readonly dx: number
+  readonly dy: number
 }
 
 export type FaceAsset = {

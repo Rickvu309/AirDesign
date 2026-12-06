@@ -1,5 +1,6 @@
 import * as doom from "@airdesign/doom"
 import {
+  exactFace,
   fallbackFont,
   fontRevision,
   loadFontLayout,
@@ -17,7 +18,6 @@ import {
 import { useEffect, useMemo, useSyncExternalStore } from "react"
 import {
   beforeFontDeadline,
-  exactFamily,
   fontsFor,
   forgetExactFace,
   installExactFace,
@@ -53,7 +53,12 @@ function paragraphLayout(
     lines: result.lines.map((line) => ({
       ...line.range,
       advance: line.advance,
-      faces: line.faces.map(({ range, face }) => ({ ...range, face: paint.get(face)! })),
+      faces: line.faces.map(({ range, face, ascent, descent }) => ({
+        ...range,
+        face: paint.get(face)!,
+        metrics: { ascent, descent },
+      })),
+      glyphs: line.glyphs,
       ...(line.display === undefined ? {} : { display: line.display }),
     })),
   }
@@ -218,18 +223,7 @@ class BrowserLayout {
       },
       onEvict: () => forgetExactFace(this.doc, file),
     })
-    const variations = Object.entries(face.axes)
-      .map(([axis, value]) => `"${axis}" ${String(value)}`)
-      .join(", ")
-    return {
-      face,
-      paint: {
-        family: exactFamily(file.url),
-        weight: clamped,
-        style: file.style === "italic" ? "italic" : "normal",
-        variations,
-      },
-    }
+    return { face, paint: exactFace(file, clamped, face) }
   }
 
   load(entry: Entry): Promise<boolean> {

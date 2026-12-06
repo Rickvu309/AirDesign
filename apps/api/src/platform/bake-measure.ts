@@ -23,6 +23,7 @@ export async function loadMeasure(
 ): Promise<doom.Measure | "fonts"> {
   const { doom: core, served: fontsCode } = code
   const {
+    exactFace,
     fontRevision,
     hanLanguage,
     loadFontLayout,
@@ -36,6 +37,7 @@ export async function loadMeasure(
   const { language } = core.deckOf(fold)
   const locale = language === undefined || language === "und" ? hanLanguage(core.deckTexts(fold)) : language
   const ready = new Map<string, LayoutFace | null>()
+  const painted = new Map<LayoutFace, doom.ResolvedFace>()
   const queued = new Map<string, LayoutRequest>()
   const pins = new Map<string, () => void>()
   let pending = false
@@ -56,7 +58,17 @@ export async function loadMeasure(
     }
     return {
       ...shaped,
-      lines: shaped.lines.map((line) => ({ ...line.range, advance: line.advance, faces: [] })),
+      lines: shaped.lines.map((line) => ({
+        ...line.range,
+        advance: line.advance,
+        faces: line.faces.map(({ range, face, ascent, descent }) => ({
+          ...range,
+          face: painted.get(face)!,
+          metrics: { ascent, descent },
+        })),
+        glyphs: line.glyphs,
+        ...(line.display === undefined ? {} : { display: line.display }),
+      })),
     }
   })
   try {
@@ -80,10 +92,11 @@ export async function loadMeasure(
             }
             if (!pins.has(file.url)) pins.set(file.url, engine.pinFace(fontRevision, file.url))
             const [low, high] = weightRange(file)
+            const clamped = Math.min(high, Math.max(low, weight))
             const face = await engine.prepareFace({
               revision: fontRevision,
               key: file.url,
-              axes: { wght: Math.min(high, Math.max(low, weight)), opsz: pinnedOpticalSize },
+              axes: { wght: clamped, opsz: pinnedOpticalSize },
               read: async () => {
                 const bytes = await fonts.file(family, file.file)
                 if (bytes === undefined) throw new Error("Served face unavailable")
@@ -91,6 +104,7 @@ export async function loadMeasure(
               },
             })
             ready.set(key, face)
+            painted.set(face, exactFace(file, clamped, face))
           } catch (cause) {
             if (requireFonts)
               throw new Error(`Unable to load ${family} at weight ${String(weight)}${italic ? " italic" : ""}`, {

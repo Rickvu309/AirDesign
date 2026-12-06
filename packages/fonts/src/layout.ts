@@ -20,7 +20,7 @@ type Item = {
   readonly face: LayoutFace
   readonly provisional?: true
   script: string | undefined
-  trackedClusters: number
+  readonly tracked: number[]
 }
 
 const faceBudget = 48 * 1024 * 1024
@@ -78,6 +78,46 @@ function shapingRuns(runs: LayoutParagraph["runs"]): readonly Run[] {
     } else joined.push(run)
   }
   return joined
+}
+
+function trackingByGlyph(
+  shaped: readonly { readonly cluster: number }[],
+  tracked: readonly number[],
+  lineStart: number,
+  tracking: number,
+): readonly number[] {
+  const spacing: number[] = []
+  if (tracking === 0) return spacing
+  const ends = new Map<number, number>()
+  for (const [at, glyph] of shaped.entries()) ends.set(glyph.cluster, at)
+  const starts = [...ends.keys()].sort((a, b) => a - b)
+  for (const offset of tracked) {
+    const cluster = starts[firstAfter(starts, offset - lineStart) - 1]
+    const at = cluster === undefined ? undefined : ends.get(cluster)
+    if (at !== undefined) spacing[at] = (spacing[at] ?? 0) + tracking
+  }
+  return spacing
+}
+
+function visualOrder<Item extends { readonly level: number }>(items: readonly Item[]): readonly Item[] {
+  if (items.every((item) => item.level === 0)) return items
+  const order = [...items]
+  const levels = items.map((item) => item.level)
+  const highest = Math.max(...levels)
+  const lowest = Math.min(...levels)
+  for (let level = highest; level >= lowest + (lowest % 2 === 0 ? 1 : 0); level--) {
+    for (let at = 0; at < order.length;) {
+      if (order[at]!.level < level) {
+        at++
+        continue
+      }
+      let end = at
+      while (end < order.length && order[end]!.level >= level) end++
+      order.splice(at, end - at, ...order.slice(at, end).reverse())
+      at = end
+    }
+  }
+  return order
 }
 
 export function createFontLayout(): Promise<FontLayoutEngine> {
@@ -151,6 +191,20 @@ async function initializeLayout(): Promise<FontLayoutEngine> {
     if ((flags & emojiPresentation) !== 0 || ((flags & emoji) !== 0 && points.includes(0xfe0f))) return "color"
     if (points.includes(0x20e3) || ((flags & extendedPictographic) !== 0 && points.includes(0x200d))) return "color"
     return undefined
+  }
+
+  const metrics = new WeakMap<hb.Font, { readonly ascent: number; readonly descent: number }>()
+
+  function verticalMetrics(font: hb.Font) {
+    let found = metrics.get(font)
+    if (found === undefined) {
+      const { upem } = font.face
+      font.setScale(upem, upem)
+      const { ascender, descender } = font.hExtents()
+      found = { ascent: ascender / upem, descent: -descender / upem }
+      metrics.set(font, found)
+    }
+    return found
   }
 
   const clusters = new Map<string, ReturnType<typeof analyzeCluster>>()
@@ -239,7 +293,7 @@ async function initializeLayout(): Promise<FontLayoutEngine> {
         if (run === undefined || run.range.start > from) return { kind: "unserved", range: sourceRange(from, end) }
         const to = Math.min(end, run.range.end)
         const { points, visible } = from === start && to === end ? cluster : clusterOf(text.slice(from, to))
-        const trackedClusters = visible.length > 0 && from === start ? 1 : 0
+        const tracked = visible.length > 0 && from === start ? [from] : []
         const level = levels[from] ?? 0
         const fallback = () => run.fallback?.(text.slice(from, to), wanted) ?? []
         const ordered =
@@ -267,7 +321,7 @@ async function initializeLayout(): Promise<FontLayoutEngine> {
                   level,
                   script,
                   face: missingFace,
-                  trackedClusters,
+                  tracked,
                   provisional: true,
                 }
               break
@@ -279,7 +333,7 @@ async function initializeLayout(): Promise<FontLayoutEngine> {
               continue
             const font = fontFor(face)
             if (font === undefined) return { kind: "pending", range: sourceRange(start, end), face }
-            const item = { start: from, end: to, run, level, script, face, trackedClusters }
+            const item = { start: from, end: to, run, level, script, face, tracked }
             const variationMissing = points.some((cp, index) => {
               const selector = (cp >= 0xfe00 && cp <= 0xfe0f) || (cp >= 0xe0100 && cp <= 0xe01ef)
               if (!selector || index === 0 || (wanted !== undefined && (cp === 0xfe0e || cp === 0xfe0f))) return false
@@ -321,7 +375,7 @@ async function initializeLayout(): Promise<FontLayoutEngine> {
             "?" +
             "\u2060".repeat(to - from - 1) +
             display.slice(to - range.start)
-          selected = { start: from, end: to, run, level, script, face: missingFace, trackedClusters }
+          selected = { start: from, end: to, run, level, script, face: missingFace, tracked }
         }
         const last = items.at(-1)
         if (
@@ -334,7 +388,7 @@ async function initializeLayout(): Promise<FontLayoutEngine> {
         ) {
           last.end = to
           last.script = script
-          last.trackedClusters += trackedClusters
+          last.tracked.push(...tracked)
         } else items.push(selected)
         from = to
       }
@@ -344,9 +398,11 @@ async function initializeLayout(): Promise<FontLayoutEngine> {
       lineEnding === "discretionary-hyphen" && display.endsWith("\u00ad") && last !== undefined
         ? display.slice(0, -1) + (fontFor(last.face)?.nominalGlyph(0x2010) ? "‐" : "-")
         : display
-    const glyphs: LayoutGlyph[] = []
-    const intervals: { range: { start: number; end: number }; face: LayoutFace }[] = []
-    let advance = 0
+    const shapedItems: {
+      readonly level: number
+      readonly glyphs: { -readonly [Key in keyof LayoutGlyph]: number }[]
+    }[] = []
+    const intervals: { range: { start: number; end: number }; face: LayoutFace; ascent: number; descent: number }[] = []
     for (const item of items) {
       const font = fontFor(item.face)
       if (font === undefined) return { kind: "pending", range: sourceRange(item.start, item.end), face: item.face }
@@ -359,20 +415,32 @@ async function initializeLayout(): Promise<FontLayoutEngine> {
           range: sourceRange(graphemes[endAt - 1] ?? item.start, graphemes[endAt] ?? item.end),
         }
       }
-      glyphs.push(
-        ...shaped.map((glyph) => ({
+      const positions = buffer.getGlyphPositions()
+      const spacing = trackingByGlyph(shaped, item.tracked, range.start, item.run.tracking)
+      shapedItems.push({
+        level: item.level,
+        glyphs: shaped.map((glyph, at) => ({
           cluster: source[range.start + glyph.cluster] ?? range.start + glyph.cluster,
           id: glyph.codepoint,
-          unsafeToBreak: (glyph.flags & hb.GlyphFlag.UNSAFE_TO_BREAK) !== 0,
+          x: 0,
+          advance: positions[at]!.xAdvance / scalePerPx + (spacing[at] ?? 0),
+          dx: positions[at]!.xOffset / scalePerPx,
+          dy: positions[at]!.yOffset / scalePerPx,
         })),
-      )
+      })
       const previous = intervals.at(-1)
       if (previous !== undefined && sameFace(previous.face, item.face))
         previous.range.end = source[item.end] ?? item.end
-      else intervals.push({ range: sourceRange(item.start, item.end), face: item.face })
-      advance += buffer.getGlyphPositions().reduce((sum, position) => sum + position.xAdvance, 0) / scalePerPx
-      advance += item.trackedClusters * item.run.tracking
+      else intervals.push({ range: sourceRange(item.start, item.end), face: item.face, ...verticalMetrics(font) })
     }
+    const glyphs: LayoutGlyph[] = []
+    let advance = 0
+    for (const item of visualOrder(shapedItems))
+      for (const glyph of item.glyphs) {
+        glyph.x = advance
+        advance += glyph.advance
+        glyphs.push(glyph)
+      }
     return {
       kind: "shaped",
       range: sourceRange(range.start, range.end),
