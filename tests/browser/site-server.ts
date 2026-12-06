@@ -7,7 +7,8 @@ import { pathToFileURL } from "node:url"
 
 type SiteBuild = {
   appPlaceholder: string
-  builtSite: (repo: string) => { dist: string }
+  astroBuild: (repo: string, outDir: string) => void
+  builtSite: (repo: string, root?: string, build?: (repo: string, outDir: string) => void) => { dist: string }
   siteFile: (dist: string, pathname: string) => string | null
 }
 
@@ -32,16 +33,23 @@ async function siteBuild(repo: string): Promise<SiteBuild> {
   return (await import(pathToFileURL(join(repo, ".agents/skills/verify-airdesign/bin/site.mjs")).href)) as SiteBuild
 }
 
+function buildWithDeps(build: SiteBuild): (repo: string, outDir: string) => void {
+  return (repo, outDir) => {
+    execFileSync("pnpm", ["--filter", "@airdesign/site^...", "run", "build"], { cwd: repo, stdio: "ignore" })
+    build.astroBuild(repo, outDir)
+  }
+}
+
 export async function buildSite(): Promise<void> {
   const repo = process.cwd()
-  execFileSync("pnpm", ["--filter", "@airdesign/site^...", "run", "build"], { cwd: repo, stdio: "ignore" })
-  ;(await siteBuild(repo)).builtSite(repo)
+  const build = await siteBuild(repo)
+  build.builtSite(repo, undefined, buildWithDeps(build))
 }
 
 export async function serveSite(output?: string): Promise<ServedSite> {
   const repo = process.cwd()
   const build = await siteBuild(repo)
-  const dist = output ?? build.builtSite(repo).dist
+  const dist = output ?? build.builtSite(repo, undefined, buildWithDeps(build)).dist
   const server = createServer((request, response) => {
     const file = build.siteFile(dist, (request.url ?? "/").split("?")[0] ?? "/")
     if (file === null) {
