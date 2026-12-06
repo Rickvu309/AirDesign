@@ -1,6 +1,6 @@
 {
   "block": "agenda",
-  "definition": "sha256:ff5b8741759cd372725b4db4c2487c7684675835d82ec468c1afb138f85479f9",
+  "definition": "sha256:7ca36d9abfaf6e69b5382c51bcac3a96f9c8f3dee4a5523fcf33de77c43bcc9d",
   "checklist": "sha256:8f7960b98076555800764fa4de328a657b1b0a90198b2b32ca81ad0bb5977795",
   "judge": {
     "vendor": "tencent",

@@ -1,7 +1,7 @@
 import { type Para, type Span, type Text, type TextStyleName, textFromMarkdown } from "@airdesign/doom"
 
 import type { Emphasis } from "../block-props.js"
-import { joinLastWords } from "../last-words.js"
+import { joinLastWords, joinTitleWords } from "../last-words.js"
 import type { TemplateNode, TemplateProps } from "../block-tree.js"
 import type { beside } from "./beside.js"
 
@@ -20,7 +20,7 @@ export type TextLook = {
   readonly case?: Span["case"]
   readonly figures?: Span["figures"]
   readonly bold?: boolean
-  readonly size?: `{${string}}`
+  readonly size?: number | `{${string}}`
   readonly para?: {
     readonly list: NonNullable<Para["list"]>
     readonly startAt?: number
@@ -30,7 +30,7 @@ export type TextLook = {
   readonly inset?: `{${string}}`
   readonly fill?: boolean
   readonly hug?: boolean
-  readonly lastWordsTogether?: boolean
+  readonly lastWordsTogether?: boolean | "title"
   readonly lines?: number
 }
 
@@ -99,10 +99,8 @@ export function textAfter(first: Written, next: Written): Written {
 
 function written({ name, text, emphasis, align = "left" }: Words, look: TextLook, placed?: Beside): TemplateNode {
   const parsed = textFromMarkdown(text, look.style)
-  const made =
-    look.lastWordsTogether === true
-      ? { ...parsed, chars: parsed.chars.split("\n").map(joinLastWords).join("\n") }
-      : parsed
+  const join = look.lastWordsTogether === "title" ? joinTitleWords : joinLastWords
+  const made = look.lastWordsTogether ? { ...parsed, chars: parsed.chars.split("\n").map(join).join("\n") } : parsed
   const ink = colors[emphasis] ?? look.color
   const run = {
     ...(ink === undefined ? {} : { color: ink }),

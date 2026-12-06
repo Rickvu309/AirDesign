@@ -1,6 +1,6 @@
 {
   "block": "concept-map",
-  "definition": "sha256:442d85ad25d675d00319f2288e7c02c852d3125113f9e558caaf5f54fa96c1e9",
+  "definition": "sha256:04c0380f81262a0e1f7c0fd5802dd0d2c58a69ab7f23abe676d2dd426cd75817",
   "checklist": "sha256:a3ec6ecdf19134749825ec1503391eea1e61d14fdeb1c2d104166ccbdb813202",
   "judge": {
     "vendor": "anthropic",

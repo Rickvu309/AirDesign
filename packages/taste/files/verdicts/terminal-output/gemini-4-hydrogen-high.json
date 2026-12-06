@@ -1,6 +1,6 @@
 {
   "block": "terminal-output",
-  "definition": "sha256:d456b8d8f0706c09d11ee3da6c6611c67500a7dd32a21fd49c95037316bb31c4",
+  "definition": "sha256:701654f410dfd69cf405512aefe75579147d77e77aa0e220976c0ec7d6088981",
   "checklist": "sha256:3759ee7ce368410db78be5f0138c311437c21de67369e1f7554c34b360e397a3",
   "judge": {
     "vendor": "google",

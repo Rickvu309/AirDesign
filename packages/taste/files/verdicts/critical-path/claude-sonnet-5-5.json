@@ -1,6 +1,6 @@
 {
   "block": "critical-path",
-  "definition": "sha256:198597fe045c2aae5f324b3330cbac85b2382b051c25ffb07c01c4017118654c",
+  "definition": "sha256:23db0d448281d5506d12a61f210ae34601429a436c168ce562be922df1625fe9",
   "checklist": "sha256:05ee28833fe70e9015e77e48117c146ae071fa660c1612e07167618c2ec40ce4",
   "judge": {
     "vendor": "anthropic",

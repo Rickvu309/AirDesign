@@ -1,6 +1,6 @@
 {
   "block": "share-box",
-  "definition": "sha256:8e04f78d4a48a834c998334adb90a41e5579ba1a40772e8fdefcc7110f7006ad",
+  "definition": "sha256:8794f682d7b3b7aa70dfa1627567dbb2cce0cbde2b008ba34cbf4cd7becb91f8",
   "checklist": "sha256:0244f4aac7b2b7296c5bd9bbdb1ed8b03851d27c609ae86386a8a8fb3b816b43",
   "judge": {
     "vendor": "anthropic",

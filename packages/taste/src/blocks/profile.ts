@@ -80,7 +80,7 @@ export const profile = defineBlock({
         pictureOf(kit, subjectKind, subject, shown),
         columnFrame("About", { sizing: { w: "fill", h: "hug" }, gap: "{gap.group}" }, [
           columnFrame("Who", { sizing: { w: "fill", h: "hug" }, gap: "{space.100}" }, [
-            kit.part("header", { name: "Name", text: subject }),
+            kit.part("label", { name: "Name", text: subject, size: "heading" }),
             ...(role.trim() === "" ? [] : [kit.part("label", { name: "Role", text: role, emphasis: "muted" })]),
           ]),
           gridFrame(

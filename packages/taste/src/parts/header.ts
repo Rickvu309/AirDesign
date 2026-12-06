@@ -1,4 +1,5 @@
 import { choice, emphasis, emphases, level, text } from "../block-props.js"
+import { formats } from "../variables.js"
 import { definePart } from "./define-part.js"
 import { aligns, textLayer } from "./text-layer.js"
 
@@ -11,12 +12,13 @@ export const header = definePart({
     text: text(""),
     emphasis,
     size: choice(["eyebrow", "minor", "smaller", "small", "regular", "large"], "regular"),
-    lastWords: choice(["apart", "together"], "apart"),
+    lastWords: choice(["auto", "apart", "together"], "auto"),
     lines: level(0, 16),
     align: choice(aligns, "left"),
   },
   variants: emphases,
   settings: {
+    actionSize: "{part.header.action-size}",
     sizes: {
       eyebrow: { style: "label", color: { var: "accent1" } },
       minor: { style: "body2", bold: true, size: "{part.header.minor}" },
@@ -26,10 +28,16 @@ export const header = definePart({
       large: { style: "display" },
     },
   },
-  build: ({ size, lastWords, lines, ...words }, { sizes }) =>
-    textLayer(words, {
+  build: ({ size, lastWords, lines, ...words }, { actionSize, sizes }, _content, kit) => {
+    const title = size === "regular" || size === "large"
+    const titleSize = title ? kit.number(actionSize) : 0
+    const actionTitle = titleSize > 0 && kit.number("{layout.slide.w}") === formats[0]!.size.w
+    const keepWords = actionTitle && lastWords !== "apart"
+    return textLayer(words, {
       ...sizes[size],
-      lastWordsTogether: lastWords === "together",
+      ...(actionTitle && size === "regular" ? { size: titleSize } : {}),
+      lastWordsTogether: keepWords && size === "large" ? "title" : keepWords || lastWords === "together",
       ...(lines === 0 ? {} : { lines }),
-    }),
+    })
+  },
 })

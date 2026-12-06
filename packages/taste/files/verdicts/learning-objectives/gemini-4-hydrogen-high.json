@@ -1,6 +1,6 @@
 {
   "block": "learning-objectives",
-  "definition": "sha256:e52e7ed4af269ab9032a5955ea61ccc80586e4a6c0e5c94c2eeb5b1989192edc",
+  "definition": "sha256:3dc186c21d429706c6a88abbeff37a0f7ad9dfae0902e126877e8e74416f40fd",
   "checklist": "sha256:a7bafde36d3b6a29e042e33ca6adfb41aa7d1929b41cb7b79d2c98808c175fe5",
   "judge": {
     "vendor": "google",

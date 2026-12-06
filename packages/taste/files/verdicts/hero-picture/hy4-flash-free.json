@@ -1,6 +1,6 @@
 {
   "block": "hero-picture",
-  "definition": "sha256:54597508d5d639a46581162ae3b9789bd9d8399ac8eefc97adc69eb4e6a63dea",
+  "definition": "sha256:2e2f9aff5ee061cf251a97382837b1a730df7ed90e58dc511526df4c68e53135",
   "checklist": "sha256:68599428c806bb1170248ac3f2ee6cd828c2746d90a403658598ee7593470b26",
   "judge": {
     "vendor": "tencent",

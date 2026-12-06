@@ -1,7 +1,7 @@
 {
   "block": "list",
   "variant": "number",
-  "definition": "sha256:1915f1e82d1ca0d7425277fde900b725ff5fc3e44d10d5501401163fb0367070",
+  "definition": "sha256:75475aeb6bbe47ba182dd25fc80607f0cd77886a8990dc098e1ee93306e41ebf",
   "checklist": "sha256:fc3aba300e68b96b4581cfd3d333ffd1461c8dba62776fd0a8586e8653971376",
   "judge": {
     "vendor": "anthropic",

@@ -91,7 +91,7 @@ export const messageWithSupport = defineBlock({
       "Message with support",
       { box: originBox("{layout.region.body.w}", 0), sizing: { w: "fixed", h: "hug" }, gap: "{gap.section}" },
       [
-        kit.part("header", { name: "Message", text: message }),
+        kit.part("label", { name: "Message", text: message, size: "heading" }),
         gridFrame(
           "Supports",
           {

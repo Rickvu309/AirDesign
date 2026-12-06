@@ -1,6 +1,6 @@
 {
   "block": "pros-and-cons",
-  "definition": "sha256:09260f0ba540848f3b1c8dabbfb95adb33e5d9b76e71f07cefe47a0ee64cb4f2",
+  "definition": "sha256:7b5676421a1410b55ccf70637167e9369c39ef2ad7c4f2809f53ef70c9a49271",
   "checklist": "sha256:1bb6744cac845ccc7a2d34ffbce32e8b17efd6649591e9e524534fa0f2671f99",
   "judge": {
     "vendor": "google",

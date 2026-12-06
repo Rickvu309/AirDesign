@@ -1,6 +1,6 @@
 {
   "block": "use-of-funds",
-  "definition": "sha256:3fc618ee97804860e1fa5bff8673bef460966f60d4810cb1c72088eb3470fb69",
+  "definition": "sha256:4fb6642e227efcaf7eefa86fa171fd9d2113f46f22d919b57bb698cd78d444b0",
   "checklist": "sha256:d9dbd101929f23f7eddd33b11eb51c468d394d7993f3bc52dcb66fe3ff1b8be5",
   "judge": {
     "vendor": "google",

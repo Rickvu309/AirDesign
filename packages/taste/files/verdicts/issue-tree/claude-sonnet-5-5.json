@@ -1,6 +1,6 @@
 {
   "block": "issue-tree",
-  "definition": "sha256:7b0e0bd59493fe64dd456ef5c72680833a6810fe8b5d13e88154523f9749c457",
+  "definition": "sha256:f85e1c077545c92ed89ce96df8501e8af6bddca383b293c29218a4f64250dbf6",
   "checklist": "sha256:96c97551452011d5a6daf4994f952345eacda6148f256f555beb78a97a6b29cf",
   "judge": {
     "vendor": "anthropic",

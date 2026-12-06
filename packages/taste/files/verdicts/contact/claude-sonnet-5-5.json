@@ -1,6 +1,6 @@
 {
   "block": "contact",
-  "definition": "sha256:908bf1703249cdd6484ab78b6931511e397f0a18f5b634c759b82d721412163b",
+  "definition": "sha256:c9f01bc28cae559bae8fff8076b7992fa4c57ec4aae4e588c85999837e128884",
   "checklist": "sha256:a602d6d86a8dd24e7c3940dd41e47a1061e22b4d22dbe103a4eeda7c570589f1",
   "judge": {
     "vendor": "anthropic",

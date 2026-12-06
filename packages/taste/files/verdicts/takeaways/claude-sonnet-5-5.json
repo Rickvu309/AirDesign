@@ -1,6 +1,6 @@
 {
   "block": "takeaways",
-  "definition": "sha256:d961c7db6e21913726a99790302b770fa06626fa238b122d18d729aaa5f44ff9",
+  "definition": "sha256:ae744189dc4d496d2c0498b4c404c7eb73ad3e50f0f2bf752cd59185c85681ed",
   "checklist": "sha256:47a7e598ae62a70a97ea72f96ed576f8f3888ecc345a768dc35b25efbcd938e0",
   "judge": {
     "vendor": "anthropic",

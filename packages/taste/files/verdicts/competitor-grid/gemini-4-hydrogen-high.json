@@ -1,6 +1,6 @@
 {
   "block": "competitor-grid",
-  "definition": "sha256:830a291f235731bf85b760e192a7ffb08bba765a180dd7ecb1c025ecb691c48a",
+  "definition": "sha256:9420149f85de5f87f2d8abb9d1315feabbb4712103fa36dcaeea9d10b56a3909",
   "checklist": "sha256:47ef2be01aeac40e00ff48aa1c0cf4c3ba329472fa7ef7ebd33cf9f74ceb1cc9",
   "judge": {
     "vendor": "google",

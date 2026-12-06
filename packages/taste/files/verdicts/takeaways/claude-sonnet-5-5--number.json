@@ -1,7 +1,7 @@
 {
   "block": "takeaways",
   "variant": "number",
-  "definition": "sha256:d9f73ee2f798eb413a7c67b9f1d82d6ae4f1e90391ee02e5a8d1447313b7bfc5",
+  "definition": "sha256:fc70b9d55f00c8bb19d237f4411df1b5c474a70a8fad402495326192e52e462e",
   "checklist": "sha256:47a7e598ae62a70a97ea72f96ed576f8f3888ecc345a768dc35b25efbcd938e0",
   "judge": {
     "vendor": "anthropic",

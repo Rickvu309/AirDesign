@@ -1,6 +1,6 @@
 {
   "block": "pipeline",
-  "definition": "sha256:42a3f9bb1298238ec0901b40b119a1a2aee7ace8d1fc62f49bfa5853b01f4000",
+  "definition": "sha256:dcf46f4403c5ff058c18cbf9955ccef93483bf5676a958702302959d3e6d2fa7",
   "checklist": "sha256:e720bcc2d8c0b5f1bc0ddf48deef1efc4421c64b6f3558ea849d60db55a0d0b9",
   "judge": {
     "vendor": "anthropic",

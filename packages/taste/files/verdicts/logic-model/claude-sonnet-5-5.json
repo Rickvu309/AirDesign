@@ -1,6 +1,6 @@
 {
   "block": "logic-model",
-  "definition": "sha256:f3dcfa36096804ae72e4623080bdf46d9914e02d8e3af1ee823d630efaa6e79d",
+  "definition": "sha256:ee4404f14ad918686551daf4ec7f733340e0e8982b8e7b37585d0adccb5f999e",
   "checklist": "sha256:ca9a33d2fbfe460f74b645a538a0a5a751d707ce9fc5dfcd9cd3e8dfec1711c8",
   "judge": {
     "vendor": "anthropic",

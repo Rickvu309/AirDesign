@@ -22,7 +22,7 @@ describe("question", () => {
     const [lead, asked, followUp] = ["Lead", "Asked", "Follow-up"].map((name) => drawing.at(name))
     expect(lead!.y).toBeLessThan(asked!.y)
     expect(followUp!.y).toBeGreaterThanOrEqual(asked!.y + asked!.h)
-    expect(drawing.text("Asked").chars).toBe("What would double our exports by 2030?")
+    expect(drawing.text("Asked").chars).toBe("What would double our\u00a0exports by\u00a02030?")
     expect(drawing.problems()).toEqual([])
     expect(drawn("question", { followUp: "" }).has("Follow-up")).toBe(false)
   })

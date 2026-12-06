@@ -137,6 +137,7 @@
   "wide": {
     "sizing.migrationCurrentTarget.minimum.w": 1360,
     "sizing.tenancyModel.minimum.w": 1360,
+    "sizing.twoByTwo.minimum.regular.w": 512,
     "layout.region.equation.h": 360,
     "layout.region.gapAnalysis.name.w": 238,
     "layout.region.gapAnalysis.w": 1120,

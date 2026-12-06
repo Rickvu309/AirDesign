@@ -1,6 +1,6 @@
 {
   "block": "causal-loop",
-  "definition": "sha256:fc46ee766494ba63d19397290334e97eee00acd5006400a62a43be279a7e5cca",
+  "definition": "sha256:3ff00a68c05459e91abe1357420c09be08389247d09fd459063e40a61076b47e",
   "checklist": "sha256:c37170fd57386944e192f501c2bc8738d52c9d3576ffdd5109df02477043e790",
   "judge": {
     "vendor": "anthropic",

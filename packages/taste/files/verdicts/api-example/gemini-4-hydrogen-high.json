@@ -1,6 +1,6 @@
 {
   "block": "api-example",
-  "definition": "sha256:9327e31649f33de4147b5baba584cd9b91df6a7cb19dd88c62ad2f98649163f5",
+  "definition": "sha256:3ec3fa9f3d0823af20af54be19ff08cde87e3774e16e831851745a76644ee5df",
   "checklist": "sha256:e45666de948d0da0df09b9453a6db1a4d3a5a21ee6c14c296f18ad329c735c6e",
   "judge": {
     "vendor": "google",

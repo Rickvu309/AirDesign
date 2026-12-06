@@ -1,7 +1,7 @@
 {
   "block": "comparison",
   "variant": "versus",
-  "definition": "sha256:0ddf9bca1ad3e5d2dd657df9d7e61e47af605ce29c0d517c0782d64e658b4cbb",
+  "definition": "sha256:2ca3ee4ec89612388d6bf2668c3d52afe9c9a95c788ef13ab1b0cce80c537b56",
   "checklist": "sha256:d395f9ee1fba009ee5d9b9267afdfc7674198c67e184e58f2305ac30c083924e",
   "judge": {
     "vendor": "anthropic",

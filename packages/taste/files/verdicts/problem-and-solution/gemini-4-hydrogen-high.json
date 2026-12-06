@@ -1,6 +1,6 @@
 {
   "block": "problem-and-solution",
-  "definition": "sha256:3ea9893939f4f600126b7cdff145a07d7e1052714527db213f9e70e643ba5ba9",
+  "definition": "sha256:b088ef870c872495a5325a745a817cbdd339d4aae4944fbb9a90730726601611",
   "checklist": "sha256:a3f0632032668659cb0302b8fbc15c402408a1fc7e8952292223bf2a4dcfff4f",
   "judge": {
     "vendor": "google",
