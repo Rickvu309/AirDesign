@@ -103,13 +103,16 @@ function sampleOf(
   place: Place,
   kit: Kit,
   messages = false,
+  legendEmphasis: "default" | "emphasised" | "muted" = "default",
 ) {
-  if (entry.part !== "arrow") return [kit.part(entry.part, { ...entry.props, name }, place)]
+  const quiet = legendEmphasis === "muted" && entry.props?.emphasis === undefined ? { emphasis: "muted" as const } : {}
+  if (entry.part !== "arrow") return [kit.part(entry.part, { ...entry.props, ...quiet, name }, place)]
   return [
     kit.part("swatch", { name, mark: "anchor" }, place),
     kit.part("arrow", {
       route: "straight",
       ...entry.props,
+      ...quiet,
       name: `${name} ${messages ? "arrow" : "line"}`,
       from: name,
       to: name,
@@ -306,8 +309,11 @@ export const legend = definePart({
         box: box(messages ? message.width : diagram ? swatch : sample, diagram ? 0 : sample),
         sizing: { w: "fixed", h: diagram ? "fill" : "fixed" },
       }
-      if (sampleSize === "native") return sampleOf(entry, name, {}, kit)
-      if (sampleSize === "cell") return sampleOf(entry, name, { box: box(cell, cell), sizing: fixed }, kit)
+      if (sampleSize === "proportional" && entry.part === "swatch")
+        return sampleOf(entry, name, { box: box(sample, sample), sizing: fixed }, kit, messages, emphasis)
+      if (sampleSize === "native") return sampleOf(entry, name, {}, kit, false, emphasis)
+      if (sampleSize === "cell")
+        return sampleOf(entry, name, { box: box(cell, cell), sizing: fixed }, kit, false, emphasis)
       if (sampleSize === "proportional" && entry.diameter !== undefined) {
         return [
           {
@@ -318,11 +324,18 @@ export const legend = definePart({
               sizing: { w: "fixed" as const, h: "fill" as const },
               layout: { mode: "row" as const, gap: 0, padding: noPadding, align: "center-center" as const },
             },
-            children: sampleOf(entry, `Key: ${entry.words}`, { box: box(entry.diameter, entry.diameter) }, kit),
+            children: sampleOf(
+              entry,
+              `Key: ${entry.words}`,
+              { box: box(entry.diameter, entry.diameter) },
+              kit,
+              false,
+              emphasis,
+            ),
           },
         ]
       }
-      return sampleOf(entry, name, place, kit, messages)
+      return sampleOf(entry, name, place, kit, messages, emphasis)
     }
     const pictogram = spacing === "pictogram"
     const series = spacing === "series"
@@ -368,13 +381,14 @@ export const legend = definePart({
                 : series || pictogram
                   ? entryName
                   : `${name}: ${text}`)
-          const diameter = sampleSize === "proportional" ? entry.diameter : undefined
+          const proportionalSwatch = sampleSize === "proportional" && entry.part === "swatch"
+          const diameter = sampleSize === "proportional" && !proportionalSwatch ? entry.diameter : undefined
           const sized = diameter !== undefined
           const words = { name: labelName, text, emphasis: entry.labelEmphasis ?? "default" }
           const label =
             entry.part === "target-mark" && !sized
               ? kit.part("threshold-label", { ...words, treatment: "key" })
-              : kit.part("label", { ...words, size: "caption", fit: sized ? "wrap" : "hug" })
+              : kit.part("label", { ...words, size: "caption", fit: sized || proportionalSwatch ? "wrap" : "hug" })
           return {
             type: "frame",
             name:
@@ -398,12 +412,12 @@ export const legend = definePart({
                     box: box(0, Math.max(diameter + kit.number(proportionalPad), kit.number(proportional.row))),
                     sizing: { w: "fill", h: "fixed" },
                   }
-                : { sizing: { w: "hug", h: "hug" } }),
+                : { sizing: { w: proportionalSwatch ? "fill" : "hug", h: "hug" } }),
               layout: {
                 mode: "row",
                 gap: sized ? proportionalGap : messages || pictogram ? message.near : (compact?.near ?? near),
                 padding: noPadding,
-                align: "center-left",
+                align: proportionalSwatch ? "top-left" : "center-left",
               },
             },
             children: [

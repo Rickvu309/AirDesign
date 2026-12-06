@@ -1,7 +1,6 @@
-const swatch = (words, color, diameter = 32) => ({
+const swatch = (words, color) => ({
   part: "swatch",
   words,
-  diameter,
   props: { mark: "square", color },
 })
 
@@ -10,9 +9,9 @@ const cases = [
     heading: "Revenue, $M",
     entries: [
       swatch("Cloud", "accent1"),
-      swatch("Enterprise", "accent2"),
-      swatch("Partner", "accent3"),
-      swatch("Public sector", "accent4"),
+      swatch("Enterprise", "accent6"),
+      swatch("Partner", "accent2"),
+      swatch("Public sector", "accent5"),
     ],
   },
   {
@@ -21,22 +20,24 @@ const cases = [
     labelEmphasis: "muted",
     entries: [
       swatch("People", "accent1"),
-      swatch("Vendors", "accent2"),
-      swatch("Facilities", "accent3"),
-      swatch("Travel", "accent6"),
+      swatch("Vendors", "accent6"),
+      swatch("Facilities", "accent2"),
+      swatch("Travel", "accent5"),
     ],
   },
   {
     hard: "Long text",
     heading: "Channel",
+    sampleSize: "proportional",
     entries: [
-      swatch("Enterprise renewals closed this quarter", "accent1", 64),
-      swatch("Orders awaiting a manual address check", "accent2", 64),
+      swatch("Enterprise renewals closed this quarter after the annual pricing review", "accent1"),
+      swatch("Orders awaiting a manual address check before the warehouse can ship", "accent6"),
     ],
   },
   {
     hard: "Number text",
     heading: "Parcels, millions",
+    sampleSize: "proportional",
     entries: [
       { part: "bubble", words: "80", diameter: 64, props: { look: "chart", size: "known" } },
       { part: "bubble", words: "20", diameter: 40, props: { look: "chart", size: "known" } },
@@ -46,7 +47,7 @@ const cases = [
 ]
 
 export function legendSpecimens(kit) {
-  return cases.map(({ emphasis = "default", hard, heading, labelEmphasis, entries }) => ({
+  return cases.map(({ emphasis = "default", hard, heading, labelEmphasis, sampleSize = "square", entries }) => ({
     hard,
     props: { emphasis },
     empty: false,
@@ -56,7 +57,7 @@ export function legendSpecimens(kit) {
         name: "Key",
         heading,
         flow: "column",
-        sampleSize: "proportional",
+        sampleSize,
         emphasis,
         entries: entries.map((entry) => ({ ...entry, ...(labelEmphasis ? { labelEmphasis } : {}) })),
       },
