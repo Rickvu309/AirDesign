@@ -298,7 +298,7 @@ const layouts = new Map([
   ["tile", byColumn],
   ["titled-box", { ...captionSizes, emptyHeight: 128, rowExtras: { "Long text": 14 }, specimenScales: [1, 1, 0.97] }],
   ["time-axis", { ...byColumn, explicitHardCases: true, emptyTitle: "No dates", emptyHeight: 64 }],
-  ["track", { ...byColumn, ink: { top: 24 }, emptyHeight: 64, rowExtras: { "Long text": 16, "Number text": 32 } }],
+  ["track", { ...byColumn, explicitHardCases: true, emptyHeight: 112, ink: { top: 56 } }],
   ["value-axis", { plotAxis: true }],
   ["value-label", { sampleSizes: ["regular", "large", "headline"], requiredSize: "headline", explicitHardCases: true }],
   ["whisker", { ...byColumn, ...equalColumns, explicitHardCases: true }],
