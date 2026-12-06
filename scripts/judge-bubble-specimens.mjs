@@ -8,14 +8,14 @@ const cases = [
   { words: "**North hub**", emphasis: "emphasised" },
   { words: "North hub", emphasis: "muted" },
   { hard: "Long text", words: "Northern distribution and fulfilment centre" },
-  { hard: "Empty text", words: "", look: "map", size: "unknown" },
+  { hard: "Empty text", words: "" },
   { hard: "Number text" },
 ]
 
 export function bubbleSpecimens(kit) {
-  return cases.flatMap(({ hard, words, emphasis = "default", look = "chart", size = "known" }) =>
+  return cases.flatMap(({ hard, words, emphasis = "default" }) =>
     sizes.map(({ diameter, value }, column) => {
-      const props = { emphasis, look, size }
+      const props = { emphasis }
       return {
         hard,
         props,
@@ -28,7 +28,7 @@ export function bubbleSpecimens(kit) {
             entries: [
               {
                 part: "bubble",
-                diameter: size === "unknown" ? kit.number("{part.bubble.smallest}") : diameter,
+                diameter,
                 words: words ?? value,
                 props,
                 ...(emphasis === "muted" ? { labelEmphasis: "muted" } : {}),

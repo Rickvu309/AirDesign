@@ -40,8 +40,8 @@ const layouts = new Map([
       ...byColumn,
       ...equalColumns,
       explicitHardCases: true,
-      emptyTitle: "No data",
-      emptyHeight: 64,
+      emptyTitle: "No label",
+      emptyHeight: 112,
       ink: { left: 148 },
     },
   ],
@@ -87,11 +87,12 @@ const layouts = new Map([
   [
     "definition",
     {
+      ...leftHeadings,
       explicitHardCases: true,
       content: { padding: padding(10, 12, 0), align: "top-left" },
       emptyHeight: 80,
       rowExtras: { Default: 40 },
-      ink: { left: 12 },
+      ink: { left: 12, top: 10 },
     },
   ],
   [
@@ -102,6 +103,7 @@ const layouts = new Map([
       sizes: ["Browser", "Laptop", "Phone", "None"],
       columns: [234, 642, 1098, 1458],
       widths: [384, 432, 336, 384],
+      emptyHeight: 156,
     },
   ],
   ["delta", { ...byColumn, ...wideRegular }],
@@ -155,7 +157,7 @@ const layouts = new Map([
   ["leader-line", { ...leftHeadings, ink: { left: 12 }, emptyHeight: 64 }],
   ["legend", { explicitHardCases: true, content: { padding: padding(16, 8, 0), align: "top-left" } }],
   ["list-item", { ...captionSizes, ink: { left: 12 }, emptyTitle: "No text", emptyHeight: 64 }],
-  ["logo", { emptyTitle: "No artwork", specimenScales: [0.85, 1, 1.25] }],
+  ["logo", { emptyTitle: "No artwork", specimenScales: [0.8, 0.95, 1.25] }],
   [
     "marker-number",
     {
@@ -197,7 +199,7 @@ const layouts = new Map([
   ],
   ["picture-mask", { ...byColumn, explicitHardCases: true, ink: { top: 16 } }],
   ["point", { ...byColumn, explicitHardCases: true }],
-  ["progress-bar", { ...byColumn, explicitHardCases: true, sizes: ["Thin", "Small", "Regular"], emptyHeight: 64 }],
+  ["progress-bar", { ...byColumn, explicitHardCases: true, sizes: ["Thin", "Small", "Regular"], emptyHeight: 72 }],
   [
     "range-bar",
     {
@@ -221,7 +223,7 @@ const layouts = new Map([
       ink: { left: 12, top: 10 },
     },
   ],
-  ["rating", { ...byColumn, ...equalColumns, ink: { top: 15.5 }, emptyHeight: 96 }],
+  ["rating", { ...byColumn, ...equalColumns, ink: { top: 16 }, emptyHeight: 96 }],
   [
     "reference-line",
     {
