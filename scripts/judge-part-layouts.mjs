@@ -24,7 +24,7 @@ const layouts = new Map([
       rowExtras: { Default: 36 },
     },
   ],
-  ["bar", { ...byColumn, explicitHardCases: true, ink: { left: 8 } }],
+  ["bar", { ...byColumn, explicitHardCases: true, ink: { left: 8 }, emptyHeight: 104 }],
   ["branch", { ...byColumn, explicitHardCases: true, columns: [234, 718, 1214], widths: [468, 480, 628] }],
   [
     "big-number",
