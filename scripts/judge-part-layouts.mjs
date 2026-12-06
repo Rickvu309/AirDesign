@@ -143,7 +143,7 @@ const layouts = new Map([
       sizes: ["Browser", "Laptop", "Phone", "None"],
       columns: [234, 618, 1062, 1458],
       widths: [372, 432, 384, 384],
-      emptyHeight: 156,
+      emptyHeight: 190,
     },
   ],
   ["delta", { ...byColumn, ...wideRegular }],
