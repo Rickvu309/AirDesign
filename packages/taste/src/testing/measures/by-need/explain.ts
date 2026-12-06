@@ -21,6 +21,7 @@ import { dataPartitioning } from "../data-partitioning.js"
 import { dataPipeline } from "../data-pipeline.js"
 import { decisionTree } from "../decision-tree.js"
 import { dependencyMap } from "../dependency-map.js"
+import { deploymentView } from "../deployment-view.js"
 import { driverEquation } from "../driver-equation.js"
 import { dynamicView } from "../dynamic-view.js"
 import { edgeNetwork } from "../edge-network.js"
@@ -43,6 +44,7 @@ import { iotEdge } from "../iot-edge.js"
 import { issueTree } from "../issue-tree.js"
 import { journeyMap } from "../journey-map.js"
 import { keyboardShortcuts } from "../keyboard-shortcuts.js"
+import { kubernetesCluster } from "../kubernetes-cluster.js"
 import { landingZone } from "../landing-zone.js"
 import { layers } from "../layers.js"
 import { logicModel } from "../logic-model.js"
@@ -104,6 +106,7 @@ export const explain = {
   "data-pipeline": dataPipeline,
   "decision-tree": decisionTree,
   "dependency-map": dependencyMap,
+  "deployment-view": deploymentView,
   "driver-equation": driverEquation,
   "dynamic-view": dynamicView,
   "edge-network": edgeNetwork,
@@ -126,6 +129,7 @@ export const explain = {
   "issue-tree": issueTree,
   "journey-map": journeyMap,
   "keyboard-shortcuts": keyboardShortcuts,
+  "kubernetes-cluster": kubernetesCluster,
   "landing-zone": landingZone,
   layers,
   "logic-model": logicModel,

@@ -14,6 +14,7 @@ import {
   scopeNote,
   spelledOut,
   unexplained,
+  unshouted,
 } from "./testing/abbreviations.js"
 
 const { theme } = style("consulting")!
@@ -47,7 +48,10 @@ const partsOf = (name: string, props: object) => [
 ]
 
 const sampleText = (name: string, props: object = {}) =>
-  inAuthorCasing(drawnText(block(name, props, { theme, size })).join("\n"), partsOf(name, props))
+  unshouted(
+    inAuthorCasing(drawnText(block(name, props, { theme, size })).join("\n"), partsOf(name, props)),
+    JSON.stringify([blockDefinitions.get(name), props]),
+  )
 
 const fix = (name: string, word: string) =>
   `${name} draws ${word} without spelling it out once. Spell it out once, e.g. 'Virtual private cloud (VPC)', ` +
@@ -157,6 +161,14 @@ describe("the abbreviation finder", () => {
     expect(unexplained("AWS Lambda", parsed, "request-path")).toEqual([])
     expect(() => parseAllowlist({ EC2: { reason: "judged before" } })).toThrow("EC2")
     expect(() => parseAllowlist({ EC2: { reason: "judged before", blocks: [] } })).toThrow("EC2")
+  })
+
+  it("reads a capitalised word in the casing its block writes it", () => {
+    const drawn = unshouted(
+      "SERVICE · API GATEWAY\nOrders",
+      '{"guidance":"Each Service selects Pods; an API gateway fronts it"}',
+    )
+    expect(abbreviationsIn(drawn)).toEqual(["API"])
   })
 
   it("reads a labelled card's kind line in the author's casing, so plain words pass and real abbreviations do not", () => {

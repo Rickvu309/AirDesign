@@ -1,0 +1,7 @@
+{
+  "id": "G4-TOPO-K8S-PLACEMENT",
+  "title": "Kubernetes documentation, Assigning Pods to Nodes",
+  "url": "https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/",
+  "tier": 1,
+  "read": "summary"
+}

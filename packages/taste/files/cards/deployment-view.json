@@ -1,0 +1,135 @@
+{
+  "name": "deployment-view",
+  "kind": "block",
+  "exhibits": ["architecture-diagram", "c4", "technical-figure"],
+  "layout": "graph",
+  "job": "Show where logical C4 containers run in one named environment. Map each container reference to a runtime instance in nested deployment nodes and show multiplicity per host. Use kubernetes-cluster for control planes, pods and Service selection, or architecture for layered cloud-service cards.",
+  "references": [
+    {
+      "title": "Simon Brown, Internet Banking System deployment view — Live",
+      "url": "https://c4model.com/images/examples/Deployment-Live.png",
+      "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
+      "what was measured": "Full production deployment with 11 leaf instance or infrastructure marks and 16 enclosing boundaries. Poster comparison from the 4099 × 4085 published image. “Backend” = 14 px of visible label ink. Gap 227–306 (Backend instance right to Network Bridge left) = 158 px. Inset 161–168 (JVM left to Backend left) = 14 px. Gap and inset coordinates are local to an aspect-preserving 960 × 540 fit and doubled for 1920 × 1080. Label ink was measured after the 1920 × 1080 fit."
+    },
+    {
+      "title": "Simon Brown, deployment view on AWS — Live",
+      "url": "https://c4model.com/images/examples/Deployment-AmazonWebServices.png",
+      "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
+      "what was measured": "Compact live view with DNS, Load Balancer, Web Application and Database Schema. “Web Application” = 24 px of visible label ink. Gap 410–489 (Load Balancer right to EC2 runtime frame left) = 158 px. Inset 489–495 (outer scale group left to its EC2 node left) = 12 px. Gap and inset coordinates are local to an aspect-preserving 960 × 540 fit and doubled for 1920 × 1080. Label ink was measured after the 1920 × 1080 fit."
+    },
+    {
+      "title": "Simon Brown, Internet Banking System deployment view — Development",
+      "url": "https://c4model.com/images/examples/Deployment-Development.png",
+      "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
+      "what was measured": "Same logical system deployed on the developer laptop and a neighbouring bank site. “Backend” = 20 px of visible label ink. Gap 368–655 (Backend instance right to Core Banking instance left) = 574 px. Inset 258–269 (JVM left to Backend left) = 22 px. Gap and inset coordinates are local to an aspect-preserving 960 × 540 fit and doubled for 1920 × 1080. Label ink was measured after the 1920 × 1080 fit."
+    }
+  ],
+  "rules": [
+    {
+      "id": "deployment-view-environment",
+      "rule": "Does the title identify the deployment view, its system scope and exactly one environment?",
+      "source": {
+        "id": "G4-TOPO-C4-DEPLOYMENT",
+        "section": "Scope. The diagram covers one or more systems within a single deployment environment. C4 Notation / Diagrams covers title scope."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "deployment-view-host-tree",
+      "rule": "Do physical hosts and runtime environments read as deployment nodes, with instances enclosed by the node on which they run?",
+      "source": {
+        "id": "G4-TOPO-C4-DEPLOYMENT",
+        "section": "Opening description of deployment nodes and nesting, and Primary and supporting elements."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "deployment-view-container-instance",
+      "rule": "Can the reader distinguish the logical container reference, the runtime instance of it and the deployment node hosting it?",
+      "source": {
+        "id": "G4-TOPO-C4-DEPLOYMENT",
+        "section": "Opening distinction between static model containers and their deployed instances. Apply the C4 notation Elements type rule to the displayed runtime and node types."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "deployment-view-instance-count",
+      "rule": "Can the reader tell the number of instances per host and distinguish it from the number of hosts where either can repeat?",
+      "source": {
+        "id": "G4-TOPO-C4-DEPLOYMENT",
+        "section": "Example 2, Internet Banking System – Live: x1..10 beside the repeated Backend Container deployment node. Explicit per-host runtime counts extend the example as an AirDesign convention."
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "deployment-view-runtime-level",
+      "rule": "Are infrastructure dependencies shown as typed deployment or infrastructure nodes where needed to locate the instances and explain their runtime dependencies?",
+      "source": {
+        "id": "G4-TOPO-C4-DEPLOYMENT",
+        "section": "Opening paragraph on supporting infrastructure, and Supporting elements. The AirDesign scope uses nested deployment nodes and typed infrastructure marks."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "deployment-view-key",
+      "rule": "Does the key explain every line style, border and mark the diagram uses, and repeat nothing already labelled in place? An icon inside a card that names its service is labelled by that card.",
+      "source": {
+        "id": "C4C",
+        "section": "General / diagram key. Elements / types, shapes, icons, borders and sizes."
+      },
+      "basis": "standard",
+      "when": "A line style, border or mark is not labelled in place."
+    }
+  ],
+  "range": [
+    {
+      "case": "Smallest box, 1248 × 680 px (4:3), 1312 × 680 px (16:9)",
+      "expected": "Measured with the test text estimate in all six styles. Three host frames with their counts sit inside a network frame inside a region frame, under the title and the environment line; each host frame holds one container instance card with its technology and its count per host. Refuse a smaller box and state the minimum."
+    },
+    {
+      "case": "Two instances",
+      "expected": "Draw two runtime instances with stable logical container references and the actual host nesting. If two equivalent instances share a host, a count of two can stand in for repeated cards."
+    },
+    {
+      "case": "Largest slide case",
+      "expected": "Up to 4 host frames that run instances and 8 instances in up to 6 deployment nodes. At 4:3 three host frames leave 341 px for both relationship gutters, so links carry the protocol alone (HTTPS, SQL); two \"says [protocol]\" labels need 466 px. The poster carries the full relationship labels."
+    },
+    {
+      "case": "Poster case",
+      "expected": "Up to 9 instances and 12 deployment nodes in one environment frame on the 1760 × 880 px poster with 24 px text: region, network, host groups and hosts nest up to four levels, and each relationship reads \"says [protocol]\". A host heading with its count must fit on one line at its frame width, so host names stay short, such as \"Web servers ×2\". Split the deployment by host group beyond that."
+    },
+    {
+      "case": "Long container or host name",
+      "expected": "Wrap the display name and keep the container reference, type and multiplicity easy to find. Use the same abbreviation for the same logical container on other views."
+    },
+    {
+      "case": "Missing environment, instance binding or multiplicity",
+      "expected": "Ask which environment, which logical container or host, or how many instances per host. Do not infer process counts from host counts."
+    },
+    {
+      "case": "Outside the range",
+      "expected": "Use a separate deployment view per environment or host group. For cluster scheduling and selectors use kubernetes-cluster. For a layered service overview use architecture."
+    }
+  ],
+  "measures": [
+    {
+      "id": "deployment-view-element-gap",
+      "what": "Clear gap across a drawn relationship between elements in different deployment nodes",
+      "how": "After aspect-preserving fit to 1920 × 1080, measure the clear distance between the facing body edges of two related elements that sit in different deployment nodes, on the axis indicated in each reference. Instances stacked inside the same node are not measured. Line and arrow marks inside that space are excluded from the bounds.",
+      "min": 158,
+      "max": 574,
+      "unit": "px",
+      "basis": "Measured, no published source. Observed sampled extent in 3 published diagrams. Raster-derived ink is distinct from nominal type size. Insets and gaps are nearest-pixel readings at half scale before doubling. All three figures are from the C4 author. The Live figure provides a dense single-environment comparison, with software-system instances and infrastructure shown alongside container instances."
+    },
+    {
+      "id": "deployment-view-zone-padding",
+      "what": "Representative inset inside a named zone or resource band",
+      "how": "After aspect-preserving fit to 1920 × 1080, measure from the named zone edge to the sampled interior mark on the same axis. Use the side and item identified in each sample.",
+      "min": 12,
+      "max": 22,
+      "unit": "px",
+      "basis": "Measured, no published source. Observed sampled extent in 3 published diagrams. Raster-derived ink is distinct from nominal type size. Insets and gaps are nearest-pixel readings at half scale before doubling. All three figures are from the C4 author. The Live figure provides a dense single-environment comparison, with software-system instances and infrastructure shown alongside container instances."
+    }
+  ],
+  "instead": ["legend-only-if-needed"]
+}

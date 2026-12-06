@@ -1,0 +1,147 @@
+{
+  "name": "kubernetes-cluster",
+  "kind": "block",
+  "exhibits": ["architecture-diagram", "technical-figure"],
+  "layout": "graph",
+  "job": "Show one Kubernetes cluster by tracing how a Service selects Pod replicas and where the workload runs. Show namespaced workload resources, worker node pools and the typed control-plane roles. Use deployment-view for generic mappings of runtime instances to hosts.",
+  "references": [
+    {
+      "title": "Kubernetes documentation, Cluster Architecture, Figure 1",
+      "url": "https://kubernetes.io/docs/concepts/architecture/",
+      "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
+      "what was measured": "Canonical cluster topology showing control-plane roles and two worker nodes. “kube-apiserver” = 16 px of visible label ink. Gap 136–171 (etcd right to API server left) = 70 px. Inset 69–86 (control-plane left to etcd left) = 34 px. Gap and inset coordinates are local to an aspect-preserving 960 × 540 fit and doubled for 1920 × 1080. Label ink was measured after the 1920 × 1080 fit. SVG text was rasterized with Geist as fallback for unavailable source fonts."
+    },
+    {
+      "title": "Kubernetes community, Standard application icon example",
+      "url": "https://raw.githubusercontent.com/kubernetes/community/master/icons/examples/schemas/std-app.png",
+      "licence": "Apache-2.0",
+      "what was measured": "The example separates API resources and uses the Service fan-out to three Pods. The visible names are resource type abbreviations. “svc” = 12 px of visible label ink. Gap 161–218 (Ingress right to Service left) = 114 px. Inset 42–84 (namespace left to Ingress left) = 84 px. Gap and inset coordinates are local to an aspect-preserving 960 × 540 fit and doubled for 1920 × 1080. Label ink was measured after the 1920 × 1080 fit."
+    },
+    {
+      "title": "Azure Architecture Center, AKS baseline architecture",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/containers/aks/baseline-aks",
+      "what was measured": "The cluster nodes subnet contains the cluster and its system and user node pools. “Workload” = 14 px of visible label ink. Gap 292–308 (system pool right to user pool left) = 32 px. Inset 460–480 (AKS boundary right to nodes subnet right) = 40 px. Gap and inset coordinates are local to an aspect-preserving 960 × 540 fit and doubled for 1920 × 1080. Label ink was measured after the 1920 × 1080 fit. SVG text was rasterized with Geist as fallback for unavailable source fonts."
+    },
+    {
+      "title": "Azure Architecture Center, Advanced AKS microservices architecture, Architecture",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/containers/aks-microservices/aks-microservices-advanced",
+      "what was measured": "Poster comparison. The host subnet, AKS cluster and two node pools give four relevant boundaries. The 15 in-cluster marks include the Gateway API proxy, the ingestion pod, ACNS, five Services, three scheduler/package/delivery pods, four system or node components. The Kubernetes API server callout is the 16th part. “Scheduler” = 12 px of visible label ink. Gap 316–330 (Scheduler pod right to Package pod left) = 28 px. Inset 211–219 (cluster left to node-pool left) = 16 px. Gap and inset coordinates are local to an aspect-preserving 960 × 540 fit and doubled for 1920 × 1080. Label ink was measured after the 1920 × 1080 fit. SVG text was rasterized with Geist as fallback for unavailable source fonts."
+    }
+  ],
+  "rules": [
+    {
+      "id": "kubernetes-cluster-control-plane",
+      "rule": "Does a visibly separate control-plane area identify the API server, scheduler, controllers and cluster state store by role, beside the worker node pools?",
+      "source": {
+        "id": "G4-TOPO-K8S-CLUSTER",
+        "section": "Figure 1 and Control plane components (kube-apiserver, etcd, kube-scheduler, kube-controller-manager). \"Control plane components can be run on any machine in the cluster\", so the area groups roles, not machines, including for a managed control plane."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "kubernetes-cluster-namespace",
+      "rule": "Do namespaces group named Pods and Services by object scope, with worker pools carrying a distinct placement meaning?",
+      "source": {
+        "id": "G4-TOPO-K8S-NAMESPACES",
+        "section": "Opening scope definition and When to Use Multiple Namespaces. Nodes are cluster-scoped, and namespaces cannot be nested in one another."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "kubernetes-cluster-placement",
+      "rule": "Can the reader identify the worker node or node pool hosting each shown replica group, including when a workload spans pools?",
+      "source": {
+        "id": "G4-TOPO-K8S-PLACEMENT",
+        "section": "Opening placement overview and nodeSelector. Show the resulting placement separately from namespace membership."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "kubernetes-cluster-replica-scope",
+      "rule": "Does each shown workload give the replica count and identify what is being counted, such as desired Pods or currently placed Pods?",
+      "source": {
+        "id": "G4-TOPO-K8S-DEPLOYMENT",
+        "section": "Creating a Deployment and Replicas. Desired Pods are specified by replicas. Rollout examples distinguish desired, updated and available counts."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "kubernetes-cluster-selects",
+      "rule": "Does the Service selection path show which Pods match the same-namespace Service selector, with matching label values visible on the targeted Pods or replica group?",
+      "source": {
+        "id": "G4-TOPO-K8S-SERVICE",
+        "section": "Defining a Service and Services without selectors. The controller finds Pods matching the selector. Namespaces, opening scope definition, gives the resource scope."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "kubernetes-cluster-focus",
+      "rule": "Does the diagram follow one workload-serving path through the cluster with the control-plane roles and node placement needed to explain it?",
+      "source": {
+        "id": "FIELD-azure-well-architected-architecture-design-diagrams",
+        "section": "Diagramming practices / Layer, don’t overload."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "kubernetes-cluster-key",
+      "rule": "Does the key explain every line style, border and mark the diagram uses, and repeat nothing already labelled in place? An icon inside a card that names its service is labelled by that card.",
+      "source": {
+        "id": "G4-TOPO-K8S-ICONS",
+        "section": "Opening Kubernetes Icons Set statement and labeled icons. C4 checklist supplies the broader legend principle. This vocabulary is the block’s convention."
+      },
+      "basis": "convention",
+      "when": "A line style, border or mark is not labelled in place."
+    }
+  ],
+  "range": [
+    {
+      "case": "Smallest box, 1248 × 680 px (4:3), 1528 × 680 px (16:9)",
+      "expected": "Measured with the test text estimate in all six styles. The cluster frame holds a 232 px control-plane column of four role cards beside three columns: Services, then one frame per node group, with the namespace drawn as a dashed band across them. Role names stay on one line in 200 px role cards. Refuse a smaller box and state the minimum."
+    },
+    {
+      "case": "Two Pods",
+      "expected": "Show two placed Pods for one workload and one selector-backed Service in their namespace. State whether the displayed count is desired, placed, or both. If the Pods span pools, show each pool placement."
+    },
+    {
+      "case": "Largest slide case",
+      "expected": "Two node groups with one namespace, or one node group with two namespaces, with up to three workloads and two Services. The full sample of two node groups and two namespaces measured 685 px tall where 606 px is free at 16:9 and 1495 px wide at 4:3, so it draws on the poster. Each Service selects Pods on the first node group listed, so the selection line joins neighbouring columns."
+    },
+    {
+      "case": "Poster case",
+      "expected": "Up to 8 workloads, 3 Services and 4 control-plane roles on two node groups and two namespaces, on the 1760 × 880 px poster with 24 px text. The cluster frame holds the control-plane column, a Services column and one frame per node group; each namespace is a dashed band across the Services and node-group columns, so every namespace runs a workload on every node group. That draws 7 frames (cluster, control plane, Services, two node groups, two namespaces), past the 5-zone estimate, because namespaces and node groups are drawn apart. A namespace heading must fit inside one column frame. Split by namespace beyond that."
+    },
+    {
+      "case": "Long names",
+      "expected": "Wrap a pool or workload name at a word boundary and keep its resource kind, namespace membership and count visible. Expand short controller aliases in the key."
+    },
+    {
+      "case": "Missing selector, namespace or placement",
+      "expected": "Ask for the matching Kubernetes labels, object scope or assigned worker pool. For a pending workload, draw an explicit Pending placement status only when the input supplies it."
+    },
+    {
+      "case": "Outside the range",
+      "expected": "Split by namespace or by serving path when the limit or fit is exceeded. Use deployment-view for generic hosts and runtime instances, including a cluster shown as an opaque host."
+    }
+  ],
+  "measures": [
+    {
+      "id": "kubernetes-cluster-element-gap",
+      "what": "Clear gap between a representative pair of elements or peer zones",
+      "how": "After aspect-preserving fit to 1920 × 1080, measure the clear distance between the facing body edges on the axis indicated in each reference. Line and arrow marks inside that space are excluded from the bounds.",
+      "min": 28,
+      "max": 114,
+      "unit": "px",
+      "basis": "Measured, no published source. Observed sampled extent in 4 published diagrams. Raster-derived ink is distinct from nominal type size. Insets and gaps are nearest-pixel readings at half scale before doubling. The expert diagrams cover different slices. No single one demonstrates the complete selector, placement, namespace and control-plane signature."
+    },
+    {
+      "id": "kubernetes-cluster-zone-padding",
+      "what": "Representative inset inside a named zone or resource band",
+      "how": "After aspect-preserving fit to 1920 × 1080, measure from the named zone edge to the sampled interior mark on the same axis. Use the side and item identified in each sample.",
+      "min": 16,
+      "max": 84,
+      "unit": "px",
+      "basis": "Measured, no published source. Observed sampled extent in 4 published diagrams. Raster-derived ink is distinct from nominal type size. Insets and gaps are nearest-pixel readings at half scale before doubling. The expert diagrams cover different slices. No single one demonstrates the complete selector, placement, namespace and control-plane signature."
+    }
+  ]
+}
