@@ -9,7 +9,7 @@ import { carryDeck, onDeck, parentOf, propOf, siblingOrder, slideOf, upFrom } fr
 import { type Counts, carryCounts, countDelta, countsOf, hasDeck, noChange } from "./edit-counts.js"
 import { parentLanding } from "./parent-landing.js"
 import type { End } from "./geometry.js"
-import { freedInFold } from "./lost-ends.js"
+import { carryAttached, freedInFold } from "./lost-ends.js"
 import { type Theme, themeKeys, withThemeValue } from "./theme.js"
 import { deltaOver } from "./delta-map.js"
 import { insertedBlock } from "./inserted-roots.js"
@@ -421,6 +421,7 @@ export function landEdit(doom: Doom, landed: Landed, known: Known): Landing | Re
     runs: work.runs,
   }
   carryCounts(doom, landedDoom, delta)
+  carryAttached(doom.nodes, work.nodes, work.ownNodes)
   return { doom: landedDoom, delta }
 }
 

@@ -3,7 +3,7 @@ import { boxOf, onDeck, parentOf, propOf, slideOf, upFrom } from "./doom-walk.js
 import type { End } from "./geometry.js"
 import type { NodeId } from "./ids.js"
 import { lineRoute } from "./line-ends.js"
-import { linesBack, lostEnds, type LostEnds } from "./lost-ends.js"
+import { linesBack, lostEnds, type LostEnds, mayHoldLineEnds } from "./lost-ends.js"
 import { type Matrix, apply, boxMatrix, identity, invert } from "./matrix.js"
 import type { Measure } from "./measure.js"
 import type { Box, Point } from "./resolved.js"
@@ -133,7 +133,8 @@ export function freedEnds(seen: Doom, into: Doom, lost: readonly LostEnds[], mea
 }
 
 function leftBy(before: Doom, writes: readonly Write[]): { readonly after: Doom; readonly lost: readonly LostEnds[] } {
-  if (!mayLeaveDeck(before, writes) && !mayDrawOffDeck(before, writes) && !mayBringBack(before, writes))
+  const reaching = mayDrawOffDeck(before, writes) || mayBringBack(before, writes)
+  if (!reaching && !(mayLeaveDeck(before, writes) && mayHoldLineEnds(before, writes)))
     return { after: before, lost: [] }
   const edit = onTop(before, {
     once: "free-line-ends",
@@ -141,7 +142,7 @@ function leftBy(before: Doom, writes: readonly Write[]): { readonly after: Doom;
     writes,
   })
   const after = applyBeforeFreeing(before, { ...edit, rev: rev(before.rev + 1) })
-  return isRefusal(after) ? { after: before, lost: [] } : { after, lost: lostEnds(before.nodes, after.nodes, writes) }
+  return isRefusal(after) ? { after: before, lost: [] } : { after, lost: lostEnds(before, after.nodes, writes) }
 }
 
 export const lostBy = (before: Doom, writes: readonly Write[]): readonly LostEnds[] => leftBy(before, writes).lost
@@ -156,9 +157,7 @@ export function freeLineEnds(
   const { after, lost } = leftBy(before, writes)
   if (after === before) return writes
   const losing = new Set(lost.map((each) => each.line))
-  const back = paintedBack(last, after, linesBack(before.nodes, after.nodes, writes)).filter(
-    (each) => !losing.has(each.line),
-  )
+  const back = paintedBack(last, after, linesBack(before.nodes, after, writes)).filter((each) => !losing.has(each.line))
   const freeing = new Set([...losing, ...back.map((each) => each.line)])
   const freed = [
     ...freedEnds(seen, after, lost, measure),

@@ -2,11 +2,14 @@ import type { Doom, Node, Write } from "./doom.js"
 import { onDeck, parentOf, propOf, upFrom, zeroBox } from "./doom-walk.js"
 import type { End, Geometry } from "./geometry.js"
 import type { NodeId } from "./ids.js"
+import { deltaOver } from "./delta-map.js"
 import { lineRoute } from "./line-ends.js"
 import { refuse, type Refusal } from "./refusal.js"
 import type { Box } from "./resolved.js"
 
 type Nodes = ReadonlyMap<NodeId, Node>
+type Tree = Pick<Doom, "nodes" | "children">
+type Attached = ReadonlyMap<NodeId, readonly NodeId[]>
 type Line = Extract<Geometry, { kind: "line" }>
 
 export type LostEnds = {
@@ -22,18 +25,46 @@ export const leavingRoots = (before: Nodes, after: Nodes, writes: readonly Write
     ),
   )
 
-function under(nodes: Nodes, roots: ReadonlySet<NodeId>): (id: NodeId) => boolean {
-  const known = new Map<NodeId, boolean>()
-  const walk = (id: NodeId, hops: number): boolean => {
-    const seen = known.get(id)
-    if (seen !== undefined) return seen
-    const node = nodes.get(id)
-    const parent = node === undefined || node.type === "deck" ? undefined : parentOf(node)
-    const found = roots.has(id) || (parent != null && hops <= nodes.size && walk(parent.id, hops + 1))
-    known.set(id, found)
-    return found
-  }
-  return (id) => walk(id, 0)
+function below(tree: Tree, roots: ReadonlySet<NodeId>): readonly NodeId[] {
+  const held = new Set(roots)
+  for (const id of held) for (const child of tree.children.get(id) ?? []) held.add(child)
+  return [...held]
+}
+
+const endsOf = (node: Node | undefined): readonly NodeId[] => {
+  const line = propOf(node, "geometry")
+  if (line?.kind !== "line") return []
+  return [line.start, line.end].flatMap((end) => ("node" in end ? [end.node] : []))
+}
+
+const attachedTo = new WeakMap<Nodes, Attached>()
+
+function attached(nodes: Nodes): Attached {
+  const known = attachedTo.get(nodes)
+  if (known !== undefined) return known
+  const index = new Map<NodeId, NodeId[]>()
+  for (const node of nodes.values())
+    for (const shape of endsOf(node)) {
+      const lines = index.get(shape)
+      if (lines === undefined) index.set(shape, [node.id])
+      else if (!lines.includes(node.id)) lines.push(node.id)
+    }
+  attachedTo.set(nodes, index)
+  return index
+}
+
+export function carryAttached(from: Nodes, to: Nodes, changed: Iterable<NodeId>): void {
+  const was = attachedTo.get(from)
+  if (was === undefined) return
+  let index: Map<NodeId, readonly NodeId[]> | undefined
+  for (const id of changed)
+    for (const shape of endsOf(to.get(id))) {
+      const lines = (index ?? was).get(shape) ?? []
+      if (lines.includes(id)) continue
+      index ??= deltaOver(was)
+      index.set(shape, [...lines, id])
+    }
+  attachedTo.set(to, index ?? was)
 }
 
 export const returningRoots = (before: Nodes, after: Nodes, writes: readonly Write[]): ReadonlySet<NodeId> =>
@@ -45,33 +76,38 @@ export const returningRoots = (before: Nodes, after: Nodes, writes: readonly Wri
     ),
   )
 
-export function linesBack(before: Nodes, after: Nodes, writes: readonly Write[]): readonly NodeId[] {
-  const roots = returningRoots(before, after, writes)
-  if (roots.size === 0) return []
-  const returning = under(after, roots)
-  const back: NodeId[] = []
-  for (const node of after.values())
-    if (propOf(node, "geometry")?.kind === "line" && returning(node.id)) back.push(node.id)
-  return back
+export function mayHoldLineEnds(before: Tree, writes: readonly Write[]): boolean {
+  if (writes.some((write) => write.prop === "geometry")) return true
+  const moved = new Set(writes.flatMap((write) => (write.prop === "parent" ? [write.node] : [])))
+  if ([...moved].some((id) => propOf(before.nodes.get(id), "geometry")?.kind === "line")) return true
+  const index = attached(before.nodes)
+  return below(before, moved).some((id) => index.has(id))
 }
 
-export function lostEnds(before: Nodes, after: Nodes, writes: readonly Write[]): readonly LostEnds[] {
-  const roots = leavingRoots(before, after, writes)
+export function linesBack(before: Nodes, after: Tree, writes: readonly Write[]): readonly NodeId[] {
+  const roots = returningRoots(before, after.nodes, writes)
   if (roots.size === 0) return []
-  const left = under(before, roots)
-  const leaving = (id: NodeId) => !onDeck(after, id) && left(id)
+  return below(after, roots).filter((id) => propOf(after.nodes.get(id), "geometry")?.kind === "line")
+}
+
+export function lostEnds(before: Tree, after: Nodes, writes: readonly Write[]): readonly LostEnds[] {
+  const roots = leavingRoots(before.nodes, after, writes)
+  if (roots.size === 0) return []
+  const index = attached(before.nodes)
+  const leaving = new Set(below(before, roots).filter((id) => !onDeck(after, id)))
+  const lines = new Set([...leaving].flatMap((id) => index.get(id) ?? []))
   const lost: LostEnds[] = []
-  for (const line of after.values()) {
-    const now = propOf(line, "geometry")
+  for (const id of lines) {
+    const now = propOf(after.get(id), "geometry")
     if (now?.kind !== "line") continue
-    const was = propOf(before.get(line.id), "geometry")
+    const was = propOf(before.nodes.get(id), "geometry")
     if (was?.kind !== "line") continue
     const gone = (before: End, after: End) =>
-      "node" in after && "node" in before && after.node === before.node && leaving(after.node) ? after.node : null
+      "node" in after && "node" in before && after.node === before.node && leaving.has(after.node) ? after.node : null
     const start = gone(was.start, now.start)
     const end = gone(was.end, now.end)
     if (start === null && end === null) continue
-    if (onDeck(before, line.id) && onDeck(after, line.id)) lost.push({ line: line.id, start, end })
+    if (onDeck(before.nodes, id) && onDeck(after, id)) lost.push({ line: id, start, end })
   }
   return lost
 }
@@ -79,12 +115,16 @@ export function lostEnds(before: Nodes, after: Nodes, writes: readonly Write[]):
 const deadIn = (nodes: Nodes, end: End): end is Extract<End, { node: NodeId }> =>
   "node" in end && !onDeck(nodes, end.node)
 
-export function deadLines(before: Nodes, after: Nodes, writes: readonly Write[]): readonly NodeId[] {
+export function deadLines(before: Tree, after: Tree, writes: readonly Write[]): readonly NodeId[] {
   const drawn = writes.flatMap((write) => (write.prop === "parent" || write.prop === "geometry" ? [write.node] : []))
-  const lost = lostEnds(before, after, writes).map((each) => each.line)
-  return [...new Set([...drawn, ...linesBack(before, after, writes), ...lost])].filter((id) => {
-    const line = propOf(after.get(id), "geometry")
-    return line?.kind === "line" && onDeck(after, id) && (deadIn(after, line.start) || deadIn(after, line.end))
+  const lost = lostEnds(before, after.nodes, writes).map((each) => each.line)
+  return [...new Set([...drawn, ...linesBack(before.nodes, after, writes), ...lost])].filter((id) => {
+    const line = propOf(after.nodes.get(id), "geometry")
+    return (
+      line?.kind === "line" &&
+      onDeck(after.nodes, id) &&
+      (deadIn(after.nodes, line.start) || deadIn(after.nodes, line.end))
+    )
   })
 }
 
@@ -102,7 +142,7 @@ function storedBoxes(nodes: Nodes, ids: readonly (NodeId | undefined)[]): Readon
 
 export function freedInFold(before: Doom, after: Doom, writes: readonly Write[]): ReadonlyMap<NodeId, Line> | Refusal {
   const freed = new Map<NodeId, Line>()
-  for (const id of deadLines(before.nodes, after.nodes, writes)) {
+  for (const id of deadLines(before, after, writes)) {
     const line = propOf(after.nodes.get(id), "geometry") as Line
     const dead = [line.start, line.end].flatMap((end) => (deadIn(after.nodes, end) ? [end.node] : []))
     if (dead.some((shape) => !after.nodes.has(shape))) return refuse("missing", id, "geometry")
