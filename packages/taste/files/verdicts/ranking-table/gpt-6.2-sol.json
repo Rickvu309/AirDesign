@@ -1,364 +1,416 @@
 {
   "block": "ranking-table",
-  "definition": "sha256:43de92829828f4e00d4b5c4bbff05530e39bb53904c9045af5d3267ad81e889d",
-  "checklist": "sha256:5ed34f88150a06ea1f4d8487c0594939f6aea417df392d35192d5c9be3299e34",
+  "definition": "sha256:6b8ba5e11396ff53d67c41edccfc349727bd5be43fc151d6ea425f03c6134fee",
+  "checklist": "sha256:ed86bdf87b0bd5a9fe4713440a71414c9e5d22b863dce71e80bdac24ad411138",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
-  "date": "2026-12-02",
+  "date": "2026-12-06",
+  "images": {
+    "clinical": "sha256:03b3f3187c3953c35735d5511524f6eb98ed4a73f5bfe5ff4f9ef349e5353682",
+    "consulting": "sha256:d539278e43636c8903a34afcb225e7850dc4ce903812733bb3100c8470523992",
+    "editorial": "sha256:d1838912bdb76a322a654aa7c26faf007dc80f77a360b1f3b6f9432e57135090",
+    "midnight": "sha256:f052f576c939a48bdd29cd589a4e05c47123d020c0a29f3223731cfb1b0ee3ef",
+    "neutral": "sha256:4507f3c2f545d466b965ade47699a5175a5ba522b5ae25a1f2d6d1ad162d9de5",
+    "technical": "sha256:6cd3cefb703131b6becfa41de4cdee94a4b2e74e65ae68a7b0f31fde1c6bcb7f"
+  },
   "answers": {
     "clinical": {
       "rt-rank-order": {
         "answer": "yes",
-        "evidence": "2025 net sales descend from 48.2 to 27.1."
+        "evidence": "The rank runs one to eight downward. Net sales are largest on the first row at 48.2 and decline at every row to 27.1."
       },
       "rt-rank-number": {
         "answer": "yes",
-        "evidence": "A bold Rank column lists 1 through 8."
+        "evidence": "A dedicated Rank column opens each row with a bold digit, starting at 1 by Leeds Briggate and ending at 8 by Edinburgh Princes."
       },
       "rt-value-shown": {
         "answer": "yes",
-        "evidence": "Every store has a sales value under Net sales 2025, £M."
+        "evidence": "Each store has a one-decimal number under Net sales 2025, £M, including 36.0 for Bristol Cabot and 33.4 for Liverpool One."
       },
       "rt-change-direction": {
         "answer": "yes",
-        "evidence": "Black triangles point up, down or right and carry counts, with New written out."
+        "evidence": "Small triangles point up for Leeds, down for Birmingham and right alongside zero for Manchester. Bristol's cell reads New."
       },
       "rt-change-base": {
         "answer": "yes",
-        "evidence": "Places since 2024 names the baseline year."
+        "evidence": "The last column is headed Places since 2024, explicitly giving the baseline for the movement figures."
       },
       "rt-no-change-marked": {
         "answer": "yes",
-        "evidence": "Manchester and Cardiff show a right triangle and 0."
+        "evidence": "Manchester and Cardiff each have a right-pointing triangle and a printed 0 in the movement cell."
       },
       "rt-new-entry": {
         "answer": "yes",
-        "evidence": "Bristol Cabot reads New."
+        "evidence": "Rank 5, Bristol Cabot, has a bold New in the last column and no movement number beside it."
+      },
+      "rt-uncertainty": {
+        "answer": "n/a",
+        "evidence": "An estimated measure is absent from the heading. It specifies 2025 net sales in £M, and the rows print amounts such as Leeds's 48.2."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Store, Rank, sales and rank movement head distinct columns."
+        "evidence": "Store sits over the column of location names, while the year and £M heading sits over the right-aligned amounts."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The headline's store sales becomes the more precise Net sales 2025, £M in the corresponding column, with the same plain term sales."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are no category labels beside horizontal bars. Store names appear in a text column with sales figures to their right."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark blue-gray headings and dark names contrast on white."
+        "evidence": "Slate-colored labels for Rank and Store and dark store names are legible on the white table field."
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "Fine rules and padding separate eight consecutive rows."
+        "evidence": "Fine rules separate the rows after the heavy header rule. The four occupied columns and eight occupied rows use padding for separation."
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "The printed cells are dark on white."
+        "evidence": "Dark cell text on white reads clearly, including the small down triangle with 2 for Liverpool and the bold New for Bristol."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "Sales and change numerals are dark on white."
+        "evidence": "The right-aligned sales figures, including 45.9 and 41.3, use dark numerals on a white cell field."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The near-black headline and slightly softer blue-gray column headings both stand out against white."
       }
     },
     "consulting": {
       "rt-rank-order": {
         "answer": "yes",
-        "evidence": "The net sales measure decreases as ranks progress from 1 to 8."
+        "evidence": "It opens with Leeds at 48.2 and Manchester at 45.9, then continues downhill in the 2025 sales column through Edinburgh at 27.1."
       },
       "rt-rank-number": {
         "answer": "yes",
-        "evidence": "The far-left column prints every rank."
+        "evidence": "The left edge of the table carries a column of bold 1 through 8 labels, visibly detached from the names beginning with Leeds."
       },
       "rt-value-shown": {
         "answer": "yes",
-        "evidence": "Each store has one value under the £M heading."
+        "evidence": "There is a £M figure in every sales cell, down to Cardiff's 29.8 and Edinburgh's 27.1 at the bottom."
       },
       "rt-change-direction": {
         "answer": "yes",
-        "evidence": "Up, down and side triangles plus numbers encode movement without color."
+        "evidence": "Glasgow is marked with an upward triangle and 1, Liverpool with a downward triangle and 2, and level rows use rightward triangles with zero. Bristol is labeled New."
       },
       "rt-change-base": {
         "answer": "yes",
-        "evidence": "The last heading reads Places since 2024."
+        "evidence": "The right-hand label above the navy rule reads Places since 2024, providing a year for comparison with the current ranking."
       },
       "rt-no-change-marked": {
         "answer": "yes",
-        "evidence": "The Manchester and Cardiff changes are each right triangle 0."
+        "evidence": "The second and seventh rows show a lateral triangle with 0. The no-change cases are visible even while scanning just the movement cells."
       },
       "rt-new-entry": {
         "answer": "yes",
-        "evidence": "The Bristol Cabot change cell says New."
+        "evidence": "Bristol Cabot's 36.0 sales amount is followed by the word New in bold, taking the place of a triangle and numeral."
+      },
+      "rt-uncertainty": {
+        "answer": "n/a",
+        "evidence": "The header presents a sales total, with no estimated measure. Net sales 2025, £M is followed by monetary values with one decimal place."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The header aligns each label with its data column."
+        "evidence": "The names line up under Store, and the ▲, ▼ and sideways markers line up below the heading for places since 2024."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The title says Leeds climbs two places and the right heading uses Places for the change measure. Leeds Briggate also appears verbatim in the first store cell."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are no horizontal bars alongside store labels. A four-column table shows the store names and printed 2025 values."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark gray headers and blue-black names stand out on white."
+        "evidence": "The gray Store and Net sales column headings stay distinguishable on white, and the navy names below have an even stronger contrast."
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "Rules between populated lines provide separation."
+        "evidence": "The tall rows separate successive stores with fine gray lines and space above and below the text, with no intervening empty rows or columns."
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "Deep navy cell text contrasts with white."
+        "evidence": "The navy body type remains distinct on white from the bold rank numbers at left to the smaller change figures at right."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "The dark numbers and New label are distinct on white."
+        "evidence": "The sales column is easy to scan because 38.7, 36.0 and the other values are dark navy against a clean white field."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The strong navy headline and the readable gray sales and change headings are all set directly on white."
       }
     },
     "editorial": {
       "rt-rank-order": {
         "answer": "yes",
-        "evidence": "The highest sales value, 48.2, is first and 27.1 is last."
+        "evidence": "The first row is Leeds Briggate at 48.2, and sales fall through the ordered ranks, including Birmingham at 41.3 ahead of Glasgow at 38.7."
       },
       "rt-rank-number": {
         "answer": "yes",
-        "evidence": "Bold numerals 1 through 8 start the rows."
+        "evidence": "Every body row opens with an individual bold rank in a narrow left column, including the 5 immediately before Bristol Cabot."
       },
       "rt-value-shown": {
         "answer": "yes",
-        "evidence": "Each cream row shows its net sales in £M."
+        "evidence": "The heading states 2025 net sales in £M. All eight rows print a value beneath it, including a trailing zero in Bristol's 36.0."
       },
       "rt-change-direction": {
         "answer": "yes",
-        "evidence": "Large black triangles show up, down and level, with New spelled out."
+        "evidence": "Large black triangles make up, down and sideways positions legible without hue. The numeral next to each gives the places, and the newcomer has text."
       },
       "rt-change-base": {
         "answer": "yes",
-        "evidence": "The change heading specifies 2024."
+        "evidence": "The rightmost header prints Places since 2024 in full just above the dark horizontal rule."
       },
       "rt-no-change-marked": {
         "answer": "yes",
-        "evidence": "Two sideways triangles are followed by zeros."
+        "evidence": "A large right-pointing triangle and 0 sit beside the 45.9 and 29.8 sales rows, explicitly marking unchanged places."
       },
       "rt-new-entry": {
         "answer": "yes",
-        "evidence": "Bristol has the word New in place of a movement number."
+        "evidence": "On Bristol's warm-background row, the movement cell is occupied by bold New with no directional marker."
+      },
+      "rt-uncertainty": {
+        "answer": "n/a",
+        "evidence": "There is no estimated sales measure named. The cream table calls its numeric column Net sales 2025, £M and lists point amounts for eight stores."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The named columns align with ranks, store names, sales and changes."
+        "evidence": "A reader can trace Birmingham Bullring horizontally to 41.3 and a down two symbol. The header row identifies each of those columns."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The term places in the Leeds headline matches the heading Places since 2024 for the field that displays Leeds's ▲ 2."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No labels accompany horizontal bars. The thin horizontal lines on the cream table divide rows of names, numbers and direction markers."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark brown headers and near-black rows contrast with cream."
+        "evidence": "The brown-gray header labels and near-black store labels both read distinctly against the warm off-white background."
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "Thin rules separate rows with no empty row or column."
+        "evidence": "Rows have consistent height and light separator rules, including the adjacent Liverpool and Cardiff rows. No blank bands intervene."
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "Near-black text and marks are distinct on cream."
+        "evidence": "The main cell lettering and the large triangular changes are nearly black on cream, including the Cardiff name and its unchanged value."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "Dark sales and change figures contrast on cream."
+        "evidence": "The repeated right edge of dark 48.2 through 27.1 figures is easy to see against the warm table surface."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The bold black headline and brown-gray header words both stand clear of the cream background."
       }
     },
     "midnight": {
       "rt-rank-order": {
         "answer": "yes",
-        "evidence": "White sales figures run high to low, 48.2 to 27.1."
+        "evidence": "The pale numbers 1–8 descend down the left as 2025 sales decline from Leeds at 48.2 to Edinburgh at 27.1."
       },
       "rt-rank-number": {
         "answer": "yes",
-        "evidence": "Every navy row begins with a bold white numeral."
+        "evidence": "A separate left-hand Rank field uses bold light digits in every row. The rank 7 precedes Cardiff Queen Street with a clear column gap."
       },
       "rt-value-shown": {
         "answer": "yes",
-        "evidence": "All eight sales figures are printed under the £M heading."
+        "evidence": "Each row shows a white decimal value under the £M heading, including 41.3 for Birmingham and 38.7 for Glasgow."
       },
       "rt-change-direction": {
         "answer": "yes",
-        "evidence": "White triangles show direction by shape and a number indicates magnitude."
+        "evidence": "All the triangles are white, with direction encoded in orientation and magnitude printed beside them. New is spelled out in the Bristol row."
       },
       "rt-change-base": {
         "answer": "yes",
-        "evidence": "Places since 2024 states the comparison year."
+        "evidence": "The blue-gray label Places since 2024 explicitly states the base year above the movement values."
       },
       "rt-no-change-marked": {
         "answer": "yes",
-        "evidence": "Two unchanged stores show a right triangle with zero."
+        "evidence": "A white sideways triangle plus 0 appears for Manchester Arndale and again for Cardiff Queen Street."
       },
       "rt-new-entry": {
         "answer": "yes",
-        "evidence": "New is printed in white for Bristol Cabot."
+        "evidence": "Bristol's entry displays the white bold word New in the spot occupied by directional changes for the other stores."
+      },
+      "rt-uncertainty": {
+        "answer": "n/a",
+        "evidence": "No estimated measure is named in the header. It says Net sales 2025, £M over the white figures, including 36.0 for Bristol Cabot."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The muted headers line up directly with each measure."
+        "evidence": "The pale divider below the headings leads into aligned columns, with Rank over white digits and Store over the names."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The opening line refers to leading store sales and the table names that measure Net sales 2025, £M. The first row repeats the same Leeds Briggate spelling."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "The exhibit has no categories listed beside bars. Instead white store names form a column next to one-decimal values and triangle changes."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Blue-gray headers and white names stand out on navy."
+        "evidence": "The smaller blue-gray labels can be read on the dark navy canvas, and white row names remain distinct all the way to Edinburgh Princes."
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "Subtle row rules separate eight populated rows."
+        "evidence": "Subtle dark dividers provide separation between the eight dark rows, and the horizontal gaps separate four populated columns."
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "Bright white cells contrast with navy."
+        "evidence": "The near-white numbers, names, triangles and New text stand out clearly from the dark body cells."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "White sales and change values stand out on navy."
+        "evidence": "The white 36.0 and 33.4 in adjacent sales rows remain clearly legible on the near-black navy field."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "A white headline and softer light blue-gray labels both have sufficient visual separation from the dark background around the bright divider."
       }
     },
     "neutral": {
       "rt-rank-order": {
         "answer": "yes",
-        "evidence": "The £M figures descend with rank, from Leeds to Edinburgh."
+        "evidence": "All eight net sales amounts step down. Positions 4 through 6, for instance, show 38.7, 36.0 and 33.4 in that order."
       },
       "rt-rank-number": {
         "answer": "yes",
-        "evidence": "The separate left column numbers all eight rows."
+        "evidence": "Plain bold 1 through 8 appear in the named Rank column before any store names."
       },
       "rt-value-shown": {
         "answer": "yes",
-        "evidence": "Each store has a printed net sales value."
+        "evidence": "Every row has a decimal amount in the column headed Net sales 2025, £M, with 48.2 at the top and 27.1 at the bottom."
       },
       "rt-change-direction": {
         "answer": "yes",
-        "evidence": "Black directional triangles and their counts are legible without hue."
+        "evidence": "The black direction shapes are readable on their own. The bottom row has an up triangle with 1 and the row above has a right triangle with 0."
       },
       "rt-change-base": {
         "answer": "yes",
-        "evidence": "The last column is titled Places since 2024."
+        "evidence": "Places since 2024 stands above the triangles and New, making the comparison year explicit."
       },
       "rt-no-change-marked": {
         "answer": "yes",
-        "evidence": "Manchester Arndale and Cardiff Queen Street both show right triangle 0."
+        "evidence": "The change cell for Cardiff Queen Street contains a filled rightward shape and 0, as does the Manchester Arndale row."
       },
       "rt-new-entry": {
         "answer": "yes",
-        "evidence": "The Bristol Cabot row has New in the change column."
+        "evidence": "The Bristol Cabot row prints New beside 36.0 with no up, down or level value in that cell."
+      },
+      "rt-uncertainty": {
+        "answer": "n/a",
+        "evidence": "An estimated measure is absent from this table. The header specifies net sales in £M for 2025 and the Cardiff row prints 29.8 in that column."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The four headers align with the information in their own columns."
+        "evidence": "The Rank and Store headers are aligned over the first number and name in each row, with a separate header directly above the sales amounts."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The table calls the movement Places since 2024, using the same word places as the top sentence. The values make that wording concrete."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bar-side category labels occur. Each store is a row name in a table, and sales are printed as numbers."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Gray headings and black names contrast on white."
+        "evidence": "Gray column labels and almost-black body labels retain clear edges on the unshaded white canvas."
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "Fine horizontal separators sit between populated rows."
+        "evidence": "The rows are separated by thin gray lines and ordinary cell padding. Rank, name, sales and change present four filled fields across the table."
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "Dark entries stand out on white."
+        "evidence": "The black type on white includes the bold ranks and New along with regular-weight city and store names, all with strong contrast."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "The near-black values clearly contrast against white."
+        "evidence": "The selling figures are dark on white and clearly readable at the lower rows, including both the 29.8 and the 27.1."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The dark title is more prominent than the gray header labels, and both are easily legible on white."
       }
     },
     "technical": {
       "rt-rank-order": {
         "answer": "yes",
-        "evidence": "Ranks 1 through 8 correspond to declining 2025 net sales."
+        "evidence": "The compact table has Leeds first at 48.2, then steps down eight ranks by 2025 net sales until Edinburgh at 27.1."
       },
       "rt-rank-number": {
         "answer": "yes",
-        "evidence": "Each blue-gray row starts with a bold rank."
+        "evidence": "All rows start with a bold rank in their own field, including 3 ahead of Birmingham and 6 ahead of Liverpool."
       },
       "rt-value-shown": {
         "answer": "yes",
-        "evidence": "All stores have a number in Net sales 2025, £M."
+        "evidence": "The sales column has a filled one-decimal value on every line within the stated £M unit, such as Liverpool One's 33.4."
       },
       "rt-change-direction": {
         "answer": "yes",
-        "evidence": "Navy triangle direction and the printed count convey every numeric change."
+        "evidence": "The single-color arrows encode rises, falls and ties by triangle orientation and number, such as ▲ 1 for Edinburgh and ▼ 2 for Liverpool."
       },
       "rt-change-base": {
         "answer": "yes",
-        "evidence": "Places since 2024 explicitly gives the reference."
+        "evidence": "The label above the last column names 2024 as the reference point for the places shown."
       },
       "rt-no-change-marked": {
         "answer": "yes",
-        "evidence": "Right-facing triangle plus 0 marks both stable ranks."
+        "evidence": "A rightward triangle followed by 0 is visible in both flat rows, including Cardiff's line just above Edinburgh."
       },
       "rt-new-entry": {
         "answer": "yes",
-        "evidence": "The fifth row's change reads New."
+        "evidence": "Next to Bristol's 36.0, the change cell contains the bold word New without a numerical change."
+      },
+      "rt-uncertainty": {
+        "answer": "n/a",
+        "evidence": "The measure is not identified as estimated. The header specifies net sales for 2025 in millions of pounds, with individual amounts such as 38.7."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Rank, Store, sales and change are distinguished by their header positions."
+        "evidence": "The right-aligned Net sales 2025, £M header meets the edge of the values, and Places since 2024 aligns with the separate movement column."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The headline and the first row both call the leader Leeds Briggate, while the column labels clarify the sales and places mentioned in that headline."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "The names form a store column without horizontal bars. Dark and gray lines separate the header and body rows rather than showing sales."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Muted navy headers and dark names contrast on pale blue-gray."
+        "evidence": "The slate header labels and the deeper navy store labels are legible against the light cool background, including the long Cardiff Queen Street entry."
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "Gray rules divide the eight real rows."
+        "evidence": "A dark header rule and thin gray row lines divide the compact table. There is no unused row or column inserted between populated ones."
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "Navy cell contents contrast with the pale background."
+        "evidence": "The navy store cells and movement text contrast strongly against pale blue-gray, with the word New especially easy to spot in row five."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy figures are distinct from the blue-gray fill."
+        "evidence": "The 48.2 and 45.9 at the top of the numerical column are dark, crisp text with a light blue-gray field immediately behind them."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The broad navy headline and the smaller dark slate column labels both remain readable on the very light background."
       }
-    }
-  },
-  "images": {
-    "clinical": "sha256:3415bb8b8f500a9c5d53ad61977c0ba30be79bcb7042326a4d774361f5bc56e7",
-    "consulting": "sha256:a0629f06844c867db5a20286f58e1ee0ac348cc906096cf187629fa323dde84f",
-    "editorial": "sha256:948ca3719466d612b16ae8903051e19ce9adf69dd8992020a9ae5b3804fca73e",
-    "midnight": "sha256:ad4ef98641bc62ee9b4453c94d0b5f5e0383e59af1b8acf44fe0118edc200cfb",
-    "neutral": "sha256:9b8aa3908f85cdc92296a363c327bf72aeb47d853c147f4fb200bab4b6b4d489",
-    "technical": "sha256:301dbba6f7ed2d8cfb4bf9ed0596b82fd3db0ec7de893f096d32c009d859d25a"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:3415bb8b8f500a9c5d53ad61977c0ba30be79bcb7042326a4d774361f5bc56e7",
-      "freshHash": "sha256:3415bb8b8f500a9c5d53ad61977c0ba30be79bcb7042326a4d774361f5bc56e7",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:a0629f06844c867db5a20286f58e1ee0ac348cc906096cf187629fa323dde84f",
-      "freshHash": "sha256:a0629f06844c867db5a20286f58e1ee0ac348cc906096cf187629fa323dde84f",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:98b324bb018a30fee7f34c1e189c386294f388160a282fdf9f8c31237bc63fc4",
-      "freshHash": "sha256:948ca3719466d612b16ae8903051e19ce9adf69dd8992020a9ae5b3804fca73e",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 7
-    },
-    "midnight": {
-      "judgedHash": "sha256:d64497f6dc278371b46bc735f50fd6cff8db08f914c22fdd7c34ad106a2363ab",
-      "freshHash": "sha256:ad4ef98641bc62ee9b4453c94d0b5f5e0383e59af1b8acf44fe0118edc200cfb",
-      "channelDelta": 8,
-      "percentOverDelta": 0.00014467592592592592,
-      "maxChannelDelta": 13
-    },
-    "neutral": {
-      "judgedHash": "sha256:c667897532bc55189e2d05e2a1d2f75f0a88fe2069f6621c26433b860487a230",
-      "freshHash": "sha256:9b8aa3908f85cdc92296a363c327bf72aeb47d853c147f4fb200bab4b6b4d489",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 8
-    },
-    "technical": {
-      "judgedHash": "sha256:301dbba6f7ed2d8cfb4bf9ed0596b82fd3db0ec7de893f096d32c009d859d25a",
-      "freshHash": "sha256:301dbba6f7ed2d8cfb4bf9ed0596b82fd3db0ec7de893f096d32c009d859d25a",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
     }
   },
   "history": [
@@ -1018,6 +1070,321 @@
           "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
         }
       ]
+    },
+    {
+      "definition": "sha256:43de92829828f4e00d4b5c4bbff05530e39bb53904c9045af5d3267ad81e889d",
+      "checklist": "sha256:5ed34f88150a06ea1f4d8487c0594939f6aea417df392d35192d5c9be3299e34",
+      "images": {
+        "clinical": "sha256:3415bb8b8f500a9c5d53ad61977c0ba30be79bcb7042326a4d774361f5bc56e7",
+        "consulting": "sha256:a0629f06844c867db5a20286f58e1ee0ac348cc906096cf187629fa323dde84f",
+        "editorial": "sha256:948ca3719466d612b16ae8903051e19ce9adf69dd8992020a9ae5b3804fca73e",
+        "midnight": "sha256:ad4ef98641bc62ee9b4453c94d0b5f5e0383e59af1b8acf44fe0118edc200cfb",
+        "neutral": "sha256:9b8aa3908f85cdc92296a363c327bf72aeb47d853c147f4fb200bab4b6b4d489",
+        "technical": "sha256:301dbba6f7ed2d8cfb4bf9ed0596b82fd3db0ec7de893f096d32c009d859d25a"
+      },
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "rt-rank-order": {
+            "answer": "yes",
+            "evidence": "2025 net sales descend from 48.2 to 27.1."
+          },
+          "rt-rank-number": {
+            "answer": "yes",
+            "evidence": "A bold Rank column lists 1 through 8."
+          },
+          "rt-value-shown": {
+            "answer": "yes",
+            "evidence": "Every store has a sales value under Net sales 2025, £M."
+          },
+          "rt-change-direction": {
+            "answer": "yes",
+            "evidence": "Black triangles point up, down or right and carry counts, with New written out."
+          },
+          "rt-change-base": {
+            "answer": "yes",
+            "evidence": "Places since 2024 names the baseline year."
+          },
+          "rt-no-change-marked": {
+            "answer": "yes",
+            "evidence": "Manchester and Cardiff show a right triangle and 0."
+          },
+          "rt-new-entry": {
+            "answer": "yes",
+            "evidence": "Bristol Cabot reads New."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Store, Rank, sales and rank movement head distinct columns."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark blue-gray headings and dark names contrast on white."
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "Fine rules and padding separate eight consecutive rows."
+          },
+          "cell-contrast": {
+            "answer": "yes",
+            "evidence": "The printed cells are dark on white."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Sales and change numerals are dark on white."
+          }
+        },
+        "consulting": {
+          "rt-rank-order": {
+            "answer": "yes",
+            "evidence": "The net sales measure decreases as ranks progress from 1 to 8."
+          },
+          "rt-rank-number": {
+            "answer": "yes",
+            "evidence": "The far-left column prints every rank."
+          },
+          "rt-value-shown": {
+            "answer": "yes",
+            "evidence": "Each store has one value under the £M heading."
+          },
+          "rt-change-direction": {
+            "answer": "yes",
+            "evidence": "Up, down and side triangles plus numbers encode movement without color."
+          },
+          "rt-change-base": {
+            "answer": "yes",
+            "evidence": "The last heading reads Places since 2024."
+          },
+          "rt-no-change-marked": {
+            "answer": "yes",
+            "evidence": "The Manchester and Cardiff changes are each right triangle 0."
+          },
+          "rt-new-entry": {
+            "answer": "yes",
+            "evidence": "The Bristol Cabot change cell says New."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The header aligns each label with its data column."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark gray headers and blue-black names stand out on white."
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "Rules between populated lines provide separation."
+          },
+          "cell-contrast": {
+            "answer": "yes",
+            "evidence": "Deep navy cell text contrasts with white."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "The dark numbers and New label are distinct on white."
+          }
+        },
+        "editorial": {
+          "rt-rank-order": {
+            "answer": "yes",
+            "evidence": "The highest sales value, 48.2, is first and 27.1 is last."
+          },
+          "rt-rank-number": {
+            "answer": "yes",
+            "evidence": "Bold numerals 1 through 8 start the rows."
+          },
+          "rt-value-shown": {
+            "answer": "yes",
+            "evidence": "Each cream row shows its net sales in £M."
+          },
+          "rt-change-direction": {
+            "answer": "yes",
+            "evidence": "Large black triangles show up, down and level, with New spelled out."
+          },
+          "rt-change-base": {
+            "answer": "yes",
+            "evidence": "The change heading specifies 2024."
+          },
+          "rt-no-change-marked": {
+            "answer": "yes",
+            "evidence": "Two sideways triangles are followed by zeros."
+          },
+          "rt-new-entry": {
+            "answer": "yes",
+            "evidence": "Bristol has the word New in place of a movement number."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The named columns align with ranks, store names, sales and changes."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark brown headers and near-black rows contrast with cream."
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "Thin rules separate rows with no empty row or column."
+          },
+          "cell-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black text and marks are distinct on cream."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark sales and change figures contrast on cream."
+          }
+        },
+        "midnight": {
+          "rt-rank-order": {
+            "answer": "yes",
+            "evidence": "White sales figures run high to low, 48.2 to 27.1."
+          },
+          "rt-rank-number": {
+            "answer": "yes",
+            "evidence": "Every navy row begins with a bold white numeral."
+          },
+          "rt-value-shown": {
+            "answer": "yes",
+            "evidence": "All eight sales figures are printed under the £M heading."
+          },
+          "rt-change-direction": {
+            "answer": "yes",
+            "evidence": "White triangles show direction by shape and a number indicates magnitude."
+          },
+          "rt-change-base": {
+            "answer": "yes",
+            "evidence": "Places since 2024 states the comparison year."
+          },
+          "rt-no-change-marked": {
+            "answer": "yes",
+            "evidence": "Two unchanged stores show a right triangle with zero."
+          },
+          "rt-new-entry": {
+            "answer": "yes",
+            "evidence": "New is printed in white for Bristol Cabot."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The muted headers line up directly with each measure."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Blue-gray headers and white names stand out on navy."
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "Subtle row rules separate eight populated rows."
+          },
+          "cell-contrast": {
+            "answer": "yes",
+            "evidence": "Bright white cells contrast with navy."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "White sales and change values stand out on navy."
+          }
+        },
+        "neutral": {
+          "rt-rank-order": {
+            "answer": "yes",
+            "evidence": "The £M figures descend with rank, from Leeds to Edinburgh."
+          },
+          "rt-rank-number": {
+            "answer": "yes",
+            "evidence": "The separate left column numbers all eight rows."
+          },
+          "rt-value-shown": {
+            "answer": "yes",
+            "evidence": "Each store has a printed net sales value."
+          },
+          "rt-change-direction": {
+            "answer": "yes",
+            "evidence": "Black directional triangles and their counts are legible without hue."
+          },
+          "rt-change-base": {
+            "answer": "yes",
+            "evidence": "The last column is titled Places since 2024."
+          },
+          "rt-no-change-marked": {
+            "answer": "yes",
+            "evidence": "Manchester Arndale and Cardiff Queen Street both show right triangle 0."
+          },
+          "rt-new-entry": {
+            "answer": "yes",
+            "evidence": "The Bristol Cabot row has New in the change column."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The four headers align with the information in their own columns."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Gray headings and black names contrast on white."
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "Fine horizontal separators sit between populated rows."
+          },
+          "cell-contrast": {
+            "answer": "yes",
+            "evidence": "Dark entries stand out on white."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "The near-black values clearly contrast against white."
+          }
+        },
+        "technical": {
+          "rt-rank-order": {
+            "answer": "yes",
+            "evidence": "Ranks 1 through 8 correspond to declining 2025 net sales."
+          },
+          "rt-rank-number": {
+            "answer": "yes",
+            "evidence": "Each blue-gray row starts with a bold rank."
+          },
+          "rt-value-shown": {
+            "answer": "yes",
+            "evidence": "All stores have a number in Net sales 2025, £M."
+          },
+          "rt-change-direction": {
+            "answer": "yes",
+            "evidence": "Navy triangle direction and the printed count convey every numeric change."
+          },
+          "rt-change-base": {
+            "answer": "yes",
+            "evidence": "Places since 2024 explicitly gives the reference."
+          },
+          "rt-no-change-marked": {
+            "answer": "yes",
+            "evidence": "Right-facing triangle plus 0 marks both stable ranks."
+          },
+          "rt-new-entry": {
+            "answer": "yes",
+            "evidence": "The fifth row's change reads New."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Rank, Store, sales and change are distinguished by their header positions."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Muted navy headers and dark names contrast on pale blue-gray."
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "Gray rules divide the eight real rows."
+          },
+          "cell-contrast": {
+            "answer": "yes",
+            "evidence": "Navy cell contents contrast with the pale background."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy figures are distinct from the blue-gray fill."
+          }
+        }
+      }
     }
   ]
 }

@@ -1,487 +1,511 @@
 {
   "block": "scorecard",
-  "definition": "sha256:f097a52263b212b81a096bfb8574c8913acca6aadf335e4e3eb7fdd3f4d712d5",
-  "checklist": "sha256:d4260f2ded5a34b376c62c84db84934c4b3bbd38a0d583f84f80e27f2a8b8b22",
+  "definition": "sha256:db343ac1f6d96bf59ec9f3d32aaa61fce43523f0984e641dd463e962d64ce31d",
+  "checklist": "sha256:cf8f4491f9734e3b59464978cca56aacce7ab724071f1ab0b1b6645801cb6b46",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
-  "date": "2026-12-05",
+  "date": "2026-12-06",
   "images": {
-    "clinical": "sha256:14b93911bf6bf9314951dfbf22cb8c46f51508eafdd9410f1cbf9b479d3c95d0",
-    "consulting": "sha256:c0e3f9383bd58f4435841120c6c1ecc6a3ae957d681cac4b296e90699d54317b",
-    "editorial": "sha256:80a5a1939fd0c1f4d0c8bb1906a4798f06bdb114b55000148b8c350fa5d52989",
-    "midnight": "sha256:e2ecc65e23006bc4cd7d265b87dcd357a89c852ed2627e34f69c11d1f0f35190",
-    "neutral": "sha256:dc79d9e912b41254ca9785dedea32a182e7dd64c231d744c6a51e85f72c9296a",
-    "technical": "sha256:edb41740c92e3aa911c7dba5fee5e212023d20377971924ca14a8c7e3e2a12e4"
+    "clinical": "sha256:822c176a55867f515bf5da3d19c3a6af1663a9f2e7b61161ee3db371220fd7d0",
+    "consulting": "sha256:d81d4ee73602621b43d9aa2ec59503f9168c93776dddfe5b18ee7f421a03a681",
+    "editorial": "sha256:718f928ed3f3838a3293f63d5f7825703e2071fcc43b17f9de85c60396ffc0de",
+    "midnight": "sha256:f7bfe7a95c54263cc1dbe7923cafbd6490319169622eef10580ec317e53d4b5f",
+    "neutral": "sha256:21578febdef4c74516bccac2e8b2c64c619c3809a20d75733baf8ea7ae730fce",
+    "technical": "sha256:d08c5af210755437f3cd9379730a18df8a1032f5e198bba36a4ff200512bde9c"
   },
   "answers": {
     "clinical": {
       "scorecard-complete-ratings": {
         "answer": "yes",
-        "evidence": "Each Value and Ease of delivery cell contains a disc. Strategic fit also has discs down to its last cell, which reads Not assessed."
+        "evidence": "All three rating columns are filled for each initiative. The final Strategic fit cell says Not assessed for Store format trial, whose other two cells have circular marks."
       },
       "scorecard-rating-not-colour-alone": {
         "answer": "yes",
-        "evidence": "Dynamic pricing shows a solid disc for Value and a disc with one blank quadrant for Ease of delivery, distinguishable by area even without blue hue."
+        "evidence": "The filled circle for Dynamic pricing's value and the half circle for Shared service centre's value differ in fill area, while the missing fit is stated in words."
       },
       "scorecard-one-scale": {
         "answer": "yes",
-        "evidence": "The three quarter-full discs across Route optimisation show the same High rating under Value, Ease of delivery and Strategic fit."
+        "evidence": "The same three-quarter circle appears across all three Route optimisation cells and means High in each, according to the common scale."
       },
       "scorecard-item-order": {
         "answer": "yes",
-        "evidence": "The Value column decreases from three full discs at the top to two three-quarter discs and then two half-discs."
+        "evidence": "The subtitle says Initiatives ranked by value. The Value column starts with three full circles, then two three-quarter circles, then two half circles."
       },
       "scorecard-shading-not-the-message": {
         "answer": "n/a",
-        "evidence": "No rows or cells are shaded. Light horizontal rules separate the seven white rows, and the blue fill is confined to the symbols."
+        "evidence": "There are no shaded rows or cell backgrounds. The white rows are divided by faint rules, and blue fill is confined to the rating circles."
       },
       "scorecard-rating-key": {
         "answer": "yes",
-        "evidence": "The single strip above Initiative names five levels, from a solid circle for Very high to an outlined circle for Very low."
+        "evidence": "Five labeled symbols between subtitle and table map full, three-quarter, half, quarter and empty circles to Very high, High, Moderate, Low and Very low."
       },
       "scorecard-marks-on-one-centre": {
         "answer": "yes",
-        "evidence": "The full, three-quarter and half discs in Value have equal diameters and all sit vertically under the center of the Value header."
+        "evidence": "The Ease of delivery symbols form a single upright column of equal-size circles, including the quarter-filled mark in the last row."
       },
       "scorecard-grouped-items": {
         "answer": "n/a",
-        "evidence": "The table does not exceed ten items. It lists seven initiatives, beginning with Dynamic pricing and ending in Store format trial."
+        "evidence": "The exhibit does not exceed ten items. Seven initiatives are listed from Dynamic pricing through Store format trial."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Ease of delivery is centered above its own vertical column of circles, and the Route optimisation name starts the corresponding row."
+        "evidence": "The center heading Ease of delivery sits directly above its symbol column, and the name at left identifies the row for every symbol."
       },
       "label-plain-terms": {
-        "answer": "no",
-        "evidence": "The label Ease of delivery is clear on its own, but the only text above it is the rating key, which names levels and supplies no corresponding wording for that criterion."
+        "answer": "yes",
+        "evidence": "The subtitle's value is repeated as the Value column label, and the right header uses the same Strategic fit wording as the headline."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "The left-hand categories have no horizontal bars beside them. The Dynamic pricing row displays three circular ratings."
+        "evidence": "There are no category names beside horizontal bars. Initiative names head rows of circular fill marks across three criteria."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The dark Initiative heading and darker initiative names, including Warehouse automation, are printed against white."
+        "evidence": "The dark initiative names and the slate labels over the rating columns are distinct against white, including the longer Ease of delivery heading."
       },
       "legend-only-if-needed": {
         "answer": "yes",
-        "evidence": "The column header names the criterion but not the rating. The key tells readers that the half-filled Value mark in the Shared service centre row means Moderate."
+        "evidence": "The criteria already have direct column labels. The separate symbol strip serves a needed purpose by translating the otherwise unworded fill levels into ratings."
       },
       "legend-stack-order": {
         "answer": "n/a",
-        "evidence": "There is no stack with a key. The key contains five standalone discs showing different fill levels."
+        "evidence": "There is no stack with a separate key. One circle occupies each rated cell, and the key explains whole-circle fill levels rather than segment categories."
       },
       "legend-unboxed": {
         "answer": "yes",
-        "evidence": "The compact row of small circles and words sits directly on white, with no border around the rating key."
+        "evidence": "The scale from Very high to Very low sits directly on the white page without a surrounding border or panel."
       },
       "legend-second-cue": {
         "answer": "yes",
-        "evidence": "The same upper-right filled quadrant appears beside Low and in the last Ease of delivery cell."
+        "evidence": "The legend's half-circle Moderate symbol matches the half-filled mark in the packaging delivery cell by geometry, even with color removed."
       },
       "legend-contrast": {
         "answer": "yes",
-        "evidence": "The slate text Very high and High sits on the white page to the right of its symbols."
+        "evidence": "The small slate words such as Moderate and Very low have a clear white backdrop and do not overlap the blue symbols."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The bold dark Dynamic pricing line and blue-gray subtitle both stand out on white above the legend."
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "Supplier consolidation and Warehouse automation sit in adjacent rows divided by one hairline, and the rating columns are separated by whitespace without extra columns."
+        "evidence": "The seven populated rows follow each other with fine separators and padding. Each rating column occupies its own horizontal space without a blank column."
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "Not assessed is slate on the blank white Strategic fit cell, and the row names use darker text against the same white."
+        "evidence": "The body uses dark names on white and the bottom-right exception is readable slate text, with blue shapes clearly visible in the rated cells."
       }
     },
     "consulting": {
       "scorecard-complete-ratings": {
         "answer": "yes",
-        "evidence": "The seven rows each contain three entries. In the final row the two blue symbols are followed by the explicit words Not assessed."
+        "evidence": "The first six lines show three marks each, and the last line retains filled cells with two marks and a printed Not assessed at the far right."
       },
       "scorecard-rating-not-colour-alone": {
         "answer": "yes",
-        "evidence": "Packaging redesign has a three-quarter circle in Value and a half-circle in Ease of delivery, both in the same hue and distinguishable by the amount filled."
+        "evidence": "Warehouse automation shows a full Value disc, a half-filled Ease of delivery disc and a three-quarter Strategic fit disc, distinguishable by fill coverage."
       },
       "scorecard-one-scale": {
         "answer": "yes",
-        "evidence": "Across Shared service centre, all three criteria use the same right-half-filled Moderate disc, and the fuller marks elsewhere use that same family."
+        "evidence": "Full coverage is the top level in the first and third columns for Dynamic pricing, and the same High mark is used in Ease of delivery and Strategic fit for Supplier consolidation."
       },
       "scorecard-item-order": {
         "answer": "yes",
-        "evidence": "Warehouse automation is the last of the solid Value marks, Route optimisation starts the three-quarter tier, and Shared service centre starts the half-full tier."
+        "evidence": "The stated sort is by value. The three projects with full Value discs come before the two High projects and the two Moderate projects."
       },
       "scorecard-shading-not-the-message": {
         "answer": "n/a",
-        "evidence": "There are no shaded cells or row bands. The white table uses fine rules between initiatives and saturated discs inside the rating cells."
+        "evidence": "No rating cells or rows are banded with shading. Fine lines divide the white rows and the vivid blue marks sit inside otherwise white cells."
       },
       "scorecard-rating-key": {
         "answer": "yes",
-        "evidence": "Above the headers, the rating strip names High next to the three-quarter disc and runs through all five named fills down to the open Very low ring."
+        "evidence": "The line above Initiative labels five filled shapes once, beginning with the fully blue Very high and ending with the open Very low."
       },
       "scorecard-marks-on-one-centre": {
         "answer": "yes",
-        "evidence": "In Ease of delivery, the disc for Dynamic pricing with three filled quarters and the disc for Store format trial with one filled quarter have matching diameters and sit on one vertical axis."
+        "evidence": "The full and partial Value discs share a center directly below Value and retain one outer diameter to the last row."
       },
       "scorecard-grouped-items": {
         "answer": "n/a",
-        "evidence": "There are only seven item rows, so the condition of more than ten items is absent. Supplier consolidation and Warehouse automation are adjacent under the Initiative heading."
+        "evidence": "There are only seven items, including middle rows for Route optimisation and Packaging redesign, so the more-than-ten condition does not occur."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Strategic fit is directly above the far-right series of discs, including the Not assessed entry aligned with Store format trial."
+        "evidence": "The far-right heading is centered above the Strategic fit results and the Store format trial row leads directly to its Not assessed text."
       },
       "label-plain-terms": {
-        "answer": "no",
-        "evidence": "The Strategic fit label has no counterpart in the surrounding exhibit text. The key above it names rating levels only, from Very high to Very low."
+        "answer": "yes",
+        "evidence": "The headline's Dynamic pricing exactly matches the first initiative name. Strategic fit names the claimed strength both above the table and in the rightmost column."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No category labels are paired with horizontal bars. Supplier consolidation precedes a solid disc and two discs missing one quadrant."
+        "evidence": "The scorecard has no horizontal bars to align against. A left column names the initiatives and the three succeeding columns hold bright circular ratings."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Strategic fit is printed in dark grey on white, and the first-column label Store format trial uses even darker text."
+        "evidence": "The label Initiative and the centered Value heading are medium-dark gray against white. The initiative names below are dark navy."
       },
       "legend-only-if-needed": {
         "answer": "yes",
-        "evidence": "The assessment cells give fill amounts alone, so the separate strip is needed to read the full Strategic fit disc for Dynamic pricing as Very high."
+        "evidence": "The columns name their own criteria, while the sole key explains the five levels of visually encoded scores, including what the hollow circle would mean."
       },
       "legend-stack-order": {
         "answer": "n/a",
-        "evidence": "The table has no stacked series. Its separate strip decodes the circle in each rating cell independently."
+        "evidence": "No stack has a key. The scale row shows five individual symbols, and the blue discs in the matrix are single ratings."
       },
       "legend-unboxed": {
         "answer": "yes",
-        "evidence": "The open Very low ring at the end of the key has no enclosing panel around it or around the preceding entries."
+        "evidence": "The key is one short line of blue symbols with adjacent words on white, open above and below."
       },
       "legend-second-cue": {
         "answer": "yes",
-        "evidence": "The missing top-left quadrant in the High sample repeats in the Strategic fit cell for Supplier consolidation."
+        "evidence": "The key gives Low a visible quarter wedge, which corresponds in shape to the Store format trial delivery score in the last row."
       },
       "legend-contrast": {
         "answer": "yes",
-        "evidence": "The muted dark Moderate and Low labels are readable on the white strip between the blue samples."
+        "evidence": "The key's gray rating words are distinct on white, including High and Moderate beside the saturated blue discs."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Deep navy headline text and smaller gray ranked-by-value text each contrast with the white header area."
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "After Route optimisation, Packaging redesign follows in the very next data row, with no blank row or column in the table grid."
+        "evidence": "Fine separators extend across the wide scorecard and consistent white space separates the three icon columns. No spacer cells form their own row or column."
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "Black initiative names and the grey lower-right Not assessed entry sit on solid white cells, clear of the horizontal rules."
+        "evidence": "The dark names and gray exception text are legible on white. The bright disc fill and white cutouts are clearly distinct at each rating."
       }
     },
     "editorial": {
       "scorecard-complete-ratings": {
         "answer": "yes",
-        "evidence": "The terracotta circles fill all the rated cells, and below the Strategic fit mark for Shared service centre the last cell spells out Not assessed."
+        "evidence": "Seven initiative rows have something in every assessment field. Not assessed explicitly occupies the last Strategic fit cell, next to two visible ratings."
       },
       "scorecard-rating-not-colour-alone": {
         "answer": "yes",
-        "evidence": "For Store format trial, Value shows a filled semicircle while Ease of delivery has only the upper-right quadrant filled, encoding different levels in the circle geometry."
+        "evidence": "The three-quarter circles for Route optimisation and the half circles for Shared service centre use the same rust color but have visibly different filled areas."
       },
       "scorecard-one-scale": {
         "answer": "yes",
-        "evidence": "In the packaging row the right-half-filled circles under Ease of delivery and Strategic fit both mean Moderate, while the neighbouring Value circle adds the same High fill used in other columns."
+        "evidence": "The rust circles are consistent across dimensions. Packaging redesign receives High for Value and matching Moderate symbols in the other two columns."
       },
       "scorecard-item-order": {
         "answer": "yes",
-        "evidence": "The first rating column steps down at Route optimisation and again at Shared service centre, following descending Value across the seven visible initiatives."
+        "evidence": "The Value marks visibly step from full to three-quarter to half as the reader moves down, matching the order stated in the subtitle."
       },
       "scorecard-shading-not-the-message": {
         "answer": "n/a",
-        "evidence": "There is no shading of rows or cells. The same cream field runs through the entire table, with thin divider strokes between the names."
+        "evidence": "There is no row or cell shading. The cream paper color continues through each row, with the rust color applied to marks inside the cells."
       },
       "scorecard-rating-key": {
         "answer": "yes",
-        "evidence": "The scale at top left pairs the semicircle with Moderate and the quarter-filled circle with Low, flanked by the other three labelled levels."
+        "evidence": "The unbroken scale near the top labels the partially filled rust circles High, Moderate and Low between the two endpoint labels."
       },
       "scorecard-marks-on-one-centre": {
         "answer": "yes",
-        "evidence": "The six scored circles beneath Strategic fit share their size and center, from the solid first disc to the right-half-filled sixth disc."
+        "evidence": "The first six Strategic fit circles share one diameter and one vertical axis under their heading. The last entry is an explicitly centered text exception."
       },
       "scorecard-grouped-items": {
         "answer": "n/a",
-        "evidence": "There are only seven item rows. Route optimisation appears as the fourth row of a single list, with three rows below it."
+        "evidence": "There are only seven items, below the threshold of more than ten items. The cream table begins with Dynamic pricing and ends with Store format trial."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Packaging redesign begins the fifth row and shares its horizontal line with exactly three scores under the named criteria."
+        "evidence": "Initiative is anchored above the names at left. The centered Value label aligns with the first column of rust discs, separate from delivery and fit."
       },
       "label-plain-terms": {
-        "answer": "no",
-        "evidence": "The Initiative label and the row name Packaging redesign appear only in the table, while the accompanying scale strip gives ratings without any matching item terminology."
+        "answer": "yes",
+        "evidence": "The Value column uses the same term as ranked by value in the subtitle. Dynamic pricing is written the same way in the title and in its row."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No labelled horizontal bars are present. The Packaging redesign row has a name and three terracotta circles between horizontal rules."
+        "evidence": "No category labels adjoin horizontal bars. Left-aligned initiative text is paired with individual circular symbols in a matrix."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The dark brown-grey Value and Ease of delivery headings, and the near-black names below Initiative, contrast with the light cream paper colour."
+        "evidence": "The warm cream canvas provides a clear backdrop for the brown-gray criterion labels and the dark row names such as Warehouse automation."
       },
       "legend-only-if-needed": {
         "answer": "yes",
-        "evidence": "The rating strip explains that the quarter-filled disc in the last Ease cell means Low, information the Ease of delivery header alone does not provide."
+        "evidence": "The named column heads identify each criterion directly. The single scale row supplies meanings for unlabeled rust wedges, which the column headings cannot convey."
       },
       "legend-stack-order": {
         "answer": "n/a",
-        "evidence": "The ratings are separate circular glyphs, with no stacked segments for the key to mirror."
+        "evidence": "There are no stacked marks with category segments. The five symbols in the key show varying amount of rust fill in a single disk."
       },
       "legend-unboxed": {
         "answer": "yes",
-        "evidence": "The five terracotta symbols and adjacent words form a single open strip above the header rule, without a frame or panel."
+        "evidence": "The rating examples lie openly between the subtitle and the table headers, directly on the cream field."
       },
       "legend-second-cue": {
         "answer": "yes",
-        "evidence": "The filled right semicircle beside Moderate matches the right semicircle in the Warehouse automation Ease of delivery cell."
+        "evidence": "The open circle stands for Very low, while the half-filled circle stands for Moderate. The amount of area filled is the cue, as with Warehouse automation's delivery mark."
       },
       "legend-contrast": {
         "answer": "yes",
-        "evidence": "The dark brown-grey lettering for Moderate and Very low has unobstructed cream directly behind it."
+        "evidence": "The warm dark-gray rating words contrast with the off-white surface, including the small label Low next to its quarter circle."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "A dark heavy headline and a lighter but still dark ranking subtitle sit clearly on the cream background."
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "The cream gaps between the circles are in-cell padding, and the last two initiative rows are divided only by a thin rule."
+        "evidence": "The seven rows are separated by hairline rules, with generous horizontal gaps between the mark centers and no inserted blank columns."
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "The lower-right unavailable entry uses dark brown-grey on cream, and the nearby Shared service centre row name appears in near-black."
+        "evidence": "The names and assessment exception appear in dark text on cream. The rust outlines and fills also separate visibly from the pale interior."
       }
     },
     "midnight": {
       "scorecard-complete-ratings": {
         "answer": "yes",
-        "evidence": "Bright blue circles occupy the rated cells of all seven rows. The last Strategic fit cell uses the visible words Not assessed in place of a circle."
+        "evidence": "Rows through Shared service centre have all three circle ratings. The last row has two circles and the legible words Not assessed under Strategic fit."
       },
       "scorecard-rating-not-colour-alone": {
         "answer": "yes",
-        "evidence": "Supplier consolidation has a solid Value circle but dark upper-left gaps in the Ease of delivery and Strategic fit circles, making the ratings readable from fill shapes."
+        "evidence": "Different fractions of each light-blue disk are drawn. The last delivery mark has only a quarter filled, unlike the half-filled delivery mark directly above."
       },
       "scorecard-one-scale": {
         "answer": "yes",
-        "evidence": "The upper-left opening denotes High in every rating column, visible in all three cells for Route optimisation on the dark canvas."
+        "evidence": "The half-filled circle has the same right-half treatment for Value, Ease of delivery and Strategic fit in the Shared service centre row."
       },
       "scorecard-item-order": {
         "answer": "yes",
-        "evidence": "The left score column starts with solid blue marks for three items and ends with half fills for the final two, with the High tier between."
+        "evidence": "The text says the initiatives are ranked by value, and the leftmost rating column progresses from full light discs to three-quarter and then half discs."
       },
       "scorecard-shading-not-the-message": {
         "answer": "n/a",
-        "evidence": "No rows or cells have a shaded band. A continuous navy field runs behind the table, crossed only by thin row rules."
+        "evidence": "No rows or rating cells have separate shaded fills. The table uses a continuous near-black field with faint rules and distinct blue score symbols."
       },
       "scorecard-rating-key": {
         "answer": "yes",
-        "evidence": "A single row above the table labels the five blue fill states, beginning at Very high and ending with an empty ring marked Very low."
+        "evidence": "One line of light-blue circles is paired with labels from Very high to Very low above the header rule. The full and empty endpoints and three intermediate levels are all present."
       },
       "scorecard-marks-on-one-centre": {
         "answer": "yes",
-        "evidence": "The blue discs under Ease of delivery have identical outside circles aligned on one vertical line, including the quarter-fill disc at the bottom."
+        "evidence": "The Ease of delivery column is a vertical run of same-size blue outlines, with the top three-quarter and bottom quarter marks centered together."
       },
       "scorecard-grouped-items": {
         "answer": "n/a",
-        "evidence": "The table has seven items, so the condition of more than ten is absent. The first row is Dynamic pricing and the seventh is Store format trial."
+        "evidence": "There are not more than ten items. Seven white initiative names appear in a single column, including fifth-row Packaging redesign and sixth-row Shared service centre."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The white Warehouse automation label anchors the third row, while the blue-grey Value header is centered above its own set of scores."
+        "evidence": "The three pale criterion headings center over three separate runs of circles, and the white row text connects each run to its initiative."
       },
       "label-plain-terms": {
-        "answer": "no",
-        "evidence": "Warehouse automation is named at the start of its row, and no surrounding exhibit copy uses that name. The visible key text only names rating levels."
+        "answer": "yes",
+        "evidence": "Words in the headline reappear in the body: Dynamic pricing is the first row name and Strategic fit is the far-right header."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "There are no horizontal bars with category labels. The bright shapes beside Store format trial are circular fills and a text entry."
+        "evidence": "No horizontal bars are present. White initiative names line the left side of a three-criterion matrix with circular marks."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "White initiative names and the blue-grey Strategic fit heading appear against the flat navy table background."
+        "evidence": "Blue-gray headings like Strategic fit are well separated from the dark navy field, and the white initiative names are brighter still."
       },
       "legend-only-if-needed": {
         "answer": "yes",
-        "evidence": "There are no rating words next to most cells. The key supplies Very high for the full blue Strategic fit circle beside Dynamic pricing."
+        "evidence": "The blue symbols in the cells do not spell out their levels, so the one global scale decodes their fill amounts. Each criterion is already directly named."
       },
       "legend-stack-order": {
         "answer": "n/a",
-        "evidence": "No stacked marks sit beside the key. Independent circles of equal diameter occupy the score columns."
+        "evidence": "The key does not describe a stack. It shows whole-circle rating examples whose filled portions vary against the same dark background."
       },
       "legend-unboxed": {
         "answer": "yes",
-        "evidence": "Low and Very low sit on the open navy page beside their icons, with no border enclosing the full row of five levels."
+        "evidence": "The single horizontal key sits free on the dark background after the subtitle. The bright rule below belongs to the table header."
       },
       "legend-second-cue": {
         "answer": "yes",
-        "evidence": "The High icon's upper-left cutout is replicated in the Ease of delivery score for Supplier consolidation, independently of the blue hue."
+        "evidence": "The legend distinguishes a solid disc for Very high and the three-quarter disc for High by visible shape. Those different marks appear together in the first row."
       },
       "legend-contrast": {
         "answer": "yes",
-        "evidence": "The light blue-grey Very high through Very low labels remain visible against the solid dark navy strip behind them."
+        "evidence": "The key words are light blue-gray against near-black navy and remain readable across the full sequence, including the unfilled Very low example."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The white lead sentence has strong contrast on navy and the smaller blue-gray subtitle also separates clearly from it."
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "The dark negative space lies inside the seven populated rows, and a thin grey rule directly separates Packaging redesign from Shared service centre."
+        "evidence": "Subtle horizontal rules and regular row height separate the dark cells, and seven populated rows follow in one continuous table."
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "The last Strategic fit entry uses light blue-grey lettering on navy, while the named initiatives use white within the same dark field."
+        "evidence": "Near-white initiative names, bright blue ratings and lighter-gray Not assessed text each stand out against the dark rating area."
       }
     },
     "neutral": {
       "scorecard-complete-ratings": {
         "answer": "yes",
-        "evidence": "Every row shows circles under Value and Ease of delivery, and the sole unavailable entry at the bottom right is written as Not assessed."
+        "evidence": "No rating field is left blank. Shared service centre has three marks and the following Store format trial row labels its unscored Strategic fit explicitly."
       },
       "scorecard-rating-not-colour-alone": {
         "answer": "yes",
-        "evidence": "Warehouse automation shows a full disc, a right-half fill, and a three-quarter fill in the three rating columns, distinguishable by silhouette and filled area."
+        "evidence": "The marks vary from the filled Value circles at the top to partial circles farther down. A written label covers the nonrating instead of a separate hue."
       },
       "scorecard-one-scale": {
         "answer": "yes",
-        "evidence": "A solid disc is used for the top Value and Strategic fit entries, and the row of all half discs for Shared service centre confirms the same mapping across criteria."
+        "evidence": "The three-quarter marks for Supplier consolidation in delivery and fit match the three-quarter Value mark for Packaging redesign, sharing one High rating."
       },
       "scorecard-item-order": {
         "answer": "yes",
-        "evidence": "The two High Value initiatives, Route optimisation and Packaging redesign, sit between the three solid Value circles and the two Moderate ones."
+        "evidence": "The subtitle's value ranking is visible: the three full discs come first, followed by Route optimisation and Packaging redesign at High and two Moderate entries."
       },
       "scorecard-shading-not-the-message": {
         "answer": "n/a",
-        "evidence": "No table row or cell is shaded. Hairlines on a white field separate the seven rows, while the ring interiors show the scores."
+        "evidence": "There are no shaded rows or rating cells. White space and thin horizontal lines separate the items, and blue appears inside the marks."
       },
       "scorecard-rating-key": {
         "answer": "yes",
-        "evidence": "The unbroken icon strip labels each fill level, including the upper-right quarter as Low and the ring outline as Very low."
+        "evidence": "The five examples above the table spell out each rating, including Moderate next to a half-filled circle and Very low next to an empty outline."
       },
       "scorecard-marks-on-one-centre": {
         "answer": "yes",
-        "evidence": "The half-discs in the last two Value cells line up directly beneath the full discs above, with the same diameter around their rims."
+        "evidence": "The Value circles line up under the center of their header. The first full circle and last half circle have the same outer diameter."
       },
       "scorecard-grouped-items": {
         "answer": "n/a",
-        "evidence": "There is no list of more than ten items. There are seven, with Shared service centre immediately above Store format trial in one continuous table."
+        "evidence": "There are seven items, not more than ten. The flat list fits the three highest-value entries, two High entries and two Moderate entries."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The leftmost label Supplier consolidation sits between the rules bounding the second rating row, and the heading Value sits above its full disc."
+        "evidence": "The left names align horizontally to their ratings, while the middle header Ease of delivery is directly over the middle run of circles."
       },
       "label-plain-terms": {
-        "answer": "no",
-        "evidence": "Shared service centre is written out in the row, but the accompanying strip describes fill levels and no other text uses that initiative name."
+        "answer": "yes",
+        "evidence": "The top lines use initiatives, value and strategic fit, and the table repeats those terms in its row heading and assessment headers."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "There are no horizontally measured bars beside the initiative names. Route optimisation has three identical segmented circles in its row."
+        "evidence": "No horizontal bar categories are shown. Packaging redesign and the other initiative names are row labels next to filled-circle scores."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The near-black Route optimisation label and the grey-blue Initiative heading both stand clear against the white surface."
+        "evidence": "The white surface keeps the gray headings and near-black initiative names distinct, including the text at either end of the header row."
       },
       "legend-only-if-needed": {
         "answer": "yes",
-        "evidence": "The bare ring and partially filled symbols would have no verbal level in the table cells. The key tells the reader the open ring is Very low and the half fill is Moderate."
+        "evidence": "The only separate key explains the fraction of blue fill. Column names already identify the dimensions and do not require a second key."
       },
       "legend-stack-order": {
         "answer": "n/a",
-        "evidence": "There is no stack with a separate key. The rating scale is drawn with standalone circles above three columns of independent scores."
+        "evidence": "No stacked exhibit is present. The single key maps one fill fraction at a time to a level, for independent circles in table cells."
       },
       "legend-unboxed": {
         "answer": "yes",
-        "evidence": "The scale rests directly above Initiative on the white background with open whitespace around the complete strip."
+        "evidence": "The five ratings appear on a free line in the white space above the table, with no outlined enclosure around them."
       },
       "legend-second-cue": {
         "answer": "yes",
-        "evidence": "A right-half fill is used both by the Moderate sample and by Packaging redesign's Strategic fit mark."
+        "evidence": "A full blue disc and a three-quarter disc carry different colored area even in grayscale, and distinguish Dynamic pricing and Route optimisation in Strategic fit."
       },
       "legend-contrast": {
         "answer": "yes",
-        "evidence": "The grey-blue key text, for example Moderate and Very low, is clearly darker than the plain white background."
+        "evidence": "The gray text beside each key mark, from Very high through Very low, reads clearly on the white surface."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The black Dynamic pricing headline is strong against white, with the gray subtitle easily readable underneath."
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "The drop from the header to Dynamic pricing is bounded by one rule, and each row and column position thereafter contains content with spacing inside the cells."
+        "evidence": "Seven filled lines sit on an even rhythm, with fine rules between adjacent initiatives and no empty spacer rows or columns."
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "The store-trial cell text at the far right and the dark names in the first column are set directly on white."
+        "evidence": "The body names are near black and the unassessed label is darker gray on white. Blue outlines and fill against white preserve the rating shapes."
       }
     },
     "technical": {
       "scorecard-complete-ratings": {
         "answer": "yes",
-        "evidence": "All 21 rating positions are accounted for, with the bottom-right Strategic fit position spelled out as Not assessed beside the two Store format trial discs."
+        "evidence": "All seven initiatives have a value in each of the three assessment fields. The bottom-right field uses Not assessed where Store format trial has no fit score."
       },
       "scorecard-rating-not-colour-alone": {
         "answer": "yes",
-        "evidence": "The final Ease mark is mostly an outline with only one quadrant filled, visibly different from the right-half disc in Value even though both use the same blue."
+        "evidence": "The delivery scores for Route optimisation, Packaging redesign and Store format trial can be distinguished by three-quarter, half and quarter fill respectively."
       },
       "scorecard-one-scale": {
         "answer": "yes",
-        "evidence": "The same three-quarter disc appears in Value for Packaging redesign and in both Ease of delivery and Strategic fit for Supplier consolidation, using the shared High encoding."
+        "evidence": "Every dimension uses the same circle family and fills more for higher ratings. The solid disc is repeated for Dynamic pricing in Value and Strategic fit."
       },
       "scorecard-item-order": {
         "answer": "yes",
-        "evidence": "The first rating column never increases as the eye moves from Dynamic pricing to Store format trial. It steps from Very high through High to Moderate."
+        "evidence": "This version states ranked by value. All the strongest Value marks occupy the top rows, and the two half-filled Value marks sit at the bottom."
       },
       "scorecard-shading-not-the-message": {
         "answer": "n/a",
-        "evidence": "No specific row or cell is shaded. The pale blue-grey canvas is uniform behind all the names and discs, with rules between rows."
+        "evidence": "No separate shaded backgrounds appear on cells or rows. The same pale blue-gray field runs throughout, broken by separator rules and rating discs."
       },
       "scorecard-rating-key": {
         "answer": "yes",
-        "evidence": "The five named states are listed together above Initiative. High shows a missing quarter and Very low shows the hole of an empty ring."
+        "evidence": "A single line explains the five mark fills. The quarter-filled shape is labeled Low and the outline is labeled Very low at the end."
       },
       "scorecard-marks-on-one-centre": {
         "answer": "yes",
-        "evidence": "Dynamic pricing's full Strategic fit circle and the half-filled circle in the Shared service centre row sit on the same vertical axis at the same size."
+        "evidence": "Each rating column has a clear center. The widely spaced three vertical runs use equal outer circle sizes for full and partially filled marks."
       },
       "scorecard-grouped-items": {
         "answer": "n/a",
-        "evidence": "Only seven items appear, below the more-than-ten threshold. One initiative column and three rating columns run down to the last row, Store format trial."
+        "evidence": "The scorecard shows just seven items in a single list, so the more-than-ten criterion is absent. Warehouse automation is third and Store format trial is last."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Ease of delivery sits over the middle score axis, and Store format trial leads the bottom row containing that column's only quarter-filled disc."
+        "evidence": "The Value, Ease of delivery and Strategic fit labels sit over distinct columns. Route optimisation lines up with three ratings across them."
       },
       "label-plain-terms": {
-        "answer": "no",
-        "evidence": "Value appears in the header row, but there is no accompanying prose naming that criterion. The separate terms above the header apply to the fill levels."
+        "answer": "yes",
+        "evidence": "The row label Dynamic pricing and the right column label Strategic fit correspond exactly to the initiative and criterion named in the headline."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "There are no horizontal bars to align with category labels. Shared service centre pairs with three same-sized half circles."
+        "evidence": "There are no bar-side categories. Initiative names appear in a broad first text column, with three centered circle columns to the right."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The slate-blue column headings and near-black initiative labels are distinct from the pale blue-grey table background."
+        "evidence": "The dark slate column labels and navy initiative names remain clear on the almost-white cool background."
       },
       "legend-only-if-needed": {
         "answer": "yes",
-        "evidence": "The key gives High as the reading of the three-quarter symbol where the Route optimisation row provides only circles and the three criterion headings."
+        "evidence": "There is no key duplicating the three named rating columns. The one shown decodes how much of each dark-blue circle is filled into a verbal level."
       },
       "legend-stack-order": {
         "answer": "n/a",
-        "evidence": "The scale is separate, but no stack is present. The marks beneath Strategic fit are individual discs down one column."
+        "evidence": "There is no stack with a separate key. Each displayed score is a circle with one filled fraction, and the key describes the possible fractions."
       },
       "legend-unboxed": {
         "answer": "yes",
-        "evidence": "The key ends in Very low and sits in open page space above the column heads, with no perimeter surrounding it."
+        "evidence": "The legend is printed directly on the pale canvas as a line of samples. No decorative box surrounds it."
       },
       "legend-second-cue": {
         "answer": "yes",
-        "evidence": "The Low sample and Store format trial's Ease of delivery score fill just the upper-right corner of the circle."
+        "evidence": "The Moderate example has the right half filled, matching the delivery score for Warehouse automation by visible geometry."
       },
       "legend-contrast": {
         "answer": "yes",
-        "evidence": "The slate-blue Very low and Low labels have the same clear pale backdrop as the other key terms."
+        "evidence": "The slate words Very high through Very low stay legible against the pale blue-gray surface beside their dark navy examples."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The deep navy headline and smaller slate subtitle both stand distinctly against the light blue-gray header field."
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "A single fine line separates Warehouse automation from Route optimisation, and the blank areas between the rating discs stay inside the regular column widths."
+        "evidence": "The table uses compact row padding and slight separators. All four columns have content and no blank row interrupts the initiative list."
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "Not assessed uses dark slate directly on pale blue-grey, with the other cell text in darker ink against that same background."
+        "evidence": "Dark body type, the bottom-right Not assessed annotation and blue marks all stand out clearly against the pale cool cell background."
       }
     }
   },
@@ -1547,6 +1571,489 @@
           "cell-contrast": {
             "answer": "yes",
             "evidence": "Dark names and Not assessed sit on pale grey."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:f097a52263b212b81a096bfb8574c8913acca6aadf335e4e3eb7fdd3f4d712d5",
+      "checklist": "sha256:d4260f2ded5a34b376c62c84db84934c4b3bbd38a0d583f84f80e27f2a8b8b22",
+      "images": {
+        "clinical": "sha256:14b93911bf6bf9314951dfbf22cb8c46f51508eafdd9410f1cbf9b479d3c95d0",
+        "consulting": "sha256:c0e3f9383bd58f4435841120c6c1ecc6a3ae957d681cac4b296e90699d54317b",
+        "editorial": "sha256:80a5a1939fd0c1f4d0c8bb1906a4798f06bdb114b55000148b8c350fa5d52989",
+        "midnight": "sha256:e2ecc65e23006bc4cd7d265b87dcd357a89c852ed2627e34f69c11d1f0f35190",
+        "neutral": "sha256:dc79d9e912b41254ca9785dedea32a182e7dd64c231d744c6a51e85f72c9296a",
+        "technical": "sha256:edb41740c92e3aa911c7dba5fee5e212023d20377971924ca14a8c7e3e2a12e4"
+      },
+      "date": "2026-12-05",
+      "answers": {
+        "clinical": {
+          "scorecard-complete-ratings": {
+            "answer": "yes",
+            "evidence": "Each Value and Ease of delivery cell contains a disc. Strategic fit also has discs down to its last cell, which reads Not assessed."
+          },
+          "scorecard-rating-not-colour-alone": {
+            "answer": "yes",
+            "evidence": "Dynamic pricing shows a solid disc for Value and a disc with one blank quadrant for Ease of delivery, distinguishable by area even without blue hue."
+          },
+          "scorecard-one-scale": {
+            "answer": "yes",
+            "evidence": "The three quarter-full discs across Route optimisation show the same High rating under Value, Ease of delivery and Strategic fit."
+          },
+          "scorecard-item-order": {
+            "answer": "yes",
+            "evidence": "The Value column decreases from three full discs at the top to two three-quarter discs and then two half-discs."
+          },
+          "scorecard-shading-not-the-message": {
+            "answer": "n/a",
+            "evidence": "No rows or cells are shaded. Light horizontal rules separate the seven white rows, and the blue fill is confined to the symbols."
+          },
+          "scorecard-rating-key": {
+            "answer": "yes",
+            "evidence": "The single strip above Initiative names five levels, from a solid circle for Very high to an outlined circle for Very low."
+          },
+          "scorecard-marks-on-one-centre": {
+            "answer": "yes",
+            "evidence": "The full, three-quarter and half discs in Value have equal diameters and all sit vertically under the center of the Value header."
+          },
+          "scorecard-grouped-items": {
+            "answer": "n/a",
+            "evidence": "The table does not exceed ten items. It lists seven initiatives, beginning with Dynamic pricing and ending in Store format trial."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Ease of delivery is centered above its own vertical column of circles, and the Route optimisation name starts the corresponding row."
+          },
+          "label-plain-terms": {
+            "answer": "no",
+            "evidence": "The label Ease of delivery is clear on its own, but the only text above it is the rating key, which names levels and supplies no corresponding wording for that criterion."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The left-hand categories have no horizontal bars beside them. The Dynamic pricing row displays three circular ratings."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The dark Initiative heading and darker initiative names, including Warehouse automation, are printed against white."
+          },
+          "legend-only-if-needed": {
+            "answer": "yes",
+            "evidence": "The column header names the criterion but not the rating. The key tells readers that the half-filled Value mark in the Shared service centre row means Moderate."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "There is no stack with a key. The key contains five standalone discs showing different fill levels."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The compact row of small circles and words sits directly on white, with no border around the rating key."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "The same upper-right filled quadrant appears beside Low and in the last Ease of delivery cell."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "The slate text Very high and High sits on the white page to the right of its symbols."
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "Supplier consolidation and Warehouse automation sit in adjacent rows divided by one hairline, and the rating columns are separated by whitespace without extra columns."
+          },
+          "cell-contrast": {
+            "answer": "yes",
+            "evidence": "Not assessed is slate on the blank white Strategic fit cell, and the row names use darker text against the same white."
+          }
+        },
+        "consulting": {
+          "scorecard-complete-ratings": {
+            "answer": "yes",
+            "evidence": "The seven rows each contain three entries. In the final row the two blue symbols are followed by the explicit words Not assessed."
+          },
+          "scorecard-rating-not-colour-alone": {
+            "answer": "yes",
+            "evidence": "Packaging redesign has a three-quarter circle in Value and a half-circle in Ease of delivery, both in the same hue and distinguishable by the amount filled."
+          },
+          "scorecard-one-scale": {
+            "answer": "yes",
+            "evidence": "Across Shared service centre, all three criteria use the same right-half-filled Moderate disc, and the fuller marks elsewhere use that same family."
+          },
+          "scorecard-item-order": {
+            "answer": "yes",
+            "evidence": "Warehouse automation is the last of the solid Value marks, Route optimisation starts the three-quarter tier, and Shared service centre starts the half-full tier."
+          },
+          "scorecard-shading-not-the-message": {
+            "answer": "n/a",
+            "evidence": "There are no shaded cells or row bands. The white table uses fine rules between initiatives and saturated discs inside the rating cells."
+          },
+          "scorecard-rating-key": {
+            "answer": "yes",
+            "evidence": "Above the headers, the rating strip names High next to the three-quarter disc and runs through all five named fills down to the open Very low ring."
+          },
+          "scorecard-marks-on-one-centre": {
+            "answer": "yes",
+            "evidence": "In Ease of delivery, the disc for Dynamic pricing with three filled quarters and the disc for Store format trial with one filled quarter have matching diameters and sit on one vertical axis."
+          },
+          "scorecard-grouped-items": {
+            "answer": "n/a",
+            "evidence": "There are only seven item rows, so the condition of more than ten items is absent. Supplier consolidation and Warehouse automation are adjacent under the Initiative heading."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Strategic fit is directly above the far-right series of discs, including the Not assessed entry aligned with Store format trial."
+          },
+          "label-plain-terms": {
+            "answer": "no",
+            "evidence": "The Strategic fit label has no counterpart in the surrounding exhibit text. The key above it names rating levels only, from Very high to Very low."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category labels are paired with horizontal bars. Supplier consolidation precedes a solid disc and two discs missing one quadrant."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Strategic fit is printed in dark grey on white, and the first-column label Store format trial uses even darker text."
+          },
+          "legend-only-if-needed": {
+            "answer": "yes",
+            "evidence": "The assessment cells give fill amounts alone, so the separate strip is needed to read the full Strategic fit disc for Dynamic pricing as Very high."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "The table has no stacked series. Its separate strip decodes the circle in each rating cell independently."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The open Very low ring at the end of the key has no enclosing panel around it or around the preceding entries."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "The missing top-left quadrant in the High sample repeats in the Strategic fit cell for Supplier consolidation."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "The muted dark Moderate and Low labels are readable on the white strip between the blue samples."
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "After Route optimisation, Packaging redesign follows in the very next data row, with no blank row or column in the table grid."
+          },
+          "cell-contrast": {
+            "answer": "yes",
+            "evidence": "Black initiative names and the grey lower-right Not assessed entry sit on solid white cells, clear of the horizontal rules."
+          }
+        },
+        "editorial": {
+          "scorecard-complete-ratings": {
+            "answer": "yes",
+            "evidence": "The terracotta circles fill all the rated cells, and below the Strategic fit mark for Shared service centre the last cell spells out Not assessed."
+          },
+          "scorecard-rating-not-colour-alone": {
+            "answer": "yes",
+            "evidence": "For Store format trial, Value shows a filled semicircle while Ease of delivery has only the upper-right quadrant filled, encoding different levels in the circle geometry."
+          },
+          "scorecard-one-scale": {
+            "answer": "yes",
+            "evidence": "In the packaging row the right-half-filled circles under Ease of delivery and Strategic fit both mean Moderate, while the neighbouring Value circle adds the same High fill used in other columns."
+          },
+          "scorecard-item-order": {
+            "answer": "yes",
+            "evidence": "The first rating column steps down at Route optimisation and again at Shared service centre, following descending Value across the seven visible initiatives."
+          },
+          "scorecard-shading-not-the-message": {
+            "answer": "n/a",
+            "evidence": "There is no shading of rows or cells. The same cream field runs through the entire table, with thin divider strokes between the names."
+          },
+          "scorecard-rating-key": {
+            "answer": "yes",
+            "evidence": "The scale at top left pairs the semicircle with Moderate and the quarter-filled circle with Low, flanked by the other three labelled levels."
+          },
+          "scorecard-marks-on-one-centre": {
+            "answer": "yes",
+            "evidence": "The six scored circles beneath Strategic fit share their size and center, from the solid first disc to the right-half-filled sixth disc."
+          },
+          "scorecard-grouped-items": {
+            "answer": "n/a",
+            "evidence": "There are only seven item rows. Route optimisation appears as the fourth row of a single list, with three rows below it."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Packaging redesign begins the fifth row and shares its horizontal line with exactly three scores under the named criteria."
+          },
+          "label-plain-terms": {
+            "answer": "no",
+            "evidence": "The Initiative label and the row name Packaging redesign appear only in the table, while the accompanying scale strip gives ratings without any matching item terminology."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No labelled horizontal bars are present. The Packaging redesign row has a name and three terracotta circles between horizontal rules."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The dark brown-grey Value and Ease of delivery headings, and the near-black names below Initiative, contrast with the light cream paper colour."
+          },
+          "legend-only-if-needed": {
+            "answer": "yes",
+            "evidence": "The rating strip explains that the quarter-filled disc in the last Ease cell means Low, information the Ease of delivery header alone does not provide."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "The ratings are separate circular glyphs, with no stacked segments for the key to mirror."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The five terracotta symbols and adjacent words form a single open strip above the header rule, without a frame or panel."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "The filled right semicircle beside Moderate matches the right semicircle in the Warehouse automation Ease of delivery cell."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "The dark brown-grey lettering for Moderate and Very low has unobstructed cream directly behind it."
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "The cream gaps between the circles are in-cell padding, and the last two initiative rows are divided only by a thin rule."
+          },
+          "cell-contrast": {
+            "answer": "yes",
+            "evidence": "The lower-right unavailable entry uses dark brown-grey on cream, and the nearby Shared service centre row name appears in near-black."
+          }
+        },
+        "midnight": {
+          "scorecard-complete-ratings": {
+            "answer": "yes",
+            "evidence": "Bright blue circles occupy the rated cells of all seven rows. The last Strategic fit cell uses the visible words Not assessed in place of a circle."
+          },
+          "scorecard-rating-not-colour-alone": {
+            "answer": "yes",
+            "evidence": "Supplier consolidation has a solid Value circle but dark upper-left gaps in the Ease of delivery and Strategic fit circles, making the ratings readable from fill shapes."
+          },
+          "scorecard-one-scale": {
+            "answer": "yes",
+            "evidence": "The upper-left opening denotes High in every rating column, visible in all three cells for Route optimisation on the dark canvas."
+          },
+          "scorecard-item-order": {
+            "answer": "yes",
+            "evidence": "The left score column starts with solid blue marks for three items and ends with half fills for the final two, with the High tier between."
+          },
+          "scorecard-shading-not-the-message": {
+            "answer": "n/a",
+            "evidence": "No rows or cells have a shaded band. A continuous navy field runs behind the table, crossed only by thin row rules."
+          },
+          "scorecard-rating-key": {
+            "answer": "yes",
+            "evidence": "A single row above the table labels the five blue fill states, beginning at Very high and ending with an empty ring marked Very low."
+          },
+          "scorecard-marks-on-one-centre": {
+            "answer": "yes",
+            "evidence": "The blue discs under Ease of delivery have identical outside circles aligned on one vertical line, including the quarter-fill disc at the bottom."
+          },
+          "scorecard-grouped-items": {
+            "answer": "n/a",
+            "evidence": "The table has seven items, so the condition of more than ten is absent. The first row is Dynamic pricing and the seventh is Store format trial."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The white Warehouse automation label anchors the third row, while the blue-grey Value header is centered above its own set of scores."
+          },
+          "label-plain-terms": {
+            "answer": "no",
+            "evidence": "Warehouse automation is named at the start of its row, and no surrounding exhibit copy uses that name. The visible key text only names rating levels."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no horizontal bars with category labels. The bright shapes beside Store format trial are circular fills and a text entry."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "White initiative names and the blue-grey Strategic fit heading appear against the flat navy table background."
+          },
+          "legend-only-if-needed": {
+            "answer": "yes",
+            "evidence": "There are no rating words next to most cells. The key supplies Very high for the full blue Strategic fit circle beside Dynamic pricing."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stacked marks sit beside the key. Independent circles of equal diameter occupy the score columns."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "Low and Very low sit on the open navy page beside their icons, with no border enclosing the full row of five levels."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "The High icon's upper-left cutout is replicated in the Ease of delivery score for Supplier consolidation, independently of the blue hue."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "The light blue-grey Very high through Very low labels remain visible against the solid dark navy strip behind them."
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "The dark negative space lies inside the seven populated rows, and a thin grey rule directly separates Packaging redesign from Shared service centre."
+          },
+          "cell-contrast": {
+            "answer": "yes",
+            "evidence": "The last Strategic fit entry uses light blue-grey lettering on navy, while the named initiatives use white within the same dark field."
+          }
+        },
+        "neutral": {
+          "scorecard-complete-ratings": {
+            "answer": "yes",
+            "evidence": "Every row shows circles under Value and Ease of delivery, and the sole unavailable entry at the bottom right is written as Not assessed."
+          },
+          "scorecard-rating-not-colour-alone": {
+            "answer": "yes",
+            "evidence": "Warehouse automation shows a full disc, a right-half fill, and a three-quarter fill in the three rating columns, distinguishable by silhouette and filled area."
+          },
+          "scorecard-one-scale": {
+            "answer": "yes",
+            "evidence": "A solid disc is used for the top Value and Strategic fit entries, and the row of all half discs for Shared service centre confirms the same mapping across criteria."
+          },
+          "scorecard-item-order": {
+            "answer": "yes",
+            "evidence": "The two High Value initiatives, Route optimisation and Packaging redesign, sit between the three solid Value circles and the two Moderate ones."
+          },
+          "scorecard-shading-not-the-message": {
+            "answer": "n/a",
+            "evidence": "No table row or cell is shaded. Hairlines on a white field separate the seven rows, while the ring interiors show the scores."
+          },
+          "scorecard-rating-key": {
+            "answer": "yes",
+            "evidence": "The unbroken icon strip labels each fill level, including the upper-right quarter as Low and the ring outline as Very low."
+          },
+          "scorecard-marks-on-one-centre": {
+            "answer": "yes",
+            "evidence": "The half-discs in the last two Value cells line up directly beneath the full discs above, with the same diameter around their rims."
+          },
+          "scorecard-grouped-items": {
+            "answer": "n/a",
+            "evidence": "There is no list of more than ten items. There are seven, with Shared service centre immediately above Store format trial in one continuous table."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The leftmost label Supplier consolidation sits between the rules bounding the second rating row, and the heading Value sits above its full disc."
+          },
+          "label-plain-terms": {
+            "answer": "no",
+            "evidence": "Shared service centre is written out in the row, but the accompanying strip describes fill levels and no other text uses that initiative name."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no horizontally measured bars beside the initiative names. Route optimisation has three identical segmented circles in its row."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The near-black Route optimisation label and the grey-blue Initiative heading both stand clear against the white surface."
+          },
+          "legend-only-if-needed": {
+            "answer": "yes",
+            "evidence": "The bare ring and partially filled symbols would have no verbal level in the table cells. The key tells the reader the open ring is Very low and the half fill is Moderate."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "There is no stack with a separate key. The rating scale is drawn with standalone circles above three columns of independent scores."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The scale rests directly above Initiative on the white background with open whitespace around the complete strip."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "A right-half fill is used both by the Moderate sample and by Packaging redesign's Strategic fit mark."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "The grey-blue key text, for example Moderate and Very low, is clearly darker than the plain white background."
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "The drop from the header to Dynamic pricing is bounded by one rule, and each row and column position thereafter contains content with spacing inside the cells."
+          },
+          "cell-contrast": {
+            "answer": "yes",
+            "evidence": "The store-trial cell text at the far right and the dark names in the first column are set directly on white."
+          }
+        },
+        "technical": {
+          "scorecard-complete-ratings": {
+            "answer": "yes",
+            "evidence": "All 21 rating positions are accounted for, with the bottom-right Strategic fit position spelled out as Not assessed beside the two Store format trial discs."
+          },
+          "scorecard-rating-not-colour-alone": {
+            "answer": "yes",
+            "evidence": "The final Ease mark is mostly an outline with only one quadrant filled, visibly different from the right-half disc in Value even though both use the same blue."
+          },
+          "scorecard-one-scale": {
+            "answer": "yes",
+            "evidence": "The same three-quarter disc appears in Value for Packaging redesign and in both Ease of delivery and Strategic fit for Supplier consolidation, using the shared High encoding."
+          },
+          "scorecard-item-order": {
+            "answer": "yes",
+            "evidence": "The first rating column never increases as the eye moves from Dynamic pricing to Store format trial. It steps from Very high through High to Moderate."
+          },
+          "scorecard-shading-not-the-message": {
+            "answer": "n/a",
+            "evidence": "No specific row or cell is shaded. The pale blue-grey canvas is uniform behind all the names and discs, with rules between rows."
+          },
+          "scorecard-rating-key": {
+            "answer": "yes",
+            "evidence": "The five named states are listed together above Initiative. High shows a missing quarter and Very low shows the hole of an empty ring."
+          },
+          "scorecard-marks-on-one-centre": {
+            "answer": "yes",
+            "evidence": "Dynamic pricing's full Strategic fit circle and the half-filled circle in the Shared service centre row sit on the same vertical axis at the same size."
+          },
+          "scorecard-grouped-items": {
+            "answer": "n/a",
+            "evidence": "Only seven items appear, below the more-than-ten threshold. One initiative column and three rating columns run down to the last row, Store format trial."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Ease of delivery sits over the middle score axis, and Store format trial leads the bottom row containing that column's only quarter-filled disc."
+          },
+          "label-plain-terms": {
+            "answer": "no",
+            "evidence": "Value appears in the header row, but there is no accompanying prose naming that criterion. The separate terms above the header apply to the fill levels."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no horizontal bars to align with category labels. Shared service centre pairs with three same-sized half circles."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The slate-blue column headings and near-black initiative labels are distinct from the pale blue-grey table background."
+          },
+          "legend-only-if-needed": {
+            "answer": "yes",
+            "evidence": "The key gives High as the reading of the three-quarter symbol where the Route optimisation row provides only circles and the three criterion headings."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "The scale is separate, but no stack is present. The marks beneath Strategic fit are individual discs down one column."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The key ends in Very low and sits in open page space above the column heads, with no perimeter surrounding it."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "The Low sample and Store format trial's Ease of delivery score fill just the upper-right corner of the circle."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "The slate-blue Very low and Low labels have the same clear pale backdrop as the other key terms."
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "A single fine line separates Warehouse automation from Route optimisation, and the blank areas between the rating discs stay inside the regular column widths."
+          },
+          "cell-contrast": {
+            "answer": "yes",
+            "evidence": "Not assessed uses dark slate directly on pale blue-grey, with the other cell text in darker ink against that same background."
           }
         }
       }

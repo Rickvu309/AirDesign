@@ -1,394 +1,14 @@
 {
   "block": "ranking-table",
-  "definition": "sha256:43de92829828f4e00d4b5c4bbff05530e39bb53904c9045af5d3267ad81e889d",
-  "checklist": "sha256:5ed34f88150a06ea1f4d8487c0594939f6aea417df392d35192d5c9be3299e34",
+  "definition": "sha256:6b8ba5e11396ff53d67c41edccfc349727bd5be43fc151d6ea425f03c6134fee",
+  "checklist": "sha256:ed86bdf87b0bd5a9fe4713440a71414c9e5d22b863dce71e80bdac24ad411138",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-03",
-  "images": {
-    "clinical": "sha256:3415bb8b8f500a9c5d53ad61977c0ba30be79bcb7042326a4d774361f5bc56e7",
-    "consulting": "sha256:a0629f06844c867db5a20286f58e1ee0ac348cc906096cf187629fa323dde84f",
-    "editorial": "sha256:948ca3719466d612b16ae8903051e19ce9adf69dd8992020a9ae5b3804fca73e",
-    "midnight": "sha256:ad4ef98641bc62ee9b4453c94d0b5f5e0383e59af1b8acf44fe0118edc200cfb",
-    "neutral": "sha256:9b8aa3908f85cdc92296a363c327bf72aeb47d853c147f4fb200bab4b6b4d489",
-    "technical": "sha256:301dbba6f7ed2d8cfb4bf9ed0596b82fd3db0ec7de893f096d32c009d859d25a"
-  },
-  "answers": {
-    "clinical": {
-      "rt-rank-order": {
-        "answer": "yes",
-        "evidence": "Rows run 1 to 8 with net sales falling 48.2 to 27.1"
-      },
-      "rt-rank-number": {
-        "answer": "yes",
-        "evidence": "Bold rank numeral in its own first column"
-      },
-      "rt-value-shown": {
-        "answer": "yes",
-        "evidence": "Every row prints net sales in the £M unit named by the header"
-      },
-      "rt-change-direction": {
-        "answer": "yes",
-        "evidence": "Up, down and right triangles with a number of places"
-      },
-      "rt-change-base": {
-        "answer": "yes",
-        "evidence": "Column heading reads Places since 2024"
-      },
-      "rt-no-change-marked": {
-        "answer": "yes",
-        "evidence": "Manchester and Cardiff show a right triangle and 0"
-      },
-      "rt-new-entry": {
-        "answer": "yes",
-        "evidence": "Bristol Cabot shows New instead of a change"
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Store names identify each row"
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Plain terms like Store, Rank, Net sales"
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark text on white, slate headers about 7:1"
-      },
-      "cell-spacers": {
-        "answer": "yes",
-        "evidence": "Rows use rules, no empty spacer rows or columns"
-      },
-      "cell-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black cell text on white"
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark value text on white"
-      },
-      "rt-uncertainty": {
-        "answer": "n/a",
-        "evidence": "No estimated measure in the header: Net sales 2025, £M is recorded sales, and the rows show ranks 1 to 8 with up, down and flat triangle markers."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No category labels beside horizontal bars: this is a plain ranked table of eight stores with rank, net sales and place-change arrows, and no bars are drawn."
-      }
-    },
-    "consulting": {
-      "rt-rank-order": {
-        "answer": "yes",
-        "evidence": "Rank 1 to 8 with sales falling"
-      },
-      "rt-rank-number": {
-        "answer": "yes",
-        "evidence": "Bold rank column"
-      },
-      "rt-value-shown": {
-        "answer": "yes",
-        "evidence": "Net sales in £M on every row"
-      },
-      "rt-change-direction": {
-        "answer": "yes",
-        "evidence": "Triangles with place counts"
-      },
-      "rt-change-base": {
-        "answer": "yes",
-        "evidence": "Places since 2024"
-      },
-      "rt-no-change-marked": {
-        "answer": "yes",
-        "evidence": "Right triangle and 0"
-      },
-      "rt-new-entry": {
-        "answer": "yes",
-        "evidence": "Bristol Cabot marked New"
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Store names"
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Plain terms"
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Black on white, grey headers about 5.7:1"
-      },
-      "cell-spacers": {
-        "answer": "yes",
-        "evidence": "No spacer rows"
-      },
-      "cell-contrast": {
-        "answer": "yes",
-        "evidence": "Black on white"
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Black on white"
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Rank, store, sales and change columns in a ruled table; no horizontal bars."
-      },
-      "rt-uncertainty": {
-        "answer": "n/a",
-        "evidence": "No estimated measure in the header: Net sales 2025, £M is actual revenue, and the table lists eight stores ranked 1 to 8 with a Places since 2024 column."
-      }
-    },
-    "editorial": {
-      "rt-rank-order": {
-        "answer": "yes",
-        "evidence": "Rank 1 to 8 with sales falling"
-      },
-      "rt-rank-number": {
-        "answer": "yes",
-        "evidence": "Bold rank column"
-      },
-      "rt-value-shown": {
-        "answer": "yes",
-        "evidence": "Net sales in £M on each row"
-      },
-      "rt-change-direction": {
-        "answer": "yes",
-        "evidence": "Triangles with place counts"
-      },
-      "rt-change-base": {
-        "answer": "yes",
-        "evidence": "Places since 2024"
-      },
-      "rt-no-change-marked": {
-        "answer": "yes",
-        "evidence": "Right triangle and 0"
-      },
-      "rt-new-entry": {
-        "answer": "yes",
-        "evidence": "New against Bristol Cabot"
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Store names"
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Plain terms"
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark text on cream, brown-grey headers around 5:1"
-      },
-      "cell-spacers": {
-        "answer": "yes",
-        "evidence": "No spacer rows"
-      },
-      "cell-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black on cream"
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black on cream"
-      },
-      "rt-uncertainty": {
-        "answer": "n/a",
-        "evidence": "The header measure is 'Net sales 2025, £M', a reported accounting total for eight stores (48.2 down to 27.1), not a survey score, rate or index estimate, and the table adds no range or close-rank note."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Cream table with bold ranks, store names and triangle markers; no bars are drawn."
-      }
-    },
-    "midnight": {
-      "rt-rank-order": {
-        "answer": "yes",
-        "evidence": "Rank 1 to 8 with sales falling"
-      },
-      "rt-rank-number": {
-        "answer": "yes",
-        "evidence": "Bold rank column"
-      },
-      "rt-value-shown": {
-        "answer": "yes",
-        "evidence": "Net sales in £M each row"
-      },
-      "rt-change-direction": {
-        "answer": "yes",
-        "evidence": "White triangles with counts"
-      },
-      "rt-change-base": {
-        "answer": "yes",
-        "evidence": "Places since 2024"
-      },
-      "rt-no-change-marked": {
-        "answer": "yes",
-        "evidence": "Right triangle and 0"
-      },
-      "rt-new-entry": {
-        "answer": "yes",
-        "evidence": "New against Bristol Cabot"
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Store names"
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Plain terms"
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "White text and grey-blue headers on dark navy"
-      },
-      "cell-spacers": {
-        "answer": "yes",
-        "evidence": "No spacer rows"
-      },
-      "cell-contrast": {
-        "answer": "yes",
-        "evidence": "White on dark navy"
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "White on dark navy"
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Dark ruled table with white text and triangle markers; there are no bars."
-      },
-      "rt-uncertainty": {
-        "answer": "n/a",
-        "evidence": "Dark table ranked by 'Net sales 2025, £M', a reported total instead of an estimated measure, and it adds no range or close-rank note."
-      }
-    },
-    "neutral": {
-      "rt-rank-order": {
-        "answer": "yes",
-        "evidence": "Rank 1 to 8 with sales falling"
-      },
-      "rt-rank-number": {
-        "answer": "yes",
-        "evidence": "Bold rank column"
-      },
-      "rt-value-shown": {
-        "answer": "yes",
-        "evidence": "Net sales in £M each row"
-      },
-      "rt-change-direction": {
-        "answer": "yes",
-        "evidence": "Triangles with counts"
-      },
-      "rt-change-base": {
-        "answer": "yes",
-        "evidence": "Places since 2024"
-      },
-      "rt-no-change-marked": {
-        "answer": "yes",
-        "evidence": "Right triangle and 0"
-      },
-      "rt-new-entry": {
-        "answer": "yes",
-        "evidence": "New against Bristol Cabot"
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Store names"
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Plain terms"
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Black on white, grey headers above 4.5:1"
-      },
-      "cell-spacers": {
-        "answer": "yes",
-        "evidence": "No spacer rows"
-      },
-      "cell-contrast": {
-        "answer": "yes",
-        "evidence": "Black on white"
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Black on white"
-      },
-      "rt-uncertainty": {
-        "answer": "n/a",
-        "evidence": "The ranked column is 'Net sales 2025, £M', an actual sales figure rather than an estimated measure; the table shows no uncertainty note."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Plain white ranking table with numerals, store names and rank-change triangles; no bars."
-      }
-    },
-    "technical": {
-      "rt-rank-order": {
-        "answer": "yes",
-        "evidence": "Rank 1 to 8 with sales falling"
-      },
-      "rt-rank-number": {
-        "answer": "yes",
-        "evidence": "Bold rank column"
-      },
-      "rt-value-shown": {
-        "answer": "yes",
-        "evidence": "Net sales in £M each row"
-      },
-      "rt-change-direction": {
-        "answer": "yes",
-        "evidence": "Triangles with counts"
-      },
-      "rt-change-base": {
-        "answer": "yes",
-        "evidence": "Places since 2024"
-      },
-      "rt-no-change-marked": {
-        "answer": "yes",
-        "evidence": "Right triangle and 0"
-      },
-      "rt-new-entry": {
-        "answer": "yes",
-        "evidence": "New against Bristol Cabot"
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Store names"
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Plain terms"
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black on near-white, slate headers above 7:1"
-      },
-      "cell-spacers": {
-        "answer": "yes",
-        "evidence": "No spacer rows"
-      },
-      "cell-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black on near-white"
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black on near-white"
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Navy-text table with ruled rows; store names are plain cells and no bars are drawn."
-      },
-      "rt-uncertainty": {
-        "answer": "n/a",
-        "evidence": "No estimated measure in the header: Net sales 2025, £M is a reported figure per store, and the table shows ranks 1 to 8 with place-change arrows."
-      }
-    }
-  },
+  "date": "2026-12-06",
+  "images": {},
+  "answers": {},
   "history": [
     {
       "definition": "sha256:43de92829828f4e00d4b5c4bbff05530e39bb53904c9045af5d3267ad81e889d",
@@ -898,50 +518,979 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:43de92829828f4e00d4b5c4bbff05530e39bb53904c9045af5d3267ad81e889d",
+      "checklist": "sha256:5ed34f88150a06ea1f4d8487c0594939f6aea417df392d35192d5c9be3299e34",
+      "images": {
+        "clinical": "sha256:3415bb8b8f500a9c5d53ad61977c0ba30be79bcb7042326a4d774361f5bc56e7",
+        "consulting": "sha256:a0629f06844c867db5a20286f58e1ee0ac348cc906096cf187629fa323dde84f",
+        "editorial": "sha256:948ca3719466d612b16ae8903051e19ce9adf69dd8992020a9ae5b3804fca73e",
+        "midnight": "sha256:ad4ef98641bc62ee9b4453c94d0b5f5e0383e59af1b8acf44fe0118edc200cfb",
+        "neutral": "sha256:9b8aa3908f85cdc92296a363c327bf72aeb47d853c147f4fb200bab4b6b4d489",
+        "technical": "sha256:301dbba6f7ed2d8cfb4bf9ed0596b82fd3db0ec7de893f096d32c009d859d25a"
+      },
+      "imageDiffs": {
+        "clinical": {
+          "judgedHash": "sha256:3415bb8b8f500a9c5d53ad61977c0ba30be79bcb7042326a4d774361f5bc56e7",
+          "freshHash": "sha256:3415bb8b8f500a9c5d53ad61977c0ba30be79bcb7042326a4d774361f5bc56e7",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "consulting": {
+          "judgedHash": "sha256:a0629f06844c867db5a20286f58e1ee0ac348cc906096cf187629fa323dde84f",
+          "freshHash": "sha256:a0629f06844c867db5a20286f58e1ee0ac348cc906096cf187629fa323dde84f",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "editorial": {
+          "judgedHash": "sha256:98b324bb018a30fee7f34c1e189c386294f388160a282fdf9f8c31237bc63fc4",
+          "freshHash": "sha256:948ca3719466d612b16ae8903051e19ce9adf69dd8992020a9ae5b3804fca73e",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 7
+        },
+        "midnight": {
+          "judgedHash": "sha256:d64497f6dc278371b46bc735f50fd6cff8db08f914c22fdd7c34ad106a2363ab",
+          "freshHash": "sha256:ad4ef98641bc62ee9b4453c94d0b5f5e0383e59af1b8acf44fe0118edc200cfb",
+          "channelDelta": 8,
+          "percentOverDelta": 0.00014467592592592592,
+          "maxChannelDelta": 13
+        },
+        "neutral": {
+          "judgedHash": "sha256:c667897532bc55189e2d05e2a1d2f75f0a88fe2069f6621c26433b860487a230",
+          "freshHash": "sha256:9b8aa3908f85cdc92296a363c327bf72aeb47d853c147f4fb200bab4b6b4d489",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 8
+        },
+        "technical": {
+          "judgedHash": "sha256:301dbba6f7ed2d8cfb4bf9ed0596b82fd3db0ec7de893f096d32c009d859d25a",
+          "freshHash": "sha256:301dbba6f7ed2d8cfb4bf9ed0596b82fd3db0ec7de893f096d32c009d859d25a",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        }
+      },
+      "date": "2026-12-06",
+      "answers": {
+        "clinical": {
+          "rt-rank-order": {
+            "answer": "yes",
+            "evidence": "Rows run 1 to 8 with net sales falling 48.2 to 27.1"
+          },
+          "rt-rank-number": {
+            "answer": "yes",
+            "evidence": "Bold rank numeral in its own first column"
+          },
+          "rt-value-shown": {
+            "answer": "yes",
+            "evidence": "Every row prints net sales in the £M unit named by the header"
+          },
+          "rt-change-direction": {
+            "answer": "yes",
+            "evidence": "Up, down and right triangles with a number of places"
+          },
+          "rt-change-base": {
+            "answer": "yes",
+            "evidence": "Column heading reads Places since 2024"
+          },
+          "rt-no-change-marked": {
+            "answer": "yes",
+            "evidence": "Manchester and Cardiff show a right triangle and 0"
+          },
+          "rt-new-entry": {
+            "answer": "yes",
+            "evidence": "Bristol Cabot shows New instead of a change"
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Store names identify each row"
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Plain terms like Store, Rank, Net sales"
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text on white, slate headers about 7:1"
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "Rows use rules, no empty spacer rows or columns"
+          },
+          "cell-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black cell text on white"
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark value text on white"
+          },
+          "rt-uncertainty": {
+            "answer": "n/a",
+            "evidence": "No estimated measure in the header: Net sales 2025, £M is recorded sales, and the rows show ranks 1 to 8 with up, down and flat triangle markers."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category labels beside horizontal bars: this is a plain ranked table of eight stores with rank, net sales and place-change arrows, and no bars are drawn."
+          }
+        },
+        "consulting": {
+          "rt-rank-order": {
+            "answer": "yes",
+            "evidence": "Rank 1 to 8 with sales falling"
+          },
+          "rt-rank-number": {
+            "answer": "yes",
+            "evidence": "Bold rank column"
+          },
+          "rt-value-shown": {
+            "answer": "yes",
+            "evidence": "Net sales in £M on every row"
+          },
+          "rt-change-direction": {
+            "answer": "yes",
+            "evidence": "Triangles with place counts"
+          },
+          "rt-change-base": {
+            "answer": "yes",
+            "evidence": "Places since 2024"
+          },
+          "rt-no-change-marked": {
+            "answer": "yes",
+            "evidence": "Right triangle and 0"
+          },
+          "rt-new-entry": {
+            "answer": "yes",
+            "evidence": "Bristol Cabot marked New"
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Store names"
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Plain terms"
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Black on white, grey headers about 5.7:1"
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "No spacer rows"
+          },
+          "cell-contrast": {
+            "answer": "yes",
+            "evidence": "Black on white"
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Black on white"
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Rank, store, sales and change columns in a ruled table; no horizontal bars."
+          },
+          "rt-uncertainty": {
+            "answer": "n/a",
+            "evidence": "No estimated measure in the header: Net sales 2025, £M is actual revenue, and the table lists eight stores ranked 1 to 8 with a Places since 2024 column."
+          }
+        },
+        "editorial": {
+          "rt-rank-order": {
+            "answer": "yes",
+            "evidence": "Rank 1 to 8 with sales falling"
+          },
+          "rt-rank-number": {
+            "answer": "yes",
+            "evidence": "Bold rank column"
+          },
+          "rt-value-shown": {
+            "answer": "yes",
+            "evidence": "Net sales in £M on each row"
+          },
+          "rt-change-direction": {
+            "answer": "yes",
+            "evidence": "Triangles with place counts"
+          },
+          "rt-change-base": {
+            "answer": "yes",
+            "evidence": "Places since 2024"
+          },
+          "rt-no-change-marked": {
+            "answer": "yes",
+            "evidence": "Right triangle and 0"
+          },
+          "rt-new-entry": {
+            "answer": "yes",
+            "evidence": "New against Bristol Cabot"
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Store names"
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Plain terms"
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text on cream, brown-grey headers around 5:1"
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "No spacer rows"
+          },
+          "cell-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black on cream"
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black on cream"
+          },
+          "rt-uncertainty": {
+            "answer": "n/a",
+            "evidence": "The header measure is 'Net sales 2025, £M', a reported accounting total for eight stores (48.2 down to 27.1), not a survey score, rate or index estimate, and the table adds no range or close-rank note."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Cream table with bold ranks, store names and triangle markers; no bars are drawn."
+          }
+        },
+        "midnight": {
+          "rt-rank-order": {
+            "answer": "yes",
+            "evidence": "Rank 1 to 8 with sales falling"
+          },
+          "rt-rank-number": {
+            "answer": "yes",
+            "evidence": "Bold rank column"
+          },
+          "rt-value-shown": {
+            "answer": "yes",
+            "evidence": "Net sales in £M each row"
+          },
+          "rt-change-direction": {
+            "answer": "yes",
+            "evidence": "White triangles with counts"
+          },
+          "rt-change-base": {
+            "answer": "yes",
+            "evidence": "Places since 2024"
+          },
+          "rt-no-change-marked": {
+            "answer": "yes",
+            "evidence": "Right triangle and 0"
+          },
+          "rt-new-entry": {
+            "answer": "yes",
+            "evidence": "New against Bristol Cabot"
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Store names"
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Plain terms"
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "White text and grey-blue headers on dark navy"
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "No spacer rows"
+          },
+          "cell-contrast": {
+            "answer": "yes",
+            "evidence": "White on dark navy"
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "White on dark navy"
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Dark ruled table with white text and triangle markers; there are no bars."
+          },
+          "rt-uncertainty": {
+            "answer": "n/a",
+            "evidence": "Dark table ranked by 'Net sales 2025, £M', a reported total instead of an estimated measure, and it adds no range or close-rank note."
+          }
+        },
+        "neutral": {
+          "rt-rank-order": {
+            "answer": "yes",
+            "evidence": "Rank 1 to 8 with sales falling"
+          },
+          "rt-rank-number": {
+            "answer": "yes",
+            "evidence": "Bold rank column"
+          },
+          "rt-value-shown": {
+            "answer": "yes",
+            "evidence": "Net sales in £M each row"
+          },
+          "rt-change-direction": {
+            "answer": "yes",
+            "evidence": "Triangles with counts"
+          },
+          "rt-change-base": {
+            "answer": "yes",
+            "evidence": "Places since 2024"
+          },
+          "rt-no-change-marked": {
+            "answer": "yes",
+            "evidence": "Right triangle and 0"
+          },
+          "rt-new-entry": {
+            "answer": "yes",
+            "evidence": "New against Bristol Cabot"
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Store names"
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Plain terms"
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Black on white, grey headers above 4.5:1"
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "No spacer rows"
+          },
+          "cell-contrast": {
+            "answer": "yes",
+            "evidence": "Black on white"
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Black on white"
+          },
+          "rt-uncertainty": {
+            "answer": "n/a",
+            "evidence": "The ranked column is 'Net sales 2025, £M', an actual sales figure rather than an estimated measure; the table shows no uncertainty note."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Plain white ranking table with numerals, store names and rank-change triangles; no bars."
+          }
+        },
+        "technical": {
+          "rt-rank-order": {
+            "answer": "yes",
+            "evidence": "Rank 1 to 8 with sales falling"
+          },
+          "rt-rank-number": {
+            "answer": "yes",
+            "evidence": "Bold rank column"
+          },
+          "rt-value-shown": {
+            "answer": "yes",
+            "evidence": "Net sales in £M each row"
+          },
+          "rt-change-direction": {
+            "answer": "yes",
+            "evidence": "Triangles with counts"
+          },
+          "rt-change-base": {
+            "answer": "yes",
+            "evidence": "Places since 2024"
+          },
+          "rt-no-change-marked": {
+            "answer": "yes",
+            "evidence": "Right triangle and 0"
+          },
+          "rt-new-entry": {
+            "answer": "yes",
+            "evidence": "New against Bristol Cabot"
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Store names"
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Plain terms"
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black on near-white, slate headers above 7:1"
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "No spacer rows"
+          },
+          "cell-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black on near-white"
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black on near-white"
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Navy-text table with ruled rows; store names are plain cells and no bars are drawn."
+          },
+          "rt-uncertainty": {
+            "answer": "n/a",
+            "evidence": "No estimated measure in the header: Net sales 2025, £M is a reported figure per store, and the table shows ranks 1 to 8 with place-change arrows."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "rt-rank-order",
+          "reasons": ["Superseded by the Claude and Codex re-ask on the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "rt-rank-number",
+          "reasons": ["Superseded by the Claude and Codex re-ask on the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "rt-value-shown",
+          "reasons": ["Superseded by the Claude and Codex re-ask on the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "rt-change-direction",
+          "reasons": ["Superseded by the Claude and Codex re-ask on the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "rt-change-base",
+          "reasons": ["Superseded by the Claude and Codex re-ask on the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "rt-no-change-marked",
+          "reasons": ["Superseded by the Claude and Codex re-ask on the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "rt-new-entry",
+          "reasons": ["Superseded by the Claude and Codex re-ask on the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-identifies-target",
+          "reasons": ["Superseded by the Claude and Codex re-ask on the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-plain-terms",
+          "reasons": ["Superseded by the Claude and Codex re-ask on the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-contrast",
+          "reasons": ["Superseded by the Claude and Codex re-ask on the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "cell-spacers",
+          "reasons": ["Superseded by the Claude and Codex re-ask on the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "cell-contrast",
+          "reasons": ["Superseded by the Claude and Codex re-ask on the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-contrast",
+          "reasons": ["Superseded by the Claude and Codex re-ask on the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "rt-uncertainty",
+          "reasons": ["Superseded by the Claude and Codex re-ask on the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["Superseded by the Claude and Codex re-ask on the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "rt-rank-order",
+          "reasons": ["Superseded by the Claude and Codex re-ask on the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "rt-rank-number",
+          "reasons": ["Superseded by the Claude and Codex re-ask on the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "rt-value-shown",
+          "reasons": ["Superseded by the Claude and Codex re-ask on the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "rt-change-direction",
+          "reasons": ["Superseded by the Claude and Codex re-ask on the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "rt-change-base",
+          "reasons": ["Superseded by the Claude and Codex re-ask on the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "rt-no-change-marked",
+          "reasons": ["Superseded by the Claude and Codex re-ask on the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "rt-new-entry",
+          "reasons": ["Superseded by the Claude and Codex re-ask on the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-identifies-target",
+          "reasons": ["Superseded by the Claude and Codex re-ask on the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-plain-terms",
+          "reasons": ["Superseded by the Claude and Codex re-ask on the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-contrast",
+          "reasons": ["Superseded by the Claude and Codex re-ask on the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "cell-spacers",
+          "reasons": ["Superseded by the Claude and Codex re-ask on the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "cell-contrast",
+          "reasons": ["Superseded by the Claude and Codex re-ask on the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-contrast",
+          "reasons": ["Superseded by the Claude and Codex re-ask on the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["Superseded by the Claude and Codex re-ask on the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "rt-uncertainty",
+          "reasons": ["Superseded by the Claude and Codex re-ask on the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "rt-rank-order",
+          "reasons": ["Superseded by the Claude and Codex re-ask on the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "rt-rank-number",
+          "reasons": ["Superseded by the Claude and Codex re-ask on the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "rt-value-shown",
+          "reasons": ["Superseded by the Claude and Codex re-ask on the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "rt-change-direction",
+          "reasons": ["Superseded by the Claude and Codex re-ask on the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "rt-change-base",
+          "reasons": ["Superseded by the Claude and Codex re-ask on the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "rt-no-change-marked",
+          "reasons": ["Superseded by the Claude and Codex re-ask on the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "rt-new-entry",
+          "reasons": ["Superseded by the Claude and Codex re-ask on the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-identifies-target",
+          "reasons": ["Superseded by the Claude and Codex re-ask on the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-plain-terms",
+          "reasons": ["Superseded by the Claude and Codex re-ask on the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-contrast",
+          "reasons": ["Superseded by the Claude and Codex re-ask on the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "cell-spacers",
+          "reasons": ["Superseded by the Claude and Codex re-ask on the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "cell-contrast",
+          "reasons": ["Superseded by the Claude and Codex re-ask on the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-contrast",
+          "reasons": ["Superseded by the Claude and Codex re-ask on the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "rt-uncertainty",
+          "reasons": ["Superseded by the Claude and Codex re-ask on the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["Superseded by the Claude and Codex re-ask on the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "rt-rank-order",
+          "reasons": ["Superseded by the Claude and Codex re-ask on the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "rt-rank-number",
+          "reasons": ["Superseded by the Claude and Codex re-ask on the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "rt-value-shown",
+          "reasons": ["Superseded by the Claude and Codex re-ask on the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "rt-change-direction",
+          "reasons": ["Superseded by the Claude and Codex re-ask on the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "rt-change-base",
+          "reasons": ["Superseded by the Claude and Codex re-ask on the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "rt-no-change-marked",
+          "reasons": ["Superseded by the Claude and Codex re-ask on the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "rt-new-entry",
+          "reasons": ["Superseded by the Claude and Codex re-ask on the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-identifies-target",
+          "reasons": ["Superseded by the Claude and Codex re-ask on the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-plain-terms",
+          "reasons": ["Superseded by the Claude and Codex re-ask on the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-contrast",
+          "reasons": ["Superseded by the Claude and Codex re-ask on the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "cell-spacers",
+          "reasons": ["Superseded by the Claude and Codex re-ask on the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "cell-contrast",
+          "reasons": ["Superseded by the Claude and Codex re-ask on the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-contrast",
+          "reasons": ["Superseded by the Claude and Codex re-ask on the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["Superseded by the Claude and Codex re-ask on the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "rt-uncertainty",
+          "reasons": ["Superseded by the Claude and Codex re-ask on the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "rt-rank-order",
+          "reasons": ["Superseded by the Claude and Codex re-ask on the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "rt-rank-number",
+          "reasons": ["Superseded by the Claude and Codex re-ask on the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "rt-value-shown",
+          "reasons": ["Superseded by the Claude and Codex re-ask on the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "rt-change-direction",
+          "reasons": ["Superseded by the Claude and Codex re-ask on the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "rt-change-base",
+          "reasons": ["Superseded by the Claude and Codex re-ask on the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "rt-no-change-marked",
+          "reasons": ["Superseded by the Claude and Codex re-ask on the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "rt-new-entry",
+          "reasons": ["Superseded by the Claude and Codex re-ask on the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-identifies-target",
+          "reasons": ["Superseded by the Claude and Codex re-ask on the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-plain-terms",
+          "reasons": ["Superseded by the Claude and Codex re-ask on the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-contrast",
+          "reasons": ["Superseded by the Claude and Codex re-ask on the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "cell-spacers",
+          "reasons": ["Superseded by the Claude and Codex re-ask on the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "cell-contrast",
+          "reasons": ["Superseded by the Claude and Codex re-ask on the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-contrast",
+          "reasons": ["Superseded by the Claude and Codex re-ask on the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "rt-uncertainty",
+          "reasons": ["Superseded by the Claude and Codex re-ask on the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["Superseded by the Claude and Codex re-ask on the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "rt-rank-order",
+          "reasons": ["Superseded by the Claude and Codex re-ask on the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "rt-rank-number",
+          "reasons": ["Superseded by the Claude and Codex re-ask on the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "rt-value-shown",
+          "reasons": ["Superseded by the Claude and Codex re-ask on the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "rt-change-direction",
+          "reasons": ["Superseded by the Claude and Codex re-ask on the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "rt-change-base",
+          "reasons": ["Superseded by the Claude and Codex re-ask on the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "rt-no-change-marked",
+          "reasons": ["Superseded by the Claude and Codex re-ask on the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "rt-new-entry",
+          "reasons": ["Superseded by the Claude and Codex re-ask on the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-identifies-target",
+          "reasons": ["Superseded by the Claude and Codex re-ask on the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-plain-terms",
+          "reasons": ["Superseded by the Claude and Codex re-ask on the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-contrast",
+          "reasons": ["Superseded by the Claude and Codex re-ask on the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "cell-spacers",
+          "reasons": ["Superseded by the Claude and Codex re-ask on the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "cell-contrast",
+          "reasons": ["Superseded by the Claude and Codex re-ask on the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-contrast",
+          "reasons": ["Superseded by the Claude and Codex re-ask on the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["Superseded by the Claude and Codex re-ask on the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "rt-uncertainty",
+          "reasons": ["Superseded by the Claude and Codex re-ask on the polished drawing."],
+          "settledBy": []
+        }
+      ]
     }
-  ],
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:3415bb8b8f500a9c5d53ad61977c0ba30be79bcb7042326a4d774361f5bc56e7",
-      "freshHash": "sha256:3415bb8b8f500a9c5d53ad61977c0ba30be79bcb7042326a4d774361f5bc56e7",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:a0629f06844c867db5a20286f58e1ee0ac348cc906096cf187629fa323dde84f",
-      "freshHash": "sha256:a0629f06844c867db5a20286f58e1ee0ac348cc906096cf187629fa323dde84f",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:98b324bb018a30fee7f34c1e189c386294f388160a282fdf9f8c31237bc63fc4",
-      "freshHash": "sha256:948ca3719466d612b16ae8903051e19ce9adf69dd8992020a9ae5b3804fca73e",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 7
-    },
-    "midnight": {
-      "judgedHash": "sha256:d64497f6dc278371b46bc735f50fd6cff8db08f914c22fdd7c34ad106a2363ab",
-      "freshHash": "sha256:ad4ef98641bc62ee9b4453c94d0b5f5e0383e59af1b8acf44fe0118edc200cfb",
-      "channelDelta": 8,
-      "percentOverDelta": 0.00014467592592592592,
-      "maxChannelDelta": 13
-    },
-    "neutral": {
-      "judgedHash": "sha256:c667897532bc55189e2d05e2a1d2f75f0a88fe2069f6621c26433b860487a230",
-      "freshHash": "sha256:9b8aa3908f85cdc92296a363c327bf72aeb47d853c147f4fb200bab4b6b4d489",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 8
-    },
-    "technical": {
-      "judgedHash": "sha256:301dbba6f7ed2d8cfb4bf9ed0596b82fd3db0ec7de893f096d32c009d859d25a",
-      "freshHash": "sha256:301dbba6f7ed2d8cfb4bf9ed0596b82fd3db0ec7de893f096d32c009d859d25a",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    }
-  }
+  ]
 }

@@ -1,6 +1,7 @@
 import { pairedCalendarSample } from "../blocks/calendar-heat-map.js"
 import { blocks } from "../blocks/index.js"
 import { orgChartComparisonSample } from "../org-chart-comparison-sample.js"
+import { compareSamples } from "./compare-samples.js"
 import { fixtureVariants, type Sample } from "./fixture-variants.js"
 import { samplePictures } from "./sample-pictures.js"
 import { proveChartSamples, proveChartVariantSamples } from "./prove-chart-samples.js"
@@ -75,11 +76,9 @@ const samples: Readonly<Record<string, Sample>> = {
   "benchmark-table": { title: "North East has the most GP visits per person" },
   "competitor-grid": { title: "We offer self-serve in the EU and US" },
   "cost-benefit": { title: "Estimated benefits exceed costs by £4.1m over ten years" },
-  comparison: { title: "Building saves $2.7M over three years" },
   "do-and-dont": { title: "Make the finding clear and the numbers easy to check" },
   "myth-and-fact": { title: "What to know about flu and vaccination" },
-  "scenario-comparison": { title: "2028 operating profit ranges from $31m to $62m" },
-  "two-by-two": { title: "Invest in the Nordics and Benelux" },
+  ...compareSamples,
   "annotated-picture": {
     picture: samplePictures["perseverance-three-forks.jpg"],
     aspect: 1440 / 1354,

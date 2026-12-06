@@ -1,11 +1,12 @@
 import { BlockPropertyError, choice, filled, gridMost, list, text, type Values, counts } from "../block-props.js"
-import { type Child, type LayoutFrame, rowFrame } from "../block-tree.js"
+import { type Child, type LayoutFrame, columnFrame, noPadding, originBox, rowFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { ratingLevels } from "../parts/rating.js"
 import type { states } from "../parts/status-mark.js"
+import { chartHeader, titleMeaning } from "./chart.js"
 import { defineBlock, type Minimum } from "./define-block.js"
 import type { Need } from "./needs.js"
-import { gridOf, readTable, ruledRows, stacked, underRule, type Column } from "./table.js"
+import { gridOf, readTable, ruledRows, underRule, type Column } from "./table.js"
 
 const scorecardRules = counts({ fewest: 3, criteria: 3, ungrouped: 10 })
 const scales = ["balls", "lights"] as const
@@ -24,15 +25,7 @@ const ballWords = ["Very high", "High", "Moderate", "Low", "Very low"]
 const band = "{space.100}"
 const gutter = "{space.200}"
 const notAssessed = "Not assessed"
-const scorecardBox = {
-  x: 0,
-  y: 0,
-  w: "{layout.region.scorecard.w}",
-  h: 0,
-  rotation: 0,
-  flipH: false,
-  flipV: false,
-} as const
+const scorecardWidth = "{layout.region.scorecard.w}"
 const markBox = {
   x: 0,
   y: 0,
@@ -44,6 +37,8 @@ const markBox = {
 } as const
 
 const scorecardProps = (rows: readonly (readonly string[])[]) => ({
+  title: text("", titleMeaning),
+  subtitle: text("", "the scope or ordering of the scorecard, or an empty string"),
   rows: list(
     list(text(""), [], gridMost.columns),
     rows,
@@ -81,9 +76,22 @@ function lightOf(block: string, said: string): (typeof states)[number] {
   return state
 }
 
-function scorecardFrame(block: string, root: string, { rows, scale, key }: ScorecardProps, kit: Kit): LayoutFrame {
+function scorecardFrame(
+  block: string,
+  root: string,
+  { title, subtitle, rows, scale, key }: ScorecardProps,
+  kit: Kit,
+): LayoutFrame {
   const grouped = rows.slice(1).map((row) => row.length === 1 && (row[0] ?? "").trim() !== "")
-  const { header, body, names, rowNames } = readTable(block, rows, [], [], ["Header", "Key"])
+  const exhibit = { title: title.trim(), subtitle: subtitle.trim() }
+  const titled = exhibit.title !== "" || exhibit.subtitle !== ""
+  const { header, body, names, rowNames } = readTable(
+    block,
+    rows,
+    [],
+    [],
+    ["Header", "Key", ...(titled ? ["Exhibit"] : [])],
+  )
   const criteria = header.length - 1
   if (criteria === 0)
     throw new BlockPropertyError(
@@ -116,7 +124,7 @@ function scorecardFrame(block: string, root: string, { rows, scale, key }: Score
       "key",
       `${block}: the ${scale} scale needs ${String(steps)} words in the key, best first, or none for the scale's own words.`,
     )
-  const fillsBody = kit.number(scorecardBox.w) === kit.number("{layout.region.body.w}")
+  const fillsBody = kit.number(scorecardWidth) === kit.number("{layout.region.body.w}")
   const holder = (column: number, kind: "head" | "body", children: readonly Child[]): Child =>
     rowFrame(
       names[column] ?? "",
@@ -184,22 +192,24 @@ function scorecardFrame(block: string, root: string, { rows, scale, key }: Score
   const ratingColumn = fillsBody ? { fr: 1 } : "hug"
   const nameColumn: Column = { fr: "{layout.region.scorecard.nameShare}" }
   const grid = gridOf([nameColumn, ...header.slice(1).map(() => ratingColumn)], 0, underRule)
-  return {
-    type: "frame",
-    name: root,
-    props: { box: scorecardBox, sizing: { w: "fixed", h: "hug" }, layout: stacked },
-    children: [
-      legend,
-      ...ruledRows(kit, {
-        header: heads,
-        body: body.map((row, at) => (grouped[at] === true ? group(row[0] ?? "") : item(row))),
-        rowNames,
-        total: false,
-        grid,
-        heading: (at) => grouped[at] === true,
-      }),
-    ],
-  }
+  return columnFrame(root, { box: originBox(scorecardWidth, 0), sizing: { w: "fixed", h: "hug" } }, [
+    ...(titled
+      ? [
+          columnFrame("Exhibit", { sizing: { w: "fill", h: "hug" }, padding: { ...noPadding, b: "{gap.group}" } }, [
+            chartHeader(exhibit, kit),
+          ]),
+        ]
+      : []),
+    legend,
+    ...ruledRows(kit, {
+      header: heads,
+      body: body.map((row, at) => (grouped[at] === true ? group(row[0] ?? "") : item(row))),
+      rowNames,
+      total: false,
+      grid,
+      heading: (at) => grouped[at] === true,
+    }),
+  ])
 }
 
 export function scorecardBlock(definition: {

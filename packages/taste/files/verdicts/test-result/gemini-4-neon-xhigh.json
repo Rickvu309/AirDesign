@@ -1,6 +1,6 @@
 {
   "block": "test-result",
-  "definition": "sha256:d31e69b8885e4684045f9ea6591f5cbf76b552b75072639383d245d7b2f7aa04",
+  "definition": "sha256:f8a906eb6ffede7ef06ea6f0c888d93d779c6f984a32a7c925c99dd02790b4ae",
   "checklist": "sha256:eb70d4982e6435eefcf1f0844398f10b7b94d494cf5800489b2123f6a9b7857c",
   "judge": {
     "vendor": "google",
