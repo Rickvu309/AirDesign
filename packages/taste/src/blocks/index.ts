@@ -1,7 +1,5 @@
 import {
-  type Doom,
   type End,
-  type LayoutProblem,
   type NodeId,
   type Props,
   type Theme,
@@ -10,14 +8,13 @@ import {
   boundValue,
   measureWith,
   numberVariable,
-  propOf,
   resolveSlide,
   resolveVariables,
   slideLayoutProblems,
 } from "@airdesign/doom"
 import { BlockPropertyError, type Schema, type Swap } from "../block-props.js"
 import { childrenOf, type TemplateNode } from "../block-tree.js"
-import { type LineProblem, lineProblems } from "../line-problems.js"
+import { lineProblems } from "../line-problems.js"
 import { kitFor } from "../parts/index.js"
 import { bindingProblem, type ReadBinding, resolveProps } from "../pieces.js"
 import { problemRules } from "../problem-rules.js"
@@ -27,6 +24,7 @@ import { definitions } from "./block-list.js"
 import { guideVariantMinimums, resolvedMinimum } from "./block-minimums.js"
 import { laidOut } from "./laid-out.js"
 import type { Laid, Room } from "./define-block.js"
+import { causedByContent, problemWords, px } from "./problem-words.js"
 import { jobsOf } from "./slide-jobs.js"
 import { keepTableSlots } from "./table-rebuild.js"
 
@@ -37,7 +35,9 @@ export const blockDefinitions: ReadonlyMap<string, (typeof definitions)[number]>
 let defaultVariables: Variables | undefined
 const defaults = () => (defaultVariables ??= resolveVariables([baseVariables]).variables)
 
-function listed(definition: Definition, variables: Variables, theme: Theme) {
+type Listed = ReturnType<typeof computeListed>
+
+function computeListed(definition: Definition, variables: Variables, theme: Theme) {
   const { name, need, purpose, layout, fills, forms, props, variants, variantProps } = definition
   const kit = kitFor(definition, { theme, variables })
   const minimum = (form: string, raw?: unknown) => resolvedMinimum(definition.minimumOf(form, kit, raw), variables)
@@ -62,8 +62,31 @@ function listed(definition: Definition, variables: Variables, theme: Theme) {
   }
 }
 
+type ListedCache = { readonly byName: Map<string, Listed>; all?: readonly Listed[] }
+const listedByVariables = new WeakMap<Variables, WeakMap<Theme, ListedCache>>()
+
+function listedCacheFor(variables: Variables, theme: Theme): ListedCache {
+  let byTheme = listedByVariables.get(variables)
+  if (byTheme === undefined) listedByVariables.set(variables, (byTheme = new WeakMap()))
+  let cache = byTheme.get(theme)
+  if (cache === undefined) byTheme.set(theme, (cache = { byName: new Map() }))
+  return cache
+}
+
+function listed(definition: Definition, variables: Variables, theme: Theme): Listed {
+  const cache = listedCacheFor(variables, theme)
+  let found = cache.byName.get(definition.name)
+  if (found === undefined) {
+    found = computeListed(definition, variables, theme)
+    cache.byName.set(definition.name, found)
+  }
+  return found
+}
+
 export function blocks(variables: Variables = defaults(), theme = newDeckTheme) {
-  return definitions.map((definition) => listed(definition, variables, theme))
+  const cache = listedCacheFor(variables, theme)
+  cache.all ??= definitions.map((definition) => listed(definition, variables, theme))
+  return [...cache.all]
 }
 
 export function blockOf(name: string, variables: Variables = defaults(), theme = newDeckTheme) {
@@ -275,53 +298,6 @@ function drawing(definition: Definition, raw: unknown, deck: Deck): Draw {
 
 type Measured = Laid & { readonly fault: string | undefined }
 type Choice = { readonly tree: TreeNode; readonly laid?: Measured }
-
-const px = (value: number) => `${String(Math.ceil(value))} px`
-
-function layerName(fold: Doom, id: NodeId): string {
-  const name = propOf(fold.nodes.get(id), "name")
-  return name === undefined || name === "" ? "a layer" : `"${name}"`
-}
-
-type ContentProblem = Exclude<LayoutProblem, { readonly code: "low-contrast" | "small-text" }>
-
-const causedByContent = (problem: LayoutProblem): problem is ContentProblem =>
-  problem.code !== "low-contrast" && problem.code !== "small-text"
-
-function problemWords(fold: Doom, problem: ContentProblem | LineProblem): string {
-  const it = layerName(fold, problem.node)
-  switch (problem.code) {
-    case "overflow":
-      return problem.ellipsis === undefined
-        ? `the words in ${it} need ${px(problem.need)} of ${problem.side === "w" ? "width" : "height"} and it holds ${px(problem.room)}`
-        : `the words in ${it} are cut short to fit`
-    case "overlap":
-      return `${it} overlaps ${layerName(fold, problem.with)}`
-    case "line-crosses-text":
-      if (problem.with === problem.node)
-        return problem.part === "bar"
-          ? `a segment of ${it} crowds its own label`
-          : `the arrowhead on ${it} crowds its own label`
-      if (problem.part === "bar") return `${layerName(fold, problem.with)} crowds the label on ${it}`
-      return `${layerName(fold, problem.with)} crosses ${it}`
-    case "line-behind-box":
-      return `${it} runs through ${layerName(fold, problem.with)}`
-    case "line-crossing":
-      return `${it} crosses ${layerName(fold, problem.with)}`
-    case "line-bends":
-      return `${it} bends ${String(problem.count)} times and can bend at most twice`
-    case "line-corner":
-      return `${it} joins ${layerName(fold, problem.with)} at a corner`
-    case "rule-crosses-text":
-      return `${layerName(fold, problem.with)} runs through ${it}`
-    case "off-slide":
-      return `${it} runs past the slide's edge`
-    case "lone-word":
-      return `${it} leaves one word alone on its last line`
-    case "broken-word":
-      return `${it} breaks "${problem.word}" across two lines`
-  }
-}
 
 function fillsOf(tree: TreeNode, definition: Definition) {
   return (tree.props as Settable).origin?.form === "poster" ? "slide" : definition.fills

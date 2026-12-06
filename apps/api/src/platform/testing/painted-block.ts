@@ -1,4 +1,5 @@
 import * as doom from "@airdesign/doom"
+import type { LayoutFace } from "@airdesign/fonts"
 import { block, type Style } from "@airdesign/taste"
 import { fontShelf, shelfFolder } from "../../../../../scripts/font-shelf.mjs"
 import { loadMeasure } from "../bake-measure.js"
@@ -39,6 +40,8 @@ export function blockPainter(code: typeof ownCode = ownCode) {
   const offlineFonts = new code.FontSource(fontShelf(shelfFolder), async (url) => {
     throw new Error(`Missing offline font asset ${String(url)}`)
   })
+  const ready = new Map<string, LayoutFace | null>()
+  const paintedFaces = new Map<LayoutFace, doom.ResolvedFace>()
   return async ({
     name,
     theme,
@@ -62,16 +65,17 @@ export function blockPainter(code: typeof ownCode = ownCode) {
       slides: [slide],
     } = code.doom.doomFromTree({ theme, size, slides: [{ children: [placed] }] })
     if (slide === undefined) throw new Error(`${name} needs a slide`)
-    const paint = (measure: doom.Measure) => code.doom.resolveSlide(fold, slide, measure)
+    let painted: readonly doom.Resolved[] = []
     const measure = await code.loadMeasure(
       offlineFonts,
       fold,
-      (drawing) => paint((...args) => drawing(...args)),
+      (drawing) => {
+        painted = code.doom.resolveSlide(fold, slide, (...args) => drawing(...args))
+      },
       () => false,
-      { requireFonts: true },
+      { requireFonts: true, ready, painted: paintedFaces },
     )
     if (measure === "fonts") throw new Error(`${name} could not load offline fonts`)
-    const painted = paint(measure)
     const actualWidth = room.w ?? props.box.w
     if (painted[0]?.box.w !== actualWidth)
       throw new Error(`${name} resolved at ${String(painted[0]?.box.w)} px instead of ${String(actualWidth)} px`)

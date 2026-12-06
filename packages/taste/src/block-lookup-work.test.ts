@@ -29,8 +29,12 @@ function definitionsTouched(look: () => void) {
 describe("block lookup work", () => {
   it("builds one block definition to look up one block, not all of them", () => {
     const variables = variablesOf(theme, wide)
-    expect(definitionsTouched(() => blocks(variables, theme))).toBe(blockDefinitions.size)
     expect(definitionsTouched(() => blockOf("bar", variables, theme))).toBe(1)
+    expect(definitionsTouched(() => blockOf("bar", variables, theme))).toBe(0)
+    const other = styles[1]!.theme
+    const otherVariables = variablesOf(other, wide)
+    expect(definitionsTouched(() => blocks(otherVariables, other))).toBe(blockDefinitions.size)
+    expect(definitionsTouched(() => blocks(otherVariables, other))).toBe(0)
     expect(blockOf("bar", variables, theme)).toEqual(blocks(variables, theme).find(({ name }) => name === "bar"))
     expect(blockOf("no-such-block", variables, theme)).toBeUndefined()
   })

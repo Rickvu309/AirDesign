@@ -18,6 +18,17 @@ type File = {
 const instanceLimit = 16
 const readLimit = 3
 const retryAfter = 60_000
+const faceKeys = new WeakMap<LayoutFace, { readonly fileId: string; readonly axisKey: string }>()
+
+function keysFor(face: LayoutFace): { readonly fileId: string; readonly axisKey: string } {
+  let cached = faceKeys.get(face)
+  if (cached === undefined) {
+    const axes = Object.entries(face.axes).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
+    cached = { fileId: JSON.stringify([face.revision, face.sha256]), axisKey: JSON.stringify(axes) }
+    faceKeys.set(face, cached)
+  }
+  return cached
+}
 class FontBudgetError extends Error {
   override readonly name = "FontBudgetError"
 }
@@ -62,7 +73,7 @@ export class LayoutFaces {
   }
 
   has(face: LayoutFace): boolean {
-    return this.files.has(JSON.stringify([face.revision, face.sha256]))
+    return this.files.has(keysFor(face).fileId)
   }
 
   private hold(id: string): File | undefined {
@@ -135,8 +146,8 @@ export class LayoutFaces {
     return hash
   }
 
-  private parsed(revision: string, hash: string, index: number): Parsed | undefined {
-    const file = this.hold(JSON.stringify([revision, hash]))
+  private parsedById(id: string, index: number): Parsed | undefined {
+    const file = this.hold(id)
     if (file === undefined) return undefined
     let parsed = file.parsed.get(index)
     if (parsed === undefined) {
@@ -146,6 +157,10 @@ export class LayoutFaces {
       file.parsed.set(index, parsed)
     }
     return parsed
+  }
+
+  private parsed(revision: string, hash: string, index: number): Parsed | undefined {
+    return this.parsedById(JSON.stringify([revision, hash]), index)
   }
 
   async prepare(asset: FaceAsset): Promise<LayoutFace> {
@@ -176,12 +191,12 @@ export class LayoutFaces {
   }
 
   font(face: LayoutFace): hb.Font | undefined {
-    const parsed = this.parsed(face.revision, face.sha256, face.faceIndex)
+    const { fileId, axisKey } = keysFor(face)
+    const parsed = this.parsedById(fileId, face.faceIndex)
     if (parsed === undefined) return undefined
-    const axes = Object.entries(face.axes).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
-    const key = JSON.stringify(axes)
-    let instance = parsed.instances.get(key)
+    let instance = parsed.instances.get(axisKey)
     if (instance === undefined) {
+      const axes = Object.entries(face.axes).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
       instance = new hb.Font(parsed.face)
       instance.setVariations(axes.map(([tag, value]) => new hb.Variation(tag, value)))
       if (parsed.instances.size >= instanceLimit) {
@@ -191,8 +206,8 @@ export class LayoutFaces {
           parsed.instances.delete(oldest.value)
         }
       }
-    } else parsed.instances.delete(key)
-    parsed.instances.set(key, instance)
+    } else parsed.instances.delete(axisKey)
+    parsed.instances.set(axisKey, instance)
     return instance
   }
 }

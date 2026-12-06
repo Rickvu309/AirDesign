@@ -5,7 +5,8 @@ import { type NodeType, type PropName, holds, props } from "./props.js"
 import { readWriteIn } from "./read-write.js"
 import { type Refusal, isRefusal, refuse } from "./refusal.js"
 import type { Landed, Node, Run, Doom, Write } from "./doom.js"
-import { carryDeck, deckNode, onDeck, parentOf, propOf, siblingOrder, slideOf, upFrom } from "./doom-walk.js"
+import { carryDeck, onDeck, parentOf, propOf, siblingOrder, slideOf, upFrom } from "./doom-walk.js"
+import { type Counts, carryCounts, countDelta, countsOf, hasDeck, noChange } from "./edit-counts.js"
 import { parentLanding } from "./parent-landing.js"
 import type { End } from "./geometry.js"
 import { freedInFold } from "./lost-ends.js"
@@ -21,6 +22,7 @@ type Working = {
   readonly children: Map<NodeId, NodeId[]>
   readonly runs: Map<string, Run>
   readonly created: Set<NodeId>
+  readonly ownNodes: Set<NodeId>
   readonly copied: Set<NodeId>
   readonly ownRevs: Set<NodeId>
   readonly keptDeleted: Set<NodeId>
@@ -51,6 +53,7 @@ function open(doom: Doom, layered = false): Working {
     children: copy(doom.children as Map<NodeId, NodeId[]>),
     runs: new Map(doom.runs),
     created: new Set(),
+    ownNodes: new Set(),
     copied: new Set(),
     ownRevs: new Set(),
     keptDeleted: new Set(),
@@ -68,12 +71,30 @@ function stamp(work: Working, node: NodeId, keys: readonly RevisionKey[], at: Re
   for (const key of keys) revs.set(key, at)
 }
 
+function stampOne(work: Working, node: NodeId, key: RevisionKey, at: Rev): void {
+  let revs = work.revs.get(node)
+  if (revs === undefined || !work.ownRevs.has(node)) {
+    revs = new Map(revs)
+    work.revs.set(node, revs)
+    work.ownRevs.add(node)
+  }
+  revs.set(key, at)
+}
+
 function setProp(work: Working, node: Node, key: PropName, value: unknown, at: Rev): Node {
+  if (work.ownNodes.has(node.id)) {
+    const record = node as unknown as Record<string, unknown>
+    record.rev = at
+    if (value === null && key !== "parent") delete record[key]
+    else record[key] = value
+    return node
+  }
   const next: Record<string, unknown> = { ...node, rev: at }
   if (value === null && key !== "parent") delete next[key]
   else next[key] = value
   const result = next as Node
   work.nodes.set(node.id, result)
+  work.ownNodes.add(node.id)
   return result
 }
 
@@ -183,8 +204,15 @@ function guardRun(work: Working, landed: Landed): Refusal | undefined {
   return run?.phase === "running" && run.agent === author.id ? undefined : refuse("run-fenced")
 }
 
-function write(work: Working, doom: Doom, landed: Landed, raw: Write, known: Known): Refusal | undefined {
-  const read = readWriteIn(raw, { type: (node) => work.nodes.get(node)?.type })
+function write(
+  work: Working,
+  doom: Doom,
+  landed: Landed,
+  raw: Write,
+  known: Known,
+  lookup: { readonly type: (node: NodeId) => NodeType | undefined },
+): Refusal | undefined {
+  const read = readWriteIn(raw, lookup)
   if (isRefusal(read)) return read
   const { node: id, prop: key, value } = read
   if (key === "type") {
@@ -193,7 +221,8 @@ function write(work: Working, doom: Doom, landed: Landed, raw: Write, known: Kno
       return refuse("limit", id, key)
     work.nodes.set(id, { id, rev: landed.rev, type: value as NodeType } as Node)
     work.created.add(id)
-    stamp(work, id, ["type"], landed.rev)
+    work.ownNodes.add(id)
+    stampOne(work, id, "type", landed.rev)
     return undefined
   }
   if (work.keptDeleted.has(id)) return undefined
@@ -227,7 +256,7 @@ function write(work: Working, doom: Doom, landed: Landed, raw: Write, known: Kno
       if (reaches(work, parent.id, id)) return refuse("cycle", id, key)
     }
     place(work, node, parent, landed.rev)
-    stamp(work, id, ["parent"], landed.rev)
+    stampOne(work, id, "parent", landed.rev)
     return undefined
   }
   if (key.startsWith("theme.")) {
@@ -238,13 +267,20 @@ function write(work: Working, doom: Doom, landed: Landed, raw: Write, known: Kno
     return undefined
   }
   setProp(work, node, key as PropName, value, landed.rev)
-  stamp(work, id, key === "theme" ? ["theme", ...themeKeys] : [key], landed.rev)
+  if (key === "theme") stamp(work, id, ["theme", ...themeKeys], landed.rev)
+  else stampOne(work, id, key, landed.rev)
   if (key === "hidden") work.regrouped = true
   return undefined
 }
 
 function keepLiveEnds(work: Working, doom: Doom, landed: Landed): void {
-  for (const id of new Set(landed.writes.flatMap((each) => (each.prop === "geometry" ? [each.node] : [])))) {
+  let seen: Set<NodeId> | undefined
+  for (const each of landed.writes) {
+    if (each.prop !== "geometry") continue
+    const id = each.node
+    if (seen?.has(id)) continue
+    seen ??= new Set()
+    seen.add(id)
     const node = work.nodes.get(id)
     const line = propOf(node, "geometry")
     const was = propOf(doom.nodes.get(id), "geometry")
@@ -257,7 +293,7 @@ function keepLiveEnds(work: Working, doom: Doom, landed: Landed): void {
   }
 }
 
-export type Counts = { readonly elements: number; readonly slides: number }
+export { type Counts, countsOf, hasDeck }
 export type Known = {
   readonly accepting?: boolean
   readonly counts: () => Counts
@@ -267,66 +303,6 @@ export type Known = {
   readonly layered?: true
 }
 export type Landing = { readonly doom: Doom; readonly delta: Counts }
-
-const noChange: Counts = { elements: 0, slides: 0 }
-
-const livesAsElement = (nodes: ReadonlyMap<NodeId, Node>, id: NodeId) =>
-  nodes.get(id)?.type !== "deck" && onDeck(nodes, id)
-
-function movesWith(doom: Doom, root: NodeId, moved: ReadonlySet<NodeId>): number {
-  const held = [root]
-  for (let at = 0; at < held.length; at += 1)
-    for (const child of doom.children.get(held[at]!) ?? []) if (!moved.has(child)) held.push(child)
-  return held.length
-}
-
-function livesAsSlide(nodes: ReadonlyMap<NodeId, Node>, node: Node | undefined): boolean {
-  if (node === undefined || node.type !== "slide") return false
-  const parent = parentOf(node)
-  const row = parent == null ? undefined : nodes.get(parent.id)
-  return row !== undefined && parentOf(row) !== null && (row as { hidden?: boolean }).hidden !== true
-}
-
-const counted = new WeakMap<Doom, Counts>()
-
-export function countsOf(doom: Doom): Counts {
-  const known = counted.get(doom)
-  if (known !== undefined) return known
-  let elements = 0
-  let slides = 0
-  for (const node of doom.nodes.values()) {
-    if (livesAsElement(doom.nodes, node.id)) elements += 1
-    if (livesAsSlide(doom.nodes, node)) slides += 1
-  }
-  const counts = { elements, slides }
-  counted.set(doom, counts)
-  return counts
-}
-
-export const hasDeck = (doom: Doom): boolean => deckNode(doom) !== undefined
-
-function countDelta(work: Working, doom: Doom, landed: Landed): Counts {
-  if (!work.regrouped) return noChange
-  let elements = 0
-  const moved = new Set(landed.writes.flatMap((each) => (each.prop === "parent" ? [each.node] : [])))
-  for (const id of moved) {
-    const change = Number(livesAsElement(work.nodes, id)) - Number(livesAsElement(doom.nodes, id))
-    if (change !== 0) elements += change * movesWith(doom, id, moved)
-  }
-  const slides = new Set<NodeId>()
-  for (const id of new Set(landed.writes.map((each) => each.node))) {
-    const before = doom.nodes.get(id)
-    const after = work.nodes.get(id)
-    if (before?.type === "slide" || after?.type === "slide") slides.add(id)
-    if (after?.type === "slideRow")
-      for (const slide of [...(doom.children.get(id) ?? []), ...(work.children.get(id) ?? [])]) slides.add(slide)
-  }
-  let slideChange = 0
-  for (const id of slides)
-    slideChange +=
-      Number(livesAsSlide(work.nodes, work.nodes.get(id))) - Number(livesAsSlide(doom.nodes, doom.nodes.get(id)))
-  return { elements, slides: slideChange }
-}
 
 function overLimit(delta: Counts, known: Known): Refusal | undefined {
   if (delta.elements <= 0 && delta.slides <= 0) return undefined
@@ -384,8 +360,9 @@ export function landEdit(doom: Doom, landed: Landed, known: Known): Landing | Re
   )
     return { doom, delta: noChange }
   for (const id of staysDeleted(doom, landed.writes)) work.keptDeleted.add(id)
+  const lookup = { type: (node: NodeId) => work.nodes.get(node)?.type }
   for (const each of landed.writes) {
-    const refusal = write(work, doom, landed, each, known)
+    const refusal = write(work, doom, landed, each, known, lookup)
     if (refusal !== undefined) return refusal
   }
   keepLiveEnds(work, doom, landed)
@@ -445,9 +422,7 @@ export function landEdit(doom: Doom, landed: Landed, known: Known): Landing | Re
     onces: layeredOver(doom.onces).set(landed.once, landed.rev),
     runs: work.runs,
   }
-  const was = counted.get(doom)
-  if (was !== undefined)
-    counted.set(landedDoom, { elements: was.elements + delta.elements, slides: was.slides + delta.slides })
+  carryCounts(doom, landedDoom, delta)
   return { doom: landedDoom, delta }
 }
 

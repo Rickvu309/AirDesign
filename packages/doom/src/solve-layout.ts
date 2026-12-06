@@ -25,6 +25,7 @@ type Context = {
   readonly theme: Theme
   readonly measure: LayoutMeasure
   readonly sizes: Map<string, Size>
+  readonly plans: Map<string, Plan>
   readonly showHidden?: NodeId
 }
 type Placed = { readonly id: NodeId; readonly box: LayoutBox }
@@ -379,6 +380,11 @@ function groupSize(kids: readonly Placed[], size: Size): Size {
 }
 
 function plan(context: Context, container: Node, w: number | null, h: number | null): Plan {
+  const key = context.showHidden === undefined ? `${container.id}|${String(w)}|${String(h)}` : undefined
+  if (key !== undefined) {
+    const cached = context.plans.get(key)
+    if (cached !== undefined) return cached
+  }
   const layout = layoutOf(container)
   const flowing: Node[] = []
   const loose: Node[] = []
@@ -407,10 +413,12 @@ function plan(context: Context, container: Node, w: number | null, h: number | n
     layout.mode === "none"
       ? { w: w ?? extent((box) => box.x + box.w), h: h ?? extent((box) => box.y + box.h) }
       : arranged.size
-  return {
+  const result: Plan = {
     size: w === null && h === null && freeGroup(container) ? groupSize(freed, own) : own,
     kids: [...arranged.kids, ...freed],
   }
+  if (key !== undefined) context.plans.set(key, result)
+  return result
 }
 
 function arrange(
@@ -474,7 +482,7 @@ export function solveLayout(
   const boxes = new Map<NodeId, LayoutBox>()
   if (node === undefined) return boxes
   const { theme, size } = deckOf(doom)
-  const context = { doom, theme, measure, sizes: new Map<string, Size>() }
+  const context = { doom, theme, measure, sizes: new Map<string, Size>(), plans: new Map<string, Plan>() }
   if (node.type === "slide") {
     boxes.set(root, { ...nothing, w: size.w, h: size.h })
     arrange(context, boxes, node, size.w, size.h, path)

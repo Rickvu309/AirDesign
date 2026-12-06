@@ -19,7 +19,17 @@ export async function loadMeasure(
   fold: doom.Doom,
   layout: (measure: doom.Measure) => void,
   stopped: () => boolean,
-  { requireFonts = false, code = ownCode }: { readonly requireFonts?: boolean; readonly code?: typeof ownCode } = {},
+  {
+    requireFonts = false,
+    code = ownCode,
+    ready = new Map<string, LayoutFace | null>(),
+    painted = new Map<LayoutFace, doom.ResolvedFace>(),
+  }: {
+    readonly requireFonts?: boolean
+    readonly code?: typeof ownCode
+    readonly ready?: Map<string, LayoutFace | null>
+    readonly painted?: Map<LayoutFace, doom.ResolvedFace>
+  } = {},
 ): Promise<doom.Measure | "fonts"> {
   const { doom: core, served: fontsCode } = code
   const {
@@ -36,8 +46,6 @@ export async function loadMeasure(
   const engine = await loadFontLayout()
   const { language } = core.deckOf(fold)
   const locale = language === undefined || language === "und" ? hanLanguage(core.deckTexts(fold)) : language
-  const ready = new Map<string, LayoutFace | null>()
-  const painted = new Map<LayoutFace, doom.ResolvedFace>()
   const queued = new Map<string, LayoutRequest>()
   const pins = new Map<string, () => void>()
   let pending = false
@@ -47,9 +55,17 @@ export async function loadMeasure(
       if (unknown !== undefined) throw new Error(`No served face for ${unknown.font}`)
     }
     const shaped = servedLayout(engine, input, input.locale ?? locale, (request) => {
-      const key = JSON.stringify(request)
+      const key = `${request.family}\0${String(request.weight)}\0${request.italic ? "1" : "0"}`
       const face = ready.get(key)
-      if (face === undefined) queued.set(key, request)
+      if (face === undefined) {
+        queued.set(key, request)
+        return undefined
+      }
+      if (face !== null && !engine.hasFace(face)) {
+        ready.delete(key)
+        queued.set(key, request)
+        return undefined
+      }
       return face
     })
     if (shaped === undefined || shaped.pending) {

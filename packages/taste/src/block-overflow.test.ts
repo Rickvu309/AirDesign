@@ -2,6 +2,8 @@ import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
 import { BlockPropertyError, block, blockOf, blocks, formats, problemRules, styles, variablesOf } from "./index.js"
+import { blockDefinitions } from "./blocks/index.js"
+import { kitFor } from "./parts/index.js"
 
 type Value = unknown
 type Deck = { readonly theme: doom.Theme; readonly size: doom.Props["size"] }
@@ -47,11 +49,14 @@ const stresses = {
 } as const
 
 const anyDeck: Deck = { theme: styles[0]!.theme, size: formats[0]!.size }
+const anyVariables = variablesOf(anyDeck.theme, anyDeck.size)
+const listedByName = new Map(blocks().map((each) => [each.name, each]))
 
 function schemaRefuses(name: string, key: string, raw: Value): boolean {
-  const { type } = blocks().find((each) => each.name === name)!.props[key]!
+  const definition = blockDefinitions.get(name)!
+  const { type } = listedByName.get(name)!.props[key]!
   try {
-    block(name, { [key]: raw }, anyDeck)
+    definition.build({ [key]: raw }, kitFor(definition, { theme: anyDeck.theme, variables: anyVariables }))
     return false
   } catch (error) {
     return error instanceof BlockPropertyError && error.message === `${name}: ${key} must be ${type}`
@@ -59,7 +64,7 @@ function schemaRefuses(name: string, key: string, raw: Value): boolean {
 }
 
 function stressed(name: string, stress: keyof typeof stresses): Readonly<Record<string, Value>> {
-  const { props } = blocks().find((each) => each.name === name)!
+  const { props } = listedByName.get(name)!
   return Object.fromEntries(
     Object.entries(props).flatMap(([key, { default: value }]) => {
       const valid = stresses[stress](value).find((each) => !schemaRefuses(name, key, each))

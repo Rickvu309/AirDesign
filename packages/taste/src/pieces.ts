@@ -40,34 +40,49 @@ export function bindingProblem(name: string, field: readonly string[]): string |
 
 export type ReadBinding = (name: string, field: readonly string[]) => { readonly name: string; readonly value: unknown }
 
-function resolveAliases(
-  value: unknown,
-  field: readonly string[],
-  named: ReadBinding,
-  bound?: Record<string, string>,
-): unknown {
+function resolveAliases(value: unknown, field: string[], named: ReadBinding, bound?: Record<string, string>): unknown {
   if (typeof value === "string") {
+    if (!value.startsWith("{") || !value.endsWith("}")) return value
     const name = alias.exec(value)?.[1]
     if (name === undefined) return value
     const { name: binding, value: resolved } = named(name, field)
-    if (bound !== undefined && resolved !== value && bindable(binding, field.join(".")))
-      bound[field.join(".")] = binding
+    if (bound !== undefined && resolved !== value) {
+      const path = field.join(".")
+      if (bindable(binding, path)) bound[path] = binding
+    }
     return resolved
   }
-  if (Array.isArray(value)) return value.map((each, at) => resolveAliases(each, [...field, String(at)], named, bound))
+  if (Array.isArray(value)) {
+    const out = new Array<unknown>(value.length)
+    for (let at = 0; at < value.length; at += 1) {
+      field.push(String(at))
+      out[at] = resolveAliases(value[at], field, named, bound)
+      field.pop()
+    }
+    return out
+  }
   if (typeof value !== "object" || value === null) return value
-  return Object.fromEntries(
-    Object.entries(value).map(([key, each]) => [
-      key,
-      key === "props" ? resolveProps(each, named) : resolveAliases(each, [...field, key], named, bound),
-    ]),
-  )
+  const record = value as Record<string, unknown>
+  const out: Record<string, unknown> = {}
+  for (const key in record) {
+    if (!Object.hasOwn(record, key)) continue
+    const each = record[key]
+    if (key === "props") {
+      out[key] = resolveProps(each, named)
+    } else {
+      field.push(key)
+      out[key] = resolveAliases(each, field, named, bound)
+      field.pop()
+    }
+  }
+  return out
 }
 
 export function resolveProps(props: unknown, named: ReadBinding): object {
   const bound: Record<string, string> = {}
   const resolved = resolveAliases(props, [], named, bound) as object
-  return Object.keys(bound).length === 0 ? resolved : { ...resolved, bound }
+  for (const key in bound) if (Object.hasOwn(bound, key)) return { ...resolved, bound }
+  return resolved
 }
 
 export function pieceFromFile(name: string, file: PieceFile, variables: Variables): Piece {

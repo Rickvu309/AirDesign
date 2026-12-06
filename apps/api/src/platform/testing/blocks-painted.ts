@@ -1,5 +1,5 @@
 import * as doom from "@airdesign/doom"
-import { blocks, formats, problemRules, styles, variablesOf, type Need } from "@airdesign/taste"
+import { blockOf, blocks, formats, problemRules, styles, variablesOf, type Need } from "@airdesign/taste"
 import { numberUnitPairs } from "@airdesign/taste/testing"
 import { expect, it } from "vitest"
 import { blockPainter, looksOf, resolvedTexts, type ResolvedText } from "./painted-block.js"
@@ -73,17 +73,13 @@ async function findingsAt({
 }
 
 const decks = looks.flatMap(({ style, theme }) =>
-  formats.map((format) => {
-    const variables = variablesOf(theme, format.size)
-    const listed = new Map(blocks(variables, theme).map((entry) => [entry.name, entry]))
-    return { style, theme, format, variables, listed }
-  }),
+  formats.map((format) => ({ style, theme, format, variables: variablesOf(theme, format.size) })),
 )
 
 async function sweep(name: string, announce: (message: string) => Promise<unknown>): Promise<readonly string[]> {
   const findings: string[] = []
-  for (const { style, theme, format, variables, listed } of decks) {
-    const entry: Block | undefined = listed.get(name)
+  for (const { style, theme, format, variables } of decks) {
+    const entry: Block | undefined = blockOf(name, variables, theme)
     if (entry === undefined) throw new Error(`${name} is not listed`)
     const region = entry.fills === "slide" ? "layout.slide" : "layout.region.body"
     const room = { w: Number(variables[`${region}.w`]), h: Number(variables[`${region}.h`]) }

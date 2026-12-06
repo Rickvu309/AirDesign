@@ -89,8 +89,10 @@ export type VariableValue = string | number | readonly number[] | Readonly<Recor
 export type Variables = Readonly<Record<string, VariableValue>>
 export type VariableLayer = Readonly<Record<string, unknown>>
 
+const hexColorPattern = /^#[0-9a-f]{6}$/i
+
 const colorWord: Reader<string> = (raw) => {
-  if (typeof raw === "string" && (namedColor(raw) !== undefined || /^#[0-9a-f]{6}$/i.test(raw))) return raw
+  if (typeof raw === "string" && (namedColor(raw) !== undefined || hexColorPattern.test(raw))) return raw
   throw new Reject("shape")
 }
 
@@ -118,9 +120,13 @@ export const oldVariableNames: Readonly<Record<string, string>> = Object.fromEnt
   ...effectStyleNames.map((name) => [name, `shadow.${name}`]),
 ])
 
+const categoryByGroup = new Map<string, VariableCategory>(
+  variableCategories.flatMap((category) => category.groups.map((group) => [group, category] as const)),
+)
+
 export function categoryOf(name: string): VariableCategory | undefined {
-  const group = name.split(".")[0]
-  return variableCategories.find((category) => category.groups.some((each) => each === group))
+  const dot = name.indexOf(".")
+  return categoryByGroup.get(dot === -1 ? name : name.slice(0, dot))
 }
 
 type FieldScopes = { readonly [key: string]: VariableScope | FieldScopes }
@@ -144,15 +150,30 @@ const fieldScopes: FieldScopes = {
   geometry: { gap: "gap" },
 }
 
-function scopeOfField(
+const numericSegment = /^[0-9]+$/
+
+function scopeAt(
   field: readonly string[],
+  at: number,
   scopes: FieldScopes | VariableScope = fieldScopes,
 ): VariableScope | undefined {
   if (typeof scopes === "string") return scopes
-  const [first, ...rest] = field
-  if (first !== undefined && /^[0-9]+$/.test(first)) return scopeOfField(rest, scopes)
-  const inner = first !== undefined && Object.hasOwn(scopes, first) ? scopes[first] : undefined
-  return inner === undefined ? undefined : scopeOfField(rest, inner)
+  if (at >= field.length) return undefined
+  const first = field[at]!
+  if (numericSegment.test(first)) return scopeAt(field, at + 1, scopes)
+  const inner = Object.hasOwn(scopes, first) ? scopes[first] : undefined
+  return inner === undefined ? undefined : scopeAt(field, at + 1, inner)
+}
+
+const pathScopeCache = new Map<string, VariableScope | undefined>()
+const maxPathScopes = 1024
+
+function scopeOfPath(field: string): VariableScope | undefined {
+  if (pathScopeCache.has(field)) return pathScopeCache.get(field)
+  const scope = scopeAt(field.split("."), 0)
+  if (pathScopeCache.size >= maxPathScopes) pathScopeCache.clear()
+  pathScopeCache.set(field, scope)
+  return scope
 }
 
 export type Misbinding = {
@@ -162,16 +183,19 @@ export type Misbinding = {
 
 export function misbinding(name: string, field: readonly string[]): Misbinding | undefined {
   const scopes = categoryOf(oldVariableNames[name] ?? name)?.scopes ?? []
-  const scope = scopeOfField(field)
+  const scope = scopeAt(field, 0)
   return scope !== undefined && scopes.includes(scope) ? undefined : { scopes, scope }
 }
 
 const themeScopes: ReadonlySet<VariableScope | undefined> = new Set(["fill", "stroke", "text", "effect"])
-const colourField = (field: string) => themeScopes.has(scopeOfField(field.split(".")))
+const colourField = (field: string) => themeScopes.has(scopeOfPath(field))
 const partSetting = (name: string) => categoryOf(name)?.name === "part"
 
-export const bindable = (name: string, field: string): boolean =>
-  misbinding(name, field.split(".")) === undefined && (!colourField(field) || partSetting(name))
+export const bindable = (name: string, field: string): boolean => {
+  const scopes = categoryOf(oldVariableNames[name] ?? name)?.scopes ?? []
+  const scope = scopeOfPath(field)
+  return scope !== undefined && scopes.includes(scope) && (!themeScopes.has(scope) || partSetting(name))
+}
 
 export function boundValue(variables: Variables, name: string, field: string): unknown {
   const value = variables[name]
@@ -179,25 +203,46 @@ export function boundValue(variables: Variables, name: string, field: string): u
 }
 
 export const bindingGroups = (field: string): readonly string[] => {
-  const scope = scopeOfField(field.split("."))
+  const scope = scopeOfPath(field)
   return variableCategories.flatMap((category) =>
     scope !== undefined && category.scopes.includes(scope) ? category.groups.map((group) => `{${group}.*}`) : [],
   )
 }
 
 const aliasOf = (value: unknown) =>
-  typeof value === "string" && /^\{[^{}]+\}$/.test(value) ? value.slice(1, -1) : undefined
+  typeof value === "string" &&
+  value.length > 2 &&
+  value.charCodeAt(0) === 123 &&
+  value.charCodeAt(value.length - 1) === 125 &&
+  value.indexOf("{", 1) === -1 &&
+  value.indexOf("}", 1) === value.length - 1
+    ? value.slice(1, -1)
+    : undefined
 
-const fitsKind = (value: unknown, kinds: readonly Kind[]) =>
-  kinds.some((kind) => {
-    try {
-      kindReaders[kind](value)
-      return true
-    } catch (thrown) {
-      if (thrown instanceof Reject) return false
-      throw thrown
-    }
-  })
+const fitsSingleKind = (value: unknown, kind: Kind): boolean => {
+  switch (kind) {
+    case "number":
+      return typeof value === "number" && Number.isFinite(value) && value >= -100_000 && value <= 100_000
+    case "color":
+      return typeof value === "string" && (namedColor(value) !== undefined || hexColorPattern.test(value))
+    case "fraction":
+      return typeof value === "number" && Number.isFinite(value) && value >= 0 && value <= 1
+    case "fontWeight":
+      return typeof value === "number" && Number.isInteger(value) && value >= 100 && value <= 900
+    case "strokeStyle":
+      return value === "solid" || value === "dash" || value === "dot"
+    default:
+      try {
+        kindReaders[kind](value)
+        return true
+      } catch (thrown) {
+        if (thrown instanceof Reject) return false
+        throw thrown
+      }
+  }
+}
+
+const fitsKind = (value: unknown, kinds: readonly Kind[]) => kinds.some((kind) => fitsSingleKind(value, kind))
 
 export function resolveVariables(
   layers: readonly VariableLayer[],

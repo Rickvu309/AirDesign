@@ -1,5 +1,13 @@
 import { type Layout, sameValue, type TreeNode } from "@airdesign/doom"
-import { drawingOfPart, isPart, keepNumberUnits, type PartDrawing, type PartNode } from "./parts/kit.js"
+import {
+  drawingOfPart,
+  isPart,
+  keepNumberUnits,
+  layoutFields,
+  placing,
+  type PartDrawing,
+  type PartNode,
+} from "./parts/kit.js"
 
 export { isPart, partNamesOf, type PartNode } from "./parts/kit.js"
 
@@ -23,9 +31,6 @@ export type TemplateNode = {
 
 const plotPartNode = Symbol("plot part")
 
-const layoutFields = ["box", "sizing", "layout", "cell", "plot", "graph", "absolute", "clip"] as const
-const placing: ReadonlySet<string> = new Set(layoutFields)
-
 export type LayoutProps = Pick<TemplateProps, (typeof layoutFields)[number]>
 
 const blockDrawing = Symbol("block drawing")
@@ -46,21 +51,23 @@ export type LayoutFrame = {
 
 export type Place = LayoutProps & { readonly children?: readonly Child[] }
 
-function paintOf(props: Readonly<Record<string, unknown>>) {
-  return Object.fromEntries(Object.entries(props).filter(([key]) => !placing.has(key)))
-}
-
 function checkDrawing(node: TemplateNode, drawing: PartDrawing): void {
   if (node.type !== drawing.type) throw new Error(`${node.name}: draw ${node.type} with a part`)
-  const paint = paintOf(node.props ?? {})
-  const drawn = paintOf(drawing.props)
-  for (const key of new Set([...Object.keys(paint), ...Object.keys(drawn)])) {
-    if (key === "geometry" && blockDrawing in node) continue
-    if (!sameValue(paint[key], drawn[key])) throw new Error(`${node.name}: draw ${key} with a part`)
+  const nodeProps = (node.props ?? {}) as Readonly<Record<string, unknown>>
+  const drawnProps = drawing.props
+  const allowGeometry = blockDrawing in node
+  for (const key in nodeProps) {
+    if (!Object.hasOwn(nodeProps, key) || placing.has(key) || (key === "geometry" && allowGeometry)) continue
+    if (!sameValue(nodeProps[key], drawnProps[key])) throw new Error(`${node.name}: draw ${key} with a part`)
+  }
+  for (const key in drawnProps) {
+    if (!Object.hasOwn(drawnProps, key) || placing.has(key) || (key === "geometry" && allowGeometry)) continue
+    if (!Object.hasOwn(nodeProps, key) && drawnProps[key] !== undefined)
+      throw new Error(`${node.name}: draw ${key} with a part`)
   }
   const children = node.children ?? []
   if (children.length !== drawing.children.length) throw new Error(`${node.name}: draw children with a part`)
-  children.forEach((child, at) => checkDrawing(child, drawing.children[at]!))
+  for (let at = 0; at < children.length; at += 1) checkDrawing(children[at]!, drawing.children[at]!)
 }
 
 export function checkLayout(node: Child): void {
