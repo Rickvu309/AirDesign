@@ -213,7 +213,10 @@ const layouts = new Map([
       emptyHeight: 64,
     },
   ],
-  ["segment", { ...byColumn, ...equalColumns, explicitHardCases: true, emptyTitle: "Unlabelled" }],
+  [
+    "segment",
+    { ...byColumn, ...equalColumns, explicitHardCases: true, emptyTitle: "Unlabelled", rowExtras: { "Long text": 40 } },
+  ],
   ["set", { ...byColumn, explicitHardCases: true, emptyHeight: 76, rowExtras: { "Long text": 76 } }],
   ["slice", { ...byColumn, ...equalColumns, explicitHardCases: true, rowExtras: { "Long text": 40 } }],
   [
