@@ -63,7 +63,7 @@ export const swot = defineBlock({
       const lines = pointsIn(property, props[property])
       return kit.part(
         "titled-box",
-        { name: title, title, size: words },
+        { name: title, title, size: words, spacing: form === "compact" ? "regular" : "compact" },
         {
           sizing: { w: "fill", h: "fill" },
           children: [
@@ -79,7 +79,7 @@ export const swot = defineBlock({
       {
         box: originBox("{layout.region.body.w}", 0),
         sizing: { w: "fixed", h: "hug" },
-        gap: form === "compact" ? "{gap.group}" : "{space.075}",
+        gap: "{gap.group}",
       },
       [
         ...(props.subject === ""
@@ -97,7 +97,7 @@ export const swot = defineBlock({
             sizing: { w: "fill", h: "hug" },
             columns: [{ fr: 1 }, { fr: 1 }],
             rows: ["hug", "hug"],
-            gap: "{space.200}",
+            gap: form === "compact" ? "{space.200}" : "{gap.group}",
           },
           cells,
         ),

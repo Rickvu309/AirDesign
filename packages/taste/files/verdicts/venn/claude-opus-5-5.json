@@ -1,272 +1,541 @@
 {
   "block": "venn",
-  "definition": "sha256:6914ed8b35d540bce0e26279156bf5dd7acf7d2be1da6d3ac5c620de0c27a482",
+  "definition": "sha256:398627d651c43a244a942446b79e4f7a249a99b3a28e6bb16d8970701bce4168",
   "checklist": "sha256:5c64b20c1a2eace1beee9a3e40fb644ce91b1fcd79b60e42f106b4313e53998e",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"
   },
-  "date": "2026-12-05",
+  "date": "2026-12-06",
   "images": {
-    "clinical": "sha256:3a864231a34bbad06da920d3b4d15f244e436763382df87025829bfc8f318e8f",
-    "consulting": "sha256:c968ed0bcad51bbcd047121ff3a3e5a3be719e8eaeaa29d6867a2fec2e181a44",
-    "editorial": "sha256:c87df6d77b2ee711badde816ab53af489f02b16350799071f3594cb5b486f084",
-    "midnight": "sha256:87bde3a1a43721235df8753a69e29a88efa3dd89c48fadb0d70142fd553d81b1",
-    "neutral": "sha256:b1597b528332063d8d0e2a52136b03e22e8e25b88996f64a6ac3507fd04353b3",
-    "technical": "sha256:4c0b4646cff5fe63ea0ad524183041d4333c8233083912f7dcbcc21c80849505"
+    "clinical": "sha256:8896aff4190b63d4d39e112b65ece40177c06902dd7715049cde14bc548669d6",
+    "consulting": "sha256:6c1518a0107e7b0f25018b6a3f9ea3045e57fb3e462923c85518cfe96d187f5b",
+    "editorial": "sha256:db40367c59f0b543e6e309204824191a3654c9fa6e9b8c28522132580c9a3eaa",
+    "midnight": "sha256:6d762d1a843aff4f62d536e44a6e2fadf4d57ea05c982fd9ebe333587b674131",
+    "neutral": "sha256:c0be9d6e5f9eba92b985333c3e998a93fb7db3e813873fca4c12fa6a815e09a7",
+    "technical": "sha256:62492a19d8b60a7a74ee466430ee1ff5912f8b725d44f1d8f55e86f88cc507af"
   },
   "answers": {
     "clinical": {
       "venn-two-or-three-sets": {
         "answer": "yes",
-        "evidence": "Two overlapping pale-blue circles with thin mid-blue outlines on white."
+        "evidence": "Two overlapping pale blue circles with thin blue outlines."
       },
       "venn-every-zone-real": {
         "answer": "yes",
-        "evidence": "Three zones are drawn and each is labelled as a real group: online-only shoppers, the 41% who buy both, and in-store-only shoppers."
+        "evidence": "Three zones, each labelled: 'Buy online' only, '41% buy both', 'Buy in store' only; all are real shopper groups."
       },
       "venn-sets-named": {
         "answer": "yes",
-        "evidence": "'Buy online' is written inside the left circle and 'Buy in store' inside the right one, in bold dark text."
+        "evidence": "Left circle labelled 'Buy online', right circle 'Buy in store', inside each circle."
       },
       "venn-overlap-is-the-point": {
         "answer": "yes",
-        "evidence": "The lens carries the largest text, '41% buy both', so the shared zone is the headline."
+        "evidence": "The lens carries the largest bold text, '41% buy both', making the overlap the message."
       },
       "venn-equal-circles": {
         "answer": "yes",
-        "evidence": "Both circles are the same diameter, about 480 px, with tops and bottoms level."
+        "evidence": "Both blue-outlined circles have the same diameter and sit at the same height."
       },
       "venn-fill-explained": {
         "answer": "yes",
-        "evidence": "The lens is a deeper blue than the two crescents, and a label sits in each: 'Buy online', '41% buy both', 'Buy in store'."
+        "evidence": "The darker blue lens is labelled '41% buy both' and the lighter crescents carry their set names."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each label is centred in its own zone, so '41% buy both' clearly names the darker lens."
+        "evidence": "Each label sits centred in its own zone: left crescent, lens, right crescent."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The overlap label 'buy both' reuses the verb 'buy' from both set names, in plain words."
+        "evidence": "Labels share plain wording, 'Buy online', 'Buy in store' and 'buy both'."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No bars: the exhibit is two overlapping blue circles with centred labels."
+        "evidence": "No horizontal bars: two blue circles with zone labels."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Near-black bold text on pale blue and on the slightly deeper lens is well above 4.5:1."
+        "evidence": "Near-black bold labels on very pale blue fills have strong contrast."
       }
     },
     "consulting": {
       "venn-two-or-three-sets": {
         "answer": "yes",
-        "evidence": "Two periwinkle circles with bright royal-blue hairline outlines overlap in the middle of the slide."
+        "evidence": "Two sets drawn as lavender circles with bright blue outlines."
       },
       "venn-every-zone-real": {
         "answer": "yes",
-        "evidence": "The left crescent, the lens and the right crescent each hold a real group of shoppers; no empty combination is drawn."
+        "evidence": "Online-only, both and in-store-only zones each carry a label; no empty zone left unexplained."
       },
       "venn-sets-named": {
         "answer": "yes",
-        "evidence": "Navy bold 'Buy online' names the left circle and 'Buy in store' names the right, both written inside."
+        "evidence": "'Buy online' sits in the left circle and 'Buy in store' in the right one."
       },
       "venn-overlap-is-the-point": {
         "answer": "yes",
-        "evidence": "'41% buy both' is set larger than the set names and fills the width of the lens, making the overlap the message."
+        "evidence": "The overlap is labelled '41% buy both' in larger, heavier navy type than the set names."
       },
       "venn-equal-circles": {
         "answer": "yes",
-        "evidence": "The two periwinkle circles have equal radii and sit at the same height."
+        "evidence": "The two lavender circles are identical in size."
       },
       "venn-fill-explained": {
         "answer": "yes",
-        "evidence": "The darker periwinkle lens is labelled '41% buy both' and each lighter crescent has its own set label, so colour is not the only cue."
+        "evidence": "The deeper periwinkle lens carries '41% buy both', so its fill is explained in words."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The large overlap label is boxed within the lens outlines and the set names sit in their own crescents."
+        "evidence": "Labels are placed inside their zones, '41% buy both' centred in the lens."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Plain shopper words throughout, and 'buy both' follows directly from 'Buy online' and 'Buy in store'."
+        "evidence": "Plain terms repeat consistently: 'Buy online', 'Buy in store', 'buy both'."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: two overlapping periwinkle circles carry three centred navy text labels."
+        "evidence": "No horizontal bars: a two-circle lavender Venn only."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy bold labels on the very light periwinkle fill read clearly at well over 4.5:1."
+        "evidence": "Dark navy text on light lavender fills is clearly above 4.5:1."
       }
     },
     "editorial": {
       "venn-two-or-three-sets": {
         "answer": "yes",
-        "evidence": "Two blush-pink circles outlined in thin rust overlap on a cream page."
+        "evidence": "Two blush-pink circles with thin rust outlines on a cream page."
       },
       "venn-every-zone-real": {
         "answer": "yes",
-        "evidence": "All three zones carry real shopper groups: online only, both channels (41%), store only."
+        "evidence": "All three regions are named: 'Buy online', '41% buy both', 'Buy in store'."
       },
       "venn-sets-named": {
         "answer": "yes",
-        "evidence": "Dark grotesque bold 'Buy online' in the left circle and 'Buy in store' in the right circle name each set."
+        "evidence": "Set names sit inside the left and right blush circles."
       },
       "venn-overlap-is-the-point": {
         "answer": "yes",
-        "evidence": "The darker rose lens holds the biggest text on the slide, '41% buy both'."
+        "evidence": "The rose-tinted lens holds '41% buy both' in the largest type, the focal message."
       },
       "venn-equal-circles": {
         "answer": "yes",
-        "evidence": "Both blush circles are drawn at the same size and vertical position."
+        "evidence": "The two rust-outlined circles have the same radius."
       },
       "venn-fill-explained": {
         "answer": "yes",
-        "evidence": "The lens is a deeper rose than the blush crescents and is labelled '41% buy both'; each crescent has its own set label."
+        "evidence": "The slightly deeper rose overlap is explained by its '41% buy both' label."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each label is centred in its zone, with '41% buy both' clearly inside the rust-edged lens."
+        "evidence": "Each label is centred in its own pink zone, so it is clear which zone it names."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The overlap label uses the same verb 'buy' as the two circle names, in plain language."
+        "evidence": "'Buy online' and 'Buy in store' match the 'buy both' wording in the lens."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No bars: a cream slide with two blush circles and three labels."
+        "evidence": "No horizontal bars: two blush circles on cream."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Near-black text on the blush and rose fills is strongly legible, well above 4.5:1."
+        "evidence": "Black bold text on pale blush fills reads well above 4.5:1."
       }
     },
     "midnight": {
       "venn-two-or-three-sets": {
         "answer": "yes",
-        "evidence": "Two dark-slate circles with thin cornflower outlines overlap on a near-black navy background."
+        "evidence": "Two dark navy circles outlined in light blue on a near-black page."
       },
       "venn-every-zone-real": {
         "answer": "yes",
-        "evidence": "Online-only, both and store-only zones are each labelled as real shopper groups; nothing empty is drawn."
+        "evidence": "The three zones carry white labels for online-only, both, and in-store-only shoppers."
       },
       "venn-sets-named": {
         "answer": "yes",
-        "evidence": "White bold 'Buy online' sits inside the left circle and 'Buy in store' inside the right."
+        "evidence": "White labels 'Buy online' and 'Buy in store' sit inside each circle."
       },
       "venn-overlap-is-the-point": {
         "answer": "yes",
-        "evidence": "The slightly lighter slate lens carries the largest white text, '41% buy both'."
+        "evidence": "The slightly lighter navy lens carries the large white '41% buy both'."
       },
       "venn-equal-circles": {
         "answer": "yes",
-        "evidence": "The two cornflower-outlined circles have the same diameter and baseline."
+        "evidence": "Both light-blue-outlined circles are the same size."
       },
       "venn-fill-explained": {
         "answer": "yes",
-        "evidence": "The lens is a lighter slate than the crescents, and it is labelled '41% buy both' while each crescent has a set name."
+        "evidence": "The lighter navy overlap is labelled in white, '41% buy both', not left to colour."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "White labels are centred in each zone, so the lens label clearly names the overlap."
+        "evidence": "White labels are centred in each zone of the dark circles."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "'buy both' repeats the plain verb from 'Buy online' and 'Buy in store'."
+        "evidence": "All three labels use the same 'buy' wording in plain language."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No bars: two outlined circles on a dark slide with white labels."
+        "evidence": "No horizontal bars: two outlined navy circles only."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "White text on dark slate fills gives contrast far above 4.5:1."
+        "evidence": "White text on dark navy fills is very high contrast."
       }
     },
     "neutral": {
       "venn-two-or-three-sets": {
         "answer": "yes",
-        "evidence": "Two very light lavender circles with medium-blue hairlines overlap on white."
+        "evidence": "Two very pale blue-grey circles with thin royal-blue outlines on white."
       },
       "venn-every-zone-real": {
         "answer": "yes",
-        "evidence": "Each of the three zones is a real shopper group named in it: 'Buy online', '41% buy both', 'Buy in store'."
+        "evidence": "Each region has a label: 'Buy online', '41% buy both', 'Buy in store'; no unlabeled empty area."
       },
       "venn-sets-named": {
         "answer": "yes",
-        "evidence": "Black bold set names are written inside the left and right circles."
+        "evidence": "Black bold set names are placed inside the left and right circles."
       },
       "venn-overlap-is-the-point": {
         "answer": "yes",
-        "evidence": "The lens holds '41% buy both' in larger black type than the set names, so the overlap is the point."
+        "evidence": "'41% buy both' in the lens is the largest black text on the slide."
       },
       "venn-equal-circles": {
         "answer": "yes",
-        "evidence": "Both lavender circles are equal in size, about 480 px wide each."
+        "evidence": "Both pale circles share the same diameter and baseline."
       },
       "venn-fill-explained": {
         "answer": "yes",
-        "evidence": "The lens is a slightly deeper lavender and is labelled '41% buy both'; each pale crescent has its own label."
+        "evidence": "The deeper blue-grey lens is explained by '41% buy both'; crescents carry their set names."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Labels are centred in their zones; '41% buy both' fits within the lens edges."
+        "evidence": "Labels sit inside the zone they name, centred vertically on the circles."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Plain shopper words, with 'buy both' matching the verb in both set names."
+        "evidence": "'Buy online', 'Buy in store' and 'buy both' use one plain vocabulary."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No bars: a two-circle lavender Venn on white."
+        "evidence": "No horizontal bars: neutral Venn of two blue-outlined circles."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Black bold labels on very light lavender are high contrast, well above 4.5:1."
+        "evidence": "Black text on near-white blue-grey fills is far above 4.5:1."
       }
     },
     "technical": {
       "venn-two-or-three-sets": {
         "answer": "yes",
-        "evidence": "Two light blue-grey circles with dark navy hairlines overlap on an off-white page."
+        "evidence": "Two grey-blue circles with dark navy outlines on a faint blue page."
       },
       "venn-every-zone-real": {
         "answer": "yes",
-        "evidence": "The three zones each stand for real shoppers and each carries a label; no empty combination appears."
+        "evidence": "Left-only, overlap and right-only zones are each labelled with a real shopper group."
       },
       "venn-sets-named": {
         "answer": "yes",
-        "evidence": "Dark navy 'Buy online' and 'Buy in store' in a squarer technical sans are written inside each circle."
+        "evidence": "'Buy online' and 'Buy in store' are set inside each circle in a wide navy sans."
       },
       "venn-overlap-is-the-point": {
         "answer": "yes",
-        "evidence": "The deeper blue-grey lens carries the largest text, '41% buy both'."
+        "evidence": "The overlap reads '41% buy both' in larger navy type, the central message."
       },
       "venn-equal-circles": {
         "answer": "yes",
-        "evidence": "The two navy-outlined circles are the same size and level."
+        "evidence": "The two navy-outlined circles are the same size."
       },
       "venn-fill-explained": {
         "answer": "yes",
-        "evidence": "The darker lens is labelled '41% buy both' and both lighter crescents carry their set names, so meaning does not rest on tint."
+        "evidence": "The darker slate-blue lens is labelled '41% buy both', so the fill change is named."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each navy label sits in the middle of its own zone, so the lens label clearly belongs to the overlap."
+        "evidence": "Each navy label sits within its zone; the lens label is centred between the outlines."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "'buy both' uses the same plain verb as the two set names."
+        "evidence": "Labels consistently use plain 'buy' phrasing across all three zones."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No bars: two overlapping blue-grey circles with navy labels."
+        "evidence": "No horizontal bars: technical two-circle Venn on blue-white."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy text on light blue-grey fill reads clearly at well over 4.5:1."
+        "evidence": "Dark navy text on pale grey-blue fills gives contrast well above 4.5:1."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:6914ed8b35d540bce0e26279156bf5dd7acf7d2be1da6d3ac5c620de0c27a482",
+      "checklist": "sha256:5c64b20c1a2eace1beee9a3e40fb644ce91b1fcd79b60e42f106b4313e53998e",
+      "images": {
+        "clinical": "sha256:3a864231a34bbad06da920d3b4d15f244e436763382df87025829bfc8f318e8f",
+        "consulting": "sha256:c968ed0bcad51bbcd047121ff3a3e5a3be719e8eaeaa29d6867a2fec2e181a44",
+        "editorial": "sha256:c87df6d77b2ee711badde816ab53af489f02b16350799071f3594cb5b486f084",
+        "midnight": "sha256:87bde3a1a43721235df8753a69e29a88efa3dd89c48fadb0d70142fd553d81b1",
+        "neutral": "sha256:b1597b528332063d8d0e2a52136b03e22e8e25b88996f64a6ac3507fd04353b3",
+        "technical": "sha256:4c0b4646cff5fe63ea0ad524183041d4333c8233083912f7dcbcc21c80849505"
+      },
+      "date": "2026-12-05",
+      "answers": {
+        "clinical": {
+          "venn-two-or-three-sets": {
+            "answer": "yes",
+            "evidence": "Two overlapping pale-blue circles with thin mid-blue outlines on white."
+          },
+          "venn-every-zone-real": {
+            "answer": "yes",
+            "evidence": "Three zones are drawn and each is labelled as a real group: online-only shoppers, the 41% who buy both, and in-store-only shoppers."
+          },
+          "venn-sets-named": {
+            "answer": "yes",
+            "evidence": "'Buy online' is written inside the left circle and 'Buy in store' inside the right one, in bold dark text."
+          },
+          "venn-overlap-is-the-point": {
+            "answer": "yes",
+            "evidence": "The lens carries the largest text, '41% buy both', so the shared zone is the headline."
+          },
+          "venn-equal-circles": {
+            "answer": "yes",
+            "evidence": "Both circles are the same diameter, about 480 px, with tops and bottoms level."
+          },
+          "venn-fill-explained": {
+            "answer": "yes",
+            "evidence": "The lens is a deeper blue than the two crescents, and a label sits in each: 'Buy online', '41% buy both', 'Buy in store'."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each label is centred in its own zone, so '41% buy both' clearly names the darker lens."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The overlap label 'buy both' reuses the verb 'buy' from both set names, in plain words."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars: the exhibit is two overlapping blue circles with centred labels."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black bold text on pale blue and on the slightly deeper lens is well above 4.5:1."
+          }
+        },
+        "consulting": {
+          "venn-two-or-three-sets": {
+            "answer": "yes",
+            "evidence": "Two periwinkle circles with bright royal-blue hairline outlines overlap in the middle of the slide."
+          },
+          "venn-every-zone-real": {
+            "answer": "yes",
+            "evidence": "The left crescent, the lens and the right crescent each hold a real group of shoppers; no empty combination is drawn."
+          },
+          "venn-sets-named": {
+            "answer": "yes",
+            "evidence": "Navy bold 'Buy online' names the left circle and 'Buy in store' names the right, both written inside."
+          },
+          "venn-overlap-is-the-point": {
+            "answer": "yes",
+            "evidence": "'41% buy both' is set larger than the set names and fills the width of the lens, making the overlap the message."
+          },
+          "venn-equal-circles": {
+            "answer": "yes",
+            "evidence": "The two periwinkle circles have equal radii and sit at the same height."
+          },
+          "venn-fill-explained": {
+            "answer": "yes",
+            "evidence": "The darker periwinkle lens is labelled '41% buy both' and each lighter crescent has its own set label, so colour is not the only cue."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The large overlap label is boxed within the lens outlines and the set names sit in their own crescents."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Plain shopper words throughout, and 'buy both' follows directly from 'Buy online' and 'Buy in store'."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: two overlapping periwinkle circles carry three centred navy text labels."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy bold labels on the very light periwinkle fill read clearly at well over 4.5:1."
+          }
+        },
+        "editorial": {
+          "venn-two-or-three-sets": {
+            "answer": "yes",
+            "evidence": "Two blush-pink circles outlined in thin rust overlap on a cream page."
+          },
+          "venn-every-zone-real": {
+            "answer": "yes",
+            "evidence": "All three zones carry real shopper groups: online only, both channels (41%), store only."
+          },
+          "venn-sets-named": {
+            "answer": "yes",
+            "evidence": "Dark grotesque bold 'Buy online' in the left circle and 'Buy in store' in the right circle name each set."
+          },
+          "venn-overlap-is-the-point": {
+            "answer": "yes",
+            "evidence": "The darker rose lens holds the biggest text on the slide, '41% buy both'."
+          },
+          "venn-equal-circles": {
+            "answer": "yes",
+            "evidence": "Both blush circles are drawn at the same size and vertical position."
+          },
+          "venn-fill-explained": {
+            "answer": "yes",
+            "evidence": "The lens is a deeper rose than the blush crescents and is labelled '41% buy both'; each crescent has its own set label."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each label is centred in its zone, with '41% buy both' clearly inside the rust-edged lens."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The overlap label uses the same verb 'buy' as the two circle names, in plain language."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars: a cream slide with two blush circles and three labels."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black text on the blush and rose fills is strongly legible, well above 4.5:1."
+          }
+        },
+        "midnight": {
+          "venn-two-or-three-sets": {
+            "answer": "yes",
+            "evidence": "Two dark-slate circles with thin cornflower outlines overlap on a near-black navy background."
+          },
+          "venn-every-zone-real": {
+            "answer": "yes",
+            "evidence": "Online-only, both and store-only zones are each labelled as real shopper groups; nothing empty is drawn."
+          },
+          "venn-sets-named": {
+            "answer": "yes",
+            "evidence": "White bold 'Buy online' sits inside the left circle and 'Buy in store' inside the right."
+          },
+          "venn-overlap-is-the-point": {
+            "answer": "yes",
+            "evidence": "The slightly lighter slate lens carries the largest white text, '41% buy both'."
+          },
+          "venn-equal-circles": {
+            "answer": "yes",
+            "evidence": "The two cornflower-outlined circles have the same diameter and baseline."
+          },
+          "venn-fill-explained": {
+            "answer": "yes",
+            "evidence": "The lens is a lighter slate than the crescents, and it is labelled '41% buy both' while each crescent has a set name."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "White labels are centred in each zone, so the lens label clearly names the overlap."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "'buy both' repeats the plain verb from 'Buy online' and 'Buy in store'."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars: two outlined circles on a dark slide with white labels."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "White text on dark slate fills gives contrast far above 4.5:1."
+          }
+        },
+        "neutral": {
+          "venn-two-or-three-sets": {
+            "answer": "yes",
+            "evidence": "Two very light lavender circles with medium-blue hairlines overlap on white."
+          },
+          "venn-every-zone-real": {
+            "answer": "yes",
+            "evidence": "Each of the three zones is a real shopper group named in it: 'Buy online', '41% buy both', 'Buy in store'."
+          },
+          "venn-sets-named": {
+            "answer": "yes",
+            "evidence": "Black bold set names are written inside the left and right circles."
+          },
+          "venn-overlap-is-the-point": {
+            "answer": "yes",
+            "evidence": "The lens holds '41% buy both' in larger black type than the set names, so the overlap is the point."
+          },
+          "venn-equal-circles": {
+            "answer": "yes",
+            "evidence": "Both lavender circles are equal in size, about 480 px wide each."
+          },
+          "venn-fill-explained": {
+            "answer": "yes",
+            "evidence": "The lens is a slightly deeper lavender and is labelled '41% buy both'; each pale crescent has its own label."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Labels are centred in their zones; '41% buy both' fits within the lens edges."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Plain shopper words, with 'buy both' matching the verb in both set names."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars: a two-circle lavender Venn on white."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Black bold labels on very light lavender are high contrast, well above 4.5:1."
+          }
+        },
+        "technical": {
+          "venn-two-or-three-sets": {
+            "answer": "yes",
+            "evidence": "Two light blue-grey circles with dark navy hairlines overlap on an off-white page."
+          },
+          "venn-every-zone-real": {
+            "answer": "yes",
+            "evidence": "The three zones each stand for real shoppers and each carries a label; no empty combination appears."
+          },
+          "venn-sets-named": {
+            "answer": "yes",
+            "evidence": "Dark navy 'Buy online' and 'Buy in store' in a squarer technical sans are written inside each circle."
+          },
+          "venn-overlap-is-the-point": {
+            "answer": "yes",
+            "evidence": "The deeper blue-grey lens carries the largest text, '41% buy both'."
+          },
+          "venn-equal-circles": {
+            "answer": "yes",
+            "evidence": "The two navy-outlined circles are the same size and level."
+          },
+          "venn-fill-explained": {
+            "answer": "yes",
+            "evidence": "The darker lens is labelled '41% buy both' and both lighter crescents carry their set names, so meaning does not rest on tint."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each navy label sits in the middle of its own zone, so the lens label clearly belongs to the overlap."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "'buy both' uses the same plain verb as the two set names."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars: two overlapping blue-grey circles with navy labels."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy text on light blue-grey fill reads clearly at well over 4.5:1."
+          }
+        }
+      }
+    }
+  ]
 }

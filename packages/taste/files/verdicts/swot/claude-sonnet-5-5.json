@@ -1,6 +1,6 @@
 {
   "block": "swot",
-  "definition": "sha256:64b795610ee212205e1eba2c42c5d09d49d5cfdcb5f0b1d3ad8dbd8208a915e4",
+  "definition": "sha256:1685ff4ac4589e7add7a6fca426d60abbcb6e706f2bdc27ab2dfe2b51f52a13a",
   "checklist": "sha256:cc430cd272a032d91192a90f3d1c44f30b99fe39e8e60945685b0cd7668873ac",
   "judge": {
     "vendor": "anthropic",

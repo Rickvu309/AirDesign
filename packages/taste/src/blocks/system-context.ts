@@ -31,6 +31,7 @@ export const systemContext = defineBlock({
   advice,
   bodyWidthAdvice: { field: "neighbours", note: "Use up to four neighbours on a 4:3 slide. " + advice },
   layout: "graph",
+  fitWidth: true,
   minimum: ({ neighbours }) => ({
     w:
       neighbours.length > limits.standard
@@ -80,13 +81,26 @@ export const systemContext = defineBlock({
     ),
     abbreviations: text(""),
   },
-  build: ({ system, description, neighbours, abbreviations }, kit) => {
+  build: ({ system, description, neighbours, abbreviations }, kit, _form, width) => {
     const all = named("neighbours", neighbours)
     const big = neighbours.length > limits.standard
-    const channel = neighbours.length === 2 ? "{sizing.systemContext.pairChannel}" : "{sizing.systemContext.channel}"
+    const pair = neighbours.length === 2
+    const spread = !big && !pair
+    const naturalWidth = big
+      ? "{layout.region.systemContext.wide}"
+      : spread
+        ? "{layout.region.systemContext.spread}"
+        : "{layout.region.systemContext.w}"
+    const preferredWidth = kit.number(naturalWidth)
+    const extraWidth = spread
+      ? Math.max(0, Math.min(width ?? preferredWidth, preferredWidth) - kit.number("{layout.region.systemContext.w}"))
+      : 0
+    const channel =
+      kit.number(pair ? "{sizing.systemContext.pairChannel}" : "{sizing.systemContext.channel}") + extraWidth / 2
+    const labelRoom = channel - kit.number("{gap.group}")
     const positions = big
       ? [slots.left, slots.topLeft, slots.bottomLeft, slots.right, slots.topRight, slots.bottomRight]
-      : neighbours.length === 2
+      : pair
         ? [slots.left, slots.right]
         : [slots.left, slots.top, slots.bottom, slots.right]
     const badgeSpace = (key: string) =>
@@ -145,6 +159,9 @@ export const systemContext = defineBlock({
         ),
       )
       const focus = "System in scope"
+      const singleLine = label.replaceAll(/\s*\n\s*/g, " ")
+      const fitsOnOneLine =
+        extraWidth > 0 && row === slots.left.row && kit.labelSize(singleLine, "caption").w <= labelRoom
       arrows.push(
         kit.part("arrow", {
           name: `Interaction: ${key}`,
@@ -154,17 +171,14 @@ export const systemContext = defineBlock({
           departure: direction === "out" ? port : "middle",
           landing: direction === "in" ? port : "middle",
           ends: "touch",
-          label,
+          label: fitsOnOneLine ? singleLine : label,
         }),
       )
     }
     return columnFrame(
       "System context",
       {
-        box: originBox(
-          big ? "{layout.region.systemContext.wide}" : "{layout.region.systemContext.w}",
-          "{layout.region.systemContext.h}",
-        ),
+        box: originBox(naturalWidth, "{layout.region.systemContext.h}"),
         sizing: { w: "fixed", h: "hug" },
         gap: "{gap.related}",
         padding: flat,
@@ -178,17 +192,15 @@ export const systemContext = defineBlock({
             padding: flat,
             columns: [
               { fr: neighbourShare },
-              "hug",
+              { px: channel },
               { fr: "{layout.region.systemContext.targetShare}" },
-              "hug",
+              { px: channel },
               { fr: neighbourShare },
             ],
             rows: ["hug", "hug", "hug", "hug", "hug"],
           },
           [
-            gridTrack("Left channel", { row: 2, col: 1 }, { w: channel, h: 0 }),
-            gridTrack("Right channel", { row: 2, col: tracks.outerChannel }, { w: channel, h: 0 }),
-            ...(neighbours.length <= 2
+            ...(pair
               ? []
               : [
                   gridTrack(
@@ -197,7 +209,7 @@ export const systemContext = defineBlock({
                     { w: 0, h: big ? "{sizing.systemContext.wideRankGap}" : "{sizing.systemContext.rankGap}" },
                   ),
                 ]),
-            ...(neighbours.length <= 2
+            ...(pair
               ? []
               : [
                   gridTrack(
@@ -223,7 +235,6 @@ export const systemContext = defineBlock({
                       type: "Software System",
                       does: description,
                       tone: "soft",
-                      emphasis: "emphasised",
                       size: "detail",
                       inset: "compact",
                       align: "center",

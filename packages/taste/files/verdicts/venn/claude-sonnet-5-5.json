@@ -1,6 +1,6 @@
 {
   "block": "venn",
-  "definition": "sha256:6914ed8b35d540bce0e26279156bf5dd7acf7d2be1da6d3ac5c620de0c27a482",
+  "definition": "sha256:398627d651c43a244a942446b79e4f7a249a99b3a28e6bb16d8970701bce4168",
   "checklist": "sha256:5c64b20c1a2eace1beee9a3e40fb644ce91b1fcd79b60e42f106b4313e53998e",
   "judge": {
     "vendor": "anthropic",

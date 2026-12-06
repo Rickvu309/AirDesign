@@ -1,6 +1,6 @@
 {
   "block": "system-context",
-  "definition": "sha256:304d479dbfe2dabc18dd994be03ab8ea5a30f80e2ba84b03349f60904a9418e8",
+  "definition": "sha256:ef7be4120c3c59d0632b5b9331cdce0d42f529bd46a9c96ebd2f7d4a2c364176",
   "checklist": "sha256:067c90ed1aad57165e61bf6aa8d665fb31ec4c4d3f3a33b0b4a617b02327f3f0",
   "judge": {
     "vendor": "tencent",
