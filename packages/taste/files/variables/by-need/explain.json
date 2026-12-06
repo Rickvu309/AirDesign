@@ -480,6 +480,10 @@
     "sizing.threatModel.pinOffset": 10,
     "sizing.threatModel.rowGap": "{space.300}",
     "sizing.threatModel.zoneLabel": 32,
+    "sizing.trustZones.four.w": 1680,
+    "sizing.trustZones.growth": 1.3,
+    "sizing.trustZones.minimum.h": 680,
+    "sizing.trustZones.minimum.w": 1248,
     "sizing.useCase.actor.labelGap": 8,
     "sizing.useCase.actor.w": 180,
     "sizing.useCase.associationGap": 56,
@@ -644,6 +648,7 @@
     "sizing.highAvailability.minimum.w": 1368,
     "sizing.multiRegionFailover.minimum.w": 1432,
     "sizing.systemContext.rankGap": 78,
+    "sizing.trustZones.minimum.w": 1320,
     "sizing.useCase.wideActors": 1,
     "layout.region.microservicesMap.w": 1664,
     "layout.region.systemLandscape.w": 1664
