@@ -3,7 +3,6 @@ import { join } from "node:path"
 import { pathToFileURL } from "node:url"
 import type { FullConfig } from "@playwright/test"
 import { onCi, workerOverrideName, workerRefusal } from "../browser-workers.ts"
-import { buildSite } from "./site-server.ts"
 
 const browserHelper = join(process.cwd(), ".agents/skills/verify-airdesign/bin/browser.mjs")
 
@@ -25,5 +24,4 @@ export default async function launch(config: FullConfig): Promise<void> {
   if (libraries !== undefined) process.env.LD_LIBRARY_PATH = libraries
   const browser = await openBrowser()
   await browser.close()
-  await buildSite()
 }

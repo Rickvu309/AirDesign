@@ -373,7 +373,7 @@ export const jobsReachedBy = (files) => {
 const wholeSourceJob = (job) =>
   Object.fromEntries(Object.entries(job).filter(([key]) => key !== "shard" && key !== "unitTests"))
 
-const unitShardBudget = 900
+const unitShardBudget = 720
 
 const unitShardCount = (keys, seconds) => {
   for (let total = 1; total < keys.length; total += 1) {
