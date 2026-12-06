@@ -6,9 +6,9 @@ export function cycleArcSpecimens(kit) {
     { hard: "Number text", label: "+12.8%" },
   ]
   const sizes = [
-    { width: 346, nodeWidth: 82 },
-    { width: 434, nodeWidth: 104 },
-    { width: 570, nodeWidth: 126 },
+    { width: 440, nodeWidth: 82 },
+    { width: 480, nodeWidth: 100 },
+    { width: 556, nodeWidth: 116 },
   ]
   const height = 126
   const nodeHeight = 36

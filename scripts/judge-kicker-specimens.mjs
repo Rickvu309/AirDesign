@@ -1,3 +1,22 @@
+const headline = "Open 40 stores"
+
+const titleHeadline = () => ({
+  type: "shape",
+  name: "Headline",
+  props: {
+    geometry: { kind: "rect" },
+    sizing: { w: "fill", h: "hug" },
+    text: {
+      chars: headline,
+      spans: [],
+      paras: [{ wrap: "pretty" }],
+      style: "title",
+      resize: "height",
+      alignV: "top",
+    },
+  },
+})
+
 export function kickerSpecimens(kit) {
   const cases = [
     ...["default", "emphasised", "muted"].map((emphasis) => ({ text: "Expansion plan", emphasis })),
@@ -6,7 +25,7 @@ export function kickerSpecimens(kit) {
     { hard: "Number text", text: "02" },
   ]
   return cases.flatMap(({ hard, text, emphasis = "default" }) =>
-    ["small", "regular", "large"].map((size, column) => {
+    ["small", "regular", "title"].map((size, column) => {
       const props = { text, emphasis }
       const empty = text === ""
       const node = {
@@ -23,7 +42,7 @@ export function kickerSpecimens(kit) {
         },
         children: [
           ...(empty ? [] : [kit.part("kicker", props)]),
-          kit.part("header", { name: "Headline", text: "Open 40 stores", size }),
+          size === "title" ? titleHeadline() : kit.part("header", { name: "Headline", text: headline, size }),
         ],
       }
       return { hard, props, node, column, empty }

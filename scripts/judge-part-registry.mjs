@@ -65,6 +65,7 @@ import { barSpecimens } from "./judge-bar-specimens.mjs"
 import { arrowSpecimens } from "./judge-arrow-specimens.mjs"
 import { pictureMaskSpecimens } from "./judge-picture-mask-specimens.mjs"
 import { panelSpecimens } from "./judge-panel-specimens.mjs"
+import { deviceFrameSpecimens } from "./judge-device-frame-specimens.mjs"
 
 import {
   captionSpecimens,
@@ -81,6 +82,7 @@ export const specimenRegistry = {
   "source-line": sourceLineSpecimens,
   arrow: arrowSpecimens,
   panel: panelSpecimens,
+  "device-frame": deviceFrameSpecimens,
   axis: axisSpecimens,
   "flow-arrow": flowArrowSpecimens,
   chevron: chevronSpecimens,
