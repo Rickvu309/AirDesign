@@ -12,7 +12,7 @@ import {
 } from "../block-props.js"
 import { defineBlock } from "./define-block.js"
 import { pictureBox } from "./picture-box.js"
-import { columnFrame, gridFrame, noPadding, originBox } from "../block-tree.js"
+import { columnFrame, gridFrame, originBox, plotFrame } from "../block-tree.js"
 
 const minimum = {
   regular: { w: "{sizing.documentExcerpt.minimum.regular.w}", h: "{sizing.documentExcerpt.minimum.regular.h}" },
@@ -92,85 +92,92 @@ export const documentExcerpt = defineBlock({
     const withPage = picture !== ""
     const keys = keysOf(passages.map(({ text }) => text))
     const excerpts = passages.map((passage, at) => ({ ...passage, name: `Passage: ${keys[at]!}` }))
-    return gridFrame(
+    const reading = columnFrame(
+      "Reading view",
+      { sizing: { w: "fill", h: "fill" }, gap: "{gap.related}", align: "center-left" },
+      [
+        ...excerpts.map(({ name, text: words }) =>
+          kit.part(
+            "card",
+            { name: `${name} enlargement` },
+            {
+              sizing: { w: "fill", h: "hug" },
+              layout: {
+                mode: "column",
+                gap: 0,
+                padding: { t: "{inset.text}", r: "{inset.text}", b: "{inset.text}", l: "{inset.text}" },
+                align: "top-left",
+              },
+              children: [kit.part("note", { name: `${name} words`, text: `“${words}”` })],
+            },
+          ),
+        ),
+        kit.part("caption", { name: "Source locator", text: locator }),
+      ],
+    )
+    return columnFrame(
       "Document excerpt",
       {
-        box: originBox("{layout.region.documentExcerpt.w}", "{layout.region.documentExcerpt.h}"),
+        box: originBox(
+          withPage ? "{layout.region.body.w}" : "{layout.region.documentExcerpt.w}",
+          "{layout.region.documentExcerpt.h}",
+        ),
         sizing: { w: "fixed", h: "fixed" },
-        columns: withPage ? ["hug", { fr: 1 }] : [{ fr: 1 }],
-        rows: [{ fr: 1 }],
-        gap: "{gap.section}",
+        gap: "{space.200}",
+        align: "top-center",
       },
       [
-        ...(withPage
-          ? [
+        ...(title === ""
+          ? []
+          : [kit.part("header", { name: "Title", text: title, size: "small" }, { sizing: { w: "fill", h: "hug" } })]),
+        withPage
+          ? gridFrame(
+              "Evidence",
               {
-                type: "frame" as const,
-                name: "Page detail",
-                props: {
-                  cell: { row: 0, col: 0 },
-                  box: pictureBox(aspect, {
-                    w: kit.number("{layout.region.documentExcerpt.photo.w}"),
-                    h: kit.number(minimum[form].h),
-                  }),
-                  sizing: { w: "fixed", h: "fixed" } as const,
-                  layout: { mode: "plot", x: unit, y: unit, padding: noPadding } as const,
-                },
-                children: [
-                  kit.part("picture-mask", { name: "Source page", picture }),
-                  ...excerpts.map(({ name, left, top, right, bottom }) =>
-                    kit.part(
-                      "highlight",
-                      { name: `${name} outline`, look: "ring", round: "none" },
-                      { plot: { x: [left, right], y: [1 - bottom, 1 - top] } },
-                    ),
-                  ),
-                ],
+                box: originBox("{layout.region.documentExcerpt.evidence.w}", 0),
+                sizing: { w: "fixed", h: "fill" },
+                columns: [{ fr: 1 }, "hug"],
+                rows: [{ fr: 1 }],
+                gap: "{gap.section}",
               },
-            ]
-          : []),
-        columnFrame(
-          "Reading view",
-          {
-            cell: { row: 0, col: withPage ? 1 : 0 },
-            sizing: { w: "fill", h: "fill" },
-            gap: "{gap.related}",
-            align: "center-left",
-          },
-          [
-            ...(title === "" ? [] : [kit.part("header", { name: "Title", text: title, size: "small" })]),
-            kit.part("caption", { name: "Source locator", text: locator }),
-            ...excerpts.map(({ name, text: words }) =>
-              kit.part(
-                "card",
-                { name: `${name} enlargement` },
-                {
-                  sizing: { w: "fill", h: "hug" },
-                  layout: {
-                    mode: "column",
-                    gap: 0,
-                    padding: { t: "{inset.text}", r: "{inset.text}", b: "{inset.text}", l: "{inset.text}" },
-                    align: "top-left",
+              [
+                reading,
+                plotFrame(
+                  "Page detail",
+                  {
+                    box: pictureBox(aspect, {
+                      w: kit.number("{layout.region.documentExcerpt.photo.w}"),
+                      h: kit.number(minimum[form].h) - kit.number("{layout.region.documentExcerpt.headingRoom}"),
+                    }),
+                    sizing: { w: "fixed", h: "fixed" },
+                    x: unit,
+                    y: unit,
                   },
-                  children: [kit.part("note", { name: `${name} words`, text: `“${words}”` })],
-                },
-              ),
-            ),
-          ],
-        ),
-        ...(withPage
-          ? excerpts.map(({ name }) =>
-              kit.part("callout", {
-                name: `${name} leader`,
-                treatment: "anchored",
-                from: `${name} outline`,
-                to: `${name} enlargement`,
-                fromSite: "r",
-                toSite: "l",
-                emphasis: "emphasised",
-              }),
+                  [
+                    kit.part("picture-mask", { name: "Source page", picture }),
+                    ...excerpts.map(({ name, left, top, right, bottom }) =>
+                      kit.part(
+                        "highlight",
+                        { name: `${name} outline`, look: "ring", round: "none" },
+                        { plot: { x: [left, right], y: [1 - bottom, 1 - top] } },
+                      ),
+                    ),
+                  ],
+                ),
+                ...excerpts.map(({ name }) =>
+                  kit.part("callout", {
+                    name: `${name} leader`,
+                    treatment: "anchored",
+                    from: `${name} outline`,
+                    to: `${name} enlargement`,
+                    fromSite: "l",
+                    toSite: "r",
+                    emphasis: "emphasised",
+                  }),
+                ),
+              ],
             )
-          : []),
+          : reading,
       ],
     )
   },

@@ -66,8 +66,8 @@ export const iconGrid = defineBlock({
       [
         { label: "Book a gate slot", detail: "Pick a 30-minute window up to two days ahead.", icon: "" },
         { label: "See the live queue", detail: "Wait times refresh every minute at both gates.", icon: "" },
-        { label: "Check the box is ready", detail: "Know it is released before leaving the depot.", icon: "" },
-        { label: "Send customs papers", detail: "Upload them once; the gate reads them on arrival.", icon: "" },
+        { label: "Check box release", detail: "Know it is released before leaving the depot.", icon: "" },
+        { label: "File customs papers", detail: "Upload them once; the gate reads them on arrival.", icon: "" },
         { label: "Find the pickup bay", detail: "The app shows the bay and the road to it.", icon: "" },
         { label: "Get delay alerts", detail: "A message arrives when a crane falls behind.", icon: "" },
       ],
@@ -97,8 +97,8 @@ export const iconGrid = defineBlock({
             gap: 0,
             padding: {
               t: part === 0 && at >= columns ? "{gap.section}" : 0,
-              r: "{gap.section}",
-              b: pictured && part === 0 ? "{part.icon-with-text.gap}" : 0,
+              r: "{space.300}",
+              b: pictured && part === 0 ? "{space.150}" : 0,
               l: 0,
             },
             align: "top-left",
@@ -112,7 +112,7 @@ export const iconGrid = defineBlock({
         if (piece === "detail" && detail.trim() === "") return []
         const content =
           piece === "icon"
-            ? kit.part("icon-badge", { name: `${name} icon`, icon: icons[at]! })
+            ? kit.part("icon-badge", { name: `${name} icon`, icon: icons[at]!, size: "large" })
             : piece === "label"
               ? kit.part("header", { name: `${name} label`, text: label, size: "smaller", align: "left" })
               : kit.part("caption", { name: `${name} detail`, text: detail, align: "left" })
