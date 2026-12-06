@@ -3,6 +3,7 @@ import { BlockPropertyError, gridMost, list, share, text, type Values, keysOf, c
 import { type Child, type LayoutFrame, type LayoutProps, columnFrame, rowFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import type { states } from "../parts/status-mark.js"
+import { titleMeaning } from "./chart.js"
 import { defineBlock, type Laid, type Minimum } from "./define-block.js"
 import type { Need } from "./needs.js"
 import { sourceLine, sourceProperty } from "./source-line.js"
@@ -203,8 +204,15 @@ function tableFrame(
   kit: Kit,
   rowLabels: boolean,
   width: `{${string}}`,
+  title = "",
 ): LayoutFrame {
-  const { header, body, names, rowNames } = readTable(block, rows, widths)
+  const { header, body, names, rowNames } = readTable(
+    block,
+    rows,
+    widths,
+    [],
+    title === "" ? undefined : ["Header", "Title"],
+  )
   const bodyOf = (column: number) => body.map((row) => row[column] ?? "")
   const aligns = header.map((_, column) => (column > 0 && numberColumn(bodyOf(column)) ? "end" : "start"))
   const shares =
@@ -262,7 +270,7 @@ function tableFrame(
       })
     })
   const grid = gridOf(shared(shares), "{space.350}", (kind) => ({
-    t: kind === "head" ? 0 : "{space.150}",
+    t: kind === "head" && title === "" ? 0 : "{space.150}",
     r: 0,
     b: "{space.150}",
     l: 0,
@@ -273,6 +281,7 @@ function tableFrame(
     name: root,
     props: { box: { ...bodyBox, w: width }, sizing: { w: "fixed", h: "hug" }, layout: stacked },
     children: [
+      ...(title === "" ? [] : [kit.part("header", { name: "Title", text: title, size: "small" })]),
       ...ruledRows(kit, {
         header: cellsOf(header, "head", () => false, false),
         body: body.map((row, at) =>
@@ -455,6 +464,8 @@ export function pairedFrame(
   }
 }
 
+const tableAdvice = "Keep the rows the title needs and total the rest in one row, or split the rows across slides."
+
 export function tableBlock(definition: {
   readonly name: string
   readonly root: string
@@ -477,7 +488,7 @@ export function tableBlock(definition: {
     variants: [],
     build: (props, kit) =>
       tableFrame(definition.name, definition.root, props, kit, definition.rowLabels ?? false, definition.width),
-    advice: "Keep the rows the title needs and total the rest in one row, or split the rows across slides.",
+    advice: tableAdvice,
   })
 }
 
@@ -512,23 +523,29 @@ export function optionsBlock(definition: {
   })
 }
 
-export const table = tableBlock({
+export const table = defineBlock({
   name: "table",
-  root: "Table",
   need: "prove",
   purpose: "Look up exact values.",
+  layout: "grid",
   minimum: { w: "{sizing.table.minimum.w}" },
-  width: "{layout.region.body.w}",
   guidance:
-    "Put the numbers the reader compares down a column. The first row is the header with each column's unit, the first column names the rows, and a last row starting Total becomes the total under a rule. More rows than a slide's body holds are refused: total the rest or split the slide.",
-  rows: [
-    ["Segment", "FY26 revenue, $M", "Share, %", "Growth, %"],
-    ["Enterprise", "18.6", "37", "18"],
-    ["Mid-market", "14.9", "30", "14"],
-    ["Small business", "7.9", "16", "4"],
-    ["Partners", "3.0", "6", "−6"],
-    ["Public sector", "2.9", "6", "21"],
-    ["Online", "2.6", "5", "37"],
-    ["Total", "49.9", "100", "13"],
-  ],
+    "Put the numbers the reader compares down a column. The first row is the header with each column's unit, the first column names the rows, and a last row starting Total becomes the total under a rule. More rows than a slide's body holds are refused: total the rest or split the slide. State the finding in the title.",
+  props: {
+    title: text("", titleMeaning),
+    ...tableProps([
+      ["Segment", "FY26 revenue, $M", "Share, %", "Growth, %"],
+      ["Enterprise", "18.6", "37", "18"],
+      ["Mid-market", "14.9", "30", "14"],
+      ["Small business", "7.9", "16", "4"],
+      ["Partners", "3.0", "6", "−6"],
+      ["Public sector", "2.9", "6", "21"],
+      ["Online", "2.6", "5", "37"],
+      ["Total", "49.9", "100", "13"],
+    ]),
+    source: sourceProperty,
+  },
+  variants: [],
+  build: (props, kit) => tableFrame("table", "Table", props, kit, false, "{layout.region.body.w}", props.title.trim()),
+  advice: tableAdvice,
 })

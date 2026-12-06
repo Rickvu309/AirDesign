@@ -1,415 +1,439 @@
 {
   "block": "table",
-  "definition": "sha256:56d44c7566510fb432fce53614535f91deeb53235df6574fc4d4f70b96936669",
-  "checklist": "sha256:c3252d97bbde5ba4ed59b9aedee319528d6f5661b90dc4e2dd1766e5d626a8d0",
+  "definition": "sha256:2930e3c4e4084b2378bbb998338bc116d80576dff23c458195fd0f684e5f1e35",
+  "checklist": "sha256:400e60b319620918c0ce54b0625a2299f20517409d83cdeb6c5b07ee4cdfa7ba",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
-  "date": "2026-12-04",
+  "date": "2026-12-06",
   "images": {
-    "clinical": "sha256:65712a50226093d71459d921f7c7366ffb1c9a477addb104e6b0b462617b4217",
-    "consulting": "sha256:99726c61d3652e30ce2f2b2205af0c98806ab1944324a80f994f0307f7e9e1c5",
-    "editorial": "sha256:c34fc1c2053be6e661d69aa6c1c810ba289a3e657c537986ab75fd63596942fd",
-    "midnight": "sha256:a5426fe80b6302ade4de23b44af65ea470e9e866cf8fad8c95dd538844f0c1b3",
-    "neutral": "sha256:90e70a84796c2e50bdf3b304377f680d02e3cb7beb856f1e3475f58ca9af4d59",
-    "technical": "sha256:836baaf58cd8dc4206cbe3943c674b85cc77b3dedc00f64641ee46d883ef2a8c"
+    "clinical": "sha256:90d5e30945f53b078f8ed78c5dd4131486e3951cf2120a55861bab99c2d964cb",
+    "consulting": "sha256:4d516df5796b4b527dfc01572e2b338c48258829094fee1a94629822dc67b669",
+    "editorial": "sha256:df1b38919e6a34580a1fa49df41e6fad141aae13778506389a06053ef68e2164",
+    "midnight": "sha256:e04db5219b3c27264018cc309221a99e9c8dd39a4e55deab251304c7f1c917fd",
+    "neutral": "sha256:1ac7d7084b7272d99cb0befabf4614e1975b2f1e2ac70e243b990cdde2fa2db8",
+    "technical": "sha256:0298d60ba46cfab816bc248bb6b83f490704acc68207cf0879ec8fbc2ad770ef"
   },
   "answers": {
     "clinical": {
       "table-exact": {
         "answer": "yes",
-        "evidence": "The reader can look up $18.6M for Enterprise and $14.9M for Mid-market directly from the printed decimals."
+        "evidence": "The Enterprise row gives 18.6 million and 37 percent, and the rollup supplies 49.9 million."
       },
       "table-compare-down": {
         "answer": "yes",
-        "evidence": "The Share figures 37, 30 and 16 form one right-aligned stack across the first three segments."
+        "evidence": "Read down Share from 37 for Enterprise to 30 for Mid-market and 16 for Small business."
       },
       "table-order": {
         "answer": "yes",
-        "evidence": "Enterprise heads the revenue ranking at 18.6 and Online ends the detail rows at 2.6, with each intervening amount stepping down."
+        "evidence": "The segments start with the headline's 37 percent and descend to Online at 5 percent."
       },
       "table-totals": {
         "answer": "yes",
-        "evidence": "A dark rule below Online introduces the final row, where Total and 49.9 are visibly heavier than the detail figures."
+        "evidence": "Online ends the detail, then a dark full-width rule introduces the bold Total and 49.9."
       },
       "table-no-vertical-rules": {
         "answer": "yes",
-        "evidence": "The thin gray lines run across the rows, leaving open white space between the 18.6 and 37 entries in Enterprise."
+        "evidence": "The white stretch between 18.6 and 37 is uninterrupted across the Enterprise row."
       },
       "table-equal-widths": {
         "answer": "yes",
-        "evidence": "The right edges of 49.9, 100 and 13 progress in equal-looking steps even though the revenue heading spans much more text than Share."
+        "evidence": "The Share right edge is midway between the revenue and growth right edges even with the longer revenue header."
       },
       "table-units": {
         "answer": "yes",
-        "evidence": "The header over 18.6 carries $M, the two headers over 37 and 18 each carry %, and Segment heads the names."
+        "evidence": "The header specifies $M for FY26 revenue and percent for both Share and Growth."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The heavy Enterprise headline is charcoal on white and the smaller FY26 revenue heading is dark slate."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The Partners label sits on the same ruled row as 3.0, 6 and −6, making that set of figures easy to locate."
+        "evidence": "Partners labels the row containing 3.0, 6 and −6 immediately across from it."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The source describes figures by segment, and the left header calls that grouping Segment above names such as Enterprise and Mid-market."
+        "evidence": "Enterprise is spelled the same in the headline and the first Segment row."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "There are no category labels beside horizontal bars. Enterprise begins a text row with three printed numbers separated by white space."
+        "evidence": "There are no horizontal bars. Enterprise and Mid-market sit in a left-aligned Segment column."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The blue-gray Segment and Share headers are distinct on white, and the bolder Enterprise label is darker still."
+        "evidence": "The bold Public sector text reads dark against unshaded white."
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "The light separators bracket Mid-market and Small business in consecutive rows, with all four positions occupied in both rows."
+        "evidence": "A fine rule and cell padding separate Mid-market from Small business, with no blank record between them."
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "In the Public sector row, both the bold name and regular-weight 2.9 read as dark ink on white."
+        "evidence": "The Online cells use near-black text on the same white ground as the cells above."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "The dark minus sign and digit in the Partners growth value −6 are both clear against the white cell."
+        "evidence": "The minus sign and 6 in the Partners growth value are both dark on white."
       },
       "source-line-specific": {
         "answer": "yes",
-        "evidence": "The footer credits an AirDesign worked example, specifying the FY26 segment revenue and growth figures and marking them simulated."
+        "evidence": "The footer identifies the AirDesign worked example on FY26 revenue and growth by segment and flags it as simulated."
       },
       "source-line-contrast": {
         "answer": "yes",
-        "evidence": "The smaller blue-gray credit immediately under Total stays legible on white through the final simulated qualifier."
+        "evidence": "The small slate-blue footer stays distinct on white through the closing parenthesis of simulated."
       }
     },
     "consulting": {
       "table-exact": {
         "answer": "yes",
-        "evidence": "The summary row gives three directly readable figures, 49.9 for revenue, 100 for share and 13 for growth."
+        "evidence": "Public sector and Partners both show 6 for share, but their printed 2.9 and 3.0 revenue figures preserve the distinction."
       },
       "table-compare-down": {
         "answer": "yes",
-        "evidence": "In the far-right growth column, Partners’ −6 sits above Public sector’s 21 and Online’s 37 on a common numeric edge."
+        "evidence": "Growth comparisons stay at the far right, where 18, 14 and 4 sit on successive rows."
       },
       "table-order": {
         "answer": "yes",
-        "evidence": "The body follows decreasing FY26 revenue, including the close sequence of Partners at 3.0, Public sector at 2.9 and Online at 2.6."
+        "evidence": "After Small business at a 16 percent share come Partners and Public sector at 6, ordered 3.0 before 2.9 in revenue."
       },
       "table-totals": {
         "answer": "yes",
-        "evidence": "The bottom 100 and 13 are bold and sit on the far side of the strong horizontal line under the six segment rows."
+        "evidence": "The last entry reads Total with bold 100 and 13 under a stronger divider than the preceding gray row lines."
       },
       "table-no-vertical-rules": {
         "answer": "yes",
-        "evidence": "Share and Growth are divided by a blank stretch of white, while the dark stroke below the headings runs horizontally across both."
+        "evidence": "Light horizontal lines carry across the entire table, leaving clear open space between the three right-justified number groups."
       },
       "table-equal-widths": {
         "answer": "yes",
-        "evidence": "The end of the long FY26 revenue heading, the end of Share and the end of Growth appear at evenly spaced column edges."
+        "evidence": "The three right-aligned numeric lanes step across the page at even intervals from 49.9 to 100 to 13."
       },
       "table-units": {
         "answer": "yes",
-        "evidence": "The money heading ends in $M and both rate headings end in a percent sign, so the bare numbers have units above them."
+        "evidence": "The two rate headers each carry a percent sign and the dollar amount column is explicitly marked in millions."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The large navy line above the table and the gray Segment heading both stand clear of the white background."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Small business is the left anchor of the row containing 7.9, 16 and 4, with a light hairline separating it from Partners."
+        "evidence": "Mid-market shares its row with 14.9 and 30, below the Enterprise line and above Small business."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Growth is the word printed over the rightmost figures and the same word appears in the source description of the worked example."
+        "evidence": "FY26 revenue in the large lead line is repeated in the table header, which adds the $M unit."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "The exhibit has no horizontal bars with category labels. The left-justified Small business label introduces a row of tabular entries."
+        "evidence": "No bar categories appear. Mid-market and Small business begin at the same left margin in the table."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Mid-market and Small business stand out in heavy dark letters, with the smaller warm-gray Growth header also legible on white."
+        "evidence": "Partners is set in a dark bold face and is easy to pick out on its white detail row."
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "The row containing 3.0, 6 and −6 follows the 7.9 row with ordinary padding and a fine line between them."
+        "evidence": "The three numeric lanes all carry data, including the middle lane's repeated 6 in two consecutive rows."
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "The Small business name and its three black figures are readable on the same white surface across the full row."
+        "evidence": "Dark 14.9 and 30 in the Mid-market cells retain strong contrast on plain white."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "In the share stack, the dark 16 for Small business and the two 6s below it stay distinct in regular weight on white."
+        "evidence": "The 2.6 at the bottom of the detail revenue column is dark and unshaded against white."
       },
       "source-line-specific": {
         "answer": "yes",
-        "evidence": "The line below the table calls out AirDesign’s simulated FY26 revenue and growth by segment worked example as the source."
+        "evidence": "Below Total, the source names AirDesign as the worked example's origin and specifies the simulated FY26 segment revenue and growth material."
       },
       "source-line-contrast": {
         "answer": "yes",
-        "evidence": "The warm-gray footer can be read from Source through AirDesign worked example on the plain white under the last row."
+        "evidence": "The gray footer is darker than the nearby divider lines, and the words AirDesign worked example are legible on white."
       }
     },
     "editorial": {
       "table-exact": {
         "answer": "yes",
-        "evidence": "Partners and Public sector can be distinguished by their exact revenue entries, 3.0 and 2.9, even though both have a share of 6."
+        "evidence": "The warm-paper exhibit preserves the decimal in Partners revenue at 3.0 and explicitly prints its negative growth."
       },
       "table-compare-down": {
         "answer": "yes",
-        "evidence": "The amounts 7.9, 3.0 and 2.9 line up one below another in the revenue column, where the decimal positions align."
+        "evidence": "The 7.9, 3.0 and 2.9 amounts share a right edge under FY26 revenue, making those segments directly comparable."
       },
       "table-order": {
         "answer": "yes",
-        "evidence": "Small business at 7.9 lands between Mid-market at 14.9 and Partners at 3.0 in a descending revenue sequence."
+        "evidence": "The largest revenue segment, Enterprise, is first, followed by 14.9 for Mid-market and 7.9 for Small business."
       },
       "table-totals": {
         "answer": "yes",
-        "evidence": "Below Online, a dark cross-table stroke introduces the bold baseline carrying Total, 49.9, 100 and 13."
+        "evidence": "A near-black line separates the last light-ruled detail row from the heavier bottom row showing 100 percent share."
       },
       "table-no-vertical-rules": {
         "answer": "yes",
-        "evidence": "The cream background is uninterrupted between the Public sector figures 6 and 21, with pale horizontal separators above and below them."
+        "evidence": "Cream space between Segment and FY26 revenue stays open from the header through Total, with strokes running only across rows."
       },
       "table-equal-widths": {
         "answer": "yes",
-        "evidence": "The gap from the right edge of Enterprise’s 18.6 to 37 looks equal to the next step to 18, across the three numeric columns."
+        "evidence": "The far edge of the short Share header is as far from Growth as it is from the longer FY26 revenue heading."
       },
       "table-units": {
         "answer": "yes",
-        "evidence": "Share and Growth explicitly carry %, while FY26 revenue has $M printed on the same line as its name."
+        "evidence": "Share and Growth each show %, and the revenue label includes $M after FY26 revenue."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The near-black 37% headline and darker taupe column headings stand against the cream page."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Public sector aligns horizontally with 2.9, 6 and 21, and the Growth header sits directly over the 21 column."
+        "evidence": "Small business begins the single ruled band where the numbers 7.9, 16 and 4 appear."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "FY26 revenue is written out above the decimal amounts and recurs in the caption describing the segment data."
+        "evidence": "The footer calls the breakdown by segment and the left column names it Segment."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "There are no category labels beside bars. Public sector is a bold row name followed by the text values 2.9, 6 and 21."
+        "evidence": "There are no horizontal bars. The warmly shaded exhibit uses bold row labels such as Small business beside printed figures."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The dark Public sector letters stand out on cream, and the brown Share header is distinct from the same background."
+        "evidence": "The prominent Mid-market row label uses nearly black strokes on the paper-toned field."
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "Partners and Public sector occupy consecutive filled rows with breathing room around the fine divider between them."
+        "evidence": "Public sector and Online occupy adjoining, fully populated rows with only a thin gray rule and normal padding between their baselines."
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "The dark 18.6 and bold Enterprise label both stand out on the warm paper-colored fill of their row."
+        "evidence": "The 2.9 and 21 on the Public sector line are sharp dark figures on the pale cream surface."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "The dark decimal points remain visible on cream in adjacent revenue values 3.0 and 2.9."
+        "evidence": "The numeric 7.9 and 16 read as near-black against the warm page, without shaded cells underneath."
       },
       "source-line-specific": {
         "answer": "yes",
-        "evidence": "The footer identifies a worked example by AirDesign and gives the subject, FY26 revenue and growth by segment, and the simulated status."
+        "evidence": "The citation below the bottom line calls out the simulated FY26 revenue and growth by segment example by AirDesign."
       },
       "source-line-contrast": {
         "answer": "yes",
-        "evidence": "The brown-gray FY26 wording and the parenthetical at the end of the credit are clear against the warm cream margin."
+        "evidence": "Brown-gray type on cream makes FY26 revenue and growth legible in the lighter-weight footer."
       }
     },
     "midnight": {
       "table-exact": {
         "answer": "yes",
-        "evidence": "The table exposes the signed growth values directly, including −6 for Partners and 37 for Online."
+        "evidence": "The light-on-dark cells give exact side-by-side inputs, including 14.9 million and 14 percent growth for Mid-market."
       },
       "table-compare-down": {
         "answer": "yes",
-        "evidence": "The white share numbers 6 for Public sector and 5 for Online are vertically stacked on the same right edge beneath Share."
+        "evidence": "At the far right, the −6 for Partners is vertically aligned with the 21 for Public sector and 37 for Online."
       },
       "table-order": {
         "answer": "yes",
-        "evidence": "The first metric falls from 18.6 to 2.6 down the detail rows, placing the fast-growing Online segment last by revenue."
+        "evidence": "The displayed shares fall 37, 30, 16, 6, 6, 5 before the total, putting the lead segment at the top."
       },
       "table-totals": {
         "answer": "yes",
-        "evidence": "A bright horizontal rule separates Online from the bottom Total row, whose white numerals have a visibly heavier stroke."
+        "evidence": "A bright hairline above bold white Total separates the rollup from the dark detail dividers and Online."
       },
       "table-no-vertical-rules": {
         "answer": "yes",
-        "evidence": "Unbroken navy spans the gaps between the numeric groups, with faint row lines and brighter horizontal rules at the header and total."
+        "evidence": "The dark field remains open between revenue, share and growth, and the fine slate lines run horizontally."
       },
       "table-equal-widths": {
         "answer": "yes",
-        "evidence": "On the bright total row, the three numeric fields land at visually regular intervals aligned with the corresponding headings."
+        "evidence": "The light 18.6, 37 and 18 in the top data row terminate at evenly spaced right edges despite different heading lengths."
       },
       "table-units": {
         "answer": "yes",
-        "evidence": "The muted blue-gray headings above the white numerals show $M for FY26 revenue and % for each of Share and Growth."
+        "evidence": "The slate heading row distinguishes dollar millions on revenue from percentages on the two columns to its right."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The headline is bright white and the smaller headings are light blue-gray on a very dark navy background."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The white Online label anchors the bottom detail row containing 2.6, 5 and 37 immediately above the bright rule."
+        "evidence": "Online sits on its own line beside 2.6, 5 and 37 directly above the white total divider."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The headings use revenue and growth, which are both spelled out again in the source line below the navy table."
+        "evidence": "The white headline uses Enterprise, and the same unabridged word heads the first dark detail row."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "There are no horizontal bars with labels. On the navy surface, bold white Online aligns with three white numeric entries."
+        "evidence": "No horizontal bars are shown. White segment labels face three columns of right-aligned numbers."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The light slate Growth heading reads clearly on navy, as do the brighter white segment labels beneath the header rule."
+        "evidence": "Small business is bright white on the deep navy row and substantially brighter than the rules around it."
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "The filled Online row goes straight to the filled Total row with a brighter rule and ordinary cell padding between them."
+        "evidence": "The navy space around each text line comes from padding. A single muted line separates the populated Partners and Public sector rows."
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "The Partners name and the 3.0, 6 and −6 across its row are bright against an even dark navy fill."
+        "evidence": "The 3.0 and 6 in the Partners row are near-white on navy, with no fill reducing their contrast."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "The white 21 and 37 in the last two detail rows of Growth have crisp edges against the dark field."
+        "evidence": "The total revenue figure 49.9 is bright white and bold on the dark field below the line."
       },
       "source-line-specific": {
         "answer": "yes",
-        "evidence": "The credit beneath the bright Total row names AirDesign’s worked example and narrows it to simulated FY26 segment revenue and growth."
+        "evidence": "The footer identifies the AirDesign FY26 segment revenue and growth worked example and ends with the simulated qualifier."
       },
       "source-line-contrast": {
         "answer": "yes",
-        "evidence": "The pale slate AirDesign credit is clearly visible against navy below the brighter white totals."
+        "evidence": "The subdued blue-gray source remains clearly lighter than the navy around it, including the small word simulated."
       }
     },
     "neutral": {
       "table-exact": {
         "answer": "yes",
-        "evidence": "The Online row supplies 2.6, 5 and 37 as exact lookups for its revenue, share and growth."
+        "evidence": "The values distinguish Small business at 7.9 million from Partners at 3.0 million and provide the 49.9 million rollup."
       },
       "table-compare-down": {
         "answer": "yes",
-        "evidence": "Under FY26 revenue, Online’s 2.6 aligns under Public sector’s 2.9 and Partners’ 3.0 for a vertical comparison."
+        "evidence": "Compare 6 for Public sector with 5 for Online by moving straight down the right-aligned Share column."
       },
       "table-order": {
         "answer": "yes",
-        "evidence": "The detail rows are ranked by dollar revenue, with Public sector and Online below Partners even though both have higher growth."
+        "evidence": "Online ends the detail because its 2.6 million and 5 percent are smallest, just below Public sector at 2.9 and 6."
       },
       "table-totals": {
         "answer": "yes",
-        "evidence": "The bold 49.9 follows the last detail amount of 2.6 below a black full-width separator."
+        "evidence": "The 49.9, 100 and 13 appear in heavier type at the bottom under a straight dark rule."
       },
       "table-no-vertical-rules": {
         "answer": "yes",
-        "evidence": "Only the horizontal row dividers cross the whitespace around the numeric stacks, leaving the columns open between Share and Growth."
+        "evidence": "The space to the left of each right-aligned percentage is blank across the table, while pale lines mark the horizontal bands."
       },
       "table-equal-widths": {
         "answer": "yes",
-        "evidence": "The three Mid-market figures 14.9, 30 and 14 terminate at evenly spaced right edges beneath headings of different lengths."
+        "evidence": "The right edges at the 7.9, 16 and 4 entries in the Small business row have matching gaps between them."
       },
       "table-units": {
         "answer": "yes",
-        "evidence": "The header makes 49.9 a dollar-millions total and places both 100 and 13 beneath headings marked %."
+        "evidence": "The money column says FY26 revenue, $M, and each percentage column supplies its own % notation."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark headline lettering and a charcoal-gray Share header stand well clear of the white canvas."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The bold Total label occupies the same baseline as the bold 49.9, 100 and 13 directly below the bottom rule."
+        "evidence": "The Public sector label points across the ruled row to 2.9 revenue and 21 growth."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The attribution describes revenue and growth by segment, matching the terms Segment, FY26 revenue and Growth across the table header."
+        "evidence": "The opening statement's Enterprise name is carried into the first row unchanged."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "The exhibit has no horizontal bars. Mid-market is a left-aligned row label opposite the three numbers 14.9, 30 and 14."
+        "evidence": "The exhibit has no bar marks. Its bold left-hand Online label aligns to the row with 2.6, 5 and 37."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The gray FY26 revenue header remains clear against white, and Online is set in heavier near-black lettering."
+        "evidence": "The dark bold Enterprise and Small business labels remain crisp on the white detail rows."
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "Public sector and Online each have entries in the same four columns and are separated by a thin line and the regular row spacing."
+        "evidence": "Every band in the body carries a segment and three metrics, with the last populated band immediately followed by the summary divider."
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "Mid-market and the adjacent 14.9, 30 and 14 use dark lettering across the white row."
+        "evidence": "The detail values 37 and 18 on the Enterprise line are near-black against the blank white row."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "The bold summary value 100 is dark and distinct on white, and the regular-weight 5 directly above it is also clear."
+        "evidence": "Single-digit details such as 4 in the growth column are dark enough to stand out on white without bold weight."
       },
       "source-line-specific": {
         "answer": "yes",
-        "evidence": "The source points to a particular AirDesign example by period and measures, calling the FY26 segment figures simulated."
+        "evidence": "The fine print below the rule names AirDesign's worked example and specifies FY26, segment revenue and growth, and simulated data."
       },
       "source-line-contrast": {
         "answer": "yes",
-        "evidence": "The gray attribution below the left edge of the table stays readable on white through revenue and growth by segment."
+        "evidence": "The gray source text reads cleanly against white, including the phrase by segment at its right end."
       }
     },
     "technical": {
       "table-exact": {
         "answer": "yes",
-        "evidence": "The revenue cells preserve a trailing decimal in Partners’ 3.0 and print the nearby Public sector amount as 2.9."
+        "evidence": "The cool-tinted sheet prints 3.0 and 2.9 million separately and shows total growth as the exact displayed 13 percent."
       },
       "table-compare-down": {
         "answer": "yes",
-        "evidence": "The first three growth entries 18, 14 and 4 read straight down along the far-right edge under Growth."
+        "evidence": "The revenue values 18.6, 14.9 and 7.9 line up down the first numeric column on successive detail rows."
       },
       "table-order": {
         "answer": "yes",
-        "evidence": "The revenue column starts with 18.6 and 14.9, continues through 7.9 and 3.0, then ends the detail at 2.9 and 2.6 in descending order."
+        "evidence": "The ranking follows the revenue finding from Enterprise through Mid-market and Small business, ending at Online's 2.6."
       },
       "table-totals": {
         "answer": "yes",
-        "evidence": "The dark rule near the foot of the compact table sits over a final heavy Total row, after the Online detail."
+        "evidence": "After Online, the navy rule leads into dark bold Total and 49.9, 100 and 13 on their own line."
       },
       "table-no-vertical-rules": {
         "answer": "yes",
-        "evidence": "The cool pale background runs across the space from each segment name to the first number, and the only strokes spanning that gap are horizontal."
+        "evidence": "The cool background fills the gap between the right-aligned Share and Growth figures without an upright divider."
       },
       "table-equal-widths": {
         "answer": "yes",
-        "evidence": "Following the header baseline from the $M suffix to the two percent suffixes shows three regularly spaced numeric column ends."
+        "evidence": "The rightmost digits of 2.6, 5 and 37 are spaced evenly across the Online row even though the first value is longer."
       },
       "table-units": {
         "answer": "yes",
-        "evidence": "The compact header spells out the three metric units on one line with FY26 revenue, $M, Share, % and Growth, %."
+        "evidence": "The three quantitative headings read FY26 revenue, $M and two separately marked percent measures, Share and Growth."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Both the navy main finding and the smaller blue-gray Growth heading have a pale cool background."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Enterprise is the bold label just below the header rule, lined up with 18.6, 37 and 18 across that first data row."
+        "evidence": "The Partners row label sits level with 3.0 and −6 within a single band between fine rules."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The source uses by segment for the named groups, matching Segment above names like Partners and Public sector."
+        "evidence": "The data headings use revenue and growth, the same terms printed in the source description below Total."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No category labels sit beside horizontal bars. The compact pale table shows text-only rows such as Partners with 3.0, 6 and −6."
+        "evidence": "No bar categories appear. The cool-background sheet uses a Segment heading above left-aligned business names."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The blue-gray FY26 heading stays readable on the pale blue-gray fill, with Small business in even darker bold text."
+        "evidence": "Bold navy Public sector and Online text stand off the pale blue-gray background."
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "The six detail rows advance in tight, even line spacing from Enterprise to Online, with values present beneath every heading."
+        "evidence": "The compact rows from Small business to Public sector are contiguous, with consistent padding and thin horizontal rules."
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "The lower Online row uses deep navy for both the label and the regular-weight numbers against the light cool background."
+        "evidence": "The navy 16 and 4 in the Small business cells stay clear of the pale tint behind them."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "The dark 14.9 and 7.9 are clearly visible in neighboring revenue cells, including their decimal points, on the pale tint."
+        "evidence": "The trailing zero in 3.0 and the minus stroke in −6 are both clearly dark on the blue-white ground."
       },
       "source-line-specific": {
         "answer": "yes",
-        "evidence": "The line under 49.9 credits the simulated AirDesign worked example and identifies it as FY26 revenue and growth broken out by segment."
+        "evidence": "The bottom source credits a named AirDesign worked example and describes its scope as simulated FY26 revenue and growth for the segments shown."
       },
       "source-line-contrast": {
         "answer": "yes",
-        "evidence": "The blue-gray source text stands out on the pale cool field, including the final simulated qualifier after segment."
+        "evidence": "The lowermost line uses dark blue-gray type, with the final simulated tag distinct from the light cool background."
       }
     }
   },
@@ -1306,6 +1330,417 @@
           "source-line-contrast": {
             "answer": "yes",
             "evidence": "The smaller blue-gray attribution remains distinct from the pale cool background, including the final word simulated."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:56d44c7566510fb432fce53614535f91deeb53235df6574fc4d4f70b96936669",
+      "checklist": "sha256:c3252d97bbde5ba4ed59b9aedee319528d6f5661b90dc4e2dd1766e5d626a8d0",
+      "images": {
+        "clinical": "sha256:65712a50226093d71459d921f7c7366ffb1c9a477addb104e6b0b462617b4217",
+        "consulting": "sha256:99726c61d3652e30ce2f2b2205af0c98806ab1944324a80f994f0307f7e9e1c5",
+        "editorial": "sha256:c34fc1c2053be6e661d69aa6c1c810ba289a3e657c537986ab75fd63596942fd",
+        "midnight": "sha256:a5426fe80b6302ade4de23b44af65ea470e9e866cf8fad8c95dd538844f0c1b3",
+        "neutral": "sha256:90e70a84796c2e50bdf3b304377f680d02e3cb7beb856f1e3475f58ca9af4d59",
+        "technical": "sha256:836baaf58cd8dc4206cbe3943c674b85cc77b3dedc00f64641ee46d883ef2a8c"
+      },
+      "date": "2026-12-04",
+      "answers": {
+        "clinical": {
+          "table-exact": {
+            "answer": "yes",
+            "evidence": "The reader can look up $18.6M for Enterprise and $14.9M for Mid-market directly from the printed decimals."
+          },
+          "table-compare-down": {
+            "answer": "yes",
+            "evidence": "The Share figures 37, 30 and 16 form one right-aligned stack across the first three segments."
+          },
+          "table-order": {
+            "answer": "yes",
+            "evidence": "Enterprise heads the revenue ranking at 18.6 and Online ends the detail rows at 2.6, with each intervening amount stepping down."
+          },
+          "table-totals": {
+            "answer": "yes",
+            "evidence": "A dark rule below Online introduces the final row, where Total and 49.9 are visibly heavier than the detail figures."
+          },
+          "table-no-vertical-rules": {
+            "answer": "yes",
+            "evidence": "The thin gray lines run across the rows, leaving open white space between the 18.6 and 37 entries in Enterprise."
+          },
+          "table-equal-widths": {
+            "answer": "yes",
+            "evidence": "The right edges of 49.9, 100 and 13 progress in equal-looking steps even though the revenue heading spans much more text than Share."
+          },
+          "table-units": {
+            "answer": "yes",
+            "evidence": "The header over 18.6 carries $M, the two headers over 37 and 18 each carry %, and Segment heads the names."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The Partners label sits on the same ruled row as 3.0, 6 and −6, making that set of figures easy to locate."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The source describes figures by segment, and the left header calls that grouping Segment above names such as Enterprise and Mid-market."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no category labels beside horizontal bars. Enterprise begins a text row with three printed numbers separated by white space."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The blue-gray Segment and Share headers are distinct on white, and the bolder Enterprise label is darker still."
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "The light separators bracket Mid-market and Small business in consecutive rows, with all four positions occupied in both rows."
+          },
+          "cell-contrast": {
+            "answer": "yes",
+            "evidence": "In the Public sector row, both the bold name and regular-weight 2.9 read as dark ink on white."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "The dark minus sign and digit in the Partners growth value −6 are both clear against the white cell."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "The footer credits an AirDesign worked example, specifying the FY26 segment revenue and growth figures and marking them simulated."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "The smaller blue-gray credit immediately under Total stays legible on white through the final simulated qualifier."
+          }
+        },
+        "consulting": {
+          "table-exact": {
+            "answer": "yes",
+            "evidence": "The summary row gives three directly readable figures, 49.9 for revenue, 100 for share and 13 for growth."
+          },
+          "table-compare-down": {
+            "answer": "yes",
+            "evidence": "In the far-right growth column, Partners’ −6 sits above Public sector’s 21 and Online’s 37 on a common numeric edge."
+          },
+          "table-order": {
+            "answer": "yes",
+            "evidence": "The body follows decreasing FY26 revenue, including the close sequence of Partners at 3.0, Public sector at 2.9 and Online at 2.6."
+          },
+          "table-totals": {
+            "answer": "yes",
+            "evidence": "The bottom 100 and 13 are bold and sit on the far side of the strong horizontal line under the six segment rows."
+          },
+          "table-no-vertical-rules": {
+            "answer": "yes",
+            "evidence": "Share and Growth are divided by a blank stretch of white, while the dark stroke below the headings runs horizontally across both."
+          },
+          "table-equal-widths": {
+            "answer": "yes",
+            "evidence": "The end of the long FY26 revenue heading, the end of Share and the end of Growth appear at evenly spaced column edges."
+          },
+          "table-units": {
+            "answer": "yes",
+            "evidence": "The money heading ends in $M and both rate headings end in a percent sign, so the bare numbers have units above them."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Small business is the left anchor of the row containing 7.9, 16 and 4, with a light hairline separating it from Partners."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Growth is the word printed over the rightmost figures and the same word appears in the source description of the worked example."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The exhibit has no horizontal bars with category labels. The left-justified Small business label introduces a row of tabular entries."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Mid-market and Small business stand out in heavy dark letters, with the smaller warm-gray Growth header also legible on white."
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "The row containing 3.0, 6 and −6 follows the 7.9 row with ordinary padding and a fine line between them."
+          },
+          "cell-contrast": {
+            "answer": "yes",
+            "evidence": "The Small business name and its three black figures are readable on the same white surface across the full row."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "In the share stack, the dark 16 for Small business and the two 6s below it stay distinct in regular weight on white."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "The line below the table calls out AirDesign’s simulated FY26 revenue and growth by segment worked example as the source."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "The warm-gray footer can be read from Source through AirDesign worked example on the plain white under the last row."
+          }
+        },
+        "editorial": {
+          "table-exact": {
+            "answer": "yes",
+            "evidence": "Partners and Public sector can be distinguished by their exact revenue entries, 3.0 and 2.9, even though both have a share of 6."
+          },
+          "table-compare-down": {
+            "answer": "yes",
+            "evidence": "The amounts 7.9, 3.0 and 2.9 line up one below another in the revenue column, where the decimal positions align."
+          },
+          "table-order": {
+            "answer": "yes",
+            "evidence": "Small business at 7.9 lands between Mid-market at 14.9 and Partners at 3.0 in a descending revenue sequence."
+          },
+          "table-totals": {
+            "answer": "yes",
+            "evidence": "Below Online, a dark cross-table stroke introduces the bold baseline carrying Total, 49.9, 100 and 13."
+          },
+          "table-no-vertical-rules": {
+            "answer": "yes",
+            "evidence": "The cream background is uninterrupted between the Public sector figures 6 and 21, with pale horizontal separators above and below them."
+          },
+          "table-equal-widths": {
+            "answer": "yes",
+            "evidence": "The gap from the right edge of Enterprise’s 18.6 to 37 looks equal to the next step to 18, across the three numeric columns."
+          },
+          "table-units": {
+            "answer": "yes",
+            "evidence": "Share and Growth explicitly carry %, while FY26 revenue has $M printed on the same line as its name."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Public sector aligns horizontally with 2.9, 6 and 21, and the Growth header sits directly over the 21 column."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "FY26 revenue is written out above the decimal amounts and recurs in the caption describing the segment data."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no category labels beside bars. Public sector is a bold row name followed by the text values 2.9, 6 and 21."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The dark Public sector letters stand out on cream, and the brown Share header is distinct from the same background."
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "Partners and Public sector occupy consecutive filled rows with breathing room around the fine divider between them."
+          },
+          "cell-contrast": {
+            "answer": "yes",
+            "evidence": "The dark 18.6 and bold Enterprise label both stand out on the warm paper-colored fill of their row."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "The dark decimal points remain visible on cream in adjacent revenue values 3.0 and 2.9."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "The footer identifies a worked example by AirDesign and gives the subject, FY26 revenue and growth by segment, and the simulated status."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "The brown-gray FY26 wording and the parenthetical at the end of the credit are clear against the warm cream margin."
+          }
+        },
+        "midnight": {
+          "table-exact": {
+            "answer": "yes",
+            "evidence": "The table exposes the signed growth values directly, including −6 for Partners and 37 for Online."
+          },
+          "table-compare-down": {
+            "answer": "yes",
+            "evidence": "The white share numbers 6 for Public sector and 5 for Online are vertically stacked on the same right edge beneath Share."
+          },
+          "table-order": {
+            "answer": "yes",
+            "evidence": "The first metric falls from 18.6 to 2.6 down the detail rows, placing the fast-growing Online segment last by revenue."
+          },
+          "table-totals": {
+            "answer": "yes",
+            "evidence": "A bright horizontal rule separates Online from the bottom Total row, whose white numerals have a visibly heavier stroke."
+          },
+          "table-no-vertical-rules": {
+            "answer": "yes",
+            "evidence": "Unbroken navy spans the gaps between the numeric groups, with faint row lines and brighter horizontal rules at the header and total."
+          },
+          "table-equal-widths": {
+            "answer": "yes",
+            "evidence": "On the bright total row, the three numeric fields land at visually regular intervals aligned with the corresponding headings."
+          },
+          "table-units": {
+            "answer": "yes",
+            "evidence": "The muted blue-gray headings above the white numerals show $M for FY26 revenue and % for each of Share and Growth."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The white Online label anchors the bottom detail row containing 2.6, 5 and 37 immediately above the bright rule."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The headings use revenue and growth, which are both spelled out again in the source line below the navy table."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no horizontal bars with labels. On the navy surface, bold white Online aligns with three white numeric entries."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The light slate Growth heading reads clearly on navy, as do the brighter white segment labels beneath the header rule."
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "The filled Online row goes straight to the filled Total row with a brighter rule and ordinary cell padding between them."
+          },
+          "cell-contrast": {
+            "answer": "yes",
+            "evidence": "The Partners name and the 3.0, 6 and −6 across its row are bright against an even dark navy fill."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "The white 21 and 37 in the last two detail rows of Growth have crisp edges against the dark field."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "The credit beneath the bright Total row names AirDesign’s worked example and narrows it to simulated FY26 segment revenue and growth."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "The pale slate AirDesign credit is clearly visible against navy below the brighter white totals."
+          }
+        },
+        "neutral": {
+          "table-exact": {
+            "answer": "yes",
+            "evidence": "The Online row supplies 2.6, 5 and 37 as exact lookups for its revenue, share and growth."
+          },
+          "table-compare-down": {
+            "answer": "yes",
+            "evidence": "Under FY26 revenue, Online’s 2.6 aligns under Public sector’s 2.9 and Partners’ 3.0 for a vertical comparison."
+          },
+          "table-order": {
+            "answer": "yes",
+            "evidence": "The detail rows are ranked by dollar revenue, with Public sector and Online below Partners even though both have higher growth."
+          },
+          "table-totals": {
+            "answer": "yes",
+            "evidence": "The bold 49.9 follows the last detail amount of 2.6 below a black full-width separator."
+          },
+          "table-no-vertical-rules": {
+            "answer": "yes",
+            "evidence": "Only the horizontal row dividers cross the whitespace around the numeric stacks, leaving the columns open between Share and Growth."
+          },
+          "table-equal-widths": {
+            "answer": "yes",
+            "evidence": "The three Mid-market figures 14.9, 30 and 14 terminate at evenly spaced right edges beneath headings of different lengths."
+          },
+          "table-units": {
+            "answer": "yes",
+            "evidence": "The header makes 49.9 a dollar-millions total and places both 100 and 13 beneath headings marked %."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The bold Total label occupies the same baseline as the bold 49.9, 100 and 13 directly below the bottom rule."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The attribution describes revenue and growth by segment, matching the terms Segment, FY26 revenue and Growth across the table header."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The exhibit has no horizontal bars. Mid-market is a left-aligned row label opposite the three numbers 14.9, 30 and 14."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The gray FY26 revenue header remains clear against white, and Online is set in heavier near-black lettering."
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "Public sector and Online each have entries in the same four columns and are separated by a thin line and the regular row spacing."
+          },
+          "cell-contrast": {
+            "answer": "yes",
+            "evidence": "Mid-market and the adjacent 14.9, 30 and 14 use dark lettering across the white row."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "The bold summary value 100 is dark and distinct on white, and the regular-weight 5 directly above it is also clear."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "The source points to a particular AirDesign example by period and measures, calling the FY26 segment figures simulated."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "The gray attribution below the left edge of the table stays readable on white through revenue and growth by segment."
+          }
+        },
+        "technical": {
+          "table-exact": {
+            "answer": "yes",
+            "evidence": "The revenue cells preserve a trailing decimal in Partners’ 3.0 and print the nearby Public sector amount as 2.9."
+          },
+          "table-compare-down": {
+            "answer": "yes",
+            "evidence": "The first three growth entries 18, 14 and 4 read straight down along the far-right edge under Growth."
+          },
+          "table-order": {
+            "answer": "yes",
+            "evidence": "The revenue column starts with 18.6 and 14.9, continues through 7.9 and 3.0, then ends the detail at 2.9 and 2.6 in descending order."
+          },
+          "table-totals": {
+            "answer": "yes",
+            "evidence": "The dark rule near the foot of the compact table sits over a final heavy Total row, after the Online detail."
+          },
+          "table-no-vertical-rules": {
+            "answer": "yes",
+            "evidence": "The cool pale background runs across the space from each segment name to the first number, and the only strokes spanning that gap are horizontal."
+          },
+          "table-equal-widths": {
+            "answer": "yes",
+            "evidence": "Following the header baseline from the $M suffix to the two percent suffixes shows three regularly spaced numeric column ends."
+          },
+          "table-units": {
+            "answer": "yes",
+            "evidence": "The compact header spells out the three metric units on one line with FY26 revenue, $M, Share, % and Growth, %."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Enterprise is the bold label just below the header rule, lined up with 18.6, 37 and 18 across that first data row."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The source uses by segment for the named groups, matching Segment above names like Partners and Public sector."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category labels sit beside horizontal bars. The compact pale table shows text-only rows such as Partners with 3.0, 6 and −6."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The blue-gray FY26 heading stays readable on the pale blue-gray fill, with Small business in even darker bold text."
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "The six detail rows advance in tight, even line spacing from Enterprise to Online, with values present beneath every heading."
+          },
+          "cell-contrast": {
+            "answer": "yes",
+            "evidence": "The lower Online row uses deep navy for both the label and the regular-weight numbers against the light cool background."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "The dark 14.9 and 7.9 are clearly visible in neighboring revenue cells, including their decimal points, on the pale tint."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "The line under 49.9 credits the simulated AirDesign worked example and identifies it as FY26 revenue and growth broken out by segment."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "The blue-gray source text stands out on the pale cool field, including the final simulated qualifier after segment."
           }
         }
       }
