@@ -57,13 +57,15 @@ export const maturityAssessment = defineBlock({
       { fr: "{layout.region.maturityAssessment.nameShare}" },
       ...levels.map(() => ({ fr: 1 })),
     ]
-    const grid = gridOf(columns, "{space.100}", (kind) =>
-      kind === "head" ? flat : { ...flat, t: "{space.100}", b: "{space.100}" },
-    )
+    const grid = gridOf(columns, "{space.100}", (kind) => ({
+      ...flat,
+      t: kind === "head" ? 0 : "{space.125}",
+      b: kind === "head" ? "{space.150}" : "{space.125}",
+    }))
     const keys = keysOf(areas.map(({ name }) => name))
     const levelKeys = keysOf(levels)
     return scaleColumn("Maturity assessment", "{layout.region.maturity.w}", "{layout.region.maturity.h}", [
-      kit.part("label", { name: "Finding", text: title, emphasis: "emphasised" }),
+      kit.part("label", { name: "Finding", text: title, size: "heading-compact" }),
       columnFrame("Assessment", { sizing: { w: "fill", h: "hug" }, padding: flat }, [
         ...ruledRows(kit, {
           grid,

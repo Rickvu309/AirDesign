@@ -1,247 +1,247 @@
 {
   "block": "peer-strip",
-  "definition": "sha256:76a409ff7ccf6a9552a15adc6cc41714ccac6d0cd296017662d63229b1061046",
+  "definition": "sha256:379159708edaf5e6f4ec9d5e8e97193a3593e568a51eb0a19dbebfacd42fca53",
   "checklist": "sha256:c55b22c4934ad2f94837e9d3b14560f4ff8ea6bb2f8a9cae06da476df1ee790c",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
-  "date": "2026-12-05",
+  "date": "2026-12-06",
   "images": {
-    "clinical": "sha256:c200e21d64ec53ef0bf0b193809185eb7f2b2a6ef5911801e247496a6128cf49",
-    "consulting": "sha256:5a4b3e1b4540b84369d63b8bf7179ea7da19229fcf17d1b734cf3353ff356b4f",
-    "editorial": "sha256:55dd9baf11fc5d4dd4ade0d64ab085acecb8b6974c25ec28b4a52d2172881d8e",
-    "midnight": "sha256:a6be702be22f9e939128cedb5a9ec47124fb18212ec264e28cdecb83f0d6a6fe",
-    "neutral": "sha256:2622136b1f06c64e583d11164af2193a1a0261be16c59330dc33be5c8cd66076",
-    "technical": "sha256:696d2a13e840ed566046ddcf5454a803fabb9cc00d1b8b76fe50e3d0216262af"
+    "clinical": "sha256:55feb3ef2a7983bbbd3f615624bf955ff3506e7d3a11554e66640940f33e5275",
+    "consulting": "sha256:f3cadbcbd6d863a53531881ac1f2d8575724e55e174f83f120a16c1f3124b9fc",
+    "editorial": "sha256:4335f1a6f11a1c0440a7ba30b6af9cb7d0f3514f78b2387314458acb437aaa04",
+    "midnight": "sha256:0f82436ce9ba4e83a2f861ecab1d50fe38e7d3fc1c1f7c589590b362ec8a0f63",
+    "neutral": "sha256:f909b5577bbf8d33ce0b066054f1f8f8a23af77739d1cc721adec63959648e5f",
+    "technical": "sha256:4d3765da889f55e03548237c30203c0270f96b3140e48170d5e43c227171c302"
   },
   "answers": {
     "clinical": {
       "peer-strip-01": {
         "answer": "yes",
-        "evidence": "The large dark-blue dot at the right is labeled North hub · 96 in blue, while West, South and East have small pale-gray dots."
+        "evidence": "North hub · 96 is written in blue above the largest dot near the right end. West, South and East are represented by smaller pale gray circles."
       },
       "peer-strip-02": {
         "answer": "yes",
-        "evidence": "West hub · 81 and East hub · 90 sit over their dots, South hub · 87 sits beneath its dot, and North hub · 96 labels the right end."
+        "evidence": "West hub · 81 and East hub · 90 sit above their small circles, with South hub · 87 below its circle. Each peer's name and value are printed right on the strip."
       },
       "peer-strip-03": {
         "answer": "yes",
-        "evidence": "The line On-time dispatch (%) · Q3 2026 sits above a single scale carrying all four hub readings."
+        "evidence": "The line under the headline specifies On-time dispatch (%) · Q3 2026 for the whole strip. The West, South, East and North values all sit on its common 80–100 scale."
       },
       "peer-strip-04": {
         "answer": "n/a",
-        "evidence": "There are no tied values. The named hubs are shown at distinct positions for 81, 87, 90 and 96."
+        "evidence": "There are no tied hub values. West 81, South 87, East 90 and North 96 occupy four separated dot positions."
       },
       "peer-strip-05": {
         "answer": "yes",
-        "evidence": "Between East and North, a slim upright stroke crosses the track with Service target · 92 centered below it, distinct from the hub circles."
+        "evidence": "The 92 benchmark is a dark upright stroke that crosses the track just right of East. The words Service target · 92 start below its base, and hub values are plotted with circles."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "West and East are labeled directly over their dots, South directly under its dot, and the target label is aligned below the stroke."
+        "evidence": "South hub · 87 centers directly under the second small dot. The separate service target label begins at the foot of the much taller tick farther right."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The blue endpoint spells out North hub, the same entity named in the headline about on-time dispatch."
+        "evidence": "The headline says North hub and on-time dispatch. The highlighted mark is named North hub in full, and the metric line repeats On-time dispatch and adds the unit and period."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No category labels flank horizontal bars. The West, South and East labels are set above or below individual gray circles on one line."
+        "evidence": "No category labels accompany horizontal bars. The graphic is a single scale with the West name above its point and the South name below its point."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The blue North hub label is about 6.38:1 on white, and the smaller blue-gray peer labels are about 6.37:1. The charcoal service target is stronger still."
+        "evidence": "West's slate label stands on white at about 6.37:1 and North's blue label at 6.38:1. The darker Service target text against white reads at about 14.42:1."
       }
     },
     "consulting": {
       "peer-strip-01": {
         "answer": "yes",
-        "evidence": "An electric-blue circle and matching North hub · 96 text draw attention to the ending mark on a track dotted with three quiet gray peers."
+        "evidence": "The vivid blue 96 marker sits apart from the three subdued markers and has a matching colored North hub · 96 label. The larger headline also names North hub as the leader."
       },
       "peer-strip-02": {
         "answer": "yes",
-        "evidence": "Each circle carries its own aligned hub name and score. The labels above the first, third and fourth circles leave the second label below."
+        "evidence": "Scanning the three gray dots from left to right gives West hub at 81, South hub at 87 and East hub at 90. Their direct labels alternate above, below and above the track."
       },
       "peer-strip-03": {
         "answer": "yes",
-        "evidence": "A single bold subtitle sets the percent unit and Q3 2026 period for the dispatch readings, from West's 81 to North's 96."
+        "evidence": "A single caption under the large North hub headline says On-time dispatch (%), with Q3 2026 after the dot. All hub marks use the scale underneath that caption."
       },
       "peer-strip-04": {
         "answer": "n/a",
-        "evidence": "There are no tied values. South's 87 is visibly left of East's 90, with West 81 and North 96 at the outer positions."
+        "evidence": "No tied values appear. The leftmost quiet dot is West at 81, and the other quiet dots at 87 and 90 come before the vivid blue North marker at 96."
       },
       "peer-strip-05": {
         "answer": "yes",
-        "evidence": "Service target · 92 appears below a vertical line interrupting the light track, just to the right of the East hub · 90 circle."
+        "evidence": "A charcoal vertical benchmark interrupts the gray baseline between the gray 90 circle and blue 96 circle. Service target · 92 is written below the tick rather than near a peer dot."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "North hub · 96 is centered right above the electric-blue dot, and Service target · 92 centers beneath the separate tick."
+        "evidence": "West hub · 81 is centered above the first dot, separated from the 80 endpoint numeral beside the left cap. East's 90 label similarly centers over a dot instead of the benchmark."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The North hub wording above the blue 96 marker uses the same name as the bold navy finding, and the subtitle repeats on-time dispatch."
+        "evidence": "The metric caption retains the headline wording on-time dispatch, while the bright label repeats North hub verbatim. The name is clear in both the takeaway and at the point."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "There are no bar-side categories here. South hub · 87 is centered under a point on the track while East hub · 90 sits above its point."
+        "evidence": "There are no horizontal bars with category labels. The only horizontal line is the shared 80-to-100 track, with named point markers and a target tick."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Against the white above the track, the electric-blue North hub caption measures about 5.69:1 and the gray peer captions about 5.83:1. The service target is dark navy."
+        "evidence": "The saturated blue label above the focal dot measures 5.69:1 on white, and the softer gray peer lettering measures 5.83:1. The target text uses deep navy on that same white."
       }
     },
     "editorial": {
       "peer-strip-01": {
         "answer": "yes",
-        "evidence": "North hub · 96 appears in rust above the oversized terracotta circle, and the three other hub positions use small soft gray circles on cream."
+        "evidence": "The largest rust circle is anchored under the rust text North hub · 96. The other dots along the cream track are smaller and muted, including the nearest peer dot at 90."
       },
       "peer-strip-02": {
         "answer": "yes",
-        "evidence": "The terracotta endpoint is directly named North hub, with West, South and East printed at the other three positions beside their respective 81, 87 and 90."
+        "evidence": "All three quiet dots have names and scores printed beside them. South's 87 is tucked below the second mark, while West 81 and East 90 each have their own labels above."
       },
       "peer-strip-03": {
         "answer": "yes",
-        "evidence": "The subtitle supplies Q3 2026 and the on-time dispatch percentage for every hub on the shared warm-gray strip."
+        "evidence": "On-time dispatch (%) · Q3 2026 is set as one strong line over the tan strip. The four hub labels give single numbers on that common percent track, with no per-hub date or unit changes."
       },
       "peer-strip-04": {
         "answer": "n/a",
-        "evidence": "No tied values appear on the warm gray track. North's 96 sits on the terracotta endpoint and the three gray circles are at 81, 87 and 90."
+        "evidence": "No tied values appear. On the cream strip East's 90 point has its own position between South's 87 point and the upright benchmark, and West 81 and North 96 are farther apart."
       },
       "peer-strip-05": {
         "answer": "yes",
-        "evidence": "A thin line at 92 crosses the warm-gray track, and its dark Service target caption is placed below the same vertical position."
+        "evidence": "The benchmark at 92 is a brown upright tick on the shared line. Its Service target · 92 text starts below it, between the labels for South and North, while the actual hubs use circles."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The rust North caption shares the color and center of the large circle, while the dark benchmark text lines up with the skinny vertical mark."
+        "evidence": "East hub · 90 sits above the small circle nearest the target tick. Service target · 92 sits below the base of that distinct tick, making clear which of the two marks each caption names."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "North hub is spelled out in the large finding and again above the terracotta dot, with no change to the name."
+        "evidence": "North hub is spelled the same way in the headline and above the rust point. The metric caption repeats on-time dispatch and spells out its percentage unit with the percent sign."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "There are no category labels beside horizontal bars. The cream exhibit runs West through North along a single baseline with circular marks."
+        "evidence": "No labels sit beside horizontal bars. The cream strip puts small circles at peer values with their names above or below and uses a taller stroke for the service target."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "On the cream field, the terracotta North hub label is about 5.31:1 and the brown-gray peer text about 5.98:1. The dark service target also stands clear under the track."
+        "evidence": "On the warm cream canvas, the rust North marker text measures about 5.31:1 and the brown peer text about 5.98:1. The nearly black benchmark caption measures 15.44:1 on the same background."
       }
     },
     "midnight": {
       "peer-strip-01": {
         "answer": "yes",
-        "evidence": "North hub · 96 is called out with periwinkle text and a large matching circle. Three smaller charcoal-gray circles sit farther left."
+        "evidence": "The only bright blue dot is the large one toward 100, named North hub · 96 in matching blue letters. The dots for West, South and East are small and dark gray."
       },
       "peer-strip-02": {
         "answer": "yes",
-        "evidence": "On the dark track, West 81 and East 90 are labeled from above, South 87 from below, and the bright endpoint names North 96."
+        "evidence": "The dark-gray peer circles have readable nearby captions, with the 87 South caption under the track and the West 81 and East 90 captions over their own dots."
       },
       "peer-strip-03": {
         "answer": "yes",
-        "evidence": "The short white line above the dark strip states On-time dispatch (%) · Q3 2026 for all four named points."
+        "evidence": "The light caption above the navy plot gives one measure and date, On-time dispatch (%) for Q3 2026. The resulting hub values occupy a single track from 80 to 100."
       },
       "peer-strip-04": {
         "answer": "n/a",
-        "evidence": "There are no tied observations. Each of the scores 81, 87, 90 and 96 has its own center along the slate track."
+        "evidence": "There are no tied values. South 87 is printed below its own dot on the dark track, with West 81 and East 90 above their dots, and North 96 alone beyond the light target stroke."
       },
       "peer-strip-05": {
         "answer": "yes",
-        "evidence": "The benchmark is a slim gray tick through the line, and a white Service target · 92 caption sits beneath it between East and North."
+        "evidence": "The benchmark is a pale vertical line crossing the dark track, with Service target · 92 written at its lower end. It has a different shape from both the small gray peer dots and the blue North dot."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The white target text is directly under the tick at 92. The muted East and bright North captions line up above their separate dots."
+        "evidence": "The bright blue name lies directly above its matching blue circle. The light Service target text has its own anchor at the foot of the vertical mark, away from the South label."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The periwinkle endpoint is labeled North hub, matching the white headline that calls North hub the leader."
+        "evidence": "The title names North hub as the leader and the point label preserves the whole name. The common metric line uses on-time dispatch again and specifies Q3 2026."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No categories sit beside horizontal bars. The midnight strip puts named gray circles and one periwinkle circle along a common track."
+        "evidence": "There are no category labels beside horizontal bars. A dark baseline with endpoint ticks carries individual dots, and the large North dot has its name centered above it."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The periwinkle focus caption measures about 6.68:1 against deep navy and the blue-gray peer captions about 7.35:1. The target caption is near white."
+        "evidence": "On deep navy the gray peer lettering gives about 7.35:1, the blue focal lettering 6.68:1 and the near-white benchmark lettering 16.71:1. Even the quiet peer labels clear the normal text threshold."
       }
     },
     "neutral": {
       "peer-strip-01": {
         "answer": "yes",
-        "evidence": "A large royal-blue circle at the right sits under North hub · 96, with small light-gray circles reserved for the other hubs."
+        "evidence": "North hub is identified both in the headline and in the blue label over the large circle at 96. The trio of gray peer dots has neutral gray text and smaller marks."
       },
       "peer-strip-02": {
         "answer": "yes",
-        "evidence": "West hub · 81 anchors the left, South hub · 87 is directly under the next dot and East hub · 90 and North hub · 96 are each directly above theirs."
+        "evidence": "The first small dot is identified as West hub · 81, the next as South hub · 87 and the last as East hub · 90. Each label stays around its own position on the strip."
       },
       "peer-strip-03": {
         "answer": "yes",
-        "evidence": "All four dot labels sit beneath the same heading for Q3 2026 on-time dispatch, with percent specified once in parentheses."
+        "evidence": "The bold caption supplies one period and one measure for the entire line. West at 81 and North at 96 are points on the same Q3 2026 on-time-dispatch percentage scale."
       },
       "peer-strip-04": {
         "answer": "n/a",
-        "evidence": "The strip has no tied values. West, South and East occupy separate gray points, and North is alone at the blue endpoint."
+        "evidence": "The strip shows no tied values. It places West 81, South 87, East 90 and North 96 at different positions, with the 92 service benchmark between the two right-hand circles."
       },
       "peer-strip-05": {
         "answer": "yes",
-        "evidence": "The 92 benchmark uses a short gray vertical stroke between East and North. Its black label reads Service target beneath the stroke."
+        "evidence": "At 92 the mark is a dark vertical tick with the full Service target caption below, separated spatially from the 90 peer dot just left of it and the large focal dot to its right."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "South's lower label and East's upper label each center on a separate gray dot, leaving the black target text below its own tick."
+        "evidence": "The 80 and 100 numerals sit just outside their end ticks. Between them the hub names are centered over or under their circles, with the benchmark text anchored to a separate crossing tick."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The focus caption uses the same plain name North hub as the headline and simply appends the score 96."
+        "evidence": "The title's North hub is the full name written over the 96 value, and its on-time dispatch phrase is repeated in the metric caption. Neither is shortened to initials on the strip."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars carry category text. Here the hub names alternate around point marks on a pale horizontal line."
+        "evidence": "The chart has no category names at the ends of horizontal bars. Its single line supports circular value marks such as East hub at 90 and a vertical service target."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Royal blue at North hub is about 5.90:1 on white and the gray hub labels about 5.96:1. The near-black benchmark caption has higher contrast."
+        "evidence": "The gray lettering used for the peers and endpoints measures about 5.96:1 on white, while the North labeling is blue at 5.90:1. The dark Service target text has more contrast still at 17.63:1."
       }
     },
     "technical": {
       "peer-strip-01": {
         "answer": "yes",
-        "evidence": "The navy-blue focus dot is much larger than the three subdued blue-gray dots, and its blue label spells out North hub · 96."
+        "evidence": "North hub · 96 is written above the deep blue circle with a light edge. The other hubs have understated gray dots much smaller than the 96 marker."
       },
       "peer-strip-02": {
         "answer": "yes",
-        "evidence": "The labels at the point positions give all four names and scores, with South written underneath and the other hub names above their circles."
+        "evidence": "The slight outline around each gray dot sets it apart from the track, with an adjacent name and value. The three peer captions read West hub · 81, South hub · 87 and East hub · 90."
       },
       "peer-strip-03": {
         "answer": "yes",
-        "evidence": "The single context line over the cool gray track identifies on-time dispatch in percent and Q3 2026 for the entire hub comparison."
+        "evidence": "One navy subtitle reads On-time dispatch (%) · Q3 2026 above all the points. The values share the pale blue 80–100 line and the subtitle defines the unit for every label."
       },
       "peer-strip-04": {
         "answer": "n/a",
-        "evidence": "No ties are present. The lowest score is 81 on the left, followed by the separate 87 and 90 dots and the 96 endpoint."
+        "evidence": "No tied values are shown. West 81 sits just inside the 80 endpoint, the gray circles at 87 and 90 have separate positions, and the large outlined blue circle is at 96 near the high end."
       },
       "peer-strip-05": {
         "answer": "yes",
-        "evidence": "A fine gray-blue tick at 92 has Service target written below in navy, with round marks for the hub observations on either side."
+        "evidence": "The Service target · 92 label starts directly below a narrow blue-gray vertical line. The benchmark intersects the track beyond the East dot and uses a different mark from the circular hubs."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The navy service target caption sits beneath its vertical line, while each peer name is aligned vertically with the respective circular mark."
+        "evidence": "South hub · 87 sits below the circle centered on that label. The target caption is justified to the start of its vertical tick rather than centered under a peer circle."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "North hub appears in the headline and again in the blue label over 96, and the subtitle carries the same on-time dispatch wording."
+        "evidence": "The subtitle uses the headline's on-time dispatch wording in full, and the label at 96 keeps the headline's exact North hub name. The parenthetical percent clarifies the shared unit."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "There are no horizontal bars and accompanying category labels. The text for East hub · 90 sits centered over its small dot on the scale."
+        "evidence": "No category labels flank horizontal bars. The track has round markers at individual values, with East's name above its marker and the service target identified under a vertical tick."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "On the pale cool field, the slate peer labels are about 7.22:1 and the blue focus label about 7.46:1. The benchmark uses darker navy."
+        "evidence": "Against the pale blue backdrop, the focal label's deep blue measures about 7.46:1, the slate peer labels about 7.22:1, and the benchmark lettering about 15.91:1."
       }
     }
   },
@@ -690,6 +690,249 @@
           "label-contrast": {
             "answer": "yes",
             "evidence": "Deep blue, dark slate and navy text are legible on the pale blue-gray background."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:76a409ff7ccf6a9552a15adc6cc41714ccac6d0cd296017662d63229b1061046",
+      "checklist": "sha256:c55b22c4934ad2f94837e9d3b14560f4ff8ea6bb2f8a9cae06da476df1ee790c",
+      "images": {
+        "clinical": "sha256:c200e21d64ec53ef0bf0b193809185eb7f2b2a6ef5911801e247496a6128cf49",
+        "consulting": "sha256:5a4b3e1b4540b84369d63b8bf7179ea7da19229fcf17d1b734cf3353ff356b4f",
+        "editorial": "sha256:55dd9baf11fc5d4dd4ade0d64ab085acecb8b6974c25ec28b4a52d2172881d8e",
+        "midnight": "sha256:a6be702be22f9e939128cedb5a9ec47124fb18212ec264e28cdecb83f0d6a6fe",
+        "neutral": "sha256:2622136b1f06c64e583d11164af2193a1a0261be16c59330dc33be5c8cd66076",
+        "technical": "sha256:696d2a13e840ed566046ddcf5454a803fabb9cc00d1b8b76fe50e3d0216262af"
+      },
+      "date": "2026-12-05",
+      "answers": {
+        "clinical": {
+          "peer-strip-01": {
+            "answer": "yes",
+            "evidence": "The large dark-blue dot at the right is labeled North hub · 96 in blue, while West, South and East have small pale-gray dots."
+          },
+          "peer-strip-02": {
+            "answer": "yes",
+            "evidence": "West hub · 81 and East hub · 90 sit over their dots, South hub · 87 sits beneath its dot, and North hub · 96 labels the right end."
+          },
+          "peer-strip-03": {
+            "answer": "yes",
+            "evidence": "The line On-time dispatch (%) · Q3 2026 sits above a single scale carrying all four hub readings."
+          },
+          "peer-strip-04": {
+            "answer": "n/a",
+            "evidence": "There are no tied values. The named hubs are shown at distinct positions for 81, 87, 90 and 96."
+          },
+          "peer-strip-05": {
+            "answer": "yes",
+            "evidence": "Between East and North, a slim upright stroke crosses the track with Service target · 92 centered below it, distinct from the hub circles."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "West and East are labeled directly over their dots, South directly under its dot, and the target label is aligned below the stroke."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The blue endpoint spells out North hub, the same entity named in the headline about on-time dispatch."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category labels flank horizontal bars. The West, South and East labels are set above or below individual gray circles on one line."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The blue North hub label is about 6.38:1 on white, and the smaller blue-gray peer labels are about 6.37:1. The charcoal service target is stronger still."
+          }
+        },
+        "consulting": {
+          "peer-strip-01": {
+            "answer": "yes",
+            "evidence": "An electric-blue circle and matching North hub · 96 text draw attention to the ending mark on a track dotted with three quiet gray peers."
+          },
+          "peer-strip-02": {
+            "answer": "yes",
+            "evidence": "Each circle carries its own aligned hub name and score. The labels above the first, third and fourth circles leave the second label below."
+          },
+          "peer-strip-03": {
+            "answer": "yes",
+            "evidence": "A single bold subtitle sets the percent unit and Q3 2026 period for the dispatch readings, from West's 81 to North's 96."
+          },
+          "peer-strip-04": {
+            "answer": "n/a",
+            "evidence": "There are no tied values. South's 87 is visibly left of East's 90, with West 81 and North 96 at the outer positions."
+          },
+          "peer-strip-05": {
+            "answer": "yes",
+            "evidence": "Service target · 92 appears below a vertical line interrupting the light track, just to the right of the East hub · 90 circle."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "North hub · 96 is centered right above the electric-blue dot, and Service target · 92 centers beneath the separate tick."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The North hub wording above the blue 96 marker uses the same name as the bold navy finding, and the subtitle repeats on-time dispatch."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no bar-side categories here. South hub · 87 is centered under a point on the track while East hub · 90 sits above its point."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Against the white above the track, the electric-blue North hub caption measures about 5.69:1 and the gray peer captions about 5.83:1. The service target is dark navy."
+          }
+        },
+        "editorial": {
+          "peer-strip-01": {
+            "answer": "yes",
+            "evidence": "North hub · 96 appears in rust above the oversized terracotta circle, and the three other hub positions use small soft gray circles on cream."
+          },
+          "peer-strip-02": {
+            "answer": "yes",
+            "evidence": "The terracotta endpoint is directly named North hub, with West, South and East printed at the other three positions beside their respective 81, 87 and 90."
+          },
+          "peer-strip-03": {
+            "answer": "yes",
+            "evidence": "The subtitle supplies Q3 2026 and the on-time dispatch percentage for every hub on the shared warm-gray strip."
+          },
+          "peer-strip-04": {
+            "answer": "n/a",
+            "evidence": "No tied values appear on the warm gray track. North's 96 sits on the terracotta endpoint and the three gray circles are at 81, 87 and 90."
+          },
+          "peer-strip-05": {
+            "answer": "yes",
+            "evidence": "A thin line at 92 crosses the warm-gray track, and its dark Service target caption is placed below the same vertical position."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The rust North caption shares the color and center of the large circle, while the dark benchmark text lines up with the skinny vertical mark."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "North hub is spelled out in the large finding and again above the terracotta dot, with no change to the name."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no category labels beside horizontal bars. The cream exhibit runs West through North along a single baseline with circular marks."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "On the cream field, the terracotta North hub label is about 5.31:1 and the brown-gray peer text about 5.98:1. The dark service target also stands clear under the track."
+          }
+        },
+        "midnight": {
+          "peer-strip-01": {
+            "answer": "yes",
+            "evidence": "North hub · 96 is called out with periwinkle text and a large matching circle. Three smaller charcoal-gray circles sit farther left."
+          },
+          "peer-strip-02": {
+            "answer": "yes",
+            "evidence": "On the dark track, West 81 and East 90 are labeled from above, South 87 from below, and the bright endpoint names North 96."
+          },
+          "peer-strip-03": {
+            "answer": "yes",
+            "evidence": "The short white line above the dark strip states On-time dispatch (%) · Q3 2026 for all four named points."
+          },
+          "peer-strip-04": {
+            "answer": "n/a",
+            "evidence": "There are no tied observations. Each of the scores 81, 87, 90 and 96 has its own center along the slate track."
+          },
+          "peer-strip-05": {
+            "answer": "yes",
+            "evidence": "The benchmark is a slim gray tick through the line, and a white Service target · 92 caption sits beneath it between East and North."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The white target text is directly under the tick at 92. The muted East and bright North captions line up above their separate dots."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The periwinkle endpoint is labeled North hub, matching the white headline that calls North hub the leader."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No categories sit beside horizontal bars. The midnight strip puts named gray circles and one periwinkle circle along a common track."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The periwinkle focus caption measures about 6.68:1 against deep navy and the blue-gray peer captions about 7.35:1. The target caption is near white."
+          }
+        },
+        "neutral": {
+          "peer-strip-01": {
+            "answer": "yes",
+            "evidence": "A large royal-blue circle at the right sits under North hub · 96, with small light-gray circles reserved for the other hubs."
+          },
+          "peer-strip-02": {
+            "answer": "yes",
+            "evidence": "West hub · 81 anchors the left, South hub · 87 is directly under the next dot and East hub · 90 and North hub · 96 are each directly above theirs."
+          },
+          "peer-strip-03": {
+            "answer": "yes",
+            "evidence": "All four dot labels sit beneath the same heading for Q3 2026 on-time dispatch, with percent specified once in parentheses."
+          },
+          "peer-strip-04": {
+            "answer": "n/a",
+            "evidence": "The strip has no tied values. West, South and East occupy separate gray points, and North is alone at the blue endpoint."
+          },
+          "peer-strip-05": {
+            "answer": "yes",
+            "evidence": "The 92 benchmark uses a short gray vertical stroke between East and North. Its black label reads Service target beneath the stroke."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "South's lower label and East's upper label each center on a separate gray dot, leaving the black target text below its own tick."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The focus caption uses the same plain name North hub as the headline and simply appends the score 96."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars carry category text. Here the hub names alternate around point marks on a pale horizontal line."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Royal blue at North hub is about 5.90:1 on white and the gray hub labels about 5.96:1. The near-black benchmark caption has higher contrast."
+          }
+        },
+        "technical": {
+          "peer-strip-01": {
+            "answer": "yes",
+            "evidence": "The navy-blue focus dot is much larger than the three subdued blue-gray dots, and its blue label spells out North hub · 96."
+          },
+          "peer-strip-02": {
+            "answer": "yes",
+            "evidence": "The labels at the point positions give all four names and scores, with South written underneath and the other hub names above their circles."
+          },
+          "peer-strip-03": {
+            "answer": "yes",
+            "evidence": "The single context line over the cool gray track identifies on-time dispatch in percent and Q3 2026 for the entire hub comparison."
+          },
+          "peer-strip-04": {
+            "answer": "n/a",
+            "evidence": "No ties are present. The lowest score is 81 on the left, followed by the separate 87 and 90 dots and the 96 endpoint."
+          },
+          "peer-strip-05": {
+            "answer": "yes",
+            "evidence": "A fine gray-blue tick at 92 has Service target written below in navy, with round marks for the hub observations on either side."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The navy service target caption sits beneath its vertical line, while each peer name is aligned vertically with the respective circular mark."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "North hub appears in the headline and again in the blue label over 96, and the subtitle carries the same on-time dispatch wording."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no horizontal bars and accompanying category labels. The text for East hub · 90 sits centered over its small dot on the scale."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "On the pale cool field, the slate peer labels are about 7.22:1 and the blue focus label about 7.46:1. The benchmark uses darker navy."
           }
         }
       }

@@ -1,5 +1,17 @@
-import { BlockPropertyError, filled, keysOf, reference, rows, text, type Row, counts } from "../block-props.js"
+import {
+  BlockPropertyError,
+  filled,
+  keysOf,
+  plottable,
+  reference,
+  rows,
+  text,
+  type Row,
+  counts,
+} from "../block-props.js"
 import { type Child, originBox } from "../block-tree.js"
+import { fixedFacts } from "../fixed-facts.js"
+import { niceTicks } from "../nice-ticks.js"
 import { defineBlock } from "./define-block.js"
 import { scaleColumn, scaleTrack, trackCentre } from "./scale-track.js"
 
@@ -61,8 +73,45 @@ export const peerStrip = defineBlock({
     const extent = benchmark === null ? values : [...values, benchmark]
     const low = Math.min(...extent)
     const high = Math.max(...extent)
-    const min = low === high ? low - 1 : low
-    const max = low === high ? high + 1 : high
+    const exactMin = low === high ? Math.max(low - 1, -fixedFacts.chartAxisLimit) : low
+    const exactMax = low === high ? Math.min(high + 1, fixedFacts.chartAxisLimit) : high
+    const ticks =
+      exactMax - exactMin >= fixedFacts.chartPrecisionFloor ? niceTicks([exactMin, exactMax], false) : undefined
+    const scale = ticks !== undefined && plottable(ticks.low) && plottable(ticks.high) ? ticks : undefined
+    const min = scale?.low ?? exactMin
+    const max = scale?.high ?? exactMax
+    const ends = [
+      { value: min, label: scale?.printed[0] ?? String(min) },
+      { value: max, label: scale?.printed.at(-1) ?? String(max) },
+    ]
+    const endGap = kit.number("{space.300}")
+    const scaleEnds = ends.flatMap(({ value, label }, index) => {
+      const start = index === 0
+      const end = start ? "Low" : "High"
+      return [
+        kit.part(
+          "reference-line",
+          { name: `${end} tick`, orientation: "vertical" },
+          {
+            box: originBox("{part.reference-line.weight}", "{layout.region.peerStrip.tick.h}"),
+            sizing: { w: "fixed", h: "fixed" },
+            plot: { x: value, y: trackCentre },
+          },
+        ),
+        kit.part(
+          "label",
+          { name: `${end} bound`, text: label, emphasis: "muted", fit: "hug", size: "caption" },
+          {
+            plot: {
+              x: value,
+              y: trackCentre,
+              align: start ? "center-right" : "center-left",
+              offset: { x: start ? -endGap : endGap },
+            },
+          },
+        ),
+      ]
+    })
     const missing = peers.filter(([, value]) => value === null).map(([name]) => name)
     const markName = (value: number) => `Value: ${String(value)}`
     const focalValue = ordered.find(([name]) => name === focus)?.[1]
@@ -90,6 +139,7 @@ export const peerStrip = defineBlock({
     const spread = form === "spread"
     const labels = rails.flatMap((rail, side): readonly Child[] => {
       const above = side === 0
+      const vertical = above ? "bottom" : "top"
       const width = spread ? spreadWidths[rail.length - 1]! : "{layout.region.peerLabel.w}"
       return rail.flatMap(({ key, value, text, emphasis, mark }, index) => [
         kit.part(
@@ -100,7 +150,7 @@ export const peerStrip = defineBlock({
             plot: {
               x: spread ? min + ((index + trackCentre) / rail.length) * (max - min) : value,
               y: above ? 1 : 0,
-              align: above ? "bottom-center" : "top-center",
+              align: `${vertical}-${!spread && key === "Benchmark" ? "left" : "center"}`,
             },
           },
         ),
@@ -124,9 +174,9 @@ export const peerStrip = defineBlock({
         : [
             kit.part(
               "reference-line",
-              { name: "Benchmark rule", orientation: "vertical" },
+              { name: "Benchmark rule", orientation: "vertical", treatment: "axis" },
               {
-                box: originBox("{part.reference-line.weight}", "{sizing.peerBenchmark}"),
+                box: originBox("{layout.region.peerStrip.benchmark.w}", "{sizing.peerBenchmark}"),
                 sizing: { w: "fixed", h: "fixed" },
                 plot: { x: benchmark, y: trackCentre },
               },
@@ -136,6 +186,7 @@ export const peerStrip = defineBlock({
       kit.part("label", { name: "Finding", text: title, size: "heading-compact" }),
       kit.part("label", { name: "Metric", text: metric, size: "small" }),
       scaleTrack(kit, { min, max }, spread ? "{layout.region.peerTrack.spread.h}" : "{layout.region.peerTrack.h}", [
+        ...scaleEnds,
         ...values.map((value) => {
           const at = { plot: { x: value, y: trackCentre } }
           const name = markName(value)
