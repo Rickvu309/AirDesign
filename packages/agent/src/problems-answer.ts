@@ -21,7 +21,6 @@ const layoutCodes: ReadonlySet<string> = new Set([
   "overlap",
   "off-slide",
   "small-text",
-  "lone-word",
   "broken-word",
   "line-crosses-text",
   "line-behind-box",

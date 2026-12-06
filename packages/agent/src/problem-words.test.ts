@@ -117,16 +117,6 @@ describe("the agent words each problem Doom measures", () => {
       "t:6: text at 14 px is under the 20 px a room can read on this slide.",
     ],
     [
-      "a lone word a wider box keeps",
-      { code: "lone-word", node: id, extra: 13 },
-      "t:6: Shorten the text or widen its box by 13 px to keep the last word with the rest.",
-    ],
-    [
-      "a lone word no box keeps",
-      { code: "lone-word", node: id, extra: 0 },
-      "t:6: Shorten the text to keep the last word with the rest.",
-    ],
-    [
       "a word broken across lines",
       { code: "broken-word", node: id, word: "operating" },
       't:6: "operating" breaks across two lines; give the box room for its longest word or use fewer words.',

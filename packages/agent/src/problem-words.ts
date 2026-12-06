@@ -72,10 +72,6 @@ export function problemNote(fold: doom.Doom, problem: Finding): string {
         : `${node}: it runs ${String(problem.past)} px past the slide's edge, where the slide cuts it off.`
     case "small-text":
       return `${node}: text at ${String(problem.size)} px is under the ${String(problem.min)} px a room can read on this slide.`
-    case "lone-word":
-      return problem.extra > 0
-        ? `${node}: Shorten the text or widen its box by ${String(problem.extra)} px to keep the last word with the rest.`
-        : `${node}: Shorten the text to keep the last word with the rest.`
     case "broken-word":
       return `${node}: "${problem.word}" breaks across two lines; give the box room for its longest word or use fewer words.`
     case "off-scale":

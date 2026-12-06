@@ -204,10 +204,7 @@ describe("every piece in every library theme", () => {
           const slide = grown.slides[0]!
           const where = `${each.name} in ${theme}`
           const problems = doom.layoutProblems(grown.doom, [slide], estimate, problemRules)
-          expect(
-            problems.filter((problem) => words === "sample" || problem.code !== "lone-word"),
-            where,
-          ).toEqual([])
+          expect(problems, where).toEqual([])
           expect(Math.min(...runSizes(doom.resolveSlide(grown.doom, slide, estimate))), where).toBeGreaterThanOrEqual(
             24,
           )

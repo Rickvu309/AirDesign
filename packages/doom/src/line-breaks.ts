@@ -37,7 +37,7 @@ function breaksAfter(chars: readonly string[], at: number): boolean {
   if (char === forced || char === "​" || char === "\u00ad") return true
   if (char === space) return next !== space
   if (next === space) return false
-  if (char === "-") return at > 0 && chars[at - 1] !== space && alphanumeric(next)
+  if (char === "-") return at > 0 && chars[at - 1] !== space && !alphanumeric(chars[at - 1]) && alphanumeric(next)
   if (char === "‐" || char === "–") return true
   if (char === "—") return next !== "—"
   return next === "—"
@@ -51,6 +51,7 @@ export function splitsWord(chars: string, at: number): boolean {
   const before = chars[at - 1]
   const after = chars[at]
   if (before === undefined || after === undefined || after.trim() === "" || isCjk(before) || isCjk(after)) return false
+  if (before === "-") return false
   return !breaksAfter([chars[at - 2] ?? "", before, after], 1)
 }
 
@@ -59,6 +60,12 @@ export function wordBoundary(char: string, next: string): boolean {
 }
 
 export const fitSlack = (words: boolean): number => (words ? subpixel : tolerance)
+
+function hyphenWidthLeft(glyphs: readonly Glyph[], from: number, to: number): number {
+  let sum = 0
+  for (let at = from; at < to; at += 1) sum += glyphs[at]?.width ?? 0
+  return sum
+}
 
 export function spansOf(glyphs: readonly Glyph[], first: number, rest: number, words: boolean): readonly LineSpan[] {
   const slack = fitSlack(words)
@@ -93,14 +100,25 @@ export function spansOf(glyphs: readonly Glyph[], first: number, rest: number, w
     const content = full - tail + (to < glyphs.length - 1 ? (glyphs[to]?.hyphen ?? 0) : 0)
     if (has && width + content > room + slack) close(from, false)
     if (!words && !has && content > room + tolerance) {
+      let hyphen = -1
       for (let at = from; at <= to; at += 1) {
         const glyph = glyphs[at]
         if (glyph === undefined) continue
         const blank = glyph.char === space || glyph.char === forced
         const endWidth = glyph.width + (at === to ? (glyph.hyphen ?? 0) : 0)
-        if (has && !blank && width + endWidth > room + tolerance) close(at, false)
+        if (has && !blank && width + endWidth > room + tolerance) {
+          if (hyphen > start) {
+            close(hyphen, false)
+            width = Math.max(0, hyphenWidthLeft(glyphs, hyphen, at))
+            has = width > 0
+            hyphen = -1
+          } else close(at, false)
+        }
         width += glyph.width - (has ? 0 : (glyph.join ?? 0))
         has = true
+        if (glyph.char === "-" && alphanumeric(chars[at - 1]) && alphanumeric(chars[at + 1])) {
+          hyphen = at + 1
+        }
       }
     } else {
       width += full - (has ? 0 : (glyphs[from]?.join ?? 0))

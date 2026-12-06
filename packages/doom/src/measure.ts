@@ -288,7 +288,7 @@ function measureOnce(widths: FontWidths, probe: MeasureProbe | undefined, layout
               ...(text.language === undefined || text.language === "und" ? {} : { locale: text.language }),
               twoLines: mayFit,
               emergency: !words,
-              ...(para?.wrap === "pretty" ? { pretty: true } : {}),
+              ...(para?.wrap === "none" ? {} : { pretty: true }),
             })
       const glyphs: Glyph[] = []
       let previous: { readonly look: CasedLook; readonly char: string } | undefined
@@ -370,7 +370,7 @@ function measureOnce(widths: FontWidths, probe: MeasureProbe | undefined, layout
       const labelFace = labelLayout?.lines[0]?.faces[0]?.face
       const labelGlyphs = labelLayout?.pending === true ? undefined : labelLayout?.lines[0]?.glyphs
       const greedy = (): readonly LineSpan[] => spansOf(glyphs, room, room, words)
-      const spans = shaped?.lines ?? (para?.wrap === "pretty" ? keepLastWordCompany(greedy(), glyphs, room) : greedy())
+      const spans = shaped?.lines ?? (para?.wrap === "none" ? greedy() : keepLastWordCompany(greedy(), glyphs, room))
       for (const [spanIndex, span] of spans.entries()) {
         const shapedLine =
           "advance" in span && paragraph !== undefined
