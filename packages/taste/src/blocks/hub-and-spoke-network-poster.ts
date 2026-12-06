@@ -3,7 +3,7 @@ import type { LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { zoneLayout, type ZonePart } from "./zone-layout.js"
 import type { ZoneLink } from "./zone-links.js"
-import { type PosterMark, zonePosterPage } from "./zone-poster-page.js"
+import { type PosterMark, sharedTransport, zonePosterPage } from "./zone-poster-page.js"
 
 export const poster = counts({ layers: 3, across: 6, parts: 10, spokes: 6, links: 12, path: 3 })
 
@@ -18,12 +18,6 @@ type Input = {
   readonly spokes: readonly string[]
   readonly source: string
 }
-
-const marks: readonly PosterMark[] = [
-  { mark: "frame", words: "Dashed frame: virtual network (VNet)" },
-  { mark: "line", words: "Line: link, labelled with how it travels" },
-  { mark: "route", words: "Thick line: the route" },
-]
 
 export function hubPoster(
   { title, elements, links, path, route, hub, spokes, source }: Input,
@@ -45,6 +39,12 @@ export function hubPoster(
       "links",
       `use says to name what ${unsaid.from} to ${unsaid.to} does, as a verb phrase such as "Sends shop requests"`,
     )
+  const shared = sharedTransport(links)
+  const marks: readonly PosterMark[] = [
+    { mark: "frame", words: "Dashed frame: virtual network (VNet)" },
+    ...(shared === undefined ? [] : [{ mark: "line" as const, words: `Unlabelled line: ${shared}` }]),
+    { mark: "route", words: "Thick line: the route" },
+  ]
   return zonePosterPage(
     kit,
     "Hub and spoke network poster",
@@ -65,7 +65,7 @@ export function hubPoster(
           growth: 1,
           form: "poster",
           emphasisePath: true,
-          poster: { labelsOnLine: true },
+          poster: { labelsOnLine: true, ...(shared === undefined ? {} : { unlabelled: shared }) },
           refuse: (field, note) => (/ px of /.test(note) ? split(field, note) : refuse(field, note)),
         },
         room,

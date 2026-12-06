@@ -220,6 +220,7 @@ export type PosterOptions = {
   readonly columnGap?: number
   readonly faded?: readonly string[]
   readonly labelsOnLine?: boolean
+  readonly unlabelled?: string
 }
 
 export function posterLayout(
@@ -242,6 +243,7 @@ export function posterLayout(
     columnGap,
     faded = [],
     labelsOnLine = false,
+    unlabelled,
     refuse,
   }: PosterOptions & {
     readonly cards?: CardText
@@ -337,6 +339,7 @@ export function posterLayout(
       emphasised: emphasise ? path : [],
       faded,
       labelsOnLine,
+      ...(unlabelled === undefined ? {} : { unlabelled }),
       keyFor,
       refuse,
     },

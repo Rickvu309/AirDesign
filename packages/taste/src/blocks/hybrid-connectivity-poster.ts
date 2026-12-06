@@ -5,7 +5,7 @@ import type { Kit } from "../parts/define-part.js"
 import { alternative, bandwidth, cloud, gateway, onPremises, refuse } from "./hybrid-rules.js"
 import { zoneLayout, type ZonePart } from "./zone-layout.js"
 import type { ZoneLink } from "./zone-links.js"
-import { type PosterMark, zonePosterPage } from "./zone-poster-page.js"
+import { type PosterMark, sharedTransport, zonePosterPage } from "./zone-poster-page.js"
 
 export const poster = counts({ estates: 3, layers: 4, across: 4, parts: 10, frames: 10, links: 10, path: 4 })
 
@@ -120,9 +120,11 @@ export function hybridPoster({ title, elements, zones, links, path }: Input, kit
         ? { ...link, over: `${saysOf(link)}\n${link.over.trim()}` }
         : link,
   )
+  const shared = sharedTransport(links.filter((link) => !onPath(link) && !transport.includes(link)))
   const marks: readonly PosterMark[] = [
     { mark: "frame", words: "Dashed frame: estate, provider or network" },
-    ...(path.length < 2 ? [] : [{ mark: "step" as const, words: "Numbered step on the normal route, as in Steps" }]),
+    ...(shared === undefined ? [] : [{ mark: "line" as const, words: `Unlabelled line: ${shared}` }]),
+    ...(path.length < 2 ? [] : [{ mark: "step" as const, words: "Numbered step on the normal route" }]),
   ]
   return zonePosterPage(
     kit,
@@ -141,7 +143,7 @@ export function hybridPoster({ title, elements, zones, links, path }: Input, kit
           growth: 1,
           form: "poster",
           spread: true,
-          poster: { labelsOnLine: true },
+          poster: { labelsOnLine: true, ...(shared === undefined ? {} : { unlabelled: shared }) },
           refuse: (field, note) => (/ px of /.test(note) ? split(field, note) : refuse(field, note)),
         },
         room,
