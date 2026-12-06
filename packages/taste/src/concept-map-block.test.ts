@@ -16,7 +16,8 @@ it("puts the general concept above the specific concept and labels their proposi
   expect(named("Focus question").chars).toBe("How does a town lower flood risk?")
   expect(named("Flood risk").box.y).toBeLessThan(named("Wetlands").box.y)
   expect(named("Wetlands → Flood barriers").chars).toBe("slow flow to")
-  expect(named("Storm runoff example").chars).toBe("e.g. runoff from car parks")
+  expect(named("Storm runoff example").chars).toBe("e.g. car parks")
+  expect(named("Site defences → Flood barriers").chars).toBe("include")
   const center = (name: string) => named(name).box.x + named(name).box.w / 2
   expect(center("Storm runoff")).toBeCloseTo(center("Wetlands"))
   expect(center("Critical sites")).toBeCloseTo(center("Flood barriers"))

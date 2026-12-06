@@ -1,56 +1,103 @@
 {
   "block": "concept-map",
-  "definition": "sha256:a883dd5d64157f9019808e94941af3cbc379df91618dfebc253076db87818c74",
+  "definition": "sha256:442d85ad25d675d00319f2288e7c02c852d3125113f9e558caaf5f54fa96c1e9",
   "checklist": "sha256:a3ec6ecdf19134749825ec1503391eea1e61d14fdeb1c2d104166ccbdb813202",
   "judge": {
     "vendor": "google",
     "model": "gemini-4-hydrogen-high"
   },
-  "date": "2026-12-03",
-  "images": {
-    "clinical": "sha256:b641d72a1dbf1835a1eb5b604841d1bee83bbfa878316d43f04efd4e73a5e579",
-    "consulting": "sha256:180bf330a7aef129abcdb016adeae38de9052323a7f9c81174afa2441ff5f515",
-    "editorial": "sha256:a3e0bd5fd2e4a2f7f33c355c0a3002706f44786d306e76bd35a58afe776dabdc",
-    "midnight": "sha256:d21e9a340564eece2b1807a13493284744b73e712e3dd4ab62cf587afb1e003a",
-    "neutral": "sha256:7723d117e8dc070599b549fb3daec8e0815e4466a90d84c0cc982dd3065a90e1",
-    "technical": "sha256:63ed2ee1282b35138437201e1d9b4ca824ffd4b92eb10dcafccf0874c629ac8b"
-  },
-  "answers": {
-    "clinical": {
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars with category labels appear; the white slide shows a top-down concept map from clinical-blue `Flood risk` to pale-gray nodes (`Flood storage`, `Site defences`, `Flood warnings`, etc.) linked by labeled arrows."
-      }
-    },
-    "consulting": {
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars or beside-bar category labels are present; the consulting-style white slide pairs a serif title with a periwinkle root node (`Flood risk`) and light-gray concept boxes connected by labeled arrows."
-      }
-    },
-    "editorial": {
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars with category labels exist; the warm-cream slide renders a hierarchical concept map branching from muted-terracotta `Flood risk` into warm-tan boxes (`Wetlands`, `Flood barriers`, `Evacuation`, etc.)."
-      }
-    },
-    "midnight": {
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars with category labels appear; the deep-navy slide links a slate-blue `Flood risk` root node down to dark-navy concept boxes via thin gray-blue labeled arrows."
-      }
-    },
-    "neutral": {
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars with category labels are drawn; the white slide shows a periwinkle `Flood risk` box branching to cool-gray boxes with relationship labels (`is reduced by`, `uses`, `slow flow to`, `absorb`, `protect`)."
-      }
-    },
-    "technical": {
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars with category labels exist; the pale cool-gray slide depicts a concept hierarchy from slate-blue `Flood risk` down to `Storm runoff` and `Critical sites`."
-      }
+  "date": "2026-12-06",
+  "images": {},
+  "answers": {},
+  "history": [
+    {
+      "definition": "sha256:a883dd5d64157f9019808e94941af3cbc379df91618dfebc253076db87818c74",
+      "checklist": "sha256:a3ec6ecdf19134749825ec1503391eea1e61d14fdeb1c2d104166ccbdb813202",
+      "images": {
+        "clinical": "sha256:b641d72a1dbf1835a1eb5b604841d1bee83bbfa878316d43f04efd4e73a5e579",
+        "consulting": "sha256:180bf330a7aef129abcdb016adeae38de9052323a7f9c81174afa2441ff5f515",
+        "editorial": "sha256:a3e0bd5fd2e4a2f7f33c355c0a3002706f44786d306e76bd35a58afe776dabdc",
+        "midnight": "sha256:d21e9a340564eece2b1807a13493284744b73e712e3dd4ab62cf587afb1e003a",
+        "neutral": "sha256:7723d117e8dc070599b549fb3daec8e0815e4466a90d84c0cc982dd3065a90e1",
+        "technical": "sha256:63ed2ee1282b35138437201e1d9b4ca824ffd4b92eb10dcafccf0874c629ac8b"
+      },
+      "date": "2026-12-06",
+      "answers": {
+        "clinical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars with category labels appear; the white slide shows a top-down concept map from clinical-blue `Flood risk` to pale-gray nodes (`Flood storage`, `Site defences`, `Flood warnings`, etc.) linked by labeled arrows."
+          }
+        },
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars or beside-bar category labels are present; the consulting-style white slide pairs a serif title with a periwinkle root node (`Flood risk`) and light-gray concept boxes connected by labeled arrows."
+          }
+        },
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars with category labels exist; the warm-cream slide renders a hierarchical concept map branching from muted-terracotta `Flood risk` into warm-tan boxes (`Wetlands`, `Flood barriers`, `Evacuation`, etc.)."
+          }
+        },
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars with category labels appear; the deep-navy slide links a slate-blue `Flood risk` root node down to dark-navy concept boxes via thin gray-blue labeled arrows."
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars with category labels are drawn; the white slide shows a periwinkle `Flood risk` box branching to cool-gray boxes with relationship labels (`is reduced by`, `uses`, `slow flow to`, `absorb`, `protect`)."
+          }
+        },
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars with category labels exist; the pale cool-gray slide depicts a concept hierarchy from slate-blue `Flood risk` down to `Storm runoff` and `Critical sites`."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["The concept-map layout changed and Claude Opus 5.5 and GPT-6.2 Sol judged the current drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["The concept-map layout changed and Claude Opus 5.5 and GPT-6.2 Sol judged the current drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["The concept-map layout changed and Claude Opus 5.5 and GPT-6.2 Sol judged the current drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["The concept-map layout changed and Claude Opus 5.5 and GPT-6.2 Sol judged the current drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["The concept-map layout changed and Claude Opus 5.5 and GPT-6.2 Sol judged the current drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["The concept-map layout changed and Claude Opus 5.5 and GPT-6.2 Sol judged the current drawing."],
+          "settledBy": []
+        }
+      ]
     }
-  }
+  ]
 }
