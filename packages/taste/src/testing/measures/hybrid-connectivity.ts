@@ -11,16 +11,6 @@ function nearestZone(layer: Layer, byId: ReadonlyMap<string, Layer>) {
   return undefined
 }
 
-function outermostZone(layer: Layer, byId: ReadonlyMap<string, Layer>) {
-  let found: Layer | undefined
-  for (let at = layer.parent; at !== undefined;) {
-    const holder = byId.get(at)
-    if (holder?.dash === "dash") found = holder
-    at = holder?.parent
-  }
-  return found
-}
-
 export const hybridConnectivity = {
   "hybrid-connectivity-element-name-size": (layers: readonly Layer[], slide: { readonly h: number }) => {
     const joined = endpoints(layers)
@@ -36,9 +26,13 @@ export const hybridConnectivity = {
       if (ends === undefined) return []
       const from = byId.get(ends[0])
       const to = byId.get(ends[1])
-      if (from === undefined || to === undefined) return []
-      const [outer, other] = [outermostZone(from, byId), outermostZone(to, byId)]
-      if (outer === undefined || other === undefined || outer.id === other.id) return []
+      if (
+        from === undefined ||
+        to === undefined ||
+        nearestZone(from, byId) === undefined ||
+        nearestZone(to, byId) === undefined
+      )
+        return []
       const { box: left } = from
       const { box: right } = to
       return [Math.max(right.x - left.x - left.w, left.x - right.x - right.w)]
