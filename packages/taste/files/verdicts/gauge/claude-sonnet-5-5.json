@@ -1,6 +1,6 @@
 {
   "block": "gauge",
-  "definition": "sha256:09e7cfdead20047cc441150a387f739b6710b3b02569725a6739fadff8df9c91",
+  "definition": "sha256:aea8d230c3ee8c59dc7d1a9c9d0018b2cc94a79879eacb9ce7be44e2622160b2",
   "checklist": "sha256:cef506f7154a747b94952cac1daf771c55cb8533d1cbdfdbdfc5c566ef4afb96",
   "judge": {
     "vendor": "anthropic",

@@ -1,295 +1,415 @@
 {
   "block": "confusion-matrix",
-  "definition": "sha256:91eaf3655a9fd76d8c614feb46454f9ae0f275c67a83a4e356914c48f3bf9627",
-  "checklist": "sha256:77a9b85923c7754839c00d9517fac506415c80200d6ff051fd8a35c3aae40230",
+  "definition": "sha256:7899b9dde9a01e77fde60e20cbe27e35c325a4ec742abcd70cbfaf3ad3c94903",
+  "checklist": "sha256:4b8144c31a0facacbb1606075e2df036b31e0d970b3d3ea1ed9c4ffeea2bc9bc",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"
   },
-  "date": "2026-12-05",
+  "date": "2026-12-06",
   "images": {
-    "clinical": "sha256:32658010c80fdec93b37d374b657ede5fc27cd0900381de1c5c7845f6913d7a1",
-    "consulting": "sha256:bc01f085983be1a1a01d50d5f3b3e627d56b0ba083bcf60ebae79e157b8dd55b",
-    "editorial": "sha256:68cd180d3fc87e4360ed237e236fe92468a1d697eb7a3101b84bfe00ef0d44a2",
-    "midnight": "sha256:82f1f900cfb673745c0ae5ddf83432f97218e6c373efabf8b64db57312f82781",
-    "neutral": "sha256:43c5d87da6c626111eb22484d89e0f1fbc889e367f4138ef74addc6c9be24d57",
-    "technical": "sha256:f95bef75370dc77723d11720d9236d74090ba8385af3fd3b6cddd052479ce8c8"
+    "clinical": "sha256:fc71547b8d33306e49db45a90a200c3630c564ecc6bceb78951623686df0ac2c",
+    "consulting": "sha256:ea6ff0216562ccd2c08d59ceaf8d57314391f562be7500f33b04c9b51b6bc639",
+    "editorial": "sha256:b830363695abe3fbe637356643174fc62fc840f700f8c531b0e4301754a72345",
+    "midnight": "sha256:ec5bb2bc260d0e91cf88aad4a070b9601387adc8558bf4e7cffa8e0569fe2c59",
+    "neutral": "sha256:f7865ae745854e599331a42b491caffb504359531d5170454dcc0308d4da43fc",
+    "technical": "sha256:5c805415358ae8fb9bafdc47c47c6a4fef6179bbef6c6fd9ca9fc8e0c25ed47c"
   },
   "answers": {
     "clinical": {
       "confusion-matrix-axes": {
         "answer": "yes",
-        "evidence": "Bold 'Actual class' heads the row-label column at left and bold 'Predicted class' sits over a rule spanning the three column heads, so rows are truth and columns are predictions."
+        "evidence": "Bold 'Actual class' heads the row labels on the left and bold 'Predicted class' sits over the three column headers, with a rule under each."
       },
       "confusion-matrix-matched-order": {
         "answer": "yes",
-        "evidence": "Rows read Billing, Returns, Shipping top to bottom and columns read Billing, Returns, Shipping left to right; the dark blue 780, 720, 650 cells run down the main diagonal."
+        "evidence": "Rows and columns both read Billing, Returns, Shipping, so 780, 720, 650 run down the diagonal."
       },
       "confusion-matrix-counts": {
         "answer": "yes",
-        "evidence": "All nine cells print a whole count (780, 20, 0, 12, 720, 68, 9, 141, 650), the Billing-to-Shipping zero shown as '0'; no percentages appear anywhere."
+        "evidence": "All nine cells print a count, including the real 0 in Billing to Shipping; no percentages replace counts."
       },
       "confusion-matrix-scope": {
         "answer": "yes",
-        "evidence": "Grey subtitle under the headline reads 'US support test set · 2,400 held-out tickets, 2025', and the nine counts add to 2,400."
+        "evidence": "Subtitle 'US support test set · 2,400 held-out tickets, 2025' names the evaluation split."
       },
       "confusion-matrix-single-scale": {
         "answer": "yes",
-        "evidence": "One four-step 'Count' key (0–199 to 600–780) governs the grid: every diagonal cell is the same saturated #005EB8 blue and every off-diagonal cell, including the outlined 141, is the same pale blue."
+        "evidence": "One two-step blue scale for the whole grid: every 0-199 cell is the same pale blue and every 600-780 cell the same #005EB8-like blue."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each row name (Billing, Returns, Shipping) sits level with its row of cells and each column name sits directly over its column, with the 'Count' heading placed above the key swatches."
+        "evidence": "Row labels sit level with their row of cells and column labels over their columns; the 141 cell carries a dark outline marking the error the headline names."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The headline says shipping 'misread as returns', and the matching row and column names are the same plain words 'Shipping' and 'Returns'; the outlined 141 cell is that Shipping-to-Returns case."
+        "evidence": "The class labels Shipping and Returns match the headline 'Shipping misread as returns'."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: the exhibit is a 3×3 grid of square filled cells, with left-aligned row names Billing, Returns, Shipping beside it."
+        "evidence": "No horizontal bars: row labels Billing/Returns/Shipping sit left of square shaded cells, left-aligned."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Measured row and column labels in #212B32 on white at 14.4:1, and the grey subtitle #4C6272 on white at 6.4:1."
+        "evidence": "Near-black class names and axis titles on white are high contrast."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "White 780 on #005EB8 cell measures 6.4:1; dark #212B32 numerals such as 20 and the bold 141 on the #ADCBE8 pale cells measure 8.6:1."
+        "evidence": "White 780/720/650 on the strong blue and dark 20, 0, 12, 68, 9, 141 on pale blue all exceed 4.5:1."
+      },
+      "legend-only-if-needed": {
+        "answer": "no",
+        "evidence": "A separate 'Count' key with 0-199 and 600-780 swatches sits right of the grid even though every cell already prints its exact count, so the key repeats what direct labels show."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack: the exhibit is a 3x3 shaded matrix with a two-swatch count key."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The Count key at right is two small swatches with text and no enclosing border."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Key entries carry numeric ranges, and each cell prints its count, so a reader matches 141 to 0-199 by number, not only by blue shade."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Dark 'Count', '0-199' and '600-780' text on white is above 4.5:1."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Bold 'Predicted class' and 'Actual class' headers and the title are near-black #212B32 on white, measured 14.4:1."
+        "evidence": "Bold near-black headline and slate subtitle on white pass AA."
       }
     },
     "consulting": {
       "confusion-matrix-axes": {
         "answer": "yes",
-        "evidence": "The row header column is titled 'Actual class' in bold, and a bold 'Predicted class' spanner with an underline covers Billing/Returns/Shipping across the top."
+        "evidence": "'Predicted class' spans the column headers above a rule, and 'Actual class' labels the left row-label column."
       },
       "confusion-matrix-matched-order": {
         "answer": "yes",
-        "evidence": "Billing–Returns–Shipping is the order both down the left and across the top, so the electric-blue 780/720/650 cells form a clean top-left to bottom-right diagonal."
+        "evidence": "Billing, Returns, Shipping appear in the same order across the top and down the side; the vivid-blue diagonal holds the correct counts."
       },
       "confusion-matrix-counts": {
         "answer": "yes",
-        "evidence": "Every cell carries a count, from 780 down to the real zero in Billing row / Shipping column; counts stand alone with no percent values replacing them."
+        "evidence": "Every cell shows a count; the top-right cell shows an explicit 0 and none use percentages."
       },
       "confusion-matrix-scope": {
         "answer": "yes",
-        "evidence": "Subtitle in mid grey names the evaluation: 'US support test set · 2,400 held-out tickets, 2025'."
+        "evidence": "Grey subtitle identifies 'US support test set · 2,400 held-out tickets, 2025'."
       },
       "confusion-matrix-single-scale": {
         "answer": "yes",
-        "evidence": "A single 'Count' legend of four periwinkle-to-#2251FF steps; the three diagonal cells share the strongest #2251FF fill and all six low cells share the lightest #B8C7FF tint."
+        "evidence": "All off-diagonal values 9-141 share one lavender #B8C4FF-like fill and all 650-780 share the #2450FF-like blue across rows and columns."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Billing, Returns and Shipping row names align to their cell rows with thin rules between rows; column names stand directly above their cells."
+        "evidence": "Each class label sits by its row or above its column, and the outlined bold 141 cell sits at the Shipping row / Returns column intersection."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Headline 'Shipping misread as returns is the top error' uses the same everyday words as the 'Shipping' row and 'Returns' column, whose 141 cell is boxed in black."
+        "evidence": "Headline words 'Shipping' and 'returns' are the same class names on the axes."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars here; the data sit in a square heat grid of nine cells, with category names to its left and above."
+        "evidence": "No horizontal bars: labels flank a grid of square lavender and blue cells."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Labels in very dark #051C2C on white measure 17.4:1; the #656565 grey subtitle measures 5.8:1."
+        "evidence": "Black axis titles and class names on the white slide read clearly."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "White numerals on the #2251FF diagonal measure 5.7:1; dark #051C2C numerals on the #B8C7FF tint measure 10.5:1."
+        "evidence": "White on the saturated #2450FF blue is about 5.7:1; black on lavender is above 10:1."
+      },
+      "legend-only-if-needed": {
+        "answer": "no",
+        "evidence": "The 'Count' key (lavender 0-199, blue 600-780) is added although the cells already print 780, 20, 0 and so on, so it duplicates the direct labels."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack with a key: a confusion grid shaded in two blue steps."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The key floats right of the grid with no frame around it."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Ranges printed next to each swatch can be matched against the printed cell counts, not only by hue."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "The key's dark text on white passes 4.5:1."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Header text 'Actual class' and 'Predicted class' plus the bold headline in #051C2C on white measure 17.4:1."
+        "evidence": "The dark navy bold title measures above 12:1 on white and the mid-grey subtitle about 6:1."
       }
     },
     "editorial": {
       "confusion-matrix-axes": {
         "answer": "yes",
-        "evidence": "On the cream page, 'Actual class' labels the left column of row names and 'Predicted class' labels the top header, ruled off above Billing, Returns, Shipping."
+        "evidence": "On the cream page, 'Predicted class' heads the columns and 'Actual class' the rows, each in bold over a rule."
       },
       "confusion-matrix-matched-order": {
         "answer": "yes",
-        "evidence": "Rows and columns both follow Billing, Returns, Shipping, placing the rust-brown 780, 720 and 650 along the main diagonal."
+        "evidence": "Same Billing, Returns, Shipping sequence on both axes; the rust cells form the main diagonal."
       },
       "confusion-matrix-counts": {
         "answer": "yes",
-        "evidence": "Nine monospaced-style counts fill the grid including '0' for Billing predicted as Shipping; the key labels ranges but no cell swaps its count for a percentage."
+        "evidence": "Nine counts printed in spaced lining figures, including 0; no percentages."
       },
       "confusion-matrix-scope": {
         "answer": "yes",
-        "evidence": "Under the headline, warm grey text identifies the split: 'US support test set · 2,400 held-out tickets, 2025'."
+        "evidence": "Warm-grey subtitle reads 'US support test set · 2,400 held-out tickets, 2025'."
       },
       "confusion-matrix-single-scale": {
         "answer": "yes",
-        "evidence": "Single sienna 'Count' ramp with four bins; all diagonal cells use the same deep #A74D26 brown and all off-diagonal cells the same blush #E1C2B5, so equal bins look equal everywhere."
+        "evidence": "One rust scale: all small counts share the pale pink-beige fill and the three large counts share the deep rust fill."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Row names sit left of their rows separated by hairlines; column names sit on the header row straight over each cell column."
+        "evidence": "Row names sit level with their rows and column names above their columns; the 141 cell is boxed in black."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The title's 'shipping' and 'returns' are the very labels used on the Shipping row and Returns column, where the outlined 141 sits."
+        "evidence": "Axis classes Shipping and Returns are the words used in the headline."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No bars of any kind: a 3×3 brown-tinted grid with row names on the left and a four-swatch key at right."
+        "evidence": "No horizontal bars: class names flank a 3x3 grid of rust and pink-beige squares."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Category labels in #231F1C on cream #FBF8F3 measure 15.4:1; the #6B5D52 subtitle on cream measures 6.0:1."
+        "evidence": "Near-black labels on the cream background are high contrast."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "Cream numerals on #A74D26 rust cells measure 5.3:1; dark numerals on the #E1C2B5 blush cells measure 9.8:1."
+        "evidence": "White on rust is about 5.7:1 and dark figures on the pale pink-beige cells exceed 4.5:1."
+      },
+      "legend-only-if-needed": {
+        "answer": "no",
+        "evidence": "A 'Count' key with pink-beige 0-199 and rust 600-780 swatches is drawn although the counts are printed in every cell."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack: a shaded classification grid with a two-entry key."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The Count key stands on the cream page with no surrounding box."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Numeric ranges in the key line up with the printed counts, a cue beyond the rust/beige colour."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "The bold 'Count' title and the 0-199 and 600-780 range text in near-black read about 15:1 against the cream page."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Bold header words and headline in #231F1C on the cream background measure 15.4:1."
+        "evidence": "Near-black headline and warm-grey subtitle on cream pass AA."
       }
     },
     "midnight": {
       "confusion-matrix-axes": {
         "answer": "yes",
-        "evidence": "White bold 'Actual class' over the left label column and white bold 'Predicted class' above a white rule over the column names make the direction clear on the navy slide."
+        "evidence": "White bold 'Actual class' and 'Predicted class' titles with white rules mark the rows and columns on the navy slide."
       },
       "confusion-matrix-matched-order": {
         "answer": "yes",
-        "evidence": "Same Billing, Returns, Shipping order vertically and horizontally; the bright sky-blue 780, 720 and 650 cells line up on the diagonal."
+        "evidence": "Billing, Returns, Shipping in the same order on both axes; the light periwinkle diagonal holds 780, 720, 650."
       },
       "confusion-matrix-counts": {
         "answer": "yes",
-        "evidence": "Each dark or bright cell displays its count, the Billing/Shipping cell showing '0' explicitly; no percentage text in any cell."
+        "evidence": "Each cell shows its count, including a 0 in the dark top-right cell; no percentages."
       },
       "confusion-matrix-scope": {
         "answer": "yes",
-        "evidence": "Light grey-blue subtitle reads 'US support test set · 2,400 held-out tickets, 2025', naming the held-out set."
+        "evidence": "Pale subtitle 'US support test set · 2,400 held-out tickets, 2025' names the split."
       },
       "confusion-matrix-single-scale": {
         "answer": "yes",
-        "evidence": "On the dark theme the 'Count' key runs from slate #27385C up to sky #6B9BFF; all three diagonal cells share the sky fill and all six off-diagonal cells share the slate fill, the 141 cell marked by a white outline only."
+        "evidence": "One scale: all low counts share the dark slate-navy #253352-like fill and all high counts the periwinkle fill."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "White row names sit level with each row of cells and column names sit directly above each column; 'Count' titles the legend swatches."
+        "evidence": "White class names align with their rows and columns, and a white outline marks the 141 cell."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The headline's 'shipping' and 'returns' match the 'Shipping' row label and 'Returns' column label, with the misread cell outlined in white."
+        "evidence": "The headline's Shipping and returns are the axis class names."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: the navy slide holds a nine-cell slate and sky-blue grid with row names at its left edge."
+        "evidence": "No horizontal bars: the class names Billing to Shipping stand left of a 3x3 grid of square cells on the dark slide."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Near-white #F4F6FA labels on the #0E1626 page measure 16.7:1; the #9AA6BA subtitle measures 7.4:1."
+        "evidence": "White labels on the near-black navy are very high contrast."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "The theme flips text colour by fill: dark #0E1626 numerals on the #6B9BFF diagonal measure 6.7:1, and white numerals on the #27385C slate cells measure 10.7:1."
+        "evidence": "Dark numerals on periwinkle about 6:1 and white numerals on the dark slate cells well above 4.5:1."
+      },
+      "legend-only-if-needed": {
+        "answer": "no",
+        "evidence": "A 'Count' key (dark 0-199, periwinkle 600-780) appears at right although every cell prints its count; its dark swatch also nearly vanishes into the navy background."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack: a dark-theme confusion grid with a two-swatch key."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The key has no frame; just swatches and white text on navy."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "The white range text 0-199 / 600-780 can be checked against the numbers in the cells, beyond the faint swatch colours."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "White key text on navy passes 4.5:1 (the low-contrast dark swatch is not text)."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "White headers 'Actual class', 'Predicted class' and the headline on the #0E1626 navy measure 16.7:1."
+        "evidence": "White headline and light-grey subtitle on navy pass AA."
       }
     },
     "neutral": {
       "confusion-matrix-axes": {
         "answer": "yes",
-        "evidence": "'Actual class' heads the left column of class names and 'Predicted class' is a spanning header over the three columns, separated by a dark underline."
+        "evidence": "'Predicted class' over the column headers and 'Actual class' over the row labels, each bold black with a rule."
       },
       "confusion-matrix-matched-order": {
         "answer": "yes",
-        "evidence": "Billing, Returns, Shipping repeat in identical order on both axes, so the royal-blue correct counts 780, 720, 650 fall on the diagonal."
+        "evidence": "The same Billing, Returns, Shipping sequence on both axes puts the royal-blue cells on the diagonal."
       },
       "confusion-matrix-counts": {
         "answer": "yes",
-        "evidence": "All cells have counts in a sans face: 780, 20, 0 / 12, 720, 68 / 9, 141, 650; the zero is printed rather than left blank and no percentages substitute."
+        "evidence": "Every cell prints a count in spaced figures, the zero included; no percentages."
       },
       "confusion-matrix-scope": {
         "answer": "yes",
-        "evidence": "The grey line beneath the title states 'US support test set · 2,400 held-out tickets, 2025' as the data scope."
+        "evidence": "Subtitle names 'US support test set · 2,400 held-out tickets, 2025'."
       },
       "confusion-matrix-single-scale": {
         "answer": "yes",
-        "evidence": "One 'Count' key of four blue steps; the diagonal cells all share #2F5BD3 and the six errors all share the pale #BCCBF1, consistent across rows and columns."
+        "evidence": "The periwinkle-grey #BFCBF2-like fill covers every low count and the #315CD6-like blue every high count, whatever the row or column."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Class names attach unambiguously: rows labelled at left in line with their cells, columns labelled straight above, rows divided by thin grey rules."
+        "evidence": "Labels align with their rows and columns, and the outlined bold 141 sits at Shipping / Returns."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Plain 'Shipping' and 'Returns' labels echo the headline's 'Shipping misread as returns', and the boxed 141 marks exactly that pair."
+        "evidence": "Headline 'Shipping misread as returns' uses the axis class names."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "There are no horizontal bars; the exhibit is a blue-shaded square matrix plus a stacked range key to its right."
+        "evidence": "No horizontal bars: left-aligned class names beside a 3x3 royal-blue/pale grid."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Labels in #16191D on white measure 17.6:1; the #5F646B grey subtitle measures 6.0:1."
+        "evidence": "Black labels on white, high contrast."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "White counts on #2F5BD3 royal blue measure 5.9:1; near-black counts on #BCCBF1 measure 10.9:1."
+        "evidence": "White on royal blue about 5.7:1; black on the pale periwinkle-grey well above 4.5:1."
+      },
+      "legend-only-if-needed": {
+        "answer": "no",
+        "evidence": "A separate Count key (pale 0-199, royal 600-780) is shown even though the grid prints each count directly."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack: shaded matrix cells with a two-row key."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Key swatches and text sit on white with no box."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Range numbers next to swatches let the reader match cells by their printed counts."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Key labels beside the pale and royal swatches are set in black sans at roughly 18:1 on white."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The headline and both bold axis headers in #16191D on white measure 17.6:1."
+        "evidence": "Black headline text at roughly 18:1 and the grey 'US support test set' subtitle near 5.5:1 against white both clear AA."
       }
     },
     "technical": {
       "confusion-matrix-axes": {
         "answer": "yes",
-        "evidence": "Bold 'Actual class' labels the row-name column and bold 'Predicted class' sits over a rule above the column heads, on a faint blue-white page."
+        "evidence": "Wide grotesk 'Predicted class' spans the columns and 'Actual class' heads the row labels, with rules beneath."
       },
       "confusion-matrix-matched-order": {
         "answer": "yes",
-        "evidence": "Left labels Billing/Returns/Shipping and top labels Billing/Returns/Shipping match, putting the deep navy-blue 780, 720, 650 on the diagonal."
+        "evidence": "Billing, Returns, Shipping order is shared by both axes; navy cells sit on the diagonal."
       },
       "confusion-matrix-counts": {
         "answer": "yes",
-        "evidence": "Counts appear in every cell, including the genuine '0' in the top-right; there are no percentages, only integers."
+        "evidence": "Nine counts printed, including 0 top right; no percentages substituted."
       },
       "confusion-matrix-scope": {
         "answer": "yes",
-        "evidence": "Slate subtitle 'US support test set · 2,400 held-out tickets, 2025' sits under the headline, scoping all cells to that test set."
+        "evidence": "Slate subtitle 'US support test set · 2,400 held-out tickets, 2025'."
       },
       "confusion-matrix-single-scale": {
         "answer": "yes",
-        "evidence": "A single 'Count' legend steps from steel-grey blue to #244F9F; the three correct cells all use #244F9F and the six error cells all use #B9C7E0."
+        "evidence": "Low counts all share the #B8C5E0-like light blue-grey and high counts all the #23509E-like navy across the grid."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Row names are in line with their cell rows and column names centred over their columns; the key's ranges sit right beside their swatches."
+        "evidence": "Class names align with their rows and columns; the 141 cell is outlined in navy-black."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The title words 'Shipping' and 'returns' reuse the exact class labels on the axes, and the black-outlined 141 cell is Shipping predicted as Returns."
+        "evidence": "Shipping and Returns on the axes match the headline's words."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars appear: it is a heat-shaded 3×3 table with class names on its left and top edges."
+        "evidence": "No horizontal bars: three left-aligned class names face the grid rows whose cells are squares of equal size."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Labels in #151E32 on the #F8FAFF page measure 15.9:1; the #46556E subtitle measures 7.2:1."
+        "evidence": "Dark navy labels on the pale blue-white page read clearly."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "Off-white numerals on #244F9F measure 7.5:1; dark #151E32 numerals on #B9C7E0 cells measure 9.7:1."
+        "evidence": "White on navy about 8:1; dark figures on light blue-grey above 4.5:1."
+      },
+      "legend-only-if-needed": {
+        "answer": "no",
+        "evidence": "The 'Count' key (light 0-199, navy 600-780) duplicates information already printed as counts in every cell."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack: a navy-shaded classification grid with a two-swatch key."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The key has no border, just swatches and text on the pale page."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "The key's printed ranges let readers match cells by their counts, not only by navy versus light fill."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy key text on the near-white page passes 4.5:1."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Header text and bold headline in #151E32 on the #F8FAFF background measure 15.9:1."
+        "evidence": "Navy headline and slate subtitle on the pale background pass AA."
       }
     }
   },
@@ -320,6 +440,297 @@
           "label-bar-category-alignment": {
             "answer": "n/a",
             "evidence": "No horizontal bars: square matrix cells with navy diagonal and pale blue off-diagonal values such as 141 and 68, row labels left-aligned beside the grid."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:91eaf3655a9fd76d8c614feb46454f9ae0f275c67a83a4e356914c48f3bf9627",
+      "checklist": "sha256:77a9b85923c7754839c00d9517fac506415c80200d6ff051fd8a35c3aae40230",
+      "images": {
+        "clinical": "sha256:32658010c80fdec93b37d374b657ede5fc27cd0900381de1c5c7845f6913d7a1",
+        "consulting": "sha256:bc01f085983be1a1a01d50d5f3b3e627d56b0ba083bcf60ebae79e157b8dd55b",
+        "editorial": "sha256:68cd180d3fc87e4360ed237e236fe92468a1d697eb7a3101b84bfe00ef0d44a2",
+        "midnight": "sha256:82f1f900cfb673745c0ae5ddf83432f97218e6c373efabf8b64db57312f82781",
+        "neutral": "sha256:43c5d87da6c626111eb22484d89e0f1fbc889e367f4138ef74addc6c9be24d57",
+        "technical": "sha256:f95bef75370dc77723d11720d9236d74090ba8385af3fd3b6cddd052479ce8c8"
+      },
+      "date": "2026-12-05",
+      "answers": {
+        "clinical": {
+          "confusion-matrix-axes": {
+            "answer": "yes",
+            "evidence": "Bold 'Actual class' heads the row-label column at left and bold 'Predicted class' sits over a rule spanning the three column heads, so rows are truth and columns are predictions."
+          },
+          "confusion-matrix-matched-order": {
+            "answer": "yes",
+            "evidence": "Rows read Billing, Returns, Shipping top to bottom and columns read Billing, Returns, Shipping left to right; the dark blue 780, 720, 650 cells run down the main diagonal."
+          },
+          "confusion-matrix-counts": {
+            "answer": "yes",
+            "evidence": "All nine cells print a whole count (780, 20, 0, 12, 720, 68, 9, 141, 650), the Billing-to-Shipping zero shown as '0'; no percentages appear anywhere."
+          },
+          "confusion-matrix-scope": {
+            "answer": "yes",
+            "evidence": "Grey subtitle under the headline reads 'US support test set · 2,400 held-out tickets, 2025', and the nine counts add to 2,400."
+          },
+          "confusion-matrix-single-scale": {
+            "answer": "yes",
+            "evidence": "One four-step 'Count' key (0–199 to 600–780) governs the grid: every diagonal cell is the same saturated #005EB8 blue and every off-diagonal cell, including the outlined 141, is the same pale blue."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each row name (Billing, Returns, Shipping) sits level with its row of cells and each column name sits directly over its column, with the 'Count' heading placed above the key swatches."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The headline says shipping 'misread as returns', and the matching row and column names are the same plain words 'Shipping' and 'Returns'; the outlined 141 cell is that Shipping-to-Returns case."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: the exhibit is a 3×3 grid of square filled cells, with left-aligned row names Billing, Returns, Shipping beside it."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Measured row and column labels in #212B32 on white at 14.4:1, and the grey subtitle #4C6272 on white at 6.4:1."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "White 780 on #005EB8 cell measures 6.4:1; dark #212B32 numerals such as 20 and the bold 141 on the #ADCBE8 pale cells measure 8.6:1."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Bold 'Predicted class' and 'Actual class' headers and the title are near-black #212B32 on white, measured 14.4:1."
+          }
+        },
+        "consulting": {
+          "confusion-matrix-axes": {
+            "answer": "yes",
+            "evidence": "The row header column is titled 'Actual class' in bold, and a bold 'Predicted class' spanner with an underline covers Billing/Returns/Shipping across the top."
+          },
+          "confusion-matrix-matched-order": {
+            "answer": "yes",
+            "evidence": "Billing–Returns–Shipping is the order both down the left and across the top, so the electric-blue 780/720/650 cells form a clean top-left to bottom-right diagonal."
+          },
+          "confusion-matrix-counts": {
+            "answer": "yes",
+            "evidence": "Every cell carries a count, from 780 down to the real zero in Billing row / Shipping column; counts stand alone with no percent values replacing them."
+          },
+          "confusion-matrix-scope": {
+            "answer": "yes",
+            "evidence": "Subtitle in mid grey names the evaluation: 'US support test set · 2,400 held-out tickets, 2025'."
+          },
+          "confusion-matrix-single-scale": {
+            "answer": "yes",
+            "evidence": "A single 'Count' legend of four periwinkle-to-#2251FF steps; the three diagonal cells share the strongest #2251FF fill and all six low cells share the lightest #B8C7FF tint."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Billing, Returns and Shipping row names align to their cell rows with thin rules between rows; column names stand directly above their cells."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Headline 'Shipping misread as returns is the top error' uses the same everyday words as the 'Shipping' row and 'Returns' column, whose 141 cell is boxed in black."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars here; the data sit in a square heat grid of nine cells, with category names to its left and above."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Labels in very dark #051C2C on white measure 17.4:1; the #656565 grey subtitle measures 5.8:1."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "White numerals on the #2251FF diagonal measure 5.7:1; dark #051C2C numerals on the #B8C7FF tint measure 10.5:1."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Header text 'Actual class' and 'Predicted class' plus the bold headline in #051C2C on white measure 17.4:1."
+          }
+        },
+        "editorial": {
+          "confusion-matrix-axes": {
+            "answer": "yes",
+            "evidence": "On the cream page, 'Actual class' labels the left column of row names and 'Predicted class' labels the top header, ruled off above Billing, Returns, Shipping."
+          },
+          "confusion-matrix-matched-order": {
+            "answer": "yes",
+            "evidence": "Rows and columns both follow Billing, Returns, Shipping, placing the rust-brown 780, 720 and 650 along the main diagonal."
+          },
+          "confusion-matrix-counts": {
+            "answer": "yes",
+            "evidence": "Nine monospaced-style counts fill the grid including '0' for Billing predicted as Shipping; the key labels ranges but no cell swaps its count for a percentage."
+          },
+          "confusion-matrix-scope": {
+            "answer": "yes",
+            "evidence": "Under the headline, warm grey text identifies the split: 'US support test set · 2,400 held-out tickets, 2025'."
+          },
+          "confusion-matrix-single-scale": {
+            "answer": "yes",
+            "evidence": "Single sienna 'Count' ramp with four bins; all diagonal cells use the same deep #A74D26 brown and all off-diagonal cells the same blush #E1C2B5, so equal bins look equal everywhere."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Row names sit left of their rows separated by hairlines; column names sit on the header row straight over each cell column."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The title's 'shipping' and 'returns' are the very labels used on the Shipping row and Returns column, where the outlined 141 sits."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars of any kind: a 3×3 brown-tinted grid with row names on the left and a four-swatch key at right."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Category labels in #231F1C on cream #FBF8F3 measure 15.4:1; the #6B5D52 subtitle on cream measures 6.0:1."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Cream numerals on #A74D26 rust cells measure 5.3:1; dark numerals on the #E1C2B5 blush cells measure 9.8:1."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Bold header words and headline in #231F1C on the cream background measure 15.4:1."
+          }
+        },
+        "midnight": {
+          "confusion-matrix-axes": {
+            "answer": "yes",
+            "evidence": "White bold 'Actual class' over the left label column and white bold 'Predicted class' above a white rule over the column names make the direction clear on the navy slide."
+          },
+          "confusion-matrix-matched-order": {
+            "answer": "yes",
+            "evidence": "Same Billing, Returns, Shipping order vertically and horizontally; the bright sky-blue 780, 720 and 650 cells line up on the diagonal."
+          },
+          "confusion-matrix-counts": {
+            "answer": "yes",
+            "evidence": "Each dark or bright cell displays its count, the Billing/Shipping cell showing '0' explicitly; no percentage text in any cell."
+          },
+          "confusion-matrix-scope": {
+            "answer": "yes",
+            "evidence": "Light grey-blue subtitle reads 'US support test set · 2,400 held-out tickets, 2025', naming the held-out set."
+          },
+          "confusion-matrix-single-scale": {
+            "answer": "yes",
+            "evidence": "On the dark theme the 'Count' key runs from slate #27385C up to sky #6B9BFF; all three diagonal cells share the sky fill and all six off-diagonal cells share the slate fill, the 141 cell marked by a white outline only."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "White row names sit level with each row of cells and column names sit directly above each column; 'Count' titles the legend swatches."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The headline's 'shipping' and 'returns' match the 'Shipping' row label and 'Returns' column label, with the misread cell outlined in white."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: the navy slide holds a nine-cell slate and sky-blue grid with row names at its left edge."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Near-white #F4F6FA labels on the #0E1626 page measure 16.7:1; the #9AA6BA subtitle measures 7.4:1."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "The theme flips text colour by fill: dark #0E1626 numerals on the #6B9BFF diagonal measure 6.7:1, and white numerals on the #27385C slate cells measure 10.7:1."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "White headers 'Actual class', 'Predicted class' and the headline on the #0E1626 navy measure 16.7:1."
+          }
+        },
+        "neutral": {
+          "confusion-matrix-axes": {
+            "answer": "yes",
+            "evidence": "'Actual class' heads the left column of class names and 'Predicted class' is a spanning header over the three columns, separated by a dark underline."
+          },
+          "confusion-matrix-matched-order": {
+            "answer": "yes",
+            "evidence": "Billing, Returns, Shipping repeat in identical order on both axes, so the royal-blue correct counts 780, 720, 650 fall on the diagonal."
+          },
+          "confusion-matrix-counts": {
+            "answer": "yes",
+            "evidence": "All cells have counts in a sans face: 780, 20, 0 / 12, 720, 68 / 9, 141, 650; the zero is printed rather than left blank and no percentages substitute."
+          },
+          "confusion-matrix-scope": {
+            "answer": "yes",
+            "evidence": "The grey line beneath the title states 'US support test set · 2,400 held-out tickets, 2025' as the data scope."
+          },
+          "confusion-matrix-single-scale": {
+            "answer": "yes",
+            "evidence": "One 'Count' key of four blue steps; the diagonal cells all share #2F5BD3 and the six errors all share the pale #BCCBF1, consistent across rows and columns."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Class names attach unambiguously: rows labelled at left in line with their cells, columns labelled straight above, rows divided by thin grey rules."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Plain 'Shipping' and 'Returns' labels echo the headline's 'Shipping misread as returns', and the boxed 141 marks exactly that pair."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no horizontal bars; the exhibit is a blue-shaded square matrix plus a stacked range key to its right."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Labels in #16191D on white measure 17.6:1; the #5F646B grey subtitle measures 6.0:1."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "White counts on #2F5BD3 royal blue measure 5.9:1; near-black counts on #BCCBF1 measure 10.9:1."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The headline and both bold axis headers in #16191D on white measure 17.6:1."
+          }
+        },
+        "technical": {
+          "confusion-matrix-axes": {
+            "answer": "yes",
+            "evidence": "Bold 'Actual class' labels the row-name column and bold 'Predicted class' sits over a rule above the column heads, on a faint blue-white page."
+          },
+          "confusion-matrix-matched-order": {
+            "answer": "yes",
+            "evidence": "Left labels Billing/Returns/Shipping and top labels Billing/Returns/Shipping match, putting the deep navy-blue 780, 720, 650 on the diagonal."
+          },
+          "confusion-matrix-counts": {
+            "answer": "yes",
+            "evidence": "Counts appear in every cell, including the genuine '0' in the top-right; there are no percentages, only integers."
+          },
+          "confusion-matrix-scope": {
+            "answer": "yes",
+            "evidence": "Slate subtitle 'US support test set · 2,400 held-out tickets, 2025' sits under the headline, scoping all cells to that test set."
+          },
+          "confusion-matrix-single-scale": {
+            "answer": "yes",
+            "evidence": "A single 'Count' legend steps from steel-grey blue to #244F9F; the three correct cells all use #244F9F and the six error cells all use #B9C7E0."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Row names are in line with their cell rows and column names centred over their columns; the key's ranges sit right beside their swatches."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The title words 'Shipping' and 'returns' reuse the exact class labels on the axes, and the black-outlined 141 cell is Shipping predicted as Returns."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars appear: it is a heat-shaded 3×3 table with class names on its left and top edges."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Labels in #151E32 on the #F8FAFF page measure 15.9:1; the #46556E subtitle measures 7.2:1."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Off-white numerals on #244F9F measure 7.5:1; dark #151E32 numerals on #B9C7E0 cells measure 9.7:1."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Header text and bold headline in #151E32 on the #F8FAFF background measure 15.9:1."
           }
         }
       }

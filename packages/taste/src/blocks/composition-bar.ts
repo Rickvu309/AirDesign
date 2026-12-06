@@ -6,6 +6,7 @@ import { shades } from "../parts/segment.js"
 import { isStrong, rampFill, type RampStep, rampSteps } from "../ramps.js"
 import { chartFrame, subtitleMeaning, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
+import { sourceProperty } from "./source-line.js"
 import { type Part, partOrder, wholeOf } from "./whole.js"
 
 const rules = counts({ parts: 4, ordered: 5 })
@@ -95,7 +96,7 @@ export const compositionBar = defineBlock({
   minimum: { w: "{sizing.compositionBar.minimum.w}" },
   props: {
     title: text("Checkout takes a third of store staff hours", titleMeaning),
-    subtitle: text("Harbor Home store staff hours by task, 2026, % of 1.2M hours", subtitleMeaning),
+    subtitle: text("Harbor Home, all stores, 2026 · Share of 1.2M staff hours", subtitleMeaning),
     parts: rows([
       ["Checkout", 34],
       ["Stocking shelves", 27],
@@ -108,10 +109,11 @@ export const compositionBar = defineBlock({
     ),
     order: partOrder,
     scale: choice(["parts", "ordered"], "parts"),
+    source: sourceProperty,
   },
   variants: [],
   forms: ["direct", "key"],
-  build: ({ title, subtitle, parts: given, focus, order, scale }, kit, form) => {
+  build: ({ title, subtitle, parts: given, focus, order, scale, source }, kit, form) => {
     focusIn(
       "composition-bar",
       focus,
@@ -132,8 +134,8 @@ export const compositionBar = defineBlock({
     const frame = chartFrame(
       "Composition bar",
       "{layout.region.body.w}",
-      { title, subtitle },
-      columnFrame("Plot", { sizing: { w: "fill", h: "hug" }, gap: "{gap.related}" }, [
+      { title, subtitle, source },
+      columnFrame("Plot", { sizing: { w: "fill", h: "hug" }, gap: "{gap.group}" }, [
         plotFrame(
           "Bar",
           {
@@ -181,6 +183,10 @@ export const compositionBar = defineBlock({
       kit,
       note,
     )
-    return { ...frame, props: { ...frame.props, sizing: { w: "fixed", h: "hug" } } }
+    return columnFrame(
+      frame.name,
+      { ...frame.props, sizing: { w: "fixed", h: "hug" }, gap: "{gap.related}" },
+      frame.children,
+    )
   },
 })
