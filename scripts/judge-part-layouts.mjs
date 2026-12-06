@@ -95,7 +95,10 @@ const layouts = new Map([
   ],
   ["code-snippet", { ...byColumn, explicitHardCases: true }],
   ["connector", { ...byColumn, ...equalColumns, explicitHardCases: true, rowExtras: { "Long text": 84 } }],
-  ["color-scale", { ...byColumn, ...equalColumns, explicitHardCases: true }],
+  [
+    "color-scale",
+    { ...byColumn, ...equalColumns, explicitHardCases: true, specimenScales: [0.76, 0.9, 1.06], emptyHeight: 64 },
+  ],
   ["cycle-arc", { ...byColumn, columns: [234, 704, 1234], widths: [440, 500, 576] }],
   [
     "definition",

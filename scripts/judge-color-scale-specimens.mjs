@@ -1,4 +1,5 @@
-const widths = [416, 448, 480]
+const columns = [0, 1, 2]
+const width = 448
 
 const cases = [
   { low: "Low", high: "High" },
@@ -8,6 +9,7 @@ const cases = [
     hard: "Long text",
     ramp: "diverging",
     low: "Below the annual operating target",
+    middle: "Target",
     high: "Above the annual operating target",
   },
   { hard: "Empty text", low: "", high: "" },
@@ -16,13 +18,13 @@ const cases = [
 
 export function colorScaleSpecimens(kit) {
   return cases.flatMap(({ hard, ...props }) =>
-    widths.map((w, column) => ({
+    columns.map((column) => ({
       hard,
       props,
       column,
       empty: hard === "Empty text",
       node: kit.part("color-scale", props, {
-        box: { x: 0, y: 0, w, h: 0, rotation: 0, flipH: false, flipV: false },
+        box: { x: 0, y: 0, w: width, h: 0, rotation: 0, flipH: false, flipV: false },
         sizing: { w: "fixed", h: "hug" },
       }),
     })),
